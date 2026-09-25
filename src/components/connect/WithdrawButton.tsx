@@ -1,7 +1,11 @@
 'use client';
 
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { MIN_WITHDRAWAL_EUR, RECOMMENDED_WITHDRAWAL_EUR, FEES_GRID } from './withdrawConstants';
+import {
+  resolveWithdrawIdempotencyKey,
+  type WithdrawIdempotencyState,
+} from '@/lib/wallet/withdraw-idempotency';
 
 interface WithdrawButtonProps {
   balanceEur: number;
@@ -38,9 +42,14 @@ export default function WithdrawButton({
   const [success, setSuccess] = useState<WithdrawResponse | null>(null);
 
   const inputId = useId();
+  // Clé d'idempotence Stripe pour le retrait en cours — réutilisée entre retries du
+  // même montant (voir withdraw-idempotency.ts), régénérée à chaque nouvelle ouverture
+  // du modal (nouvelle intention de retrait).
+  const idempotencyRef = useRef<WithdrawIdempotencyState | null>(null);
 
   useEffect(() => {
     if (modalOpen) {
+      idempotencyRef.current = null;
       queueMicrotask(() => {
         setAmount(balanceEur.toFixed(2));
         setError(null);
@@ -85,11 +94,12 @@ export default function WithdrawButton({
     }
 
     setSubmitting(true);
+    idempotencyRef.current = resolveWithdrawIdempotencyKey(idempotencyRef.current, parsed);
     try {
       const res = await fetch('/api/connect/withdraw', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ amount_eur: parsed, idempotencyKey: crypto.randomUUID() }),
+        body: JSON.stringify({ amount_eur: parsed, idempotencyKey: idempotencyRef.current.key }),
       });
       const body = (await res.json().catch(() => ({}))) as WithdrawResponse;
 
