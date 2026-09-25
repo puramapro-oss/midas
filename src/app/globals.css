@@ -328,3 +328,23 @@ body {
   .trading .price-hero { font-size: 2rem; }
 }
 
+
+/* R6 a11y — WCAG 2.4.7 : indicateur de focus clavier (absent avant ce correctif).
+   Repli `currentColor` si l'app ne définit pas le token --primary. */
+:focus-visible {
+  outline: 2px solid var(--primary, currentColor);
+  outline-offset: 2px;
+}
+
+/* R6 a11y — WCAG 2.3.3 : respect de la préférence système de réduction des animations
+   (absente avant ce correctif). Motif repris tel quel des lots A11Y:* déjà livrés. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
