@@ -24,7 +24,7 @@ export default function AffirmationModal() {
   }, [affirmation]);
 
   const handleAccept = () => {
-    sessionStorage.setItem('midas_affirmation_shown', Date.now().toString());
+    try { sessionStorage.setItem('midas_affirmation_shown', Date.now().toString()) } catch { /* stockage refusé (navigation privée, quota 0, verrouillage iOS) : ne jamais bloquer l'UI */ }
     setShow(false);
   };
 

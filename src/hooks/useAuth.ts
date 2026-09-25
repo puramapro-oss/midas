@@ -128,7 +128,7 @@ export function useAuth(): UseAuthReturn {
 
         if (currentSession?.user) {
           // Re-mark session as valid for this browser session
-          sessionStorage.setItem('midas_session_valid', 'true');
+          try { sessionStorage.setItem('midas_session_valid', 'true') } catch { /* stockage refusé (navigation privée, quota 0, verrouillage iOS) : ne jamais bloquer l'UI */ }
           await fetchProfile(currentSession.user.id);
           syncPendingLegalAcceptance();
         }
