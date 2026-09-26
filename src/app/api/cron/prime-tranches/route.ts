@@ -55,6 +55,23 @@ export async function GET(request: Request) {
       continue;
     }
 
+    // Claim atomique AVANT credit : 2 invocations cron qui se chevauchent (retry
+    // apres timeout) liraient toutes deux status='scheduled' avant qu'aucune
+    // n'ait ecrit — sans ce claim, le RPC increment_wallet_balance serait appele
+    // 2x pour la meme tranche (double credit reel). eq('status','scheduled') ne
+    // matche plus rien pour l'invocation perdante -> skip.
+    const { data: claimed } = await supabase
+      .from('prime_tranches')
+      .update({ status: 'processing' })
+      .eq('id', tr.id)
+      .eq('status', 'scheduled')
+      .select('id')
+      .maybeSingle();
+
+    if (!claimed) {
+      continue;
+    }
+
     // Crédit wallet + marque credited
     const { error: rpcErr } = await supabase.rpc('increment_wallet_balance', {
       uid: tr.user_id,
@@ -62,6 +79,12 @@ export async function GET(request: Request) {
     });
 
     if (rpcErr) {
+      // Rollback du claim pour permettre un retry (prochaine invocation cron).
+      await supabase
+        .from('prime_tranches')
+        .update({ status: 'scheduled' })
+        .eq('id', tr.id)
+        .eq('status', 'processing');
       results.push({ user_id: tr.user_id, palier: tr.palier, amount: Number(tr.amount), ok: false });
       continue;
     }
