@@ -23,7 +23,7 @@ export default function ChatInput({
     <div className="p-4 border-t border-white/[0.06]" data-testid="chat-input-bar">
       <div className="flex items-end gap-2 max-w-3xl mx-auto">
         <div className="flex-1 relative">
-          <textarea
+          <textarea aria-label="Pose une question sur le marche..."
             value={input}
             onChange={(e) => onInputChange(e.target.value)}
             onKeyDown={onKeyDown}

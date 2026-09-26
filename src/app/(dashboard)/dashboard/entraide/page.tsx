@@ -318,7 +318,7 @@ export default function EntraidePage() {
                       <label className="block text-sm font-medium mb-2">
                         Compétences offertes (stratégies, analyses que tu maîtrises)
                       </label>
-                      <input
+                      <input aria-label="Ex: scalping, swing trading, analyse technique"
                         type="text"
                         placeholder="Ex: scalping, swing trading, analyse technique"
                         value={profile?.skillsOffered.join(', ') || ''}
@@ -348,7 +348,7 @@ export default function EntraidePage() {
                       <label className="block text-sm font-medium mb-2">
                         Compétences recherchées (ce que tu veux apprendre)
                       </label>
-                      <input
+                      <input aria-label="Ex: options, crypto, day trading"
                         type="text"
                         placeholder="Ex: options, crypto, day trading"
                         value={profile?.skillsNeeded.join(', ') || ''}

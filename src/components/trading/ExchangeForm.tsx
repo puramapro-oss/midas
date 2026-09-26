@@ -32,7 +32,7 @@ export function ExchangeForm({
       <div className="space-y-1.5">
         <label className="text-xs text-white/40">Clé API</label>
         <div className="relative">
-          <input
+          <input aria-label="Colle ta clé API ici..."
             type={showApiKey ? 'text' : 'password'}
             value={apiKey}
             onChange={(e) => onApiKeyChange(e.target.value)}
@@ -62,7 +62,7 @@ export function ExchangeForm({
       <div className="space-y-1.5">
         <label className="text-xs text-white/40">Secret</label>
         <div className="relative">
-          <input
+          <input aria-label="Colle ton secret ici..."
             type={showSecret ? 'text' : 'password'}
             value={secret}
             onChange={(e) => onSecretChange(e.target.value)}

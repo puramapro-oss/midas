@@ -112,7 +112,7 @@ export default function GratitudePage() {
           <Sparkles className="w-4 h-4 text-amber-400" />
           <p className="text-sm text-[var(--text-secondary)]">{todayPrompt}</p>
         </div>
-        <textarea
+        <textarea aria-label="Aujourd"
           value={content}
           onChange={(e) => setContent(e.target.value)}
           placeholder="Aujourd'hui, je suis reconnaissant pour..."

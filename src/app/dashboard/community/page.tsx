@@ -130,7 +130,7 @@ export default function CommunityPage() {
               ))}
             </div>
             <div className="flex gap-2">
-              <input
+              <input aria-label="Partage une victoire, un encouragement..."
                 value={newPost}
                 onChange={e => setNewPost(e.target.value)}
                 placeholder="Partage une victoire, un encouragement..."

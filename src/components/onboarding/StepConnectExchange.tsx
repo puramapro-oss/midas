@@ -140,7 +140,7 @@ export default function StepConnectExchange({ onNext, onSkip }: StepConnectExcha
                   Secret API
                 </label>
                 <div className="relative">
-                  <input
+                  <input aria-label="Votre secret API"
                     type={showSecret ? 'text' : 'password'}
                     value={apiSecret}
                     onChange={(e) => setApiSecret(e.target.value)}

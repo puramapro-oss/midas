@@ -84,7 +84,7 @@ export default function ForgotPasswordPage() {
                 <label className="text-xs text-white/40 uppercase tracking-wider mb-1.5 block">Email</label>
                 <div className="relative">
                   <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-white/20" />
-                  <input
+                  <input aria-label="votre@email.com"
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}

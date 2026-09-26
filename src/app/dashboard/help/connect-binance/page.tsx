@@ -213,7 +213,7 @@ export default function ConnectBinancePage() {
                   <div>
                     <label className="text-xs text-white/40 uppercase tracking-wider mb-1.5 block">Clé secrète</label>
                     <div className="relative">
-                      <input
+                      <input aria-label="Colle ta clé secrète ici..."
                         type={showSecret ? 'text' : 'password'}
                         value={apiSecret}
                         onChange={(e) => setApiSecret(e.target.value)}

@@ -53,7 +53,7 @@ export function RegisterForm({
         </label>
         <div className="relative">
           <User className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[var(--text-tertiary)]" />
-          <input
+          <input aria-label="Votre nom complet"
             type="text"
             value={fullName}
             onChange={(e) => onFullNameChange(e.target.value)}
@@ -74,7 +74,7 @@ export function RegisterForm({
         </label>
         <div className="relative">
           <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[var(--text-tertiary)]" />
-          <input
+          <input aria-label="votre@email.com"
             type="email"
             value={email}
             onChange={(e) => onEmailChange(e.target.value)}
@@ -95,7 +95,7 @@ export function RegisterForm({
         </label>
         <div className="relative">
           <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[var(--text-tertiary)]" />
-          <input
+          <input aria-label="8 caracteres min, majuscule + chiffre"
             type={showPassword ? 'text' : 'password'}
             value={password}
             onChange={(e) => onPasswordChange(e.target.value)}
@@ -127,7 +127,7 @@ export function RegisterForm({
         </label>
         <div className="relative">
           <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[var(--text-tertiary)]" />
-          <input
+          <input aria-label="Confirmez votre mot de passe"
             type={showConfirm ? 'text' : 'password'}
             value={confirmPassword}
             onChange={(e) => onConfirmPasswordChange(e.target.value)}

@@ -177,7 +177,7 @@ export default function CoachChat({ initialMessages = [] }: CoachChatProps) {
       {/* Input */}
       <div className="px-5 py-4 border-t border-white/[0.06]">
         <div className="flex gap-3">
-          <input
+          <input aria-label="Posez votre question au coach..."
             ref={inputRef}
             type="text"
             value={input}
