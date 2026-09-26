@@ -138,7 +138,7 @@ export default function CommunityPage() {
                 maxLength={500}
                 onKeyDown={e => e.key === 'Enter' && !e.shiftKey && handlePost()}
               />
-              <button
+              <button aria-label="Envoyer"
                 onClick={handlePost}
                 disabled={!newPost.trim() || posting}
                 className="bg-amber-500/20 text-amber-400 px-4 py-2 rounded-lg hover:bg-amber-500/30 transition-all disabled:opacity-50"

@@ -16,7 +16,7 @@ export default function StrategiesGuidePage() {
   return (
     <div className="space-y-6" data-testid="guide-strategies">
       <div className="flex items-center gap-3">
-        <Link href="/dashboard/help" className="p-2 rounded-lg hover:bg-white/5 text-white/50 hover:text-white transition-colors">
+        <Link aria-label="Retour" href="/dashboard/help" className="p-2 rounded-lg hover:bg-white/5 text-white/50 hover:text-white transition-colors">
           <ArrowLeft className="w-4 h-4" />
         </Link>
         <div>

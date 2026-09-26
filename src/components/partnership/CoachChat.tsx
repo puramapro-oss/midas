@@ -188,7 +188,7 @@ export default function CoachChat({ initialMessages = [] }: CoachChatProps) {
             disabled={loading}
             data-testid="coach-input"
           />
-          <button
+          <button aria-label="Envoyer"
             onClick={sendMessage}
             disabled={!input.trim() || loading}
             className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#F59E0B] to-[#D97706] text-black font-medium disabled:opacity-50 disabled:cursor-not-allowed hover:opacity-90 transition-opacity"

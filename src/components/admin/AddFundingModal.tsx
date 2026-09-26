@@ -83,7 +83,7 @@ export default function AddFundingModal({ onClose, onSuccess }: AddFundingModalP
               Ajouter un financement
             </h2>
           </div>
-          <button onClick={onClose} className="text-white/30 hover:text-white">
+          <button aria-label="Fermer" onClick={onClose} className="text-white/30 hover:text-white">
             <X className="w-5 h-5" />
           </button>
         </div>

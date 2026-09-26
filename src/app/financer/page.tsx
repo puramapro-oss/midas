@@ -109,7 +109,7 @@ export default function FinancerPage() {
       <div className="relative z-10 max-w-3xl mx-auto px-4 py-12">
         {/* Header */}
         <div className="flex items-center gap-4 mb-8">
-          <Link
+          <Link aria-label="Retour"
             href="/pricing"
             className="flex items-center justify-center w-10 h-10 rounded-xl bg-white/[0.04] border border-white/[0.06] text-white/60 hover:text-white transition-all"
           >

@@ -53,7 +53,7 @@ export function CreateAlertModal({
               >
                 Nouvelle alerte
               </h2>
-              <button
+              <button aria-label="Fermer"
                 onClick={onClose}
                 className="p-1.5 rounded-lg hover:bg-white/[0.05] transition-colors"
               >

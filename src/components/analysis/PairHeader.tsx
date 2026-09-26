@@ -14,7 +14,7 @@ export default function PairHeader({ data, onBack }: PairHeaderProps) {
 
   return (
     <div className="flex items-center gap-4">
-      <button
+      <button aria-label="Retour"
         onClick={onBack}
         data-testid="back-button"
         className="p-2 rounded-lg hover:bg-white/5 transition-colors text-white/40 hover:text-white"

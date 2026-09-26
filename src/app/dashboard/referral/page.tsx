@@ -150,7 +150,7 @@ export default function ReferralPage() {
             <Copy className="w-4 h-4" />
             Copier le lien
           </button>
-          <button
+          <button aria-label="Partager"
             type="button"
             onClick={handleShare}
             className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-white/[0.08] bg-white/[0.03] text-white/60 text-sm hover:bg-white/[0.06] transition-colors"
