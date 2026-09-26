@@ -27,6 +27,9 @@ function generateId(): string {
   return `msg-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`
 }
 
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+
 export function ChatModal({ isOpen, onClose, className }: ChatModalProps) {
   const router = useRouter()
   const [messages, setMessages] = useState<Message[]>([])
@@ -34,6 +37,8 @@ export function ChatModal({ isOpen, onClose, className }: ChatModalProps) {
   const [questionsUsed, setQuestionsUsed] = useState(0)
   const [conversationId, setConversationId] = useState<string | undefined>(undefined)
   const messagesEndRef = useRef<HTMLDivElement>(null)
+  const panelRef = useRef<HTMLDivElement>(null)
+  const triggerRef = useRef<Element | null>(null)
   const questionsTotal = 5
 
   const handleOpenVoice = useCallback(() => {
@@ -49,14 +54,42 @@ export function ChatModal({ isOpen, onClose, className }: ChatModalProps) {
     scrollToBottom()
   }, [messages, scrollToBottom])
 
-  // Close on Escape
+  // R6 a11y : Échap existait déjà, mais 0 piège de focus (Tab pouvait sortir du panneau vers
+  // la page en dessous pendant qu'il reste affiché) et 0 restauration du focus à la fermeture.
   useEffect(() => {
     if (!isOpen) return
+
+    triggerRef.current = document.activeElement
+    const focusTimer = setTimeout(() => panelRef.current?.focus(), 0)
+
+    const getFocusables = () =>
+      Array.from(panelRef.current?.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR) ?? [])
+
     const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose()
+      if (e.key === 'Escape') {
+        onClose()
+        return
+      }
+      if (e.key !== 'Tab') return
+      const focusables = getFocusables()
+      if (focusables.length === 0) return
+      const firstEl = focusables[0]
+      const lastEl = focusables[focusables.length - 1]
+      if (e.shiftKey && document.activeElement === firstEl) {
+        e.preventDefault()
+        lastEl.focus()
+      } else if (!e.shiftKey && document.activeElement === lastEl) {
+        e.preventDefault()
+        firstEl.focus()
+      }
     }
     document.addEventListener('keydown', handleKey)
-    return () => document.removeEventListener('keydown', handleKey)
+    return () => {
+      clearTimeout(focusTimer)
+      document.removeEventListener('keydown', handleKey)
+      const trigger = triggerRef.current
+      if (trigger instanceof HTMLElement) trigger.focus()
+    }
   }, [isOpen, onClose])
 
   // Lock body scroll when open
@@ -148,12 +181,14 @@ export function ChatModal({ isOpen, onClose, className }: ChatModalProps) {
 
           {/* Panel */}
           <motion.div
+            ref={panelRef}
+            tabIndex={-1}
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'spring', stiffness: 350, damping: 30 }}
             className={cn(
-              'fixed right-0 top-0 bottom-0 z-[1001] w-full md:w-[400px] flex flex-col',
+              'fixed right-0 top-0 bottom-0 z-[1001] w-full md:w-[400px] flex flex-col outline-none',
               'bg-[#06080F] border-l border-white/[0.06]',
               className
             )}
@@ -198,8 +233,14 @@ export function ChatModal({ isOpen, onClose, className }: ChatModalProps) {
               </div>
             </div>
 
-            {/* Body — messages or suggestions */}
-            <div className="flex-1 overflow-y-auto px-4 py-4 space-y-4 scrollbar-thin scrollbar-thumb-white/10 scrollbar-track-transparent">
+            {/* Body — messages or suggestions. R6 a11y : aria-live="polite" absent avant ce
+                commit — un utilisateur lecteur d'écran n'était jamais informé de l'arrivée
+                d'une réponse de l'assistant (échange conversationnel silencieux). */}
+            <div
+              role="log"
+              aria-live="polite"
+              aria-relevant="additions"
+              className="flex-1 overflow-y-auto px-4 py-4 space-y-4 scrollbar-thin scrollbar-thumb-white/10 scrollbar-track-transparent"
               {!hasMessages && (
                 <div className="flex flex-col items-center justify-center h-full gap-6 py-8">
                   <div className="text-center space-y-2">
