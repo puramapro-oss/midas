@@ -104,6 +104,8 @@ export async function POST(request: Request) {
 
     const selectedVoiceId = voiceId ?? DEFAULT_VOICE_ID;
 
+    // R3 chaos : sans timeout, un hang ElevenLabs bloquait la requete
+    // indefiniment (deja dans un try/catch generique mais sans expiration).
     const elevenLabsResponse = await fetch(
       `${ELEVENLABS_API_URL}/${selectedVoiceId}`,
       {
@@ -118,6 +120,7 @@ export async function POST(request: Request) {
           model_id: TTS_MODEL_ID,
           voice_settings: TTS_VOICE_SETTINGS,
         }),
+        signal: AbortSignal.timeout(30_000),
       }
     );
 
