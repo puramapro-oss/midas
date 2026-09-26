@@ -130,6 +130,7 @@ export default function ReferralPage() {
             type="button"
             onClick={handleCopy}
             data-testid="copy-referral"
+            aria-label="Copier le code"
             className="px-4 py-3 rounded-xl bg-[#FFD700]/15 border border-[#FFD700]/25 text-[#FFD700] hover:bg-[#FFD700]/25 transition-colors"
           >
             {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
