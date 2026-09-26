@@ -63,7 +63,9 @@ export async function GET() {
       return NextResponse.json({ opportunities: cache.data, cached: true });
     }
 
-    const res = await fetch(YIELDS_URL, { next: { revalidate: 300 } });
+    // R3 chaos : sans AbortSignal, un hang DefiLlama retardait indefiniment
+    // le fallback seed list (deja present mais jamais declenche a temps).
+    const res = await fetch(YIELDS_URL, { next: { revalidate: 300 }, signal: AbortSignal.timeout(10_000) });
     if (!res.ok) throw new Error(`DefiLlama HTTP ${res.status}`);
     const json = (await res.json()) as { data: LlamaPool[] };
 
