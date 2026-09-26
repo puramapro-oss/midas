@@ -33,12 +33,16 @@ export interface Ticker24h {
 
 export async function fetchTicker24h(symbol: string): Promise<Ticker24h | null> {
   try {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 10_000); // 10s timeout
     const res = await fetch(`${BINANCE_BASE}/api/v3/ticker/24hr?symbol=${symbol.toUpperCase()}`, {
       next: { revalidate: 30 },
+      signal: controller.signal,
     });
+    clearTimeout(timeout);
     if (!res.ok) return null;
     const raw = (await res.json()) as Record<string, string>;
-    return {
+    const ticker = {
       symbol: String(raw.symbol),
       priceChange: Number(raw.priceChange),
       priceChangePercent: Number(raw.priceChangePercent),
@@ -49,6 +53,17 @@ export async function fetchTicker24h(symbol: string): Promise<Ticker24h | null> 
       quoteVolume: Number(raw.quoteVolume),
       count: Number(raw.count),
     };
+    // CRITICAL: Reject NaN/Infinity prices
+    if (
+      !isFinite(ticker.lastPrice) ||
+      !isFinite(ticker.highPrice) ||
+      !isFinite(ticker.lowPrice) ||
+      !isFinite(ticker.priceChange)
+    ) {
+      console.warn('[TICKER24H] Invalid prices detected (NaN/Infinity), rejecting ticker');
+      return null;
+    }
+    return ticker;
   } catch {
     return null;
   }
@@ -62,16 +77,26 @@ export interface OrderBookSnapshot {
 
 export async function fetchOrderBook(symbol: string, limit = 1000): Promise<OrderBookSnapshot | null> {
   try {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 10_000); // 10s timeout
     const res = await fetch(`${BINANCE_BASE}/api/v3/depth?symbol=${symbol.toUpperCase()}&limit=${limit}`, {
       next: { revalidate: 15 },
+      signal: controller.signal,
     });
+    clearTimeout(timeout);
     if (!res.ok) return null;
     const raw = (await res.json()) as { bids: [string, string][]; asks: [string, string][]; lastUpdateId: number };
-    return {
-      bids: raw.bids.map(([p, q]) => [Number(p), Number(q)]),
-      asks: raw.asks.map(([p, q]) => [Number(p), Number(q)]),
+    const book = {
+      bids: raw.bids.map(([p, q]) => [Number(p), Number(q)]).filter(([p, q]) => isFinite(p) && isFinite(q)),
+      asks: raw.asks.map(([p, q]) => [Number(p), Number(q)]).filter(([p, q]) => isFinite(p) && isFinite(q)),
       lastUpdateId: raw.lastUpdateId,
     };
+    // CRITICAL: Reject if all prices are invalid
+    if (book.bids.length === 0 && book.asks.length === 0 && (raw.bids.length > 0 || raw.asks.length > 0)) {
+      console.warn('[ORDERBOOK] All bid/ask prices were invalid (NaN/Infinity), rejecting book');
+      return null;
+    }
+    return book;
   } catch {
     return null;
   }
@@ -87,22 +112,35 @@ export interface AggTrade {
 
 export async function fetchAggTrades(symbol: string, limit = 500): Promise<AggTrade[]> {
   try {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 10_000); // 10s timeout
     const res = await fetch(`${BINANCE_BASE}/api/v3/aggTrades?symbol=${symbol.toUpperCase()}&limit=${limit}`, {
       next: { revalidate: 10 },
+      signal: controller.signal,
     });
+    clearTimeout(timeout);
     if (!res.ok) return [];
     const raw = (await res.json()) as Array<{ p: string; q: string; T: number; m: boolean }>;
-    return raw.map((t) => {
-      const price = Number(t.p);
-      const qty = Number(t.q);
-      return {
-        price,
-        qty,
-        quoteQty: price * qty,
-        time: t.T,
-        isBuyerMaker: t.m,
-      };
-    });
+    return raw
+      .map((t) => {
+        const price = Number(t.p);
+        const qty = Number(t.q);
+        return {
+          price,
+          qty,
+          quoteQty: price * qty,
+          time: t.T,
+          isBuyerMaker: t.m,
+        };
+      })
+      .filter((trade) => {
+        // CRITICAL: Reject NaN/Infinity prices and quantities
+        if (!isFinite(trade.price) || !isFinite(trade.qty) || !isFinite(trade.quoteQty)) {
+          console.warn('[AGGTRADES] Invalid trade prices/quantities detected (NaN/Infinity), filtering out');
+          return false;
+        }
+        return true;
+      });
   } catch {
     return [];
   }
