@@ -14,7 +14,7 @@ import {
   type MissionCollective,
 } from '@purama/entraide';
 import { z } from 'zod';
-import { persistMissionCollective } from '@/lib/entraide';
+import { persistMissionCollective, removeMissionParticipant } from '@/lib/entraide';
 
 const actionSchema = z.object({
   action: z.enum(['join', 'leave', 'start', 'complete', 'cancel']),
@@ -114,8 +114,13 @@ export async function POST(
       return NextResponse.json({ error: result.reason }, { status: 400 });
     }
 
-    // 3. Persister nouvel état
+    // 3. Persister nouvel état (insert idempotent, jamais un DELETE-all)
     await persistMissionCollective(supabase, result.mission);
+    // persistMissionCollective() est insert-only — le retrait effectif sur "leave"
+    // doit être fait explicitement.
+    if (action === 'leave') {
+      await removeMissionParticipant(supabase, id, user.id);
+    }
 
     return NextResponse.json({ mission: result.mission });
   } catch (error) {
