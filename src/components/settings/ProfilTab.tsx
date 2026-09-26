@@ -63,8 +63,8 @@ export default function ProfilTab({ fullName, setFullName, email, bio, setBio }:
       </div>
 
       <div>
-        <label className="block text-xs text-white/40 mb-1.5">Bio</label>
-        <textarea
+        <label className="block text-xs text-white/40 mb-1.5" htmlFor="bio">Bio</label>
+        <textarea id="bio"
           value={bio}
           onChange={(e) => setBio(e.target.value)}
           rows={3}

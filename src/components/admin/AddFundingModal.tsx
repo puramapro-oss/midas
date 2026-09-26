@@ -100,8 +100,8 @@ export default function AddFundingModal({ onClose, onSuccess }: AddFundingModalP
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="text-sm text-white/50 mb-1 block">Pool</label>
-            <select
+            <label className="text-sm text-white/50 mb-1 block" htmlFor="poolType">Pool</label>
+            <select id="poolType"
               value={poolType}
               onChange={(e) => setPoolType(e.target.value as 'reward' | 'asso' | 'partner')}
               className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-[#FFD700]/30"
@@ -113,8 +113,8 @@ export default function AddFundingModal({ onClose, onSuccess }: AddFundingModalP
           </div>
 
           <div>
-            <label className="text-sm text-white/50 mb-1 block">Montant (EUR)</label>
-            <input
+            <label className="text-sm text-white/50 mb-1 block" htmlFor="amount">Montant (EUR)</label>
+            <input id="amount"
               type="number"
               step="0.01"
               min="0.01"
@@ -127,8 +127,8 @@ export default function AddFundingModal({ onClose, onSuccess }: AddFundingModalP
           </div>
 
           <div>
-            <label className="text-sm text-white/50 mb-1 block">Source</label>
-            <input
+            <label className="text-sm text-white/50 mb-1 block" htmlFor="sourceName">Source</label>
+            <input id="sourceName"
               type="text"
               value={sourceName}
               onChange={(e) => setSourceName(e.target.value)}
@@ -139,8 +139,8 @@ export default function AddFundingModal({ onClose, onSuccess }: AddFundingModalP
           </div>
 
           <div>
-            <label className="text-sm text-white/50 mb-1 block">Raison</label>
-            <input
+            <label className="text-sm text-white/50 mb-1 block" htmlFor="reason">Raison</label>
+            <input id="reason"
               type="text"
               value={reason}
               onChange={(e) => setReason(e.target.value)}

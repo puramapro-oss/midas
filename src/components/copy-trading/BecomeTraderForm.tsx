@@ -50,8 +50,8 @@ export default function BecomeTraderForm({ onSubmit, isLoading }: BecomeTraderFo
 
         <div className="space-y-4 mb-6">
           <div>
-            <label className="block text-sm text-white/70 mb-1">Nom de trader</label>
-            <input
+            <label className="block text-sm text-white/70 mb-1" htmlFor="traderName">Nom de trader</label>
+            <input id="traderName"
               type="text"
               value={traderName}
               onChange={(e) => setTraderName(e.target.value)}
@@ -61,8 +61,8 @@ export default function BecomeTraderForm({ onSubmit, isLoading }: BecomeTraderFo
             />
           </div>
           <div>
-            <label className="block text-sm text-white/70 mb-1">Bio (optionnel)</label>
-            <textarea
+            <label className="block text-sm text-white/70 mb-1" htmlFor="traderBio">Bio (optionnel)</label>
+            <textarea id="traderBio"
               value={traderBio}
               onChange={(e) => setTraderBio(e.target.value)}
               placeholder="Décris ta stratégie de trading..."

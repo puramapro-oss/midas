@@ -25,8 +25,8 @@ export default function TradePanel() {
       </CardHeader>
       <CardContent className="space-y-5">
         <div>
-          <label className="block text-xs text-[var(--text-tertiary)] mb-1.5">Strategie</label>
-          <select
+          <label className="block text-xs text-[var(--text-tertiary)] mb-1.5" htmlFor="strategy">Strategie</label>
+          <select id="strategy"
             value={strategy}
             onChange={(e) => setStrategy(e.target.value)}
             data-testid="strategy-select"
@@ -41,8 +41,8 @@ export default function TradePanel() {
         </div>
 
         <div>
-          <label className="block text-xs text-[var(--text-tertiary)] mb-1.5">Montant (USDT)</label>
-          <input
+          <label className="block text-xs text-[var(--text-tertiary)] mb-1.5" htmlFor="amount">Montant (USDT)</label>
+          <input id="amount"
             type="number"
             value={amount}
             onChange={(e) => setAmount(e.target.value)}
@@ -66,8 +66,8 @@ export default function TradePanel() {
 
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label className="block text-xs text-[var(--text-tertiary)] mb-1.5">Stop Loss (%)</label>
-            <input
+            <label className="block text-xs text-[var(--text-tertiary)] mb-1.5" htmlFor="stopLoss">Stop Loss (%)</label>
+            <input id="stopLoss"
               type="number"
               value={stopLoss}
               onChange={(e) => setStopLoss(e.target.value)}
@@ -77,8 +77,8 @@ export default function TradePanel() {
             />
           </div>
           <div>
-            <label className="block text-xs text-[var(--text-tertiary)] mb-1.5">Take Profit (%)</label>
-            <input
+            <label className="block text-xs text-[var(--text-tertiary)] mb-1.5" htmlFor="takeProfit">Take Profit (%)</label>
+            <input id="takeProfit"
               type="number"
               value={takeProfit}
               onChange={(e) => setTakeProfit(e.target.value)}

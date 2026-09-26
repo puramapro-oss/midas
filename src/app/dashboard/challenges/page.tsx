@@ -146,8 +146,8 @@ export default function ChallengesPage() {
               {/* Contact + Target */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="text-sm text-[var(--text-secondary)] mb-1 block">Email ou pseudo de ton adversaire</label>
-                  <input
+                  <label className="text-sm text-[var(--text-secondary)] mb-1 block" htmlFor="contact">Email ou pseudo de ton adversaire</label>
+                  <input id="contact"
                     type="text"
                     value={contact}
                     onChange={(e) => setContact(e.target.value)}
@@ -157,8 +157,8 @@ export default function ChallengesPage() {
                   />
                 </div>
                 <div>
-                  <label className="text-sm text-[var(--text-secondary)] mb-1 block">Objectif</label>
-                  <input
+                  <label className="text-sm text-[var(--text-secondary)] mb-1 block" htmlFor="target">Objectif</label>
+                  <input id="target"
                     type="number"
                     value={target}
                     onChange={(e) => setTarget(parseInt(e.target.value) || 1)}

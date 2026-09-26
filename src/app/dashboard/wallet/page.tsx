@@ -184,8 +184,8 @@ export default function WalletPage() {
 
               <div className="space-y-4">
                 <div>
-                  <label className="block text-xs text-white/40 mb-1.5">Montant (minimum 5€)</label>
-                  <input
+                  <label className="block text-xs text-white/40 mb-1.5" htmlFor="amount">Montant (minimum 5€)</label>
+                  <input id="amount"
                     type="number"
                     min="5"
                     step="0.01"
@@ -197,8 +197,8 @@ export default function WalletPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs text-white/40 mb-1.5">IBAN (FR/EU)</label>
-                  <input
+                  <label className="block text-xs text-white/40 mb-1.5" htmlFor="iban">IBAN (FR/EU)</label>
+                  <input id="iban"
                     type="text"
                     value={iban}
                     onChange={(e) => setIban(e.target.value.toUpperCase())}

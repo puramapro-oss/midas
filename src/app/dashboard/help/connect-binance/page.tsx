@@ -200,8 +200,8 @@ export default function ConnectBinancePage() {
               {isLastStep && !connected && (
                 <div className="space-y-3 pt-2">
                   <div>
-                    <label className="text-xs text-white/40 uppercase tracking-wider mb-1.5 block">Clé API</label>
-                    <input
+                    <label className="text-xs text-white/40 uppercase tracking-wider mb-1.5 block" htmlFor="apiKey">Clé API</label>
+                    <input id="apiKey"
                       type="text"
                       value={apiKey}
                       onChange={(e) => setApiKey(e.target.value)}

@@ -122,10 +122,10 @@ export default function StepConnectExchange({ onNext, onSkip }: StepConnectExcha
               </div>
 
               <div>
-                <label className="block text-xs text-[var(--text-secondary)] mb-1.5 ml-1">
+                <label className="block text-xs text-[var(--text-secondary)] mb-1.5 ml-1" htmlFor="apiKey">
                   Cle API
                 </label>
-                <input
+                <input id="apiKey"
                   type="text"
                   value={apiKey}
                   onChange={(e) => setApiKey(e.target.value)}

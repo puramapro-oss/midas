@@ -159,8 +159,8 @@ export default function BacktestingPage() {
             onChange={setStrategy}
           />
           <div className="space-y-1.5">
-            <label className="block text-xs text-white/40">Capital initial ($)</label>
-            <input
+            <label className="block text-xs text-white/40" htmlFor="capital">Capital initial ($)</label>
+            <input id="capital"
               type="number"
               value={capital}
               onChange={(e) => setCapital(e.target.value)}

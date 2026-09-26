@@ -54,8 +54,8 @@ export default function KycIdentityStep({
           </div>
           <div className="space-y-4">
             <div>
-              <label className="block text-sm text-white/70 mb-1">Nom complet</label>
-              <input
+              <label className="block text-sm text-white/70 mb-1" htmlFor="fullName">Nom complet</label>
+              <input id="fullName"
                 type="text"
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
@@ -65,8 +65,8 @@ export default function KycIdentityStep({
               />
             </div>
             <div>
-              <label className="block text-sm text-white/70 mb-1">Date de naissance</label>
-              <input
+              <label className="block text-sm text-white/70 mb-1" htmlFor="dateOfBirth">Date de naissance</label>
+              <input id="dateOfBirth"
                 type="date"
                 value={dateOfBirth}
                 onChange={(e) => setDateOfBirth(e.target.value)}
@@ -75,8 +75,8 @@ export default function KycIdentityStep({
               />
             </div>
             <div>
-              <label className="block text-sm text-white/70 mb-1">Nationalité</label>
-              <select
+              <label className="block text-sm text-white/70 mb-1" htmlFor="nationality">Nationalité</label>
+              <select id="nationality"
                 value={nationality}
                 onChange={(e) => setNationality(e.target.value)}
                 data-testid="kyc-nationality"
