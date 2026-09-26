@@ -5,6 +5,7 @@ import { z } from 'zod';
 import { PLAN_LIMITS } from '@/lib/utils/constants';
 import type { MidasPlan } from '@/types/stripe';
 import { executeTrade } from '@/lib/trading/trade-executor';
+import { claimDailyTradeUse, enforceMaxPositions } from '@/lib/trading/trade-quota';
 import type { CoordinatorDecision } from '@/lib/agents/types';
 
 const bodySchema = z.object({
@@ -78,15 +79,24 @@ export async function POST(request: Request) {
     // inatteignable et a été retiré.
 
     // Check trade limits (super_admin bypass)
+    // R4 : ancien check-then-act (lecture unique + increment calcule cote client en fin de
+    // route) permettait a N requetes concurrentes de toutes lire le meme compteur, de
+    // toutes passer le check, et de n'ecrire (dernier gagnant) qu'1 seul increment au lieu
+    // de N — la limite quotidienne du plan etait contournable par pur parallelisme. Le
+    // claim CAS ci-dessous reserve le trade AVANT meme de l'executer (cf trade-quota.ts).
     if (profile.role !== 'super_admin') {
       const plan = (profile.plan as MidasPlan) ?? 'free';
       const limit = PLAN_LIMITS[plan]?.limits.daily_trades ?? 5;
 
-      if ((profile.daily_trades_used ?? 0) >= limit) {
+      const claim = await claimDailyTradeUse(supabase, { userId: user.id, limit });
+      if (claim.statut === 'limite_atteinte') {
         return NextResponse.json(
-          { error: 'Limite de trades quotidiens atteinte', limit, used: profile.daily_trades_used },
+          { error: 'Limite de trades quotidiens atteinte', limit, used: claim.used },
           { status: 429 }
         );
+      }
+      if (claim.statut === 'erreur') {
+        return NextResponse.json({ error: 'Erreur interne' }, { status: 500 });
       }
     }
 
@@ -106,7 +116,8 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Connexion exchange inactive' }, { status: 400 });
     }
 
-    // Check max positions
+    // Check max positions (fail-fast, cas nominal — l'unicite reelle est appliquee APRES
+    // executeTrade via enforceMaxPositions, cf commentaire plus bas et trade-quota.ts)
     const plan = (profile.plan as MidasPlan) ?? 'free';
     const maxPositions = PLAN_LIMITS[plan]?.limits.max_positions ?? 3;
 
@@ -154,13 +165,22 @@ export async function POST(request: Request) {
       );
     }
 
-    // Increment daily_trades_used
-    await supabase
-      .from('profiles')
-      .update({
-        daily_trades_used: (profile.daily_trades_used ?? 0) + 1,
-      })
-      .eq('id', user.id);
+    // R4 : le check pre-insert ci-dessus lit un compte qui peut deja etre perime au moment
+    // ou CE trade est reellement insere (course concurrente) — recomptage post-insert
+    // autoritaire, annule CETTE position si la limite a ete depassee entre-temps.
+    if (result.trade_id) {
+      const enforcement = await enforceMaxPositions(supabase, {
+        userId: user.id,
+        tradeId: result.trade_id,
+        maxPositions,
+      });
+      if (!enforcement.kept) {
+        return NextResponse.json(
+          { error: 'Nombre maximum de positions atteint (course concurrente detectee)', max: maxPositions },
+          { status: 429 }
+        );
+      }
+    }
 
     return NextResponse.json({
       trade: {
