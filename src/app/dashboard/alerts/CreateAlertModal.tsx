@@ -3,6 +3,7 @@
 import { motion, AnimatePresence } from 'framer-motion'
 import { X } from 'lucide-react'
 import { typeConfig, AlertType, AlertCondition, PAIR_OPTIONS } from './alerts-config'
+import { useModalA11y } from '@/hooks/useModalA11y'
 
 interface NewAlertForm {
   pair: string
@@ -29,6 +30,10 @@ export function CreateAlertModal({
   onClose,
   onCreate,
 }: CreateAlertModalProps) {
+  // R6 a11y : 0 role="dialog", 0 piège de focus, 0 Échap avant ce commit — seul un clic
+  // (fond ou bouton X) fermait la boîte, formulaire réel (select/input) sans sortie clavier.
+  const dialogRef = useModalA11y(show, onClose)
+
   return (
     <AnimatePresence>
       {show && (
@@ -40,14 +45,20 @@ export function CreateAlertModal({
           onClick={onClose}
         >
           <motion.div
+            ref={dialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="create-alert-title"
+            tabIndex={-1}
             initial={{ scale: 0.95, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.95, opacity: 0 }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md rounded-2xl bg-[#111115] border border-white/[0.08] p-6 shadow-2xl"
+            className="w-full max-w-md rounded-2xl bg-[#111115] border border-white/[0.08] p-6 shadow-2xl outline-none"
           >
             <div className="flex items-center justify-between mb-6">
               <h2
+                id="create-alert-title"
                 className="text-lg font-bold text-[var(--text-primary)]"
                 style={{ fontFamily: 'var(--font-orbitron)' }}
               >
