@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Sparkles } from 'lucide-react';
 import { getRandomAffirmation } from '@/lib/spiritual/affirmations';
+import { useModalA11y } from '@/hooks/useModalA11y';
 
 export default function AffirmationModal() {
   const [show, setShow] = useState(false);
@@ -28,6 +29,10 @@ export default function AffirmationModal() {
     setShow(false);
   };
 
+  // R6 a11y : 0 role="dialog", 0 piège de focus, 0 Échap avant ce commit — seul un clic
+  // (fond ou bouton) fermait la boîte, aucune sortie clavier possible.
+  const dialogRef = useModalA11y(show, handleAccept);
+
   return (
     <AnimatePresence>
       {show && (
@@ -39,11 +44,16 @@ export default function AffirmationModal() {
           onClick={handleAccept}
         >
           <motion.div
+            ref={dialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Affirmation du jour"
+            tabIndex={-1}
             initial={{ opacity: 0, scale: 0.9, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9, y: 20 }}
             transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-            className="relative max-w-md w-full bg-white/5 backdrop-blur-2xl border border-white/10 rounded-3xl p-8 text-center shadow-[0_20px_60px_rgba(0,0,0,0.5)]"
+            className="relative max-w-md w-full bg-white/5 backdrop-blur-2xl border border-white/10 rounded-3xl p-8 text-center shadow-[0_20px_60px_rgba(0,0,0,0.5)] outline-none"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Golden glow */}
