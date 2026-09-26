@@ -1,34 +1,6 @@
 import { NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
-
-const GIFT_TABLE = [
-  { type: 'points', value: '10', weight: 20, label: '+10 points' },
-  { type: 'points', value: '15', weight: 15, label: '+15 points' },
-  { type: 'points', value: '20', weight: 5, label: '+20 points' },
-  { type: 'coupon', value: '5', weight: 15, label: '-5% coupon (7j)' },
-  { type: 'coupon', value: '10', weight: 10, label: '-10% coupon (7j)' },
-  { type: 'ticket', value: '1', weight: 15, label: '+1 ticket tirage' },
-  { type: 'credits', value: '3', weight: 10, label: '+3 crédits IA' },
-  { type: 'big_points', value: '50', weight: 3, label: '+50 points' },
-  { type: 'big_points', value: '100', weight: 2, label: '+100 points' },
-  { type: 'coupon', value: '20', weight: 3, label: '-20% coupon (3j)' },
-  { type: 'mega_coupon', value: '50', weight: 2, label: '-50% coupon (24h)' },
-] as const;
-
-function pickGift(streak: number) {
-  // Streak 7j+ = guaranteed min -10% coupon
-  const table = streak >= 7
-    ? GIFT_TABLE.filter(g => !(g.type === 'points' && parseInt(g.value) < 20))
-    : [...GIFT_TABLE];
-
-  const totalWeight = table.reduce((sum, g) => sum + g.weight, 0);
-  let rand = Math.random() * totalWeight;
-  for (const gift of table) {
-    rand -= gift.weight;
-    if (rand <= 0) return gift;
-  }
-  return table[0];
-}
+import { alreadyClaimedToday, computeStreak, pickGift } from '@/lib/engagement/daily-gift';
 
 // GET: check if gift available today
 export async function GET() {
@@ -43,8 +15,7 @@ export async function GET() {
 
     const lastGift = profile?.last_daily_gift ? new Date(profile.last_daily_gift) : null;
     const now = new Date();
-    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    const canClaim = !lastGift || new Date(lastGift.getFullYear(), lastGift.getMonth(), lastGift.getDate()) < today;
+    const canClaim = !alreadyClaimedToday(lastGift, now);
 
     return NextResponse.json({
       available: canClaim,
@@ -69,29 +40,38 @@ export async function POST() {
 
     const lastGift = profile?.last_daily_gift ? new Date(profile.last_daily_gift) : null;
     const now = new Date();
-    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    const yesterday = new Date(today.getTime() - 86400000);
 
-    if (lastGift && new Date(lastGift.getFullYear(), lastGift.getMonth(), lastGift.getDate()) >= today) {
+    // Check informatif rapide (évite un aller-retour DB évident) — le VRAI
+    // verrou anti-course est la contrainte UNIQUE(user_id, gift_date) posée
+    // par l'INSERT ci-dessous (migration 009). Ce check seul ne suffit pas :
+    // 2 requêtes concurrentes le passent toutes les deux (check-then-act).
+    if (alreadyClaimedToday(lastGift, now)) {
       return NextResponse.json({ error: 'Cadeau déjà réclamé aujourd\'hui' }, { status: 400 });
     }
 
-    // Calculate streak
-    const lastDay = lastGift ? new Date(lastGift.getFullYear(), lastGift.getMonth(), lastGift.getDate()) : null;
-    const isConsecutive = lastDay && lastDay >= yesterday && lastDay < today;
-    const newStreak = isConsecutive ? (profile?.daily_gift_streak ?? 0) + 1 : 1;
-
+    const newStreak = computeStreak(lastGift, profile?.daily_gift_streak ?? 0, now);
     const gift = pickGift(newStreak);
 
-    // Save gift
-    await supabase.schema('midas').from('daily_gifts').insert({
+    // CLAIM ATOMIQUE — cet INSERT doit réussir (contrainte UNIQUE sur
+    // (user_id, gift_date), gift_date = DEFAULT now()::date côté DB) AVANT
+    // tout octroi de récompense. Sous course concurrente, l'un des deux
+    // appels reçoit une violation 23505 ici et n'a alors RIEN crédité.
+    const { error: claimErr } = await supabase.schema('midas').from('daily_gifts').insert({
       user_id: user.id,
       gift_type: gift.type,
       gift_value: gift.value,
       streak_count: newStreak,
     });
 
-    // Apply gift
+    if (claimErr) {
+      if (claimErr.code === '23505') {
+        return NextResponse.json({ error: 'Cadeau déjà réclamé aujourd\'hui' }, { status: 400 });
+      }
+      console.error('[daily-gift] Erreur claim:', claimErr);
+      return NextResponse.json({ error: 'Erreur serveur' }, { status: 500 });
+    }
+
+    // Apply gift (claim déjà acquis, 0 risque de double-crédit à partir d'ici)
     const updates: Record<string, unknown> = {
       last_daily_gift: now.toISOString(),
       daily_gift_streak: newStreak,
