@@ -3,7 +3,7 @@ import { BookOpen, ShieldCheck } from 'lucide-react';
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[#06080F] text-white">
+    <main id="contenu-principal" tabIndex={-1} className="min-h-screen bg-[#06080F] text-white outline-none">
       <section className="mx-auto flex min-h-[78vh] max-w-5xl flex-col justify-center px-6 py-20">
         <p className="mb-5 text-sm font-semibold uppercase tracking-[0.2em] text-[#FFD700]">Information générale · Éducation</p>
         <h1 className="max-w-4xl text-4xl font-bold leading-tight sm:text-6xl">Comprendre les marchés crypto sans ordre réel ni conseil personnalisé.</h1>

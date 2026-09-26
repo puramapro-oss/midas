@@ -5,7 +5,7 @@ export const metadata: Metadata = { title: 'Avertissement — MIDAS' };
 
 export default function DisclaimerPage() {
   return (
-    <main className="min-h-screen bg-[#06080F] px-4 py-16 text-white/80">
+    <main id="contenu-principal" tabIndex={-1} className="min-h-screen bg-[#06080F] px-4 py-16 text-white/80 outline-none">
       <article className="mx-auto max-w-3xl space-y-7 text-sm leading-relaxed">
         <div className="flex items-center gap-3"><AlertTriangle className="h-8 w-8 text-[#FFD700]" aria-hidden="true" /><h1 className="text-3xl font-bold text-white">Avertissement sur les risques</h1></div>
         <p className="rounded-xl border border-[#FFD700]/30 bg-[#FFD700]/10 p-5 font-semibold text-[#FFD700]">Les crypto-actifs sont hautement volatils et peuvent entraîner une perte totale.</p>

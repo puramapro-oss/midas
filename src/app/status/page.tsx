@@ -67,7 +67,7 @@ export default function StatusPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#0A0A0F] py-16 px-4">
+    <main id="contenu-principal" tabIndex={-1} className="min-h-screen bg-[#0A0A0F] py-16 px-4 outline-none">
       <div className="max-w-2xl mx-auto space-y-8">
         <Link href="/" className="inline-flex items-center gap-2 text-sm text-white/40 hover:text-white/60 transition-colors">
           <ArrowLeft className="h-4 w-4" />

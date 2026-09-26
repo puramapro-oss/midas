@@ -43,7 +43,7 @@ export default function SubscribeClient({ plan, period }: Props) {
   }
 
   return (
-    <main className="min-h-screen flex items-center justify-center px-4 py-16 bg-[#0A0A0F]">
+    <main id="contenu-principal" tabIndex={-1} className="min-h-screen flex items-center justify-center px-4 py-16 bg-[#0A0A0F] outline-none">
       <div className="max-w-md w-full">
         <div className="rounded-2xl border border-white/[0.08] bg-white/[0.03] backdrop-blur-xl p-8 shadow-2xl">
           <div className="flex items-center gap-2 mb-6">

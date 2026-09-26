@@ -101,7 +101,7 @@ export default function DashboardShell({ children }: { children: React.ReactNode
           profile={profile}
           onOpenChat={() => setChatOpen((prev) => !prev)}
         />
-        <main className="flex-1 p-4 md:p-6 pb-20 md:pb-6">
+        <main id="contenu-principal" tabIndex={-1} className="flex-1 p-4 md:p-6 pb-20 md:pb-6 outline-none">
           <SpiritualLayer>
             {children}
           </SpiritualLayer>

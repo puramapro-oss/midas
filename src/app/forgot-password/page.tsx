@@ -40,7 +40,7 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#0A0A0F] flex items-center justify-center px-4">
+    <main id="contenu-principal" tabIndex={-1} className="min-h-screen bg-[#0A0A0F] flex items-center justify-center px-4 outline-none">
       <div className="w-full max-w-md space-y-8">
         <Link
           href="/login"

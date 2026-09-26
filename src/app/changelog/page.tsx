@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function ChangelogPage() {
   return (
-    <main className="min-h-screen bg-[#06080F] px-4 py-16 text-white">
+    <main id="contenu-principal" tabIndex={-1} className="min-h-screen bg-[#06080F] px-4 py-16 text-white outline-none">
       <article className="mx-auto max-w-2xl">
         <Link href="/" className="inline-flex min-h-11 items-center gap-2 text-white/60"><ArrowLeft className="h-4 w-4" />Retour</Link>
         <h1 className="mt-8 text-3xl font-bold">Évolutions de MIDAS</h1>

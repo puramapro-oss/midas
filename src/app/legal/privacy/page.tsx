@@ -4,7 +4,7 @@ export const metadata: Metadata = { title: 'Politique de Confidentialité — MI
 
 export default function PrivacyPage() {
   return (
-    <main className="min-h-screen bg-[#06080F] px-4 py-16 text-white/80">
+    <main id="contenu-principal" tabIndex={-1} className="min-h-screen bg-[#06080F] px-4 py-16 text-white/80 outline-none">
       <article className="mx-auto max-w-3xl space-y-7 text-sm leading-relaxed">
         <h1 className="text-3xl font-bold text-white">Politique de Confidentialité</h1>
         <p className="text-white/50">Dernière mise à jour : 5 septembre 2026</p>

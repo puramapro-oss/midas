@@ -37,7 +37,7 @@ export default function OnboardingPage() {
   }, [refetch, router, user]);
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#080C14] px-6 py-12 text-white">
+    <main id="contenu-principal" tabIndex={-1} className="flex min-h-screen items-center justify-center bg-[#080C14] px-6 py-12 text-white outline-none">
       <section className="w-full max-w-2xl rounded-3xl border border-white/10 bg-white/[0.04] p-8 sm:p-12">
         <div className="mb-8 flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-400/10 text-amber-300">
           <BookOpen aria-hidden="true" className="h-7 w-7" />

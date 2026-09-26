@@ -44,7 +44,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           </div>
         </div>
       </header>
-      <main className="max-w-7xl mx-auto px-4 py-6">
+      <main id="contenu-principal" tabIndex={-1} className="max-w-7xl mx-auto px-4 py-6 outline-none">
         {children}
       </main>
     </div>
