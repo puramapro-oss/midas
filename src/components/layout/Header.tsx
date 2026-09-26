@@ -54,7 +54,7 @@ export default function Header({ profile, onOpenChat }: HeaderProps) {
     >
       {/* Left: logo on mobile */}
       <div className="flex items-center gap-4">
-        <Link href="/dashboard" className="md:hidden" data-testid="header-logo">
+        <Link href="/dashboard" aria-label="Tableau de bord" className="md:hidden" data-testid="header-logo">
           <MidasLogo size="sm" glow />
         </Link>
         <div className="flex items-center gap-2.5">

@@ -60,7 +60,7 @@ export default function Sidebar() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.15 }}
             >
-              <Link href="/dashboard">
+              <Link href="/dashboard" aria-label="Tableau de bord">
                 <MidasLogo size="md" glow />
               </Link>
             </motion.div>
