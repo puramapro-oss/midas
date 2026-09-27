@@ -45,30 +45,48 @@ export async function GET(request: NextRequest) {
       const totalPnl = closedTrades.reduce((sum, t) => sum + (t.pnl ?? 0), 0);
       const winningTrades = closedTrades.filter((t) => (t.pnl ?? 0) > 0).length;
       const losingTrades = closedTrades.filter((t) => (t.pnl ?? 0) < 0).length;
-      const winRate = closedTrades.length > 0
-        ? Math.round((winningTrades / closedTrades.length) * 100)
-        : 0;
-
       if ((trades?.length ?? 0) === 0) continue;
 
+      const bestTradePnl = closedTrades.length > 0
+        ? Math.max(...closedTrades.map((t) => t.pnl ?? 0))
+        : null;
+      const worstTradePnl = closedTrades.length > 0
+        ? Math.min(...closedTrades.map((t) => t.pnl ?? 0))
+        : null;
+      const pnlPct = closedTrades.length > 0
+        ? Math.round((totalPnl / closedTrades.length) * 100) / 100
+        : 0;
+
+      // Colonnes réelles de public.daily_performance (supabase/migrations/001_initial_schema.sql
+      // + src/app/api/setup/route.ts) : pnl, pnl_pct, trades_count, winning_trades, losing_trades,
+      // best_trade_pnl, worst_trade_pnl, max_drawdown — PAS total_trades/closed_trades/total_pnl/
+      // win_rate/updated_at (colonnes inexistantes, upsert échouait silencieusement à chaque run,
+      // daily_performance restait vide en permanence — cf LOCKS.md CONFIRMÉ:R5-midas-daily-performance-schema-mismatch).
       const { error: insertError } = await supabase
         .from('daily_performance')
         .upsert(
           {
             user_id: profile.id,
             date: todayStart.toISOString().split('T')[0],
-            total_trades: trades?.length ?? 0,
-            closed_trades: closedTrades.length,
+            trades_count: trades?.length ?? 0,
             winning_trades: winningTrades,
             losing_trades: losingTrades,
-            total_pnl: Math.round(totalPnl * 100) / 100,
-            win_rate: winRate,
-            updated_at: new Date().toISOString(),
+            pnl: Math.round(totalPnl * 100) / 100,
+            pnl_pct: pnlPct,
+            best_trade_pnl: bestTradePnl,
+            worst_trade_pnl: worstTradePnl,
           },
           { onConflict: 'user_id,date' }
         );
 
-      if (!insertError) processed++;
+      if (!insertError) {
+        processed++;
+      } else {
+        console.error('[cron/daily-report] upsert daily_performance échoué', {
+          user_id: profile.id,
+          message: insertError.message,
+        });
+      }
     }
 
     return NextResponse.json({
