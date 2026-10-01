@@ -1,0 +1,5 @@
+
+/Users/matissdornier/purama-worktrees/r4-midas-trade-quota/audits/r4-resume-20261001-logs/playwright.config.ts
+  2:1  warning  Assign object to a variable before exporting as module default  import/no-anonymous-default-export
+
+✖ 1 problem (0 errors, 1 warning)

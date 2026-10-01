@@ -20,7 +20,10 @@ export async function executePaperTrade(
   const supabase = createServiceClient();
   const timestamp = Date.now();
 
-  if (decision.action === 'hold') {
+  if (!['buy', 'sell'].includes(decision.action) || !decision.pair ||
+      !Number.isFinite(decision.entry_price) || decision.entry_price <= 0 ||
+      !Number.isFinite(decision.position_size_pct) || decision.position_size_pct <= 0 ||
+      decision.position_size_pct > 100) {
     return {
       success: false,
       trade_id: null,
@@ -41,20 +44,21 @@ export async function executePaperTrade(
   const executedPrice = decision.entry_price * (1 + (slippagePct / 100) * slippageDirection);
 
   // Get user's paper trading capital
-  const { data: settings } = await supabase
+  const { data: settings, error: settingsError } = await supabase
     .from('trading_settings')
     .select('paper_capital, capital_usd')
     .eq('user_id', userId)
     .single();
 
-  const paperCapital = Number(settings?.paper_capital ?? settings?.capital_usd ?? 10000);
+  const paperCapital = Number(settings?.paper_capital ?? settings?.capital_usd);
 
   // Calculate position size
   const riskPct = decision.position_size_pct;
   const positionValue = requestedQuoteAmount ?? paperCapital * (riskPct / 100);
   const quantity = executedPrice > 0 ? positionValue / executedPrice : 0;
 
-  if (quantity <= 0) {
+  if (settingsError || !settings || ![paperCapital, positionValue, executedPrice, quantity].every(Number.isFinite) ||
+      paperCapital <= 0 || positionValue <= 0 || quantity <= 0) {
     return {
       success: false,
       trade_id: null,
@@ -77,8 +81,7 @@ export async function executePaperTrade(
 
   // Save paper trade to DB
   const { data: savedTrade, error: saveError } = await supabase
-    .from('trades')
-    .insert({
+    .rpc('execute_paper_trade_atomic', { p_trade: {
       user_id: userId,
       exchange: 'paper',
       pair: decision.pair,
@@ -102,11 +105,10 @@ export async function executePaperTrade(
       is_paper_trade: true,
       created_at: new Date().toISOString(),
       updated_at: new Date().toISOString(),
-    })
-    .select('id')
-    .single();
+    } })
+    .single<{ id: string }>();
 
-  if (saveError) {
+  if (saveError || !savedTrade?.id) {
     return {
       success: false,
       trade_id: null,
@@ -116,7 +118,8 @@ export async function executePaperTrade(
       fees,
       slippage_pct: slippagePct,
       is_paper: true,
-      error: `Failed to save paper trade: ${saveError.message}`,
+      quota_exceeded: saveError?.code === 'P0001',
+      error: `Failed to save paper trade: ${saveError?.message ?? 'persistence returned no trade'}`,
       timestamp,
     };
   }

@@ -5,7 +5,6 @@ import { z } from 'zod';
 import { PLAN_LIMITS } from '@/lib/utils/constants';
 import type { MidasPlan } from '@/types/stripe';
 import { executeTrade } from '@/lib/trading/trade-executor';
-import { claimDailyTradeUse, enforceMaxPositions } from '@/lib/trading/trade-quota';
 import type { CoordinatorDecision } from '@/lib/agents/types';
 
 const bodySchema = z.object({
@@ -66,7 +65,7 @@ export async function POST(request: Request) {
     // Fetch profile
     const { data: profile, error: profileError } = await supabase
       .from('profiles')
-      .select('id, plan, role, daily_trades_used, daily_questions_reset_at, paper_trading_until')
+      .select('id, plan')
       .eq('id', user.id)
       .single();
 
@@ -77,28 +76,6 @@ export async function POST(request: Request) {
     // Note D2=A : tout !isPaperTrade est déjà refusé 403 plus haut ; le
     // bloc historique « paper trading obligatoire 7 jours » est devenu
     // inatteignable et a été retiré.
-
-    // Check trade limits (super_admin bypass)
-    // R4 : ancien check-then-act (lecture unique + increment calcule cote client en fin de
-    // route) permettait a N requetes concurrentes de toutes lire le meme compteur, de
-    // toutes passer le check, et de n'ecrire (dernier gagnant) qu'1 seul increment au lieu
-    // de N — la limite quotidienne du plan etait contournable par pur parallelisme. Le
-    // claim CAS ci-dessous reserve le trade AVANT meme de l'executer (cf trade-quota.ts).
-    if (profile.role !== 'super_admin') {
-      const plan = (profile.plan as MidasPlan) ?? 'free';
-      const limit = PLAN_LIMITS[plan]?.limits.daily_trades ?? 5;
-
-      const claim = await claimDailyTradeUse(supabase, { userId: user.id, limit });
-      if (claim.statut === 'limite_atteinte') {
-        return NextResponse.json(
-          { error: 'Limite de trades quotidiens atteinte', limit, used: claim.used },
-          { status: 429 }
-        );
-      }
-      if (claim.statut === 'erreur') {
-        return NextResponse.json({ error: 'Erreur interne' }, { status: 500 });
-      }
-    }
 
     // Verify exchange connection belongs to user
     const { data: exchangeConn, error: exchangeError } = await supabase
@@ -116,18 +93,20 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Connexion exchange inactive' }, { status: 400 });
     }
 
-    // Check max positions (fail-fast, cas nominal — l'unicite reelle est appliquee APRES
-    // executeTrade via enforceMaxPositions, cf commentaire plus bas et trade-quota.ts)
+    // Optional fail-fast; authoritative limits are checked with insertion in SQL.
     const plan = (profile.plan as MidasPlan) ?? 'free';
     const maxPositions = PLAN_LIMITS[plan]?.limits.max_positions ?? 3;
 
-    const { count: openPositions } = await supabase
+    const { count: openPositions, error: countError } = await supabase
       .from('trades')
       .select('id', { count: 'exact', head: true })
       .eq('user_id', user.id)
       .eq('status', 'open');
 
-    if ((openPositions ?? 0) >= maxPositions) {
+    if (countError || !Number.isSafeInteger(openPositions) || openPositions == null || openPositions < 0) {
+      return NextResponse.json({ error: 'Positions indisponibles' }, { status: 503 });
+    }
+    if (openPositions >= maxPositions) {
       return NextResponse.json(
         { error: 'Nombre maximum de positions atteint', max: maxPositions },
         { status: 429 }
@@ -158,31 +137,15 @@ export async function POST(request: Request) {
     // Execute trade (paper only, D2=A) through the full Shield pipeline
     const result = await executeTrade(decision, user.id, { quoteAmount });
 
-    if (!result.success) {
+    if (!result.success || !result.trade_id) {
       return NextResponse.json(
         { error: result.error ?? 'Erreur execution trade' },
-        { status: 400 }
+        { status: result.quota_exceeded ? 429 : 400 }
       );
     }
 
-    // R4 : le check pre-insert ci-dessus lit un compte qui peut deja etre perime au moment
-    // ou CE trade est reellement insere (course concurrente) — recomptage post-insert
-    // autoritaire, annule CETTE position si la limite a ete depassee entre-temps.
-    if (result.trade_id) {
-      const enforcement = await enforceMaxPositions(supabase, {
-        userId: user.id,
-        tradeId: result.trade_id,
-        maxPositions,
-      });
-      if (!enforcement.kept) {
-        return NextResponse.json(
-          { error: 'Nombre maximum de positions atteint (course concurrente detectee)', max: maxPositions },
-          { status: 429 }
-        );
-      }
-    }
-
     return NextResponse.json({
+      audit_warning: result.audit_error,
       trade: {
         id: result.trade_id,
         order_id: result.order_id,

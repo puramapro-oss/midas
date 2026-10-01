@@ -1,13 +1,22 @@
 import type { NextConfig } from "next";
 import path from "node:path";
+import { realpathSync } from "node:fs";
 import createNextIntlPlugin from 'next-intl/plugin';
 
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 
-// @purama/retention + @purama/antifraud sont des packages locaux (file:../packages/*),
-// hors du dossier de l'app — piège SMARANA (PIEGES.md 2026-08-23) : transpilePackages +
-// externalDir + outputFileTracingRoot + turbopack.root + resolveAlias, sinon
-// `Module not found` malgré un tsc propre (rencontré 9x sur les pilotes précédents).
+// Resolve installed local packages, including isolated worktrees whose dependencies
+// link to the canonical checkout. Turbopack must contain both real paths in its root.
+const localPackages = ['retention', 'antifraud', 'entraide'];
+const localAliases = Object.fromEntries(localPackages.map(name => [
+  `@purama/${name}`, realpathSync(path.join(__dirname, `node_modules/@purama/${name}/src/index.ts`)),
+]));
+let workspaceRoot = path.resolve(__dirname, '..');
+for (const entry of Object.values(localAliases)) {
+  while (path.relative(workspaceRoot, entry).startsWith(`..${path.sep}`)) {
+    workspaceRoot = path.dirname(workspaceRoot);
+  }
+}
 
 // CSP : production stricte. En dev, HMR (ws://), React-refresh ('unsafe-eval')
 // et les fetch http localhost exigent une politique permissive — on ne durcit
@@ -61,14 +70,12 @@ const nextConfig: NextConfig = {
   experimental: {
     externalDir: true,
   },
-  outputFileTracingRoot: path.join(__dirname, ".."),
+  outputFileTracingRoot: workspaceRoot,
   turbopack: {
-    root: path.join(__dirname, ".."),
-    resolveAlias: {
-      "@purama/retention": "../packages/purama-retention/src/index.ts",
-      "@purama/antifraud": "../packages/purama-antifraud/src/index.ts",
-      "@purama/entraide": "../packages/purama-entraide/src/index.ts",
-    },
+    root: workspaceRoot,
+    resolveAlias: Object.fromEntries(Object.entries(localAliases).map(([name, entry]) => [
+      name, `./${path.relative(__dirname, entry).split(path.sep).join('/')}`,
+    ])),
   },
   async headers() {
     return [{ source: '/(.*)', headers: securityHeaders }];

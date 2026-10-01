@@ -1,0 +1,23 @@
+(node:11552) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama-worktrees/r4-midas-trade-quota/src/lib/trading/trade-quota.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama-worktrees/r4-midas-trade-quota/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ control: known count below limit keeps the position (1.555291ms)
+✔ control: exhausted daily quota makes no write (0.113291ms)
+✔ count error must never authorize a position (0.075833ms)
+✔ unknown count must never be interpreted as zero positions (0.051125ms)
+✔ failed cancellation must be reported as an error, not a completed cancellation (0.162917ms)
+✔ concurrent close must not be overwritten by cancellation (0.072791ms)
+✔ cancellation must explicitly constrain the owning user (0.101ms)
+✔ negative persisted daily counter must fail closed without mutation (0.042167ms)
+✔ invalid daily limit must fail closed without mutation (0.057583ms)
+✔ a definitive SQL write error must not be retried as CAS contention (0.098583ms)
+✔ nullable schema counter must support its documented zero default (0.076167ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 108.604334

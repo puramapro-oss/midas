@@ -186,7 +186,7 @@ test('GET /api/legal/my-data exporte les 7 tables manquantes + 2 trouvees en cou
   };
 
   mock.module('@/lib/supabase/server', {
-    exports: {
+    namedExports: {
       createClient: async () => ({
         auth: {
           getUser: async () => ({
@@ -199,7 +199,7 @@ test('GET /api/legal/my-data exporte les 7 tables manquantes + 2 trouvees en cou
   });
 
   mock.module('@/lib/legal/db', {
-    exports: {
+    namedExports: {
       getLegalServiceClient: () => ({ from: fakeFrom(midasData) }),
     },
   });

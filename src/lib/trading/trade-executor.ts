@@ -19,6 +19,8 @@ export interface TradeResult {
   is_paper: boolean;
   error: string | null;
   timestamp: number;
+  audit_error?: string;
+  quota_exceeded?: boolean;
 }
 
 // Décision Tissma D2=A (2026-09-05), contrat check-niyama-decisions.mjs :
@@ -38,7 +40,7 @@ export async function executeTrade(
     // 1. Pre-trade simulation — pipeline Shield complet (profil, limites,
     //    positions ouvertes, circuit breaker 30j, crash-protection BTC).
     //    Source unique du gate risque : ne PAS dupliquer les requêtes ici.
-    const simResult = await simulate(decision, userId);
+    const simResult = await simulate(decision, userId, options.quoteAmount);
 
     if (!simResult.passed) {
       await logAudit(supabase, userId, decision, 'blocked_by_simulation', simResult.reasons);
@@ -46,8 +48,15 @@ export async function executeTrade(
     }
 
     // 2. Exécution paper uniquement
-    const paperResult = await executePaperTrade(decision, userId, options.quoteAmount);
-    await logAudit(supabase, userId, decision, 'paper_executed', []);
+    const paperResult = await executePaperTrade(decision, userId, simResult.quote_amount ?? options.quoteAmount);
+    if (!paperResult.success) return paperResult;
+    // The persisted result must survive a diagnostic audit failure: retrying an
+    // apparently failed execution would otherwise open a second position.
+    try {
+      await logAudit(supabase, userId, decision, 'paper_executed', []);
+    } catch {
+      return { ...paperResult, audit_error: 'Execution persisted; audit unavailable' };
+    }
     return paperResult;
   } catch (err) {
     const message = err instanceof Error ? err.message : 'Unknown execution error';
@@ -77,7 +86,7 @@ async function logAudit(
   action: string,
   details: string[]
 ): Promise<void> {
-  await supabase.from('trade_audit_logs').insert({
+  const { error } = await supabase.from('trade_audit_logs').insert({
     user_id: userId,
     action,
     symbol: decision.pair,
@@ -91,4 +100,5 @@ async function logAudit(
     details: { failures: details, reasoning: decision.reasoning },
     created_at: new Date().toISOString(),
   });
+  if (error) throw new Error('Audit unavailable');
 }

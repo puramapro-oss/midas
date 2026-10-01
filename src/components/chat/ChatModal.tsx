@@ -241,6 +241,7 @@ export function ChatModal({ isOpen, onClose, className }: ChatModalProps) {
               aria-live="polite"
               aria-relevant="additions"
               className="flex-1 overflow-y-auto px-4 py-4 space-y-4 scrollbar-thin scrollbar-thumb-white/10 scrollbar-track-transparent"
+            >
               {!hasMessages && (
                 <div className="flex flex-col items-center justify-center h-full gap-6 py-8">
                   <div className="text-center space-y-2">
