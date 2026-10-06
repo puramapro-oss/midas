@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Badge } from '@/components/ui/Badge';
 import { createClient } from '@/lib/supabase/client';
+import PasswordChangeForm from './PasswordChangeForm';
 
 interface ProfilTabProps {
   fullName: string;
@@ -75,8 +76,11 @@ export default function ProfilTab({ fullName, setFullName, email, bio, setBio }:
 
       <div className="pt-4 border-t border-white/[0.06]">
         <h3 className="text-xs text-white/40 uppercase tracking-wider mb-3">Sécurité</h3>
-        <div className="space-y-3">
-          <Button variant="secondary" size="sm">Changer le mot de passe</Button>
+        <div className="space-y-4">
+          <div>
+            <h4 className="text-sm font-medium text-white mb-2">Changer le mot de passe</h4>
+            <PasswordChangeForm />
+          </div>
           <Button variant="secondary" size="sm">Activer la 2FA</Button>
         </div>
       </div>

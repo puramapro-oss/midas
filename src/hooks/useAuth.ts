@@ -19,6 +19,8 @@ interface UseAuthReturn {
   signUp: (email: string, password: string, fullName: string) => Promise<{ error: string | null }>;
   signInWithGoogle: () => Promise<{ error: string | null }>;
   signOut: () => Promise<void>;
+  resetPassword: (email: string) => Promise<{ error: string | null }>;
+  updatePassword: (password: string) => Promise<{ error: string | null }>;
   refetch: () => Promise<void>;
 }
 
@@ -254,6 +256,26 @@ export function useAuth(): UseAuthReturn {
     }
   }, [supabase]);
 
+  const resetPassword = useCallback(async (email: string): Promise<{ error: string | null }> => {
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: `${window.location.origin}/api/auth/callback?next=/dashboard/settings`,
+    });
+
+    if (error) {
+      return { error: error.message };
+    }
+    return { error: null };
+  }, [supabase]);
+
+  const updatePassword = useCallback(async (password: string): Promise<{ error: string | null }> => {
+    const { error } = await supabase.auth.updateUser({ password });
+
+    if (error) {
+      return { error: error.message };
+    }
+    return { error: null };
+  }, [supabase]);
+
   const isSuperAdmin = user?.email === SUPER_ADMIN_EMAIL;
   const isAdmin =
     isSuperAdmin || profile?.role === 'admin' || profile?.role === 'super_admin';
@@ -271,6 +293,8 @@ export function useAuth(): UseAuthReturn {
     signUp,
     signInWithGoogle,
     signOut,
+    resetPassword,
+    updatePassword,
     refetch,
   };
 }
