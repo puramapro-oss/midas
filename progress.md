@@ -452,3 +452,47 @@
 - E2E local complet : voir résultat ci-dessous ; aucun push/deploy (facturation Vercel bloquée)
 - E2E local complet (Playwright, 2 viewports) : **446 passed / 492 skipped / 0 failed** — strictement identique à la baseline certifiée 2026-09-18, zéro régression introduite
 - Commit local : b54a967 (21 fichiers, +908/−47). Aucun push (gel), aucun deploy (facture Vercel overdue)
+
+## 2026-10-07 — Mission M4 : Dashboard + parcours E2E complet (worktree isolé)
+
+### Contexte
+- Audit préalable (fork en lecture seule) puis lecture directe du code : le parcours demandé
+  (onboarding→compte simulé→dashboard→marché→analyse/décision→paper trade→position→
+  clôture→historique→performance→paramètres) avait des trous réels malgré une app très mature :
+  markets/backtesting 100% statiques, paper trading GET-only (pas d'ouverture/clôture), settings
+  avec identité hardcodée "Tissma" affichée à tous les users, settings/exchanges avec un vrai
+  formulaire de clés API réelles (page morte mais dangereuse comme code source).
+- Découverte en démarrant : un autre processus (mission M3) modifiait en temps réel
+  src/lib/trading/*, src/lib/agents/*, src/lib/ai/coordinator.ts, vercel.json dans le checkout
+  partagé. Tout le travail M4 déplacé vers `.worktrees/m4-dashboard-parcours-e2e`
+  (branche `m4/dashboard-parcours-e2e`) après restauration de `main` intact.
+
+### Fichiers créés
+- src/lib/trading/paper-trading.ts (+ .test.ts, 9/9 node:test)
+- src/app/api/paper/trades/[id]/close/route.ts
+- src/app/dashboard/markets/{constants.ts,MarketsTable.tsx}
+- src/app/dashboard/backtesting/BacktestResults.tsx
+- src/app/dashboard/paper/{PaperOpenForm.tsx,PaperTradesTable.tsx}
+- e2e/m4-dashboard-parcours.spec.ts (32 tests, 2 viewports)
+
+### Fichiers modifiés
+- src/lib/data/binance.ts (fix tuple bloquant tsc/build, prérequis)
+- src/app/api/cron/daily-report/route.schema.test.ts, src/app/api/legal/my-data/route.test.ts
+  (mock.module `exports`→`namedExports`, Node 26)
+- src/app/api/paper/trades/route.ts (+POST ouverture)
+- src/app/dashboard/markets/page.tsx, src/app/dashboard/backtesting/{page.tsx,constants.ts},
+  src/app/dashboard/paper/page.tsx, src/app/dashboard/settings/page.tsx,
+  src/app/dashboard/settings/exchanges/page.tsx
+- src/components/settings/{ProfilTab,TradingTab→inchangé,NotificationsTab}.tsx
+- src/components/dashboard/PortfolioOverview.tsx
+- next.config.ts (fix monorepoRoot — voir ERRORS.md, bénéficie à tout futur worktree)
+
+### État final
+- tsc --noEmit : 0 erreur
+- eslint src/ : 0 erreur
+- next build : 0 erreur
+- test:unit : 108/109 (1 échec pré-existant non lié à M4)
+- E2E M4 dédié : 32/32 (2 viewports)
+- E2E régression complète : 478/478 passed, 0 failed, 492 skipped (0 régression)
+- Commit : isolé sur branche `m4/dashboard-parcours-e2e` (worktree dédié)
+- Aucun push, aucun déploiement, aucun trade réel, aucune clé réelle

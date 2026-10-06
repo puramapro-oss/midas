@@ -2,24 +2,13 @@
 
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { FlaskConical, TrendingUp, TrendingDown, RefreshCw, Loader2, Activity, Target, Trophy, AlertCircle } from 'lucide-react';
+import { toast } from 'sonner';
+import { FlaskConical, RefreshCw, Loader2, Activity, Target, Trophy, AlertCircle, Plus } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/Card';
 import Badge from '@/components/ui/Badge';
-
-interface PaperTrade {
-  id: string;
-  pair: string;
-  side: 'buy' | 'sell';
-  entry_price: number | null;
-  exit_price: number | null;
-  amount: number | null;
-  pnl: number | null;
-  pnl_percent: number | null;
-  status: 'open' | 'closed' | 'cancelled';
-  strategy: string | null;
-  created_at: string;
-  closed_at: string | null;
-}
+import { Button } from '@/components/ui/Button';
+import PaperOpenForm from './PaperOpenForm';
+import PaperTradesTable, { type PaperTrade } from './PaperTradesTable';
 
 interface Stats {
   total: number;
@@ -33,20 +22,13 @@ interface Stats {
 
 const EMPTY_STATS: Stats = { total: 0, open: 0, closed: 0, wins: 0, losses: 0, winRate: 0, totalPnl: 0 };
 
-function formatDate(d: string): string {
-  return new Date(d).toLocaleDateString('fr-FR', {
-    day: '2-digit',
-    month: 'short',
-    hour: '2-digit',
-    minute: '2-digit',
-  });
-}
-
 export default function PaperTradingPage() {
   const [trades, setTrades] = useState<PaperTrade[]>([]);
   const [stats, setStats] = useState<Stats>(EMPTY_STATS);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [showForm, setShowForm] = useState(false);
+  const [closingId, setClosingId] = useState<string | null>(null);
 
   const fetchTrades = async () => {
     setLoading(true);
@@ -73,6 +55,27 @@ export default function PaperTradingPage() {
     queueMicrotask(() => fetchTrades());
   }, []);
 
+  const handleClosePosition = async (id: string) => {
+    setClosingId(id);
+    try {
+      const res = await fetch(`/api/paper/trades/${id}/close`, { method: 'POST' });
+      const json = await res.json();
+      if (!res.ok) {
+        toast.error(json.error ?? 'Erreur de clôture');
+        return;
+      }
+      const pnl = Number(json.trade?.pnl ?? 0);
+      toast[pnl >= 0 ? 'success' : 'error'](
+        `Position clôturée : ${pnl >= 0 ? '+' : ''}${pnl.toFixed(2)}$`
+      );
+      await fetchTrades();
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : 'Erreur de connexion');
+    } finally {
+      setClosingId(null);
+    }
+  };
+
   return (
     <div className="space-y-6 p-4 md:p-6" data-testid="paper-page">
       <motion.div
@@ -89,16 +92,31 @@ export default function PaperTradingPage() {
             Trade simulé avec prix réels — Aucun argent réel risqué.
           </p>
         </div>
-        <button
-          onClick={fetchTrades}
-          disabled={loading}
-          data-testid="paper-refresh"
-          className="flex items-center gap-2 px-4 py-2 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl text-white/80 transition disabled:opacity-50"
-        >
-          {loading ? <Loader2 className="size-4 animate-spin" /> : <RefreshCw className="size-4" />}
-          Actualiser
-        </button>
+        <div className="flex items-center gap-2">
+          <Button
+            variant="primary"
+            size="sm"
+            icon={<Plus className="size-4" />}
+            onClick={() => setShowForm((v) => !v)}
+            data-testid="paper-open-toggle"
+          >
+            Nouvelle position
+          </Button>
+          <button
+            onClick={fetchTrades}
+            disabled={loading}
+            data-testid="paper-refresh"
+            className="flex items-center gap-2 px-4 py-2 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl text-white/80 transition disabled:opacity-50"
+          >
+            {loading ? <Loader2 className="size-4 animate-spin" /> : <RefreshCw className="size-4" />}
+            Actualiser
+          </button>
+        </div>
       </motion.div>
+
+      {showForm && (
+        <PaperOpenForm onClose={() => setShowForm(false)} onOpened={fetchTrades} />
+      )}
 
       {error && (
         <div className="flex items-start gap-3 p-4 rounded-xl border border-amber-500/30 bg-amber-500/5">
@@ -161,84 +179,11 @@ export default function PaperTradingPage() {
         </Card>
       </div>
 
-      <Card>
-        <CardContent className="p-0 overflow-x-auto">
-          {loading ? (
-            <div className="p-8 text-center text-white/50 flex items-center justify-center gap-2">
-              <Loader2 className="size-5 animate-spin" />
-              Chargement…
-            </div>
-          ) : trades.length === 0 ? (
-            <div className="p-12 text-center" data-testid="paper-empty">
-              <FlaskConical className="size-12 text-white/20 mx-auto mb-3" />
-              <p className="text-white/60 font-medium">Aucun trade simulé pour l&apos;instant</p>
-              <p className="text-white/40 text-sm mt-1">
-                Active le mode Paper Trading dans Paramètres pour voir tes trades fictifs apparaître ici.
-              </p>
-            </div>
-          ) : (
-            <table className="w-full text-sm" data-testid="paper-table">
-              <thead className="border-b border-white/10 text-left text-xs uppercase tracking-wide text-white/40">
-                <tr>
-                  <th className="px-4 py-3">Paire</th>
-                  <th className="px-4 py-3">Sens</th>
-                  <th className="px-4 py-3 text-right">Entrée</th>
-                  <th className="px-4 py-3 text-right">Sortie</th>
-                  <th className="px-4 py-3 text-right">P&L</th>
-                  <th className="px-4 py-3">Stratégie</th>
-                  <th className="px-4 py-3">Statut</th>
-                  <th className="px-4 py-3">Date</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-white/5">
-                {trades.map((t) => {
-                  const pnl = Number(t.pnl ?? 0);
-                  return (
-                    <tr key={t.id} className="hover:bg-white/[0.02] transition">
-                      <td className="px-4 py-3 font-semibold text-white">{t.pair}</td>
-                      <td className="px-4 py-3">
-                        {t.side === 'buy' ? (
-                          <Badge variant="success">
-                            <TrendingUp className="size-3 mr-1 inline" /> LONG
-                          </Badge>
-                        ) : (
-                          <Badge variant="danger">
-                            <TrendingDown className="size-3 mr-1 inline" /> SHORT
-                          </Badge>
-                        )}
-                      </td>
-                      <td className="px-4 py-3 text-right text-white/70">
-                        {Number(t.entry_price ?? 0).toFixed(2)}
-                      </td>
-                      <td className="px-4 py-3 text-right text-white/70">
-                        {t.exit_price ? Number(t.exit_price).toFixed(2) : '—'}
-                      </td>
-                      <td
-                        className={`px-4 py-3 text-right font-medium ${
-                          pnl > 0 ? 'text-emerald-400' : pnl < 0 ? 'text-red-400' : 'text-white/50'
-                        }`}
-                      >
-                        {pnl !== 0 ? `${pnl > 0 ? '+' : ''}${pnl.toFixed(2)}$` : '—'}
-                      </td>
-                      <td className="px-4 py-3 text-white/60 text-xs">{t.strategy ?? '—'}</td>
-                      <td className="px-4 py-3">
-                        {t.status === 'open' && <Badge variant="info">Ouvert</Badge>}
-                        {t.status === 'closed' && <Badge variant="default">Fermé</Badge>}
-                        {t.status === 'cancelled' && <Badge variant="warning">Annulé</Badge>}
-                      </td>
-                      <td className="px-4 py-3 text-white/40 text-xs">{formatDate(t.created_at)}</td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          )}
-        </CardContent>
-      </Card>
+      <PaperTradesTable trades={trades} loading={loading} closingId={closingId} onClose={handleClosePosition} />
 
       <p className="text-xs text-white/40 text-center">
-        Le paper trading utilise les prix réels du marché avec slippage et frais simulés. Idéal pour tester
-        une stratégie avant de la passer en live.
+        Le paper trading utilise les prix réels du marché avec frais simulés. Capital 100% fictif,
+        aucun ordre réel n&apos;est jamais envoyé à un exchange.
       </p>
     </div>
   );

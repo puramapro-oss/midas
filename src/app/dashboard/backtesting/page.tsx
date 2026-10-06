@@ -1,34 +1,24 @@
 'use client';
 
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import {
-  FlaskConical,
-  Play,
-  TrendingUp,
-  Target,
-  BarChart3,
-  Clock,
-  DollarSign,
-  ArrowUpRight,
-  Lock,
-  Zap,
-} from 'lucide-react';
-import { cn } from '@/lib/utils/formatters';
+import { motion } from 'framer-motion';
+import { FlaskConical, Play, Lock, Zap, AlertCircle } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Select } from '@/components/ui/Select';
-import { Badge } from '@/components/ui/Badge';
+import { useAuth } from '@/hooks/useAuth';
+import type { BacktestSummary } from '@/types/trading';
+import BacktestResults from './BacktestResults';
 import {
-  SAMPLE_RESULT,
   pairOptions,
   periodOptions,
+  periodToDates,
   strategyOptions,
   slOptions,
   tpOptions,
-  type BacktestResult,
 } from './constants';
 
 export default function BacktestingPage() {
+  const { profile, loading: authLoading } = useAuth();
   const [pair, setPair] = useState('BTC/USDT');
   const [period, setPeriod] = useState('3m');
   const [strategy, setStrategy] = useState('momentum');
@@ -36,54 +26,61 @@ export default function BacktestingPage() {
   const [sl, setSl] = useState('2');
   const [tp, setTp] = useState('5');
   const [running, setRunning] = useState(false);
-  const [result, setResult] = useState<BacktestResult | null>(null);
-  const [isFreeUser] = useState(false);
+  const [result, setResult] = useState<BacktestSummary | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [planRequired, setPlanRequired] = useState(false);
 
-  const handleRun = () => {
+  const isFreeUser = !authLoading && (profile?.plan ?? 'free') === 'free';
+
+  const handleRun = async () => {
     setRunning(true);
     setResult(null);
-    setTimeout(() => {
-      setResult(SAMPLE_RESULT);
-      setRunning(false);
-    }, 2000);
-  };
+    setError(null);
+    setPlanRequired(false);
 
-  const resultCards = result
-    ? [
-        {
-          label: 'P&L',
-          value: `+${result.pnlPercent}%`,
-          sub: `+${result.pnlAbsolute.toLocaleString('fr-FR')} $`,
-          icon: <TrendingUp className="h-4 w-4" />,
-          color: 'text-emerald-400',
-          bg: 'bg-emerald-500/10 border-emerald-500/20',
-        },
-        {
-          label: 'Win Rate',
-          value: `${result.winRate}%`,
-          sub: `${result.totalTrades} trades`,
-          icon: <Target className="h-4 w-4" />,
-          color: 'text-[#FFD700]',
-          bg: 'bg-[#FFD700]/10 border-[#FFD700]/20',
-        },
-        {
-          label: 'Sharpe Ratio',
-          value: result.sharpeRatio.toFixed(2),
-          sub: result.sharpeRatio >= 1.5 ? 'Excellent' : result.sharpeRatio >= 1 ? 'Bon' : 'Faible',
-          icon: <BarChart3 className="h-4 w-4" />,
-          color: result.sharpeRatio >= 1.5 ? 'text-emerald-400' : 'text-orange-400',
-          bg: result.sharpeRatio >= 1.5 ? 'bg-emerald-500/10 border-emerald-500/20' : 'bg-orange-500/10 border-orange-500/20',
-        },
-        {
-          label: 'Max Drawdown',
-          value: `${result.maxDrawdown}%`,
-          sub: `Profit Factor: ${result.profitFactor}`,
-          icon: <ArrowUpRight className="h-4 w-4" />,
-          color: result.maxDrawdown > 15 ? 'text-red-400' : 'text-orange-400',
-          bg: result.maxDrawdown > 15 ? 'bg-red-500/10 border-red-500/20' : 'bg-orange-500/10 border-orange-500/20',
-        },
-      ]
-    : [];
+    try {
+      const { startDate, endDate } = periodToDates(period);
+      const res = await fetch('/api/backtest/run', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          pair,
+          startDate,
+          endDate,
+          strategy,
+          capital: Number(capital) || 10000,
+          stopLossPct: Number(sl) || 2,
+          takeProfitPct: Number(tp) || 5,
+          timeframe: '4h',
+        }),
+      });
+
+      const json = await res.json();
+
+      if (res.status === 403) {
+        setPlanRequired(true);
+        return;
+      }
+      if (res.status === 503) {
+        setError('Historique réel insuffisant pour cette période. Essaie une période plus longue ou une autre paire.');
+        return;
+      }
+      if (res.status === 429) {
+        setError('Trop de requêtes, réessaie dans un instant.');
+        return;
+      }
+      if (!res.ok) {
+        setError(json.error ?? `Erreur ${res.status}`);
+        return;
+      }
+
+      setResult(json.result.summary as BacktestSummary);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Erreur de connexion');
+    } finally {
+      setRunning(false);
+    }
+  };
 
   return (
     <div className="space-y-6" data-testid="backtesting-page">
@@ -93,12 +90,13 @@ export default function BacktestingPage() {
           Backtesting
         </h1>
         <p className="text-sm text-white/40 mt-1">
-          Teste tes strat&eacute;gies sur des donn&eacute;es historiques avant de risquer du capital r&eacute;el.
+          Teste tes stratégies sur des données historiques réelles — aucun ordre réel, aucune garantie de
+          performance future.
         </p>
       </div>
 
       {/* Free user upgrade prompt */}
-      {isFreeUser && (
+      {(isFreeUser || planRequired) && (
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
@@ -110,10 +108,11 @@ export default function BacktestingPage() {
           </div>
           <div className="flex-1 min-w-0">
             <h3 className="text-sm font-semibold text-white">
-              Fonctionnalit&eacute; Premium
+              Fonctionnalité Premium
             </h3>
             <p className="text-xs text-white/40 mt-1">
-              Le backtesting avanc&eacute; est r&eacute;serv&eacute; aux plans Starter et sup&eacute;rieurs. Acc&egrave;de &agrave; des simulations illimit&eacute;es, toutes les strat&eacute;gies et des rapports d&eacute;taill&eacute;s.
+              Le backtesting est réservé aux plans Pro et supérieurs. Accède à des simulations illimitées,
+              toutes les stratégies et des rapports détaillés.
             </p>
           </div>
           <Button
@@ -122,7 +121,7 @@ export default function BacktestingPage() {
             icon={<Zap className="h-4 w-4" />}
             data-testid="upgrade-button"
           >
-            Passer &agrave; Starter
+            Passer à Pro
           </Button>
         </motion.div>
       )}
@@ -191,7 +190,6 @@ export default function BacktestingPage() {
             icon={<Play className="h-4 w-4" />}
             loading={running}
             onClick={handleRun}
-            disabled={isFreeUser}
             data-testid="run-backtest-button"
           >
             {running ? 'Simulation en cours...' : 'Lancer le Backtest'}
@@ -199,102 +197,17 @@ export default function BacktestingPage() {
         </div>
       </motion.div>
 
-      {/* Results */}
-      <AnimatePresence>
-        {result && (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            className="space-y-4"
-            data-testid="backtest-results"
-          >
-            <div className="flex items-center gap-2">
-              <BarChart3 className="h-5 w-5 text-[#FFD700]/60" />
-              <h2 className="text-sm font-semibold text-white">R&eacute;sultats du backtest</h2>
-              <Badge variant="success" size="sm">
-                Termin&eacute;
-              </Badge>
-            </div>
+      {error && (
+        <div
+          className="flex items-start gap-3 p-4 rounded-xl border border-amber-500/30 bg-amber-500/5"
+          data-testid="backtest-error"
+        >
+          <AlertCircle className="size-5 text-amber-400 flex-shrink-0 mt-0.5" />
+          <div className="text-sm text-amber-100/80">{error}</div>
+        </div>
+      )}
 
-            {/* KPI Grid */}
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-              {resultCards.map((card, index) => (
-                <motion.div
-                  key={card.label}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: index * 0.08 }}
-                  className={cn(
-                    'rounded-2xl border backdrop-blur-xl p-5 transition-all duration-300',
-                    card.bg
-                  )}
-                  data-testid={`result-${card.label.toLowerCase().replace(/\s+/g, '-')}`}
-                >
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="text-xs text-white/40">{card.label}</span>
-                    <div className={cn('opacity-60', card.color)}>{card.icon}</div>
-                  </div>
-                  <p className={cn('text-2xl font-bold font-mono', card.color)}>
-                    {card.value}
-                  </p>
-                  <p className="text-[10px] text-white/30 mt-1">{card.sub}</p>
-                </motion.div>
-              ))}
-            </div>
-
-            {/* Extra stats */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.4 }}
-              className="rounded-2xl border border-white/[0.06] bg-white/[0.03] backdrop-blur-xl p-6"
-            >
-              <h3 className="text-xs text-white/40 mb-4 uppercase tracking-wider">
-                D&eacute;tails suppl&eacute;mentaires
-              </h3>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-6">
-                <div>
-                  <p className="text-[10px] text-white/30 flex items-center gap-1">
-                    <Clock className="h-3 w-3" />
-                    Dur&eacute;e moy. trade
-                  </p>
-                  <p className="text-sm font-semibold text-white mt-1 font-mono">
-                    {result.avgTradeDuration}
-                  </p>
-                </div>
-                <div>
-                  <p className="text-[10px] text-white/30 flex items-center gap-1">
-                    <TrendingUp className="h-3 w-3" />
-                    Meilleur trade
-                  </p>
-                  <p className="text-sm font-semibold text-emerald-400 mt-1 font-mono">
-                    +{result.bestTrade.toFixed(2)} $
-                  </p>
-                </div>
-                <div>
-                  <p className="text-[10px] text-white/30 flex items-center gap-1">
-                    <DollarSign className="h-3 w-3" />
-                    Pire trade
-                  </p>
-                  <p className="text-sm font-semibold text-red-400 mt-1 font-mono">
-                    {result.worstTrade.toFixed(2)} $
-                  </p>
-                </div>
-                <div>
-                  <p className="text-[10px] text-white/30 flex items-center gap-1">
-                    <BarChart3 className="h-3 w-3" />
-                    Profit Factor
-                  </p>
-                  <p className="text-sm font-semibold text-[#FFD700] mt-1 font-mono">
-                    {result.profitFactor}
-                  </p>
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <BacktestResults result={result} />
     </div>
   );
 }

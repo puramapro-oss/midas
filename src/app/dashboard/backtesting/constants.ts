@@ -1,28 +1,9 @@
-export interface BacktestResult {
-  pnlPercent: number;
-  pnlAbsolute: number;
-  winRate: number;
-  sharpeRatio: number;
-  totalTrades: number;
-  maxDrawdown: number;
-  avgTradeDuration: string;
-  bestTrade: number;
-  worstTrade: number;
-  profitFactor: number;
+export function formatHoldingTime(hours: number): string {
+  if (!Number.isFinite(hours) || hours <= 0) return '—';
+  const h = Math.floor(hours);
+  const m = Math.round((hours - h) * 60);
+  return h > 0 ? `${h}h ${m}m` : `${m}m`;
 }
-
-export const SAMPLE_RESULT: BacktestResult = {
-  pnlPercent: 24.5,
-  pnlAbsolute: 2450.0,
-  winRate: 67.3,
-  sharpeRatio: 1.82,
-  totalTrades: 156,
-  maxDrawdown: 9.2,
-  avgTradeDuration: '3h 28m',
-  bestTrade: 412.5,
-  worstTrade: -189.3,
-  profitFactor: 2.14,
-};
 
 export const pairOptions = [
   { value: 'BTC/USDT', label: 'BTC/USDT' },
@@ -33,21 +14,33 @@ export const pairOptions = [
   { value: 'ADA/USDT', label: 'ADA/USDT' },
 ];
 
+// Doit matcher la limite 1 an max de /api/backtest/run (maxRangeMs).
 export const periodOptions = [
   { value: '1m', label: '1 mois' },
   { value: '3m', label: '3 mois' },
   { value: '6m', label: '6 mois' },
   { value: '1y', label: '1 an' },
-  { value: '2y', label: '2 ans' },
 ];
 
+const PERIOD_DAYS: Record<string, number> = { '1m': 30, '3m': 90, '6m': 180, '1y': 365 };
+
+export function periodToDates(period: string): { startDate: string; endDate: string } {
+  const days = PERIOD_DAYS[period] ?? 90;
+  const end = new Date();
+  const start = new Date(end.getTime() - days * 24 * 60 * 60 * 1000);
+  return { startDate: start.toISOString(), endDate: end.toISOString() };
+}
+
+// Doit matcher createStrategy() dans src/app/api/backtest/run/route.ts — une
+// valeur absente de cette liste tombe silencieusement sur Momentum côté API.
 export const strategyOptions = [
   { value: 'momentum', label: 'Momentum' },
-  { value: 'grid', label: 'Grid Trading' },
   { value: 'mean_reversion', label: 'Mean Reversion' },
-  { value: 'breakout', label: 'Breakout' },
-  { value: 'dca', label: 'DCA' },
+  { value: 'grid', label: 'Grid Trading' },
   { value: 'scalping', label: 'Scalping' },
+  { value: 'swing', label: 'Swing' },
+  { value: 'dca', label: 'DCA' },
+  { value: 'smart_entry', label: 'Smart Entry' },
 ];
 
 export const slOptions = [
