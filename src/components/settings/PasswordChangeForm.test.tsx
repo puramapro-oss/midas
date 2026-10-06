@@ -1,61 +1,90 @@
-import { describe, it, expect, vi } from 'vitest';
-import { act } from 'react';
-import { createRoot } from 'react-dom/client';
+// @vitest-environment jsdom
+import { act, createElement } from 'react'
+import { createRoot, type Root } from 'react-dom/client'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-// Hoist mocks
-const mockUpdatePassword = vi.fn();
-const mockUseAuth = vi.hoisted(() => vi.fn(() => ({
-  updatePassword: mockUpdatePassword,
-  user: { id: 'test-user', email: 'test@example.com' },
-  loading: false,
-  isAuthenticated: true,
-})));
+const { updatePassword, toastSuccess, toastError } = vi.hoisted(() => ({
+  updatePassword: vi.fn(),
+  toastSuccess: vi.fn(),
+  toastError: vi.fn(),
+}))
 
-vi.mock('@/hooks/useAuth', () => ({
-  useAuth: mockUseAuth,
-}));
+vi.mock('@/hooks/useAuth', () => ({ useAuth: () => ({ updatePassword }) }))
+vi.mock('sonner', () => ({ toast: { success: toastSuccess, error: toastError } }))
 
-// Mock sonner
-vi.mock('sonner', () => ({
-  toast: {
-    success: vi.fn(),
-    error: vi.fn(),
-  },
-}));
+import PasswordChangeForm from './PasswordChangeForm'
 
-// Import after mocks
-import PasswordChangeForm from '@/components/settings/PasswordChangeForm';
+let root: Root
+let container: HTMLDivElement
+beforeEach(() => {
+  vi.clearAllMocks()
+  vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true)
+  container = document.createElement('div')
+  document.body.append(container)
+  root = createRoot(container)
+})
+afterEach(async () => {
+  await act(async () => root.unmount())
+  container.remove()
+  vi.unstubAllGlobals()
+})
 
-describe('PasswordChangeForm', () => {
-  it('should render password change form with required fields', async () => {
-    const container = document.createElement('div');
-    const root = createRoot(container);
+async function mount() { await act(async () => root.render(createElement(PasswordChangeForm))) }
+function input(testId: string) {
+  const result = container.querySelector(`[data-testid="${testId}"]`) as HTMLInputElement | null
+  if (!result) throw new Error(`Missing input: ${testId}`)
+  return result
+}
+const nativeInputValueSetter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value')!.set!
+async function type(el: HTMLInputElement, value: string) {
+  await act(async () => {
+    nativeInputValueSetter.call(el, value)
+    el.dispatchEvent(new Event('input', { bubbles: true }))
+  })
+}
+function submitForm() {
+  const form = container.querySelector('form')
+  if (!form) throw new Error('Missing form')
+  return form
+}
 
-    await act(async () => {
-      root.render(<PasswordChangeForm />);
-    });
+describe('PasswordChangeForm — updateUser({password}) (gap ONE ID fermé)', () => {
+  it('appelle updatePassword avec le nouveau mot de passe quand tout correspond', async () => {
+    updatePassword.mockResolvedValueOnce({ error: null })
+    await mount()
+    await type(input('new-password-input'), 'nouveauMDP123')
+    await type(input('confirm-password-input'), 'nouveauMDP123')
+    await act(async () => { submitForm().dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })) })
+    expect(updatePassword).toHaveBeenCalledWith('nouveauMDP123')
+    expect(toastSuccess).toHaveBeenCalled()
+  })
 
-    const form = container.querySelector('form');
-    const newPasswordInput = container.querySelector('[data-testid="new-password-input"]');
-    const confirmPasswordInput = container.querySelector('[data-testid="confirm-password-input"]');
-    const submitButton = container.querySelector('[data-testid="update-password-submit"]');
+  it('refuse si les 2 mots de passe ne correspondent pas, sans appeler Supabase', async () => {
+    await mount()
+    await type(input('new-password-input'), 'abcdef')
+    await type(input('confirm-password-input'), 'abcdeg')
+    await act(async () => { submitForm().dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })) })
+    expect(updatePassword).not.toHaveBeenCalled()
+    expect(toastError).toHaveBeenCalledWith('Les mots de passe ne correspondent pas')
+  })
 
-    expect(form).toBeTruthy();
-    expect(newPasswordInput).toBeTruthy();
-    expect(confirmPasswordInput).toBeTruthy();
-    expect(submitButton).toBeTruthy();
+  it('refuse un mot de passe trop court avant tout appel réseau', async () => {
+    await mount()
+    await type(input('new-password-input'), 'abc')
+    await type(input('confirm-password-input'), 'abc')
+    await act(async () => { submitForm().dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })) })
+    expect(updatePassword).not.toHaveBeenCalled()
+    expect(toastError).toHaveBeenCalledWith('Le mot de passe doit contenir au moins 6 caractères')
+  })
 
-    // Verify input types
-    expect(newPasswordInput?.getAttribute('type')).toBe('password');
-    expect(confirmPasswordInput?.getAttribute('type')).toBe('password');
-
-    await act(async () => {
-      root.unmount();
-    });
-  });
-
-  it('should have updatePassword method from useAuth hook', () => {
-    expect(mockUseAuth()).toHaveProperty('updatePassword');
-    expect(typeof mockUseAuth().updatePassword).toBe('function');
-  });
-});
+  it('affiche une erreur si la session de récupération a expiré', async () => {
+    // midas useAuth.updatePassword unwraps Supabase's error to a plain string (unlike the
+    // other apps' {message} object) — see src/hooks/useAuth.ts:270-276.
+    updatePassword.mockResolvedValueOnce({ error: 'Auth session missing' })
+    await mount()
+    await type(input('new-password-input'), 'nouveauMDP123')
+    await type(input('confirm-password-input'), 'nouveauMDP123')
+    await act(async () => { submitForm().dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })) })
+    expect(toastError).toHaveBeenCalledWith('Auth session missing')
+  })
+})
