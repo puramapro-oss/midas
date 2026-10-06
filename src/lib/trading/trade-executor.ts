@@ -7,6 +7,7 @@ import type { CoordinatorDecision } from '@/lib/agents/types';
 import { createServiceClient } from '@/lib/supabase/server';
 import { simulate } from './pre-trade-simulation';
 import { executePaperTrade } from './paper-trading-engine';
+import { checkIdempotency, clearIdempotency } from './idempotency';
 
 export interface TradeResult {
   success: boolean;
@@ -33,8 +34,21 @@ export async function executeTrade(
 ): Promise<TradeResult> {
   const timestamp = Date.now();
   const supabase = createServiceClient();
+  const side = decision.action === 'sell' ? 'sell' : 'buy';
 
   try {
+    // 0. Idempotency — un double-clic ou un retry client après timeout réseau
+    //    ne doit jamais ouvrir deux positions pour la même intention de trade.
+    //    Le verrou est posé pour le reste de la fenêtre TTL sur un succès ;
+    //    il est levé immédiatement sur tout échec pour autoriser un retry légitime.
+    if (decision.action !== 'hold') {
+      const isDuplicate = await checkIdempotency(userId, decision.pair, side);
+      if (isDuplicate) {
+        await logAudit(supabase, userId, decision, 'blocked_duplicate', []);
+        return failResult('Duplicate submission detected — identical trade already in flight', timestamp);
+      }
+    }
+
     // 1. Pre-trade simulation — pipeline Shield complet (profil, limites,
     //    positions ouvertes, circuit breaker 30j, crash-protection BTC).
     //    Source unique du gate risque : ne PAS dupliquer les requêtes ici.
@@ -42,14 +56,19 @@ export async function executeTrade(
 
     if (!simResult.passed) {
       await logAudit(supabase, userId, decision, 'blocked_by_simulation', simResult.reasons);
+      if (decision.action !== 'hold') await clearIdempotency(userId, decision.pair, side);
       return failResult(`Pre-trade simulation failed: ${simResult.reasons.join('; ')}`, timestamp);
     }
 
     // 2. Exécution paper uniquement
     const paperResult = await executePaperTrade(decision, userId, options.quoteAmount);
+    if (!paperResult.success && decision.action !== 'hold') {
+      await clearIdempotency(userId, decision.pair, side);
+    }
     await logAudit(supabase, userId, decision, 'paper_executed', []);
     return paperResult;
   } catch (err) {
+    if (decision.action !== 'hold') await clearIdempotency(userId, decision.pair, side);
     const message = err instanceof Error ? err.message : 'Unknown execution error';
     return failResult(message, timestamp);
   }

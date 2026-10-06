@@ -1,6 +1,6 @@
 // =============================================================================
 // MIDAS — Idempotency Guard
-// Prevent duplicate trade execution using Redis with 5-minute buckets
+// Prevent duplicate trade execution using a 5-minute Redis lock
 // =============================================================================
 
 import { redis } from '@/lib/cache/upstash';
@@ -8,32 +8,32 @@ import { redis } from '@/lib/cache/upstash';
 const IDEMPOTENCY_TTL_SECONDS = 300; // 5 minutes
 const KEY_PREFIX = 'midas:idempotency:';
 
+function buildKey(userId: string, pair: string, side: 'buy' | 'sell'): string {
+  return `${KEY_PREFIX}${userId}:${pair}:${side}`;
+}
+
 /**
  * Check if a trade has already been submitted recently.
  * Returns true if a duplicate is detected (trade should be BLOCKED).
  * Returns false if no duplicate (trade can proceed).
  *
- * On first call, sets the key so subsequent calls within 5 min are blocked.
+ * Uses a single atomic SET NX EX: no fixed-bucket boundary (a submission at
+ * 299.9s and one at 300.1s would get different bucket keys and both pass
+ * under a bucketed scheme — this is a true sliding window) and no window
+ * where the key exists without a TTL (a crash between INCR and EXPIRE used
+ * to leave a lock that never expired).
  */
 export async function checkIdempotency(
   userId: string,
   pair: string,
   side: 'buy' | 'sell'
 ): Promise<boolean> {
-  const bucket = Math.floor(Date.now() / (IDEMPOTENCY_TTL_SECONDS * 1000));
-  const key = `${KEY_PREFIX}${userId}:${pair}:${side}:${bucket}`;
+  const key = buildKey(userId, pair, side);
+  const result = await redis.set(key, 1, { nx: true, ex: IDEMPOTENCY_TTL_SECONDS });
 
-  // INCR returns 1 on first call (key created), > 1 if already exists
-  const count = await redis.incr(key);
-
-  if (count === 1) {
-    // First time — set expiry and allow
-    await redis.expire(key, IDEMPOTENCY_TTL_SECONDS);
-    return false; // No duplicate
-  }
-
-  // Duplicate detected
-  return true;
+  // Upstash SET returns "OK" when NX succeeded (first submission), null when
+  // the key already existed (duplicate).
+  return result === null;
 }
 
 /**
@@ -59,7 +59,5 @@ export async function clearIdempotency(
   pair: string,
   side: 'buy' | 'sell'
 ): Promise<void> {
-  const bucket = Math.floor(Date.now() / (IDEMPOTENCY_TTL_SECONDS * 1000));
-  const key = `${KEY_PREFIX}${userId}:${pair}:${side}:${bucket}`;
-  await redis.del(key);
+  await redis.del(buildKey(userId, pair, side));
 }

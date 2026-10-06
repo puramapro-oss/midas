@@ -93,15 +93,17 @@ async function checkPosition(
         : price >= position.stop_loss;
 
     if (slHit) {
-      await closePosition(supabase, position, position.stop_loss, 'stop_loss');
-      actions.push({
-        position_id: position.id,
-        action: 'close_sl',
-        reason: `Stop loss hit at ${position.stop_loss}`,
-        new_stop_loss: null,
-        close_price: position.stop_loss,
-      });
-      return actions; // Position closed, no more checks
+      const closed = await closePosition(supabase, position, position.stop_loss, 'stop_loss');
+      if (closed) {
+        actions.push({
+          position_id: position.id,
+          action: 'close_sl',
+          reason: `Stop loss hit at ${position.stop_loss}`,
+          new_stop_loss: null,
+          close_price: position.stop_loss,
+        });
+      }
+      return actions; // Position closed (by us or a concurrent run), no more checks
     }
   }
 
@@ -113,14 +115,16 @@ async function checkPosition(
         : price <= position.take_profit;
 
     if (tpHit) {
-      await closePosition(supabase, position, position.take_profit, 'take_profit');
-      actions.push({
-        position_id: position.id,
-        action: 'close_tp',
-        reason: `Take profit hit at ${position.take_profit}`,
-        new_stop_loss: null,
-        close_price: position.take_profit,
-      });
+      const closed = await closePosition(supabase, position, position.take_profit, 'take_profit');
+      if (closed) {
+        actions.push({
+          position_id: position.id,
+          action: 'close_tp',
+          reason: `Take profit hit at ${position.take_profit}`,
+          new_stop_loss: null,
+          close_price: position.take_profit,
+        });
+      }
       return actions;
     }
   }
@@ -192,7 +196,8 @@ async function handleTrailingStop(
 
     // Check if trailing stop hit
     if (price <= trailingLevel && highest > position.entry_price) {
-      await closePosition(supabase, position, price, 'trailing_stop');
+      const closed = await closePosition(supabase, position, price, 'trailing_stop');
+      if (!closed) return null; // already closed by a concurrent run
       return {
         position_id: position.id,
         action: 'close_trailing',
@@ -236,7 +241,8 @@ async function handleTrailingStop(
     }
 
     if (price >= trailingLevel && lowest < position.entry_price) {
-      await closePosition(supabase, position, price, 'trailing_stop');
+      const closed = await closePosition(supabase, position, price, 'trailing_stop');
+      if (!closed) return null; // already closed by a concurrent run
       return {
         position_id: position.id,
         action: 'close_trailing',
@@ -268,12 +274,25 @@ async function handleTrailingStop(
   return null;
 }
 
+/**
+ * Closes a position — guarded by `.eq('status', 'open')` so two overlapping
+ * monitor runs (e.g. a slow cron invocation still in flight when the next
+ * one starts) can never both "win" the TOCTOU race between reading the
+ * position as open and writing its close: the update affects zero rows for
+ * whichever run arrives second, which is reported back to the caller
+ * instead of being silently treated as a second successful close (which
+ * would otherwise double-push a close action and, if PnL is consumed
+ * downstream, double-count it).
+ *
+ * @returns true if THIS call actually transitioned the position to closed,
+ * false if it was already closed (by a concurrent run or otherwise).
+ */
 async function closePosition(
   supabase: ReturnType<typeof createServiceClient>,
   position: MonitoredPosition,
   closePrice: number,
   exitReason: string
-): Promise<void> {
+): Promise<boolean> {
   const pnl =
     position.side === 'buy'
       ? (closePrice - position.entry_price) * position.quantity
@@ -286,7 +305,7 @@ async function closePosition(
         (position.side === 'buy' ? 1 : -1)
       : 0;
 
-  await supabase
+  const { data } = await supabase
     .from('trades')
     .update({
       status: 'closed',
@@ -297,7 +316,11 @@ async function closePosition(
       closed_at: new Date().toISOString(),
       updated_at: new Date().toISOString(),
     })
-    .eq('id', position.id);
+    .eq('id', position.id)
+    .eq('status', 'open')
+    .select('id');
+
+  return (data?.length ?? 0) > 0;
 }
 
 function mapToMonitoredPosition(row: Record<string, unknown>): MonitoredPosition {
