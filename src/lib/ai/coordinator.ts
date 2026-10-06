@@ -346,6 +346,7 @@ export async function coordinate(input: CoordinatorInput): Promise<CoordinatorDe
     agent_results: allResults,
     risk_reward_ratio: 0,
     approved_by_shield: shieldApproved,
+    created_at: Date.now(),
   };
 }
 

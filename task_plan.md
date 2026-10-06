@@ -868,3 +868,48 @@ production. Migration appliquée VPS + smoke-testée via PostgREST réel.
 - [ ] Agent DÉCOUVERTE + anti-scam tokens : à spécifier (source brief introuvable)
 - [ ] Suppression code dormant (trading historique, connect, signaux) : chantier dédié après validation
 - [ ] EAS build mobile : bloqué EXPO_TOKEN/Apple Team ID
+
+## Phase M3 — Risk Engine + Sécurité (2026-10-07, commit isolé, 0 déploiement) ✅
+
+Branche `fix/midas-m3-risk-engine-security-20261007`. Part de PR #24 (fail-closed audit)
+et de `renfort/r4-midas-trade-quota-race` (non mergée — quotas/doublons atomiques déjà
+traités là, non redupliqués ici). D2=A (paper-only) intact, `check-niyama-decisions.mjs` PASS.
+
+- [x] Migration `011_midas_m3_risk_hardening.sql` : `profiles.role` (colonne manquante,
+      checks dormants réactivés), RLS restrictive `trades`/`trading_settings`/`profiles`
+      (ferme INSERT/UPDATE/DELETE authenticated directs — aucun flux applicatif ne les
+      utilisait, grep confirmé), trigger immuabilité `trade_audit_logs` (UPDATE only,
+      corrigé après qa-agent pour ne pas casser la cascade RGPD), table `system_settings`
+      + RPC `set_kill_switch` (SECURITY DEFINER, super_admin only)
+- [x] L8 exposition totale portefeuille + L9 drawdown dur (branche enfin
+      `MAX_DRAWDOWN_PCT`/`MAX_DAILY_DRAWDOWN_PCT`/`MAX_WEEKLY_DRAWDOWN_PCT`, dormantes
+      jusqu'ici, sur le vrai gate `risk-levels.ts`/`risk-manager.ts`)
+- [x] `pre-trade-simulation.ts` : kill-switch fail-closed en premier, gate latence
+      décision (`CoordinatorDecision.created_at`), gate fraîcheur prix (BTC candle),
+      idempotence Redis enfin câblée (`checkIdempotency`, module existant mort avant)
+- [x] `reconciliation.ts` + cron `/api/cron/reconciliation` (*/15min) : détecte trades
+      bloqués >7j, pnl incohérent, `exchange_order_id` dupliqué — log-only, 0 mutation
+- [x] `/api/admin/kill-switch` (GET+POST, super_admin only après fix qa-agent)
+- [x] Tests : `drawdown.test.ts`, `execution-gates.test.ts`, `risk-manager.test.ts`,
+      `pnl-consistency.test.ts`, `circuit-breaker.test.ts` (0 couverture avant), mise à
+      jour `risk-levels.test.ts` — 135 tests, 134 PASS (1 échec `binance.test.ts`
+      pré-existant sans rapport)
+- [x] tsc --noEmit : 0 nouvelle erreur (5 pré-existantes hors scope, `git diff main`
+      vide sur ces fichiers) ; eslint 0 erreur/warning sur tout le diff
+- [x] security-agent : GO, 0 critique/haute (npm audit 11 vulns pré-existantes, hors scope)
+- [x] qa-agent : 2 bloquants trouvés et corrigés avant commit (trigger DELETE cascade
+      RGPD, GET kill-switch sans auth) — cf ERRORS.md 2026-10-07
+
+### Limites connues (documentées, pas cachées)
+- Migration SQL jamais exécutée contre une vraie DB (pas de docker/postgres dans ce
+  sandbox) — relue ligne à ligne par qa-agent contre le schéma réel, mais pas prouvée
+  par exécution. À valider sur base jetable avant application VPS.
+- Kill-switch : backend complet (DB+RPC+API) mais aucune UI dashboard pour le basculer
+  — opérable aujourd'hui via `curl`/appel API direct par le super_admin uniquement.
+- Idempotence Redis consomme le slot même si le trade est ensuite rejeté par un autre
+  gate (L1 etc.) — un retry légitime dans les 5min sur la même paire/side sera traité
+  comme doublon. Choix délibéré (incertitude = pas d'exécution) mais à surveiller en usage réel.
+- `risk-levels.ts` passe à 366 lignes (>300, anti-pattern) — fonctions pures petites et
+  testées individuellement, split L1-4/L5-9 à faire dans un futur passage.
+- Drawdown L9 = fenêtre glissante 30j (historique déjà fetché par L4/L7), pas depuis la
+  création du compte — nécessiterait une requête d'historique illimité, compromis documenté.

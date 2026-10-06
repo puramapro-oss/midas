@@ -142,6 +142,7 @@ export async function POST(request: Request) {
       // Honnête : décision manuelle, pas validée par le Shield coordinateur.
       // Le gate réel est exécuté par simulate() côté exécuteur.
       approved_by_shield: false,
+      created_at: Date.now(),
     };
 
     // Execute trade (paper only, D2=A) through the full Shield pipeline

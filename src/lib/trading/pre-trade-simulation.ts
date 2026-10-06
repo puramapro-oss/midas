@@ -7,6 +7,8 @@ import type { CoordinatorDecision } from '@/lib/agents/types';
 import { createServiceClient } from '@/lib/supabase/server';
 import { RiskManager, type UserProfile, type OpenPosition, type TradeHistory } from './risk-manager';
 import { fetchKlines } from '@/lib/exchange/binance-public';
+import { checkIdempotency } from './idempotency';
+import { checkKillSwitch, checkDecisionLatency, checkPriceStaleness, checkIdempotencyResult } from './execution-gates';
 
 export interface SimulationResult {
   passed: boolean;
@@ -26,6 +28,45 @@ export async function simulate(
   let dataQualityScore = 100;
   let shieldPassed = true;
   let exchangeReady = true;
+
+  // 0. Kill-switch global — fail-closed : indisponible ou activé = aucune
+  //    exécution. Un opérateur super_admin peut stopper tout MIDAS d'un
+  //    coup via la RPC set_kill_switch (migration 011), lu ici en premier
+  //    pour qu'aucune autre vérification ne masque un arrêt d'urgence.
+  const killSwitchClient = createServiceClient();
+  const { data: systemSettings, error: systemSettingsError } = await killSwitchClient
+    .from('system_settings')
+    .select('trading_halted, halted_reason')
+    .eq('id', 1)
+    .single();
+
+  const killSwitchCheck = checkKillSwitch(systemSettingsError ? null : systemSettings);
+  if (!killSwitchCheck.passed) {
+    return {
+      passed: false,
+      reasons: [killSwitchCheck.reason],
+      estimated_slippage_pct: 0,
+      data_quality_score: 0,
+      shield_passed: false,
+      exchange_ready: false,
+    };
+  }
+
+  // 0.b Latence décision→exécution et idempotence — seulement pertinents
+  //     pour une décision actionnable (hold est rejeté plus bas de toute façon).
+  if (decision.action !== 'hold') {
+    const latencyCheck = checkDecisionLatency(decision.created_at, Date.now());
+    if (!latencyCheck.passed) reasons.push(latencyCheck.reason);
+
+    let duplicateOrUnknown = true; // incertitude = doublon présumé (fail-closed)
+    try {
+      duplicateOrUnknown = await checkIdempotency(userId, decision.pair, decision.action);
+    } catch {
+      duplicateOrUnknown = true;
+    }
+    const idempotencyCheck = checkIdempotencyResult(duplicateOrUnknown);
+    if (!idempotencyCheck.passed) reasons.push(idempotencyCheck.reason);
+  }
 
   // 1. Check data quality
   const dataCheck = checkDataQuality(decision);
@@ -113,6 +154,13 @@ export async function simulate(
     if (btcCandles.length < 2) {
       shieldPassed = false;
       reasons.push('BTC crash-protection data unavailable');
+    } else {
+      const lastCandle = btcCandles[btcCandles.length - 1];
+      const stalenessCheck = checkPriceStaleness(lastCandle.timestamp, Date.now());
+      if (!stalenessCheck.passed) {
+        shieldPassed = false;
+        reasons.push(stalenessCheck.reason);
+      }
     }
     const btcPriceHistory = btcCandles.map((candle) => ({ timestamp: candle.timestamp, price: candle.close }));
     const riskManager = new RiskManager(undefined, recentTrades, btcPriceHistory);

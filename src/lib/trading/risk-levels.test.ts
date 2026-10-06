@@ -8,10 +8,13 @@ import {
   level5CheckCrashProtection,
   level6CheckDiversification,
   level7CheckUserLimits,
+  level8CheckTotalExposure,
+  level9CheckDrawdown,
 } from './risk-levels.ts';
 import type { ShieldConfig } from '@/types/trading';
 import type { CoordinatorDecision } from '@/lib/agents/types';
 import type { UserProfile, OpenPosition, TradeHistory } from './risk-manager.ts';
+import type { DrawdownSnapshot } from './drawdown.ts';
 
 const CONFIG: ShieldConfig = {
   max_daily_loss_pct: 5,
@@ -19,6 +22,7 @@ const CONFIG: ShieldConfig = {
   max_position_size_pct: 2,
   max_leverage: 10,
   max_concurrent_positions: 5,
+  max_total_exposure_pct: 60,
   max_correlation: 0.8,
   min_risk_reward: 1.5,
   min_confidence: 0.5,
@@ -57,6 +61,18 @@ function decision(overrides: Partial<CoordinatorDecision> = {}): CoordinatorDeci
     agent_results: [],
     risk_reward_ratio: 2.4,
     approved_by_shield: true,
+    created_at: Date.now(),
+    ...overrides,
+  };
+}
+
+function snapshot(overrides: Partial<DrawdownSnapshot> = {}): DrawdownSnapshot {
+  return {
+    peak_capital_usd: 10_000,
+    current_capital_usd: 10_000,
+    total_drawdown_pct: 0,
+    daily_drawdown_pct: 0,
+    weekly_drawdown_pct: 0,
     ...overrides,
   };
 }
@@ -265,8 +281,59 @@ test('a fully valid decision passes every level', () => {
     level5CheckCrashProtection(btc, CONFIG),
     level6CheckDiversification(decision(), [], PROFILE, CONFIG),
     level7CheckUserLimits(decision(), PROFILE, [], CONFIG),
+    level8CheckTotalExposure(decision(), [], CONFIG),
+    level9CheckDrawdown(snapshot()),
   ];
   for (const check of checks) {
     assert.equal(check.passed, true, check.message);
   }
+});
+
+// --- L8 Total Exposure ---
+
+test('L8 passes when no existing exposure and within config cap', () => {
+  const result = level8CheckTotalExposure(decision({ position_size_pct: 10 }), [], CONFIG);
+  assert.equal(result.passed, true, result.message);
+});
+
+test('L8 blocks a new position once total portfolio exposure exceeds the cap', () => {
+  // 5 positions a 19% sur 5 tokens differents = 95% deja ouvert : le trou
+  // que L6 (par-symbole) ne voyait pas.
+  const positions: OpenPosition[] = Array.from({ length: 5 }, (_, i) => ({
+    id: `p${i}`, symbol: `ALT${i}/USDT`, side: 'buy', entry_price: 10, current_price: 10,
+    quantity: 1, unrealized_pnl: 0, leverage: 1, allocation_pct: 19, opened_at: Date.now(),
+  }));
+  const result = level8CheckTotalExposure(decision({ pair: 'NEW/USDT', position_size_pct: 2 }), positions, CONFIG);
+  assert.equal(result.passed, false);
+  assert.match(result.message, /L8 Total Exposure/);
+});
+
+test('L8 ignores hold decisions', () => {
+  const result = level8CheckTotalExposure(decision({ action: 'hold' }), [], { ...CONFIG, max_total_exposure_pct: 0 });
+  assert.equal(result.passed, true);
+});
+
+// --- L9 Drawdown ---
+
+test('L9 blocks once total drawdown reaches the platform limit', () => {
+  const result = level9CheckDrawdown(snapshot({ total_drawdown_pct: 15 }));
+  assert.equal(result.passed, false);
+  assert.match(result.message, /Total drawdown/);
+});
+
+test('L9 blocks once daily drawdown reaches the platform limit', () => {
+  const result = level9CheckDrawdown(snapshot({ daily_drawdown_pct: 3 }));
+  assert.equal(result.passed, false);
+  assert.match(result.message, /Daily drawdown/);
+});
+
+test('L9 blocks once weekly drawdown reaches the platform limit', () => {
+  const result = level9CheckDrawdown(snapshot({ weekly_drawdown_pct: 7 }));
+  assert.equal(result.passed, false);
+  assert.match(result.message, /Weekly drawdown/);
+});
+
+test('L9 passes when equity is at or above its peak', () => {
+  const result = level9CheckDrawdown(snapshot());
+  assert.equal(result.passed, true);
 });

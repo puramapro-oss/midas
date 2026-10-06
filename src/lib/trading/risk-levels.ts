@@ -5,6 +5,12 @@
 import type { CoordinatorDecision } from '@/lib/agents/types';
 import type { ShieldConfig } from '@/types/trading';
 import type { UserProfile, OpenPosition, TradeHistory } from './risk-manager';
+import type { DrawdownSnapshot } from './drawdown';
+import {
+  MAX_DRAWDOWN_PCT,
+  MAX_DAILY_DRAWDOWN_PCT,
+  MAX_WEEKLY_DRAWDOWN_PCT,
+} from '../constants/risk.ts';
 
 export interface LevelResult {
   passed: boolean;
@@ -298,6 +304,61 @@ export function level7CheckUserLimits(
     return {
       passed: false,
       message: `[L7 User Limits] Confidence ${(decision.confidence * 100).toFixed(1)}% below minimum ${(config.min_confidence * 100).toFixed(1)}%`,
+    };
+  }
+
+  return { passed: true, message: '' };
+}
+
+// M3 (2026-10-07) : L6 ne plafonne que l'exposition PAR symbole (20%). Rien
+// n'additionnait l'exposition de toutes les positions ouvertes — 5 positions
+// à 19% sur 5 tokens différents passaient à 95% sans broncher.
+export function level8CheckTotalExposure(
+  decision: CoordinatorDecision,
+  openPositions: OpenPosition[],
+  config: ShieldConfig
+): LevelResult {
+  if (decision.action === 'hold') {
+    return { passed: true, message: '' };
+  }
+
+  const existingExposure = openPositions.reduce((sum, p) => sum + p.allocation_pct, 0);
+  const newTotalExposure = existingExposure + decision.position_size_pct;
+
+  if (newTotalExposure > config.max_total_exposure_pct) {
+    return {
+      passed: false,
+      message: `[L8 Total Exposure] Portfolio exposure would be ${newTotalExposure.toFixed(1)}% — max ${config.max_total_exposure_pct}% allowed`,
+    };
+  }
+
+  return { passed: true, message: '' };
+}
+
+// M3 (2026-10-07) : MAX_DRAWDOWN_PCT/MAX_DAILY_DRAWDOWN_PCT/MAX_WEEKLY_DRAWDOWN_PCT
+// (constants/risk.ts) existaient déjà mais n'étaient consommées que par
+// risk-agent.ts (scoring informatif du coordinateur IA), jamais par le vrai
+// gate d'exécution. L9 les branche enfin sur le chemin qui bloque réellement
+// un trade.
+export function level9CheckDrawdown(snapshot: DrawdownSnapshot): LevelResult {
+  if (snapshot.total_drawdown_pct >= MAX_DRAWDOWN_PCT) {
+    return {
+      passed: false,
+      message: `[L9 Drawdown] Total drawdown ${snapshot.total_drawdown_pct.toFixed(2)}% reached limit ${MAX_DRAWDOWN_PCT}%`,
+    };
+  }
+
+  if (snapshot.daily_drawdown_pct >= MAX_DAILY_DRAWDOWN_PCT) {
+    return {
+      passed: false,
+      message: `[L9 Drawdown] Daily drawdown ${snapshot.daily_drawdown_pct.toFixed(2)}% reached limit ${MAX_DAILY_DRAWDOWN_PCT}%`,
+    };
+  }
+
+  if (snapshot.weekly_drawdown_pct >= MAX_WEEKLY_DRAWDOWN_PCT) {
+    return {
+      passed: false,
+      message: `[L9 Drawdown] Weekly drawdown ${snapshot.weekly_drawdown_pct.toFixed(2)}% reached limit ${MAX_WEEKLY_DRAWDOWN_PCT}%`,
     };
   }
 

@@ -13,7 +13,10 @@ import {
   level5CheckCrashProtection,
   level6CheckDiversification,
   level7CheckUserLimits,
-} from './risk-levels';
+  level8CheckTotalExposure,
+  level9CheckDrawdown,
+} from './risk-levels.ts';
+import { computeDrawdown } from './drawdown.ts';
 
 export interface UserProfile {
   id: string;
@@ -55,6 +58,7 @@ const DEFAULT_SHIELD_CONFIG: ShieldConfig = {
   max_position_size_pct: 2,
   max_leverage: 10,
   max_concurrent_positions: 5,
+  max_total_exposure_pct: 60,
   max_correlation: 0.8,
   min_risk_reward: 1.5,
   min_confidence: 0.5,
@@ -88,6 +92,7 @@ export class RiskManager {
     openPositions: OpenPosition[]
   ): ShieldCheckResult {
     const failures: string[] = [];
+    const drawdownSnapshot = computeDrawdown(profile.capital_usd, this.recentTrades);
 
     const checks = [
       level1PositionSizing(decision, profile, this.shieldConfig),
@@ -97,6 +102,8 @@ export class RiskManager {
       level5CheckCrashProtection(this.btcPriceHistory, this.shieldConfig),
       level6CheckDiversification(decision, openPositions, profile, this.shieldConfig),
       level7CheckUserLimits(decision, profile, this.recentTrades, this.shieldConfig),
+      level8CheckTotalExposure(decision, openPositions, this.shieldConfig),
+      level9CheckDrawdown(drawdownSnapshot),
     ];
 
     for (const check of checks) {

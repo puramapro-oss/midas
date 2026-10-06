@@ -27,6 +27,8 @@ export interface CoordinatorDecision {
   agent_results: AgentResult[];
   risk_reward_ratio: number;
   approved_by_shield: boolean;
+  /** epoch ms — M3 : gate de latence avant exécution (pre-trade-simulation.ts) */
+  created_at: number;
 }
 
 export type MarketRegime =
