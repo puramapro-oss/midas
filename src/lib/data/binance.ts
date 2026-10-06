@@ -87,8 +87,12 @@ export async function fetchOrderBook(symbol: string, limit = 1000): Promise<Orde
     if (!res.ok) return null;
     const raw = (await res.json()) as { bids: [string, string][]; asks: [string, string][]; lastUpdateId: number };
     const book = {
-      bids: raw.bids.map(([p, q]) => [Number(p), Number(q)]).filter(([p, q]) => isFinite(p) && isFinite(q)),
-      asks: raw.asks.map(([p, q]) => [Number(p), Number(q)]).filter(([p, q]) => isFinite(p) && isFinite(q)),
+      bids: raw.bids
+        .map(([p, q]): [number, number] => [Number(p), Number(q)])
+        .filter(([p, q]) => isFinite(p) && isFinite(q)),
+      asks: raw.asks
+        .map(([p, q]): [number, number] => [Number(p), Number(q)])
+        .filter(([p, q]) => isFinite(p) && isFinite(q)),
       lastUpdateId: raw.lastUpdateId,
     };
     // CRITICAL: Reject if all prices are invalid
