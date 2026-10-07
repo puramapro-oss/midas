@@ -7,6 +7,7 @@ import {
   optimalSize,
   kellyMetrics,
 } from './kelly-sizing.ts';
+import { makeLcg, randMaybeSpecial } from '@/lib/test-utils/lcg';
 
 test('kellyFraction computes the textbook formula on a known edge', () => {
   // b=2, p=0.6 -> f = (2*0.6 - 0.4)/2 = 0.4
@@ -72,5 +73,32 @@ test('property: kelly outputs stay within [0, 0.05] for any valid statistics', (
     const quarter = quarterKelly(p, b);
     assert.ok(half >= 0 && half <= 0.05);
     assert.ok(quarter >= 0 && quarter <= 0.05);
+  }
+});
+
+test('property: NaN/Infinity/negative inputs never leak through kelly fns (fuzz, LCG seed=7, 3000 tirages)', () => {
+  const rng = makeLcg(7);
+  const ROUNDS = 3000;
+
+  for (let i = 0; i < ROUNDS; i++) {
+    const winRate = randMaybeSpecial(rng, 0.01, 0.99);
+    const ratio = randMaybeSpecial(rng, 0.1, 10);
+    const capital = randMaybeSpecial(rng, 1, 1_000_000);
+    const avgWin = randMaybeSpecial(rng, 1, 1000);
+    const avgLoss = randMaybeSpecial(rng, 1, 1000);
+
+    const f = kellyFraction(winRate, ratio);
+    const h = halfKelly(winRate, ratio);
+    const q = quarterKelly(winRate, ratio);
+    const m = kellyMetrics(winRate, ratio);
+    const profiles = ['very_conservative', 'conservative', 'moderate', 'aggressive'] as const;
+    const s = optimalSize(capital, winRate, avgWin, avgLoss, profiles[i % profiles.length]!);
+
+    assert.ok(Number.isFinite(f), `kellyFraction NaN/Inf at round ${i}: ${f}`);
+    assert.ok(Number.isFinite(h), `halfKelly NaN/Inf at round ${i}: ${h}`);
+    assert.ok(Number.isFinite(q), `quarterKelly NaN/Inf at round ${i}: ${q}`);
+    assert.ok(Number.isFinite(m.fullKelly) && Number.isFinite(m.expectedValue) && Number.isFinite(m.kellyGrowthRate),
+      `kellyMetrics NaN/Inf at round ${i}: ${JSON.stringify(m)}`);
+    assert.ok(Number.isFinite(s), `optimalSize NaN/Inf at round ${i}: ${s}`);
   }
 });

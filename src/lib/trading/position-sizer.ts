@@ -17,7 +17,16 @@ export function calculatePositionSize(
   entryPrice: number,
   stopLossPrice: number
 ): number {
-  if (capital <= 0 || riskPct <= 0 || entryPrice <= 0 || stopLossPrice <= 0) {
+  if (
+    !Number.isFinite(capital) ||
+    !Number.isFinite(riskPct) ||
+    !Number.isFinite(entryPrice) ||
+    !Number.isFinite(stopLossPrice) ||
+    capital <= 0 ||
+    riskPct <= 0 ||
+    entryPrice <= 0 ||
+    stopLossPrice <= 0
+  ) {
     return 0;
   }
 
@@ -40,7 +49,13 @@ export function calculatePositionSize(
  * @returns Fraction of capital to allocate (0-1), half-Kelly
  */
 export function kellySize(winRate: number, avgWinLossRatio: number): number {
-  if (winRate <= 0 || winRate >= 1 || avgWinLossRatio <= 0) {
+  if (
+    !Number.isFinite(winRate) ||
+    !Number.isFinite(avgWinLossRatio) ||
+    winRate <= 0 ||
+    winRate >= 1 ||
+    avgWinLossRatio <= 0
+  ) {
     return 0;
   }
 
@@ -72,7 +87,14 @@ export function adjustForVolatility(
   currentATR: number,
   avgATR: number
 ): number {
-  if (baseSize <= 0 || currentATR <= 0 || avgATR <= 0) {
+  if (
+    !Number.isFinite(baseSize) ||
+    !Number.isFinite(currentATR) ||
+    !Number.isFinite(avgATR) ||
+    baseSize <= 0 ||
+    currentATR <= 0 ||
+    avgATR <= 0
+  ) {
     return 0;
   }
 
@@ -111,7 +133,11 @@ export function optimalPositionSize(params: {
   );
 
   const kellyFraction = kellySize(params.winRate, params.avgWinLossRatio);
-  const kellyBasedSize = (params.capital * kellyFraction) / params.entryPrice;
+  const kellyBasedSizeRaw =
+    Number.isFinite(params.entryPrice) && params.entryPrice > 0
+      ? (params.capital * kellyFraction) / params.entryPrice
+      : 0;
+  const kellyBasedSize = Number.isFinite(kellyBasedSizeRaw) ? kellyBasedSizeRaw : 0;
 
   // Use the more conservative of the two
   const conservativeSize = Math.min(fixedSize, kellyBasedSize > 0 ? kellyBasedSize : fixedSize);
@@ -119,10 +145,15 @@ export function optimalPositionSize(params: {
   // Adjust for volatility
   const finalSize = adjustForVolatility(conservativeSize, params.currentATR, params.avgATR);
 
+  const volatilityAdjustmentRaw =
+    Number.isFinite(params.avgATR) && Number.isFinite(params.currentATR) && params.currentATR > 0
+      ? params.avgATR / params.currentATR
+      : 1;
+
   return {
     size: finalSize,
     method: kellyBasedSize > 0 && kellyBasedSize < fixedSize ? 'half-kelly' : 'fixed-fractional',
     kellySuggestion: kellyFraction,
-    volatilityAdjustment: params.avgATR > 0 ? params.avgATR / params.currentATR : 1,
+    volatilityAdjustment: Number.isFinite(volatilityAdjustmentRaw) ? volatilityAdjustmentRaw : 1,
   };
 }
