@@ -48,6 +48,10 @@ function isStrongBullEvent(e: CryptoEvent): boolean {
 }
 
 export async function analyzeCalendar(pair: string): Promise<AgentResult> {
+  // Wrapper try/catch pour fail-closed : si l'analyse throw (donnee malformee
+  // de l'API, etc.), retourner neutral au lieu de propager l'erreur au
+  // coordinateur (Promise.all crash le batch entier sinon).
+  try {
   const coin = extractCoin(pair);
 
   // Appel CoinMarketCal — fallback intégré dans le provider
@@ -152,4 +156,17 @@ export async function analyzeCalendar(pair: string): Promise<AgentResult> {
     data: data as unknown as Record<string, unknown>,
     timestamp: new Date(),
   };
+  } catch (error) {
+    // Fail-closed sur erreur interne (donnee malformee, throw inattendu, etc.)
+    const errorMsg = error instanceof Error ? error.message : String(error);
+    return {
+      agent_name: 'calendar',
+      signal: 'neutral',
+      score: 0,
+      confidence: 0,
+      reasoning: `Erreur interne analyse calendrier ${pair}: ${errorMsg}`,
+      data: { error: 'internal_error', message: errorMsg },
+      timestamp: new Date(),
+    };
+  }
 }
