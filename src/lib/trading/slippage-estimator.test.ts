@@ -5,6 +5,7 @@ import {
   estimateSlippageWithProfitCheck,
   recommendExecutionMethod,
 } from './slippage-estimator.ts';
+import { makeLcg, randMaybeSpecial } from '@/lib/test-utils/lcg';
 
 test('slippage is tiered by pair liquidity', () => {
   const major = estimateSlippage('BTC/USDT', 1_000, 50_000, 1_000_000_000);
@@ -56,4 +57,35 @@ test('invalid order data yields a zero-cost estimate, never a negative one', () 
   const zero = estimateSlippage('BTC/USDT', 0, 50_000, 1_000_000);
   assert.equal(zero.totalCost, 0);
   assert.equal(zero.isProfitableAfterCosts, false);
+});
+
+test('property: NaN/Infinity/negative inputs never leak through slippage fns (fuzz, LCG seed=23, 3000 tirages)', () => {
+  const rng = makeLcg(23);
+  const ROUNDS = 3000;
+  const pairs = ['BTC/USDT', 'LINK/USDT', 'NOBODY/USDT'];
+  const urgencies = ['low', 'medium', 'high'] as const;
+
+  for (let i = 0; i < ROUNDS; i++) {
+    const pair = pairs[i % pairs.length]!;
+    const orderSize = randMaybeSpecial(rng, 1, 1_000_000);
+    const currentPrice = randMaybeSpecial(rng, 0.01, 100_000);
+    const avgVolume24h = randMaybeSpecial(rng, 0, 10_000_000_000);
+    const expectedProfitPct = randMaybeSpecial(rng, 0.1, 10);
+    const riskRewardRatio = randMaybeSpecial(rng, 0.5, 5);
+    const urgency = urgencies[i % urgencies.length]!;
+
+    const base = estimateSlippage(pair, orderSize, currentPrice, avgVolume24h);
+    const withProfit = estimateSlippageWithProfitCheck(
+      pair, orderSize, currentPrice, avgVolume24h, expectedProfitPct, riskRewardRatio
+    );
+    const exec = recommendExecutionMethod(orderSize, avgVolume24h, urgency);
+
+    for (const [label, v] of Object.entries(base)) {
+      if (typeof v === 'number') assert.ok(Number.isFinite(v), `estimateSlippage.${label} NaN/Inf at round ${i}: ${v}`);
+    }
+    for (const [label, v] of Object.entries(withProfit)) {
+      if (typeof v === 'number') assert.ok(Number.isFinite(v), `estimateSlippageWithProfitCheck.${label} NaN/Inf at round ${i}: ${v}`);
+    }
+    assert.ok(Number.isFinite(exec.estimatedSaving), `recommendExecutionMethod.estimatedSaving NaN/Inf at round ${i}: ${exec.estimatedSaving}`);
+  }
 });

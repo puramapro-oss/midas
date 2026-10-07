@@ -7,6 +7,7 @@ import {
   calculatePyramidSize,
   calculatePyramidStopLoss,
 } from './advanced-orders.ts';
+import { makeLcg, randMaybeSpecial } from '@/lib/test-utils/lcg';
 
 /*
  * ADVANCED ORDERS — scale-in/out, pyramiding
@@ -138,4 +139,45 @@ test('with moveStopToBreakeven disabled, the stop stays at the original entry', 
 
 test('an empty entries list fails closed to zero rather than throwing', () => {
   assert.equal(calculatePyramidStopLoss([], PYRAMID_CONFIG), 0);
+});
+
+// --- property-based fuzz: NaN/Infinity must never leak ---
+
+test('property: NaN/Infinity/negative inputs never leak through advanced-orders fns (fuzz, LCG seed=29, 3000 tirages)', () => {
+  const rng = makeLcg(29);
+  const ROUNDS = 3000;
+
+  for (let i = 0; i < ROUNDS; i++) {
+    const entryPrice = randMaybeSpecial(rng, 1, 100_000);
+    const levels = randMaybeSpecial(rng, 1, 10);
+    const spreadPct = randMaybeSpecial(rng, 1, 20);
+    const takeProfitPct = randMaybeSpecial(rng, 1, 100);
+    const basePositionSize = randMaybeSpecial(rng, 1, 10_000);
+    const pyramidsDone = Math.trunc(randMaybeSpecial(rng, 0, 2));
+    const currentPnlPct = randMaybeSpecial(rng, 0, 20);
+    const config = { addAtProfitPct: 2, addSizePct: 50, maxPyramids: 3, moveStopToBreakeven: true };
+
+    const scaleIn = createScaleInPlan(entryPrice, levels, spreadPct);
+    const scaleOut = createScaleOutPlan(entryPrice, takeProfitPct, levels);
+    const pyramidOk = shouldPyramid(currentPnlPct, pyramidsDone, config);
+    const pyramidSize = calculatePyramidSize(basePositionSize, pyramidsDone, config);
+    const stop1 = calculatePyramidStopLoss([{ price: entryPrice, size: basePositionSize }], config);
+    const stop2 = calculatePyramidStopLoss(
+      [{ price: entryPrice, size: basePositionSize }, { price: entryPrice, size: basePositionSize }],
+      config
+    );
+
+    for (const o of scaleIn.orders) {
+      assert.ok(Number.isFinite(o.price), `scaleIn price NaN/Inf at round ${i}: ${o.price}`);
+      assert.ok(Number.isFinite(o.pctOfPosition), `scaleIn pct NaN/Inf at round ${i}: ${o.pctOfPosition}`);
+    }
+    for (const o of scaleOut.orders) {
+      assert.ok(Number.isFinite(o.price), `scaleOut price NaN/Inf at round ${i}: ${o.price}`);
+      assert.ok(Number.isFinite(o.pctOfPosition), `scaleOut pct NaN/Inf at round ${i}: ${o.pctOfPosition}`);
+    }
+    assert.equal(typeof pyramidOk, 'boolean');
+    assert.ok(Number.isFinite(pyramidSize), `calculatePyramidSize NaN/Inf at round ${i}: ${pyramidSize}`);
+    assert.ok(Number.isFinite(stop1), `calculatePyramidStopLoss(1 entry) NaN/Inf at round ${i}: ${stop1}`);
+    assert.ok(Number.isFinite(stop2), `calculatePyramidStopLoss(2 entries) NaN/Inf at round ${i}: ${stop2}`);
+  }
 });
