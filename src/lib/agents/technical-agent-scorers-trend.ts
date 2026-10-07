@@ -24,6 +24,18 @@ export function scoreBollinger(closes: number[]): IndicatorScore {
 
   const { upper, lower, middle } = current;
   const bandWidth = (upper - lower) / middle;
+
+  // Garde contre prix plats (upper === lower) → division par zero
+  if (upper === lower || !isFinite(upper) || !isFinite(lower)) {
+    return {
+      name: 'bollinger',
+      signal: 'neutral',
+      score: 0,
+      value: 0,
+      interpretation: 'Bollinger — prix plats ou donnees invalides',
+    };
+  }
+
   const percentB = (price - lower) / (upper - lower);
 
   let signal: IndicatorScore['signal'] = 'neutral';

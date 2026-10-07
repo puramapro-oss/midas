@@ -101,6 +101,15 @@ export async function analyzeDefi(pair: string): Promise<AgentResult> {
     } else {
       reasons.push(`Stablecoins ${stableDelta >= 0 ? '+' : ''}${stableDelta.toFixed(2)}% sur 7j — neutre`);
     }
+  } else {
+    reasons.push('Données stablecoins indisponibles');
+  }
+
+  // Decrease confidence when data sources are unavailable
+  if (!chart && !stablecoins) {
+    confidence = 0.3; // Both sources failed
+  } else if (!chart || !stablecoins) {
+    confidence = Math.max(0.4, confidence - 0.1); // One source failed
   }
 
   if (score > 0.15) signal = 'bullish';

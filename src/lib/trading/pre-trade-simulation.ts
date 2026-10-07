@@ -109,12 +109,20 @@ export async function simulate(
         closed_at: new Date(t.closed_at as string).getTime(),
       }));
 
-    const btcCandles = await fetchKlines('BTC/USDT', '1m', 61);
-    if (btcCandles.length < 2) {
+    // Fetch BTC klines for crash protection — fail closed if network error
+    let btcPriceHistory: { timestamp: number; price: number }[] = [];
+    try {
+      const btcCandles = await fetchKlines('BTC/USDT', '1m', 61);
+      if (btcCandles.length < 2) {
+        shieldPassed = false;
+        reasons.push('BTC crash-protection data unavailable');
+      }
+      btcPriceHistory = btcCandles.map((candle) => ({ timestamp: candle.timestamp, price: candle.close }));
+    } catch (err) {
       shieldPassed = false;
-      reasons.push('BTC crash-protection data unavailable');
+      reasons.push(`BTC crash-protection fetch failed: ${err instanceof Error ? err.message : String(err)}`);
     }
-    const btcPriceHistory = btcCandles.map((candle) => ({ timestamp: candle.timestamp, price: candle.close }));
+
     const riskManager = new RiskManager(undefined, recentTrades, btcPriceHistory);
     const shieldResult = riskManager.checkAllLevels(decision, userProfile, openPositions);
 
@@ -158,7 +166,7 @@ export async function simulate(
   };
 }
 
-function checkDataQuality(decision: CoordinatorDecision): {
+export function checkDataQuality(decision: CoordinatorDecision): {
   passed: boolean;
   reasons: string[];
   score: number;
@@ -200,7 +208,7 @@ function checkDataQuality(decision: CoordinatorDecision): {
   };
 }
 
-function estimateSlippage(decision: CoordinatorDecision): number {
+export function estimateSlippage(decision: CoordinatorDecision): number {
   // Estimate slippage based on pair characteristics
   const pair = decision.pair.toUpperCase();
 

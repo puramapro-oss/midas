@@ -22,7 +22,11 @@ export interface StrategyConfig {
 }
 
 export abstract class BaseStrategy {
-  constructor(protected config: StrategyConfig) {}
+  protected config: StrategyConfig;
+
+  constructor(config: StrategyConfig) {
+    this.config = config;
+  }
 
   abstract name: string;
 

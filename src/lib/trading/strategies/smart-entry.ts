@@ -46,64 +46,78 @@ export class SmartEntryStrategy extends BaseStrategy {
   }
 
   async analyze(candles: Candle[], _indicators: Record<string, unknown>): Promise<StrategySignal> {
-    const last = this.getLastCandle(candles);
-    const price = last.close;
+    // Fail-closed: empty or insufficient candles → hold
+    try {
+      const last = this.getLastCandle(candles);
+      const price = last.close;
 
-    // Gather all confluence factors
-    const factors = this.evaluateConfluence(candles);
-    const totalWeight = factors.reduce((sum, f) => sum + f.weight, 0);
+      // Gather all confluence factors
+      const factors = this.evaluateConfluence(candles);
+      const totalWeight = factors.reduce((sum, f) => sum + f.weight, 0);
 
-    // Calculate weighted score (-100 to +100)
-    const weightedScore = totalWeight > 0
-      ? factors.reduce((sum, f) => sum + f.score * (f.weight / totalWeight), 0)
-      : 0;
+      // Calculate weighted score (-100 to +100)
+      const weightedScore = totalWeight > 0
+        ? factors.reduce((sum, f) => sum + f.score * (f.weight / totalWeight), 0)
+        : 0;
 
-    const bullishCount = factors.filter((f) => f.signal === 'bullish').length;
-    const bearishCount = factors.filter((f) => f.signal === 'bearish').length;
+      const bullishCount = factors.filter((f) => f.signal === 'bullish').length;
+      const bearishCount = factors.filter((f) => f.signal === 'bearish').length;
 
-    const atr = this.calculateATR(candles, 14);
+      const atr = this.calculateATR(candles, 14);
 
-    let action: 'buy' | 'sell' | 'hold' = 'hold';
-    let confidence = 0.3;
-    let reasoning = '';
+      let action: 'buy' | 'sell' | 'hold' = 'hold';
+      let confidence = 0.3;
+      let reasoning = '';
 
-    // Strong bullish confluence
-    if (weightedScore >= this.smartConfig.min_confluence_score && bullishCount >= 4) {
-      action = 'buy';
-      confidence = this.scoreToConfidence(weightedScore);
-      reasoning = `Smart entry BUY: confluence score ${weightedScore.toFixed(0)}/100 (${bullishCount} bullish factors). `;
+      // Strong bullish confluence
+      if (weightedScore >= this.smartConfig.min_confluence_score && bullishCount >= 4) {
+        action = 'buy';
+        confidence = this.scoreToConfidence(weightedScore);
+        reasoning = `Smart entry BUY: confluence score ${weightedScore.toFixed(0)}/100 (${bullishCount} bullish factors). `;
+      }
+      // Strong bearish confluence
+      else if (weightedScore <= -this.smartConfig.min_confluence_score && bearishCount >= 4) {
+        action = 'sell';
+        confidence = this.scoreToConfidence(Math.abs(weightedScore));
+        reasoning = `Smart entry SELL: confluence score ${weightedScore.toFixed(0)}/100 (${bearishCount} bearish factors). `;
+      } else {
+        reasoning = `Waiting for confluence. Score: ${weightedScore.toFixed(0)}/100 (need >${this.smartConfig.min_confluence_score}). `;
+        reasoning += `Bullish: ${bullishCount}, Bearish: ${bearishCount}, Neutral: ${factors.length - bullishCount - bearishCount}. `;
+      }
+
+      // Add factor details to reasoning
+      if (action !== 'hold') {
+        const relevantFactors = factors
+          .filter((f) => f.signal !== 'neutral')
+          .sort((a, b) => Math.abs(b.score) - Math.abs(a.score))
+          .slice(0, 3);
+
+        reasoning += 'Top factors: ' + relevantFactors.map((f) => f.detail).join('; ') + '.';
+      }
+
+      const slDistance = atr * this.smartConfig.atr_sl_multiplier;
+      const tpDistance = atr * this.smartConfig.atr_tp_multiplier;
+
+      return {
+        action,
+        confidence: Math.max(0.1, Math.min(0.95, confidence)),
+        entry_price: price,
+        stop_loss: action === 'buy' ? price - slDistance : action === 'sell' ? price + slDistance : 0,
+        take_profit: action === 'buy' ? price + tpDistance : action === 'sell' ? price - tpDistance : 0,
+        reasoning,
+      };
+    } catch (err) {
+      // Insufficient data for analysis → hold
+      const message = err instanceof Error ? err.message : 'Unknown error';
+      return {
+        action: 'hold',
+        confidence: 0.1,
+        entry_price: candles[candles.length - 1]?.close ?? 0,
+        stop_loss: 0,
+        take_profit: 0,
+        reasoning: `Insufficient data for smart-entry analysis: ${message}`,
+      };
     }
-    // Strong bearish confluence
-    else if (weightedScore <= -this.smartConfig.min_confluence_score && bearishCount >= 4) {
-      action = 'sell';
-      confidence = this.scoreToConfidence(Math.abs(weightedScore));
-      reasoning = `Smart entry SELL: confluence score ${weightedScore.toFixed(0)}/100 (${bearishCount} bearish factors). `;
-    } else {
-      reasoning = `Waiting for confluence. Score: ${weightedScore.toFixed(0)}/100 (need >${this.smartConfig.min_confluence_score}). `;
-      reasoning += `Bullish: ${bullishCount}, Bearish: ${bearishCount}, Neutral: ${factors.length - bullishCount - bearishCount}. `;
-    }
-
-    // Add factor details to reasoning
-    if (action !== 'hold') {
-      const relevantFactors = factors
-        .filter((f) => f.signal !== 'neutral')
-        .sort((a, b) => Math.abs(b.score) - Math.abs(a.score))
-        .slice(0, 3);
-
-      reasoning += 'Top factors: ' + relevantFactors.map((f) => f.detail).join('; ') + '.';
-    }
-
-    const slDistance = atr * this.smartConfig.atr_sl_multiplier;
-    const tpDistance = atr * this.smartConfig.atr_tp_multiplier;
-
-    return {
-      action,
-      confidence: Math.max(0.1, Math.min(0.95, confidence)),
-      entry_price: price,
-      stop_loss: action === 'buy' ? price - slDistance : action === 'sell' ? price + slDistance : 0,
-      take_profit: action === 'buy' ? price + tpDistance : action === 'sell' ? price - tpDistance : 0,
-      reasoning,
-    };
   }
 
   private evaluateConfluence(candles: Candle[]): ConfluenceFactor[] {
@@ -144,53 +158,22 @@ export class SmartEntryStrategy extends BaseStrategy {
     const s = slow[slow.length - 1] ?? 0;
     const t = trend[trend.length - 1] ?? 0;
 
+    const { ema_fast, ema_slow, ema_trend } = this.smartConfig;
+
     if (f > s && s > t && price > f) {
-      return {
-        name: 'EMA Alignment',
-        weight: 20,
-        signal: 'bullish',
-        score: 80,
-        detail: `Perfect bullish EMA stack (${this.smartConfig.ema_fast}>${this.smartConfig.ema_slow}>${this.smartConfig.ema_trend})`,
-      };
+      return { name: 'EMA Alignment', weight: 20, signal: 'bullish', score: 80, detail: `Perfect bullish EMA stack (${ema_fast}>${ema_slow}>${ema_trend})` };
     }
-
     if (f < s && s < t && price < f) {
-      return {
-        name: 'EMA Alignment',
-        weight: 20,
-        signal: 'bearish',
-        score: -80,
-        detail: `Perfect bearish EMA stack (${this.smartConfig.ema_fast}<${this.smartConfig.ema_slow}<${this.smartConfig.ema_trend})`,
-      };
+      return { name: 'EMA Alignment', weight: 20, signal: 'bearish', score: -80, detail: `Perfect bearish EMA stack (${ema_fast}<${ema_slow}<${ema_trend})` };
     }
-
     if (f > s && price > t) {
-      return {
-        name: 'EMA Alignment',
-        weight: 20,
-        signal: 'bullish',
-        score: 40,
-        detail: 'Partial bullish EMA setup',
-      };
+      return { name: 'EMA Alignment', weight: 20, signal: 'bullish', score: 40, detail: 'Partial bullish EMA setup' };
     }
-
     if (f < s && price < t) {
-      return {
-        name: 'EMA Alignment',
-        weight: 20,
-        signal: 'bearish',
-        score: -40,
-        detail: 'Partial bearish EMA setup',
-      };
+      return { name: 'EMA Alignment', weight: 20, signal: 'bearish', score: -40, detail: 'Partial bearish EMA setup' };
     }
 
-    return {
-      name: 'EMA Alignment',
-      weight: 20,
-      signal: 'neutral',
-      score: 0,
-      detail: 'EMAs not aligned',
-    };
+    return { name: 'EMA Alignment', weight: 20, signal: 'neutral', score: 0, detail: 'EMAs not aligned' };
   }
 
   private checkRSI(candles: Candle[]): ConfluenceFactor {
