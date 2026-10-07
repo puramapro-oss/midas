@@ -33,17 +33,22 @@ function firstExistingCandidate(baseUrl) {
 
 registerHooks({
   resolve(specifier, context, nextResolve) {
-    if (specifier.startsWith('@/')) {
-      const resolved = firstExistingCandidate(new URL(specifier.slice(2), SRC_DIR).href);
+    // Strip query parameters for file resolution, but preserve them in the final URL
+    const queryIndex = specifier.indexOf('?');
+    const bareSpecifier = queryIndex === -1 ? specifier : specifier.slice(0, queryIndex);
+    const queryString = queryIndex === -1 ? '' : specifier.slice(queryIndex);
+
+    if (bareSpecifier.startsWith('@/')) {
+      const resolved = firstExistingCandidate(new URL(bareSpecifier.slice(2), SRC_DIR).href);
       if (resolved) {
-        return nextResolve(resolved, context);
+        return nextResolve(resolved + queryString, context);
       }
     }
 
-    if ((specifier.startsWith('./') || specifier.startsWith('../')) && context.parentURL) {
-      const resolved = firstExistingCandidate(new URL(specifier, context.parentURL).href);
+    if ((bareSpecifier.startsWith('./') || bareSpecifier.startsWith('../')) && context.parentURL) {
+      const resolved = firstExistingCandidate(new URL(bareSpecifier, context.parentURL).href);
       if (resolved) {
-        return nextResolve(resolved, context);
+        return nextResolve(resolved + queryString, context);
       }
     }
 
