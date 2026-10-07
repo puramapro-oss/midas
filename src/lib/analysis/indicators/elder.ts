@@ -58,8 +58,11 @@ export function calculateStochRSI(
     d.push(window.reduce((a, b) => a + b, 0) / dSmooth);
   }
 
-  const lastK = k[k.length - 1] ?? 50;
-  const lastD = d[d.length - 1] ?? 50;
+  const rawLastK = k[k.length - 1];
+  const rawLastD = d[d.length - 1];
+  // Meme classe de bug que calculateForceIndex : `?? 50` ne rattrape pas NaN.
+  const lastK = Number.isFinite(rawLastK) ? rawLastK! : 50;
+  const lastD = Number.isFinite(rawLastD) ? rawLastD! : 50;
 
   let signal: StochRSIResult['signal'] = 'neutral';
   if (lastK > 80 && lastD > 80) signal = 'overbought';
@@ -92,7 +95,13 @@ export function calculateForceIndex(candles: Candle[], emaPeriod = 13): ForceInd
   }
 
   const smoothed = EMA.calculate({ values: raw, period: emaPeriod });
-  const last = smoothed[smoothed.length - 1] ?? 0;
+  const rawLast = smoothed[smoothed.length - 1];
+  // `?? 0` ne rattrape pas NaN (seulement null/undefined) : une bougie avec
+  // close/volume invalide propage NaN via raw -> EMA -> last, qui fuitait
+  // ensuite dans IndicatorScore.value (scoreForceIndex) sans jamais etre
+  // detecte (les comparaisons avec NaN sont toutes false -> signal reste
+  // 'neutral' silencieusement, mais la valeur numerique restait corrompue).
+  const last = Number.isFinite(rawLast) ? rawLast! : 0;
 
   // Magnitude relative pour décider du signal
   const recentMagnitude =
@@ -138,8 +147,11 @@ export function calculateElderRay(candles: Candle[], emaPeriod = 13): ElderRayRe
     bearPower.push(candles[candleIdx].low - emaValues[i]);
   }
 
-  const lastBull = bullPower[bullPower.length - 1] ?? 0;
-  const lastBear = bearPower[bearPower.length - 1] ?? 0;
+  const rawLastBull = bullPower[bullPower.length - 1];
+  const rawLastBear = bearPower[bearPower.length - 1];
+  // Meme classe de bug que calculateForceIndex : `?? 0` ne rattrape pas NaN.
+  const lastBull = Number.isFinite(rawLastBull) ? rawLastBull! : 0;
+  const lastBear = Number.isFinite(rawLastBear) ? rawLastBear! : 0;
 
   // Règle d'Elder : haussier si bull > 0 et bear < 0 (et bear remonte)
   let signal: ElderRayResult['signal'] = 'neutral';
