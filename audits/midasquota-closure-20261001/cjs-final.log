@@ -1,0 +1,45 @@
+PASS atomic claim present
+PASS claim conditioned on status still scheduled
+PASS claim transitions to processing state
+PASS skip when claim fails (concurrent invocation already claimed)
+PASS RPC credit happens AFTER the atomic claim, not before
+PASS rollback to scheduled on RPC failure, allowing retry
+# result pass=6 fail=0
+✔ tests/cron-prime-tranches-atomic-claim.spec.cjs (49.043375ms)
+✓ PASS dedicated AbortError branch exists
+✓ PASS AbortError returns 504 with "Timeout CoinGecko API"
+✓ PASS response.ok check present
+✓ PASS upstream errors include status in message
+✓ PASS upstream errors return 502 status
+✓ PASS .json() call is present
+✓ PASS .json() is in inner try/catch block
+✓ PASS inner catch rethrows non-AbortError exceptions
+✓ PASS outer catch block exists
+✓ PASS outer catch returns 500 status
+✓ PASS error.name is checked specifically for AbortError
+✓ PASS AbortError check happens before potential rethrow
+✓ PASS 15 second timeout configured
+✓ PASS timeout is cleared (multiple places)
+✓ PASS response.text() failures fall back to "unknown"
+✓ PASS Cache-Control header is set
+
+# R3 Fault-Injection Verification Summary
+pass=16 fail=0
+
+Invariants tested:
+1. AbortError → 504 with dedicated branch
+2. response.ok === false → 502 with status/details
+3. JSON parse error → caught by inner try/catch, rethrown, caught by outer → 500
+4. Generic Error (not AbortError) → NOT 504, rethrown → 500
+5. Timeout setup with proper cleanup
+6. response.text() failures handled gracefully
+7. Cache headers on success path
+✔ tests/r3-fault-market-prices.spec.cjs (47.641875ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 53.844625

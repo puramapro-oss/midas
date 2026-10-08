@@ -1,0 +1,52 @@
+✔ 25 concurrent admissions: exactly three positions and three quota uses (76.494917ms)
+✔ 25 concurrent admissions at the last daily slot: exactly one persists (6.003375ms)
+✔ settings capacity and plan capacity both apply (2.1435ms)
+✔ failed INSERT rolls back the daily allowance (1.035792ms)
+✔ expired quota resets in admission; unknown expiry does not reopen exhausted quota (1.805125ms)
+✔ cron reset and concurrent admissions serialize on the same account row (5.223042ms)
+✔ negative counter, non-finite amount, oversized amount and real execution fail closed (4.614125ms)
+✔ closed trade cannot reopen or move to a different account (1.815834ms)
+✔ authenticated clients cannot call RPC, insert directly, or reset quota (2.138375ms)
+✔ SQL plan limits exactly match the current canonical TypeScript constants (0.298125ms)
+✔ REPEATABLE READ: stale concurrent snapshot aborts instead of admitting a fourth position (3.834209ms)
+✔ SERIALIZABLE: stale concurrent snapshot aborts instead of admitting a fourth position (1.945708ms)
+✔ distinct accounts retain independent capacities (3.307125ms)
+(node:11256) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ real paper engine payload and RPC response persist once and enforce the last quota slot (45.891ms)
+(node:11257) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ control: successful paper insert returns its persisted ID (46.119833ms)
+✔ paper must not report success when persistence returns no row (0.905167ms)
+✔ paper must fail closed when capital settings cannot be read (0.672417ms)
+✔ paper must reject NaN before persistence (direct internal caller) (0.691208ms)
+✔ simulation must fail closed on unavailable trading_settings (3.996834ms)
+✔ simulation must fail closed on unavailable open (2.087833ms)
+✔ simulation must fail closed on unavailable closed (1.979292ms)
+✔ executor must present explicit quote amount to its risk validation boundary (0.63775ms)
+✔ executor must not log paper_executed when insert failed (0.485167ms)
+✔ audit transport failure after insert must preserve evidence of created trade (0.552375ms)
+✔ control: reset rejects missing credentials without database access (22.298084ms)
+✔ reset must not reopen unexpired trade quota after filtered reset failure (0.815ms)
+✔ full real Shield and paper pipeline must reject oversized quote override (2.307542ms)
+✔ HTTP execution boundary: unauthenticated (4.18375ms)
+✔ HTTP execution boundary: real-order (2.797833ms)
+✔ HTTP execution boundary: count-error (1.574625ms)
+✔ HTTP execution boundary: count-null (1.275584ms)
+✔ HTTP execution boundary: quota (1.414ms)
+✔ HTTP execution boundary: no-id (1.187708ms)
+✔ HTTP execution boundary: audit-warning (1.265666ms)
+✔ executor freezes the quote validated by Shield through persistence (0.433917ms)
+✔ missing atomic RPC fails closed without any fallback direct insert (0.485791ms)
+✔ Shield rejects truncated risk evidence (1.491917ms)
+✔ Shield rejects invalid-pnl risk evidence (1.367166ms)
+✔ Shield rejects invalid-limit risk evidence (1.290125ms)
+✔ cron uses independent expiry predicates for questions and trades (0.995042ms)
+ℹ tests 40
+ℹ suites 0
+ℹ pass 40
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 236.8785

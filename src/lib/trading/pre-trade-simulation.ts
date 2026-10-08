@@ -12,6 +12,7 @@ import { checkKillSwitch, checkDecisionLatency, checkPriceStaleness, checkIdempo
 
 export interface SimulationResult {
   passed: boolean;
+  quote_amount?: number;
   reasons: string[];
   estimated_slippage_pct: number;
   data_quality_score: number;
@@ -21,9 +22,11 @@ export interface SimulationResult {
 
 export async function simulate(
   decision: CoordinatorDecision,
-  userId: string
+  userId: string,
+  requestedQuoteAmount?: number,
 ): Promise<SimulationResult> {
   const reasons: string[] = [];
+  let quoteAmount: number | undefined;
   let estimatedSlippage = 0;
   let dataQualityScore = 100;
   let shieldPassed = true;
@@ -50,6 +53,19 @@ export async function simulate(
       shield_passed: false,
       exchange_ready: false,
     };
+  }
+
+  // 0.a Invariants structurels de la décision (NaN/Infinity/hors-bornes) —
+  //     uniquement pour une décision actionnable ('hold' reste géré au
+  //     step 6 comme avant, pas un rejet "invalide"). Échoue avant de poser
+  //     un slot d'idempotence ou de faire tout appel DB pour une décision
+  //     structurellement corrompue (agent en panne, NaN propagé...).
+  if (decision.action !== 'hold' && (
+        ![decision.entry_price, decision.stop_loss, decision.take_profit, decision.confidence,
+          decision.position_size_pct, decision.composite_score, decision.risk_reward_ratio].every(Number.isFinite) ||
+        decision.entry_price <= 0 || decision.position_size_pct <= 0 || decision.position_size_pct > 100)) {
+    return { passed: false, reasons: ['Invalid trade decision'], estimated_slippage_pct: 0,
+      data_quality_score: 0, shield_passed: false, exchange_ready: false };
   }
 
   // 0.b Latence décision→exécution et idempotence — seulement pertinents
@@ -92,20 +108,20 @@ export async function simulate(
   // 3. Shield levels check
   const supabase = createServiceClient();
 
-  const { data: profileData } = await supabase
+  const { data: profileData, error: profileError } = await supabase
     .from('profiles')
     .select('*')
     .eq('id', userId)
     .single();
 
-  const { data: tradingSettings } = await supabase
+  const { data: tradingSettings, error: settingsError } = await supabase
     .from('trading_settings')
     .select('*')
     .eq('user_id', userId)
     .single();
 
-  if (!profileData) {
-    reasons.push('User profile not found');
+  if (profileError || !profileData || settingsError || !tradingSettings) {
+    reasons.push('Profile or trading settings unavailable');
     shieldPassed = false;
   } else {
     const userProfile: UserProfile = {
@@ -116,16 +132,28 @@ export async function simulate(
       monthly_loss_limit_usd: tradingSettings?.monthly_loss_limit_usd ?? 2000,
       max_position_size_pct: tradingSettings?.max_position_size_pct ?? 2,
       max_concurrent_positions: tradingSettings?.max_concurrent_positions ?? 5,
-      capital_usd: tradingSettings?.capital_usd ?? 1000,
+      capital_usd: Number(tradingSettings.paper_capital ?? tradingSettings.capital_usd),
     };
 
-    const { data: positionsData } = await supabase
+    quoteAmount = requestedQuoteAmount ?? userProfile.capital_usd * decision.position_size_pct / 100;
+    const effectiveDecision = { ...decision, position_size_pct: quoteAmount / userProfile.capital_usd * 100 };
+    if (!Number.isFinite(quoteAmount) || quoteAmount <= 0 ||
+        !Number.isFinite(userProfile.capital_usd) || userProfile.capital_usd <= 0 ||
+        !Number.isFinite(effectiveDecision.position_size_pct) ||
+        ![userProfile.daily_loss_limit_usd, userProfile.weekly_loss_limit_usd,
+          userProfile.monthly_loss_limit_usd, userProfile.max_position_size_pct,
+          userProfile.max_concurrent_positions].every(v => Number.isFinite(v) && v > 0)) {
+      reasons.push('Invalid paper capital or quote amount');
+      shieldPassed = false;
+    }
+
+    const { data: positionsData, error: positionsError, count: positionsCount } = await supabase
       .from('trades')
-      .select('*')
+      .select('*', { count: 'exact' })
       .eq('user_id', userId)
       .eq('status', 'open');
 
-    const openPositions: OpenPosition[] = (positionsData ?? []).map((p) => ({
+    const openPositions: OpenPosition[] = (Array.isArray(positionsData) ? positionsData : []).map((p) => ({
       id: p.id as string,
       symbol: (p.pair ?? p.symbol) as string,
       side: p.side as 'buy' | 'sell',
@@ -140,21 +168,31 @@ export async function simulate(
       opened_at: new Date(p.created_at as string).getTime(),
     }));
 
-    const { data: historyData } = await supabase
+    const { data: historyData, error: historyError, count: historyCount } = await supabase
       .from('trades')
-      .select('pnl, closed_at')
+      .select('pnl, closed_at', { count: 'exact' })
       .eq('user_id', userId)
       .eq('status', 'closed')
       .order('closed_at', { ascending: false })
       .gte('closed_at', new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString())
       .limit(5000);
 
-    const recentTrades: TradeHistory[] = (historyData ?? [])
+    const recentTrades: TradeHistory[] = (Array.isArray(historyData) ? historyData : [])
       .filter((t) => t.closed_at)
       .map((t) => ({
         pnl: Number(t.pnl ?? 0),
         closed_at: new Date(t.closed_at as string).getTime(),
       }));
+
+    if (positionsError || !Array.isArray(positionsData) || historyError || !Array.isArray(historyData) || historyCount !== historyData.length || positionsCount !== positionsData.length ||
+        recentTrades.length !== historyData.length ||
+        historyData.some(t => t.pnl == null) ||
+        positionsData.some(p => p.quote_amount == null || Number(p.quote_amount) <= 0 || Number(p.quantity) <= 0) ||
+        recentTrades.some(t => !Number.isFinite(t.pnl) || !Number.isFinite(t.closed_at)) ||
+        openPositions.some(p => ![p.entry_price, p.quantity, p.allocation_pct, p.opened_at].every(Number.isFinite))) {
+      reasons.push('Position or loss history unavailable or incomplete');
+      shieldPassed = false;
+    }
 
     const btcCandles = await fetchKlines('BTC/USDT', '1m', 61);
     if (btcCandles.length < 2) {
@@ -170,7 +208,7 @@ export async function simulate(
     }
     const btcPriceHistory = btcCandles.map((candle) => ({ timestamp: candle.timestamp, price: candle.close }));
     const riskManager = new RiskManager(undefined, recentTrades, btcPriceHistory);
-    const shieldResult = riskManager.checkAllLevels(decision, userProfile, openPositions);
+    const shieldResult = riskManager.checkAllLevels(effectiveDecision, userProfile, openPositions);
 
     if (!shieldResult.passed) {
       shieldPassed = false;
@@ -179,7 +217,7 @@ export async function simulate(
   }
 
   // 4. Check exchange connection
-  const { data: exchangeConn } = await supabase
+  const { data: exchangeConn, error: exchangeError } = await supabase
     .from('exchange_connections')
     .select('is_active')
     .eq('user_id', userId)
@@ -187,7 +225,7 @@ export async function simulate(
     .limit(1)
     .single();
 
-  if (!exchangeConn) {
+  if (exchangeError || !exchangeConn) {
     exchangeReady = false;
     reasons.push('No active exchange connection found');
   }
@@ -212,6 +250,7 @@ export async function simulate(
 
   return {
     passed: reasons.length === 0,
+    quote_amount: quoteAmount,
     reasons,
     estimated_slippage_pct: estimatedSlippage,
     data_quality_score: dataQualityScore,

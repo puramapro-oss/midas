@@ -1,0 +1,169 @@
+
+> midas@0.1.0 test:unit
+> node --experimental-strip-types --test src/lib/**/*.test.ts
+
+(node:10927) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama-worktrees/r4-midas-trade-quota/src/lib/ai/confluence-scoring.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama-worktrees/r4-midas-trade-quota/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ four distinct directional agents are required to reach quorum (1.472125ms)
+✔ low-confidence agents do not count toward the quorum (0.075ms)
+✔ the risk agent is never a confluence source (0.058833ms)
+✔ dominant direction requires a clear margin between camps (0.097ms)
+✔ the confluence multiplier only rewards met quorums and stays in (0.5, 1.5] (0.090584ms)
+✔ confluence weights favour technical agreement over calendar agreement (0.048959ms)
+(node:10928) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama-worktrees/r4-midas-trade-quota/src/lib/ai/dynamic-weighting.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama-worktrees/r4-midas-trade-quota/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ weights sum to exactly 1 in every market regime (0.7915ms)
+✔ normalization rescues a zeroed weight set to the defaults (0.634875ms)
+✔ crash regimes shift weight from technical towards sentiment (0.065416ms)
+✔ performance blending never breaks the sum-to-one invariant (0.108208ms)
+✔ a consistently strong performer gains weight after blending (0.049541ms)
+✔ calculateFinalWeights without performances equals the regime weights (0.047125ms)
+✔ unknown regimes are impossible by typing, but the map covers all declared regimes (0.062833ms)
+(node:10929) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama-worktrees/r4-midas-trade-quota/src/lib/ai/scoring.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama-worktrees/r4-midas-trade-quota/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ the risk agent never contributes to the directional composite (2.589708ms)
+✔ composite score is a weighted average clamped to [-1, 1] (0.109125ms)
+✔ signal thresholds map the composite to bullish / bearish / neutral (0.066958ms)
+✔ unknown agents fall back to a small default weight instead of being dropped (0.056875ms)
+✔ confidence is boosted by alignment and never exceeds 0.95 (0.062041ms)
+✔ normalizeScore maps the input range onto [-1, 1] and clamps outside values (0.052375ms)
+✔ directional score is zero unless the composite signal matches the direction (0.055208ms)
+✔ property: composite stays within [-1, 1] for any agent scores (3.911ms)
+(node:10930) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama-worktrees/r4-midas-trade-quota/src/lib/engagement/daily-gift.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama-worktrees/r4-midas-trade-quota/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ computeStreak: premier claim (jamais réclamé) = streak 1 (3.432042ms)
+✔ computeStreak: claim la veille = streak incrémenté (0.082583ms)
+✔ computeStreak: claim il y a 2 jours = streak reset à 1 (0.061875ms)
+✔ isConsecutiveDay: faux si claim déjà fait aujourd'hui (même jour) (0.044583ms)
+✔ alreadyClaimedToday: true si dernier claim = même jour calendaire (0.059208ms)
+✔ alreadyClaimedToday: false si dernier claim = hier (0.037792ms)
+✔ pickGift: rand=0 retourne toujours le premier élément de la table (poids>0) (0.064709ms)
+✔ pickGift: rand=0.999999 retourne le dernier élément (couverture de la somme des poids) (0.043208ms)
+✔ pickGift: streak>=7 exclut les petits gains "points" (garantie palier) (0.141667ms)
+✔ claim-first simulé : 2 requêtes concurrentes ne créditent qu'une seule fois (0.134ms)
+✔ claim-first simulé : reproduit le bug si on remet l'ancien ordre (check-then-act) (0.086791ms)
+(node:10931) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama-worktrees/r4-midas-trade-quota/src/lib/integrations/registry.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama-worktrees/r4-midas-trade-quota/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ integration registry never exposes secret values (1.775625ms)
+✔ every integration has a stable unique id (0.078334ms)
+✔ MIDAS keeps several keyless market-data fallbacks (0.063292ms)
+(node:10932) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama-worktrees/r4-midas-trade-quota/src/lib/trading/execution-safety.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama-worktrees/r4-midas-trade-quota/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ buy sizing never exceeds the available quote balance (2.05775ms)
+✔ sell sizing never exceeds the available base balance (0.075ms)
+✔ an explicit quote budget is kept separate from percentage and price (0.057208ms)
+✔ invalid or excessive percentages fail closed (0.172292ms)
+✔ an unconfirmed exchange fill is never invented (0.089916ms)
+✔ confirmed exchange fill uses only reported quantity and price (0.058542ms)
+✔ a partial fill is sent to reconciliation instead of treated as complete (0.118708ms)
+(node:10933) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama-worktrees/r4-midas-trade-quota/src/lib/trading/kelly-sizing.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama-worktrees/r4-midas-trade-quota/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ kellyFraction computes the textbook formula on a known edge (0.658458ms)
+✔ kellyFraction returns zero without an edge or with invalid stats (0.065667ms)
+✔ half and quarter Kelly are capped at 5% of capital (0.054583ms)
+✔ optimalSize never risks more than 5% of capital, for every profile (0.096333ms)
+✔ optimalSize ordering respects risk aversion (0.049417ms)
+✔ optimalSize returns zero on invalid statistics (0.038791ms)
+✔ kellyMetrics reports no edge and zero growth for a losing system (0.068042ms)
+✔ property: kelly outputs stay within [0, 0.05] for any valid statistics (1.608417ms)
+(node:10934) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama-worktrees/r4-midas-trade-quota/src/lib/trading/market-regime.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama-worktrees/r4-midas-trade-quota/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ fewer than 10 candles fails safe to a low-confidence ranging regime (1.681833ms)
+✔ the brief crash rule fires: F&G < 10 and -15% over the window (0.14325ms)
+✔ a -10% move over 5 candles is classified as a crash (0.058458ms)
+✔ an orderly uptrend above EMA200 with ADX>25 is a strong bull (0.1285ms)
+✔ a mild uptrend without trend strength stays a weak bull (0.083083ms)
+✔ an orderly downtrend below EMA200 with ADX>25 is a strong bear (0.068208ms)
+✔ ATR spikes without trend direction classify as high volatility (0.057333ms)
+✔ allowed strategies are consistent with the strategy map (0.057958ms)
+(node:10935) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama-worktrees/r4-midas-trade-quota/src/lib/trading/position-sizer.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama-worktrees/r4-midas-trade-quota/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ fixed-fractional sizing risks exactly the requested amount at the stop (5.860958ms)
+✔ sizing fails closed on invalid inputs (0.099542ms)
+✔ kellySize is clamped between 0 and 25 percent (0.076584ms)
+✔ volatility adjustment shrinks size when ATR spikes and caps the extremes (0.065542ms)
+✔ optimalPositionSize picks the more conservative of fixed and kelly (0.083083ms)
+✔ optimalPositionSize falls back to fixed-fractional when kelly has no edge (0.047ms)
+(node:10936) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama-worktrees/r4-midas-trade-quota/src/lib/trading/risk-levels.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama-worktrees/r4-midas-trade-quota/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ L1 rejects a position size above the configured max (0.822125ms)
+✔ L1 implied-loss stays within the capital-based max risk for any valid size (0.133792ms)
+✔ L1 always lets hold decisions through (0.049ms)
+✔ L2 rejects a missing or zero stop loss (0.065875ms)
+✔ L2 rejects a stop loss that is too tight (noise) or too wide (0.058291ms)
+✔ L2 enforces stop-loss direction relative to entry (0.049167ms)
+✔ L3 rejects a risk/reward below the configured minimum (0.058042ms)
+✔ L3 recomputes RRR from prices and rejects an inflated claimed ratio (0.043875ms)
+✔ L4 pauses trading after N consecutive losses inside the cooldown (0.091875ms)
+✔ L4 lets trading resume once the cooldown has elapsed (0.081458ms)
+✔ L4 ignores a streak broken by a win (0.071125ms)
+✔ L5 triggers the emergency stop on a -5% BTC move within one hour (0.088958ms)
+✔ L5 stays quiet on a moderate dip and when data is missing (0.040875ms)
+✔ L5 can be disabled by configuration (0.042333ms)
+✔ L6 caps concurrent positions at the stricter of config and profile (0.086125ms)
+✔ L6 caps exposure per token at 20 percent (0.049916ms)
+✔ L6 rejects blacklisted symbols unconditionally (0.038458ms)
+✔ L7 blocks trading once the daily loss limit is reached (0.094875ms)
+✔ L7 enforces weekly and monthly loss limits independently (0.049375ms)
+✔ L7 rejects a decision below the minimum confidence (0.058417ms)
+✔ L7 ignores losses older than the monthly window (0.046792ms)
+✔ a fully valid decision passes every level (0.07025ms)
+(node:10937) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama-worktrees/r4-midas-trade-quota/src/lib/trading/slippage-estimator.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama-worktrees/r4-midas-trade-quota/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ slippage is tiered by pair liquidity (0.689041ms)
+✔ slippage grows with the order-to-volume ratio and is capped at 5% (0.10025ms)
+✔ missing volume data assumes high slippage, not zero (0.046583ms)
+✔ taker fees are computed on the notional and round-trip doubles them (0.072291ms)
+✔ profitability check compares expected profit to round-trip costs (0.057625ms)
+✔ execution method escalates with relative order size (0.0675ms)
+✔ invalid order data yields a zero-cost estimate, never a negative one (0.037459ms)
+(node:10938) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama-worktrees/r4-midas-trade-quota/src/lib/trading/trade-quota.stress.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama-worktrees/r4-midas-trade-quota/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+▶ midas trade-quota — stress concurrence
+  ✔ claimDailyTradeUse — N=2 tentatives concurrentes, limite=3 : jamais plus de 3 autorisees (0.80375ms)
+  ✔ claimDailyTradeUse — N=5 tentatives concurrentes, limite=3 : jamais plus de 3 autorisees (0.188708ms)
+  ✔ claimDailyTradeUse — N=10 tentatives concurrentes, limite=3 : jamais plus de 3 autorisees (0.22575ms)
+  ✔ claimDailyTradeUse — N=25 tentatives concurrentes, limite=3 : jamais plus de 3 autorisees (0.365666ms)
+  ✔ enforceMaxPositions — N=2 positions concurrentes, max=3 : jamais plus de 3 gardees ouvertes (0.199916ms)
+  ✔ enforceMaxPositions — N=5 positions concurrentes, max=3 : jamais plus de 3 gardees ouvertes (0.106334ms)
+  ✔ enforceMaxPositions — N=10 positions concurrentes, max=3 : jamais plus de 3 gardees ouvertes (0.145625ms)
+✔ midas trade-quota — stress concurrence (2.632959ms)
+(node:10939) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama-worktrees/r4-midas-trade-quota/src/lib/wallet/withdraw-idempotency.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama-worktrees/r4-midas-trade-quota/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ génère une clé la première fois (0.77875ms)
+✔ réutilise la même clé sur un retry du même montant (bug corrigé) (0.387792ms)
+✔ génère une nouvelle clé si le montant change (nouvelle intention de retrait) (0.112375ms)
+ℹ tests 103
+ℹ suites 1
+ℹ pass 103
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 167.460708

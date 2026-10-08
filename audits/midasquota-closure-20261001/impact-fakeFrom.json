@@ -1,0 +1,64 @@
+{
+  "target": {
+    "id": "Function:src/app/api/legal/my-data/route.test.ts:fakeFrom",
+    "name": "fakeFrom",
+    "type": "Function",
+    "filePath": "src/app/api/legal/my-data/route.test.ts"
+  },
+  "direction": "upstream",
+  "impactedCount": 2,
+  "risk": "LOW",
+  "riskSharedAxes": "LOW",
+  "riskScale": {
+    "comparableAcrossKinds": true,
+    "unusedAxes": []
+  },
+  "epistemic": "exact",
+  "summary": {
+    "direct": 2,
+    "processes_affected": 0,
+    "modules_affected": 1
+  },
+  "byDepthCounts": {
+    "1": 2
+  },
+  "affected_processes": [],
+  "affected_modules": [
+    {
+      "name": "My-data",
+      "hits": 2,
+      "impact": "direct"
+    }
+  ],
+  "byDepth": {
+    "1": [
+      {
+        "depth": 1,
+        "id": "Function:src/app/api/legal/my-data/route.test.ts:fn@65:108.createClient@189:6",
+        "name": "createClient",
+        "filePath": "src/app/api/legal/my-data/route.test.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": []
+      },
+      {
+        "depth": 1,
+        "id": "Function:src/app/api/legal/my-data/route.test.ts:fn@65:108.getLegalServiceClient@202:6",
+        "name": "getLegalServiceClient",
+        "filePath": "src/app/api/legal/my-data/route.test.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": []
+      }
+    ]
+  },
+  "staleness": {
+    "status": "current",
+    "branch": "renfort/r4-midas-trade-quota-race",
+    "lastCommit": "52140baba319d773c2b73b88295069f20f5a3925",
+    "indexedAt": "2026-10-01T11:39:14.387Z",
+    "measuredAgainst": "HEAD"
+  }
+}
+
+  GitNexus Impact (1.6.12)

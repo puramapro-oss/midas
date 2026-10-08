@@ -1,0 +1,34 @@
+{
+  "target": {
+    "id": "Function:src/app/api/cron/reset-counters/route.ts:GET",
+    "name": "GET",
+    "type": "Function",
+    "filePath": "src/app/api/cron/reset-counters/route.ts"
+  },
+  "direction": "upstream",
+  "impactedCount": 0,
+  "risk": "UNKNOWN",
+  "riskSharedAxes": "UNKNOWN",
+  "riskScale": {
+    "comparableAcrossKinds": true,
+    "unusedAxes": []
+  },
+  "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe.",
+  "epistemic": "exact",
+  "summary": {
+    "direct": 0,
+    "processes_affected": 0,
+    "modules_affected": 0
+  },
+  "byDepthCounts": {},
+  "affected_processes": [],
+  "affected_modules": [],
+  "byDepth": {},
+  "staleness": {
+    "status": "current",
+    "branch": "renfort/r4-midas-trade-quota-race",
+    "lastCommit": "52140baba319d773c2b73b88295069f20f5a3925",
+    "indexedAt": "2026-10-01T11:39:14.387Z",
+    "measuredAgainst": "HEAD"
+  }
+}

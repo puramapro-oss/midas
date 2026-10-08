@@ -65,7 +65,7 @@ export async function POST(request: Request) {
     // Fetch profile
     const { data: profile, error: profileError } = await supabase
       .from('profiles')
-      .select('id, plan, role, daily_trades_used, daily_questions_reset_at, paper_trading_until')
+      .select('id, plan')
       .eq('id', user.id)
       .single();
 
@@ -76,19 +76,6 @@ export async function POST(request: Request) {
     // Note D2=A : tout !isPaperTrade est déjà refusé 403 plus haut ; le
     // bloc historique « paper trading obligatoire 7 jours » est devenu
     // inatteignable et a été retiré.
-
-    // Check trade limits (super_admin bypass)
-    if (profile.role !== 'super_admin') {
-      const plan = (profile.plan as MidasPlan) ?? 'free';
-      const limit = PLAN_LIMITS[plan]?.limits.daily_trades ?? 5;
-
-      if ((profile.daily_trades_used ?? 0) >= limit) {
-        return NextResponse.json(
-          { error: 'Limite de trades quotidiens atteinte', limit, used: profile.daily_trades_used },
-          { status: 429 }
-        );
-      }
-    }
 
     // Verify exchange connection belongs to user
     const { data: exchangeConn, error: exchangeError } = await supabase
@@ -106,17 +93,20 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Connexion exchange inactive' }, { status: 400 });
     }
 
-    // Check max positions
+    // Optional fail-fast; authoritative limits are checked with insertion in SQL.
     const plan = (profile.plan as MidasPlan) ?? 'free';
     const maxPositions = PLAN_LIMITS[plan]?.limits.max_positions ?? 3;
 
-    const { count: openPositions } = await supabase
+    const { count: openPositions, error: countError } = await supabase
       .from('trades')
       .select('id', { count: 'exact', head: true })
       .eq('user_id', user.id)
       .eq('status', 'open');
 
-    if ((openPositions ?? 0) >= maxPositions) {
+    if (countError || !Number.isSafeInteger(openPositions) || openPositions == null || openPositions < 0) {
+      return NextResponse.json({ error: 'Positions indisponibles' }, { status: 503 });
+    }
+    if (openPositions >= maxPositions) {
       return NextResponse.json(
         { error: 'Nombre maximum de positions atteint', max: maxPositions },
         { status: 429 }
@@ -148,22 +138,15 @@ export async function POST(request: Request) {
     // Execute trade (paper only, D2=A) through the full Shield pipeline
     const result = await executeTrade(decision, user.id, { quoteAmount });
 
-    if (!result.success) {
+    if (!result.success || !result.trade_id) {
       return NextResponse.json(
         { error: result.error ?? 'Erreur execution trade' },
-        { status: 400 }
+        { status: result.quota_exceeded ? 429 : 400 }
       );
     }
 
-    // Increment daily_trades_used
-    await supabase
-      .from('profiles')
-      .update({
-        daily_trades_used: (profile.daily_trades_used ?? 0) + 1,
-      })
-      .eq('id', user.id);
-
     return NextResponse.json({
+      audit_warning: result.audit_error,
       trade: {
         id: result.trade_id,
         order_id: result.order_id,

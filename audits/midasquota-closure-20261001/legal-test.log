@@ -1,0 +1,20 @@
+(node:10858) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama-worktrees/r4-midas-trade-quota/src/app/api/legal/my-data/route.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama-worktrees/r4-midas-trade-quota/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:10858) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(node:10858) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+(node:10858) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+✔ GET /api/legal/my-data exporte les 7 tables manquantes + 2 trouvees en cours de route, sans secrets (63.818375ms)
+(node:10858) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama-worktrees/r4-midas-trade-quota/src/app/api/legal/my-data/route.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama-worktrees/r4-midas-trade-quota/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 196.95325

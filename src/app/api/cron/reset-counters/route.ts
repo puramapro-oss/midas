@@ -20,50 +20,19 @@ export async function GET(request: Request) {
     const now = new Date();
     const nextReset = new Date(now.getTime() + 24 * 60 * 60 * 1000).toISOString();
 
-    // Reset daily_questions_used and daily_trades_used for all profiles
-    const { data, error } = await adminSupabase
-      .from('profiles')
-      .update({
-        daily_questions_used: 0,
-        daily_trades_used: 0,
-        daily_questions_reset_at: nextReset,
-        daily_trades_reset_at: nextReset,
-      })
-      .lt('daily_questions_reset_at', now.toISOString())
-      .select('id');
-
-    if (error) {
-      // Fallback: reset ALL profiles if the filter fails (e.g., null reset_at)
-      const { data: allData, error: allError } = await adminSupabase
-        .from('profiles')
-        .update({
-          daily_questions_used: 0,
-          daily_trades_used: 0,
-          daily_questions_reset_at: nextReset,
-          daily_trades_reset_at: nextReset,
-        })
-        .gte('daily_questions_used', 0)
+    // Each counter has its own expiry. Never broaden a failed filtered update.
+    const updated = new Set<string>();
+    for (const counter of ['questions', 'trades'] as const) {
+      const { data, error } = await adminSupabase.from('profiles')
+        .update({ [`daily_${counter}_used`]: 0, [`daily_${counter}_reset_at`]: nextReset })
+        .lt(`daily_${counter}_reset_at`, now.toISOString())
         .select('id');
-
-      if (allError) {
-        return NextResponse.json(
-          { error: 'Erreur reset compteurs', details: allError.message },
-          { status: 500 }
-        );
+      if (error || !Array.isArray(data)) {
+        return NextResponse.json({ error: 'Erreur reset compteurs' }, { status: 500 });
       }
-
-      return NextResponse.json({
-        updated: allData?.length ?? 0,
-        mode: 'full_reset',
-        timestamp: now.toISOString(),
-      });
+      for (const row of data) updated.add(row.id);
     }
-
-    return NextResponse.json({
-      updated: data?.length ?? 0,
-      mode: 'selective_reset',
-      timestamp: now.toISOString(),
-    });
+    return NextResponse.json({ updated: updated.size, mode: 'selective_reset', timestamp: now.toISOString() });
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Erreur interne';
     return NextResponse.json({ error: message }, { status: 500 });

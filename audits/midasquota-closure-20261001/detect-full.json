@@ -1,0 +1,1962 @@
+{
+  "summary": {
+    "changed_count": 210,
+    "affected_count": 27,
+    "changed_files": 14,
+    "risk_level": "critical"
+  },
+  "changed_symbols": [
+    {
+      "id": "Const:eslint.config.mjs:eslintConfig",
+      "name": "eslintConfig",
+      "type": "Const",
+      "filePath": "eslint.config.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:next.config.ts:localPackages",
+      "name": "localPackages",
+      "type": "Const",
+      "filePath": "next.config.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:next.config.ts:localAliases",
+      "name": "localAliases",
+      "type": "Const",
+      "filePath": "next.config.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:next.config.ts:workspaceRoot",
+      "name": "workspaceRoot",
+      "type": "Const",
+      "filePath": "next.config.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:next.config.ts:nextConfig",
+      "name": "nextConfig",
+      "type": "Const",
+      "filePath": "next.config.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:next.config.ts:nextConfig.outputFileTracingRoot",
+      "name": "outputFileTracingRoot",
+      "type": "Property",
+      "filePath": "next.config.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:next.config.ts:nextConfig.turbopack",
+      "name": "turbopack",
+      "type": "Property",
+      "filePath": "next.config.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/api/cron/reset-counters/route.ts:GET",
+      "name": "GET",
+      "type": "Function",
+      "filePath": "src/app/api/cron/reset-counters/route.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/api/trade/execute/route.ts:POST",
+      "name": "POST",
+      "type": "Function",
+      "filePath": "src/app/api/trade/execute/route.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/chat/ChatModal.tsx:ChatModal",
+      "name": "ChatModal",
+      "type": "Function",
+      "filePath": "src/components/chat/ChatModal.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/trading/paper-trading-engine.ts:executePaperTrade",
+      "name": "executePaperTrade",
+      "type": "Function",
+      "filePath": "src/lib/trading/paper-trading-engine.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/trading/paper-trading-engine.ts:executePaperTrade.quota_exceeded@120:6",
+      "name": "quota_exceeded",
+      "type": "Property",
+      "filePath": "src/lib/trading/paper-trading-engine.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/trading/paper-trading-engine.ts:executePaperTrade.error@121:6",
+      "name": "error",
+      "type": "Property",
+      "filePath": "src/lib/trading/paper-trading-engine.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Interface:src/lib/trading/pre-trade-simulation.ts:SimulationResult",
+      "name": "SimulationResult",
+      "type": "Interface",
+      "filePath": "src/lib/trading/pre-trade-simulation.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/trading/pre-trade-simulation.ts:SimulationResult.quote_amount",
+      "name": "quote_amount",
+      "type": "Property",
+      "filePath": "src/lib/trading/pre-trade-simulation.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/trading/pre-trade-simulation.ts:simulate",
+      "name": "simulate",
+      "type": "Function",
+      "filePath": "src/lib/trading/pre-trade-simulation.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/trading/pre-trade-simulation.ts:simulate.estimated_slippage_pct@36:65",
+      "name": "estimated_slippage_pct",
+      "type": "Property",
+      "filePath": "src/lib/trading/pre-trade-simulation.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/trading/pre-trade-simulation.ts:simulate.passed@36:13",
+      "name": "passed",
+      "type": "Property",
+      "filePath": "src/lib/trading/pre-trade-simulation.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/trading/pre-trade-simulation.ts:simulate.reasons@36:28",
+      "name": "reasons",
+      "type": "Property",
+      "filePath": "src/lib/trading/pre-trade-simulation.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/trading/pre-trade-simulation.ts:simulate.data_quality_score@37:6",
+      "name": "data_quality_score",
+      "type": "Property",
+      "filePath": "src/lib/trading/pre-trade-simulation.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/trading/pre-trade-simulation.ts:simulate.exchange_ready@37:51",
+      "name": "exchange_ready",
+      "type": "Property",
+      "filePath": "src/lib/trading/pre-trade-simulation.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/trading/pre-trade-simulation.ts:simulate.shield_passed@37:29",
+      "name": "shield_passed",
+      "type": "Property",
+      "filePath": "src/lib/trading/pre-trade-simulation.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/trading/pre-trade-simulation.ts:simulate.capital_usd@82:6",
+      "name": "capital_usd",
+      "type": "Property",
+      "filePath": "src/lib/trading/pre-trade-simulation.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/trading/pre-trade-simulation.ts:simulate.position_size_pct@86:45",
+      "name": "position_size_pct",
+      "type": "Property",
+      "filePath": "src/lib/trading/pre-trade-simulation.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/trading/pre-trade-simulation.ts:simulate.quote_amount@185:4",
+      "name": "quote_amount",
+      "type": "Property",
+      "filePath": "src/lib/trading/pre-trade-simulation.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Interface:src/lib/trading/trade-executor.ts:TradeResult",
+      "name": "TradeResult",
+      "type": "Interface",
+      "filePath": "src/lib/trading/trade-executor.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/trading/trade-executor.ts:TradeResult.audit_error",
+      "name": "audit_error",
+      "type": "Property",
+      "filePath": "src/lib/trading/trade-executor.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/trading/trade-executor.ts:TradeResult.quota_exceeded",
+      "name": "quota_exceeded",
+      "type": "Property",
+      "filePath": "src/lib/trading/trade-executor.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/trading/trade-executor.ts:executeTrade",
+      "name": "executeTrade",
+      "type": "Function",
+      "filePath": "src/lib/trading/trade-executor.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/trading/trade-executor.ts:executeTrade.audit_error@57:31",
+      "name": "audit_error",
+      "type": "Property",
+      "filePath": "src/lib/trading/trade-executor.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/trading/trade-executor.ts:logAudit",
+      "name": "logAudit",
+      "type": "Function",
+      "filePath": "src/lib/trading/trade-executor.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/trading/trade-quota.ts:claimDailyTradeUse",
+      "name": "claimDailyTradeUse",
+      "type": "Function",
+      "filePath": "src/lib/trading/trade-quota.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/trading/trade-quota.ts:claimDailyTradeUse.message@18:31",
+      "name": "message",
+      "type": "Property",
+      "filePath": "src/lib/trading/trade-quota.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/trading/trade-quota.ts:claimDailyTradeUse.statut@18:13",
+      "name": "statut",
+      "type": "Property",
+      "filePath": "src/lib/trading/trade-quota.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/trading/trade-quota.ts:claimDailyTradeUse.message@29:76",
+      "name": "message",
+      "type": "Property",
+      "filePath": "src/lib/trading/trade-quota.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/trading/trade-quota.ts:claimDailyTradeUse.statut@29:58",
+      "name": "statut",
+      "type": "Property",
+      "filePath": "src/lib/trading/trade-quota.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/trading/trade-quota.ts:claimDailyTradeUse.message@42:47",
+      "name": "message",
+      "type": "Property",
+      "filePath": "src/lib/trading/trade-quota.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/trading/trade-quota.ts:claimDailyTradeUse.statut@42:29",
+      "name": "statut",
+      "type": "Property",
+      "filePath": "src/lib/trading/trade-quota.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/trading/trade-quota.ts:EnforceMaxPositionsResult.kept",
+      "name": "kept",
+      "type": "Property",
+      "filePath": "src/lib/trading/trade-quota.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/trading/trade-quota.ts:EnforceMaxPositionsResult.openCount",
+      "name": "openCount",
+      "type": "Property",
+      "filePath": "src/lib/trading/trade-quota.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "TypeAlias:src/lib/trading/trade-quota.ts:EnforceMaxPositionsResult",
+      "name": "EnforceMaxPositionsResult",
+      "type": "TypeAlias",
+      "filePath": "src/lib/trading/trade-quota.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/trading/trade-quota.ts:enforceMaxPositions",
+      "name": "enforceMaxPositions",
+      "type": "Function",
+      "filePath": "src/lib/trading/trade-quota.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/trading/trade-quota.ts:enforceMaxPositions.kept@63:13",
+      "name": "kept",
+      "type": "Property",
+      "filePath": "src/lib/trading/trade-quota.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/trading/trade-quota.ts:enforceMaxPositions.openCount@63:26",
+      "name": "openCount",
+      "type": "Property",
+      "filePath": "src/lib/trading/trade-quota.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:tests/midasquota/atomic-quota.test.mjs:host",
+      "name": "host",
+      "type": "Const",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:tests/midasquota/atomic-quota.test.mjs:config",
+      "name": "config",
+      "type": "Const",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/atomic-quota.test.mjs:config.database",
+      "name": "database",
+      "type": "Property",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/atomic-quota.test.mjs:config.host",
+      "name": "host",
+      "type": "Property",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/atomic-quota.test.mjs:config.port",
+      "name": "port",
+      "type": "Property",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:tests/midasquota/atomic-quota.test.mjs:pool",
+      "name": "pool",
+      "type": "Const",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:tests/midasquota/atomic-quota.test.mjs:account",
+      "name": "account",
+      "type": "Function",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:tests/midasquota/atomic-quota.test.mjs:payload",
+      "name": "payload",
+      "type": "Function",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/atomic-quota.test.mjs:payload.exchange@43:20",
+      "name": "exchange",
+      "type": "Property",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/atomic-quota.test.mjs:payload.is_paper_trade@43:84",
+      "name": "is_paper_trade",
+      "type": "Property",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/atomic-quota.test.mjs:payload.pair@43:38",
+      "name": "pair",
+      "type": "Property",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/atomic-quota.test.mjs:payload.side@43:55",
+      "name": "side",
+      "type": "Property",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/atomic-quota.test.mjs:payload.strategy@43:67",
+      "name": "strategy",
+      "type": "Property",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/atomic-quota.test.mjs:payload.user_id@43:11",
+      "name": "user_id",
+      "type": "Property",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/atomic-quota.test.mjs:payload.entry_price@44:19",
+      "name": "entry_price",
+      "type": "Property",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/atomic-quota.test.mjs:payload.fees@44:97",
+      "name": "fees",
+      "type": "Property",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/atomic-quota.test.mjs:payload.quantity@44:36",
+      "name": "quantity",
+      "type": "Property",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/atomic-quota.test.mjs:payload.quote_amount@44:48",
+      "name": "quote_amount",
+      "type": "Property",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/atomic-quota.test.mjs:payload.status@44:4",
+      "name": "status",
+      "type": "Property",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/atomic-quota.test.mjs:payload.stop_loss@44:66",
+      "name": "stop_loss",
+      "type": "Property",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/atomic-quota.test.mjs:payload.take_profit@44:80",
+      "name": "take_profit",
+      "type": "Property",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:tests/midasquota/atomic-quota.test.mjs:execute",
+      "name": "execute",
+      "type": "Function",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:tests/midasquota/atomic-quota.test.mjs:state",
+      "name": "state",
+      "type": "Function",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:tests/midasquota/atomic-quota.test.mjs:fn@136:56.b@137:2",
+      "name": "b",
+      "type": "Const",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:tests/midasquota/atomic-quota.test.mjs:fn@143:96.from@146:4#1",
+      "name": "from",
+      "type": "Method",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:tests/midasquota/atomic-quota.test.mjs:fn@143:96.from@146:4.user@147:46",
+      "name": "user",
+      "type": "Const",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:tests/midasquota/atomic-quota.test.mjs:fn@143:96.from@146:4.eq@148:54#2",
+      "name": "eq",
+      "type": "Method",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:tests/midasquota/atomic-quota.test.mjs:fn@143:96.from@146:4.select@148:15#1",
+      "name": "select",
+      "type": "Method",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:tests/midasquota/atomic-quota.test.mjs:fn@143:96.from@146:4.single@149:8#0",
+      "name": "single",
+      "type": "Method",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/atomic-quota.test.mjs:fn@143:96.from@146:4.single@149:8.data@149:31",
+      "name": "data",
+      "type": "Property",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:tests/midasquota/atomic-quota.test.mjs:fn@143:96.rpc@152:4#2",
+      "name": "rpc",
+      "type": "Method",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:tests/midasquota/atomic-quota.test.mjs:fn@143:96.rpc@152:4.single@154:14#0",
+      "name": "single",
+      "type": "Method",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/atomic-quota.test.mjs:fn@143:96.rpc@152:4.single@154:14.data@155:22",
+      "name": "data",
+      "type": "Property",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/atomic-quota.test.mjs:fn@143:96.rpc@152:4.single@154:14.error@155:76",
+      "name": "error",
+      "type": "Property",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/atomic-quota.test.mjs:fn@143:96.rpc@152:4.single@154:14.data@156:30",
+      "name": "data",
+      "type": "Property",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/atomic-quota.test.mjs:fn@143:96.rpc@152:4.single@154:14.error@156:40",
+      "name": "error",
+      "type": "Property",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/atomic-quota.test.mjs:fn@143:96.action@164:18",
+      "name": "action",
+      "type": "Property",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/atomic-quota.test.mjs:fn@143:96.entry_price@164:47",
+      "name": "entry_price",
+      "type": "Property",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/atomic-quota.test.mjs:fn@143:96.pair@164:31",
+      "name": "pair",
+      "type": "Property",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/atomic-quota.test.mjs:fn@143:96.position_size_pct@164:92",
+      "name": "position_size_pct",
+      "type": "Property",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/atomic-quota.test.mjs:fn@143:96.stop_loss@164:63",
+      "name": "stop_loss",
+      "type": "Property",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/atomic-quota.test.mjs:fn@143:96.take_profit@164:76",
+      "name": "take_profit",
+      "type": "Property",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/atomic-quota.test.mjs:fn@143:96.agent_results@165:92",
+      "name": "agent_results",
+      "type": "Property",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/atomic-quota.test.mjs:fn@143:96.composite_score@165:53",
+      "name": "composite_score",
+      "type": "Property",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/atomic-quota.test.mjs:fn@143:96.confidence@165:20",
+      "name": "confidence",
+      "type": "Property",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/atomic-quota.test.mjs:fn@143:96.reasoning@165:35",
+      "name": "reasoning",
+      "type": "Property",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/atomic-quota.test.mjs:fn@143:96.risk_reward_ratio@165:72",
+      "name": "risk_reward_ratio",
+      "type": "Property",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/atomic-quota.test.mjs:fn@143:96.strategy@165:4",
+      "name": "strategy",
+      "type": "Property",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:tests/midasquota/execution.test.mjs:root",
+      "name": "root",
+      "type": "Const",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:tests/midasquota/execution.test.mjs:serial",
+      "name": "serial",
+      "type": "Const",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:tests/midasquota/execution.test.mjs:source",
+      "name": "source",
+      "type": "Function",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:tests/midasquota/execution.test.mjs:db",
+      "name": "db",
+      "type": "Function",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:tests/midasquota/execution.test.mjs:db.answer@20:2",
+      "name": "answer",
+      "type": "Function",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:tests/midasquota/execution.test.mjs:db.rpc@24:11#2",
+      "name": "rpc",
+      "type": "Method",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:tests/midasquota/execution.test.mjs:db.rpc@24:11.single@26:12",
+      "name": "single",
+      "type": "Function",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:tests/midasquota/execution.test.mjs:db.from@27:5#1",
+      "name": "from",
+      "type": "Method",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/execution.test.mjs:db.from@27:5.filters@28:27",
+      "name": "filters",
+      "type": "Property",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/execution.test.mjs:db.from@27:5.table@28:20",
+      "name": "table",
+      "type": "Property",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:tests/midasquota/execution.test.mjs:decision",
+      "name": "decision",
+      "type": "Const",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/execution.test.mjs:decision.action",
+      "name": "action",
+      "type": "Property",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/execution.test.mjs:decision.entry_price",
+      "name": "entry_price",
+      "type": "Property",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/execution.test.mjs:decision.pair",
+      "name": "pair",
+      "type": "Property",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/execution.test.mjs:decision.stop_loss",
+      "name": "stop_loss",
+      "type": "Property",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/execution.test.mjs:decision.take_profit",
+      "name": "take_profit",
+      "type": "Property",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/execution.test.mjs:decision.composite_score",
+      "name": "composite_score",
+      "type": "Property",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/execution.test.mjs:decision.confidence",
+      "name": "confidence",
+      "type": "Property",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/execution.test.mjs:decision.position_size_pct",
+      "name": "position_size_pct",
+      "type": "Property",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/execution.test.mjs:decision.reasoning",
+      "name": "reasoning",
+      "type": "Property",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/execution.test.mjs:decision.strategy",
+      "name": "strategy",
+      "type": "Property",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/execution.test.mjs:decision.agent_results",
+      "name": "agent_results",
+      "type": "Property",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/execution.test.mjs:decision.approved_by_shield",
+      "name": "approved_by_shield",
+      "type": "Property",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/execution.test.mjs:decision.risk_reward_ratio",
+      "name": "risk_reward_ratio",
+      "type": "Property",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:tests/midasquota/execution.test.mjs:paper",
+      "name": "paper",
+      "type": "Function",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:tests/midasquota/execution.test.mjs:paper.createServiceClient@42:61",
+      "name": "createServiceClient",
+      "type": "Function",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:tests/midasquota/execution.test.mjs:fn@67:66.createServiceClient@69:6",
+      "name": "createServiceClient",
+      "type": "Function",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/execution.test.mjs:fn@67:66.createServiceClient@69:27.fn@69:36.data@70:44",
+      "name": "data",
+      "type": "Property",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/execution.test.mjs:fn@67:66.createServiceClient@69:27.fn@69:36.data@71:56",
+      "name": "data",
+      "type": "Property",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:tests/midasquota/execution.test.mjs:fn@67:66.fetchKlines@77:6",
+      "name": "fetchKlines",
+      "type": "Function",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:tests/midasquota/execution.test.mjs:fn@82:84.createServiceClient@85:4",
+      "name": "createServiceClient",
+      "type": "Function",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:tests/midasquota/execution.test.mjs:fn@82:84.simulate@86:4",
+      "name": "simulate",
+      "type": "Function",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/execution.test.mjs:fn@82:84.simulate@86:14.passed@86:60",
+      "name": "passed",
+      "type": "Property",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:tests/midasquota/execution.test.mjs:fn@82:84.executePaperTrade@87:4",
+      "name": "executePaperTrade",
+      "type": "Function",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:tests/midasquota/execution.test.mjs:fn@92:64.createServiceClient@95:4",
+      "name": "createServiceClient",
+      "type": "Function",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:tests/midasquota/execution.test.mjs:fn@92:64.simulate@96:4",
+      "name": "simulate",
+      "type": "Function",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:tests/midasquota/execution.test.mjs:fn@92:64.executePaperTrade@97:4",
+      "name": "executePaperTrade",
+      "type": "Function",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:tests/midasquota/execution.test.mjs:fn@102:85.createServiceClient@104:4",
+      "name": "createServiceClient",
+      "type": "Function",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:tests/midasquota/execution.test.mjs:fn@102:85.simulate@105:4",
+      "name": "simulate",
+      "type": "Function",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:tests/midasquota/execution.test.mjs:fn@102:85.executePaperTrade@106:4",
+      "name": "executePaperTrade",
+      "type": "Function",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:tests/midasquota/execution.test.mjs:fn@111:75.json@113:18",
+      "name": "json",
+      "type": "Function",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:tests/midasquota/execution.test.mjs:fn@111:75.createClient@114:4",
+      "name": "createClient",
+      "type": "Function",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:tests/midasquota/execution.test.mjs:fn@119:81.json@124:18",
+      "name": "json",
+      "type": "Function",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:tests/midasquota/execution.test.mjs:fn@119:81.createClient@125:4",
+      "name": "createClient",
+      "type": "Function",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/execution.test.mjs:fn@119:81.createClient@125:17.fn@125:24.data@127:50",
+      "name": "data",
+      "type": "Property",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/execution.test.mjs:fn@119:81.createClient@125:17.fn@125:24.error@127:60",
+      "name": "error",
+      "type": "Property",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/execution.test.mjs:fn@119:81.createClient@125:17.fn@125:24.data@129:14",
+      "name": "data",
+      "type": "Property",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/execution.test.mjs:fn@119:81.createClient@125:17.fn@125:24.error@129:43",
+      "name": "error",
+      "type": "Property",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:tests/midasquota/execution.test.mjs:fn@137:81.client@139:2",
+      "name": "client",
+      "type": "Function",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/execution.test.mjs:fn@137:81.client@139:18.data@140:38",
+      "name": "data",
+      "type": "Property",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/execution.test.mjs:fn@137:81.client@139:18.data@141:46",
+      "name": "data",
+      "type": "Property",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/execution.test.mjs:fn@137:81.client@139:18.data@142:50",
+      "name": "data",
+      "type": "Property",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/execution.test.mjs:fn@137:81.client@139:18.data@143:71",
+      "name": "data",
+      "type": "Property",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/execution.test.mjs:fn@137:81.client@139:18.data@144:12",
+      "name": "data",
+      "type": "Property",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/execution.test.mjs:fn@137:81.client@139:18.error@144:20",
+      "name": "error",
+      "type": "Property",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:tests/midasquota/execution.test.mjs:fn@137:81.createServiceClient@148:4",
+      "name": "createServiceClient",
+      "type": "Function",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:tests/midasquota/execution.test.mjs:fn@137:81.fetchKlines@149:4",
+      "name": "fetchKlines",
+      "type": "Function",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:tests/midasquota/execution.test.mjs:fn@137:81.createServiceClient@151:84",
+      "name": "createServiceClient",
+      "type": "Function",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:tests/midasquota/execution.test.mjs:fn@137:81.createServiceClient@152:73",
+      "name": "createServiceClient",
+      "type": "Function",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:tests/midasquota/execution.test.mjs:routeBody",
+      "name": "routeBody",
+      "type": "Const",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/execution.test.mjs:routeBody.entryPrice",
+      "name": "entryPrice",
+      "type": "Property",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/execution.test.mjs:routeBody.pair",
+      "name": "pair",
+      "type": "Property",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/execution.test.mjs:routeBody.positionSizePct",
+      "name": "positionSizePct",
+      "type": "Property",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/execution.test.mjs:routeBody.side",
+      "name": "side",
+      "type": "Property",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/execution.test.mjs:routeBody.strategy",
+      "name": "strategy",
+      "type": "Property",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/execution.test.mjs:routeBody.exchangeConnectionId",
+      "name": "exchangeConnectionId",
+      "type": "Property",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/execution.test.mjs:routeBody.isPaperTrade",
+      "name": "isPaperTrade",
+      "type": "Property",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/execution.test.mjs:routeBody.stopLoss",
+      "name": "stopLoss",
+      "type": "Property",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/execution.test.mjs:routeBody.takeProfit",
+      "name": "takeProfit",
+      "type": "Property",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:tests/midasquota/execution.test.mjs:fn@160:47.reads@161:4",
+      "name": "reads",
+      "type": "Const",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:tests/midasquota/execution.test.mjs:fn@160:47.client@162:4",
+      "name": "client",
+      "type": "Function",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/execution.test.mjs:fn@160:47.client@162:20.data@163:38",
+      "name": "data",
+      "type": "Property",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/execution.test.mjs:fn@160:47.client@162:20.data@164:50",
+      "name": "data",
+      "type": "Property",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:tests/midasquota/execution.test.mjs:fn@160:47.getUser@167:17",
+      "name": "getUser",
+      "type": "Function",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:tests/midasquota/execution.test.mjs:fn@160:47.cookies@170:20",
+      "name": "cookies",
+      "type": "Function",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:tests/midasquota/execution.test.mjs:fn@160:47.cookies@170:28.getAll@170:39",
+      "name": "getAll",
+      "type": "Function",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:tests/midasquota/execution.test.mjs:fn@160:47.createServerClient@170:55",
+      "name": "createServerClient",
+      "type": "Function",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:tests/midasquota/execution.test.mjs:fn@160:47.json@171:20",
+      "name": "json",
+      "type": "Function",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:tests/midasquota/execution.test.mjs:fn@160:47.executeTrade@172:6",
+      "name": "executeTrade",
+      "type": "Function",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:tests/midasquota/execution.test.mjs:fn@183:75.createServiceClient@186:4",
+      "name": "createServiceClient",
+      "type": "Function",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:tests/midasquota/execution.test.mjs:fn@183:75.simulate@187:4",
+      "name": "simulate",
+      "type": "Function",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:tests/midasquota/execution.test.mjs:fn@183:75.executePaperTrade@188:4",
+      "name": "executePaperTrade",
+      "type": "Function",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/execution.test.mjs:fn@183:75.executePaperTrade@188:22.success@188:64",
+      "name": "success",
+      "type": "Property",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/execution.test.mjs:fn@183:75.executePaperTrade@188:22.trade_id@188:77",
+      "name": "trade_id",
+      "type": "Property",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:tests/midasquota/execution.test.mjs:fn@200:50.createServiceClient@203:6",
+      "name": "createServiceClient",
+      "type": "Function",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/execution.test.mjs:fn@200:50.createServiceClient@203:26.fn@203:33.data@204:40",
+      "name": "data",
+      "type": "Property",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/execution.test.mjs:fn@200:50.createServiceClient@203:26.fn@203:33.data@205:48",
+      "name": "data",
+      "type": "Property",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/execution.test.mjs:fn@200:50.createServiceClient@203:26.fn@203:33.data@206:52",
+      "name": "data",
+      "type": "Property",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:tests/midasquota/execution.test.mjs:fn@200:50.fetchKlines@209:21",
+      "name": "fetchKlines",
+      "type": "Function",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:tests/midasquota/execution.test.mjs:fn@214:73.json@217:18",
+      "name": "json",
+      "type": "Function",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:tests/midasquota/execution.test.mjs:fn@214:73.createClient@218:4",
+      "name": "createClient",
+      "type": "Function",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/execution.test.mjs:fn@214:73.createClient@218:17.fn@218:24.data@218:51",
+      "name": "data",
+      "type": "Property",
+      "filePath": "tests/midasquota/execution.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:tests/midasquota/legacy-quota.test.mjs:client",
+      "name": "client",
+      "type": "Function",
+      "filePath": "tests/midasquota/legacy-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/legacy-quota.test.mjs:client.filters@8:43",
+      "name": "filters",
+      "type": "Property",
+      "filePath": "tests/midasquota/legacy-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/legacy-quota.test.mjs:client.status@8:24",
+      "name": "status",
+      "type": "Property",
+      "filePath": "tests/midasquota/legacy-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/legacy-quota.test.mjs:client.used@8:18",
+      "name": "used",
+      "type": "Property",
+      "filePath": "tests/midasquota/legacy-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/legacy-quota.test.mjs:client.writes@8:32",
+      "name": "writes",
+      "type": "Property",
+      "filePath": "tests/midasquota/legacy-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/legacy-quota.test.mjs:client.state@10:4",
+      "name": "state",
+      "type": "Property",
+      "filePath": "tests/midasquota/legacy-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:tests/midasquota/legacy-quota.test.mjs:client.from@11:4#1",
+      "name": "from",
+      "type": "Method",
+      "filePath": "tests/midasquota/legacy-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:tests/midasquota/legacy-quota.test.mjs:client.from@11:4.select@15:8#0",
+      "name": "select",
+      "type": "Method",
+      "filePath": "tests/midasquota/legacy-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:tests/midasquota/legacy-quota.test.mjs:client.from@11:4.eq@16:8#2",
+      "name": "eq",
+      "type": "Method",
+      "filePath": "tests/midasquota/legacy-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:tests/midasquota/legacy-quota.test.mjs:client.from@11:4.is@17:8#2",
+      "name": "is",
+      "type": "Method",
+      "filePath": "tests/midasquota/legacy-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:tests/midasquota/legacy-quota.test.mjs:client.from@11:4.update@18:8#1",
+      "name": "update",
+      "type": "Method",
+      "filePath": "tests/midasquota/legacy-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:tests/midasquota/legacy-quota.test.mjs:client.from@11:4.single@19:8#0",
+      "name": "single",
+      "type": "Method",
+      "filePath": "tests/midasquota/legacy-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/legacy-quota.test.mjs:client.from@11:4.single@19:8.data@19:34",
+      "name": "data",
+      "type": "Property",
+      "filePath": "tests/midasquota/legacy-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/legacy-quota.test.mjs:client.from@11:4.single@19:8.error@19:75",
+      "name": "error",
+      "type": "Property",
+      "filePath": "tests/midasquota/legacy-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:tests/midasquota/legacy-quota.test.mjs:client.from@11:4.maybeSingle@20:8#0",
+      "name": "maybeSingle",
+      "type": "Method",
+      "filePath": "tests/midasquota/legacy-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/legacy-quota.test.mjs:client.from@11:4.maybeSingle@20:8.data@22:35",
+      "name": "data",
+      "type": "Property",
+      "filePath": "tests/midasquota/legacy-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/legacy-quota.test.mjs:client.from@11:4.maybeSingle@20:8.error@22:47",
+      "name": "error",
+      "type": "Property",
+      "filePath": "tests/midasquota/legacy-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/legacy-quota.test.mjs:client.from@11:4.maybeSingle@20:8.data@24:33",
+      "name": "data",
+      "type": "Property",
+      "filePath": "tests/midasquota/legacy-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/legacy-quota.test.mjs:client.from@11:4.maybeSingle@20:8.error@24:45",
+      "name": "error",
+      "type": "Property",
+      "filePath": "tests/midasquota/legacy-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/legacy-quota.test.mjs:client.from@11:4.maybeSingle@20:8.data@26:19",
+      "name": "data",
+      "type": "Property",
+      "filePath": "tests/midasquota/legacy-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/legacy-quota.test.mjs:client.from@11:4.maybeSingle@20:8.error@26:43",
+      "name": "error",
+      "type": "Property",
+      "filePath": "tests/midasquota/legacy-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:tests/midasquota/legacy-quota.test.mjs:client.from@11:4.then@28:8#2",
+      "name": "then",
+      "type": "Method",
+      "filePath": "tests/midasquota/legacy-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:tests/midasquota/legacy-quota.test.mjs:position",
+      "name": "position",
+      "type": "Const",
+      "filePath": "tests/midasquota/legacy-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/legacy-quota.test.mjs:position.maxPositions",
+      "name": "maxPositions",
+      "type": "Property",
+      "filePath": "tests/midasquota/legacy-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/legacy-quota.test.mjs:position.tradeId",
+      "name": "tradeId",
+      "type": "Property",
+      "filePath": "tests/midasquota/legacy-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/legacy-quota.test.mjs:position.userId",
+      "name": "userId",
+      "type": "Property",
+      "filePath": "tests/midasquota/legacy-quota.test.mjs",
+      "change_type": "touched"
+    }
+  ],
+  "affected_processes": [
+    {
+      "id": "proc_11_post",
+      "name": "POST → FetchCoinGeckoOhlc",
+      "process_type": "cross_community",
+      "step_count": 6,
+      "changed_steps": [
+        {
+          "symbol": "executeTrade",
+          "step": 2
+        },
+        {
+          "symbol": "POST",
+          "step": 1
+        },
+        {
+          "symbol": "simulate",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_13_post",
+      "name": "POST → FetchKlinesWithSource",
+      "process_type": "cross_community",
+      "step_count": 5,
+      "changed_steps": [
+        {
+          "symbol": "executeTrade",
+          "step": 2
+        },
+        {
+          "symbol": "POST",
+          "step": 1
+        },
+        {
+          "symbol": "simulate",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_28_post",
+      "name": "POST → LogAudit",
+      "process_type": "intra_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "logAudit",
+          "step": 3
+        },
+        {
+          "symbol": "executeTrade",
+          "step": 2
+        },
+        {
+          "symbol": "POST",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_95_post",
+      "name": "POST → PairToSymbol",
+      "process_type": "cross_community",
+      "step_count": 6,
+      "changed_steps": [
+        {
+          "symbol": "executeTrade",
+          "step": 2
+        },
+        {
+          "symbol": "POST",
+          "step": 1
+        },
+        {
+          "symbol": "simulate",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_96_post",
+      "name": "POST → ParseBinanceKlines",
+      "process_type": "cross_community",
+      "step_count": 6,
+      "changed_steps": [
+        {
+          "symbol": "executeTrade",
+          "step": 2
+        },
+        {
+          "symbol": "POST",
+          "step": 1
+        },
+        {
+          "symbol": "simulate",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_97_post",
+      "name": "POST → SumLosses",
+      "process_type": "cross_community",
+      "step_count": 6,
+      "changed_steps": [
+        {
+          "symbol": "executeTrade",
+          "step": 2
+        },
+        {
+          "symbol": "POST",
+          "step": 1
+        },
+        {
+          "symbol": "simulate",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_111_post",
+      "name": "POST → Level1PositionSizing",
+      "process_type": "cross_community",
+      "step_count": 5,
+      "changed_steps": [
+        {
+          "symbol": "executeTrade",
+          "step": 2
+        },
+        {
+          "symbol": "POST",
+          "step": 1
+        },
+        {
+          "symbol": "simulate",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_112_post",
+      "name": "POST → Level2ValidateStopLoss",
+      "process_type": "cross_community",
+      "step_count": 5,
+      "changed_steps": [
+        {
+          "symbol": "executeTrade",
+          "step": 2
+        },
+        {
+          "symbol": "POST",
+          "step": 1
+        },
+        {
+          "symbol": "simulate",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_113_post",
+      "name": "POST → Level3TrailingStopReady",
+      "process_type": "cross_community",
+      "step_count": 5,
+      "changed_steps": [
+        {
+          "symbol": "executeTrade",
+          "step": 2
+        },
+        {
+          "symbol": "POST",
+          "step": 1
+        },
+        {
+          "symbol": "simulate",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_114_post",
+      "name": "POST → Level4CheckCircuitBreaker",
+      "process_type": "cross_community",
+      "step_count": 5,
+      "changed_steps": [
+        {
+          "symbol": "executeTrade",
+          "step": 2
+        },
+        {
+          "symbol": "POST",
+          "step": 1
+        },
+        {
+          "symbol": "simulate",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_115_post",
+      "name": "POST → Level5CheckCrashProtection",
+      "process_type": "cross_community",
+      "step_count": 5,
+      "changed_steps": [
+        {
+          "symbol": "executeTrade",
+          "step": 2
+        },
+        {
+          "symbol": "POST",
+          "step": 1
+        },
+        {
+          "symbol": "simulate",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_116_post",
+      "name": "POST → Level6CheckDiversification",
+      "process_type": "cross_community",
+      "step_count": 5,
+      "changed_steps": [
+        {
+          "symbol": "executeTrade",
+          "step": 2
+        },
+        {
+          "symbol": "POST",
+          "step": 1
+        },
+        {
+          "symbol": "simulate",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_139_post",
+      "name": "POST → SimulateSlippage",
+      "process_type": "intra_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "executePaperTrade",
+          "step": 3
+        },
+        {
+          "symbol": "executeTrade",
+          "step": 2
+        },
+        {
+          "symbol": "POST",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_140_post",
+      "name": "POST → RiskManager",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "executeTrade",
+          "step": 2
+        },
+        {
+          "symbol": "POST",
+          "step": 1
+        },
+        {
+          "symbol": "simulate",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_141_post",
+      "name": "POST → CheckDataQuality",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "executeTrade",
+          "step": 2
+        },
+        {
+          "symbol": "POST",
+          "step": 1
+        },
+        {
+          "symbol": "simulate",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_142_post",
+      "name": "POST → EstimateSlippage",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "executeTrade",
+          "step": 2
+        },
+        {
+          "symbol": "POST",
+          "step": 1
+        },
+        {
+          "symbol": "simulate",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_146_chatmodal",
+      "name": "ChatModal → HandleCancel",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "ChatModal",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_147_chatmodal",
+      "name": "ChatModal → UseVoice",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "ChatModal",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_194_post",
+      "name": "POST → FailResult",
+      "process_type": "intra_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "executeTrade",
+          "step": 2
+        },
+        {
+          "symbol": "POST",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_206_chatmodal",
+      "name": "ChatModal → AutoResize",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "ChatModal",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_465_executetrade",
+      "name": "ExecuteTrade → FetchCoinGeckoOhlc",
+      "process_type": "cross_community",
+      "step_count": 5,
+      "changed_steps": [
+        {
+          "symbol": "executeTrade",
+          "step": 1
+        },
+        {
+          "symbol": "simulate",
+          "step": 2
+        }
+      ]
+    },
+    {
+      "id": "proc_467_executetrade",
+      "name": "ExecuteTrade → FetchKlinesWithSource",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "executeTrade",
+          "step": 1
+        },
+        {
+          "symbol": "simulate",
+          "step": 2
+        }
+      ]
+    },
+    {
+      "id": "proc_539_chatmodal",
+      "name": "ChatModal → Cn",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "ChatModal",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_697_post",
+      "name": "POST → CreateServiceClient",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "executePaperTrade",
+          "step": 3
+        },
+        {
+          "symbol": "executeTrade",
+          "step": 2
+        },
+        {
+          "symbol": "POST",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_715_simulate",
+      "name": "Simulate → FetchCoinGeckoOhlc",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "simulate",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_717_simulate",
+      "name": "Simulate → FetchKlinesWithSource",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "simulate",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_914_post",
+      "name": "POST → From",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "executePaperTrade",
+          "step": 3
+        },
+        {
+          "symbol": "executeTrade",
+          "step": 2
+        },
+        {
+          "symbol": "POST",
+          "step": 1
+        }
+      ]
+    }
+  ]
+}
