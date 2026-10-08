@@ -1,7 +1,7 @@
-owner: codex-root/niyama-flotte
-phase: NIYAMA — contre-audit local D1/D2/D4
-last_commit: 5f343a2 — [CODEX] midas: niyama — ferme les parcours crypto promotionnels
-next: audit Claude Code ; suppression contrôlée du code historique dormant uniquement après validation explicite de ce chantier irréversible
-sensible: src/middleware.ts; src/lib/phase.ts; src/lib/ai/system-prompts.ts; routes API de signaux/analyse
-écarts: code historique de trading, Connect et affiliation conservé dans le dépôt mais rendu inaccessible par middleware; aucun script npm test unitaire générique; @anthropic-ai/sdk conserve 1 vulnérabilité modérée sans correctif disponible; task_plan.md contient des preuves historiques obsolètes, conservées comme historique
-déploiement: différé (gel Vercel)
+owner: claude/m4-dashboard-parcours-e2e
+phase: M4 — Interface dashboard + E2E (TERMINÉ, worktree local non mergé)
+last_commit: aafbffe — feat(midas): M4 - parcours dashboard complet + E2E (onboarding a parametres)
+next: intégrer `m4/dashboard-parcours-e2e` dans `main` (aucun conflit textuel attendu avec le chantier M3 en cours : M4 touche src/app/dashboard/{markets,backtesting,paper,settings,settings/exchanges}, src/components/dashboard/PortfolioOverview.tsx, src/components/settings/{NotificationsTab,ProfilTab}.tsx, src/lib/trading/paper-trading.ts(+test), e2e/m4-dashboard-parcours.spec.ts ; M3 touche risk engine/agents/coordinator/vercel.json — fichiers disjoints). Dépendance d'intégration à revalider par l'owner M1 Binance : fix tuple minimal dans src/lib/data/binance.ts:89-91 (prérequis bloquant tsc/build, 0 changement de comportement, cf ERRORS.md). next.config.ts contient un fix monorepoRoot(__dirname) pour builder depuis .worktrees/* — utile à tous les agents en worktree.
+sensible: src/lib/data/binance.ts (fix tuple — scope M1, pas retouché au-delà du prérequis) ; next.config.ts (monorepoRoot, partagé entre agents worktree) ; src/app/api/cron/daily-report/route.schema.test.ts + src/app/api/legal/my-data/route.test.ts (node:test mock exports→namedExports, Node 26)
+écarts: test:unit 108/109 — 1 échec pré-existant hors-scope M4 documenté dans ERRORS.md ; aucun nouvel écart introduit par M4
+déploiement: aucun — worktree local uniquement, 0 push/merge/deploy. Preuves : tsc --noEmit 0 erreur, next build 0 erreur, e2e/m4-dashboard-parcours.spec.ts 32/32 PASS (16 Desktop Chrome + 16 iPhone 14), régression complète antérieure 478/478 PASS (0 fail, 492 skips documentés NIYAMA)
