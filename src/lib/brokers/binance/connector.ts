@@ -6,16 +6,16 @@
 // =============================================================================
 
 import { createExchangeClient } from '@/lib/exchange/ccxt-client';
-import { getBalance, testConnection } from '@/lib/exchange/helpers';
+import { getBalance } from '@/lib/exchange/helpers';
 import { normalizeQuantity } from '@/lib/trading/execution-safety';
 import type { Exchange } from 'ccxt';
 import type { AuditSink } from '../audit.ts';
 import { validateCredentials, type BinanceCredentials } from '../credentials.ts';
-import { BrokerAuthError, BrokerConnectionError, BrokerPrecisionError, BrokerValidationError } from '../errors.ts';
-import type { IdempotencyStore } from '../idempotency.ts';
+import { BrokerConnectionError, BrokerPrecisionError, BrokerValidationError } from '../errors.ts';
+import { generateClientOrderId, type IdempotencyStore } from '../idempotency.ts';
 import { PaperOrderEngine } from '../paper-engine.ts';
 import { createBrokerRateLimiter } from '../rate-limiter.ts';
-import { withRetry } from '../retry.ts';
+import { withRetry, type WithRetryOptions } from '../retry.ts';
 import type {
   AccountSnapshot,
   BrokerConnector,
@@ -26,8 +26,19 @@ import type {
   Position,
   SymbolInfo,
 } from '../types.ts';
+import { mapCcxtError } from './ccxt-errors.ts';
 import type { FillPlanner } from './mock.ts';
 import { DEFAULT_FILL_PLANNER } from './mock.ts';
+
+/** Retries on ccxt failures mapped to our typed taxonomy, never on a raw ccxt error. */
+function withBinanceRetry<T>(fn: (attempt: number) => Promise<T>, options?: WithRetryOptions): Promise<T> {
+  return withRetry(
+    (attempt) => fn(attempt).catch((error: unknown) => {
+      throw mapCcxtError(error);
+    }),
+    options,
+  );
+}
 
 export interface BinanceConnectorOptions {
   userId: string;
@@ -73,8 +84,10 @@ export class BinanceConnector implements BrokerConnector {
 
   async validateCredentials(): Promise<void> {
     const client = this.ensureClient();
-    const ok = await withRetry(() => testConnection(client));
-    if (!ok) throw new BrokerAuthError();
+    // Direct fetchBalance (not the helpers.ts testConnection bool-swallow): we
+    // need the real ccxt error mapped+retried, not a flattened true/false that
+    // would mislabel a transient network blip as bad credentials.
+    await withBinanceRetry(() => client.fetchBalance());
     await this.options.auditSink?.record({
       type: 'credentials_validated',
       brokerKind: 'binance',
@@ -105,7 +118,7 @@ export class BinanceConnector implements BrokerConnector {
   async getAccountSnapshot(): Promise<AccountSnapshot> {
     if (!this.connected) throw new BrokerConnectionError();
     const client = this.ensureClient();
-    const balance = await withRetry(() => getBalance(client));
+    const balance = await withBinanceRetry(() => getBalance(client));
     const currencies = new Set([...Object.keys(balance.total), ...Object.keys(balance.free), ...Object.keys(balance.used)]);
     return {
       brokerKind: 'binance',
@@ -123,7 +136,7 @@ export class BinanceConnector implements BrokerConnector {
 
   private async loadMarket(symbol: string) {
     const client = this.ensureClient();
-    await withRetry(() => client.loadMarkets());
+    await withBinanceRetry(() => client.loadMarkets());
     const market = client.markets?.[symbol];
     if (!market) throw new BrokerValidationError(`Symbole inconnu: ${symbol}`);
     return { client, market };
@@ -146,7 +159,7 @@ export class BinanceConnector implements BrokerConnector {
   async getMarketSnapshot(symbol: string): Promise<MarketSnapshot> {
     if (!this.connected) throw new BrokerConnectionError();
     const client = this.ensureClient();
-    const ticker = await withRetry(() => client.fetchTicker(symbol));
+    const ticker = await withBinanceRetry(() => client.fetchTicker(symbol));
     const last = Number(ticker.last ?? 0);
     if (!Number.isFinite(last) || last <= 0) throw new BrokerConnectionError('Ticker Binance invalide');
     return {
@@ -185,10 +198,28 @@ export class BinanceConnector implements BrokerConnector {
   }
 
   async getPositions(): Promise<Position[]> {
-    return [];
+    if (!this.connected) throw new BrokerConnectionError();
+    const positions: Position[] = [];
+    for (const open of this.engine.getOpenPositions()) {
+      const ticker = await this.getMarketSnapshot(open.symbol);
+      const direction = open.side === 'buy' ? 1 : -1;
+      positions.push({
+        symbol: open.symbol,
+        side: open.side,
+        quantity: open.quantity,
+        entryPrice: open.entryPrice,
+        unrealizedPnl: (ticker.last - open.entryPrice) * open.quantity * direction,
+      });
+    }
+    return positions;
   }
 
   async closePosition(symbol: string): Promise<OrderResult> {
-    throw new BrokerValidationError(`Aucune position ouverte pour ${symbol}`);
+    if (!this.connected) throw new BrokerConnectionError();
+    const open = this.engine.getOpenPosition(symbol);
+    if (!open) throw new BrokerValidationError(`Aucune position ouverte pour ${symbol}`);
+    const closeSide = open.side === 'buy' ? 'sell' : 'buy';
+    const clientOrderId = generateClientOrderId(this.options.userId, `close-${symbol}-${Date.now()}`);
+    return this.placeOrder({ clientOrderId, symbol, side: closeSide, type: 'market', quantity: open.quantity });
   }
 }

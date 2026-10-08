@@ -13,7 +13,15 @@ import type { AuditSink } from './audit.ts';
 import { DuplicateOrderError, BrokerValidationError } from './errors.ts';
 import { InMemoryIdempotencyStore, type IdempotencyStore } from './idempotency.ts';
 import { TokenBucket } from './rate-limiter.ts';
-import type { BrokerKind, Fill, OrderRequest, OrderResult, OrderStatus } from './types.ts';
+import type { BrokerKind, Fill, OrderRequest, OrderResult, OrderStatus, OrderSide } from './types.ts';
+
+/** Net exposure for one symbol, derived from every order's realized fills (any status). */
+export interface AggregatedPosition {
+  symbol: string;
+  side: OrderSide;
+  quantity: number;
+  entryPrice: number;
+}
 
 export interface FillPlanStep {
   quantity: number;
@@ -149,5 +157,38 @@ export class PaperOrderEngine {
     return [...this.orders.values()]
       .filter((order) => order.status === 'submitted' || order.status === 'partially_filled')
       .map((order) => order.symbol);
+  }
+
+  /**
+   * Net exposure per symbol from every realized fill, regardless of the
+   * owning order's final status (a canceled order that partially filled
+   * before cancellation still left real exposure behind).
+   */
+  getOpenPositions(): AggregatedPosition[] {
+    const bySymbol = new Map<string, { net: number; cost: number }>();
+    for (const order of this.orders.values()) {
+      if (order.filledQuantity <= 0 || order.averagePrice === null) continue;
+      const sign = order.side === 'buy' ? 1 : -1;
+      const entry = bySymbol.get(order.symbol) ?? { net: 0, cost: 0 };
+      entry.net += sign * order.filledQuantity;
+      entry.cost += sign * order.filledQuantity * order.averagePrice;
+      bySymbol.set(order.symbol, entry);
+    }
+
+    const positions: AggregatedPosition[] = [];
+    for (const [symbol, { net, cost }] of bySymbol) {
+      if (Math.abs(net) <= 1e-9) continue;
+      positions.push({
+        symbol,
+        side: net > 0 ? 'buy' : 'sell',
+        quantity: Math.abs(net),
+        entryPrice: cost / net,
+      });
+    }
+    return positions;
+  }
+
+  getOpenPosition(symbol: string): AggregatedPosition | null {
+    return this.getOpenPositions().find((position) => position.symbol === symbol) ?? null;
   }
 }
