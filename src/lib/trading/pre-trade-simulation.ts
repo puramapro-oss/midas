@@ -7,7 +7,7 @@ import type { CoordinatorDecision } from '@/lib/agents/types';
 import { createServiceClient } from '@/lib/supabase/server';
 import { RiskManager, type UserProfile, type OpenPosition, type TradeHistory } from './risk-manager';
 import { fetchKlines } from '@/lib/exchange/binance-public';
-import { checkIdempotency } from './idempotency';
+import { checkIdempotency, clearIdempotency } from './idempotency';
 import { checkKillSwitch, checkDecisionLatency, checkPriceStaleness, checkIdempotencyResult } from './execution-gates';
 
 export interface SimulationResult {
@@ -54,6 +54,11 @@ export async function simulate(
 
   // 0.b Latence décision→exécution et idempotence — seulement pertinents
   //     pour une décision actionnable (hold est rejeté plus bas de toute façon).
+  // Si CE call pose un slot fraîchement (pas déjà un doublon) mais que la
+  // simulation échoue plus bas pour une autre raison (shield, exchange...),
+  // le slot est libéré en fin de fonction : un retry légitime sous 5min ne
+  // doit pas être traité comme doublon par un trade qui n'a jamais exécuté.
+  let idempotencySlotAction: 'buy' | 'sell' | null = null;
   if (decision.action !== 'hold') {
     const latencyCheck = checkDecisionLatency(decision.created_at, Date.now());
     if (!latencyCheck.passed) reasons.push(latencyCheck.reason);
@@ -64,6 +69,7 @@ export async function simulate(
     } catch {
       duplicateOrUnknown = true;
     }
+    if (!duplicateOrUnknown) idempotencySlotAction = decision.action;
     const idempotencyCheck = checkIdempotencyResult(duplicateOrUnknown);
     if (!idempotencyCheck.passed) reasons.push(idempotencyCheck.reason);
   }
@@ -194,6 +200,14 @@ export async function simulate(
   // 6. Validate action coherence
   if (decision.action === 'hold') {
     reasons.push('Decision action is "hold" — nothing to execute');
+  }
+
+  if (idempotencySlotAction && reasons.length > 0) {
+    try {
+      await clearIdempotency(userId, decision.pair, idempotencySlotAction);
+    } catch {
+      // best-effort — si la purge échoue, le slot expire seul après 5min
+    }
   }
 
   return {

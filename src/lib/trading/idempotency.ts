@@ -3,10 +3,24 @@
 // Prevent duplicate trade execution using Redis with 5-minute buckets
 // =============================================================================
 
-import { redis } from '@/lib/cache/upstash';
+import { redis as defaultRedis } from '../cache/upstash.ts';
 
 const IDEMPOTENCY_TTL_SECONDS = 300; // 5 minutes
 const KEY_PREFIX = 'midas:idempotency:';
+
+// Sous-ensemble du client Redis utilisé — injectable pour les tests (pas de
+// mock réseau), le call-site réel (pre-trade-simulation.ts) ne passe jamais
+// ce 4e argument et utilise donc toujours le vrai client Upstash.
+export interface IdempotencyRedisClient {
+  incr(key: string): Promise<number>;
+  expire(key: string, seconds: number): Promise<unknown>;
+  del(key: string): Promise<unknown>;
+}
+
+function idempotencyKey(userId: string, pair: string, side: 'buy' | 'sell'): string {
+  const bucket = Math.floor(Date.now() / (IDEMPOTENCY_TTL_SECONDS * 1000));
+  return `${KEY_PREFIX}${userId}:${pair}:${side}:${bucket}`;
+}
 
 /**
  * Check if a trade has already been submitted recently.
@@ -18,17 +32,17 @@ const KEY_PREFIX = 'midas:idempotency:';
 export async function checkIdempotency(
   userId: string,
   pair: string,
-  side: 'buy' | 'sell'
+  side: 'buy' | 'sell',
+  client: IdempotencyRedisClient = defaultRedis
 ): Promise<boolean> {
-  const bucket = Math.floor(Date.now() / (IDEMPOTENCY_TTL_SECONDS * 1000));
-  const key = `${KEY_PREFIX}${userId}:${pair}:${side}:${bucket}`;
+  const key = idempotencyKey(userId, pair, side);
 
   // INCR returns 1 on first call (key created), > 1 if already exists
-  const count = await redis.incr(key);
+  const count = await client.incr(key);
 
   if (count === 1) {
     // First time — set expiry and allow
-    await redis.expire(key, IDEMPOTENCY_TTL_SECONDS);
+    await client.expire(key, IDEMPOTENCY_TTL_SECONDS);
     return false; // No duplicate
   }
 
@@ -57,9 +71,8 @@ export function generateIdempotencyKey(
 export async function clearIdempotency(
   userId: string,
   pair: string,
-  side: 'buy' | 'sell'
+  side: 'buy' | 'sell',
+  client: IdempotencyRedisClient = defaultRedis
 ): Promise<void> {
-  const bucket = Math.floor(Date.now() / (IDEMPOTENCY_TTL_SECONDS * 1000));
-  const key = `${KEY_PREFIX}${userId}:${pair}:${side}:${bucket}`;
-  await redis.del(key);
+  await client.del(idempotencyKey(userId, pair, side));
 }
