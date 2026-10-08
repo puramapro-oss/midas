@@ -906,9 +906,13 @@ traités là, non redupliqués ici). D2=A (paper-only) intact, `check-niyama-dec
   par exécution. À valider sur base jetable avant application VPS.
 - Kill-switch : backend complet (DB+RPC+API) mais aucune UI dashboard pour le basculer
   — opérable aujourd'hui via `curl`/appel API direct par le super_admin uniquement.
-- Idempotence Redis consomme le slot même si le trade est ensuite rejeté par un autre
-  gate (L1 etc.) — un retry légitime dans les 5min sur la même paire/side sera traité
-  comme doublon. Choix délibéré (incertitude = pas d'exécution) mais à surveiller en usage réel.
+- ~~Idempotence Redis consomme le slot même si le trade est ensuite rejeté~~ **CORRIGÉ
+  2026-10-09** : `simulate()` appelle désormais `clearIdempotency()` (déjà présent dans
+  `idempotency.ts` mais jamais câblé) quand le slot a été posé par CE call ET que la
+  simulation échoue pour une autre raison — un retry légitime sous 5min n'est plus
+  bloqué. `checkIdempotency`/`clearIdempotency` prennent un client injectable (défaut
+  Redis réel) — 8 tests `idempotency.test.ts` (dédup, isolation, concurrence, libération),
+  tous PASS sous vitest (`@/` non résoluble par `node --test`, cf ERRORS.md 2026-10-07).
 - `risk-levels.ts` passe à 366 lignes (>300, anti-pattern) — fonctions pures petites et
   testées individuellement, split L1-4/L5-9 à faire dans un futur passage.
 - Drawdown L9 = fenêtre glissante 30j (historique déjà fetché par L4/L7), pas depuis la
