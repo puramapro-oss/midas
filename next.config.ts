@@ -8,6 +8,21 @@ const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 // hors du dossier de l'app — piège SMARANA (PIEGES.md 2026-08-23) : transpilePackages +
 // externalDir + outputFileTracingRoot + turbopack.root + resolveAlias, sinon
 // `Module not found` malgré un tsc propre (rencontré 9x sur les pilotes précédents).
+//
+// Depuis un `git worktree` (ex. .worktrees/<nom>/), __dirname pointe sous
+// .worktrees/, donc un simple ".." atterrit sur .worktrees/ au lieu du vrai
+// monorepo racine (packages/ n'y est atteignable que via le symlink
+// .worktrees/packages -> ../packages, que Turbopack refuse de suivre : "points
+// out of the filesystem root"). On neutralise le segment .worktrees/<nom> pour
+// retrouver la racine réelle, sans changer le calcul depuis le checkout principal.
+function monorepoRoot(appDir: string): string {
+  const segments = appDir.split(path.sep);
+  const worktreesIdx = segments.lastIndexOf('.worktrees');
+  if (worktreesIdx !== -1) {
+    return path.join(segments.slice(0, worktreesIdx).join(path.sep), '..');
+  }
+  return path.join(appDir, '..');
+}
 
 // CSP : production stricte. En dev, HMR (ws://), React-refresh ('unsafe-eval')
 // et les fetch http localhost exigent une politique permissive — on ne durcit
@@ -61,9 +76,9 @@ const nextConfig: NextConfig = {
   experimental: {
     externalDir: true,
   },
-  outputFileTracingRoot: path.join(__dirname, ".."),
+  outputFileTracingRoot: monorepoRoot(__dirname),
   turbopack: {
-    root: path.join(__dirname, ".."),
+    root: monorepoRoot(__dirname),
     resolveAlias: {
       "@purama/retention": "../packages/purama-retention/src/index.ts",
       "@purama/antifraud": "../packages/purama-antifraud/src/index.ts",

@@ -106,10 +106,10 @@ test(
       };
 
       mock.module('@supabase/supabase-js', {
-        exports: { createClient: () => fakeSupabaseClient },
+        namedExports: { createClient: () => fakeSupabaseClient },
       });
       mock.module('@/lib/cron-auth', {
-        exports: { assertCronAuth: () => null },
+        namedExports: { assertCronAuth: () => null },
       });
 
       const { GET } = await import('./route.ts');

@@ -917,3 +917,105 @@ traités là, non redupliqués ici). D2=A (paper-only) intact, `check-niyama-dec
   testées individuellement, split L1-4/L5-9 à faire dans un futur passage.
 - Drawdown L9 = fenêtre glissante 30j (historique déjà fetché par L4/L7), pas depuis la
   création du compte — nécessiterait une requête d'historique illimité, compromis documenté.
+
+## Mission M4 — Dashboard + parcours E2E (2026-10-07) ✅ local, branche isolée
+
+**Contexte** : audit préalable (fork) + lecture directe du code ont montré que le parcours demandé
+(onboarding→compte simulé→préférences/risque→dashboard→marché→analyse→décision→paper
+trade→position→clôture→historique→performance→paramètres) était en réalité : onboarding OK,
+`/dashboard/markets` et `/dashboard/backtesting` 100% statiques (routes API réelles jamais
+appelées), `/api/paper/trades` GET-only (impossible d'ouvrir/clôturer), `/dashboard/settings`
+identité hardcodée "Tissma" affichée à tous + aucune persistance, `/dashboard/settings/exchanges`
+(page morte, neutralisée middleware) contenait un vrai formulaire de clés API réelles.
+
+**Découverte critique en démarrant** : un autre processus (mission M3, risk hardening) modifiait
+EN TEMPS RÉEL `src/lib/trading/*`, `src/lib/agents/*`, `src/lib/ai/coordinator.ts`, `vercel.json`
+dans le checkout partagé pendant que je travaillais — confirmé par deux `git diff --stat`
+successifs montrant des fichiers différents à quelques secondes d'écart. Tout le travail M4 a été
+déplacé vers un worktree dédié (`.worktrees/m4-dashboard-parcours-e2e`, branche
+`m4/dashboard-parcours-e2e`) après avoir restauré `main` intact (aucun fichier de leur travail
+touché). Voir ERRORS.md pour le détail et le pattern à systématiser.
+
+**10 features livrées** :
+1. Fix prérequis bloquant tsc/build (tuple binance.ts + mock.module `exports`→`namedExports`,
+   bug confirmé par AUDIT-M5-FINAL.md du jour) — commit isolé avant tout le reste.
+2. `/dashboard/markets` câblé à `/api/market/prices`+`/api/market/candles` (sparkline
+   best-effort par paire), loading/error/empty réels, colonne "Signal IA" directionnelle
+   retirée (D2=A) → "Volatilité" neutre (Stable/Modérée/Volatil, badges non-directionnels).
+3. `/dashboard/backtesting` câblé à `/api/backtest/run` (vrais moteurs `strategies/*` +
+   `backtest-engine.ts`, intouchés) — upsell plan Pro sur 403, message dédié sur 503
+   (historique insuffisant), empty-state si 0 trade généré. `strategyOptions`/`periodOptions`
+   alignées sur les valeurs réellement supportées par l'API (retrait de "breakout"/"2 ans").
+4. Nouvelles routes `POST /api/paper/trades` (ouverture, prix réel) + `POST
+   /api/paper/trades/[id]/close` (clôture, PnL réel) — plafond 10 positions ouvertes,
+   503 explicite si prix indisponible. Calculs extraits en pur `src/lib/trading/paper-trading.ts`
+   (ne duplique aucun moteur M1-M3), testés unitairement.
+5. `/dashboard/paper` : formulaire d'ouverture + bouton de clôture par position branchés sur F4,
+   retrait du lien mort vers un toggle "Paramètres" inexistant et de la phrase contredisant
+   NIYAMA ("avant de la passer en live").
+6. `/dashboard/settings` : identité réelle via `useAuth()` (plus de "Tissma" hardcodé affiché à
+   tous), `handleSave` fait un vrai `supabase.from('profiles').update(...)` (risk_profile,
+   max_loss_daily, auto_trade_enabled, shield_active, notification_email/push/sms — toutes
+   colonnes DB déjà existantes), erreur affichée si échec. Préférences sans colonne DB (SL/TP
+   défaut, interface) persistées en localStorage (honnête, pas de fausse promesse de sync
+   serveur). `NotificationsTab` réduit aux 3 canaux réellement persistés (suppression de 4
+   toggles sans aucune backing, cf anti-pattern "bouton mort").
+7. `/dashboard/settings/exchanges` : formulaire de clés API réelles remplacé par un écran
+   "Compte simulé actif" (cohérent avec la promesse "aucune clé réelle" même si la route est
+   déjà neutralisée par le middleware — défense en profondeur). `PortfolioOverview.tsx`
+   (composant orphelin, 0 caller, même défaut via `useExchange`) corrigé par cohérence.
+8. Pass a11y : aria-label sur tous les boutons icône-seule touchés (refresh marché mobile,
+   fermeture formulaire paper, retour settings/exchanges), boutons morts (upload avatar, 2FA)
+   rendus `disabled`+explicites plutôt que des clics silencieux sans effet.
+9. 3 fichiers découpés pour respecter `max-lines` eslint (300) après le câblage réel :
+   markets→MarketsTable.tsx, backtesting→BacktestResults.tsx, paper→PaperOpenForm.tsx+
+   PaperTradesTable.tsx.
+10. Tests : `src/lib/trading/paper-trading.test.ts` (9/9, node:test, calculs purs ouverture/
+    clôture — quantité, direction SL/TP long/short, PnL+frais long/short, division par zéro) ;
+    `e2e/m4-dashboard-parcours.spec.ts` (32/32, Desktop Chrome + iPhone 14) — contrats
+    auth-gate pour chaque page/route touchée + routes marché publiques réelles (CoinGecko/
+    Binance gratuits sans clé, tolérants 502/504 amont).
+
+**Limitation documentée (pas une régression)** : aucune E2E authentifiée réelle n'existe dans ce
+repo (confirmé par grep exhaustif — zéro `signInWithPassword`/`storageState`/`TEST_USER_*` dans
+tout `e2e/`) car `middleware.ts` revalide le JWT en réseau via `supabase.auth.getUser()` (SSR
+Supabase volontaire, pas un bug) — impossible à mocker côté navigateur Playwright sans vrai
+compte Supabase (hors scope : clé réelle + effet de bord sur service partagé). Les flux
+ouverture/clôture/réglages sont donc couverts par unit tests (calcul) + contrat E2E (gates), pas
+par un clic bout-en-bout en navigateur. Gap pré-existant à tout le repo, pas spécifique à M4.
+
+**Bonus trouvé en route** : `next.config.ts` calculait `outputFileTracingRoot`/`turbopack.root`
+via `path.join(__dirname, "..")`, correct depuis le checkout principal mais faux depuis un
+`git worktree` (`.worktrees/<nom>/..` = `.worktrees/`, pas la racine du monorepo contenant
+`packages/`) — Turbopack refusait alors de suivre le symlink `.worktrees/packages` ("points out
+of the filesystem root"), cassant `next build` ET `next dev` pour toute page impactant
+`@purama/antifraud`/`retention`/`entraide`/`smarana` (landing, /login, pages légales, webhook
+Stripe — aucune des pages M4). Pré-existant, documenté dans le fichier lui-même ("piège
+SMARANA... rencontré 9x sur les pilotes précédents") mais jamais corrigé. Fix : nouvelle fonction
+`monorepoRoot()` qui détecte un segment `.worktrees` dans le chemin et neutralise la bonne
+profondeur avant le `..` — comportement identique depuis le checkout principal (pas de `.worktrees`
+dans le chemin → même calcul qu'avant), corrigé depuis un worktree. **Bénéficie à toute session
+future travaillant en worktree sur ce repo**, pas seulement M4.
+
+**Gates finaux (après le fix monorepoRoot)** :
+- tsc --noEmit : 0 erreur
+- eslint src/ : 0 erreur
+- next build : 0 erreur (toutes les routes M4 enregistrées, `/api/paper/trades/[id]/close` inclus)
+- test:unit : 108/109 (1 échec pré-existant `src/lib/data/binance.test.ts`, bug de résolution
+  `@/` sous node:test sans le loader custom, jamais touché par M4, cf ERRORS.md)
+- E2E M4 dédié (`e2e/m4-dashboard-parcours.spec.ts`) : **32/32** (Desktop Chrome + iPhone 14)
+- E2E régression complète : **478/478 passed, 0 failed, 492 skipped** (246×2 viewports, skips
+  documentés "PROD gelée pré-NIYAMA", identiques à la baseline historique) — **0 régression**,
+  et les 12 échecs initiaux (cause monorepoRoot, zones hors M4) sont résolus par le fix ci-dessus.
+
+**Commit** : isolé sur branche `m4/dashboard-parcours-e2e` (worktree dédié), aucun push, aucun
+déploiement.
+
+## Mission M6 — Intégration finale M2+M3+M4 (chef, 2026-10-09)
+Fusion réelle `feat/m2-midas-broker-connectors` (103843a) + `m4/dashboard-parcours-e2e`
+(aafbffe) dans `fix/midas-m3-risk-engine-security-20261007` (= base M3). M1
+(`feat/m1-midas-trading-core-hardening`) et `renfort/r4-midas-trade-quota-race` **non
+fusionnés** — conflit réel non résolu sur `src/lib/trading/pre-trade-simulation.ts` (+
+`idempotency.ts`/`idempotency.test.ts`/`risk-manager.test.ts`/`ERRORS.md` pour M1). Détail
+complet, preuves et blocages exacts : `AUDIT-M6-INTEGRATION-GLOBALE.md` et
+`CERTIFICATION-M6-FINALE.md`.
