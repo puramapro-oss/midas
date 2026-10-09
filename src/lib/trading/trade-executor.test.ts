@@ -210,3 +210,37 @@ test('a thrown error from the simulation pipeline clears the lock and returns a 
   assert.match(result.error ?? '', /boom: database unreachable/);
   assert.equal(cleared, true);
 });
+
+test('a non-throwing paper execution failure (e.g. invalid quantity) still clears the lock', async (t) => {
+  // paper-trading-engine.ts returns { success: false, ... } without throwing
+  // in several real cases (invalid quantity, insert error...) — a distinct
+  // code path from the thrown-error test above, and previously untested.
+  const supabase = mockSupabase();
+  let cleared = false;
+
+  t.mock.module('@/lib/supabase/server', { exports: { createServiceClient: () => supabase } });
+  t.mock.module('./pre-trade-simulation', {
+    exports: { simulate: async () => ({ passed: true, reasons: [] }) },
+  });
+  t.mock.module('./paper-trading-engine', {
+    exports: {
+      executePaperTrade: async () => ({
+        success: false, trade_id: null, order_id: null, executed_price: 0, executed_quantity: 0,
+        fees: 0, slippage_pct: 0, is_paper: true, error: 'Invalid quantity', timestamp: Date.now(),
+      }),
+    },
+  });
+  t.mock.module('./idempotency', {
+    exports: {
+      checkIdempotency: async () => false,
+      clearIdempotency: async () => { cleared = true; },
+    },
+  });
+
+  const { executeTrade } = await import(`./trade-executor.ts?case=${6}`);
+  const result = await executeTrade(baseDecision(), 'user-6');
+
+  assert.equal(result.success, false);
+  assert.equal(result.error, 'Invalid quantity');
+  assert.equal(cleared, true, 'a non-thrown paper execution failure must also release the idempotency lock');
+});
