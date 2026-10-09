@@ -10,7 +10,7 @@
 import type { AuditSink } from '../audit.ts';
 import { validateCredentials, type FundedNextCredentials } from '../credentials.ts';
 import { BrokerAuthError, BrokerConnectionError, BrokerPrecisionError, BrokerTimeoutError, BrokerValidationError } from '../errors.ts';
-import type { IdempotencyStore } from '../idempotency.ts';
+import { generateClientOrderId, type IdempotencyStore } from '../idempotency.ts';
 import { PaperOrderEngine } from '../paper-engine.ts';
 import { createBrokerRateLimiter } from '../rate-limiter.ts';
 import { withRetry } from '../retry.ts';
@@ -192,10 +192,28 @@ export class FundedNextConnector implements BrokerConnector {
   }
 
   async getPositions(): Promise<Position[]> {
-    return [];
+    if (!this.connected) throw new BrokerConnectionError();
+    const positions: Position[] = [];
+    for (const open of this.engine.getOpenPositions()) {
+      const ticker = await this.getMarketSnapshot(open.symbol);
+      const direction = open.side === 'buy' ? 1 : -1;
+      positions.push({
+        symbol: open.symbol,
+        side: open.side,
+        quantity: open.quantity,
+        entryPrice: open.entryPrice,
+        unrealizedPnl: (ticker.last - open.entryPrice) * open.quantity * direction,
+      });
+    }
+    return positions;
   }
 
   async closePosition(symbol: string): Promise<OrderResult> {
-    throw new BrokerValidationError(`Aucune position ouverte pour ${symbol}`);
+    if (!this.connected) throw new BrokerConnectionError();
+    const open = this.engine.getOpenPosition(symbol);
+    if (!open) throw new BrokerValidationError(`Aucune position ouverte pour ${symbol}`);
+    const closeSide = open.side === 'buy' ? 'sell' : 'buy';
+    const clientOrderId = generateClientOrderId(this.options.userId, `close-${symbol}-${Date.now()}`);
+    return this.placeOrder({ clientOrderId, symbol, side: closeSide, type: 'market', quantity: open.quantity });
   }
 }
