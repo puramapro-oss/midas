@@ -244,3 +244,35 @@ test('a non-throwing paper execution failure (e.g. invalid quantity) still clear
   assert.equal(result.error, 'Invalid quantity');
   assert.equal(cleared, true, 'a non-thrown paper execution failure must also release the idempotency lock');
 });
+
+test('checkIdempotency throwing (store outage) fails closed — never executes a trade', async (t) => {
+  // If the idempotency store (Redis) is unreachable, checkIdempotency rejects
+  // instead of resolving. The outer try/catch in executeTrade must treat this
+  // the same as any other pre-execution failure: block the trade rather than
+  // silently proceeding as if it were not a duplicate.
+  const supabase = mockSupabase();
+  let simulateCalls = 0;
+  let paperCalls = 0;
+
+  t.mock.module('@/lib/supabase/server', { exports: { createServiceClient: () => supabase } });
+  t.mock.module('./pre-trade-simulation', {
+    exports: { simulate: async () => { simulateCalls++; return { passed: true, reasons: [] }; } },
+  });
+  t.mock.module('./paper-trading-engine', {
+    exports: { executePaperTrade: async () => { paperCalls++; throw new Error('must not be called'); } },
+  });
+  t.mock.module('./idempotency', {
+    exports: {
+      checkIdempotency: async () => { throw new Error('Redis unavailable'); },
+      clearIdempotency: async () => {},
+    },
+  });
+
+  const { executeTrade } = await import(`./trade-executor.ts?case=${7}`);
+  const result = await executeTrade(baseDecision(), 'user-7');
+
+  assert.equal(result.success, false);
+  assert.match(result.error ?? '', /Redis unavailable/);
+  assert.equal(simulateCalls, 0, 'simulation must not run when the idempotency check itself fails');
+  assert.equal(paperCalls, 0, 'paper execution must not run when the idempotency check itself fails');
+});
