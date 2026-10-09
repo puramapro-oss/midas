@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { MockBinanceConnector } from './mock.ts';
 import { InMemoryAuditSink } from '../audit.ts';
 import { generateClientOrderId, InMemoryIdempotencyStore } from '../idempotency.ts';
-import { DuplicateOrderError, BrokerConnectionError, BrokerPrecisionError, BrokerAuthError } from '../errors.ts';
+import { DuplicateOrderError, BrokerConnectionError, BrokerPrecisionError, BrokerAuthError, BrokerValidationError } from '../errors.ts';
 
 const CREDS = { apiKey: 'a'.repeat(20), secret: 'b'.repeat(20), testnet: true };
 
@@ -27,15 +27,29 @@ test('E2E compte→ordre paper→suivi→fermeture→reconciliation (Binance moc
   const tracked = await connector.getOrder(clientOrderId);
   assert.equal(tracked.status, 'filled');
 
-  // "Fermeture": no open position left to close once filled.
+  // Synchronisation: the filled buy opened a real position, visible via getPositions().
+  const positions = await connector.getPositions();
+  assert.equal(positions.length, 1);
+  assert.equal(positions[0].symbol, 'BTC/USDT');
+  assert.equal(positions[0].side, 'buy');
+  assert.equal(positions[0].quantity, 0.01);
+
+  // Fermeture: closing the position submits the opposite sell and flattens it.
+  const closeResult = await connector.closePosition('BTC/USDT');
+  assert.equal(closeResult.side, 'sell');
+  assert.equal(closeResult.status, 'filled');
+  assert.equal((await connector.getPositions()).length, 0);
+
+  // No position left: a second close is rejected, not silently re-executed.
   await assert.rejects(connector.closePosition('BTC/USDT'));
 
   // Reconciliation check: a later fetch of the same order must still agree with itself.
   const refetched = await connector.getOrder(clientOrderId);
   assert.deepEqual(refetched, tracked);
 
-  assert.ok(audit.getEventsByType('order_submitted').length === 1);
-  assert.ok(audit.getEventsByType('fill_received').length === 1);
+  // 2 orders submitted/filled: the opening buy and the closing sell.
+  assert.ok(audit.getEventsByType('order_submitted').length === 2);
+  assert.ok(audit.getEventsByType('fill_received').length === 2);
 });
 
 test('partial fill then completion is tracked through two fill events', async () => {
@@ -105,10 +119,73 @@ test('calls before connect() fail closed with BrokerConnectionError', async () =
   const connector = new MockBinanceConnector(CREDS, { userId: 'user-1' });
   await assert.rejects(connector.getAccountSnapshot(), BrokerConnectionError);
   await assert.rejects(connector.getMarketSnapshot('BTC/USDT'), BrokerConnectionError);
+  await assert.rejects(connector.getPositions(), BrokerConnectionError);
+  await assert.rejects(connector.closePosition('BTC/USDT'), BrokerConnectionError);
   await assert.rejects(
     connector.placeOrder({ clientOrderId: 'x', symbol: 'BTC/USDT', side: 'buy', type: 'market', quantity: 0.01 }),
     BrokerConnectionError,
   );
+});
+
+test('getPositions nets multiple fills on the same symbol into one average entry price', async () => {
+  const connector = new MockBinanceConnector(CREDS, { userId: 'user-1' });
+  await connector.connect();
+
+  await connector.placeOrder({
+    clientOrderId: generateClientOrderId('user-1', 'd1'),
+    symbol: 'BTC/USDT',
+    side: 'buy',
+    type: 'market',
+    quantity: 0.01,
+    price: 60_000,
+  });
+  await connector.placeOrder({
+    clientOrderId: generateClientOrderId('user-1', 'd2'),
+    symbol: 'BTC/USDT',
+    side: 'buy',
+    type: 'market',
+    quantity: 0.02,
+    price: 63_000,
+  });
+
+  const positions = await connector.getPositions();
+  assert.equal(positions.length, 1);
+  assert.equal(positions[0].quantity, 0.03);
+  // Volume-weighted average: (0.01*60000 + 0.02*63000) / 0.03 = 62000
+  assert.ok(Math.abs(positions[0].entryPrice - 62_000) < 1e-6);
+});
+
+test('a sell larger than the open long flips the net position to short', async () => {
+  const connector = new MockBinanceConnector(CREDS, { userId: 'user-1' });
+  await connector.connect();
+
+  await connector.placeOrder({
+    clientOrderId: generateClientOrderId('user-1', 'd1'),
+    symbol: 'BTC/USDT',
+    side: 'buy',
+    type: 'market',
+    quantity: 0.01,
+    price: 60_000,
+  });
+  await connector.placeOrder({
+    clientOrderId: generateClientOrderId('user-1', 'd2'),
+    symbol: 'BTC/USDT',
+    side: 'sell',
+    type: 'market',
+    quantity: 0.03,
+    price: 61_000,
+  });
+
+  const positions = await connector.getPositions();
+  assert.equal(positions.length, 1);
+  assert.equal(positions[0].side, 'sell');
+  assert.ok(Math.abs(positions[0].quantity - 0.02) < 1e-9);
+});
+
+test('closing a position with no open quantity is rejected, not silently executed', async () => {
+  const connector = new MockBinanceConnector(CREDS, { userId: 'user-1' });
+  await connector.connect();
+  await assert.rejects(connector.closePosition('BTC/USDT'), BrokerValidationError);
 });
 
 test('rejected credentials surface as BrokerAuthError and never connect', async () => {
