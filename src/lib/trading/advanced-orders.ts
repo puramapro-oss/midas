@@ -34,7 +34,14 @@ export function createScaleInPlan(
   levels: number,
   spreadPct: number
 ): ScalingPlan {
-  if (entryPrice <= 0 || levels < 1 || spreadPct <= 0) {
+  if (
+    !Number.isFinite(entryPrice) ||
+    !Number.isFinite(levels) ||
+    !Number.isFinite(spreadPct) ||
+    entryPrice <= 0 ||
+    levels < 1 ||
+    spreadPct <= 0
+  ) {
     return { orders: [] };
   }
 
@@ -88,7 +95,14 @@ export function createScaleOutPlan(
   takeProfitPct: number,
   levels: number
 ): ScalingPlan {
-  if (entryPrice <= 0 || takeProfitPct <= 0 || levels < 1) {
+  if (
+    !Number.isFinite(entryPrice) ||
+    !Number.isFinite(takeProfitPct) ||
+    !Number.isFinite(levels) ||
+    entryPrice <= 0 ||
+    takeProfitPct <= 0 ||
+    levels < 1
+  ) {
     return { orders: [] };
   }
 
@@ -173,7 +187,14 @@ export function calculatePyramidSize(
   pyramidsDone: number,
   config: PyramidConfig
 ): number {
-  if (basePositionSize <= 0 || pyramidsDone >= config.maxPyramids) {
+  if (
+    !Number.isFinite(basePositionSize) ||
+    !Number.isFinite(pyramidsDone) ||
+    !Number.isFinite(config.addSizePct) ||
+    basePositionSize <= 0 ||
+    pyramidsDone < 0 ||
+    pyramidsDone >= config.maxPyramids
+  ) {
     return 0;
   }
 
@@ -202,9 +223,11 @@ export function calculatePyramidStopLoss(
       totalCost += entry.price * entry.size;
       totalSize += entry.size;
     }
-    return totalSize > 0 ? parseFloat((totalCost / totalSize).toFixed(8)) : 0;
+    const breakeven = totalSize > 0 ? totalCost / totalSize : 0;
+    return Number.isFinite(breakeven) ? parseFloat(breakeven.toFixed(8)) : 0;
   }
 
   // Otherwise return the original entry price as stop
-  return entries[0].price;
+  const firstPrice = entries[0]?.price;
+  return Number.isFinite(firstPrice) ? firstPrice! : 0;
 }

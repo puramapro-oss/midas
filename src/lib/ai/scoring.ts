@@ -22,7 +22,7 @@ const DEFAULT_WEIGHTS: Record<string, number> = {
  * Normalise un score brut dans l'intervalle [-1, 1].
  */
 export function normalizeScore(raw: number, min = -1, max = 1): number {
-  if (max === min) return 0;
+  if (!Number.isFinite(raw) || !Number.isFinite(min) || !Number.isFinite(max) || max === min) return 0;
   const clamped = Math.max(min, Math.min(max, raw));
   return (2 * (clamped - min)) / (max - min) - 1;
 }
@@ -31,7 +31,7 @@ export function normalizeScore(raw: number, min = -1, max = 1): number {
  * Normalise un score de 0 a 1 (positif uniquement).
  */
 export function normalizeScorePositive(raw: number, min = 0, max = 1): number {
-  if (max === min) return 0;
+  if (!Number.isFinite(raw) || !Number.isFinite(min) || !Number.isFinite(max) || max === min) return 0;
   return Math.max(0, Math.min(1, (raw - min) / (max - min)));
 }
 
@@ -63,6 +63,13 @@ export function calculateCompositeScore(
   for (const result of agentResults) {
     // Le risk agent n'est pas inclus dans le score directionnel
     if (result.agent_name === 'risk') continue;
+
+    // Un agent corrompu (score/confidence non-fini) ne doit jamais empoisonner
+    // tout le composite : weightedSum += NaN rend TOUT le score final NaN,
+    // meme pour les agents sains qui suivent dans la boucle. On l'exclut
+    // plutot (equivalent a un poids 0), comme Promise.allSettled isole une
+    // source qui echoue sans faire tomber les autres.
+    if (!Number.isFinite(result.score) || !Number.isFinite(result.confidence)) continue;
 
     const weight = effectiveWeights[result.agent_name] ?? 0.1;
     const contribution = result.score * weight;

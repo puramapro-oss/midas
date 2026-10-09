@@ -5,7 +5,7 @@
 // =============================================================================
 
 import type { AgentResult, Candle } from '@/lib/agents/types';
-import { detectAdvancedPatterns } from '@/lib/analysis/patterns-advanced';
+import { detectAdvancedPatterns, type AdvancedPattern } from '@/lib/analysis/patterns-advanced';
 import type { DetectedPattern, SwingPoint, SupportResistance, PatternData } from '@/lib/types/patterns';
 import { SWING_LOOKBACK, PRICE_TOLERANCE_PCT, MIN_PATTERN_STRENGTH, LEVEL_CLUSTER_PCT } from '@/lib/constants/patterns';
 
@@ -295,7 +295,13 @@ export async function analyzePatterns(
   const detectedPatterns = detectPatterns(swings, currentPrice, supportLevels, resistanceLevels);
 
   // Patterns avancés (brief : H&S, triangles, flags, wedges, cup&handle)
-  const advancedPatterns = detectAdvancedPatterns(candles);
+  let advancedPatterns: AdvancedPattern[] = [];
+  try {
+    advancedPatterns = detectAdvancedPatterns(candles);
+  } catch (err) {
+    // If advanced pattern detection fails, continue with basic patterns only
+    console.error('Pattern detection error:', err);
+  }
 
   // Market structure
   const structure = determineMarketStructure(detectedPatterns);

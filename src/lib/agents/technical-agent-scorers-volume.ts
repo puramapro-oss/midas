@@ -19,17 +19,29 @@ export function scoreOBV(closes: number[], volumes: number[]): IndicatorScore {
   const recent = values.slice(-10);
   const smaOBV = recent.reduce((sum, v) => sum + v, 0) / recent.length;
 
+  if (!Number.isFinite(current) || !Number.isFinite(smaOBV)) {
+    return { name: 'obv', signal: 'neutral', score: 0, value: 0, interpretation: 'OBV non calculable (donnees invalides)' };
+  }
+
   let signal: IndicatorScore['signal'];
   let score: number;
   const trend = current > smaOBV ? 'haussiere' : 'baissiere';
 
-  if (current > smaOBV * 1.05) {
+  // Seuils en +/-5% de l'amplitude de la SMA, pas du signe : `smaOBV * 1.05`
+  // inverse le seuil quand smaOBV est negatif (l'OBV cumule peut etre negatif
+  // sur un actif en baisse persistante) — *1.05 l'eloigne vers le bas au lieu
+  // du haut, classant a tort un OBV baissier comme fortement bullish.
+  const margin = Math.abs(smaOBV) * 0.05;
+  const upperThreshold = smaOBV + margin;
+  const lowerThreshold = smaOBV - margin;
+
+  if (current > upperThreshold) {
     signal = 'bullish';
     score = 0.6;
   } else if (current > smaOBV) {
     signal = 'bullish';
     score = 0.3;
-  } else if (current > smaOBV * 0.95) {
+  } else if (current > lowerThreshold) {
     signal = 'bearish';
     score = -0.3;
   } else {

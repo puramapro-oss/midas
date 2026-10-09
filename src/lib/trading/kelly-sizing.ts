@@ -15,7 +15,13 @@ const MAX_CAPITAL_PCT = 0.05; // Jamais plus de 5% du capital
  * @returns Fraction du capital a allouer (0 a 1)
  */
 export function kellyFraction(winRate: number, avgWinLossRatio: number): number {
-  if (winRate <= 0 || winRate >= 1 || avgWinLossRatio <= 0) {
+  if (
+    !Number.isFinite(winRate) ||
+    !Number.isFinite(avgWinLossRatio) ||
+    winRate <= 0 ||
+    winRate >= 1 ||
+    avgWinLossRatio <= 0
+  ) {
     return 0;
   }
 
@@ -65,7 +71,17 @@ export function optimalSize(
   avgLoss: number,
   riskProfile: 'very_conservative' | 'conservative' | 'moderate' | 'aggressive'
 ): number {
-  if (capital <= 0 || winRate <= 0 || winRate >= 1 || avgWin <= 0 || avgLoss <= 0) {
+  if (
+    !Number.isFinite(capital) ||
+    !Number.isFinite(winRate) ||
+    !Number.isFinite(avgWin) ||
+    !Number.isFinite(avgLoss) ||
+    capital <= 0 ||
+    winRate <= 0 ||
+    winRate >= 1 ||
+    avgWin <= 0 ||
+    avgLoss <= 0
+  ) {
     return 0;
   }
 
@@ -112,6 +128,17 @@ export function kellyMetrics(
   expectedValue: number;
   kellyGrowthRate: number;
 } {
+  if (!Number.isFinite(winRate) || !Number.isFinite(avgWinLossRatio)) {
+    return {
+      fullKelly: 0,
+      halfKelly: 0,
+      quarterKelly: 0,
+      hasEdge: false,
+      expectedValue: 0,
+      kellyGrowthRate: 0,
+    };
+  }
+
   const full = kellyFraction(winRate, avgWinLossRatio);
   const half = halfKelly(winRate, avgWinLossRatio);
   const quarter = quarterKelly(winRate, avgWinLossRatio);

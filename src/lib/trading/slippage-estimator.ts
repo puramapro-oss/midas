@@ -59,7 +59,13 @@ export function estimateSlippage(
   currentPrice: number,
   avgVolume24h: number
 ): SlippageEstimate {
-  if (orderSize <= 0 || currentPrice <= 0) {
+  if (
+    !Number.isFinite(orderSize) ||
+    !Number.isFinite(currentPrice) ||
+    !Number.isFinite(avgVolume24h) ||
+    orderSize <= 0 ||
+    currentPrice <= 0
+  ) {
     return {
       estimatedSlippagePct: 0,
       estimatedFees: 0,
@@ -133,6 +139,21 @@ export function estimateSlippageWithProfitCheck(
   expectedProfitPct: number,
   riskRewardRatio: number
 ): SlippageEstimate {
+  if (
+    !Number.isFinite(orderSize) ||
+    !Number.isFinite(expectedProfitPct) ||
+    !Number.isFinite(riskRewardRatio) ||
+    orderSize <= 0
+  ) {
+    return {
+      estimatedSlippagePct: 0,
+      estimatedFees: 0,
+      totalCost: 0,
+      isProfitableAfterCosts: false,
+      adjustedRiskReward: 0,
+    };
+  }
+
   const base = estimateSlippage(pair, orderSize, currentPrice, avgVolume24h);
 
   // Total cost percentage (entry slippage + exit slippage + 2x fees)
@@ -168,7 +189,12 @@ export function recommendExecutionMethod(
   reason: string;
   estimatedSaving: number;
 } {
-  if (avgVolume24h <= 0) {
+  if (
+    !Number.isFinite(orderSize) ||
+    !Number.isFinite(avgVolume24h) ||
+    orderSize <= 0 ||
+    avgVolume24h <= 0
+  ) {
     return {
       method: 'limit',
       reason: 'No volume data — use limit order for price protection',

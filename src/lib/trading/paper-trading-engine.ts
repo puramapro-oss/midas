@@ -20,10 +20,7 @@ export async function executePaperTrade(
   const supabase = createServiceClient();
   const timestamp = Date.now();
 
-  if (!['buy', 'sell'].includes(decision.action) || !decision.pair ||
-      !Number.isFinite(decision.entry_price) || decision.entry_price <= 0 ||
-      !Number.isFinite(decision.position_size_pct) || decision.position_size_pct <= 0 ||
-      decision.position_size_pct > 100) {
+  if (!['buy', 'sell'].includes(decision.action) || !decision.pair) {
     return {
       success: false,
       trade_id: null,
@@ -34,6 +31,52 @@ export async function executePaperTrade(
       slippage_pct: 0,
       is_paper: true,
       error: 'Cannot execute paper trade for hold action',
+      timestamp,
+    };
+  }
+
+  // Validate inputs — fail closed on malformed data
+  if (!Number.isFinite(decision.entry_price) || decision.entry_price <= 0) {
+    return {
+      success: false,
+      trade_id: null,
+      order_id: null,
+      executed_price: 0,
+      executed_quantity: 0,
+      fees: 0,
+      slippage_pct: 0,
+      is_paper: true,
+      error: `Invalid entry price: ${decision.entry_price}`,
+      timestamp,
+    };
+  }
+
+  if (!Number.isFinite(decision.position_size_pct) || decision.position_size_pct <= 0 || decision.position_size_pct > 100) {
+    return {
+      success: false,
+      trade_id: null,
+      order_id: null,
+      executed_price: decision.entry_price,
+      executed_quantity: 0,
+      fees: 0,
+      slippage_pct: 0,
+      is_paper: true,
+      error: `Invalid position size: ${decision.position_size_pct}%`,
+      timestamp,
+    };
+  }
+
+  if (requestedQuoteAmount !== undefined && (!Number.isFinite(requestedQuoteAmount) || requestedQuoteAmount <= 0)) {
+    return {
+      success: false,
+      trade_id: null,
+      order_id: null,
+      executed_price: decision.entry_price,
+      executed_quantity: 0,
+      fees: 0,
+      slippage_pct: 0,
+      is_paper: true,
+      error: `Invalid requested quote amount: ${requestedQuoteAmount}`,
       timestamp,
     };
   }

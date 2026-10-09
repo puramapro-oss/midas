@@ -154,9 +154,8 @@ function checkLevel6_Spread(params: RiskParams): ShieldCheck {
   const lastCandle = recentCandles[recentCandles.length - 1];
   const spreadPct = ((lastCandle.high - lastCandle.low) / lastCandle.close) * 100;
 
-  // Si le range est tres faible par rapport au prix, considerer comme spread acceptable
-  const effectiveSpread = Math.min(spreadPct, MAX_SPREAD_PCT * 2);
-  const passed = effectiveSpread <= MAX_SPREAD_PCT * 3; // Tolerance plus large pour les candles
+  // Tolerance plus large pour les candles (3x le max spread normal)
+  const passed = spreadPct <= MAX_SPREAD_PCT * 3;
 
   return {
     level: 6,
@@ -164,8 +163,8 @@ function checkLevel6_Spread(params: RiskParams): ShieldCheck {
     passed,
     severity: 'medium',
     message: passed
-      ? `Range derniere bougie ${effectiveSpread.toFixed(3)}% — acceptable`
-      : `Range trop eleve ${effectiveSpread.toFixed(3)}% — spread potentiellement dangereux`,
+      ? `Range derniere bougie ${spreadPct.toFixed(3)}% — acceptable`
+      : `Range trop eleve ${spreadPct.toFixed(3)}% — spread potentiellement dangereux`,
   };
 }
 

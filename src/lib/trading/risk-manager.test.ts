@@ -55,6 +55,25 @@ test('checkAllLevels aggregates failures from several levels at once', () => {
   assert.ok(result.failures.some((f) => f.includes('exposure')));
 });
 
+test('every failing level contributes its own message — none is swallowed', () => {
+  // Deliberately break several independent levels at once:
+  // L1 (oversized), L2 (zero stop loss), L3 (R/R below minimum).
+  const rm = new RiskManager();
+  const badDecision = decision({ position_size_pct: 50, stop_loss: 0, take_profit: 101 });
+  const result = rm.checkAllLevels(badDecision, PROFILE, []);
+  assert.equal(result.passed, false);
+  assert.ok(result.failures.length >= 3, `expected >= 3 independent failures, got ${result.failures.length}`);
+});
+
+test('a custom shield config override is actually applied, not ignored', () => {
+  // min_risk_reward raised to 10 -- the otherwise-valid fixture decision
+  // (R/R 2.4) must now fail L3 specifically because of the override.
+  const rm = new RiskManager({ min_risk_reward: 10 });
+  const result = rm.checkAllLevels(decision(), PROFILE, []);
+  assert.equal(result.passed, false);
+  assert.ok(result.failures.some((f) => /Risk\/Reward/i.test(f)));
+});
+
 test('L4 circuit breaker (consecutive losses) blocks via the orchestrator', () => {
   const now = Date.now();
   const recentTrades: TradeHistory[] = [
@@ -78,6 +97,24 @@ test('L5 crash protection blocks via the orchestrator when BTC drops hard', () =
   const result = rm.checkAllLevels(decision(), PROFILE, []);
   assert.equal(result.passed, false);
   assert.ok(result.failures.some((f) => f.includes('L5 Crash Protection')));
+});
+
+test('open positions are threaded into diversification (L6)', () => {
+  const rm = new RiskManager();
+  const crowdedPositions: OpenPosition[] = Array.from({ length: 10 }, (_, i) => ({
+    id: `pos-${i}`,
+    symbol: 'BTC/USDT',
+    side: 'buy',
+    entry_price: 100,
+    current_price: 100,
+    quantity: 1,
+    unrealized_pnl: 0,
+    leverage: 1,
+    allocation_pct: 5,
+    opened_at: Date.now(),
+  }));
+  const result = rm.checkAllLevels(decision(), PROFILE, crowdedPositions);
+  assert.equal(result.passed, false, 'too many concurrent positions must fail L6 diversification');
 });
 
 test('L8 total exposure blocks via the orchestrator when the portfolio is already saturated', () => {

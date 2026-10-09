@@ -3,55 +3,32 @@
  * APIs GRATUITES que les concurrents n'exploitent pas
  */
 
-const BINANCE_BASE = 'https://api.binance.com'
-const BINANCE_FAPI = 'https://fapi.binance.com'
+import {
+  getOpenInterest,
+  getFundingRate,
+  getTopLongShortRatio,
+  getTakerRatio,
+  getGlobalRatio,
+  getOrderBookWalls,
+  getWhaleTransactions,
+  getTicker24h,
+  type OpenInterest,
+  type FundingRate,
+  type LongShortRatio,
+  type OrderBookWall,
+  type WhaleTransaction,
+  type Ticker24h,
+} from './binance-advanced-fetchers'
 
-interface OpenInterest {
-  symbol: string
-  openInterest: number
-  time: number
-}
-
-interface FundingRate {
-  symbol: string
-  fundingRate: number
-  fundingTime: number
-  markPrice: number
-}
-
-interface LongShortRatio {
-  symbol: string
-  longShortRatio: number
-  longAccount: number
-  shortAccount: number
-  timestamp: number
-}
-
-interface OrderBookWall {
-  price: number
-  quantity: number
-  total: number
-  type: 'bid' | 'ask'
-}
-
-interface WhaleTransaction {
-  price: number
-  quantity: number
-  quoteQty: number
-  time: number
-  isBuyerMaker: boolean
-}
-
-interface Ticker24h {
-  symbol: string
-  priceChange: number
-  priceChangePercent: number
-  lastPrice: number
-  highPrice: number
-  lowPrice: number
-  volume: number
-  quoteVolume: number
-  count: number
+export {
+  getOpenInterest,
+  getFundingRate,
+  getTopLongShortRatio,
+  getTakerRatio,
+  getGlobalRatio,
+  getOrderBookWalls,
+  getWhaleTransactions,
+  getTicker24h,
 }
 
 export interface BinanceAdvancedData {
@@ -63,179 +40,6 @@ export interface BinanceAdvancedData {
   orderBookWalls: { bids: OrderBookWall[]; asks: OrderBookWall[] }
   whaleTransactions: WhaleTransaction[]
   ticker24h: Ticker24h | null
-}
-
-async function safeFetch<T>(url: string): Promise<T | null> {
-  try {
-    const res = await fetch(url, { next: { revalidate: 60 } })
-    if (!res.ok) return null
-    return res.json() as Promise<T>
-  } catch {
-    return null
-  }
-}
-
-function pairToSymbol(pair: string): string {
-  return pair.replace('/', '').toUpperCase()
-}
-
-/** Open Interest — argent engage sur futures */
-export async function getOpenInterest(pair: string): Promise<OpenInterest | null> {
-  const symbol = pairToSymbol(pair)
-  const data = await safeFetch<{ symbol: string; openInterest: string; time: number }>(
-    `${BINANCE_FAPI}/fapi/v1/openInterest?symbol=${symbol}`
-  )
-  if (!data) return null
-  return {
-    symbol: data.symbol,
-    openInterest: parseFloat(data.openInterest),
-    time: data.time,
-  }
-}
-
-/** Funding Rate — sentiment du marche futures */
-export async function getFundingRate(pair: string): Promise<FundingRate | null> {
-  const symbol = pairToSymbol(pair)
-  const data = await safeFetch<Array<{ symbol: string; fundingRate: string; fundingTime: number; markPrice: string }>>(
-    `${BINANCE_FAPI}/fapi/v1/fundingRate?symbol=${symbol}&limit=1`
-  )
-  if (!data?.[0]) return null
-  return {
-    symbol: data[0].symbol,
-    fundingRate: parseFloat(data[0].fundingRate),
-    fundingTime: data[0].fundingTime,
-    markPrice: parseFloat(data[0].markPrice),
-  }
-}
-
-/** Ratio Long/Short des top traders */
-export async function getTopLongShortRatio(pair: string): Promise<LongShortRatio | null> {
-  const symbol = pairToSymbol(pair)
-  const data = await safeFetch<Array<{ symbol: string; longShortRatio: string; longAccount: string; shortAccount: string; timestamp: number }>>(
-    `${BINANCE_FAPI}/futures/data/topLongShortPositionRatio?symbol=${symbol}&period=1h&limit=1`
-  )
-  if (!data?.[0]) return null
-  return {
-    symbol: data[0].symbol,
-    longShortRatio: parseFloat(data[0].longShortRatio),
-    longAccount: parseFloat(data[0].longAccount),
-    shortAccount: parseFloat(data[0].shortAccount),
-    timestamp: data[0].timestamp,
-  }
-}
-
-/** Ratio acheteurs/vendeurs agressifs (taker) */
-export async function getTakerRatio(pair: string): Promise<LongShortRatio | null> {
-  const symbol = pairToSymbol(pair)
-  const data = await safeFetch<Array<{ buySellRatio: string; buyVol: string; sellVol: string; timestamp: number }>>(
-    `${BINANCE_FAPI}/futures/data/takerlongshortRatio?symbol=${symbol}&period=1h&limit=1`
-  )
-  if (!data?.[0]) return null
-  return {
-    symbol,
-    longShortRatio: parseFloat(data[0].buySellRatio),
-    longAccount: parseFloat(data[0].buyVol),
-    shortAccount: parseFloat(data[0].sellVol),
-    timestamp: data[0].timestamp,
-  }
-}
-
-/** Ratio global long/short retail */
-export async function getGlobalRatio(pair: string): Promise<LongShortRatio | null> {
-  const symbol = pairToSymbol(pair)
-  const data = await safeFetch<Array<{ symbol: string; longShortRatio: string; longAccount: string; shortAccount: string; timestamp: number }>>(
-    `${BINANCE_FAPI}/futures/data/globalLongShortAccountRatio?symbol=${symbol}&period=1h&limit=1`
-  )
-  if (!data?.[0]) return null
-  return {
-    symbol: data[0].symbol,
-    longShortRatio: parseFloat(data[0].longShortRatio),
-    longAccount: parseFloat(data[0].longAccount),
-    shortAccount: parseFloat(data[0].shortAccount),
-    timestamp: data[0].timestamp,
-  }
-}
-
-/** Order Book profond — detecte les murs d'achat/vente */
-export async function getOrderBookWalls(
-  pair: string,
-  limit = 1000,
-  minWallSize = 50,
-): Promise<{ bids: OrderBookWall[]; asks: OrderBookWall[] }> {
-  const symbol = pairToSymbol(pair)
-  const data = await safeFetch<{ bids: [string, string][]; asks: [string, string][] }>(
-    `${BINANCE_BASE}/api/v3/depth?symbol=${symbol}&limit=${limit}`
-  )
-  if (!data) return { bids: [], asks: [] }
-
-  const processOrders = (orders: [string, string][], type: 'bid' | 'ask'): OrderBookWall[] => {
-    return orders
-      .map(([price, qty]) => ({
-        price: parseFloat(price),
-        quantity: parseFloat(qty),
-        total: parseFloat(price) * parseFloat(qty),
-        type,
-      }))
-      .filter((o) => o.total >= minWallSize * 1000)
-      .sort((a, b) => b.total - a.total)
-      .slice(0, 5)
-  }
-
-  return {
-    bids: processOrders(data.bids, 'bid'),
-    asks: processOrders(data.asks, 'ask'),
-  }
-}
-
-/** Trades recents gros volume — mouvements de whales (>$100K) */
-export async function getWhaleTransactions(
-  pair: string,
-  minUsdValue = 100000,
-): Promise<WhaleTransaction[]> {
-  const symbol = pairToSymbol(pair)
-  const data = await safeFetch<Array<{ p: string; q: string; T: number; m: boolean }>>(
-    `${BINANCE_BASE}/api/v3/aggTrades?symbol=${symbol}&limit=500`
-  )
-  if (!data) return []
-
-  return data
-    .map((t) => ({
-      price: parseFloat(t.p),
-      quantity: parseFloat(t.q),
-      quoteQty: parseFloat(t.p) * parseFloat(t.q),
-      time: t.T,
-      isBuyerMaker: t.m,
-    }))
-    .filter((t) => t.quoteQty >= minUsdValue)
-    .sort((a, b) => b.quoteQty - a.quoteQty)
-}
-
-/** Statistiques 24H */
-export async function getTicker24h(pair: string): Promise<Ticker24h | null> {
-  const symbol = pairToSymbol(pair)
-  const data = await safeFetch<{
-    symbol: string
-    priceChange: string
-    priceChangePercent: string
-    lastPrice: string
-    highPrice: string
-    lowPrice: string
-    volume: string
-    quoteVolume: string
-    count: number
-  }>(`${BINANCE_BASE}/api/v3/ticker/24hr?symbol=${symbol}`)
-  if (!data) return null
-  return {
-    symbol: data.symbol,
-    priceChange: parseFloat(data.priceChange),
-    priceChangePercent: parseFloat(data.priceChangePercent),
-    lastPrice: parseFloat(data.lastPrice),
-    highPrice: parseFloat(data.highPrice),
-    lowPrice: parseFloat(data.lowPrice),
-    volume: parseFloat(data.volume),
-    quoteVolume: parseFloat(data.quoteVolume),
-    count: data.count,
-  }
 }
 
 /** Recupere TOUTES les donnees avancees pour une paire */

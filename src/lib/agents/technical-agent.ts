@@ -102,7 +102,10 @@ export async function analyzeTechnical(
     };
   }
 
-  const { close, high, low, volume } = extractPrices(candles);
+  // Wrapper try/catch pour fail-closed : si un scorer throw (prix plats, NaN, etc.),
+  // retourner neutral au lieu de propager l'erreur au coordinateur (Promise.all crash)
+  try {
+    const { close, high, low, volume } = extractPrices(candles);
 
   // Calcul de tous les indicateurs (15 indicateurs)
   const indicators: IndicatorScore[] = [
@@ -207,6 +210,19 @@ export async function analyzeTechnical(
     data: technicalData as unknown as Record<string, unknown>,
     timestamp: new Date(),
   };
+  } catch (error) {
+    // Fail-closed sur erreur interne (division par zero, NaN, scorer throw, etc.)
+    const errorMsg = error instanceof Error ? error.message : String(error);
+    return {
+      agent_name: 'technical',
+      signal: 'neutral',
+      score: 0,
+      confidence: 0,
+      reasoning: `Erreur interne analyse technique ${pair}: ${errorMsg}`,
+      data: { error: 'internal_error', message: errorMsg },
+      timestamp: new Date(),
+    };
+  }
 }
 
 // =============================================================================

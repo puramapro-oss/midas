@@ -102,6 +102,15 @@ export async function analyzeMacro(pair: string): Promise<AgentResult> {
     } else {
       reasons.push(`Taux 10Y US ${dgs10.toFixed(2)}% — neutre`);
     }
+  } else {
+    reasons.push('Taux 10Y US indisponibles');
+  }
+
+  // Decrease confidence when data sources are unavailable
+  if (!fng && dgs10 === null) {
+    confidence = 0.3; // Both sources failed
+  } else if (!fng || dgs10 === null) {
+    confidence = Math.max(0.4, confidence - 0.1); // One source failed
   }
 
   if (score > 0.15) signal = 'bullish';

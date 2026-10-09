@@ -1,25 +1,15 @@
 // =============================================================================
 // MIDAS — Idempotency Guard
-// Prevent duplicate trade execution using Redis with 5-minute buckets
+// Prevent duplicate trade execution using a 5-minute Redis lock
 // =============================================================================
 
-import { redis as defaultRedis } from '../cache/upstash.ts';
+import { redis } from '../cache/upstash.ts';
 
 const IDEMPOTENCY_TTL_SECONDS = 300; // 5 minutes
 const KEY_PREFIX = 'midas:idempotency:';
 
-// Sous-ensemble du client Redis utilisé — injectable pour les tests (pas de
-// mock réseau), le call-site réel (pre-trade-simulation.ts) ne passe jamais
-// ce 4e argument et utilise donc toujours le vrai client Upstash.
-export interface IdempotencyRedisClient {
-  incr(key: string): Promise<number>;
-  expire(key: string, seconds: number): Promise<unknown>;
-  del(key: string): Promise<unknown>;
-}
-
-function idempotencyKey(userId: string, pair: string, side: 'buy' | 'sell'): string {
-  const bucket = Math.floor(Date.now() / (IDEMPOTENCY_TTL_SECONDS * 1000));
-  return `${KEY_PREFIX}${userId}:${pair}:${side}:${bucket}`;
+function buildKey(userId: string, pair: string, side: 'buy' | 'sell'): string {
+  return `${KEY_PREFIX}${userId}:${pair}:${side}`;
 }
 
 /**
@@ -27,27 +17,23 @@ function idempotencyKey(userId: string, pair: string, side: 'buy' | 'sell'): str
  * Returns true if a duplicate is detected (trade should be BLOCKED).
  * Returns false if no duplicate (trade can proceed).
  *
- * On first call, sets the key so subsequent calls within 5 min are blocked.
+ * Uses a single atomic SET NX EX: no fixed-bucket boundary (a submission at
+ * 299.9s and one at 300.1s would get different bucket keys and both pass
+ * under a bucketed scheme — this is a true sliding window) and no window
+ * where the key exists without a TTL (a crash between INCR and EXPIRE used
+ * to leave a lock that never expired).
  */
 export async function checkIdempotency(
   userId: string,
   pair: string,
-  side: 'buy' | 'sell',
-  client: IdempotencyRedisClient = defaultRedis
+  side: 'buy' | 'sell'
 ): Promise<boolean> {
-  const key = idempotencyKey(userId, pair, side);
+  const key = buildKey(userId, pair, side);
+  const result = await redis.set(key, 1, { nx: true, ex: IDEMPOTENCY_TTL_SECONDS });
 
-  // INCR returns 1 on first call (key created), > 1 if already exists
-  const count = await client.incr(key);
-
-  if (count === 1) {
-    // First time — set expiry and allow
-    await client.expire(key, IDEMPOTENCY_TTL_SECONDS);
-    return false; // No duplicate
-  }
-
-  // Duplicate detected
-  return true;
+  // Upstash SET returns "OK" when NX succeeded (first submission), null when
+  // the key already existed (duplicate).
+  return result === null;
 }
 
 /**
@@ -71,8 +57,7 @@ export function generateIdempotencyKey(
 export async function clearIdempotency(
   userId: string,
   pair: string,
-  side: 'buy' | 'sell',
-  client: IdempotencyRedisClient = defaultRedis
+  side: 'buy' | 'sell'
 ): Promise<void> {
-  await client.del(idempotencyKey(userId, pair, side));
+  await redis.del(buildKey(userId, pair, side));
 }

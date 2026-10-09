@@ -119,11 +119,13 @@ export async function analyzeSentiment(pair: string): Promise<AgentResult> {
   let fearGreedValue = 50;
   let fearGreedClassification = 'Neutral';
   let fearGreedSignal = fearGreedToSignal(50);
+  let fearGreedAvailable = false;
 
   if (fearGreedResult.status === 'fulfilled') {
     fearGreedValue = fearGreedResult.value.value;
     fearGreedClassification = fearGreedResult.value.value_classification;
     fearGreedSignal = fearGreedToSignal(fearGreedValue);
+    fearGreedAvailable = true;
   }
 
   // cryptocurrency.cv — headlines brutes (pas de score natif, voir constants)
@@ -132,22 +134,22 @@ export async function analyzeSentiment(pair: string): Promise<AgentResult> {
 
   // NewsAPI mainstream
   const newsApi = newsApiResult.status === 'fulfilled' ? newsApiResult.value : null;
-  const newsApiScore = newsApi ? newsApi.sentimentScore / 100 : 0; // -1..+1
+  const newsApiScore = newsApi && !isNaN(newsApi.sentimentScore) ? newsApi.sentimentScore / 100 : 0; // -1..+1
 
   // Reddit
   const redditPosts = redditResult.status === 'fulfilled' ? redditResult.value : [];
   const redditSent = analyzeRedditSentiment(redditPosts);
-  const redditScore = typeof redditSent.score === 'number' ? Math.max(-1, Math.min(1, redditSent.score)) : 0;
+  const redditScore = typeof redditSent.score === 'number' && !isNaN(redditSent.score) ? Math.max(-1, Math.min(1, redditSent.score)) : 0;
 
   // YouTube
   const ytVideos = youtubeResult.status === 'fulfilled' ? youtubeResult.value : [];
   const ytSent = analyzeYouTubeSentiment(ytVideos);
-  const ytScore = typeof ytSent.score === 'number' ? Math.max(-1, Math.min(1, ytSent.score)) : 0;
+  const ytScore = typeof ytSent.score === 'number' && !isNaN(ytSent.score) ? Math.max(-1, Math.min(1, ytSent.score)) : 0;
 
   // Google Trends FOMO
   const trends = trendsResult.status === 'fulfilled' ? trendsResult.value : null;
   // FOMO élevé = signal contrariant (le retail est dans le trade → souvent un top)
-  const trendsScore = trends ? -((trends.fomoIndex - 50) / 100) : 0;
+  const trendsScore = trends && !isNaN(trends.fomoIndex) ? -((trends.fomoIndex - 50) / 100) : 0;
 
   // Claude analysis (si on a des donnees)
   let claudeAnalysis: SentimentClaudeResponse | null = null;
@@ -208,7 +210,7 @@ export async function analyzeSentiment(pair: string): Promise<AgentResult> {
 
   // Reasoning
   const reasoningParts = [
-    `Sentiment ${pair} — F&G: ${fearGreedValue} (${fearGreedClassification})`,
+    `Sentiment ${pair} — F&G: ${fearGreedAvailable ? `${fearGreedValue} (${fearGreedClassification})` : 'indisponible (défaut 50)'}`,
     `News: ${headlines.length} titres analyses (cryptocurrency.cv)`,
   ];
 

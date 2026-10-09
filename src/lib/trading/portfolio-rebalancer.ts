@@ -6,6 +6,73 @@
 const MAX_SINGLE_ASSET_PCT = 20;
 const REBALANCE_THRESHOLD_PCT = 5;
 
+/**
+ * Normalizes allocations to sum to 100% while respecting max cap per asset.
+ * Iteratively redistributes capacity from capped assets to uncapped ones.
+ */
+function normalizeWithCap(allocations: Map<string, number>, maxPct: number): void {
+  const pairs = Array.from(allocations.keys());
+  const permanentlyCapped = new Set<string>();
+
+  for (let iteration = 0; iteration < 20; iteration++) {
+    // Apply cap to any value that exceeds it
+    for (const pair of pairs) {
+      const val = allocations.get(pair) ?? 0;
+      if (val > maxPct) {
+        allocations.set(pair, maxPct);
+        permanentlyCapped.add(pair);
+      }
+    }
+
+    const total = Array.from(allocations.values()).reduce((s, v) => s + v, 0);
+
+    if (Math.abs(total - 100) < 0.01) {
+      break; // Close enough to 100%
+    }
+
+    if (total === 0) {
+      break; // Nothing to normalize
+    }
+
+    // If all assets are at the cap, we accept the shortfall
+    if (permanentlyCapped.size === pairs.length) {
+      break;
+    }
+
+    // Scale uncapped assets to reach 100% total
+    const uncappedPairs = pairs.filter((p) => !permanentlyCapped.has(p));
+    if (uncappedPairs.length === 0) {
+      break;
+    }
+
+    const cappedTotal = Array.from(permanentlyCapped).reduce((s, p) => s + (allocations.get(p) ?? 0), 0);
+    const uncappedTotal = uncappedPairs.reduce((s, p) => s + (allocations.get(p) ?? 0), 0);
+
+    if (uncappedTotal === 0) {
+      // Distribute remaining equally among uncapped
+      const remaining = 100 - cappedTotal;
+      const perAsset = Math.min(maxPct, remaining / uncappedPairs.length);
+      for (const pair of uncappedPairs) {
+        allocations.set(pair, perAsset);
+      }
+    } else {
+      const targetUncapped = 100 - cappedTotal;
+      const scale = targetUncapped / uncappedTotal;
+      for (const pair of uncappedPairs) {
+        const current = allocations.get(pair) ?? 0;
+        const scaled = current * scale;
+        allocations.set(pair, scaled); // Don't cap here; will cap at top of next iteration
+      }
+    }
+  }
+
+  // Final rounding to 2 decimals
+  for (const pair of pairs) {
+    const val = allocations.get(pair) ?? 0;
+    allocations.set(pair, parseFloat(Math.min(maxPct, val).toFixed(2)));
+  }
+}
+
 export interface PortfolioAllocation {
   pair: string;
   targetPct: number;
@@ -164,14 +231,8 @@ export function calculateRebalance(
     }
   }
 
-  // Normalize again after penalties
-  const totalTarget = Array.from(targetAllocations.values()).reduce((s, v) => s + v, 0);
-  if (totalTarget > 0 && totalTarget !== 100) {
-    const scale = 100 / totalTarget;
-    for (const [pair, pct] of targetAllocations) {
-      targetAllocations.set(pair, Math.min(MAX_SINGLE_ASSET_PCT, pct * scale));
-    }
-  }
+  // Normalize after penalties, respecting max cap
+  normalizeWithCap(targetAllocations, MAX_SINGLE_ASSET_PCT);
 
   // Generate allocation actions
   const result: PortfolioAllocation[] = [];
@@ -240,16 +301,23 @@ function buildFromSignals(signals: SignalInput[]): PortfolioAllocation[] {
 
   const totalScore = positiveSignals.reduce((sum, s) => sum + s.score, 0);
 
-  return positiveSignals.map((s) => {
+  // Calculate initial proportional allocations
+  const allocations = new Map<string, number>();
+  const scoreMap = new Map<string, number>();
+  for (const s of positiveSignals) {
     const rawPct = (s.score / totalScore) * 100;
-    const targetPct = parseFloat(Math.min(MAX_SINGLE_ASSET_PCT, rawPct).toFixed(2));
+    allocations.set(s.pair, rawPct);
+    scoreMap.set(s.pair, s.score);
+  }
 
-    return {
-      pair: s.pair,
-      targetPct,
-      currentPct: 0,
-      action: 'increase' as const,
-      reason: `New position — signal score ${s.score}`,
-    };
-  });
+  // Normalize with cap enforcement
+  normalizeWithCap(allocations, MAX_SINGLE_ASSET_PCT);
+
+  return Array.from(allocations.entries()).map(([pair, targetPct]) => ({
+    pair,
+    targetPct,
+    currentPct: 0,
+    action: 'increase' as const,
+    reason: `New position — signal score ${scoreMap.get(pair) ?? 0}`,
+  }));
 }

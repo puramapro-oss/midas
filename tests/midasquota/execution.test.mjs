@@ -107,6 +107,7 @@ test('executor must present explicit quote amount to its risk validation boundar
     createServiceClient: () => db(() => ({error:null})),
     simulate: async (...args) => { shieldArgs=args; return {passed:true}; },
     executePaperTrade: async () => ({success:true,trade_id:'paper-1'}),
+    checkIdempotency: async () => false, clearIdempotency: async () => {},
   });
   await m.executeTrade(decision,'user-1',{quoteAmount:5000});
   assert.ok(JSON.stringify(shieldArgs).includes('5000'), '5000 override absent from Shield input; only 1 percent decision passed');
@@ -117,6 +118,7 @@ test('executor must not log paper_executed when insert failed', async () => {
     createServiceClient: () => db(s => (actions.push(s.patch.action),{error:null})),
     simulate: async () => ({passed:true}),
     executePaperTrade: async () => ({success:false,trade_id:null,error:'insert rejected'}),
+    checkIdempotency: async () => false, clearIdempotency: async () => {},
   });
   assert.equal((await m.executeTrade(decision,'user-1')).success,false);
   assert.ok(!actions.includes('paper_executed'));
@@ -126,6 +128,7 @@ test('audit transport failure after insert must preserve evidence of created tra
     createServiceClient: () => db(() => { throw new Error('synthetic audit transport failure'); }),
     simulate: async () => ({passed:true}),
     executePaperTrade: async () => ({success:true,trade_id:'persisted-paper-1'}),
+    checkIdempotency: async () => false, clearIdempotency: async () => {},
   });
   const result = await m.executeTrade(decision,'user-1');
   assert.equal(result.trade_id,'persisted-paper-1', 'persisted trade identity lost; route skips quota enforcement');
@@ -174,7 +177,7 @@ test('full real Shield and paper pipeline must reject oversized quote override',
     checkIdempotency: async () => false, clearIdempotency: async () => {},
   });
   const {executePaperTrade}=await source('src/lib/trading/paper-trading-engine.ts',{createServiceClient:()=>client});
-  const {executeTrade}=await source('src/lib/trading/trade-executor.ts',{createServiceClient:()=>client,simulate,executePaperTrade});
+  const {executeTrade}=await source('src/lib/trading/trade-executor.ts',{createServiceClient:()=>client,simulate,executePaperTrade,checkIdempotency:async()=>false,clearIdempotency:async()=>{}});
   const result=await executeTrade(decision,'user-1',{quoteAmount:5000});
   assert.equal(result.success,false,`Shield accepted ${inserted[0]?.quote_amount} on capital 10000 with declared position size 1%`);
 });
@@ -211,6 +214,7 @@ test('executor freezes the quote validated by Shield through persistence', async
     createServiceClient:()=>db(()=>({error:null})),
     simulate:async()=>({passed:true,quote_amount:100}),
     executePaperTrade:async(_d,_u,quote)=>{amount=quote;return {success:true,trade_id:'one'};},
+    checkIdempotency:async()=>false,clearIdempotency:async()=>{},
   });
   assert.equal((await m.executeTrade(decision,'user-1',{quoteAmount:90})).success,true);
   assert.equal(amount,100);

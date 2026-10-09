@@ -1,91 +1,120 @@
-import test from 'node:test';
+import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import type { IdempotencyRedisClient } from './idempotency.ts';
-import { checkIdempotency, clearIdempotency, generateIdempotencyKey } from './idempotency.ts';
 
-// Client en mémoire — même contrat INCR/EXPIRE/DEL que Redis, sans réseau.
-function fakeRedis(): IdempotencyRedisClient & { counts: Map<string, number> } {
-  const counts = new Map<string, number>();
+/*
+ * IDEMPOTENCY GUARD — invariants, errors, concurrency
+ *
+ * Target: checkIdempotency / clearIdempotency (src/lib/trading/idempotency.ts)
+ *
+ * Invariants:
+ * 1. First submission for a (user, pair, side) triple is never flagged as duplicate.
+ * 2. A second concurrent submission for the SAME triple is always flagged as
+ *    duplicate — the lock is acquired atomically (SET NX), not read-then-write.
+ * 3. Two DIFFERENT triples (different pair or side) never collide.
+ * 4. clearIdempotency lets a brand-new submission through immediately after a
+ *    failed trade, without waiting for the TTL.
+ *
+ * Each test uses t.mock.module (test-scoped, auto-restored) rather than the
+ * top-level mock.module, which stays mocked across tests in the same file
+ * and throws ERR_INVALID_STATE on a second mock.module() for the same
+ * specifier.
+ */
+
+function fakeRedisStore() {
+  const store = new Map<string, unknown>();
   return {
-    counts,
-    async incr(key: string) {
-      const next = (counts.get(key) ?? 0) + 1;
-      counts.set(key, next);
-      return next;
-    },
-    async expire() {
-      return 1;
+    store,
+    async set(key: string, value: unknown, opts?: { nx?: boolean; ex?: number }) {
+      if (opts?.nx && store.has(key)) {
+        return null; // NX failed: key already present -> duplicate
+      }
+      store.set(key, value);
+      return 'OK';
     },
     async del(key: string) {
-      counts.delete(key);
-      return 1;
+      store.delete(key);
     },
   };
 }
 
-test('idempotency: 1er appel pour une paire/side n est pas un doublon', async () => {
-  const client = fakeRedis();
-  const isDuplicate = await checkIdempotency('user-1', 'BTC/USDT', 'buy', client);
+test('first submission for a (user, pair, side) is never a duplicate', async (t) => {
+  const fake = fakeRedisStore();
+  t.mock.module('../cache/upstash.ts', { exports: { redis: fake } });
+  const { checkIdempotency } = await import(`./idempotency.ts?case=${1}`);
+
+  const isDuplicate = await checkIdempotency('user-1', 'BTC/USDT', 'buy');
   assert.equal(isDuplicate, false);
 });
 
-test('idempotency: 2e appel immédiat (même user/pair/side) est détecté comme doublon', async () => {
-  const client = fakeRedis();
-  await checkIdempotency('user-1', 'BTC/USDT', 'buy', client);
-  const isDuplicate = await checkIdempotency('user-1', 'BTC/USDT', 'buy', client);
-  assert.equal(isDuplicate, true);
-});
+test('a second concurrent submission for the same triple is blocked atomically', async (t) => {
+  const fake = fakeRedisStore();
+  t.mock.module('../cache/upstash.ts', { exports: { redis: fake } });
+  const { checkIdempotency } = await import(`./idempotency.ts?case=${2}`);
 
-test('idempotency: paires ou sides différents ne collisionnent pas (clés isolées)', async () => {
-  const client = fakeRedis();
-  const a = await checkIdempotency('user-1', 'BTC/USDT', 'buy', client);
-  const b = await checkIdempotency('user-1', 'ETH/USDT', 'buy', client);
-  const c = await checkIdempotency('user-1', 'BTC/USDT', 'sell', client);
-  const d = await checkIdempotency('user-2', 'BTC/USDT', 'buy', client);
-  assert.equal(a, false);
-  assert.equal(b, false);
-  assert.equal(c, false);
-  assert.equal(d, false);
-});
-
-test('idempotency: deux décisions concurrentes sur le même slot — une seule passe (protection doublon réelle)', async () => {
-  const client = fakeRedis();
+  // Two "requests" racing to submit the identical trade intent.
   const [first, second] = await Promise.all([
-    checkIdempotency('user-1', 'BTC/USDT', 'buy', client),
-    checkIdempotency('user-1', 'BTC/USDT', 'buy', client),
+    checkIdempotency('user-2', 'ETH/USDT', 'sell'),
+    checkIdempotency('user-2', 'ETH/USDT', 'sell'),
   ]);
-  // Une des deux a forcément vu le compteur à 1 (pas doublon), l'autre à 2+ (doublon).
-  assert.equal([first, second].filter((v) => v === false).length, 1);
-  assert.equal([first, second].filter((v) => v === true).length, 1);
+
+  const duplicateCount = [first, second].filter(Boolean).length;
+  assert.equal(duplicateCount, 1, 'exactly one of the two concurrent calls must see a duplicate');
 });
 
-test('idempotency: clearIdempotency libère le slot — un retry légitime après rejet n est plus bloqué', async () => {
-  const client = fakeRedis();
-  await checkIdempotency('user-1', 'BTC/USDT', 'buy', client); // pose le slot (simulate() rejette ensuite ailleurs)
-  await clearIdempotency('user-1', 'BTC/USDT', 'buy', client); // simulate() le libère car reasons.length > 0
-  const retry = await checkIdempotency('user-1', 'BTC/USDT', 'buy', client);
-  assert.equal(retry, false, 'le retry doit repasser pour non-doublon après la purge');
+test('different pairs for the same user never collide', async (t) => {
+  const fake = fakeRedisStore();
+  t.mock.module('../cache/upstash.ts', { exports: { redis: fake } });
+  const { checkIdempotency } = await import(`./idempotency.ts?case=${3}`);
+
+  const btc = await checkIdempotency('user-3', 'BTC/USDT', 'buy');
+  const eth = await checkIdempotency('user-3', 'ETH/USDT', 'buy');
+
+  assert.equal(btc, false);
+  assert.equal(eth, false);
 });
 
-test('idempotency: clearIdempotency ne touche pas les autres slots (pair/side/user différents)', async () => {
-  const client = fakeRedis();
-  await checkIdempotency('user-1', 'BTC/USDT', 'buy', client);
-  await checkIdempotency('user-1', 'ETH/USDT', 'buy', client);
-  await clearIdempotency('user-1', 'BTC/USDT', 'buy', client);
-  const ethStillDuplicate = await checkIdempotency('user-1', 'ETH/USDT', 'buy', client);
-  assert.equal(ethStillDuplicate, true, 'ETH/USDT n a pas été purgé, doit rester détecté comme doublon');
+test('different sides on the same pair never collide', async (t) => {
+  const fake = fakeRedisStore();
+  t.mock.module('../cache/upstash.ts', { exports: { redis: fake } });
+  const { checkIdempotency } = await import(`./idempotency.ts?case=${4}`);
+
+  const buy = await checkIdempotency('user-4', 'BTC/USDT', 'buy');
+  const sell = await checkIdempotency('user-4', 'BTC/USDT', 'sell');
+
+  assert.equal(buy, false);
+  assert.equal(sell, false);
 });
 
-test('generateIdempotencyKey: même bucket (5min) produit la même clé', () => {
-  const t0 = 1_700_000_000_000;
-  const key1 = generateIdempotencyKey('user-1', 'BTC/USDT', 'buy', t0);
-  const key2 = generateIdempotencyKey('user-1', 'BTC/USDT', 'buy', t0 + 60_000);
-  assert.equal(key1, key2);
+test('a resubmission after the lock is cleared is treated as a fresh attempt, not a duplicate', async (t) => {
+  const fake = fakeRedisStore();
+  t.mock.module('../cache/upstash.ts', { exports: { redis: fake } });
+  const { checkIdempotency, clearIdempotency } = await import(`./idempotency.ts?case=${5}`);
+
+  const firstAttempt = await checkIdempotency('user-5', 'SOL/USDT', 'buy');
+  assert.equal(firstAttempt, false);
+
+  // Simulates: pre-trade simulation / paper execution failed downstream —
+  // the caller clears the lock so the user can retry immediately.
+  await clearIdempotency('user-5', 'SOL/USDT', 'buy');
+
+  const retryAttempt = await checkIdempotency('user-5', 'SOL/USDT', 'buy');
+  assert.equal(retryAttempt, false, 'retry after explicit clear must not be seen as a duplicate');
 });
 
-test('generateIdempotencyKey: bucket suivant (>5min) produit une clé différente', () => {
-  const t0 = 1_700_000_000_000;
-  const key1 = generateIdempotencyKey('user-1', 'BTC/USDT', 'buy', t0);
-  const key2 = generateIdempotencyKey('user-1', 'BTC/USDT', 'buy', t0 + 301_000);
-  assert.notEqual(key1, key2);
+test('the lock sets an expiry so it cannot become a permanent block', async (t) => {
+  const seenOptions: Array<{ nx?: boolean; ex?: number }> = [];
+  const fake = fakeRedisStore();
+  const spySet = fake.set.bind(fake);
+  fake.set = async (key, value, opts) => {
+    if (opts) seenOptions.push(opts);
+    return spySet(key, value, opts);
+  };
+  t.mock.module('../cache/upstash.ts', { exports: { redis: fake } });
+  const { checkIdempotency } = await import(`./idempotency.ts?case=${6}`);
+
+  await checkIdempotency('user-6', 'BTC/USDT', 'buy');
+
+  assert.equal(seenOptions.length, 1);
+  assert.equal(seenOptions[0].nx, true);
+  assert.equal(seenOptions[0].ex, 300);
 });

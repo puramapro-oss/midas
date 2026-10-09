@@ -123,7 +123,13 @@ export function closeTrade(
   const netPnl = rawPnl - fee;
   const pnlPct = pos.entryPrice > 0 ? (rawPnl / (pos.entryPrice * pos.quantity)) * 100 : 0;
 
-  state.capital += netPnl + pos.quantity * pos.entryPrice;
+  // `capital` suit l'équity totale (voir calculateEquity: capital + unrealizedPnl
+  // en position ouverte) ; openTrade ne débite que le fee, jamais le notionnel
+  // (la conversion cash->position ne change pas l'équity). Au close, seul le
+  // pnl net doit donc être appliqué — réinjecter `quantity * entryPrice` ici
+  // doublait le notionnel à chaque trade clôturé (bug corrigé 2026-10-07,
+  // cf ERRORS.md).
+  state.capital += netPnl;
   state.totalFees += fee;
 
   if (netPnl > 0) {

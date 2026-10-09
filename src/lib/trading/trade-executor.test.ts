@@ -1,0 +1,212 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+
+/*
+ * TRADE EXECUTOR — decision lifecycle, idempotency, audit trail
+ *
+ * Target: executeTrade (src/lib/trading/trade-executor.ts)
+ *
+ * Invariants:
+ * 1. A decision blocked by pre-trade simulation never reaches paper execution.
+ * 2. Every outcome (blocked / executed) writes exactly one audit row — the
+ *    journal is never silently skipped.
+ * 3. A duplicate submission (double-click, client retry after timeout) for
+ *    the same (user, pair, side) is rejected before simulation even runs,
+ *    and never calls executePaperTrade twice for one intent.
+ * 4. A failed simulation or a thrown error clears the idempotency lock so
+ *    a legitimate retry is not permanently stuck.
+ * 5. A successful execution keeps the idempotency lock held (no clear).
+ *
+ * node --experimental-test-module-mocks notes (see idempotency.test.ts for
+ * the full writeup): each test uses t.mock.module (test-scoped, auto
+ * restored) and re-imports './trade-executor.ts?case=N' with a unique query
+ * string, because a plain re-import of the same specifier returns Node's
+ * cached module instance still bound to a PREVIOUS test's mocks — a subtle
+ * false-positive trap, not just a "No test suite found" style hard failure.
+ */
+
+function baseDecision(overrides: Partial<Record<string, unknown>> = {}) {
+  return {
+    action: 'buy',
+    pair: 'BTC/USDT',
+    composite_score: 0.8,
+    confidence: 0.75,
+    entry_price: 50000,
+    stop_loss: 49000,
+    take_profit: 52000,
+    position_size_pct: 2,
+    strategy: 'test-strategy',
+    reasoning: 'test',
+    agent_results: [],
+    risk_reward_ratio: 2,
+    approved_by_shield: true,
+    ...overrides,
+  };
+}
+
+function mockSupabase() {
+  const inserted: Record<string, unknown>[] = [];
+  return {
+    inserted,
+    from(table: string) {
+      return {
+        insert: async (row: Record<string, unknown>) => {
+          inserted.push({ table, ...row });
+          return { data: null, error: null };
+        },
+      };
+    },
+  };
+}
+
+test('a decision blocked by simulation never reaches paper execution, and clears the lock', async (t) => {
+  const supabase = mockSupabase();
+  let paperExecuted = false;
+  let cleared = false;
+
+  t.mock.module('@/lib/supabase/server', { exports: { createServiceClient: () => supabase } });
+  t.mock.module('./pre-trade-simulation', {
+    exports: { simulate: async () => ({ passed: false, reasons: ['L2 rejects a missing or zero stop loss'] }) },
+  });
+  t.mock.module('./paper-trading-engine', {
+    exports: { executePaperTrade: async () => { paperExecuted = true; throw new Error('must not be called'); } },
+  });
+  t.mock.module('./idempotency', {
+    exports: {
+      checkIdempotency: async () => false,
+      clearIdempotency: async () => { cleared = true; },
+    },
+  });
+
+  const { executeTrade } = await import(`./trade-executor.ts?case=${1}`);
+  const result = await executeTrade(baseDecision(), 'user-1');
+
+  assert.equal(result.success, false);
+  assert.match(result.error ?? '', /Pre-trade simulation failed/);
+  assert.equal(paperExecuted, false);
+  assert.equal(cleared, true, 'a blocked simulation must release the idempotency lock for a legitimate retry');
+  assert.equal(supabase.inserted.length, 1, 'exactly one audit row for the blocked attempt');
+  assert.equal(supabase.inserted[0].action, 'blocked_by_simulation');
+});
+
+test('a passing simulation executes the paper trade and logs exactly one audit row', async (t) => {
+  const supabase = mockSupabase();
+
+  t.mock.module('@/lib/supabase/server', { exports: { createServiceClient: () => supabase } });
+  t.mock.module('./pre-trade-simulation', {
+    exports: { simulate: async () => ({ passed: true, reasons: [] }) },
+  });
+  t.mock.module('./paper-trading-engine', {
+    exports: {
+      executePaperTrade: async () => ({
+        success: true,
+        trade_id: 'trade-1',
+        order_id: 'PAPER-1',
+        executed_price: 50010,
+        executed_quantity: 0.01,
+        fees: 0.5,
+        slippage_pct: 0.02,
+        is_paper: true,
+        error: null,
+        timestamp: Date.now(),
+      }),
+    },
+  });
+  t.mock.module('./idempotency', {
+    exports: {
+      checkIdempotency: async () => false,
+      clearIdempotency: async () => { throw new Error('must not be called on success'); },
+    },
+  });
+
+  const { executeTrade } = await import(`./trade-executor.ts?case=${2}`);
+  const result = await executeTrade(baseDecision(), 'user-2');
+
+  assert.equal(result.success, true);
+  assert.equal(result.trade_id, 'trade-1');
+  assert.equal(supabase.inserted.length, 1);
+  assert.equal(supabase.inserted[0].action, 'paper_executed');
+});
+
+test('a duplicate submission is rejected before simulation runs, and never double-executes', async (t) => {
+  const supabase = mockSupabase();
+  let simulateCalls = 0;
+  let paperCalls = 0;
+
+  t.mock.module('@/lib/supabase/server', { exports: { createServiceClient: () => supabase } });
+  t.mock.module('./pre-trade-simulation', {
+    exports: { simulate: async () => { simulateCalls++; return { passed: true, reasons: [] }; } },
+  });
+  t.mock.module('./paper-trading-engine', {
+    exports: {
+      executePaperTrade: async () => {
+        paperCalls++;
+        return {
+          success: true, trade_id: 't', order_id: 'o', executed_price: 1, executed_quantity: 1,
+          fees: 0, slippage_pct: 0, is_paper: true, error: null, timestamp: Date.now(),
+        };
+      },
+    },
+  });
+  t.mock.module('./idempotency', {
+    exports: {
+      checkIdempotency: async () => true, // duplicate detected
+      clearIdempotency: async () => {},
+    },
+  });
+
+  const { executeTrade } = await import(`./trade-executor.ts?case=${3}`);
+  const result = await executeTrade(baseDecision(), 'user-3');
+
+  assert.equal(result.success, false);
+  assert.match(result.error ?? '', /Duplicate submission detected/);
+  assert.equal(simulateCalls, 0, 'simulation must not run for a detected duplicate');
+  assert.equal(paperCalls, 0, 'paper execution must not run for a detected duplicate');
+  assert.equal(supabase.inserted[0].action, 'blocked_duplicate');
+});
+
+test('a hold decision is never subject to the idempotency gate (nothing to deduplicate)', async (t) => {
+  const supabase = mockSupabase();
+  let idempotencyChecked = false;
+
+  t.mock.module('@/lib/supabase/server', { exports: { createServiceClient: () => supabase } });
+  t.mock.module('./pre-trade-simulation', {
+    exports: { simulate: async () => ({ passed: false, reasons: ['Decision action is "hold" — nothing to execute'] }) },
+  });
+  t.mock.module('./paper-trading-engine', { exports: { executePaperTrade: async () => { throw new Error('unused'); } } });
+  t.mock.module('./idempotency', {
+    exports: {
+      checkIdempotency: async () => { idempotencyChecked = true; return false; },
+      clearIdempotency: async () => {},
+    },
+  });
+
+  const { executeTrade } = await import(`./trade-executor.ts?case=${4}`);
+  await executeTrade(baseDecision({ action: 'hold' }), 'user-4');
+
+  assert.equal(idempotencyChecked, false);
+});
+
+test('a thrown error from the simulation pipeline clears the lock and returns a safe failure result', async (t) => {
+  const supabase = mockSupabase();
+  let cleared = false;
+
+  t.mock.module('@/lib/supabase/server', { exports: { createServiceClient: () => supabase } });
+  t.mock.module('./pre-trade-simulation', {
+    exports: { simulate: async () => { throw new Error('boom: database unreachable'); } },
+  });
+  t.mock.module('./paper-trading-engine', { exports: { executePaperTrade: async () => { throw new Error('unused'); } } });
+  t.mock.module('./idempotency', {
+    exports: {
+      checkIdempotency: async () => false,
+      clearIdempotency: async () => { cleared = true; },
+    },
+  });
+
+  const { executeTrade } = await import(`./trade-executor.ts?case=${5}`);
+  const result = await executeTrade(baseDecision(), 'user-5');
+
+  assert.equal(result.success, false);
+  assert.match(result.error ?? '', /boom: database unreachable/);
+  assert.equal(cleared, true);
+});
