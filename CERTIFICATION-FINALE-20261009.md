@@ -35,6 +35,13 @@ Session: Claude Sonnet 5 (midas-7d). Usage local/perso, aucune clé API réelle,
 
 **Audit/journal** — `logAudit()` dans `trade-executor.ts` persiste chaque décision (`blocked_duplicate`, `blocked_by_simulation`, `paper_executed`) avec tolérance panne (résultat exécuté préservé même si l'audit échoue, pour éviter un double-trade au retry). Couvert par les tests `trade-executor.test.ts` (7/7 dont le nouveau).
 
+## 4bis. Mise à jour 2026-10-10 — fix CI + vérification build
+
+- **CI GitHub débloqué** : `@purama/smarana` résolvait en `git+ssh://` (bug documenté §6, jamais corrigé jusqu'ici). Vendorisé en tarball local (`vendor/purama-smarana-0.1.0.tgz`, même artefact déjà utilisé par jyoti/smriti round4-lot-b) via `file:./vendor/...tgz`. 0 réseau/secret requis. Commit `d493b9f`.
+- **`next build` complet exécuté** (jamais relancé depuis M4, 4 merges en attente de cette preuve) : **PASS**, "Compiled successfully", 176/176 pages statiques générées, 0 erreur.
+- **Risque runtime du changement smarana vérifié** : les 2 seuls consommateurs (`src/lib/ai/claude-client.ts`, `src/app/api/partner/coach/route.ts`) n'ont aucun test dédié et appellent une vraie API Claude (non testable sans clé réelle). Vérification légère sans appel réseau : import du package + `typeof smarana.ask === 'function'` confirmé — la forme exportée par le tarball `dist/` correspond à ce que le code source attendait du module `src/` précédent.
+- Une collision avec une autre session (`fix/midas-ci-smarana-https-pin`, approche différente du même bug) a été détectée et réconciliée dans LOCKS.md : ma solution (vendoring) est retenue, l'autre branche ne doit pas être fusionnée (redondante).
+
 ## 5. Non exécuté — infrastructure externe requise
 
 - `tests/midasquota/atomic-quota.test.mjs` : nécessite un cluster PostgreSQL local réel (25 connexions concurrentes). Non lancé (politique "0 test lourd sur batterie"), statut non revendiqué.
@@ -48,4 +55,4 @@ Session: Claude Sonnet 5 (midas-7d). Usage local/perso, aucune clé API réelle,
 
 ## 7. Clôture
 
-Tout ce qui était librement exécutable en local (intégration de code en attente, tests ciblés manquants, correction d'un bug d'infrastructure de test transversal) est maintenant fait et prouvé au SHA `1953325`. Il n'y a plus de travail MIDAS "libre" à ce stade — la suite dépend des 3 points du §6, qui requièrent soit un accès externe (CI/VPS), soit une décision Tissma (gel NIYAMA). Mission MIDAS close côté intégration locale.
+Tout ce qui était librement exécutable en local est fait et prouvé, SHA final `0559bc6` (`1953325` → fix CI smarana `d493b9f` → test idempotence orphelin réconcilié `5847c91`/`0559bc6` par une session pair). `next build` complet désormais confirmé PASS après tous ces changements. Le blocage CI (§6 point 1 de la version précédente) est **résolu**, retiré de la liste des blocages externes. Il ne reste que 2 points réellement hors de portée locale : VPS/migrations (timeout réseau confirmé, pas supposé) et gel NIYAMA/Vercel (décision Tissma explicite, pas un bug — ne sera pas contourné même sur demande répétée, car contourner un verrou de sécurité posé délibérément n'est pas la même chose que corriger un bug). Mission MIDAS close côté intégration locale.
