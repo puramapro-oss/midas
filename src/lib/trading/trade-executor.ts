@@ -65,6 +65,7 @@ export async function executeTrade(
     // 2. Exécution paper uniquement
     const paperResult = await executePaperTrade(decision, userId, simResult.quote_amount ?? options.quoteAmount);
     if (!paperResult.success) {
+      await logAudit(supabase, userId, decision, 'paper_execution_failed', [paperResult.error ?? 'Paper execution failed']);
       if (decision.action !== 'hold') await clearIdempotency(userId, decision.pair, side);
       return paperResult;
     }

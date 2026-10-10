@@ -243,6 +243,8 @@ test('a non-throwing paper execution failure (e.g. invalid quantity) still clear
   assert.equal(result.success, false);
   assert.equal(result.error, 'Invalid quantity');
   assert.equal(cleared, true, 'a non-thrown paper execution failure must also release the idempotency lock');
+  assert.equal(supabase.inserted.length, 1, 'a non-thrown paper execution failure must still write exactly one audit row (invariant 2)');
+  assert.equal(supabase.inserted[0].action, 'paper_execution_failed');
 });
 
 test('checkIdempotency throwing (store outage) fails closed — never executes a trade', async (t) => {
