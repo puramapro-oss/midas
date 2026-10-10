@@ -37,7 +37,7 @@ function getServerSnapshot(): CookieConsent | null | undefined {
 function subscribe(onStoreChange: () => void): () => void {
   listeners.add(onStoreChange);
   const onStorage = (e: StorageEvent) => {
-    if (e.key === STORAGE_KEY) {
+    if (e.key === STORAGE_KEY || e.key === null) {
       cachedSnapshot = readStoredConsent();
       onStoreChange();
     }
