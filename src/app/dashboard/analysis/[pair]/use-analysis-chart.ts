@@ -8,6 +8,7 @@ export function useAnalysisChart(activeTimeframe: string, symbol: string, setDat
   useEffect(() => {
     if (!chartContainerRef.current) return;
     let chart: ReturnType<typeof import('lightweight-charts').createChart> | null = null;
+    let ro: ResizeObserver | null = null;
     let cancelled = false;
     setChartLoading(true);
 
@@ -89,7 +90,7 @@ export function useAnalysisChart(activeTimeframe: string, symbol: string, setDat
           }))
         );
         chart.timeScale().fitContent();
-        const ro = new ResizeObserver(() => {
+        ro = new ResizeObserver(() => {
           if (chartContainerRef.current && chart) {
             chart.applyOptions({ width: chartContainerRef.current.clientWidth });
           }
@@ -105,6 +106,9 @@ export function useAnalysisChart(activeTimeframe: string, symbol: string, setDat
 
     return () => {
       cancelled = true;
+      // l'observer survivait au chart : callbacks tardifs sur un chart retiré + accumulation
+      // d'observers à chaque changement de timeframe/symbole.
+      if (ro) ro.disconnect();
       if (chart) {
         try {
           chart.remove();
