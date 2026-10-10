@@ -7,7 +7,7 @@ import type { CoordinatorDecision } from '@/lib/agents/types';
 import { createServiceClient } from '@/lib/supabase/server';
 import { simulate } from './pre-trade-simulation';
 import { executePaperTrade } from './paper-trading-engine';
-import { checkIdempotency, clearIdempotency } from './idempotency';
+import { checkIdempotency, clearIdempotency, acquireUserDecisionLock, releaseUserDecisionLock } from './idempotency';
 
 export interface TradeResult {
   success: boolean;
@@ -51,32 +51,52 @@ export async function executeTrade(
       }
     }
 
-    // 1. Pre-trade simulation — pipeline Shield complet (profil, limites,
-    //    positions ouvertes, circuit breaker 30j, crash-protection BTC).
-    //    Source unique du gate risque : ne PAS dupliquer les requêtes ici.
-    const simResult = await simulate(decision, userId, options.quoteAmount);
-
-    if (!simResult.passed) {
-      await logAudit(supabase, userId, decision, 'blocked_by_simulation', simResult.reasons);
-      if (decision.action !== 'hold') await clearIdempotency(userId, decision.pair, side);
-      return failResult(`Pre-trade simulation failed: ${simResult.reasons.join('; ')}`, timestamp);
+    // 0.b Per-user decision lock — simulate()'s risk gates (L6/L7/L8) read a
+    //     snapshot of open positions/history; two concurrent decisions for
+    //     the SAME user on DIFFERENT pairs/sides (so NOT caught by the
+    //     idempotency check above) would both read that snapshot as valid
+    //     even though executing both together can breach a portfolio-wide
+    //     cap (e.g. L8 total exposure) that neither decision breaches alone.
+    //     Fail-closed if the lock is already held: reject rather than queue.
+    let decisionLockHeld = false;
+    if (decision.action !== 'hold') {
+      decisionLockHeld = await acquireUserDecisionLock(userId);
+      if (!decisionLockHeld) {
+        await clearIdempotency(userId, decision.pair, side);
+        return failResult('Another trade decision is already being processed for this user — retry shortly', timestamp);
+      }
     }
 
-    // 2. Exécution paper uniquement
-    const paperResult = await executePaperTrade(decision, userId, simResult.quote_amount ?? options.quoteAmount);
-    if (!paperResult.success) {
-      await logAudit(supabase, userId, decision, 'paper_execution_failed', [paperResult.error ?? 'Paper execution failed']);
-      if (decision.action !== 'hold') await clearIdempotency(userId, decision.pair, side);
-      return paperResult;
-    }
-    // The persisted result must survive a diagnostic audit failure: retrying an
-    // apparently failed execution would otherwise open a second position.
     try {
-      await logAudit(supabase, userId, decision, 'paper_executed', []);
-    } catch {
-      return { ...paperResult, audit_error: 'Execution persisted; audit unavailable' };
+      // 1. Pre-trade simulation — pipeline Shield complet (profil, limites,
+      //    positions ouvertes, circuit breaker 30j, crash-protection BTC).
+      //    Source unique du gate risque : ne PAS dupliquer les requêtes ici.
+      const simResult = await simulate(decision, userId, options.quoteAmount);
+
+      if (!simResult.passed) {
+        await logAudit(supabase, userId, decision, 'blocked_by_simulation', simResult.reasons);
+        if (decision.action !== 'hold') await clearIdempotency(userId, decision.pair, side);
+        return failResult(`Pre-trade simulation failed: ${simResult.reasons.join('; ')}`, timestamp);
+      }
+
+      // 2. Exécution paper uniquement
+      const paperResult = await executePaperTrade(decision, userId, simResult.quote_amount ?? options.quoteAmount);
+      if (!paperResult.success) {
+        await logAudit(supabase, userId, decision, 'paper_execution_failed', [paperResult.error ?? 'Paper execution failed']);
+        if (decision.action !== 'hold') await clearIdempotency(userId, decision.pair, side);
+        return paperResult;
+      }
+      // The persisted result must survive a diagnostic audit failure: retrying an
+      // apparently failed execution would otherwise open a second position.
+      try {
+        await logAudit(supabase, userId, decision, 'paper_executed', []);
+      } catch {
+        return { ...paperResult, audit_error: 'Execution persisted; audit unavailable' };
+      }
+      return paperResult;
+    } finally {
+      if (decisionLockHeld) await releaseUserDecisionLock(userId).catch(() => undefined);
     }
-    return paperResult;
   } catch (err) {
     if (decision.action !== 'hold') await clearIdempotency(userId, decision.pair, side);
     const message = err instanceof Error ? err.message : 'Unknown execution error';

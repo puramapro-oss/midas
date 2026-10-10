@@ -118,3 +118,51 @@ test('the lock sets an expiry so it cannot become a permanent block', async (t) 
   assert.equal(seenOptions[0].nx, true);
   assert.equal(seenOptions[0].ex, 300);
 });
+
+/*
+ * USER DECISION LOCK — acquireUserDecisionLock / releaseUserDecisionLock
+ *
+ * Distinct from checkIdempotency above (which keys on user+pair+side): this
+ * lock keys on user ONLY, so it also catches two concurrent decisions for
+ * DIFFERENT pairs/sides of the SAME user — the case the idempotency key
+ * above cannot see, and the one that lets a portfolio-wide cap (L8 total
+ * exposure) be breached by two individually-compliant decisions.
+ */
+
+test('acquireUserDecisionLock: the first caller gets the lock, a concurrent second caller for the SAME user is rejected', async (t) => {
+  const fake = fakeRedisStore();
+  t.mock.module('../cache/upstash.ts', { exports: { redis: fake } });
+  const { acquireUserDecisionLock } = await import(`./idempotency.ts?case=${7}`);
+
+  const first = await acquireUserDecisionLock('user-7');
+  const second = await acquireUserDecisionLock('user-7');
+
+  assert.equal(first, true, 'the first decision for this user must acquire the lock');
+  assert.equal(second, false, 'a second concurrent decision for the SAME user must be rejected, not queued');
+});
+
+test('acquireUserDecisionLock: two DIFFERENT users never collide on the same lock', async (t) => {
+  const fake = fakeRedisStore();
+  t.mock.module('../cache/upstash.ts', { exports: { redis: fake } });
+  const { acquireUserDecisionLock } = await import(`./idempotency.ts?case=${8}`);
+
+  const userA = await acquireUserDecisionLock('user-8a');
+  const userB = await acquireUserDecisionLock('user-8b');
+
+  assert.equal(userA, true);
+  assert.equal(userB, true, 'a different user must never be blocked by another user\'s in-flight decision');
+});
+
+test('releaseUserDecisionLock frees the lock for an immediate next decision of the same user', async (t) => {
+  const fake = fakeRedisStore();
+  t.mock.module('../cache/upstash.ts', { exports: { redis: fake } });
+  const { acquireUserDecisionLock, releaseUserDecisionLock } = await import(`./idempotency.ts?case=${9}`);
+
+  const first = await acquireUserDecisionLock('user-9');
+  assert.equal(first, true);
+
+  await releaseUserDecisionLock('user-9');
+
+  const second = await acquireUserDecisionLock('user-9');
+  assert.equal(second, true, 'releasing must let the next decision for this user through immediately');
+});

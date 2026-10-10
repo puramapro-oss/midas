@@ -61,3 +61,29 @@ export async function clearIdempotency(
 ): Promise<void> {
   await redis.del(buildKey(userId, pair, side));
 }
+
+const DECISION_LOCK_TTL_SECONDS = 20; // covers one simulate()+executePaperTrade() round-trip
+const DECISION_LOCK_PREFIX = 'midas:decision-lock:';
+
+/**
+ * Per-user mutex around risk evaluation + execution — distinct from
+ * checkIdempotency above, which only catches an identical (pair, side)
+ * resubmission. The risk gates (L6/L7/L8 in risk-levels.ts) read a snapshot
+ * of the user's open positions/history; two concurrent decisions for the
+ * SAME user on DIFFERENT pairs or opposite sides both read that snapshot as
+ * valid even though executing both together can breach a portfolio-wide cap
+ * (e.g. L8 total exposure) that no single decision would breach alone.
+ * Serializing the whole risk-check-then-execute window per user closes that
+ * race. Returns true if the lock was acquired (caller must release it).
+ */
+export async function acquireUserDecisionLock(userId: string): Promise<boolean> {
+  const result = await redis.set(`${DECISION_LOCK_PREFIX}${userId}`, 1, {
+    nx: true,
+    ex: DECISION_LOCK_TTL_SECONDS,
+  });
+  return result !== null;
+}
+
+export async function releaseUserDecisionLock(userId: string): Promise<void> {
+  await redis.del(`${DECISION_LOCK_PREFIX}${userId}`);
+}

@@ -75,6 +75,8 @@ test('a decision blocked by simulation never reaches paper execution, and clears
     exports: {
       checkIdempotency: async () => false,
       clearIdempotency: async () => { cleared = true; },
+      acquireUserDecisionLock: async () => true,
+      releaseUserDecisionLock: async () => {},
     },
   });
 
@@ -116,6 +118,8 @@ test('a passing simulation executes the paper trade and logs exactly one audit r
     exports: {
       checkIdempotency: async () => false,
       clearIdempotency: async () => { throw new Error('must not be called on success'); },
+      acquireUserDecisionLock: async () => true,
+      releaseUserDecisionLock: async () => {},
     },
   });
 
@@ -152,6 +156,8 @@ test('a duplicate submission is rejected before simulation runs, and never doubl
     exports: {
       checkIdempotency: async () => true, // duplicate detected
       clearIdempotency: async () => {},
+      acquireUserDecisionLock: async () => true,
+      releaseUserDecisionLock: async () => {},
     },
   });
 
@@ -178,6 +184,8 @@ test('a hold decision is never subject to the idempotency gate (nothing to dedup
     exports: {
       checkIdempotency: async () => { idempotencyChecked = true; return false; },
       clearIdempotency: async () => {},
+      acquireUserDecisionLock: async () => true,
+      releaseUserDecisionLock: async () => {},
     },
   });
 
@@ -200,6 +208,8 @@ test('a thrown error from the simulation pipeline clears the lock and returns a 
     exports: {
       checkIdempotency: async () => false,
       clearIdempotency: async () => { cleared = true; },
+      acquireUserDecisionLock: async () => true,
+      releaseUserDecisionLock: async () => {},
     },
   });
 
@@ -234,6 +244,8 @@ test('a non-throwing paper execution failure (e.g. invalid quantity) still clear
     exports: {
       checkIdempotency: async () => false,
       clearIdempotency: async () => { cleared = true; },
+      acquireUserDecisionLock: async () => true,
+      releaseUserDecisionLock: async () => {},
     },
   });
 
@@ -267,6 +279,8 @@ test('checkIdempotency throwing (store outage) fails closed — never executes a
     exports: {
       checkIdempotency: async () => { throw new Error('Redis unavailable'); },
       clearIdempotency: async () => {},
+      acquireUserDecisionLock: async () => true,
+      releaseUserDecisionLock: async () => {},
     },
   });
 
@@ -277,4 +291,76 @@ test('checkIdempotency throwing (store outage) fails closed — never executes a
   assert.match(result.error ?? '', /Redis unavailable/);
   assert.equal(simulateCalls, 0, 'simulation must not run when the idempotency check itself fails');
   assert.equal(paperCalls, 0, 'paper execution must not run when the idempotency check itself fails');
+});
+
+test('a concurrent decision for the SAME user (different pair) is rejected before simulation runs, and releases the idempotency slot', async (t) => {
+  // Not a (user, pair, side) duplicate — checkIdempotency alone would let
+  // this through. The per-user decision lock catches it instead: simulate()
+  // reads a snapshot of open positions/exposure that this second decision
+  // would otherwise evaluate concurrently with the first, which is exactly
+  // how two individually-compliant decisions can jointly breach L8 total
+  // exposure (see idempotency.ts::acquireUserDecisionLock).
+  const supabase = mockSupabase();
+  let simulateCalls = 0;
+  let paperCalls = 0;
+  let idempotencyCleared = false;
+
+  t.mock.module('@/lib/supabase/server', { exports: { createServiceClient: () => supabase } });
+  t.mock.module('./pre-trade-simulation', {
+    exports: { simulate: async () => { simulateCalls++; return { passed: true, reasons: [] }; } },
+  });
+  t.mock.module('./paper-trading-engine', {
+    exports: { executePaperTrade: async () => { paperCalls++; throw new Error('must not be called'); } },
+  });
+  t.mock.module('./idempotency', {
+    exports: {
+      checkIdempotency: async () => false, // not a (pair, side) duplicate
+      clearIdempotency: async () => { idempotencyCleared = true; },
+      acquireUserDecisionLock: async () => false, // another decision for this user is already in flight
+      releaseUserDecisionLock: async () => { throw new Error('must not be called — lock was never acquired'); },
+    },
+  });
+
+  const { executeTrade } = await import(`./trade-executor.ts?case=${8}`);
+  const result = await executeTrade(baseDecision({ pair: 'ETH/USDT' }), 'user-8');
+
+  assert.equal(result.success, false);
+  assert.match(result.error ?? '', /already being processed/);
+  assert.equal(simulateCalls, 0, 'simulation must not run while another decision for this user is in flight');
+  assert.equal(paperCalls, 0, 'paper execution must not run while another decision for this user is in flight');
+  assert.equal(idempotencyCleared, true, 'the (pair, side) slot this call acquired must be released so an immediate retry is not blocked 5 minutes');
+});
+
+test('the decision lock is released exactly once after a successful execution (no permanent hold)', async (t) => {
+  const supabase = mockSupabase();
+  let acquireCalls = 0;
+  let releaseCalls = 0;
+
+  t.mock.module('@/lib/supabase/server', { exports: { createServiceClient: () => supabase } });
+  t.mock.module('./pre-trade-simulation', {
+    exports: { simulate: async () => ({ passed: true, reasons: [] }) },
+  });
+  t.mock.module('./paper-trading-engine', {
+    exports: {
+      executePaperTrade: async () => ({
+        success: true, trade_id: 't9', order_id: 'o9', executed_price: 1, executed_quantity: 1,
+        fees: 0, slippage_pct: 0, is_paper: true, error: null, timestamp: Date.now(),
+      }),
+    },
+  });
+  t.mock.module('./idempotency', {
+    exports: {
+      checkIdempotency: async () => false,
+      clearIdempotency: async () => { throw new Error('must not be called on success'); },
+      acquireUserDecisionLock: async () => { acquireCalls++; return true; },
+      releaseUserDecisionLock: async () => { releaseCalls++; },
+    },
+  });
+
+  const { executeTrade } = await import(`./trade-executor.ts?case=${9}`);
+  const result = await executeTrade(baseDecision(), 'user-9');
+
+  assert.equal(result.success, true);
+  assert.equal(acquireCalls, 1);
+  assert.equal(releaseCalls, 1, 'the lock must be released exactly once so the next legitimate decision for this user is not stuck');
 });
