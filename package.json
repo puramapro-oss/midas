@@ -2,17 +2,22 @@
   "name": "midas",
   "version": "0.1.0",
   "private": true,
+  "engines": { "node": "24.x", "npm": "11.x" },
+  "packageManager": "npm@11.19.0",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
-    "test:unit": "node --experimental-strip-types --experimental-test-module-mocks --import ./test/register-test-loader.mjs --test $(find src/lib -name '*.test.ts')",
+    "test:unit": "node --experimental-strip-types --experimental-test-module-mocks --import ./test/register-test-loader.mjs --test $(find src -name '*.test.ts')",
+    "typecheck": "tsc --noEmit",
+    "test:paper": "npm --prefix tests/paper test",
+    "test:paper:postgres": "npm --prefix tests/paper run test:postgres",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
     "test:e2e:headed": "playwright test --headed",
-    "test:all": "npm run build && npm run test:e2e"
+    "test:all": "npm run lint && npm run typecheck && npm run test:unit && npm test && npm run test:paper && npm run build && npm run test:e2e"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.127.0",

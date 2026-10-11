@@ -1,5 +1,17 @@
 # MIDAS — Task Plan
 
+## Reprise T1–T8 du 2026-10-12 — état courant prioritaire
+
+- Base réconciliée locale `9cf7b1d5c349b2d8b1dc2da6463c01bdb217bded`; PR24 distante vérifiée `e3ae5f817bcd1a5d543f09b7da9691e862fcd42e`, main `e2a1578aebd1ebba247dee29cb41c3ab539a43fc`. Aucun merge aveugle.
+- [x] Sept propriétaires ACK, worktrees/index/dépendances séparés, registre canonique `../../OWNERSHIP-MIDAS-T1-20261012.md`.
+- [x] Installation T1–T7 : Node24.21.0/npm11.19.0, `npm ci --no-audit --no-fund`, EXIT0 (773 packages chacun); SMARANA vendor de d493b9f, pas de SSH requis.
+- [x] Manifests paper repris octet pour octet de PR24, `npm ci --prefix tests/paper --no-audit --no-fund`, EXIT0 (15 packages), aucun test paper prétendu avant livraison T3.
+- [ ] Provenance immuable des quatre packages `../packages/*` : ils existent et se résolvent mais ne sont pas suivis par le dépôt parent; ne pas les certifier depuis son SHA.
+- [ ] Huit deltas ChatGPT non publiés : NON RÉCUPÉRÉS. Les blobs PR24 ne prouvent pas leur équivalence.
+- [ ] Lots propriétaires, transfert explicite, intégration séquentielle, validation T8 sur un SHA unique.
+- [ ] CI Chromium/WebKit, runtime synthétique, lint/TypeScript/build/tests/browser/PG : en cours, aucun PASS intégré.
+- Les coches historiques ci-dessous ne constituent pas une recette fraîche de ce nouvel assemblage. D1=C, D2=A, D4=A et NIYAMA conservés; aucune action distante.
+
 ## Goal
 Compléter MIDAS avec TOUTES les features du CLAUDE.md V3 ULTIMATE.
 
