@@ -3,10 +3,11 @@
 owner: codex/midas-t1-integration-20261012, session 01a12d4c-8f63-73f1-b72a-9a102d1aa82f
 base: 9cf7b1d5c349b2d8b1dc2da6463c01bdb217bded
 phase: coordination T1–T8, installation locale vérifiée, PAS de candidat final
+jalon_T1: delta commun testé localement après d66d47c; lint/tsc/build PASS, unit588PASS/1SKIP PG, Vitest4PASS; E2E ciblé16HTTP PASS puis11browserPASS/1FAIL WebKit sw.js. Voir audits/midas-t1-20261012/LOCAL-VALIDATION.md; aucune recette intégrée.
 coordination: /Users/matissdornier/purama/midas/OWNERSHIP-MIDAS-T1-20261012.md
 next: livraisons et transferts propriétaires, contrats T3/T4/T5, source des huit deltas non publiés et provenance des packages externes, puis recette indépendante T8.
 preuve_installation: Node24.21.0/npm11.19.0, npm ci --no-audit --no-fund EXIT0 sur T1–T7; npm ci --prefix tests/paper --no-audit --no-fund EXIT0 sur T1. Manifest paper/package-lock/.gitignore exacts PR24 e3ae5f8; aucun test paper déduit de l'installation.
-limites: packages externes non suivis dans Git parent; huit deltas NON RÉCUPÉRÉS; graphes GitNexus partiels; aucun provider/DB distant, build ou recette finale attestés.
+limites: packages externes non suivis dans Git parent; huit deltas NON RÉCUPÉRÉS; graphes GitNexus partiels; aucun provider/DB distant ou recette finale attestés; E2E WebKit ouvert.
 déploiement_courant: aucun; aucun push, ordre réel, paiement, secret lu ou modifié.
 
 ## Handoff historique M4 (intégré depuis via c8148f5; preuves historiques seulement)

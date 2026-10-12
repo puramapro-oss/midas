@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
 import { createServerClient } from '@supabase/ssr';
 import { SUPER_ADMIN_EMAIL } from '@/lib/utils/constants';
-import { getIntegrationConfiguration, KEYLESS_DATA_SOURCES } from '@/lib/integrations/registry';
+import { getIntegrationConfiguration, getRequiredEnvironmentErrors, KEYLESS_DATA_SOURCES } from '@/lib/integrations/registry';
 
 export async function GET() {
   const cookieStore = await cookies();
@@ -17,10 +17,17 @@ export async function GET() {
 
   const integrations = getIntegrationConfiguration();
   return NextResponse.json({
-    ready: integrations.every((item) => !item.required || item.configured),
+    ready: null,
+    readiness_evidence: 'not_probed',
+    configuration: {
+      core: getRequiredEnvironmentErrors('core'),
+      ai: getRequiredEnvironmentErrors('ai'),
+      payment: getRequiredEnvironmentErrors('payment'),
+    },
     integrations,
     keyless_data_sources: KEYLESS_DATA_SOURCES,
     exchange_credentials: 'Configured per user through encrypted exchange connections; never exposed here.',
-    unavailable_in_code: ['FundedNext', 'MetaApi / MetaTrader'],
-  });
+    isolated_brokers: ['Binance', 'FundedNext', 'MetaApi / MetaTrader'],
+    broker_live_activation: 'disabled_by_niyama',
+  }, { headers: { 'Cache-Control': 'private, no-store' } });
 }

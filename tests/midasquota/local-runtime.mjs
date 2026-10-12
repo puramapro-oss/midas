@@ -1,0 +1,47 @@
+import { spawn } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+
+const root = fileURLToPath(new URL('../../', import.meta.url));
+
+export function localRuntimeEnvironment(parent = process.env) {
+  // Explicit allowlist: never inherit provider credentials or NODE_OPTIONS.
+  const env = Object.fromEntries(['PATH', 'TMPDIR', 'TMP', 'TEMP', 'SystemRoot', 'WINDIR']
+    .filter(key => parent[key] !== undefined).map(key => [key, parent[key]]));
+  return {
+    ...env,
+    NEXT_TELEMETRY_DISABLED: '1',
+    NODE_OPTIONS: `--require ${JSON.stringify(path.join(root, 'tests/midasquota/build-guard.cjs'))}`,
+    NEXT_PUBLIC_SUPABASE_URL: 'http://127.0.0.1:4643',
+    NEXT_PUBLIC_SUPABASE_ANON_KEY: 'local-proof-synthetic-anon-not-a-credential',
+    SUPABASE_SERVICE_ROLE_KEY: 'local-proof-synthetic-service-not-a-credential',
+    STRIPE_SECRET_KEY: 'sk_test_local_proof_synthetic_not_a_credential',
+    NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY: 'pk_test_local_proof_synthetic',
+    UPSTASH_REDIS_REST_URL: 'https://127.0.0.1:4643',
+    UPSTASH_REDIS_REST_TOKEN: 'local-proof-synthetic-not-a-credential',
+    CRON_SECRET: 'local-proof-synthetic-not-a-credential',
+    ENCRYPTION_KEY: '0'.repeat(64),
+  };
+}
+
+export function localRuntimeArgs(args) {
+  const [command, rawPort = '4611', ...extra] = args;
+  if (!['build', 'dev', 'start'].includes(command) || extra.length) {
+    throw new Error('Usage: local-runtime.mjs build|dev|start [loopback-port]');
+  }
+  if (!/^\d{4,5}$/.test(rawPort) || Number(rawPort) < 1024 || Number(rawPort) > 65535) {
+    throw new Error('A non-privileged integer loopback port is required');
+  }
+  return command === 'build' ? ['build'] : [command, '--hostname', '127.0.0.1', '--port', rawPort];
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  if (Number(process.versions.node.split('.')[0]) !== 24) throw new Error('Local MIDAS proof requires Node 24');
+  const args = localRuntimeArgs(process.argv.slice(2));
+  const child = spawn(process.execPath, [path.join(root, 'node_modules/next/dist/bin/next'), ...args], {
+    cwd: root, env: localRuntimeEnvironment(), stdio: 'inherit',
+  });
+  for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => child.kill(signal));
+  child.on('error', error => { console.error(error.message); process.exitCode = 1; });
+  child.on('exit', (code, signal) => { process.exitCode = code ?? (signal ? 1 : 0); });
+}

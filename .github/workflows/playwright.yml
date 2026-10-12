@@ -12,10 +12,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: 'npm'
       - run: npm ci
-      - run: npx playwright install chromium
+      - run: npx playwright install --with-deps chromium webkit
+      - run: node tests/midasquota/local-runtime.mjs build
       - run: npx playwright test
       - uses: actions/upload-artifact@v4
         if: always()

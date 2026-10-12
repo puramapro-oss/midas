@@ -45,7 +45,11 @@ registerHooks({
       }
     }
 
-    if ((bareSpecifier.startsWith('./') || bareSpecifier.startsWith('../')) && context.parentURL) {
+    // Only repair extensionless application imports. Rewriting a dependency's
+    // CommonJS require('./file.js') to a file: URL breaks Node 24 resolution.
+    if ((bareSpecifier.startsWith('./') || bareSpecifier.startsWith('../'))
+      && context.parentURL?.startsWith(SRC_DIR.href)
+      && !/\.[a-z0-9]+$/i.test(bareSpecifier)) {
       const resolved = firstExistingCandidate(new URL(bareSpecifier, context.parentURL).href);
       if (resolved) {
         return nextResolve(resolved + queryString, context);

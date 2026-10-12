@@ -28,20 +28,29 @@ export const INTEGRATIONS: readonly IntegrationDefinition[] = [
   { id: 'youtube', label: 'YouTube Data', kind: 'market-data', required: false, env: ['YOUTUBE_API_KEY'], freeFallback: 'Reddit, Google Trends' },
 ] as const;
 
-function hasValue(name: string): boolean {
-  return Boolean(process.env[name]?.trim());
+function hasValue(name: string, environment: Record<string, string | undefined>): boolean {
+  return Boolean(environment[name]?.trim());
 }
 
-export function getIntegrationConfiguration() {
+export function getIntegrationConfiguration(environment: Record<string, string | undefined> = process.env) {
   return INTEGRATIONS.map((integration) => {
-    const missing = integration.env.filter((name) => !hasValue(name));
-    return { ...integration, configured: missing.length === 0, missing };
+    const missing = integration.env.filter((name) => !hasValue(name, environment));
+    return {
+      ...integration, configured: missing.length === 0, missing,
+      availability: missing.length === 0 ? 'not_probed' as const : 'not_configured' as const,
+      evidence: 'configuration_only' as const,
+    };
   });
 }
 
-export function getRequiredEnvironmentErrors(): string[] {
-  return getIntegrationConfiguration()
-    .filter((integration) => integration.required && !integration.configured)
+// Core remains required for each capability; no default relaxation for existing callers.
+export function getRequiredEnvironmentErrors(
+  scope: IntegrationKind | 'all' = 'all',
+  environment: Record<string, string | undefined> = process.env,
+): string[] {
+  return getIntegrationConfiguration(environment)
+    .filter((integration) => integration.required && !integration.configured
+      && (scope === 'all' || integration.kind === 'core' || integration.kind === scope))
     .flatMap((integration) => integration.missing.map((name) => `${integration.label}: ${name}`));
 }
 

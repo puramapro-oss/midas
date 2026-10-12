@@ -9,7 +9,8 @@
 - [ ] Provenance immuable des quatre packages `../packages/*` : ils existent et se résolvent mais ne sont pas suivis par le dépôt parent; ne pas les certifier depuis son SHA.
 - [ ] Huit deltas ChatGPT non publiés : NON RÉCUPÉRÉS. Les blobs PR24 ne prouvent pas leur équivalence.
 - [ ] Lots propriétaires, transfert explicite, intégration séquentielle, validation T8 sur un SHA unique.
-- [ ] CI Chromium/WebKit, runtime synthétique, lint/TypeScript/build/tests/browser/PG : en cours, aucun PASS intégré.
+- [x] Delta commun T1 : CI Chromium/WebKit et runtime synthétique codés; lint/TypeScript/build locaux PASS, unit588PASS/1SKIP PG, Vitest4PASS. Rapport `audits/midas-t1-20261012/LOCAL-VALIDATION.md`.
+- [ ] E2E global : erreur WebKit onboarding/sw.js (11/12 visuels ciblés PASS après relance sandbox); 16 HTTP PASS séparément. PG T3 et recette finale T8 non exécutés sur assemblage. Aucune addition de tests de branches.
 - Les coches historiques ci-dessous ne constituent pas une recette fraîche de ce nouvel assemblage. D1=C, D2=A, D4=A et NIYAMA conservés; aucune action distante.
 
 ## Goal

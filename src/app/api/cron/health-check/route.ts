@@ -8,15 +8,16 @@ import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { getCircuitBreaker, getServiceStatus } from '@/lib/circuit-breaker';
 import { redis } from '@/lib/cache/upstash';
-import { getRequiredEnvironmentErrors } from '@/lib/integrations/registry';
+import { getIntegrationConfiguration, getRequiredEnvironmentErrors } from '@/lib/integrations/registry';
 import { assertCronAuth } from '@/lib/cron-auth';
 
-type ServiceStatus = 'up' | 'down' | 'degraded';
+type ServiceStatus = 'up' | 'down' | 'degraded' | 'configured' | 'not_configured' | 'not_probed';
 
 interface ServiceCheck {
   status: ServiceStatus;
   latencyMs: number;
   error?: string;
+  evidence: 'configuration_only' | 'read_only_probe' | 'none';
 }
 
 interface HealthCheckResponse {
@@ -25,6 +26,8 @@ interface HealthCheckResponse {
   services: Record<string, ServiceCheck>;
   circuitBreakers: Record<string, { state: string; failureCount: number }>;
   timestamp: string;
+  coreStatus: 'healthy' | 'degraded';
+  readiness: 'not_evaluated';
 }
 
 const BINANCE_PING_URL = 'https://api.binance.com/api/v3/ping';
@@ -49,13 +52,14 @@ async function checkService(
     return {
       status: 'up',
       latencyMs: Date.now() - start,
+      evidence: 'read_only_probe',
     };
-  } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
+  } catch {
     return {
       status: 'down',
       latencyMs: Date.now() - start,
-      error: message,
+      error: `${name}: probe failed`,
+      evidence: 'read_only_probe',
     };
   }
 }
@@ -82,12 +86,9 @@ async function checkBinance(): Promise<void> {
 /**
  * Claude/Anthropic: verifie que la cle API est configuree
  */
-async function checkClaude(): Promise<void> {
-  const apiKey = process.env.ANTHROPIC_API_KEY;
-  if (!apiKey || apiKey.length < 10) {
-    throw new Error('ANTHROPIC_API_KEY manquante ou invalide');
-  }
-  // La cle existe et a une longueur raisonnable
+function checkClaude(): ServiceCheck {
+  const configured = getIntegrationConfiguration().find(item => item.id === 'anthropic')!.configured;
+  return { status: configured ? 'not_probed' : 'not_configured', latencyMs: 0, evidence: 'configuration_only' };
 }
 
 /**
@@ -148,9 +149,13 @@ async function checkRedis(): Promise<void> {
   }
 }
 
-async function checkConfiguration(): Promise<void> {
-  const errors = getRequiredEnvironmentErrors();
-  if (errors.length > 0) throw new Error(`Variables manquantes: ${errors.join(', ')}`);
+function checkConfiguration(): ServiceCheck {
+  const errors = getRequiredEnvironmentErrors('core');
+  return {
+    status: errors.length ? 'not_configured' : 'configured', latencyMs: 0,
+    evidence: 'configuration_only',
+    ...(errors.length ? { error: `Variables manquantes: ${errors.join(', ')}` } : {}),
+  };
 }
 
 export async function GET(request: NextRequest) {
@@ -159,10 +164,12 @@ export async function GET(request: NextRequest) {
 
   try {
     const [configuration, binance, claude, stripe, supabase, redisCheck] = await Promise.all([
-      checkService('configuration', checkConfiguration),
+      checkConfiguration(),
       checkService('binance', checkBinance),
-      checkService('claude', checkClaude),
-      checkService('stripe', checkStripe),
+      checkClaude(),
+      process.env.STRIPE_SECRET_KEY?.trim()
+        ? checkService('stripe', checkStripe)
+        : { status: 'not_configured' as const, latencyMs: 0, evidence: 'none' as const },
       checkService('supabase', checkSupabase),
       checkService('redis', checkRedis),
     ]);
@@ -178,7 +185,7 @@ export async function GET(request: NextRequest) {
 
     const allStatuses = Object.values(services).map((s) => s.status);
     const allUp = allStatuses.every((s) => s === 'up');
-    const allDown = allStatuses.every((s) => s === 'down');
+    const allDown = allStatuses.every((s) => s === 'down' || s === 'not_configured');
 
     let overallStatus: HealthCheckResponse['status'];
     if (allUp) {
@@ -205,18 +212,21 @@ export async function GET(request: NextRequest) {
       services,
       circuitBreakers,
       timestamp: new Date().toISOString(),
+      coreStatus: configuration.status === 'configured' && supabase.status === 'up' && redisCheck.status === 'up'
+        ? 'healthy' : 'degraded',
+      readiness: 'not_evaluated',
     };
 
     return NextResponse.json(response, {
-      status: overallStatus === 'unhealthy' ? 503 : 200,
+      status: response.coreStatus === 'degraded' ? 503 : 200,
+      headers: { 'Cache-Control': 'private, no-store' },
     });
-  } catch (error) {
-    const message = error instanceof Error ? error.message : 'Erreur interne';
+  } catch {
     return NextResponse.json(
       {
         success: false,
         status: 'unhealthy',
-        error: message,
+        error: 'Health check unavailable',
         timestamp: new Date().toISOString(),
       },
       { status: 500 }
