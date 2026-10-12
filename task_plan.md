@@ -1,4 +1,14 @@
-# Plan T1 — réception T7 et préparation recette authentifiée
+# Plan T1 — priorité recette MIDAS, complément SpiderFoot différé
+
+- [x] Relire LOCKS/handoffs T2–T8 et vérifier SHA/diffs; préserver T3/T6 et créneau visuel T7. Aucun nouveau lot reçu depuis7cd76ee.
+- [x] Étudier SpiderFoot et rechercher l'existant AKASHA/OSIRIS/VAJRA en lecture seule; nommer T1 seul responsable du suivi consommateur.
+- [x] Ajouter `MIDAS-SPIDERFOOT-01` au dossier OSIRIS existant : garde-fous, sources, provenance, association, quotas, déduplication et tests prévus. Étude seulement, pas implémentation.
+- [ ] **Priorité avant implémentation SpiderFoot :** terminer les cases MIDAS Auth/PG/build/navigateurs/performance et réception T8 ci-dessous après libération explicite du créneau T7.
+- [ ] Recevoir source/SHA/contrat et owner OSIRIS–VAJRA, inventaire d'entreprises et domaines propres autorisés, politiques d'accès/réutilisation/quota. Aucun producteur de remplacement.
+- [ ] Après ces prérequis, réconcilier les composants existants, figer version/modules/champs autorisés puis attribuer les fichiers manquants à un seul auteur; actuellement NON PRÊT.
+- [ ] Exécuter la matrice SpiderFoot et non-régression paper sur SHA unique; CODE/TESTÉ/INTÉGRÉ restent NON. Aucun scan ni installation lancé.
+
+## Réception T7 et préparation recette authentifiée
 
 - [x] T8 intégré dans f6da3a2, handoffs/SHA/index/WIP T2–T8 recontrôlés; aucun producteur modifié.
 - [x] Recevoir8773973, vérifier40artefacts et appliquer exactement BottomNav/PaperOpenForm; recevoir19artefacts complémentaires74e2e4d après transfert explicite.

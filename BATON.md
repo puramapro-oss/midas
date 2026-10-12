@@ -1,4 +1,12 @@
-## État courant T1 — T7 reçu, auth corrigée, données A/B préparées
+## Complément courant — SpiderFoot étudié, MIDAS reste prioritaire
+
+Exigence `MIDAS-SPIDERFOOT-01` ajoutée au [suivi OSIRIS existant](audits/midas-t1-20261012/OSIRIS-INTEGRATION.md). T1 canonique seul responsable de l'étude et du contrat consommateur; aucun fichier produit ni application étrangère modifié. Recherche locale bornée : aucun raccordement nommé dans les32worktrees AKASHA suivis ni les sources courantes AKASHA/PURAMA-AI/packages; les passations FINAL16 T02 décrivent VAJRA non formalisé. OSIRIS/VAJRA source/owner/contrat restent à recevoir. Travaux et verrous étrangers préservés.
+
+CONÇU_PARTIELLEMENT : exigences de vérification du périmètre entreprises/fournisseurs et domaines propres, autorisations des sources, association explicite, provenance/temps/licences, déduplication, quotas et matrice d'acceptation. Ces vérifications ne sont pas encore réalisées. CODE=NON, TESTÉ=NON, INTÉGRÉ=NON, DÉPLOYÉ=NON pour SpiderFoot. Aucune installation, collecte, scan ni clé. MIDAS reste autonome; aucun lien au moteur de risque ni nouvel agent. D1=C/D2=A/D4=A/NIYAMA intacts.
+
+Produit de référence inchangé :7cd76ee00b0c8bac36b9ac4848794d048717affd. Les preuves légères ci-dessous restent liées à leurs intrants; ce complément ne prouve aucun parcours supplémentaire. Handoffs T2–T8 revérifiés inchangés; T7 réserve toujours4717. Auth réel local A/B, WebKit/RSC, build/PG/navigateurs/perf du produit restent ouverts sous T1/T8. Ne pas commencer l'implémentation SpiderFoot avant leur clôture et réception du contrat existant. SHA documentaire et contrôles exacts publiés après commit dans T1.md.
+
+## État produit T1 — T7 reçu, auth corrigée, données A/B préparées
 
 Base f6da3a2ca4dc43725530d808eca72c1a40ec223f (T8 déjà intégré). T7 877397385f5a9d3478cdb72049aa9d3e00f5a7d9 reçu et patch de deux composants appliqué exactement; suivi74e2e4d36c32334e9a1e3a688a58283998947742 reçu, preuves seulement. Rapport : [RECEPTION-T7-8773973.md](audits/midas-t1-20261012/RECEPTION-T7-8773973.md). SHA intégré et preuve post-commit publiés dans la boîte T1 à destination des sessions T7/T8 existantes, sans les rouvrir.
 
