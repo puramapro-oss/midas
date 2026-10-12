@@ -4,72 +4,58 @@ import { TrendingUp, TrendingDown, Loader2, FlaskConical } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/Card';
 import Badge from '@/components/ui/Badge';
 
-export interface PaperTrade {
-  id: string;
-  pair: string;
-  side: 'buy' | 'sell';
-  entry_price: number | null;
-  exit_price: number | null;
-  amount: number | null;
-  pnl: number | null;
-  pnl_percent: number | null;
-  status: 'open' | 'closed' | 'cancelled';
-  strategy: string | null;
-  created_at: string;
-  closed_at: string | null;
-}
+import { formatPaperDate, formatPaperNumber, type PaperTrade } from './paper-view';
+export type { PaperTrade } from './paper-view';
 
 interface PaperTradesTableProps {
   trades: PaperTrade[];
   loading: boolean;
   closingId: string | null;
   onClose: (id: string) => void;
+  actionsDisabled?: boolean;
+  total?: number;
 }
 
-function formatDate(d: string): string {
-  return new Date(d).toLocaleDateString('fr-FR', {
-    day: '2-digit',
-    month: 'short',
-    hour: '2-digit',
-    minute: '2-digit',
-  });
-}
-
-export default function PaperTradesTable({ trades, loading, closingId, onClose }: PaperTradesTableProps) {
+export default function PaperTradesTable({ trades, loading, closingId, onClose, actionsDisabled = false, total = trades.length }: PaperTradesTableProps) {
   return (
     <Card>
-      <CardContent className="p-0 overflow-x-auto">
+      <CardContent className="p-0">
+        <div role="region" aria-label="Historique des positions simulées" tabIndex={0} className="overflow-x-auto rounded-xl">
         {loading ? (
-          <div className="p-8 text-center text-white/50 flex items-center justify-center gap-2">
+          <div role="status" className="p-8 text-center text-white/50 flex items-center justify-center gap-2">
             <Loader2 className="size-5 animate-spin" />
             Chargement…
           </div>
         ) : trades.length === 0 ? (
           <div className="p-12 text-center" data-testid="paper-empty">
             <FlaskConical className="size-12 text-white/20 mx-auto mb-3" />
-            <p className="text-white/60 font-medium">Aucun trade simulé pour l&apos;instant</p>
-            <p className="text-white/40 text-sm mt-1">
-              Clique sur « Nouvelle position » pour ouvrir ton premier trade simulé.
+            <p className="text-white/60 font-medium">{total === 0 ? 'Aucune position simulée pour l’instant' : 'Aucune position sur cette page'}</p>
+            <p className="text-white/60 text-sm mt-1">
+              {total === 0 ? 'Utilise Nouvelle position pour préparer une simulation.' : 'Reviens à la page précédente ou actualise l’historique.'}
             </p>
           </div>
         ) : (
           <table className="w-full text-sm" data-testid="paper-table">
-            <thead className="border-b border-white/10 text-left text-xs uppercase tracking-wide text-white/40">
+            <caption className="sr-only">Positions simulées. Montants en USDT, quantités en actif de base, dates UTC.</caption>
+            <thead className="border-b border-white/10 text-left text-xs uppercase tracking-wide text-white/60">
               <tr>
-                <th className="px-4 py-3">Paire</th>
-                <th className="px-4 py-3">Sens</th>
-                <th className="px-4 py-3 text-right">Entrée</th>
-                <th className="px-4 py-3 text-right">Sortie</th>
-                <th className="px-4 py-3 text-right">P&L</th>
-                <th className="px-4 py-3">Stratégie</th>
-                <th className="px-4 py-3">Statut</th>
-                <th className="px-4 py-3">Date</th>
-                <th className="px-4 py-3" />
+                <th scope="col" className="px-4 py-3">Paire</th>
+                <th scope="col" className="px-4 py-3">Sens</th>
+                <th scope="col" className="px-4 py-3 text-right">Entrée (USDT)</th>
+                <th scope="col" className="px-4 py-3 text-right">Sortie (USDT)</th>
+                <th scope="col" className="px-4 py-3 text-right">P&L net réalisé (USDT)</th>
+                <th scope="col" className="px-4 py-3 text-right">Quantité (actif)</th>
+                <th scope="col" className="px-4 py-3 text-right">Notionnel (USDT)</th>
+                <th scope="col" className="px-4 py-3 text-right">Frais (USDT)</th>
+                <th scope="col" className="px-4 py-3">Stratégie</th>
+                <th scope="col" className="px-4 py-3">Statut</th>
+                <th scope="col" className="px-4 py-3">Date</th>
+                <th scope="col" className="px-4 py-3"><span className="sr-only">Action</span></th>
               </tr>
             </thead>
             <tbody className="divide-y divide-white/5">
               {trades.map((t) => {
-                const pnl = Number(t.pnl ?? 0);
+                const pnl = t.netPnl;
                 return (
                   <tr key={t.id} className="hover:bg-white/[0.02] transition" data-testid={`paper-row-${t.id}`}>
                     <td className="px-4 py-3 font-semibold text-white">{t.pair}</td>
@@ -85,30 +71,35 @@ export default function PaperTradesTable({ trades, loading, closingId, onClose }
                       )}
                     </td>
                     <td className="px-4 py-3 text-right text-white/70">
-                      {Number(t.entry_price ?? 0).toFixed(2)}
+                      {formatPaperNumber(t.entry_price)}
                     </td>
                     <td className="px-4 py-3 text-right text-white/70">
-                      {t.exit_price ? Number(t.exit_price).toFixed(2) : '—'}
+                      {t.exit_price !== null ? formatPaperNumber(t.exit_price) : '—'}
                     </td>
                     <td
                       className={`px-4 py-3 text-right font-medium ${
-                        pnl > 0 ? 'text-emerald-400' : pnl < 0 ? 'text-red-400' : 'text-white/50'
+                        pnl !== null && pnl > 0 ? 'text-emerald-400' : pnl !== null && pnl < 0 ? 'text-red-400' : 'text-white/50'
                       }`}
                     >
-                      {t.status === 'closed' ? (pnl !== 0 ? `${pnl > 0 ? '+' : ''}${pnl.toFixed(2)}$` : '—') : '—'}
+                      {t.status === 'closed' && pnl !== null ? formatPaperNumber(pnl, true) : '—'}
                     </td>
-                    <td className="px-4 py-3 text-white/60 text-xs">{t.strategy ?? '—'}</td>
+                    <td className="px-4 py-3 text-right text-white/70">{formatPaperNumber(t.quantity)} {t.pair.split('/')[0]}</td>
+                    <td className="px-4 py-3 text-right text-white/70">{formatPaperNumber(t.quote_amount)}</td>
+                    <td className="px-4 py-3 text-right text-white/70">{formatPaperNumber(t.fees)}</td>
+                    <td className="px-4 py-3 text-white/60 text-xs max-w-64 break-words">{t.strategy ?? '—'}</td>
                     <td className="px-4 py-3">
                       {t.status === 'open' && <Badge variant="info">Ouvert</Badge>}
                       {t.status === 'closed' && <Badge variant="default">Fermé</Badge>}
+                      {t.status === 'error' && <Badge variant="danger">Erreur</Badge>}
                       {t.status === 'cancelled' && <Badge variant="warning">Annulé</Badge>}
                     </td>
-                    <td className="px-4 py-3 text-white/40 text-xs">{formatDate(t.created_at)}</td>
+                    <td className="px-4 py-3 text-white/60 text-xs">{formatPaperDate(t.created_at)}</td>
                     <td className="px-4 py-3 text-right">
                       {t.status === 'open' && (
                         <button
                           onClick={() => onClose(t.id)}
-                          disabled={closingId === t.id}
+                          disabled={actionsDisabled || closingId !== null}
+                          aria-label={`Clôturer la position ${t.pair} du ${formatPaperDate(t.created_at)}`}
                           data-testid={`paper-close-${t.id}`}
                           className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 text-red-400 text-xs font-medium transition disabled:opacity-50"
                         >
@@ -123,6 +114,7 @@ export default function PaperTradesTable({ trades, loading, closingId, onClose }
             </tbody>
           </table>
         )}
+        </div>
       </CardContent>
     </Card>
   );

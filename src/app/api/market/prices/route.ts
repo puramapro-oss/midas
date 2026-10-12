@@ -1,58 +1,19 @@
 import { NextResponse } from 'next/server';
+import { fetchMarketPrices } from '@/lib/data/market-prices';
 
-const COINGECKO_URL = 'https://api.coingecko.com/api/v3/simple/price';
-const COIN_IDS = 'bitcoin,ethereum,solana,cardano,polkadot,chainlink,avalanche-2,polygon';
-const CACHE_MAX_AGE = 60; // 60 seconds
-
-export async function GET() {
+// Explicit CoinGecko IDs. Availability is verified in each response.
+const COIN_IDS = ['bitcoin', 'ethereum', 'solana', 'cardano', 'polkadot', 'chainlink', 'avalanche-2', 'polygon-ecosystem-token'];
+export async function GET(request: Request) {
+  const headers: Record<string, string> = { 'Cache-Control': 'no-store' };
   try {
-    const params = new URLSearchParams({
-      ids: COIN_IDS,
-      vs_currencies: 'usd',
-      include_24hr_change: 'true',
-      include_24hr_vol: 'true',
-    });
-
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 15000);
-
-    try {
-      const response = await fetch(`${COINGECKO_URL}?${params.toString()}`, {
-        headers: { Accept: 'application/json' },
-        signal: controller.signal,
-        next: { revalidate: CACHE_MAX_AGE },
-      });
-
-      clearTimeout(timeout);
-
-      if (!response.ok) {
-        const body = await response.text().catch(() => 'unknown');
-        return NextResponse.json(
-          { error: `CoinGecko API erreur: ${response.status}`, details: body.slice(0, 200) },
-          { status: 502 }
-        );
-      }
-
-      const prices = await response.json();
-
-      return NextResponse.json(
-        { prices },
-        {
-          headers: {
-            'Cache-Control': `public, s-maxage=${CACHE_MAX_AGE}, stale-while-revalidate=${CACHE_MAX_AGE * 2}`,
-          },
-        }
-      );
-    } catch (fetchError) {
-      clearTimeout(timeout);
-
-      if (fetchError instanceof Error && fetchError.name === 'AbortError') {
-        return NextResponse.json({ error: 'Timeout CoinGecko API' }, { status: 504 });
-      }
-      throw fetchError;
+    const result = await fetchMarketPrices(COIN_IDS, { signal: request.signal });
+    if (!result.prices) {
+      if (result.read.retry_after_ms !== undefined) headers['Retry-After'] = String(Math.ceil(result.read.retry_after_ms / 1000));
+      const status = request.signal.aborted ? 499 : result.read.reason === 'timeout' ? 504 : result.read.retry_after_ms !== undefined ? 429 : 503;
+      return NextResponse.json({ ...result, error: 'Prix indicatifs indisponibles' }, { status, headers });
     }
-  } catch (error) {
-    const message = error instanceof Error ? error.message : 'Erreur interne';
-    return NextResponse.json({ error: message }, { status: 500 });
+    return NextResponse.json(result, { headers });
+  } catch {
+    return NextResponse.json({ error: 'Prix indicatifs indisponibles' }, { status: 503, headers });
   }
 }

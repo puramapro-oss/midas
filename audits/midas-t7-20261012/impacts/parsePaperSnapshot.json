@@ -1,0 +1,79 @@
+{
+  "target": {
+    "id": "Function:src/app/dashboard/paper/paper-view.ts:parsePaperSnapshot",
+    "name": "parsePaperSnapshot",
+    "type": "Function",
+    "filePath": "src/app/dashboard/paper/paper-view.ts"
+  },
+  "direction": "upstream",
+  "impactedCount": 4,
+  "risk": "LOW",
+  "riskSharedAxes": "LOW",
+  "riskScale": {
+    "comparableAcrossKinds": true,
+    "unusedAxes": []
+  },
+  "epistemic": "exact",
+  "summary": {
+    "direct": 1,
+    "processes_affected": 0,
+    "modules_affected": 1
+  },
+  "byDepthCounts": {
+    "1": 1,
+    "2": 2,
+    "3": 1
+  },
+  "affected_processes": [],
+  "affected_modules": [
+    {
+      "name": "Paper",
+      "hits": 4,
+      "impact": "direct"
+    }
+  ],
+  "byDepth": {
+    "1": [
+      {
+        "depth": 1,
+        "id": "Function:src/app/dashboard/paper/page.tsx:PaperWorkspace.fetchTrades@41:2",
+        "name": "fetchTrades",
+        "filePath": "src/app/dashboard/paper/page.tsx",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": []
+      }
+    ],
+    "2": [
+      {
+        "depth": 2,
+        "id": "Function:src/app/dashboard/paper/page.tsx:PaperWorkspace",
+        "name": "PaperWorkspace",
+        "filePath": "src/app/dashboard/paper/page.tsx",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": []
+      },
+      {
+        "depth": 2,
+        "id": "Function:src/app/dashboard/paper/page.tsx:PaperWorkspace.handleClosePosition@88:2",
+        "name": "handleClosePosition",
+        "filePath": "src/app/dashboard/paper/page.tsx",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": []
+      }
+    ],
+    "3": [
+      {
+        "depth": 3,
+        "id": "Function:src/app/dashboard/paper/page.tsx:PaperTradingPage",
+        "name": "PaperTradingPage",
+        "filePath": "src/app/dashboard/paper/page.tsx",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": []
+      }
+    ]
+  }
+}

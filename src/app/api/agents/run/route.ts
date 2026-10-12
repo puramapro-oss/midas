@@ -32,7 +32,7 @@ type AgentName = (typeof ALL_AGENTS)[number];
 
 const bodySchema = z.object({
   pair: z.string().min(2).max(20).default('BTC/USDT'),
-  agents: z.array(z.enum(ALL_AGENTS)).optional(),
+  agents: z.array(z.enum(ALL_AGENTS)).max(ALL_AGENTS.length).optional(),
   interval: z.enum(['1m', '5m', '15m', '1h', '4h', '1d']).default('1h'),
 });
 
@@ -40,8 +40,7 @@ const bodySchema = z.object({
  * Lance les agents Phase 2 (8 agents directionnels) sur une paire.
  * Publie heartbeats + signaux dans Redis. Retourne les résultats agrégés.
  */
-// Le middleware bloque déjà cette route (D2=A) ; cette garde est une
-// défense en profondeur si la liste EDUCATION_ONLY_API_PREFIXES évolue.
+// The global D2=A authorization belongs to the middleware (T2).
 async function getAuthUser() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
@@ -50,14 +49,16 @@ async function getAuthUser() {
 
 export async function POST(req: NextRequest) {
   try {
+    if (req.signal.aborted) return NextResponse.json({ error: 'AGENTS_CANCELLED' }, { status: 499 });
     const user = await getAuthUser();
     if (!user) {
       return NextResponse.json({ error: 'Non autorisé' }, { status: 401 });
     }
 
-    const json = await req.json().catch(() => ({}));
+    const json = await req.json();
     const { pair, agents, interval } = bodySchema.parse(json);
-    const requested: AgentName[] = (agents ?? [...ALL_AGENTS]) as AgentName[];
+    const requested: AgentName[] = [...new Set(agents ?? ALL_AGENTS)];
+    if (req.signal.aborted) return NextResponse.json({ error: 'AGENTS_CANCELLED' }, { status: 499 });
 
     // Master heartbeat
     await publishHeartbeat({
@@ -88,20 +89,22 @@ export async function POST(req: NextRequest) {
           last_error: candles.length === 0 ? 'no candles from any source' : null,
           metrics: { candles: candles.length, interval, source: candleSource },
         });
-      } catch (e) {
+      } catch {
         await publishHeartbeat({
           name: 'market_data',
           status: 'error',
           last_beat_ms: Date.now(),
-          last_error: e instanceof Error ? e.message : 'fetch klines failed',
+          last_error: 'CANDLES_UNAVAILABLE',
         });
       }
     }
+    if (req.signal.aborted) return NextResponse.json({ error: 'AGENTS_CANCELLED' }, { status: 499 });
 
     const tasks: Promise<AgentResult>[] = [];
     const labels: AgentName[] = [];
 
     for (const a of requested) {
+      const previousTaskCount = tasks.length;
       switch (a) {
         case 'macro':
           tasks.push(analyzeMacro(pair));
@@ -110,7 +113,7 @@ export async function POST(req: NextRequest) {
           tasks.push(analyzeDefi(pair));
           break;
         case 'memory':
-          tasks.push(analyzeMemory(pair));
+          tasks.push(analyzeMemory(pair, { userId: user.id, isPaper: true }));
           break;
         case 'sentiment':
           tasks.push(analyzeSentiment(pair));
@@ -169,10 +172,13 @@ export async function POST(req: NextRequest) {
           break;
         }
       }
-      labels.push(a);
+      if (tasks.length > previousTaskCount) labels.push(a);
     }
 
     const settled = await Promise.allSettled(tasks);
+    // Existing agents have no upstream cancellation contract. Discard this
+    // response; never claim cancellation of their own provider/bus work.
+    if (req.signal.aborted) return NextResponse.json({ error: 'AGENTS_CANCELLED' }, { status: 499 });
     const results = settled.map((s, i) =>
       s.status === 'fulfilled'
         ? s.value
@@ -181,24 +187,27 @@ export async function POST(req: NextRequest) {
             signal: 'neutral' as const,
             score: 0,
             confidence: 0,
-            reasoning: `Erreur: ${s.reason instanceof Error ? s.reason.message : 'inconnue'}`,
-            data: {},
+            reasoning: 'Agent indisponible',
+            data: { availability: 'unavailable' },
             timestamp: new Date(),
           },
     );
 
-    // Publish heartbeats + signals for ALL agents (even those that don't self-publish)
+    // Global observations only; errors get a heartbeat, never a fabricated signal.
     await Promise.all(
       results.map(async (r, i) => {
-        const status = settled[i].status === 'fulfilled' ? 'running' : 'error';
+        // Personal historical observations never enter the global bus.
+        if (labels[i] === 'memory') return;
+        const status = settled[i].status === 'fulfilled' && r.data.availability !== 'unavailable' ? 'running' : 'error';
         const name = (labels[i] as BusAgentName) ?? 'master';
         await publishHeartbeat({
           name,
           status,
           last_beat_ms: Date.now(),
-          last_error: settled[i].status === 'rejected' ? String((settled[i] as PromiseRejectedResult).reason) : null,
+          last_error: settled[i].status === 'rejected' ? 'Agent indisponible' : null,
           metrics: { score: r.score, confidence: r.confidence },
         });
+        if (status === 'error') return;
         await publishSignal({
           agent: name,
           type: `${r.agent_name}_signal`,
@@ -217,6 +226,7 @@ export async function POST(req: NextRequest) {
       pair,
       interval,
       agents_run: labels,
+      agents_skipped: requested.filter(name => !labels.includes(name)),
       candles_count: candles.length,
       candles_source: candleSource,
       results,
@@ -224,8 +234,8 @@ export async function POST(req: NextRequest) {
       ts: Date.now(),
     });
   } catch (error) {
-    const msg = error instanceof Error ? error.message : 'Unknown error';
-    return NextResponse.json({ error: msg }, { status: 400 });
+    const invalid = error instanceof z.ZodError || error instanceof SyntaxError;
+    return NextResponse.json({ error: invalid ? 'INVALID_REQUEST' : 'AGENTS_UNAVAILABLE' }, { status: invalid ? 400 : 503 });
   }
 }
 

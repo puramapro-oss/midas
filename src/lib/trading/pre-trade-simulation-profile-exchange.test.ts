@@ -75,7 +75,7 @@ test('simulate: missing profile fails simulation', async (t) => {
     strategy: 'smart-entry',
     confidence: 0.8,
     reasoning: 'test',
-    composite_score: 70,
+    composite_score: 0.7,
     risk_reward_ratio: 2,
     agent_results: [],
     approved_by_shield: true,
@@ -89,7 +89,7 @@ test('simulate: missing profile fails simulation', async (t) => {
   assert.equal(result.shield_passed, false);
 });
 
-test('simulate: missing exchange connection fails simulation', async (t) => {
+test('simulate: paper does not require an exchange connection', async (t) => {
   const fakeClient = {
     from: (table: string) => {
       if (table === 'profiles') {
@@ -109,7 +109,7 @@ test('simulate: missing exchange connection fails simulation', async (t) => {
           select: () => ({
             eq: () => ({
               single: async () => ({
-                data: { capital_usd: 10000 },
+                data: { paper_capital: 10000, capital_usd: 10000 },
                 error: null,
               }),
             }),
@@ -188,7 +188,7 @@ test('simulate: missing exchange connection fails simulation', async (t) => {
     strategy: 'smart-entry',
     confidence: 0.8,
     reasoning: 'test',
-    composite_score: 70,
+    composite_score: 0.7,
     risk_reward_ratio: 2,
     agent_results: [],
     approved_by_shield: true,
@@ -198,6 +198,6 @@ test('simulate: missing exchange connection fails simulation', async (t) => {
   const result = await mod.simulate(decision, 'user-123');
 
   assert.equal(result.passed, false);
-  assert.ok(result.reasons.includes('No active exchange connection found'));
-  assert.equal(result.exchange_ready, false);
+  assert.equal(result.reasons.includes('No active exchange connection found'), false);
+  assert.equal(result.exchange_ready, true);
 });

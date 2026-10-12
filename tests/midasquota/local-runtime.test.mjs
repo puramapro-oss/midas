@@ -15,10 +15,10 @@ test('local proof never inherits credentials or arbitrary preload settings', () 
 });
 
 test('local proof binds to loopback with an explicit port and no shell', () => {
-  assert.deepEqual(localRuntimeArgs(['dev', '4618']), ['dev', '--hostname', '127.0.0.1', '--port', '4618']);
+  assert.deepEqual(localRuntimeArgs(['dev', '4611']), ['dev', '--hostname', '127.0.0.1', '--port', '4611']);
   assert.deepEqual(localRuntimeArgs(['start']), ['start', '--hostname', '127.0.0.1', '--port', '4611']);
   assert.deepEqual(localRuntimeArgs(['build']), ['build']);
-  for (const args of [[], ['deploy'], ['dev', '0'], ['dev', '65536'], ['dev', '4611;echo'], ['dev', '4611', 'extra']]) {
+  for (const args of [[], ['deploy'], ['dev', '0'], ['dev', '5432'], ['dev', '4618'], ['dev', '65536'], ['dev', '4611;echo'], ['dev', '4611', 'extra']]) {
     assert.throws(() => localRuntimeArgs(args));
   }
 });

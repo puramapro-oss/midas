@@ -90,8 +90,9 @@ test('L6 Spread Check: tolerates normal ranges, rejects extreme volatility (medi
   // Insufficient data
   result = await analyzeRisk(riskParams({ candles: [] }));
   riskData = result.data as RiskData;
-  assert.equal(riskData.checks[5].passed, true); // Ignored
-  assert.ok(riskData.checks[5].message.includes('Pas de donnees'));
+  assert.equal(riskData.approved, false);
+  assert.equal(riskData.checks.length, 1);
+  assert.equal(riskData.critical_failures, 1);
 
   // Extreme range (simulating high spread)
   const extremeCandles: Candle[] = [{

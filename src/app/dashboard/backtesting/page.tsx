@@ -1,13 +1,13 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { FlaskConical, Play, Lock, Zap, AlertCircle } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Select } from '@/components/ui/Select';
 import { useAuth } from '@/hooks/useAuth';
-import type { BacktestSummary } from '@/types/trading';
 import BacktestResults from './BacktestResults';
+import { requestBacktest, type BacktestReply } from '@/lib/trading/backtest-client';
 import {
   pairOptions,
   periodOptions,
@@ -26,13 +26,26 @@ export default function BacktestingPage() {
   const [sl, setSl] = useState('2');
   const [tp, setTp] = useState('5');
   const [running, setRunning] = useState(false);
-  const [result, setResult] = useState<BacktestSummary | null>(null);
+  const [result, setResult] = useState<BacktestReply | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [planRequired, setPlanRequired] = useState(false);
+  const activeRequest = useRef<AbortController | null>(null);
+  const mounted = useRef(false);
+  useEffect(() => { mounted.current = true; return () => { mounted.current = false; activeRequest.current?.abort(); }; }, []);
 
   const isFreeUser = !authLoading && (profile?.plan ?? 'free') === 'free';
 
   const handleRun = async () => {
+    if (activeRequest.current || authLoading) return;
+    const numericCapital = Number(capital);
+    if (!Number.isFinite(numericCapital) || numericCapital <= 0 || numericCapital > 10_000_000) {
+      setResult(null);
+      setError('Saisis un capital supérieur à zéro et inférieur ou égal à 10 000 000 USDT.');
+      return;
+    }
+    const controller = new AbortController();
+    activeRequest.current = controller;
+    const timer = setTimeout(() => controller.abort(), 30_000);
     setRunning(true);
     setResult(null);
     setError(null);
@@ -40,45 +53,26 @@ export default function BacktestingPage() {
 
     try {
       const { startDate, endDate } = periodToDates(period);
-      const res = await fetch('/api/backtest/run', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          pair,
-          startDate,
-          endDate,
-          strategy,
-          capital: Number(capital) || 10000,
-          stopLossPct: Number(sl) || 2,
-          takeProfitPct: Number(tp) || 5,
-          timeframe: '4h',
-        }),
-      });
-
-      const json = await res.json();
-
-      if (res.status === 403) {
-        setPlanRequired(true);
-        return;
-      }
-      if (res.status === 503) {
-        setError('Historique réel insuffisant pour cette période. Essaie une période plus longue ou une autre paire.');
-        return;
-      }
-      if (res.status === 429) {
-        setError('Trop de requêtes, réessaie dans un instant.');
-        return;
-      }
-      if (!res.ok) {
-        setError(json.error ?? `Erreur ${res.status}`);
-        return;
-      }
-
-      setResult(json.result.summary as BacktestSummary);
+      const reply = await requestBacktest({
+        pair, startDate, endDate, strategy, capital: numericCapital,
+        stopLossPct: Number(sl), takeProfitPct: Number(tp), timeframe: '4h',
+      }, controller.signal);
+      const expected = { execution: 'next_bar_open', intrabar: 'stop_before_target', fees: 'simulated', slippage: 'fixed_percentage', finalPosition: 'forced_closed', valuation: 'bar_close', monthlyReturns: 'realized_cash_without_empty_months' };
+      if (!reply.assumptions || Object.entries(expected).some(([key, value]) => reply.assumptions[key as keyof typeof expected] !== value)
+        || reply.result.summary.metric_warnings.some((warning) => typeof warning !== 'string')) throw new Error('Hypothèses non vérifiables');
+      if (mounted.current && !controller.signal.aborted) setResult(reply);
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Erreur de connexion');
+      if (!mounted.current) return;
+      const message = e instanceof Error ? e.message : '';
+      if (message === 'Le backtesting necessite un plan Pro ou superieur') setPlanRequired(true);
+      setError(controller.signal.aborted ? 'Délai de simulation dépassé. Tes paramètres sont conservés.'
+        : message === 'Non autorise' ? 'Session expirée. Reconnecte-toi.'
+        : message === 'Trop de requêtes, réessaie dans un instant.' ? message
+        : 'Simulation refusée, indisponible ou résultat non vérifiable. Vérifie les paramètres puis réessaie. Aucun indicateur confirmé.');
     } finally {
-      setRunning(false);
+      clearTimeout(timer);
+      activeRequest.current = null;
+      if (mounted.current) setRunning(false);
     }
   };
 
@@ -89,7 +83,7 @@ export default function BacktestingPage() {
         <h1 className="text-2xl font-bold text-white font-[family-name:var(--font-orbitron)]">
           Backtesting
         </h1>
-        <p className="text-sm text-white/40 mt-1">
+        <p className="text-sm text-white/60 mt-1">
           Teste tes stratégies sur des données historiques réelles — aucun ordre réel, aucune garantie de
           performance future.
         </p>
@@ -110,9 +104,8 @@ export default function BacktestingPage() {
             <h3 className="text-sm font-semibold text-white">
               Fonctionnalité Premium
             </h3>
-            <p className="text-xs text-white/40 mt-1">
-              Le backtesting est réservé aux plans Pro et supérieurs. Accède à des simulations illimitées,
-              toutes les stratégies et des rapports détaillés.
+            <p className="text-xs text-white/60 mt-1">
+              Ton accès est vérifié par le serveur. La souscription est actuellement indisponible.
             </p>
           </div>
           <Button
@@ -120,8 +113,9 @@ export default function BacktestingPage() {
             size="sm"
             icon={<Zap className="h-4 w-4" />}
             data-testid="upgrade-button"
+            disabled
           >
-            Passer à Pro
+            Souscription indisponible
           </Button>
         </motion.div>
       )}
@@ -138,7 +132,7 @@ export default function BacktestingPage() {
           <h2 className="text-sm font-semibold text-white">Configuration du backtest</h2>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <fieldset disabled={running || authLoading} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           <Select
             label="Paire"
             options={pairOptions}
@@ -146,25 +140,26 @@ export default function BacktestingPage() {
             onChange={setPair}
           />
           <Select
-            label="Periode"
+            label="Période"
             options={periodOptions}
             value={period}
             onChange={setPeriod}
           />
           <Select
-            label="Strategie"
+            label="Stratégie"
             options={strategyOptions}
             value={strategy}
             onChange={setStrategy}
           />
           <div className="space-y-1.5">
-            <label className="block text-xs text-white/40" htmlFor="capital">Capital initial ($)</label>
+            <label className="block text-xs text-white/60" htmlFor="capital">Capital initial (USDT)</label>
             <input id="capital"
               type="number"
               value={capital}
               onChange={(e) => setCapital(e.target.value)}
-              min="100"
-              step="100"
+              min="0.00000001"
+              max="10000000"
+              step="any"
               className="w-full h-11 px-4 rounded-xl border border-white/[0.08] bg-white/[0.03] text-sm text-white outline-none transition-all duration-200 hover:border-white/[0.12] focus:border-[#FFD700]/50 focus:shadow-[0_0_12px_rgba(255,215,0,0.15)] font-mono"
               data-testid="capital-input"
             />
@@ -181,7 +176,7 @@ export default function BacktestingPage() {
             value={tp}
             onChange={setTp}
           />
-        </div>
+        </fieldset>
 
         <div className="mt-6 flex justify-end">
           <Button
@@ -189,6 +184,7 @@ export default function BacktestingPage() {
             size="lg"
             icon={<Play className="h-4 w-4" />}
             loading={running}
+            disabled={authLoading}
             onClick={handleRun}
             data-testid="run-backtest-button"
           >
@@ -199,6 +195,7 @@ export default function BacktestingPage() {
 
       {error && (
         <div
+          role="alert"
           className="flex items-start gap-3 p-4 rounded-xl border border-amber-500/30 bg-amber-500/5"
           data-testid="backtest-error"
         >
@@ -207,7 +204,12 @@ export default function BacktestingPage() {
         </div>
       )}
 
-      <BacktestResults result={result} />
+      {result && <div className="space-y-2 text-sm text-white/70 break-words" role="status">
+        <p>Source : {result.market_data_source}. Couverture complète : {result.coverage.candles} bougies de 4 h, dont {result.coverage.warmup_candles} de préparation. Fenêtre UTC du {new Date(result.coverage.first_open_time).toLocaleString('fr-FR', { timeZone: 'UTC' })} au {new Date(result.coverage.end_exclusive).toLocaleString('fr-FR', { timeZone: 'UTC' })} (fin exclue).</p>
+        <p>Hypothèses : exécution à l’ouverture suivante, stop prioritaire si stop et objectif sont touchés, frais et glissement simulés, position finale clôturée. Valorisation en fin de bougie ; rendements mensuels réalisés, mois sans clôture omis.</p>
+        {result.result.summary.metric_warnings.map((warning, index) => <p key={index}>{warning}</p>)}
+      </div>}
+      <BacktestResults result={result?.result.summary ?? null} />
     </div>
   );
 }

@@ -11,7 +11,12 @@ export async function GET(request: NextRequest) {
       return NextResponse.redirect(`${origin}/login?error=missing_code`)
     }
 
-    const redirectTo = `${origin}${next}`
+    // Only local absolute paths may receive the freshly established session.
+    // In particular, origin + "@host" is a URL whose host is the attacker.
+    const localPath = next.startsWith('/') && !next.startsWith('//') &&
+      !/[\\\u0000-\u0020\u007f]/.test(next)
+    const candidate = new URL(localPath ? next : '/dashboard', origin)
+    const redirectTo = candidate.origin === origin ? candidate.href : `${origin}/dashboard`
     const response = NextResponse.redirect(redirectTo)
 
     const supabase = createServerClient(

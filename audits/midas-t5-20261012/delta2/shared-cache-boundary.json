@@ -1,0 +1,19 @@
+{
+  "proof": "CONTROLLED_DEFECT_REPRODUCTION_NOT_CORRECTNESS_PASS",
+  "provider_live": false,
+  "redis_live": false,
+  "owner": "T1",
+  "file": "src/lib/cache/upstash.ts",
+  "symbol": "cacheGetOrSet",
+  "older_overwrites_newer": true,
+  "expected": {
+    "timestamp": 2,
+    "amount": 20
+  },
+  "observed": {
+    "timestamp": 1,
+    "amount": 10
+  },
+  "scope": "Concurrent misses with a delayed first Redis write; production Redis timing not tested",
+  "requested_owner_fix": "Serialize or atomically version shared cache writes. Expose timeout/cancellation contract to callers. Do not alter monetary data or require real credentials."
+}

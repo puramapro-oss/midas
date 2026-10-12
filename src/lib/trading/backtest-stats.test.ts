@@ -23,7 +23,7 @@ const defaultMetrics: BacktestMetrics = {
   totalFees: 0,
 };
 
-function createTrade(pnl: number, date: string = new Date().toISOString()): BacktestTrade {
+function createTrade(pnl: number, date: string = '2024-01-01T00:00:00Z'): BacktestTrade {
   return {
     entry_date: date,
     exit_date: date,
@@ -45,22 +45,22 @@ test('buildSummary: empty trades returns zero stats', () => {
   assert.equal(summary.total_trades, 0);
   assert.equal(summary.winning_trades, 0);
   assert.equal(summary.losing_trades, 0);
-  assert.equal(summary.win_rate, 0);
+  assert.equal(summary.win_rate, null);
   assert.equal(summary.total_pnl, 0);
   assert.equal(summary.total_pnl_pct, 0);
   assert.equal(summary.max_drawdown, 0);
   assert.equal(summary.max_drawdown_pct, 0);
-  assert.equal(summary.sharpe_ratio, 0);
-  assert.equal(summary.sortino_ratio, 0);
-  assert.equal(summary.profit_factor, 0);
+  assert.equal(summary.sharpe_ratio, null);
+  assert.equal(summary.sortino_ratio, null);
+  assert.equal(summary.profit_factor, null);
   assert.equal(summary.avg_win, 0);
   assert.equal(summary.avg_loss, 0);
   assert.equal(summary.best_trade, 0);
   assert.equal(summary.worst_trade, 0);
   assert.equal(summary.avg_holding_time_hours, 0);
   assert.equal(summary.total_fees, 0);
-  assert.equal(summary.calmar_ratio, 0);
-  assert.equal(summary.recovery_factor, 0);
+  assert.equal(summary.calmar_ratio, null);
+  assert.equal(summary.recovery_factor, null);
 });
 
 test('buildSummary: winning + losing = total trades', () => {
@@ -89,10 +89,10 @@ test('buildSummary: win rate in [0, 100]', () => {
 
   const summary = buildSummary(trades, defaultMetrics);
 
-  assert.ok(summary.win_rate >= 0);
-  assert.ok(summary.win_rate <= 100);
+  assert.ok(summary.win_rate! >= 0);
+  assert.ok(summary.win_rate! <= 100);
   // 2 wins / 3 total = 66.67%
-  assert.ok(Math.abs(summary.win_rate - 66.67) < 0.1);
+  assert.ok(Math.abs(summary.win_rate! - 66.67) < 0.1);
 });
 
 test('buildSummary: total PnL equals sum of trade PnLs', () => {
@@ -109,7 +109,7 @@ test('buildSummary: total PnL equals sum of trade PnLs', () => {
   assert.equal(summary.total_pnl, expectedPnl);
 });
 
-test('buildSummary: profit factor caps at 999 when no losses', () => {
+test('buildSummary: profit factor is undefined without losses', () => {
   const trades = [
     createTrade(100),
     createTrade(200),
@@ -118,8 +118,8 @@ test('buildSummary: profit factor caps at 999 when no losses', () => {
 
   const summary = buildSummary(trades, defaultMetrics);
 
-  // No losses → profit factor would be Infinity → capped at 999
-  assert.equal(summary.profit_factor, 999);
+  // No losses: denominator absent, expose null
+  assert.equal(summary.profit_factor, null);
 });
 
 test('buildSummary: profit factor calculated correctly with wins and losses', () => {
@@ -237,7 +237,7 @@ test('buildDrawdownCurve: drawdown calculated correctly', () => {
 });
 
 test('buildMonthlyReturns: empty trades returns empty array', () => {
-  const returns = buildMonthlyReturns([]);
+  const returns = buildMonthlyReturns([], 10000);
 
   assert.equal(returns.length, 0);
 });
@@ -250,7 +250,7 @@ test('buildMonthlyReturns: groups trades by month correctly', () => {
     createTrade(-30, '2024-02-15T10:00:00Z'),
   ];
 
-  const returns = buildMonthlyReturns(trades);
+  const returns = buildMonthlyReturns(trades, 10000);
 
   assert.equal(returns.length, 2);
 
@@ -272,7 +272,7 @@ test('buildMonthlyReturns: counts winning and losing months', () => {
     createTrade(50, '2024-03-05T10:00:00Z'),    // Mar: +50 (win)
   ];
 
-  const returns = buildMonthlyReturns(trades);
+  const returns = buildMonthlyReturns(trades, 10000);
 
   const winners = returns.filter((r) => r.pnl > 0);
   const losers = returns.filter((r) => r.pnl < 0);

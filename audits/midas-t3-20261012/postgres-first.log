@@ -1,0 +1,220 @@
+✖ two PostgreSQL sessions replay one operation after a real row-lock wait (1.408458ms)
+✖ two distinct operations compete atomically for the final daily quota slot (0.025666ms)
+✖ two PostgreSQL closing requests charge one exit fee and preserve the first close (0.019791ms)
+✖ concurrent allocations cannot both spend the final available capital including fees (0.018791ms)
+✖ concurrent allocations cannot both spend the final pair exposure budget (0.026083ms)
+✖ a close exhausting a realized loss budget blocks an opening that waited on the same account (0.0205ms)
+✖ a stale REPEATABLE READ admission aborts instead of spending the old account snapshot (0.020083ms)
+✖ admission refuses created_at that expires while waiting for the account lock (0.026917ms)
+✖ admission refuses observed_at that expires while waiting for the account lock (0.031375ms)
+✖ disconnect before COMMIT rolls back operation, audit and receipt; the waiting same UUID can recover once (0.063917ms)
+✖ a committed receipt is recoverable over a new connection after the response is discarded (0.02ms)
+✖ concurrent observations cannot move a trailing stop backwards or overwrite a newer observation (0.015291ms)
+✖ an audit failure on real PostgreSQL rolls back all execution effects (0.013625ms)
+✖ real PostgreSQL roles, account RLS and obsolete/new RPC privileges prevent direct or cross-account mutations (0.012833ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 0
+ℹ fail 14
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 53.801334
+
+✖ failing tests:
+
+test at tests/paper/postgres.integration.mjs:68:1
+✖ two PostgreSQL sessions replay one operation after a real row-lock wait (1.408458ms)
+  Error: connect EPERM 127.0.0.1:5643 - Local (0.0.0.0:0)
+      at internalConnect (node:net:1406:16)
+      at defaultTriggerAsyncIdScope (node:internal/async_hooks:473:18)
+      at node:net:1729:9
+      at process.processTicksAndRejections (node:internal/process/task_queues:85:11) {
+    errno: -1,
+    code: 'EPERM',
+    syscall: 'connect',
+    address: '127.0.0.1',
+    port: 5643
+  }
+
+test at tests/paper/postgres.integration.mjs:69:1
+✖ two distinct operations compete atomically for the final daily quota slot (0.025666ms)
+  Error: connect EPERM 127.0.0.1:5643 - Local (0.0.0.0:0)
+      at internalConnect (node:net:1406:16)
+      at defaultTriggerAsyncIdScope (node:internal/async_hooks:473:18)
+      at node:net:1729:9
+      at process.processTicksAndRejections (node:internal/process/task_queues:85:11) {
+    errno: -1,
+    code: 'EPERM',
+    syscall: 'connect',
+    address: '127.0.0.1',
+    port: 5643
+  }
+
+test at tests/paper/postgres.integration.mjs:71:1
+✖ two PostgreSQL closing requests charge one exit fee and preserve the first close (0.019791ms)
+  Error: connect EPERM 127.0.0.1:5643 - Local (0.0.0.0:0)
+      at internalConnect (node:net:1406:16)
+      at defaultTriggerAsyncIdScope (node:internal/async_hooks:473:18)
+      at node:net:1729:9
+      at process.processTicksAndRejections (node:internal/process/task_queues:85:11) {
+    errno: -1,
+    code: 'EPERM',
+    syscall: 'connect',
+    address: '127.0.0.1',
+    port: 5643
+  }
+
+test at tests/paper/postgres.integration.mjs:150:1
+✖ concurrent allocations cannot both spend the final available capital including fees (0.018791ms)
+  Error: connect EPERM 127.0.0.1:5643 - Local (0.0.0.0:0)
+      at internalConnect (node:net:1406:16)
+      at defaultTriggerAsyncIdScope (node:internal/async_hooks:473:18)
+      at node:net:1729:9
+      at process.processTicksAndRejections (node:internal/process/task_queues:85:11) {
+    errno: -1,
+    code: 'EPERM',
+    syscall: 'connect',
+    address: '127.0.0.1',
+    port: 5643
+  }
+
+test at tests/paper/postgres.integration.mjs:156:1
+✖ concurrent allocations cannot both spend the final pair exposure budget (0.026083ms)
+  Error: connect EPERM 127.0.0.1:5643 - Local (0.0.0.0:0)
+      at internalConnect (node:net:1406:16)
+      at defaultTriggerAsyncIdScope (node:internal/async_hooks:473:18)
+      at node:net:1729:9
+      at process.processTicksAndRejections (node:internal/process/task_queues:85:11) {
+    errno: -1,
+    code: 'EPERM',
+    syscall: 'connect',
+    address: '127.0.0.1',
+    port: 5643
+  }
+
+test at tests/paper/postgres.integration.mjs:162:1
+✖ a close exhausting a realized loss budget blocks an opening that waited on the same account (0.0205ms)
+  Error: connect EPERM 127.0.0.1:5643 - Local (0.0.0.0:0)
+      at internalConnect (node:net:1406:16)
+      at defaultTriggerAsyncIdScope (node:internal/async_hooks:473:18)
+      at node:net:1729:9
+      at process.processTicksAndRejections (node:internal/process/task_queues:85:11) {
+    errno: -1,
+    code: 'EPERM',
+    syscall: 'connect',
+    address: '127.0.0.1',
+    port: 5643
+  }
+
+test at tests/paper/postgres.integration.mjs:168:1
+✖ a stale REPEATABLE READ admission aborts instead of spending the old account snapshot (0.020083ms)
+  Error: connect EPERM 127.0.0.1:5643 - Local (0.0.0.0:0)
+      at internalConnect (node:net:1406:16)
+      at defaultTriggerAsyncIdScope (node:internal/async_hooks:473:18)
+      at node:net:1729:9
+      at process.processTicksAndRejections (node:internal/process/task_queues:85:11) {
+    errno: -1,
+    code: 'EPERM',
+    syscall: 'connect',
+    address: '127.0.0.1',
+    port: 5643
+  }
+
+test at tests/paper/postgres.integration.mjs:179:3
+✖ admission refuses created_at that expires while waiting for the account lock (0.026917ms)
+  Error: connect EPERM 127.0.0.1:5643 - Local (0.0.0.0:0)
+      at internalConnect (node:net:1406:16)
+      at defaultTriggerAsyncIdScope (node:internal/async_hooks:473:18)
+      at node:net:1729:9
+      at process.processTicksAndRejections (node:internal/process/task_queues:85:11) {
+    errno: -1,
+    code: 'EPERM',
+    syscall: 'connect',
+    address: '127.0.0.1',
+    port: 5643
+  }
+
+test at tests/paper/postgres.integration.mjs:179:3
+✖ admission refuses observed_at that expires while waiting for the account lock (0.031375ms)
+  Error: connect EPERM 127.0.0.1:5643 - Local (0.0.0.0:0)
+      at internalConnect (node:net:1406:16)
+      at defaultTriggerAsyncIdScope (node:internal/async_hooks:473:18)
+      at node:net:1729:9
+      at process.processTicksAndRejections (node:internal/process/task_queues:85:11) {
+    errno: -1,
+    code: 'EPERM',
+    syscall: 'connect',
+    address: '127.0.0.1',
+    port: 5643
+  }
+
+test at tests/paper/postgres.integration.mjs:198:1
+✖ disconnect before COMMIT rolls back operation, audit and receipt; the waiting same UUID can recover once (0.063917ms)
+  Error: connect EPERM 127.0.0.1:5643 - Local (0.0.0.0:0)
+      at internalConnect (node:net:1406:16)
+      at defaultTriggerAsyncIdScope (node:internal/async_hooks:473:18)
+      at node:net:1729:9
+      at process.processTicksAndRejections (node:internal/process/task_queues:85:11) {
+    errno: -1,
+    code: 'EPERM',
+    syscall: 'connect',
+    address: '127.0.0.1',
+    port: 5643
+  }
+
+test at tests/paper/postgres.integration.mjs:209:1
+✖ a committed receipt is recoverable over a new connection after the response is discarded (0.02ms)
+  Error: connect EPERM 127.0.0.1:5643 - Local (0.0.0.0:0)
+      at internalConnect (node:net:1406:16)
+      at defaultTriggerAsyncIdScope (node:internal/async_hooks:473:18)
+      at node:net:1729:9
+      at process.processTicksAndRejections (node:internal/process/task_queues:85:11) {
+    errno: -1,
+    code: 'EPERM',
+    syscall: 'connect',
+    address: '127.0.0.1',
+    port: 5643
+  }
+
+test at tests/paper/postgres.integration.mjs:217:1
+✖ concurrent observations cannot move a trailing stop backwards or overwrite a newer observation (0.015291ms)
+  Error: connect EPERM 127.0.0.1:5643 - Local (0.0.0.0:0)
+      at internalConnect (node:net:1406:16)
+      at defaultTriggerAsyncIdScope (node:internal/async_hooks:473:18)
+      at node:net:1729:9
+      at process.processTicksAndRejections (node:internal/process/task_queues:85:11) {
+    errno: -1,
+    code: 'EPERM',
+    syscall: 'connect',
+    address: '127.0.0.1',
+    port: 5643
+  }
+
+test at tests/paper/postgres.integration.mjs:228:1
+✖ an audit failure on real PostgreSQL rolls back all execution effects (0.013625ms)
+  Error: connect EPERM 127.0.0.1:5643 - Local (0.0.0.0:0)
+      at internalConnect (node:net:1406:16)
+      at defaultTriggerAsyncIdScope (node:internal/async_hooks:473:18)
+      at node:net:1729:9
+      at process.processTicksAndRejections (node:internal/process/task_queues:85:11) {
+    errno: -1,
+    code: 'EPERM',
+    syscall: 'connect',
+    address: '127.0.0.1',
+    port: 5643
+  }
+
+test at tests/paper/postgres.integration.mjs:240:1
+✖ real PostgreSQL roles, account RLS and obsolete/new RPC privileges prevent direct or cross-account mutations (0.012833ms)
+  Error: connect EPERM 127.0.0.1:5643 - Local (0.0.0.0:0)
+      at internalConnect (node:net:1406:16)
+      at defaultTriggerAsyncIdScope (node:internal/async_hooks:473:18)
+      at node:net:1729:9
+      at process.processTicksAndRejections (node:internal/process/task_queues:85:11) {
+    errno: -1,
+    code: 'EPERM',
+    syscall: 'connect',
+    address: '127.0.0.1',
+    port: 5643
+  }

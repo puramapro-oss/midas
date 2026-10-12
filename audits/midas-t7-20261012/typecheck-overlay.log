@@ -1,0 +1,21 @@
+READ_ONLY_TYPESCRIPT_OVERLAY_NOT_INTEGRATED: 4 diagnostics; 36 exact T4 blobs over current T7 sources
+{
+  file: '/Users/matissdornier/purama/midas/.worktrees/midas-t7-ui-20261012/src/lib/trading/backtest-api.test.ts',
+  code: 2307,
+  message: "Cannot find module '../../../audits/midas-t4-20261012/source-loader.mjs' or its corresponding type declarations."
+}
+{
+  file: '/Users/matissdornier/purama/midas/.worktrees/midas-t7-ui-20261012/src/lib/trading/recorded-crons.test.ts',
+  code: 2307,
+  message: "Cannot find module '../../../audits/midas-t4-20261012/source-loader.mjs' or its corresponding type declarations."
+}
+{
+  file: '/Users/matissdornier/purama/midas/.worktrees/midas-t7-ui-20261012/src/lib/trading/recorded-routes.test.ts',
+  code: 2307,
+  message: "Cannot find module '../../../audits/midas-t4-20261012/source-loader.mjs' or its corresponding type declarations."
+}
+{
+  file: '/Users/matissdornier/purama/midas/.worktrees/midas-t7-ui-20261012/src/lib/trading/recorded-routes.test.ts',
+  code: 2307,
+  message: "Cannot find module '../../../audits/midas-t4-20261012/synthetic-history.mjs' or its corresponding type declarations."
+}

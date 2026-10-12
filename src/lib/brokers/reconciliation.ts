@@ -21,6 +21,8 @@ export interface OrderReconciliation {
   filledQuantityDelta: number;
 }
 
+const LOCAL_TERMINAL_STATUSES: ReadonlySet<OrderResult['status']> = new Set(['filled', 'canceled', 'rejected', 'expired']);
+
 export function reconcileOrder(local: OrderResult, remote: OrderResult): OrderReconciliation {
   if (local.clientOrderId !== remote.clientOrderId) {
     throw new Error('Cannot reconcile orders with different clientOrderId');
@@ -38,6 +40,12 @@ export function reconcileOrder(local: OrderResult, remote: OrderResult): OrderRe
     };
   }
 
+  // An older observation cannot advance fills or supersede a newer local state.
+  if (remote.updatedAt < local.updatedAt || filledQuantityDelta < 0) {
+    return { action: 'alert_mismatch', clientOrderId: local.clientOrderId,
+      localStatus: local.status, remoteStatus: remote.status, filledQuantityDelta };
+  }
+
   // Remote regressed (e.g. filled → partially_filled) — never trust that silently.
   const statusRank: Record<OrderResult['status'], number> = {
     pending: 0,
@@ -49,6 +57,24 @@ export function reconcileOrder(local: OrderResult, remote: OrderResult): OrderRe
     expired: 3,
   };
   if (statusRank[remote.status] < statusRank[local.status]) {
+    return {
+      action: 'alert_mismatch',
+      clientOrderId: local.clientOrderId,
+      localStatus: local.status,
+      remoteStatus: remote.status,
+      filledQuantityDelta,
+    };
+  }
+
+  // Local deja dans un etat terminal et remote rapporte un AUTRE statut
+  // terminal (meme rang 3 : filled/canceled/rejected/expired) : un resultat
+  // tardif/desordonne ne doit jamais ecraser silencieusement un etat local
+  // deja clos (ex: remote='filled' recu apres une annulation locale). Le
+  // garde-fou ci-dessus ne couvre que les rangs STRICTEMENT inferieurs ; ce
+  // cas-ci a le MEME rang et passait inapercu avant ce correctif (P8-2350-T5,
+  // goal 2, point 6 : "resultat tardif apres annulation et reponses
+  // desordonnees").
+  if (LOCAL_TERMINAL_STATUSES.has(local.status) && remote.status !== local.status) {
     return {
       action: 'alert_mismatch',
       clientOrderId: local.clientOrderId,

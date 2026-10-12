@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState, useCallback } from 'react'
+import { useEffect, useState, useCallback, useRef } from 'react'
 import { motion } from 'framer-motion'
 import { Search, AlertCircle, RefreshCw, Loader2 } from 'lucide-react'
 import MarketsTable from './MarketsTable'
@@ -9,7 +9,6 @@ import {
   filterTabs,
   formatVolume,
   volatilityFromChange,
-  type CoinGeckoPriceEntry,
   type FilterTab,
   type MarketPair,
 } from './constants'
@@ -19,66 +18,56 @@ export default function MarketsPage() {
   const [activeFilter, setActiveFilter] = useState<FilterTab>('all')
   const [pairs, setPairs] = useState<MarketPair[]>([])
   const [loading, setLoading] = useState(true)
+  const requestRef = useRef<AbortController | null>(null)
+  const [asOf, setAsOf] = useState<string | null>(null)
+  const [stale, setStale] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
   const loadMarkets = useCallback(async () => {
+    requestRef.current?.abort()
+    const controller = new AbortController()
+    requestRef.current = controller
+    const timer = setTimeout(() => controller.abort(), 20_000)
     setLoading(true)
+    setPairs([])
+    setAsOf(null)
     setError(null)
     try {
-      const res = await fetch('/api/market/prices')
+      const res = await fetch('/api/market/prices', { signal: controller.signal, cache: 'no-store' })
+      if (!res.ok) throw new Error(res.status === 429 ? 'Trop de requêtes. Réessaie dans un instant.' : res.status === 401 ? 'Session expirée.' : 'Service indisponible.')
       const json = await res.json()
-      if (!res.ok) {
-        throw new Error(json.error ?? `Erreur ${res.status}`)
-      }
-
-      const prices: Record<string, CoinGeckoPriceEntry> = json.prices ?? {}
-
-      const base = TRACKED_ASSETS.filter((asset) => prices[asset.geckoId]).map((asset) => {
-        const entry = prices[asset.geckoId]
-        const change24h = entry.usd_24h_change ?? 0
-        return {
-          symbol: asset.pair,
-          name: asset.name,
-          price: entry.usd,
-          change24h,
-          volume: formatVolume(entry.usd_24h_vol ?? 0),
-          volatility: volatilityFromChange(change24h),
-          sparklineData: [] as number[],
-        }
+      if (requestRef.current !== controller) return
+      if (json?.source !== 'coingecko' || json.currency !== 'USD' || json.indicative !== true || !json.prices) throw new Error('Devise ou provenance non vérifiable.')
+      const base = TRACKED_ASSETS.map((asset) => {
+        const entry = json.prices[asset.geckoId]
+        if (!entry || ![entry.usd, entry.usd_24h_change, entry.usd_24h_vol, entry.last_updated_at].every((n) => typeof n === 'number' && Number.isFinite(n))
+          || entry.usd <= 0 || entry.usd_24h_vol < 0 || entry.last_updated_at * 1000 < Date.now() - 300_000 || entry.last_updated_at * 1000 > Date.now() + 5000) throw new Error('Observation absente, invalide ou périmée.')
+        return { symbol: asset.pair.replace('/USDT', '/USD'), name: asset.name, price: entry.usd,
+          change24h: entry.usd_24h_change, volume: formatVolume(entry.usd_24h_vol),
+          volatility: volatilityFromChange(entry.usd_24h_change), sparklineData: [] as number[] }
       })
-
       setPairs(base)
-      setLoading(false)
-
-      // Sparklines : best-effort, par paire, ne bloque jamais l'affichage des prix
-      const settled = await Promise.allSettled(
-        base.map((p) =>
-          fetch(`/api/market/candles?pair=${encodeURIComponent(p.symbol)}&timeframe=1h&limit=24`).then((r) => {
-            if (!r.ok) throw new Error('candles unavailable')
-            return r.json()
-          })
-        )
-      )
-
-      setPairs((current) =>
-        current.map((p, i) => {
-          const result = settled[i]
-          if (result.status === 'fulfilled' && Array.isArray(result.value?.candles)) {
-            const closes = result.value.candles.map((c: { close: number }) => c.close)
-            return { ...p, sparklineData: closes }
-          }
-          return p
-        })
-      )
+      setAsOf(new Date(Math.min(...TRACKED_ASSETS.map((asset) => json.prices[asset.geckoId].last_updated_at)) * 1000).toISOString())
+      setStale(false)
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Erreur de chargement des marchés')
-      setLoading(false)
+      if (requestRef.current !== controller) return
+      setError(controller.signal.aborted ? 'Délai de lecture dépassé.' : e instanceof Error ? e.message : 'Lecture indisponible.')
+    } finally {
+      clearTimeout(timer)
+      if (requestRef.current === controller) setLoading(false)
     }
   }, [])
 
   useEffect(() => {
-    queueMicrotask(() => loadMarkets())
+    let cancelled = false
+    queueMicrotask(() => { if (!cancelled) void loadMarkets() })
+    return () => { cancelled = true; requestRef.current?.abort(); requestRef.current = null }
   }, [loadMarkets])
+  useEffect(() => {
+    if (!asOf) return
+    const timer = setTimeout(() => setStale(true), Math.max(0, Date.parse(asOf) + 300_000 - Date.now()))
+    return () => clearTimeout(timer)
+  }, [asOf])
 
   const filtered = pairs
     .filter((pair) => {
@@ -107,14 +96,14 @@ export default function MarketsPage() {
             style={{ fontFamily: 'var(--font-orbitron)' }}
             data-testid="markets-title"
           >
-            Marches
+            Marchés
           </h1>
           <p className="text-sm text-[var(--text-secondary)] mt-1">
-            Suivez les marches en temps reel et identifiez les opportunites
+            Observations indicatives CoinGecko en USD. Aucun prix exécutable.
           </p>
         </div>
         <button
-          onClick={loadMarkets}
+          onClick={() => void loadMarkets()}
           disabled={loading}
           aria-label="Actualiser les prix du marché"
           data-testid="markets-refresh"
@@ -128,12 +117,12 @@ export default function MarketsPage() {
       {error && (
         <div
           className="flex items-start gap-3 p-4 rounded-xl border border-amber-500/30 bg-amber-500/5"
-          data-testid="markets-error"
+          data-testid="markets-error" role="alert"
         >
           <AlertCircle className="size-5 text-amber-400 flex-shrink-0 mt-0.5" />
           <div className="text-sm text-amber-100/80">
             Impossible de charger les prix du marché : {error}
-            <button onClick={loadMarkets} className="ml-2 underline hover:text-amber-100">
+            <button onClick={() => void loadMarkets()} className="ml-2 underline hover:text-amber-100">
               Réessayer
             </button>
           </div>
@@ -150,7 +139,7 @@ export default function MarketsPage() {
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Rechercher une paire..."
             data-testid="markets-search"
-            className="w-full h-11 pl-10 pr-4 rounded-xl border border-white/[0.08] bg-white/[0.03] text-white text-sm placeholder:text-white/30 focus:border-[#FFD700]/50 focus:shadow-[0_0_12px_rgba(255,215,0,0.15)] focus:outline-none transition-all"
+            className="w-full h-11 pl-10 pr-4 rounded-xl border border-white/[0.08] bg-white/[0.03] text-white text-sm placeholder:text-white/60 focus:border-[#FFD700]/50 focus:shadow-[0_0_12px_rgba(255,215,0,0.15)] focus:outline-none transition-all"
           />
         </div>
 
@@ -158,12 +147,13 @@ export default function MarketsPage() {
           {filterTabs.map((tab) => (
             <button
               key={tab.id}
+              aria-pressed={activeFilter === tab.id}
               onClick={() => setActiveFilter(tab.id)}
               data-testid={`filter-${tab.id}`}
               className={`relative px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                 activeFilter === tab.id
                   ? 'text-[#0A0A0F]'
-                  : 'text-white/40 hover:text-white/60'
+                  : 'text-white/70 hover:text-white'
               }`}
             >
               {activeFilter === tab.id && (
@@ -179,7 +169,9 @@ export default function MarketsPage() {
         </div>
       </div>
 
-      <MarketsTable pairs={filtered} loading={loading} />
+      {asOf && <p className="text-xs text-white/60">{pairs.length}/{TRACKED_ASSETS.length} actifs couverts · observation la plus ancienne : {new Date(asOf).toLocaleString('fr-FR', { timeZone: 'UTC' })} UTC. Variation et volume sur 24 h ; courbe historique indisponible.</p>}
+      {stale && <p role="status" className="text-sm text-amber-200">Observations périmées. Actualise pour obtenir une nouvelle lecture.</p>}
+      {!error && <MarketsTable pairs={filtered} loading={loading} />}
     </div>
   )
 }

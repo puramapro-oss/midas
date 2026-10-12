@@ -1,0 +1,72 @@
+{
+  "generatedAt": "2026-10-12T00:00:00.000Z",
+  "scope": {
+    "mode": "paper",
+    "currency": "USDT",
+    "asOf": "2026-10-12T00:00:00.000Z",
+    "pnlBasis": "realized_net_of_recorded_fees",
+    "completenessChecked": true,
+    "atomicSnapshot": false,
+    "maximumPositions": 10000
+  },
+  "summary": {
+    "totalPnl": 960,
+    "totalFees": 240,
+    "grossPnl": 1200,
+    "totalTrades": 120,
+    "winningTrades": 120,
+    "losingTrades": 0,
+    "breakevenTrades": 0,
+    "winRate": 100,
+    "avgWin": 8,
+    "avgLoss": null,
+    "bestTrade": 8,
+    "worstTrade": 8,
+    "profitFactor": null,
+    "maxDrawdown": 0,
+    "periodPnl": {
+      "day": 960,
+      "week": 960,
+      "month": 960
+    },
+    "closedTrades": 120,
+    "openPositions": 0,
+    "netPnl": 960
+  },
+  "bestTrade": {
+    "pair": "BTC/USDT",
+    "pnl": 8
+  },
+  "worstTrade": {
+    "pair": "BTC/USDT",
+    "pnl": 8
+  },
+  "strategyBreakdown": [
+    {
+      "strategy": "momentum",
+      "trades": 120,
+      "pnl": 960,
+      "grossPnl": 1200,
+      "fees": 240,
+      "winRate": 100
+    }
+  ],
+  "pairBreakdown": [
+    {
+      "pair": "BTC/USDT",
+      "trades": 120,
+      "pnl": 960,
+      "grossPnl": 1200,
+      "fees": 240,
+      "winRate": 100
+    }
+  ],
+  "period": {
+    "active": false,
+    "from": 0,
+    "to": 1791763200001,
+    "basis": "all_history",
+    "startInclusive": "1970-01-01T00:00:00.000Z",
+    "endExclusive": "2026-10-12T00:00:00.001Z"
+  }
+}

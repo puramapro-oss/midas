@@ -1,148 +1,136 @@
-// =============================================================================
-// MIDAS — Claude API Client
-// Wrapper migré vers @purama/smarana pour cache + mémoire centralisés
-// =============================================================================
-
+// Existing MIDAS → SMARANA boundary. No direct SDK or alternative memory.
 import 'server-only';
-import { smarana } from '@purama/smarana';
-import Anthropic from '@anthropic-ai/sdk';
+import { smarana, type AskResult, type SmaranaBudget } from '@purama/smarana';
+import { parseModelJSON } from './model-json';
 
-// Loi 1 SMARANA-BRIEF.md : "Aucune app n'appelle l'API directement. Tout passe par smarana.ask()."
-// MIDAS ne détient plus de client Anthropic — mémoire cross-écosystème + cache + usage
-// centralisés dans @purama/smarana (packages/smarana).
-
-/**
- * Envoie un message a Claude et retourne la reponse texte.
- */
-export async function askClaude(
-  systemPrompt: string,
-  userMessage: string,
-  maxTokens = 4096,
-  userId?: string
-): Promise<string> {
-  const result = await smarana.ask({
-    appSlug: 'midas',
-    userId,
-    system: systemPrompt,
-    message: userMessage,
-    tier: maxTokens >= 8192 ? 'main' : maxTokens < 2000 ? 'fast' : 'main',
-    maxTokens,
-  });
-  return result.text;
+export class AIUnavailableError extends Error {
+  readonly code: string;
+  constructor(code: string) {
+    super(code);
+    this.name = 'AIUnavailableError';
+    this.code = code;
+  }
 }
 
-/**
- * Envoie un message a Claude et parse la reponse en JSON type.
- */
-export async function askClaudeJSON<T>(
+export interface AIControls {
+  signal?: AbortSignal;
+  timeoutMs?: number;
+  /** Existing caller policy, never a new price or an atomic reservation. */
+  budget?: SmaranaBudget;
+}
+
+type Message = { role: 'user' | 'assistant'; content: string };
+
+export function assertPersonalMemoryAvailable(userId?: string): void {
+  // Canonical vendor 0.1.0 automatically reads/writes memory for a userId and
+  // exposes neither consent nor revocation. Never drop the ID to bypass this.
+  if (userId !== undefined) throw new AIUnavailableError('MEMORY_CONSENT_UNAVAILABLE');
+}
+
+function checkAbort(signal?: AbortSignal): void {
+  if (signal?.aborted) throw new AIUnavailableError('AI_CANCELLED');
+}
+
+function validateInputs(system: string, messages: Message[], maxTokens: number, controls: AIControls): void {
+  if (typeof system !== 'string' || !system.trim() || system.length > 100000 ||
+      !Number.isInteger(maxTokens) || maxTokens < 1 || maxTokens > 8192 ||
+      !Array.isArray(messages) || messages.length < 1 || messages.length > 21 ||
+      messages.some(m => !m || (m.role !== 'user' && m.role !== 'assistant') ||
+        typeof m.content !== 'string' || !m.content.trim() || m.content.length > 100000) ||
+      messages.at(-1)?.role !== 'user' || messages.reduce((n, m) => n + m.content.length, 0) > 100000) {
+    throw new AIUnavailableError('AI_INVALID_INPUT');
+  }
+  const timeout = controls.timeoutMs ?? 30000;
+  if (!Number.isInteger(timeout) || timeout < 1 || timeout > 60000) throw new AIUnavailableError('AI_INVALID_DEADLINE');
+  const budget = controls.budget;
+  if (budget) {
+    if (!Number.isSafeInteger(budget.used) || budget.used < 0 ||
+        (budget.limit !== null && (!Number.isSafeInteger(budget.limit) || budget.limit < 0))) {
+      throw new AIUnavailableError('AI_INVALID_BUDGET');
+    }
+    if (budget.limit !== null && budget.used >= budget.limit) throw new AIUnavailableError('AI_BUDGET_EXHAUSTED');
+  }
+}
+
+/** Same adapter for all consumers; timeout only bounds local waiting. No retry. */
+export async function askClaudeWithHistoryResult(
   systemPrompt: string,
-  userMessage: string,
+  messages: Message[],
   maxTokens = 4096,
-  userId?: string
-): Promise<T> {
-  const jsonSystemPrompt = `${systemPrompt}\n\nIMPORTANT: Tu dois repondre UNIQUEMENT avec du JSON valide, sans markdown, sans backticks, sans texte avant ou apres. Le JSON doit etre directement parsable.`;
-
-  const text = await askClaude(jsonSystemPrompt, userMessage, maxTokens, userId);
-
-  // Extraire le JSON meme si entoure de backticks
-  let cleaned = text.trim();
-  if (cleaned.startsWith('```json')) {
-    cleaned = cleaned.slice(7);
-  } else if (cleaned.startsWith('```')) {
-    cleaned = cleaned.slice(3);
-  }
-  if (cleaned.endsWith('```')) {
-    cleaned = cleaned.slice(0, -3);
-  }
-  cleaned = cleaned.trim();
-
+  userId?: string,
+  controls: AIControls = {},
+) {
+  const started = performance.now();
+  checkAbort(controls.signal);
+  validateInputs(systemPrompt, messages, maxTokens, controls);
+  assertPersonalMemoryAvailable(userId);
+  const prepared = performance.now();
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  let onAbort: (() => void) | undefined;
   try {
-    return JSON.parse(cleaned) as T;
-  } catch {
-    throw new Error(`[MIDAS] Impossible de parser la reponse JSON de Claude: ${cleaned.slice(0, 200)}`);
-  }
-}
-
-/**
- * Stream la reponse de Claude via un ReadableStream.
- * NOTE: smarana.ask() ne supporte pas le streaming (P0/P1). Streaming hors périmètre.
- * Cette fonction reste telle quelle (appel direct SDK) pour compatibilité.
- */
-export function streamClaude(
-  systemPrompt: string,
-  userMessage: string,
-  maxTokens = 4096
-): ReadableStream<string> {
-  // STREAMING HORS PÉRIMÈTRE @purama/smarana P0/P1 — appel direct SDK conservé
-  // cf packages/smarana/README.md ligne 102-105 "Hors périmètre volontaire"
-  const apiKey = process.env.ANTHROPIC_API_KEY;
-  if (!apiKey) {
-    throw new Error('[MIDAS] ANTHROPIC_API_KEY manquante');
-  }
-  const client = new Anthropic({ apiKey });
-  const MODEL = process.env.ANTHROPIC_MODEL_MAIN || 'claude-sonnet-4-6';
-
-  return new ReadableStream<string>({
-    async start(controller) {
-      try {
-        const stream = client.messages.stream({
-          model: MODEL,
-          max_tokens: maxTokens,
+    const result = await Promise.race<AskResult>([
+      new Promise<never>((_, reject) => {
+        timer = setTimeout(() => reject(new AIUnavailableError('AI_TIMEOUT')), controls.timeoutMs ?? 30000);
+        onAbort = () => reject(new AIUnavailableError('AI_CANCELLED'));
+        controls.signal?.addEventListener('abort', onAbort, { once: true });
+      }),
+      Promise.resolve().then(() => {
+        checkAbort(controls.signal);
+        return smarana.ask({
+          appSlug: 'midas',
           system: systemPrompt,
-          messages: [{ role: 'user', content: userMessage }],
+          recentMessages: messages.slice(0, -1),
+          message: messages[messages.length - 1].content,
+          tier: maxTokens < 2000 ? 'fast' : 'main',
+          maxTokens,
+          memoryScope: 'midas',
+          shareable: false,
+          budget: controls.budget,
         });
-
-        for await (const event of stream) {
-          if (
-            event.type === 'content_block_delta' &&
-            event.delta.type === 'text_delta'
-          ) {
-            controller.enqueue(event.delta.text);
-          }
-        }
-
-        controller.close();
-      } catch (error) {
-        const message = error instanceof Error ? error.message : String(error);
-        controller.error(new Error(`[MIDAS] Erreur stream Claude: ${message}`));
-      }
-    },
-  });
+      }),
+    ]);
+    const received = performance.now();
+    checkAbort(controls.signal);
+    if (!result || typeof result.text !== 'string' || !result.text.trim() || result.text.length > 100000 ||
+        !Number.isSafeInteger(result.tokensIn) || result.tokensIn < 0 ||
+        !Number.isSafeInteger(result.tokensOut) || result.tokensOut < 0) {
+      throw new AIUnavailableError('AI_INVALID_RESPONSE');
+    }
+    return {
+      ...result,
+      // Vendor does not expose stop_reason/refusal or exclusive provider time.
+      completionVerified: false as const,
+      timings: {
+        localPreparationMs: prepared - started,
+        adapterWaitMs: received - prepared,
+        providerMs: null,
+        localRestitutionMs: performance.now() - received,
+      },
+    };
+  } catch (error) {
+    if (error instanceof AIUnavailableError) throw error;
+    throw new AIUnavailableError('AI_UNAVAILABLE');
+  } finally {
+    clearTimeout(timer);
+    if (onAbort) controls.signal?.removeEventListener('abort', onAbort);
+  }
 }
 
-/**
- * Envoie un message avec historique de conversation.
- */
-export async function askClaudeWithHistory(
-  systemPrompt: string,
-  messages: Array<{ role: 'user' | 'assistant'; content: string }>,
-  maxTokens = 4096,
-  userId?: string
-): Promise<string> {
-  // Sépare le dernier message utilisateur et utilise les précédents comme recentMessages
-  if (messages.length === 0) {
-    throw new Error('[MIDAS] Aucun message fourni');
-  }
+export async function askClaude(systemPrompt: string, userMessage: string, maxTokens = 4096, userId?: string, controls: AIControls = {}): Promise<string> {
+  return (await askClaudeWithHistoryResult(systemPrompt, [{ role: 'user', content: userMessage }], maxTokens, userId, controls)).text;
+}
 
-  const lastMessage = messages[messages.length - 1];
-  if (lastMessage.role !== 'user') {
-    throw new Error('[MIDAS] Le dernier message doit être un message utilisateur');
-  }
+export async function askClaudeJSON<T>(systemPrompt: string, userMessage: string, maxTokens: number, validate: (value: unknown) => T, userId?: string, controls: AIControls = {}): Promise<T> {
+  if (typeof validate !== 'function') throw new AIUnavailableError('AI_SCHEMA_REQUIRED');
+  const text = await askClaude(`${systemPrompt}\nRéponds uniquement en JSON conforme au schéma, sans texte autour.`, userMessage, maxTokens, userId, controls);
+  return parseModelJSON(text, validate);
+}
 
-  const recentMessages = messages.slice(0, -1).map(m => ({
-    role: m.role,
-    content: m.content,
-  }));
+export async function askClaudeWithHistory(systemPrompt: string, messages: Message[], maxTokens = 4096, userId?: string, controls: AIControls = {}): Promise<string> {
+  return (await askClaudeWithHistoryResult(systemPrompt, messages, maxTokens, userId, controls)).text;
+}
 
-  const result = await smarana.ask({
-    appSlug: 'midas',
-    userId,
-    system: systemPrompt,
-    recentMessages,
-    message: lastMessage.content,
-    tier: maxTokens >= 8192 ? 'main' : maxTokens < 2000 ? 'fast' : 'main',
-    maxTokens,
-  });
-
-  return result.text;
+/** Canonical SMARANA has no streaming contract; no direct provider bypass. */
+export function streamClaude(_systemPrompt: string, _userMessage: string, _maxTokens = 4096): ReadableStream<string> {
+  throw new AIUnavailableError('AI_STREAM_UNAVAILABLE');
 }

@@ -2,7 +2,7 @@
 // GET: liste missions ouvertes/prêtes | POST: créer mission
 
 import { NextRequest, NextResponse } from 'next/server';
-import { createServiceClient } from '@/lib/supabase/server';
+import { createClient, createServiceClient } from '@/lib/supabase/server';
 import { createMissionCollective } from '@purama/entraide';
 import { z } from 'zod';
 
@@ -11,15 +11,20 @@ const createMissionSchema = z.object({
   description: z.string().max(2000),
   minParticipants: z.number().int().min(2).max(10),
   maxParticipants: z.number().int().min(2).max(50).optional(),
-});
+}).strict();
+
+const respond = (body: unknown, status = 200) => NextResponse.json(body, { status, headers: { 'Cache-Control': 'private, no-store' } });
 
 export async function GET() {
   try {
-    const supabase = await createServiceClient();
+    const client = await createClient();
+    const { data: { user }, error: authError } = await client.auth.getUser();
+    if (authError || !user) return respond({ error: 'Non authentifié' }, 401);
+    const supabase = client.schema('midas');
 
     // 1. Récupérer missions
     const { data: missions, error } = await supabase
-      .from('midas.missions_collectives')
+      .from('missions_collectives')
       .select('id, organizer_id, title, description, min_participants, max_participants, status, created_at')
       .in('status', ['ouverte', 'prete', 'en_cours'])
       .order('created_at', { ascending: false });
@@ -30,10 +35,11 @@ export async function GET() {
     const missionIds = (missions || []).map((m) => m.id);
     let participants: Array<{ mission_id: string; user_id: string; joined_at: string }> = [];
     if (missionIds.length > 0) {
-      const { data: participantsData } = await supabase
-        .from('midas.missions_collectives_participants')
+      const { data: participantsData, error: participantsError } = await supabase
+        .from('missions_collectives_participants')
         .select('mission_id, user_id, joined_at')
         .in('mission_id', missionIds);
+      if (participantsError) throw participantsError;
       participants = participantsData || [];
     }
 
@@ -45,30 +51,25 @@ export async function GET() {
       ),
     }));
 
-    return NextResponse.json({ missions: missionsWithParticipants });
-  } catch (error) {
-    console.error('[GET /api/entraide/missions]', error);
-    return NextResponse.json(
-      { error: 'Erreur lors du chargement des missions' },
-      { status: 500 }
-    );
+    return respond({ missions: missionsWithParticipants });
+  } catch {
+    return respond({ error: 'Erreur lors du chargement des missions' }, 500);
   }
 }
 
 export async function POST(req: NextRequest) {
   try {
-    const supabase = await createServiceClient();
-    const body = await req.json();
-    const validated = createMissionSchema.parse(body);
-
+    const client = await createClient();
     const {
       data: { user },
       error: authError,
-    } = await supabase.auth.getUser();
+    } = await client.auth.getUser();
 
     if (authError || !user) {
-      return NextResponse.json({ error: 'Non authentifié' }, { status: 401 });
+      return respond({ error: 'Non authentifié' }, 401);
     }
+    const body = await req.json();
+    const validated = createMissionSchema.parse(body);
 
     // 1. Créer via la lib (validation + état initial)
     const result = createMissionCollective({
@@ -79,12 +80,13 @@ export async function POST(req: NextRequest) {
     });
 
     if (!result.ok) {
-      return NextResponse.json({ error: result.reason }, { status: 400 });
+      return respond({ error: result.reason }, 400);
     }
+    const supabase = createServiceClient().schema('midas');
 
     // 2. Persister avec title/description (la lib ne connaît que la logique, pas les champs métier)
     const { error: insertError } = await supabase
-      .from('midas.missions_collectives')
+      .from('missions_collectives')
       .insert({
         id: result.mission.id,
         organizer_id: user.id,
@@ -99,7 +101,7 @@ export async function POST(req: NextRequest) {
 
     // 3. Ajouter organisateur comme participant
     const { error: participantError } = await supabase
-      .from('midas.missions_collectives_participants')
+      .from('missions_collectives_participants')
       .insert({
         mission_id: result.mission.id,
         user_id: user.id,
@@ -107,15 +109,11 @@ export async function POST(req: NextRequest) {
 
     if (participantError) throw participantError;
 
-    return NextResponse.json({ mission: result.mission }, { status: 201 });
+    return respond({ mission: result.mission }, 201);
   } catch (error) {
     if (error instanceof z.ZodError) {
-      return NextResponse.json({ error: error.issues }, { status: 400 });
+      return respond({ error: 'Données invalides' }, 400);
     }
-    console.error('[POST /api/entraide/missions]', error);
-    return NextResponse.json(
-      { error: 'Erreur lors de la création de la mission' },
-      { status: 500 }
-    );
+    return respond({ error: 'Erreur lors de la création de la mission' }, 500);
   }
 }

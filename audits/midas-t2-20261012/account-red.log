@@ -1,0 +1,55 @@
+(node:41865) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:41865) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+✖ account POST contains rejected authentication errors (1.674917ms)
+✖ account DELETE contains rejected authentication errors (0.217334ms)
+✖ account POST contains rejected storage errors (1.363042ms)
+✖ account DELETE contains rejected storage errors (0.210333ms)
+(node:41865) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t2-identity-20261012/src/lib/security/identity-routes.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t2-identity-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 0
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 188.890125
+
+✖ failing tests:
+
+test at src/lib/security/identity-routes.test.ts:147:5
+✖ account POST contains rejected authentication errors (1.674917ms)
+  Error: SYNTHETIC_STORAGE_SECRET_DO_NOT_RETURN
+      at Object.getUser (file:///Users/matissdornier/purama/midas/.worktrees/midas-t2-identity-20261012/src/lib/security/identity-routes.test.ts:35:27)
+      at POST (file:///Users/matissdornier/purama/midas/.worktrees/midas-t2-identity-20261012/src/app/api/account/delete/route.ts:29:27)
+      at async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t2-identity-20261012/src/lib/security/identity-routes.test.ts:151:24)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+
+test at src/lib/security/identity-routes.test.ts:147:5
+✖ account DELETE contains rejected authentication errors (0.217334ms)
+  Error: SYNTHETIC_STORAGE_SECRET_DO_NOT_RETURN
+      at Object.getUser (file:///Users/matissdornier/purama/midas/.worktrees/midas-t2-identity-20261012/src/lib/security/identity-routes.test.ts:35:27)
+      at DELETE (file:///Users/matissdornier/purama/midas/.worktrees/midas-t2-identity-20261012/src/app/api/account/delete/route.ts:64:27)
+      at async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t2-identity-20261012/src/lib/security/identity-routes.test.ts:151:24)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at src/lib/security/identity-routes.test.ts:147:5
+✖ account POST contains rejected storage errors (1.363042ms)
+  Error: SYNTHETIC_STORAGE_SECRET_DO_NOT_RETURN
+      at result (file:///Users/matissdornier/purama/midas/.worktrees/midas-t2-identity-20261012/src/lib/security/identity-routes.test.ts:16:62)
+      at Object.upsert (file:///Users/matissdornier/purama/midas/.worktrees/midas-t2-identity-20261012/src/lib/security/identity-routes.test.ts:25:79)
+      at POST (file:///Users/matissdornier/purama/midas/.worktrees/midas-t2-identity-20261012/src/app/api/account/delete/route.ts:41:69)
+      at async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t2-identity-20261012/src/lib/security/identity-routes.test.ts:151:24)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at src/lib/security/identity-routes.test.ts:147:5
+✖ account DELETE contains rejected storage errors (0.210333ms)
+  Error: SYNTHETIC_STORAGE_SECRET_DO_NOT_RETURN
+      at result (file:///Users/matissdornier/purama/midas/.worktrees/midas-t2-identity-20261012/src/lib/security/identity-routes.test.ts:16:62)
+      at Object.then (file:///Users/matissdornier/purama/midas/.worktrees/midas-t2-identity-20261012/src/lib/security/identity-routes.test.ts:28:14)

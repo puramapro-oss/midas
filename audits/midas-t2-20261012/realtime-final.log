@@ -1,0 +1,19 @@
+(node:61503) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:61503) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+(node:61503) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t2-identity-20261012/src/hooks/useRealtime.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t2-identity-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ logout cancels retries and ignores already queued callbacks from the closed channel (46.9685ms)
+✔ a delayed event from A cannot reach the callback for account B (8.632709ms)
+✔ unmount cancels the single pending retry, even after repeated channel errors (4.483791ms)
+✔ a successful subscription cancels an obsolete pending retry (4.10675ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1238.165125

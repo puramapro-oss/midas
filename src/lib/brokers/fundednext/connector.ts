@@ -1,19 +1,14 @@
-// =============================================================================
-// MIDAS — FundedNext connector: real sandbox-backed adapter
-// FundedNext accounts are MT4/MT5 accounts hosted on FundedNext's servers —
-// this adapter talks to them through a MetaApi-compatible REST bridge (same
-// shape as metaapi/connector.ts), gated by PropFirmRulesEngine on every
-// order. fetchImpl is injectable (never touches the network in tests).
-// Order routing stays paper (paper-engine.ts) — see README.md.
-// =============================================================================
-
+// Existing fundednext read adapter. Provider authentication is not inferred from mocks.
+// Paper order routing is preserved; no real order endpoint is called.
 import type { AuditSink } from '../audit.ts';
 import { validateCredentials, type FundedNextCredentials } from '../credentials.ts';
-import { BrokerAuthError, BrokerConnectionError, BrokerPrecisionError, BrokerTimeoutError, BrokerValidationError } from '../errors.ts';
+import { BrokerConnectionError, BrokerPrecisionError, BrokerValidationError } from '../errors.ts';
 import { generateClientOrderId, type IdempotencyStore } from '../idempotency.ts';
 import { PaperOrderEngine } from '../paper-engine.ts';
 import { createBrokerRateLimiter } from '../rate-limiter.ts';
-import { withRetry } from '../retry.ts';
+import { createJsonReader } from '../../data/read-transport.ts';
+import { confirmedBody } from '../../data/broker-read.ts';
+import { assertMtAccount, parseMtPrice } from '../../data/mt-read-contract.ts';
 import type {
   AccountSnapshot,
   BrokerConnector,
@@ -40,18 +35,7 @@ export interface FundedNextConnectorOptions {
   timeoutMs?: number;
 }
 
-interface MtAccountInformation {
-  balance: number;
-  equity: number;
-  currency: string;
-}
-
-interface MtPrice {
-  bid: number;
-  ask: number;
-}
-
-const DEFAULT_BASE_URL = 'https://mt-client-api-v1.sandbox.agiliumtrade.ai';
+const DEFAULT_BASE_URL = 'https://controlled-bridge.invalid';
 const DEFAULT_TIMEOUT_MS = 10_000;
 
 export class FundedNextConnector implements BrokerConnector {
@@ -61,7 +45,10 @@ export class FundedNextConnector implements BrokerConnector {
   private readonly disconnectHandlers: DisconnectHandler[] = [];
   private readonly engine: PaperOrderEngine;
   private readonly fillPlanner: FundedNextFillPlanner;
-  private readonly fetchImpl: FetchImpl;
+  private readonly readJSON: ReturnType<typeof createJsonReader>;
+  private lifecycle = new AbortController();
+  private generation = 0;
+  private accountRead = 0;
   private readonly baseUrl: string;
   private readonly timeoutMs: number;
   /** accountId provisioning (login+password+server → MetaApi accountId) happens in the final phase. */
@@ -79,33 +66,26 @@ export class FundedNextConnector implements BrokerConnector {
       rateLimiter: createBrokerRateLimiter('fundednext'),
     });
     this.fillPlanner = options.fillPlanner ?? DEFAULT_FUNDEDNEXT_FILL_PLANNER;
-    this.fetchImpl = options.fetchImpl ?? fetch;
+    this.readJSON = createJsonReader(options.fetchImpl);
     this.baseUrl = options.baseUrl ?? DEFAULT_BASE_URL;
     this.timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
   }
 
-  private async request<T>(path: string): Promise<T> {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), this.timeoutMs);
-    try {
-      const response = await this.fetchImpl(`${this.baseUrl}${path}`, {
-        headers: { 'mt-login': this.credentials.login, 'mt-server': this.credentials.server },
-        signal: controller.signal,
-      });
-      if (response.status === 401 || response.status === 403) throw new BrokerAuthError();
-      if (!response.ok) throw new BrokerConnectionError(`FundedNext HTTP ${response.status}`);
-      return (await response.json()) as T;
-    } catch (error) {
-      if (error instanceof BrokerAuthError || error instanceof BrokerConnectionError) throw error;
-      if (error instanceof Error && error.name === 'AbortError') throw new BrokerTimeoutError();
-      throw new BrokerConnectionError(error instanceof Error ? error.message : 'FundedNext unreachable');
-    } finally {
-      clearTimeout(timeout);
-    }
+  private async request(path: string): Promise<unknown> {
+    if (!this.options.fetchImpl) throw new BrokerValidationError('FundedNext bridge provisioning and authenticated account mapping unavailable');
+    return confirmedBody(await this.readJSON(`${this.baseUrl}${path}`, {
+      headers: { 'mt-login': this.credentials.login, 'mt-server': this.credentials.server }, signal: this.lifecycle.signal, timeoutMs: this.timeoutMs, maxAttempts: 2,
+    }));
+  }
+
+  private async readAccount() {
+    const info = await this.request(`/users/current/accounts/${encodeURIComponent(this.provisionalAccountId)}/account-information`);
+    assertMtAccount(info);
+    return info;
   }
 
   async validateCredentials(): Promise<void> {
-    await withRetry(() => this.request<MtAccountInformation>(`/users/current/accounts/${this.provisionalAccountId}/account-information`));
+    await this.readAccount();
     await this.options.auditSink?.record({
       type: 'credentials_validated',
       brokerKind: 'fundednext',
@@ -116,7 +96,12 @@ export class FundedNextConnector implements BrokerConnector {
   }
 
   async connect(): Promise<void> {
-    const info = await withRetry(() => this.request<MtAccountInformation>(`/users/current/accounts/${this.provisionalAccountId}/account-information`));
+    this.lifecycle.abort();
+    this.lifecycle = new AbortController();
+    const generation = ++this.generation;
+    this.connected = false;
+    const info = await this.readAccount();
+    if (generation !== this.generation) throw new BrokerConnectionError('Connection superseded');
     this.riskState = {
       startOfDayEquity: info.equity,
       initialBalance: info.balance,
@@ -127,7 +112,10 @@ export class FundedNextConnector implements BrokerConnector {
   }
 
   async disconnect(): Promise<void> {
+    ++this.generation;
+    this.lifecycle.abort();
     this.connected = false;
+    this.riskState = null;
     for (const handler of this.disconnectHandlers) handler('manual_disconnect');
   }
 
@@ -141,12 +129,15 @@ export class FundedNextConnector implements BrokerConnector {
 
   async getAccountSnapshot(): Promise<AccountSnapshot> {
     if (!this.connected) throw new BrokerConnectionError();
-    const info = await withRetry(() => this.request<MtAccountInformation>(`/users/current/accounts/${this.provisionalAccountId}/account-information`));
+    const sequence = ++this.accountRead;
+    const generation = this.generation;
+    const info = await this.readAccount();
+    if (!this.connected || generation !== this.generation || sequence !== this.accountRead) throw new BrokerConnectionError('Account read superseded');
     if (this.riskState) this.riskState.currentEquity = info.equity;
     return {
       brokerKind: 'fundednext',
       accountId: this.provisionalAccountId,
-      balances: [{ currency: info.currency, free: info.balance, used: info.equity - info.balance, total: info.equity }],
+      balances: [{ currency: info.currency, free: info.freeMargin, used: info.margin, total: info.equity }],
       equity: info.equity,
       timestamp: Date.now(),
     };
@@ -160,11 +151,11 @@ export class FundedNextConnector implements BrokerConnector {
 
   async getMarketSnapshot(symbol: string): Promise<MarketSnapshot> {
     if (!this.connected) throw new BrokerConnectionError();
+    const generation = this.generation;
     const encodedSymbol = encodeURIComponent(symbol.replace('/', ''));
-    const price = await withRetry(() =>
-      this.request<MtPrice>(`/users/current/accounts/${this.provisionalAccountId}/symbols/${encodedSymbol}/current-price`),
-    );
-    return { symbol, bid: price.bid, ask: price.ask, last: (price.bid + price.ask) / 2, timestamp: Date.now() };
+    const price = await this.request(`/users/current/accounts/${encodeURIComponent(this.provisionalAccountId)}/symbols/${encodedSymbol}/current-price`);
+    if (!this.connected || generation !== this.generation) throw new BrokerConnectionError('Market read superseded');
+    return parseMtPrice(price, symbol);
   }
 
   async placeOrder(request: OrderRequest): Promise<OrderResult> {

@@ -51,7 +51,7 @@ const defaultConfig: BacktestConfig = {
 
 function generateCandles(count: number): Candle[] {
   return Array.from({ length: count }, (_, i) => ({
-    timestamp: 1000 + i * 60000,
+    timestamp: Date.parse('2024-01-01T00:00:00Z') + i * 3600000,
     open: 50000 + i,
     high: 50100 + i,
     low: 49900 + i,
@@ -60,53 +60,29 @@ function generateCandles(count: number): Candle[] {
   }));
 }
 
-test('backtest-engine: empty candles returns emptyResult', async () => {
-  const strategy = new MockStrategy(TEST_STRATEGY_CONFIG);
-  const result = await runBacktest(defaultConfig, [], strategy);
-
-  assert.equal(result.summary.total_trades, 0);
-  assert.equal(result.summary.winning_trades, 0);
-  assert.equal(result.summary.losing_trades, 0);
-  assert.equal(result.summary.win_rate, 0);
-  assert.equal(result.summary.total_pnl, 0);
-  assert.equal(result.summary.total_pnl_pct, 0);
-  assert.equal(result.trades.length, 0);
-  assert.equal(result.equity_curve.length, 0);
-  assert.equal(result.drawdown_curve.length, 0);
-  assert.equal(result.monthly_returns.length, 0);
+test('backtest-engine: empty candles are not a valid zero result', async () => {
+  await assert.rejects(runBacktest(defaultConfig, [], new MockStrategy(TEST_STRATEGY_CONFIG)), /Insufficient/);
+});
+test('backtest-engine: short history is rejected', async () => {
+  await assert.rejects(runBacktest(defaultConfig, generateCandles(30), new MockStrategy(TEST_STRATEGY_CONFIG)), /Insufficient/);
 });
 
-test('backtest-engine: short candles (< warmup period) returns emptyResult', async () => {
+test('backtest-engine: sufficient flat history has internally consistent stats', async () => {
   const strategy = new MockStrategy(TEST_STRATEGY_CONFIG);
-  const candles = generateCandles(30); // Less than warmup period of 50
-  const result = await runBacktest(defaultConfig, candles, strategy);
-
-  assert.equal(result.summary.total_trades, 0);
-  assert.equal(result.summary.winning_trades, 0);
-  assert.equal(result.summary.losing_trades, 0);
-  assert.equal(result.summary.win_rate, 0);
-  assert.equal(result.summary.total_pnl, 0);
-  assert.equal(result.trades.length, 0);
-  assert.equal(result.equity_curve.length, 0);
-  assert.equal(result.drawdown_curve.length, 0);
-});
-
-test('backtest-engine: emptyResult has internally consistent stats', async () => {
-  const strategy = new MockStrategy(TEST_STRATEGY_CONFIG);
-  const result = await runBacktest(defaultConfig, [], strategy);
+  const result = await runBacktest(defaultConfig, generateCandles(100), strategy);
 
   // Verify all zeros and empty arrays
   assert.equal(result.summary.total_trades, 0);
   assert.equal(result.summary.winning_trades, 0);
   assert.equal(result.summary.losing_trades, 0);
-  assert.equal(result.summary.win_rate, 0);
+  assert.equal(result.summary.win_rate, null);
   assert.equal(result.summary.total_pnl, 0);
   assert.equal(result.summary.total_pnl_pct, 0);
   assert.equal(result.summary.max_drawdown, 0);
   assert.equal(result.summary.max_drawdown_pct, 0);
-  assert.equal(result.summary.sharpe_ratio, 0);
-  assert.equal(result.summary.sortino_ratio, 0);
-  assert.equal(result.summary.profit_factor, 0);
+  assert.equal(result.summary.sharpe_ratio, null);
+  assert.equal(result.summary.sortino_ratio, null);
+  assert.equal(result.summary.profit_factor, null);
   assert.equal(result.summary.avg_win, 0);
   assert.equal(result.summary.avg_loss, 0);
   assert.equal(result.summary.best_trade, 0);
@@ -115,8 +91,8 @@ test('backtest-engine: emptyResult has internally consistent stats', async () =>
   assert.equal(result.summary.max_consecutive_wins, 0);
   assert.equal(result.summary.max_consecutive_losses, 0);
   assert.equal(result.summary.total_fees, 0);
-  assert.equal(result.summary.calmar_ratio, 0);
-  assert.equal(result.summary.recovery_factor, 0);
+  assert.equal(result.summary.calmar_ratio, null);
+  assert.equal(result.summary.recovery_factor, null);
 
   // Verify winning_trades + losing_trades = total_trades
   assert.equal(
@@ -167,8 +143,8 @@ test('backtest-engine: sufficient candles with buy strategy produces trades', as
     result.summary.total_trades
   );
   // Win rate should be in [0, 100]
-  assert.ok(result.summary.win_rate >= 0);
-  assert.ok(result.summary.win_rate <= 100);
+  assert.ok(result.summary.win_rate! >= 0);
+  assert.ok(result.summary.win_rate! <= 100);
 });
 
 test('backtest-engine: strategy throwing is caught gracefully', async () => {
@@ -182,9 +158,5 @@ test('backtest-engine: strategy throwing is caught gracefully', async () => {
   const strategy = new ThrowingStrategy(TEST_STRATEGY_CONFIG);
   const candles = generateCandles(100);
 
-  // Should not throw
-  const result = await runBacktest(defaultConfig, candles, strategy);
-
-  // Should produce zero trades (all candles skipped)
-  assert.equal(result.summary.total_trades, 0);
+  await assert.rejects(runBacktest(defaultConfig, candles, strategy), /incomplete backtest discarded/);
 });

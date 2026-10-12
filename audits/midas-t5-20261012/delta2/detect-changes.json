@@ -1,0 +1,590 @@
+{
+  "index_limit": "BASE_INDEX_PARTIAL_NOT_EXHAUSTIVE",
+  "scope": "staged",
+  "result": {
+    "summary": {
+      "changed_count": 62,
+      "affected_count": 11,
+      "changed_files": 74,
+      "risk_level": "high"
+    },
+    "changed_symbols": [
+      {
+        "id": "Interface:src/lib/data/coingecko.ts:CoinGeckoPrice",
+        "name": "CoinGeckoPrice",
+        "type": "Interface",
+        "filePath": "src/lib/data/coingecko.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Interface:src/lib/data/coingecko.ts:CoinGeckoMarketData",
+        "name": "CoinGeckoMarketData",
+        "type": "Interface",
+        "filePath": "src/lib/data/coingecko.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/coingecko.ts:CoinGeckoMarketData.name",
+        "name": "name",
+        "type": "Property",
+        "filePath": "src/lib/data/coingecko.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/data/coingecko.ts:fetchCoinGecko",
+        "name": "fetchCoinGecko",
+        "type": "Function",
+        "filePath": "src/lib/data/coingecko.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/data/coingecko.ts:fetchCoinGecko.timeout@77:2",
+        "name": "timeout",
+        "type": "Function",
+        "filePath": "src/lib/data/coingecko.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/data/coingecko.ts:getPrice",
+        "name": "getPrice",
+        "type": "Function",
+        "filePath": "src/lib/data/coingecko.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/coingecko.ts:getPrice.ids@113:4",
+        "name": "ids",
+        "type": "Property",
+        "filePath": "src/lib/data/coingecko.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/coingecko.ts:getPrice.vs_currencies@114:4",
+        "name": "vs_currencies",
+        "type": "Property",
+        "filePath": "src/lib/data/coingecko.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/data/coingecko.ts:getMarketData",
+        "name": "getMarketData",
+        "type": "Function",
+        "filePath": "src/lib/data/coingecko.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/data/coingecko.ts:getHistoricalPrices",
+        "name": "getHistoricalPrices",
+        "type": "Function",
+        "filePath": "src/lib/data/coingecko.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Const:src/lib/data/coinmarketcap.ts:CMC_BASE",
+        "name": "CMC_BASE",
+        "type": "Const",
+        "filePath": "src/lib/data/coinmarketcap.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/data/coinmarketcap.ts:cmcFetch",
+        "name": "cmcFetch",
+        "type": "Function",
+        "filePath": "src/lib/data/coinmarketcap.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/data/coinmarketcap.ts:cmcFetch.t@19:2",
+        "name": "t",
+        "type": "Function",
+        "filePath": "src/lib/data/coinmarketcap.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Interface:src/lib/data/coinmarketcap.ts:CmcListing",
+        "name": "CmcListing",
+        "type": "Interface",
+        "filePath": "src/lib/data/coinmarketcap.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/coinmarketcap.ts:CmcListing.id",
+        "name": "id",
+        "type": "Property",
+        "filePath": "src/lib/data/coinmarketcap.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/coinmarketcap.ts:CmcListing.name",
+        "name": "name",
+        "type": "Property",
+        "filePath": "src/lib/data/coinmarketcap.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/coinmarketcap.ts:CmcListing.quote",
+        "name": "quote",
+        "type": "Property",
+        "filePath": "src/lib/data/coinmarketcap.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/data/coinmarketcap.ts:fetchTopListings",
+        "name": "fetchTopListings",
+        "type": "Function",
+        "filePath": "src/lib/data/coinmarketcap.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/data/coinmarketcap.ts:fetchQuote",
+        "name": "fetchQuote",
+        "type": "Function",
+        "filePath": "src/lib/data/coinmarketcap.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Interface:src/lib/data/coinmarketcap.ts:CmcGlobalMetrics",
+        "name": "CmcGlobalMetrics",
+        "type": "Interface",
+        "filePath": "src/lib/data/coinmarketcap.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/coinmarketcap.ts:CmcGlobalMetrics.active_cryptocurrencies",
+        "name": "active_cryptocurrencies",
+        "type": "Property",
+        "filePath": "src/lib/data/coinmarketcap.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/coinmarketcap.ts:CmcGlobalMetrics.total_cryptocurrencies",
+        "name": "total_cryptocurrencies",
+        "type": "Property",
+        "filePath": "src/lib/data/coinmarketcap.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/coinmarketcap.ts:CmcGlobalMetrics.active_market_pairs",
+        "name": "active_market_pairs",
+        "type": "Property",
+        "filePath": "src/lib/data/coinmarketcap.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/coinmarketcap.ts:CmcGlobalMetrics.active_exchanges",
+        "name": "active_exchanges",
+        "type": "Property",
+        "filePath": "src/lib/data/coinmarketcap.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/coinmarketcap.ts:CmcGlobalMetrics.btc_dominance",
+        "name": "btc_dominance",
+        "type": "Property",
+        "filePath": "src/lib/data/coinmarketcap.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/coinmarketcap.ts:CmcGlobalMetrics.eth_dominance",
+        "name": "eth_dominance",
+        "type": "Property",
+        "filePath": "src/lib/data/coinmarketcap.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/coinmarketcap.ts:CmcGlobalMetrics.quote",
+        "name": "quote",
+        "type": "Property",
+        "filePath": "src/lib/data/coinmarketcap.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Const:src/lib/data/defillama.ts:DEFILLAMA_BASE",
+        "name": "DEFILLAMA_BASE",
+        "type": "Const",
+        "filePath": "src/lib/data/defillama.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Const:src/lib/data/defillama.ts:REQUEST_TIMEOUT_MS",
+        "name": "REQUEST_TIMEOUT_MS",
+        "type": "Const",
+        "filePath": "src/lib/data/defillama.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/data/defillama.ts:fetchDeFiLlama",
+        "name": "fetchDeFiLlama",
+        "type": "Function",
+        "filePath": "src/lib/data/defillama.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/data/defillama.ts:fetchDeFiLlama.timeout@45:2",
+        "name": "timeout",
+        "type": "Function",
+        "filePath": "src/lib/data/defillama.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/data/defillama.ts:getTVL",
+        "name": "getTVL",
+        "type": "Function",
+        "filePath": "src/lib/data/defillama.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/defillama.ts:getTVL.history@92:4",
+        "name": "history",
+        "type": "Property",
+        "filePath": "src/lib/data/defillama.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/data/defillama.ts:getProtocols",
+        "name": "getProtocols",
+        "type": "Function",
+        "filePath": "src/lib/data/defillama.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/data/defillama.ts:getChainTVL",
+        "name": "getChainTVL",
+        "type": "Function",
+        "filePath": "src/lib/data/defillama.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/data/defillama.ts:getTopProtocolsByChain",
+        "name": "getTopProtocolsByChain",
+        "type": "Function",
+        "filePath": "src/lib/data/defillama.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Const:src/lib/data/etherscan.ts:ETHERSCAN_BASE",
+        "name": "ETHERSCAN_BASE",
+        "type": "Const",
+        "filePath": "src/lib/data/etherscan.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/data/etherscan.ts:esFetch",
+        "name": "esFetch",
+        "type": "Function",
+        "filePath": "src/lib/data/etherscan.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/data/etherscan.ts:esFetch.t@19:2",
+        "name": "t",
+        "type": "Function",
+        "filePath": "src/lib/data/etherscan.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Interface:src/lib/data/etherscan.ts:EthTransaction",
+        "name": "EthTransaction",
+        "type": "Interface",
+        "filePath": "src/lib/data/etherscan.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/etherscan.ts:EthTransaction.value",
+        "name": "value",
+        "type": "Property",
+        "filePath": "src/lib/data/etherscan.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/etherscan.ts:EthTransaction.gas",
+        "name": "gas",
+        "type": "Property",
+        "filePath": "src/lib/data/etherscan.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/etherscan.ts:EthTransaction.gasPrice",
+        "name": "gasPrice",
+        "type": "Property",
+        "filePath": "src/lib/data/etherscan.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/etherscan.ts:EthTransaction.isError",
+        "name": "isError",
+        "type": "Property",
+        "filePath": "src/lib/data/etherscan.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/etherscan.ts:EthTransaction.input",
+        "name": "input",
+        "type": "Property",
+        "filePath": "src/lib/data/etherscan.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/data/etherscan.ts:fetchWhaleTxs",
+        "name": "fetchWhaleTxs",
+        "type": "Function",
+        "filePath": "src/lib/data/etherscan.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/data/etherscan.ts:fetchEthPrice",
+        "name": "fetchEthPrice",
+        "type": "Function",
+        "filePath": "src/lib/data/etherscan.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Interface:src/lib/data/etherscan.ts:GasOracle",
+        "name": "GasOracle",
+        "type": "Interface",
+        "filePath": "src/lib/data/etherscan.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/etherscan.ts:GasOracle.LastBlock",
+        "name": "LastBlock",
+        "type": "Property",
+        "filePath": "src/lib/data/etherscan.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/etherscan.ts:GasOracle.SafeGasPrice",
+        "name": "SafeGasPrice",
+        "type": "Property",
+        "filePath": "src/lib/data/etherscan.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/etherscan.ts:GasOracle.ProposeGasPrice",
+        "name": "ProposeGasPrice",
+        "type": "Property",
+        "filePath": "src/lib/data/etherscan.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/etherscan.ts:GasOracle.FastGasPrice",
+        "name": "FastGasPrice",
+        "type": "Property",
+        "filePath": "src/lib/data/etherscan.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/etherscan.ts:GasOracle.suggestBaseFee",
+        "name": "suggestBaseFee",
+        "type": "Property",
+        "filePath": "src/lib/data/etherscan.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/etherscan.ts:GasOracle.gasUsedRatio",
+        "name": "gasUsedRatio",
+        "type": "Property",
+        "filePath": "src/lib/data/etherscan.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/data/fear-greed.ts:fetchFearGreed",
+        "name": "fetchFearGreed",
+        "type": "Function",
+        "filePath": "src/lib/data/fear-greed.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/data/fear-greed.ts:parseEntry",
+        "name": "parseEntry",
+        "type": "Function",
+        "filePath": "src/lib/data/fear-greed.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/data/read-transport.ts:retryAfterMs",
+        "name": "retryAfterMs",
+        "type": "Function",
+        "filePath": "src/lib/data/read-transport.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/data/read-transport.ts:createJsonReader",
+        "name": "createJsonReader",
+        "type": "Function",
+        "filePath": "src/lib/data/read-transport.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/data/read-transport.ts:createJsonReader.load@45:2",
+        "name": "load",
+        "type": "Function",
+        "filePath": "src/lib/data/read-transport.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Section:task_plan.md:L1:MIDAS — Task Plan",
+        "name": "MIDAS — Task Plan",
+        "type": "Section",
+        "filePath": "task_plan.md",
+        "change_type": "touched"
+      },
+      {
+        "id": "Section:task_plan.md:L3:Goal",
+        "name": "Goal",
+        "type": "Section",
+        "filePath": "task_plan.md",
+        "change_type": "touched"
+      },
+      {
+        "id": "Section:task_plan.md:L6:NIYAMA — décisions Tissma (2026-09-05) ✅ local",
+        "name": "NIYAMA — décisions Tissma (2026-09-05) ✅ local",
+        "type": "Section",
+        "filePath": "task_plan.md",
+        "change_type": "touched"
+      }
+    ],
+    "affected_processes": [
+      {
+        "id": "proc_0_get",
+        "name": "GET → FetchFearGreed",
+        "process_type": "cross_community",
+        "step_count": 7,
+        "changed_steps": [
+          {
+            "symbol": "fetchFearGreed",
+            "step": 7
+          }
+        ]
+      },
+      {
+        "id": "proc_13_get",
+        "name": "GET → FetchCoinGecko",
+        "process_type": "intra_community",
+        "step_count": 3,
+        "changed_steps": [
+          {
+            "symbol": "getMarketData",
+            "step": 2
+          },
+          {
+            "symbol": "fetchCoinGecko",
+            "step": 3
+          }
+        ]
+      },
+      {
+        "id": "proc_29_post",
+        "name": "POST → ParseEntry",
+        "process_type": "cross_community",
+        "step_count": 5,
+        "changed_steps": [
+          {
+            "symbol": "parseEntry",
+            "step": 5
+          }
+        ]
+      },
+      {
+        "id": "proc_82_post",
+        "name": "POST → FetchFearGreed",
+        "process_type": "cross_community",
+        "step_count": 7,
+        "changed_steps": [
+          {
+            "symbol": "fetchFearGreed",
+            "step": 7
+          }
+        ]
+      },
+      {
+        "id": "proc_90_get",
+        "name": "GET → FetchCoinGecko",
+        "process_type": "intra_community",
+        "step_count": 3,
+        "changed_steps": [
+          {
+            "symbol": "getPrice",
+            "step": 2
+          },
+          {
+            "symbol": "fetchCoinGecko",
+            "step": 3
+          }
+        ]
+      },
+      {
+        "id": "proc_100_post",
+        "name": "POST → ParseEntry",
+        "process_type": "cross_community",
+        "step_count": 5,
+        "changed_steps": [
+          {
+            "symbol": "parseEntry",
+            "step": 5
+          }
+        ]
+      },
+      {
+        "id": "proc_119_post",
+        "name": "POST → FetchFearGreed",
+        "process_type": "cross_community",
+        "step_count": 5,
+        "changed_steps": [
+          {
+            "symbol": "fetchFearGreed",
+            "step": 5
+          }
+        ]
+      },
+      {
+        "id": "proc_132_get",
+        "name": "GET → ParseEntry",
+        "process_type": "intra_community",
+        "step_count": 3,
+        "changed_steps": [
+          {
+            "symbol": "parseEntry",
+            "step": 3
+          }
+        ]
+      },
+      {
+        "id": "proc_141_post",
+        "name": "POST → FetchFearGreed",
+        "process_type": "cross_community",
+        "step_count": 5,
+        "changed_steps": [
+          {
+            "symbol": "fetchFearGreed",
+            "step": 5
+          }
+        ]
+      },
+      {
+        "id": "proc_156_get",
+        "name": "GET → FetchFearGreed",
+        "process_type": "cross_community",
+        "step_count": 5,
+        "changed_steps": [
+          {
+            "symbol": "fetchFearGreed",
+            "step": 5
+          }
+        ]
+      },
+      {
+        "id": "proc_169_get",
+        "name": "GET → FetchFearGreed",
+        "process_type": "intra_community",
+        "step_count": 3,
+        "changed_steps": [
+          {
+            "symbol": "fetchFearGreed",
+            "step": 3
+          }
+        ]
+      }
+    ]
+  }
+}

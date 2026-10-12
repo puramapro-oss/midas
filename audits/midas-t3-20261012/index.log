@@ -1,0 +1,15 @@
+
+  GitNexus Analyzer (1.6.12)
+
+  GitNexus Analyzer (1.6.12)
+Warning: npm 11.x can crash while installing gitnexus via npx (npm/arborist "node.target is null"). Prefer: pnpm --allow-build=@ladybugdb/core --allow-build=gitnexus --allow-build=tree-sitter dlx gitnexus@latest analyze or npm install -g gitnexus@latest. See https://github.com/abhigyanpatwari/GitNexus/issues/1939
+{"level":40,"time":1791762602394,"name":"gitnexus","language":"typescript","context":"binding:e2e/karma-split-dispatch.spec.ts\u0000scope:e2e/karma-split-dispatch.spec.ts#47:6-65:7:Function\u0000select","candidateCount":33,"cap":32,"msg":"callable-value-flow: candidate set exceeded the cap; no partial CALLS emitted"}
+{"level":40,"time":1791762602481,"name":"gitnexus","msg":"[scope-resolution] 90 property read/write site(s) name a field that IS defined in this workspace, but only in another language, so per-language inference declined to link them. Queries for these fields return an empty result that does NOT mean \"unused\" — it means the definition anchor is in a different language. Affected: halted_reason (javascript), tradeId (javascript), trading_halted (javascript), body (typescript), capital_usd (typescript), card (typescript), code (typescript), daily_trades_used (typescript), env (typescript), exports (typescript), …"}
+{"level":40,"time":1791762602546,"name":"gitnexus","truncation":{"truncated":true,"entryPointCandidatesDropped":757,"entryPointsUnexplored":0,"walksCutByBudget":7,"tracesDepthCapped":0,"calleesDropped":545,"processesDropped":0},"msg":"[processes] 236 flows reported, but whole flows are MISSING: 757 of 957 candidate entry point(s) never ranked in, 0 ranked entry point(s) never traced, 0 deduplicated flow(s) dropped at maxProcesses, 0 trace(s) cut at maxTraceDepth, 545 callee(s) skipped at maxBranching, 7 walk(s) cut by the per-entry trace budget. An absent flow does NOT mean the code path does not exist."}
+{"level":30,"time":1791762612287,"name":"gitnexus","msg":"name-fallback resolution: 2 call sites (1 distinct caller-file/name pairs), 0 refused as impossible (guessed/refused by language: javascript 2/0)"}
+
+  Repository indexed successfully (24.8s)
+
+  16,739 nodes | 28,332 edges | 351 clusters | 236 flows
+  /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012
+

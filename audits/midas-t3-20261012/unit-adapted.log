@@ -1,0 +1,91 @@
+(node:81860) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/paper-trading-engine-basic.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:81860) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+✔ executePaperTrade rejects hold before persistence (18.66725ms)
+✔ executePaperTrade rejects zero before persistence (1.549583ms)
+✔ executePaperTrade rejects negative before persistence (1.074417ms)
+✔ executePaperTrade forwards buy intent and preserves the atomic receipt (1.690041ms)
+✔ executePaperTrade forwards sell intent and preserves the atomic receipt (3.335583ms)
+✔ a database or transport failure reports an unknown outcome without a fictitious fill (1.347666ms)
+(node:81861) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/paper-trading-engine-edge-cases.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:81861) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+✔ executePaperTrade rejects NaN price without persistence (17.591917ms)
+✔ executePaperTrade rejects infinite amount without persistence (9.137167ms)
+✔ executePaperTrade rejects negative amount without persistence (1.546625ms)
+✔ executePaperTrade rejects oversized percentage without persistence (1.0165ms)
+✔ malformed receipt fees are unknown rather than an apparent successful fill (1.130875ms)
+(node:81862) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/pre-trade-simulation-checks.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:81862) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+✔ checkDataQuality: missing pair fails (20.195916ms)
+✔ checkDataQuality: zero entry_price fails (2.680417ms)
+✔ estimateSlippage: major pairs get low slippage (6.886834ms)
+(node:81863) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/pre-trade-simulation-confidence-action.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:81863) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+✔ simulate: low confidence fails simulation (29.3895ms)
+✔ simulate: hold action fails simulation (3.45925ms)
+(node:81864) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/pre-trade-simulation-klines-success.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:81864) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+✔ simulate: fetchKlines throwing is caught and fails simulation (22.847834ms)
+✔ simulate: fully valid decision passes simulation (8.924375ms)
+(node:81865) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/pre-trade-simulation-profile-exchange.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:81865) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+✔ simulate: missing profile fails simulation (17.267208ms)
+✔ simulate: paper does not require an exchange connection (10.324666ms)
+(node:81866) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/trade-executor.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:81866) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+✔ a decision blocked by simulation never reaches paper execution, and clears the lock (29.506167ms)
+✔ a passing simulation executes the paper trade and leaves the successful audit to atomic persistence (9.188583ms)
+✔ a duplicate submission is rejected before simulation runs, and never double-executes (4.261292ms)
+✔ a hold decision is never subject to the idempotency gate (nothing to deduplicate) (2.525083ms)
+✖ a thrown error from the simulation pipeline clears the lock and returns a safe failure result (4.465625ms)
+✔ an unconfirmed persistence result retains the pair guard for reconciliation (5.502875ms)
+✔ checkIdempotency throwing (store outage) fails closed — never executes a trade (2.424167ms)
+✔ a concurrent decision for the SAME user (different pair) is rejected before simulation runs, and releases the idempotency slot (2.323375ms)
+✔ the decision lock is released exactly once after a successful execution (no permanent hold) (1.978667ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 28
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 157.333584
+
+✖ failing tests:
+
+test at src/lib/trading/trade-executor.test.ts:197:1
+✖ a thrown error from the simulation pipeline clears the lock and returns a safe failure result (4.465625ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /boom: database unreachable/. Input:
+  
+  'Paper validation unavailable'
+  
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/trade-executor.test.ts:219:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Paper validation unavailable',
+    expected: /boom: database unreachable/,
+    operator: 'match',
+    diff: 'simple'
+  }

@@ -1,0 +1,42 @@
+{
+  "source": "e3ae5f817bcd1a5d543f09b7da9691e862fcd42e",
+  "runtime": "v24.21.0",
+  "kind": "deterministic source execution with mocked DB/auth; actual pdf-lib",
+  "input": {
+    "positions": 120,
+    "grossEach": 10,
+    "feesEach": 2
+  },
+  "expected": {
+    "total": 120,
+    "gross": 1200,
+    "fees": 240,
+    "net": 960
+  },
+  "publishedGet": {
+    "status": 200,
+    "total": 100,
+    "pnl": 1000
+  },
+  "dbFailure": {
+    "status": 200,
+    "pnl": 0
+  },
+  "existingPr24Helper": {
+    "total": 120,
+    "gross": 1200,
+    "fees": 240,
+    "net": 960
+  },
+  "invalidAccepted": [
+    "negative_quantity",
+    "closure_before_open",
+    "invalid_open_currency"
+  ],
+  "pdfError": "WinAnsi cannot encode \"→\" (0x2192)",
+  "backtestDrawdown": {
+    "reported": 4.399999999999636,
+    "expected": 0,
+    "finalEquity": 10391.6
+  }
+}

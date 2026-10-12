@@ -1,0 +1,238 @@
+TAP version 13
+# (node:43390) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/data/legacy-read-contract.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:43390) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+# (node:43390) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+# Subtest: CoinGecko refuse prix périmé, partiel, autre devise et nombres invalides
+not ok 1 - CoinGecko refuse prix périmé, partiel, autre devise et nombres invalides
+  ---
+  duration_ms: 18.320792
+  type: 'test'
+  location: '/Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/data/legacy-read-contract.test.ts:16:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected rejection.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'rejects'
+  stack: |-
+    async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/data/legacy-read-contract.test.ts:21:56)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: CoinGecko marché refuse doublons, mauvais identifiant et prix null
+not ok 2 - CoinGecko marché refuse doublons, mauvais identifiant et prix null
+  ---
+  duration_ms: 4.025208
+  type: 'test'
+  location: '/Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/data/legacy-read-contract.test.ts:25:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected rejection.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'rejects'
+  stack: |-
+    async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/data/legacy-read-contract.test.ts:29:95)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: CoinGecko historique conserve dates/volumes, refuse désordre, doublons et hors bornes
+not ok 3 - CoinGecko historique conserve dates/volumes, refuse désordre, doublons et hors bornes
+  ---
+  duration_ms: 0.777541
+  type: 'test'
+  location: '/Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/data/legacy-read-contract.test.ts:32:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected rejection.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'rejects'
+  stack: |-
+    async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/data/legacy-read-contract.test.ts:36:21)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: Fear & Greed refuse valeur tronquée, classification inventée, date ancienne et erreur API
+not ok 4 - Fear & Greed refuse valeur tronquée, classification inventée, date ancienne et erreur API
+  ---
+  duration_ms: 0.299584
+  type: 'test'
+  location: '/Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/data/legacy-read-contract.test.ts:40:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected rejection.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'rejects'
+  stack: |-
+    async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/data/legacy-read-contract.test.ts:45:73)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: Fear & Greed historique garde ordre fournisseur et refuse jours dupliqués/troués
+not ok 5 - Fear & Greed historique garde ordre fournisseur et refuse jours dupliqués/troués
+  ---
+  duration_ms: 0.272375
+  type: 'test'
+  location: '/Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/data/legacy-read-contract.test.ts:51:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected rejection.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'rejects'
+  stack: |-
+    async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/data/legacy-read-contract.test.ts:56:22)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: CoinMarketCap ne substitue pas le premier symbole ni une identité ambiguë
+not ok 6 - CoinMarketCap ne substitue pas le premier symbole ni une identité ambiguë
+  ---
+  duration_ms: 0.560208
+  type: 'test'
+  location: '/Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/data/legacy-read-contract.test.ts:59:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + {
+    +   id: 1,
+    +   quote: {
+    +     USD: {
+    +       last_updated: '2026-10-12T01:23:12.546Z',
+    +       price: 1,
+    +       volume_24h: 0
+    +     }
+    +   },
+    +   symbol: 'ETH'
+    + }
+    - null
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: ~
+  actual:
+    id: 1
+    symbol: 'ETH'
+    quote:
+      USD:
+        price: 1
+        volume_24h: 0
+        last_updated: '2026-10-12T01:23:12.546Z'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/data/legacy-read-contract.test.ts:63:10)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: Etherscan statut 0 et faux résultats ne deviennent jamais un prix ou une liste
+not ok 7 - Etherscan statut 0 et faux résultats ne deviennent jamais un prix ou une liste
+  ---
+  duration_ms: 0.283084
+  type: 'test'
+  location: '/Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/data/legacy-read-contract.test.ts:67:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'rate limit reached'
+    - null
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: ~
+  actual: 'rate limit reached'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/data/legacy-read-contract.test.ts:70:10)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: Etherscan conserve ETH/USD et ETH/BTC, endpoint Ethereum explicite
+not ok 8 - Etherscan conserve ETH/USD et ETH/BTC, endpoint Ethereum explicite
+  ---
+  duration_ms: 0.260333
+  type: 'test'
+  location: '/Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/data/legacy-read-contract.test.ts:74:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + null
+    - {
+    -   ethbtc: '0.04',
+    -   ethbtc_timestamp: '1791768192',
+    -   ethusd: '1000.25',
+    -   ethusd_timestamp: '1791768192'
+    - }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    ethusd: '1000.25'
+    ethbtc: '0.04'
+    ethusd_timestamp: '1791768192'
+    ethbtc_timestamp: '1791768192'
+  actual: ~
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/data/legacy-read-contract.test.ts:80:10)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: DeFiLlama variation 7 jours utilise 7 jours réels, pas la septième ligne
+not ok 9 - DeFiLlama variation 7 jours utilise 7 jours réels, pas la septième ligne
+  ---
+  duration_ms: 0.138333
+  type: 'test'
+  location: '/Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/data/legacy-read-contract.test.ts:82:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 24
+    - 29.166666666666668
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 29.166666666666668
+  actual: 24
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/data/legacy-read-contract.test.ts:86:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: DeFiLlama ne fabrique pas TVL zéro ou variation nulle sur historique incomplet
+not ok 10 - DeFiLlama ne fabrique pas TVL zéro ou variation nulle sur historique incomplet
+  ---
+  duration_ms: 0.332625
+  type: 'test'
+  location: '/Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/data/legacy-read-contract.test.ts:91:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected rejection.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'rejects'
+  stack: |-
+    async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/data/legacy-read-contract.test.ts:93:3)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 0
+# fail 10
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 128.173459

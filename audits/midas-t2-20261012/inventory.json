@@ -1,0 +1,7021 @@
+{
+  "base": "9cf7b1d5c349b2d8b1dc2da6463c01bdb217bded",
+  "branch": "codex/midas-t2-identity-20261012",
+  "qualification": "LOCAL_UNCOMMITTED_SOURCE_SNAPSHOT_NOT_A_RELEASE_OR_LIVE_AUTH_PROOF",
+  "middlewareSha256": "dac7c4a486947c1a2e3aaa83343d3d1706c09fed8ebf519bb6c2618d118a9a69",
+  "routes": [
+    {
+      "path": "/api/account/delete",
+      "file": "src/app/api/account/delete/route.ts",
+      "sha256": "4b62b7a67c4f0c3cfb7a78c38f2f032b0bd76b80507723e56356b78f7eb5ff56",
+      "methods": [
+        {
+          "method": "POST",
+          "line": 25,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "SERVER_USER"
+        },
+        {
+          "method": "DELETE",
+          "line": 64,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "SERVER_USER"
+        }
+      ],
+      "boundary": "SERVER_USER",
+      "guards": [
+        {
+          "line": 30,
+          "source": "} = await supabase.auth.getUser();"
+        },
+        {
+          "line": 69,
+          "source": "} = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 44,
+          "source": "user_id: user.id,"
+        },
+        {
+          "line": 76,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 77,
+          "source": ".eq('status', 'scheduled');"
+        }
+      ],
+      "storage": [
+        "account_deletion_requests"
+      ],
+      "evidence": "LOCAL_DIRECT_HANDLER_SYNTHETIC",
+      "hasRawErrorResponsePattern": false
+    },
+    {
+      "path": "/api/achievements",
+      "file": "src/app/api/achievements/route.ts",
+      "sha256": "e7679da0f63c097e1975a22a9479cd15ec18bf5f52d2e3242608dcd898a06e8f",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 5,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "SERVER_USER"
+        }
+      ],
+      "boundary": "SERVER_USER",
+      "guards": [
+        {
+          "line": 8,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 13,
+          "source": "supabase.schema('midas').from('user_achievements').select('achievement_id, unlocked_at').eq('user_id', user.id),"
+        }
+      ],
+      "storage": [
+        "achievements",
+        "user_achievements"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": false
+    },
+    {
+      "path": "/api/admin/contests",
+      "file": "src/app/api/admin/contests/route.ts",
+      "sha256": "95580999b7e7ef89566e67811fd7f7d301b8669f1f2726f7b700bd99d7bfba18",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 27,
+          "directGuardMarkers": [
+            "getAuthUser("
+          ],
+          "boundary": "SERVER_ADMIN"
+        },
+        {
+          "method": "POST",
+          "line": 63,
+          "directGuardMarkers": [
+            "getAuthUser("
+          ],
+          "boundary": "SERVER_ADMIN"
+        }
+      ],
+      "boundary": "SERVER_ADMIN",
+      "guards": [
+        {
+          "line": 6,
+          "source": "const SUPER_ADMIN_EMAIL = 'matiss.frasne@gmail.com';"
+        },
+        {
+          "line": 15,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        },
+        {
+          "line": 30,
+          "source": "if (!user || user.email !== SUPER_ADMIN_EMAIL) {"
+        },
+        {
+          "line": 66,
+          "source": "if (!user || user.email !== SUPER_ADMIN_EMAIL) {"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 48,
+          "source": ".eq('contest_id', c.id);"
+        },
+        {
+          "line": 81,
+          "source": ".eq('id', contestId)"
+        },
+        {
+          "line": 92,
+          "source": ".eq('contest_id', contestId);"
+        },
+        {
+          "line": 130,
+          "source": ".eq('id', winnerIds[i])"
+        },
+        {
+          "line": 135,
+          "source": "user_id: winnerIds[i],"
+        },
+        {
+          "line": 145,
+          "source": ".eq('id', contestId);"
+        }
+      ],
+      "storage": [
+        "contests",
+        "contest_participations",
+        "profiles"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/admin/financement",
+      "file": "src/app/api/admin/financement/route.ts",
+      "sha256": "5fe110a7b3ed7c7fe89d53bde93e5c4d1324c7fda08e6a17418e0827786d4ee3",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 39,
+          "directGuardMarkers": [
+            "getAuthUser("
+          ],
+          "boundary": "SERVER_ADMIN"
+        },
+        {
+          "method": "POST",
+          "line": 72,
+          "directGuardMarkers": [
+            "getAuthUser("
+          ],
+          "boundary": "SERVER_ADMIN"
+        }
+      ],
+      "boundary": "SERVER_ADMIN",
+      "guards": [
+        {
+          "line": 5,
+          "source": "import { SUPER_ADMIN_EMAIL } from '@/lib/utils/constants';"
+        },
+        {
+          "line": 28,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        },
+        {
+          "line": 45,
+          "source": "if (user.email !== SUPER_ADMIN_EMAIL) {"
+        },
+        {
+          "line": 78,
+          "source": "if (user.email !== SUPER_ADMIN_EMAIL) {"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 114,
+          "source": ".eq('pool_type', pool_type)"
+        },
+        {
+          "line": 124,
+          "source": ".eq('pool_type', pool_type);"
+        }
+      ],
+      "storage": [
+        "pool_balances",
+        "pool_transactions"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/admin/integrations",
+      "file": "src/app/api/admin/integrations/route.ts",
+      "sha256": "18d3afce9016a38c09b683b01e2f834601408fcfd39e2330ee29da4823071e01",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 7,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "SERVER_ADMIN"
+        }
+      ],
+      "boundary": "SERVER_ADMIN",
+      "guards": [
+        {
+          "line": 4,
+          "source": "import { SUPER_ADMIN_EMAIL } from '@/lib/utils/constants';"
+        },
+        {
+          "line": 14,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        },
+        {
+          "line": 16,
+          "source": "if (user.email !== SUPER_ADMIN_EMAIL) return NextResponse.json({ error: 'Acces refuse' }, { status: 403 });"
+        }
+      ],
+      "identityFilters": [],
+      "storage": [],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": false
+    },
+    {
+      "path": "/api/admin/kill-switch",
+      "file": "src/app/api/admin/kill-switch/route.ts",
+      "sha256": "84ce71eaecdf4e00cb2a69d1e317716923958c4f260645f358b1380cb0c67e85",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 29,
+          "directGuardMarkers": [
+            "getAuthClient("
+          ],
+          "boundary": "SERVER_ADMIN"
+        },
+        {
+          "method": "POST",
+          "line": 52,
+          "directGuardMarkers": [
+            "getAuthClient("
+          ],
+          "boundary": "SERVER_ADMIN"
+        }
+      ],
+      "boundary": "SERVER_ADMIN",
+      "guards": [
+        {
+          "line": 5,
+          "source": "import { SUPER_ADMIN_EMAIL } from '@/lib/utils/constants';"
+        },
+        {
+          "line": 20,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        },
+        {
+          "line": 34,
+          "source": "if (user.email !== SUPER_ADMIN_EMAIL) {"
+        },
+        {
+          "line": 57,
+          "source": "if (user.email !== SUPER_ADMIN_EMAIL) {"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 42,
+          "source": ".eq('id', 1)"
+        }
+      ],
+      "storage": [
+        "system_settings"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/admin/monitoring",
+      "file": "src/app/api/admin/monitoring/route.ts",
+      "sha256": "80a77b218edd9bcb71cd0b757d39d86cbad165df5e912da598be8797511e9256",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 31,
+          "directGuardMarkers": [
+            "getAuthUser("
+          ],
+          "boundary": "SERVER_ADMIN"
+        }
+      ],
+      "boundary": "SERVER_ADMIN",
+      "guards": [
+        {
+          "line": 5,
+          "source": "import { SUPER_ADMIN_EMAIL } from '@/lib/utils/constants';"
+        },
+        {
+          "line": 27,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        },
+        {
+          "line": 37,
+          "source": "if (user.email !== SUPER_ADMIN_EMAIL) {"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 69,
+          "source": ".eq('status', 'ok');"
+        },
+        {
+          "line": 80,
+          "source": ".eq('severity', 'critical');"
+        }
+      ],
+      "storage": [
+        "health_checks",
+        "incident_log"
+      ],
+      "evidence": "LOCAL_DIRECT_HANDLER_SYNTHETIC",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/admin/stats",
+      "file": "src/app/api/admin/stats/route.ts",
+      "sha256": "dc80586468930abd1d1b5cdc7281fecaf13587b07d9d39f40b6d02b53b02d2e3",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 31,
+          "directGuardMarkers": [
+            "getAuthUser("
+          ],
+          "boundary": "SERVER_ADMIN"
+        }
+      ],
+      "boundary": "SERVER_ADMIN",
+      "guards": [
+        {
+          "line": 5,
+          "source": "import { SUPER_ADMIN_EMAIL } from '@/lib/utils/constants';"
+        },
+        {
+          "line": 27,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        },
+        {
+          "line": 38,
+          "source": "if (user.email !== SUPER_ADMIN_EMAIL) {"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 52,
+          "source": ".eq('plan', 'free');"
+        },
+        {
+          "line": 57,
+          "source": ".eq('plan', 'pro');"
+        },
+        {
+          "line": 62,
+          "source": ".eq('plan', 'ultra');"
+        },
+        {
+          "line": 77,
+          "source": ".eq('status', 'active');"
+        },
+        {
+          "line": 83,
+          "source": ".eq('subscription_status', 'active');"
+        }
+      ],
+      "storage": [
+        "profiles",
+        "trades",
+        "bots"
+      ],
+      "evidence": "LOCAL_DIRECT_HANDLER_SYNTHETIC",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/admin/users",
+      "file": "src/app/api/admin/users/route.ts",
+      "sha256": "d0a91237ab04e3a82ca2e11d67fff16a9be10d0338b73ef321bf11bd451f7be7",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 31,
+          "directGuardMarkers": [
+            "getAuthUser("
+          ],
+          "boundary": "SERVER_ADMIN"
+        }
+      ],
+      "boundary": "SERVER_ADMIN",
+      "guards": [
+        {
+          "line": 5,
+          "source": "import { SUPER_ADMIN_EMAIL } from '@/lib/utils/constants';"
+        },
+        {
+          "line": 27,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        },
+        {
+          "line": 38,
+          "source": "if (user.email !== SUPER_ADMIN_EMAIL) {"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 56,
+          "source": "query = query.or(`email.ilike.%${search}%,full_name.ilike.%${search}%`);"
+        }
+      ],
+      "storage": [
+        "profiles"
+      ],
+      "evidence": "LOCAL_DIRECT_HANDLER_SYNTHETIC",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/admin/withdrawals",
+      "file": "src/app/api/admin/withdrawals/route.ts",
+      "sha256": "f4b162d61b4d00eeabe20c683281c482b2a694f2a01cd89d86943fc6812ac2e7",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 50,
+          "directGuardMarkers": [
+            "getAuthClient("
+          ],
+          "boundary": "NIYAMA_403"
+        },
+        {
+          "method": "PATCH",
+          "line": 89,
+          "directGuardMarkers": [
+            "getAuthClient("
+          ],
+          "boundary": "NIYAMA_403"
+        }
+      ],
+      "boundary": "NIYAMA_403",
+      "guards": [
+        {
+          "line": 6,
+          "source": "const SUPER_ADMIN_EMAIL = 'matiss.frasne@gmail.com';"
+        },
+        {
+          "line": 38,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        },
+        {
+          "line": 40,
+          "source": "if (user.email !== SUPER_ADMIN_EMAIL) return null;"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 44,
+          "source": ".eq('id', user.id)"
+        },
+        {
+          "line": 73,
+          "source": ".eq('id', w.user_id)"
+        },
+        {
+          "line": 108,
+          "source": ".eq('id', id)"
+        },
+        {
+          "line": 123,
+          "source": ".eq('id', id);"
+        },
+        {
+          "line": 130,
+          "source": ".eq('user_id', withdrawal.user_id)"
+        },
+        {
+          "line": 137,
+          "source": ".eq('user_id', withdrawal.user_id);"
+        },
+        {
+          "line": 141,
+          "source": "user_id: withdrawal.user_id,"
+        }
+      ],
+      "storage": [
+        "profiles",
+        "withdrawal_requests",
+        "wallets",
+        "wallet_transactions"
+      ],
+      "evidence": "LOCAL_MIDDLEWARE_AND_NEXT_MATCHER_SYNTHETIC",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/agents/run",
+      "file": "src/app/api/agents/run/route.ts",
+      "sha256": "2ccbb53700952f98b480a5e5ea9ab7ab4319f44eea5ee1ee0d22b8a57df1f7b5",
+      "methods": [
+        {
+          "method": "POST",
+          "line": 51,
+          "directGuardMarkers": [
+            "getAuthUser("
+          ],
+          "boundary": "NIYAMA_403"
+        },
+        {
+          "method": "GET",
+          "line": 266,
+          "directGuardMarkers": [],
+          "boundary": "NIYAMA_403"
+        }
+      ],
+      "boundary": "NIYAMA_403",
+      "guards": [
+        {
+          "line": 47,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [],
+      "storage": [],
+      "evidence": "LOCAL_MIDDLEWARE_AND_NEXT_MATCHER_SYNTHETIC",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/agents/status",
+      "file": "src/app/api/agents/status/route.ts",
+      "sha256": "a319e290abdebfd4315f5920688363bffd9fe683c34fd004d2027cc6bad52caf",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 13,
+          "directGuardMarkers": [
+            "getAuthUser("
+          ],
+          "boundary": "NIYAMA_403"
+        }
+      ],
+      "boundary": "NIYAMA_403",
+      "guards": [
+        {
+          "line": 9,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [],
+      "storage": [],
+      "evidence": "LOCAL_MIDDLEWARE_AND_NEXT_MATCHER_SYNTHETIC",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/ai/speech-to-text",
+      "file": "src/app/api/ai/speech-to-text/route.ts",
+      "sha256": "b41575ac7348c96a6750aa319fac04955a605ffcc1dba196f36b0ec7d42c639b",
+      "methods": [
+        {
+          "method": "POST",
+          "line": 24,
+          "directGuardMarkers": [
+            "getAuthUser("
+          ],
+          "boundary": "SERVER_USER"
+        }
+      ],
+      "boundary": "SERVER_USER",
+      "guards": [
+        {
+          "line": 20,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [],
+      "storage": [],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/ai/text-to-speech",
+      "file": "src/app/api/ai/text-to-speech/route.ts",
+      "sha256": "77d8657f0466f8a1578a26b199cc4d50bddb0c5f439069c6df4090d4a8257dec",
+      "methods": [
+        {
+          "method": "POST",
+          "line": 67,
+          "directGuardMarkers": [
+            "getAuthUser("
+          ],
+          "boundary": "SERVER_USER"
+        }
+      ],
+      "boundary": "SERVER_USER",
+      "guards": [
+        {
+          "line": 52,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 59,
+          "source": ".eq('id', user.id)"
+        }
+      ],
+      "storage": [
+        "profiles"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/alerts",
+      "file": "src/app/api/alerts/route.ts",
+      "sha256": "367bb7bbc205cfcdc0f76ec5eb08c56e5445a9ca253c206457e5bbb1e3336b1c",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 12,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "SERVER_USER"
+        },
+        {
+          "method": "POST",
+          "line": 37,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "SERVER_USER"
+        },
+        {
+          "method": "DELETE",
+          "line": 76,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "SERVER_USER"
+        },
+        {
+          "method": "PATCH",
+          "line": 108,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "SERVER_USER"
+        }
+      ],
+      "boundary": "SERVER_USER",
+      "guards": [
+        {
+          "line": 15,
+          "source": "const { data: { user } } = await supabase.auth.getUser()"
+        },
+        {
+          "line": 40,
+          "source": "const { data: { user } } = await supabase.auth.getUser()"
+        },
+        {
+          "line": 79,
+          "source": "const { data: { user } } = await supabase.auth.getUser()"
+        },
+        {
+          "line": 111,
+          "source": "const { data: { user } } = await supabase.auth.getUser()"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 24,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 56,
+          "source": "user_id: user.id,"
+        },
+        {
+          "line": 95,
+          "source": ".eq('id', alertId)"
+        },
+        {
+          "line": 96,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 127,
+          "source": ".eq('id', id)"
+        },
+        {
+          "line": 128,
+          "source": ".eq('user_id', user.id)"
+        }
+      ],
+      "storage": [
+        "alerts"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/analysis/calendar",
+      "file": "src/app/api/analysis/calendar/route.ts",
+      "sha256": "5c23359d4b2d68439f362af0a54b2732986a3fe0dcb4cd37ac588f2702770323",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 124,
+          "directGuardMarkers": [
+            "getAuthUser("
+          ],
+          "boundary": "NIYAMA_403"
+        }
+      ],
+      "boundary": "NIYAMA_403",
+      "guards": [
+        {
+          "line": 17,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [],
+      "storage": [],
+      "evidence": "LOCAL_MIDDLEWARE_AND_NEXT_MATCHER_SYNTHETIC",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/analysis/coordinator",
+      "file": "src/app/api/analysis/coordinator/route.ts",
+      "sha256": "709b699fdf2da52b7304ab7868e6b989b0747fb7bbb36e9444bf860e6b0d4e2d",
+      "methods": [
+        {
+          "method": "POST",
+          "line": 30,
+          "directGuardMarkers": [
+            "getAuthUser("
+          ],
+          "boundary": "NIYAMA_403"
+        }
+      ],
+      "boundary": "NIYAMA_403",
+      "guards": [
+        {
+          "line": 26,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 58,
+          "source": ".eq('id', user.id)"
+        },
+        {
+          "line": 65,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 66,
+          "source": ".eq('status', 'open');"
+        }
+      ],
+      "storage": [
+        "profiles",
+        "trades"
+      ],
+      "evidence": "LOCAL_MIDDLEWARE_AND_NEXT_MATCHER_SYNTHETIC",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/analysis/onchain",
+      "file": "src/app/api/analysis/onchain/route.ts",
+      "sha256": "4fddc4eb7b73718356d636e5cc22d3a78d774e9313028374463a6bd718491926",
+      "methods": [
+        {
+          "method": "POST",
+          "line": 27,
+          "directGuardMarkers": [
+            "getAuthUser("
+          ],
+          "boundary": "NIYAMA_403"
+        }
+      ],
+      "boundary": "NIYAMA_403",
+      "guards": [
+        {
+          "line": 23,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [],
+      "storage": [],
+      "evidence": "LOCAL_MIDDLEWARE_AND_NEXT_MATCHER_SYNTHETIC",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/analysis/sentiment",
+      "file": "src/app/api/analysis/sentiment/route.ts",
+      "sha256": "b5d3296aa569d87b6c200b38db2c8ed72ab95a881ddead20a42e4c811f01b14c",
+      "methods": [
+        {
+          "method": "POST",
+          "line": 27,
+          "directGuardMarkers": [
+            "getAuthUser("
+          ],
+          "boundary": "NIYAMA_403"
+        }
+      ],
+      "boundary": "NIYAMA_403",
+      "guards": [
+        {
+          "line": 23,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [],
+      "storage": [],
+      "evidence": "LOCAL_MIDDLEWARE_AND_NEXT_MATCHER_SYNTHETIC",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/analysis/technical",
+      "file": "src/app/api/analysis/technical/route.ts",
+      "sha256": "1000fa5dcc989ec8a1cd35c58817b2a8ed7aa9c2a8215c64b105e2c9e54ddaa5",
+      "methods": [
+        {
+          "method": "POST",
+          "line": 29,
+          "directGuardMarkers": [
+            "getAuthUser("
+          ],
+          "boundary": "NIYAMA_403"
+        }
+      ],
+      "boundary": "NIYAMA_403",
+      "guards": [
+        {
+          "line": 25,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [],
+      "storage": [],
+      "evidence": "LOCAL_MIDDLEWARE_AND_NEXT_MATCHER_SYNTHETIC",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/auth/callback",
+      "file": "src/app/api/auth/callback/route.ts",
+      "sha256": "9710fc92427153e0d9462c7e97c02e5e766f77ebb7093cb18797d570c78219b0",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 4,
+          "directGuardMarkers": [],
+          "boundary": "OAUTH_CODE_EXCHANGE"
+        }
+      ],
+      "boundary": "OAUTH_CODE_EXCHANGE",
+      "guards": [],
+      "identityFilters": [],
+      "storage": [],
+      "evidence": "LOCAL_DIRECT_HANDLER_SYNTHETIC",
+      "hasRawErrorResponsePattern": false
+    },
+    {
+      "path": "/api/backtest/run",
+      "file": "src/app/api/backtest/run/route.ts",
+      "sha256": "d443e8b85fc3cd01e06d117245a5066c31b296277f4f33b3dc5c4ec95aed1440",
+      "methods": [
+        {
+          "method": "POST",
+          "line": 76,
+          "directGuardMarkers": [
+            "getAuthUser("
+          ],
+          "boundary": "SERVER_USER"
+        }
+      ],
+      "boundary": "SERVER_USER",
+      "guards": [
+        {
+          "line": 44,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 22,
+          "source": "startDate: z.string().datetime().or(z.string().regex(/^\\d{4}-\\d{2}-\\d{2}$/)),"
+        },
+        {
+          "line": 23,
+          "source": "endDate: z.string().datetime().or(z.string().regex(/^\\d{4}-\\d{2}-\\d{2}$/)),"
+        },
+        {
+          "line": 100,
+          "source": ".eq('id', user.id)"
+        }
+      ],
+      "storage": [
+        "profiles"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/bot/create",
+      "file": "src/app/api/bot/create/route.ts",
+      "sha256": "57306fa33cb94c8408a86e7c1e4872e5b4c2ad1cd35267bfb8fc46e7f0ba882e",
+      "methods": [
+        {
+          "method": "POST",
+          "line": 36,
+          "directGuardMarkers": [
+            "getAuthUser("
+          ],
+          "boundary": "NIYAMA_403"
+        }
+      ],
+      "boundary": "NIYAMA_403",
+      "guards": [
+        {
+          "line": 32,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 65,
+          "source": ".eq('id', user.id)"
+        },
+        {
+          "line": 80,
+          "source": ".eq('user_id', user.id);"
+        },
+        {
+          "line": 94,
+          "source": ".eq('id', exchangeConnectionId)"
+        },
+        {
+          "line": 95,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 110,
+          "source": "user_id: user.id,"
+        }
+      ],
+      "storage": [
+        "profiles",
+        "bots",
+        "exchange_connections"
+      ],
+      "evidence": "LOCAL_MIDDLEWARE_AND_NEXT_MATCHER_SYNTHETIC",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/bot/delete",
+      "file": "src/app/api/bot/delete/route.ts",
+      "sha256": "01062325450468728958698c7fd1748c09bcdb11ce47c4a673de193ff57f94f8",
+      "methods": [
+        {
+          "method": "DELETE",
+          "line": 26,
+          "directGuardMarkers": [
+            "getAuthUser("
+          ],
+          "boundary": "NIYAMA_403"
+        }
+      ],
+      "boundary": "NIYAMA_403",
+      "guards": [
+        {
+          "line": 22,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 45,
+          "source": ".eq('id', botId)"
+        },
+        {
+          "line": 46,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 64,
+          "source": ".eq('id', botId)"
+        },
+        {
+          "line": 65,
+          "source": ".eq('user_id', user.id);"
+        }
+      ],
+      "storage": [
+        "bots"
+      ],
+      "evidence": "LOCAL_MIDDLEWARE_AND_NEXT_MATCHER_SYNTHETIC",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/bot/toggle",
+      "file": "src/app/api/bot/toggle/route.ts",
+      "sha256": "b2d3df39834eaaf992aa2f2bb1219d1119f0515dbedddd5f41d8823d2595079a",
+      "methods": [
+        {
+          "method": "POST",
+          "line": 26,
+          "directGuardMarkers": [
+            "getAuthUser("
+          ],
+          "boundary": "NIYAMA_403"
+        }
+      ],
+      "boundary": "NIYAMA_403",
+      "guards": [
+        {
+          "line": 22,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 45,
+          "source": ".eq('id', user.id)"
+        },
+        {
+          "line": 55,
+          "source": ".select('id, is_paper_trade')"
+        },
+        {
+          "line": 56,
+          "source": ".eq('id', botId)"
+        },
+        {
+          "line": 57,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 59,
+          "source": "if (botCfg && botCfg.is_paper_trade === false) {"
+        },
+        {
+          "line": 79,
+          "source": ".eq('id', botId)"
+        },
+        {
+          "line": 80,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 92,
+          "source": ".eq('id', botId)"
+        },
+        {
+          "line": 93,
+          "source": ".eq('user_id', user.id)"
+        }
+      ],
+      "storage": [
+        "profiles",
+        "bots"
+      ],
+      "evidence": "LOCAL_MIDDLEWARE_AND_NEXT_MATCHER_SYNTHETIC",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/bot/update",
+      "file": "src/app/api/bot/update/route.ts",
+      "sha256": "1c87726fb848e69dfc4ee036aa49ee5a5f916f87b4869e8bb6eb6d205657bfb5",
+      "methods": [
+        {
+          "method": "PUT",
+          "line": 34,
+          "directGuardMarkers": [
+            "getAuthUser("
+          ],
+          "boundary": "NIYAMA_403"
+        }
+      ],
+      "boundary": "NIYAMA_403",
+      "guards": [
+        {
+          "line": 30,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 53,
+          "source": ".eq('id', botId)"
+        },
+        {
+          "line": 54,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 80,
+          "source": ".eq('id', botId)"
+        },
+        {
+          "line": 81,
+          "source": ".eq('user_id', user.id)"
+        }
+      ],
+      "storage": [
+        "bots"
+      ],
+      "evidence": "LOCAL_MIDDLEWARE_AND_NEXT_MATCHER_SYNTHETIC",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/boutique",
+      "file": "src/app/api/boutique/route.ts",
+      "sha256": "0eed762b436eee6d09ddb7084dbf6c2330618efed9046e6269ff2ef5474debb2",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 6,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "SERVER_USER"
+        },
+        {
+          "method": "POST",
+          "line": 33,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "SERVER_USER"
+        }
+      ],
+      "boundary": "SERVER_USER",
+      "guards": [
+        {
+          "line": 9,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        },
+        {
+          "line": 36,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 13,
+          "source": "supabase.schema('midas').from('point_shop_items').select('*').eq('is_active', true).order('cost_points', { ascending: true }),"
+        },
+        {
+          "line": 14,
+          "source": "supabase.schema('midas').from('profiles').select('purama_points').eq('id', user.id).single(),"
+        },
+        {
+          "line": 15,
+          "source": "supabase.schema('midas').from('point_purchases').select('item_id').eq('user_id', user.id),"
+        },
+        {
+          "line": 47,
+          "source": ".select('*').eq('id', item_id).eq('is_active', true).single();"
+        },
+        {
+          "line": 52,
+          "source": ".select('purama_points').eq('id', user.id).single();"
+        },
+        {
+          "line": 61,
+          "source": ".eq('user_id', user.id).eq('item_id', item_id);"
+        },
+        {
+          "line": 69,
+          "source": "await supabase.schema('midas').from('profiles').update({ purama_points: newBalance }).eq('id', user.id);"
+        },
+        {
+          "line": 73,
+          "source": "user_id: user.id, item_id, points_spent: item.cost_points,"
+        },
+        {
+          "line": 78,
+          "source": "user_id: user.id, amount: -item.cost_points, type: 'spend',"
+        },
+        {
+          "line": 85,
+          "source": "user_id: user.id,"
+        },
+        {
+          "line": 93,
+          "source": ".select('id').eq('status', 'upcoming').order('draw_date', { ascending: true }).limit(1).single();"
+        },
+        {
+          "line": 96,
+          "source": "user_id: user.id, draw_id: draw.id, source: 'achat_points',"
+        },
+        {
+          "line": 102,
+          "source": "const { data: wallet } = await supabase.schema('midas').from('wallets').select('balance').eq('user_id', user.id).single();"
+        },
+        {
+          "line": 104,
+          "source": "await supabase.schema('midas').from('wallets').update({ balance: wallet.balance + euros }).eq('user_id', user.id);"
+        },
+        {
+          "line": 107,
+          "source": "user_id: user.id, type: 'credit', amount: euros, source: 'manual',"
+        }
+      ],
+      "storage": [
+        "point_shop_items",
+        "profiles",
+        "point_purchases",
+        "point_transactions",
+        "user_coupons",
+        "lottery_draws",
+        "lottery_tickets",
+        "wallets",
+        "wallet_transactions"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": false
+    },
+    {
+      "path": "/api/breathing",
+      "file": "src/app/api/breathing/route.ts",
+      "sha256": "442cf9176106187f50855351962a8f555f9bee109eab6c504a245464624ee0a3",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 6,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "SERVER_USER"
+        },
+        {
+          "method": "POST",
+          "line": 38,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "SERVER_USER"
+        }
+      ],
+      "boundary": "SERVER_USER",
+      "guards": [
+        {
+          "line": 9,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        },
+        {
+          "line": 41,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 14,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 20,
+          "source": ".eq('user_id', user.id);"
+        },
+        {
+          "line": 53,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 61,
+          "source": "user_id: user.id,"
+        },
+        {
+          "line": 71,
+          "source": ".select('purama_points, purama_points_lifetime').eq('id', user.id).single();"
+        },
+        {
+          "line": 77,
+          "source": "}).eq('id', user.id);"
+        },
+        {
+          "line": 80,
+          "source": "user_id: user.id, amount: 30, type: 'earn', source: 'breathing',"
+        }
+      ],
+      "storage": [
+        "breath_sessions",
+        "profiles",
+        "point_transactions"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": false
+    },
+    {
+      "path": "/api/ceremonies",
+      "file": "src/app/api/ceremonies/route.ts",
+      "sha256": "0f54f66d575441e2afd067485dfe776fed708c7cc53ab07d6cf3cad86e58bdd8",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 5,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "SERVER_USER"
+        }
+      ],
+      "boundary": "SERVER_USER",
+      "guards": [
+        {
+          "line": 8,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [],
+      "storage": [
+        "victory_ceremonies"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": false
+    },
+    {
+      "path": "/api/challenges",
+      "file": "src/app/api/challenges/route.ts",
+      "sha256": "50d9c24714e0f5c9012e0c766c486c5a7bcd2fbd8955fe79459e0dd2adbd8505",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 6,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "SERVER_USER"
+        },
+        {
+          "method": "POST",
+          "line": 31,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "SERVER_USER"
+        }
+      ],
+      "boundary": "SERVER_USER",
+      "guards": [
+        {
+          "line": 9,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        },
+        {
+          "line": 34,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 14,
+          "source": ".or(`challenger_id.eq.${user.id},challenged_user_id.eq.${user.id}`)"
+        }
+      ],
+      "storage": [
+        "challenges"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": false
+    },
+    {
+      "path": "/api/chat",
+      "file": "src/app/api/chat/route.ts",
+      "sha256": "5a2c409a3f05110bd4f5909a3a0cb9ba1fcd8600eb7a7543d05dbaa0954a47a1",
+      "methods": [
+        {
+          "method": "POST",
+          "line": 33,
+          "directGuardMarkers": [
+            "getAuthUser("
+          ],
+          "boundary": "SERVER_USER"
+        }
+      ],
+      "boundary": "SERVER_USER",
+      "guards": [
+        {
+          "line": 29,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 52,
+          "source": ".eq('id', user.id)"
+        },
+        {
+          "line": 87,
+          "source": ".eq('id', user.id);"
+        },
+        {
+          "line": 104,
+          "source": "user_id: user.id,"
+        },
+        {
+          "line": 123,
+          "source": ".eq('conversation_id', activeConversationId)"
+        },
+        {
+          "line": 139,
+          "source": "user_id: user.id,"
+        },
+        {
+          "line": 161,
+          "source": "user_id: user.id,"
+        },
+        {
+          "line": 175,
+          "source": ".eq('id', activeConversationId);"
+        },
+        {
+          "line": 183,
+          "source": ".eq('id', user.id);"
+        }
+      ],
+      "storage": [
+        "profiles",
+        "conversations",
+        "messages"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/collaborative-missions",
+      "file": "src/app/api/collaborative-missions/route.ts",
+      "sha256": "eb69a77e67cb67a226a4d9ad5514afcda2b721f9c19daaf7847117701e47f981",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 6,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "SERVER_USER"
+        },
+        {
+          "method": "POST",
+          "line": 41,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "SERVER_USER"
+        }
+      ],
+      "boundary": "SERVER_USER",
+      "guards": [
+        {
+          "line": 9,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        },
+        {
+          "line": 44,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 14,
+          "source": ".eq('status', 'active')"
+        },
+        {
+          "line": 23,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 54,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 55,
+          "source": ".eq('mission_id', mission_id);"
+        },
+        {
+          "line": 61,
+          "source": "user_id: user.id,"
+        },
+        {
+          "line": 70,
+          "source": ".select('current_participants').eq('id', mission_id).single();"
+        },
+        {
+          "line": 74,
+          "source": ".eq('id', mission_id);"
+        }
+      ],
+      "storage": [
+        "collaborative_missions",
+        "collaborative_members"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": false
+    },
+    {
+      "path": "/api/collective",
+      "file": "src/app/api/collective/route.ts",
+      "sha256": "8f8ac75761d267537e434d07e1b19b6ad12cd95a72626bf17ba51243f5736712",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 26,
+          "directGuardMarkers": [
+            "getAuthUser("
+          ],
+          "boundary": "SERVER_USER"
+        }
+      ],
+      "boundary": "SERVER_USER",
+      "guards": [
+        {
+          "line": 13,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [],
+      "storage": [
+        "signals"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/community-goals",
+      "file": "src/app/api/community-goals/route.ts",
+      "sha256": "8acd3db6494ea74a7dd9815f5245766c918d10ccf342db6a906a427de52a9a52",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 5,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "SERVER_USER"
+        }
+      ],
+      "boundary": "SERVER_USER",
+      "guards": [
+        {
+          "line": 8,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 13,
+          "source": ".eq('achieved', false)"
+        }
+      ],
+      "storage": [
+        "community_goals"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": false
+    },
+    {
+      "path": "/api/community/buddy",
+      "file": "src/app/api/community/buddy/route.ts",
+      "sha256": "530fe8b8c66c136c04ae0d370be5e5b9180603cb6a114c96c3d68ee90e05ac51",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 6,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "SERVER_USER"
+        },
+        {
+          "method": "POST",
+          "line": 48,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "SERVER_USER"
+        }
+      ],
+      "boundary": "SERVER_USER",
+      "guards": [
+        {
+          "line": 9,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        },
+        {
+          "line": 51,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 14,
+          "source": ".or(`user_a.eq.${user.id},user_b.eq.${user.id}`)"
+        },
+        {
+          "line": 15,
+          "source": ".eq('status', 'active')"
+        },
+        {
+          "line": 24,
+          "source": ".eq('id', buddyId).single();"
+        },
+        {
+          "line": 28,
+          "source": ".eq('buddy_pair_id', b.id)"
+        },
+        {
+          "line": 61,
+          "source": ".eq('id', parsed.data.buddy_pair_id)"
+        },
+        {
+          "line": 62,
+          "source": ".or(`user_a.eq.${user.id},user_b.eq.${user.id}`)"
+        }
+      ],
+      "storage": [
+        "buddies",
+        "profiles",
+        "buddy_checkins"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": false
+    },
+    {
+      "path": "/api/community/circles",
+      "file": "src/app/api/community/circles/route.ts",
+      "sha256": "d485da53749454a5a5e15574a4f599806dbab87b8e1c489a10f6065cf514abcd",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 6,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "SERVER_USER"
+        },
+        {
+          "method": "POST",
+          "line": 33,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "SERVER_USER"
+        }
+      ],
+      "boundary": "SERVER_USER",
+      "guards": [
+        {
+          "line": 9,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        },
+        {
+          "line": 36,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 13,
+          "source": "supabase.schema('midas').from('love_circles').select('*').eq('status', 'active').order('created_at', { ascending: false }),"
+        },
+        {
+          "line": 14,
+          "source": "supabase.schema('midas').from('circle_members').select('circle_id, role, streak_days').eq('user_id', user.id),"
+        },
+        {
+          "line": 44,
+          "source": ".select('*').eq('id', parsed.data.circle_id).single();"
+        },
+        {
+          "line": 52,
+          "source": "circle_id: circle.id, user_id: user.id,"
+        },
+        {
+          "line": 61,
+          "source": ".eq('id', circle.id);"
+        }
+      ],
+      "storage": [
+        "love_circles",
+        "circle_members"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": false
+    },
+    {
+      "path": "/api/community/wall",
+      "file": "src/app/api/community/wall/route.ts",
+      "sha256": "4b295939eb407e9182c1c3c5f66584a4b346ddabf28dfd8aafb01c4ea36f045f",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 6,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "SERVER_USER"
+        },
+        {
+          "method": "POST",
+          "line": 48,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "SERVER_USER"
+        }
+      ],
+      "boundary": "SERVER_USER",
+      "guards": [
+        {
+          "line": 9,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        },
+        {
+          "line": 51,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 59,
+          "source": "user_id: user.id,"
+        }
+      ],
+      "storage": [
+        "love_wall_posts",
+        "profiles"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": false
+    },
+    {
+      "path": "/api/connect/account-session",
+      "file": "src/app/api/connect/account-session/route.ts",
+      "sha256": "2e16a5e4d793b88b9dbc1e49c7d7309bb5561b3362c371817e4cc3ab8f0256bd",
+      "methods": [
+        {
+          "method": "POST",
+          "line": 47,
+          "directGuardMarkers": [
+            "getAuthUser("
+          ],
+          "boundary": "NIYAMA_403"
+        }
+      ],
+      "boundary": "NIYAMA_403",
+      "guards": [
+        {
+          "line": 35,
+          "source": "} = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [],
+      "storage": [],
+      "evidence": "LOCAL_MIDDLEWARE_AND_NEXT_MATCHER_SYNTHETIC",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/connect/onboard",
+      "file": "src/app/api/connect/onboard/route.ts",
+      "sha256": "5b983d75e341007dd20b7ad11019be81e79955f86ddfd53c51f30bda45912192",
+      "methods": [
+        {
+          "method": "POST",
+          "line": 45,
+          "directGuardMarkers": [
+            "getAuthUser("
+          ],
+          "boundary": "NIYAMA_403"
+        }
+      ],
+      "boundary": "NIYAMA_403",
+      "guards": [
+        {
+          "line": 33,
+          "source": "} = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 72,
+          "source": ".eq('id', user.id)"
+        }
+      ],
+      "storage": [
+        "profiles"
+      ],
+      "evidence": "LOCAL_MIDDLEWARE_AND_NEXT_MATCHER_SYNTHETIC",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/connect/status",
+      "file": "src/app/api/connect/status/route.ts",
+      "sha256": "28a3f8a1040e64f43a0c877da146a1456b3493f624c06c46a5a772f5194ba648",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 44,
+          "directGuardMarkers": [
+            "getAuthUser("
+          ],
+          "boundary": "NIYAMA_403"
+        }
+      ],
+      "boundary": "NIYAMA_403",
+      "guards": [
+        {
+          "line": 32,
+          "source": "} = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [],
+      "storage": [],
+      "evidence": "LOCAL_MIDDLEWARE_AND_NEXT_MATCHER_SYNTHETIC",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/connect/withdraw",
+      "file": "src/app/api/connect/withdraw/route.ts",
+      "sha256": "4b9d0ba43776303cdd954ae4a4577682880f3f34f90d5c24bdcdc83a28e0f2c4",
+      "methods": [
+        {
+          "method": "POST",
+          "line": 88,
+          "directGuardMarkers": [
+            "getAuthUser("
+          ],
+          "boundary": "NIYAMA_403"
+        }
+      ],
+      "boundary": "NIYAMA_403",
+      "guards": [
+        {
+          "line": 56,
+          "source": "} = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 121,
+          "source": "{ p_user_id: user.id },"
+        },
+        {
+          "line": 189,
+          "source": ".eq('id', user.id)"
+        },
+        {
+          "line": 224,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 225,
+          "source": ".eq('status', 'completed')"
+        },
+        {
+          "line": 247,
+          "source": "p_user_id: user.id,"
+        },
+        {
+          "line": 281,
+          "source": "user_id: user.id,"
+        },
+        {
+          "line": 296,
+          "source": "user_id: user.id,"
+        },
+        {
+          "line": 313,
+          "source": "p_user_id: user.id,"
+        }
+      ],
+      "storage": [
+        "profiles",
+        "connect_withdrawals"
+      ],
+      "evidence": "LOCAL_MIDDLEWARE_AND_NEXT_MATCHER_SYNTHETIC",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/contact",
+      "file": "src/app/api/contact/route.ts",
+      "sha256": "50d72a9907ecb50a040504aae7ddaa5432b81157251c820f4f5f0e87a812e0f8",
+      "methods": [
+        {
+          "method": "POST",
+          "line": 14,
+          "directGuardMarkers": [],
+          "boundary": "PUBLIC"
+        }
+      ],
+      "boundary": "PUBLIC",
+      "guards": [],
+      "identityFilters": [],
+      "storage": [
+        "contact_messages"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": false
+    },
+    {
+      "path": "/api/contest",
+      "file": "src/app/api/contest/route.ts",
+      "sha256": "cf723413e85b5eda1032c1153c28607b3617545fc8565f242f86f82c739fbed1",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 26,
+          "directGuardMarkers": [
+            "getAuthClient(",
+            "getUser("
+          ],
+          "boundary": "SERVER_USER"
+        }
+      ],
+      "boundary": "SERVER_USER",
+      "guards": [
+        {
+          "line": 29,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 39,
+          "source": ".eq('type', 'weekly')"
+        },
+        {
+          "line": 40,
+          "source": ".eq('status', 'active')"
+        },
+        {
+          "line": 49,
+          "source": ".eq('type', 'monthly')"
+        },
+        {
+          "line": 50,
+          "source": ".eq('status', 'active')"
+        },
+        {
+          "line": 63,
+          "source": ".eq('contest_id', weeklyContest.id)"
+        },
+        {
+          "line": 64,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 73,
+          "source": ".eq('contest_id', monthlyContest.id)"
+        },
+        {
+          "line": 74,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 85,
+          "source": ".eq('contest_id', weeklyContest.id);"
+        },
+        {
+          "line": 93,
+          "source": ".eq('status', 'completed')"
+        }
+      ],
+      "storage": [
+        "contests",
+        "contest_participations"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/copy-trading",
+      "file": "src/app/api/copy-trading/route.ts",
+      "sha256": "b7e16534f28f70cc4546466fe48319c962cdbd35364e779b69c8e828c3acdb16",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 28,
+          "directGuardMarkers": [
+            "getAuthClient(",
+            "getUser("
+          ],
+          "boundary": "NIYAMA_403"
+        },
+        {
+          "method": "POST",
+          "line": 94,
+          "directGuardMarkers": [
+            "getAuthClient(",
+            "getUser("
+          ],
+          "boundary": "NIYAMA_403"
+        }
+      ],
+      "boundary": "NIYAMA_403",
+      "guards": [
+        {
+          "line": 31,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        },
+        {
+          "line": 97,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 40,
+          "source": ".eq('is_public', true)"
+        },
+        {
+          "line": 51,
+          "source": ".eq('copier_id', user.id)"
+        },
+        {
+          "line": 61,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 71,
+          "source": ".eq('copier_id', user.id)"
+        },
+        {
+          "line": 117,
+          "source": ".eq('id', trader_id)"
+        },
+        {
+          "line": 129,
+          "source": ".eq('copier_id', user.id)"
+        },
+        {
+          "line": 130,
+          "source": ".eq('trader_id', trader_id)"
+        },
+        {
+          "line": 141,
+          "source": ".eq('id', existing.id);"
+        },
+        {
+          "line": 156,
+          "source": ".eq('id', trader_id);"
+        },
+        {
+          "line": 167,
+          "source": ".eq('copier_id', user.id)"
+        },
+        {
+          "line": 168,
+          "source": ".eq('trader_id', trader_id);"
+        },
+        {
+          "line": 179,
+          "source": ".eq('copier_id', user.id)"
+        },
+        {
+          "line": 180,
+          "source": ".eq('trader_id', trader_id);"
+        },
+        {
+          "line": 191,
+          "source": ".eq('copier_id', user.id)"
+        },
+        {
+          "line": 192,
+          "source": ".eq('trader_id', trader_id);"
+        },
+        {
+          "line": 203,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 209,
+          "source": ".eq('user_id', user.id);"
+        },
+        {
+          "line": 214,
+          "source": "user_id: user.id,"
+        }
+      ],
+      "storage": [
+        "trader_profiles",
+        "copy_relationships",
+        "copy_trades"
+      ],
+      "evidence": "LOCAL_MIDDLEWARE_AND_NEXT_MATCHER_SYNTHETIC",
+      "hasRawErrorResponsePattern": false
+    },
+    {
+      "path": "/api/cron/account-deletion",
+      "file": "src/app/api/cron/account-deletion/route.ts",
+      "sha256": "7b4e1bce2520a3bf86721ae7657762c74ed0c7230bc0c2626b33de67c9aa9a8e",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 27,
+          "directGuardMarkers": [],
+          "boundary": "CRON_BEARER"
+        },
+        {
+          "method": "POST",
+          "line": 30,
+          "directGuardMarkers": [],
+          "boundary": "CRON_BEARER"
+        }
+      ],
+      "boundary": "CRON_BEARER",
+      "guards": [
+        {
+          "line": 35,
+          "source": "const authError = assertCronAuth(request);"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 23,
+          "source": "user_id: string;"
+        },
+        {
+          "line": 46,
+          "source": ".eq('status', 'scheduled')"
+        },
+        {
+          "line": 56,
+          "source": "const results: Array<{ id: string; user_id: string; ok: boolean; error?: string }> = [];"
+        },
+        {
+          "line": 59,
+          "source": "// Claim atomique (C5-ASYNC-RESILIENCE) : guard .eq('status','scheduled') + verif ligne"
+        },
+        {
+          "line": 65,
+          "source": ".eq('id', req.id)"
+        },
+        {
+          "line": 66,
+          "source": ".eq('status', 'scheduled')"
+        },
+        {
+          "line": 70,
+          "source": "results.push({ id: req.id, user_id: req.user_id, ok: false, error: claimErr.message });"
+        },
+        {
+          "line": 84,
+          "source": ".eq('id', req.id);"
+        },
+        {
+          "line": 86,
+          "source": "results.push({ id: req.id, user_id: req.user_id, ok: true });"
+        },
+        {
+          "line": 89,
+          "source": "results.push({ id: req.id, user_id: req.user_id, ok: false, error: message });"
+        }
+      ],
+      "storage": [
+        "account_deletion_requests"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": false
+    },
+    {
+      "path": "/api/cron/analyze-markets",
+      "file": "src/app/api/cron/analyze-markets/route.ts",
+      "sha256": "a6a3884c5d73476a836918bff0389d82f7e9c3e3ad113944a3d82b881a8c9940",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 12,
+          "directGuardMarkers": [
+            "assertCronAuth("
+          ],
+          "boundary": "CRON_BEARER"
+        }
+      ],
+      "boundary": "CRON_BEARER",
+      "guards": [
+        {
+          "line": 13,
+          "source": "const unauthorized = assertCronAuth(request);"
+        }
+      ],
+      "identityFilters": [],
+      "storage": [
+        "market_cache"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/cron/check-news",
+      "file": "src/app/api/cron/check-news/route.ts",
+      "sha256": "f00c3fa8b830305dc7b470e4d59f76e158f44fd54dc7415c89b85228915756b7",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 6,
+          "directGuardMarkers": [
+            "assertCronAuth("
+          ],
+          "boundary": "CRON_BEARER"
+        }
+      ],
+      "boundary": "CRON_BEARER",
+      "guards": [
+        {
+          "line": 7,
+          "source": "const unauthorized = assertCronAuth(request);"
+        }
+      ],
+      "identityFilters": [],
+      "storage": [
+        "market_cache"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/cron/check-positions",
+      "file": "src/app/api/cron/check-positions/route.ts",
+      "sha256": "439f9dc50891b50cb6153f93ad7e452978e83421ae9175767a9d971bbb6029c6",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 12,
+          "directGuardMarkers": [
+            "assertCronAuth("
+          ],
+          "boundary": "CRON_BEARER"
+        }
+      ],
+      "boundary": "CRON_BEARER",
+      "guards": [
+        {
+          "line": 13,
+          "source": "const unauthorized = assertCronAuth(request);"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 26,
+          "source": ".eq('status', 'open')"
+        },
+        {
+          "line": 29,
+          "source": ".eq('is_paper_trade', true);"
+        },
+        {
+          "line": 102,
+          "source": ".eq('id', trade.id);"
+        }
+      ],
+      "storage": [
+        "trades"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/cron/check-whales",
+      "file": "src/app/api/cron/check-whales/route.ts",
+      "sha256": "6e8f845c533d6909d162fdb171bf1e679c9c1184769b19c6be84e0dd8c9a3091",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 5,
+          "directGuardMarkers": [
+            "assertCronAuth("
+          ],
+          "boundary": "CRON_BEARER"
+        }
+      ],
+      "boundary": "CRON_BEARER",
+      "guards": [
+        {
+          "line": 6,
+          "source": "const unauthorized = assertCronAuth(request);"
+        }
+      ],
+      "identityFilters": [],
+      "storage": [
+        "market_cache"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/cron/cleanup-cache",
+      "file": "src/app/api/cron/cleanup-cache/route.ts",
+      "sha256": "7de92abb58929e431659ed8dbc74abc172db1ab5827283afcb51f2258632a378",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 5,
+          "directGuardMarkers": [
+            "assertCronAuth("
+          ],
+          "boundary": "CRON_BEARER"
+        }
+      ],
+      "boundary": "CRON_BEARER",
+      "guards": [
+        {
+          "line": 6,
+          "source": "const unauthorized = assertCronAuth(request);"
+        }
+      ],
+      "identityFilters": [],
+      "storage": [
+        "market_cache"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/cron/contest-monthly",
+      "file": "src/app/api/cron/contest-monthly/route.ts",
+      "sha256": "5a827981b1a474e7e5cfb5acb899cf0ef8b1f0f0f79d3ed0f2325c8749691d11",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 14,
+          "directGuardMarkers": [
+            "assertCronAuth("
+          ],
+          "boundary": "CRON_BEARER"
+        }
+      ],
+      "boundary": "CRON_BEARER",
+      "guards": [
+        {
+          "line": 15,
+          "source": "const unauthorized = assertCronAuth(request as unknown as NextRequest);"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 23,
+          "source": ".eq('type', 'monthly')"
+        },
+        {
+          "line": 24,
+          "source": ".eq('status', 'active')"
+        },
+        {
+          "line": 31,
+          "source": ".eq('contest_id', activeContest.id);"
+        },
+        {
+          "line": 42,
+          "source": "const winners: { user_id: string; amount: number; rank: number }[] = [];"
+        },
+        {
+          "line": 57,
+          "source": "winners.push({ user_id: winnerId, amount: prize, rank: rank + 1 });"
+        },
+        {
+          "line": 63,
+          "source": ".eq('user_id', winnerId)"
+        },
+        {
+          "line": 67,
+          "source": "await supabase.from('wallets').update({ balance: wallet.balance + prize }).eq('user_id', winnerId);"
+        },
+        {
+          "line": 69,
+          "source": "await supabase.from('wallets').insert({ user_id: winnerId, balance: prize });"
+        },
+        {
+          "line": 73,
+          "source": "user_id: winnerId,"
+        },
+        {
+          "line": 85,
+          "source": ".eq('id', activeContest.id);"
+        },
+        {
+          "line": 90,
+          "source": ".eq('id', activeContest.id);"
+        }
+      ],
+      "storage": [
+        "contests",
+        "contest_participations",
+        "wallets",
+        "wallet_transactions"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/cron/contest-weekly",
+      "file": "src/app/api/cron/contest-weekly/route.ts",
+      "sha256": "4f5f842f913e93531b8082bbfc7eb771aa8e2707cf66ae0f4133c10d742ba619",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 12,
+          "directGuardMarkers": [
+            "assertCronAuth("
+          ],
+          "boundary": "CRON_BEARER"
+        }
+      ],
+      "boundary": "CRON_BEARER",
+      "guards": [
+        {
+          "line": 14,
+          "source": "const unauthorized = assertCronAuth(request as unknown as NextRequest);"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 22,
+          "source": ".eq('type', 'weekly')"
+        },
+        {
+          "line": 23,
+          "source": ".eq('status', 'active')"
+        },
+        {
+          "line": 31,
+          "source": ".eq('contest_id', activeContest.id);"
+        },
+        {
+          "line": 47,
+          "source": ".eq('user_id', winnerId)"
+        },
+        {
+          "line": 54,
+          "source": ".eq('user_id', winnerId);"
+        },
+        {
+          "line": 58,
+          "source": ".insert({ user_id: winnerId, balance: activeContest.prize_pool });"
+        },
+        {
+          "line": 63,
+          "source": "user_id: winnerId,"
+        },
+        {
+          "line": 76,
+          "source": "winners: [{ user_id: winnerId, amount: activeContest.prize_pool, rank: 1 }],"
+        },
+        {
+          "line": 78,
+          "source": ".eq('id', activeContest.id);"
+        },
+        {
+          "line": 84,
+          "source": ".eq('id', activeContest.id);"
+        }
+      ],
+      "storage": [
+        "contests",
+        "contest_participations",
+        "wallets",
+        "wallet_transactions"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/cron/daily-report",
+      "file": "src/app/api/cron/daily-report/route.ts",
+      "sha256": "03f66a26dadb06e25cc5d800202ede09f095c4fa3b614e44987dd02c280be00a",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 5,
+          "directGuardMarkers": [
+            "assertCronAuth("
+          ],
+          "boundary": "CRON_BEARER"
+        }
+      ],
+      "boundary": "CRON_BEARER",
+      "guards": [
+        {
+          "line": 6,
+          "source": "const unauthorized = assertCronAuth(request);"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 40,
+          "source": ".eq('user_id', profile.id)"
+        },
+        {
+          "line": 69,
+          "source": "user_id: profile.id,"
+        },
+        {
+          "line": 86,
+          "source": "user_id: profile.id,"
+        }
+      ],
+      "storage": [
+        "profiles",
+        "trades",
+        "daily_performance"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/cron/deep-analysis",
+      "file": "src/app/api/cron/deep-analysis/route.ts",
+      "sha256": "3be4e1ec180fc0e3a9148180dc39b001c2f1c19f51a898ca3892ba4c6c4da4ad",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 19,
+          "directGuardMarkers": [
+            "assertCronAuth("
+          ],
+          "boundary": "NIYAMA_403"
+        }
+      ],
+      "boundary": "NIYAMA_403",
+      "guards": [
+        {
+          "line": 20,
+          "source": "const unauthorized = assertCronAuth(request);"
+        }
+      ],
+      "identityFilters": [],
+      "storage": [
+        "ai_memory"
+      ],
+      "evidence": "LOCAL_MIDDLEWARE_AND_NEXT_MATCHER_SYNTHETIC",
+      "hasRawErrorResponsePattern": false
+    },
+    {
+      "path": "/api/cron/email-sequence",
+      "file": "src/app/api/cron/email-sequence/route.ts",
+      "sha256": "e6c41fe4548d53a085089cd801f5aed09f169eadb2cef746dbf2f469a672ceec",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 21,
+          "directGuardMarkers": [
+            "assertCronAuth("
+          ],
+          "boundary": "CRON_BEARER"
+        }
+      ],
+      "boundary": "CRON_BEARER",
+      "guards": [
+        {
+          "line": 22,
+          "source": "const unauthorized = assertCronAuth(request);"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 47,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 48,
+          "source": ".eq('email_type', seq.type);"
+        },
+        {
+          "line": 81,
+          "source": "user_id: user.id,"
+        }
+      ],
+      "storage": [
+        "profiles",
+        "email_sequences"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": false
+    },
+    {
+      "path": "/api/cron/events-sync",
+      "file": "src/app/api/cron/events-sync/route.ts",
+      "sha256": "9a07562c47d3db7bb79827057566a311baee5bda0307f88cb8cd29a52a0e9f48",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 13,
+          "directGuardMarkers": [
+            "assertCronAuth("
+          ],
+          "boundary": "CRON_BEARER"
+        }
+      ],
+      "boundary": "CRON_BEARER",
+      "guards": [
+        {
+          "line": 14,
+          "source": "const unauthorized = assertCronAuth(request);"
+        }
+      ],
+      "identityFilters": [],
+      "storage": [
+        "market_cache"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": false
+    },
+    {
+      "path": "/api/cron/fiscal-annual-pdf",
+      "file": "src/app/api/cron/fiscal-annual-pdf/route.ts",
+      "sha256": "30178be5f0fa2fbd201c1af7df5a2644f54e470609fa8dab5200f7985ab3ac9c",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 21,
+          "directGuardMarkers": [
+            "assertCronAuth("
+          ],
+          "boundary": "NIYAMA_403"
+        }
+      ],
+      "boundary": "NIYAMA_403",
+      "guards": [
+        {
+          "line": 23,
+          "source": "const unauthorized = assertCronAuth(request as unknown as NextRequest);"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 71,
+          "source": ".eq('type', 'credit')"
+        },
+        {
+          "line": 121,
+          "source": ".eq('user_id', userId)"
+        },
+        {
+          "line": 122,
+          "source": ".eq('year', year);"
+        },
+        {
+          "line": 141,
+          "source": ".eq('id', userId)"
+        },
+        {
+          "line": 173,
+          "source": "user_id: userId,"
+        }
+      ],
+      "storage": [
+        "wallet_transactions",
+        "annual_summaries",
+        "profiles"
+      ],
+      "evidence": "LOCAL_MIDDLEWARE_AND_NEXT_MATCHER_SYNTHETIC",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/cron/fiscal-das2",
+      "file": "src/app/api/cron/fiscal-das2/route.ts",
+      "sha256": "cacaa11b231ace382f8842bcfa0b137ac86a360aaa437c6d755704c4d1342984",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 125,
+          "directGuardMarkers": [
+            "assertCronAuth("
+          ],
+          "boundary": "NIYAMA_403"
+        }
+      ],
+      "boundary": "NIYAMA_403",
+      "guards": [
+        {
+          "line": 126,
+          "source": "const unauthorized = assertCronAuth(request as unknown as NextRequest);"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 39,
+          "source": "user_id: string;"
+        },
+        {
+          "line": 77,
+          "source": "user_id: string;"
+        },
+        {
+          "line": 170,
+          "source": ".eq('year', year)"
+        },
+        {
+          "line": 171,
+          "source": ".eq('das2_sent', false)"
+        },
+        {
+          "line": 206,
+          "source": "user_id: s.user_id,"
+        }
+      ],
+      "storage": [
+        "annual_summaries",
+        "profiles"
+      ],
+      "evidence": "LOCAL_MIDDLEWARE_AND_NEXT_MATCHER_SYNTHETIC",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/cron/fiscal-paliers",
+      "file": "src/app/api/cron/fiscal-paliers/route.ts",
+      "sha256": "731f5539b419afb6a9bd3d1e460ee3c90f176054e3eeb43ccb890d8809118d39",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 64,
+          "directGuardMarkers": [
+            "assertCronAuth("
+          ],
+          "boundary": "NIYAMA_403"
+        }
+      ],
+      "boundary": "NIYAMA_403",
+      "guards": [
+        {
+          "line": 65,
+          "source": "const unauthorized = assertCronAuth(request);"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 78,
+          "source": "type RpcRow = { user_id: string; total: number };"
+        },
+        {
+          "line": 95,
+          "source": "neq: (c: string, v: string) => Promise<{ data: Array<{ user_id: string; amount: number }> | null }>;"
+        },
+        {
+          "line": 103,
+          "source": ".eq('type', 'credit')"
+        },
+        {
+          "line": 133,
+          "source": ".eq('user_id', userId)"
+        },
+        {
+          "line": 134,
+          "source": ".eq('palier', p.palier);"
+        },
+        {
+          "line": 144,
+          "source": "user_id: userId,"
+        },
+        {
+          "line": 166,
+          "source": ".eq('id', userId)"
+        }
+      ],
+      "storage": [
+        "wallet_transactions",
+        "fiscal_notifications",
+        "profiles"
+      ],
+      "evidence": "LOCAL_MIDDLEWARE_AND_NEXT_MATCHER_SYNTHETIC",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/cron/generate-signals",
+      "file": "src/app/api/cron/generate-signals/route.ts",
+      "sha256": "84e0d2dab99a74ee71d697ce62c60c0261bae5fa674cd2ff0a819b709f02a1a3",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 7,
+          "directGuardMarkers": [
+            "assertCronAuth("
+          ],
+          "boundary": "NIYAMA_403"
+        }
+      ],
+      "boundary": "NIYAMA_403",
+      "guards": [
+        {
+          "line": 14,
+          "source": "const unauthorized = assertCronAuth(request);"
+        }
+      ],
+      "identityFilters": [],
+      "storage": [],
+      "evidence": "LOCAL_MIDDLEWARE_AND_NEXT_MATCHER_SYNTHETIC",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/cron/health-check",
+      "file": "src/app/api/cron/health-check/route.ts",
+      "sha256": "4502fa535a2209a17781f3a15a846828eb8bd6cbb2f564c2d80dd0da12196811",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 156,
+          "directGuardMarkers": [
+            "assertCronAuth("
+          ],
+          "boundary": "CRON_BEARER"
+        }
+      ],
+      "boundary": "CRON_BEARER",
+      "guards": [
+        {
+          "line": 157,
+          "source": "const unauthorized = assertCronAuth(request);"
+        }
+      ],
+      "identityFilters": [],
+      "storage": [
+        "profiles"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/cron/monitor-crash",
+      "file": "src/app/api/cron/monitor-crash/route.ts",
+      "sha256": "a8e850372e444aefb2929e0d0e3152ed194e856aa68c057c0908b837add5da91",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 8,
+          "directGuardMarkers": [
+            "assertCronAuth("
+          ],
+          "boundary": "CRON_BEARER"
+        }
+      ],
+      "boundary": "CRON_BEARER",
+      "guards": [
+        {
+          "line": 9,
+          "source": "const unauthorized = assertCronAuth(request);"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 50,
+          "source": ".eq('auto_trade_enabled', true)"
+        }
+      ],
+      "storage": [
+        "profiles",
+        "market_cache"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/cron/nightly-learn",
+      "file": "src/app/api/cron/nightly-learn/route.ts",
+      "sha256": "3c61e467a90f2d2e6c2518c67000a5822a1869efad1dccd7a6dbb1092ca6fb96",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 17,
+          "directGuardMarkers": [],
+          "boundary": "CRON_BEARER"
+        }
+      ],
+      "boundary": "CRON_BEARER",
+      "guards": [
+        {
+          "line": 29,
+          "source": "if (authHeader !== `Bearer ${cronSecret}`) {"
+        }
+      ],
+      "identityFilters": [],
+      "storage": [],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/cron/prime-tranches",
+      "file": "src/app/api/cron/prime-tranches/route.ts",
+      "sha256": "64ec11088c6d74cd93fe8a9a6f4e51dc4b06d398aba85fd9ea55edf3dea79e04",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 20,
+          "directGuardMarkers": [
+            "assertCronAuth("
+          ],
+          "boundary": "NIYAMA_403"
+        }
+      ],
+      "boundary": "NIYAMA_403",
+      "guards": [
+        {
+          "line": 22,
+          "source": "const unauthorized = assertCronAuth(request as unknown as NextRequest);"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 32,
+          "source": ".eq('status', 'scheduled')"
+        },
+        {
+          "line": 39,
+          "source": "const results: Array<{ user_id: string; palier: number; amount: number; ok: boolean }> = [];"
+        },
+        {
+          "line": 46,
+          "source": ".eq('id', tr.user_id)"
+        },
+        {
+          "line": 53,
+          "source": ".eq('id', tr.id);"
+        },
+        {
+          "line": 54,
+          "source": "results.push({ user_id: tr.user_id, palier: tr.palier, amount: Number(tr.amount), ok: false });"
+        },
+        {
+          "line": 66,
+          "source": ".eq('id', tr.id)"
+        },
+        {
+          "line": 67,
+          "source": ".eq('status', 'scheduled')"
+        },
+        {
+          "line": 86,
+          "source": ".eq('id', tr.id)"
+        },
+        {
+          "line": 87,
+          "source": ".eq('status', 'processing');"
+        },
+        {
+          "line": 88,
+          "source": "results.push({ user_id: tr.user_id, palier: tr.palier, amount: Number(tr.amount), ok: false });"
+        },
+        {
+          "line": 95,
+          "source": ".eq('id', tr.id);"
+        },
+        {
+          "line": 97,
+          "source": "results.push({ user_id: tr.user_id, palier: tr.palier, amount: Number(tr.amount), ok: true });"
+        }
+      ],
+      "storage": [
+        "prime_tranches",
+        "profiles"
+      ],
+      "evidence": "LOCAL_MIDDLEWARE_AND_NEXT_MATCHER_SYNTHETIC",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/cron/ranking-monthly",
+      "file": "src/app/api/cron/ranking-monthly/route.ts",
+      "sha256": "6a2a8d81f03398ce25c6ab7fbaf1b0f2dc21cc1cc51ea34f2f569e3518ccd92d",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 97,
+          "directGuardMarkers": [
+            "assertCronAuth("
+          ],
+          "boundary": "CRON_BEARER"
+        }
+      ],
+      "boundary": "CRON_BEARER",
+      "guards": [
+        {
+          "line": 98,
+          "source": "const unauthorized = assertCronAuth(request as unknown as NextRequest);"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 111,
+          "source": ".eq('month', evalMonth)"
+        },
+        {
+          "line": 112,
+          "source": ".eq('year', evalYear)"
+        },
+        {
+          "line": 126,
+          "source": ".eq('id', contestId);"
+        },
+        {
+          "line": 147,
+          "source": ".eq('id', contestId);"
+        },
+        {
+          "line": 161,
+          "source": "user_id: p.id,"
+        },
+        {
+          "line": 208,
+          "source": ".eq('user_id', entry.user_id)"
+        },
+        {
+          "line": 215,
+          "source": ".eq('user_id', entry.user_id);"
+        },
+        {
+          "line": 219,
+          "source": ".insert({ user_id: entry.user_id, balance: prizeAmount });"
+        },
+        {
+          "line": 223,
+          "source": "user_id: entry.user_id,"
+        },
+        {
+          "line": 241,
+          "source": ".eq('id', contestId);"
+        }
+      ],
+      "storage": [
+        "ranking_contests",
+        "profiles",
+        "portfolio_rankings",
+        "wallets",
+        "wallet_transactions"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/cron/reconciliation",
+      "file": "src/app/api/cron/reconciliation/route.ts",
+      "sha256": "06056fb8af1b1c1bbdd36752d2c31b73bf095ae6faa640f85e1ae00616e39817",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 5,
+          "directGuardMarkers": [
+            "assertCronAuth("
+          ],
+          "boundary": "CRON_BEARER"
+        }
+      ],
+      "boundary": "CRON_BEARER",
+      "guards": [
+        {
+          "line": 6,
+          "source": "const unauthorized = assertCronAuth(request);"
+        }
+      ],
+      "identityFilters": [],
+      "storage": [],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/cron/reset-counters",
+      "file": "src/app/api/cron/reset-counters/route.ts",
+      "sha256": "c7786fb210384d3f8d21ac9390fb7d2495c586525f4391989211fa2b339ec5ef",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 4,
+          "directGuardMarkers": [],
+          "boundary": "CRON_BEARER"
+        }
+      ],
+      "boundary": "CRON_BEARER",
+      "guards": [
+        {
+          "line": 10,
+          "source": "if (!cronSecret || authHeader !== `Bearer ${cronSecret}`) {"
+        }
+      ],
+      "identityFilters": [],
+      "storage": [
+        "profiles"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/cron/retention-followup",
+      "file": "src/app/api/cron/retention-followup/route.ts",
+      "sha256": "acea7a1fbfc8c2e3b1b4bb8752666b97360eabc70f54f4e5d816449d94a161bf",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 11,
+          "directGuardMarkers": [
+            "assertCronAuth("
+          ],
+          "boundary": "CRON_BEARER"
+        }
+      ],
+      "boundary": "CRON_BEARER",
+      "guards": [
+        {
+          "line": 12,
+          "source": "const authError = assertCronAuth(request);"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 26,
+          "source": ".eq('step', 'feedback')"
+        },
+        {
+          "line": 27,
+          "source": ".eq('action', 'accepted')"
+        },
+        {
+          "line": 52,
+          "source": ".eq('user_id', row.user_id)"
+        },
+        {
+          "line": 53,
+          "source": ".eq('code', 'SAVE50')"
+        }
+      ],
+      "storage": [
+        "retention_events",
+        "promo_codes_log"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": false
+    },
+    {
+      "path": "/api/cron/sync-balances",
+      "file": "src/app/api/cron/sync-balances/route.ts",
+      "sha256": "fef63ed0a849617a8567bcb5b16822d82d0c49eb9c156252c329da6336d407b7",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 5,
+          "directGuardMarkers": [
+            "assertCronAuth("
+          ],
+          "boundary": "NIYAMA_403"
+        }
+      ],
+      "boundary": "NIYAMA_403",
+      "guards": [
+        {
+          "line": 6,
+          "source": "const unauthorized = assertCronAuth(request);"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 19,
+          "source": ".eq('is_active', true);"
+        },
+        {
+          "line": 39,
+          "source": ".eq('id', connection.id);"
+        }
+      ],
+      "storage": [
+        "exchange_connections"
+      ],
+      "evidence": "LOCAL_MIDDLEWARE_AND_NEXT_MATCHER_SYNTHETIC",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/cron/update-fear-greed",
+      "file": "src/app/api/cron/update-fear-greed/route.ts",
+      "sha256": "f965931fbb173f26dee5711403e7861af92785abf9a9127f1c8650d645ea6afe",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 6,
+          "directGuardMarkers": [
+            "assertCronAuth("
+          ],
+          "boundary": "CRON_BEARER"
+        }
+      ],
+      "boundary": "CRON_BEARER",
+      "guards": [
+        {
+          "line": 7,
+          "source": "const unauthorized = assertCronAuth(request);"
+        }
+      ],
+      "identityFilters": [],
+      "storage": [
+        "market_cache"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/cron/weekly-backtest",
+      "file": "src/app/api/cron/weekly-backtest/route.ts",
+      "sha256": "199363cad1cc9c64e537504e9e72e32410ef2722ed8908e4f87a4fd9bfc21987",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 5,
+          "directGuardMarkers": [
+            "assertCronAuth("
+          ],
+          "boundary": "CRON_BEARER"
+        }
+      ],
+      "boundary": "CRON_BEARER",
+      "guards": [
+        {
+          "line": 6,
+          "source": "const unauthorized = assertCronAuth(request);"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 25,
+          "source": ".eq('is_active', false)"
+        }
+      ],
+      "storage": [
+        "signals",
+        "market_cache"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/cron/weekly-pdf-report",
+      "file": "src/app/api/cron/weekly-pdf-report/route.ts",
+      "sha256": "02f3e3a512342e834ccdd4317fc70126a8601e4fbe4bf29e69bc7cafa7a57c40",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 31,
+          "directGuardMarkers": [
+            "assertCronAuth("
+          ],
+          "boundary": "CRON_BEARER"
+        }
+      ],
+      "boundary": "CRON_BEARER",
+      "guards": [
+        {
+          "line": 32,
+          "source": "const unauthorized = assertCronAuth(request);"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 68,
+          "source": ".eq('user_id', profile.id)"
+        },
+        {
+          "line": 102,
+          "source": ".eq('key', 'market_regime')"
+        },
+        {
+          "line": 107,
+          "source": ".eq('key', 'fear_greed')"
+        }
+      ],
+      "storage": [
+        "profiles",
+        "trades",
+        "market_cache"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": false
+    },
+    {
+      "path": "/api/cross-promo/click",
+      "file": "src/app/api/cross-promo/click/route.ts",
+      "sha256": "5c35462d9d7f675ad0ef7104b3924b2d9ed46c5342438c78f715296910dcf8ff",
+      "methods": [
+        {
+          "method": "POST",
+          "line": 34,
+          "directGuardMarkers": [
+            "getAuthUser("
+          ],
+          "boundary": "SERVER_USER"
+        }
+      ],
+      "boundary": "SERVER_USER",
+      "guards": [
+        {
+          "line": 30,
+          "source": "} = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 52,
+          "source": "user_id: user.id,"
+        }
+      ],
+      "storage": [
+        "cross_promos"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": false
+    },
+    {
+      "path": "/api/cross-promo",
+      "file": "src/app/api/cross-promo/route.ts",
+      "sha256": "658f04f72534beea7ca55b0549761d494fccc5e61b8b48449335494418608531",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 13,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "SERVER_USER"
+        }
+      ],
+      "boundary": "SERVER_USER",
+      "guards": [
+        {
+          "line": 16,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 21,
+          "source": ".select('target_app').eq('user_id', user.id).eq('used', true);"
+        }
+      ],
+      "storage": [
+        "cross_promos"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": false
+    },
+    {
+      "path": "/api/daily-gift",
+      "file": "src/app/api/daily-gift/route.ts",
+      "sha256": "1d2b097db4f7da96e0e083b27eb6d2eb2c03225b5f2c5a48fd1f5b527b46469c",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 6,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "SERVER_USER"
+        },
+        {
+          "method": "POST",
+          "line": 31,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "SERVER_USER"
+        }
+      ],
+      "boundary": "SERVER_USER",
+      "guards": [
+        {
+          "line": 9,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        },
+        {
+          "line": 34,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 14,
+          "source": ".eq('id', user.id).single();"
+        },
+        {
+          "line": 39,
+          "source": ".eq('id', user.id).single();"
+        },
+        {
+          "line": 60,
+          "source": "user_id: user.id,"
+        },
+        {
+          "line": 86,
+          "source": "user_id: user.id, amount: pts, type: 'earn', source: 'daily_gift',"
+        },
+        {
+          "line": 95,
+          "source": "user_id: user.id,"
+        },
+        {
+          "line": 104,
+          "source": ".select('id').eq('status', 'upcoming').order('draw_date', { ascending: true }).limit(1).single();"
+        },
+        {
+          "line": 107,
+          "source": "user_id: user.id, draw_id: draw.id, source: 'partage',"
+        },
+        {
+          "line": 112,
+          "source": "await supabase.schema('midas').from('profiles').update(updates).eq('id', user.id);"
+        }
+      ],
+      "storage": [
+        "profiles",
+        "daily_gifts",
+        "point_transactions",
+        "user_coupons",
+        "lottery_draws",
+        "lottery_tickets"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": false
+    },
+    {
+      "path": "/api/earn/opportunities",
+      "file": "src/app/api/earn/opportunities/route.ts",
+      "sha256": "a36082b1779aa6930142282f6b435f190b411015a7d74157dbb643b9597f35fd",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 60,
+          "directGuardMarkers": [],
+          "boundary": "NIYAMA_403"
+        }
+      ],
+      "boundary": "NIYAMA_403",
+      "guards": [],
+      "identityFilters": [],
+      "storage": [],
+      "evidence": "LOCAL_MIDDLEWARE_AND_NEXT_MATCHER_SYNTHETIC",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/earn/positions",
+      "file": "src/app/api/earn/positions/route.ts",
+      "sha256": "7d2fc79e30cb5889ba8983228abfaaeb3b7f620a892d69c3d925846ee743bbc7",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 28,
+          "directGuardMarkers": [
+            "getAuthClient(",
+            "getUser("
+          ],
+          "boundary": "NIYAMA_403"
+        },
+        {
+          "method": "POST",
+          "line": 87,
+          "directGuardMarkers": [
+            "getAuthClient(",
+            "getUser("
+          ],
+          "boundary": "NIYAMA_403"
+        }
+      ],
+      "boundary": "NIYAMA_403",
+      "guards": [
+        {
+          "line": 31,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        },
+        {
+          "line": 90,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 40,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 41,
+          "source": ".eq('status', 'active')"
+        },
+        {
+          "line": 62,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 118,
+          "source": "user_id: user.id,"
+        },
+        {
+          "line": 138,
+          "source": "user_id: user.id,"
+        },
+        {
+          "line": 154,
+          "source": ".eq('id', position_id)"
+        },
+        {
+          "line": 155,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 173,
+          "source": ".eq('id', position_id);"
+        },
+        {
+          "line": 176,
+          "source": "user_id: user.id,"
+        }
+      ],
+      "storage": [
+        "earn_positions",
+        "earn_history"
+      ],
+      "evidence": "LOCAL_MIDDLEWARE_AND_NEXT_MATCHER_SYNTHETIC",
+      "hasRawErrorResponsePattern": false
+    },
+    {
+      "path": "/api/entraide/contacts/[id]/respond",
+      "file": "src/app/api/entraide/contacts/[id]/respond/route.ts",
+      "sha256": "f749bd4a6220244a34bce15e739eb143ac2287a499027a0aa8c6dabc9a71093f",
+      "methods": [
+        {
+          "method": "POST",
+          "line": 16,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "SERVER_USER"
+        }
+      ],
+      "boundary": "SERVER_USER",
+      "guards": [
+        {
+          "line": 28,
+          "source": "} = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 40,
+          "source": ".eq('id', id)"
+        },
+        {
+          "line": 72,
+          "source": ".eq('id', id);"
+        }
+      ],
+      "storage": [
+        "midas.entraide_contact_requests",
+        "midas.entraide_blocages"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": false
+    },
+    {
+      "path": "/api/entraide/contacts",
+      "file": "src/app/api/entraide/contacts/route.ts",
+      "sha256": "0f1cb87a7b9650973bc1a2f95a9d64c748b8624b2fae98ec0b031403260109b1",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 20,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "SERVER_USER"
+        },
+        {
+          "method": "POST",
+          "line": 64,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "SERVER_USER"
+        }
+      ],
+      "boundary": "SERVER_USER",
+      "guards": [
+        {
+          "line": 27,
+          "source": "} = await supabase.auth.getUser();"
+        },
+        {
+          "line": 73,
+          "source": "} = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 37,
+          "source": ".eq('recipient_id', user.id)"
+        },
+        {
+          "line": 46,
+          "source": ".eq('requester_id', user.id)"
+        }
+      ],
+      "storage": [
+        "midas.entraide_contact_requests"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/entraide/matches",
+      "file": "src/app/api/entraide/matches/route.ts",
+      "sha256": "4251b9e47c003d2a40ed9cb0345f0e04c3fc41ba8caca8c9d03a729df8040c4a",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 9,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "SERVER_USER"
+        }
+      ],
+      "boundary": "SERVER_USER",
+      "guards": [
+        {
+          "line": 16,
+          "source": "} = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 53,
+          "source": ".eq('user_id', p.user_id)"
+        }
+      ],
+      "storage": [
+        "midas.entraide_profils",
+        "public.profiles"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": false
+    },
+    {
+      "path": "/api/entraide/missions/[id]/actions",
+      "file": "src/app/api/entraide/missions/[id]/actions/route.ts",
+      "sha256": "75e5237e46dd6a9b02d85baf7ecd640538b0b85725fd1f3341bd335c34442133",
+      "methods": [
+        {
+          "method": "POST",
+          "line": 23,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "SERVER_USER"
+        }
+      ],
+      "boundary": "SERVER_USER",
+      "guards": [
+        {
+          "line": 35,
+          "source": "} = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 47,
+          "source": ".eq('id', id)"
+        },
+        {
+          "line": 61,
+          "source": ".eq('mission_id', id);"
+        }
+      ],
+      "storage": [
+        "midas.missions_collectives",
+        "midas.missions_collectives_participants"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": false
+    },
+    {
+      "path": "/api/entraide/missions",
+      "file": "src/app/api/entraide/missions/route.ts",
+      "sha256": "c6873fc158ee38917f6f0c5f8bd25773d4dd5ee066df7707cd7c23c7ce37506f",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 16,
+          "directGuardMarkers": [],
+          "boundary": "UNAUTHENTICATED_PRIVATE_IDS_EXPOSURE"
+        },
+        {
+          "method": "POST",
+          "line": 58,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "SERVICE_CLIENT_GET_USER_REVIEW_REQUIRED"
+        }
+      ],
+      "boundary": "MIXED_SEE_METHODS",
+      "guards": [
+        {
+          "line": 67,
+          "source": "} = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 31,
+          "source": "let participants: Array<{ mission_id: string; user_id: string; joined_at: string }> = [];"
+        },
+        {
+          "line": 105,
+          "source": "user_id: user.id,"
+        }
+      ],
+      "storage": [
+        "midas.missions_collectives",
+        "midas.missions_collectives_participants"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": false
+    },
+    {
+      "path": "/api/entraide/profil",
+      "file": "src/app/api/entraide/profil/route.ts",
+      "sha256": "d351f6bee2a954790482c6af44f2aae72044887d187bebe50d52755be9843ccd",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 17,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "SERVER_USER"
+        },
+        {
+          "method": "PUT",
+          "line": 63,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "SERVER_USER"
+        }
+      ],
+      "boundary": "SERVER_USER",
+      "guards": [
+        {
+          "line": 24,
+          "source": "} = await supabase.auth.getUser();"
+        },
+        {
+          "line": 72,
+          "source": "} = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 34,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 83,
+          "source": "user_id: user.id,"
+        }
+      ],
+      "storage": [
+        "midas.entraide_profils"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": false
+    },
+    {
+      "path": "/api/exchange/balance",
+      "file": "src/app/api/exchange/balance/route.ts",
+      "sha256": "16c6a610d57dd96acfb892bdf2c8d9608dfdeb52225705e6cb0e13702506e187",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 28,
+          "directGuardMarkers": [
+            "getAuthUser("
+          ],
+          "boundary": "NIYAMA_403"
+        }
+      ],
+      "boundary": "NIYAMA_403",
+      "guards": [
+        {
+          "line": 24,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 50,
+          "source": ".eq('id', connectionId)"
+        },
+        {
+          "line": 51,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 105,
+          "source": ".eq('id', connectionId)"
+        },
+        {
+          "line": 106,
+          "source": ".eq('user_id', user.id);"
+        }
+      ],
+      "storage": [
+        "exchange_connections"
+      ],
+      "evidence": "LOCAL_MIDDLEWARE_AND_NEXT_MATCHER_SYNTHETIC",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/exchange/connect",
+      "file": "src/app/api/exchange/connect/route.ts",
+      "sha256": "2bcb0e95fad51eec1b103903494cf140f00d5a26b434bc6147367f710d725f07",
+      "methods": [
+        {
+          "method": "POST",
+          "line": 33,
+          "directGuardMarkers": [
+            "getAuthUser("
+          ],
+          "boundary": "NIYAMA_403"
+        }
+      ],
+      "boundary": "NIYAMA_403",
+      "guards": [
+        {
+          "line": 29,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 52,
+          "source": ".eq('id', user.id)"
+        },
+        {
+          "line": 67,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 68,
+          "source": ".eq('is_active', true);"
+        },
+        {
+          "line": 87,
+          "source": "user_id: user.id,"
+        },
+        {
+          "line": 113,
+          "source": "user_id: user.id,"
+        }
+      ],
+      "storage": [
+        "profiles",
+        "exchange_connections"
+      ],
+      "evidence": "LOCAL_MIDDLEWARE_AND_NEXT_MATCHER_SYNTHETIC",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/exchange/disconnect",
+      "file": "src/app/api/exchange/disconnect/route.ts",
+      "sha256": "3396d112200bd984aa0b6b2f33635072cfec3dcfb19c2f79b21791c82c0b9824",
+      "methods": [
+        {
+          "method": "POST",
+          "line": 26,
+          "directGuardMarkers": [
+            "getAuthUser("
+          ],
+          "boundary": "NIYAMA_403"
+        }
+      ],
+      "boundary": "NIYAMA_403",
+      "guards": [
+        {
+          "line": 22,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 45,
+          "source": ".eq('id', connectionId)"
+        },
+        {
+          "line": 46,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 57,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 58,
+          "source": ".eq('exchange_connection_id', connectionId)"
+        },
+        {
+          "line": 59,
+          "source": ".eq('status', 'open');"
+        },
+        {
+          "line": 72,
+          "source": ".eq('id', connectionId)"
+        },
+        {
+          "line": 73,
+          "source": ".eq('user_id', user.id);"
+        }
+      ],
+      "storage": [
+        "exchange_connections",
+        "trades"
+      ],
+      "evidence": "LOCAL_MIDDLEWARE_AND_NEXT_MATCHER_SYNTHETIC",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/exchange/test",
+      "file": "src/app/api/exchange/test/route.ts",
+      "sha256": "d724d88f61aad9d5c3b2e69bf3c76114a56cec3ba2566ca857ef4197278fa25e",
+      "methods": [
+        {
+          "method": "POST",
+          "line": 30,
+          "directGuardMarkers": [
+            "getAuthUser("
+          ],
+          "boundary": "NIYAMA_403"
+        }
+      ],
+      "boundary": "NIYAMA_403",
+      "guards": [
+        {
+          "line": 26,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [],
+      "storage": [],
+      "evidence": "LOCAL_MIDDLEWARE_AND_NEXT_MATCHER_SYNTHETIC",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/export/report",
+      "file": "src/app/api/export/report/route.ts",
+      "sha256": "04469f4ff53889121ed35dd1f0bc7e2983f29e23819b8c5f67cbdcebb348ce3d",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 21,
+          "directGuardMarkers": [
+            "getAuthUser("
+          ],
+          "boundary": "SERVER_USER"
+        }
+      ],
+      "boundary": "SERVER_USER",
+      "guards": [
+        {
+          "line": 17,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 32,
+          "source": ".eq('id', user.id)"
+        },
+        {
+          "line": 38,
+          "source": ".select('pair, side, amount, entry_price, exit_price, pnl, fee, status, strategy, is_paper_trade, created_at')"
+        },
+        {
+          "line": 39,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 114,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 115,
+          "source": ".eq('status', 'active');"
+        }
+      ],
+      "storage": [
+        "profiles",
+        "trades",
+        "bots"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/export/trades",
+      "file": "src/app/api/export/trades/route.ts",
+      "sha256": "3147d4979845e412f41880abb22de4402a146219f2a4ba92427279f18a291807",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 30,
+          "directGuardMarkers": [
+            "getAuthUser("
+          ],
+          "boundary": "NIYAMA_403"
+        }
+      ],
+      "boundary": "NIYAMA_403",
+      "guards": [
+        {
+          "line": 17,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 43,
+          "source": ".select('id, pair, side, strategy, amount, entry_price, exit_price, stop_loss, take_profit, pnl, fee, status, exchange, is_paper_trade, created_at, updated_at')"
+        },
+        {
+          "line": 44,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 80,
+          "source": "escapeCSV(t.is_paper_trade ? 'Oui' : 'Non'),"
+        }
+      ],
+      "storage": [
+        "trades"
+      ],
+      "evidence": "LOCAL_MIDDLEWARE_AND_NEXT_MATCHER_SYNTHETIC",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/faq",
+      "file": "src/app/api/faq/route.ts",
+      "sha256": "2773b7c40c5b27b4d43e6a05c0a2c6cba7dedf898fc98e0ea48cbcfde5978be7",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 7,
+          "directGuardMarkers": [],
+          "boundary": "PUBLIC"
+        },
+        {
+          "method": "PATCH",
+          "line": 38,
+          "directGuardMarkers": [],
+          "boundary": "PUBLIC"
+        }
+      ],
+      "boundary": "PUBLIC",
+      "guards": [],
+      "identityFilters": [
+        {
+          "line": 63,
+          "source": ".eq('id', id)"
+        },
+        {
+          "line": 76,
+          "source": ".eq('id', id);"
+        }
+      ],
+      "storage": [
+        "faq_articles"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": false
+    },
+    {
+      "path": "/api/feedback",
+      "file": "src/app/api/feedback/route.ts",
+      "sha256": "4a1f854d17e1243af20e8a01b18fec781bd01e4d352e4a5d56a60b0df4d6d4bc",
+      "methods": [
+        {
+          "method": "POST",
+          "line": 12,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "SERVER_USER"
+        }
+      ],
+      "boundary": "SERVER_USER",
+      "guards": [
+        {
+          "line": 15,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 26,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 36,
+          "source": "user_id: user.id,"
+        },
+        {
+          "line": 45,
+          "source": ".select('purama_points, purama_points_lifetime').eq('id', user.id).single();"
+        },
+        {
+          "line": 50,
+          "source": "}).eq('id', user.id);"
+        },
+        {
+          "line": 53,
+          "source": "user_id: user.id, amount: POINTS_REWARD, type: 'earn',"
+        }
+      ],
+      "storage": [
+        "user_feedback",
+        "profiles",
+        "point_transactions"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": false
+    },
+    {
+      "path": "/api/financer/dossiers",
+      "file": "src/app/api/financer/dossiers/route.ts",
+      "sha256": "35aaa5557ddfd5e0819552d70af3e74f4560df2e97c74bab22f12f932cac452f",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 31,
+          "directGuardMarkers": [
+            "getAuthUser("
+          ],
+          "boundary": "SERVER_USER"
+        },
+        {
+          "method": "POST",
+          "line": 57,
+          "directGuardMarkers": [
+            "getAuthUser("
+          ],
+          "boundary": "SERVER_USER"
+        }
+      ],
+      "boundary": "SERVER_USER",
+      "guards": [
+        {
+          "line": 18,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 42,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 75,
+          "source": "user_id: user.id,"
+        }
+      ],
+      "storage": [
+        "dossiers_financement"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/financer/pdf",
+      "file": "src/app/api/financer/pdf/route.ts",
+      "sha256": "594c62f3f41ed6ddedc27d084951dde087c7bf63b74918faeff6a7b87204f873",
+      "methods": [
+        {
+          "method": "POST",
+          "line": 30,
+          "directGuardMarkers": [
+            "getAuthUser("
+          ],
+          "boundary": "SERVER_USER"
+        }
+      ],
+      "boundary": "SERVER_USER",
+      "guards": [
+        {
+          "line": 18,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 49,
+          "source": ".eq('id', parsed.data.aide_id)"
+        },
+        {
+          "line": 60,
+          "source": ".eq('id', user.id)"
+        }
+      ],
+      "storage": [
+        "aides",
+        "profiles"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/financer",
+      "file": "src/app/api/financer/route.ts",
+      "sha256": "188923d6c7ed5892b8f81fdf5daeda0b3b357c55c178fe34bbb0e507181052bf",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 34,
+          "directGuardMarkers": [],
+          "boundary": "PUBLIC_CATALOG"
+        },
+        {
+          "method": "POST",
+          "line": 96,
+          "directGuardMarkers": [
+            "getAuthUser("
+          ],
+          "boundary": "SERVER_USER"
+        }
+      ],
+      "boundary": "MIXED_SEE_METHODS",
+      "guards": [
+        {
+          "line": 21,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 47,
+          "source": ".eq('active', true)"
+        },
+        {
+          "line": 120,
+          "source": ".eq('id', user.id);"
+        }
+      ],
+      "storage": [
+        "aides",
+        "profiles"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/golden-hour",
+      "file": "src/app/api/golden-hour/route.ts",
+      "sha256": "359f9bd6c986f39fe234c5aff31ab839573cba9de37239663e63b1ccb00753f3",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 5,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "SERVER_USER"
+        }
+      ],
+      "boundary": "SERVER_USER",
+      "guards": [
+        {
+          "line": 8,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [],
+      "storage": [
+        "golden_hours"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": false
+    },
+    {
+      "path": "/api/gratitude",
+      "file": "src/app/api/gratitude/route.ts",
+      "sha256": "71f7e53fadc706c90deadcfc0288e474683c1da255c8db3c951196e3fc969f02",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 6,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "SERVER_USER"
+        },
+        {
+          "method": "POST",
+          "line": 40,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "SERVER_USER"
+        }
+      ],
+      "boundary": "SERVER_USER",
+      "guards": [
+        {
+          "line": 9,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        },
+        {
+          "line": 43,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 16,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 23,
+          "source": ".eq('user_id', user.id);"
+        },
+        {
+          "line": 36,
+          "source": "tagged_user_id: z.string().uuid().optional(),"
+        },
+        {
+          "line": 55,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 63,
+          "source": "user_id: user.id,"
+        },
+        {
+          "line": 65,
+          "source": "tagged_user_id: parsed.data.tagged_user_id ?? null,"
+        },
+        {
+          "line": 72,
+          "source": ".select('purama_points, purama_points_lifetime').eq('id', user.id).single();"
+        },
+        {
+          "line": 78,
+          "source": "}).eq('id', user.id);"
+        },
+        {
+          "line": 81,
+          "source": "user_id: user.id, amount: 50, type: 'earn', source: 'gratitude',"
+        }
+      ],
+      "storage": [
+        "gratitude_entries",
+        "profiles",
+        "point_transactions"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": false
+    },
+    {
+      "path": "/api/internal/stripe-fulfillment",
+      "file": "src/app/api/internal/stripe-fulfillment/route.ts",
+      "sha256": "1ae00b372ac24cc6dde286e3132b2753413ff350e3a3026c36aec39202b51d29",
+      "methods": [
+        {
+          "method": "POST",
+          "line": 22,
+          "directGuardMarkers": [
+            "constructEvent("
+          ],
+          "boundary": "SIGNED_WEBHOOK_AND_INTERNAL_BEARER"
+        }
+      ],
+      "boundary": "SIGNED_WEBHOOK_AND_INTERNAL_BEARER",
+      "guards": [
+        {
+          "line": 25,
+          "source": "if (internalSecret !== process.env.INTERNAL_WEBHOOK_SECRET) {"
+        },
+        {
+          "line": 46,
+          "source": "event = stripe.webhooks.constructEvent(rawBody, signature, webhookSecret);"
+        }
+      ],
+      "identityFilters": [],
+      "storage": [],
+      "evidence": "LOCAL_DIRECT_HANDLER_SYNTHETIC",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/kyc",
+      "file": "src/app/api/kyc/route.ts",
+      "sha256": "f6ebb1597060f22b6d4c0bc9695187b06c8a886f9d3113c9a0bc31779a1ec44a",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 28,
+          "directGuardMarkers": [
+            "getAuthClient(",
+            "getUser("
+          ],
+          "boundary": "NIYAMA_403"
+        },
+        {
+          "method": "POST",
+          "line": 64,
+          "directGuardMarkers": [
+            "getAuthClient(",
+            "getUser("
+          ],
+          "boundary": "NIYAMA_403"
+        }
+      ],
+      "boundary": "NIYAMA_403",
+      "guards": [
+        {
+          "line": 31,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        },
+        {
+          "line": 67,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 37,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 42,
+          "source": "kyc: { status: 'none', tier: 0, user_id: user.id },"
+        },
+        {
+          "line": 85,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 99,
+          "source": "user_id: user.id,"
+        },
+        {
+          "line": 122,
+          "source": "user_id: user.id,"
+        }
+      ],
+      "storage": [
+        "kyc_verifications",
+        "kyc_audit_logs"
+      ],
+      "evidence": "LOCAL_MIDDLEWARE_AND_NEXT_MATCHER_SYNTHETIC",
+      "hasRawErrorResponsePattern": false
+    },
+    {
+      "path": "/api/legal/accept",
+      "file": "src/app/api/legal/accept/route.ts",
+      "sha256": "a26a379baf4330a73f8d576247f99f16e6758268e154745673bb1d220a8bc692",
+      "methods": [
+        {
+          "method": "POST",
+          "line": 20,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "SERVER_USER"
+        }
+      ],
+      "boundary": "SERVER_USER",
+      "guards": [
+        {
+          "line": 25,
+          "source": "} = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 37,
+          "source": "user_id: user.id,"
+        }
+      ],
+      "storage": [
+        "legal_acceptances"
+      ],
+      "evidence": "LOCAL_DIRECT_HANDLER_SYNTHETIC",
+      "hasRawErrorResponsePattern": false
+    },
+    {
+      "path": "/api/legal/cookie-consent",
+      "file": "src/app/api/legal/cookie-consent/route.ts",
+      "sha256": "bc2abc4a0eda85540284d0ab0b3d71f4cc3b48eeb068ee530941c8855166a75b",
+      "methods": [
+        {
+          "method": "POST",
+          "line": 17,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "SERVER_USER_OR_ANON_NO_WRITE"
+        }
+      ],
+      "boundary": "SERVER_USER_OR_ANON_NO_WRITE",
+      "guards": [
+        {
+          "line": 22,
+          "source": "} = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 34,
+          "source": "user_id: user.id,"
+        }
+      ],
+      "storage": [
+        "cookie_consents"
+      ],
+      "evidence": "LOCAL_DIRECT_HANDLER_SYNTHETIC",
+      "hasRawErrorResponsePattern": false
+    },
+    {
+      "path": "/api/legal/my-data",
+      "file": "src/app/api/legal/my-data/route.ts",
+      "sha256": "2721e6b5b1f65770c403f49fc3df1ed39c57cf3ba0c3ad9505908de737d9225f",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 25,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "SERVER_USER"
+        }
+      ],
+      "boundary": "SERVER_USER",
+      "guards": [
+        {
+          "line": 31,
+          "source": "} = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 37,
+          "source": "supabase.from('profiles').select('*').eq('id', user.id).maybeSingle(),"
+        },
+        {
+          "line": 38,
+          "source": "supabase.from('trades').select('*').eq('user_id', user.id),"
+        },
+        {
+          "line": 39,
+          "source": "supabase.from('chat_messages').select('*').eq('user_id', user.id),"
+        },
+        {
+          "line": 43,
+          "source": ".eq('user_id', user.id),"
+        },
+        {
+          "line": 44,
+          "source": "legalDb.from('legal_acceptances').select('doc_type, version, accepted_at').eq('user_id', user.id),"
+        },
+        {
+          "line": 45,
+          "source": "legalDb.from('cookie_consents').select('*').eq('user_id', user.id).maybeSingle(),"
+        },
+        {
+          "line": 47,
+          "source": "supabase.from('identity_fingerprints').select('*').eq('account_id', user.id),"
+        },
+        {
+          "line": 54,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 59,
+          "source": ".eq('user_id', user.id),"
+        },
+        {
+          "line": 60,
+          "source": "supabase.from('trading_settings').select('*').eq('user_id', user.id).maybeSingle(),"
+        },
+        {
+          "line": 61,
+          "source": "supabase.from('trade_audit_logs').select('*').eq('user_id', user.id),"
+        },
+        {
+          "line": 62,
+          "source": "supabase.from('daily_performance').select('*').eq('user_id', user.id),"
+        },
+        {
+          "line": 68,
+          "source": ".eq('user_id', user.id),"
+        },
+        {
+          "line": 72,
+          "source": ".eq('user_id', user.id),"
+        },
+        {
+          "line": 78,
+          "source": ".eq('user_id', user.id),"
+        },
+        {
+          "line": 82,
+          "source": ".eq('user_id', user.id),"
+        }
+      ],
+      "storage": [
+        "profiles",
+        "trades",
+        "chat_messages",
+        "exchange_connections",
+        "legal_acceptances",
+        "cookie_consents",
+        "identity_fingerprints",
+        "connect_accounts",
+        "connect_withdrawals",
+        "trading_settings",
+        "trade_audit_logs",
+        "daily_performance",
+        "karma_split_log",
+        "prime_tranches",
+        "subscriptions",
+        "retractions"
+      ],
+      "evidence": "LOCAL_DIRECT_HANDLER_SYNTHETIC",
+      "hasRawErrorResponsePattern": false
+    },
+    {
+      "path": "/api/locale",
+      "file": "src/app/api/locale/route.ts",
+      "sha256": "42f136f64b7ee691c4a6ebebddba4234a91d9094e0893ef67e92b60b1dd5ba00",
+      "methods": [
+        {
+          "method": "POST",
+          "line": 5,
+          "directGuardMarkers": [],
+          "boundary": "PUBLIC"
+        }
+      ],
+      "boundary": "PUBLIC",
+      "guards": [],
+      "identityFilters": [],
+      "storage": [],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": false
+    },
+    {
+      "path": "/api/lottery",
+      "file": "src/app/api/lottery/route.ts",
+      "sha256": "009ec7e48db11c759c45408ca3379b4cb4845f660200ea74bf3cf30432e179e5",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 5,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "SERVER_USER"
+        }
+      ],
+      "boundary": "SERVER_USER",
+      "guards": [
+        {
+          "line": 8,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 13,
+          "source": "supabase.schema('midas').from('lottery_tickets').select('id, source, created_at').eq('user_id', user.id).order('created_at', { ascending: false }),"
+        },
+        {
+          "line": 14,
+          "source": "supabase.schema('midas').from('lottery_winners').select('*, lottery_draws(draw_date)').eq('user_id', user.id).order('created_at', { ascending: false }).limit(10),"
+        },
+        {
+          "line": 15,
+          "source": "supabase.schema('midas').from('lottery_draws').select('*').eq('status', 'completed').order('draw_date', { ascending: false }).limit(5),"
+        }
+      ],
+      "storage": [
+        "lottery_draws",
+        "lottery_tickets",
+        "lottery_winners"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": false
+    },
+    {
+      "path": "/api/market/candles",
+      "file": "src/app/api/market/candles/route.ts",
+      "sha256": "dc856d1a43bee177cba2ffff2e74abde78a9f241cb6c91363b90db088959bc30",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 16,
+          "directGuardMarkers": [],
+          "boundary": "PUBLIC"
+        }
+      ],
+      "boundary": "PUBLIC",
+      "guards": [],
+      "identityFilters": [],
+      "storage": [],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/market/pairs",
+      "file": "src/app/api/market/pairs/route.ts",
+      "sha256": "67b7e9c2bc59a4233cb836a98c408eed88e538fc42bbbb65a4f8257a72f89ae4",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 62,
+          "directGuardMarkers": [],
+          "boundary": "PUBLIC"
+        }
+      ],
+      "boundary": "PUBLIC",
+      "guards": [],
+      "identityFilters": [],
+      "storage": [],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/market/prices",
+      "file": "src/app/api/market/prices/route.ts",
+      "sha256": "1cbb60c98a58b401f28f82a1702519d43ea3ac4c089d71a43db8653f976b6ec3",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 7,
+          "directGuardMarkers": [],
+          "boundary": "PUBLIC"
+        }
+      ],
+      "boundary": "PUBLIC",
+      "guards": [],
+      "identityFilters": [],
+      "storage": [],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/mentorship",
+      "file": "src/app/api/mentorship/route.ts",
+      "sha256": "6f478999f64a3cb4ab37a452b3ead0c8dabe63b2d1b7e040274efa977900d11a",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 5,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "SERVER_USER"
+        }
+      ],
+      "boundary": "SERVER_USER",
+      "guards": [
+        {
+          "line": 8,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 14,
+          "source": ".eq('mentor_id', user.id)"
+        },
+        {
+          "line": 15,
+          "source": ".eq('status', 'active'),"
+        },
+        {
+          "line": 18,
+          "source": ".eq('mentee_id', user.id)"
+        },
+        {
+          "line": 19,
+          "source": ".eq('status', 'active'),"
+        }
+      ],
+      "storage": [
+        "mentorships"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": false
+    },
+    {
+      "path": "/api/notifications/email",
+      "file": "src/app/api/notifications/email/route.ts",
+      "sha256": "0c1b921ab06bd6708d739097dafde21d50e4485206cb0b1c8cfdfdad23cf2524",
+      "methods": [
+        {
+          "method": "POST",
+          "line": 30,
+          "directGuardMarkers": [
+            "getAuthUser("
+          ],
+          "boundary": "SERVER_ADMIN"
+        }
+      ],
+      "boundary": "SERVER_ADMIN",
+      "guards": [
+        {
+          "line": 6,
+          "source": "import { SUPER_ADMIN_EMAIL } from '@/lib/utils/constants';"
+        },
+        {
+          "line": 26,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        },
+        {
+          "line": 38,
+          "source": "if (user.email !== SUPER_ADMIN_EMAIL) {"
+        }
+      ],
+      "identityFilters": [],
+      "storage": [],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/notifications/preferences",
+      "file": "src/app/api/notifications/preferences/route.ts",
+      "sha256": "a0991f65f4b2b12ec23112a4b7a1f57ba9f8c10abfc1697a0c2840320d67810d",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 6,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "SERVER_USER"
+        },
+        {
+          "method": "PATCH",
+          "line": 42,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "SERVER_USER"
+        }
+      ],
+      "boundary": "SERVER_USER",
+      "guards": [
+        {
+          "line": 9,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        },
+        {
+          "line": 45,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 13,
+          "source": ".select('*').eq('user_id', user.id).single();"
+        },
+        {
+          "line": 18,
+          "source": ".insert({ user_id: user.id }).select().single();"
+        },
+        {
+          "line": 54,
+          "source": ".upsert({ user_id: user.id, ...parsed.data }, { onConflict: 'user_id' });"
+        },
+        {
+          "line": 57,
+          "source": ".select('*').eq('user_id', user.id).single();"
+        }
+      ],
+      "storage": [
+        "notification_preferences"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": false
+    },
+    {
+      "path": "/api/notifications",
+      "file": "src/app/api/notifications/route.ts",
+      "sha256": "df8a5d1c2e4c6b7966bea804db0199f7554c669bcd012f748715af54f71323fe",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 27,
+          "directGuardMarkers": [
+            "getAuthClient(",
+            "getUser("
+          ],
+          "boundary": "SERVER_USER"
+        },
+        {
+          "method": "PATCH",
+          "line": 59,
+          "directGuardMarkers": [
+            "getAuthClient(",
+            "getUser("
+          ],
+          "boundary": "SERVER_USER"
+        }
+      ],
+      "boundary": "SERVER_USER",
+      "guards": [
+        {
+          "line": 30,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        },
+        {
+          "line": 62,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 38,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 69,
+          "source": "let query = supabase.from('notifications').update({ read: true }).eq('user_id', user.id);"
+        }
+      ],
+      "storage": [
+        "notifications"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/onboarding/complete",
+      "file": "src/app/api/onboarding/complete/route.ts",
+      "sha256": "b578bfcbfcf71d3b1be97f40fdca4e261db2d70957d6f03cb2c3992ace6d81ed",
+      "methods": [
+        {
+          "method": "POST",
+          "line": 17,
+          "directGuardMarkers": [
+            "getAuthUser("
+          ],
+          "boundary": "SERVER_USER"
+        }
+      ],
+      "boundary": "SERVER_USER",
+      "guards": [
+        {
+          "line": 13,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 39,
+          "source": ".eq('id', user.id)"
+        }
+      ],
+      "storage": [
+        "profiles"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/paper/trades/[id]/close",
+      "file": "src/app/api/paper/trades/[id]/close/route.ts",
+      "sha256": "0fcfafb8de6d83f66cdd64463fcba9d44010fc043cebbaca495b6a892a1baa3d",
+      "methods": [
+        {
+          "method": "POST",
+          "line": 27,
+          "directGuardMarkers": [
+            "getAuthClient(",
+            "getUser("
+          ],
+          "boundary": "SERVER_USER"
+        }
+      ],
+      "boundary": "SERVER_USER",
+      "guards": [
+        {
+          "line": 34,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 42,
+          "source": ".eq('id', id)"
+        },
+        {
+          "line": 43,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 44,
+          "source": ".eq('is_paper_trade', true)"
+        },
+        {
+          "line": 89,
+          "source": ".eq('id', id)"
+        },
+        {
+          "line": 90,
+          "source": ".eq('user_id', user.id)"
+        }
+      ],
+      "storage": [
+        "trades"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/paper/trades",
+      "file": "src/app/api/paper/trades/route.ts",
+      "sha256": "86613e33ee9be32c1d380fdf956f634596c09ecb61ddf4a637c5aa44b4ef2d77",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 33,
+          "directGuardMarkers": [
+            "getAuthClient(",
+            "getUser("
+          ],
+          "boundary": "SERVER_USER"
+        },
+        {
+          "method": "POST",
+          "line": 90,
+          "directGuardMarkers": [
+            "getAuthClient(",
+            "getUser("
+          ],
+          "boundary": "SERVER_USER"
+        }
+      ],
+      "boundary": "SERVER_USER",
+      "guards": [
+        {
+          "line": 36,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        },
+        {
+          "line": 93,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 44,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 45,
+          "source": ".eq('is_paper_trade', true)"
+        },
+        {
+          "line": 101,
+          "source": ".eq('id', user.id)"
+        },
+        {
+          "line": 122,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 123,
+          "source": ".eq('is_paper_trade', true)"
+        },
+        {
+          "line": 124,
+          "source": ".eq('status', 'open');"
+        },
+        {
+          "line": 154,
+          "source": "user_id: user.id,"
+        },
+        {
+          "line": 159,
+          "source": "is_paper_trade: true,"
+        }
+      ],
+      "storage": [
+        "trades",
+        "profiles"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/partner/coach",
+      "file": "src/app/api/partner/coach/route.ts",
+      "sha256": "9de6eaf48237fdfe517a704e53ce6f5e14c54e623b276de3b0d412a4ce3185ec",
+      "methods": [
+        {
+          "method": "POST",
+          "line": 39,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "NIYAMA_403"
+        }
+      ],
+      "boundary": "NIYAMA_403",
+      "guards": [
+        {
+          "line": 47,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 65,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 78,
+          "source": ".eq('partner_id', partner.id)"
+        },
+        {
+          "line": 79,
+          "source": ".eq('role', 'user')"
+        },
+        {
+          "line": 90,
+          "source": ".eq('partner_id', partner.id)"
+        }
+      ],
+      "storage": [
+        "partners",
+        "partner_coach_messages"
+      ],
+      "evidence": "LOCAL_MIDDLEWARE_AND_NEXT_MATCHER_SYNTHETIC",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/partner/commissions",
+      "file": "src/app/api/partner/commissions/route.ts",
+      "sha256": "cc0b687fd4cbecc7d0b177a5118f9bdf9c54a882050c09d79f34ef31d932eef6",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 10,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "NIYAMA_403"
+        }
+      ],
+      "boundary": "NIYAMA_403",
+      "guards": [
+        {
+          "line": 18,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 29,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 39,
+          "source": ".eq('partner_id', partner.id)"
+        }
+      ],
+      "storage": [
+        "partners",
+        "partner_commissions"
+      ],
+      "evidence": "LOCAL_MIDDLEWARE_AND_NEXT_MATCHER_SYNTHETIC",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/partner/payouts",
+      "file": "src/app/api/partner/payouts/route.ts",
+      "sha256": "d1c192fb482b85abcd6a1288b27bbbf6475779468a77c96ab9c837125c06598f",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 15,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "NIYAMA_403"
+        },
+        {
+          "method": "POST",
+          "line": 53,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "NIYAMA_403"
+        }
+      ],
+      "boundary": "NIYAMA_403",
+      "guards": [
+        {
+          "line": 23,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        },
+        {
+          "line": 61,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 32,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 42,
+          "source": ".eq('partner_id', partner.id)"
+        },
+        {
+          "line": 78,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 97,
+          "source": ".eq('partner_id', partner.id)"
+        },
+        {
+          "line": 98,
+          "source": ".eq('status', 'pending')"
+        },
+        {
+          "line": 129,
+          "source": ".eq('id', partner.id);"
+        }
+      ],
+      "storage": [
+        "partners",
+        "partner_payouts"
+      ],
+      "evidence": "LOCAL_MIDDLEWARE_AND_NEXT_MATCHER_SYNTHETIC",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/partner/qr/[code]",
+      "file": "src/app/api/partner/qr/[code]/route.ts",
+      "sha256": "c483073ac1412830aaa90d7690f2ecaf5336139f7745940601bac83b3e3e3bbb",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 4,
+          "directGuardMarkers": [],
+          "boundary": "NIYAMA_403"
+        }
+      ],
+      "boundary": "NIYAMA_403",
+      "guards": [],
+      "identityFilters": [],
+      "storage": [],
+      "evidence": "LOCAL_MIDDLEWARE_AND_NEXT_MATCHER_SYNTHETIC",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/partner/register",
+      "file": "src/app/api/partner/register/route.ts",
+      "sha256": "61396668a34ffe1612b97c265fd8da1cf690c1cb00866ea2b890929d3519881c",
+      "methods": [
+        {
+          "method": "POST",
+          "line": 39,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "NIYAMA_403"
+        }
+      ],
+      "boundary": "NIYAMA_403",
+      "guards": [
+        {
+          "line": 47,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 35,
+          "source": "website_url: z.string().url().optional().or(z.literal('')),"
+        },
+        {
+          "line": 65,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 80,
+          "source": ".eq('code', code)"
+        },
+        {
+          "line": 90,
+          "source": ".eq('slug', slug)"
+        },
+        {
+          "line": 100,
+          "source": "user_id: user.id,"
+        }
+      ],
+      "storage": [
+        "partners"
+      ],
+      "evidence": "LOCAL_MIDDLEWARE_AND_NEXT_MATCHER_SYNTHETIC",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/partner/scan",
+      "file": "src/app/api/partner/scan/route.ts",
+      "sha256": "0121a7527edd505c16f94fbd3f27f33b9758be7f2ff9ac93b4c45d897f654bce",
+      "methods": [
+        {
+          "method": "POST",
+          "line": 14,
+          "directGuardMarkers": [],
+          "boundary": "NIYAMA_403"
+        }
+      ],
+      "boundary": "NIYAMA_403",
+      "guards": [],
+      "identityFilters": [
+        {
+          "line": 29,
+          "source": ".eq('code', code)"
+        },
+        {
+          "line": 50,
+          "source": ".eq('code', code)"
+        },
+        {
+          "line": 51,
+          "source": ".eq('ip_address', ip)"
+        },
+        {
+          "line": 63,
+          "source": ".eq('code', code)"
+        },
+        {
+          "line": 91,
+          "source": ".eq('id', partner.id)"
+        },
+        {
+          "line": 98,
+          "source": ".eq('id', partner.id);"
+        }
+      ],
+      "storage": [
+        "partners",
+        "partner_scans"
+      ],
+      "evidence": "LOCAL_MIDDLEWARE_AND_NEXT_MATCHER_SYNTHETIC",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/partner/stats",
+      "file": "src/app/api/partner/stats/route.ts",
+      "sha256": "b92834013593c7d958792814604c8588a9f0001f17210983bdeeb85c50b06a96",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 10,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "NIYAMA_403"
+        }
+      ],
+      "boundary": "NIYAMA_403",
+      "guards": [
+        {
+          "line": 18,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 29,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 46,
+          "source": ".eq('partner_id', partner.id)"
+        },
+        {
+          "line": 53,
+          "source": ".eq('partner_id', partner.id)"
+        },
+        {
+          "line": 60,
+          "source": ".eq('partner_id', partner.id)"
+        },
+        {
+          "line": 73,
+          "source": ".eq('partner_id', partner.id)"
+        },
+        {
+          "line": 74,
+          "source": ".eq('status', 'pending');"
+        }
+      ],
+      "storage": [
+        "partners",
+        "partner_scans",
+        "partner_referrals",
+        "partner_commissions"
+      ],
+      "evidence": "LOCAL_MIDDLEWARE_AND_NEXT_MATCHER_SYNTHETIC",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/phase",
+      "file": "src/app/api/phase/route.ts",
+      "sha256": "6f62f9c08bfd779a129c231439bc81b17e826c927f99f3d91979da7fe209229b",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 6,
+          "directGuardMarkers": [],
+          "boundary": "PUBLIC"
+        }
+      ],
+      "boundary": "PUBLIC",
+      "guards": [],
+      "identityFilters": [],
+      "storage": [],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": false
+    },
+    {
+      "path": "/api/points",
+      "file": "src/app/api/points/route.ts",
+      "sha256": "04fb7d153bcb30ba7f80ffa5bb86da9266ecda8fd1591f70b56a3cc8120d3b72",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 6,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "SERVER_USER"
+        },
+        {
+          "method": "POST",
+          "line": 40,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "SERVER_USER"
+        }
+      ],
+      "boundary": "SERVER_USER",
+      "guards": [
+        {
+          "line": 9,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        },
+        {
+          "line": 43,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 13,
+          "source": "supabase.schema('midas').from('profiles').select('purama_points, purama_points_lifetime, streak_multiplier').eq('id', user.id).single(),"
+        },
+        {
+          "line": 14,
+          "source": "supabase.schema('midas').from('point_transactions').select('*').eq('user_id', user.id).order('created_at', { ascending: false }).limit(50),"
+        },
+        {
+          "line": 59,
+          "source": ".eq('id', user.id)"
+        },
+        {
+          "line": 66,
+          "source": "user_id: user.id,"
+        },
+        {
+          "line": 78,
+          "source": ".eq('id', user.id);"
+        }
+      ],
+      "storage": [
+        "profiles",
+        "point_transactions"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": false
+    },
+    {
+      "path": "/api/ranking",
+      "file": "src/app/api/ranking/route.ts",
+      "sha256": "ce9355e1432deb3c311e8576f9bb367c7f1fcdcbcfea161ddb92306d4adc2fd0",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 26,
+          "directGuardMarkers": [
+            "getAuthClient(",
+            "getUser("
+          ],
+          "boundary": "SERVER_USER"
+        }
+      ],
+      "boundary": "SERVER_USER",
+      "guards": [
+        {
+          "line": 29,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 43,
+          "source": ".eq('month', currentMonth)"
+        },
+        {
+          "line": 44,
+          "source": ".eq('year', currentYear)"
+        },
+        {
+          "line": 75,
+          "source": ".eq('ranking_contest_id', currentRanking.id)"
+        },
+        {
+          "line": 97,
+          "source": ".eq('ranking_contest_id', currentRanking.id)"
+        },
+        {
+          "line": 98,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 119,
+          "source": ".eq('status', 'completed')"
+        }
+      ],
+      "storage": [
+        "ranking_contests",
+        "portfolio_rankings"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/referral/reward",
+      "file": "src/app/api/referral/reward/route.ts",
+      "sha256": "ded153d379a38e73431813b70e679f0a719c5c780bb96290b6ad935040585e0a",
+      "methods": [
+        {
+          "method": "POST",
+          "line": 32,
+          "directGuardMarkers": [
+            "getAuthUser("
+          ],
+          "boundary": "NIYAMA_403"
+        }
+      ],
+      "boundary": "NIYAMA_403",
+      "guards": [
+        {
+          "line": 6,
+          "source": "import { SUPER_ADMIN_EMAIL } from '@/lib/utils/constants';"
+        },
+        {
+          "line": 28,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        },
+        {
+          "line": 40,
+          "source": "if (user.email !== SUPER_ADMIN_EMAIL) {"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 57,
+          "source": ".eq('id', referralId)"
+        },
+        {
+          "line": 80,
+          "source": ".eq('id', referralId);"
+        }
+      ],
+      "storage": [
+        "referrals"
+      ],
+      "evidence": "LOCAL_MIDDLEWARE_AND_NEXT_MATCHER_SYNTHETIC",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/referral/stats",
+      "file": "src/app/api/referral/stats/route.ts",
+      "sha256": "9401e8a962b1ff9da2209cc39bb2b1095f183682b69e936a8b4a06860d7cc1cf",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 28,
+          "directGuardMarkers": [
+            "getAuthUser("
+          ],
+          "boundary": "NIYAMA_403"
+        }
+      ],
+      "boundary": "NIYAMA_403",
+      "guards": [
+        {
+          "line": 24,
+          "source": "} = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 39,
+          "source": ".eq('referrer_id', user.id);"
+        }
+      ],
+      "storage": [
+        "referrals"
+      ],
+      "evidence": "LOCAL_MIDDLEWARE_AND_NEXT_MATCHER_SYNTHETIC",
+      "hasRawErrorResponsePattern": false
+    },
+    {
+      "path": "/api/referral/track",
+      "file": "src/app/api/referral/track/route.ts",
+      "sha256": "636156eca17c7471ab1af972d30473fd84eb5df82e8b62a2eb10f0d237ccfa35",
+      "methods": [
+        {
+          "method": "POST",
+          "line": 16,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "NIYAMA_403"
+        }
+      ],
+      "boundary": "NIYAMA_403",
+      "guards": [
+        {
+          "line": 25,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 48,
+          "source": ".eq('code', referralCode)"
+        },
+        {
+          "line": 49,
+          "source": ".eq('is_active', true)"
+        },
+        {
+          "line": 65,
+          "source": ".eq('referred_id', referredUserId)"
+        },
+        {
+          "line": 93,
+          "source": ".eq('id', referredUserId);"
+        },
+        {
+          "line": 99,
+          "source": ".eq('id', codeRecord.id);"
+        }
+      ],
+      "storage": [
+        "referral_codes",
+        "referrals",
+        "profiles"
+      ],
+      "evidence": "LOCAL_MIDDLEWARE_AND_NEXT_MATCHER_SYNTHETIC",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/review-prompt",
+      "file": "src/app/api/review-prompt/route.ts",
+      "sha256": "f8cab224a4214c97bfcc0a3650caefac7697e96b19de992a1480998c0060b12c",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 6,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "NIYAMA_403"
+        },
+        {
+          "method": "POST",
+          "line": 36,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "NIYAMA_403"
+        }
+      ],
+      "boundary": "NIYAMA_403",
+      "guards": [
+        {
+          "line": 9,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        },
+        {
+          "line": 39,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 18,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 49,
+          "source": "user_id: user.id,"
+        },
+        {
+          "line": 57,
+          "source": ".select('purama_points, purama_points_lifetime').eq('id', user.id).single();"
+        },
+        {
+          "line": 62,
+          "source": "}).eq('id', user.id);"
+        },
+        {
+          "line": 65,
+          "source": "user_id: user.id, amount: pointsGiven, type: 'earn', source: 'review',"
+        }
+      ],
+      "storage": [
+        "review_prompts",
+        "profiles",
+        "point_transactions"
+      ],
+      "evidence": "LOCAL_MIDDLEWARE_AND_NEXT_MATCHER_SYNTHETIC",
+      "hasRawErrorResponsePattern": false
+    },
+    {
+      "path": "/api/setup",
+      "file": "src/app/api/setup/route.ts",
+      "sha256": "1042e0c2c7a9779355353f56f8fbee39f0417476e254de3b27f68482a0f5b55c",
+      "methods": [
+        {
+          "method": "POST",
+          "line": 8,
+          "directGuardMarkers": [],
+          "boundary": "CRON_BEARER"
+        }
+      ],
+      "boundary": "CRON_BEARER",
+      "guards": [
+        {
+          "line": 17,
+          "source": "if (authHeader !== `Bearer ${setupSecret}`) {"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 124,
+          "source": "is_paper_trade BOOLEAN DEFAULT FALSE,"
+        }
+      ],
+      "storage": [],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": false
+    },
+    {
+      "path": "/api/share",
+      "file": "src/app/api/share/route.ts",
+      "sha256": "071d680ad83c541895926d161eef8e50afa12685b16a2490ef355a60ce892098",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 6,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "SERVER_USER"
+        },
+        {
+          "method": "POST",
+          "line": 49,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "SERVER_USER"
+        }
+      ],
+      "boundary": "SERVER_USER",
+      "guards": [
+        {
+          "line": 9,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        },
+        {
+          "line": 52,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 16,
+          "source": "supabase.schema('midas').from('social_shares').select('id', { count: 'exact', head: true }).eq('user_id', user.id),"
+        },
+        {
+          "line": 17,
+          "source": "supabase.schema('midas').from('social_shares').select('id', { count: 'exact', head: true }).eq('user_id', user.id).gte('shared_at', today.toISOString()),"
+        },
+        {
+          "line": 18,
+          "source": "supabase.schema('midas').from('profiles').select('referral_code, streak, purama_points').eq('id', user.id).single(),"
+        },
+        {
+          "line": 64,
+          "source": ".eq('user_id', user.id).gte('shared_at', today.toISOString());"
+        },
+        {
+          "line": 71,
+          "source": ".select('referral_code, streak, purama_points, purama_points_lifetime').eq('id', user.id).single();"
+        },
+        {
+          "line": 88,
+          "source": "user_id: user.id,"
+        },
+        {
+          "line": 100,
+          "source": "}).eq('id', user.id);"
+        },
+        {
+          "line": 103,
+          "source": "user_id: user.id, amount: totalPoints, type: 'earn', source: 'share',"
+        }
+      ],
+      "storage": [
+        "social_shares",
+        "profiles",
+        "point_transactions"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": false
+    },
+    {
+      "path": "/api/signals/generate",
+      "file": "src/app/api/signals/generate/route.ts",
+      "sha256": "f37da79333f24cb8e92285be2c13eed695a28480b1de93c3a03a8e47ee069c80",
+      "methods": [
+        {
+          "method": "POST",
+          "line": 7,
+          "directGuardMarkers": [
+            "assertCronAuth("
+          ],
+          "boundary": "NIYAMA_403"
+        }
+      ],
+      "boundary": "NIYAMA_403",
+      "guards": [
+        {
+          "line": 9,
+          "source": "const unauthorized = assertCronAuth(request as unknown as NextRequest);"
+        }
+      ],
+      "identityFilters": [],
+      "storage": [],
+      "evidence": "LOCAL_MIDDLEWARE_AND_NEXT_MATCHER_SYNTHETIC",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/signals",
+      "file": "src/app/api/signals/route.ts",
+      "sha256": "fa10c369bc7673852e9081910a162538f0344624ab80038522c53cbbd14c9865",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 21,
+          "directGuardMarkers": [
+            "getAuthUser("
+          ],
+          "boundary": "NIYAMA_403"
+        }
+      ],
+      "boundary": "NIYAMA_403",
+      "guards": [
+        {
+          "line": 17,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 31,
+          "source": ".eq('is_active', true)"
+        }
+      ],
+      "storage": [
+        "signals"
+      ],
+      "evidence": "LOCAL_MIDDLEWARE_AND_NEXT_MATCHER_SYNTHETIC",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/status",
+      "file": "src/app/api/status/route.ts",
+      "sha256": "bc02bb3b181dc216250087cfb8bbd3ccfde8f5a38108bf6ca2b79758988b5c01",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 5,
+          "directGuardMarkers": [],
+          "boundary": "PUBLIC"
+        }
+      ],
+      "boundary": "PUBLIC",
+      "guards": [],
+      "identityFilters": [],
+      "storage": [],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": false
+    },
+    {
+      "path": "/api/stripe/checkout",
+      "file": "src/app/api/stripe/checkout/route.ts",
+      "sha256": "c6660b885ba73ffb24df265c3d8ca0c624986660a40465eca8d5783d8c895a54",
+      "methods": [
+        {
+          "method": "POST",
+          "line": 60,
+          "directGuardMarkers": [
+            "getAuthUser("
+          ],
+          "boundary": "NIYAMA_403"
+        }
+      ],
+      "boundary": "NIYAMA_403",
+      "guards": [
+        {
+          "line": 56,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 86,
+          "source": ".eq('id', user.id)"
+        },
+        {
+          "line": 100,
+          "source": "user_id: user.id,"
+        },
+        {
+          "line": 111,
+          "source": ".eq('id', user.id);"
+        },
+        {
+          "line": 118,
+          "source": "user_id: user.id,"
+        },
+        {
+          "line": 162,
+          "source": "user_id: user.id,"
+        }
+      ],
+      "storage": [
+        "profiles",
+        "cross_promos"
+      ],
+      "evidence": "LOCAL_MIDDLEWARE_AND_NEXT_MATCHER_SYNTHETIC",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/stripe/portal",
+      "file": "src/app/api/stripe/portal/route.ts",
+      "sha256": "2d1906e71dcefc1c5e9d35c322b02bfe4ced5163ad546503ff3c5ae48b387f23",
+      "methods": [
+        {
+          "method": "POST",
+          "line": 26,
+          "directGuardMarkers": [
+            "getAuthUser("
+          ],
+          "boundary": "SERVER_USER"
+        }
+      ],
+      "boundary": "SERVER_USER",
+      "guards": [
+        {
+          "line": 22,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 45,
+          "source": ".eq('id', user.id)"
+        }
+      ],
+      "storage": [
+        "profiles"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/stripe/retention/annual",
+      "file": "src/app/api/stripe/retention/annual/route.ts",
+      "sha256": "903f1a9d83071ea431beb42d537fee4a559b8ab8c838a62f0539f5da23f6b344",
+      "methods": [
+        {
+          "method": "POST",
+          "line": 5,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "NIYAMA_403"
+        }
+      ],
+      "boundary": "NIYAMA_403",
+      "guards": [
+        {
+          "line": 8,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [],
+      "storage": [],
+      "evidence": "LOCAL_MIDDLEWARE_AND_NEXT_MATCHER_SYNTHETIC",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/stripe/retention/cancel",
+      "file": "src/app/api/stripe/retention/cancel/route.ts",
+      "sha256": "8094fa8a486f193a3d074c14e854f7ebfc84c40022fb953eeab578d7dd16fccb",
+      "methods": [
+        {
+          "method": "POST",
+          "line": 5,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "NIYAMA_403"
+        }
+      ],
+      "boundary": "NIYAMA_403",
+      "guards": [
+        {
+          "line": 8,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [],
+      "storage": [],
+      "evidence": "LOCAL_MIDDLEWARE_AND_NEXT_MATCHER_SYNTHETIC",
+      "hasRawErrorResponsePattern": false
+    },
+    {
+      "path": "/api/stripe/retention/discount50",
+      "file": "src/app/api/stripe/retention/discount50/route.ts",
+      "sha256": "71200fd0f0edfcfd200914af0f8d96a17896bffa77d04cebee67212b957ded20",
+      "methods": [
+        {
+          "method": "POST",
+          "line": 5,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "NIYAMA_403"
+        }
+      ],
+      "boundary": "NIYAMA_403",
+      "guards": [
+        {
+          "line": 8,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [],
+      "storage": [],
+      "evidence": "LOCAL_MIDDLEWARE_AND_NEXT_MATCHER_SYNTHETIC",
+      "hasRawErrorResponsePattern": false
+    },
+    {
+      "path": "/api/stripe/retention/eligibility",
+      "file": "src/app/api/stripe/retention/eligibility/route.ts",
+      "sha256": "058b04875c1097c4727bf52640966f4b7440b3ab03826efda59d15632d6fba5e",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 6,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "NIYAMA_403"
+        }
+      ],
+      "boundary": "NIYAMA_403",
+      "guards": [
+        {
+          "line": 9,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [],
+      "storage": [],
+      "evidence": "LOCAL_MIDDLEWARE_AND_NEXT_MATCHER_SYNTHETIC",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/stripe/retention/palier",
+      "file": "src/app/api/stripe/retention/palier/route.ts",
+      "sha256": "0075a661becca3723f4096b407ed5470c2f69b361220b30bfae7f71e3355b97e",
+      "methods": [
+        {
+          "method": "POST",
+          "line": 5,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "NIYAMA_403"
+        }
+      ],
+      "boundary": "NIYAMA_403",
+      "guards": [
+        {
+          "line": 8,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [],
+      "storage": [],
+      "evidence": "LOCAL_MIDDLEWARE_AND_NEXT_MATCHER_SYNTHETIC",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/stripe/retention/pause",
+      "file": "src/app/api/stripe/retention/pause/route.ts",
+      "sha256": "8ad0157588432bb23c1c008e30a103e1ba1b4eef621e0f89ea4d6d57ad704a91",
+      "methods": [
+        {
+          "method": "POST",
+          "line": 5,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "NIYAMA_403"
+        }
+      ],
+      "boundary": "NIYAMA_403",
+      "guards": [
+        {
+          "line": 8,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [],
+      "storage": [],
+      "evidence": "LOCAL_MIDDLEWARE_AND_NEXT_MATCHER_SYNTHETIC",
+      "hasRawErrorResponsePattern": false
+    },
+    {
+      "path": "/api/stripe/webhook",
+      "file": "src/app/api/stripe/webhook/route.ts",
+      "sha256": "5e15fda00b68cb30953d17bbf02b6b164c2ac9119b5321edea7c8b66fa105ea4",
+      "methods": [
+        {
+          "method": "POST",
+          "line": 22,
+          "directGuardMarkers": [
+            "constructEvent("
+          ],
+          "boundary": "SIGNED_WEBHOOK"
+        }
+      ],
+      "boundary": "SIGNED_WEBHOOK",
+      "guards": [
+        {
+          "line": 41,
+          "source": "event = stripe.webhooks.constructEvent(rawBody, signature, webhookSecret);"
+        }
+      ],
+      "identityFilters": [],
+      "storage": [],
+      "evidence": "LOCAL_DIRECT_HANDLER_SYNTHETIC",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/tax/[year]/pdf",
+      "file": "src/app/api/tax/[year]/pdf/route.ts",
+      "sha256": "5c4562f0ae6549470cc62f880ed32a12af098ac6ed4becb46da06ee854af28de",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 28,
+          "directGuardMarkers": [
+            "getAuthClient(",
+            "getUser("
+          ],
+          "boundary": "NIYAMA_403"
+        }
+      ],
+      "boundary": "NIYAMA_403",
+      "guards": [
+        {
+          "line": 40,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 50,
+          "source": ".select('id, pair, side, entry_price, exit_price, quantity, pnl, fees, status, opened_at, closed_at, is_paper_trade')"
+        },
+        {
+          "line": 51,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 52,
+          "source": ".or(`is_paper_trade.is.null,is_paper_trade.eq.false`)"
+        }
+      ],
+      "storage": [
+        "trades"
+      ],
+      "evidence": "LOCAL_MIDDLEWARE_AND_NEXT_MATCHER_SYNTHETIC",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/tax/[year]",
+      "file": "src/app/api/tax/[year]/route.ts",
+      "sha256": "3cc161d5f3498e9df9b810f8ea37af4946ccd56511f1a845b72969340c47de68",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 27,
+          "directGuardMarkers": [
+            "getAuthClient(",
+            "getUser("
+          ],
+          "boundary": "NIYAMA_403"
+        }
+      ],
+      "boundary": "NIYAMA_403",
+      "guards": [
+        {
+          "line": 39,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 49,
+          "source": ".select('id, pair, side, entry_price, exit_price, quantity, pnl, fees, status, opened_at, closed_at, is_paper_trade')"
+        },
+        {
+          "line": 50,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 51,
+          "source": ".or(`is_paper_trade.is.null,is_paper_trade.eq.false`)"
+        }
+      ],
+      "storage": [
+        "trades"
+      ],
+      "evidence": "LOCAL_MIDDLEWARE_AND_NEXT_MATCHER_SYNTHETIC",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/trade/close",
+      "file": "src/app/api/trade/close/route.ts",
+      "sha256": "3b8cb15faf37f008dc0c0ac4cf34be590b780e13a2f175d5e3509a57a0312615",
+      "methods": [
+        {
+          "method": "POST",
+          "line": 30,
+          "directGuardMarkers": [
+            "getAuthUser("
+          ],
+          "boundary": "NIYAMA_403"
+        }
+      ],
+      "boundary": "NIYAMA_403",
+      "guards": [
+        {
+          "line": 26,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 50,
+          "source": ".eq('id', tradeId)"
+        },
+        {
+          "line": 51,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 72,
+          "source": "if (!trade.is_paper_trade) {"
+        },
+        {
+          "line": 111,
+          "source": ".eq('id', tradeId)"
+        },
+        {
+          "line": 112,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 113,
+          "source": ".eq('status', 'open')"
+        }
+      ],
+      "storage": [
+        "trades"
+      ],
+      "evidence": "LOCAL_MIDDLEWARE_AND_NEXT_MATCHER_SYNTHETIC",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/trade/execute",
+      "file": "src/app/api/trade/execute/route.ts",
+      "sha256": "58399bbbdbdea50bfda499a8cb24ddfbc6d8e4e2a21f9f1d16c20388e4c864f1",
+      "methods": [
+        {
+          "method": "POST",
+          "line": 40,
+          "directGuardMarkers": [
+            "getAuthUser("
+          ],
+          "boundary": "NIYAMA_403"
+        }
+      ],
+      "boundary": "NIYAMA_403",
+      "guards": [
+        {
+          "line": 36,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 69,
+          "source": ".eq('id', user.id)"
+        },
+        {
+          "line": 84,
+          "source": ".eq('id', exchangeConnectionId)"
+        },
+        {
+          "line": 85,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 103,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 104,
+          "source": ".eq('status', 'open');"
+        }
+      ],
+      "storage": [
+        "profiles",
+        "exchange_connections",
+        "trades"
+      ],
+      "evidence": "LOCAL_MIDDLEWARE_AND_NEXT_MATCHER_SYNTHETIC",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/trade/history",
+      "file": "src/app/api/trade/history/route.ts",
+      "sha256": "ff1692c72473e499276c962b6c926abdb2f9f0983f5d31c741fcb3583720700c",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 29,
+          "directGuardMarkers": [
+            "getAuthUser("
+          ],
+          "boundary": "NIYAMA_403"
+        }
+      ],
+      "boundary": "NIYAMA_403",
+      "guards": [
+        {
+          "line": 25,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 55,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 60,
+          "source": "query = query.eq('status', status);"
+        },
+        {
+          "line": 64,
+          "source": "query = query.eq('pair', pair);"
+        }
+      ],
+      "storage": [
+        "trades"
+      ],
+      "evidence": "LOCAL_MIDDLEWARE_AND_NEXT_MATCHER_SYNTHETIC",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/trust",
+      "file": "src/app/api/trust/route.ts",
+      "sha256": "448b3adfd96cf069994d26c55af20dab220c8686eb1590ef9493a94a4745bf37",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 26,
+          "directGuardMarkers": [
+            "getAuthUser("
+          ],
+          "boundary": "SERVER_USER"
+        }
+      ],
+      "boundary": "SERVER_USER",
+      "guards": [
+        {
+          "line": 13,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 39,
+          "source": ".eq('id', user.id)"
+        },
+        {
+          "line": 68,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 69,
+          "source": ".eq('status', 'closed');"
+        }
+      ],
+      "storage": [
+        "profiles",
+        "trades"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/wallet/balance",
+      "file": "src/app/api/wallet/balance/route.ts",
+      "sha256": "d3f151fb9548e755a504437e69d01c48ec886a360a87416dcdf1c6eacc5ed86e",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 40,
+          "directGuardMarkers": [
+            "getAuthUser("
+          ],
+          "boundary": "SERVER_USER"
+        }
+      ],
+      "boundary": "SERVER_USER",
+      "guards": [
+        {
+          "line": 36,
+          "source": "} = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 54,
+          "source": "p_user_id: user.id,"
+        }
+      ],
+      "storage": [],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/wallet/card-waitlist",
+      "file": "src/app/api/wallet/card-waitlist/route.ts",
+      "sha256": "9448ad364ca0846ae9f3214a29ae17aaba1b4809736517d3f9494b5321147819",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 27,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "SERVER_USER"
+        },
+        {
+          "method": "POST",
+          "line": 47,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "SERVER_USER"
+        }
+      ],
+      "boundary": "SERVER_USER",
+      "guards": [
+        {
+          "line": 16,
+          "source": "async function getUser() {"
+        },
+        {
+          "line": 23,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        },
+        {
+          "line": 33,
+          "source": "const user = await getUser();"
+        },
+        {
+          "line": 48,
+          "source": "const user = await getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 39,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 54,
+          "source": ".upsert({ user_id: user.id, app_id: 'midas' }, { onConflict: 'user_id' });"
+        }
+      ],
+      "storage": [
+        "card_waitlist"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/wallet/prime",
+      "file": "src/app/api/wallet/prime/route.ts",
+      "sha256": "18196bbc2283d23c28c2d269677299ae11648e1bc02a73d8f913436ab9152630",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 8,
+          "directGuardMarkers": [
+            "getUser("
+          ],
+          "boundary": "NIYAMA_403"
+        }
+      ],
+      "boundary": "NIYAMA_403",
+      "guards": [
+        {
+          "line": 21,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 27,
+          "source": ".eq('id', user.id)"
+        },
+        {
+          "line": 33,
+          "source": ".eq('user_id', user.id)"
+        }
+      ],
+      "storage": [
+        "profiles",
+        "prime_tranches"
+      ],
+      "evidence": "LOCAL_MIDDLEWARE_AND_NEXT_MATCHER_SYNTHETIC",
+      "hasRawErrorResponsePattern": false
+    },
+    {
+      "path": "/api/wallet",
+      "file": "src/app/api/wallet/route.ts",
+      "sha256": "cc2047f184e5efa5fdb3e98fa380a0ea5d12384619c1214db7c2110b3686779e",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 26,
+          "directGuardMarkers": [
+            "getAuthClient(",
+            "getUser("
+          ],
+          "boundary": "SERVER_USER"
+        }
+      ],
+      "boundary": "SERVER_USER",
+      "guards": [
+        {
+          "line": 29,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 39,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 45,
+          "source": ".insert({ user_id: user.id, balance: 0, currency: 'EUR' })"
+        },
+        {
+          "line": 55,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 63,
+          "source": ".eq('user_id', user.id)"
+        }
+      ],
+      "storage": [
+        "wallets",
+        "wallet_transactions",
+        "withdrawal_requests"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/wallet/withdraw",
+      "file": "src/app/api/wallet/withdraw/route.ts",
+      "sha256": "2169de724b6766959da5aa6b8abeb11ba67e921ca64d07d2c200398c28dc64a0",
+      "methods": [
+        {
+          "method": "POST",
+          "line": 44,
+          "directGuardMarkers": [
+            "getAuthClient(",
+            "getUser("
+          ],
+          "boundary": "NIYAMA_403"
+        }
+      ],
+      "boundary": "NIYAMA_403",
+      "guards": [
+        {
+          "line": 47,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 79,
+          "source": ".eq('id', user.id)"
+        },
+        {
+          "line": 98,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 109,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 110,
+          "source": ".eq('status', 'pending')"
+        },
+        {
+          "line": 122,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 123,
+          "source": ".eq('balance', wallet.balance)"
+        },
+        {
+          "line": 133,
+          "source": "user_id: user.id,"
+        },
+        {
+          "line": 143,
+          "source": ".insert({ user_id: user.id, amount, iban })"
+        },
+        {
+          "line": 153,
+          "source": ".eq('user_id', user.id);"
+        }
+      ],
+      "storage": [
+        "profiles",
+        "wallets",
+        "withdrawal_requests",
+        "wallet_transactions"
+      ],
+      "evidence": "LOCAL_MIDDLEWARE_AND_NEXT_MATCHER_SYNTHETIC",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/wealth/card",
+      "file": "src/app/api/wealth/card/route.ts",
+      "sha256": "4b8d11b64df5a692efcf34fad3fbdaa22463b85076e7a483f5a45340b3aef8fa",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 35,
+          "directGuardMarkers": [
+            "getAuthUser("
+          ],
+          "boundary": "NIYAMA_403"
+        },
+        {
+          "method": "POST",
+          "line": 74,
+          "directGuardMarkers": [
+            "getAuthUser("
+          ],
+          "boundary": "NIYAMA_403"
+        }
+      ],
+      "boundary": "NIYAMA_403",
+      "guards": [
+        {
+          "line": 22,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 47,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 53,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 97,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 107,
+          "source": "user_id: user.id,"
+        },
+        {
+          "line": 122,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 123,
+          "source": ".eq('wallet_type', 'principal')"
+        },
+        {
+          "line": 130,
+          "source": "user_id: user.id,"
+        },
+        {
+          "line": 141,
+          "source": "user_id: user.id,"
+        }
+      ],
+      "storage": [
+        "purama_cards",
+        "card_transactions",
+        "smart_wallets"
+      ],
+      "evidence": "LOCAL_MIDDLEWARE_AND_NEXT_MATCHER_SYNTHETIC",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/wealth/nature",
+      "file": "src/app/api/wealth/nature/route.ts",
+      "sha256": "691792413ab9bf00a0f194b7f74054164f1025df386de0c1de019c20d5e64a29",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 33,
+          "directGuardMarkers": [
+            "getAuthUser("
+          ],
+          "boundary": "NIYAMA_403"
+        },
+        {
+          "method": "POST",
+          "line": 72,
+          "directGuardMarkers": [
+            "getAuthUser("
+          ],
+          "boundary": "NIYAMA_403"
+        }
+      ],
+      "boundary": "NIYAMA_403",
+      "guards": [
+        {
+          "line": 20,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 47,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 101,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 115,
+          "source": "user_id: user.id,"
+        },
+        {
+          "line": 125,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 126,
+          "source": ".eq('wallet_type', 'principal')"
+        },
+        {
+          "line": 132,
+          "source": "user_id: user.id,"
+        }
+      ],
+      "storage": [
+        "nature_activities",
+        "smart_wallets"
+      ],
+      "evidence": "LOCAL_MIDDLEWARE_AND_NEXT_MATCHER_SYNTHETIC",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/wealth",
+      "file": "src/app/api/wealth/route.ts",
+      "sha256": "445705f1b5e99ae1fa38681e1999b956c35c6de0f9a19f836b48622baede4367",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 28,
+          "directGuardMarkers": [
+            "getAuthUser("
+          ],
+          "boundary": "NIYAMA_403"
+        }
+      ],
+      "boundary": "NIYAMA_403",
+      "guards": [
+        {
+          "line": 15,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 41,
+          "source": ".eq('user_id', user.id);"
+        },
+        {
+          "line": 55,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 62,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 78,
+          "source": ".eq('user_id', user.id);"
+        }
+      ],
+      "storage": [
+        "smart_wallets",
+        "purama_cards",
+        "nature_activities",
+        "wealth_earnings"
+      ],
+      "evidence": "LOCAL_MIDDLEWARE_AND_NEXT_MATCHER_SYNTHETIC",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/wealth/split",
+      "file": "src/app/api/wealth/split/route.ts",
+      "sha256": "a4ad14286a5e394e5b3ea98581d03f42ddfb15db2dda87b95baed76d8e0c87c0",
+      "methods": [
+        {
+          "method": "POST",
+          "line": 35,
+          "directGuardMarkers": [
+            "getAuthUser("
+          ],
+          "boundary": "NIYAMA_403"
+        }
+      ],
+      "boundary": "NIYAMA_403",
+      "guards": [
+        {
+          "line": 22,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 55,
+          "source": ".eq('user_id', user.id);"
+        },
+        {
+          "line": 76,
+          "source": "user_id: user.id,"
+        },
+        {
+          "line": 86,
+          "source": "user_id: user.id,"
+        },
+        {
+          "line": 97,
+          "source": "user_id: user.id,"
+        }
+      ],
+      "storage": [
+        "smart_wallets",
+        "wealth_transactions",
+        "wealth_earnings"
+      ],
+      "evidence": "LOCAL_MIDDLEWARE_AND_NEXT_MATCHER_SYNTHETIC",
+      "hasRawErrorResponsePattern": true
+    },
+    {
+      "path": "/api/wrapped",
+      "file": "src/app/api/wrapped/route.ts",
+      "sha256": "d5c3b7e1174ca5a09c96f2e077d9e8f2415ca16e4ccea318489e080a181b3716",
+      "methods": [
+        {
+          "method": "GET",
+          "line": 25,
+          "directGuardMarkers": [
+            "getAuthUser("
+          ],
+          "boundary": "SERVER_USER"
+        }
+      ],
+      "boundary": "SERVER_USER",
+      "guards": [
+        {
+          "line": 13,
+          "source": "const { data: { user } } = await supabase.auth.getUser();"
+        }
+      ],
+      "identityFilters": [
+        {
+          "line": 40,
+          "source": ".eq('user_id', user.id)"
+        },
+        {
+          "line": 77,
+          "source": ".eq('id', user.id)"
+        },
+        {
+          "line": 84,
+          "source": ".eq('user_id', user.id)"
+        }
+      ],
+      "storage": [
+        "trades",
+        "profiles",
+        "user_achievements"
+      ],
+      "evidence": "SOURCE_ONLY",
+      "hasRawErrorResponsePattern": true
+    }
+  ],
+  "clientClosure": {
+    "roots": 271,
+    "reachable": 313,
+    "privateEnvironment": [],
+    "serverImports": [],
+    "dynamicImports": [],
+    "limitations": "Literal local TS/JS import closure only; external package internals, nonliteral resolution and compiled chunks are not certified."
+  }
+}

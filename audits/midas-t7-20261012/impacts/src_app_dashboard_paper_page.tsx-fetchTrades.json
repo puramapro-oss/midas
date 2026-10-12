@@ -1,0 +1,73 @@
+{
+  "target": {
+    "id": "Function:src/app/dashboard/paper/page.tsx:PaperTradingPage.fetchTrades@32:2",
+    "name": "fetchTrades",
+    "type": "Function",
+    "filePath": "src/app/dashboard/paper/page.tsx"
+  },
+  "direction": "upstream",
+  "impactedCount": 2,
+  "risk": "LOW",
+  "riskSharedAxes": "LOW",
+  "riskScale": {
+    "comparableAcrossKinds": true,
+    "unusedAxes": []
+  },
+  "epistemic": "exact",
+  "summary": {
+    "direct": 2,
+    "processes_affected": 1,
+    "modules_affected": 1
+  },
+  "byDepthCounts": {
+    "1": 2
+  },
+  "affected_processes": [
+    {
+      "name": "PaperTradingPage",
+      "type": "Function",
+      "filePath": "src/app/dashboard/paper/page.tsx",
+      "affected_process_count": 1,
+      "total_hits": 1,
+      "earliest_broken_step": 1
+    }
+  ],
+  "affected_modules": [
+    {
+      "name": "Kyc",
+      "hits": 2,
+      "impact": "direct"
+    }
+  ],
+  "byDepth": {
+    "1": [
+      {
+        "depth": 1,
+        "id": "Function:src/app/dashboard/paper/page.tsx:PaperTradingPage",
+        "name": "PaperTradingPage",
+        "filePath": "src/app/dashboard/paper/page.tsx",
+        "relationType": "CALLS",
+        "confidence": 0.8,
+        "processes": [
+          {
+            "id": "proc_209_papertradingpage",
+            "label": "PaperTradingPage → Cn",
+            "processType": "cross_community",
+            "step": 1
+          }
+        ]
+      },
+      {
+        "depth": 1,
+        "id": "Function:src/app/dashboard/paper/page.tsx:PaperTradingPage.handleClosePosition@57:2",
+        "name": "handleClosePosition",
+        "filePath": "src/app/dashboard/paper/page.tsx",
+        "relationType": "CALLS",
+        "confidence": 0.8,
+        "processes": []
+      }
+    ]
+  }
+}
+
+  GitNexus Impact (1.6.12)

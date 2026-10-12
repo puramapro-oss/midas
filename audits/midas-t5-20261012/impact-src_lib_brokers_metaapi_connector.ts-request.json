@@ -1,0 +1,120 @@
+{
+  "target": {
+    "id": "Method:src/lib/brokers/metaapi/connector.ts:MetaApiConnector.request#1",
+    "name": "request",
+    "type": "Method",
+    "filePath": "src/lib/brokers/metaapi/connector.ts"
+  },
+  "direction": "upstream",
+  "impactedCount": 8,
+  "risk": "LOW",
+  "riskSharedAxes": "LOW",
+  "riskScale": {
+    "comparableAcrossKinds": true,
+    "unusedAxes": []
+  },
+  "epistemic": "exact",
+  "summary": {
+    "direct": 3,
+    "processes_affected": 0,
+    "modules_affected": 2
+  },
+  "byDepthCounts": {
+    "1": 3,
+    "2": 4,
+    "3": 1
+  },
+  "affected_processes": [],
+  "affected_modules": [
+    {
+      "name": "Brokers",
+      "hits": 5,
+      "impact": "direct"
+    },
+    {
+      "name": "Metaapi",
+      "hits": 3,
+      "impact": "direct"
+    }
+  ],
+  "byDepth": {
+    "1": [
+      {
+        "depth": 1,
+        "id": "Method:src/lib/brokers/metaapi/connector.ts:MetaApiConnector.getAccountSnapshot#0",
+        "name": "getAccountSnapshot",
+        "filePath": "src/lib/brokers/metaapi/connector.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": []
+      },
+      {
+        "depth": 1,
+        "id": "Method:src/lib/brokers/metaapi/connector.ts:MetaApiConnector.getMarketSnapshot#1",
+        "name": "getMarketSnapshot",
+        "filePath": "src/lib/brokers/metaapi/connector.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": []
+      },
+      {
+        "depth": 1,
+        "id": "Method:src/lib/brokers/metaapi/connector.ts:MetaApiConnector.validateCredentials#0",
+        "name": "validateCredentials",
+        "filePath": "src/lib/brokers/metaapi/connector.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": []
+      }
+    ],
+    "2": [
+      {
+        "depth": 2,
+        "id": "Method:src/lib/brokers/metaapi/connector.ts:MetaApiConnector.connect#0",
+        "name": "connect",
+        "filePath": "src/lib/brokers/metaapi/connector.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": []
+      },
+      {
+        "depth": 2,
+        "id": "Method:src/lib/brokers/metaapi/connector.ts:MetaApiConnector.constructor#2",
+        "name": "constructor",
+        "filePath": "src/lib/brokers/metaapi/connector.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": []
+      },
+      {
+        "depth": 2,
+        "id": "Method:src/lib/brokers/metaapi/connector.ts:MetaApiConnector.getPositions#0",
+        "name": "getPositions",
+        "filePath": "src/lib/brokers/metaapi/connector.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": []
+      },
+      {
+        "depth": 2,
+        "id": "Method:src/lib/brokers/metaapi/connector.ts:MetaApiConnector.placeOrder#1",
+        "name": "placeOrder",
+        "filePath": "src/lib/brokers/metaapi/connector.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": []
+      }
+    ],
+    "3": [
+      {
+        "depth": 3,
+        "id": "Method:src/lib/brokers/metaapi/connector.ts:MetaApiConnector.closePosition#1",
+        "name": "closePosition",
+        "filePath": "src/lib/brokers/metaapi/connector.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": []
+      }
+    ]
+  }
+}

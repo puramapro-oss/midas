@@ -1,6 +1,8 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
+import { MotionConfig, useReducedMotion } from 'framer-motion';
 import { useRouter } from 'next/navigation';
 import dynamic from 'next/dynamic';
 import Sidebar from '@/components/layout/Sidebar';
@@ -44,16 +46,22 @@ const SubconsciousEngine = dynamic(() => import('@/components/shared/Subconsciou
 });
 
 export default function DashboardShell({ children }: { children: React.ReactNode }) {
-  const { profile, loading, user } = useAuth();
+  const auth = useAuth();
+  if (!auth.user) return <main id="contenu-principal" className="p-6 text-white" role={auth.loading ? 'status' : 'alert'}>
+    {auth.loading ? 'Vérification de la session…' : <>Session expirée. <Link href="/login" className="underline">Se reconnecter</Link></>}
+  </main>;
+  return <MotionConfig reducedMotion="user"><DashboardSession key={auth.user.id} auth={auth}>{children}</DashboardSession></MotionConfig>;
+}
+
+function DashboardSession({ children, auth }: { children: React.ReactNode; auth: ReturnType<typeof useAuth> }) {
+  const { profile, loading, user } = auth;
+  const reduceMotion = useReducedMotion();
   const router = useRouter();
   const [chatOpen, setChatOpen] = useState(false);
   const [showTutorial, setShowTutorial] = useState(false);
-  const [tutorialChecked, setTutorialChecked] = useState(false);
   const [showIntro, setShowIntro] = useState(() => {
-    if (typeof window !== 'undefined' && !localStorage.getItem('midas-intro-seen')) {
-      return true;
-    }
-    return false;
+    try { return typeof window !== 'undefined' && !localStorage.getItem('midas-intro-seen'); }
+    catch { return false; }
   });
 
   // Redirect to onboarding if not completed
@@ -63,37 +71,33 @@ export default function DashboardShell({ children }: { children: React.ReactNode
     }
   }, [loading, profile, router]);
 
-  // Check tutorial status (read directly from DB since Profile type may not have field yet on server)
   useEffect(() => {
-    if (!loading && profile && profile.onboarding_completed && user && !tutorialChecked) {
-      void (async () => {
-        setTutorialChecked(true);
-        const supabase = createClient();
-        const { data } = await supabase
-          .from('profiles')
-          .select('tutorial_completed')
-          .eq('id', user.id)
-          .single();
-        if (data && !data.tutorial_completed) {
-          // Small delay to let dashboard render first
-          setTimeout(() => setShowTutorial(true), 1500);
+    if (loading || !profile?.onboarding_completed || !user) return;
+    let cancelled = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    void (async () => {
+      try {
+        const { data, error } = await createClient().from('profiles').select('tutorial_completed').eq('id', user.id).single();
+        if (!cancelled && !error && data && !data.tutorial_completed) {
+          timer = setTimeout(() => { if (!cancelled) setShowTutorial(true); }, 1500);
         }
-      })();
-    }
-  }, [loading, profile, user, tutorialChecked]);
+      } catch { /* Optional tutorial unavailable; no confirmation inferred. */ }
+    })();
+    return () => { cancelled = true; clearTimeout(timer); };
+  }, [loading, profile?.onboarding_completed, user]);
 
   return (
     <div className="trading relative min-h-screen bg-[var(--bg-primary)] text-white flex" data-testid="dashboard-layout">
       {/* Ambient particles */}
       <div className="fixed inset-0 z-0 pointer-events-none" aria-hidden="true">
-        <ParticleBackground variant="dashboard" />
+        {!reduceMotion && <ParticleBackground variant="dashboard" />}
       </div>
 
       {/* Sidebar — desktop only */}
       <Sidebar />
 
       {/* Subliminal empowering words */}
-      <SubconsciousEngine />
+      {!reduceMotion && <SubconsciousEngine />}
 
       {/* Main content area */}
       <div className="relative z-10 flex-1 flex flex-col min-h-screen min-w-0">
@@ -132,7 +136,7 @@ export default function DashboardShell({ children }: { children: React.ReactNode
       )}
 
       {/* Cinematic intro — first visit only */}
-      {showIntro && (
+      {showIntro && !reduceMotion && (
         <CinematicIntro onComplete={() => setShowIntro(false)} />
       )}
     </div>

@@ -1,0 +1,10 @@
+src/app/dashboard/backtesting/BacktestResults.tsx(51,17): error TS18047: 'result.win_rate' is possibly 'null'.
+src/app/dashboard/backtesting/BacktestResults.tsx(59,14): error TS18047: 'result.sharpe_ratio' is possibly 'null'.
+src/app/dashboard/backtesting/BacktestResults.tsx(60,12): error TS18047: 'result.sharpe_ratio' is possibly 'null'.
+src/app/dashboard/backtesting/BacktestResults.tsx(60,55): error TS18047: 'result.sharpe_ratio' is possibly 'null'.
+src/app/dashboard/backtesting/BacktestResults.tsx(62,14): error TS18047: 'result.sharpe_ratio' is possibly 'null'.
+src/app/dashboard/backtesting/BacktestResults.tsx(63,11): error TS18047: 'result.sharpe_ratio' is possibly 'null'.
+src/app/dashboard/backtesting/BacktestResults.tsx(68,30): error TS18047: 'result.profit_factor' is possibly 'null'.
+src/app/dashboard/backtesting/BacktestResults.tsx(162,18): error TS18047: 'result.profit_factor' is possibly 'null'.
+
+EXIT=2

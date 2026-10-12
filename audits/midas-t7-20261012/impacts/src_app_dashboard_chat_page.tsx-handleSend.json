@@ -1,0 +1,48 @@
+{
+  "target": {
+    "id": "Function:src/app/dashboard/chat/page.tsx:ChatPage.handleSend@57:2",
+    "name": "handleSend",
+    "type": "Function",
+    "filePath": "src/app/dashboard/chat/page.tsx"
+  },
+  "direction": "upstream",
+  "impactedCount": 1,
+  "risk": "LOW",
+  "riskSharedAxes": "LOW",
+  "riskScale": {
+    "comparableAcrossKinds": true,
+    "unusedAxes": []
+  },
+  "epistemic": "exact",
+  "summary": {
+    "direct": 1,
+    "processes_affected": 0,
+    "modules_affected": 1
+  },
+  "byDepthCounts": {
+    "1": 1
+  },
+  "affected_processes": [],
+  "affected_modules": [
+    {
+      "name": "Chat",
+      "hits": 1,
+      "impact": "direct"
+    }
+  ],
+  "byDepth": {
+    "1": [
+      {
+        "depth": 1,
+        "id": "Function:src/app/dashboard/chat/page.tsx:ChatPage.handleKeyDown@120:2",
+        "name": "handleKeyDown",
+        "filePath": "src/app/dashboard/chat/page.tsx",
+        "relationType": "CALLS",
+        "confidence": 0.8,
+        "processes": []
+      }
+    ]
+  }
+}
+
+  GitNexus Impact (1.6.12)

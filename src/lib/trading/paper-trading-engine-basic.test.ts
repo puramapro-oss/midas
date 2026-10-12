@@ -1,298 +1,43 @@
-// =============================================================================
-// MIDAS — Paper Trading Engine Tests (Basic Validation)
-// Validates slippage, price validation, and DB error handling
-// =============================================================================
-
+// The SQL suite checks buy/sell slippage and atomic trade/audit/receipt writes.
+// This suite checks the actual service wrapper rather than duplicating SQL math.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import type { CoordinatorDecision } from '@/lib/agents/types';
+const operationId = 'abcdefab-cdef-4abc-8def-abcdefabcdef';
+const decision: CoordinatorDecision = { action: 'buy', pair: 'BTC/USDT', entry_price: 100,
+  stop_loss: 95, take_profit: 110, position_size_pct: 1, confidence: 0.8, composite_score: 0.7,
+  risk_reward_ratio: 2, strategy: 'manual', reasoning: 'test', agent_results: [], approved_by_shield: false, created_at: Date.now() };
 
-// Narrow type for fake Supabase client used in these tests
-interface FakeSupabaseInsertChain {
-  select: () => {
-    single: () => Promise<{ data: { id: string } | null; error: { message: string } | null }>;
-  };
+for (const [label, change] of [ ['hold', { action: 'hold' }], ['zero', { entry_price: 0 }], ['negative', { entry_price: -1 }] ] as const) {
+  test(`executePaperTrade rejects ${label} before persistence`, async t => {
+    t.mock.module('@/lib/supabase/server', { exports: { createServiceClient: () => { throw new Error('must not read'); } } });
+    const { executePaperTrade } = await import(`./paper-trading-engine.ts?case=${label}`);
+    const result = await executePaperTrade({ ...decision, ...change }, 'user-123', { operationId });
+    assert.equal(result.success, false); assert.equal(result.state, 'not_executed'); assert.equal(result.executed_quantity, 0);
+  });
 }
-
-interface FakeSupabaseClient {
-  from: (table: string) => {
-    select?: () => {
-      eq: () => {
-        single: () => Promise<{ data: { paper_capital: number } | null; error: null }>;
-      };
-    };
-    insert?: (data: Record<string, unknown>) => FakeSupabaseInsertChain;
-  };
-  rpc?: (fn: string, args: Record<string, unknown>) => {
-    single: () => Promise<{ data: { id: string } | null; error: { message: string; code?: string } | null }>;
-  };
+for (const side of ['buy', 'sell'] as const) {
+  test(`executePaperTrade forwards ${side} intent and preserves the atomic receipt`, async t => {
+    const receipt = { success: true, trade_id: 'trade-1', order_id: `PAPER-${operationId}`, operation_id: operationId,
+      executed_price: side === 'buy' ? 100.05 : 99.95, executed_quantity: 0.99950024, fees: 0.1,
+      slippage_pct: 0.05, is_paper: true, error: null, timestamp: Date.now(), state: 'paper_executed', audit_status: 'recorded' };
+    const request = { ...decision, action: side, stop_loss: side === 'buy' ? 95 : 105, take_profit: side === 'buy' ? 110 : 90 };
+    let calls = 0;
+    t.mock.module('@/lib/supabase/server', { exports: { createServiceClient: () => ({ rpc: async (name: string, args: Record<string, unknown>) => {
+      calls++; assert.equal(name, 'midas_execute_paper_trade'); assert.equal(args.p_operation_id, operationId);
+      assert.deepEqual(args.p_decision, request); assert.equal(args.p_quote_amount, 100);
+      return { data: receipt, error: null };
+    } }) } });
+    const { executePaperTrade } = await import(`./paper-trading-engine.ts?case=${side}`);
+    assert.deepEqual(await executePaperTrade(request, 'user-123', { operationId, quoteAmount: 100 }), receipt);
+    assert.equal(calls, 1);
+  });
 }
-
-test('executePaperTrade: hold action is rejected', async (t) => {
-  t.mock.module('@/lib/supabase/server', {
-    exports: { createServiceClient: () => ({}) },
-  });
-
-  const mod = await import(`./paper-trading-engine?case=${1}`);
-  const decision: CoordinatorDecision = {
-    action: 'hold',
-    pair: 'BTC/USDT',
-    entry_price: 50000,
-    stop_loss: 49000,
-    take_profit: 52000,
-    position_size_pct: 2,
-    strategy: 'smart-entry',
-    confidence: 0.8,
-    reasoning: 'test',
-    composite_score: 70,
-    risk_reward_ratio: 2,
-    agent_results: [],
-    approved_by_shield: true,
-    created_at: Date.now(),
-  };
-
-  const result = await mod.executePaperTrade(decision, 'user-123');
-
-  assert.equal(result.success, false);
-  assert.equal(result.error, 'Cannot execute paper trade for hold action');
-  assert.equal(result.trade_id, null);
-  assert.equal(result.executed_quantity, 0);
-});
-
-test('executePaperTrade: buy slippage increases executed price', async (t) => {
-  const fakeClient: FakeSupabaseClient = {
-    from: (_table: string) => ({
-      select: () => ({
-        eq: () => ({
-          single: async () => ({ data: { paper_capital: 10000 }, error: null }),
-        }),
-      }),
-      insert: (_data: Record<string, unknown>) => {
-        return {
-          select: () => ({
-            single: async () => ({ data: { id: 'trade-1' }, error: null }),
-          }),
-        };
-      },
-    }),
-    rpc: (_fn: string, _args: Record<string, unknown>) => ({
-      single: async () => ({ data: { id: 'trade-1' }, error: null }),
-    }),
-  };
-
-  t.mock.module('@/lib/supabase/server', {
-    exports: { createServiceClient: () => fakeClient },
-  });
-
-  const mod = await import(`./paper-trading-engine?case=${2}`);
-  const decision: CoordinatorDecision = {
-    action: 'buy',
-    pair: 'BTC/USDT',
-    entry_price: 50000,
-    stop_loss: 49000,
-    take_profit: 52000,
-    position_size_pct: 2,
-    strategy: 'smart-entry',
-    confidence: 0.8,
-    reasoning: 'test buy',
-    composite_score: 70,
-    risk_reward_ratio: 2,
-    agent_results: [],
-    approved_by_shield: true,
-    created_at: Date.now(),
-  };
-
-  const result = await mod.executePaperTrade(decision, 'user-123');
-
-  assert.equal(result.success, true);
-  // Buy slippage should INCREASE price (slippageDirection = 1)
-  assert.ok(result.executed_price > decision.entry_price, `Expected executed price > entry price for buy, got ${result.executed_price} vs ${decision.entry_price}`);
-  assert.ok(result.slippage_pct >= 0.01 && result.slippage_pct <= 0.15);
-});
-
-test('executePaperTrade: sell slippage decreases executed price', async (t) => {
-  const fakeClient: FakeSupabaseClient = {
-    from: (_table: string) => ({
-      select: () => ({
-        eq: () => ({
-          single: async () => ({ data: { paper_capital: 10000 }, error: null }),
-        }),
-      }),
-      insert: (_data: Record<string, unknown>) => {
-        return {
-          select: () => ({
-            single: async () => ({ data: { id: 'trade-2' }, error: null }),
-          }),
-        };
-      },
-    }),
-    rpc: (_fn: string, _args: Record<string, unknown>) => ({
-      single: async () => ({ data: { id: 'trade-2' }, error: null }),
-    }),
-  };
-
-  t.mock.module('@/lib/supabase/server', {
-    exports: { createServiceClient: () => fakeClient },
-  });
-
-  const mod = await import(`./paper-trading-engine?case=${3}`);
-  const decision: CoordinatorDecision = {
-    action: 'sell',
-    pair: 'BTC/USDT',
-    entry_price: 50000,
-    stop_loss: 51000,
-    take_profit: 48000,
-    position_size_pct: 2,
-    strategy: 'smart-entry',
-    confidence: 0.8,
-    reasoning: 'test sell',
-    composite_score: 70,
-    risk_reward_ratio: 2,
-    agent_results: [],
-    approved_by_shield: true,
-    created_at: Date.now(),
-  };
-
-  const result = await mod.executePaperTrade(decision, 'user-123');
-
-  assert.equal(result.success, true);
-  // Sell slippage should DECREASE price (slippageDirection = -1)
-  assert.ok(result.executed_price < decision.entry_price, `Expected executed price < entry price for sell, got ${result.executed_price} vs ${decision.entry_price}`);
-});
-
-test('executePaperTrade: zero entry_price causes zero quantity rejection', async (t) => {
-  const fakeClient = {
-    from: () => ({
-      select: () => ({
-        eq: () => ({
-          single: async () => ({ data: { paper_capital: 10000 }, error: null }),
-        }),
-      }),
-    }),
-  };
-
-  t.mock.module('@/lib/supabase/server', {
-    exports: { createServiceClient: () => fakeClient },
-  });
-
-  const mod = await import(`./paper-trading-engine?case=${4}`);
-  const decision: CoordinatorDecision = {
-    action: 'buy',
-    pair: 'BTC/USDT',
-    entry_price: 0,
-    stop_loss: 0,
-    take_profit: 0,
-    position_size_pct: 2,
-    strategy: 'smart-entry',
-    confidence: 0.8,
-    reasoning: 'test',
-    composite_score: 70,
-    risk_reward_ratio: 2,
-    agent_results: [],
-    approved_by_shield: true,
-    created_at: Date.now(),
-  };
-
-  const result = await mod.executePaperTrade(decision, 'user-123');
-
-  assert.equal(result.success, false);
-  assert.equal(result.error, 'Invalid entry price: 0');
-  assert.equal(result.executed_quantity, 0);
-});
-
-test('executePaperTrade: negative entry_price causes zero quantity rejection', async (t) => {
-  const fakeClient = {
-    from: () => ({
-      select: () => ({
-        eq: () => ({
-          single: async () => ({ data: { paper_capital: 10000 }, error: null }),
-        }),
-      }),
-    }),
-  };
-
-  t.mock.module('@/lib/supabase/server', {
-    exports: { createServiceClient: () => fakeClient },
-  });
-
-  const mod = await import(`./paper-trading-engine?case=${5}`);
-  const decision: CoordinatorDecision = {
-    action: 'buy',
-    pair: 'BTC/USDT',
-    entry_price: -50000,
-    stop_loss: 0,
-    take_profit: 0,
-    position_size_pct: 2,
-    strategy: 'smart-entry',
-    confidence: 0.8,
-    reasoning: 'test',
-    composite_score: 70,
-    risk_reward_ratio: 2,
-    agent_results: [],
-    approved_by_shield: true,
-    created_at: Date.now(),
-  };
-
-  const result = await mod.executePaperTrade(decision, 'user-123');
-
-  assert.equal(result.success, false);
-  assert.equal(result.error, 'Invalid entry price: -50000');
-});
-
-test('executePaperTrade: DB insert failure is handled gracefully', async (t) => {
-  const fakeClient = {
-    from: (table: string) => {
-      if (table === 'trading_settings') {
-        return {
-          select: () => ({
-            eq: () => ({
-              single: async () => ({ data: { paper_capital: 10000 }, error: null }),
-            }),
-          }),
-        };
-      }
-      // trades table
-      return {
-        insert: () => ({
-          select: () => ({
-            single: async () => ({ data: null, error: { message: 'DB constraint violation' } }),
-          }),
-        }),
-      };
-    },
-    rpc: (_fn: string, _args: Record<string, unknown>) => ({
-      single: async () => ({ data: null, error: { message: 'DB constraint violation' } }),
-    }),
-  };
-
-  t.mock.module('@/lib/supabase/server', {
-    exports: { createServiceClient: () => fakeClient },
-  });
-
-  const mod = await import(`./paper-trading-engine?case=${6}`);
-  const decision: CoordinatorDecision = {
-    action: 'buy',
-    pair: 'BTC/USDT',
-    entry_price: 50000,
-    stop_loss: 49000,
-    take_profit: 52000,
-    position_size_pct: 2,
-    strategy: 'smart-entry',
-    confidence: 0.8,
-    reasoning: 'test',
-    composite_score: 70,
-    risk_reward_ratio: 2,
-    agent_results: [],
-    approved_by_shield: true,
-    created_at: Date.now(),
-  };
-
-  const result = await mod.executePaperTrade(decision, 'user-123');
-
-  assert.equal(result.success, false);
-  assert.ok(result.error?.includes('Failed to save paper trade'));
-  assert.ok(result.error?.includes('DB constraint violation'));
-  // Trade was calculated but not saved
-  assert.ok(result.executed_quantity > 0);
-  assert.equal(result.trade_id, null);
+test('a database or transport failure reports an unknown outcome without a fictitious fill', async t => {
+  t.mock.module('@/lib/supabase/server', { exports: { createServiceClient: () => ({ rpc: async () => ({ data: null, error: { message: 'private database detail' } }) }) } });
+  const { executePaperTrade } = await import(`./paper-trading-engine.ts?${'case=database-error'}`);
+  const result = await executePaperTrade(decision, 'user-123', { operationId });
+  assert.equal(result.state, 'reconciliation_required'); assert.equal(result.audit_status, 'unknown');
+  assert.equal(result.operation_id, operationId); assert.equal(result.trade_id, null); assert.equal(result.executed_quantity, 0);
+  assert.equal(result.error?.includes('private database'), false);
 });

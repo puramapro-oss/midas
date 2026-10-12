@@ -62,15 +62,14 @@ const CACHE_MAX_AGE = 3600; // 1 hour — pairs rarely change
 export async function GET() {
   try {
     return NextResponse.json(
-      { pairs: SUPPORTED_PAIRS },
+      { pairs: SUPPORTED_PAIRS, source: 'static_catalog', availability: 'UNVERIFIED', executable: false },
       {
         headers: {
           'Cache-Control': `public, s-maxage=${CACHE_MAX_AGE}, stale-while-revalidate=${CACHE_MAX_AGE * 2}`,
         },
       }
     );
-  } catch (error) {
-    const message = error instanceof Error ? error.message : 'Erreur interne';
-    return NextResponse.json({ error: message }, { status: 500 });
+  } catch {
+    return NextResponse.json({ error: 'Catalogue indisponible' }, { status: 500 });
   }
 }

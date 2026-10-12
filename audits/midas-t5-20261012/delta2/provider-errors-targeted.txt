@@ -1,0 +1,52 @@
+TAP version 13
+# (node:49044) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/data/provider-errors.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:49044) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+# (node:49044) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+# Subtest: CoinGecko: refus, timeout non coopératif, annulation et aucun relais
+ok 1 - CoinGecko: refus, timeout non coopératif, annulation et aucun relais
+  ---
+  duration_ms: 43.037459
+  type: 'test'
+  ...
+# Subtest: FearGreed: refus, timeout non coopératif, annulation et aucun relais
+ok 2 - FearGreed: refus, timeout non coopératif, annulation et aucun relais
+  ---
+  duration_ms: 21.608708
+  type: 'test'
+  ...
+# Subtest: CoinMarketCap: refus, timeout non coopératif, annulation et aucun relais
+ok 3 - CoinMarketCap: refus, timeout non coopératif, annulation et aucun relais
+  ---
+  duration_ms: 22.212625
+  type: 'test'
+  ...
+# Subtest: Etherscan: refus, timeout non coopératif, annulation et aucun relais
+ok 4 - Etherscan: refus, timeout non coopératif, annulation et aucun relais
+  ---
+  duration_ms: 22.212958
+  type: 'test'
+  ...
+# Subtest: DeFiLlama: refus, timeout non coopératif, annulation et aucun relais
+ok 5 - DeFiLlama: refus, timeout non coopératif, annulation et aucun relais
+  ---
+  duration_ms: 22.156417
+  type: 'test'
+  ...
+# Subtest: le statut 202 reste accepté mais résultat inconnu, jamais confirmation fournisseur
+ok 6 - le statut 202 reste accepté mais résultat inconnu, jamais confirmation fournisseur
+  ---
+  duration_ms: 1.020458
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 226.0685

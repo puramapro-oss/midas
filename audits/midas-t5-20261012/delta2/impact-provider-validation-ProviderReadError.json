@@ -1,0 +1,9 @@
+{
+  "error": "Target 'ProviderReadError' not found",
+  "target": {
+    "name": "ProviderReadError"
+  },
+  "direction": "upstream",
+  "impactedCount": null,
+  "risk": "UNKNOWN"
+}

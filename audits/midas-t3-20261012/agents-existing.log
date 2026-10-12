@@ -1,0 +1,122 @@
+(node:30107) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/agents/execution-agent-scoring.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:30107) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+✔ Excellent R/R (>= 2.0) receives score >= 8 and bullish signal (8.691375ms)
+✔ Good R/R (1.5-2.0) receives score 5-7 and bullish signal (2.378083ms)
+✔ Poor R/R (< 1.5) receives score <= 4 and bearish signal (1.768333ms)
+✖ Estimates slippage from recent volatility (high - low) (5.209791ms)
+✖ Recommends maker order for favorable conditions (low volatility, wide spread) (1.592417ms)
+✖ Recommends market order for urgent conditions (high volatility, tight spread) (1.220125ms)
+✔ Returns complete data structure with all required fields (1.450083ms)
+✔ Publishes signals to agent-bus on successful analysis (1.988333ms)
+(node:30108) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/agents/execution-agent-validation.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:30108) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+✔ HOLD action returns neutral signal with confidence 1.0 (8.103625ms)
+✔ Insufficient candles (<5) returns low confidence with warning (2.4215ms)
+✔ Rejects BUY with invalid SL/TP (SL >= entry or TP <= entry) (1.785416ms)
+✔ Rejects SELL with invalid SL/TP (SL <= entry or TP >= entry) (1.292584ms)
+✔ Validates correct BUY parameters and computes R/R (1.154875ms)
+✔ Validates correct SELL parameters and computes R/R (1.126208ms)
+(node:30109) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/agents/risk-agent-shield-l1-l4.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ SHIELD approves a fully valid trade (all 9 levels pass) (10.304458ms)
+✔ SHIELD invariant: approved = criticalFailures===0 AND failedCount<=1 (4.282709ms)
+✔ L1 Drawdown Limit: blocks on excessive daily/weekly/total drawdown (critical) (3.911333ms)
+✔ L2 Position Size: respects regime limits (critical) (2.332667ms)
+✖ L3 Risk/Reward Ratio: enforces 2.0 minimum (high severity) (2.389625ms)
+✔ L4 Daily Limits: blocks when trade or position limits reached (high severity) (2.180959ms)
+(node:30110) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/agents/risk-agent-shield-l5-l9.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ L5 Market Regime: hard blocks crash, cautions on high volatility/strong bear (critical for crash) (10.905041ms)
+✖ L6 Spread Check: tolerates normal ranges, rejects extreme volatility (medium severity) (2.799334ms)
+✔ L7 Signal Quality: enforces minimum composite score and confidence (high severity) (3.99925ms)
+✔ L8 Anti-Manipulation: blocks likely manipulated markets (critical) (1.911334ms)
+✔ L9 Correlation Veto: blocks highly correlated trades (high severity) (2.152209ms)
+✔ SHIELD calculates correct max_position_size_pct based on regime and drawdown (2.725125ms)
+✔ SHIELD assigns correct risk_level based on failures (2.459875ms)
+✔ SHIELD returns correct AgentResult structure (1.695583ms)
+✔ SHIELD signal is neutral when approved, bearish when rejected (1.633833ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 24
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 122.882292
+
+✖ failing tests:
+
+test at src/lib/agents/execution-agent-scoring.test.ts:103:1
+✖ Estimates slippage from recent volatility (high - low) (5.209791ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(result.reasoning.includes('Slippage estimé'))
+  
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/agents/execution-agent-scoring.test.ts:130:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at src/lib/agents/execution-agent-scoring.test.ts:134:1
+✖ Recommends maker order for favorable conditions (low volatility, wide spread) (1.592417ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(result.reasoning.includes('maker') || result.reasoning.includes('limit'))
+  
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/agents/execution-agent-scoring.test.ts:161:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at src/lib/agents/execution-agent-scoring.test.ts:164:1
+✖ Recommends market order for urgent conditions (high volatility, tight spread) (1.220125ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(result.reasoning.includes('market') || result.reasoning.includes('immédiat'))
+  
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/agents/execution-agent-scoring.test.ts:191:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at src/lib/agents/risk-agent-shield-l1-l4.test.ts:161:1
+✖ L3 Risk/Reward Ratio: enforces 2.0 minimum (high severity) (2.389625ms)
+  TypeError: Cannot read properties of undefined (reading 'passed')
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/agents/risk-agent-shield-l1-l4.test.ts:191:35)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at src/lib/agents/risk-agent-shield-l5-l9.test.ts:82:1
+✖ L6 Spread Check: tolerates normal ranges, rejects extreme volatility (medium severity) (2.799334ms)
+  TypeError: Cannot read properties of undefined (reading 'passed')
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/agents/risk-agent-shield-l5-l9.test.ts:93:35)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)

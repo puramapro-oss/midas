@@ -1,0 +1,78 @@
+{
+  "target": {
+    "id": "Method:src/lib/brokers/metaapi/connector.ts:MetaApiConnector.getMarketSnapshot#1",
+    "name": "getMarketSnapshot",
+    "type": "Method",
+    "filePath": "src/lib/brokers/metaapi/connector.ts"
+  },
+  "direction": "upstream",
+  "impactedCount": 3,
+  "risk": "LOW",
+  "riskSharedAxes": "LOW",
+  "riskScale": {
+    "comparableAcrossKinds": true,
+    "unusedAxes": []
+  },
+  "epistemic": "lower-bound",
+  "boundaries": [
+    "getMarketSnapshot is an interface with 6 implementations; callers that bind via the interface (e.g. a DI container or dynamic dispatch) are not traced to the concrete symbol — actual impact may be higher."
+  ],
+  "causes": {
+    "scopeExtractionFiles": 0,
+    "receiverTyping": 0,
+    "dispatchBoundary": 6,
+    "externalBoundary": 0,
+    "undecidedSatisfaction": 0,
+    "callableValueReferences": 0
+  },
+  "summary": {
+    "direct": 2,
+    "processes_affected": 0,
+    "modules_affected": 1
+  },
+  "byDepthCounts": {
+    "1": 2,
+    "2": 1
+  },
+  "affected_processes": [],
+  "affected_modules": [
+    {
+      "name": "Brokers",
+      "hits": 3,
+      "impact": "direct"
+    }
+  ],
+  "byDepth": {
+    "1": [
+      {
+        "depth": 1,
+        "id": "Method:src/lib/brokers/metaapi/connector.ts:MetaApiConnector.getPositions#0",
+        "name": "getPositions",
+        "filePath": "src/lib/brokers/metaapi/connector.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": []
+      },
+      {
+        "depth": 1,
+        "id": "Method:src/lib/brokers/metaapi/connector.ts:MetaApiConnector.placeOrder#1",
+        "name": "placeOrder",
+        "filePath": "src/lib/brokers/metaapi/connector.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": []
+      }
+    ],
+    "2": [
+      {
+        "depth": 2,
+        "id": "Method:src/lib/brokers/metaapi/connector.ts:MetaApiConnector.closePosition#1",
+        "name": "closePosition",
+        "filePath": "src/lib/brokers/metaapi/connector.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": []
+      }
+    ]
+  }
+}

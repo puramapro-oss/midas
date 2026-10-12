@@ -1,0 +1,9 @@
+{
+  "error": "Target 'readJSON' not found",
+  "target": {
+    "name": "readJSON"
+  },
+  "direction": "upstream",
+  "impactedCount": null,
+  "risk": "UNKNOWN"
+}

@@ -1,0 +1,76 @@
+/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node --experimental-strip-types --test src/lib/exchange/candle-contract.test.ts src/lib/exchange/binance-public-contract.test.ts src/lib/exchange/binance-public-history.test.ts src/lib/data/read-transport.test.ts src/lib/exchange/binance-public.test.ts
+(node:42656) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/src/lib/data/read-transport.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ 100 lecteurs partagent un GET, annulation individuelle et résultats isolés (34.031709ms)
+✔ dernier abandon arrête amont; sa réponse tardive ne remplace pas la nouvelle lecture (2.762458ms)
+✔ HTTP 401 terminal, sans relais ni retry immédiat (2.038584ms)
+✔ HTTP 403 terminal, sans relais ni retry immédiat (0.45075ms)
+✔ HTTP 418 terminal, sans relais ni retry immédiat (0.366417ms)
+✔ HTTP 429 terminal, sans relais ni retry immédiat (0.27525ms)
+✔ HTTP 451 terminal, sans relais ni retry immédiat (0.257125ms)
+✔ Retry-After secondes/date, délai écoulé et malformed (0.065ms)
+✔ 5xx retry borné, récupération confirmée et limite ferme (203.17325ms)
+✔ timeout avant headers et pendant JSON reste inconnu; 202 ne confirme pas de résultat (12.131459ms)
+✔ JSON malformé, réseau inconnu, capacité et signal déjà annulé (10.799708ms)
+✔ budgets invalides rejetés avant réseau et auth distincte jamais coalescée (0.567084ms)
+(node:42657) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/src/lib/exchange/binance-public-contract.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ refus 401: aucune autre origine et aucun résultat de substitution (25.193584ms)
+✔ refus 403: aucune autre origine et aucun résultat de substitution (2.061917ms)
+✔ refus 418: aucune autre origine et aucun résultat de substitution (0.271584ms)
+✔ refus 429: aucune autre origine et aucun résultat de substitution (0.251875ms)
+✔ refus 451: aucune autre origine et aucun résultat de substitution (0.283417ms)
+✔ bougies rejetées intégralement: volume invalide (0.709792ms)
+✔ bougies rejetées intégralement: timestamp invalide (0.337083ms)
+✔ bougies rejetées intégralement: doublon (0.298458ms)
+✔ bougies rejetées intégralement: trou (0.742458ms)
+✔ bougies rejetées intégralement: désordre (0.771208ms)
+✔ bougies rejetées intégralement: bougie incomplète (0.74425ms)
+✔ bougies rejetées intégralement: OHLC incohérent (0.264209ms)
+✔ bougie valide: préserver OHLC, volume nul et timestamp fournisseur (0.281792ms)
+(node:42658) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/src/lib/exchange/binance-public-history.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ 1001 bougies: deux pages bornées, ordre, provenance et limites exclusives (41.665958ms)
+✔ pagination partielle, hors bornes ou doublon rejetés; reprise explicite complète (29.103208ms)
+✔ annulation entre pages: aucune lecture de la page suivante (0.464583ms)
+✔ bornes impossibles et symboles injectés rejetés avant réseau (0.225792ms)
+✔ dernière bougie périmée rejetée, requête ferme endTime avant la bougie courante (0.279208ms)
+✔ cotations paper gardent heure exchange, rejettent stale et ne sont pas des fills (0.539084ms)
+✔ CoinGecko seulement explicite: USD, intervalle réel, volume absent et temps converti (0.340042ms)
+(node:42659) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/src/lib/exchange/binance-public.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ binance-public: pairToSymbol preserves explicit base/quote (1.02825ms)
+✔ binance-public: valid controlled data preserves complete values (19.5315ms)
+✔ binance-public: unknown pair refusal keeps requested source and currency (1.118708ms)
+✔ binance-public: NaN/Infinity rejects the entire series without hiding holes (0.908291ms)
+✔ binance-public: timeout bounds an uncooperative fetch and leaves result unknown (13.92875ms)
+✔ binance-public: malformed JSON is an explicit failed result (1.728333ms)
+✔ binance-public: 500 retries twice on the same origin then fails (105.439625ms)
+✔ binance-public: 451 never relays through a proxy or another provider (0.347417ms)
+✔ binance-public: empty success body differs from network uncertainty (0.394458ms)
+✔ binance-public: zero volume remains valid (0.207042ms)
+(node:42660) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/src/lib/exchange/candle-contract.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ fenêtre exclusive arrondie sur bougies entières closes (0.620333ms)
+✔ bornes invalides/futures et limite 5000 (0.152333ms)
+ℹ tests 44
+ℹ suites 0
+ℹ pass 44
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 358.158584
+
+
+EXIT=0

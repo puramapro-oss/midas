@@ -100,7 +100,7 @@ test('Poor R/R (< 1.5) receives score <= 4 and bearish signal', async (t) => {
   assert.ok(result.reasoning.includes('insuffisant'));
 });
 
-test('Estimates slippage from recent volatility (high - low)', async (t) => {
+test('Labels candle-range slippage as a simulation assumption', async (t) => {
   t.mock.module('./agent-bus', {
     exports: {
       publishHeartbeat: async () => {},
@@ -127,11 +127,12 @@ test('Estimates slippage from recent volatility (high - low)', async (t) => {
     candles: highVolatilityCandles,
   });
 
-  assert.ok(result.reasoning.includes('Slippage estimé'));
+  assert.equal((result.data as Record<string, unknown>).price_basis, 'ohlc_simulation');
+  assert.equal((result.data as Record<string, unknown>).executable, false);
   assert.ok(result.reasoning.includes('slippage'));
 });
 
-test('Recommends maker order for favorable conditions (low volatility, wide spread)', async (t) => {
+test('Low volatility cannot justify a maker route or rebate without executable quotes', async (t) => {
   t.mock.module('./agent-bus', {
     exports: {
       publishHeartbeat: async () => {},
@@ -146,6 +147,7 @@ test('Recommends maker order for favorable conditions (low volatility, wide spre
     ...c,
     high: 50010,
     low: 49990,
+    close: 50000,
   }));
 
   const result = await analyzeExecution({
@@ -158,10 +160,11 @@ test('Recommends maker order for favorable conditions (low volatility, wide spre
     candles: lowVolatilityCandles,
   });
 
-  assert.ok(result.reasoning.includes('maker') || result.reasoning.includes('limit'));
+  assert.equal((result.data as Record<string, unknown>).executable, false);
+  assert.ok(!/maker|rebate|-0[.,]025/.test(result.reasoning));
 });
 
-test('Recommends market order for urgent conditions (high volatility, tight spread)', async (t) => {
+test('High candle volatility cannot promise an immediate executable market fill', async (t) => {
   t.mock.module('./agent-bus', {
     exports: {
       publishHeartbeat: async () => {},
@@ -188,7 +191,8 @@ test('Recommends market order for urgent conditions (high volatility, tight spre
     candles: highVolatilityCandles,
   });
 
-  assert.ok(result.reasoning.includes('market') || result.reasoning.includes('immédiat'));
+  assert.equal((result.data as Record<string, unknown>).executable, false);
+  assert.ok(!/ordre market|immédiat/.test(result.reasoning));
 });
 
 test('Returns complete data structure with all required fields', async (t) => {

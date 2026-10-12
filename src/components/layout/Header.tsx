@@ -6,7 +6,6 @@ import { MessageSquare } from 'lucide-react';
 import MidasLogo from './MidasLogo';
 import UserMenu from './UserMenu';
 import NotificationBell from './NotificationBell';
-import PulseDot from '@/components/shared/PulseDot';
 import type { Profile } from '@/types/database';
 
 interface HeaderProps {
@@ -58,7 +57,7 @@ export default function Header({ profile, onOpenChat }: HeaderProps) {
           <MidasLogo size="sm" glow />
         </Link>
         <div className="flex items-center gap-2.5">
-          <PulseDot color="green" label="LIVE" />
+          <span className="text-xs text-[var(--text-secondary)]">Éducation</span>
           <LiveClock />
         </div>
       </div>
@@ -66,6 +65,7 @@ export default function Header({ profile, onOpenChat }: HeaderProps) {
       {/* Right */}
       <div className="flex items-center gap-3">
         <button
+          aria-label="Ouvrir l’assistant IA"
           onClick={onOpenChat}
           className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-[var(--border-default)] text-sm text-[var(--text-secondary)] hover:text-[var(--gold-primary)] hover:border-[var(--gold-primary)]/30 transition-all duration-200"
           data-testid="header-ai-button"

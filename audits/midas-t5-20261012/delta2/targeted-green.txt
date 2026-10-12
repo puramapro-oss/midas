@@ -1,0 +1,116 @@
+TAP version 13
+# (node:47901) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/data/legacy-read-contract.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:47901) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+# (node:47901) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+# Subtest: CoinGecko refuse prix périmé, partiel, autre devise et nombres invalides
+ok 1 - CoinGecko refuse prix périmé, partiel, autre devise et nombres invalides
+  ---
+  duration_ms: 12.385417
+  type: 'test'
+  ...
+# Subtest: CoinGecko marché refuse doublons, mauvais identifiant et prix null
+ok 2 - CoinGecko marché refuse doublons, mauvais identifiant et prix null
+  ---
+  duration_ms: 4.574708
+  type: 'test'
+  ...
+# Subtest: CoinGecko historique conserve dates/volumes, refuse désordre, doublons et hors bornes
+ok 3 - CoinGecko historique conserve dates/volumes, refuse désordre, doublons et hors bornes
+  ---
+  duration_ms: 1.105375
+  type: 'test'
+  ...
+# Subtest: Fear & Greed refuse valeur tronquée, classification inventée, date ancienne et erreur API
+ok 4 - Fear & Greed refuse valeur tronquée, classification inventée, date ancienne et erreur API
+  ---
+  duration_ms: 0.763417
+  type: 'test'
+  ...
+# Subtest: Fear & Greed historique garde ordre fournisseur et refuse jours dupliqués/troués
+ok 5 - Fear & Greed historique garde ordre fournisseur et refuse jours dupliqués/troués
+  ---
+  duration_ms: 0.326167
+  type: 'test'
+  ...
+# Subtest: CoinMarketCap ne substitue pas le premier symbole ni une identité ambiguë
+ok 6 - CoinMarketCap ne substitue pas le premier symbole ni une identité ambiguë
+  ---
+  duration_ms: 0.376416
+  type: 'test'
+  ...
+# Subtest: Etherscan statut 0 et faux résultats ne deviennent jamais un prix ou une liste
+ok 7 - Etherscan statut 0 et faux résultats ne deviennent jamais un prix ou une liste
+  ---
+  duration_ms: 0.383333
+  type: 'test'
+  ...
+# Subtest: Etherscan conserve ETH/USD et ETH/BTC, endpoint Ethereum explicite
+ok 8 - Etherscan conserve ETH/USD et ETH/BTC, endpoint Ethereum explicite
+  ---
+  duration_ms: 0.158792
+  type: 'test'
+  ...
+# Subtest: DeFiLlama variation 7 jours utilise 7 jours réels, pas la septième ligne
+ok 9 - DeFiLlama variation 7 jours utilise 7 jours réels, pas la septième ligne
+  ---
+  duration_ms: 0.157667
+  type: 'test'
+  ...
+# Subtest: DeFiLlama ne fabrique pas TVL zéro ou variation nulle sur historique incomplet
+ok 10 - DeFiLlama ne fabrique pas TVL zéro ou variation nulle sur historique incomplet
+  ---
+  duration_ms: 0.173875
+  type: 'test'
+  ...
+# (node:47902) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/data/read-transport-delta.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 202 Retry-After conserve acceptation inconnue et interdit une nouvelle lecture immédiate
+ok 11 - 202 Retry-After conserve acceptation inconnue et interdit une nouvelle lecture immédiate
+  ---
+  duration_ms: 10.650334
+  type: 'test'
+  ...
+# Subtest: un refus concurrent interrompt aussi les retries 5xx déjà en attente
+ok 12 - un refus concurrent interrompt aussi les retries 5xx déjà en attente
+  ---
+  duration_ms: 102.110166
+  type: 'test'
+  ...
+# Subtest: des délais concurrents ne raccourcissent pas le refus déjà reçu
+ok 13 - des délais concurrents ne raccourcissent pas le refus déjà reçu
+  ---
+  duration_ms: 0.499375
+  type: 'test'
+  ...
+# Subtest: la limite des origines ne laisse pas perdre un nouveau cooldown
+ok 14 - la limite des origines ne laisse pas perdre un nouveau cooldown
+  ---
+  duration_ms: 0.348708
+  type: 'test'
+  ...
+# Subtest: les options envoyées sont figées au moment de la lecture
+ok 15 - les options envoyées sont figées au moment de la lecture
+  ---
+  duration_ms: 1.023125
+  type: 'test'
+  ...
+# Subtest: Retry-After négatif ou date non HTTP ne devient pas un délai écoulé valide
+ok 16 - Retry-After négatif ou date non HTTP ne devient pas un délai écoulé valide
+  ---
+  duration_ms: 0.129
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 192.208834

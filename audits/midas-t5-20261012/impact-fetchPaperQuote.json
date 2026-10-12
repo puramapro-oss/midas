@@ -1,0 +1,9 @@
+{
+  "error": "Target 'fetchPaperQuote' not found",
+  "target": {
+    "name": "fetchPaperQuote"
+  },
+  "direction": "upstream",
+  "impactedCount": null,
+  "risk": "UNKNOWN"
+}

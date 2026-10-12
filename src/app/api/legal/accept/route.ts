@@ -18,34 +18,38 @@ const bodySchema = z.object({
 });
 
 export async function POST(req: NextRequest) {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) return NextResponse.json({ error: 'Connexion requise.' }, { status: 401 });
+  try {
+    const supabase = await createClient();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    if (!user) return NextResponse.json({ error: 'Connexion requise.' }, { status: 401 });
 
-  const json = await req.json().catch(() => null);
-  const parsed = bodySchema.safeParse(json);
-  if (!parsed.success) {
-    return NextResponse.json({ error: 'Requête invalide.' }, { status: 400 });
+    const json = await req.json().catch(() => null);
+    const parsed = bodySchema.safeParse(json);
+    if (!parsed.success) {
+      return NextResponse.json({ error: 'Requête invalide.' }, { status: 400 });
+    }
+
+    const legalDb = getLegalServiceClient();
+    const { error } = await legalDb.from('legal_acceptances').upsert(
+      {
+        user_id: user.id,
+        doc_type: parsed.data.docType,
+        version: CURRENT_LEGAL_VERSIONS[parsed.data.docType],
+        accepted_at: new Date().toISOString(),
+        ip: req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? null,
+        user_agent: req.headers.get('user-agent'),
+      },
+      { onConflict: 'user_id,doc_type' }
+    );
+
+    if (error) {
+      return NextResponse.json({ error: 'Enregistrement impossible.' }, { status: 500 });
+    }
+
+    return NextResponse.json({ ok: true });
+  } catch {
+    return NextResponse.json({ error: 'Enregistrement impossible.' }, { status: 500 });
   }
-
-  const legalDb = getLegalServiceClient();
-  const { error } = await legalDb.from('legal_acceptances').upsert(
-    {
-      user_id: user.id,
-      doc_type: parsed.data.docType,
-      version: CURRENT_LEGAL_VERSIONS[parsed.data.docType],
-      accepted_at: new Date().toISOString(),
-      ip: req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? null,
-      user_agent: req.headers.get('user-agent'),
-    },
-    { onConflict: 'user_id,doc_type' }
-  );
-
-  if (error) {
-    return NextResponse.json({ error: 'Enregistrement impossible.', debug: error.message }, { status: 500 });
-  }
-
-  return NextResponse.json({ ok: true });
 }

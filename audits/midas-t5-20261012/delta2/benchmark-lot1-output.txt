@@ -1,0 +1,404 @@
+(node:50439) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/exchange/binance-public.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+  "proof": "MOCK_ADAPTER_LATENCY_ONLY",
+  "provider_live": false,
+  "timestamp": "2026-10-12T01:33:50.352Z",
+  "environment": {
+    "node": "v24.21.0",
+    "platform": "darwin",
+    "arch": "arm64",
+    "os_release": "25.6.0",
+    "cpu": "Apple M4 Max",
+    "concurrency": 1,
+    "artificial_response_delay_ms": 2,
+    "timeout_ms": 250,
+    "quantile_method": "nearest rank",
+    "warmup": "none; first read included",
+    "scope": "real adapter code with controlled fetch, excludes connect for MetaApi/FundedNext, excludes DNS/TLS/network/provider time"
+  },
+  "results": [
+    {
+      "adapter": "binance_public_candles",
+      "n": 106,
+      "p50_ms": 2.364,
+      "p95_ms": 2.562,
+      "p99_ms": 105.883,
+      "max_ms": 251.511,
+      "errors": 6,
+      "by_scenario": {
+        "401": {
+          "n": 1,
+          "p50_ms": 2.335,
+          "p95_ms": 2.335,
+          "p99_ms": 2.335,
+          "max_ms": 2.335,
+          "errors": 1,
+          "outcomes": [
+            "failed"
+          ],
+          "controlled_fetch_calls": 1
+        },
+        "403": {
+          "n": 1,
+          "p50_ms": 2.354,
+          "p95_ms": 2.354,
+          "p99_ms": 2.354,
+          "max_ms": 2.354,
+          "errors": 1,
+          "outcomes": [
+            "failed"
+          ],
+          "controlled_fetch_calls": 1
+        },
+        "429": {
+          "n": 1,
+          "p50_ms": 2.562,
+          "p95_ms": 2.562,
+          "p99_ms": 2.562,
+          "max_ms": 2.562,
+          "errors": 1,
+          "outcomes": [
+            "failed"
+          ],
+          "controlled_fetch_calls": 1
+        },
+        "500": {
+          "n": 1,
+          "p50_ms": 105.883,
+          "p95_ms": 105.883,
+          "p99_ms": 105.883,
+          "max_ms": 105.883,
+          "errors": 1,
+          "outcomes": [
+            "failed"
+          ],
+          "controlled_fetch_calls": 2
+        },
+        "valid": {
+          "n": 100,
+          "p50_ms": 2.363,
+          "p95_ms": 2.463,
+          "p99_ms": 2.719,
+          "max_ms": 10.782,
+          "errors": 0,
+          "outcomes": [
+            "confirmed"
+          ],
+          "controlled_fetch_calls": 100
+        },
+        "malformed": {
+          "n": 1,
+          "p50_ms": 2.387,
+          "p95_ms": 2.387,
+          "p99_ms": 2.387,
+          "max_ms": 2.387,
+          "errors": 1,
+          "outcomes": [
+            "failed"
+          ],
+          "controlled_fetch_calls": 1
+        },
+        "timeout": {
+          "n": 1,
+          "p50_ms": 251.511,
+          "p95_ms": 251.511,
+          "p99_ms": 251.511,
+          "max_ms": 251.511,
+          "errors": 1,
+          "outcomes": [
+            "unknown"
+          ],
+          "controlled_fetch_calls": 1
+        }
+      }
+    },
+    {
+      "adapter": "coingecko_indicative_prices",
+      "n": 106,
+      "p50_ms": 2.314,
+      "p95_ms": 2.409,
+      "p99_ms": 105.78,
+      "max_ms": 251.436,
+      "errors": 6,
+      "by_scenario": {
+        "401": {
+          "n": 1,
+          "p50_ms": 2.341,
+          "p95_ms": 2.341,
+          "p99_ms": 2.341,
+          "max_ms": 2.341,
+          "errors": 1,
+          "outcomes": [
+            "failed"
+          ],
+          "controlled_fetch_calls": 1
+        },
+        "403": {
+          "n": 1,
+          "p50_ms": 2.355,
+          "p95_ms": 2.355,
+          "p99_ms": 2.355,
+          "max_ms": 2.355,
+          "errors": 1,
+          "outcomes": [
+            "failed"
+          ],
+          "controlled_fetch_calls": 1
+        },
+        "429": {
+          "n": 1,
+          "p50_ms": 1.343,
+          "p95_ms": 1.343,
+          "p99_ms": 1.343,
+          "max_ms": 1.343,
+          "errors": 1,
+          "outcomes": [
+            "failed"
+          ],
+          "controlled_fetch_calls": 1
+        },
+        "500": {
+          "n": 1,
+          "p50_ms": 105.78,
+          "p95_ms": 105.78,
+          "p99_ms": 105.78,
+          "max_ms": 105.78,
+          "errors": 1,
+          "outcomes": [
+            "failed"
+          ],
+          "controlled_fetch_calls": 2
+        },
+        "valid": {
+          "n": 100,
+          "p50_ms": 2.313,
+          "p95_ms": 2.37,
+          "p99_ms": 2.487,
+          "max_ms": 2.722,
+          "errors": 0,
+          "outcomes": [
+            "confirmed"
+          ],
+          "controlled_fetch_calls": 100
+        },
+        "malformed": {
+          "n": 1,
+          "p50_ms": 2.41,
+          "p95_ms": 2.41,
+          "p99_ms": 2.41,
+          "max_ms": 2.41,
+          "errors": 1,
+          "outcomes": [
+            "failed"
+          ],
+          "controlled_fetch_calls": 1
+        },
+        "timeout": {
+          "n": 1,
+          "p50_ms": 251.436,
+          "p95_ms": 251.436,
+          "p99_ms": 251.436,
+          "max_ms": 251.436,
+          "errors": 1,
+          "outcomes": [
+            "unknown"
+          ],
+          "controlled_fetch_calls": 1
+        }
+      }
+    },
+    {
+      "adapter": "metaapi_market_snapshot",
+      "n": 106,
+      "p50_ms": 2.319,
+      "p95_ms": 2.503,
+      "p99_ms": 105.826,
+      "max_ms": 251.449,
+      "errors": 6,
+      "by_scenario": {
+        "401": {
+          "n": 1,
+          "p50_ms": 2.385,
+          "p95_ms": 2.385,
+          "p99_ms": 2.385,
+          "max_ms": 2.385,
+          "errors": 1,
+          "outcomes": [
+            "failed"
+          ],
+          "controlled_fetch_calls": 1
+        },
+        "403": {
+          "n": 1,
+          "p50_ms": 2.356,
+          "p95_ms": 2.356,
+          "p99_ms": 2.356,
+          "max_ms": 2.356,
+          "errors": 1,
+          "outcomes": [
+            "failed"
+          ],
+          "controlled_fetch_calls": 1
+        },
+        "429": {
+          "n": 1,
+          "p50_ms": 2.339,
+          "p95_ms": 2.339,
+          "p99_ms": 2.339,
+          "max_ms": 2.339,
+          "errors": 1,
+          "outcomes": [
+            "failed"
+          ],
+          "controlled_fetch_calls": 1
+        },
+        "500": {
+          "n": 1,
+          "p50_ms": 105.826,
+          "p95_ms": 105.826,
+          "p99_ms": 105.826,
+          "max_ms": 105.826,
+          "errors": 1,
+          "outcomes": [
+            "failed"
+          ],
+          "controlled_fetch_calls": 2
+        },
+        "valid": {
+          "n": 100,
+          "p50_ms": 2.318,
+          "p95_ms": 2.447,
+          "p99_ms": 2.59,
+          "max_ms": 2.747,
+          "errors": 0,
+          "outcomes": [
+            "confirmed"
+          ],
+          "controlled_fetch_calls": 100
+        },
+        "malformed": {
+          "n": 1,
+          "p50_ms": 2.353,
+          "p95_ms": 2.353,
+          "p99_ms": 2.353,
+          "max_ms": 2.353,
+          "errors": 1,
+          "outcomes": [
+            "failed"
+          ],
+          "controlled_fetch_calls": 1
+        },
+        "timeout": {
+          "n": 1,
+          "p50_ms": 251.449,
+          "p95_ms": 251.449,
+          "p99_ms": 251.449,
+          "max_ms": 251.449,
+          "errors": 1,
+          "outcomes": [
+            "unknown"
+          ],
+          "controlled_fetch_calls": 1
+        }
+      }
+    },
+    {
+      "adapter": "fundednext_market_snapshot",
+      "n": 106,
+      "p50_ms": 2.297,
+      "p95_ms": 2.36,
+      "p99_ms": 105.758,
+      "max_ms": 251.267,
+      "errors": 6,
+      "by_scenario": {
+        "401": {
+          "n": 1,
+          "p50_ms": 2.31,
+          "p95_ms": 2.31,
+          "p99_ms": 2.31,
+          "max_ms": 2.31,
+          "errors": 1,
+          "outcomes": [
+            "failed"
+          ],
+          "controlled_fetch_calls": 1
+        },
+        "403": {
+          "n": 1,
+          "p50_ms": 2.316,
+          "p95_ms": 2.316,
+          "p99_ms": 2.316,
+          "max_ms": 2.316,
+          "errors": 1,
+          "outcomes": [
+            "failed"
+          ],
+          "controlled_fetch_calls": 1
+        },
+        "429": {
+          "n": 1,
+          "p50_ms": 2.36,
+          "p95_ms": 2.36,
+          "p99_ms": 2.36,
+          "max_ms": 2.36,
+          "errors": 1,
+          "outcomes": [
+            "failed"
+          ],
+          "controlled_fetch_calls": 1
+        },
+        "500": {
+          "n": 1,
+          "p50_ms": 105.758,
+          "p95_ms": 105.758,
+          "p99_ms": 105.758,
+          "max_ms": 105.758,
+          "errors": 1,
+          "outcomes": [
+            "failed"
+          ],
+          "controlled_fetch_calls": 2
+        },
+        "valid": {
+          "n": 100,
+          "p50_ms": 2.297,
+          "p95_ms": 2.336,
+          "p99_ms": 2.376,
+          "max_ms": 2.385,
+          "errors": 0,
+          "outcomes": [
+            "confirmed"
+          ],
+          "controlled_fetch_calls": 100
+        },
+        "malformed": {
+          "n": 1,
+          "p50_ms": 2.304,
+          "p95_ms": 2.304,
+          "p99_ms": 2.304,
+          "max_ms": 2.304,
+          "errors": 1,
+          "outcomes": [
+            "failed"
+          ],
+          "controlled_fetch_calls": 1
+        },
+        "timeout": {
+          "n": 1,
+          "p50_ms": 251.267,
+          "p95_ms": 251.267,
+          "p99_ms": 251.267,
+          "max_ms": 251.267,
+          "errors": 1,
+          "outcomes": [
+            "unknown"
+          ],
+          "controlled_fetch_calls": 1
+        }
+      }
+    }
+  ]
+}

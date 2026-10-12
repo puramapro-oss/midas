@@ -1,0 +1,78 @@
+
+> test
+> node --experimental-test-module-mocks --test *.test.mjs
+
+✔ paper operation needs no exchange account and records an atomic audited receipt (664.3425ms)
+✔ retry after a lost response returns exactly the original receipt even after quota exhaustion (2.682625ms)
+✔ a reused identifier cannot change the request or expose another account receipt (3.625834ms)
+✔ an audit insert failure rolls back both the trade and execution ledger (3.03875ms)
+✔ parallel submissions on this embedded engine preserve one receipt per operation (6.352417ms)
+✔ receipt insertion failure rolls back the operation, audit and account counter (3.221875ms)
+✔ distinct operations cannot exceed the atomic daily quota (1.797167ms)
+✔ the quote override cannot exceed risk limits and invalid prices do not persist (1.384666ms)
+✔ untrusted database roles cannot call the service-only execution function (1.294083ms)
+✔ the migration can be reapplied without losing stored receipts (5.147333ms)
+✔ recorded closing fees reduce available paper capital (4.153625ms)
+✔ closing is atomic, includes both fees and replays without a second closing fee (5.256041ms)
+✔ a failed close audit rolls back the close and its fees (3.411333ms)
+✔ a stop crossed by a price gap closes at the observed price, not a fictitious stop fill (2.269417ms)
+✔ stale, future, negative and foreign observations cannot mutate a position (3.110709ms)
+✔ reordered prices cannot lower a trailing stop or repeat an audited action (3.407375ms)
+✔ live positions and untrusted roles cannot use paper observation persistence (2.206542ms)
+✔ buy and sell slippage and rounded fees are calculated by the real SQL (3.494042ms)
+✔ sell stop gaps and both take-profit directions use the observation, never a fictitious level fill (5.133084ms)
+✔ exact USDT, finite amounts and storage minimums fail atomically (5.027ms)
+✔ missing settings, stale decisions and the global halt fail closed at admission (2.05025ms)
+✔ gross and net historical representations consume the same realized loss budgets once (6.3045ms)
+✔ three recent net losses activate cooldown; expiry permits a new operation (2.447834ms)
+✔ unknown PNL provenance and incoherent history block a new admission (8.013709ms)
+✔ pair exposure, total exposure and plan caps are checked inside the transaction (4.084041ms)
+✔ ordinary observations are audited and roll back their price on audit failure (3.014416ms)
+✔ same-time conflicting observations and inconsistent closed history never return success (2.38675ms)
+✔ the service-only legacy admission function is revoked after all three migrations (0.357708ms)
+✔ real RLS policies isolate accounts and block direct writes, role and quota escalation (5.040375ms)
+(node:41952) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:41952) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+(node:41952) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/trade-executor.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+✔ actual executor recovers a committed receipt before re-running changing risk checks (0.8615ms)
+✔ unavailable receipt lookup never starts a second execution (0.070541ms)
+✔ a blocked simulation never reaches atomic persistence (0.732875ms)
+✔ an invalid operation identifier fails before service-role access (0.090667ms)
+✔ uppercase UUIDs reconcile the same canonical operation without a second execution (0.140333ms)
+(node:41953) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:41953) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+(node:41953) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/trade-monitor.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+✔ the actual monitor uses fresh market data instead of the stored price (1.839084ms)
+✔ missing or stale observations never write or announce successful actions (0.253667ms)
+✔ a persistence error is reported and never counted as an action taken (0.136625ms)
+✔ the paper observation wrapper recovers a close committed before connection loss (0.247334ms)
+✔ a cross-account receipt or position is rejected (0.173708ms)
+✔ the scheduled monitoring path uses the same atomic close and reports persistence failures (0.196917ms)
+✔ the scheduled monitoring path rejects truncated inventories and live rows (0.119584ms)
+(node:41954) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:41954) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+(node:41954) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/pre-trade-simulation.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+✔ actual simulation uses paper capital and works without an exchange account (1.784875ms)
+✔ an oversized quote override cannot bypass the original percentage risk check (0.230167ms)
+✔ stale crash data blocks the actual pre-execution path (0.131667ms)
+✔ a database failure cannot masquerade as an empty safe account (0.1185ms)
+✔ invalid numeric decisions are rejected before any database reads (0.0695ms)
+✔ recorded fees count toward paper loss limits (0.263875ms)
+✔ invalid paper history is rejected instead of being treated as zero profit (0.359959ms)
+ℹ tests 48
+ℹ suites 0
+ℹ pass 48
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 846.3965

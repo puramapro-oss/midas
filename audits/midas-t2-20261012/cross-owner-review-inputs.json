@@ -1,0 +1,103 @@
+{
+  "recordedAt": "2026-10-12T01:22:33.976404+00:00",
+  "qualification": "SOURCE_REVIEW_ONLY_NOT_EXTERNAL_COMMIT_ACCEPTANCE",
+  "T6": {
+    "root": "/Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012",
+    "manifest": "audits/midas-t6-20261012/validation-inputs.json",
+    "productDelta": [
+      {
+        "path": "src/app/api/agents/run/route.ts",
+        "sha256": "d66e6a82ba9698176991df4bf38279b103ddabb60924f35f09cd35989dd2ec86"
+      },
+      {
+        "path": "src/app/api/chat/route.ts",
+        "sha256": "b6f2cac9f0d1c1139ac34fbc59772474a46aeebd8e67d6a32a8816995410f1b7"
+      },
+      {
+        "path": "src/app/api/partner/coach/route.ts",
+        "sha256": "013a59f93378ebe765c527c208146d6a6f1dbcb30ecae10becfb61fac85d0366"
+      },
+      {
+        "path": "src/lib/agents/memory-agent.test.ts",
+        "sha256": "94f789d216dec1caedd12348bba053b3ce5756f5a93f73642e32f5e522eeed87"
+      },
+      {
+        "path": "src/lib/agents/memory-agent.ts",
+        "sha256": "842475eb365987138ed016b10fa2bf700bc2d8abbb9d02868f5210369c218a15"
+      },
+      {
+        "path": "src/lib/agents/memory-history.test.ts",
+        "sha256": "71e29c876d60ef02d662c3c73180786fc8a902933d170c3b767d559c4a700f2b"
+      },
+      {
+        "path": "src/lib/agents/memory-history.ts",
+        "sha256": "236fb92c1592a36e8ee9df2d1428ca5a792b042f60db6897552f02aa0e31bccc"
+      },
+      {
+        "path": "src/lib/agents/sentiment-agent.test.ts",
+        "sha256": "841c54ff09de1af0012e288694f13cb2c0e57d56c2b3656c77c5ceea7f5c4dc6"
+      },
+      {
+        "path": "src/lib/agents/sentiment-agent.ts",
+        "sha256": "5d3e366da1671767c02df43424b0a538316bfbf02b2960a5a6798b497d71d523"
+      },
+      {
+        "path": "src/lib/agents/sentiment-source-boundary.test.ts",
+        "sha256": "22819e56d4df29404e11e6afa314521c6f2727599b355e0c74943927a36c7cf0"
+      },
+      {
+        "path": "src/lib/ai/chat-context.test.ts",
+        "sha256": "ee78d5dd07996a23bb6e81704c295289a155787f6ed975111b44621aaf949f2b"
+      },
+      {
+        "path": "src/lib/ai/chat-context.ts",
+        "sha256": "5f3856e74f379d1fb0796d23c5b0e9a0b672135ea0fa7636115b0fdc45cd3aae"
+      },
+      {
+        "path": "src/lib/ai/claude-client.test.ts",
+        "sha256": "9ec41983a9e974fa49b36352165a603a7c4d95377c830a16222bcaa93f9d0499"
+      },
+      {
+        "path": "src/lib/ai/claude-client.ts",
+        "sha256": "306d89a9eecf9e094446724037520665a6b0951f4b0546500d4c78a9127b157c"
+      },
+      {
+        "path": "src/lib/ai/conversation-boundaries.test.ts",
+        "sha256": "6a61fa43857d75d68d7f169e96c390eabab8b63f5c6a60da6962eb36fb9a5fad"
+      },
+      {
+        "path": "src/lib/ai/coordinator.ts",
+        "sha256": "63f7bb7bbb3f24277f2a20d35768dc8af039cd8e34a798d119518ab30ef78bd6"
+      },
+      {
+        "path": "src/lib/ai/model-json.test.ts",
+        "sha256": "04bacb85169aac902c97e9d10dedb613dd5567bf890cc0e43530e43532abd5f4"
+      },
+      {
+        "path": "src/lib/ai/model-json.ts",
+        "sha256": "71e10223e88e04668b1b4f0d589e9dc2ef614754f4ce3483789cceca79337b17"
+      }
+    ],
+    "manifestHashesMatch": true
+  },
+  "T3": {
+    "root": "/Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012",
+    "sql": [
+      {
+        "path": "supabase/migrations/20261011153000_atomic_paper_execution.sql",
+        "sha256": "f574051f7001cca04385d499be93612de0b8a2290555b165c8045d2069eacefe",
+        "matchesPublishedPR24": true
+      },
+      {
+        "path": "supabase/migrations/20261011194000_atomic_paper_observation.sql",
+        "sha256": "3874fd09107cfa8dbb3421a7d3549c35bdb629e36c3a2228101e0a27a98e11db",
+        "matchesPublishedPR24": true
+      },
+      {
+        "path": "supabase/migrations/20261012010000_paper_admission_guards.sql",
+        "sha256": "11b089fe9e26375a6e7a4d53d807f21da5d21c0f1173f33dc81180ea2ee5f5e9"
+      }
+    ],
+    "sqlExecutedByT2": false
+  }
+}

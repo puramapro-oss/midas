@@ -37,7 +37,7 @@ test('simulate: fetchKlines throwing is caught and fails simulation', async (t) 
           select: () => ({
             eq: () => ({
               single: async () => ({
-                data: { capital_usd: 10000 },
+                data: { paper_capital: 10000, capital_usd: 10000 },
                 error: null,
               }),
             }),
@@ -115,7 +115,7 @@ test('simulate: fetchKlines throwing is caught and fails simulation', async (t) 
     strategy: 'smart-entry',
     confidence: 0.8,
     reasoning: 'test',
-    composite_score: 70,
+    composite_score: 0.7,
     risk_reward_ratio: 2,
     agent_results: [],
     approved_by_shield: true,
@@ -151,7 +151,7 @@ test('simulate: fully valid decision passes simulation', async (t) => {
             eq: () => ({
               single: async () => ({
                 data: {
-                  capital_usd: 10000,
+                  paper_capital: 10000, capital_usd: 10000,
                   daily_loss_limit_usd: 100,
                   weekly_loss_limit_usd: 500,
                   monthly_loss_limit_usd: 2000,
@@ -218,11 +218,7 @@ test('simulate: fully valid decision passes simulation', async (t) => {
   });
   t.mock.module('@/lib/exchange/binance-public', {
     exports: {
-      fetchKlines: async () => [
-        { timestamp: Date.now() - 120_000, open: 50000, high: 50100, low: 49900, close: 50050, volume: 100 },
-        { timestamp: Date.now() - 60_000, open: 50050, high: 50150, low: 49950, close: 50100, volume: 100 },
-        { timestamp: Date.now(), open: 50100, high: 50200, low: 50000, close: 50150, volume: 100 },
-      ],
+      fetchKlines: async () => Array.from({ length: 61 }, (_, i) => ({ timestamp: Date.now()-(61-i)*60000, open: 50000, high: 50100, low: 49900, close: 50000, volume: 100 })),
     },
   });
 
@@ -237,7 +233,7 @@ test('simulate: fully valid decision passes simulation', async (t) => {
     strategy: 'smart-entry',
     confidence: 0.8,
     reasoning: 'test',
-    composite_score: 70,
+    composite_score: 0.7,
     risk_reward_ratio: 2,
     agent_results: [{ agent_name: 'test', signal: 'bullish', score: 70, confidence: 0.7, reasoning: 'test', data: {}, timestamp: new Date() }],
     approved_by_shield: true,

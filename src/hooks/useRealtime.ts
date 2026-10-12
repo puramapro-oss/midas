@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { createClient } from '@/lib/supabase/client';
-import type { RealtimeChannel, RealtimePostgresChangesPayload } from '@supabase/supabase-js';
+import type { RealtimePostgresChangesPayload } from '@supabase/supabase-js';
 
 interface UseRealtimeParams<T extends Record<string, unknown> = Record<string, unknown>> {
   table: string;
@@ -24,8 +24,6 @@ export function useRealtime<T extends Record<string, unknown> = Record<string, u
   onDelete,
   enabled = true,
 }: UseRealtimeParams<T>): void {
-  const channelRef = useRef<RealtimeChannel | null>(null);
-
   // Store callbacks in refs to avoid re-subscribing on every render
   const onInsertRef = useRef(onInsert);
   const onUpdateRef = useRef(onUpdate);
@@ -46,6 +44,12 @@ export function useRealtime<T extends Record<string, unknown> = Record<string, u
   useEffect(() => {
     if (!enabled) return;
 
+    let active = true;
+    let retryTimer: ReturnType<typeof setTimeout> | undefined;
+    const clearRetry = () => {
+      if (retryTimer !== undefined) clearTimeout(retryTimer);
+      retryTimer = undefined;
+    };
     const supabase = createClient();
     const channelName = `realtime-${schema}-${table}-${filter ?? 'all'}`;
 
@@ -70,6 +74,7 @@ export function useRealtime<T extends Record<string, unknown> = Record<string, u
         'postgres_changes' as const,
         channelConfig,
         (payload: RealtimePostgresChangesPayload<T>) => {
+          if (!active) return;
           switch (payload.eventType) {
             case 'INSERT':
               onInsertRef.current?.(payload);
@@ -84,21 +89,21 @@ export function useRealtime<T extends Record<string, unknown> = Record<string, u
         }
       )
       .subscribe((status: string) => {
-        if (status === 'CHANNEL_ERROR') {
+        if (!active) return;
+        if (status === 'SUBSCRIBED' || status === 'CLOSED') clearRetry();
+        if (status === 'CHANNEL_ERROR' && retryTimer === undefined) {
           // Retry connection after 5 seconds
-          setTimeout(() => {
-            channel.subscribe();
+          retryTimer = setTimeout(() => {
+            retryTimer = undefined;
+            if (active) channel.subscribe();
           }, 5000);
         }
       });
 
-    channelRef.current = channel;
-
     return () => {
-      if (channelRef.current) {
-        supabase.removeChannel(channelRef.current);
-        channelRef.current = null;
-      }
+      active = false;
+      clearRetry();
+      void supabase.removeChannel(channel);
     };
   }, [table, schema, filter, enabled]);
 }

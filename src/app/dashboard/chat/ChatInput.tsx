@@ -23,13 +23,13 @@ export default function ChatInput({
     <div className="p-4 border-t border-white/[0.06]" data-testid="chat-input-bar">
       <div className="flex items-end gap-2 max-w-3xl mx-auto">
         <div className="flex-1 relative">
-          <textarea aria-label="Pose une question sur le marche..."
+          <textarea aria-label="Pose une question pédagogique…"
             value={input}
             onChange={(e) => onInputChange(e.target.value)}
             onKeyDown={onKeyDown}
-            placeholder="Pose une question sur le marche..."
+            placeholder="Pose une question pédagogique…"
             rows={1}
-            className="w-full min-h-[44px] max-h-32 px-4 py-3 rounded-xl border border-white/[0.08] bg-white/[0.03] text-sm text-white placeholder:text-white/20 outline-none resize-none transition-all duration-200 hover:border-white/[0.12] focus:border-[#FFD700]/50 focus:shadow-[0_0_12px_rgba(255,215,0,0.15)]"
+            className="w-full min-h-[44px] max-h-32 px-4 py-3 rounded-xl border border-white/[0.08] bg-white/[0.03] text-sm text-white placeholder:text-white/60 outline-none resize-none transition-all duration-200 hover:border-white/[0.12] focus:border-[#FFD700]/50 focus:shadow-[0_0_12px_rgba(255,215,0,0.15)]"
             data-testid="chat-input"
           />
         </div>
@@ -37,6 +37,7 @@ export default function ChatInput({
           whileTap={{ scale: 0.95 }}
           whileHover={{ scale: 1.05 }}
           onClick={onSend}
+          aria-label="Envoyer la question"
           disabled={!input.trim() || loading}
           className={cn(
             'flex items-center justify-center w-11 h-11 rounded-xl transition-all duration-200',

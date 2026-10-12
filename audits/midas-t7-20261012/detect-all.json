@@ -1,0 +1,34 @@
+Changes: 22 files, 85 symbols
+Affected processes: 19
+Risk level: critical
+
+Changed symbols:
+  Section T7 — reprise du 2026-10-12 → BATON.md
+  Section Handoff M4 historique conservé (déjà intégré dans la base T7) → BATON.md
+  Function DashboardShell → src/app/dashboard/DashboardShell.tsx
+  TypeAlias BacktestDisplaySummary → src/app/dashboard/backtesting/BacktestResults.tsx
+  Interface BacktestResultsProps → src/app/dashboard/backtesting/BacktestResults.tsx
+  Function BacktestResults → src/app/dashboard/backtesting/BacktestResults.tsx
+  Function BacktestingPage → src/app/dashboard/backtesting/page.tsx
+  Function handleRun → src/app/dashboard/backtesting/page.tsx
+  Function ChatInput → src/app/dashboard/chat/ChatInput.tsx
+  Interface ChatSidebarProps → src/app/dashboard/chat/ChatSidebar.tsx
+  Property questionsUsed → src/app/dashboard/chat/ChatSidebar.tsx
+  Property questionsLimit → src/app/dashboard/chat/ChatSidebar.tsx
+  Function ChatSidebar → src/app/dashboard/chat/ChatSidebar.tsx
+  Function ChatPage → src/app/dashboard/chat/page.tsx
+  Function formatTime → src/app/dashboard/chat/page.tsx
+... and 70 more
+
+Affected execution flows:
+  • BacktestingPage → HandleSelect (3 steps) — changed: BacktestingPage, handleSelect, Select
+  • SettingsPage → HandleChange (3 steps) — changed: SettingsPage
+  • DashboardShell → SyncPendingLegalAcceptance (4 steps) — changed: DashboardShell
+  • DashboardShell → SignOut (4 steps) — changed: DashboardShell
+  • PaperOpenForm → HandleSelect (3 steps) — changed: PaperOpenForm, handleSelect, Select
+  • BacktestingPage → SyncPendingLegalAcceptance (4 steps) — changed: BacktestingPage
+  • BacktestingPage → SignOut (4 steps) — changed: BacktestingPage
+  • BotCreator → HandleSelect (3 steps) — changed: handleSelect, Select
+  • SettingsPage → SyncPendingLegalAcceptance (4 steps) — changed: SettingsPage
+  • SettingsPage → SignOut (4 steps) — changed: SettingsPage
+... and 9 more

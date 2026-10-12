@@ -33,7 +33,7 @@ export const TRACKED_ASSETS: { geckoId: string; pair: string; name: string }[] =
   { geckoId: 'polkadot', pair: 'DOT/USDT', name: 'Polkadot' },
   { geckoId: 'chainlink', pair: 'LINK/USDT', name: 'Chainlink' },
   { geckoId: 'avalanche-2', pair: 'AVAX/USDT', name: 'Avalanche' },
-  { geckoId: 'polygon', pair: 'MATIC/USDT', name: 'Polygon' },
+  { geckoId: 'polygon-ecosystem-token', pair: 'POL/USDT', name: 'Polygon' },
 ]
 
 export interface CoinGeckoPriceEntry {
@@ -43,16 +43,14 @@ export interface CoinGeckoPriceEntry {
 }
 
 export function formatVolume(vol: number): string {
-  if (vol >= 1_000_000_000) return `${(vol / 1_000_000_000).toFixed(1)}B`
-  if (vol >= 1_000_000) return `${(vol / 1_000_000).toFixed(1)}M`
-  if (vol >= 1_000) return `${(vol / 1_000).toFixed(1)}K`
-  return vol.toFixed(0)
+  if (!Number.isFinite(vol) || vol < 0) return 'Indisponible'
+  return new Intl.NumberFormat('fr-FR', { notation: 'compact', maximumFractionDigits: 2 }).format(vol)
 }
 
 export function formatPrice(price: number): string {
-  if (price >= 1000) return price.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
-  if (price >= 1) return price.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
-  return price.toLocaleString('fr-FR', { minimumFractionDigits: 4, maximumFractionDigits: 4 })
+  if (!Number.isFinite(price) || price <= 0) return 'Indisponible'
+  if (price < 0.00000001) return '<0,00000001'
+  return new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 8 }).format(price)
 }
 
 export const filterTabs: { id: FilterTab; label: string }[] = [

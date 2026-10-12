@@ -1,0 +1,15 @@
+
+> midas@0.1.0 test
+> vitest run
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.11 /Users/matissdornier/purama/midas/.worktrees/midas-t7-ui-20261012
+
+
+ Test Files  5 passed (5)
+      Tests  55 passed (55)
+   Start at  03:51:14
+   Duration  1.14s (transform 347ms, setup 0ms, import 1.15s, tests 665ms, environment 2.27s)

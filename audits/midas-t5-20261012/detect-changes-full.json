@@ -1,0 +1,2340 @@
+{
+  "reason": "CLI formatter limits display to 15 symbols and 10 flows; same LocalBackend tool with complete structured output, no reindex.",
+  "command": [
+    "/opt/homebrew/bin/node",
+    "--input-type=module",
+    "-"
+  ],
+  "stdin": "import {LocalBackend} from '/Users/matissdornier/.npm/_npx/e46929201c1128dd/node_modules/gitnexus/dist/mcp/local/local-backend.js';\nimport {writeSync} from 'node:fs';\nconst backend=new LocalBackend();\nif(!await backend.init()) throw Error('No index');\nconst result=await backend.callTool('detect_changes',{scope:'staged',repo:'midas-t5-20261012'});\nwriteSync(1,JSON.stringify(result));\nprocess.exit(result.error || result.partial ? 1 : 0);\n",
+  "exit_code": 0,
+  "duration_s": 0.419,
+  "result": {
+    "summary": {
+      "changed_count": 252,
+      "affected_count": 35,
+      "changed_files": 102,
+      "risk_level": "critical"
+    },
+    "changed_symbols": [
+      {
+        "id": "Const:src/app/api/market/candles/route.ts:ALLOWED_TIMEFRAMES",
+        "name": "ALLOWED_TIMEFRAMES",
+        "type": "Const",
+        "filePath": "src/app/api/market/candles/route.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Const:src/app/api/market/candles/route.ts:querySchema",
+        "name": "querySchema",
+        "type": "Const",
+        "filePath": "src/app/api/market/candles/route.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/app/api/market/candles/route.ts:GET",
+        "name": "GET",
+        "type": "Function",
+        "filePath": "src/app/api/market/candles/route.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/app/api/market/pairs/route.ts:GET",
+        "name": "GET",
+        "type": "Function",
+        "filePath": "src/app/api/market/pairs/route.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Const:src/app/api/market/prices/route.ts:COIN_IDS",
+        "name": "COIN_IDS",
+        "type": "Const",
+        "filePath": "src/app/api/market/prices/route.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Const:src/app/api/market/prices/route.ts:CACHE_MAX_AGE",
+        "name": "CACHE_MAX_AGE",
+        "type": "Const",
+        "filePath": "src/app/api/market/prices/route.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/app/api/market/prices/route.ts:GET",
+        "name": "GET",
+        "type": "Function",
+        "filePath": "src/app/api/market/prices/route.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/app/api/market/prices/route.ts:GET.timeout@16:4",
+        "name": "timeout",
+        "type": "Function",
+        "filePath": "src/app/api/market/prices/route.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/brokers/binance/ccxt-errors.ts:mapCcxtError",
+        "name": "mapCcxtError",
+        "type": "Function",
+        "filePath": "src/lib/brokers/binance/ccxt-errors.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/brokers/binance/connector.ts:withBinanceRetry",
+        "name": "withBinanceRetry",
+        "type": "Function",
+        "filePath": "src/lib/brokers/binance/connector.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Interface:src/lib/brokers/binance/connector.ts:BinanceConnectorOptions",
+        "name": "BinanceConnectorOptions",
+        "type": "Interface",
+        "filePath": "src/lib/brokers/binance/connector.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/brokers/binance/connector.ts:BinanceConnectorOptions.userId",
+        "name": "userId",
+        "type": "Property",
+        "filePath": "src/lib/brokers/binance/connector.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/brokers/binance/connector.ts:BinanceConnectorOptions.auditSink",
+        "name": "auditSink",
+        "type": "Property",
+        "filePath": "src/lib/brokers/binance/connector.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/brokers/binance/connector.ts:BinanceConnectorOptions.idempotencyStore",
+        "name": "idempotencyStore",
+        "type": "Property",
+        "filePath": "src/lib/brokers/binance/connector.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/brokers/binance/connector.ts:BinanceConnectorOptions.fillPlanner",
+        "name": "fillPlanner",
+        "type": "Property",
+        "filePath": "src/lib/brokers/binance/connector.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Class:src/lib/brokers/binance/connector.ts:BinanceConnector",
+        "name": "BinanceConnector",
+        "type": "Class",
+        "filePath": "src/lib/brokers/binance/connector.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/brokers/binance/connector.ts:BinanceConnector.kind",
+        "name": "kind",
+        "type": "Property",
+        "filePath": "src/lib/brokers/binance/connector.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/brokers/binance/connector.ts:BinanceConnector.credentials",
+        "name": "credentials",
+        "type": "Property",
+        "filePath": "src/lib/brokers/binance/connector.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/brokers/binance/connector.ts:BinanceConnector.client",
+        "name": "client",
+        "type": "Property",
+        "filePath": "src/lib/brokers/binance/connector.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/brokers/binance/connector.ts:BinanceConnector.connected",
+        "name": "connected",
+        "type": "Property",
+        "filePath": "src/lib/brokers/binance/connector.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/brokers/binance/connector.ts:BinanceConnector.disconnectHandlers",
+        "name": "disconnectHandlers",
+        "type": "Property",
+        "filePath": "src/lib/brokers/binance/connector.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/brokers/binance/connector.ts:BinanceConnector.engine",
+        "name": "engine",
+        "type": "Property",
+        "filePath": "src/lib/brokers/binance/connector.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Method:src/lib/brokers/binance/connector.ts:BinanceConnector.constructor#2",
+        "name": "constructor",
+        "type": "Method",
+        "filePath": "src/lib/brokers/binance/connector.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Method:src/lib/brokers/binance/connector.ts:BinanceConnector.ensureClient#0",
+        "name": "ensureClient",
+        "type": "Method",
+        "filePath": "src/lib/brokers/binance/connector.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Method:src/lib/brokers/binance/connector.ts:BinanceConnector.isConnected#0",
+        "name": "isConnected",
+        "type": "Method",
+        "filePath": "src/lib/brokers/binance/connector.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Method:src/lib/brokers/binance/connector.ts:BinanceConnector.onDisconnect#1",
+        "name": "onDisconnect",
+        "type": "Method",
+        "filePath": "src/lib/brokers/binance/connector.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Method:src/lib/brokers/binance/connector.ts:BinanceConnector.getAccountSnapshot#0",
+        "name": "getAccountSnapshot",
+        "type": "Method",
+        "filePath": "src/lib/brokers/binance/connector.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/brokers/binance/connector.ts:BinanceConnector.getAccountSnapshot.accountId@124:6",
+        "name": "accountId",
+        "type": "Property",
+        "filePath": "src/lib/brokers/binance/connector.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/brokers/binance/connector.ts:BinanceConnector.getAccountSnapshot.balances@125:6",
+        "name": "balances",
+        "type": "Property",
+        "filePath": "src/lib/brokers/binance/connector.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Method:src/lib/brokers/binance/connector.ts:BinanceConnector.loadMarket#1",
+        "name": "loadMarket",
+        "type": "Method",
+        "filePath": "src/lib/brokers/binance/connector.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/brokers/binance/connector.ts:BinanceConnector.loadMarket.client@141:13",
+        "name": "client",
+        "type": "Property",
+        "filePath": "src/lib/brokers/binance/connector.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/brokers/binance/connector.ts:BinanceConnector.loadMarket.market@141:21",
+        "name": "market",
+        "type": "Property",
+        "filePath": "src/lib/brokers/binance/connector.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Method:src/lib/brokers/binance/connector.ts:BinanceConnector.getSymbolInfo#1",
+        "name": "getSymbolInfo",
+        "type": "Method",
+        "filePath": "src/lib/brokers/binance/connector.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/brokers/binance/connector.ts:BinanceConnector.getSymbolInfo.symbol@148:6",
+        "name": "symbol",
+        "type": "Property",
+        "filePath": "src/lib/brokers/binance/connector.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/brokers/binance/connector.ts:BinanceConnector.getSymbolInfo.pricePrecision@149:6",
+        "name": "pricePrecision",
+        "type": "Property",
+        "filePath": "src/lib/brokers/binance/connector.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/brokers/binance/connector.ts:BinanceConnector.getSymbolInfo.quantityPrecision@150:6",
+        "name": "quantityPrecision",
+        "type": "Property",
+        "filePath": "src/lib/brokers/binance/connector.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Method:src/lib/brokers/binance/connector.ts:BinanceConnector.getMarketSnapshot#1",
+        "name": "getMarketSnapshot",
+        "type": "Method",
+        "filePath": "src/lib/brokers/binance/connector.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/brokers/binance/connector.ts:BinanceConnector.getMarketSnapshot.symbol@165:6",
+        "name": "symbol",
+        "type": "Property",
+        "filePath": "src/lib/brokers/binance/connector.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/brokers/binance/connector.ts:BinanceConnector.getMarketSnapshot.bid@166:6",
+        "name": "bid",
+        "type": "Property",
+        "filePath": "src/lib/brokers/binance/connector.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/brokers/binance/connector.ts:BinanceConnector.getMarketSnapshot.ask@167:6",
+        "name": "ask",
+        "type": "Property",
+        "filePath": "src/lib/brokers/binance/connector.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Method:src/lib/brokers/binance/connector.ts:BinanceConnector.placeOrder#1",
+        "name": "placeOrder",
+        "type": "Method",
+        "filePath": "src/lib/brokers/binance/connector.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Method:src/lib/brokers/binance/connector.ts:BinanceConnector.cancelOrder#1",
+        "name": "cancelOrder",
+        "type": "Method",
+        "filePath": "src/lib/brokers/binance/connector.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Method:src/lib/brokers/binance/connector.ts:BinanceConnector.getPositions#0",
+        "name": "getPositions",
+        "type": "Method",
+        "filePath": "src/lib/brokers/binance/connector.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Interface:src/lib/brokers/fundednext/connector.ts:FundedNextConnectorOptions",
+        "name": "FundedNextConnectorOptions",
+        "type": "Interface",
+        "filePath": "src/lib/brokers/fundednext/connector.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/brokers/fundednext/connector.ts:FundedNextConnectorOptions.fetchImpl",
+        "name": "fetchImpl",
+        "type": "Property",
+        "filePath": "src/lib/brokers/fundednext/connector.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Interface:src/lib/brokers/fundednext/connector.ts:MtPrice",
+        "name": "MtPrice",
+        "type": "Interface",
+        "filePath": "src/lib/brokers/fundednext/connector.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/brokers/fundednext/connector.ts:MtPrice.bid",
+        "name": "bid",
+        "type": "Property",
+        "filePath": "src/lib/brokers/fundednext/connector.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/brokers/fundednext/connector.ts:MtPrice.ask",
+        "name": "ask",
+        "type": "Property",
+        "filePath": "src/lib/brokers/fundednext/connector.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Class:src/lib/brokers/fundednext/connector.ts:FundedNextConnector",
+        "name": "FundedNextConnector",
+        "type": "Class",
+        "filePath": "src/lib/brokers/fundednext/connector.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/brokers/fundednext/connector.ts:FundedNextConnector.riskState",
+        "name": "riskState",
+        "type": "Property",
+        "filePath": "src/lib/brokers/fundednext/connector.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Method:src/lib/brokers/fundednext/connector.ts:FundedNextConnector.constructor#2",
+        "name": "constructor",
+        "type": "Method",
+        "filePath": "src/lib/brokers/fundednext/connector.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Method:src/lib/brokers/fundednext/connector.ts:FundedNextConnector.request#1",
+        "name": "request",
+        "type": "Method",
+        "filePath": "src/lib/brokers/fundednext/connector.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Method:src/lib/brokers/fundednext/connector.ts:FundedNextConnector.validateCredentials#0",
+        "name": "validateCredentials",
+        "type": "Method",
+        "filePath": "src/lib/brokers/fundednext/connector.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Method:src/lib/brokers/fundednext/connector.ts:FundedNextConnector.connect#0",
+        "name": "connect",
+        "type": "Method",
+        "filePath": "src/lib/brokers/fundednext/connector.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Method:src/lib/brokers/fundednext/connector.ts:FundedNextConnector.disconnect#0",
+        "name": "disconnect",
+        "type": "Method",
+        "filePath": "src/lib/brokers/fundednext/connector.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Method:src/lib/brokers/fundednext/connector.ts:FundedNextConnector.isConnected#0",
+        "name": "isConnected",
+        "type": "Method",
+        "filePath": "src/lib/brokers/fundednext/connector.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Method:src/lib/brokers/fundednext/connector.ts:FundedNextConnector.onDisconnect#1",
+        "name": "onDisconnect",
+        "type": "Method",
+        "filePath": "src/lib/brokers/fundednext/connector.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Method:src/lib/brokers/fundednext/connector.ts:FundedNextConnector.getSymbolInfo#1",
+        "name": "getSymbolInfo",
+        "type": "Method",
+        "filePath": "src/lib/brokers/fundednext/connector.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Const:src/lib/brokers/metaapi/connector.test.ts:account",
+        "name": "account",
+        "type": "Const",
+        "filePath": "src/lib/brokers/metaapi/connector.test.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/brokers/metaapi/connector.test.ts:account.balance",
+        "name": "balance",
+        "type": "Property",
+        "filePath": "src/lib/brokers/metaapi/connector.test.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/brokers/metaapi/connector.test.ts:account.currency",
+        "name": "currency",
+        "type": "Property",
+        "filePath": "src/lib/brokers/metaapi/connector.test.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/brokers/metaapi/connector.test.ts:account.equity",
+        "name": "equity",
+        "type": "Property",
+        "filePath": "src/lib/brokers/metaapi/connector.test.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/brokers/metaapi/connector.test.ts:account.freeMargin",
+        "name": "freeMargin",
+        "type": "Property",
+        "filePath": "src/lib/brokers/metaapi/connector.test.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/brokers/metaapi/connector.test.ts:account.margin",
+        "name": "margin",
+        "type": "Property",
+        "filePath": "src/lib/brokers/metaapi/connector.test.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Const:src/lib/brokers/metaapi/connector.test.ts:credentials",
+        "name": "credentials",
+        "type": "Const",
+        "filePath": "src/lib/brokers/metaapi/connector.test.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/brokers/metaapi/connector.test.ts:credentials.accountId",
+        "name": "accountId",
+        "type": "Property",
+        "filePath": "src/lib/brokers/metaapi/connector.test.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/brokers/metaapi/connector.test.ts:credentials.token",
+        "name": "token",
+        "type": "Property",
+        "filePath": "src/lib/brokers/metaapi/connector.test.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Const:src/lib/brokers/metaapi/connector.test.ts:funded",
+        "name": "funded",
+        "type": "Const",
+        "filePath": "src/lib/brokers/metaapi/connector.test.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/brokers/metaapi/connector.test.ts:funded.login",
+        "name": "login",
+        "type": "Property",
+        "filePath": "src/lib/brokers/metaapi/connector.test.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/brokers/metaapi/connector.test.ts:funded.password",
+        "name": "password",
+        "type": "Property",
+        "filePath": "src/lib/brokers/metaapi/connector.test.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/brokers/metaapi/connector.test.ts:funded.programPhase",
+        "name": "programPhase",
+        "type": "Property",
+        "filePath": "src/lib/brokers/metaapi/connector.test.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/brokers/metaapi/connector.test.ts:funded.server",
+        "name": "server",
+        "type": "Property",
+        "filePath": "src/lib/brokers/metaapi/connector.test.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/brokers/metaapi/connector.test.ts:build",
+        "name": "build",
+        "type": "Function",
+        "filePath": "src/lib/brokers/metaapi/connector.test.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/brokers/metaapi/connector.test.ts:fn@14:77.connector@15:4",
+        "name": "connector",
+        "type": "Function",
+        "filePath": "src/lib/brokers/metaapi/connector.test.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/brokers/metaapi/connector.test.ts:fn@20:63.connector@22:6",
+        "name": "connector",
+        "type": "Function",
+        "filePath": "src/lib/brokers/metaapi/connector.test.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/brokers/metaapi/connector.test.ts:fn@26:83.ask@27:55",
+        "name": "ask",
+        "type": "Property",
+        "filePath": "src/lib/brokers/metaapi/connector.test.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/brokers/metaapi/connector.test.ts:fn@26:83.bid@27:45",
+        "name": "bid",
+        "type": "Property",
+        "filePath": "src/lib/brokers/metaapi/connector.test.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/brokers/metaapi/connector.test.ts:fn@26:83.symbol@27:27",
+        "name": "symbol",
+        "type": "Property",
+        "filePath": "src/lib/brokers/metaapi/connector.test.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/brokers/metaapi/connector.test.ts:fn@26:83.time@27:65",
+        "name": "time",
+        "type": "Property",
+        "filePath": "src/lib/brokers/metaapi/connector.test.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/brokers/metaapi/connector.test.ts:fn@26:83.connector@28:4",
+        "name": "connector",
+        "type": "Function",
+        "filePath": "src/lib/brokers/metaapi/connector.test.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/brokers/metaapi/connector.test.ts:fn@39:55.connector@41:6",
+        "name": "connector",
+        "type": "Function",
+        "filePath": "src/lib/brokers/metaapi/connector.test.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/brokers/metaapi/connector.test.ts:fn@45:62.connector@47:4",
+        "name": "connector",
+        "type": "Function",
+        "filePath": "src/lib/brokers/metaapi/connector.test.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/brokers/metaapi/connector.test.ts:fn@54:76.connector@55:28.json@55:56",
+        "name": "json",
+        "type": "Function",
+        "filePath": "src/lib/brokers/metaapi/connector.test.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/brokers/metaapi/connector.test.ts:fn@54:76.connector@55:4",
+        "name": "connector",
+        "type": "Function",
+        "filePath": "src/lib/brokers/metaapi/connector.test.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Interface:src/lib/brokers/metaapi/connector.ts:MetaApiConnectorOptions",
+        "name": "MetaApiConnectorOptions",
+        "type": "Interface",
+        "filePath": "src/lib/brokers/metaapi/connector.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/brokers/metaapi/connector.ts:MetaApiConnectorOptions.baseUrl",
+        "name": "baseUrl",
+        "type": "Property",
+        "filePath": "src/lib/brokers/metaapi/connector.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Interface:src/lib/brokers/metaapi/connector.ts:MetaApiPrice",
+        "name": "MetaApiPrice",
+        "type": "Interface",
+        "filePath": "src/lib/brokers/metaapi/connector.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/brokers/metaapi/connector.ts:MetaApiPrice.bid",
+        "name": "bid",
+        "type": "Property",
+        "filePath": "src/lib/brokers/metaapi/connector.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/brokers/metaapi/connector.ts:MetaApiPrice.ask",
+        "name": "ask",
+        "type": "Property",
+        "filePath": "src/lib/brokers/metaapi/connector.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Class:src/lib/brokers/metaapi/connector.ts:MetaApiConnector",
+        "name": "MetaApiConnector",
+        "type": "Class",
+        "filePath": "src/lib/brokers/metaapi/connector.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/brokers/metaapi/connector.ts:MetaApiConnector.baseUrl",
+        "name": "baseUrl",
+        "type": "Property",
+        "filePath": "src/lib/brokers/metaapi/connector.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Method:src/lib/brokers/metaapi/connector.ts:MetaApiConnector.constructor#2",
+        "name": "constructor",
+        "type": "Method",
+        "filePath": "src/lib/brokers/metaapi/connector.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Method:src/lib/brokers/metaapi/connector.ts:MetaApiConnector.request#1",
+        "name": "request",
+        "type": "Method",
+        "filePath": "src/lib/brokers/metaapi/connector.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Method:src/lib/brokers/metaapi/connector.ts:MetaApiConnector.validateCredentials#0",
+        "name": "validateCredentials",
+        "type": "Method",
+        "filePath": "src/lib/brokers/metaapi/connector.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Method:src/lib/brokers/metaapi/connector.ts:MetaApiConnector.disconnect#0",
+        "name": "disconnect",
+        "type": "Method",
+        "filePath": "src/lib/brokers/metaapi/connector.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Method:src/lib/brokers/metaapi/connector.ts:MetaApiConnector.isConnected#0",
+        "name": "isConnected",
+        "type": "Method",
+        "filePath": "src/lib/brokers/metaapi/connector.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Method:src/lib/brokers/metaapi/connector.ts:MetaApiConnector.onDisconnect#1",
+        "name": "onDisconnect",
+        "type": "Method",
+        "filePath": "src/lib/brokers/metaapi/connector.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Method:src/lib/brokers/metaapi/connector.ts:MetaApiConnector.getAccountSnapshot#0",
+        "name": "getAccountSnapshot",
+        "type": "Method",
+        "filePath": "src/lib/brokers/metaapi/connector.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/brokers/metaapi/connector.ts:MetaApiConnector.getAccountSnapshot.timestamp@141:6",
+        "name": "timestamp",
+        "type": "Property",
+        "filePath": "src/lib/brokers/metaapi/connector.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Method:src/lib/brokers/metaapi/connector.ts:MetaApiConnector.getSymbolInfo#1",
+        "name": "getSymbolInfo",
+        "type": "Method",
+        "filePath": "src/lib/brokers/metaapi/connector.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/data/api-manager.ts:sendQuotaAlert",
+        "name": "sendQuotaAlert",
+        "type": "Function",
+        "filePath": "src/lib/data/api-manager.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/data/api-manager.ts:fetchWithFallback",
+        "name": "fetchWithFallback",
+        "type": "Function",
+        "filePath": "src/lib/data/api-manager.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Const:src/lib/data/binance.ts:BINANCE_BASE",
+        "name": "BINANCE_BASE",
+        "type": "Const",
+        "filePath": "src/lib/data/binance.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Interface:src/lib/data/binance.ts:Ticker24h",
+        "name": "Ticker24h",
+        "type": "Interface",
+        "filePath": "src/lib/data/binance.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/binance.ts:Ticker24h.symbol",
+        "name": "symbol",
+        "type": "Property",
+        "filePath": "src/lib/data/binance.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/binance.ts:Ticker24h.priceChange",
+        "name": "priceChange",
+        "type": "Property",
+        "filePath": "src/lib/data/binance.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/binance.ts:Ticker24h.priceChangePercent",
+        "name": "priceChangePercent",
+        "type": "Property",
+        "filePath": "src/lib/data/binance.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/binance.ts:Ticker24h.lastPrice",
+        "name": "lastPrice",
+        "type": "Property",
+        "filePath": "src/lib/data/binance.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/binance.ts:Ticker24h.highPrice",
+        "name": "highPrice",
+        "type": "Property",
+        "filePath": "src/lib/data/binance.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/binance.ts:Ticker24h.lowPrice",
+        "name": "lowPrice",
+        "type": "Property",
+        "filePath": "src/lib/data/binance.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/binance.ts:Ticker24h.volume",
+        "name": "volume",
+        "type": "Property",
+        "filePath": "src/lib/data/binance.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/binance.ts:Ticker24h.quoteVolume",
+        "name": "quoteVolume",
+        "type": "Property",
+        "filePath": "src/lib/data/binance.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/binance.ts:Ticker24h.count",
+        "name": "count",
+        "type": "Property",
+        "filePath": "src/lib/data/binance.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/data/binance.ts:fetchTicker24h",
+        "name": "fetchTicker24h",
+        "type": "Function",
+        "filePath": "src/lib/data/binance.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/binance.ts:fetchTicker24h.symbol@45:6",
+        "name": "symbol",
+        "type": "Property",
+        "filePath": "src/lib/data/binance.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/binance.ts:fetchTicker24h.priceChange@46:6",
+        "name": "priceChange",
+        "type": "Property",
+        "filePath": "src/lib/data/binance.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/binance.ts:fetchTicker24h.priceChangePercent@47:6",
+        "name": "priceChangePercent",
+        "type": "Property",
+        "filePath": "src/lib/data/binance.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/binance.ts:fetchTicker24h.lastPrice@48:6",
+        "name": "lastPrice",
+        "type": "Property",
+        "filePath": "src/lib/data/binance.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/binance.ts:fetchTicker24h.highPrice@49:6",
+        "name": "highPrice",
+        "type": "Property",
+        "filePath": "src/lib/data/binance.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/binance.ts:fetchTicker24h.lowPrice@50:6",
+        "name": "lowPrice",
+        "type": "Property",
+        "filePath": "src/lib/data/binance.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/binance.ts:fetchTicker24h.volume@51:6",
+        "name": "volume",
+        "type": "Property",
+        "filePath": "src/lib/data/binance.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/binance.ts:fetchTicker24h.quoteVolume@52:6",
+        "name": "quoteVolume",
+        "type": "Property",
+        "filePath": "src/lib/data/binance.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Interface:src/lib/data/binance.ts:OrderBookSnapshot",
+        "name": "OrderBookSnapshot",
+        "type": "Interface",
+        "filePath": "src/lib/data/binance.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/binance.ts:OrderBookSnapshot.bids",
+        "name": "bids",
+        "type": "Property",
+        "filePath": "src/lib/data/binance.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/binance.ts:OrderBookSnapshot.asks",
+        "name": "asks",
+        "type": "Property",
+        "filePath": "src/lib/data/binance.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/binance.ts:OrderBookSnapshot.lastUpdateId",
+        "name": "lastUpdateId",
+        "type": "Property",
+        "filePath": "src/lib/data/binance.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/data/binance.ts:fetchOrderBook",
+        "name": "fetchOrderBook",
+        "type": "Function",
+        "filePath": "src/lib/data/binance.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/data/binance.ts:fetchOrderBook.timeout@80:4",
+        "name": "timeout",
+        "type": "Function",
+        "filePath": "src/lib/data/binance.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/binance.ts:fetchOrderBook.bids@89:6",
+        "name": "bids",
+        "type": "Property",
+        "filePath": "src/lib/data/binance.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Const:src/lib/data/free-crypto-news.ts:FCN_BASE",
+        "name": "FCN_BASE",
+        "type": "Const",
+        "filePath": "src/lib/data/free-crypto-news.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Interface:src/lib/data/free-crypto-news.ts:FcnArticle",
+        "name": "FcnArticle",
+        "type": "Interface",
+        "filePath": "src/lib/data/free-crypto-news.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/free-crypto-news.ts:FcnArticle.pubDate",
+        "name": "pubDate",
+        "type": "Property",
+        "filePath": "src/lib/data/free-crypto-news.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/free-crypto-news.ts:FcnArticle.source",
+        "name": "source",
+        "type": "Property",
+        "filePath": "src/lib/data/free-crypto-news.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/data/free-crypto-news.ts:fcnFetch",
+        "name": "fcnFetch",
+        "type": "Function",
+        "filePath": "src/lib/data/free-crypto-news.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/data/free-crypto-news.ts:fetchFreeCryptoNews",
+        "name": "fetchFreeCryptoNews",
+        "type": "Function",
+        "filePath": "src/lib/data/free-crypto-news.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/market-prices.test.ts:fn@3:71.last_updated_at@4:62",
+        "name": "last_updated_at",
+        "type": "Property",
+        "filePath": "src/lib/data/market-prices.test.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/market-prices.test.ts:fn@3:71.usd@4:16",
+        "name": "usd",
+        "type": "Property",
+        "filePath": "src/lib/data/market-prices.test.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/market-prices.test.ts:fn@3:71.usd_24h_change@4:26",
+        "name": "usd_24h_change",
+        "type": "Property",
+        "filePath": "src/lib/data/market-prices.test.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/market-prices.test.ts:fn@3:71.usd_24h_vol@4:46",
+        "name": "usd_24h_vol",
+        "type": "Property",
+        "filePath": "src/lib/data/market-prices.test.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Interface:src/lib/data/market-prices.ts:IndicativePrice",
+        "name": "IndicativePrice",
+        "type": "Interface",
+        "filePath": "src/lib/data/market-prices.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/market-prices.ts:IndicativePrice.usd",
+        "name": "usd",
+        "type": "Property",
+        "filePath": "src/lib/data/market-prices.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/market-prices.ts:IndicativePrice.usd_24h_change",
+        "name": "usd_24h_change",
+        "type": "Property",
+        "filePath": "src/lib/data/market-prices.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/market-prices.ts:IndicativePrice.usd_24h_vol",
+        "name": "usd_24h_vol",
+        "type": "Property",
+        "filePath": "src/lib/data/market-prices.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/market-prices.ts:IndicativePrice.last_updated_at",
+        "name": "last_updated_at",
+        "type": "Property",
+        "filePath": "src/lib/data/market-prices.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/data/market-prices.ts:fetchMarketPrices",
+        "name": "fetchMarketPrices",
+        "type": "Function",
+        "filePath": "src/lib/data/market-prices.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/market-prices.ts:fetchMarketPrices.currency@17:47",
+        "name": "currency",
+        "type": "Property",
+        "filePath": "src/lib/data/market-prices.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/market-prices.ts:fetchMarketPrices.indicative@17:73",
+        "name": "indicative",
+        "type": "Property",
+        "filePath": "src/lib/data/market-prices.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/market-prices.ts:fetchMarketPrices.source@17:17",
+        "name": "source",
+        "type": "Property",
+        "filePath": "src/lib/data/market-prices.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/market-prices.ts:fetchMarketPrices.fetched_at@18:4",
+        "name": "fetched_at",
+        "type": "Property",
+        "filePath": "src/lib/data/market-prices.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/market-prices.ts:fetchMarketPrices.read@18:76",
+        "name": "read",
+        "type": "Property",
+        "filePath": "src/lib/data/market-prices.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/market-prices.ts:fetchMarketPrices.request_started_at@18:37",
+        "name": "request_started_at",
+        "type": "Property",
+        "filePath": "src/lib/data/market-prices.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/data/market-prices.ts:fetchMarketPrices.unavailable@19:2",
+        "name": "unavailable",
+        "type": "Function",
+        "filePath": "src/lib/data/market-prices.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/market-prices.ts:fetchMarketPrices.prices@34:20",
+        "name": "prices",
+        "type": "Property",
+        "filePath": "src/lib/data/market-prices.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/market-prices.ts:fetchMarketPrices.unavailable_reason@34:28",
+        "name": "unavailable_reason",
+        "type": "Property",
+        "filePath": "src/lib/data/market-prices.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Interface:src/lib/data/mt-read-contract.ts:MtAccountRead",
+        "name": "MtAccountRead",
+        "type": "Interface",
+        "filePath": "src/lib/data/mt-read-contract.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/mt-read-contract.ts:MtAccountRead.balance",
+        "name": "balance",
+        "type": "Property",
+        "filePath": "src/lib/data/mt-read-contract.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/mt-read-contract.ts:MtAccountRead.equity",
+        "name": "equity",
+        "type": "Property",
+        "filePath": "src/lib/data/mt-read-contract.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/mt-read-contract.ts:MtAccountRead.currency",
+        "name": "currency",
+        "type": "Property",
+        "filePath": "src/lib/data/mt-read-contract.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/mt-read-contract.ts:MtAccountRead.margin",
+        "name": "margin",
+        "type": "Property",
+        "filePath": "src/lib/data/mt-read-contract.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/mt-read-contract.ts:MtAccountRead.freeMargin",
+        "name": "freeMargin",
+        "type": "Property",
+        "filePath": "src/lib/data/mt-read-contract.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/data/mt-read-contract.ts:assertMtAccount",
+        "name": "assertMtAccount",
+        "type": "Function",
+        "filePath": "src/lib/data/mt-read-contract.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/data/mt-read-contract.ts:parseMtPrice",
+        "name": "parseMtPrice",
+        "type": "Function",
+        "filePath": "src/lib/data/mt-read-contract.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/mt-read-contract.ts:parseMtPrice.ask@30:33",
+        "name": "ask",
+        "type": "Property",
+        "filePath": "src/lib/data/mt-read-contract.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/mt-read-contract.ts:parseMtPrice.bid@30:19",
+        "name": "bid",
+        "type": "Property",
+        "filePath": "src/lib/data/mt-read-contract.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/mt-read-contract.ts:parseMtPrice.last@30:47",
+        "name": "last",
+        "type": "Property",
+        "filePath": "src/lib/data/mt-read-contract.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/mt-read-contract.ts:parseMtPrice.symbol@30:11",
+        "name": "symbol",
+        "type": "Property",
+        "filePath": "src/lib/data/mt-read-contract.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/mt-read-contract.ts:parseMtPrice.timestamp@30:80",
+        "name": "timestamp",
+        "type": "Property",
+        "filePath": "src/lib/data/mt-read-contract.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/mt-read-contract.ts:parseMtPrice.last_basis@31:75",
+        "name": "last_basis",
+        "type": "Property",
+        "filePath": "src/lib/data/mt-read-contract.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/mt-read-contract.ts:parseMtPrice.provider_symbol@31:4",
+        "name": "provider_symbol",
+        "type": "Property",
+        "filePath": "src/lib/data/mt-read-contract.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/mt-read-contract.ts:parseMtPrice.timestamp_basis@31:37",
+        "name": "timestamp_basis",
+        "type": "Property",
+        "filePath": "src/lib/data/mt-read-contract.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Const:src/lib/data/read-transport.test.ts:URL",
+        "name": "URL",
+        "type": "Const",
+        "filePath": "src/lib/data/read-transport.test.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/data/read-transport.test.ts:tick",
+        "name": "tick",
+        "type": "Function",
+        "filePath": "src/lib/data/read-transport.test.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/data/read-transport.test.ts:fn@6:83.read@10:2",
+        "name": "read",
+        "type": "Function",
+        "filePath": "src/lib/data/read-transport.test.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/data/read-transport.test.ts:fn@6:83.requests@13:2",
+        "name": "requests",
+        "type": "Function",
+        "filePath": "src/lib/data/read-transport.test.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/data/read-transport.test.ts:fn@25:93.read@28:2",
+        "name": "read",
+        "type": "Function",
+        "filePath": "src/lib/data/read-transport.test.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/data/read-transport.test.ts:fn@40:65.read@42:4",
+        "name": "read",
+        "type": "Function",
+        "filePath": "src/lib/data/read-transport.test.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/data/read-transport.test.ts:fn@55:64.read@57:2",
+        "name": "read",
+        "type": "Function",
+        "filePath": "src/lib/data/read-transport.test.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/data/read-transport.test.ts:fn@55:64.failed@59:2",
+        "name": "failed",
+        "type": "Function",
+        "filePath": "src/lib/data/read-transport.test.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/data/read-transport.test.ts:fn@63:93.fn@64:70.json@64:98",
+        "name": "json",
+        "type": "Function",
+        "filePath": "src/lib/data/read-transport.test.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/data/read-transport.test.ts:fn@71:70.read@76:2",
+        "name": "read",
+        "type": "Function",
+        "filePath": "src/lib/data/read-transport.test.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/data/read-transport.test.ts:fn@80:82.read@82:2",
+        "name": "read",
+        "type": "Function",
+        "filePath": "src/lib/data/read-transport.test.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "TypeAlias:src/lib/data/read-transport.ts:ReadState",
+        "name": "ReadState",
+        "type": "TypeAlias",
+        "filePath": "src/lib/data/read-transport.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Interface:src/lib/data/read-transport.ts:ReadResult",
+        "name": "ReadResult",
+        "type": "Interface",
+        "filePath": "src/lib/data/read-transport.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/read-transport.ts:ReadResult.state",
+        "name": "state",
+        "type": "Property",
+        "filePath": "src/lib/data/read-transport.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/read-transport.ts:ReadResult.phases",
+        "name": "phases",
+        "type": "Property",
+        "filePath": "src/lib/data/read-transport.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/read-transport.ts:ReadResult.status",
+        "name": "status",
+        "type": "Property",
+        "filePath": "src/lib/data/read-transport.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/read-transport.ts:ReadResult.body",
+        "name": "body",
+        "type": "Property",
+        "filePath": "src/lib/data/read-transport.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/read-transport.ts:ReadResult.reason",
+        "name": "reason",
+        "type": "Property",
+        "filePath": "src/lib/data/read-transport.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/read-transport.ts:ReadResult.retry_after_ms",
+        "name": "retry_after_ms",
+        "type": "Property",
+        "filePath": "src/lib/data/read-transport.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/read-transport.ts:ReadResult.attempts",
+        "name": "attempts",
+        "type": "Property",
+        "filePath": "src/lib/data/read-transport.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/read-transport.ts:ReadResult.started_at",
+        "name": "started_at",
+        "type": "Property",
+        "filePath": "src/lib/data/read-transport.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/read-transport.ts:ReadResult.completed_at",
+        "name": "completed_at",
+        "type": "Property",
+        "filePath": "src/lib/data/read-transport.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Interface:src/lib/data/read-transport.ts:ReadOptions",
+        "name": "ReadOptions",
+        "type": "Interface",
+        "filePath": "src/lib/data/read-transport.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/read-transport.ts:ReadOptions.signal",
+        "name": "signal",
+        "type": "Property",
+        "filePath": "src/lib/data/read-transport.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/read-transport.ts:ReadOptions.timeoutMs",
+        "name": "timeoutMs",
+        "type": "Property",
+        "filePath": "src/lib/data/read-transport.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/read-transport.ts:ReadOptions.maxAttempts",
+        "name": "maxAttempts",
+        "type": "Property",
+        "filePath": "src/lib/data/read-transport.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/read-transport.ts:ReadOptions.headers",
+        "name": "headers",
+        "type": "Property",
+        "filePath": "src/lib/data/read-transport.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/data/read-transport.ts:retryAfterMs",
+        "name": "retryAfterMs",
+        "type": "Function",
+        "filePath": "src/lib/data/read-transport.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/data/read-transport.ts:abortable",
+        "name": "abortable",
+        "type": "Function",
+        "filePath": "src/lib/data/read-transport.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/data/read-transport.ts:abortable.fn@31:21.abort@32:4",
+        "name": "abort",
+        "type": "Function",
+        "filePath": "src/lib/data/read-transport.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/data/read-transport.ts:createJsonReader",
+        "name": "createJsonReader",
+        "type": "Function",
+        "filePath": "src/lib/data/read-transport.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/read-transport.ts:Entry.controller",
+        "name": "controller",
+        "type": "Property",
+        "filePath": "src/lib/data/read-transport.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/read-transport.ts:Entry.users",
+        "name": "users",
+        "type": "Property",
+        "filePath": "src/lib/data/read-transport.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/read-transport.ts:Entry.work",
+        "name": "work",
+        "type": "Property",
+        "filePath": "src/lib/data/read-transport.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "TypeAlias:src/lib/data/read-transport.ts:Entry",
+        "name": "Entry",
+        "type": "TypeAlias",
+        "filePath": "src/lib/data/read-transport.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/data/read-transport.ts:createJsonReader.load@45:2",
+        "name": "load",
+        "type": "Function",
+        "filePath": "src/lib/data/read-transport.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/data/read-transport.ts:createJsonReader.load@45:2.finish@51:4",
+        "name": "finish",
+        "type": "Function",
+        "filePath": "src/lib/data/read-transport.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/data/read-transport.ts:createJsonReader.load@45:2.timer@58:4",
+        "name": "timer",
+        "type": "Function",
+        "filePath": "src/lib/data/read-transport.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/data/read-transport.ts:createJsonReader.readJSON@99:9.cancelled@107:4",
+        "name": "cancelled",
+        "type": "Function",
+        "filePath": "src/lib/data/read-transport.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/read-transport.ts:createJsonReader.readJSON@99:9.phases@114:80",
+        "name": "phases",
+        "type": "Property",
+        "filePath": "src/lib/data/read-transport.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/read-transport.ts:createJsonReader.readJSON@99:9.reason@114:100",
+        "name": "reason",
+        "type": "Property",
+        "filePath": "src/lib/data/read-transport.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/data/read-transport.ts:createJsonReader.readJSON@99:9.state@114:63",
+        "name": "state",
+        "type": "Property",
+        "filePath": "src/lib/data/read-transport.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/data/read-transport.ts:createJsonReader.readJSON@99:9.fn@123:35.complete@125:6",
+        "name": "complete",
+        "type": "Function",
+        "filePath": "src/lib/data/read-transport.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/data/read-transport.ts:createJsonReader.readJSON@99:9.fn@123:35.abort@135:6",
+        "name": "abort",
+        "type": "Function",
+        "filePath": "src/lib/data/read-transport.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Const:src/lib/data/read-transport.ts:readPublicJSON",
+        "name": "readPublicJSON",
+        "type": "Const",
+        "filePath": "src/lib/data/read-transport.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Const:src/lib/exchange/binance-public-contract.test.ts:STEP",
+        "name": "STEP",
+        "type": "Const",
+        "filePath": "src/lib/exchange/binance-public-contract.test.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/exchange/binance-public-contract.test.ts:openTime",
+        "name": "openTime",
+        "type": "Function",
+        "filePath": "src/lib/exchange/binance-public-contract.test.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/exchange/binance-public-contract.test.ts:row",
+        "name": "row",
+        "type": "Function",
+        "filePath": "src/lib/exchange/binance-public-contract.test.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/exchange/binance-public.test.ts:fn@57:72.mockFetch@58:2",
+        "name": "mockFetch",
+        "type": "Function",
+        "filePath": "src/lib/exchange/binance-public.test.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/exchange/binance-public.test.ts:fn@57:72.mockFetch@58:30.json@60:4",
+        "name": "json",
+        "type": "Function",
+        "filePath": "src/lib/exchange/binance-public.test.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/exchange/binance-public.test.ts:fn@79:55.mockFetch@85:2",
+        "name": "mockFetch",
+        "type": "Function",
+        "filePath": "src/lib/exchange/binance-public.test.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Const:src/lib/exchange/binance-public.ts:VPS_PROXY_TOKEN",
+        "name": "VPS_PROXY_TOKEN",
+        "type": "Const",
+        "filePath": "src/lib/exchange/binance-public.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/exchange/binance-public.ts:pairToSymbol",
+        "name": "pairToSymbol",
+        "type": "Function",
+        "filePath": "src/lib/exchange/binance-public.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Const:src/lib/exchange/binance-public.ts:MIN_CANDLES",
+        "name": "MIN_CANDLES",
+        "type": "Const",
+        "filePath": "src/lib/exchange/binance-public.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Interface:src/lib/exchange/binance-public.ts:KlineFetchResult",
+        "name": "KlineFetchResult",
+        "type": "Interface",
+        "filePath": "src/lib/exchange/binance-public.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/exchange/binance-public.ts:KlineFetchResult.candles",
+        "name": "candles",
+        "type": "Property",
+        "filePath": "src/lib/exchange/binance-public.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/exchange/binance-public.ts:KlineFetchResult.source",
+        "name": "source",
+        "type": "Property",
+        "filePath": "src/lib/exchange/binance-public.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/exchange/binance-public.ts:parseBinanceKlines",
+        "name": "parseBinanceKlines",
+        "type": "Function",
+        "filePath": "src/lib/exchange/binance-public.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/exchange/binance-public.ts:fetchKlines",
+        "name": "fetchKlines",
+        "type": "Function",
+        "filePath": "src/lib/exchange/binance-public.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/exchange/binance-public.ts:fetchKlinesWithSource",
+        "name": "fetchKlinesWithSource",
+        "type": "Function",
+        "filePath": "src/lib/exchange/binance-public.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/exchange/binance-public.ts:fetchKlinesWithSource.timeout@77:4",
+        "name": "timeout",
+        "type": "Function",
+        "filePath": "src/lib/exchange/binance-public.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/exchange/binance-public.ts:fetchKlinesWithSource.candles@85:15",
+        "name": "candles",
+        "type": "Property",
+        "filePath": "src/lib/exchange/binance-public.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/exchange/binance-public.ts:fetchKlinesWithSource.source@85:49",
+        "name": "source",
+        "type": "Property",
+        "filePath": "src/lib/exchange/binance-public.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/exchange/binance-public.ts:fetchKlinesWithSource.timeout@95:6",
+        "name": "timeout",
+        "type": "Function",
+        "filePath": "src/lib/exchange/binance-public.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/exchange/binance-public.ts:fetchKlinesWithSource.candles@107:17",
+        "name": "candles",
+        "type": "Property",
+        "filePath": "src/lib/exchange/binance-public.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/exchange/binance-public.ts:fetchKlinesWithSource.source@107:51",
+        "name": "source",
+        "type": "Property",
+        "filePath": "src/lib/exchange/binance-public.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/exchange/binance-public.ts:fetchKlinesWithSource.candles@117:4",
+        "name": "candles",
+        "type": "Property",
+        "filePath": "src/lib/exchange/binance-public.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/exchange/binance-public.ts:fetchKlinesWithSource.source@118:4",
+        "name": "source",
+        "type": "Property",
+        "filePath": "src/lib/exchange/binance-public.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Const:src/lib/exchange/binance-public.ts:COINGECKO_PAIR_MAP",
+        "name": "COINGECKO_PAIR_MAP",
+        "type": "Const",
+        "filePath": "src/lib/exchange/binance-public.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/exchange/binance-public.ts:fetchCoinGeckoOhlc",
+        "name": "fetchCoinGeckoOhlc",
+        "type": "Function",
+        "filePath": "src/lib/exchange/binance-public.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/exchange/binance-public.ts:fetchCoinGeckoOhlc.timeout@148:4",
+        "name": "timeout",
+        "type": "Function",
+        "filePath": "src/lib/exchange/binance-public.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Const:src/lib/exchange/candle-contract.ts:CANDLE_INTERVAL_MS",
+        "name": "CANDLE_INTERVAL_MS",
+        "type": "Const",
+        "filePath": "src/lib/exchange/candle-contract.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "TypeAlias:src/lib/exchange/candle-contract.ts:CandleInterval",
+        "name": "CandleInterval",
+        "type": "TypeAlias",
+        "filePath": "src/lib/exchange/candle-contract.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Function:src/lib/exchange/candle-contract.ts:historicalWindow",
+        "name": "historicalWindow",
+        "type": "Function",
+        "filePath": "src/lib/exchange/candle-contract.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/exchange/candle-contract.ts:historicalWindow.count@13:32",
+        "name": "count",
+        "type": "Property",
+        "filePath": "src/lib/exchange/candle-contract.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/exchange/candle-contract.ts:historicalWindow.endExclusive@13:18",
+        "name": "endExclusive",
+        "type": "Property",
+        "filePath": "src/lib/exchange/candle-contract.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/exchange/candle-contract.ts:historicalWindow.first@13:11",
+        "name": "first",
+        "type": "Property",
+        "filePath": "src/lib/exchange/candle-contract.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Property:src/lib/exchange/candle-contract.ts:historicalWindow.step@13:39",
+        "name": "step",
+        "type": "Property",
+        "filePath": "src/lib/exchange/candle-contract.ts",
+        "change_type": "touched"
+      },
+      {
+        "id": "Section:task_plan.md:L1:MIDAS \u2014 Task Plan",
+        "name": "MIDAS \u2014 Task Plan",
+        "type": "Section",
+        "filePath": "task_plan.md",
+        "change_type": "touched"
+      },
+      {
+        "id": "Section:task_plan.md:L3:Goal",
+        "name": "Goal",
+        "type": "Section",
+        "filePath": "task_plan.md",
+        "change_type": "touched"
+      },
+      {
+        "id": "Section:task_plan.md:L6:NIYAMA \u2014 d\u00e9cisions Tissma (2026-09-05) \u2705 local",
+        "name": "NIYAMA \u2014 d\u00e9cisions Tissma (2026-09-05) \u2705 local",
+        "type": "Section",
+        "filePath": "task_plan.md",
+        "change_type": "touched"
+      },
+      {
+        "id": "Section:task_plan.md:L17:Phases Pr\u00e9c\u00e9dentes (toutes \u2705)",
+        "name": "Phases Pr\u00e9c\u00e9dentes (toutes \u2705)",
+        "type": "Section",
+        "filePath": "task_plan.md",
+        "change_type": "touched"
+      }
+    ],
+    "affected_processes": [
+      {
+        "id": "proc_1_post",
+        "name": "POST \u2192 FetchReddit",
+        "process_type": "cross_community",
+        "step_count": 6,
+        "changed_steps": [
+          {
+            "symbol": "fetchFreeCryptoNews",
+            "step": 4
+          }
+        ]
+      },
+      {
+        "id": "proc_3_post",
+        "name": "POST \u2192 FcnFetch",
+        "process_type": "cross_community",
+        "step_count": 5,
+        "changed_steps": [
+          {
+            "symbol": "fetchFreeCryptoNews",
+            "step": 4
+          },
+          {
+            "symbol": "fcnFetch",
+            "step": 5
+          }
+        ]
+      },
+      {
+        "id": "proc_4_get",
+        "name": "GET \u2192 FetchCoinGeckoOhlc",
+        "process_type": "cross_community",
+        "step_count": 5,
+        "changed_steps": [
+          {
+            "symbol": "fetchCoinGeckoOhlc",
+            "step": 5
+          },
+          {
+            "symbol": "fetchKlinesWithSource",
+            "step": 4
+          }
+        ]
+      },
+      {
+        "id": "proc_7_get",
+        "name": "GET \u2192 FetchKlinesWithSource",
+        "process_type": "cross_community",
+        "step_count": 4,
+        "changed_steps": [
+          {
+            "symbol": "fetchKlinesWithSource",
+            "step": 4
+          }
+        ]
+      },
+      {
+        "id": "proc_31_get",
+        "name": "GET \u2192 PairToSymbol",
+        "process_type": "cross_community",
+        "step_count": 5,
+        "changed_steps": [
+          {
+            "symbol": "fetchKlinesWithSource",
+            "step": 4
+          },
+          {
+            "symbol": "pairToSymbol",
+            "step": 5
+          }
+        ]
+      },
+      {
+        "id": "proc_32_get",
+        "name": "GET \u2192 ParseBinanceKlines",
+        "process_type": "cross_community",
+        "step_count": 5,
+        "changed_steps": [
+          {
+            "symbol": "fetchKlinesWithSource",
+            "step": 4
+          },
+          {
+            "symbol": "parseBinanceKlines",
+            "step": 5
+          }
+        ]
+      },
+      {
+        "id": "proc_40_get",
+        "name": "GET \u2192 GetResend",
+        "process_type": "cross_community",
+        "step_count": 4,
+        "changed_steps": [
+          {
+            "symbol": "sendQuotaAlert",
+            "step": 3
+          }
+        ]
+      },
+      {
+        "id": "proc_83_get",
+        "name": "GET \u2192 FetchReddit",
+        "process_type": "intra_community",
+        "step_count": 4,
+        "changed_steps": [
+          {
+            "symbol": "fetchFreeCryptoNews",
+            "step": 2
+          }
+        ]
+      },
+      {
+        "id": "proc_85_get",
+        "name": "GET \u2192 FcnFetch",
+        "process_type": "intra_community",
+        "step_count": 3,
+        "changed_steps": [
+          {
+            "symbol": "fetchFreeCryptoNews",
+            "step": 2
+          },
+          {
+            "symbol": "fcnFetch",
+            "step": 3
+          }
+        ]
+      },
+      {
+        "id": "proc_86_post",
+        "name": "POST \u2192 FetchCoinGeckoOhlc",
+        "process_type": "cross_community",
+        "step_count": 5,
+        "changed_steps": [
+          {
+            "symbol": "fetchCoinGeckoOhlc",
+            "step": 5
+          },
+          {
+            "symbol": "fetchKlinesWithSource",
+            "step": 4
+          }
+        ]
+      },
+      {
+        "id": "proc_89_post",
+        "name": "POST \u2192 FetchKlinesWithSource",
+        "process_type": "cross_community",
+        "step_count": 4,
+        "changed_steps": [
+          {
+            "symbol": "fetchKlinesWithSource",
+            "step": 4
+          }
+        ]
+      },
+      {
+        "id": "proc_102_post",
+        "name": "POST \u2192 PairToSymbol",
+        "process_type": "cross_community",
+        "step_count": 5,
+        "changed_steps": [
+          {
+            "symbol": "fetchKlinesWithSource",
+            "step": 4
+          },
+          {
+            "symbol": "pairToSymbol",
+            "step": 5
+          }
+        ]
+      },
+      {
+        "id": "proc_103_post",
+        "name": "POST \u2192 ParseBinanceKlines",
+        "process_type": "cross_community",
+        "step_count": 5,
+        "changed_steps": [
+          {
+            "symbol": "fetchKlinesWithSource",
+            "step": 4
+          },
+          {
+            "symbol": "parseBinanceKlines",
+            "step": 5
+          }
+        ]
+      },
+      {
+        "id": "proc_120_get",
+        "name": "GET \u2192 FetchCoinGeckoOhlc",
+        "process_type": "cross_community",
+        "step_count": 4,
+        "changed_steps": [
+          {
+            "symbol": "fetchCoinGeckoOhlc",
+            "step": 4
+          },
+          {
+            "symbol": "fetchKlinesWithSource",
+            "step": 3
+          },
+          {
+            "symbol": "fetchKlines",
+            "step": 2
+          }
+        ]
+      },
+      {
+        "id": "proc_123_get",
+        "name": "GET \u2192 FetchKlinesWithSource",
+        "process_type": "cross_community",
+        "step_count": 3,
+        "changed_steps": [
+          {
+            "symbol": "fetchKlinesWithSource",
+            "step": 3
+          },
+          {
+            "symbol": "fetchKlines",
+            "step": 2
+          }
+        ]
+      },
+      {
+        "id": "proc_134_get",
+        "name": "GET \u2192 PairToSymbol",
+        "process_type": "cross_community",
+        "step_count": 4,
+        "changed_steps": [
+          {
+            "symbol": "fetchKlinesWithSource",
+            "step": 3
+          },
+          {
+            "symbol": "fetchKlines",
+            "step": 2
+          },
+          {
+            "symbol": "pairToSymbol",
+            "step": 4
+          }
+        ]
+      },
+      {
+        "id": "proc_135_get",
+        "name": "GET \u2192 ParseBinanceKlines",
+        "process_type": "cross_community",
+        "step_count": 4,
+        "changed_steps": [
+          {
+            "symbol": "fetchKlinesWithSource",
+            "step": 3
+          },
+          {
+            "symbol": "fetchKlines",
+            "step": 2
+          },
+          {
+            "symbol": "parseBinanceKlines",
+            "step": 4
+          }
+        ]
+      },
+      {
+        "id": "proc_142_post",
+        "name": "POST \u2192 FetchCoinGeckoOhlc",
+        "process_type": "cross_community",
+        "step_count": 3,
+        "changed_steps": [
+          {
+            "symbol": "fetchCoinGeckoOhlc",
+            "step": 3
+          },
+          {
+            "symbol": "fetchKlinesWithSource",
+            "step": 2
+          }
+        ]
+      },
+      {
+        "id": "proc_152_post",
+        "name": "POST \u2192 PairToSymbol",
+        "process_type": "cross_community",
+        "step_count": 3,
+        "changed_steps": [
+          {
+            "symbol": "fetchKlinesWithSource",
+            "step": 2
+          },
+          {
+            "symbol": "pairToSymbol",
+            "step": 3
+          }
+        ]
+      },
+      {
+        "id": "proc_153_post",
+        "name": "POST \u2192 ParseBinanceKlines",
+        "process_type": "cross_community",
+        "step_count": 3,
+        "changed_steps": [
+          {
+            "symbol": "fetchKlinesWithSource",
+            "step": 2
+          },
+          {
+            "symbol": "parseBinanceKlines",
+            "step": 3
+          }
+        ]
+      },
+      {
+        "id": "proc_157_post",
+        "name": "POST \u2192 FetchCoinGeckoOhlc",
+        "process_type": "cross_community",
+        "step_count": 3,
+        "changed_steps": [
+          {
+            "symbol": "fetchCoinGeckoOhlc",
+            "step": 3
+          },
+          {
+            "symbol": "fetchKlinesWithSource",
+            "step": 2
+          }
+        ]
+      },
+      {
+        "id": "proc_165_post",
+        "name": "POST \u2192 PairToSymbol",
+        "process_type": "cross_community",
+        "step_count": 3,
+        "changed_steps": [
+          {
+            "symbol": "fetchKlinesWithSource",
+            "step": 2
+          },
+          {
+            "symbol": "pairToSymbol",
+            "step": 3
+          }
+        ]
+      },
+      {
+        "id": "proc_166_post",
+        "name": "POST \u2192 ParseBinanceKlines",
+        "process_type": "cross_community",
+        "step_count": 3,
+        "changed_steps": [
+          {
+            "symbol": "fetchKlinesWithSource",
+            "step": 2
+          },
+          {
+            "symbol": "parseBinanceKlines",
+            "step": 3
+          }
+        ]
+      },
+      {
+        "id": "proc_170_post",
+        "name": "POST \u2192 FetchCoinGeckoOhlc",
+        "process_type": "intra_community",
+        "step_count": 3,
+        "changed_steps": [
+          {
+            "symbol": "fetchCoinGeckoOhlc",
+            "step": 3
+          },
+          {
+            "symbol": "fetchKlinesWithSource",
+            "step": 2
+          }
+        ]
+      },
+      {
+        "id": "proc_175_post",
+        "name": "POST \u2192 PairToSymbol",
+        "process_type": "cross_community",
+        "step_count": 3,
+        "changed_steps": [
+          {
+            "symbol": "fetchKlinesWithSource",
+            "step": 2
+          },
+          {
+            "symbol": "pairToSymbol",
+            "step": 3
+          }
+        ]
+      },
+      {
+        "id": "proc_176_post",
+        "name": "POST \u2192 ParseBinanceKlines",
+        "process_type": "intra_community",
+        "step_count": 3,
+        "changed_steps": [
+          {
+            "symbol": "fetchKlinesWithSource",
+            "step": 2
+          },
+          {
+            "symbol": "parseBinanceKlines",
+            "step": 3
+          }
+        ]
+      },
+      {
+        "id": "proc_179_post",
+        "name": "POST \u2192 FetchCoinGeckoOhlc",
+        "process_type": "cross_community",
+        "step_count": 3,
+        "changed_steps": [
+          {
+            "symbol": "fetchCoinGeckoOhlc",
+            "step": 3
+          },
+          {
+            "symbol": "fetchKlinesWithSource",
+            "step": 2
+          }
+        ]
+      },
+      {
+        "id": "proc_182_post",
+        "name": "POST \u2192 PairToSymbol",
+        "process_type": "cross_community",
+        "step_count": 3,
+        "changed_steps": [
+          {
+            "symbol": "fetchKlinesWithSource",
+            "step": 2
+          },
+          {
+            "symbol": "pairToSymbol",
+            "step": 3
+          }
+        ]
+      },
+      {
+        "id": "proc_183_post",
+        "name": "POST \u2192 ParseBinanceKlines",
+        "process_type": "cross_community",
+        "step_count": 3,
+        "changed_steps": [
+          {
+            "symbol": "fetchKlinesWithSource",
+            "step": 2
+          },
+          {
+            "symbol": "parseBinanceKlines",
+            "step": 3
+          }
+        ]
+      },
+      {
+        "id": "proc_186_post",
+        "name": "POST \u2192 FetchCoinGeckoOhlc",
+        "process_type": "intra_community",
+        "step_count": 3,
+        "changed_steps": [
+          {
+            "symbol": "fetchCoinGeckoOhlc",
+            "step": 3
+          },
+          {
+            "symbol": "fetchKlinesWithSource",
+            "step": 2
+          }
+        ]
+      },
+      {
+        "id": "proc_189_post",
+        "name": "POST \u2192 PairToSymbol",
+        "process_type": "cross_community",
+        "step_count": 3,
+        "changed_steps": [
+          {
+            "symbol": "fetchKlinesWithSource",
+            "step": 2
+          },
+          {
+            "symbol": "pairToSymbol",
+            "step": 3
+          }
+        ]
+      },
+      {
+        "id": "proc_190_post",
+        "name": "POST \u2192 ParseBinanceKlines",
+        "process_type": "intra_community",
+        "step_count": 3,
+        "changed_steps": [
+          {
+            "symbol": "fetchKlinesWithSource",
+            "step": 2
+          },
+          {
+            "symbol": "parseBinanceKlines",
+            "step": 3
+          }
+        ]
+      },
+      {
+        "id": "proc_193_post",
+        "name": "POST \u2192 FetchCoinGeckoOhlc",
+        "process_type": "cross_community",
+        "step_count": 3,
+        "changed_steps": [
+          {
+            "symbol": "fetchCoinGeckoOhlc",
+            "step": 3
+          },
+          {
+            "symbol": "fetchKlinesWithSource",
+            "step": 2
+          }
+        ]
+      },
+      {
+        "id": "proc_195_post",
+        "name": "POST \u2192 PairToSymbol",
+        "process_type": "cross_community",
+        "step_count": 3,
+        "changed_steps": [
+          {
+            "symbol": "fetchKlinesWithSource",
+            "step": 2
+          },
+          {
+            "symbol": "pairToSymbol",
+            "step": 3
+          }
+        ]
+      },
+      {
+        "id": "proc_196_post",
+        "name": "POST \u2192 ParseBinanceKlines",
+        "process_type": "cross_community",
+        "step_count": 3,
+        "changed_steps": [
+          {
+            "symbol": "fetchKlinesWithSource",
+            "step": 2
+          },
+          {
+            "symbol": "parseBinanceKlines",
+            "step": 3
+          }
+        ]
+      }
+    ]
+  },
+  "stderr": ""
+}

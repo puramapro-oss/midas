@@ -1,0 +1,86 @@
+[
+  {
+    "file": "src/lib/trading/paper-validation.ts",
+    "symbol": "validatePaperDecision",
+    "exit": 1,
+    "stdout": "{\n  \"error\": \"Target 'validatePaperDecision' not found\",\n  \"target\": {\n    \"name\": \"validatePaperDecision\"\n  },\n  \"direction\": \"upstream\",\n  \"impactedCount\": null,\n  \"risk\": \"UNKNOWN\"\n}\n",
+    "stderr": "\n  GitNexus Impact (1.6.12)\n"
+  },
+  {
+    "file": "src/lib/trading/paper-validation.ts",
+    "symbol": "paperPositionSize",
+    "exit": 1,
+    "stdout": "{\n  \"error\": \"Target 'paperPositionSize' not found\",\n  \"target\": {\n    \"name\": \"paperPositionSize\"\n  },\n  \"direction\": \"upstream\",\n  \"impactedCount\": null,\n  \"risk\": \"UNKNOWN\"\n}\n",
+    "stderr": "\n  GitNexus Impact (1.6.12)\n"
+  },
+  {
+    "file": "src/lib/trading/paper-validation.ts",
+    "symbol": "paperRequest",
+    "exit": 1,
+    "stdout": "{\n  \"error\": \"Target 'paperRequest' not found\",\n  \"target\": {\n    \"name\": \"paperRequest\"\n  },\n  \"direction\": \"upstream\",\n  \"impactedCount\": null,\n  \"risk\": \"UNKNOWN\"\n}\n",
+    "stderr": "\n  GitNexus Impact (1.6.12)\n"
+  },
+  {
+    "file": "src/lib/trading/paper-validation.ts",
+    "symbol": "canonical",
+    "exit": 1,
+    "stdout": "{\n  \"error\": \"Target 'canonical' not found\",\n  \"target\": {\n    \"name\": \"canonical\"\n  },\n  \"direction\": \"upstream\",\n  \"impactedCount\": null,\n  \"risk\": \"UNKNOWN\"\n}\n",
+    "stderr": "\n  GitNexus Impact (1.6.12)\n"
+  },
+  {
+    "file": "src/lib/trading/paper-validation.ts",
+    "symbol": "samePaperRequest",
+    "exit": 1,
+    "stdout": "{\n  \"error\": \"Target 'samePaperRequest' not found\",\n  \"target\": {\n    \"name\": \"samePaperRequest\"\n  },\n  \"direction\": \"upstream\",\n  \"impactedCount\": null,\n  \"risk\": \"UNKNOWN\"\n}\n",
+    "stderr": "\n  GitNexus Impact (1.6.12)\n"
+  },
+  {
+    "file": "src/lib/trading/paper-validation.ts",
+    "symbol": "validateOperationId",
+    "exit": 1,
+    "stdout": "{\n  \"error\": \"Target 'validateOperationId' not found\",\n  \"target\": {\n    \"name\": \"validateOperationId\"\n  },\n  \"direction\": \"upstream\",\n  \"impactedCount\": null,\n  \"risk\": \"UNKNOWN\"\n}\n",
+    "stderr": "\n  GitNexus Impact (1.6.12)\n"
+  },
+  {
+    "file": "src/lib/trading/paper-validation.ts",
+    "symbol": "hasUsableCrashHistory",
+    "exit": 1,
+    "stdout": "{\n  \"error\": \"Target 'hasUsableCrashHistory' not found\",\n  \"target\": {\n    \"name\": \"hasUsableCrashHistory\"\n  },\n  \"direction\": \"upstream\",\n  \"impactedCount\": null,\n  \"risk\": \"UNKNOWN\"\n}\n",
+    "stderr": "\n  GitNexus Impact (1.6.12)\n"
+  },
+  {
+    "file": "src/lib/trading/paper-outcome.ts",
+    "symbol": "paperFailure",
+    "exit": 1,
+    "stdout": "{\n  \"error\": \"Target 'paperFailure' not found\",\n  \"target\": {\n    \"name\": \"paperFailure\"\n  },\n  \"direction\": \"upstream\",\n  \"impactedCount\": null,\n  \"risk\": \"UNKNOWN\"\n}\n",
+    "stderr": "\n  GitNexus Impact (1.6.12)\n"
+  },
+  {
+    "file": "src/lib/trading/paper-outcome.ts",
+    "symbol": "parsePaperReceipt",
+    "exit": 1,
+    "stdout": "{\n  \"error\": \"Target 'parsePaperReceipt' not found\",\n  \"target\": {\n    \"name\": \"parsePaperReceipt\"\n  },\n  \"direction\": \"upstream\",\n  \"impactedCount\": null,\n  \"risk\": \"UNKNOWN\"\n}\n",
+    "stderr": "\n  GitNexus Impact (1.6.12)\n"
+  },
+  {
+    "file": "src/lib/trading/paper-position.ts",
+    "symbol": "applyPaperObservation",
+    "exit": 1,
+    "stdout": "{\n  \"error\": \"Target 'applyPaperObservation' not found\",\n  \"target\": {\n    \"name\": \"applyPaperObservation\"\n  },\n  \"direction\": \"upstream\",\n  \"impactedCount\": null,\n  \"risk\": \"UNKNOWN\"\n}\n",
+    "stderr": "\n  GitNexus Impact (1.6.12)\n"
+  },
+  {
+    "file": "supabase/migrations/20261011153000_atomic_paper_execution.sql",
+    "symbol": "midas_execute_paper_trade",
+    "exit": 1,
+    "stdout": "{\n  \"error\": \"Target 'midas_execute_paper_trade' not found\",\n  \"target\": {\n    \"name\": \"midas_execute_paper_trade\"\n  },\n  \"direction\": \"upstream\",\n  \"impactedCount\": null,\n  \"risk\": \"UNKNOWN\"\n}\n",
+    "stderr": "\n  GitNexus Impact (1.6.12)\n"
+  },
+  {
+    "file": "supabase/migrations/20261011194000_atomic_paper_observation.sql",
+    "symbol": "midas_apply_paper_observation",
+    "exit": 1,
+    "stdout": "{\n  \"error\": \"Target 'midas_apply_paper_observation' not found\",\n  \"target\": {\n    \"name\": \"midas_apply_paper_observation\"\n  },\n  \"direction\": \"upstream\",\n  \"impactedCount\": null,\n  \"risk\": \"UNKNOWN\"\n}\n",
+    "stderr": "\n  GitNexus Impact (1.6.12)\n"
+  }
+]

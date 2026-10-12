@@ -1,0 +1,35 @@
+
+  GitNexus Detect Changes (1.6.12)
+Changes: 16 files, 114 symbols
+Affected processes: 10
+Risk level: high
+
+Changed symbols:
+  Const bodySchema → src/app/api/backtest/run/route.ts
+  Function getAuthUser → src/app/api/backtest/run/route.ts
+  Function createStrategy → src/app/api/backtest/run/route.ts
+  Function POST → src/app/api/backtest/run/route.ts
+  Property symbol → src/app/api/backtest/run/route.ts
+  Property timeframe → src/app/api/backtest/run/route.ts
+  Property strategy → src/app/api/backtest/run/route.ts
+  Property start_date → src/app/api/backtest/run/route.ts
+  Property end_date → src/app/api/backtest/run/route.ts
+  Property initial_capital → src/app/api/backtest/run/route.ts
+  Function GET → src/app/api/cron/weekly-backtest/route.ts
+  Const maxDuration → src/app/api/cron/weekly-pdf-report/route.ts
+  Interface ProfileRow → src/app/api/cron/weekly-pdf-report/route.ts
+  Property id → src/app/api/cron/weekly-pdf-report/route.ts
+  Property email → src/app/api/cron/weekly-pdf-report/route.ts
+... and 99 more
+
+Affected execution flows:
+  • GET → WriteConsent (4 steps) — changed: GET, generateWeeklyReportPdf
+  • POST → GridStrategy (3 steps) — changed: POST, createStrategy
+  • POST → MeanReversionStrategy (3 steps) — changed: POST, createStrategy
+  • POST → MomentumStrategy (3 steps) — changed: POST, createStrategy
+  • POST → ScalpingStrategy (3 steps) — changed: POST, createStrategy
+  • GET → WrapText (3 steps) — changed: GET, generateWeeklyReportPdf
+  • POST → GetRedis (4 steps) — changed: POST
+  • POST → FetchCoinGeckoOhlc (3 steps) — changed: POST
+  • POST → PairToSymbol (3 steps) — changed: POST
+  • POST → ParseBinanceKlines (3 steps) — changed: POST

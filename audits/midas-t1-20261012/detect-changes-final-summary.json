@@ -1,0 +1,672 @@
+{
+  "observedAt": "2026-10-12T03:24:38.459Z",
+  "scope": "staged",
+  "worktree": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012",
+  "summary": {
+    "changed_count": 792,
+    "affected_count": 139,
+    "changed_files": 619,
+    "risk_level": "critical"
+  },
+  "staleness": "INDEX_BASE_9cf7b1d_PARTIAL_BEHIND_2_COMMITS",
+  "symbolPaths": [
+    "public/sw.js",
+    "src/app/api/account/delete/route.ts",
+    "src/app/api/agents/run/route.ts",
+    "src/app/api/auth/callback/route.ts",
+    "src/app/api/backtest/run/route.ts",
+    "src/app/api/chat/route.ts",
+    "src/app/api/cron/check-positions/route.ts",
+    "src/app/api/cron/monitor-crash/route.ts",
+    "src/app/api/cron/weekly-backtest/route.ts",
+    "src/app/api/cron/weekly-pdf-report/route.ts",
+    "src/app/api/entraide/missions/route.ts",
+    "src/app/api/export/report/route.ts",
+    "src/app/api/export/trades/route.ts",
+    "src/app/api/financer/route.ts",
+    "src/app/api/internal/stripe-fulfillment/route.ts",
+    "src/app/api/legal/accept/route.ts",
+    "src/app/api/legal/cookie-consent/route.ts",
+    "src/app/api/legal/my-data/route.ts",
+    "src/app/api/market/candles/route.ts",
+    "src/app/api/market/pairs/route.ts",
+    "src/app/api/market/prices/route.ts",
+    "src/app/api/paper/trades/[id]/close/route.ts",
+    "src/app/api/paper/trades/route.ts",
+    "src/app/api/partner/coach/route.ts",
+    "src/app/api/stripe/webhook/route.ts",
+    "src/app/dashboard/DashboardShell.tsx",
+    "src/app/dashboard/backtesting/BacktestResults.tsx",
+    "src/app/dashboard/backtesting/page.tsx",
+    "src/app/dashboard/chat/ChatInput.tsx",
+    "src/app/dashboard/chat/ChatSidebar.tsx",
+    "src/app/dashboard/chat/page.tsx",
+    "src/app/dashboard/markets/MarketsTable.tsx",
+    "src/app/dashboard/markets/constants.ts",
+    "src/app/dashboard/markets/page.tsx",
+    "src/app/dashboard/paper/PaperOpenForm.tsx",
+    "src/app/dashboard/paper/PaperTradesTable.tsx",
+    "src/app/dashboard/paper/page.tsx",
+    "src/app/dashboard/settings/page.tsx",
+    "src/components/layout/BottomNav.tsx",
+    "src/components/layout/Header.tsx",
+    "src/components/layout/Sidebar.tsx",
+    "src/components/layout/UserMenu.tsx",
+    "src/components/settings/DataTab.tsx",
+    "src/components/ui/Select.tsx",
+    "src/hooks/useAuth.ts",
+    "src/hooks/useRealtime.ts",
+    "src/lib/agents/execution-agent-scoring.test.ts",
+    "src/lib/agents/execution-agent.ts",
+    "src/lib/agents/memory-agent.test.ts",
+    "src/lib/agents/memory-agent.ts",
+    "src/lib/agents/risk-agent.ts",
+    "src/lib/agents/sentiment-agent.ts",
+    "src/lib/ai/chat-context.ts",
+    "src/lib/ai/claude-client.ts",
+    "src/lib/ai/coordinator.ts",
+    "src/lib/brokers/binance/ccxt-errors.ts",
+    "src/lib/brokers/binance/connector.ts",
+    "src/lib/brokers/fundednext/connector.ts",
+    "src/lib/brokers/metaapi/connector.ts",
+    "src/lib/brokers/reconciliation.ts",
+    "src/lib/data/api-manager.ts",
+    "src/lib/data/binance.ts",
+    "src/lib/data/coingecko.ts",
+    "src/lib/data/coinmarketcap.ts",
+    "src/lib/data/defillama.ts",
+    "src/lib/data/etherscan.ts",
+    "src/lib/data/fear-greed.ts",
+    "src/lib/data/free-crypto-news.ts",
+    "src/lib/exchange/binance-public.test.ts",
+    "src/lib/exchange/binance-public.ts",
+    "src/lib/exchange/encryption.ts",
+    "src/lib/reports/weekly-pdf.ts",
+    "src/lib/trading/backtest-engine.test.ts",
+    "src/lib/trading/backtest-engine.ts",
+    "src/lib/trading/backtest-position-capital.test.ts",
+    "src/lib/trading/backtest-position-closing.test.ts",
+    "src/lib/trading/backtest-position.ts",
+    "src/lib/trading/backtest-stats.test.ts",
+    "src/lib/trading/backtest-stats.ts",
+    "src/lib/trading/execution-gates.ts",
+    "src/lib/trading/paper-trading-engine-basic.test.ts",
+    "src/lib/trading/paper-trading-engine-edge-cases.test.ts",
+    "src/lib/trading/paper-trading-engine.ts",
+    "src/lib/trading/pre-trade-simulation-checks.test.ts",
+    "src/lib/trading/pre-trade-simulation-confidence-action.test.ts",
+    "src/lib/trading/pre-trade-simulation-klines-success.test.ts",
+    "src/lib/trading/pre-trade-simulation-profile-exchange.test.ts",
+    "src/lib/trading/pre-trade-simulation.ts",
+    "src/lib/trading/trade-executor.test.ts",
+    "src/lib/trading/trade-executor.ts",
+    "src/lib/trading/trade-monitor.test.ts",
+    "src/lib/trading/trade-monitor.ts",
+    "src/middleware.ts",
+    "src/types/trading-backtest.ts",
+    "task_plan.md",
+    "test/register-test-loader.mjs",
+    "tests/midasquota/build-guard.cjs",
+    "tests/midasquota/execution.test.mjs",
+    "tests/r3-fault-market-prices.spec.cjs"
+  ],
+  "processes": [
+    {
+      "id": "proc_0_get",
+      "name": "GET → FetchFearGreed"
+    },
+    {
+      "id": "proc_1_post",
+      "name": "POST → FetchReddit"
+    },
+    {
+      "id": "proc_2_post",
+      "name": "POST → FetchCoinMarketCal"
+    },
+    {
+      "id": "proc_3_post",
+      "name": "POST → FcnFetch"
+    },
+    {
+      "id": "proc_4_get",
+      "name": "GET → FetchCoinGeckoOhlc"
+    },
+    {
+      "id": "proc_6_adminpartnerdetailpa",
+      "name": "AdminPartnerDetailPage → SyncPendingLegalAcceptance"
+    },
+    {
+      "id": "proc_7_get",
+      "name": "GET → FetchKlinesWithSource"
+    },
+    {
+      "id": "proc_10_post",
+      "name": "POST → FetchFearGreed"
+    },
+    {
+      "id": "proc_11_post",
+      "name": "POST → FetchFredSeries"
+    },
+    {
+      "id": "proc_12_post",
+      "name": "POST → GetUserSnapshot"
+    },
+    {
+      "id": "proc_13_get",
+      "name": "GET → FetchCoinGecko"
+    },
+    {
+      "id": "proc_14_post",
+      "name": "POST → LogAudit"
+    },
+    {
+      "id": "proc_19_get",
+      "name": "GET → LastValue"
+    },
+    {
+      "id": "proc_20_get",
+      "name": "GET → SecondToLast"
+    },
+    {
+      "id": "proc_21_post",
+      "name": "POST → Push"
+    },
+    {
+      "id": "proc_22_post",
+      "name": "POST → From"
+    },
+    {
+      "id": "proc_23_post",
+      "name": "POST → GetApiKey"
+    },
+    {
+      "id": "proc_24_get",
+      "name": "GET → ExtractCoinSymbol"
+    },
+    {
+      "id": "proc_25_get",
+      "name": "GET → CoinToNewsCategory"
+    },
+    {
+      "id": "proc_26_get",
+      "name": "GET → ExtractPrices"
+    },
+    {
+      "id": "proc_29_post",
+      "name": "POST → ParseEntry"
+    },
+    {
+      "id": "proc_30_post",
+      "name": "POST → GetRedis"
+    },
+    {
+      "id": "proc_31_get",
+      "name": "GET → PairToSymbol"
+    },
+    {
+      "id": "proc_32_get",
+      "name": "GET → ParseBinanceKlines"
+    },
+    {
+      "id": "proc_33_post",
+      "name": "POST → GetAdminClient"
+    },
+    {
+      "id": "proc_35_adminpartnerdetailpa",
+      "name": "AdminPartnerDetailPage → SignOut"
+    },
+    {
+      "id": "proc_36_post",
+      "name": "POST → HB_KEY"
+    },
+    {
+      "id": "proc_40_get",
+      "name": "GET → GetResend"
+    },
+    {
+      "id": "proc_45_get",
+      "name": "GET → WriteConsent"
+    },
+    {
+      "id": "proc_47_post",
+      "name": "POST → ExtractInvoiceMetadata"
+    },
+    {
+      "id": "proc_48_post",
+      "name": "POST → BuildKey"
+    },
+    {
+      "id": "proc_51_simulate",
+      "name": "Simulate → PctDrop"
+    },
+    {
+      "id": "proc_53_post",
+      "name": "POST → CreateClient"
+    },
+    {
+      "id": "proc_54_post",
+      "name": "POST → PublishSignal"
+    },
+    {
+      "id": "proc_55_post",
+      "name": "POST → GridStrategy"
+    },
+    {
+      "id": "proc_56_post",
+      "name": "POST → MeanReversionStrategy"
+    },
+    {
+      "id": "proc_57_post",
+      "name": "POST → MomentumStrategy"
+    },
+    {
+      "id": "proc_58_post",
+      "name": "POST → ScalpingStrategy"
+    },
+    {
+      "id": "proc_64_get",
+      "name": "GET → WrapText"
+    },
+    {
+      "id": "proc_67_post",
+      "name": "POST → GetPlanByPriceId"
+    },
+    {
+      "id": "proc_72_post",
+      "name": "POST → FailResult"
+    },
+    {
+      "id": "proc_76_backtestingpage",
+      "name": "BacktestingPage → HandleSelect"
+    },
+    {
+      "id": "proc_78_settingspage",
+      "name": "SettingsPage → HandleChange"
+    },
+    {
+      "id": "proc_79_simulate",
+      "name": "Simulate → Level1PositionSizing"
+    },
+    {
+      "id": "proc_80_simulate",
+      "name": "Simulate → Level2ValidateStopLoss"
+    },
+    {
+      "id": "proc_81_simulate",
+      "name": "Simulate → Level3TrailingStopReady"
+    },
+    {
+      "id": "proc_82_post",
+      "name": "POST → FetchFearGreed"
+    },
+    {
+      "id": "proc_83_get",
+      "name": "GET → FetchReddit"
+    },
+    {
+      "id": "proc_85_get",
+      "name": "GET → FcnFetch"
+    },
+    {
+      "id": "proc_86_post",
+      "name": "POST → FetchCoinGeckoOhlc"
+    },
+    {
+      "id": "proc_88_dashboardshell",
+      "name": "DashboardShell → SyncPendingLegalAcceptance"
+    },
+    {
+      "id": "proc_89_post",
+      "name": "POST → FetchKlinesWithSource"
+    },
+    {
+      "id": "proc_90_get",
+      "name": "GET → FetchCoinGecko"
+    },
+    {
+      "id": "proc_91_post",
+      "name": "POST → LastValue"
+    },
+    {
+      "id": "proc_92_post",
+      "name": "POST → SecondToLast"
+    },
+    {
+      "id": "proc_93_post",
+      "name": "POST → Push"
+    },
+    {
+      "id": "proc_94_post",
+      "name": "POST → From"
+    },
+    {
+      "id": "proc_96_post",
+      "name": "POST → ExtractCoinSymbol"
+    },
+    {
+      "id": "proc_97_post",
+      "name": "POST → CoinToNewsCategory"
+    },
+    {
+      "id": "proc_98_post",
+      "name": "POST → ExtractPrices"
+    },
+    {
+      "id": "proc_100_post",
+      "name": "POST → ParseEntry"
+    },
+    {
+      "id": "proc_102_post",
+      "name": "POST → PairToSymbol"
+    },
+    {
+      "id": "proc_103_post",
+      "name": "POST → ParseBinanceKlines"
+    },
+    {
+      "id": "proc_104_post",
+      "name": "POST → GetAdminClient"
+    },
+    {
+      "id": "proc_106_dashboardshell",
+      "name": "DashboardShell → SignOut"
+    },
+    {
+      "id": "proc_110_post",
+      "name": "POST → ExtractInvoiceMetadata"
+    },
+    {
+      "id": "proc_115_post",
+      "name": "POST → GetPlanByPriceId"
+    },
+    {
+      "id": "proc_117_paperopenform",
+      "name": "PaperOpenForm → HandleSelect"
+    },
+    {
+      "id": "proc_119_post",
+      "name": "POST → FetchFearGreed"
+    },
+    {
+      "id": "proc_120_get",
+      "name": "GET → FetchCoinGeckoOhlc"
+    },
+    {
+      "id": "proc_122_backtestingpage",
+      "name": "BacktestingPage → SyncPendingLegalAcceptance"
+    },
+    {
+      "id": "proc_123_get",
+      "name": "GET → FetchKlinesWithSource"
+    },
+    {
+      "id": "proc_124_post",
+      "name": "POST → LastValue"
+    },
+    {
+      "id": "proc_125_post",
+      "name": "POST → SecondToLast"
+    },
+    {
+      "id": "proc_128_post",
+      "name": "POST → ExtractCoinSymbol"
+    },
+    {
+      "id": "proc_129_post",
+      "name": "POST → CoinToNewsCategory"
+    },
+    {
+      "id": "proc_130_post",
+      "name": "POST → ExtractPrices"
+    },
+    {
+      "id": "proc_132_get",
+      "name": "GET → ParseEntry"
+    },
+    {
+      "id": "proc_133_post",
+      "name": "POST → GetRedis"
+    },
+    {
+      "id": "proc_134_get",
+      "name": "GET → PairToSymbol"
+    },
+    {
+      "id": "proc_135_get",
+      "name": "GET → ParseBinanceKlines"
+    },
+    {
+      "id": "proc_137_backtestingpage",
+      "name": "BacktestingPage → SignOut"
+    },
+    {
+      "id": "proc_140_botcreator",
+      "name": "BotCreator → HandleSelect"
+    },
+    {
+      "id": "proc_141_post",
+      "name": "POST → FetchFearGreed"
+    },
+    {
+      "id": "proc_142_post",
+      "name": "POST → FetchCoinGeckoOhlc"
+    },
+    {
+      "id": "proc_143_referralpage",
+      "name": "ReferralPage → SyncPendingLegalAcceptance"
+    },
+    {
+      "id": "proc_144_get",
+      "name": "GET → LastValue"
+    },
+    {
+      "id": "proc_145_get",
+      "name": "GET → SecondToLast"
+    },
+    {
+      "id": "proc_146_adminpartnerdetailpa",
+      "name": "AdminPartnerDetailPage → From"
+    },
+    {
+      "id": "proc_147_get",
+      "name": "GET → ExtractCoinSymbol"
+    },
+    {
+      "id": "proc_148_get",
+      "name": "GET → CoinToNewsCategory"
+    },
+    {
+      "id": "proc_149_get",
+      "name": "GET → ExtractPrices"
+    },
+    {
+      "id": "proc_152_post",
+      "name": "POST → PairToSymbol"
+    },
+    {
+      "id": "proc_153_post",
+      "name": "POST → ParseBinanceKlines"
+    },
+    {
+      "id": "proc_154_referralpage",
+      "name": "ReferralPage → SignOut"
+    },
+    {
+      "id": "proc_156_get",
+      "name": "GET → FetchFearGreed"
+    },
+    {
+      "id": "proc_157_post",
+      "name": "POST → FetchCoinGeckoOhlc"
+    },
+    {
+      "id": "proc_158_settingspage",
+      "name": "SettingsPage → SyncPendingLegalAcceptance"
+    },
+    {
+      "id": "proc_165_post",
+      "name": "POST → PairToSymbol"
+    },
+    {
+      "id": "proc_166_post",
+      "name": "POST → ParseBinanceKlines"
+    },
+    {
+      "id": "proc_167_settingspage",
+      "name": "SettingsPage → SignOut"
+    },
+    {
+      "id": "proc_169_get",
+      "name": "GET → FetchFearGreed"
+    },
+    {
+      "id": "proc_170_post",
+      "name": "POST → FetchCoinGeckoOhlc"
+    },
+    {
+      "id": "proc_171_onboardingpage",
+      "name": "OnboardingPage → SyncPendingLegalAcceptance"
+    },
+    {
+      "id": "proc_172_dashboardshell",
+      "name": "DashboardShell → From"
+    },
+    {
+      "id": "proc_173_post",
+      "name": "POST → CreateServiceClient"
+    },
+    {
+      "id": "proc_175_post",
+      "name": "POST → PairToSymbol"
+    },
+    {
+      "id": "proc_176_post",
+      "name": "POST → ParseBinanceKlines"
+    },
+    {
+      "id": "proc_177_onboardingpage",
+      "name": "OnboardingPage → SignOut"
+    },
+    {
+      "id": "proc_178_backtestresults",
+      "name": "BacktestResults → Cn"
+    },
+    {
+      "id": "proc_179_post",
+      "name": "POST → FetchCoinGeckoOhlc"
+    },
+    {
+      "id": "proc_180_channelregistrationp",
+      "name": "ChannelRegistrationPage → SyncPendingLegalAcceptance"
+    },
+    {
+      "id": "proc_181_backtestingpage",
+      "name": "BacktestingPage → From"
+    },
+    {
+      "id": "proc_182_post",
+      "name": "POST → PairToSymbol"
+    },
+    {
+      "id": "proc_183_post",
+      "name": "POST → ParseBinanceKlines"
+    },
+    {
+      "id": "proc_184_channelregistrationp",
+      "name": "ChannelRegistrationPage → SignOut"
+    },
+    {
+      "id": "proc_185_backtestingpage",
+      "name": "BacktestingPage → Cn"
+    },
+    {
+      "id": "proc_186_post",
+      "name": "POST → FetchCoinGeckoOhlc"
+    },
+    {
+      "id": "proc_187_pricing",
+      "name": "Pricing → SyncPendingLegalAcceptance"
+    },
+    {
+      "id": "proc_188_referralpage",
+      "name": "ReferralPage → From"
+    },
+    {
+      "id": "proc_189_post",
+      "name": "POST → PairToSymbol"
+    },
+    {
+      "id": "proc_190_post",
+      "name": "POST → ParseBinanceKlines"
+    },
+    {
+      "id": "proc_191_pricing",
+      "name": "Pricing → SignOut"
+    },
+    {
+      "id": "proc_193_post",
+      "name": "POST → FetchCoinGeckoOhlc"
+    },
+    {
+      "id": "proc_194_settingspage",
+      "name": "SettingsPage → From"
+    },
+    {
+      "id": "proc_195_post",
+      "name": "POST → PairToSymbol"
+    },
+    {
+      "id": "proc_196_post",
+      "name": "POST → ParseBinanceKlines"
+    },
+    {
+      "id": "proc_198_onboardingpage",
+      "name": "OnboardingPage → From"
+    },
+    {
+      "id": "proc_200_channelregistrationp",
+      "name": "ChannelRegistrationPage → From"
+    },
+    {
+      "id": "proc_202_pricing",
+      "name": "Pricing → From"
+    },
+    {
+      "id": "proc_203_marketstable",
+      "name": "MarketsTable → Cn"
+    },
+    {
+      "id": "proc_204_post",
+      "name": "POST → From"
+    },
+    {
+      "id": "proc_205_paperopenform",
+      "name": "PaperOpenForm → Cn"
+    },
+    {
+      "id": "proc_207_papertradestable",
+      "name": "PaperTradesTable → Cn"
+    },
+    {
+      "id": "proc_209_papertradingpage",
+      "name": "PaperTradingPage → Cn"
+    },
+    {
+      "id": "proc_213_settingspage",
+      "name": "SettingsPage → Cn"
+    },
+    {
+      "id": "proc_214_get",
+      "name": "GET → From"
+    },
+    {
+      "id": "proc_216_post",
+      "name": "POST → From"
+    },
+    {
+      "id": "proc_223_post",
+      "name": "POST → From"
+    }
+  ],
+  "limitations": "Partial base index; output projections are not exhaustive graph certification"
+}

@@ -1,0 +1,8 @@
+src/lib/cache/upstash.ts(124,73): error TS2322: Type '`${string}-${string}-${string}-${string}-${string}`' is not assignable to type 'number'.
+src/lib/cache/upstash.ts(124,80): error TS2322: Type 'number' is not assignable to type 'T'.
+  'T' could be instantiated with an arbitrary type which could be unrelated to 'number'.
+src/lib/cache/upstash.ts(126,9): error TS18046: 'reservation' is of type 'unknown'.
+src/lib/cache/upstash.ts(126,38): error TS18046: 'reservation' is of type 'unknown'.
+src/lib/cache/upstash.ts(129,41): error TS2344: Type 'number' does not satisfy the constraint 'unknown[]'.
+
+STDERR

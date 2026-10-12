@@ -8,8 +8,7 @@ import assert from 'node:assert/strict';
  *
  * Invariants:
  * 1. A decision blocked by pre-trade simulation never reaches paper execution.
- * 2. Every outcome (blocked / executed) writes exactly one audit row — the
- *    journal is never silently skipped.
+ * 2. Blocked simulation is audited here; SQL owns successful atomic auditing.
  * 3. A duplicate submission (double-click, client retry after timeout) for
  *    the same (user, pair, side) is rejected before simulation even runs,
  *    and never calls executePaperTrade twice for one intent.
@@ -69,7 +68,7 @@ test('a decision blocked by simulation never reaches paper execution, and clears
     exports: { simulate: async () => ({ passed: false, reasons: ['L2 rejects a missing or zero stop loss'] }) },
   });
   t.mock.module('./paper-trading-engine', {
-    exports: { executePaperTrade: async () => { paperExecuted = true; throw new Error('must not be called'); } },
+    exports: { findPaperExecution: async () => null, executePaperTrade: async () => { paperExecuted = true; throw new Error('must not be called'); } },
   });
   t.mock.module('./idempotency', {
     exports: {
@@ -81,7 +80,7 @@ test('a decision blocked by simulation never reaches paper execution, and clears
   });
 
   const { executeTrade } = await import(`./trade-executor.ts?case=${1}`);
-  const result = await executeTrade(baseDecision(), 'user-1');
+  const result = await executeTrade(baseDecision(), 'user-1', { operationId: 'abcdefab-cdef-4abc-8def-abcdefabcdef' });
 
   assert.equal(result.success, false);
   assert.match(result.error ?? '', /Pre-trade simulation failed/);
@@ -91,7 +90,7 @@ test('a decision blocked by simulation never reaches paper execution, and clears
   assert.equal(supabase.inserted[0].action, 'blocked_by_simulation');
 });
 
-test('a passing simulation executes the paper trade and logs exactly one audit row', async (t) => {
+test('a passing simulation executes the paper trade and leaves the successful audit to atomic persistence', async (t) => {
   const supabase = mockSupabase();
 
   t.mock.module('@/lib/supabase/server', { exports: { createServiceClient: () => supabase } });
@@ -99,7 +98,7 @@ test('a passing simulation executes the paper trade and logs exactly one audit r
     exports: { simulate: async () => ({ passed: true, reasons: [] }) },
   });
   t.mock.module('./paper-trading-engine', {
-    exports: {
+    exports: { findPaperExecution: async () => null,
       executePaperTrade: async () => ({
         success: true,
         trade_id: 'trade-1',
@@ -124,12 +123,11 @@ test('a passing simulation executes the paper trade and logs exactly one audit r
   });
 
   const { executeTrade } = await import(`./trade-executor.ts?case=${2}`);
-  const result = await executeTrade(baseDecision(), 'user-2');
+  const result = await executeTrade(baseDecision(), 'user-2', { operationId: 'abcdefab-cdef-4abc-8def-abcdefabcdef' });
 
   assert.equal(result.success, true);
   assert.equal(result.trade_id, 'trade-1');
-  assert.equal(supabase.inserted.length, 1);
-  assert.equal(supabase.inserted[0].action, 'paper_executed');
+  assert.equal(supabase.inserted.length, 0, 'successful audit belongs to the SQL transaction');
 });
 
 test('a duplicate submission is rejected before simulation runs, and never double-executes', async (t) => {
@@ -142,7 +140,7 @@ test('a duplicate submission is rejected before simulation runs, and never doubl
     exports: { simulate: async () => { simulateCalls++; return { passed: true, reasons: [] }; } },
   });
   t.mock.module('./paper-trading-engine', {
-    exports: {
+    exports: { findPaperExecution: async () => null,
       executePaperTrade: async () => {
         paperCalls++;
         return {
@@ -162,13 +160,14 @@ test('a duplicate submission is rejected before simulation runs, and never doubl
   });
 
   const { executeTrade } = await import(`./trade-executor.ts?case=${3}`);
-  const result = await executeTrade(baseDecision(), 'user-3');
+  const result = await executeTrade(baseDecision(), 'user-3', { operationId: 'abcdefab-cdef-4abc-8def-abcdefabcdef' });
 
   assert.equal(result.success, false);
-  assert.match(result.error ?? '', /Duplicate submission detected/);
+  assert.match(result.error ?? '', /Duplicate or concurrent submission/);
   assert.equal(simulateCalls, 0, 'simulation must not run for a detected duplicate');
   assert.equal(paperCalls, 0, 'paper execution must not run for a detected duplicate');
-  assert.equal(supabase.inserted[0].action, 'blocked_duplicate');
+  assert.equal(supabase.inserted.length, 0);
+  assert.equal(result.state, 'reconciliation_required');
 });
 
 test('a hold decision is never subject to the idempotency gate (nothing to deduplicate)', async (t) => {
@@ -179,7 +178,7 @@ test('a hold decision is never subject to the idempotency gate (nothing to dedup
   t.mock.module('./pre-trade-simulation', {
     exports: { simulate: async () => ({ passed: false, reasons: ['Decision action is "hold" — nothing to execute'] }) },
   });
-  t.mock.module('./paper-trading-engine', { exports: { executePaperTrade: async () => { throw new Error('unused'); } } });
+  t.mock.module('./paper-trading-engine', { exports: { findPaperExecution: async () => null, executePaperTrade: async () => { throw new Error('unused'); } } });
   t.mock.module('./idempotency', {
     exports: {
       checkIdempotency: async () => { idempotencyChecked = true; return false; },
@@ -190,7 +189,7 @@ test('a hold decision is never subject to the idempotency gate (nothing to dedup
   });
 
   const { executeTrade } = await import(`./trade-executor.ts?case=${4}`);
-  await executeTrade(baseDecision({ action: 'hold' }), 'user-4');
+  await executeTrade(baseDecision({ action: 'hold' }), 'user-4', { operationId: 'abcdefab-cdef-4abc-8def-abcdefabcdef' });
 
   assert.equal(idempotencyChecked, false);
 });
@@ -203,7 +202,7 @@ test('a thrown error from the simulation pipeline clears the lock and returns a 
   t.mock.module('./pre-trade-simulation', {
     exports: { simulate: async () => { throw new Error('boom: database unreachable'); } },
   });
-  t.mock.module('./paper-trading-engine', { exports: { executePaperTrade: async () => { throw new Error('unused'); } } });
+  t.mock.module('./paper-trading-engine', { exports: { findPaperExecution: async () => null, executePaperTrade: async () => { throw new Error('unused'); } } });
   t.mock.module('./idempotency', {
     exports: {
       checkIdempotency: async () => false,
@@ -214,14 +213,14 @@ test('a thrown error from the simulation pipeline clears the lock and returns a 
   });
 
   const { executeTrade } = await import(`./trade-executor.ts?case=${5}`);
-  const result = await executeTrade(baseDecision(), 'user-5');
+  const result = await executeTrade(baseDecision(), 'user-5', { operationId: 'abcdefab-cdef-4abc-8def-abcdefabcdef' });
 
   assert.equal(result.success, false);
-  assert.match(result.error ?? '', /boom: database unreachable/);
+  assert.match(result.error ?? '', /Paper validation unavailable/);
   assert.equal(cleared, true);
 });
 
-test('a non-throwing paper execution failure (e.g. invalid quantity) still clears the lock', async (t) => {
+test('an unconfirmed persistence result retains the pair guard for reconciliation', async (t) => {
   // paper-trading-engine.ts returns { success: false, ... } without throwing
   // in several real cases (invalid quantity, insert error...) — a distinct
   // code path from the thrown-error test above, and previously untested.
@@ -233,10 +232,10 @@ test('a non-throwing paper execution failure (e.g. invalid quantity) still clear
     exports: { simulate: async () => ({ passed: true, reasons: [] }) },
   });
   t.mock.module('./paper-trading-engine', {
-    exports: {
+    exports: { findPaperExecution: async () => null,
       executePaperTrade: async () => ({
         success: false, trade_id: null, order_id: null, executed_price: 0, executed_quantity: 0,
-        fees: 0, slippage_pct: 0, is_paper: true, error: 'Invalid quantity', timestamp: Date.now(),
+        fees: 0, slippage_pct: 0, is_paper: true, error: 'Persistence unconfirmed', state: 'reconciliation_required', audit_status: 'unknown', timestamp: Date.now(),
       }),
     },
   });
@@ -250,13 +249,12 @@ test('a non-throwing paper execution failure (e.g. invalid quantity) still clear
   });
 
   const { executeTrade } = await import(`./trade-executor.ts?case=${6}`);
-  const result = await executeTrade(baseDecision(), 'user-6');
+  const result = await executeTrade(baseDecision(), 'user-6', { operationId: 'abcdefab-cdef-4abc-8def-abcdefabcdef' });
 
   assert.equal(result.success, false);
-  assert.equal(result.error, 'Invalid quantity');
-  assert.equal(cleared, true, 'a non-thrown paper execution failure must also release the idempotency lock');
-  assert.equal(supabase.inserted.length, 1, 'a non-thrown paper execution failure must still write exactly one audit row (invariant 2)');
-  assert.equal(supabase.inserted[0].action, 'paper_execution_failed');
+  assert.equal(result.state, 'reconciliation_required');
+  assert.equal(cleared, false, 'an unconfirmed persistence attempt keeps its pair guard');
+  assert.equal(supabase.inserted.length, 0);
 });
 
 test('checkIdempotency throwing (store outage) fails closed — never executes a trade', async (t) => {
@@ -273,7 +271,7 @@ test('checkIdempotency throwing (store outage) fails closed — never executes a
     exports: { simulate: async () => { simulateCalls++; return { passed: true, reasons: [] }; } },
   });
   t.mock.module('./paper-trading-engine', {
-    exports: { executePaperTrade: async () => { paperCalls++; throw new Error('must not be called'); } },
+    exports: { findPaperExecution: async () => null, executePaperTrade: async () => { paperCalls++; throw new Error('must not be called'); } },
   });
   t.mock.module('./idempotency', {
     exports: {
@@ -285,10 +283,10 @@ test('checkIdempotency throwing (store outage) fails closed — never executes a
   });
 
   const { executeTrade } = await import(`./trade-executor.ts?case=${7}`);
-  const result = await executeTrade(baseDecision(), 'user-7');
+  const result = await executeTrade(baseDecision(), 'user-7', { operationId: 'abcdefab-cdef-4abc-8def-abcdefabcdef' });
 
   assert.equal(result.success, false);
-  assert.match(result.error ?? '', /Redis unavailable/);
+  assert.match(result.error ?? '', /Paper validation unavailable/);
   assert.equal(simulateCalls, 0, 'simulation must not run when the idempotency check itself fails');
   assert.equal(paperCalls, 0, 'paper execution must not run when the idempotency check itself fails');
 });
@@ -310,7 +308,7 @@ test('a concurrent decision for the SAME user (different pair) is rejected befor
     exports: { simulate: async () => { simulateCalls++; return { passed: true, reasons: [] }; } },
   });
   t.mock.module('./paper-trading-engine', {
-    exports: { executePaperTrade: async () => { paperCalls++; throw new Error('must not be called'); } },
+    exports: { findPaperExecution: async () => null, executePaperTrade: async () => { paperCalls++; throw new Error('must not be called'); } },
   });
   t.mock.module('./idempotency', {
     exports: {
@@ -322,10 +320,10 @@ test('a concurrent decision for the SAME user (different pair) is rejected befor
   });
 
   const { executeTrade } = await import(`./trade-executor.ts?case=${8}`);
-  const result = await executeTrade(baseDecision({ pair: 'ETH/USDT' }), 'user-8');
+  const result = await executeTrade(baseDecision({ pair: 'ETH/USDT' }), 'user-8', { operationId: 'abcdefab-cdef-4abc-8def-abcdefabcdef' });
 
   assert.equal(result.success, false);
-  assert.match(result.error ?? '', /already being processed/);
+  assert.match(result.error ?? '', /Another decision is in progress/);
   assert.equal(simulateCalls, 0, 'simulation must not run while another decision for this user is in flight');
   assert.equal(paperCalls, 0, 'paper execution must not run while another decision for this user is in flight');
   assert.equal(idempotencyCleared, true, 'the (pair, side) slot this call acquired must be released so an immediate retry is not blocked 5 minutes');
@@ -341,7 +339,7 @@ test('the decision lock is released exactly once after a successful execution (n
     exports: { simulate: async () => ({ passed: true, reasons: [] }) },
   });
   t.mock.module('./paper-trading-engine', {
-    exports: {
+    exports: { findPaperExecution: async () => null,
       executePaperTrade: async () => ({
         success: true, trade_id: 't9', order_id: 'o9', executed_price: 1, executed_quantity: 1,
         fees: 0, slippage_pct: 0, is_paper: true, error: null, timestamp: Date.now(),
@@ -358,7 +356,7 @@ test('the decision lock is released exactly once after a successful execution (n
   });
 
   const { executeTrade } = await import(`./trade-executor.ts?case=${9}`);
-  const result = await executeTrade(baseDecision(), 'user-9');
+  const result = await executeTrade(baseDecision(), 'user-9', { operationId: 'abcdefab-cdef-4abc-8def-abcdefabcdef' });
 
   assert.equal(result.success, true);
   assert.equal(acquireCalls, 1);

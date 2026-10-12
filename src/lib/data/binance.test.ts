@@ -1,4 +1,6 @@
-import { test } from 'node:test';
+import { test, beforeEach } from 'node:test';
+// Historical assertions retained; isolate all provider access with controlled failure.
+beforeEach(t => { assert.ok("mock" in t); t.mock.method(globalThis, 'fetch', async () => { throw new Error('controlled network failure'); }); });
 import assert from 'node:assert/strict';
 
 /*
@@ -43,7 +45,7 @@ test('binance data: fetchTicker24h returns null on error', async () => {
 });
 
 test('binance data: fetchWhaleTrades filters correctly', async () => {
-  // Test whale trade filtering (dependent on fetchAggTrades which uses real API)
+  // Test whale trade filtering (controlled fetch failure; successful contract covered by binance-contract.test.ts)
   const whales = await fetchWhaleTrades('BTC/USDT', 1_000_000);
 
   // Should be array (empty or with trades)

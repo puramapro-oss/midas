@@ -14,9 +14,12 @@ import { cn } from '@/lib/utils/formatters';
 import { Badge } from '@/components/ui/Badge';
 import type { BacktestSummary } from '@/types/trading';
 import { formatHoldingTime } from './constants';
+import { formatPaperNumber } from '../paper/paper-view';
+
+export type BacktestDisplaySummary = BacktestSummary;
 
 interface BacktestResultsProps {
-  result: BacktestSummary | null;
+  result: BacktestDisplaySummary | null;
 }
 
 export default function BacktestResults({ result }: BacktestResultsProps) {
@@ -32,23 +35,23 @@ export default function BacktestResults({ result }: BacktestResultsProps) {
       >
         <SearchX className="h-8 w-8 text-white/20 mx-auto mb-3" />
         <p className="text-sm text-white/60">Aucun trade généré par cette stratégie sur cette période</p>
-        <p className="text-xs text-white/40 mt-1">Essaie une autre stratégie, paire ou période plus longue</p>
+        <p className="text-xs text-white/60 mt-1">Essaie une autre stratégie, paire ou période plus longue</p>
       </motion.div>
     );
   }
 
   const resultCards = [
     {
-      label: 'P&L',
-      value: `${result.total_pnl_pct >= 0 ? '+' : ''}${result.total_pnl_pct.toFixed(1)}%`,
-      sub: `${result.total_pnl >= 0 ? '+' : ''}${result.total_pnl.toLocaleString('fr-FR', { maximumFractionDigits: 2 })} $`,
+      label: 'P&L net simulé',
+      value: `${formatPaperNumber(result.total_pnl_pct, true)} %`,
+      sub: `${formatPaperNumber(result.total_pnl, true)} USDT`,
       icon: <TrendingUp className="h-4 w-4" />,
       color: result.total_pnl_pct >= 0 ? 'text-emerald-400' : 'text-red-400',
       bg: result.total_pnl_pct >= 0 ? 'bg-emerald-500/10 border-emerald-500/20' : 'bg-red-500/10 border-red-500/20',
     },
     {
       label: 'Win Rate',
-      value: `${result.win_rate.toFixed(1)}%`,
+      value: result.win_rate === null ? 'Indéfini' : `${formatPaperNumber(result.win_rate)} %`,
       sub: `${result.total_trades} trades`,
       icon: <Target className="h-4 w-4" />,
       color: 'text-[#FFD700]',
@@ -56,16 +59,16 @@ export default function BacktestResults({ result }: BacktestResultsProps) {
     },
     {
       label: 'Sharpe Ratio',
-      value: result.sharpe_ratio.toFixed(2),
-      sub: result.sharpe_ratio >= 1.5 ? 'Excellent' : result.sharpe_ratio >= 1 ? 'Bon' : 'Faible',
+      value: result.sharpe_ratio === null ? 'Indéfini' : formatPaperNumber(result.sharpe_ratio),
+      sub: 'Estimation sur la période simulée',
       icon: <BarChart3 className="h-4 w-4" />,
-      color: result.sharpe_ratio >= 1.5 ? 'text-emerald-400' : 'text-orange-400',
-      bg: result.sharpe_ratio >= 1.5 ? 'bg-emerald-500/10 border-emerald-500/20' : 'bg-orange-500/10 border-orange-500/20',
+      color: 'text-white',
+      bg: 'bg-white/5 border-white/20',
     },
     {
       label: 'Max Drawdown',
-      value: `${result.max_drawdown_pct.toFixed(1)}%`,
-      sub: `Profit Factor: ${result.profit_factor.toFixed(2)}`,
+      value: `${formatPaperNumber(result.max_drawdown_pct)} %`,
+      sub: `Profit Factor: ${result.profit_factor === null ? 'Indéfini' : formatPaperNumber(result.profit_factor)}`,
       icon: <ArrowUpRight className="h-4 w-4" />,
       color: result.max_drawdown_pct > 15 ? 'text-red-400' : 'text-orange-400',
       bg: result.max_drawdown_pct > 15 ? 'bg-red-500/10 border-red-500/20' : 'bg-orange-500/10 border-orange-500/20',
@@ -89,8 +92,10 @@ export default function BacktestResults({ result }: BacktestResultsProps) {
           </Badge>
         </div>
 
+        <p className="text-xs text-white/60">Montants en USDT. Frais simulés déjà inclus : {formatPaperNumber(result.total_fees)} USDT. Les ratios indéfinis ne sont pas des zéros.</p>
+
         {/* KPI Grid */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 min-[360px]:grid-cols-2 xl:grid-cols-4 gap-4">
           {resultCards.map((card, index) => (
             <motion.div
               key={card.label}
@@ -104,13 +109,13 @@ export default function BacktestResults({ result }: BacktestResultsProps) {
               data-testid={`result-${card.label.toLowerCase().replace(/\s+/g, '-')}`}
             >
               <div className="flex items-center justify-between mb-3">
-                <span className="text-xs text-white/40">{card.label}</span>
+                <span className="text-xs text-white/60">{card.label}</span>
                 <div className={cn('opacity-60', card.color)}>{card.icon}</div>
               </div>
-              <p className={cn('text-2xl font-bold font-mono', card.color)}>
+              <p className={cn('text-xl font-bold font-mono break-words', card.color)}>
                 {card.value}
               </p>
-              <p className="text-[10px] text-white/30 mt-1">{card.sub}</p>
+              <p className="text-xs text-white/60 mt-1">{card.sub}</p>
             </motion.div>
           ))}
         </div>
@@ -122,12 +127,12 @@ export default function BacktestResults({ result }: BacktestResultsProps) {
           transition={{ delay: 0.4 }}
           className="rounded-2xl border border-white/[0.06] bg-white/[0.03] backdrop-blur-xl p-6"
         >
-          <h3 className="text-xs text-white/40 mb-4 uppercase tracking-wider">
+          <h3 className="text-xs text-white/60 mb-4 uppercase tracking-wider">
             Détails supplémentaires
           </h3>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-6">
             <div>
-              <p className="text-[10px] text-white/30 flex items-center gap-1">
+              <p className="text-xs text-white/60 flex items-center gap-1">
                 <Clock className="h-3 w-3" />
                 Durée moy. trade
               </p>
@@ -136,30 +141,30 @@ export default function BacktestResults({ result }: BacktestResultsProps) {
               </p>
             </div>
             <div>
-              <p className="text-[10px] text-white/30 flex items-center gap-1">
+              <p className="text-xs text-white/60 flex items-center gap-1">
                 <TrendingUp className="h-3 w-3" />
                 Meilleur trade
               </p>
-              <p className="text-sm font-semibold text-emerald-400 mt-1 font-mono">
-                +{result.best_trade.toFixed(2)} $
+              <p className={`text-sm font-semibold mt-1 font-mono break-words ${result.best_trade < 0 ? 'text-red-400' : 'text-emerald-400'}`}>
+                {formatPaperNumber(result.best_trade, true)} USDT
               </p>
             </div>
             <div>
-              <p className="text-[10px] text-white/30 flex items-center gap-1">
+              <p className="text-xs text-white/60 flex items-center gap-1">
                 <DollarSign className="h-3 w-3" />
                 Pire trade
               </p>
-              <p className="text-sm font-semibold text-red-400 mt-1 font-mono">
-                {result.worst_trade.toFixed(2)} $
+              <p className={`text-sm font-semibold mt-1 font-mono break-words ${result.worst_trade < 0 ? 'text-red-400' : 'text-emerald-400'}`}>
+                {formatPaperNumber(result.worst_trade, true)} USDT
               </p>
             </div>
             <div>
-              <p className="text-[10px] text-white/30 flex items-center gap-1">
+              <p className="text-xs text-white/60 flex items-center gap-1">
                 <BarChart3 className="h-3 w-3" />
                 Profit Factor
               </p>
               <p className="text-sm font-semibold text-[#FFD700] mt-1 font-mono">
-                {result.profit_factor.toFixed(2)}
+                {result.profit_factor === null ? 'Indéfini' : formatPaperNumber(result.profit_factor)}
               </p>
             </div>
           </div>

@@ -57,6 +57,7 @@ function openPosition(side: 'buy' | 'sell', entryPrice: number, quantity: number
     takeProfit: side === 'buy' ? entryPrice * 1.5 : entryPrice * 0.5,
     trailingStopHighest: entryPrice,
     trailingStopLowest: entryPrice,
+    entryFee: 0,
     entryDate: new Date().toISOString(),
     confidence: 0.8,
   };

@@ -74,6 +74,10 @@ test('sentiment-agent: all data sources fail returns neutral + low confidence', 
   assert.ok(result.confidence <= 0.4, `confidence should be low, got ${result.confidence}`);
   // Score should be based on default F&G value (50), which gives 0 from contrarian function
   assert.ok(Math.abs(result.score) < 0.2, 'score should be near neutral');
+  assert.equal(result.confidence, 0);
+  assert.equal(result.data.availability, 'unavailable');
+  assert.equal(result.data.fear_greed_value, null);
+  assert.match(result.reasoning, /Modèle indisponible/);
 });
 
 test('sentiment-agent: Fear & Greed extreme fear returns bullish', async (t) => {

@@ -1,0 +1,22 @@
+(node:32948) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/src/lib/ai/claude-client.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:32948) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+▶ SMARANA boundary — synthetic provider, network forbidden
+  ✔ existing system education remains available with explicit scope and separate timings (0.981625ms)
+  ✔ two accounts, duplicate and resumed personal calls fail before any memory/provider access (0.310417ms)
+  ✔ foreign roles and invalid mandatory inputs cannot reach adapter (0.23975ms)
+  ✔ empty/partial/refusal/invalid outputs rejected without echoing them (0.881792ms)
+  ✔ budget is validated and exhaustion prevents calls (0.18225ms)
+  ✔ pre-abort prevents call; mid-flight cancellation discards late response without retry (0.216208ms)
+  ✔ timeout bounds local waiting, no retry or claimed upstream cancellation (5.049792ms)
+✔ SMARANA boundary — synthetic provider, network forbidden (16.363583ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 94.204542

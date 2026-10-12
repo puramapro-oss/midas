@@ -1,0 +1,2680 @@
+[
+  {
+    "symbol": "runBacktest",
+    "file": "src/lib/trading/backtest-engine.ts",
+    "exit": 0,
+    "result": {
+      "target": {
+        "id": "Function:src/lib/trading/backtest-engine.ts:runBacktest",
+        "name": "runBacktest",
+        "type": "Function",
+        "filePath": "src/lib/trading/backtest-engine.ts"
+      },
+      "direction": "upstream",
+      "impactedCount": 2,
+      "risk": "LOW",
+      "riskSharedAxes": "LOW",
+      "riskScale": {
+        "comparableAcrossKinds": true,
+        "unusedAxes": []
+      },
+      "epistemic": "exact",
+      "summary": {
+        "direct": 2,
+        "processes_affected": 1,
+        "modules_affected": 1
+      },
+      "byDepthCounts": {
+        "1": 2
+      },
+      "affected_processes": [
+        {
+          "name": "POST",
+          "type": "Function",
+          "filePath": "src/app/api/backtest/run/route.ts",
+          "affected_process_count": 8,
+          "total_hits": 8,
+          "earliest_broken_step": 1
+        }
+      ],
+      "affected_modules": [
+        {
+          "name": "Strategies",
+          "hits": 1,
+          "impact": "direct"
+        }
+      ],
+      "byDepth": {
+        "1": [
+          {
+            "depth": 1,
+            "id": "File:src/lib/trading/backtest-engine.test.ts",
+            "name": "backtest-engine.test.ts",
+            "filePath": "src/lib/trading/backtest-engine.test.ts",
+            "relationType": "CALLS",
+            "confidence": 0.85,
+            "processes": []
+          },
+          {
+            "depth": 1,
+            "id": "Function:src/app/api/backtest/run/route.ts:POST",
+            "name": "POST",
+            "filePath": "src/app/api/backtest/run/route.ts",
+            "relationType": "CALLS",
+            "confidence": 0.85,
+            "processes": [
+              {
+                "id": "proc_182_post",
+                "label": "POST \u2192 PairToSymbol",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_57_post",
+                "label": "POST \u2192 MomentumStrategy",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_183_post",
+                "label": "POST \u2192 ParseBinanceKlines",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_56_post",
+                "label": "POST \u2192 MeanReversionStrategy",
+                "processType": "intra_community",
+                "step": 1
+              },
+              {
+                "id": "proc_133_post",
+                "label": "POST \u2192 GetRedis",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_55_post",
+                "label": "POST \u2192 GridStrategy",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_179_post",
+                "label": "POST \u2192 FetchCoinGeckoOhlc",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_58_post",
+                "label": "POST \u2192 ScalpingStrategy",
+                "processType": "intra_community",
+                "step": 1
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "symbol": "emptyResult",
+    "file": "src/lib/trading/backtest-engine.ts",
+    "exit": 0,
+    "result": {
+      "target": {
+        "id": "Function:src/lib/trading/backtest-engine.ts:emptyResult",
+        "name": "emptyResult",
+        "type": "Function",
+        "filePath": "src/lib/trading/backtest-engine.ts"
+      },
+      "direction": "upstream",
+      "impactedCount": 3,
+      "risk": "LOW",
+      "riskSharedAxes": "LOW",
+      "riskScale": {
+        "comparableAcrossKinds": true,
+        "unusedAxes": []
+      },
+      "epistemic": "exact",
+      "summary": {
+        "direct": 1,
+        "processes_affected": 1,
+        "modules_affected": 2
+      },
+      "byDepthCounts": {
+        "1": 1,
+        "2": 2
+      },
+      "affected_processes": [
+        {
+          "name": "POST",
+          "type": "Function",
+          "filePath": "src/app/api/backtest/run/route.ts",
+          "affected_process_count": 8,
+          "total_hits": 8,
+          "earliest_broken_step": 1
+        }
+      ],
+      "affected_modules": [
+        {
+          "name": "Strategies",
+          "hits": 1,
+          "impact": "indirect"
+        },
+        {
+          "name": "Trading",
+          "hits": 1,
+          "impact": "direct"
+        }
+      ],
+      "byDepth": {
+        "1": [
+          {
+            "depth": 1,
+            "id": "Function:src/lib/trading/backtest-engine.ts:runBacktest",
+            "name": "runBacktest",
+            "filePath": "src/lib/trading/backtest-engine.ts",
+            "relationType": "CALLS",
+            "confidence": 0.85,
+            "processes": []
+          }
+        ],
+        "2": [
+          {
+            "depth": 2,
+            "id": "File:src/lib/trading/backtest-engine.test.ts",
+            "name": "backtest-engine.test.ts",
+            "filePath": "src/lib/trading/backtest-engine.test.ts",
+            "relationType": "CALLS",
+            "confidence": 0.85,
+            "processes": []
+          },
+          {
+            "depth": 2,
+            "id": "Function:src/app/api/backtest/run/route.ts:POST",
+            "name": "POST",
+            "filePath": "src/app/api/backtest/run/route.ts",
+            "relationType": "CALLS",
+            "confidence": 0.85,
+            "processes": [
+              {
+                "id": "proc_182_post",
+                "label": "POST \u2192 PairToSymbol",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_57_post",
+                "label": "POST \u2192 MomentumStrategy",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_183_post",
+                "label": "POST \u2192 ParseBinanceKlines",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_56_post",
+                "label": "POST \u2192 MeanReversionStrategy",
+                "processType": "intra_community",
+                "step": 1
+              },
+              {
+                "id": "proc_133_post",
+                "label": "POST \u2192 GetRedis",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_55_post",
+                "label": "POST \u2192 GridStrategy",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_179_post",
+                "label": "POST \u2192 FetchCoinGeckoOhlc",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_58_post",
+                "label": "POST \u2192 ScalpingStrategy",
+                "processType": "intra_community",
+                "step": 1
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "symbol": "openTrade",
+    "file": "src/lib/trading/backtest-position.ts",
+    "exit": 0,
+    "result": {
+      "target": {
+        "id": "Function:src/lib/trading/backtest-position.ts:openTrade",
+        "name": "openTrade",
+        "type": "Function",
+        "filePath": "src/lib/trading/backtest-position.ts"
+      },
+      "direction": "upstream",
+      "impactedCount": 4,
+      "risk": "LOW",
+      "riskSharedAxes": "LOW",
+      "riskScale": {
+        "comparableAcrossKinds": true,
+        "unusedAxes": []
+      },
+      "epistemic": "exact",
+      "summary": {
+        "direct": 2,
+        "processes_affected": 1,
+        "modules_affected": 2
+      },
+      "byDepthCounts": {
+        "1": 2,
+        "2": 2
+      },
+      "affected_processes": [
+        {
+          "name": "POST",
+          "type": "Function",
+          "filePath": "src/app/api/backtest/run/route.ts",
+          "affected_process_count": 8,
+          "total_hits": 8,
+          "earliest_broken_step": 1
+        }
+      ],
+      "affected_modules": [
+        {
+          "name": "Strategies",
+          "hits": 1,
+          "impact": "indirect"
+        },
+        {
+          "name": "Trading",
+          "hits": 1,
+          "impact": "direct"
+        }
+      ],
+      "byDepth": {
+        "1": [
+          {
+            "depth": 1,
+            "id": "File:src/lib/trading/backtest-position-opening.test.ts",
+            "name": "backtest-position-opening.test.ts",
+            "filePath": "src/lib/trading/backtest-position-opening.test.ts",
+            "relationType": "CALLS",
+            "confidence": 0.85,
+            "processes": []
+          },
+          {
+            "depth": 1,
+            "id": "Function:src/lib/trading/backtest-engine.ts:runBacktest",
+            "name": "runBacktest",
+            "filePath": "src/lib/trading/backtest-engine.ts",
+            "relationType": "CALLS",
+            "confidence": 0.85,
+            "processes": []
+          }
+        ],
+        "2": [
+          {
+            "depth": 2,
+            "id": "File:src/lib/trading/backtest-engine.test.ts",
+            "name": "backtest-engine.test.ts",
+            "filePath": "src/lib/trading/backtest-engine.test.ts",
+            "relationType": "CALLS",
+            "confidence": 0.85,
+            "processes": []
+          },
+          {
+            "depth": 2,
+            "id": "Function:src/app/api/backtest/run/route.ts:POST",
+            "name": "POST",
+            "filePath": "src/app/api/backtest/run/route.ts",
+            "relationType": "CALLS",
+            "confidence": 0.85,
+            "processes": [
+              {
+                "id": "proc_182_post",
+                "label": "POST \u2192 PairToSymbol",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_57_post",
+                "label": "POST \u2192 MomentumStrategy",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_183_post",
+                "label": "POST \u2192 ParseBinanceKlines",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_56_post",
+                "label": "POST \u2192 MeanReversionStrategy",
+                "processType": "intra_community",
+                "step": 1
+              },
+              {
+                "id": "proc_133_post",
+                "label": "POST \u2192 GetRedis",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_55_post",
+                "label": "POST \u2192 GridStrategy",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_179_post",
+                "label": "POST \u2192 FetchCoinGeckoOhlc",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_58_post",
+                "label": "POST \u2192 ScalpingStrategy",
+                "processType": "intra_community",
+                "step": 1
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "symbol": "closeTrade",
+    "file": "src/lib/trading/backtest-position.ts",
+    "exit": 0,
+    "result": {
+      "target": {
+        "id": "Function:src/lib/trading/backtest-position.ts:closeTrade",
+        "name": "closeTrade",
+        "type": "Function",
+        "filePath": "src/lib/trading/backtest-position.ts"
+      },
+      "direction": "upstream",
+      "impactedCount": 5,
+      "risk": "LOW",
+      "riskSharedAxes": "LOW",
+      "riskScale": {
+        "comparableAcrossKinds": true,
+        "unusedAxes": []
+      },
+      "epistemic": "exact",
+      "summary": {
+        "direct": 3,
+        "processes_affected": 1,
+        "modules_affected": 2
+      },
+      "byDepthCounts": {
+        "1": 3,
+        "2": 2
+      },
+      "affected_processes": [
+        {
+          "name": "POST",
+          "type": "Function",
+          "filePath": "src/app/api/backtest/run/route.ts",
+          "affected_process_count": 8,
+          "total_hits": 8,
+          "earliest_broken_step": 1
+        }
+      ],
+      "affected_modules": [
+        {
+          "name": "Strategies",
+          "hits": 1,
+          "impact": "indirect"
+        },
+        {
+          "name": "Trading",
+          "hits": 1,
+          "impact": "direct"
+        }
+      ],
+      "byDepth": {
+        "1": [
+          {
+            "depth": 1,
+            "id": "File:src/lib/trading/backtest-position-capital.test.ts",
+            "name": "backtest-position-capital.test.ts",
+            "filePath": "src/lib/trading/backtest-position-capital.test.ts",
+            "relationType": "CALLS",
+            "confidence": 0.85,
+            "processes": []
+          },
+          {
+            "depth": 1,
+            "id": "File:src/lib/trading/backtest-position-closing.test.ts",
+            "name": "backtest-position-closing.test.ts",
+            "filePath": "src/lib/trading/backtest-position-closing.test.ts",
+            "relationType": "CALLS",
+            "confidence": 0.85,
+            "processes": []
+          },
+          {
+            "depth": 1,
+            "id": "Function:src/lib/trading/backtest-engine.ts:runBacktest",
+            "name": "runBacktest",
+            "filePath": "src/lib/trading/backtest-engine.ts",
+            "relationType": "CALLS",
+            "confidence": 0.85,
+            "processes": []
+          }
+        ],
+        "2": [
+          {
+            "depth": 2,
+            "id": "File:src/lib/trading/backtest-engine.test.ts",
+            "name": "backtest-engine.test.ts",
+            "filePath": "src/lib/trading/backtest-engine.test.ts",
+            "relationType": "CALLS",
+            "confidence": 0.85,
+            "processes": []
+          },
+          {
+            "depth": 2,
+            "id": "Function:src/app/api/backtest/run/route.ts:POST",
+            "name": "POST",
+            "filePath": "src/app/api/backtest/run/route.ts",
+            "relationType": "CALLS",
+            "confidence": 0.85,
+            "processes": [
+              {
+                "id": "proc_133_post",
+                "label": "POST \u2192 GetRedis",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_182_post",
+                "label": "POST \u2192 PairToSymbol",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_57_post",
+                "label": "POST \u2192 MomentumStrategy",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_183_post",
+                "label": "POST \u2192 ParseBinanceKlines",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_56_post",
+                "label": "POST \u2192 MeanReversionStrategy",
+                "processType": "intra_community",
+                "step": 1
+              },
+              {
+                "id": "proc_55_post",
+                "label": "POST \u2192 GridStrategy",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_179_post",
+                "label": "POST \u2192 FetchCoinGeckoOhlc",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_58_post",
+                "label": "POST \u2192 ScalpingStrategy",
+                "processType": "intra_community",
+                "step": 1
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "symbol": "checkPositionClose",
+    "file": "src/lib/trading/backtest-position.ts",
+    "exit": 0,
+    "result": {
+      "target": {
+        "id": "Function:src/lib/trading/backtest-position.ts:checkPositionClose",
+        "name": "checkPositionClose",
+        "type": "Function",
+        "filePath": "src/lib/trading/backtest-position.ts"
+      },
+      "direction": "upstream",
+      "impactedCount": 4,
+      "risk": "LOW",
+      "riskSharedAxes": "LOW",
+      "riskScale": {
+        "comparableAcrossKinds": true,
+        "unusedAxes": []
+      },
+      "epistemic": "exact",
+      "summary": {
+        "direct": 2,
+        "processes_affected": 1,
+        "modules_affected": 2
+      },
+      "byDepthCounts": {
+        "1": 2,
+        "2": 2
+      },
+      "affected_processes": [
+        {
+          "name": "POST",
+          "type": "Function",
+          "filePath": "src/app/api/backtest/run/route.ts",
+          "affected_process_count": 8,
+          "total_hits": 8,
+          "earliest_broken_step": 1
+        }
+      ],
+      "affected_modules": [
+        {
+          "name": "Strategies",
+          "hits": 1,
+          "impact": "indirect"
+        },
+        {
+          "name": "Trading",
+          "hits": 1,
+          "impact": "direct"
+        }
+      ],
+      "byDepth": {
+        "1": [
+          {
+            "depth": 1,
+            "id": "File:src/lib/trading/backtest-position-closing.test.ts",
+            "name": "backtest-position-closing.test.ts",
+            "filePath": "src/lib/trading/backtest-position-closing.test.ts",
+            "relationType": "CALLS",
+            "confidence": 0.85,
+            "processes": []
+          },
+          {
+            "depth": 1,
+            "id": "Function:src/lib/trading/backtest-engine.ts:runBacktest",
+            "name": "runBacktest",
+            "filePath": "src/lib/trading/backtest-engine.ts",
+            "relationType": "CALLS",
+            "confidence": 0.85,
+            "processes": []
+          }
+        ],
+        "2": [
+          {
+            "depth": 2,
+            "id": "File:src/lib/trading/backtest-engine.test.ts",
+            "name": "backtest-engine.test.ts",
+            "filePath": "src/lib/trading/backtest-engine.test.ts",
+            "relationType": "CALLS",
+            "confidence": 0.85,
+            "processes": []
+          },
+          {
+            "depth": 2,
+            "id": "Function:src/app/api/backtest/run/route.ts:POST",
+            "name": "POST",
+            "filePath": "src/app/api/backtest/run/route.ts",
+            "relationType": "CALLS",
+            "confidence": 0.85,
+            "processes": [
+              {
+                "id": "proc_182_post",
+                "label": "POST \u2192 PairToSymbol",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_57_post",
+                "label": "POST \u2192 MomentumStrategy",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_183_post",
+                "label": "POST \u2192 ParseBinanceKlines",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_56_post",
+                "label": "POST \u2192 MeanReversionStrategy",
+                "processType": "intra_community",
+                "step": 1
+              },
+              {
+                "id": "proc_133_post",
+                "label": "POST \u2192 GetRedis",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_55_post",
+                "label": "POST \u2192 GridStrategy",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_179_post",
+                "label": "POST \u2192 FetchCoinGeckoOhlc",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_58_post",
+                "label": "POST \u2192 ScalpingStrategy",
+                "processType": "intra_community",
+                "step": 1
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "symbol": "calculateEquity",
+    "file": "src/lib/trading/backtest-position.ts",
+    "exit": 0,
+    "result": {
+      "target": {
+        "id": "Function:src/lib/trading/backtest-position.ts:calculateEquity",
+        "name": "calculateEquity",
+        "type": "Function",
+        "filePath": "src/lib/trading/backtest-position.ts"
+      },
+      "direction": "upstream",
+      "impactedCount": 4,
+      "risk": "LOW",
+      "riskSharedAxes": "LOW",
+      "riskScale": {
+        "comparableAcrossKinds": true,
+        "unusedAxes": []
+      },
+      "epistemic": "exact",
+      "summary": {
+        "direct": 2,
+        "processes_affected": 1,
+        "modules_affected": 2
+      },
+      "byDepthCounts": {
+        "1": 2,
+        "2": 2
+      },
+      "affected_processes": [
+        {
+          "name": "POST",
+          "type": "Function",
+          "filePath": "src/app/api/backtest/run/route.ts",
+          "affected_process_count": 8,
+          "total_hits": 8,
+          "earliest_broken_step": 1
+        }
+      ],
+      "affected_modules": [
+        {
+          "name": "Strategies",
+          "hits": 1,
+          "impact": "indirect"
+        },
+        {
+          "name": "Trading",
+          "hits": 1,
+          "impact": "direct"
+        }
+      ],
+      "byDepth": {
+        "1": [
+          {
+            "depth": 1,
+            "id": "File:src/lib/trading/backtest-position-closing.test.ts",
+            "name": "backtest-position-closing.test.ts",
+            "filePath": "src/lib/trading/backtest-position-closing.test.ts",
+            "relationType": "CALLS",
+            "confidence": 0.85,
+            "processes": []
+          },
+          {
+            "depth": 1,
+            "id": "Function:src/lib/trading/backtest-engine.ts:runBacktest",
+            "name": "runBacktest",
+            "filePath": "src/lib/trading/backtest-engine.ts",
+            "relationType": "CALLS",
+            "confidence": 0.85,
+            "processes": []
+          }
+        ],
+        "2": [
+          {
+            "depth": 2,
+            "id": "File:src/lib/trading/backtest-engine.test.ts",
+            "name": "backtest-engine.test.ts",
+            "filePath": "src/lib/trading/backtest-engine.test.ts",
+            "relationType": "CALLS",
+            "confidence": 0.85,
+            "processes": []
+          },
+          {
+            "depth": 2,
+            "id": "Function:src/app/api/backtest/run/route.ts:POST",
+            "name": "POST",
+            "filePath": "src/app/api/backtest/run/route.ts",
+            "relationType": "CALLS",
+            "confidence": 0.85,
+            "processes": [
+              {
+                "id": "proc_182_post",
+                "label": "POST \u2192 PairToSymbol",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_57_post",
+                "label": "POST \u2192 MomentumStrategy",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_183_post",
+                "label": "POST \u2192 ParseBinanceKlines",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_56_post",
+                "label": "POST \u2192 MeanReversionStrategy",
+                "processType": "intra_community",
+                "step": 1
+              },
+              {
+                "id": "proc_133_post",
+                "label": "POST \u2192 GetRedis",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_55_post",
+                "label": "POST \u2192 GridStrategy",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_179_post",
+                "label": "POST \u2192 FetchCoinGeckoOhlc",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_58_post",
+                "label": "POST \u2192 ScalpingStrategy",
+                "processType": "intra_community",
+                "step": 1
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "symbol": "buildSummary",
+    "file": "src/lib/trading/backtest-stats.ts",
+    "exit": 0,
+    "result": {
+      "target": {
+        "id": "Function:src/lib/trading/backtest-stats.ts:buildSummary",
+        "name": "buildSummary",
+        "type": "Function",
+        "filePath": "src/lib/trading/backtest-stats.ts"
+      },
+      "direction": "upstream",
+      "impactedCount": 4,
+      "risk": "LOW",
+      "riskSharedAxes": "LOW",
+      "riskScale": {
+        "comparableAcrossKinds": true,
+        "unusedAxes": []
+      },
+      "epistemic": "exact",
+      "summary": {
+        "direct": 2,
+        "processes_affected": 1,
+        "modules_affected": 2
+      },
+      "byDepthCounts": {
+        "1": 2,
+        "2": 2
+      },
+      "affected_processes": [
+        {
+          "name": "POST",
+          "type": "Function",
+          "filePath": "src/app/api/backtest/run/route.ts",
+          "affected_process_count": 8,
+          "total_hits": 8,
+          "earliest_broken_step": 1
+        }
+      ],
+      "affected_modules": [
+        {
+          "name": "Strategies",
+          "hits": 1,
+          "impact": "indirect"
+        },
+        {
+          "name": "Trading",
+          "hits": 1,
+          "impact": "direct"
+        }
+      ],
+      "byDepth": {
+        "1": [
+          {
+            "depth": 1,
+            "id": "File:src/lib/trading/backtest-stats.test.ts",
+            "name": "backtest-stats.test.ts",
+            "filePath": "src/lib/trading/backtest-stats.test.ts",
+            "relationType": "CALLS",
+            "confidence": 0.85,
+            "processes": []
+          },
+          {
+            "depth": 1,
+            "id": "Function:src/lib/trading/backtest-engine.ts:runBacktest",
+            "name": "runBacktest",
+            "filePath": "src/lib/trading/backtest-engine.ts",
+            "relationType": "CALLS",
+            "confidence": 0.85,
+            "processes": []
+          }
+        ],
+        "2": [
+          {
+            "depth": 2,
+            "id": "File:src/lib/trading/backtest-engine.test.ts",
+            "name": "backtest-engine.test.ts",
+            "filePath": "src/lib/trading/backtest-engine.test.ts",
+            "relationType": "CALLS",
+            "confidence": 0.85,
+            "processes": []
+          },
+          {
+            "depth": 2,
+            "id": "Function:src/app/api/backtest/run/route.ts:POST",
+            "name": "POST",
+            "filePath": "src/app/api/backtest/run/route.ts",
+            "relationType": "CALLS",
+            "confidence": 0.85,
+            "processes": [
+              {
+                "id": "proc_182_post",
+                "label": "POST \u2192 PairToSymbol",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_57_post",
+                "label": "POST \u2192 MomentumStrategy",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_183_post",
+                "label": "POST \u2192 ParseBinanceKlines",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_56_post",
+                "label": "POST \u2192 MeanReversionStrategy",
+                "processType": "intra_community",
+                "step": 1
+              },
+              {
+                "id": "proc_133_post",
+                "label": "POST \u2192 GetRedis",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_55_post",
+                "label": "POST \u2192 GridStrategy",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_179_post",
+                "label": "POST \u2192 FetchCoinGeckoOhlc",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_58_post",
+                "label": "POST \u2192 ScalpingStrategy",
+                "processType": "intra_community",
+                "step": 1
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "symbol": "buildDrawdownCurve",
+    "file": "src/lib/trading/backtest-stats.ts",
+    "exit": 0,
+    "result": {
+      "target": {
+        "id": "Function:src/lib/trading/backtest-stats.ts:buildDrawdownCurve",
+        "name": "buildDrawdownCurve",
+        "type": "Function",
+        "filePath": "src/lib/trading/backtest-stats.ts"
+      },
+      "direction": "upstream",
+      "impactedCount": 4,
+      "risk": "LOW",
+      "riskSharedAxes": "LOW",
+      "riskScale": {
+        "comparableAcrossKinds": true,
+        "unusedAxes": []
+      },
+      "epistemic": "exact",
+      "summary": {
+        "direct": 2,
+        "processes_affected": 1,
+        "modules_affected": 2
+      },
+      "byDepthCounts": {
+        "1": 2,
+        "2": 2
+      },
+      "affected_processes": [
+        {
+          "name": "POST",
+          "type": "Function",
+          "filePath": "src/app/api/backtest/run/route.ts",
+          "affected_process_count": 8,
+          "total_hits": 8,
+          "earliest_broken_step": 1
+        }
+      ],
+      "affected_modules": [
+        {
+          "name": "Strategies",
+          "hits": 1,
+          "impact": "indirect"
+        },
+        {
+          "name": "Trading",
+          "hits": 1,
+          "impact": "direct"
+        }
+      ],
+      "byDepth": {
+        "1": [
+          {
+            "depth": 1,
+            "id": "File:src/lib/trading/backtest-stats.test.ts",
+            "name": "backtest-stats.test.ts",
+            "filePath": "src/lib/trading/backtest-stats.test.ts",
+            "relationType": "CALLS",
+            "confidence": 0.85,
+            "processes": []
+          },
+          {
+            "depth": 1,
+            "id": "Function:src/lib/trading/backtest-engine.ts:runBacktest",
+            "name": "runBacktest",
+            "filePath": "src/lib/trading/backtest-engine.ts",
+            "relationType": "CALLS",
+            "confidence": 0.85,
+            "processes": []
+          }
+        ],
+        "2": [
+          {
+            "depth": 2,
+            "id": "File:src/lib/trading/backtest-engine.test.ts",
+            "name": "backtest-engine.test.ts",
+            "filePath": "src/lib/trading/backtest-engine.test.ts",
+            "relationType": "CALLS",
+            "confidence": 0.85,
+            "processes": []
+          },
+          {
+            "depth": 2,
+            "id": "Function:src/app/api/backtest/run/route.ts:POST",
+            "name": "POST",
+            "filePath": "src/app/api/backtest/run/route.ts",
+            "relationType": "CALLS",
+            "confidence": 0.85,
+            "processes": [
+              {
+                "id": "proc_182_post",
+                "label": "POST \u2192 PairToSymbol",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_57_post",
+                "label": "POST \u2192 MomentumStrategy",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_183_post",
+                "label": "POST \u2192 ParseBinanceKlines",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_56_post",
+                "label": "POST \u2192 MeanReversionStrategy",
+                "processType": "intra_community",
+                "step": 1
+              },
+              {
+                "id": "proc_133_post",
+                "label": "POST \u2192 GetRedis",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_55_post",
+                "label": "POST \u2192 GridStrategy",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_179_post",
+                "label": "POST \u2192 FetchCoinGeckoOhlc",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_58_post",
+                "label": "POST \u2192 ScalpingStrategy",
+                "processType": "intra_community",
+                "step": 1
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "symbol": "buildMonthlyReturns",
+    "file": "src/lib/trading/backtest-stats.ts",
+    "exit": 0,
+    "result": {
+      "target": {
+        "id": "Function:src/lib/trading/backtest-stats.ts:buildMonthlyReturns",
+        "name": "buildMonthlyReturns",
+        "type": "Function",
+        "filePath": "src/lib/trading/backtest-stats.ts"
+      },
+      "direction": "upstream",
+      "impactedCount": 4,
+      "risk": "LOW",
+      "riskSharedAxes": "LOW",
+      "riskScale": {
+        "comparableAcrossKinds": true,
+        "unusedAxes": []
+      },
+      "epistemic": "exact",
+      "summary": {
+        "direct": 2,
+        "processes_affected": 1,
+        "modules_affected": 2
+      },
+      "byDepthCounts": {
+        "1": 2,
+        "2": 2
+      },
+      "affected_processes": [
+        {
+          "name": "POST",
+          "type": "Function",
+          "filePath": "src/app/api/backtest/run/route.ts",
+          "affected_process_count": 8,
+          "total_hits": 8,
+          "earliest_broken_step": 1
+        }
+      ],
+      "affected_modules": [
+        {
+          "name": "Strategies",
+          "hits": 1,
+          "impact": "indirect"
+        },
+        {
+          "name": "Trading",
+          "hits": 1,
+          "impact": "direct"
+        }
+      ],
+      "byDepth": {
+        "1": [
+          {
+            "depth": 1,
+            "id": "File:src/lib/trading/backtest-stats.test.ts",
+            "name": "backtest-stats.test.ts",
+            "filePath": "src/lib/trading/backtest-stats.test.ts",
+            "relationType": "CALLS",
+            "confidence": 0.85,
+            "processes": []
+          },
+          {
+            "depth": 1,
+            "id": "Function:src/lib/trading/backtest-engine.ts:runBacktest",
+            "name": "runBacktest",
+            "filePath": "src/lib/trading/backtest-engine.ts",
+            "relationType": "CALLS",
+            "confidence": 0.85,
+            "processes": []
+          }
+        ],
+        "2": [
+          {
+            "depth": 2,
+            "id": "File:src/lib/trading/backtest-engine.test.ts",
+            "name": "backtest-engine.test.ts",
+            "filePath": "src/lib/trading/backtest-engine.test.ts",
+            "relationType": "CALLS",
+            "confidence": 0.85,
+            "processes": []
+          },
+          {
+            "depth": 2,
+            "id": "Function:src/app/api/backtest/run/route.ts:POST",
+            "name": "POST",
+            "filePath": "src/app/api/backtest/run/route.ts",
+            "relationType": "CALLS",
+            "confidence": 0.85,
+            "processes": [
+              {
+                "id": "proc_182_post",
+                "label": "POST \u2192 PairToSymbol",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_57_post",
+                "label": "POST \u2192 MomentumStrategy",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_183_post",
+                "label": "POST \u2192 ParseBinanceKlines",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_56_post",
+                "label": "POST \u2192 MeanReversionStrategy",
+                "processType": "intra_community",
+                "step": 1
+              },
+              {
+                "id": "proc_133_post",
+                "label": "POST \u2192 GetRedis",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_55_post",
+                "label": "POST \u2192 GridStrategy",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_179_post",
+                "label": "POST \u2192 FetchCoinGeckoOhlc",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_58_post",
+                "label": "POST \u2192 ScalpingStrategy",
+                "processType": "intra_community",
+                "step": 1
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "symbol": "BacktestSummary",
+    "file": "src/types/trading-backtest.ts",
+    "exit": 0,
+    "result": {
+      "target": {
+        "id": "Interface:src/types/trading-backtest.ts:BacktestSummary",
+        "name": "BacktestSummary",
+        "type": "Interface",
+        "filePath": "src/types/trading-backtest.ts"
+      },
+      "direction": "upstream",
+      "impactedCount": 28,
+      "risk": "LOW",
+      "riskSharedAxes": "LOW",
+      "riskScale": {
+        "comparableAcrossKinds": true,
+        "unusedAxes": []
+      },
+      "epistemic": "lower-bound",
+      "boundaries": [
+        "BacktestSummary is an interface with 1 interface-level consumer; callers that bind via the interface (e.g. a DI container or dynamic dispatch) are not traced to the concrete symbol \u2014 actual impact may be higher."
+      ],
+      "causes": {
+        "scopeExtractionFiles": 0,
+        "receiverTyping": 0,
+        "dispatchBoundary": 1,
+        "externalBoundary": 0,
+        "undecidedSatisfaction": 0,
+        "callableValueReferences": 0
+      },
+      "summary": {
+        "direct": 3,
+        "processes_affected": 0,
+        "modules_affected": 0
+      },
+      "byDepthCounts": {
+        "1": 3,
+        "2": 23,
+        "3": 2
+      },
+      "affected_processes": [],
+      "affected_modules": [],
+      "byDepth": {
+        "1": [
+          {
+            "depth": 1,
+            "id": "File:src/lib/trading/backtest-engine.test.ts",
+            "name": "backtest-engine.test.ts",
+            "filePath": "src/lib/trading/backtest-engine.test.ts",
+            "relationType": "ACCESSES",
+            "confidence": 1,
+            "processes": []
+          },
+          {
+            "depth": 1,
+            "id": "File:src/types/trading.ts",
+            "name": "trading.ts",
+            "filePath": "src/types/trading.ts",
+            "relationType": "IMPORTS",
+            "confidence": 1,
+            "processes": []
+          },
+          {
+            "depth": 1,
+            "id": "Interface:src/types/trading-backtest.ts:BacktestResult",
+            "name": "BacktestResult",
+            "filePath": "src/types/trading-backtest.ts",
+            "relationType": "USES",
+            "confidence": 0.53,
+            "processes": []
+          }
+        ],
+        "2": [
+          {
+            "depth": 2,
+            "id": "File:src/app/api/backtest/run/route.ts",
+            "name": "route.ts",
+            "filePath": "src/app/api/backtest/run/route.ts",
+            "relationType": "IMPORTS",
+            "confidence": 1,
+            "processes": []
+          },
+          {
+            "depth": 2,
+            "id": "File:src/app/dashboard/backtesting/BacktestResults.tsx",
+            "name": "BacktestResults.tsx",
+            "filePath": "src/app/dashboard/backtesting/BacktestResults.tsx",
+            "relationType": "IMPORTS",
+            "confidence": 1,
+            "processes": []
+          },
+          {
+            "depth": 2,
+            "id": "File:src/app/dashboard/backtesting/page.tsx",
+            "name": "page.tsx",
+            "filePath": "src/app/dashboard/backtesting/page.tsx",
+            "relationType": "IMPORTS",
+            "confidence": 1,
+            "processes": []
+          },
+          {
+            "depth": 2,
+            "id": "File:src/lib/trading/backtest-engine.ts",
+            "name": "backtest-engine.ts",
+            "filePath": "src/lib/trading/backtest-engine.ts",
+            "relationType": "IMPORTS",
+            "confidence": 1,
+            "processes": []
+          },
+          {
+            "depth": 2,
+            "id": "File:src/lib/trading/backtest-position-capital.test.ts",
+            "name": "backtest-position-capital.test.ts",
+            "filePath": "src/lib/trading/backtest-position-capital.test.ts",
+            "relationType": "IMPORTS",
+            "confidence": 1,
+            "processes": []
+          },
+          {
+            "depth": 2,
+            "id": "File:src/lib/trading/backtest-position-closing.test.ts",
+            "name": "backtest-position-closing.test.ts",
+            "filePath": "src/lib/trading/backtest-position-closing.test.ts",
+            "relationType": "IMPORTS",
+            "confidence": 1,
+            "processes": []
+          },
+          {
+            "depth": 2,
+            "id": "File:src/lib/trading/backtest-position-opening.test.ts",
+            "name": "backtest-position-opening.test.ts",
+            "filePath": "src/lib/trading/backtest-position-opening.test.ts",
+            "relationType": "IMPORTS",
+            "confidence": 1,
+            "processes": []
+          },
+          {
+            "depth": 2,
+            "id": "File:src/lib/trading/backtest-position.ts",
+            "name": "backtest-position.ts",
+            "filePath": "src/lib/trading/backtest-position.ts",
+            "relationType": "IMPORTS",
+            "confidence": 1,
+            "processes": []
+          },
+          {
+            "depth": 2,
+            "id": "File:src/lib/trading/backtest-stats.test.ts",
+            "name": "backtest-stats.test.ts",
+            "filePath": "src/lib/trading/backtest-stats.test.ts",
+            "relationType": "IMPORTS",
+            "confidence": 1,
+            "processes": []
+          },
+          {
+            "depth": 2,
+            "id": "File:src/lib/trading/backtest-stats.ts",
+            "name": "backtest-stats.ts",
+            "filePath": "src/lib/trading/backtest-stats.ts",
+            "relationType": "IMPORTS",
+            "confidence": 1,
+            "processes": []
+          },
+          {
+            "depth": 2,
+            "id": "File:src/lib/trading/risk-levels.test.ts",
+            "name": "risk-levels.test.ts",
+            "filePath": "src/lib/trading/risk-levels.test.ts",
+            "relationType": "IMPORTS",
+            "confidence": 1,
+            "processes": []
+          },
+          {
+            "depth": 2,
+            "id": "File:src/lib/trading/risk-levels.ts",
+            "name": "risk-levels.ts",
+            "filePath": "src/lib/trading/risk-levels.ts",
+            "relationType": "IMPORTS",
+            "confidence": 1,
+            "processes": []
+          },
+          {
+            "depth": 2,
+            "id": "File:src/lib/trading/risk-manager.ts",
+            "name": "risk-manager.ts",
+            "filePath": "src/lib/trading/risk-manager.ts",
+            "relationType": "IMPORTS",
+            "confidence": 1,
+            "processes": []
+          },
+          {
+            "depth": 2,
+            "id": "File:src/lib/trading/strategies/base-strategy.ts",
+            "name": "base-strategy.ts",
+            "filePath": "src/lib/trading/strategies/base-strategy.ts",
+            "relationType": "IMPORTS",
+            "confidence": 1,
+            "processes": []
+          },
+          {
+            "depth": 2,
+            "id": "File:src/lib/trading/strategies/dca.ts",
+            "name": "dca.ts",
+            "filePath": "src/lib/trading/strategies/dca.ts",
+            "relationType": "IMPORTS",
+            "confidence": 1,
+            "processes": []
+          },
+          {
+            "depth": 2,
+            "id": "File:src/lib/trading/strategies/grid.ts",
+            "name": "grid.ts",
+            "filePath": "src/lib/trading/strategies/grid.ts",
+            "relationType": "IMPORTS",
+            "confidence": 1,
+            "processes": []
+          },
+          {
+            "depth": 2,
+            "id": "File:src/lib/trading/strategies/mean-reversion.ts",
+            "name": "mean-reversion.ts",
+            "filePath": "src/lib/trading/strategies/mean-reversion.ts",
+            "relationType": "IMPORTS",
+            "confidence": 1,
+            "processes": []
+          },
+          {
+            "depth": 2,
+            "id": "File:src/lib/trading/strategies/momentum.ts",
+            "name": "momentum.ts",
+            "filePath": "src/lib/trading/strategies/momentum.ts",
+            "relationType": "IMPORTS",
+            "confidence": 1,
+            "processes": []
+          },
+          {
+            "depth": 2,
+            "id": "File:src/lib/trading/strategies/scalping.ts",
+            "name": "scalping.ts",
+            "filePath": "src/lib/trading/strategies/scalping.ts",
+            "relationType": "IMPORTS",
+            "confidence": 1,
+            "processes": []
+          },
+          {
+            "depth": 2,
+            "id": "File:src/lib/trading/strategies/smart-entry.test.ts",
+            "name": "smart-entry.test.ts",
+            "filePath": "src/lib/trading/strategies/smart-entry.test.ts",
+            "relationType": "IMPORTS",
+            "confidence": 1,
+            "processes": []
+          },
+          {
+            "depth": 2,
+            "id": "File:src/lib/trading/strategies/smart-entry.ts",
+            "name": "smart-entry.ts",
+            "filePath": "src/lib/trading/strategies/smart-entry.ts",
+            "relationType": "IMPORTS",
+            "confidence": 1,
+            "processes": []
+          },
+          {
+            "depth": 2,
+            "id": "File:src/lib/trading/strategies/swing.ts",
+            "name": "swing.ts",
+            "filePath": "src/lib/trading/strategies/swing.ts",
+            "relationType": "IMPORTS",
+            "confidence": 1,
+            "processes": []
+          },
+          {
+            "depth": 2,
+            "id": "File:src/types/ai.ts",
+            "name": "ai.ts",
+            "filePath": "src/types/ai.ts",
+            "relationType": "IMPORTS",
+            "confidence": 1,
+            "processes": []
+          }
+        ],
+        "3": [
+          {
+            "depth": 3,
+            "id": "File:src/lib/trading/pre-trade-simulation.ts",
+            "name": "pre-trade-simulation.ts",
+            "filePath": "src/lib/trading/pre-trade-simulation.ts",
+            "relationType": "IMPORTS",
+            "confidence": 1,
+            "processes": []
+          },
+          {
+            "depth": 3,
+            "id": "File:src/lib/trading/risk-manager.test.ts",
+            "name": "risk-manager.test.ts",
+            "filePath": "src/lib/trading/risk-manager.test.ts",
+            "relationType": "IMPORTS",
+            "confidence": 1,
+            "processes": []
+          }
+        ]
+      }
+    }
+  },
+  {
+    "symbol": "MonthlyReturn",
+    "file": "src/types/trading-backtest.ts",
+    "exit": 0,
+    "result": {
+      "target": {
+        "id": "Interface:src/types/trading-backtest.ts:MonthlyReturn",
+        "name": "MonthlyReturn",
+        "type": "Interface",
+        "filePath": "src/types/trading-backtest.ts"
+      },
+      "direction": "upstream",
+      "impactedCount": 27,
+      "risk": "LOW",
+      "riskSharedAxes": "LOW",
+      "riskScale": {
+        "comparableAcrossKinds": true,
+        "unusedAxes": []
+      },
+      "epistemic": "exact",
+      "summary": {
+        "direct": 1,
+        "processes_affected": 0,
+        "modules_affected": 0
+      },
+      "byDepthCounts": {
+        "1": 1,
+        "2": 24,
+        "3": 2
+      },
+      "affected_processes": [],
+      "affected_modules": [],
+      "byDepth": {
+        "1": [
+          {
+            "depth": 1,
+            "id": "File:src/types/trading.ts",
+            "name": "trading.ts",
+            "filePath": "src/types/trading.ts",
+            "relationType": "IMPORTS",
+            "confidence": 1,
+            "processes": []
+          }
+        ],
+        "2": [
+          {
+            "depth": 2,
+            "id": "File:src/app/api/backtest/run/route.ts",
+            "name": "route.ts",
+            "filePath": "src/app/api/backtest/run/route.ts",
+            "relationType": "IMPORTS",
+            "confidence": 1,
+            "processes": []
+          },
+          {
+            "depth": 2,
+            "id": "File:src/app/dashboard/backtesting/BacktestResults.tsx",
+            "name": "BacktestResults.tsx",
+            "filePath": "src/app/dashboard/backtesting/BacktestResults.tsx",
+            "relationType": "IMPORTS",
+            "confidence": 1,
+            "processes": []
+          },
+          {
+            "depth": 2,
+            "id": "File:src/app/dashboard/backtesting/page.tsx",
+            "name": "page.tsx",
+            "filePath": "src/app/dashboard/backtesting/page.tsx",
+            "relationType": "IMPORTS",
+            "confidence": 1,
+            "processes": []
+          },
+          {
+            "depth": 2,
+            "id": "File:src/lib/trading/backtest-engine.test.ts",
+            "name": "backtest-engine.test.ts",
+            "filePath": "src/lib/trading/backtest-engine.test.ts",
+            "relationType": "IMPORTS",
+            "confidence": 1,
+            "processes": []
+          },
+          {
+            "depth": 2,
+            "id": "File:src/lib/trading/backtest-engine.ts",
+            "name": "backtest-engine.ts",
+            "filePath": "src/lib/trading/backtest-engine.ts",
+            "relationType": "IMPORTS",
+            "confidence": 1,
+            "processes": []
+          },
+          {
+            "depth": 2,
+            "id": "File:src/lib/trading/backtest-position-capital.test.ts",
+            "name": "backtest-position-capital.test.ts",
+            "filePath": "src/lib/trading/backtest-position-capital.test.ts",
+            "relationType": "IMPORTS",
+            "confidence": 1,
+            "processes": []
+          },
+          {
+            "depth": 2,
+            "id": "File:src/lib/trading/backtest-position-closing.test.ts",
+            "name": "backtest-position-closing.test.ts",
+            "filePath": "src/lib/trading/backtest-position-closing.test.ts",
+            "relationType": "IMPORTS",
+            "confidence": 1,
+            "processes": []
+          },
+          {
+            "depth": 2,
+            "id": "File:src/lib/trading/backtest-position-opening.test.ts",
+            "name": "backtest-position-opening.test.ts",
+            "filePath": "src/lib/trading/backtest-position-opening.test.ts",
+            "relationType": "IMPORTS",
+            "confidence": 1,
+            "processes": []
+          },
+          {
+            "depth": 2,
+            "id": "File:src/lib/trading/backtest-position.ts",
+            "name": "backtest-position.ts",
+            "filePath": "src/lib/trading/backtest-position.ts",
+            "relationType": "IMPORTS",
+            "confidence": 1,
+            "processes": []
+          },
+          {
+            "depth": 2,
+            "id": "File:src/lib/trading/backtest-stats.test.ts",
+            "name": "backtest-stats.test.ts",
+            "filePath": "src/lib/trading/backtest-stats.test.ts",
+            "relationType": "IMPORTS",
+            "confidence": 1,
+            "processes": []
+          },
+          {
+            "depth": 2,
+            "id": "File:src/lib/trading/backtest-stats.ts",
+            "name": "backtest-stats.ts",
+            "filePath": "src/lib/trading/backtest-stats.ts",
+            "relationType": "IMPORTS",
+            "confidence": 1,
+            "processes": []
+          },
+          {
+            "depth": 2,
+            "id": "File:src/lib/trading/risk-levels.test.ts",
+            "name": "risk-levels.test.ts",
+            "filePath": "src/lib/trading/risk-levels.test.ts",
+            "relationType": "IMPORTS",
+            "confidence": 1,
+            "processes": []
+          },
+          {
+            "depth": 2,
+            "id": "File:src/lib/trading/risk-levels.ts",
+            "name": "risk-levels.ts",
+            "filePath": "src/lib/trading/risk-levels.ts",
+            "relationType": "IMPORTS",
+            "confidence": 1,
+            "processes": []
+          },
+          {
+            "depth": 2,
+            "id": "File:src/lib/trading/risk-manager.ts",
+            "name": "risk-manager.ts",
+            "filePath": "src/lib/trading/risk-manager.ts",
+            "relationType": "IMPORTS",
+            "confidence": 1,
+            "processes": []
+          },
+          {
+            "depth": 2,
+            "id": "File:src/lib/trading/strategies/base-strategy.ts",
+            "name": "base-strategy.ts",
+            "filePath": "src/lib/trading/strategies/base-strategy.ts",
+            "relationType": "IMPORTS",
+            "confidence": 1,
+            "processes": []
+          },
+          {
+            "depth": 2,
+            "id": "File:src/lib/trading/strategies/dca.ts",
+            "name": "dca.ts",
+            "filePath": "src/lib/trading/strategies/dca.ts",
+            "relationType": "IMPORTS",
+            "confidence": 1,
+            "processes": []
+          },
+          {
+            "depth": 2,
+            "id": "File:src/lib/trading/strategies/grid.ts",
+            "name": "grid.ts",
+            "filePath": "src/lib/trading/strategies/grid.ts",
+            "relationType": "IMPORTS",
+            "confidence": 1,
+            "processes": []
+          },
+          {
+            "depth": 2,
+            "id": "File:src/lib/trading/strategies/mean-reversion.ts",
+            "name": "mean-reversion.ts",
+            "filePath": "src/lib/trading/strategies/mean-reversion.ts",
+            "relationType": "IMPORTS",
+            "confidence": 1,
+            "processes": []
+          },
+          {
+            "depth": 2,
+            "id": "File:src/lib/trading/strategies/momentum.ts",
+            "name": "momentum.ts",
+            "filePath": "src/lib/trading/strategies/momentum.ts",
+            "relationType": "IMPORTS",
+            "confidence": 1,
+            "processes": []
+          },
+          {
+            "depth": 2,
+            "id": "File:src/lib/trading/strategies/scalping.ts",
+            "name": "scalping.ts",
+            "filePath": "src/lib/trading/strategies/scalping.ts",
+            "relationType": "IMPORTS",
+            "confidence": 1,
+            "processes": []
+          },
+          {
+            "depth": 2,
+            "id": "File:src/lib/trading/strategies/smart-entry.test.ts",
+            "name": "smart-entry.test.ts",
+            "filePath": "src/lib/trading/strategies/smart-entry.test.ts",
+            "relationType": "IMPORTS",
+            "confidence": 1,
+            "processes": []
+          },
+          {
+            "depth": 2,
+            "id": "File:src/lib/trading/strategies/smart-entry.ts",
+            "name": "smart-entry.ts",
+            "filePath": "src/lib/trading/strategies/smart-entry.ts",
+            "relationType": "IMPORTS",
+            "confidence": 1,
+            "processes": []
+          },
+          {
+            "depth": 2,
+            "id": "File:src/lib/trading/strategies/swing.ts",
+            "name": "swing.ts",
+            "filePath": "src/lib/trading/strategies/swing.ts",
+            "relationType": "IMPORTS",
+            "confidence": 1,
+            "processes": []
+          },
+          {
+            "depth": 2,
+            "id": "File:src/types/ai.ts",
+            "name": "ai.ts",
+            "filePath": "src/types/ai.ts",
+            "relationType": "IMPORTS",
+            "confidence": 1,
+            "processes": []
+          }
+        ],
+        "3": [
+          {
+            "depth": 3,
+            "id": "File:src/lib/trading/pre-trade-simulation.ts",
+            "name": "pre-trade-simulation.ts",
+            "filePath": "src/lib/trading/pre-trade-simulation.ts",
+            "relationType": "IMPORTS",
+            "confidence": 1,
+            "processes": []
+          },
+          {
+            "depth": 3,
+            "id": "File:src/lib/trading/risk-manager.test.ts",
+            "name": "risk-manager.test.ts",
+            "filePath": "src/lib/trading/risk-manager.test.ts",
+            "relationType": "IMPORTS",
+            "confidence": 1,
+            "processes": []
+          }
+        ]
+      }
+    }
+  },
+  {
+    "symbol": "ActivePosition",
+    "file": "src/lib/trading/backtest-position.ts",
+    "exit": 0,
+    "result": {
+      "target": {
+        "id": "Interface:src/lib/trading/backtest-position.ts:ActivePosition",
+        "name": "ActivePosition",
+        "type": "Interface",
+        "filePath": "src/lib/trading/backtest-position.ts"
+      },
+      "direction": "upstream",
+      "impactedCount": 9,
+      "risk": "MEDIUM",
+      "riskSharedAxes": "MEDIUM",
+      "riskScale": {
+        "comparableAcrossKinds": true,
+        "unusedAxes": []
+      },
+      "epistemic": "lower-bound",
+      "boundaries": [
+        "ActivePosition is an interface with 1 interface-level consumer; callers that bind via the interface (e.g. a DI container or dynamic dispatch) are not traced to the concrete symbol \u2014 actual impact may be higher."
+      ],
+      "causes": {
+        "scopeExtractionFiles": 0,
+        "receiverTyping": 0,
+        "dispatchBoundary": 1,
+        "externalBoundary": 0,
+        "undecidedSatisfaction": 0,
+        "callableValueReferences": 0
+      },
+      "summary": {
+        "direct": 5,
+        "processes_affected": 1,
+        "modules_affected": 2
+      },
+      "byDepthCounts": {
+        "1": 5,
+        "2": 3,
+        "3": 1
+      },
+      "affected_processes": [
+        {
+          "name": "POST",
+          "type": "Function",
+          "filePath": "src/app/api/backtest/run/route.ts",
+          "affected_process_count": 8,
+          "total_hits": 8,
+          "earliest_broken_step": 1
+        }
+      ],
+      "affected_modules": [
+        {
+          "name": "Trading",
+          "hits": 2,
+          "impact": "direct"
+        },
+        {
+          "name": "Strategies",
+          "hits": 1,
+          "impact": "indirect"
+        }
+      ],
+      "byDepth": {
+        "1": [
+          {
+            "depth": 1,
+            "id": "File:src/lib/trading/backtest-engine.ts",
+            "name": "backtest-engine.ts",
+            "filePath": "src/lib/trading/backtest-engine.ts",
+            "relationType": "IMPORTS",
+            "confidence": 1,
+            "processes": []
+          },
+          {
+            "depth": 1,
+            "id": "File:src/lib/trading/backtest-position-capital.test.ts",
+            "name": "backtest-position-capital.test.ts",
+            "filePath": "src/lib/trading/backtest-position-capital.test.ts",
+            "relationType": "IMPORTS",
+            "confidence": 1,
+            "processes": []
+          },
+          {
+            "depth": 1,
+            "id": "File:src/lib/trading/backtest-position-closing.test.ts",
+            "name": "backtest-position-closing.test.ts",
+            "filePath": "src/lib/trading/backtest-position-closing.test.ts",
+            "relationType": "IMPORTS",
+            "confidence": 1,
+            "processes": []
+          },
+          {
+            "depth": 1,
+            "id": "File:src/lib/trading/backtest-position-opening.test.ts",
+            "name": "backtest-position-opening.test.ts",
+            "filePath": "src/lib/trading/backtest-position-opening.test.ts",
+            "relationType": "IMPORTS",
+            "confidence": 1,
+            "processes": []
+          },
+          {
+            "depth": 1,
+            "id": "Function:src/lib/trading/backtest-position.ts:checkPositionClose",
+            "name": "checkPositionClose",
+            "filePath": "src/lib/trading/backtest-position.ts",
+            "relationType": "USES",
+            "confidence": 0.53,
+            "processes": []
+          }
+        ],
+        "2": [
+          {
+            "depth": 2,
+            "id": "File:src/app/api/backtest/run/route.ts",
+            "name": "route.ts",
+            "filePath": "src/app/api/backtest/run/route.ts",
+            "relationType": "IMPORTS",
+            "confidence": 1,
+            "processes": []
+          },
+          {
+            "depth": 2,
+            "id": "File:src/lib/trading/backtest-engine.test.ts",
+            "name": "backtest-engine.test.ts",
+            "filePath": "src/lib/trading/backtest-engine.test.ts",
+            "relationType": "IMPORTS",
+            "confidence": 1,
+            "processes": []
+          },
+          {
+            "depth": 2,
+            "id": "Function:src/lib/trading/backtest-engine.ts:runBacktest",
+            "name": "runBacktest",
+            "filePath": "src/lib/trading/backtest-engine.ts",
+            "relationType": "CALLS",
+            "confidence": 0.85,
+            "processes": []
+          }
+        ],
+        "3": [
+          {
+            "depth": 3,
+            "id": "Function:src/app/api/backtest/run/route.ts:POST",
+            "name": "POST",
+            "filePath": "src/app/api/backtest/run/route.ts",
+            "relationType": "CALLS",
+            "confidence": 0.85,
+            "processes": [
+              {
+                "id": "proc_182_post",
+                "label": "POST \u2192 PairToSymbol",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_56_post",
+                "label": "POST \u2192 MeanReversionStrategy",
+                "processType": "intra_community",
+                "step": 1
+              },
+              {
+                "id": "proc_133_post",
+                "label": "POST \u2192 GetRedis",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_55_post",
+                "label": "POST \u2192 GridStrategy",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_179_post",
+                "label": "POST \u2192 FetchCoinGeckoOhlc",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_58_post",
+                "label": "POST \u2192 ScalpingStrategy",
+                "processType": "intra_community",
+                "step": 1
+              },
+              {
+                "id": "proc_57_post",
+                "label": "POST \u2192 MomentumStrategy",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_183_post",
+                "label": "POST \u2192 ParseBinanceKlines",
+                "processType": "cross_community",
+                "step": 1
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "symbol": "generateWeeklyReportPdf",
+    "file": "src/lib/reports/weekly-pdf.ts",
+    "exit": 0,
+    "result": {
+      "target": {
+        "id": "Function:src/lib/reports/weekly-pdf.ts:generateWeeklyReportPdf",
+        "name": "generateWeeklyReportPdf",
+        "type": "Function",
+        "filePath": "src/lib/reports/weekly-pdf.ts"
+      },
+      "direction": "upstream",
+      "impactedCount": 1,
+      "risk": "LOW",
+      "riskSharedAxes": "LOW",
+      "riskScale": {
+        "comparableAcrossKinds": true,
+        "unusedAxes": []
+      },
+      "epistemic": "exact",
+      "summary": {
+        "direct": 1,
+        "processes_affected": 1,
+        "modules_affected": 1
+      },
+      "byDepthCounts": {
+        "1": 1
+      },
+      "affected_processes": [
+        {
+          "name": "GET",
+          "type": "Function",
+          "filePath": "src/app/api/cron/weekly-pdf-report/route.ts",
+          "affected_process_count": 2,
+          "total_hits": 2,
+          "earliest_broken_step": 1
+        }
+      ],
+      "affected_modules": [
+        {
+          "name": "Hooks",
+          "hits": 1,
+          "impact": "direct"
+        }
+      ],
+      "byDepth": {
+        "1": [
+          {
+            "depth": 1,
+            "id": "Function:src/app/api/cron/weekly-pdf-report/route.ts:GET",
+            "name": "GET",
+            "filePath": "src/app/api/cron/weekly-pdf-report/route.ts",
+            "relationType": "CALLS",
+            "confidence": 0.85,
+            "processes": [
+              {
+                "id": "proc_45_get",
+                "label": "GET \u2192 WriteConsent",
+                "processType": "intra_community",
+                "step": 1
+              },
+              {
+                "id": "proc_64_get",
+                "label": "GET \u2192 WrapText",
+                "processType": "intra_community",
+                "step": 1
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "symbol": "wrapText",
+    "file": "src/lib/reports/weekly-pdf.ts",
+    "exit": 0,
+    "result": {
+      "target": {
+        "id": "Function:src/lib/reports/weekly-pdf.ts:wrapText",
+        "name": "wrapText",
+        "type": "Function",
+        "filePath": "src/lib/reports/weekly-pdf.ts"
+      },
+      "direction": "upstream",
+      "impactedCount": 2,
+      "risk": "LOW",
+      "riskSharedAxes": "LOW",
+      "riskScale": {
+        "comparableAcrossKinds": true,
+        "unusedAxes": []
+      },
+      "epistemic": "exact",
+      "summary": {
+        "direct": 1,
+        "processes_affected": 1,
+        "modules_affected": 1
+      },
+      "byDepthCounts": {
+        "1": 1,
+        "2": 1
+      },
+      "affected_processes": [
+        {
+          "name": "GET",
+          "type": "Function",
+          "filePath": "src/app/api/cron/weekly-pdf-report/route.ts",
+          "affected_process_count": 2,
+          "total_hits": 4,
+          "earliest_broken_step": 1
+        }
+      ],
+      "affected_modules": [
+        {
+          "name": "Hooks",
+          "hits": 2,
+          "impact": "direct"
+        }
+      ],
+      "byDepth": {
+        "1": [
+          {
+            "depth": 1,
+            "id": "Function:src/lib/reports/weekly-pdf.ts:generateWeeklyReportPdf",
+            "name": "generateWeeklyReportPdf",
+            "filePath": "src/lib/reports/weekly-pdf.ts",
+            "relationType": "CALLS",
+            "confidence": 0.85,
+            "processes": [
+              {
+                "id": "proc_45_get",
+                "label": "GET \u2192 WriteConsent",
+                "processType": "intra_community",
+                "step": 2
+              },
+              {
+                "id": "proc_64_get",
+                "label": "GET \u2192 WrapText",
+                "processType": "intra_community",
+                "step": 2
+              }
+            ]
+          }
+        ],
+        "2": [
+          {
+            "depth": 2,
+            "id": "Function:src/app/api/cron/weekly-pdf-report/route.ts:GET",
+            "name": "GET",
+            "filePath": "src/app/api/cron/weekly-pdf-report/route.ts",
+            "relationType": "CALLS",
+            "confidence": 0.85,
+            "processes": [
+              {
+                "id": "proc_45_get",
+                "label": "GET \u2192 WriteConsent",
+                "processType": "intra_community",
+                "step": 1
+              },
+              {
+                "id": "proc_64_get",
+                "label": "GET \u2192 WrapText",
+                "processType": "intra_community",
+                "step": 1
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "symbol": "WeeklyReportData",
+    "file": "src/lib/reports/weekly-pdf.ts",
+    "exit": 0,
+    "result": {
+      "target": {
+        "id": "Interface:src/lib/reports/weekly-pdf.ts:WeeklyReportData",
+        "name": "WeeklyReportData",
+        "type": "Interface",
+        "filePath": "src/lib/reports/weekly-pdf.ts"
+      },
+      "direction": "upstream",
+      "impactedCount": 3,
+      "risk": "LOW",
+      "riskSharedAxes": "LOW",
+      "riskScale": {
+        "comparableAcrossKinds": true,
+        "unusedAxes": []
+      },
+      "epistemic": "lower-bound",
+      "boundaries": [
+        "WeeklyReportData is an interface with 1 interface-level consumer; callers that bind via the interface (e.g. a DI container or dynamic dispatch) are not traced to the concrete symbol \u2014 actual impact may be higher."
+      ],
+      "causes": {
+        "scopeExtractionFiles": 0,
+        "receiverTyping": 0,
+        "dispatchBoundary": 1,
+        "externalBoundary": 0,
+        "undecidedSatisfaction": 0,
+        "callableValueReferences": 0
+      },
+      "summary": {
+        "direct": 2,
+        "processes_affected": 1,
+        "modules_affected": 1
+      },
+      "byDepthCounts": {
+        "1": 2,
+        "2": 1
+      },
+      "affected_processes": [
+        {
+          "name": "GET",
+          "type": "Function",
+          "filePath": "src/app/api/cron/weekly-pdf-report/route.ts",
+          "affected_process_count": 2,
+          "total_hits": 4,
+          "earliest_broken_step": 1
+        }
+      ],
+      "affected_modules": [
+        {
+          "name": "Hooks",
+          "hits": 2,
+          "impact": "direct"
+        }
+      ],
+      "byDepth": {
+        "1": [
+          {
+            "depth": 1,
+            "id": "File:src/app/api/cron/weekly-pdf-report/route.ts",
+            "name": "route.ts",
+            "filePath": "src/app/api/cron/weekly-pdf-report/route.ts",
+            "relationType": "IMPORTS",
+            "confidence": 1,
+            "processes": []
+          },
+          {
+            "depth": 1,
+            "id": "Function:src/lib/reports/weekly-pdf.ts:generateWeeklyReportPdf",
+            "name": "generateWeeklyReportPdf",
+            "filePath": "src/lib/reports/weekly-pdf.ts",
+            "relationType": "USES",
+            "confidence": 0.53,
+            "processes": [
+              {
+                "id": "proc_45_get",
+                "label": "GET \u2192 WriteConsent",
+                "processType": "intra_community",
+                "step": 2
+              },
+              {
+                "id": "proc_64_get",
+                "label": "GET \u2192 WrapText",
+                "processType": "intra_community",
+                "step": 2
+              }
+            ]
+          }
+        ],
+        "2": [
+          {
+            "depth": 2,
+            "id": "Function:src/app/api/cron/weekly-pdf-report/route.ts:GET",
+            "name": "GET",
+            "filePath": "src/app/api/cron/weekly-pdf-report/route.ts",
+            "relationType": "CALLS",
+            "confidence": 0.85,
+            "processes": [
+              {
+                "id": "proc_45_get",
+                "label": "GET \u2192 WriteConsent",
+                "processType": "intra_community",
+                "step": 1
+              },
+              {
+                "id": "proc_64_get",
+                "label": "GET \u2192 WrapText",
+                "processType": "intra_community",
+                "step": 1
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "symbol": "GET",
+    "file": "src/app/api/paper/trades/route.ts",
+    "exit": 0,
+    "result": {
+      "target": {
+        "id": "Function:src/app/api/paper/trades/route.ts:GET",
+        "name": "GET",
+        "type": "Function",
+        "filePath": "src/app/api/paper/trades/route.ts"
+      },
+      "direction": "upstream",
+      "impactedCount": 0,
+      "risk": "UNKNOWN",
+      "riskSharedAxes": "UNKNOWN",
+      "riskScale": {
+        "comparableAcrossKinds": true,
+        "unusedAxes": []
+      },
+      "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record \u2014 plain-object property access, a bare-identifier read of a module-scope const \u2014 produces no edge to find. Confirm with a text search before treating the change as safe.",
+      "epistemic": "exact",
+      "summary": {
+        "direct": 0,
+        "processes_affected": 0,
+        "modules_affected": 0
+      },
+      "byDepthCounts": {},
+      "affected_processes": [],
+      "affected_modules": [],
+      "byDepth": {}
+    }
+  },
+  {
+    "symbol": "POST",
+    "file": "src/app/api/paper/trades/route.ts",
+    "exit": 0,
+    "result": {
+      "target": {
+        "id": "Function:src/app/api/paper/trades/route.ts:POST",
+        "name": "POST",
+        "type": "Function",
+        "filePath": "src/app/api/paper/trades/route.ts"
+      },
+      "direction": "upstream",
+      "impactedCount": 0,
+      "risk": "UNKNOWN",
+      "riskSharedAxes": "UNKNOWN",
+      "riskScale": {
+        "comparableAcrossKinds": true,
+        "unusedAxes": []
+      },
+      "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record \u2014 plain-object property access, a bare-identifier read of a module-scope const \u2014 produces no edge to find. Confirm with a text search before treating the change as safe.",
+      "epistemic": "exact",
+      "summary": {
+        "direct": 0,
+        "processes_affected": 0,
+        "modules_affected": 0
+      },
+      "byDepthCounts": {},
+      "affected_processes": [],
+      "affected_modules": [],
+      "byDepth": {}
+    }
+  },
+  {
+    "symbol": "GET",
+    "file": "src/app/api/export/report/route.ts",
+    "exit": 0,
+    "result": {
+      "target": {
+        "id": "Function:src/app/api/export/report/route.ts:GET",
+        "name": "GET",
+        "type": "Function",
+        "filePath": "src/app/api/export/report/route.ts"
+      },
+      "direction": "upstream",
+      "impactedCount": 0,
+      "risk": "UNKNOWN",
+      "riskSharedAxes": "UNKNOWN",
+      "riskScale": {
+        "comparableAcrossKinds": true,
+        "unusedAxes": []
+      },
+      "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record \u2014 plain-object property access, a bare-identifier read of a module-scope const \u2014 produces no edge to find. Confirm with a text search before treating the change as safe.",
+      "epistemic": "exact",
+      "summary": {
+        "direct": 0,
+        "processes_affected": 0,
+        "modules_affected": 0
+      },
+      "byDepthCounts": {},
+      "affected_processes": [],
+      "affected_modules": [],
+      "byDepth": {}
+    }
+  },
+  {
+    "symbol": "GET",
+    "file": "src/app/api/export/trades/route.ts",
+    "exit": 0,
+    "result": {
+      "target": {
+        "id": "Function:src/app/api/export/trades/route.ts:GET",
+        "name": "GET",
+        "type": "Function",
+        "filePath": "src/app/api/export/trades/route.ts"
+      },
+      "direction": "upstream",
+      "impactedCount": 0,
+      "risk": "UNKNOWN",
+      "riskSharedAxes": "UNKNOWN",
+      "riskScale": {
+        "comparableAcrossKinds": true,
+        "unusedAxes": []
+      },
+      "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record \u2014 plain-object property access, a bare-identifier read of a module-scope const \u2014 produces no edge to find. Confirm with a text search before treating the change as safe.",
+      "epistemic": "exact",
+      "summary": {
+        "direct": 0,
+        "processes_affected": 0,
+        "modules_affected": 0
+      },
+      "byDepthCounts": {},
+      "affected_processes": [],
+      "affected_modules": [],
+      "byDepth": {}
+    }
+  },
+  {
+    "symbol": "GET",
+    "file": "src/app/api/cron/weekly-pdf-report/route.ts",
+    "exit": 0,
+    "result": {
+      "target": {
+        "id": "Function:src/app/api/cron/weekly-pdf-report/route.ts:GET",
+        "name": "GET",
+        "type": "Function",
+        "filePath": "src/app/api/cron/weekly-pdf-report/route.ts"
+      },
+      "direction": "upstream",
+      "impactedCount": 0,
+      "risk": "UNKNOWN",
+      "riskSharedAxes": "UNKNOWN",
+      "riskScale": {
+        "comparableAcrossKinds": true,
+        "unusedAxes": []
+      },
+      "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record \u2014 plain-object property access, a bare-identifier read of a module-scope const \u2014 produces no edge to find. Confirm with a text search before treating the change as safe.",
+      "epistemic": "exact",
+      "summary": {
+        "direct": 0,
+        "processes_affected": 0,
+        "modules_affected": 0
+      },
+      "byDepthCounts": {},
+      "affected_processes": [],
+      "affected_modules": [],
+      "byDepth": {}
+    }
+  },
+  {
+    "symbol": "GET",
+    "file": "src/app/api/cron/weekly-backtest/route.ts",
+    "exit": 0,
+    "result": {
+      "target": {
+        "id": "Function:src/app/api/cron/weekly-backtest/route.ts:GET",
+        "name": "GET",
+        "type": "Function",
+        "filePath": "src/app/api/cron/weekly-backtest/route.ts"
+      },
+      "direction": "upstream",
+      "impactedCount": 0,
+      "risk": "UNKNOWN",
+      "riskSharedAxes": "UNKNOWN",
+      "riskScale": {
+        "comparableAcrossKinds": true,
+        "unusedAxes": []
+      },
+      "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record \u2014 plain-object property access, a bare-identifier read of a module-scope const \u2014 produces no edge to find. Confirm with a text search before treating the change as safe.",
+      "epistemic": "exact",
+      "summary": {
+        "direct": 0,
+        "processes_affected": 0,
+        "modules_affected": 0
+      },
+      "byDepthCounts": {},
+      "affected_processes": [],
+      "affected_modules": [],
+      "byDepth": {}
+    }
+  },
+  {
+    "symbol": "POST",
+    "file": "src/app/api/backtest/run/route.ts",
+    "exit": 0,
+    "result": {
+      "target": {
+        "id": "Function:src/app/api/backtest/run/route.ts:POST",
+        "name": "POST",
+        "type": "Function",
+        "filePath": "src/app/api/backtest/run/route.ts"
+      },
+      "direction": "upstream",
+      "impactedCount": 0,
+      "risk": "UNKNOWN",
+      "riskSharedAxes": "UNKNOWN",
+      "riskScale": {
+        "comparableAcrossKinds": true,
+        "unusedAxes": []
+      },
+      "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record \u2014 plain-object property access, a bare-identifier read of a module-scope const \u2014 produces no edge to find. Confirm with a text search before treating the change as safe.",
+      "epistemic": "exact",
+      "summary": {
+        "direct": 0,
+        "processes_affected": 0,
+        "modules_affected": 0
+      },
+      "byDepthCounts": {},
+      "affected_processes": [],
+      "affected_modules": [],
+      "byDepth": {}
+    }
+  },
+  {
+    "symbol": "emptyStats",
+    "file": "src/app/api/paper/trades/route.ts",
+    "exit": 0,
+    "result": {
+      "target": {
+        "id": "Function:src/app/api/paper/trades/route.ts:emptyStats",
+        "name": "emptyStats",
+        "type": "Function",
+        "filePath": "src/app/api/paper/trades/route.ts"
+      },
+      "direction": "upstream",
+      "impactedCount": 1,
+      "risk": "LOW",
+      "riskSharedAxes": "LOW",
+      "riskScale": {
+        "comparableAcrossKinds": true,
+        "unusedAxes": []
+      },
+      "epistemic": "exact",
+      "summary": {
+        "direct": 1,
+        "processes_affected": 0,
+        "modules_affected": 1
+      },
+      "byDepthCounts": {
+        "1": 1
+      },
+      "affected_processes": [],
+      "affected_modules": [
+        {
+          "name": "Trades",
+          "hits": 1,
+          "impact": "direct"
+        }
+      ],
+      "byDepth": {
+        "1": [
+          {
+            "depth": 1,
+            "id": "Function:src/app/api/paper/trades/route.ts:GET",
+            "name": "GET",
+            "filePath": "src/app/api/paper/trades/route.ts",
+            "relationType": "CALLS",
+            "confidence": 0.85,
+            "processes": []
+          }
+        ]
+      }
+    }
+  },
+  {
+    "symbol": "escapeCSV",
+    "file": "src/app/api/export/trades/route.ts",
+    "exit": 0,
+    "result": {
+      "target": {
+        "id": "Function:src/app/api/export/trades/route.ts:escapeCSV",
+        "name": "escapeCSV",
+        "type": "Function",
+        "filePath": "src/app/api/export/trades/route.ts"
+      },
+      "direction": "upstream",
+      "impactedCount": 1,
+      "risk": "LOW",
+      "riskSharedAxes": "LOW",
+      "riskScale": {
+        "comparableAcrossKinds": true,
+        "unusedAxes": []
+      },
+      "epistemic": "exact",
+      "summary": {
+        "direct": 1,
+        "processes_affected": 0,
+        "modules_affected": 1
+      },
+      "byDepthCounts": {
+        "1": 1
+      },
+      "affected_processes": [],
+      "affected_modules": [
+        {
+          "name": "Hooks",
+          "hits": 1,
+          "impact": "direct"
+        }
+      ],
+      "byDepth": {
+        "1": [
+          {
+            "depth": 1,
+            "id": "Function:src/app/api/export/trades/route.ts:GET",
+            "name": "GET",
+            "filePath": "src/app/api/export/trades/route.ts",
+            "relationType": "CALLS",
+            "confidence": 0.85,
+            "processes": []
+          }
+        ]
+      }
+    }
+  }
+]

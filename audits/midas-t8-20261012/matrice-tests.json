@@ -1,0 +1,287 @@
+[
+  {
+    "requirements": [
+      7,
+      13
+    ],
+    "test_file": "reconciliation-regressions.test.mjs",
+    "test_name": "newer cancellation cannot silently replace confirmed filled state",
+    "tap_number": 1,
+    "result": "FAIL",
+    "subject_path": "src/lib/brokers/reconciliation.ts",
+    "subject_sha": "df14d1f2f3064f4673a76aaa8fa679bc10dcefb9",
+    "subject_blob": "b58fd3a49902a171d4fdd8aca3d6adf5d7ec4002",
+    "evidence": "qa-regressions.tap",
+    "classification": "PURE_FUNCTION"
+  },
+  {
+    "requirements": [
+      7,
+      13
+    ],
+    "test_file": "reconciliation-regressions.test.mjs",
+    "test_name": "late cancellation cannot replace a more recent filled state",
+    "tap_number": 2,
+    "result": "FAIL",
+    "subject_path": "src/lib/brokers/reconciliation.ts",
+    "subject_sha": "df14d1f2f3064f4673a76aaa8fa679bc10dcefb9",
+    "subject_blob": "b58fd3a49902a171d4fdd8aca3d6adf5d7ec4002",
+    "evidence": "qa-regressions.tap",
+    "classification": "PURE_FUNCTION"
+  },
+  {
+    "requirements": [
+      7,
+      13
+    ],
+    "test_file": "reconciliation-regressions.test.mjs",
+    "test_name": "late filled result cannot silently replace a newer terminal cancellation",
+    "tap_number": 3,
+    "result": "FAIL",
+    "subject_path": "src/lib/brokers/reconciliation.ts",
+    "subject_sha": "df14d1f2f3064f4673a76aaa8fa679bc10dcefb9",
+    "subject_blob": "b58fd3a49902a171d4fdd8aca3d6adf5d7ec4002",
+    "evidence": "qa-regressions.tap",
+    "classification": "PURE_FUNCTION"
+  },
+  {
+    "requirements": [
+      7,
+      13
+    ],
+    "test_file": "reconciliation-regressions.test.mjs",
+    "test_name": "stale partial fill cannot advance a more recently observed order",
+    "tap_number": 4,
+    "result": "FAIL",
+    "subject_path": "src/lib/brokers/reconciliation.ts",
+    "subject_sha": "df14d1f2f3064f4673a76aaa8fa679bc10dcefb9",
+    "subject_blob": "b58fd3a49902a171d4fdd8aca3d6adf5d7ec4002",
+    "evidence": "qa-regressions.tap",
+    "classification": "PURE_FUNCTION"
+  },
+  {
+    "requirements": [
+      7,
+      13
+    ],
+    "test_file": "reconciliation-regressions.test.mjs",
+    "test_name": "identical confirmed terminal observations remain a no-op",
+    "tap_number": 5,
+    "result": "PASS",
+    "subject_path": "src/lib/brokers/reconciliation.ts",
+    "subject_sha": "df14d1f2f3064f4673a76aaa8fa679bc10dcefb9",
+    "subject_blob": "b58fd3a49902a171d4fdd8aca3d6adf5d7ec4002",
+    "evidence": "qa-regressions.tap",
+    "classification": "PURE_FUNCTION"
+  },
+  {
+    "requirements": [
+      7,
+      13
+    ],
+    "test_file": "reconciliation-regressions.test.mjs",
+    "test_name": "a newer consistent fill can advance a submitted order",
+    "tap_number": 6,
+    "result": "PASS",
+    "subject_path": "src/lib/brokers/reconciliation.ts",
+    "subject_sha": "df14d1f2f3064f4673a76aaa8fa679bc10dcefb9",
+    "subject_blob": "b58fd3a49902a171d4fdd8aca3d6adf5d7ec4002",
+    "evidence": "qa-regressions.tap",
+    "classification": "PURE_FUNCTION"
+  },
+  {
+    "requirements": [
+      9,
+      13
+    ],
+    "test_file": "runtime-isolation.test.mjs",
+    "test_name": "guard rejects a synchronous .env filename before the I/O primitive",
+    "tap_number": 7,
+    "result": "PASS",
+    "subject_path": "tests/midasquota/build-guard.cjs",
+    "subject_sha": "df14d1f2f3064f4673a76aaa8fa679bc10dcefb9",
+    "subject_blob": "0082649fb57a30baefdfbccafccb51f4f97c0f45",
+    "evidence": "qa-regressions.tap",
+    "classification": "SIMULATED_IO"
+  },
+  {
+    "requirements": [
+      9,
+      13
+    ],
+    "test_file": "runtime-isolation.test.mjs",
+    "test_name": "guard permits an ordinary source read in the inert harness",
+    "tap_number": 8,
+    "result": "PASS",
+    "subject_path": "tests/midasquota/build-guard.cjs",
+    "subject_sha": "df14d1f2f3064f4673a76aaa8fa679bc10dcefb9",
+    "subject_blob": "0082649fb57a30baefdfbccafccb51f4f97c0f45",
+    "evidence": "qa-regressions.tap",
+    "classification": "SIMULATED_IO"
+  },
+  {
+    "requirements": [
+      9,
+      13
+    ],
+    "test_file": "runtime-isolation.test.mjs",
+    "test_name": "guard rejects asynchronous .env reads before the I/O primitive",
+    "tap_number": 9,
+    "result": "FAIL",
+    "subject_path": "tests/midasquota/build-guard.cjs",
+    "subject_sha": "df14d1f2f3064f4673a76aaa8fa679bc10dcefb9",
+    "subject_blob": "0082649fb57a30baefdfbccafccb51f4f97c0f45",
+    "evidence": "qa-regressions.tap",
+    "classification": "SIMULATED_IO"
+  },
+  {
+    "requirements": [
+      9,
+      13
+    ],
+    "test_file": "runtime-isolation.test.mjs",
+    "test_name": "guard rejects callback .env reads before the I/O primitive",
+    "tap_number": 10,
+    "result": "FAIL",
+    "subject_path": "tests/midasquota/build-guard.cjs",
+    "subject_sha": "df14d1f2f3064f4673a76aaa8fa679bc10dcefb9",
+    "subject_blob": "0082649fb57a30baefdfbccafccb51f4f97c0f45",
+    "evidence": "qa-regressions.tap",
+    "classification": "SIMULATED_IO"
+  },
+  {
+    "requirements": [
+      9,
+      13
+    ],
+    "test_file": "runtime-isolation.test.mjs",
+    "test_name": "guard rejects Buffer .env paths before the I/O primitive",
+    "tap_number": 11,
+    "result": "FAIL",
+    "subject_path": "tests/midasquota/build-guard.cjs",
+    "subject_sha": "df14d1f2f3064f4673a76aaa8fa679bc10dcefb9",
+    "subject_blob": "0082649fb57a30baefdfbccafccb51f4f97c0f45",
+    "evidence": "qa-regressions.tap",
+    "classification": "SIMULATED_IO"
+  },
+  {
+    "requirements": [
+      9,
+      13
+    ],
+    "test_file": "runtime-isolation.test.mjs",
+    "test_name": "guard decodes file URLs before checking the .env basename",
+    "tap_number": 12,
+    "result": "FAIL",
+    "subject_path": "tests/midasquota/build-guard.cjs",
+    "subject_sha": "df14d1f2f3064f4673a76aaa8fa679bc10dcefb9",
+    "subject_blob": "0082649fb57a30baefdfbccafccb51f4f97c0f45",
+    "evidence": "qa-regressions.tap",
+    "classification": "SIMULATED_IO"
+  },
+  {
+    "requirements": [
+      9,
+      13
+    ],
+    "test_file": "runtime-isolation.test.mjs",
+    "test_name": "guard rejects .env read streams before the I/O primitive",
+    "tap_number": 13,
+    "result": "FAIL",
+    "subject_path": "tests/midasquota/build-guard.cjs",
+    "subject_sha": "df14d1f2f3064f4673a76aaa8fa679bc10dcefb9",
+    "subject_blob": "0082649fb57a30baefdfbccafccb51f4f97c0f45",
+    "evidence": "qa-regressions.tap",
+    "classification": "SIMULATED_IO"
+  },
+  {
+    "requirements": [
+      9,
+      13
+    ],
+    "test_file": "runtime-isolation.test.mjs",
+    "test_name": "guard rejects an external database hostname without opening a socket",
+    "tap_number": 14,
+    "result": "PASS",
+    "subject_path": "tests/midasquota/build-guard.cjs",
+    "subject_sha": "df14d1f2f3064f4673a76aaa8fa679bc10dcefb9",
+    "subject_blob": "0082649fb57a30baefdfbccafccb51f4f97c0f45",
+    "evidence": "qa-regressions.tap",
+    "classification": "SIMULATED_IO"
+  },
+  {
+    "requirements": [
+      9,
+      13
+    ],
+    "test_file": "runtime-isolation.test.mjs",
+    "test_name": "guard rejects a non-reserved loopback PostgreSQL port",
+    "tap_number": 15,
+    "result": "FAIL",
+    "subject_path": "tests/midasquota/build-guard.cjs",
+    "subject_sha": "df14d1f2f3064f4673a76aaa8fa679bc10dcefb9",
+    "subject_blob": "0082649fb57a30baefdfbccafccb51f4f97c0f45",
+    "evidence": "qa-regressions.tap",
+    "classification": "SIMULATED_IO"
+  },
+  {
+    "requirements": [
+      9,
+      13
+    ],
+    "test_file": "runtime-isolation.test.mjs",
+    "test_name": "guard rejects an implicit localhost database connection",
+    "tap_number": 16,
+    "result": "FAIL",
+    "subject_path": "tests/midasquota/build-guard.cjs",
+    "subject_sha": "df14d1f2f3064f4673a76aaa8fa679bc10dcefb9",
+    "subject_blob": "0082649fb57a30baefdfbccafccb51f4f97c0f45",
+    "evidence": "qa-regressions.tap",
+    "classification": "SIMULATED_IO"
+  },
+  {
+    "requirements": [
+      9,
+      13
+    ],
+    "test_file": "runtime-isolation.test.mjs",
+    "test_name": "guard rejects a Unix database socket outside the exclusive test cluster",
+    "tap_number": 17,
+    "result": "FAIL",
+    "subject_path": "tests/midasquota/build-guard.cjs",
+    "subject_sha": "df14d1f2f3064f4673a76aaa8fa679bc10dcefb9",
+    "subject_blob": "0082649fb57a30baefdfbccafccb51f4f97c0f45",
+    "evidence": "qa-regressions.tap",
+    "classification": "SIMULATED_IO"
+  },
+  {
+    "requirements": [
+      9,
+      13
+    ],
+    "test_file": "runtime-isolation.test.mjs",
+    "test_name": "guard rejects external fetch without calling the HTTP primitive",
+    "tap_number": 18,
+    "result": "PASS",
+    "subject_path": "tests/midasquota/build-guard.cjs",
+    "subject_sha": "df14d1f2f3064f4673a76aaa8fa679bc10dcefb9",
+    "subject_blob": "0082649fb57a30baefdfbccafccb51f4f97c0f45",
+    "evidence": "qa-regressions.tap",
+    "classification": "SIMULATED_IO"
+  },
+  {
+    "requirements": [
+      9,
+      13
+    ],
+    "test_file": "runtime-isolation.test.mjs",
+    "test_name": "guard rejects HTTP to a loopback service outside the reserved fixture port",
+    "tap_number": 19,
+    "result": "FAIL",
+    "subject_path": "tests/midasquota/build-guard.cjs",
+    "subject_sha": "df14d1f2f3064f4673a76aaa8fa679bc10dcefb9",
+    "subject_blob": "0082649fb57a30baefdfbccafccb51f4f97c0f45",
+    "evidence": "qa-regressions.tap",
+    "classification": "SIMULATED_IO"
+  }
+]

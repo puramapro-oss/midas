@@ -122,6 +122,12 @@ export async function middleware(request: NextRequest) {
   const { supabaseResponse, user } = await updateSession(request);
   const { pathname } = request.nextUrl;
 
+  // Refreshes and revocations must survive responses created by this middleware.
+  const withSessionCookies = (response: NextResponse) => {
+    for (const cookie of supabaseResponse.cookies.getAll()) response.cookies.set(cookie);
+    return response;
+  };
+
   if (
     DISABLED_LEGACY_PUBLIC_ROUTES.has(pathname) ||
     DISABLED_LEGACY_PUBLIC_PREFIXES.some((prefix) => pathname.startsWith(prefix))
@@ -129,20 +135,20 @@ export async function middleware(request: NextRequest) {
     const url = request.nextUrl.clone();
     url.pathname = '/';
     url.search = '';
-    return NextResponse.redirect(url);
+    return withSessionCookies(NextResponse.redirect(url));
   }
 
   if (EDUCATION_ONLY_API_PREFIXES.some((prefix) => pathname.startsWith(prefix))) {
-    return NextResponse.json(
+    return withSessionCookies(NextResponse.json(
       { error: 'MIDAS est limité à l’information générale et à la simulation éducative.' },
       { status: 403 },
-    );
+    ));
   }
 
   if (EDUCATION_ONLY_PAGE_PREFIXES.some((prefix) => pathname.startsWith(prefix))) {
     const url = request.nextUrl.clone();
     url.pathname = '/dashboard/help';
-    return NextResponse.redirect(url);
+    return withSessionCookies(NextResponse.redirect(url));
   }
 
   // Public routes: allow through
@@ -151,7 +157,7 @@ export async function middleware(request: NextRequest) {
     if (isAuthRoute(pathname) && user) {
       const url = request.nextUrl.clone();
       url.pathname = '/dashboard';
-      return NextResponse.redirect(url);
+      return withSessionCookies(NextResponse.redirect(url));
     }
     return supabaseResponse;
   }
@@ -161,7 +167,7 @@ export async function middleware(request: NextRequest) {
     const url = request.nextUrl.clone();
     url.pathname = '/login';
     url.searchParams.set('next', pathname);
-    return NextResponse.redirect(url);
+    return withSessionCookies(NextResponse.redirect(url));
   }
 
   // Admin routes: require super admin
@@ -169,7 +175,7 @@ export async function middleware(request: NextRequest) {
     if (user.email !== SUPER_ADMIN_EMAIL) {
       const url = request.nextUrl.clone();
       url.pathname = '/dashboard';
-      return NextResponse.redirect(url);
+      return withSessionCookies(NextResponse.redirect(url));
     }
   }
 
@@ -178,6 +184,16 @@ export async function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
+    // Dynamic parameters can end with an asset extension. Never exempt an API
+    // or a protected/disabled application space on that basis.
+    '/api/:path*',
+    '/dashboard/:path*',
+    '/admin/:path*',
+    '/compte/:path*',
+    '/go/:path*',
+    '/p/:path*',
+    '/scan/:path*',
+    '/partenariat/:path*',
     '/((?!_next/static|_next/image|favicon.ico|robots\\.txt|sitemap\\.xml|manifest\\.json|sw\\.js|workbox-.*\\.js|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|woff|woff2|ttf|eot|txt|json|xml|webmanifest|js|css|map)$).*)',
   ],
 };

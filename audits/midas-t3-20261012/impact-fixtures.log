@@ -1,0 +1,22 @@
+
+  GitNexus Impact (1.6.12)
+{
+  "error": "Target 'seedClosed' not found",
+  "target": {
+    "name": "seedClosed"
+  },
+  "direction": "upstream",
+  "impactedCount": null,
+  "risk": "UNKNOWN"
+}
+
+  GitNexus Impact (1.6.12)
+{
+  "error": "Target 'history' not found",
+  "target": {
+    "name": "history"
+  },
+  "direction": "upstream",
+  "impactedCount": null,
+  "risk": "UNKNOWN"
+}

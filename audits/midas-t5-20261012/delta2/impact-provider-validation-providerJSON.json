@@ -1,0 +1,9 @@
+{
+  "error": "Target 'providerJSON' not found",
+  "target": {
+    "name": "providerJSON"
+  },
+  "direction": "upstream",
+  "impactedCount": null,
+  "risk": "UNKNOWN"
+}

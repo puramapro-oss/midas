@@ -29,8 +29,8 @@ export function localRuntimeArgs(args) {
   if (!['build', 'dev', 'start'].includes(command) || extra.length) {
     throw new Error('Usage: local-runtime.mjs build|dev|start [loopback-port]');
   }
-  if (!/^\d{4,5}$/.test(rawPort) || Number(rawPort) < 1024 || Number(rawPort) > 65535) {
-    throw new Error('A non-privileged integer loopback port is required');
+  if (rawPort !== '4611') {
+    throw new Error('Only the T1-reserved loopback port 4611 is allowed');
   }
   return command === 'build' ? ['build'] : [command, '--hostname', '127.0.0.1', '--port', rawPort];
 }

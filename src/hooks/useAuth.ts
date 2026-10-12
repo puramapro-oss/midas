@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
 import { SUPER_ADMIN_EMAIL } from '@/types/database';
 import type { Profile } from '@/types/database';
@@ -30,7 +30,10 @@ export function useAuth(): UseAuthReturn {
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(true);
 
-   
+  const generation = useRef(0);
+  const activeUserId = useRef<string | null>(null);
+  const mounted = useRef(false);
+
   const supabase = useMemo(() => createClient(), []);
 
   /**
@@ -62,33 +65,50 @@ export function useAuth(): UseAuthReturn {
   }, []);
 
   const fetchProfile = useCallback(
-    async (userId: string) => {
-      const { data, error } = await supabase
-        .from('profiles')
-        .select('*')
-        .eq('id', userId)
-        .single();
-
-      if (!error && data) {
-        setProfile(data as Profile);
+    async (userId: string, revision: number) => {
+      try {
+        const { data, error } = await supabase
+          .from('profiles').select('*').eq('id', userId).single();
+        if (mounted.current && generation.current === revision && activeUserId.current === userId) {
+          setProfile(!error && data?.id === userId ? data as Profile : null);
+        }
+      } catch {
+        if (mounted.current && generation.current === revision) setProfile(null);
       }
     },
     [supabase]
   );
 
-  const refetch = useCallback(async () => {
-    const {
-      data: { session: currentSession },
-    } = await supabase.auth.getSession();
-
-    if (currentSession?.user) {
-      setSession(currentSession);
-      setUser(currentSession.user);
-      await fetchProfile(currentSession.user.id);
+  const applySession = useCallback((currentSession: Session | null) => {
+    const revision = ++generation.current;
+    const id = currentSession?.user.id ?? null;
+    if (activeUserId.current !== id || !id) setProfile(null);
+    activeUserId.current = id;
+    setSession(currentSession);
+    setUser(currentSession?.user ?? null);
+    setLoading(false);
+    if (id) {
+      syncPendingLegalAcceptance();
+      return fetchProfile(id, revision);
     }
-  }, [supabase, fetchProfile]);
+    return Promise.resolve();
+  }, [fetchProfile, syncPendingLegalAcceptance]);
+
+  const refetch = useCallback(async () => {
+    const revision = ++generation.current;
+    try {
+      const { data: { session: currentSession }, error } = await supabase.auth.getSession();
+      if (mounted.current && generation.current === revision) {
+        await applySession(error ? null : currentSession);
+      }
+    } catch {
+      if (mounted.current && generation.current === revision) await applySession(null);
+    }
+  }, [supabase, applySession]);
 
   useEffect(() => {
+    mounted.current = true;
+    const authGeneration = generation;
     const initAuth = async () => {
       try {
         // Check if user explicitly logged out
@@ -121,21 +141,15 @@ export function useAuth(): UseAuthReturn {
           return;
         }
 
-        const {
-          data: { session: currentSession },
-        } = await supabase.auth.getSession();
-
-        setSession(currentSession);
-        setUser(currentSession?.user ?? null);
-
-        if (currentSession?.user) {
-          // Re-mark session as valid for this browser session
-          try { sessionStorage.setItem('midas_session_valid', 'true') } catch { /* stockage refusé (navigation privée, quota 0, verrouillage iOS) : ne jamais bloquer l'UI */ }
-          await fetchProfile(currentSession.user.id);
-          syncPendingLegalAcceptance();
+        await refetch();
+        if (activeUserId.current) {
+          try { sessionStorage.setItem('midas_session_valid', 'true'); } catch { /* storage unavailable */ }
         }
+      } catch {
+        // Storage restrictions must not leave stale identity or an unhandled rejection.
+        if (mounted.current) await applySession(null);
       } finally {
-        setLoading(false);
+        if (mounted.current) setLoading(false);
       }
     };
 
@@ -143,26 +157,17 @@ export function useAuth(): UseAuthReturn {
 
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange(async (event: AuthChangeEvent, newSession: Session | null) => {
-      setSession(newSession);
-      setUser(newSession?.user ?? null);
-
-      if (newSession?.user) {
-        await fetchProfile(newSession.user.id);
-        syncPendingLegalAcceptance();
-      } else {
-        setProfile(null);
-      }
-
-      if (event === 'SIGNED_OUT') {
-        setProfile(null);
-      }
+    } = supabase.auth.onAuthStateChange((event: AuthChangeEvent, newSession: Session | null) => {
+      // Do not await Supabase queries while its auth callback holds the auth lock.
+      if (mounted.current) void applySession(event === 'SIGNED_OUT' ? null : newSession);
     });
 
     return () => {
+      mounted.current = false;
+      authGeneration.current++;
       subscription.unsubscribe();
     };
-  }, [supabase, fetchProfile, syncPendingLegalAcceptance]);
+  }, [supabase, refetch, applySession]);
 
   const signIn = useCallback(
     async (email: string, password: string): Promise<{ error: string | null }> => {
@@ -216,6 +221,9 @@ export function useAuth(): UseAuthReturn {
   }, [supabase]);
 
   const signOut = useCallback(async () => {
+    generation.current++;
+    activeUserId.current = null;
+    setLoading(false);
     // Clear state immediately — don't wait for the network call
     setUser(null);
     setProfile(null);

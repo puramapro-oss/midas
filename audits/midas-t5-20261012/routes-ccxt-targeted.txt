@@ -1,0 +1,68 @@
+node:internal/modules/cjs/loader:1564
+  const err = new Error(message);
+              ^
+
+Error: Cannot find module 'file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/node_modules/react/cjs/react.development.js'
+Require stack:
+- /Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/node_modules/react/index.js
+- /Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/node_modules/next/dist/server/app-render/dynamic-rendering.js
+- /Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/node_modules/next/dist/server/request/connection.js
+- /Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/node_modules/next/server.js
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1564:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1142:10)
+    at defaultResolve (node:internal/modules/cjs/loader:1199:20)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at resolve (file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/test/register-test-loader.mjs:51:16)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at resolve (file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/audits/midas-t5-20261012/register-market-tests.mjs:4:10)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at resolveWithHooks (node:internal/modules/customization_hooks:417:10) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    '/Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/node_modules/react/index.js',
+    '/Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/node_modules/next/dist/server/app-render/dynamic-rendering.js',
+    '/Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/node_modules/next/dist/server/request/connection.js',
+    '/Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/node_modules/next/server.js'
+  ]
+}
+
+Node.js v24.21.0
+✖ src/app/api/market/market.test.ts (192.21025ms)
+(node:72047) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/brokers/binance/connector.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:72047) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+(node:72047) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+✔ Binance réel: testnet obligatoire et budget fini (0.994459ms)
+✔ balances malformées refusées avant validation des credentials (0.828833ms)
+✔ pas de faux equity USD; marché conserve symbole et temps fournisseur (0.832291ms)
+✔ prix malformés, périmés et mauvais symbole refusés (0.808375ms)
+✔ lectures concurrentes coalescées sans cache de résultat terminé (2.10775ms)
+✔ 401 et 5xx/timeout CCXT ne sont pas répétés et erreurs brutes supprimées (0.496666ms)
+✔ quota refusé: aucune répétition ni reconnexion contournant le refus (0.239667ms)
+✔ timeout non coopératif: rejet borné, réponse tardive sans reconnexion (5.257792ms)
+✔ disconnect puis nouvelle connexion: ancien client ne réactive rien (0.510125ms)
+(node:72048) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/data/no-fallback.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:72048) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+(node:72048) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+✔ quota, exception ou absence primaire: jamais un relais (0.520542ms)
+✔ news valide conserve source/date; malformé/refus ne déclenche pas Reddit (12.663875ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 11
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 561.655333
+
+✖ failing tests:
+
+test at src/app/api/market/market.test.ts:1:1
+✖ src/app/api/market/market.test.ts (192.21025ms)
+  'test failed'

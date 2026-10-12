@@ -1,0 +1,26 @@
+(node:59326) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/src/lib/ai/chat-context.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:59326) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+(node:59326) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+✔ MOCK sources: public observations preserve source dates and hostile text only as data (1.424334ms)
+✔ MOCK failures: unknown availability is explicit, with no fabricated index or raw errors (0.405583ms)
+(node:59327) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/src/lib/ai/conversation-boundaries.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ MOCK chat: account B cannot supply history to account A; revoked/missing owner is denied (55.187958ms)
+✔ MOCK chat: storage failure is unavailable and never exposes database text (6.93475ms)
+✔ MOCK chat/coach: consent unavailable and repeated mission attempts cause zero writes or model calls (11.255959ms)
+✔ MOCK dispatcher: duplicate agents run once, skipped candles preserve labels and memory never publishes (11.949709ms)
+✔ MOCK dispatcher: pre-abort prevents dispatch, mid-flight abort discards result without retry (7.847083ms)
+✔ MOCK dispatcher: malformed JSON cannot implicitly launch all agents (6.489334ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 355.2425

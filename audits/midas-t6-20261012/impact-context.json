@@ -1,0 +1,110 @@
+{
+  "target": {
+    "id": "Function:src/lib/ai/chat-context.ts:buildLiveContext",
+    "name": "buildLiveContext",
+    "type": "Function",
+    "filePath": "src/lib/ai/chat-context.ts"
+  },
+  "direction": "upstream",
+  "impactedCount": 1,
+  "risk": "LOW",
+  "riskSharedAxes": "LOW",
+  "riskScale": {
+    "comparableAcrossKinds": true,
+    "unusedAxes": []
+  },
+  "epistemic": "exact",
+  "summary": {
+    "direct": 1,
+    "processes_affected": 1,
+    "modules_affected": 1
+  },
+  "byDepthCounts": {
+    "1": 1
+  },
+  "affected_processes": [
+    {
+      "name": "POST",
+      "type": "Function",
+      "filePath": "src/app/api/chat/route.ts",
+      "affected_process_count": 9,
+      "total_hits": 9,
+      "earliest_broken_step": 1
+    }
+  ],
+  "affected_modules": [
+    {
+      "name": "Ai",
+      "hits": 1,
+      "impact": "direct"
+    }
+  ],
+  "byDepth": {
+    "1": [
+      {
+        "depth": 1,
+        "id": "Function:src/app/api/chat/route.ts:POST",
+        "name": "POST",
+        "filePath": "src/app/api/chat/route.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": [
+          {
+            "id": "proc_30_post",
+            "label": "POST → GetRedis",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_3_post",
+            "label": "POST → FcnFetch",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_12_post",
+            "label": "POST → GetUserSnapshot",
+            "processType": "intra_community",
+            "step": 1
+          },
+          {
+            "id": "proc_204_post",
+            "label": "POST → From",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_100_post",
+            "label": "POST → ParseEntry",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_23_post",
+            "label": "POST → GetApiKey",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_141_post",
+            "label": "POST → FetchFearGreed",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_1_post",
+            "label": "POST → FetchReddit",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_2_post",
+            "label": "POST → FetchCoinMarketCal",
+            "processType": "cross_community",
+            "step": 1
+          }
+        ]
+      }
+    ]
+  }
+}

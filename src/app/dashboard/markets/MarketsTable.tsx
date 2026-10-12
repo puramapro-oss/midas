@@ -5,7 +5,6 @@ import { motion } from 'framer-motion'
 import { Search, TrendingUp, TrendingDown, ArrowUpRight, Loader2 } from 'lucide-react'
 import { Card, CardContent } from '@/components/ui/Card'
 import Badge from '@/components/ui/Badge'
-import Sparkline from '@/components/charts/Sparkline'
 import { formatPrice, volatilityBadgeVariant, type MarketPair } from './constants'
 
 interface MarketsTableProps {
@@ -18,34 +17,34 @@ export default function MarketsTable({ pairs, loading }: MarketsTableProps) {
     <Card>
       <CardContent className="p-0">
         {loading ? (
-          <div className="p-16 text-center text-white/50 flex items-center justify-center gap-2" data-testid="markets-loading">
+          <div className="p-16 text-center text-white/50 flex items-center justify-center gap-2" data-testid="markets-loading" role="status">
             <Loader2 className="size-5 animate-spin" />
             Chargement des marchés…
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full" data-testid="markets-table">
+          <div className="overflow-x-auto" role="region" aria-label="Observations de marché" tabIndex={0}>
+            <table className="w-full" data-testid="markets-table"><caption className="sr-only">Prix et volumes indicatifs en USD, variation sur 24 heures</caption>
               <thead>
                 <tr className="border-b border-white/[0.06]">
-                  <th className="text-left text-xs font-medium text-white/40 uppercase tracking-wider px-6 py-4">
-                    Paire
+                  <th scope="col" className="text-left text-xs font-medium text-white/60 uppercase tracking-wider px-6 py-4">
+                    Actif / devise
                   </th>
-                  <th className="text-right text-xs font-medium text-white/40 uppercase tracking-wider px-6 py-4">
+                  <th scope="col" className="text-right text-xs font-medium text-white/60 uppercase tracking-wider px-6 py-4">
                     Prix
                   </th>
-                  <th className="text-right text-xs font-medium text-white/40 uppercase tracking-wider px-6 py-4">
+                  <th scope="col" className="text-right text-xs font-medium text-white/60 uppercase tracking-wider px-6 py-4">
                     24h
                   </th>
-                  <th className="text-right text-xs font-medium text-white/40 uppercase tracking-wider px-6 py-4 hidden sm:table-cell">
+                  <th scope="col" className="text-right text-xs font-medium text-white/60 uppercase tracking-wider px-6 py-4 hidden sm:table-cell">
                     Volume
                   </th>
-                  <th className="text-center text-xs font-medium text-white/40 uppercase tracking-wider px-6 py-4 hidden md:table-cell">
+                  <th scope="col" className="text-center text-xs font-medium text-white/60 uppercase tracking-wider px-6 py-4 hidden md:table-cell">
                     Tendance
                   </th>
-                  <th className="text-center text-xs font-medium text-white/40 uppercase tracking-wider px-6 py-4">
+                  <th scope="col" className="text-center text-xs font-medium text-white/60 uppercase tracking-wider px-6 py-4">
                     Volatilité
                   </th>
-                  <th className="px-6 py-4" />
+                  <th scope="col" className="px-6 py-4" />
                 </tr>
               </thead>
               <tbody>
@@ -54,8 +53,8 @@ export default function MarketsTable({ pairs, loading }: MarketsTableProps) {
                   return (
                     <motion.tr
                       key={pair.symbol}
-                      initial={{ opacity: 0, y: 8 }}
-                      animate={{ opacity: 1, y: 0 }}
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
                       transition={{ delay: i * 0.04 }}
                       className="border-b border-white/[0.04] hover:bg-white/[0.02] transition-colors group"
                       data-testid={`market-row-${pair.symbol.replace('/', '-').toLowerCase()}`}
@@ -76,7 +75,7 @@ export default function MarketsTable({ pairs, loading }: MarketsTableProps) {
                           className="text-sm font-medium text-[var(--text-primary)]"
                           style={{ fontFamily: 'var(--font-jetbrains-mono)' }}
                         >
-                          ${formatPrice(pair.price)}
+                          {formatPrice(pair.price)} USD
                         </span>
                       </td>
                       <td className="px-6 py-4 text-right">
@@ -92,20 +91,15 @@ export default function MarketsTable({ pairs, loading }: MarketsTableProps) {
                             <TrendingDown className="h-3.5 w-3.5" />
                           )}
                           {isPositive ? '+' : ''}
-                          {pair.change24h.toFixed(1)}%
+                          {pair.change24h.toLocaleString('fr-FR', { maximumFractionDigits: 2 })} %
                         </span>
                       </td>
                       <td className="px-6 py-4 text-right hidden sm:table-cell">
-                        <span className="text-sm text-[var(--text-secondary)]">${pair.volume}</span>
+                        <span className="text-sm text-[var(--text-secondary)]">{pair.volume} USD</span>
                       </td>
                       <td className="px-6 py-4 hidden md:table-cell">
                         <div className="flex justify-center">
-                          <Sparkline
-                            data={pair.sparklineData}
-                            color="auto"
-                            width={80}
-                            height={28}
-                          />
+                          <span className="text-xs text-white/60">Indisponible</span>
                         </div>
                       </td>
                       <td className="px-6 py-4 text-center">
@@ -119,9 +113,9 @@ export default function MarketsTable({ pairs, loading }: MarketsTableProps) {
                         <Link
                           href="/dashboard/help"
                           data-testid={`analyze-${pair.symbol.replace('/', '-').toLowerCase()}`}
-                          className="inline-flex items-center gap-1 text-xs text-[#FFD700]/60 hover:text-[#FFD700] transition-colors opacity-0 group-hover:opacity-100"
+                          className="inline-flex items-center gap-1 text-xs text-[#FFD700]/60 hover:text-[#FFD700] transition-colors "
                         >
-                          Analyser
+                          Aide
                           <ArrowUpRight className="h-3 w-3" />
                         </Link>
                       </td>
@@ -134,7 +128,7 @@ export default function MarketsTable({ pairs, loading }: MarketsTableProps) {
             {pairs.length === 0 && (
               <div className="py-16 text-center" data-testid="markets-empty">
                 <Search className="h-8 w-8 text-white/20 mx-auto mb-3" />
-                <p className="text-sm text-[var(--text-secondary)]">Aucune paire trouvee</p>
+                <p className="text-sm text-[var(--text-secondary)]">Aucun actif trouvé</p>
                 <p className="text-xs text-[var(--text-tertiary)] mt-1">Essayez un autre terme de recherche</p>
               </div>
             )}

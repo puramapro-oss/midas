@@ -66,6 +66,7 @@ test('checkPositionClose: buy position hits stop loss', () => {
     takeProfit: 52000,
     trailingStopHighest: 50000,
     trailingStopLowest: 50000,
+    entryFee: 0,
     entryDate: new Date().toISOString(),
     confidence: 0.8,
   };
@@ -75,7 +76,7 @@ test('checkPositionClose: buy position hits stop loss', () => {
   const result = checkPositionClose(position, candle, defaultConfig);
 
   assert.ok(result !== null);
-  assert.equal(result!.exitPrice, 49000);
+  assert.equal(result!.exitPrice, 48500);
   assert.equal(result!.reason, 'stop_loss');
 });
 
@@ -88,6 +89,7 @@ test('checkPositionClose: buy position hits take profit', () => {
     takeProfit: 52000,
     trailingStopHighest: 50000,
     trailingStopLowest: 50000,
+    entryFee: 0,
     entryDate: new Date().toISOString(),
     confidence: 0.8,
   };
@@ -116,6 +118,7 @@ test('checkPositionClose: buy position with trailing stop (above entry)', () => 
     takeProfit: 55000,
     trailingStopHighest: 52000, // Price went significantly up
     trailingStopLowest: 50000,
+    entryFee: 0,
     entryDate: new Date().toISOString(),
     confidence: 0.8,
   };
@@ -140,6 +143,7 @@ test('checkPositionClose: sell position hits stop loss', () => {
     takeProfit: 48000,
     trailingStopHighest: 50000,
     trailingStopLowest: 50000,
+    entryFee: 0,
     entryDate: new Date().toISOString(),
     confidence: 0.8,
   };
@@ -149,7 +153,7 @@ test('checkPositionClose: sell position hits stop loss', () => {
   const result = checkPositionClose(position, candle, defaultConfig);
 
   assert.ok(result !== null);
-  assert.equal(result!.exitPrice, 51000);
+  assert.equal(result!.exitPrice, 51500);
   assert.equal(result!.reason, 'stop_loss');
 });
 
@@ -162,6 +166,7 @@ test('checkPositionClose: sell position hits take profit', () => {
     takeProfit: 48000,
     trailingStopHighest: 50000,
     trailingStopLowest: 50000,
+    entryFee: 0,
     entryDate: new Date().toISOString(),
     confidence: 0.8,
   };
@@ -187,6 +192,7 @@ test('closeTrade: winning trade increments consecutiveWins', () => {
     takeProfit: 52000,
     trailingStopHighest: 50000,
     trailingStopLowest: 50000,
+    entryFee: 0,
     entryDate: new Date().toISOString(),
     confidence: 0.8,
   };
@@ -213,6 +219,7 @@ test('closeTrade: losing trade increments consecutiveLosses', () => {
     takeProfit: 52000,
     trailingStopHighest: 50000,
     trailingStopLowest: 50000,
+    entryFee: 0,
     entryDate: new Date().toISOString(),
     confidence: 0.8,
   };
@@ -240,6 +247,7 @@ test('closeTrade: consecutive wins tracked correctly', () => {
     takeProfit: 52000,
     trailingStopHighest: 50000,
     trailingStopLowest: 50000,
+    entryFee: 0,
     entryDate: new Date().toISOString(),
     confidence: 0.8,
   };
@@ -257,6 +265,7 @@ test('closeTrade: consecutive wins tracked correctly', () => {
     takeProfit: 52000,
     trailingStopHighest: 50000,
     trailingStopLowest: 50000,
+    entryFee: 0,
     entryDate: new Date().toISOString(),
     confidence: 0.8,
   };
@@ -274,6 +283,7 @@ test('closeTrade: consecutive wins tracked correctly', () => {
     takeProfit: 52000,
     trailingStopHighest: 50000,
     trailingStopLowest: 50000,
+    entryFee: 0,
     entryDate: new Date().toISOString(),
     confidence: 0.8,
   };
@@ -303,6 +313,7 @@ test('calculateEquity: buy position with profit increases equity', () => {
     takeProfit: 52000,
     trailingStopHighest: 50000,
     trailingStopLowest: 50000,
+    entryFee: 0,
     entryDate: new Date().toISOString(),
     confidence: 0.8,
   };
@@ -325,6 +336,7 @@ test('calculateEquity: sell position with profit increases equity', () => {
     takeProfit: 48000,
     trailingStopHighest: 50000,
     trailingStopLowest: 50000,
+    entryFee: 0,
     entryDate: new Date().toISOString(),
     confidence: 0.8,
   };

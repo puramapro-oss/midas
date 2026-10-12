@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { toast } from 'sonner';
 import { User, TrendingUp, Bell, Palette, Database, Save, Mic, AlertCircle, Loader2 } from 'lucide-react';
@@ -21,7 +21,7 @@ const TABS = [
   { id: 'notifications', label: 'Notifications', icon: <Bell className="h-4 w-4" /> },
   { id: 'interface', label: 'Interface', icon: <Palette className="h-4 w-4" /> },
   { id: 'voix', label: 'Voix', icon: <Mic className="h-4 w-4" /> },
-  { id: 'donnees', label: 'Donnees', icon: <Database className="h-4 w-4" /> },
+  { id: 'donnees', label: 'Données', icon: <Database className="h-4 w-4" /> },
 ];
 
 // Préférences purement client (pas de colonne DB dédiée) : persistées en
@@ -47,18 +47,35 @@ const DEFAULT_LOCAL_PREFS: LocalPrefs = {
   sounds: false,
 };
 
-function readLocalPrefs(): LocalPrefs {
+function readLocalPrefs(userId: string): LocalPrefs {
   try {
-    const raw = localStorage.getItem(LOCAL_PREFS_KEY);
+    const raw = localStorage.getItem(`${LOCAL_PREFS_KEY}:${userId}`);
     if (!raw) return DEFAULT_LOCAL_PREFS;
-    return { ...DEFAULT_LOCAL_PREFS, ...JSON.parse(raw) };
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object') return DEFAULT_LOCAL_PREFS;
+    return {
+      defaultSl: typeof parsed.defaultSl === 'number' && parsed.defaultSl >= 1 && parsed.defaultSl <= 15 ? parsed.defaultSl : DEFAULT_LOCAL_PREFS.defaultSl,
+      defaultTp: typeof parsed.defaultTp === 'number' && parsed.defaultTp >= 1 && parsed.defaultTp <= 30 ? parsed.defaultTp : DEFAULT_LOCAL_PREFS.defaultTp,
+      timezone: ['Europe/Paris','Europe/London','America/New_York','Asia/Tokyo'].includes(parsed.timezone) ? parsed.timezone : DEFAULT_LOCAL_PREFS.timezone,
+      compactMode: parsed.compactMode === true, animations: parsed.animations !== false, sounds: parsed.sounds === true,
+    };
   } catch {
     return DEFAULT_LOCAL_PREFS;
   }
 }
 
 export default function SettingsPage() {
-  const { user, profile, loading: authLoading, refetch } = useAuth();
+  const auth = useAuth();
+  if (!auth.user) return <p role={auth.loading ? 'status' : 'alert'}>{auth.loading ? 'Chargement de la session…' : 'Session expirée. Reconnecte-toi.'}</p>;
+  return <SettingsSession key={auth.user.id} auth={auth} />;
+}
+
+function SettingsSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
+  const { user, profile, loading: authLoading, refetch } = auth;
+  const hydrated = useRef(false);
+  const inFlight = useRef(false);
+  const mounted = useRef(false);
+  useEffect(() => { mounted.current = true; return () => { mounted.current = false; }; }, []);
   const [activeTab, setActiveTab] = useState('profil');
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
@@ -87,7 +104,11 @@ export default function SettingsPage() {
 
   // Hydrate depuis le profil réel + prefs locales dès qu'ils sont dispos
   useEffect(() => {
+    if (!profile || !user || hydrated.current) return;
+    let cancelled = false;
     queueMicrotask(() => {
+      if (cancelled) return;
+      hydrated.current = true;
       if (profile) {
         setFullName(profile.full_name ?? '');
         setRiskProfile(profile.risk_profile ?? 'moderate');
@@ -98,7 +119,7 @@ export default function SettingsPage() {
         setNotifPush(Boolean(profile.notification_push));
         setNotifSms(Boolean(profile.notification_sms));
       }
-      const local = readLocalPrefs();
+      const local = readLocalPrefs(user.id);
       setDefaultSl(local.defaultSl);
       setDefaultTp(local.defaultTp);
       setTimezone(local.timezone);
@@ -106,49 +127,44 @@ export default function SettingsPage() {
       setAnimations(local.animations);
       setSounds(local.sounds);
     });
-  }, [profile]);
+    return () => { cancelled = true; };
+  }, [profile, user]);
 
   const handleSave = async () => {
-    if (!user) {
+    if (inFlight.current) return;
+    if (!user || !profile || authLoading) {
       setSaveError('Tu dois être connecté pour sauvegarder tes paramètres.');
       return;
     }
+    if (!['profil', 'notifications', 'interface'].includes(activeTab)) return;
+    inFlight.current = true;
     setSaving(true);
     setSaveError(null);
     try {
-      const supabase = createClient();
-      const { error } = await supabase
-        .from('profiles')
-        .update({
-          full_name: fullName,
-          risk_profile: riskProfile,
-          max_loss_daily: maxDailyLoss,
-          auto_trade_enabled: autoTrade,
-          shield_active: shieldActive,
-          notification_email: notifEmail,
-          notification_push: notifPush,
-          notification_sms: notifSms,
-        })
-        .eq('id', user.id);
-
-      if (error) {
-        setSaveError(error.message);
-        return;
-      }
-
-      try {
+      if (activeTab !== 'interface') {
+        const changes = activeTab === 'profil' ? { full_name: fullName.trim() } : {
+          notification_email: notifEmail, notification_push: notifPush, notification_sms: notifSms,
+        };
+        const { data, error } = await createClient().from('profiles').update(changes).eq('id', user.id).select('id').single();
+        if (!mounted.current) return;
+        if (error || data?.id !== user.id) {
+          setSaveError('Enregistrement non confirmé par le serveur. Tes choix sont conservés.');
+          return;
+        }
+        await refetch();
+        if (mounted.current) toast.success(activeTab === 'profil' ? 'Profil enregistré' : 'Préférences de notification enregistrées');
+      } else {
         const prefs: LocalPrefs = { defaultSl, defaultTp, timezone, compactMode, animations, sounds };
-        localStorage.setItem(LOCAL_PREFS_KEY, JSON.stringify(prefs));
-      } catch {
-        // stockage refusé (navigation privée) — les réglages DB sont déjà sauvegardés, pas bloquant
+        localStorage.setItem(`${LOCAL_PREFS_KEY}:${user.id}`, JSON.stringify(prefs));
+        toast.success('Préférences mémorisées sur cet appareil');
       }
-
-      await refetch();
-      toast.success('Paramètres sauvegardés');
-    } catch (e) {
-      setSaveError(e instanceof Error ? e.message : 'Erreur de connexion');
+    } catch {
+      if (mounted.current) setSaveError(activeTab === 'interface'
+        ? 'Stockage local indisponible. Ces préférences ne sont pas enregistrées ; tes choix restent affichés.'
+        : 'Enregistrement ou actualisation non confirmé. Tes choix sont conservés.');
     } finally {
-      setSaving(false);
+      inFlight.current = false;
+      if (mounted.current) setSaving(false);
     }
   };
 
@@ -227,11 +243,19 @@ export default function SettingsPage() {
       {/* Header */}
       <div>
         <h1 className="text-2xl font-bold text-white font-[family-name:var(--font-orbitron)]">Paramètres</h1>
-        <p className="text-sm text-white/40 mt-1">Configure ton expérience MIDAS.</p>
+        <p className="text-sm text-white/60 mt-1">Configure ton expérience MIDAS.</p>
       </div>
 
       {/* Tabs */}
-      <Tabs tabs={TABS} activeTab={activeTab} onChange={setActiveTab} />
+      <div className="overflow-x-auto [&_[role=tablist]]:min-w-max" onKeyDown={(event) => {
+        if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+        const tabs = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+        const index = tabs.indexOf(event.target as HTMLButtonElement);
+        if (index < 0) return;
+        event.preventDefault();
+        const next = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : (index + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+        tabs[next]?.click(); tabs[next]?.focus();
+      }}><Tabs tabs={TABS} activeTab={activeTab} onChange={setActiveTab} /></div>
 
       {/* Tab content */}
       <motion.div
@@ -239,14 +263,16 @@ export default function SettingsPage() {
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.2 }}
-        className="rounded-2xl border border-white/[0.06] bg-white/[0.03] backdrop-blur-xl p-6"
+        className="min-w-0 rounded-2xl border border-white/[0.06] bg-white/[0.03] backdrop-blur-xl p-4 sm:p-6 [&_p]:break-words [&_h3]:break-words [&_fieldset]:min-w-0"
       >
-        {renderTabContent()}
+        {activeTab === 'trading' && <p role="status" className="mb-4 text-sm text-amber-200">Les réglages de trading et l’automatisation sont indisponibles dans ce parcours pédagogique.</p>}
+        {activeTab === 'interface' && <p className="mb-4 text-sm text-white/70">Thème et langue ont leurs propres commandes. Les autres préférences sont mémorisées sur cet appareil ; leur application aux écrans n’est pas disponible.</p>}
+        <fieldset disabled={saving || !profile || activeTab === 'trading'}>{renderTabContent()}</fieldset>
 
         {saveError && (
           <div
             className="mt-6 flex items-start gap-3 p-4 rounded-xl border border-amber-500/30 bg-amber-500/5"
-            data-testid="settings-save-error"
+            data-testid="settings-save-error" role="alert"
           >
             <AlertCircle className="size-5 text-amber-400 flex-shrink-0 mt-0.5" />
             <div className="text-sm text-amber-100/80">{saveError}</div>
@@ -254,13 +280,14 @@ export default function SettingsPage() {
         )}
 
         {/* Save button */}
-        {activeTab !== 'donnees' && activeTab !== 'voix' && (
+        {activeTab !== 'donnees' && activeTab !== 'voix' && activeTab !== 'trading' && (
           <div className="mt-8 pt-4 border-t border-white/[0.06] flex justify-end">
             <Button
               variant="primary"
               size="md"
               icon={<Save className="h-4 w-4" />}
               loading={saving}
+              disabled={!profile}
               onClick={handleSave}
               data-testid="settings-save-button"
             >

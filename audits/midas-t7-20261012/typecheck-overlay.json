@@ -1,0 +1,3478 @@
+{
+  "kind": "READ_ONLY_TYPESCRIPT_OVERLAY_NOT_INTEGRATED",
+  "ownerSha": "fee8c02f6f265bea819c5b1cd5a96ba02ba47f56",
+  "base": "9cf7b1d5c349b2d8b1dc2da6463c01bdb217bded",
+  "ownerBlobs": [
+    {
+      "file": "src/app/api/backtest/run/route.ts",
+      "sha256": "8a9ff87b74b93cb1e41b096126a02ccc906ce3d016009cb41d49817bd4e7b0fc"
+    },
+    {
+      "file": "src/app/api/cron/weekly-backtest/route.ts",
+      "sha256": "984f4d7884c7cd53800272e97b028fe158bcdb740fd826ace8201087c7765418"
+    },
+    {
+      "file": "src/app/api/cron/weekly-pdf-report/route.ts",
+      "sha256": "4cf82ac5fadbc76c1787e99d7821f886e8b88296ef73f2dc82d7b94c8dcd2df8"
+    },
+    {
+      "file": "src/app/api/export/report/route.ts",
+      "sha256": "762dd27d4c1e1f357d7ad6bf225856e3e9b1478d2c08b281535ada719c64a9e9"
+    },
+    {
+      "file": "src/app/api/export/trades/route.ts",
+      "sha256": "45270fe9b215b3e6bd0047c4ea076d0eb311114037c8801c19875498e482db27"
+    },
+    {
+      "file": "src/app/api/paper/trades/route.ts",
+      "sha256": "0ae3a0b4f796055b6fb0e8a0b577754d9a5e75ee7ffc2d1578107343be572b47"
+    },
+    {
+      "file": "src/lib/data/read-transport.test.ts",
+      "sha256": "03f4c1a0dfe49b6c84dfd704d08d2865917bb5c674c72bc4dd003cc2fcc9d074"
+    },
+    {
+      "file": "src/lib/data/read-transport.ts",
+      "sha256": "5c2c01868add41e4492428f7f2e6ae9899f52387c9d9f430970f80813944a936"
+    },
+    {
+      "file": "src/lib/exchange/binance-public-contract.test.ts",
+      "sha256": "45d28981713cd7075cfd734c0fb66c114bb56fc8aafd0c4397b082e60082af24"
+    },
+    {
+      "file": "src/lib/exchange/binance-public-history.test.ts",
+      "sha256": "eb80fcf458eeb9af0429bf7cae010c6383cc3d4cf9d0d5a179eb4ed6b27ed6c5"
+    },
+    {
+      "file": "src/lib/exchange/binance-public.test.ts",
+      "sha256": "4dfabcf88ccbde191d077c6754e77621e794d00e38b7c205eeb7e359ef244d51"
+    },
+    {
+      "file": "src/lib/exchange/binance-public.ts",
+      "sha256": "0443d299405363a8adcc1da70d18603862cee5a68a571a2a0e309341ff1bfae5"
+    },
+    {
+      "file": "src/lib/exchange/candle-contract.test.ts",
+      "sha256": "a3377198f5a42a8e0a271354eee7a4426e85aa6e67c6f2326b560f944e47bb4f"
+    },
+    {
+      "file": "src/lib/exchange/candle-contract.ts",
+      "sha256": "835f8a8bc2a54019f2916453e19cea0b60682e5a1b5c1a600f62a1ef4898fb0f"
+    },
+    {
+      "file": "src/lib/reports/weekly-pdf.ts",
+      "sha256": "de2449009dbab8af0eaf3dc70781052c1cf067fdc9b5d5c80b36afb1cc8ffd28"
+    },
+    {
+      "file": "src/lib/trading/backtest-api.test.ts",
+      "sha256": "74c072f5e98da219b3f931ede1a75b2f6c2a29284d1a095752a61806ca671f47"
+    },
+    {
+      "file": "src/lib/trading/backtest-causality.test.ts",
+      "sha256": "2bccc22893426ce137e6163e6c94ca782f8d4bb812750c9bc6493d466169b7e1"
+    },
+    {
+      "file": "src/lib/trading/backtest-client.ts",
+      "sha256": "59d1d00a3aeee61dc87625ee7dff66d5d555b654ae9a8353a6aca156860e42d6"
+    },
+    {
+      "file": "src/lib/trading/backtest-contract.ts",
+      "sha256": "9c2b023e8b422d4df2749c900ed7088d4f27015096fd1e2a307c80f6544a531e"
+    },
+    {
+      "file": "src/lib/trading/backtest-engine.test.ts",
+      "sha256": "78a82bd929805d36917c8f2415e9c02dc7f6db4e335c78835566d52890eceeb9"
+    },
+    {
+      "file": "src/lib/trading/backtest-engine.ts",
+      "sha256": "a725cf57ad0f49ddf54bfceae4a1f2ee2a4df47806792ecc264220d288767f30"
+    },
+    {
+      "file": "src/lib/trading/backtest-position-capital.test.ts",
+      "sha256": "9adf5077eea422fc1312c21e676089ef5050166a0f985ddbacd02c63858b5354"
+    },
+    {
+      "file": "src/lib/trading/backtest-position-closing.test.ts",
+      "sha256": "d632de361550f3b9818a0fd5443646c36b16c2b172ba1a329404ec545360e079"
+    },
+    {
+      "file": "src/lib/trading/backtest-position-opening.test.ts",
+      "sha256": "a15b3affb952ec58757c49ba3110b16bb731fd82c266871d9c3421b3bcaab4ee"
+    },
+    {
+      "file": "src/lib/trading/backtest-position.ts",
+      "sha256": "a131ced3ced21394013447a65a9706105bb6f27ad370ba4f9ea77bfe35ceebb9"
+    },
+    {
+      "file": "src/lib/trading/backtest-ratios.test.ts",
+      "sha256": "480db324a4e1ad03f0b08eb711e541609aad0535d8b75ca1fc2c08ec21b89f11"
+    },
+    {
+      "file": "src/lib/trading/backtest-stats.test.ts",
+      "sha256": "40c2edfc37146aafc4b0b04819f4d6d45e73c1d16f382f212c95e258190bc0a7"
+    },
+    {
+      "file": "src/lib/trading/backtest-stats.ts",
+      "sha256": "e2a44d71c2a37ea82b99c8a41b1b82638ed845117489c60812ab0c05eb0c3c7a"
+    },
+    {
+      "file": "src/lib/trading/recorded-crons.test.ts",
+      "sha256": "41509c7e95e481134996af50b176ba326375ed1e801055589dbb934b77c799fc"
+    },
+    {
+      "file": "src/lib/trading/recorded-performance.test.ts",
+      "sha256": "4d3944ad242c7e2170e967532c741f6d2fc587b40809cf957b4f97d7ccaa4c7c"
+    },
+    {
+      "file": "src/lib/trading/recorded-performance.ts",
+      "sha256": "177cc0da3f9c84289b28b2a67d28337a9e9b930b2e626ac03beab76dbee7a8e7"
+    },
+    {
+      "file": "src/lib/trading/recorded-pnl.ts",
+      "sha256": "0cf0a9fc3a79098e87485e33ee30ecb5ff7135bb66c6d5b116e21f941a95d120"
+    },
+    {
+      "file": "src/lib/trading/recorded-report.test.ts",
+      "sha256": "2180352073ace27ad0b5bf25248d5ba10ce682e9e11704b5ab59c84887d86f42"
+    },
+    {
+      "file": "src/lib/trading/recorded-report.ts",
+      "sha256": "41baf5846855f8466bb4f4839fbd9461a58738c8be9ba3e37a70d3af1f600c38"
+    },
+    {
+      "file": "src/lib/trading/recorded-routes.test.ts",
+      "sha256": "6126c26dc9b55f5742c8934ef5688014fcfe2a5772f6568ffcbab8a7f3b66f5e"
+    },
+    {
+      "file": "src/types/trading-backtest.ts",
+      "sha256": "030fd87fc2c33bf5c575c7250dee64998339f6cb2027083c65e5d7bd948e8b12"
+    },
+    {
+      "file": "audits/midas-t4-20261012/source-loader.mjs",
+      "sha256": "df0f493b20ae8f07bb9a03eeab84ab3e43dd1d0d6708a95b2963b9576499c555"
+    },
+    {
+      "file": "audits/midas-t4-20261012/synthetic-history.mjs",
+      "sha256": "87482c9e8ecdd6c17690027811a6c89017db65ab7d6f03e107f3e69e16db9947"
+    }
+  ],
+  "sourceFiles": [
+    {
+      "file": "src/lib/supabase/middleware.ts",
+      "sha256": "03617549870e289c691f620afcea39e29dc0839b2a0a3c10c131c6c033615fc0"
+    },
+    {
+      "file": "src/types/database.ts",
+      "sha256": "81f3e26f6b2b0ad03d59c2b0cde158a8682f3881cb8b5c4ff039a5d2defe78f5"
+    },
+    {
+      "file": "src/middleware.ts",
+      "sha256": "618ca2a92369407ac1d916e58db7763ac399daa2a7257fca28abedb3022717da"
+    },
+    {
+      "file": "src/lib/supabase/server.ts",
+      "sha256": "fa8e26cdc12f49fd12de77de635761a699673ea129f55e2111adbf5c42f63322"
+    },
+    {
+      "file": "src/lib/legal/db.ts",
+      "sha256": "de0517cd6da26c63132ef9fbe2a39bf48aff2537f42afe60c78c0d3eff5cacb1"
+    },
+    {
+      "file": "src/app/api/account/delete/route.ts",
+      "sha256": "f36c32bad17d3f56e55023a9f84fd71159cfd5dee98158d4324e423fb8bd828d"
+    },
+    {
+      "file": "src/app/api/achievements/route.ts",
+      "sha256": "e7679da0f63c097e1975a22a9479cd15ec18bf5f52d2e3242608dcd898a06e8f"
+    },
+    {
+      "file": "src/app/api/admin/contests/route.ts",
+      "sha256": "95580999b7e7ef89566e67811fd7f7d301b8669f1f2726f7b700bd99d7bfba18"
+    },
+    {
+      "file": "src/types/exchange.ts",
+      "sha256": "94a6c30113e88c72b214ebf92e3bacf08837d667202c1d833bc463e9c4965b8b"
+    },
+    {
+      "file": "src/types/stripe.ts",
+      "sha256": "e7c1dd734a7f6776cabcdd04fe9058d4e6e5a5a79a7fd9355cb62d9f6885be00"
+    },
+    {
+      "file": "src/lib/utils/constants.ts",
+      "sha256": "8d1fdcd7f462c9eae1c06cd844614524c9bbfc462c556f8be022f59fc07e86cf"
+    },
+    {
+      "file": "src/app/api/admin/financement/route.ts",
+      "sha256": "5fe110a7b3ed7c7fe89d53bde93e5c4d1324c7fda08e6a17418e0827786d4ee3"
+    },
+    {
+      "file": "src/lib/integrations/registry.ts",
+      "sha256": "e13ee6b4083fa26f5fc267bac4d3cb87a1e14e68973df3c6f2d0849959474d2b"
+    },
+    {
+      "file": "src/app/api/admin/integrations/route.ts",
+      "sha256": "18d3afce9016a38c09b683b01e2f834601408fcfd39e2330ee29da4823071e01"
+    },
+    {
+      "file": "src/app/api/admin/kill-switch/route.ts",
+      "sha256": "84ce71eaecdf4e00cb2a69d1e317716923958c4f260645f358b1380cb0c67e85"
+    },
+    {
+      "file": "src/app/api/admin/monitoring/route.ts",
+      "sha256": "80a77b218edd9bcb71cd0b757d39d86cbad165df5e912da598be8797511e9256"
+    },
+    {
+      "file": "src/app/api/admin/stats/route.ts",
+      "sha256": "dc80586468930abd1d1b5cdc7281fecaf13587b07d9d39f40b6d02b53b02d2e3"
+    },
+    {
+      "file": "src/app/api/admin/users/route.ts",
+      "sha256": "d0a91237ab04e3a82ca2e11d67fff16a9be10d0338b73ef321bf11bd451f7be7"
+    },
+    {
+      "file": "src/app/api/admin/withdrawals/route.ts",
+      "sha256": "f4b162d61b4d00eeabe20c683281c482b2a694f2a01cd89d86943fc6812ac2e7"
+    },
+    {
+      "file": "src/lib/agents/types.ts",
+      "sha256": "1c0719309776ba068fe1dbeccc1246a6507603e914d9164cf68a9d18cda7a9b2"
+    },
+    {
+      "file": "src/lib/cache/upstash.ts",
+      "sha256": "e2038199268341ee7606ae423b600ff98de8132a58a52cbc01d11e5f79abf916"
+    },
+    {
+      "file": "src/lib/agents/agent-bus.ts",
+      "sha256": "2237a4300dc1ee829d1489fdba89e4f6b20f0209a1c6e6acb5f238da2af1d876"
+    },
+    {
+      "file": "src/lib/agents/macro-agent.ts",
+      "sha256": "789db9b4405704b16cf6981f321e115e76be304673f38485120cb2479c634610"
+    },
+    {
+      "file": "src/lib/agents/defi-agent.ts",
+      "sha256": "ae614dbe4043624b0c14abf227e15ed3b5fc4b6bf42ddd5a7f69b08dd6ec4072"
+    },
+    {
+      "file": "src/lib/agents/memory-agent.ts",
+      "sha256": "f19f29f0a26b4b171db98a86c6ac4c72caa0f2be0cd5508aea5a025ca8cf8fc2"
+    },
+    {
+      "file": "src/lib/data/fear-greed.ts",
+      "sha256": "07dcacce1da2502f3b13f5fc72a214c2cd3716d435af80fdf965c7d66e9fc21b"
+    },
+    {
+      "file": "src/lib/data/newsapi.ts",
+      "sha256": "c37b3179b956a055fff623ef535d31f0f68d3bfeaefeb12aec7b1a76f004b106"
+    },
+    {
+      "file": "src/lib/data/google-trends.ts",
+      "sha256": "5239be6ed3e22fcbf54a30a7529d616b2d0376a53831bc7144b847c1e11efa6f"
+    },
+    {
+      "file": "src/lib/data/reddit.ts",
+      "sha256": "0ade21a0a14e25577808a844823d2af8b1f9131cd7fe49e8cdddb4874e7af0fb"
+    },
+    {
+      "file": "src/lib/data/free-crypto-news.ts",
+      "sha256": "60710342f7f29f7dae52a4679d7122593db0c077843133de006ad1e522c36d05"
+    },
+    {
+      "file": "src/lib/data/youtube.ts",
+      "sha256": "0f6d5857ac95007e8a2fd76b9afb800beae48a4d3be5d16ef80897bffa19cbff"
+    },
+    {
+      "file": "src/lib/ai/claude-client.ts",
+      "sha256": "deaf3dea33a7aa73ac8f0d901d8b48d40f831258acedf56098d09b43080ea90f"
+    },
+    {
+      "file": "src/lib/agents/sentiment-agent.ts",
+      "sha256": "e17ce52fc4bacd3a9dbd2a5007b3763ebd07fa33a1bf4cd0d9b73ab2479a873a"
+    },
+    {
+      "file": "src/lib/exchange/binance-advanced-fetchers.ts",
+      "sha256": "a53889d2a523baf1773b9f21d206b148fdb33a8911b4db7ea4f19271fb468bd2"
+    },
+    {
+      "file": "src/lib/exchange/binance-advanced.ts",
+      "sha256": "db4a50c59264be01ed8d92a5bfc34a6ef3f48ac8fbbe70a417dbc7632a57f5be"
+    },
+    {
+      "file": "src/lib/data/defillama.ts",
+      "sha256": "f160544eabfe938dc00515f1b77a4f20018ddd91edbe55b1d47378987718dafd"
+    },
+    {
+      "file": "src/lib/data/etherscan.ts",
+      "sha256": "5e2d246495a44f5f5e15ff487a129114cd53f8884db25d4c81080bcb490dcbfa"
+    },
+    {
+      "file": "src/lib/data/read-transport.ts",
+      "sha256": "5c2c01868add41e4492428f7f2e6ae9899f52387c9d9f430970f80813944a936"
+    },
+    {
+      "file": "src/lib/exchange/candle-contract.ts",
+      "sha256": "835f8a8bc2a54019f2916453e19cea0b60682e5a1b5c1a600f62a1ef4898fb0f"
+    },
+    {
+      "file": "src/lib/exchange/binance-public.ts",
+      "sha256": "0443d299405363a8adcc1da70d18603862cee5a68a571a2a0e309341ff1bfae5"
+    },
+    {
+      "file": "src/lib/data/binance.ts",
+      "sha256": "d00059acc099c9594395fc949f53fdcb8a3481357e616081d0325e50438a893f"
+    },
+    {
+      "file": "src/lib/agents/onchain-agent-signals.ts",
+      "sha256": "f3860aed937121c39e97ba7a2250e1192fca12ccb345739cc764a52b18143edc"
+    },
+    {
+      "file": "src/lib/agents/onchain-agent.ts",
+      "sha256": "176accc7a719c08c8e4672a542388cd2b2b5dbf9305488db42ecd78d25e1a882"
+    },
+    {
+      "file": "src/lib/data/coinmarketcal.ts",
+      "sha256": "91f763d7883404206374b115bb3b6850bb01f65d7d63358e88c4229193660039"
+    },
+    {
+      "file": "src/lib/agents/calendar-agent.ts",
+      "sha256": "61c57dbc4b7b3e3f942332b56800205c7e9d3430330c7a79438c64383866c22f"
+    },
+    {
+      "file": "src/lib/agents/constants/technical-config.ts",
+      "sha256": "df30b491e1d7eda6a6258fd700f3ad6094b51adf72a0db044a2730f84ace4381"
+    },
+    {
+      "file": "src/lib/agents/types/technical-types.ts",
+      "sha256": "46f2d938ac9f5459290fd301fbb904d13aa421f757178e31ac7f11cb14f9e968"
+    },
+    {
+      "file": "src/lib/agents/technical-agent-scorers-helpers.ts",
+      "sha256": "b88abc805f926d6065d7e40aa86f44cf3538dea8e74ff09f188b6a1722544169"
+    },
+    {
+      "file": "src/lib/agents/technical-agent-scorers-momentum-oscillators.ts",
+      "sha256": "2a63bc7e6f80d8dd0abb4a2c0d6477ce213259534aae7125ac187f7bf8bf9c1b"
+    },
+    {
+      "file": "src/lib/analysis/indicators/elder.ts",
+      "sha256": "b167f6f241e4033ea75e5c6b5a1b58fe3aedd3aed60d0238022fc8525b73e758"
+    },
+    {
+      "file": "src/lib/agents/technical-agent-scorers-momentum-advanced.ts",
+      "sha256": "d2443c3e71d9e8b1c2c638b5d0070dae44e49e80824600a7ef21b81a6adee34b"
+    },
+    {
+      "file": "src/lib/agents/technical-agent-scorers-trend.ts",
+      "sha256": "9c28f17e89db982bfb86ce0caa0d02a052c76ca6addd592a5ac24b89ca00583d"
+    },
+    {
+      "file": "src/lib/agents/technical-agent-scorers-volume.ts",
+      "sha256": "0055fcaea7a1db23be3ca6df3054c8ff1d068117a37f1ce86ac0e3fa66daeeb3"
+    },
+    {
+      "file": "src/lib/agents/technical-agent-scorers.ts",
+      "sha256": "984142c79538a2bc886651bef45105ff774eb947ecd01257edfb9747f092b220"
+    },
+    {
+      "file": "src/lib/agents/technical-agent.ts",
+      "sha256": "6652646549adbf62008e850a1c03f5ff2747d26ccb880ed2f44e2b388746db7a"
+    },
+    {
+      "file": "src/lib/analysis/patterns-advanced.ts",
+      "sha256": "3514b18170ebc9c51f6aa177031cb4f4c80e9a004b6e153132e8120cda2be110"
+    },
+    {
+      "file": "src/lib/types/patterns.ts",
+      "sha256": "1be112ad8c407fc1c2db9139e30749db0a96f5edad172a210ffb48096ae2c128"
+    },
+    {
+      "file": "src/lib/constants/patterns.ts",
+      "sha256": "b1a0588dce09772a91856e7ee64b4bb3ddd44e61d16fb7efa4cd197202aa47db"
+    },
+    {
+      "file": "src/lib/agents/pattern-agent.ts",
+      "sha256": "7e482b6b58a28bfad47af59938a10079696d37e578931f8eb81ee51c38fc02d5"
+    },
+    {
+      "file": "src/lib/analysis/manipulation-detector.ts",
+      "sha256": "7d37310b56dce42184b1d4636a739f9cdb2d2818a92b7542757ec780ece7cfca"
+    },
+    {
+      "file": "src/lib/types/risk.ts",
+      "sha256": "2fe4a9b3143dbe6060c1552a8bfa2a12eef9512c93ef108c23169f128badbe72"
+    },
+    {
+      "file": "src/lib/constants/risk.ts",
+      "sha256": "985d93b19ac22127d9243b188de76bc028af8901d2c556392e5bce50668c1e6c"
+    },
+    {
+      "file": "src/lib/agents/risk-agent.ts",
+      "sha256": "c3891c3abbcb257d89dbc1d07b2328f3a2847943fcca2aea9023520d9e1269d9"
+    },
+    {
+      "file": "src/lib/agents/execution-agent.ts",
+      "sha256": "fe0ccf1143ed973389dac5c19bab757cec06dc78eb16d49efc94f3dc432e2328"
+    },
+    {
+      "file": "src/app/api/agents/run/route.ts",
+      "sha256": "2ccbb53700952f98b480a5e5ea9ab7ab4319f44eea5ee1ee0d22b8a57df1f7b5"
+    },
+    {
+      "file": "src/app/api/agents/status/route.ts",
+      "sha256": "a319e290abdebfd4315f5920688363bffd9fe683c34fd004d2027cc6bad52caf"
+    },
+    {
+      "file": "src/lib/utils/rate-limiter.ts",
+      "sha256": "7c9f5bf0e48f0356308165ff9093e6c37e679ed2656fdb1a4155a95bae0985f9"
+    },
+    {
+      "file": "src/app/api/ai/speech-to-text/route.ts",
+      "sha256": "b41575ac7348c96a6750aa319fac04955a605ffcc1dba196f36b0ec7d42c639b"
+    },
+    {
+      "file": "src/lib/voice/constants.ts",
+      "sha256": "dab2f7cf3979969bf7086e0e0ab4fc0ed687ebb1ef245791194be8a6a85b6b56"
+    },
+    {
+      "file": "src/app/api/ai/text-to-speech/route.ts",
+      "sha256": "77d8657f0466f8a1578a26b199cc4d50bddb0c5f439069c6df4090d4a8257dec"
+    },
+    {
+      "file": "src/app/api/alerts/route.ts",
+      "sha256": "367bb7bbc205cfcdc0f76ec5eb08c56e5445a9ca253c206457e5bbb1e3336b1c"
+    },
+    {
+      "file": "src/app/api/analysis/calendar/route.ts",
+      "sha256": "5c23359d4b2d68439f362af0a54b2732986a3fe0dcb4cd37ac588f2702770323"
+    },
+    {
+      "file": "src/lib/ai/scoring.ts",
+      "sha256": "271aff1ebf0106e2ef19df5de17dbfee8f07974f5ee54ca505b6f5f78174bdee"
+    },
+    {
+      "file": "src/lib/ai/confluence-scoring.ts",
+      "sha256": "078ce2cdcb66ac10b97e0cd6973e25e723fbca79e03451b0ad0d1b98ae47e556"
+    },
+    {
+      "file": "src/lib/ai/dynamic-weighting.ts",
+      "sha256": "a6c5de0ad8e7a9c7244548e245f55cc3a1bcacaf4f4683fb712cf7c11474d996"
+    },
+    {
+      "file": "src/lib/ai/coordinator.ts",
+      "sha256": "63a2306b9824d85edb491b8d1ed319703d8c82ea3363b87f002a0e246428298f"
+    },
+    {
+      "file": "src/lib/phase.ts",
+      "sha256": "6ca702e0ef3dbf78a363233b6c4d069ec2d4508aaa0aaf262c6371a8af53ce91"
+    },
+    {
+      "file": "src/app/api/analysis/coordinator/route.ts",
+      "sha256": "709b699fdf2da52b7304ab7868e6b989b0747fb7bbb36e9444bf860e6b0d4e2d"
+    },
+    {
+      "file": "src/app/api/analysis/onchain/route.ts",
+      "sha256": "4fddc4eb7b73718356d636e5cc22d3a78d774e9313028374463a6bd718491926"
+    },
+    {
+      "file": "src/app/api/analysis/sentiment/route.ts",
+      "sha256": "b5d3296aa569d87b6c200b38db2c8ed72ab95a881ddead20a42e4c811f01b14c"
+    },
+    {
+      "file": "src/app/api/analysis/technical/route.ts",
+      "sha256": "1000fa5dcc989ec8a1cd35c58817b2a8ed7aa9c2a8215c64b105e2c9e54ddaa5"
+    },
+    {
+      "file": "src/app/api/auth/callback/route.ts",
+      "sha256": "f2c7c4825981573e5fc77c674a5fe6853a4af4c782a08bb8adec80275a56bcc6"
+    },
+    {
+      "file": "src/lib/trading/recorded-pnl.ts",
+      "sha256": "0cf0a9fc3a79098e87485e33ee30ecb5ff7135bb66c6d5b116e21f941a95d120"
+    },
+    {
+      "file": "src/lib/trading/recorded-performance.ts",
+      "sha256": "177cc0da3f9c84289b28b2a67d28337a9e9b930b2e626ac03beab76dbee7a8e7"
+    },
+    {
+      "file": "src/types/trading-backtest.ts",
+      "sha256": "030fd87fc2c33bf5c575c7250dee64998339f6cb2027083c65e5d7bd948e8b12"
+    },
+    {
+      "file": "src/types/trading.ts",
+      "sha256": "264b930a94f3211efdf4f4941f2da4da5644a5c003adde039c6f45a2dcc58cc1"
+    },
+    {
+      "file": "src/lib/trading/backtest-contract.ts",
+      "sha256": "9c2b023e8b422d4df2749c900ed7088d4f27015096fd1e2a307c80f6544a531e"
+    },
+    {
+      "file": "src/lib/trading/strategies/base-strategy.ts",
+      "sha256": "d5f6009c02b0a11a51d29dc4f848809e9d04efcadc0a7d46eee888c9c95ac72f"
+    },
+    {
+      "file": "src/lib/trading/backtest-position.ts",
+      "sha256": "a131ced3ced21394013447a65a9706105bb6f27ad370ba4f9ea77bfe35ceebb9"
+    },
+    {
+      "file": "src/lib/trading/backtest-stats.ts",
+      "sha256": "e2a44d71c2a37ea82b99c8a41b1b82638ed845117489c60812ab0c05eb0c3c7a"
+    },
+    {
+      "file": "src/lib/trading/backtest-engine.ts",
+      "sha256": "a725cf57ad0f49ddf54bfceae4a1f2ee2a4df47806792ecc264220d288767f30"
+    },
+    {
+      "file": "src/lib/trading/strategies/momentum.ts",
+      "sha256": "59956a8d81b5112d8686ba582cbf56b5f01dc07f96f8f2f348083aa5b929caad"
+    },
+    {
+      "file": "src/lib/trading/strategies/mean-reversion.ts",
+      "sha256": "fa7d64b41fbc5cb7f917706cfa4b0979c815b6906f4c06cc127d24936f5eae97"
+    },
+    {
+      "file": "src/lib/trading/strategies/grid.ts",
+      "sha256": "3f6c2aa8a4aca80ce2a2bc5cb5a6855ca4d4df167e5d6cb12d5317a574368abb"
+    },
+    {
+      "file": "src/lib/trading/strategies/scalping.ts",
+      "sha256": "26a0d655b0d4119e10d0c090e87a2abdec56eaa5110e34a04a5b9dc68a616da9"
+    },
+    {
+      "file": "src/lib/trading/strategies/swing.ts",
+      "sha256": "06cf63fff98f73f2c09626f070fb23a55cb873d05f02e982713fbbef68b6a1db"
+    },
+    {
+      "file": "src/lib/trading/strategies/dca.ts",
+      "sha256": "015d76c8c9222a5c40a29399d88962dbda70ee11b2645016f756de0630e98ee8"
+    },
+    {
+      "file": "src/lib/trading/strategies/smart-entry.ts",
+      "sha256": "73d90851fb531835f3f0c030d3d521cf5c14a8cc330bd2c8a9e3dcf5fc72b84b"
+    },
+    {
+      "file": "src/app/api/backtest/run/route.ts",
+      "sha256": "8a9ff87b74b93cb1e41b096126a02ccc906ce3d016009cb41d49817bd4e7b0fc"
+    },
+    {
+      "file": "src/app/api/bot/create/route.ts",
+      "sha256": "57306fa33cb94c8408a86e7c1e4872e5b4c2ad1cd35267bfb8fc46e7f0ba882e"
+    },
+    {
+      "file": "src/app/api/bot/delete/route.ts",
+      "sha256": "01062325450468728958698c7fd1748c09bcdb11ce47c4a673de193ff57f94f8"
+    },
+    {
+      "file": "src/app/api/bot/toggle/route.ts",
+      "sha256": "b2d3df39834eaaf992aa2f2bb1219d1119f0515dbedddd5f41d8823d2595079a"
+    },
+    {
+      "file": "src/app/api/bot/update/route.ts",
+      "sha256": "1c87726fb848e69dfc4ee036aa49ee5a5f916f87b4869e8bb6eb6d205657bfb5"
+    },
+    {
+      "file": "src/app/api/boutique/route.ts",
+      "sha256": "0eed762b436eee6d09ddb7084dbf6c2330618efed9046e6269ff2ef5474debb2"
+    },
+    {
+      "file": "src/app/api/breathing/route.ts",
+      "sha256": "442cf9176106187f50855351962a8f555f9bee109eab6c504a245464624ee0a3"
+    },
+    {
+      "file": "src/app/api/ceremonies/route.ts",
+      "sha256": "0f54f66d575441e2afd067485dfe776fed708c7cc53ab07d6cf3cad86e58bdd8"
+    },
+    {
+      "file": "src/app/api/challenges/route.ts",
+      "sha256": "50d9c24714e0f5c9012e0c766c486c5a7bcd2fbd8955fe79459e0dd2adbd8505"
+    },
+    {
+      "file": "src/lib/ai/system-prompts.ts",
+      "sha256": "6c1fb9527b9ad7a858f25f3ff1ced65f2d68d54b7c43b97d9cd9e62eac06bf7c"
+    },
+    {
+      "file": "src/lib/ai/chat-context.ts",
+      "sha256": "a7127a188c56a21cd956d7290fffb14047cec8fcf51ad8a416fb90db8df4a485"
+    },
+    {
+      "file": "src/app/api/chat/route.ts",
+      "sha256": "5a2c409a3f05110bd4f5909a3a0cb9ba1fcd8600eb7a7543d05dbaa0954a47a1"
+    },
+    {
+      "file": "src/app/api/collaborative-missions/route.ts",
+      "sha256": "eb69a77e67cb67a226a4d9ad5514afcda2b721f9c19daaf7847117701e47f981"
+    },
+    {
+      "file": "src/app/api/collective/route.ts",
+      "sha256": "8f8ac75761d267537e434d07e1b19b6ad12cd95a72626bf17ba51243f5736712"
+    },
+    {
+      "file": "src/app/api/community/buddy/route.ts",
+      "sha256": "530fe8b8c66c136c04ae0d370be5e5b9180603cb6a114c96c3d68ee90e05ac51"
+    },
+    {
+      "file": "src/app/api/community/circles/route.ts",
+      "sha256": "d485da53749454a5a5e15574a4f599806dbab87b8e1c489a10f6065cf514abcd"
+    },
+    {
+      "file": "src/app/api/community/wall/route.ts",
+      "sha256": "4b295939eb407e9182c1c3c5f66584a4b346ddabf28dfd8aafb01c4ea36f045f"
+    },
+    {
+      "file": "src/app/api/community-goals/route.ts",
+      "sha256": "8acd3db6494ea74a7dd9815f5245766c918d10ccf342db6a906a427de52a9a52"
+    },
+    {
+      "file": "src/lib/stripe/connect.ts",
+      "sha256": "c3018d2276738ffff4573f06ab7428581e9261dc0074846ee00959e7648a1c12"
+    },
+    {
+      "file": "src/app/api/connect/account-session/route.ts",
+      "sha256": "2e16a5e4d793b88b9dbc1e49c7d7309bb5561b3362c371817e4cc3ab8f0256bd"
+    },
+    {
+      "file": "src/app/api/connect/onboard/route.ts",
+      "sha256": "5b983d75e341007dd20b7ad11019be81e79955f86ddfd53c51f30bda45912192"
+    },
+    {
+      "file": "src/app/api/connect/status/route.ts",
+      "sha256": "28a3f8a1040e64f43a0c877da146a1456b3493f624c06c46a5a772f5194ba648"
+    },
+    {
+      "file": "src/lib/stripe/helpers.ts",
+      "sha256": "cb93b9bf8e0572c515e7a800b8853afc43bf8f17483657f4b17a7fefafafa58f"
+    },
+    {
+      "file": "../../../packages/purama-antifraud/src/types.ts",
+      "sha256": "3440386be5ecf84944cae07768ef425d882bc1978ea8d98a9ebd6fb94c1f5239"
+    },
+    {
+      "file": "../../../packages/purama-antifraud/src/identity.ts",
+      "sha256": "60e2055fad94840320700f8ec1caaaf2ad5abc5daebe9c681ff40d0271af1d03"
+    },
+    {
+      "file": "../../../packages/purama-antifraud/src/trust.ts",
+      "sha256": "88de7e26ac22b67e960ba81367365f9348b7be8c1215c01cf72c04734b8a7ffe"
+    },
+    {
+      "file": "../../../packages/purama-antifraud/src/collusion.ts",
+      "sha256": "e67266b81c81b1feca6fcbb9210026fd23b19864dccf4786698f9e0b038ee971"
+    },
+    {
+      "file": "../../../packages/purama-antifraud/src/liveness.ts",
+      "sha256": "2261ec3616397407b348d513bd5b94592d69f09c658cc8678d798ac317285988"
+    },
+    {
+      "file": "../../../packages/purama-antifraud/src/index.ts",
+      "sha256": "c3966778f09b735889eab83538628e45bde7f0c7fd828b133905159defc44ca0"
+    },
+    {
+      "file": "src/lib/antifraud-helpers.ts",
+      "sha256": "97bba0b7549db11faa1a07266f12e04e52ae03ac395583e5403452e3e9bbc935"
+    },
+    {
+      "file": "src/app/api/connect/withdraw/route.ts",
+      "sha256": "4b9d0ba43776303cdd954ae4a4577682880f3f34f90d5c24bdcdc83a28e0f2c4"
+    },
+    {
+      "file": "src/app/api/contact/route.ts",
+      "sha256": "50d72a9907ecb50a040504aae7ddaa5432b81157251c820f4f5f0e87a812e0f8"
+    },
+    {
+      "file": "src/app/api/contest/route.ts",
+      "sha256": "cf723413e85b5eda1032c1153c28607b3617545fc8565f242f86f82c739fbed1"
+    },
+    {
+      "file": "src/app/api/copy-trading/route.ts",
+      "sha256": "b7e16534f28f70cc4546466fe48319c962cdbd35364e779b69c8e828c3acdb16"
+    },
+    {
+      "file": "src/lib/cron-auth.ts",
+      "sha256": "bdbd9800b82e2a0f49fa5577fac9a7742f26b7d63b2b0e600e7c2363e278b317"
+    },
+    {
+      "file": "src/app/api/cron/account-deletion/route.ts",
+      "sha256": "7b4e1bce2520a3bf86721ae7657762c74ed0c7230bc0c2626b33de67c9aa9a8e"
+    },
+    {
+      "file": "src/lib/data/coingecko.ts",
+      "sha256": "6952a28afb14256e92e01c9f2929229b417b813e3cb3d2a17592efd856e12d25"
+    },
+    {
+      "file": "src/app/api/cron/analyze-markets/route.ts",
+      "sha256": "a6a3884c5d73476a836918bff0389d82f7e9c3e3ad113944a3d82b881a8c9940"
+    },
+    {
+      "file": "src/app/api/cron/check-news/route.ts",
+      "sha256": "f00c3fa8b830305dc7b470e4d59f76e158f44fd54dc7415c89b85228915756b7"
+    },
+    {
+      "file": "src/app/api/cron/check-positions/route.ts",
+      "sha256": "439f9dc50891b50cb6153f93ad7e452978e83421ae9175767a9d971bbb6029c6"
+    },
+    {
+      "file": "src/app/api/cron/check-whales/route.ts",
+      "sha256": "6e8f845c533d6909d162fdb171bf1e679c9c1184769b19c6be84e0dd8c9a3091"
+    },
+    {
+      "file": "src/app/api/cron/cleanup-cache/route.ts",
+      "sha256": "7de92abb58929e431659ed8dbc74abc172db1ab5827283afcb51f2258632a378"
+    },
+    {
+      "file": "src/app/api/cron/contest-monthly/route.ts",
+      "sha256": "5a827981b1a474e7e5cfb5acb899cf0ef8b1f0f0f79d3ed0f2325c8749691d11"
+    },
+    {
+      "file": "src/app/api/cron/contest-weekly/route.ts",
+      "sha256": "4f5f842f913e93531b8082bbfc7eb771aa8e2707cf66ae0f4133c10d742ba619"
+    },
+    {
+      "file": "src/app/api/cron/daily-report/route.ts",
+      "sha256": "03f66a26dadb06e25cc5d800202ede09f095c4fa3b614e44987dd02c280be00a"
+    },
+    {
+      "file": "src/app/api/cron/daily-report/route.schema.test.ts",
+      "sha256": "493a9c64d9a051f93f697abed2a817a634826f2376c5f1eee96e3d7fe2a90af2"
+    },
+    {
+      "file": "src/app/api/cron/deep-analysis/route.ts",
+      "sha256": "3be4e1ec180fc0e3a9148180dc39b001c2f1c19f51a898ca3892ba4c6c4da4ad"
+    },
+    {
+      "file": "src/app/api/cron/email-sequence/route.ts",
+      "sha256": "e6c41fe4548d53a085089cd801f5aed09f169eadb2cef746dbf2f469a672ceec"
+    },
+    {
+      "file": "src/lib/data/api-manager.ts",
+      "sha256": "7723c5b8495c1dcfd5b3b0c0bdb1647d9c490f118de3b6de45c7b5cd13d578f0"
+    },
+    {
+      "file": "src/app/api/cron/events-sync/route.ts",
+      "sha256": "9a07562c47d3db7bb79827057566a311baee5bda0307f88cb8cd29a52a0e9f48"
+    },
+    {
+      "file": "src/app/api/cron/fiscal-annual-pdf/fiscal-helpers.ts",
+      "sha256": "31d877b731d52a0012ba1857c6c16720177edab4efaddbed5b9c4b9f27c41d71"
+    },
+    {
+      "file": "src/app/api/cron/fiscal-annual-pdf/fiscal-pdf-generator.ts",
+      "sha256": "5627d2a37c47a6e7608417e8411884febab380bc68ded8fdc19929f7ff6a03d0"
+    },
+    {
+      "file": "src/app/api/cron/fiscal-annual-pdf/route.ts",
+      "sha256": "30178be5f0fa2fbd201c1af7df5a2644f54e470609fa8dab5200f7985ab3ac9c"
+    },
+    {
+      "file": "src/app/api/cron/fiscal-das2/route.ts",
+      "sha256": "cacaa11b231ace382f8842bcfa0b137ac86a360aaa437c6d755704c4d1342984"
+    },
+    {
+      "file": "src/app/api/cron/fiscal-paliers/route.ts",
+      "sha256": "731f5539b419afb6a9bd3d1e460ee3c90f176054e3eeb43ccb890d8809118d39"
+    },
+    {
+      "file": "src/lib/signals/generate-verified-signal.ts",
+      "sha256": "e76479ecd29204eabb03badbbd1c7cd9b0511109fab4be5db3887be5ddef235d"
+    },
+    {
+      "file": "src/lib/signals/generate-and-persist.ts",
+      "sha256": "3abb60cd9030c35fbc946c6523b7ed887463da91984714468bb06f7b45b2cc1f"
+    },
+    {
+      "file": "src/app/api/cron/generate-signals/route.ts",
+      "sha256": "84e0d2dab99a74ee71d697ce62c60c0261bae5fa674cd2ff0a819b709f02a1a3"
+    },
+    {
+      "file": "src/lib/circuit-breaker.ts",
+      "sha256": "46b12fb026082fd2a346df6478819769531dccb0e2ab9f22ca48c9fc3ae489d3"
+    },
+    {
+      "file": "src/app/api/cron/health-check/route.ts",
+      "sha256": "4502fa535a2209a17781f3a15a846828eb8bd6cbb2f564c2d80dd0da12196811"
+    },
+    {
+      "file": "src/app/api/cron/monitor-crash/route.ts",
+      "sha256": "a8e850372e444aefb2929e0d0e3152ed194e856aa68c057c0908b837add5da91"
+    },
+    {
+      "file": "src/lib/ai/learning-engine.ts",
+      "sha256": "d9ccdc0788ad2d087bfb286879ee7610e2f6749bbcf4caa30ed993aec700702d"
+    },
+    {
+      "file": "src/app/api/cron/nightly-learn/route.ts",
+      "sha256": "3c61e467a90f2d2e6c2518c67000a5822a1869efad1dccd7a6dbb1092ca6fb96"
+    },
+    {
+      "file": "src/app/api/cron/prime-tranches/route.ts",
+      "sha256": "64ec11088c6d74cd93fe8a9a6f4e51dc4b06d398aba85fd9ea55edf3dea79e04"
+    },
+    {
+      "file": "src/app/api/cron/ranking-monthly/route.ts",
+      "sha256": "6a2a8d81f03398ce25c6ab7fbaf1b0f2dc21cc1cc51ea34f2f569e3518ccd92d"
+    },
+    {
+      "file": "src/lib/trading/pnl-consistency.ts",
+      "sha256": "aa2da95e541ce09e9f1733c7fc7bb67407904ba24ad50cd72d82b8f08d4eaa91"
+    },
+    {
+      "file": "src/lib/trading/reconciliation.ts",
+      "sha256": "ddd8745aee7ccb2fd338c2540c5bd250d7aceb54ddd125164408110d85618fbb"
+    },
+    {
+      "file": "src/app/api/cron/reconciliation/route.ts",
+      "sha256": "06056fb8af1b1c1bbdd36752d2c31b73bf095ae6faa640f85e1ae00616e39817"
+    },
+    {
+      "file": "src/app/api/cron/reset-counters/route.ts",
+      "sha256": "c7786fb210384d3f8d21ac9390fb7d2495c586525f4391989211fa2b339ec5ef"
+    },
+    {
+      "file": "../../../packages/purama-retention/src/eligibility.ts",
+      "sha256": "b211094249e953a62eedc9e7dd3dea8e8c94f21f4f9dbbe70d1e23f020396eeb"
+    },
+    {
+      "file": "../../../packages/purama-retention/src/ladder.ts",
+      "sha256": "6693a8f11885edf1ce08ef5c1b1b7921dd5ff8e9c45c6dd51ebd14c7aae62f08"
+    },
+    {
+      "file": "../../../packages/purama-retention/src/coupon.ts",
+      "sha256": "cfef32f56052c05ea3dd04bc3c91c9baf5da69722ed82ce69725c9740d221620"
+    },
+    {
+      "file": "../../../packages/purama-retention/src/index.ts",
+      "sha256": "425d665bb82082c84e2268ca8e111a4533823564328d3e7f9c33cc26140376ec"
+    },
+    {
+      "file": "src/lib/notifications/email.ts",
+      "sha256": "6f97d627b1bf3cf29e8c4a1718ed1b54f896ea2d45ce966c46d611e99d104d8b"
+    },
+    {
+      "file": "src/app/api/cron/retention-followup/route.ts",
+      "sha256": "acea7a1fbfc8c2e3b1b4bb8752666b97360eabc70f54f4e5d816449d94a161bf"
+    },
+    {
+      "file": "src/app/api/cron/sync-balances/route.ts",
+      "sha256": "fef63ed0a849617a8567bcb5b16822d82d0c49eb9c156252c329da6336d407b7"
+    },
+    {
+      "file": "src/app/api/cron/update-fear-greed/route.ts",
+      "sha256": "f965931fbb173f26dee5711403e7861af92785abf9a9127f1c8650d645ea6afe"
+    },
+    {
+      "file": "src/app/api/cron/weekly-backtest/route.ts",
+      "sha256": "984f4d7884c7cd53800272e97b028fe158bcdb740fd826ace8201087c7765418"
+    },
+    {
+      "file": "src/lib/trading/recorded-report.ts",
+      "sha256": "41baf5846855f8466bb4f4839fbd9461a58738c8be9ba3e37a70d3af1f600c38"
+    },
+    {
+      "file": "src/lib/reports/weekly-pdf.ts",
+      "sha256": "de2449009dbab8af0eaf3dc70781052c1cf067fdc9b5d5c80b36afb1cc8ffd28"
+    },
+    {
+      "file": "src/app/api/cron/weekly-pdf-report/route.ts",
+      "sha256": "4cf82ac5fadbc76c1787e99d7821f886e8b88296ef73f2dc82d7b94c8dcd2df8"
+    },
+    {
+      "file": "src/app/api/cross-promo/route.ts",
+      "sha256": "658f04f72534beea7ca55b0549761d494fccc5e61b8b48449335494418608531"
+    },
+    {
+      "file": "src/app/api/cross-promo/click/route.ts",
+      "sha256": "5c35462d9d7f675ad0ef7104b3924b2d9ed46c5342438c78f715296910dcf8ff"
+    },
+    {
+      "file": "src/lib/engagement/daily-gift.ts",
+      "sha256": "994aa5cd0b7a93d2bf27ba090d5d205e6408d341e4dac5275d7ddfef2216396c"
+    },
+    {
+      "file": "src/app/api/daily-gift/route.ts",
+      "sha256": "1d2b097db4f7da96e0e083b27eb6d2eb2c03225b5f2c5a48fd1f5b527b46469c"
+    },
+    {
+      "file": "src/app/api/earn/opportunities/route.ts",
+      "sha256": "a36082b1779aa6930142282f6b435f190b411015a7d74157dbb643b9597f35fd"
+    },
+    {
+      "file": "src/app/api/earn/positions/route.ts",
+      "sha256": "7d2fc79e30cb5889ba8983228abfaaeb3b7f620a892d69c3d925846ee743bbc7"
+    },
+    {
+      "file": "../../../packages/purama-entraide/src/types.ts",
+      "sha256": "f0b94c77c351519944df2c5b6bcf563fb296b6ae4dfd2e80dfcb31d9458709d1"
+    },
+    {
+      "file": "../../../packages/purama-entraide/src/matching.ts",
+      "sha256": "a81b93a2d14c5ebcc9fe3b2fa86eca982c04aeda30c1b6cd8e5f433b25b20e24"
+    },
+    {
+      "file": "../../../packages/purama-entraide/src/missions.ts",
+      "sha256": "8b1aa5175125b1e267f55f1e6144ddf2c476db662700625526a80b698a7e7e08"
+    },
+    {
+      "file": "../../../packages/purama-entraide/src/contact.ts",
+      "sha256": "d9fd7693e37969e8ac0c11d1ca9f7a087fa4ae726bb61621f1ae5230b8d75372"
+    },
+    {
+      "file": "../../../packages/purama-entraide/src/index.ts",
+      "sha256": "10768b7de254159b8d5f75e091980faafc04089a3c440dcaf753f24f354bd492"
+    },
+    {
+      "file": "src/lib/entraide.ts",
+      "sha256": "82b8f3a75c9022c4b9d84d5866d688a95c858f3309794f1934ffad5bb3bac6bb"
+    },
+    {
+      "file": "src/app/api/entraide/contacts/route.ts",
+      "sha256": "0f1cb87a7b9650973bc1a2f95a9d64c748b8624b2fae98ec0b031403260109b1"
+    },
+    {
+      "file": "src/app/api/entraide/contacts/[id]/respond/route.ts",
+      "sha256": "f749bd4a6220244a34bce15e739eb143ac2287a499027a0aa8c6dabc9a71093f"
+    },
+    {
+      "file": "src/app/api/entraide/matches/route.ts",
+      "sha256": "4251b9e47c003d2a40ed9cb0345f0e04c3fc41ba8caca8c9d03a729df8040c4a"
+    },
+    {
+      "file": "src/app/api/entraide/missions/route.ts",
+      "sha256": "c6873fc158ee38917f6f0c5f8bd25773d4dd5ee066df7707cd7c23c7ce37506f"
+    },
+    {
+      "file": "src/app/api/entraide/missions/[id]/actions/route.ts",
+      "sha256": "75e5237e46dd6a9b02d85baf7ecd640538b0b85725fd1f3341bd335c34442133"
+    },
+    {
+      "file": "src/app/api/entraide/profil/route.ts",
+      "sha256": "d351f6bee2a954790482c6af44f2aae72044887d187bebe50d52755be9843ccd"
+    },
+    {
+      "file": "src/lib/exchange/encryption.ts",
+      "sha256": "f3a2bf66824bbafe33577eacdf9db641dea31721e1cefb3fb44514f3987e1586"
+    },
+    {
+      "file": "src/lib/exchange/ccxt-client.ts",
+      "sha256": "d377940372113c53315d17dcd8c8949bd9e59f6be115a667ff5574ac39cb7839"
+    },
+    {
+      "file": "src/app/api/exchange/balance/route.ts",
+      "sha256": "16c6a610d57dd96acfb892bdf2c8d9608dfdeb52225705e6cb0e13702506e187"
+    },
+    {
+      "file": "src/app/api/exchange/connect/route.ts",
+      "sha256": "2bcb0e95fad51eec1b103903494cf140f00d5a26b434bc6147367f710d725f07"
+    },
+    {
+      "file": "src/app/api/exchange/disconnect/route.ts",
+      "sha256": "3396d112200bd984aa0b6b2f33635072cfec3dcfb19c2f79b21791c82c0b9824"
+    },
+    {
+      "file": "src/app/api/exchange/test/route.ts",
+      "sha256": "d724d88f61aad9d5c3b2e69bf3c76114a56cec3ba2566ca857ef4197278fa25e"
+    },
+    {
+      "file": "src/app/api/export/report/route.ts",
+      "sha256": "762dd27d4c1e1f357d7ad6bf225856e3e9b1478d2c08b281535ada719c64a9e9"
+    },
+    {
+      "file": "src/app/api/export/trades/route.ts",
+      "sha256": "45270fe9b215b3e6bd0047c4ea076d0eb311114037c8801c19875498e482db27"
+    },
+    {
+      "file": "src/app/api/faq/route.ts",
+      "sha256": "2773b7c40c5b27b4d43e6a05c0a2c6cba7dedf898fc98e0ea48cbcfde5978be7"
+    },
+    {
+      "file": "src/app/api/feedback/route.ts",
+      "sha256": "4a1f854d17e1243af20e8a01b18fec781bd01e4d352e4a5d56a60b0df4d6d4bc"
+    },
+    {
+      "file": "src/app/api/financer/route.ts",
+      "sha256": "188923d6c7ed5892b8f81fdf5daeda0b3b357c55c178fe34bbb0e507181052bf"
+    },
+    {
+      "file": "src/app/api/financer/dossiers/route.ts",
+      "sha256": "35aaa5557ddfd5e0819552d70af3e74f4560df2e97c74bab22f12f932cac452f"
+    },
+    {
+      "file": "src/app/api/financer/pdf/route.ts",
+      "sha256": "594c62f3f41ed6ddedc27d084951dde087c7bf63b74918faeff6a7b87204f873"
+    },
+    {
+      "file": "src/app/api/golden-hour/route.ts",
+      "sha256": "359f9bd6c986f39fe234c5aff31ab839573cba9de37239663e63b1ccb00753f3"
+    },
+    {
+      "file": "src/app/api/gratitude/route.ts",
+      "sha256": "71f7e53fadc706c90deadcfc0288e474683c1da255c8db3c951196e3fc969f02"
+    },
+    {
+      "file": "src/lib/stripe/plans.ts",
+      "sha256": "10a7ee358804343976d9744dfd0463860cec3510e102d3cd7e55270967457eb1"
+    },
+    {
+      "file": "src/lib/constants/prime.ts",
+      "sha256": "db681eb71f691f9802060d61056b29056a1d15248f9c58c6276c0d9b8ab44e4c"
+    },
+    {
+      "file": "src/app/api/internal/stripe-fulfillment/handlers-fulfillment.ts",
+      "sha256": "8116e8dc074a8056f7eb14d818a06757abb286a3a40ddb12cf61db5516b66d9e"
+    },
+    {
+      "file": "src/types/partnership.ts",
+      "sha256": "66821b1ea19a7e0a8f06556c8f57e9ab2855885c86bdbef4d10bef8c3ca555b7"
+    },
+    {
+      "file": "src/lib/commission-engine-types.ts",
+      "sha256": "c47f373a5a900134b9b5c600bd53cca043b17f8e86edf5337091621e0443470b"
+    },
+    {
+      "file": "src/lib/commission-engine-helpers.ts",
+      "sha256": "d52a6bddd268b9933071e8734f6dc78349d0490834e45e790bb1d11c88a6db78"
+    },
+    {
+      "file": "src/lib/commission-engine-stripe.ts",
+      "sha256": "7779e964d015084940b2e92319cbdf1f4e07ec1122375a5cf4d0ed2347b5cf01"
+    },
+    {
+      "file": "src/lib/commission-engine.ts",
+      "sha256": "d836fd672737bc3a6106659de018c73ab5c6351f1d18b5a48e9dd3139bbdb301"
+    },
+    {
+      "file": "src/types/karma.ts",
+      "sha256": "152837f74bea08cdb0850aa06a2a00086fc1b8d07de46cef3d5e67f775ff7023"
+    },
+    {
+      "file": "src/lib/karma/split.ts",
+      "sha256": "e546dcdaa1149eaa8a67b01a0cf5fde80e90de2e6fe786697224b74de6a5aba1"
+    },
+    {
+      "file": "src/lib/karma/dispatch.ts",
+      "sha256": "9de79c517f908a253523f1d6a82713c6ef3ca974a24f99938e5a734a2629f428"
+    },
+    {
+      "file": "src/app/api/stripe/webhook/handlers-payment.ts",
+      "sha256": "c6969c8992cf8d3c1d5f77993d65b34bd90ec92f356810c802b04ef68bab451c"
+    },
+    {
+      "file": "src/app/api/stripe/webhook/handlers-subscription.ts",
+      "sha256": "907b2011a78d794a03d1a630de2a408540290c552c643734832df3f0814a3bc1"
+    },
+    {
+      "file": "src/app/api/stripe/webhook/handlers-connect.ts",
+      "sha256": "c52c290e95dbeee29cd56ef4d12b57202c48b7145971841845dab139c2b0b048"
+    },
+    {
+      "file": "src/app/api/internal/stripe-fulfillment/route.ts",
+      "sha256": "1ae00b372ac24cc6dde286e3132b2753413ff350e3a3026c36aec39202b51d29"
+    },
+    {
+      "file": "src/app/api/kyc/route.ts",
+      "sha256": "f6ebb1597060f22b6d4c0bc9695187b06c8a886f9d3113c9a0bc31779a1ec44a"
+    },
+    {
+      "file": "src/lib/legal/types.ts",
+      "sha256": "9d8ce14626f9da5d721f2229230ab706b51bc7f4268efa1e5523b7e6baccd9ba"
+    },
+    {
+      "file": "src/lib/legal/versions.ts",
+      "sha256": "d8caf5d21ad570ed5b8f027694fc2e7a1f720d3f0cb4f1d80368d11a5eb9cb53"
+    },
+    {
+      "file": "src/app/api/legal/accept/route.ts",
+      "sha256": "fbf26d49f3ae7f11d426b3d74a88a56b676dac4c89a4c6182dd1eded6f3e0a53"
+    },
+    {
+      "file": "src/app/api/legal/cookie-consent/route.ts",
+      "sha256": "ecc191cbdaf4d0f4e76a30bf5afde7b606510e43e422b0ed5f95e3c231a6152d"
+    },
+    {
+      "file": "src/app/api/legal/my-data/route.ts",
+      "sha256": "d811cf6acbae99bf586175159a38a321ca64df7bcb6190e91368b203b28bd029"
+    },
+    {
+      "file": "src/app/api/legal/my-data/route.test.ts",
+      "sha256": "af2c8bb035b59369e20018fb4cca176463667a72a654442bf7cdb888b4903532"
+    },
+    {
+      "file": "src/app/api/locale/route.ts",
+      "sha256": "42f136f64b7ee691c4a6ebebddba4234a91d9094e0893ef67e92b60b1dd5ba00"
+    },
+    {
+      "file": "src/app/api/lottery/route.ts",
+      "sha256": "009ec7e48db11c759c45408ca3379b4cb4845f660200ea74bf3cf30432e179e5"
+    },
+    {
+      "file": "src/app/api/market/candles/route.ts",
+      "sha256": "dc856d1a43bee177cba2ffff2e74abde78a9f241cb6c91363b90db088959bc30"
+    },
+    {
+      "file": "src/app/api/market/pairs/route.ts",
+      "sha256": "67b7e9c2bc59a4233cb836a98c408eed88e538fc42bbbb65a4f8257a72f89ae4"
+    },
+    {
+      "file": "src/app/api/market/prices/route.ts",
+      "sha256": "1cbb60c98a58b401f28f82a1702519d43ea3ac4c089d71a43db8653f976b6ec3"
+    },
+    {
+      "file": "src/app/api/mentorship/route.ts",
+      "sha256": "6f478999f64a3cb4ab37a452b3ead0c8dabe63b2d1b7e040274efa977900d11a"
+    },
+    {
+      "file": "src/app/api/notifications/route.ts",
+      "sha256": "df8a5d1c2e4c6b7966bea804db0199f7554c669bcd012f748715af54f71323fe"
+    },
+    {
+      "file": "src/app/api/notifications/email/route.ts",
+      "sha256": "0c1b921ab06bd6708d739097dafde21d50e4485206cb0b1c8cfdfdad23cf2524"
+    },
+    {
+      "file": "src/app/api/notifications/preferences/route.ts",
+      "sha256": "a0991f65f4b2b12ec23112a4b7a1f57ba9f8c10abfc1697a0c2840320d67810d"
+    },
+    {
+      "file": "src/app/api/onboarding/complete/route.ts",
+      "sha256": "b578bfcbfcf71d3b1be97f40fdca4e261db2d70957d6f03cb2c3992ace6d81ed"
+    },
+    {
+      "file": "src/lib/trading/paper-trading.ts",
+      "sha256": "ea06ea4a44e9b7dabccc5be94fcf796281b35ef5dba84b93fb1242933bced16e"
+    },
+    {
+      "file": "src/app/api/paper/trades/route.ts",
+      "sha256": "0ae3a0b4f796055b6fb0e8a0b577754d9a5e75ee7ffc2d1578107343be572b47"
+    },
+    {
+      "file": "src/app/api/paper/trades/[id]/close/route.ts",
+      "sha256": "0fcfafb8de6d83f66cdd64463fcba9d44010fc043cebbaca495b6a892a1baa3d"
+    },
+    {
+      "file": "src/app/api/partner/coach/route.ts",
+      "sha256": "9de6eaf48237fdfe517a704e53ce6f5e14c54e623b276de3b0d412a4ce3185ec"
+    },
+    {
+      "file": "src/app/api/partner/commissions/route.ts",
+      "sha256": "cc0b687fd4cbecc7d0b177a5118f9bdf9c54a882050c09d79f34ef31d932eef6"
+    },
+    {
+      "file": "src/app/api/partner/payouts/route.ts",
+      "sha256": "d1c192fb482b85abcd6a1288b27bbbf6475779468a77c96ab9c837125c06598f"
+    },
+    {
+      "file": "src/app/api/partner/qr/[code]/route.ts",
+      "sha256": "c483073ac1412830aaa90d7690f2ecaf5336139f7745940601bac83b3e3e3bbb"
+    },
+    {
+      "file": "src/app/api/partner/register/route.ts",
+      "sha256": "61396668a34ffe1612b97c265fd8da1cf690c1cb00866ea2b890929d3519881c"
+    },
+    {
+      "file": "src/app/api/partner/scan/route.ts",
+      "sha256": "0121a7527edd505c16f94fbd3f27f33b9758be7f2ff9ac93b4c45d897f654bce"
+    },
+    {
+      "file": "src/app/api/partner/stats/route.ts",
+      "sha256": "b92834013593c7d958792814604c8588a9f0001f17210983bdeeb85c50b06a96"
+    },
+    {
+      "file": "src/app/api/phase/route.ts",
+      "sha256": "6f62f9c08bfd779a129c231439bc81b17e826c927f99f3d91979da7fe209229b"
+    },
+    {
+      "file": "src/app/api/points/route.ts",
+      "sha256": "04fb7d153bcb30ba7f80ffa5bb86da9266ecda8fd1591f70b56a3cc8120d3b72"
+    },
+    {
+      "file": "src/app/api/ranking/route.ts",
+      "sha256": "ce9355e1432deb3c311e8576f9bb367c7f1fcdcbcfea161ddb92306d4adc2fd0"
+    },
+    {
+      "file": "src/app/api/referral/reward/route.ts",
+      "sha256": "ded153d379a38e73431813b70e679f0a719c5c780bb96290b6ad935040585e0a"
+    },
+    {
+      "file": "src/app/api/referral/stats/route.ts",
+      "sha256": "9401e8a962b1ff9da2209cc39bb2b1095f183682b69e936a8b4a06860d7cc1cf"
+    },
+    {
+      "file": "src/app/api/referral/track/route.ts",
+      "sha256": "636156eca17c7471ab1af972d30473fd84eb5df82e8b62a2eb10f0d237ccfa35"
+    },
+    {
+      "file": "src/app/api/review-prompt/route.ts",
+      "sha256": "f8cab224a4214c97bfcc0a3650caefac7697e96b19de992a1480998c0060b12c"
+    },
+    {
+      "file": "src/app/api/setup/route.ts",
+      "sha256": "1042e0c2c7a9779355353f56f8fbee39f0417476e254de3b27f68482a0f5b55c"
+    },
+    {
+      "file": "src/app/api/share/route.ts",
+      "sha256": "071d680ad83c541895926d161eef8e50afa12685b16a2490ef355a60ce892098"
+    },
+    {
+      "file": "src/app/api/signals/route.ts",
+      "sha256": "fa10c369bc7673852e9081910a162538f0344624ab80038522c53cbbd14c9865"
+    },
+    {
+      "file": "src/app/api/signals/generate/route.ts",
+      "sha256": "f37da79333f24cb8e92285be2c13eed695a28480b1de93c3a03a8e47ee069c80"
+    },
+    {
+      "file": "src/app/api/status/route.ts",
+      "sha256": "bc02bb3b181dc216250087cfb8bbd3ccfde8f5a38108bf6ca2b79758988b5c01"
+    },
+    {
+      "file": "src/app/api/stripe/checkout/route.ts",
+      "sha256": "c6660b885ba73ffb24df265c3d8ca0c624986660a40465eca8d5783d8c895a54"
+    },
+    {
+      "file": "src/app/api/stripe/portal/route.ts",
+      "sha256": "2d1906e71dcefc1c5e9d35c322b02bfe4ced5163ad546503ff3c5ae48b387f23"
+    },
+    {
+      "file": "src/lib/stripe/client.ts",
+      "sha256": "707a1f5204b9fcd919814f9e9a676976d29e8f31afc20fca1ca7f562cede1b83"
+    },
+    {
+      "file": "src/lib/retention.ts",
+      "sha256": "6ae55e399f425d4b800e8086abe91fce80531958744b85f62dcbb1da9d355a55"
+    },
+    {
+      "file": "src/app/api/stripe/retention/annual/route.ts",
+      "sha256": "903f1a9d83071ea431beb42d537fee4a559b8ab8c838a62f0539f5da23f6b344"
+    },
+    {
+      "file": "src/app/api/stripe/retention/cancel/route.ts",
+      "sha256": "8094fa8a486f193a3d074c14e854f7ebfc84c40022fb953eeab578d7dd16fccb"
+    },
+    {
+      "file": "src/app/api/stripe/retention/discount50/route.ts",
+      "sha256": "71200fd0f0edfcfd200914af0f8d96a17896bffa77d04cebee67212b957ded20"
+    },
+    {
+      "file": "src/app/api/stripe/retention/eligibility/route.ts",
+      "sha256": "058b04875c1097c4727bf52640966f4b7440b3ab03826efda59d15632d6fba5e"
+    },
+    {
+      "file": "src/app/api/stripe/retention/palier/route.ts",
+      "sha256": "0075a661becca3723f4096b407ed5470c2f69b361220b30bfae7f71e3355b97e"
+    },
+    {
+      "file": "src/app/api/stripe/retention/pause/route.ts",
+      "sha256": "8ad0157588432bb23c1c008e30a103e1ba1b4eef621e0f89ea4d6d57ad704a91"
+    },
+    {
+      "file": "src/app/api/stripe/webhook/route.ts",
+      "sha256": "5e15fda00b68cb30953d17bbf02b6b164c2ac9119b5321edea7c8b66fa105ea4"
+    },
+    {
+      "file": "src/lib/tax/fr-2086.ts",
+      "sha256": "fe39e735948b36dc30768fb4592ebb2bbff5ac9773e27f4f9d9b43f2bebad60b"
+    },
+    {
+      "file": "src/app/api/tax/[year]/route.ts",
+      "sha256": "3cc161d5f3498e9df9b810f8ea37af4946ccd56511f1a845b72969340c47de68"
+    },
+    {
+      "file": "src/lib/tax/pdf-2086.ts",
+      "sha256": "56ce24b9e21110c4f2d97d71a9d7b3961e02a67fa64e6edf61b94a360cac847c"
+    },
+    {
+      "file": "src/app/api/tax/[year]/pdf/route.ts",
+      "sha256": "5c4562f0ae6549470cc62f880ed32a12af098ac6ed4becb46da06ee854af28de"
+    },
+    {
+      "file": "src/lib/trading/drawdown.ts",
+      "sha256": "da19317084e32ca0836755136375155a3e715248ee1391a9adb6c510f2ebef8f"
+    },
+    {
+      "file": "src/lib/trading/risk-levels.ts",
+      "sha256": "de444e4f41bf9e834a7e8f68682ef7f18758aee62a6b1ba9af110540ba3770cb"
+    },
+    {
+      "file": "src/lib/trading/risk-manager.ts",
+      "sha256": "65d8902936c5c5e1a6b0135be6bd1aeac0ad29330426104212fc3f877cfdc769"
+    },
+    {
+      "file": "src/lib/trading/execution-gates.ts",
+      "sha256": "5d750b9cb448e294dd6318291022dad213399471cd856d269c73b55ff01f9ac4"
+    },
+    {
+      "file": "src/lib/trading/pre-trade-simulation.ts",
+      "sha256": "89099d3e6741b5c9eee9aed12f61b861b8231c80a3bbc141546dbd12784ef920"
+    },
+    {
+      "file": "src/lib/trading/idempotency.ts",
+      "sha256": "a61621f58b6d6f16d43d417b1a0fd84e329db5c8b05aa32f300c32d1419a7376"
+    },
+    {
+      "file": "src/lib/trading/trade-executor.ts",
+      "sha256": "5de665fc136aec508f98155de7d81d7d4a594387eb89c9252e95be7f5605e944"
+    },
+    {
+      "file": "src/lib/trading/paper-trading-engine.ts",
+      "sha256": "f20dc2feee268a3949c5afdf02b40e2fc7e348a7392b730018fee7c36942d02c"
+    },
+    {
+      "file": "src/app/api/trade/close/route.ts",
+      "sha256": "3b8cb15faf37f008dc0c0ac4cf34be590b780e13a2f175d5e3509a57a0312615"
+    },
+    {
+      "file": "src/app/api/trade/execute/route.ts",
+      "sha256": "58399bbbdbdea50bfda499a8cb24ddfbc6d8e4e2a21f9f1d16c20388e4c864f1"
+    },
+    {
+      "file": "src/app/api/trade/history/route.ts",
+      "sha256": "ff1692c72473e499276c962b6c926abdb2f9f0983f5d31c741fcb3583720700c"
+    },
+    {
+      "file": "src/app/api/trust/route.ts",
+      "sha256": "448b3adfd96cf069994d26c55af20dab220c8686eb1590ef9493a94a4745bf37"
+    },
+    {
+      "file": "src/app/api/wallet/route.ts",
+      "sha256": "cc2047f184e5efa5fdb3e98fa380a0ea5d12384619c1214db7c2110b3686779e"
+    },
+    {
+      "file": "src/app/api/wallet/balance/route.ts",
+      "sha256": "d3f151fb9548e755a504437e69d01c48ec886a360a87416dcdf1c6eacc5ed86e"
+    },
+    {
+      "file": "src/app/api/wallet/card-waitlist/route.ts",
+      "sha256": "9448ad364ca0846ae9f3214a29ae17aaba1b4809736517d3f9494b5321147819"
+    },
+    {
+      "file": "src/app/api/wallet/prime/route.ts",
+      "sha256": "18196bbc2283d23c28c2d269677299ae11648e1bc02a73d8f913436ab9152630"
+    },
+    {
+      "file": "src/lib/iban.ts",
+      "sha256": "8ea47e425ed6a44070bdb213682a4b94870ae31eb1afdc3637c8e96b5e7a31a7"
+    },
+    {
+      "file": "src/app/api/wallet/withdraw/route.ts",
+      "sha256": "2169de724b6766959da5aa6b8abeb11ba67e921ca64d07d2c200398c28dc64a0"
+    },
+    {
+      "file": "src/lib/wealth/types.ts",
+      "sha256": "4549d5fda8fd8b1fb9cd88cda4458260b3a6bf71f8c7b25bad454bb82277f33b"
+    },
+    {
+      "file": "src/lib/wealth/smart-split.ts",
+      "sha256": "a25c00b53180fafccee1f1fee69a2790fb3b9a7cac1143a5f4f80a233a5ab5bd"
+    },
+    {
+      "file": "src/app/api/wealth/route.ts",
+      "sha256": "445705f1b5e99ae1fa38681e1999b956c35c6de0f9a19f836b48622baede4367"
+    },
+    {
+      "file": "src/lib/wealth/purity-engine.ts",
+      "sha256": "9287dff49e88420591fe41c698d90b884f0dd1278ee4a2e1bfdd1da6e7d059e7"
+    },
+    {
+      "file": "src/app/api/wealth/card/route.ts",
+      "sha256": "4b8d11b64df5a692efcf34fad3fbdaa22463b85076e7a483f5a45340b3aef8fa"
+    },
+    {
+      "file": "src/app/api/wealth/nature/route.ts",
+      "sha256": "691792413ab9bf00a0f194b7f74054164f1025df386de0c1de019c20d5e64a29"
+    },
+    {
+      "file": "src/app/api/wealth/split/route.ts",
+      "sha256": "a4ad14286a5e394e5b3ea98581d03f42ddfb15db2dda87b95baed76d8e0c87c0"
+    },
+    {
+      "file": "src/app/api/wrapped/route.ts",
+      "sha256": "d5c3b7e1174ca5a09c96f2e077d9e8f2415ca16e4ccea318489e080a181b3716"
+    },
+    {
+      "file": "src/app/contact/contact-config.ts",
+      "sha256": "006f181a08fcfcf89e8f7a379a7ad8462deb60daf5d6dff2c99e8c7d303b3bb5"
+    },
+    {
+      "file": "src/app/dashboard/alerts/alerts-config.ts",
+      "sha256": "cc1101037776c27d3b4e2fe222e319b992217e1e5025b656b6a3a3711f976bef"
+    },
+    {
+      "file": "src/lib/analysis/constants.ts",
+      "sha256": "31f0c70f4118320f84ac4e7a87d079450a52a3ecdcc8895cfdd3569cd3eade22"
+    },
+    {
+      "file": "src/app/dashboard/analysis/[pair]/use-analysis-chart.ts",
+      "sha256": "529981294434f6f5bf7d65db6fd479761cf469a3cf72c02133ede465bb23e433"
+    },
+    {
+      "file": "src/app/dashboard/backtesting/constants.ts",
+      "sha256": "31cc4974fc3c2076e67e2c7a03c9f1bf0118a99b6c166a08d08565f74f446f1c"
+    },
+    {
+      "file": "src/app/dashboard/chat/voice/voice-config.ts",
+      "sha256": "d8eeae8909a0a9d620d1153cfa3c3092d7859f520735b06e7ed230c6584d9e44"
+    },
+    {
+      "file": "src/app/dashboard/classement/types.ts",
+      "sha256": "be46d63c760c80016f6c9d9b628ed94b52fde5e1293564c823477f5ba7d781c7"
+    },
+    {
+      "file": "src/app/dashboard/classement/helpers.ts",
+      "sha256": "e41a6a4c619f73eaa7e0d7f83f0eee4fef6798eb4ee8fa22d306dec552b0f49c"
+    },
+    {
+      "file": "src/app/dashboard/contest/utils.ts",
+      "sha256": "134a39908a2da207fd3d6c2022757e4b1fd90b940cc79c1d452106cf989b1d56"
+    },
+    {
+      "file": "src/app/dashboard/guide/data.ts",
+      "sha256": "f69a6901dfed33e950905eb5d3857b05e2cb38a663dc3bb690828b24def81def"
+    },
+    {
+      "file": "src/app/dashboard/help/data.ts",
+      "sha256": "279aa3e9bcf37003cf8a8e7671403c41f74812b83eef6f95bfdd4a0ea6214026"
+    },
+    {
+      "file": "src/app/dashboard/help/connect-binance/binance-connection-steps.ts",
+      "sha256": "757cc599536b089aca4b52d04b7c20618465776da8a43d9594875c1993d621e0"
+    },
+    {
+      "file": "src/app/dashboard/markets/constants.ts",
+      "sha256": "25ed22d4792b40e3f00234f9aa2783cfe1ec3d8052bc68a7e6b4ed61a265d9ae"
+    },
+    {
+      "file": "src/app/dashboard/paper/paper-view.ts",
+      "sha256": "c5ce47afada54b439a709942d0dfbf696058e91a6dd4ae52917f4084a4e18c99"
+    },
+    {
+      "file": "src/app/dashboard/wallet/utils.ts",
+      "sha256": "8a4f0bb15d0afa29d504c7473b727ad845ac5cd7fb5c4affc1949c0bb79f0834"
+    },
+    {
+      "file": "src/app/go/[slug]/route.ts",
+      "sha256": "276500f7fe638a78f1bd4b7ae4e8d312bf7197086609df033d512ebb3f085eae"
+    },
+    {
+      "file": "src/app/onboarding/constants.ts",
+      "sha256": "16d9bacc6c9276903387867f8d56b193363f08fb6010c7421f2280d866711a8c"
+    },
+    {
+      "file": "src/app/register/register-schema.ts",
+      "sha256": "aa856fb96aecf9ca1ec19c0a28993003ab547ed57f5a88f82ec7b7c74e22c17b"
+    },
+    {
+      "file": "src/components/connect/withdrawConstants.ts",
+      "sha256": "a32881c289bc0f76c915287de0a4b4e7172ac0a0d6406a877bd2221a745185c8"
+    },
+    {
+      "file": "src/components/financer/constants.ts",
+      "sha256": "4bbcec4f5c510b9416e3fd1faf349e657616b278498fa49c3eed32a916cadd4a"
+    },
+    {
+      "file": "src/components/trading/bot-creator-data.ts",
+      "sha256": "f64f8599bb2977817b8b9b3342ac7ee05f5b5804219763c66a4ec0f56c949a15"
+    },
+    {
+      "file": "src/lib/supabase/client.ts",
+      "sha256": "3f422a007435b0f5088587d86ecf18e43fb69c568842200032b224f84e14d84c"
+    },
+    {
+      "file": "src/hooks/useAuth.ts",
+      "sha256": "865181b6132a90dfef5e7f4a61f914353ebc091721fb4592a0464f765f05fa11"
+    },
+    {
+      "file": "src/lib/spiritual/affirmations.ts",
+      "sha256": "4bbc6362632ecb29ab753066ee45300907312b646a897fd8b5df209c501bd586"
+    },
+    {
+      "file": "src/hooks/useAwakening.ts",
+      "sha256": "45f8c3f4cf83d53a5ad026884fca4599aa8ac5301d05bba59587a89cc79d9450"
+    },
+    {
+      "file": "src/hooks/useBots.ts",
+      "sha256": "9c09b4233e8cf41d3c8d2ae38aafaed72b85c598b00f9cb03a24e0040b30004a"
+    },
+    {
+      "file": "src/hooks/useChat.ts",
+      "sha256": "9195a163366fb3aacf7168f3e249a7e8aa7d736629d28c925953dafab12b5954"
+    },
+    {
+      "file": "src/hooks/useEmpowerment.ts",
+      "sha256": "e6361e5d6fe37b8c2b1fe2d28a5b413054415b3434aa338705a926c9318d3ebc"
+    },
+    {
+      "file": "src/hooks/useExchange.ts",
+      "sha256": "6e7e34233a742a45e9da65094c98073bc1e870702ef54944f6d2f9375cad1c4f"
+    },
+    {
+      "file": "src/hooks/useMarketData.ts",
+      "sha256": "1bfcee23f42aaab28047cea290b711174d3e1c2d58e2172079b1ad0ed8d384a7"
+    },
+    {
+      "file": "src/hooks/useModalA11y.ts",
+      "sha256": "341b435536d7aeceabbd09190abb9661223a4d85c02ac12519c65d886ddfc387"
+    },
+    {
+      "file": "src/hooks/usePartnership.ts",
+      "sha256": "7a98e826091f48449aec2ad6fdc3f69fab9fc4a156b5ffd8839251b8d684f579"
+    },
+    {
+      "file": "src/hooks/usePerformance.ts",
+      "sha256": "ed1c53c0d3c88bda9e0cbb25bbb0e3f38f5de15e12dc8a70210c7af5446dcb38"
+    },
+    {
+      "file": "src/hooks/usePhase.ts",
+      "sha256": "eac1914715cd1576a54ac8240b4484d3165441ea5adf4bd594682e57766fd18d"
+    },
+    {
+      "file": "src/hooks/usePreventDoubleClick.ts",
+      "sha256": "5aed02af2f33187ffd4f7a19b9881c210719f611c8ef42fcb7d4ba8d83a0f059"
+    },
+    {
+      "file": "src/hooks/useRealtime.ts",
+      "sha256": "4546196a8408d0c896cfb2f4c53386b1be1ed6ee33e5bd8714b2fa512935bab2"
+    },
+    {
+      "file": "src/hooks/useProfile.ts",
+      "sha256": "be39c71b33c3a5165085691f49ddd77207f723dd6306c512f127eb44117c3675"
+    },
+    {
+      "file": "src/hooks/usePullToRefresh.ts",
+      "sha256": "7ee6cd841c51eedfd1170c11dd23d444f2ae3fad8072fc63e3d0127e7b17a914"
+    },
+    {
+      "file": "src/hooks/useShield.ts",
+      "sha256": "88e975b4f37f7ecef6f902720994e27e4d39100160b5f7ee4646ad0bba57a2f0"
+    },
+    {
+      "file": "src/hooks/useSignals.ts",
+      "sha256": "619c686301215a74cd61c6efe7215415ba3185dffd8e8f838f13ed7ee42800e7"
+    },
+    {
+      "file": "src/hooks/useSubscription.ts",
+      "sha256": "fb557e1a5814dcdecec6545af0e0373c413029de07395555c7db85b9f0abb2f0"
+    },
+    {
+      "file": "src/hooks/useTheme.ts",
+      "sha256": "a2e0940c6ef71e852453d1f949f49d3ac5a2ae5549ac62e22d7f4cb57d1c1d7d"
+    },
+    {
+      "file": "src/hooks/useTrades.ts",
+      "sha256": "646975bd434c2a5b2795af8c4e4dbb2c6cf6dc61d32cc36feced752754ba37ac"
+    },
+    {
+      "file": "src/hooks/useVoice-helpers.ts",
+      "sha256": "64e6c191ac4e43162b9dcd614f0903ee35a86f8a33a75deef76aeb3bf016b78c"
+    },
+    {
+      "file": "src/hooks/useVoice-stt.ts",
+      "sha256": "05334cc2c8b4ace382939b9a408782b232e096c8fd9b9196900e99677d191647"
+    },
+    {
+      "file": "src/hooks/useVoice-tts.ts",
+      "sha256": "4160d30b36e052af59e88b5d331ac1c63a23adf3979b267e6ab51c6e4a21ff9d"
+    },
+    {
+      "file": "src/hooks/useVoice.ts",
+      "sha256": "b8977caaec3b3d0d7e7938a8f97607012d4466c252a70ac6fa11548ffa04d2f6"
+    },
+    {
+      "file": "src/i18n/request.ts",
+      "sha256": "75a46e421afcbf92bc429317e4dab106e8d71c0a586ba13a43e1a8347aba9139"
+    },
+    {
+      "file": "src/lib/awakening.ts",
+      "sha256": "1e321f7b0ba34939d01f9ed5e5dec303ab6afc1ea0d8db82007acf542f89211f"
+    },
+    {
+      "file": "src/lib/circuit-breaker.test.ts",
+      "sha256": "116e08f77d781607b7e21400e50bbe4ab00c4b0ee1a76eb5ec95c6fbc83803d9"
+    },
+    {
+      "file": "src/lib/fetch-retry.ts",
+      "sha256": "26b9ece27eddf66a3f2b1b1fe8d2dbfa20d9656611df2db190ff7e23e5cf2b8d"
+    },
+    {
+      "file": "src/lib/agents/agent-bus.test.ts",
+      "sha256": "c3a3b4534116a81e4684e32c6b4fca089e4578a2bdb1d01d9b9aed98655f0ce3"
+    },
+    {
+      "file": "src/lib/agents/calendar-agent.test.ts",
+      "sha256": "37163c6ded38d8021324e5dde9ef227789359f95a530e0547a0f44beebd6c6bb"
+    },
+    {
+      "file": "src/lib/agents/defi-agent.test.ts",
+      "sha256": "1a62a49802bddcf40d7c5952bef5f23dc92eb01015de833b74d5492f54dd5320"
+    },
+    {
+      "file": "src/lib/agents/execution-agent-scoring.test.ts",
+      "sha256": "a4859c2404b20ac299224edad214d59e17d689b7cc13cbb8adef66df2ec3d2c3"
+    },
+    {
+      "file": "src/lib/agents/execution-agent-validation.test.ts",
+      "sha256": "c318dd25ee966b952a441547a300bc1ec85b553af585b71df866eb9df8db6c5b"
+    },
+    {
+      "file": "src/lib/agents/macro-agent.test.ts",
+      "sha256": "4a91597c899d1a40f290638882e021bc39b3866c772767f44293299ee7455857"
+    },
+    {
+      "file": "src/lib/agents/memory-agent.test.ts",
+      "sha256": "ce8c11eb1689eb0388e05f53c9cb24b2b76f1ded268d9078b4ec0bee272d62c0"
+    },
+    {
+      "file": "src/lib/agents/onchain-agent.test.ts",
+      "sha256": "2a22ac7942ecc2257943507cc6bc264ba50d6d134dc5047fa0996fb9e71b0239"
+    },
+    {
+      "file": "src/lib/agents/pattern-agent.test.ts",
+      "sha256": "e27101a41346180c440b10a768e3a67065d06a1ad460ae6335056caf84fc6ce9"
+    },
+    {
+      "file": "src/lib/agents/risk-agent-shield-l1-l4.test.ts",
+      "sha256": "90381fc87f6dc4306e47db4680db7096f79a2aa6a660d07af0abaa9a6de9215a"
+    },
+    {
+      "file": "src/lib/agents/risk-agent-shield-l5-l9.test.ts",
+      "sha256": "fcf3d8803c9028dfd708f594667d385700b699cf5896e22e7d3c24c415871a58"
+    },
+    {
+      "file": "src/lib/agents/sentiment-agent.test.ts",
+      "sha256": "c9ed5d6a925473fda83f2dba5e6053819f757115654f28c35608f47b1e6ab5f9"
+    },
+    {
+      "file": "src/lib/agents/technical-agent-scorers-momentum-advanced.test.ts",
+      "sha256": "c1de12844a6851e8434cace946da2b04cd17c4904254953c545f4e05a84f22b8"
+    },
+    {
+      "file": "src/lib/agents/technical-agent-scorers-momentum-oscillators.test.ts",
+      "sha256": "203b230c43557155c68178bddd0cfc01a25ea92e50ed29389763e1f2651aee5a"
+    },
+    {
+      "file": "src/lib/agents/technical-agent-scorers-trend.test.ts",
+      "sha256": "c21218912d6557796ffbaa7808c0886829791500df7c201aab29146ab3732201"
+    },
+    {
+      "file": "src/lib/test-utils/lcg.ts",
+      "sha256": "fe850a5f883fb6459e6c65bc237b02b863405ce6956dabf974d939c4db28e3ba"
+    },
+    {
+      "file": "src/lib/agents/technical-agent-scorers-volume.test.ts",
+      "sha256": "77834f0b11d8a67bdfef2c83166adb7354ceae4c3736579bf572ffdaa5e17de3"
+    },
+    {
+      "file": "src/lib/agents/technical-agent.test.ts",
+      "sha256": "7cb5817fd4d2b0c6cdf6d5604b63637057181497b664067c5a6aec6914f7bb27"
+    },
+    {
+      "file": "src/lib/agents/scorers/helpers.ts",
+      "sha256": "fd33c309d31d0b8e8723e4ce437dc0f95954af871d9fdf0985691d51f55defa9"
+    },
+    {
+      "file": "src/lib/ai/confluence-scoring.test.ts",
+      "sha256": "015fb26d2a7c4e3efd6444e75fb94df13d94ff306eb1393e2cb72ebe653b8baa"
+    },
+    {
+      "file": "src/lib/ai/coordinator-brief-rules-diversification.test.ts",
+      "sha256": "c206ed65ecb51fd66c4ececffec9a66ac70925cbf6df4bae03c02b1bef2a4321"
+    },
+    {
+      "file": "src/lib/ai/coordinator-brief-rules-ema-rr.test.ts",
+      "sha256": "e1551a5da37339da73c8e0b59b32f36ff76d072a7da2a2430b83d1e818cc10dd"
+    },
+    {
+      "file": "src/lib/ai/coordinator-brief-rules-shield-score.test.ts",
+      "sha256": "db6b38e5afae2f57ad0b32341c9b14d7615bbb55a95246bb3f4b4720b884f51f"
+    },
+    {
+      "file": "src/lib/ai/coordinator-claude-fallback.test.ts",
+      "sha256": "f7e20887cbf4ced40f813ddfa612567b93bcbb2be2cf31700774ee7192ff9680"
+    },
+    {
+      "file": "src/lib/ai/coordinator-d2a-guard.test.ts",
+      "sha256": "b15791b326499921e674b8f71039efa66517d943dff325f45983371c9fc9a353"
+    },
+    {
+      "file": "src/lib/ai/dynamic-weighting.test.ts",
+      "sha256": "a25e22d92f93f7091748465f4e4123c5f825f986d0ff1f82315701ae302a7a1d"
+    },
+    {
+      "file": "src/lib/ai/scoring.test.ts",
+      "sha256": "be3606632e9287adf808c7ee95fbe276d80be5265ae2364c749af73bb2c4588c"
+    },
+    {
+      "file": "src/lib/analysis/correlations-advanced.ts",
+      "sha256": "4080b76e53855c0eefca4ee8b79cd8aaf9ac82be73e81e5d5e1256fab0e7b929"
+    },
+    {
+      "file": "src/lib/analysis/derivatives.ts",
+      "sha256": "eb50463726460b49fc0dee9431d37b59fa34ed5b57a1e5e74c3ed29e6bc13d96"
+    },
+    {
+      "file": "src/lib/analysis/elliott-waves.ts",
+      "sha256": "d72d98dcbc9ce0db9e008dc27e6631c37f8cd99414525612fb0061b08732e546"
+    },
+    {
+      "file": "src/lib/analysis/onchain-advanced.ts",
+      "sha256": "261115f0ff0f30ef7f22671c69f6c9a4fba5af4ce1da0b9b9c81cd6c845fc296"
+    },
+    {
+      "file": "src/lib/analysis/order-flow.ts",
+      "sha256": "9bc6e89ec8b1d69442d4c1b1f932e3e3834654d9235871ec2c81815c024f9301"
+    },
+    {
+      "file": "src/lib/analysis/smart-money.ts",
+      "sha256": "b7bad552b4979c06a5b844b9f4db36b5467bac79a90852dd013a3df8fc98db2e"
+    },
+    {
+      "file": "src/lib/analysis/social-dominance.ts",
+      "sha256": "a92fbdd2c9abcbbc5a8d900002ff162e5eff0f0a2ff409348bdfddaca3dcd3f8"
+    },
+    {
+      "file": "src/lib/analysis/wyckoff.ts",
+      "sha256": "49f117df39dde07f22cd7caa9ccf4e36a02e6bd679e7bb38269a516648cfd94e"
+    },
+    {
+      "file": "src/lib/analysis/indicators/elder.test.ts",
+      "sha256": "0dd0a270a0b04f384ba289693545c0787b792c8fb8ed908f7af4348d1a29ce26"
+    },
+    {
+      "file": "src/lib/analysis/indicators/momentum.ts",
+      "sha256": "5e14ae32b53eefafa17b010ae4b56aa1fcf00992e59d0840ca33f586f0bff0ee"
+    },
+    {
+      "file": "src/lib/analysis/indicators/support-resistance.ts",
+      "sha256": "0379134bd5ec92b11a9cf67ab1d3471988c7faeb8b4e44ce10c715ed456a9c40"
+    },
+    {
+      "file": "src/lib/analysis/indicators/trend.ts",
+      "sha256": "4f85b37513d58f4a73366bce417a9760315bd69d5eedd0493b87b624af80c733"
+    },
+    {
+      "file": "src/lib/analysis/indicators/volatility.ts",
+      "sha256": "8a1360bf2703f280b2454e8a31f9d945ab21902aed4d751f53e7a42ef2dc25c6"
+    },
+    {
+      "file": "src/lib/analysis/indicators/volume.ts",
+      "sha256": "075baff048d5cf9c87b6e11cab7a68618c949c5e5b4bdf94135020ea8d696b55"
+    },
+    {
+      "file": "src/lib/brokers/types.ts",
+      "sha256": "1097dd2717fa2ab119e2c84eb1e1636091c74b11e5e5c5986063e3bd8ba97d96"
+    },
+    {
+      "file": "src/lib/brokers/audit.ts",
+      "sha256": "b7c7414ca1815e23882f69648e61a70db9b6c5b23e409d911c17c7aa9ebfbd6b"
+    },
+    {
+      "file": "src/lib/brokers/idempotency.ts",
+      "sha256": "61e13ad9c006f0ca0779d346b937111da8f247461cb69db782c6db0887051def"
+    },
+    {
+      "file": "src/lib/brokers/errors.ts",
+      "sha256": "9ec2f0b0926294691dc1a46f4eed0f4eb3160ac5157e6a2c794b641e776a8777"
+    },
+    {
+      "file": "src/lib/brokers/credentials.ts",
+      "sha256": "63478db7f3f314141375b9d4c9bc7d3c88f0930fc2831eb8d7b669e51d5cade9"
+    },
+    {
+      "file": "src/lib/brokers/rate-limiter.ts",
+      "sha256": "b65f6584d6b44ab3cf15f9e48e548be065e5739624dabdc8a22b65c2ba503c29"
+    },
+    {
+      "file": "src/lib/brokers/paper-engine.ts",
+      "sha256": "eadfa75e31441fce93485ec5c2d1867e4cccac5dcd9659f51ddf9bb32c01fb88"
+    },
+    {
+      "file": "src/lib/brokers/binance/fixtures.ts",
+      "sha256": "6d2eb0c6defe1d360700b4cc1129d940b48c1caf6c91acc705b529110f488d65"
+    },
+    {
+      "file": "src/lib/brokers/binance/mock.ts",
+      "sha256": "24c2dc532a7d36b7c148c7e2190136b071cf3896bade1388644e2a9a6348befd"
+    },
+    {
+      "file": "src/lib/brokers/metaapi/fixtures.ts",
+      "sha256": "1566e93b6f1f3ee641cb347bebc5a794f610dceff28d7899cfe4fca6dcf8e78a"
+    },
+    {
+      "file": "src/lib/brokers/metaapi/mock.ts",
+      "sha256": "8af98612a127f381cb4b2dbb0e3d7a45e0ffb8d98c8167295748db0f58dddebe"
+    },
+    {
+      "file": "src/lib/brokers/fundednext/fixtures.ts",
+      "sha256": "5c4fa85e1a52b30128c14d2478c4cb2f08208d4a343fb1ea07b2a17c88121b66"
+    },
+    {
+      "file": "src/lib/brokers/fundednext/rules.ts",
+      "sha256": "f013c88356914c332b5a45dddaf536386e088dad91e742187f0d4f4bd0d07ad8"
+    },
+    {
+      "file": "src/lib/brokers/fundednext/mock.ts",
+      "sha256": "971337284e678b688a6934b3cadade33d788c6b26e710dbda3eddb687a400fc6"
+    },
+    {
+      "file": "src/lib/brokers/contract.test.ts",
+      "sha256": "e1546fd27652e0425197643341f1c86572b8f332f97575a7fd65937d4266579b"
+    },
+    {
+      "file": "src/lib/brokers/credentials.test.ts",
+      "sha256": "114db2c96a5e046e14fc5e65b2cd3253a390519688c98a4cf803d5c9f253b722"
+    },
+    {
+      "file": "src/lib/brokers/idempotency.test.ts",
+      "sha256": "5b25f39d539f8e272a83767fbe821a47eaa0549ce656198e2aa84838b6c7008f"
+    },
+    {
+      "file": "src/lib/brokers/retry.ts",
+      "sha256": "4692f733d3116101f6b9e6402f83a5041d07deeee17ac7a4779a241043703009"
+    },
+    {
+      "file": "src/lib/brokers/reconciliation.ts",
+      "sha256": "f22ad3c201d072eab952b9474a33bfb88673396c62f9851c039f244aa2ae979c"
+    },
+    {
+      "file": "src/lib/brokers/stream.ts",
+      "sha256": "77183023f2185c9cccc6f847cafa17d54474b2be7304a27f13c74dc6edbeecaa"
+    },
+    {
+      "file": "src/lib/exchange/helpers.ts",
+      "sha256": "a983af71418cd7a7d314b6c1561b2ae04f846effcf2ce15ac953b15b76506e0a"
+    },
+    {
+      "file": "src/lib/trading/execution-safety.ts",
+      "sha256": "583aefc799a964ad85e19e42dddc653b9dd512bc49085e1e3dee8934da9cf268"
+    },
+    {
+      "file": "src/lib/brokers/binance/ccxt-errors.ts",
+      "sha256": "e2b20e16e21eb18fae11fa1c293d3d307017ff8021f3aab6bee4c9ed3f2fc4be"
+    },
+    {
+      "file": "src/lib/brokers/binance/connector.ts",
+      "sha256": "7dd2a217c51b7f4b45b29a00b7b90ffd48ad0b87f365e67ac4ae919602c14ed2"
+    },
+    {
+      "file": "src/lib/brokers/metaapi/connector.ts",
+      "sha256": "bc0b718285d8310d34928b764e89cd500e82c398d0d007faf7b6e3c089a8d82d"
+    },
+    {
+      "file": "src/lib/brokers/fundednext/connector.ts",
+      "sha256": "0d6a44a1c6406992fbf2bc481629d05266ae27c33f20a8be22e5639b25f77968"
+    },
+    {
+      "file": "src/lib/brokers/index.ts",
+      "sha256": "22a2ac0d95721c9ee38dfa0974fb2cdb58bef59b856c0da898797d2a6e84ffe5"
+    },
+    {
+      "file": "src/lib/brokers/rate-limiter.test.ts",
+      "sha256": "ef1014f4aaff05f6da7dc7fc2c158ffd30d20c58569874357aca4b98058c87ae"
+    },
+    {
+      "file": "src/lib/brokers/reconciliation.test.ts",
+      "sha256": "3cb024bb6e4d78a5534fc1a2fca7d9b1e3b980d4a1d2f43634c3eba2d489450b"
+    },
+    {
+      "file": "src/lib/brokers/retry.test.ts",
+      "sha256": "5072ecb20d0c1eee293969c359500bc5405a41c2d0847285ce957491700dbfcc"
+    },
+    {
+      "file": "src/lib/brokers/stream.test.ts",
+      "sha256": "5960e7fe63b0c253b555feedcef47f492072226295ac85ecd0c23f771b25227c"
+    },
+    {
+      "file": "src/lib/brokers/binance/ccxt-errors.test.ts",
+      "sha256": "14692959edaa0bc5e6ed16e7a5ce6e6e21b96f8979630f27244d07528789f0ba"
+    },
+    {
+      "file": "src/lib/brokers/binance/m3-shape-compat.test.ts",
+      "sha256": "d68e196e1bd006a1d747c07409793682963028229237894cb8cab7bc46332e59"
+    },
+    {
+      "file": "src/lib/brokers/binance/mock.test.ts",
+      "sha256": "3f78dfe4ac036e0b82cd1e3d96cdd436c460076c56a618a4fa963799c78b2183"
+    },
+    {
+      "file": "src/lib/brokers/fundednext/mock.test.ts",
+      "sha256": "4a932996516ba9a3134a250f70d7a3fd02792080f3671f67c3a7390e6502d482"
+    },
+    {
+      "file": "src/lib/brokers/fundednext/rules.test.ts",
+      "sha256": "e85cd664056ab9aaa0fdaaf45afb3826ae9e5d30783adac95b44679623f17720"
+    },
+    {
+      "file": "src/lib/brokers/metaapi/mock.test.ts",
+      "sha256": "523d5d6a68a4b1815815828567ec69766112f7dbb979c4b8a5ea415a147257a0"
+    },
+    {
+      "file": "src/lib/cache/signal-cache.ts",
+      "sha256": "eaff538b7e8a7e07570de99b97cca47de8b05ba21b0e693c3e774a11a2fcfd64"
+    },
+    {
+      "file": "src/lib/classement/helpers.ts",
+      "sha256": "4a67c2ce882992b6f6bda230c2b7d6678d9a1ae33705d62a9b287a4f70828bec"
+    },
+    {
+      "file": "src/lib/classement/types.ts",
+      "sha256": "749321fe33e187932f31d181215754bd754f9b1ebdb82257dd7a8d32e5a178df"
+    },
+    {
+      "file": "src/lib/copy-trading/utils.test.ts",
+      "sha256": "205bd56a9ddea29a05595b0d68ead85f5f87e36180f5a8f5f33728d3cd109a93"
+    },
+    {
+      "file": "src/lib/copy-trading/utils.ts",
+      "sha256": "623cb8a30bf7ee046b9a9c3c6c1fc9cebdbca32eba03a54afc43a059f007e745"
+    },
+    {
+      "file": "src/lib/data/binance.test.ts",
+      "sha256": "13379218347fc642992faa879e450dc48778215d97c6c88780101b3b7565fbbd"
+    },
+    {
+      "file": "src/lib/data/coinmarketcap.ts",
+      "sha256": "b734ce779849bb58bcd70bc4ef4e8c058b6397f052a6c5505ddc7fa4866a8283"
+    },
+    {
+      "file": "src/lib/data/coinpaprika.ts",
+      "sha256": "3a2eb8048533f99be689c677746ed5a780498d20e7aa6a6ff834dafbe9fabdc2"
+    },
+    {
+      "file": "src/lib/data/dune.ts",
+      "sha256": "62fe6a857a6324af2f6a2007df6f37585df9a43258644024ccbace91b4bcb213"
+    },
+    {
+      "file": "src/lib/data/whale-alert.ts",
+      "sha256": "28b54243cb461ca83afeecc11edbe6f4a1b6be0966e2709dbede60a16d2cc776"
+    },
+    {
+      "file": "src/lib/earn/types.ts",
+      "sha256": "9027bfbe036ba87fb2dd958e4979ac27b09b9d75fe85a877745777dd80157060"
+    },
+    {
+      "file": "src/lib/earn/utils.ts",
+      "sha256": "3996e4e9b611179ebe135223c39bb4857063fd525bfb9435b0b4cbf09d02b3b6"
+    },
+    {
+      "file": "src/lib/engagement/daily-gift.test.ts",
+      "sha256": "1128c53ab8c49d25c45cfb9410ec4d70c41f577eba02a59d930830dd9381c429"
+    },
+    {
+      "file": "src/lib/exchange/binance-advanced.test.ts",
+      "sha256": "685d1f34367720f1b76820072169fd62cd89caeb538cd044510e409e31da8581"
+    },
+    {
+      "file": "src/lib/exchange/binance-public.test.ts",
+      "sha256": "4dfabcf88ccbde191d077c6754e77621e794d00e38b7c205eeb7e359ef244d51"
+    },
+    {
+      "file": "src/lib/financer/types.ts",
+      "sha256": "4534f899608808ff0e19a586b4024a12104ce02fdbdc856a6fa8b865995d9f1b"
+    },
+    {
+      "file": "src/lib/integrations/registry.test.ts",
+      "sha256": "8faecc829fc6050801e15c9d35564e1f91b0906e8063cf717bdb151e4ce082b3"
+    },
+    {
+      "file": "src/lib/kyc/constants.ts",
+      "sha256": "43880c7d7e91804d62e8158301051feaabafa7841d3283d5209a51c4963ee7b8"
+    },
+    {
+      "file": "src/lib/legal/company.ts",
+      "sha256": "5982f0cdbb335e5b72bab87e6a7603adf26f3b41f23bf5b9de83b2ba0f2af651"
+    },
+    {
+      "file": "src/lib/legal/processors.ts",
+      "sha256": "493b05d80f313eab3b58a2122ceec39b3d9ae25ad2bfe213068ffb4ec1383b38"
+    },
+    {
+      "file": "src/lib/legal/content/mentions-legales.ts",
+      "sha256": "1875d590bd31981af5a3a2f71771bea7c3244a11d55967e74f7ef41a7718e523"
+    },
+    {
+      "file": "src/lib/legal/content/cgu.ts",
+      "sha256": "b4029b4005ca2e8678ef5a6ce441eb6c39cbb4d4ae63ba8765e66abb0efbfffe"
+    },
+    {
+      "file": "src/lib/legal/content/cgv.ts",
+      "sha256": "fcce0a8f01926724cba5d12fa90cd95bc65e2e78a56d27c7e611a2426459442d"
+    },
+    {
+      "file": "src/lib/legal/content/politique-confidentialite.ts",
+      "sha256": "e016412a08aac8f4212eecea35a8f9be83057b23887ab0b23f44721d14aac6bd"
+    },
+    {
+      "file": "src/lib/legal/components/LegalPage.tsx",
+      "sha256": "0f20f0d014271f2a56b1a0bccb92a1f6beec36f9383aa52337bc8e32a4b7e087"
+    },
+    {
+      "file": "src/lib/legal/hooks/useCookieConsent.ts",
+      "sha256": "2260c60fb3101411c884e8f4e7dec9067a0537a2a92ea18871bb2ced3f7f38b7"
+    },
+    {
+      "file": "src/lib/legal/components/CookieConsentBanner.tsx",
+      "sha256": "13a452d201507334c055b36ed5d18d891b8888dfaadfa0130726ea1f53d33396"
+    },
+    {
+      "file": "src/lib/legal/components/AIDisclosure.tsx",
+      "sha256": "4c143f56cab5033365ea7aab5f7788eba34abe899ed4a053df78ba228e5d5375"
+    },
+    {
+      "file": "src/lib/legal/components/LegalAcceptanceNotice.tsx",
+      "sha256": "8cec0f4b07d39ee5df4b2f00be63a8b445acdb48598ae5ab28a48cb66c110be4"
+    },
+    {
+      "file": "src/lib/legal/components/LegalReacceptanceGate.tsx",
+      "sha256": "cea20dae72da73a6a3bc72bbeacc6ee8df6cea3cd23048aa59c477ba88e92a40"
+    },
+    {
+      "file": "src/lib/legal/components/AccountDeletionButton.tsx",
+      "sha256": "be288d07c52ffa6b29d069b63a0d90f953a05792e17a0abad633b89445fb8b26"
+    },
+    {
+      "file": "src/lib/legal/components/MaMemoirePage.tsx",
+      "sha256": "61ce5efffe458d4a40a8aabff0afb85503af298e7dbf3afa6d391870536c55ab"
+    },
+    {
+      "file": "src/lib/legal/index.ts",
+      "sha256": "ad84c79f84cbf282732f70435dd3e49482e098bad6d105528db540a0c751c3a9"
+    },
+    {
+      "file": "src/lib/monitoring/sentry.ts",
+      "sha256": "4447ae51c013205bcc8eabe454e373d1853fe599a1ca783af359143aa0035361"
+    },
+    {
+      "file": "src/lib/signals/generate-and-persist.test.ts",
+      "sha256": "2dce48c413fd21085c0199f07da3f42e31f96fb9d7abc5b66aba2958c0acbaad"
+    },
+    {
+      "file": "src/lib/signals/generate-verified-signal-strength.test.ts",
+      "sha256": "c2a9fb5eba63dc18f9f4f1e1660c6e520be947e67e5cba959c242eea5e077b17"
+    },
+    {
+      "file": "src/lib/signals/generate-verified-signal.test.ts",
+      "sha256": "fac252d3a4fc568ea234421b890e6721fff5e99ee33b37fac3f01f0924bc10dd"
+    },
+    {
+      "file": "src/lib/trading/advanced-orders.ts",
+      "sha256": "1fdec5affd049279671a64d8f00f2662ed8f617e47be312676b05436fef6a0ed"
+    },
+    {
+      "file": "src/lib/trading/advanced-orders.test.ts",
+      "sha256": "6788f3058884ddad36458f9f000ef413ff4f7e8278e1892ebdd5b4156f6a05ec"
+    },
+    {
+      "file": "src/lib/trading/backtest-client.ts",
+      "sha256": "59d1d00a3aeee61dc87625ee7dff66d5d555b654ae9a8353a6aca156860e42d6"
+    },
+    {
+      "file": "src/lib/trading/backtest-engine.test.ts",
+      "sha256": "78a82bd929805d36917c8f2415e9c02dc7f6db4e335c78835566d52890eceeb9"
+    },
+    {
+      "file": "src/lib/trading/backtest-position-capital.test.ts",
+      "sha256": "9adf5077eea422fc1312c21e676089ef5050166a0f985ddbacd02c63858b5354"
+    },
+    {
+      "file": "src/lib/trading/backtest-position-closing.test.ts",
+      "sha256": "d632de361550f3b9818a0fd5443646c36b16c2b172ba1a329404ec545360e079"
+    },
+    {
+      "file": "src/lib/trading/backtest-position-opening.test.ts",
+      "sha256": "a15b3affb952ec58757c49ba3110b16bb731fd82c266871d9c3421b3bcaab4ee"
+    },
+    {
+      "file": "src/lib/trading/backtest-stats.test.ts",
+      "sha256": "40c2edfc37146aafc4b0b04819f4d6d45e73c1d16f382f212c95e258190bc0a7"
+    },
+    {
+      "file": "src/lib/trading/constants.ts",
+      "sha256": "5d9805f66a4bf783bf9b2a74239a2b1ba5deb87521e7d595ec7083d63d5dca1c"
+    },
+    {
+      "file": "src/lib/trading/drawdown.test.ts",
+      "sha256": "a03e5bc699c241f52959256f8f0544014636fb442951bdac40f8d433bfccde8a"
+    },
+    {
+      "file": "src/lib/trading/execution-gates.test.ts",
+      "sha256": "d2bd2796e8a0113c820f6bdec770dbdbfa1473052775a3e03595d0301ca16c08"
+    },
+    {
+      "file": "src/lib/trading/execution-safety.test.ts",
+      "sha256": "e4d83a0c887ec76e0de9374d98c520f4e4ab3f6db9afbed85d0166273c4b9a34"
+    },
+    {
+      "file": "src/lib/trading/idempotency.test.ts",
+      "sha256": "c0458d3c19b9ceef88f4a2b1881cce6686e726080201f2bac53ade7976a6ce0c"
+    },
+    {
+      "file": "src/lib/trading/kelly-sizing.ts",
+      "sha256": "801737e9f529103ca2207ab40a03cbd1b2bb0e938f8cef69d70a2935b833368c"
+    },
+    {
+      "file": "src/lib/trading/kelly-sizing.test.ts",
+      "sha256": "cee80470e8a1ac422ff6ece74ec3555310bfe4c4151e4b3818d3069cf654f25d"
+    },
+    {
+      "file": "src/lib/trading/market-regime.ts",
+      "sha256": "bd996a937ae028b56379d3e20ac3ccea668405751675e31f70648075abbab147"
+    },
+    {
+      "file": "src/lib/trading/market-regime.test.ts",
+      "sha256": "13627bee6ce1118890d9855e2ec268f6a48b70051202c6b09e37f20feb88b83f"
+    },
+    {
+      "file": "src/lib/trading/paper-trading-engine-basic.test.ts",
+      "sha256": "ac558bf38fba39f7e73f9abcf65da80d49ef63c130c55a5ca2abdb59708d772e"
+    },
+    {
+      "file": "src/lib/trading/paper-trading-engine-edge-cases.test.ts",
+      "sha256": "ee68e38d74029f4eeaa75f9d479b3e8e6397ba5b3e4efd8d8af12fca2467b68a"
+    },
+    {
+      "file": "src/lib/trading/paper-trading.test.ts",
+      "sha256": "9c4fee2183990fdc406101c14589ccafe800b64af09bf774e48976ddaa47dda5"
+    },
+    {
+      "file": "src/lib/trading/pnl-consistency.test.ts",
+      "sha256": "04cc0534320abc4e06ead6017cd90b1d5524a0a9f323d60910c3df75919132f3"
+    },
+    {
+      "file": "src/lib/trading/portfolio-rebalancer.ts",
+      "sha256": "7e0b84e3809c99a01bc26e2014245d3dcb70216c13852962be22e44bc6944350"
+    },
+    {
+      "file": "src/lib/trading/portfolio-rebalancer.test.ts",
+      "sha256": "86d077bf1199f96f937fb47bd7205e77d996c634abf58d7bb9345b5451e75f46"
+    },
+    {
+      "file": "src/lib/trading/position-sizer.ts",
+      "sha256": "a8231d6b6d8ed9d7a5c0d81b737a4468ccb13712e9932b7b2ed7694dab4d9876"
+    },
+    {
+      "file": "src/lib/trading/position-sizer.test.ts",
+      "sha256": "293de64d6615425bfeffbafee9653b0522f1acb0ac3411b363aa9b13fc5d9d14"
+    },
+    {
+      "file": "src/lib/trading/pre-trade-simulation-checks.test.ts",
+      "sha256": "845ca1056897f68af0833e66f19207570faf4be5157fd3905798354198ad626c"
+    },
+    {
+      "file": "src/lib/trading/pre-trade-simulation-confidence-action.test.ts",
+      "sha256": "924e3e124952c3580ef59cf41ab6ea13dac6e58a4a8bc84cd9621e38a164e45a"
+    },
+    {
+      "file": "src/lib/trading/pre-trade-simulation-klines-success.test.ts",
+      "sha256": "d2a6b92466f5c54a08e33ba2a2c1d570602a901c7ae9d98b1b2d4242511d5e4c"
+    },
+    {
+      "file": "src/lib/trading/pre-trade-simulation-profile-exchange.test.ts",
+      "sha256": "182564ecd2afc219610d98af432944608ae8df509ef368ae9defe16abae917da"
+    },
+    {
+      "file": "src/lib/trading/risk-levels.test.ts",
+      "sha256": "5df8ae6a13ddefa06754a92ed0d376930e8cd68a7bf7db815037df5283d855dc"
+    },
+    {
+      "file": "src/lib/trading/risk-manager.test.ts",
+      "sha256": "9c7504e810c6fe5e9fbe305320f7e0ec71aa1d44bc1c5e3ee3264bd080b83dc8"
+    },
+    {
+      "file": "src/lib/trading/slippage-estimator.ts",
+      "sha256": "0c87d7fa394b1c9f738eb11d0274211969384a6ff6f6dece74d6b213a4ae31e8"
+    },
+    {
+      "file": "src/lib/trading/slippage-estimator.test.ts",
+      "sha256": "a7da141f549903c7a97dc149ff78de41a283ee0b6e45c37bf431864d54e18b1e"
+    },
+    {
+      "file": "src/lib/trading/constants/strategy-matrix-types.ts",
+      "sha256": "41b92845e27d49bac27541ae574c3f255e94e440cd4bbef4569ae920e8d4a41e"
+    },
+    {
+      "file": "src/lib/trading/constants/strategy-matrix-bull.ts",
+      "sha256": "b4033208bbf2fe08eebccc1ba0974c01ef561c32e4d46a10b63daa73e9172f48"
+    },
+    {
+      "file": "src/lib/trading/constants/strategy-matrix-bear.ts",
+      "sha256": "e5c526d5930104e5471672047f99d0a42d89cf229a497acf8c871ca1f40d68d3"
+    },
+    {
+      "file": "src/lib/trading/constants/strategy-matrix-ranging.ts",
+      "sha256": "4bf494426fd46b53e091962d4c74db588c3093a1706be2924030feb327bc8e16"
+    },
+    {
+      "file": "src/lib/trading/constants/strategy-matrix-volatility.ts",
+      "sha256": "d14a14f1162d75a7a318e0486af27084bb2062ca770d592e449a8c6ac9f8ccc5"
+    },
+    {
+      "file": "src/lib/trading/constants/strategy-matrix.ts",
+      "sha256": "2fa861afbe20610330de87233055fce5375d7d50710eb59081fdc663abae0b3b"
+    },
+    {
+      "file": "src/lib/trading/strategy-selector.ts",
+      "sha256": "f712ae3813a4628ff9696821c9a4ba435489f59c2c5230117196701d23a32f2c"
+    },
+    {
+      "file": "src/lib/trading/strategy-selector.test.ts",
+      "sha256": "02d67ad1e582157039dbe78a6c0fe3c695261000fda607ccadb238f9fe285d28"
+    },
+    {
+      "file": "src/lib/trading/trade-executor.test.ts",
+      "sha256": "7f2c4ebc2c73b558e066c689dd571db3fffa7ed40f19f9e7a07a1557924bb796"
+    },
+    {
+      "file": "src/lib/trading/trade-monitor.test.ts",
+      "sha256": "8f468e7faa8c9e3fed511ac0978cc69d5fb68ed328ddc01a237f60c405ef1e10"
+    },
+    {
+      "file": "src/lib/trading/trade-monitor.ts",
+      "sha256": "2e20b1863c2ee9b216988b767cee4b3fc7e417c5e170fbc3f1dbf9c4106cd90a"
+    },
+    {
+      "file": "src/lib/trading/trade-quota.ts",
+      "sha256": "1a13e1d127310a09e48ec488c6b22d4dcf44aeed71c904b743fec1588badcd61"
+    },
+    {
+      "file": "src/lib/trading/trade-quota.stress.test.ts",
+      "sha256": "0fcae727330ea4dc6a5e320ef51acb4fd6aaf9b69dd73e8d3e914d0ed9dee579"
+    },
+    {
+      "file": "src/lib/trading/utils.ts",
+      "sha256": "bdb174c657c5e256bec5ab985544ae80eeda4b39972adfb90594c30a8fb66dac"
+    },
+    {
+      "file": "src/lib/trading/strategies/smart-entry.test.ts",
+      "sha256": "e68a5cf8b9f3840ee5295351925308df2868d82193a1e1422dc1da1302e522b1"
+    },
+    {
+      "file": "src/lib/types/strategy.ts",
+      "sha256": "8896fcba44ecb09856294e48ebcf287e1fd807843665239536c8d6b6d874357e"
+    },
+    {
+      "file": "src/lib/utils/errors.ts",
+      "sha256": "675565ef302b2d470987bcfa97cab88a3f8c2183a935f0f5cf97d64a2d5cec9b"
+    },
+    {
+      "file": "src/lib/utils/error-definitions.ts",
+      "sha256": "46326f5223e44fa3a485c7ae62428669648e7b0ca3e4dfdb134234cdde6d858c"
+    },
+    {
+      "file": "src/lib/utils/formatters.ts",
+      "sha256": "bf215908541eae4743fb834bc5f80833de72ab0962dfd8dbafb848e2b15c4089"
+    },
+    {
+      "file": "src/lib/utils/plan-limits.ts",
+      "sha256": "f72af6e54dc880d89f3808c0f349b1615c9ebaa884ef62542129812e2c16ea9e"
+    },
+    {
+      "file": "src/lib/utils/safe-execute.ts",
+      "sha256": "a6377d0df61d27a95a3f6e65f46bb4ef70bad2febff9a202a35c4e2bebbae976"
+    },
+    {
+      "file": "src/lib/utils/validators.ts",
+      "sha256": "c648eb915955e80a2e6ba21f7a42e5dd391969425b5724699490c53a32775c5c"
+    },
+    {
+      "file": "src/lib/wallet/withdraw-idempotency.ts",
+      "sha256": "9c090a20674823e6c6e7558f83ef2c79897b67e378baad2383122366fa144f8b"
+    },
+    {
+      "file": "src/lib/wallet/withdraw-idempotency.test.ts",
+      "sha256": "0ed33113633355a3d64c8587a89498465771eb609326f2c7db37ed95383e8711"
+    },
+    {
+      "file": "src/stores/alert-store.ts",
+      "sha256": "884c23387efbd83cfd3e72c888e1fe58bfcae9a52995e82b0a6e746af07cc5d6"
+    },
+    {
+      "file": "src/stores/bot-store.ts",
+      "sha256": "f2c737adebafe7cd17b4e50d2839a68a4de6837819a8226969c6dd641dc2c3a5"
+    },
+    {
+      "file": "src/stores/market-store.ts",
+      "sha256": "1b3835d872b47c990fcb0d1e9eefb1a3f492a104ce5a0f9053205b14c8428d46"
+    },
+    {
+      "file": "src/stores/performance-store.ts",
+      "sha256": "7c9833c14ff3990bdb4e63a13b6626a11482ebc0be5c37e22f9e734342602b22"
+    },
+    {
+      "file": "src/stores/signal-store.ts",
+      "sha256": "220fc692de5a1e77b2ea9d189c05d8427913a64a0450418a81b99c63afa9001c"
+    },
+    {
+      "file": "src/stores/trade-store.ts",
+      "sha256": "1c993260e8ab0a0b9de6e3aaef49abe62a718fabd20742b34da76ad31a348f51"
+    },
+    {
+      "file": "src/stores/ui-store.ts",
+      "sha256": "5d4ffa8b7316de98b9e090a64014adb77baa329d3b628315f0306dc06e8e01c6"
+    },
+    {
+      "file": "src/types/ai-advanced.ts",
+      "sha256": "17fdbe3a07b70b5e4c4dd4d292702efa92a9ad1a53172385cdb876b7842313b8"
+    },
+    {
+      "file": "src/types/ai.ts",
+      "sha256": "dac87391e9844c6bf7094ce0568d046326f3ea591857895a3bf0b230c12e522d"
+    },
+    {
+      "file": "src/types/node-test.d.ts",
+      "sha256": "98117eba16de98296226ecbc4bfba358d783103b50af36f2e491f86d0e9f0ed9"
+    },
+    {
+      "file": "src/app/error.tsx",
+      "sha256": "fb934af6969df260d267014ce1a728b53c430e6b045eb47036166afda7a73619"
+    },
+    {
+      "file": "src/components/shared/CookieBanner.tsx",
+      "sha256": "e316dcaa0968714e40b139a64e1bd5d4c9453c217615f5b0f3d3fd17880dce1c"
+    },
+    {
+      "file": "src/app/layout.tsx",
+      "sha256": "866242e5d621f77d1825b3619d76bd2b96ffacef36572c3bd3d6ff24b1352a10"
+    },
+    {
+      "file": "src/app/not-found.tsx",
+      "sha256": "198612710dac485449be18f972cd5823e2aad758ed4c9cbd520a23f386b6a8b6"
+    },
+    {
+      "file": "src/app/page.tsx",
+      "sha256": "4c70d2695618337e8fad27d7d1983244deb04fc6b51809b87eb1da7c072dec49"
+    },
+    {
+      "file": "src/app/(dashboard)/dashboard/entraide/page.tsx",
+      "sha256": "ea9de1594797b452c67833dd878666cb0e2be21c7c5fd0cad7bde7e9d330f36d"
+    },
+    {
+      "file": "src/app/admin/layout.tsx",
+      "sha256": "22c33a169b2905087d3490ccf80532e6cc3be2601163d88eea08a94f053c09fe"
+    },
+    {
+      "file": "src/app/admin/page.tsx",
+      "sha256": "32276559365d2d86dba556e9acd876e2d81050e5c183335fbcb8b748b838e3c0"
+    },
+    {
+      "file": "src/app/admin/contests/page.tsx",
+      "sha256": "eae22be36f950658c5178c4ebb362d4c8d77bb6d80d2eeebcee2c8265d334916"
+    },
+    {
+      "file": "src/components/admin/PoolBalanceCard.tsx",
+      "sha256": "ea376ee057fdd772541ecafd7f4422e88f73c4378f7db3d4aad761bc55877f88"
+    },
+    {
+      "file": "src/components/admin/AddFundingModal.tsx",
+      "sha256": "35698d856110879e721f7619c20a6daf6da2a7cf74b4bcaef83518a496c18155"
+    },
+    {
+      "file": "src/app/admin/financement/page.tsx",
+      "sha256": "3cdf41eecfb8156550d58e5f9d8da311bfe811b0ff0beefe175feb8a0638022d"
+    },
+    {
+      "file": "src/app/admin/monitoring/page.tsx",
+      "sha256": "97f62b5b71c5237043843272cbbba6b72d5f5e26272ea2392af96419414d15c3"
+    },
+    {
+      "file": "src/app/admin/partenaires/page.tsx",
+      "sha256": "17dcf50f1f88954afa06db2e6df6f6e6c981090d6ac7ad656144c24d90413019"
+    },
+    {
+      "file": "src/app/admin/partenaires/[id]/page.tsx",
+      "sha256": "0486d5d88d9678b7ac5c2f24adffb1ed929a9995e8a1b690b8b5dc3cb8c3ce78"
+    },
+    {
+      "file": "src/app/admin/users/page.tsx",
+      "sha256": "d821ff293d902adffb0524feeedcaf7dd8d2707a4b32e1c2ed4fcf091e9676e9"
+    },
+    {
+      "file": "src/app/admin/withdrawals/page.tsx",
+      "sha256": "6a0448ba68d633b1356e0f1c13d3195e886abd1347f5cf5c3a0326c423806b35"
+    },
+    {
+      "file": "src/app/api/og/route.tsx",
+      "sha256": "c24df70d9d746cda63bf1593ebf10aafbe1566c25a0d5e192e26f214cf62fb47"
+    },
+    {
+      "file": "src/app/api/story/route.tsx",
+      "sha256": "9713d5bb2d293965fef560f3b6cee1a87ec79c94bac44e05d80a5df0fbf04c80"
+    },
+    {
+      "file": "src/app/changelog/page.tsx",
+      "sha256": "5a84c4656ee6e7906c56a3be91b0f006573fe2d74e62c9d627f26cf2ec81463b"
+    },
+    {
+      "file": "src/components/layout/MidasLogo.tsx",
+      "sha256": "5dfaed992b5d31b93a3f1c5cf9557f8352f3dc516ac965f562a300c422ebffd4"
+    },
+    {
+      "file": "src/components/layout/Sidebar.tsx",
+      "sha256": "bd6fe3c5fbbb89f2b2ec2f1be560bbdd3503c67f1cd2276c7bba4373217f2483"
+    },
+    {
+      "file": "src/components/layout/BottomNav.tsx",
+      "sha256": "2e753151abaa741863cbfe05e4fbe354eacaedecb225c62972e1f9c97b78ef79"
+    },
+    {
+      "file": "src/components/layout/UserMenu.tsx",
+      "sha256": "981130d70a98e7158413387c94bd6648ac0483fbf4c9736a98118bdab3ea3f46"
+    },
+    {
+      "file": "src/components/layout/NotificationBell.tsx",
+      "sha256": "891fa8575824e3d7c4481d650b53aeed559ce58d61c0936e23ee2fcf2661164c"
+    },
+    {
+      "file": "src/components/layout/Header.tsx",
+      "sha256": "7d1c7b4a158eea95144e4cd4af9b882c9f6dd4f483e3b9db7ed0697760511813"
+    },
+    {
+      "file": "src/components/chat/SpeakButton.tsx",
+      "sha256": "db5f24f9f6e7ab35a88f741547dca6235620f9b1d1e02a724181abf5073c5099"
+    },
+    {
+      "file": "src/components/chat/ChatMessage.tsx",
+      "sha256": "18981d2b67431b43d89431bbf0bb95f0fbdfd973a17f60bef7d075cb87d02e31"
+    },
+    {
+      "file": "src/components/chat/VoiceMicButton.tsx",
+      "sha256": "7fb6e20842a1c0c2237cd67023abe3761adf95b22e15b96bb13c2a6f6f8dbf35"
+    },
+    {
+      "file": "src/components/chat/ChatInput.tsx",
+      "sha256": "8dc39cbd965a65a420d8b6a9c5dc1c907a057f4a502d478f2b98b1fcf5639dad"
+    },
+    {
+      "file": "src/components/chat/ChatSuggestions.tsx",
+      "sha256": "2502443b721d5f5a505804de31b195e7a4f84dee5e7f128a629ecb4369e34ff3"
+    },
+    {
+      "file": "src/components/chat/ChatQuestionCounter.tsx",
+      "sha256": "92f9a689c81e5d73044fb0a06cd71bd67300e92d31379173a312d0968321df2d"
+    },
+    {
+      "file": "src/components/chat/ChatModal.tsx",
+      "sha256": "4ddb3d20bd80a3ca869dc52da734beeaf04457bf54565b690a37e6a906131542"
+    },
+    {
+      "file": "src/components/shared/DisclaimerBanner.tsx",
+      "sha256": "d9ba4e57957a988b5c2a9292da75e76b4885748267521128283a3b0a8f046225"
+    },
+    {
+      "file": "src/components/shared/ParticleBackground.tsx",
+      "sha256": "b4acf534ec7d52a015c4646fad0e0cf408b68238c932523937feb5d0aa2f0957"
+    },
+    {
+      "file": "src/components/shared/TutorialOverlay.tsx",
+      "sha256": "2b777f738a8608543026f9b64b955c7100540d9a4290a1e0a20999e08239b8f1"
+    },
+    {
+      "file": "src/components/shared/DailyGiftModal.tsx",
+      "sha256": "9a5d2599851f4413558412265499327f01563a229808d5a1c2080531e8948b5d"
+    },
+    {
+      "file": "src/components/shared/CinematicIntro.tsx",
+      "sha256": "6ca2136e880bea4cf48abb14d88f56e0589c4c14ed008dfdc018c586f3e82ac0"
+    },
+    {
+      "file": "src/components/shared/AffirmationModal.tsx",
+      "sha256": "749c4398d5ccd6e1f46e97f066a987e4d4ee3e605bdd652e50ec89bd1aa177a2"
+    },
+    {
+      "file": "src/components/shared/WisdomFooter.tsx",
+      "sha256": "cc00118721f3dbb1e03106889ef3f49e6ad249dd6427f85f1ac228f5146177f9"
+    },
+    {
+      "file": "src/components/shared/SpiritualLayer.tsx",
+      "sha256": "fb2bc6926e527cd324db0a432c5df10eaa23173fd86b36ebb7878dbd4a99014b"
+    },
+    {
+      "file": "src/components/shared/SubconsciousEngine.tsx",
+      "sha256": "04acdf74a05cd0704967712b73119262051d56df2daa232cdb475a06cac6a55d"
+    },
+    {
+      "file": "src/app/dashboard/DashboardShell.tsx",
+      "sha256": "05eb6e8f7e0d798d6b3e022df973e59cd7766a5b12e152ea75e216e11a8230d4"
+    },
+    {
+      "file": "src/app/compte/layout.tsx",
+      "sha256": "b5e49e872ebad518fce180374091836fbdfd2e93dbf0e92de6fd18f582040e6f"
+    },
+    {
+      "file": "src/components/connect/ConnectRoot.tsx",
+      "sha256": "23cc9645a259c48c0846aba9bd38953fa178fae2f5749a091a87ca0da183546f"
+    },
+    {
+      "file": "src/app/compte/configuration/page.tsx",
+      "sha256": "5a604a2fbf89bb3dc911f09858a2290cc75bafbb38e97a9d60ee933e20c5a6dc"
+    },
+    {
+      "file": "src/components/connect/WithdrawButton.tsx",
+      "sha256": "9ca15792ac8294d3dc36e3fdea9d915170868dc33ca5fd6599b8f9896bb93650"
+    },
+    {
+      "file": "src/app/compte/connect/page.tsx",
+      "sha256": "407644594efa9fcf0507f5157a30105ff141d3a656203031ef537ff70baf0053"
+    },
+    {
+      "file": "src/app/compte/documents/page.tsx",
+      "sha256": "ade100a4667bc5e50013a4b9748ab75f72b285d6f724993aa19372bd3414912d"
+    },
+    {
+      "file": "src/app/compte/gestion/page.tsx",
+      "sha256": "07b709d421786ce9d30ab24bf85b8e778e51c6fd72082379807bb544ee90b061"
+    },
+    {
+      "file": "src/app/compte/notifications/page.tsx",
+      "sha256": "699f9c459ee6d476a4d1e27452e3aa48bdaaa47539e04c3d229acfaeeb33ecf8"
+    },
+    {
+      "file": "src/app/compte/paiements/page.tsx",
+      "sha256": "e3c26bb12481b7c0ca935421167cfd3f39fc783faf06a8c7014f873b61a31ecd"
+    },
+    {
+      "file": "src/app/compte/soldes/page.tsx",
+      "sha256": "32d9dab5966c75133bf4e6866221d1d431f23bbc036b8858baca2c92fda0ea15"
+    },
+    {
+      "file": "src/app/compte/virements/page.tsx",
+      "sha256": "57c9d0a0a1e093e528c85ce5d37f0cc1637b53f9f64bebbba5f7fd826f14e7fb"
+    },
+    {
+      "file": "src/components/shared/Confetti.tsx",
+      "sha256": "bca7326d42d7582083493752555033bce70b4a8c7f608ca874d37dc329fff232"
+    },
+    {
+      "file": "src/app/confirmation/ConfirmationClient.tsx",
+      "sha256": "458c0ff58b8d3da3b05dc0984486c713a3567ed52b85deb89cb0e23fc34efaa0"
+    },
+    {
+      "file": "src/app/confirmation/page.tsx",
+      "sha256": "ded9224211e95c5b2f7ae3c2696a71ded4975a748d5060c6dfe78315bd666b05"
+    },
+    {
+      "file": "src/app/contact/ContactCompanyInfo.tsx",
+      "sha256": "3a62385a9b31d2e7efcfa2d4961e074818b5809b68607312a9911801b828a5d9"
+    },
+    {
+      "file": "src/app/contact/ContactFormFields.tsx",
+      "sha256": "8fa7246c6bb02f10d6521c2578719a5797f46edca098336a65b38b483d0eb720"
+    },
+    {
+      "file": "src/app/contact/ContactSuccess.tsx",
+      "sha256": "f905c76fc96d145f8144010395fbea4139530f7a323cee6a5e1ad9e2134aba56"
+    },
+    {
+      "file": "src/app/contact/page.tsx",
+      "sha256": "d6850ccc5970841b79f2d2fe7cbb38d7b54e43ffa2d46465bccfce166f600efb"
+    },
+    {
+      "file": "src/app/dashboard/DashboardShell.test.tsx",
+      "sha256": "89413d8f62eb5141c9d6355c63a04436a87b833d88011d889366ae0049e3838f"
+    },
+    {
+      "file": "src/components/ui/Card.tsx",
+      "sha256": "27024922bae690804921e46ee2c839d0b4d14c753e271c3b8db6cf1452736773"
+    },
+    {
+      "file": "src/components/ui/Badge.tsx",
+      "sha256": "aa8753b00672324b5410c372765ec54fa201e3c8de8fe77ae894a92bed36a6e2"
+    },
+    {
+      "file": "src/app/dashboard/markets/MarketsTable.tsx",
+      "sha256": "14e4f0caf60a6dfbdc08308762da1d89be69b1e7557d861085ec9c45e5cd16ce"
+    },
+    {
+      "file": "src/app/dashboard/markets/page.tsx",
+      "sha256": "aafbcc7db081022277d43058c95da1a556c423029180a7f14e8195c20a59451f"
+    },
+    {
+      "file": "src/app/dashboard/chat/ChatSidebar.tsx",
+      "sha256": "295a5114802777d8f6327eb396864c5cde4073b68d8eb81b5514cdfe94840c7e"
+    },
+    {
+      "file": "src/app/dashboard/chat/ChatInput.tsx",
+      "sha256": "7019106f1c15d983c6957d8b9177c6e5557a001b5e3d58850cd4517d8475dd51"
+    },
+    {
+      "file": "src/app/dashboard/chat/page.tsx",
+      "sha256": "6a6126a5b7878c0f775f00d6de3f253f484cc5d60ba2ee7980e09b6a1e05a914"
+    },
+    {
+      "file": "src/components/ui/Button.tsx",
+      "sha256": "add12ea9a3d0b1a3d3543375993892c413f82190ae01a601914738bf1d22aae6"
+    },
+    {
+      "file": "src/components/ui/Tabs.tsx",
+      "sha256": "f05b63a13ef93fd106f533dd2050d22c8cde8751e26079894c92098a567aab05"
+    },
+    {
+      "file": "src/components/ui/Input.tsx",
+      "sha256": "9c517534492bb2adb27b303625ce0991b254a29dbfec051a3a1077de39c78a44"
+    },
+    {
+      "file": "src/components/settings/PasswordChangeForm.tsx",
+      "sha256": "395d894a7d49571052f012d2a0ef368b7053f362a627ac09dc033fbf811ffea6"
+    },
+    {
+      "file": "src/components/settings/ProfilTab.tsx",
+      "sha256": "ab9f9aaccbc321f49a672358da6a86ebad43f5d8797497f886cf6426826ddb16"
+    },
+    {
+      "file": "src/components/ui/Select.tsx",
+      "sha256": "1dd4c7f8168908b7912387b9e25480874376f416d5348ce8987755ce8e1583f7"
+    },
+    {
+      "file": "src/components/ui/Slider.tsx",
+      "sha256": "83e807250a229e8a8505c7798f20dc836301ad3cd89c04c8362200be138716f7"
+    },
+    {
+      "file": "src/components/ui/Toggle.tsx",
+      "sha256": "cfca84c0fa18f915ebc6b294401e277eae9caf2a09c0dfd838a143fde23f142e"
+    },
+    {
+      "file": "src/components/settings/TradingTab.tsx",
+      "sha256": "bb60f928a4aed8135c267e2fabf1d6f17d0c4e22b78b01018c49770c734db5ca"
+    },
+    {
+      "file": "src/components/settings/NotificationsTab.tsx",
+      "sha256": "c0e16269a2ceb8c5b65ea19a1fc2933b1be88281d754e254041d95ca4bf1e78f"
+    },
+    {
+      "file": "src/components/settings/LanguageSelector.tsx",
+      "sha256": "bb1da0c378e637a53669507230cbf587a3b83a7b12c5e09a995d37a508939dbf"
+    },
+    {
+      "file": "src/components/settings/InterfaceTab.tsx",
+      "sha256": "1f969aca2081a7e76dc286b4fb7fbfd5e7b89aee55cb18ffd35ff2f06c3b8d55"
+    },
+    {
+      "file": "src/components/settings/VoiceSettings.tsx",
+      "sha256": "d70a04656ec98ae32489747257bc58a61cca889eee9fd83fafaac6cb4bd40873"
+    },
+    {
+      "file": "src/components/settings/DataTab.tsx",
+      "sha256": "176d7cb804e843c50d5dde0dbb90e269c07b44893f580d13ae130c71580224d3"
+    },
+    {
+      "file": "src/app/dashboard/settings/page.tsx",
+      "sha256": "ebdb2bc8cef9d53ba7be6b0a3db9b8178511b986e5283407fb34f1e102fd080b"
+    },
+    {
+      "file": "src/app/dashboard/backtesting/BacktestResults.tsx",
+      "sha256": "5ef5901bc1f0c491a859027ee9012fe1414f96fc4cede24e5cbd36b76e712bf4"
+    },
+    {
+      "file": "src/app/dashboard/backtesting/page.tsx",
+      "sha256": "224fd4cb6595a538db1b1f7ce88a9828354d26b94ad973ca249ae4aabed832e1"
+    },
+    {
+      "file": "src/app/dashboard/dashboard-ux.test.tsx",
+      "sha256": "5a0c889357c3d3d0f00e99f2211e4692fe6f6a5dba1f60f61b8f86cfc9a2dc7d"
+    },
+    {
+      "file": "src/app/dashboard/layout.tsx",
+      "sha256": "a9bf9c69b41459e8e14737f85d362e58d63e7a31e026fe7918db1ffc98cf7d94"
+    },
+    {
+      "file": "src/app/dashboard/loading.tsx",
+      "sha256": "11f83016728dcb6cdc660e1bafaad028990e19c608591ec10d0e5ae326e88621"
+    },
+    {
+      "file": "src/app/dashboard/page.tsx",
+      "sha256": "56e887797e6162437c03844731a7073cc7a1ef0c5400423c60254abc2793807e"
+    },
+    {
+      "file": "src/app/dashboard/achievements/page.tsx",
+      "sha256": "3d82f42a872f879c65d022621baf81362ece171c9b55ba1d80145a161bd028d3"
+    },
+    {
+      "file": "src/app/dashboard/agents/page.tsx",
+      "sha256": "249b91612df076ee35f098764cf2df5d3e8188be93d26bd80065fc6a368fe725"
+    },
+    {
+      "file": "src/app/dashboard/alerts/CreateAlertModal.tsx",
+      "sha256": "5f77dac5fac37b900436624ca94f184b524465a02646e8451ed6864b5c1979a8"
+    },
+    {
+      "file": "src/app/dashboard/alerts/page.tsx",
+      "sha256": "905711fbc584c906a55e7f01d3438de97b5f869baf9e63f6960512157c99ac5c"
+    },
+    {
+      "file": "src/components/analysis/PairHeader.tsx",
+      "sha256": "417849ce8763b3166dd597969c2f86bdffaaeacb0eef908f209ff3f21e02c737"
+    },
+    {
+      "file": "src/components/analysis/ChartSection.tsx",
+      "sha256": "c4abb04dd75ab6a8b525ba453ee519d709530c028197f767aef7da9c95f7db94"
+    },
+    {
+      "file": "src/components/charts/RingGauge.tsx",
+      "sha256": "61cdccb58ea032576e7cd6f97aef1fc7dc876180797f80caa6037e226560e3b4"
+    },
+    {
+      "file": "src/components/analysis/AIScoresSection.tsx",
+      "sha256": "59a528c6d4e29f422893ae0bad89b5811e1fdc4f4a4aa934dbce40f71388f894"
+    },
+    {
+      "file": "src/components/analysis/SignalSection.tsx",
+      "sha256": "d12b798fa8e4fdce21ed28873dff4a998a4fa0e27b4c7e76dc5f615832db0920"
+    },
+    {
+      "file": "src/components/analysis/TradePanel.tsx",
+      "sha256": "b3a1178f4de8d64a9bd367eecd8adb4d83d459ef554e6ab8945ab300048405ba"
+    },
+    {
+      "file": "src/components/analysis/QuickStats.tsx",
+      "sha256": "77f7b98e8bf413be20e8cf1d5218f9c67f5d44b3eebc0f1d8aad93c1d442c1cd"
+    },
+    {
+      "file": "src/app/dashboard/analysis/[pair]/page.tsx",
+      "sha256": "d358ad91ce673b091d1253c831e55f83f69adb98bd530b6c872291a415bc9885"
+    },
+    {
+      "file": "src/components/ui/EmptyState.tsx",
+      "sha256": "532c568fbccfb5c5a08c65b71bb8bf532bdf120990e4a1e75b619d06b6f4cd06"
+    },
+    {
+      "file": "src/app/dashboard/bots/page.tsx",
+      "sha256": "ed6c368bb4af984a7b19a97fa9be4d2a1eb26720e3118928ce35cf063d4a6c82"
+    },
+    {
+      "file": "src/app/dashboard/bots/[id]/page.tsx",
+      "sha256": "4019b07d5f6896f4c40436056bbfda254c58a6d51722a812a493f0378a192bc2"
+    },
+    {
+      "file": "src/app/dashboard/boutique/page.tsx",
+      "sha256": "3340c3a7fef0a80c1a439b086a8c9acd03fef971291c8ae0d9fe500e98f6bdda"
+    },
+    {
+      "file": "src/components/breathing/BreathingCircle.tsx",
+      "sha256": "5af3188cd9c58a014b702711858a990430d0bebe9dfb1e36090f4b66f8792bf0"
+    },
+    {
+      "file": "src/app/dashboard/breathing/page.tsx",
+      "sha256": "a685caf67f81fcffd42679282e0999216ab2f91ea5ff9fee532e2d9008c22855"
+    },
+    {
+      "file": "src/app/dashboard/buddies/page.tsx",
+      "sha256": "8a58ebc48182ce2ba387be4f17da13983c69b1c8819aaf99b1468843254eb04b"
+    },
+    {
+      "file": "src/app/dashboard/challenges/page.tsx",
+      "sha256": "1ab02ceb8f41d1055cad5227076d06ca63b56c5d22624ff624d3291e01361183"
+    },
+    {
+      "file": "src/components/chat/VoiceWaveform.tsx",
+      "sha256": "74a92462b9a69f5d0ea3f6965c110c0dbf82e82572fb317d001ac3afdce6f8b8"
+    },
+    {
+      "file": "src/app/dashboard/chat/voice/VoiceCenterContent.tsx",
+      "sha256": "9dbe1da74d04dafb37cebce9b3e2c17b50c3062dd9d4f8f1e7c34aca5ec331aa"
+    },
+    {
+      "file": "src/app/dashboard/chat/voice/VoiceControls.tsx",
+      "sha256": "cb0852b71f325e35ad24425ed94024fc9d90558082af4b8e99c19586c69dac87"
+    },
+    {
+      "file": "src/app/dashboard/chat/voice/VoiceSelector.tsx",
+      "sha256": "348d0f50f0c630705a0ff6e0f73c98579fa4527f859d5a309f6cfb768eb43f92"
+    },
+    {
+      "file": "src/app/dashboard/chat/voice/page.tsx",
+      "sha256": "8a706da126a68fc4cc203c55e1788cdfa28b3f0d1f61f0770252c34f9a54d462"
+    },
+    {
+      "file": "src/components/classement/CountdownUnit.tsx",
+      "sha256": "71c0c5036111f9dca4f2e9899cf06980636e3e4789f7ea2bbc2577165e4eb2f6"
+    },
+    {
+      "file": "src/components/classement/ScoreBar.tsx",
+      "sha256": "9d6c3b92d05c1f29b351ed9a83090ec2111ea06525296b2be50aa909789298ed"
+    },
+    {
+      "file": "src/components/classement/Disclaimer.tsx",
+      "sha256": "9a50925b38777d248e69f145477119593178abde44b8de7b99e0fae6a00f0e58"
+    },
+    {
+      "file": "src/components/classement/ClassementTab.tsx",
+      "sha256": "94205e216128f140515614c68be9e205816b3d6381d1a677f0fdbd231b27f008"
+    },
+    {
+      "file": "src/components/classement/RecompensesTab.tsx",
+      "sha256": "886e134b507d8686e7627440850b093f176e3d42aea4d91b87182f822afb0a6d"
+    },
+    {
+      "file": "src/app/dashboard/classement/page.tsx",
+      "sha256": "8da4d3dbae85af95da4349eb146b4276925b20d348305223ac9903e16ce252fb"
+    },
+    {
+      "file": "src/app/dashboard/community/page.tsx",
+      "sha256": "6c91c95fe9028c75fb758bd7353293cb74924ff1a23b0423d3d40f05f704ad64"
+    },
+    {
+      "file": "src/app/dashboard/contest/page.tsx",
+      "sha256": "be73814c65746f761d2c3ecea9db474efcafdaadd0278a9fa6a65f1e16fa6a57"
+    },
+    {
+      "file": "src/components/copy-trading/TraderCard.tsx",
+      "sha256": "0c615dbef326784665661563d8df31356548f15ee85ce9651155e2514eaf4f78"
+    },
+    {
+      "file": "src/components/copy-trading/CopyCard.tsx",
+      "sha256": "f99a306d794e49cfea88b9267ccc0efbc5472fba2a3c734207dfd0f238f907f5"
+    },
+    {
+      "file": "src/components/copy-trading/EmptyState.tsx",
+      "sha256": "053297854e8a7ae10852fa99c61a6d68ce7e0b3ae588a546d8a570cf68a76a5a"
+    },
+    {
+      "file": "src/components/copy-trading/BecomeTraderForm.tsx",
+      "sha256": "ef833afdc7ad2eaa3ab3e80ebac92af7fa235558c5712a0504b139fe1e9f9ddc"
+    },
+    {
+      "file": "src/app/dashboard/copy-trading/page.tsx",
+      "sha256": "912445a1440f03a03a0fa7e0b1d7b28e55bd90f9a31413bd1a58548f823d9f83"
+    },
+    {
+      "file": "src/components/earn/OpportunitiesTab.tsx",
+      "sha256": "731f58e11bb6ed73a9bc23ef028c5552ae80d1dab8026f8bfc943b384c143f87"
+    },
+    {
+      "file": "src/components/earn/PositionsTab.tsx",
+      "sha256": "eadc4ee9c54018d125efb0fd190551dc2e11959b6b32872ba24154d313e489ee"
+    },
+    {
+      "file": "src/components/earn/HistoryTab.tsx",
+      "sha256": "1f51d8a2d23a65105d72cc36fcd02b0a3f0646dbacd8aea49933b858980341a7"
+    },
+    {
+      "file": "src/app/dashboard/earn/page.tsx",
+      "sha256": "3c22553bb4afeda6e0b5d76ac9aed607e8500817be64b4ffd9f49b9e0d4c2946"
+    },
+    {
+      "file": "src/app/dashboard/gratitude/page.tsx",
+      "sha256": "db3c2ab3f62812abccae2ab73fe58c617b4cbc924f053e71cfa88000f9e02839"
+    },
+    {
+      "file": "src/app/dashboard/guide/page.tsx",
+      "sha256": "96f2823e2b3878ba70e20e93fc761206f4dfc6ece561abcde5f282bcc9e6656e"
+    },
+    {
+      "file": "src/app/dashboard/help/page.tsx",
+      "sha256": "e511f1d48c1f9237ffbc3f34dcfae375fe3a7df98008ae750d8075204767c1e7"
+    },
+    {
+      "file": "src/app/dashboard/help/connect-binance/page.tsx",
+      "sha256": "23428da4635a8b53ae398f35f64082a3dce8fb293b19594910f7138deda1c564"
+    },
+    {
+      "file": "src/app/dashboard/help/faq/page.tsx",
+      "sha256": "d8198607fbb4d92b058d242e380a4e44a00c2febaa5a6b7b46c16923d9a75697"
+    },
+    {
+      "file": "src/app/dashboard/help/referral-wallet/page.tsx",
+      "sha256": "f877eb76be0fd1e490992a567f7334f8d3f1c2693fdfc7faa06dab5665b1514a"
+    },
+    {
+      "file": "src/app/dashboard/help/shield/page.tsx",
+      "sha256": "253d7932fa292bc1688e06dcb0c9913d4ec2aced567f1ecaf0b253fcd8a68a2e"
+    },
+    {
+      "file": "src/app/dashboard/help/strategies/page.tsx",
+      "sha256": "b6a57330f5f2f0b696bbeb7be4037e868dde7f7c0f77fd864e8b0ce01bbbdb50"
+    },
+    {
+      "file": "src/components/kyc/KycOverview.tsx",
+      "sha256": "650406b7eabdc6528b69e1bbb5cd832cacf3bdcd9c3166bd54034e836af11437"
+    },
+    {
+      "file": "src/components/kyc/KycIdentityStep.tsx",
+      "sha256": "c591ce533cb9d3d46a48813394995fdf2b28622aa467f256153190d094a8f6be"
+    },
+    {
+      "file": "src/components/kyc/KycAddressStep.tsx",
+      "sha256": "19eae29f1aab28fa3aa1dabcc1bbe38f8e25fbbba428e7dd4a7760030062b86c"
+    },
+    {
+      "file": "src/components/kyc/KycDocumentStep.tsx",
+      "sha256": "80fc2b3b840ba7bfb2024ef85536ec7d4b4da3928d0271c976ae361139a55fa9"
+    },
+    {
+      "file": "src/components/kyc/KycReviewStep.tsx",
+      "sha256": "82d562fa79afd0e9452611d7f2f86add10c0917701515ce4949b4d93173af0f8"
+    },
+    {
+      "file": "src/app/dashboard/kyc/page.tsx",
+      "sha256": "72686151d1387c1c943257c3cdf042f2409ac6498a700c08c320c476e1d2950d"
+    },
+    {
+      "file": "src/app/dashboard/lottery/page.tsx",
+      "sha256": "798df48e1085150dd9c86698e498f3f7db45e8782330f4f45caf8a9b405db417"
+    },
+    {
+      "file": "src/app/dashboard/ma-memoire/page.tsx",
+      "sha256": "bc76ba3ece7c5a211728950fff59f88c529987d9d9265e99056e51118c5e7fc1"
+    },
+    {
+      "file": "src/app/dashboard/paper/PaperOpenForm.tsx",
+      "sha256": "a63ba27ad74c100a7521dcb873799dce99c6a1fc3dfebc70985f62502d4357a1"
+    },
+    {
+      "file": "src/app/dashboard/paper/PaperTradesTable.tsx",
+      "sha256": "27fbb195035a5acea94fd1cc1ad3c207a91bad05e498455a1d811afc909ae1ee"
+    },
+    {
+      "file": "src/app/dashboard/paper/page.tsx",
+      "sha256": "99dbfd0fe803d1e74927d4cbbded41c59231478a71d13f0f0f4a99fc29307e63"
+    },
+    {
+      "file": "src/app/dashboard/paper/paper-ui.test.tsx",
+      "sha256": "896da3f07aedda07346eaa86c56f77a16168f645810a7cff0e052e2c828f7614"
+    },
+    {
+      "file": "src/components/partnership/MilestoneTracker.tsx",
+      "sha256": "c9f9d9276b63bc0ef79660fd670df1c22c3706ae097f2f8904f4bc25a5e167d1"
+    },
+    {
+      "file": "src/app/dashboard/partenaire/page.tsx",
+      "sha256": "a843f5050937433bbe6a245862c730bc1fe0af2cab0e0acf83be89e98775c19d"
+    },
+    {
+      "file": "src/components/partnership/CoachChat.tsx",
+      "sha256": "b6b846db23758bd44f53c3af0010ce5d2f13da23fc5877a6b0ffb1eedfb858e3"
+    },
+    {
+      "file": "src/app/dashboard/partenaire/coach/page.tsx",
+      "sha256": "15425be3e1012cae3cfe13c3be02b92886c1ec317871f70016eeaa3c3cde0a2f"
+    },
+    {
+      "file": "src/app/dashboard/partenaire/commissions/page.tsx",
+      "sha256": "4f1a0b2cf615cff76511bad96eed0e8f3d2da0d31fc266666bc52144045d7895"
+    },
+    {
+      "file": "src/app/dashboard/partenaire/filleuls/page.tsx",
+      "sha256": "3de3ec3d4f8fc21273e57914b6ec5fc8c42c6aaee7f6fea0b710da267bde5abb"
+    },
+    {
+      "file": "src/components/partnership/QRGenerator.tsx",
+      "sha256": "366e9898da8081ca5fcd24b56f168e27a71c49857924dbfeaf69ba8f3c0e8b5a"
+    },
+    {
+      "file": "src/app/dashboard/partenaire/outils/page.tsx",
+      "sha256": "99a0b43703d289fab00ac38f5a03d825acce841eec20dafe0b61b94320bd39a2"
+    },
+    {
+      "file": "src/app/dashboard/portfolio/page.tsx",
+      "sha256": "782cfee523f8d01a65a9c0400e1970641dcff56385a7a2508df1fe7a0f775723"
+    },
+    {
+      "file": "src/app/dashboard/referral/page.tsx",
+      "sha256": "1aa11a8fa8a7770b7947635f649f01c85a12d5cd681f0e31881836d6436ff76e"
+    },
+    {
+      "file": "src/app/dashboard/settings/abonnement/RetentionLadder.tsx",
+      "sha256": "8ed4614a8574f02137c3c48e32f2199ba568454c94539d96fc37b7fa254f32e0"
+    },
+    {
+      "file": "src/app/dashboard/settings/abonnement/AbonnementClient.tsx",
+      "sha256": "b7d35635fce4c3c6bb8ffbbbef1573669f9f87f4f8f887605c59edd0785a7bdf"
+    },
+    {
+      "file": "src/app/dashboard/settings/abonnement/page.tsx",
+      "sha256": "041f22a2b830643b283d17977ea02cdf4e03dec8543d78d51af69e784197d334"
+    },
+    {
+      "file": "src/app/dashboard/settings/exchanges/page.tsx",
+      "sha256": "6ef174098b9b52ba74dedad0183c116f987db90ac47d0afaffdb4d1a24b17028"
+    },
+    {
+      "file": "src/app/dashboard/share/page.tsx",
+      "sha256": "8c0a037751f1b8be09414e6b2e7860672ba7f69f8222a4df69bd94b614bb52b9"
+    },
+    {
+      "file": "src/app/dashboard/signals/page.tsx",
+      "sha256": "c1efd407094e11360bb5f6dce8a101906d5120eb2f3b322e6226c479d06c3a99"
+    },
+    {
+      "file": "src/app/dashboard/stories/page.tsx",
+      "sha256": "004f13fee4637b4cf1b9beb0d9ba25c2f25d940890e0f99b31862ed596fdd280"
+    },
+    {
+      "file": "src/app/dashboard/tax/page.tsx",
+      "sha256": "24e77fdb6610e37ba18b696ef8249d25845b1e0e0e908fb0517473446abd79de"
+    },
+    {
+      "file": "src/components/trading/PairSelector.tsx",
+      "sha256": "2762b4475f7c15b1806a9a8ecd58dafb9e2581ab320c20551ef32dcf93fc1503"
+    },
+    {
+      "file": "src/components/trading/TimeframeSelector.tsx",
+      "sha256": "fd42f1d01a6eed3717d84089b670bfefd37dd8c03cbb309716334be63d446bec"
+    },
+    {
+      "file": "src/components/trading/PriceDisplay.tsx",
+      "sha256": "1d0504bb9594e2dd1430f5294faee38dfeb83afe4b61bbbec144881d5c06a791"
+    },
+    {
+      "file": "src/components/ui/Skeleton.tsx",
+      "sha256": "cb154e1e88b7588f8e375e444fcbd16349aa47903114cde8381f21f116c4d247"
+    },
+    {
+      "file": "src/components/trading/TradingChart.tsx",
+      "sha256": "6b351bc4ec553f5a912837ecb85e7c8123459c400af4563483e5052b43bef938"
+    },
+    {
+      "file": "src/components/trading/SignalPanel.tsx",
+      "sha256": "9c02efe0e878d34c2296d7ddc70e10f3075a4348db11b33bf09cfbfd563ff61b"
+    },
+    {
+      "file": "src/components/trading/RecentSignals.tsx",
+      "sha256": "adf911846e96bf096581501b5ed79a92334770e79576d7e2ed27c3647226084c"
+    },
+    {
+      "file": "src/app/dashboard/trading/page.tsx",
+      "sha256": "d315ea719f6e5167d4fa4fd46184a330da574340b544bc395ad7cc31592658af"
+    },
+    {
+      "file": "src/components/wallet/PrimeTracker.tsx",
+      "sha256": "8a4e8d0cf235e713f7ec69efc9678718dd5b49a9ccb8f274fec48d51f6629f87"
+    },
+    {
+      "file": "src/components/wallet/CardTeaser.tsx",
+      "sha256": "2c415b4a55b47e9c67ac53aec21ee5e710d73c54ceb1c578906e279e8a80ab83"
+    },
+    {
+      "file": "src/components/fiscal/FiscalBanner.tsx",
+      "sha256": "9d99e4714f3d538dc23b81399fab03a0a7ce9e6af670b0f808d0c5a20e02f409"
+    },
+    {
+      "file": "src/app/dashboard/wallet/page.tsx",
+      "sha256": "bff46672bf85b9d26c2028f8542c2f1c55e3a4b35e4e2ec30f2cb99a5644649b"
+    },
+    {
+      "file": "src/app/dashboard/wealth/page.tsx",
+      "sha256": "aa36dd8d94eaff9b7d10523ec7e799b05137de5e4605ed8f885dcdb8eb94a6e0"
+    },
+    {
+      "file": "src/app/dashboard/wrapped/page.tsx",
+      "sha256": "1f53a9e824e0ed4a389a5a19dea760d2d138adca6375268fb8b6753134c9820f"
+    },
+    {
+      "file": "src/app/ecosystem/page.tsx",
+      "sha256": "960a2db3ffbe05ca4f9a74e3950887391c597e8d3be5b39d61581262f146e5cc"
+    },
+    {
+      "file": "src/components/financer/Step1ProfileForm.tsx",
+      "sha256": "ec5daf52c62f9acd80ebd46b492888936b6e7fa8b38119ffce609a64316cb447"
+    },
+    {
+      "file": "src/lib/financer/utils.tsx",
+      "sha256": "ddb6ddb03ce62ef4059e93fa85044f7eb090d8d22f27cf5d16b10f89afd3ec6b"
+    },
+    {
+      "file": "src/components/financer/Step2AidesMatching.tsx",
+      "sha256": "445f1c335616b0bb454e36896661a5fe57d05906299bbb3fc5a40e583b9e6232"
+    },
+    {
+      "file": "src/components/financer/Step3PdfGeneration.tsx",
+      "sha256": "efbf03ceb809b055e43d36c69a37bff87199a2191f2e3dde6f9e7c435feb92ab"
+    },
+    {
+      "file": "src/components/financer/Step4Suivi.tsx",
+      "sha256": "3e22d50dfa2f30129e8beec8046f6268fa965babb2d109d394eec88433679a49"
+    },
+    {
+      "file": "src/app/financer/page.tsx",
+      "sha256": "3c7edcd54a950580110d1ad0399c468a0a9876b09f11c2f3444bcc5233dee8a1"
+    },
+    {
+      "file": "src/app/fiscal/page.tsx",
+      "sha256": "95d2605cc017811b64b03a40d485b7a33252c2cd521ac05a0f29525ddf07ac96"
+    },
+    {
+      "file": "src/app/forgot-password/page.tsx",
+      "sha256": "82cfe00d23d8a774b2354264f764f6a5afc15c971c26b6e05965206e8a55a46e"
+    },
+    {
+      "file": "src/app/how-it-works/page.tsx",
+      "sha256": "101f12ecc63b8335f5a627f5fd84dbdb71fcf6c7a38805eda1aac0f9b53b6789"
+    },
+    {
+      "file": "src/app/legal/cgu/page.tsx",
+      "sha256": "0ca816878b28c83b0625138dd28ab7d0e6a82d53322c6d34e3aa88dabc424f22"
+    },
+    {
+      "file": "src/app/legal/cgv/page.tsx",
+      "sha256": "2be46b30176467611042a0c25e1ba88a647f826278523935ec368940c6aef99c"
+    },
+    {
+      "file": "src/app/legal/cookies/page.tsx",
+      "sha256": "0c8e542060b60b81d89c328b530a836c913887cda3747de32c341cab128b97ed"
+    },
+    {
+      "file": "src/app/legal/disclaimer/page.tsx",
+      "sha256": "1765e53deb17cb0e5334ecaeb9a9e08707a96f4cfe434560d6a43f9b596cf3db"
+    },
+    {
+      "file": "src/app/legal/mentions/page.tsx",
+      "sha256": "45cd3c58138205bf643b549a2c7f39985f5362bbaeddc4d43ba5da54452660ad"
+    },
+    {
+      "file": "src/app/legal/privacy/page.tsx",
+      "sha256": "6e0fb90cf6361e6da58c5e50eea795f019d416e5c711ceb013805e733cefbede"
+    },
+    {
+      "file": "src/app/login/page.tsx",
+      "sha256": "37752c12609535cf434871035716e9f8a27ac550b5f73979e49d8d7926cbbd5b"
+    },
+    {
+      "file": "src/app/offline/page.tsx",
+      "sha256": "867a159e3bd14547818443b9da9acc65506b31d8e60195dc4749387e43b1b708"
+    },
+    {
+      "file": "src/app/onboarding/page.tsx",
+      "sha256": "47eca5ffd3e607196d93bd1f011fd7732dac003ac45fe0b8a4a3dfebe7fa9c0a"
+    },
+    {
+      "file": "src/app/p/[slug]/page.tsx",
+      "sha256": "4d6899db759f0b827e30a2a49d13300e2e3d070bf5de6643dc84e81f8b648302"
+    },
+    {
+      "file": "src/components/partnership/CommissionSimulator.tsx",
+      "sha256": "01aa52a86574d8e8e04b1690eea9a09978db591a3ab2c33b2900569bffced428"
+    },
+    {
+      "file": "src/app/partenariat/page.tsx",
+      "sha256": "7e840633f80f06cec482bac7e9882348dfe92f144c2b9157fc069ce578cb4c97"
+    },
+    {
+      "file": "src/app/partenariat/[canal]/page.tsx",
+      "sha256": "a064c133d24dd8586e4c8dd5f9f622b55100e40ff87398b380a1021072ca6b27"
+    },
+    {
+      "file": "src/app/pricing/page.tsx",
+      "sha256": "f07ddab0283270095f4caa509c7d85923f2a6df73b9ab4914a1492585fbf3bf1"
+    },
+    {
+      "file": "src/components/auth/PasswordStrength.tsx",
+      "sha256": "d8565c19a7b31c84b639a574ccf943fa563425dfe7a21f30237b7fdfd8a53b3e"
+    },
+    {
+      "file": "src/app/register/RegisterForm.tsx",
+      "sha256": "ba3ba91b2f93344c5920ac9fa59ffb9e1e5836a1044e8e93e259e001676dc199"
+    },
+    {
+      "file": "src/app/register/RegisterOAuth.tsx",
+      "sha256": "46702393c3831df8bf9698fed96aded815ee3ec764873bd9699f27ff83144053"
+    },
+    {
+      "file": "src/app/register/page.tsx",
+      "sha256": "9a32604819b940fc6ee6ccd59b4a77784b46559c94ea5d593c7b02ea1bac8e2e"
+    },
+    {
+      "file": "src/app/scan/[code]/page.tsx",
+      "sha256": "5f531532fe0df12847043e7f045fecc107c7863312bea550ddaaaad7cbf1ed14"
+    },
+    {
+      "file": "src/app/status/page.tsx",
+      "sha256": "49eac816dcfab1bc585ea9a61e0ab25d7aa4f37df8f5ab043d8f8d53e31dddf3"
+    },
+    {
+      "file": "src/app/subscribe/SubscribeClient.tsx",
+      "sha256": "f36d7c67aa34cb6faa0e69867772a5d34b457c1e80d31f7d9f7366dbafb9d0e8"
+    },
+    {
+      "file": "src/app/subscribe/page.tsx",
+      "sha256": "cc622172b1d8d20f083368063a452ccdd4b8326a63a40ac59cd25116d6080083"
+    },
+    {
+      "file": "src/components/admin/AdminKPIs.tsx",
+      "sha256": "1aaa3cff713d19f49bfa746820f447ff21499397dc044f0863f397971768a2a1"
+    },
+    {
+      "file": "src/components/admin/AdminRevenueChart.tsx",
+      "sha256": "46f44a9aede9babe02b5f7d63b331c74ae2f310e3b1f981314ba5d78b335655e"
+    },
+    {
+      "file": "src/components/admin/AdminUsersTable.tsx",
+      "sha256": "5063b6a45dcda47db5367f32fc2eb59b190b7456b01547122c6d1ca624583d19"
+    },
+    {
+      "file": "src/components/charts/EquityCurve.tsx",
+      "sha256": "aa62d74850664aee2fcc706a7a5818725eca492d42cceacd1acf821a8a4d84ff"
+    },
+    {
+      "file": "src/components/charts/PnLChart.tsx",
+      "sha256": "205bee3cfa7a243f43e03083c92c52d8d66773bdfaca387bac9622f54b2d7f01"
+    },
+    {
+      "file": "src/components/charts/Sparkline.tsx",
+      "sha256": "311ce7174598bd23ca20b001a45a8d8eaba009a45c1f6ccc9af94d2a39b1584f"
+    },
+    {
+      "file": "src/components/dashboard/AIStatusGauges.tsx",
+      "sha256": "33e431449b73b0e779fef5178305d61023fc19da41500c9264ef2f08f0058c77"
+    },
+    {
+      "file": "src/components/dashboard/AutoTradeToggle.tsx",
+      "sha256": "dba93175c5648a9217e3fc56a73c962685f7953bbba33a2234d06a4e7825f98f"
+    },
+    {
+      "file": "src/components/dashboard/OpenPositions.tsx",
+      "sha256": "050d6e2ba45857cfbe0ef3bd9d9a1e9fee1a23693afbaf4d20cf5910bdd0bde9"
+    },
+    {
+      "file": "src/components/dashboard/PortfolioOverview.tsx",
+      "sha256": "ab9c647bb6d954cd31c3dd7eeadd0571cb8d571e7ecb566795f588d2883e7fe4"
+    },
+    {
+      "file": "src/components/dashboard/RecentActivity.tsx",
+      "sha256": "d24897093dcffafd80665b0ead6998e23b86e3079f11d87ab460e9e07498783c"
+    },
+    {
+      "file": "src/components/dashboard/RiskSlider.tsx",
+      "sha256": "fef6708cd8c676944093041138aa52edd1d8f9ad202db1201bda676b9a4f8bfe"
+    },
+    {
+      "file": "src/components/dashboard/ShieldStatus.tsx",
+      "sha256": "361152ccca0cde9b30e7e28103a55aaad02a45515c75626649554dcf35727cd6"
+    },
+    {
+      "file": "src/components/dashboard/SignalsList.tsx",
+      "sha256": "18455ee77d381af2302f1a58a67dad24909e71c14f36986d7f2dbe7e3a7657f0"
+    },
+    {
+      "file": "src/components/engagement/AmbassadeurBlock.tsx",
+      "sha256": "640e9a5bdc1eb8efa766baea5ce73f5ab6b7298e96c04ec19bd773d18ce0f706"
+    },
+    {
+      "file": "src/components/engagement/CrossPromoBlock.tsx",
+      "sha256": "a9d20607b212ed8182c748e57b219364e0770d9c844a4d448b2680cf094f67ac"
+    },
+    {
+      "file": "src/components/engagement/Flywheel.tsx",
+      "sha256": "e2a551365ea3e2568a37970ab3d3227002e6ccfa5da467b8b43ab486099388a4"
+    },
+    {
+      "file": "src/components/engagement/ReferralBlock.tsx",
+      "sha256": "918cb3404d2b2c67edfb7cbc90ea30ccb81049dac41302fbbe93c24e70117ea1"
+    },
+    {
+      "file": "src/components/engagement/StreakCounter.tsx",
+      "sha256": "fc3d3ded8814e3f6b33c1add6f7641d2ad361a1b5cb75254ea12cb1f2f74b0a3"
+    },
+    {
+      "file": "src/components/financer/ProgressBar.tsx",
+      "sha256": "4e6f819853acd6fe99d7de06746fbf765861a60bae1b89cc2515f2251653c59f"
+    },
+    {
+      "file": "src/components/landing/AILayers.tsx",
+      "sha256": "329aa871e4ccfb4a8ea5d780e735d446b9d179ce05c93c6ee08b5b63804fa0db"
+    },
+    {
+      "file": "src/components/landing/DeviceMockup.tsx",
+      "sha256": "7547deddae2b22be7cb7d305175eefbc84b23d7c976890daf6a150795d7b2259"
+    },
+    {
+      "file": "src/components/landing/FAQ.tsx",
+      "sha256": "8da1b1590446d2582e028df64a2cffd4105b6a8568de28effac088e9bc8b9162"
+    },
+    {
+      "file": "src/components/landing/Footer.tsx",
+      "sha256": "114628988be1c4e9dec2d33da68f1e6138fa5557c582fc375de8abf3b411282c"
+    },
+    {
+      "file": "src/components/landing/Hero.tsx",
+      "sha256": "3aacd66ba159de2a2f4e5e62f2dc724f15b8f2e6101a80288638b1e6a665faa9"
+    },
+    {
+      "file": "src/components/landing/HowItWorks.tsx",
+      "sha256": "a2aa2277891735a015a92cf0ac74f1bcd941bb2054f85b85368f9ddff9331a46"
+    },
+    {
+      "file": "src/components/landing/pricing-plans.tsx",
+      "sha256": "77aac4b70042c2d9cca4af55ddd6338cdf96d08c982e6157a72dc5a2555d794c"
+    },
+    {
+      "file": "src/components/landing/pricing-header.tsx",
+      "sha256": "0404866c2550cd476bc3be1bc33b6821238df646a99a21dcaf884e5b21e0e056"
+    },
+    {
+      "file": "src/components/landing/pricing-card.tsx",
+      "sha256": "b8689609937025554526f2cbbe20b5649dcbff35a0439b80937b71dbf8775187"
+    },
+    {
+      "file": "src/components/landing/Pricing.tsx",
+      "sha256": "7788b265a4defc9baa0ab46a6c3c4a2cfc931d9ef4cdbab1b02d81191735adc6"
+    },
+    {
+      "file": "src/components/landing/ShieldShowcase.tsx",
+      "sha256": "a029f4b26cd87ab20b881c06310b4de6938059a43c1766fbe7199ccf5b080933"
+    },
+    {
+      "file": "src/components/onboarding/StepComplete.tsx",
+      "sha256": "a04f68d344ae3cc004680a8194151d1e920ca3803ef6449ea92ffcbd7305c587"
+    },
+    {
+      "file": "src/components/onboarding/StepConnectExchange.tsx",
+      "sha256": "454ea2b164430e187642c5ac8ddeb0306065b284611e314c6a30bfa2ea371df5"
+    },
+    {
+      "file": "src/components/onboarding/StepInterfaceMode.tsx",
+      "sha256": "bb4558a296d7b6e95a5f39c83a6663e183ce1e9066d69fb2145026ba06e8cd6f"
+    },
+    {
+      "file": "src/components/onboarding/StepRiskProfile.tsx",
+      "sha256": "ca5cb0065dcd83dcd2c5f5d6718d8c743c4941c403d500dbe4ca919523541d6b"
+    },
+    {
+      "file": "src/components/onboarding/StepWelcome.tsx",
+      "sha256": "1a823c5a8d23232b482a43f1c06bc1b2dcaa07dab7a42d3ea5bde13a33e56191"
+    },
+    {
+      "file": "src/components/partnership/PartnerCard.tsx",
+      "sha256": "cda926a57c861c38f1571c40d5f7e8fe77d6b4f0a7ca6c2d1293ede7d2e979a4"
+    },
+    {
+      "file": "src/components/settings/PasswordChangeForm.test.tsx",
+      "sha256": "7839fadd038b33ddd2ad5d069ae3172bf2451993f9c0092ed3ffd8387feb61f7"
+    },
+    {
+      "file": "src/components/shared/CursorGlow.tsx",
+      "sha256": "8d61ec0eebcecdddb92c99955457f982a051f6cb25896fd2e26e69baf51a68eb"
+    },
+    {
+      "file": "src/components/shared/ErrorBoundary.tsx",
+      "sha256": "d3e79f5b87235323684c46b79b1e80b4ed464d8d81b7e054eb4de80b1c1ca185"
+    },
+    {
+      "file": "src/components/shared/LoadingSpinner.tsx",
+      "sha256": "a56e4d2ac67e67dbfec2cb4dbb91732aef63d76a1d8d394bbef4efdc800862ef"
+    },
+    {
+      "file": "src/components/shared/PageTransition.tsx",
+      "sha256": "ebfcfadf34dfa4eee1a833112fc55d8e5982de69303fb7ba269c855f6f69be3f"
+    },
+    {
+      "file": "src/components/shared/UpgradePrompt.tsx",
+      "sha256": "7c3a87c40f7b474d4931d4ba7b4c37ceebd0ee2234ee2edafd2195d1ed1c34a4"
+    },
+    {
+      "file": "src/components/shared/PlanGate.tsx",
+      "sha256": "afefe32a079eeb66dbaec8f0a25d4ba6bf2631cfe3a7b11355179179844582b3"
+    },
+    {
+      "file": "src/components/shared/PulseDot.tsx",
+      "sha256": "7f4d390b82226aea270098c44bf7d7a5603f371f66fddecde10e074ac95ed1bd"
+    },
+    {
+      "file": "src/components/shared/ScrollReveal.tsx",
+      "sha256": "cf6411f7c6fab185e1f521777d1b4d5ffa8cd85dee9bb0eb98939cf51a318a34"
+    },
+    {
+      "file": "src/components/trading/BotCard.tsx",
+      "sha256": "340432e509f893eddccff973241bf83d400f998673229baab34f65e6ebf11eb9"
+    },
+    {
+      "file": "src/components/trading/RealTradingWarning.tsx",
+      "sha256": "9f1fe28a53e06f0dd3233d5a6d6b03846eddf9ccb44c4c8becba5b00e462e9d9"
+    },
+    {
+      "file": "src/components/trading/BotCreator.tsx",
+      "sha256": "1fabfba7b493f4a6882beef7fa8033d5aab3da31fef8fa6b89437b6ff01469ea"
+    },
+    {
+      "file": "src/components/ui/Accordion.tsx",
+      "sha256": "4224bf078bf76b29fcc9d6c381cb4e35df12fb1725a7152a17dd2d2033d06d4a"
+    },
+    {
+      "file": "src/components/trading/exchange-config.tsx",
+      "sha256": "048660a170e6e2bdd88e8b52d612ffae113ed83b426d393f32f727e35ab51929"
+    },
+    {
+      "file": "src/components/trading/ExchangeForm.tsx",
+      "sha256": "9d1d97d400ca57c825982be39f2c4eee964d197068823625b86e1c8dcb3a75c2"
+    },
+    {
+      "file": "src/components/trading/ExchangeConnector.tsx",
+      "sha256": "5e504d5e2c5dc3a8a790930cb785be8a28132c5f76439c8d53d0301598a2cfb0"
+    },
+    {
+      "file": "src/components/ui/Avatar.tsx",
+      "sha256": "13311d52ec1f5227171ead763685078f124c79b1d5041db3bed77a846329472d"
+    },
+    {
+      "file": "src/components/ui/Modal.tsx",
+      "sha256": "c8e0e445de586bfe876e9df0f38bbec3d3f9f50ab82ff714f0d95770b09002e5"
+    },
+    {
+      "file": "src/components/ui/Dialog.tsx",
+      "sha256": "7dd4db4690b05b6c84ed7d9c95e055955e9ab94bd66e4a6f34c8944b517ca54c"
+    },
+    {
+      "file": "src/components/ui/ProgressBar.tsx",
+      "sha256": "9fceab4c764ae21d249380fe67eb1d0ef3e5935d8bcb1f49d3dcb1c7ed72d900"
+    },
+    {
+      "file": "src/components/ui/PullToRefreshIndicator.tsx",
+      "sha256": "4be12ab9255a3950be0a462b3342698435d13b97237d54d0185ada10de7b74dd"
+    },
+    {
+      "file": "src/components/ui/Select.test.tsx",
+      "sha256": "fc2eb3f9ae1878217c40d2dbbecc0cd05797a9289d0e86926bb172d1bc288dfb"
+    },
+    {
+      "file": "src/components/ui/SkeletonDashboard.tsx",
+      "sha256": "db1689b6be29cf1f811b759e374162891d095503e717f9b0c227a05b190d6f28"
+    },
+    {
+      "file": "src/components/ui/Toast.tsx",
+      "sha256": "64b517d0c41fe931f3f26b518f5155962b967465ca9b6822711f5b1a15d97761"
+    },
+    {
+      "file": "src/components/ui/Tooltip.tsx",
+      "sha256": "460bfd00b46b30aefe5d9c701e509b711a1e731ace406eeb5da2b8a00f8cd995"
+    },
+    {
+      "file": "src/lib/data/read-transport.test.ts",
+      "sha256": "03f4c1a0dfe49b6c84dfd704d08d2865917bb5c674c72bc4dd003cc2fcc9d074"
+    },
+    {
+      "file": "src/lib/exchange/binance-public-contract.test.ts",
+      "sha256": "45d28981713cd7075cfd734c0fb66c114bb56fc8aafd0c4397b082e60082af24"
+    },
+    {
+      "file": "src/lib/exchange/binance-public-history.test.ts",
+      "sha256": "eb80fcf458eeb9af0429bf7cae010c6383cc3d4cf9d0d5a179eb4ed6b27ed6c5"
+    },
+    {
+      "file": "src/lib/exchange/candle-contract.test.ts",
+      "sha256": "a3377198f5a42a8e0a271354eee7a4426e85aa6e67c6f2326b560f944e47bb4f"
+    },
+    {
+      "file": "src/lib/trading/backtest-api.test.ts",
+      "sha256": "74c072f5e98da219b3f931ede1a75b2f6c2a29284d1a095752a61806ca671f47"
+    },
+    {
+      "file": "src/lib/trading/backtest-causality.test.ts",
+      "sha256": "2bccc22893426ce137e6163e6c94ca782f8d4bb812750c9bc6493d466169b7e1"
+    },
+    {
+      "file": "src/lib/trading/backtest-ratios.test.ts",
+      "sha256": "480db324a4e1ad03f0b08eb711e541609aad0535d8b75ca1fc2c08ec21b89f11"
+    },
+    {
+      "file": "src/lib/trading/recorded-crons.test.ts",
+      "sha256": "41509c7e95e481134996af50b176ba326375ed1e801055589dbb934b77c799fc"
+    },
+    {
+      "file": "src/lib/trading/recorded-performance.test.ts",
+      "sha256": "4d3944ad242c7e2170e967532c741f6d2fc587b40809cf957b4f97d7ccaa4c7c"
+    },
+    {
+      "file": "src/lib/trading/recorded-report.test.ts",
+      "sha256": "2180352073ace27ad0b5bf25248d5ba10ce682e9e11704b5ab59c84887d86f42"
+    },
+    {
+      "file": "src/lib/trading/recorded-routes.test.ts",
+      "sha256": "6126c26dc9b55f5742c8934ef5688014fcfe2a5772f6568ffcbab8a7f3b66f5e"
+    }
+  ],
+  "diagnostics": []
+}

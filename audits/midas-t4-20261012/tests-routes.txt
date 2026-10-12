@@ -1,0 +1,16 @@
+(node:62853) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/src/lib/trading/recorded-routes.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ actual GET paper handler: 120 positions, 10 displayed, gross1200 fees240 net960 (109.461542ms)
+✔ actual paper/CSV/JSON handlers never return valid totals for failed, partial or unknown-basis history (98.333208ms)
+✔ actual JSON and CSV handlers share full-history units and totals (22.493416ms)
+✔ actual paper handler returns 401 for anonymous and 400 for invalid page (21.155916ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 406.833166

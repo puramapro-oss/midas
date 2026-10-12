@@ -1,0 +1,9 @@
+{
+  "error": "Target 'assertFinite' not found",
+  "target": {
+    "name": "assertFinite"
+  },
+  "direction": "upstream",
+  "impactedCount": null,
+  "risk": "UNKNOWN"
+}

@@ -1,0 +1,29 @@
+(node:41884) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:41884) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+✔ OAuth destinations stay same-origin and preserve session cookies on success (1.742416ms)
+✔ OAuth failure returns only a generic local error (0.133208ms)
+✔ two independent export identities ignore a forged user_id and scope all 16 reads (2.680833ms)
+✔ storage resolved errors never yield a successful empty export or raw error (0.407417ms)
+✔ legal writes hide resolved storage errors (0.942917ms)
+✔ storage rejected errors never yield a successful empty export or raw error (0.252083ms)
+✔ legal writes hide rejected storage errors (0.407459ms)
+✔ anonymous, expired and revoked sessions cannot read or mutate another account (0.906666ms)
+✔ authenticated legal/account writes derive identity and permissions on the server (0.572417ms)
+✔ invalid confirmation does not write and permission-denied storage errors stay generic (0.798292ms)
+✔ account POST contains rejected authentication errors (0.103292ms)
+✔ account DELETE contains rejected authentication errors (0.064625ms)
+✔ account POST contains rejected storage errors (0.071833ms)
+✔ account DELETE contains rejected storage errors (0.070583ms)
+(node:41884) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t2-identity-20261012/src/lib/security/identity-routes.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t2-identity-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 167.499334

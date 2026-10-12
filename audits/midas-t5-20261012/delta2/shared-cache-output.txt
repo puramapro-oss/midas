@@ -1,0 +1,7 @@
+{"proof":"CONTROLLED_DEFECT_REPRODUCTION_NOT_CORRECTNESS_PASS","provider_live":false,"redis_live":false,"owner":"T1","file":"src/lib/cache/upstash.ts","symbol":"cacheGetOrSet","older_overwrites_newer":true,"expected":{"timestamp":2,"amount":20},"observed":{"timestamp":1,"amount":10},"scope":"Concurrent misses with a delayed first Redis write; production Redis timing not tested","requested_owner_fix":"Serialize or atomically version shared cache writes. Expose timeout/cancellation contract to callers. Do not alter monetary data or require real credentials."}
+(node:50883) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:50883) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+(node:50883) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/cache/upstash.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/package.json.

@@ -1,0 +1,263 @@
+{
+  "kind": "T7_LOCAL_UI_REVIEW_CANDIDATE_NOT_INTEGRATED",
+  "capturedAt": "2026-10-12T02:01:59.923772+00:00",
+  "base": "9cf7b1d5c349b2d8b1dc2da6463c01bdb217bded",
+  "branch": "codex/midas-t7-ui-20261012",
+  "candidateCommit": "The commit containing this manifest; actual SHA in external T7 handoff after git-show verification",
+  "nodeBin": "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin",
+  "nodeVersion": "v24.21.0",
+  "commands": [
+    {
+      "command": "npm test",
+      "exit": 0,
+      "log": "ui-final.log",
+      "result": "55/55; final paper source superseded by affected suite below; other sources unchanged",
+      "sha256": "744669d3698b2a39d4f168062cfd011da72cd0877b360b55a880140536244b6a"
+    },
+    {
+      "command": "./node_modules/.bin/vitest run src/app/dashboard/paper/paper-ui.test.tsx",
+      "exit": 0,
+      "log": "ui-paper-recovery-final.log",
+      "result": "23/23 after final delta; 57 distinct current cases across five suites",
+      "sha256": "a8a923f0ac50b1560c95d5aac4e004eb71c51214ce041a20a5dd1cd37d0047e4"
+    },
+    {
+      "command": "./node_modules/.bin/eslint src",
+      "exit": 0,
+      "log": "lint-final.log",
+      "result": "PASS before final paper-only delta",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "./node_modules/.bin/eslint src/app/dashboard/paper/page.tsx src/app/dashboard/paper/paper-ui.test.tsx",
+      "exit": 0,
+      "log": "lint-paper-recovery-final.log",
+      "result": "PASS final affected files",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "./node_modules/.bin/tsc --noEmit --incremental false",
+      "exit": 2,
+      "log": "typecheck-final.log",
+      "result": "7 dependency errors in old T4 engine/stats and tests; not standalone compilable",
+      "sha256": "737c5030e3a8cae1f10fe37fb13aebdabbcf659f2cef3d7b12b8632eb525ddb1"
+    },
+    {
+      "command": "node audits/midas-t7-20261012/typecheck-with-delivered-t4.mjs",
+      "exit": 0,
+      "log": "typecheck-overlay-final.log",
+      "result": "READ_ONLY_TYPESCRIPT_OVERLAY_NOT_INTEGRATED; 38 exact delivered T4 blobs; zero diagnostics",
+      "sha256": "7c70f649dd84cd0127e30339cbbfe446a5a6bcdb4e3d69127e85e589cfb8bc31"
+    },
+    {
+      "command": "node scripts/check-niyama-decisions.mjs",
+      "exit": 0,
+      "log": "niyama-final.log",
+      "result": "NIYAMA PASS; middleware and checker unchanged",
+      "sha256": "0b0d932b7c40b852e662df24bf00c462d6ad15f70a10b697928fb3b018c3ecc1"
+    }
+  ],
+  "sourceFiles": [
+    {
+      "path": "src/app/dashboard/DashboardShell.test.tsx",
+      "sha256": "89413d8f62eb5141c9d6355c63a04436a87b833d88011d889366ae0049e3838f"
+    },
+    {
+      "path": "src/app/dashboard/DashboardShell.tsx",
+      "sha256": "05eb6e8f7e0d798d6b3e022df973e59cd7766a5b12e152ea75e216e11a8230d4"
+    },
+    {
+      "path": "src/app/dashboard/backtesting/BacktestResults.tsx",
+      "sha256": "5ef5901bc1f0c491a859027ee9012fe1414f96fc4cede24e5cbd36b76e712bf4"
+    },
+    {
+      "path": "src/app/dashboard/backtesting/page.tsx",
+      "sha256": "224fd4cb6595a538db1b1f7ce88a9828354d26b94ad973ca249ae4aabed832e1"
+    },
+    {
+      "path": "src/app/dashboard/chat/ChatInput.tsx",
+      "sha256": "7019106f1c15d983c6957d8b9177c6e5557a001b5e3d58850cd4517d8475dd51"
+    },
+    {
+      "path": "src/app/dashboard/chat/ChatSidebar.tsx",
+      "sha256": "295a5114802777d8f6327eb396864c5cde4073b68d8eb81b5514cdfe94840c7e"
+    },
+    {
+      "path": "src/app/dashboard/chat/page.tsx",
+      "sha256": "6a6126a5b7878c0f775f00d6de3f253f484cc5d60ba2ee7980e09b6a1e05a914"
+    },
+    {
+      "path": "src/app/dashboard/dashboard-ux.test.tsx",
+      "sha256": "5a0c889357c3d3d0f00e99f2211e4692fe6f6a5dba1f60f61b8f86cfc9a2dc7d"
+    },
+    {
+      "path": "src/app/dashboard/markets/MarketsTable.tsx",
+      "sha256": "14e4f0caf60a6dfbdc08308762da1d89be69b1e7557d861085ec9c45e5cd16ce"
+    },
+    {
+      "path": "src/app/dashboard/markets/constants.ts",
+      "sha256": "25ed22d4792b40e3f00234f9aa2783cfe1ec3d8052bc68a7e6b4ed61a265d9ae"
+    },
+    {
+      "path": "src/app/dashboard/markets/page.tsx",
+      "sha256": "aafbcc7db081022277d43058c95da1a556c423029180a7f14e8195c20a59451f"
+    },
+    {
+      "path": "src/app/dashboard/paper/PaperOpenForm.tsx",
+      "sha256": "a63ba27ad74c100a7521dcb873799dce99c6a1fc3dfebc70985f62502d4357a1"
+    },
+    {
+      "path": "src/app/dashboard/paper/PaperTradesTable.tsx",
+      "sha256": "27fbb195035a5acea94fd1cc1ad3c207a91bad05e498455a1d811afc909ae1ee"
+    },
+    {
+      "path": "src/app/dashboard/paper/page.tsx",
+      "sha256": "99dbfd0fe803d1e74927d4cbbded41c59231478a71d13f0f0f4a99fc29307e63"
+    },
+    {
+      "path": "src/app/dashboard/paper/paper-ui.test.tsx",
+      "sha256": "896da3f07aedda07346eaa86c56f77a16168f645810a7cff0e052e2c828f7614"
+    },
+    {
+      "path": "src/app/dashboard/paper/paper-view.ts",
+      "sha256": "c5ce47afada54b439a709942d0dfbf696058e91a6dd4ae52917f4084a4e18c99"
+    },
+    {
+      "path": "src/app/dashboard/settings/page.tsx",
+      "sha256": "ebdb2bc8cef9d53ba7be6b0a3db9b8178511b986e5283407fb34f1e102fd080b"
+    },
+    {
+      "path": "src/components/layout/BottomNav.tsx",
+      "sha256": "2e753151abaa741863cbfe05e4fbe354eacaedecb225c62972e1f9c97b78ef79"
+    },
+    {
+      "path": "src/components/layout/Header.tsx",
+      "sha256": "7d1c7b4a158eea95144e4cd4af9b882c9f6dd4f483e3b9db7ed0697760511813"
+    },
+    {
+      "path": "src/components/layout/Sidebar.tsx",
+      "sha256": "bd6fe3c5fbbb89f2b2ec2f1be560bbdd3503c67f1cd2276c7bba4373217f2483"
+    },
+    {
+      "path": "src/components/layout/UserMenu.tsx",
+      "sha256": "981130d70a98e7158413387c94bd6648ac0483fbf4c9736a98118bdab3ea3f46"
+    },
+    {
+      "path": "src/components/settings/DataTab.tsx",
+      "sha256": "176d7cb804e843c50d5dde0dbb90e269c07b44893f580d13ae130c71580224d3"
+    },
+    {
+      "path": "src/components/ui/Select.test.tsx",
+      "sha256": "fc2eb3f9ae1878217c40d2dbbecc0cd05797a9289d0e86926bb172d1bc288dfb"
+    },
+    {
+      "path": "src/components/ui/Select.tsx",
+      "sha256": "1dd4c7f8168908b7912387b9e25480874376f416d5348ce8987755ce8e1583f7"
+    },
+    {
+      "path": "src/lib/exchange/candle-contract.ts",
+      "sha256": "835f8a8bc2a54019f2916453e19cea0b60682e5a1b5c1a600f62a1ef4898fb0f"
+    },
+    {
+      "path": "src/lib/trading/backtest-client.ts",
+      "sha256": "59d1d00a3aeee61dc87625ee7dff66d5d555b654ae9a8353a6aca156860e42d6"
+    },
+    {
+      "path": "src/lib/trading/backtest-contract.ts",
+      "sha256": "9c2b023e8b422d4df2749c900ed7088d4f27015096fd1e2a307c80f6544a531e"
+    },
+    {
+      "path": "src/types/trading-backtest.ts",
+      "sha256": "030fd87fc2c33bf5c575c7250dee64998339f6cb2027083c65e5d7bd948e8b12"
+    }
+  ],
+  "configFiles": [
+    {
+      "path": "package.json",
+      "sha256": "6edebf10bb31da8f8e85f81b7fb7cafcbcbb600bc69121f22ae7674d616df2c1"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "0a9a333deb78dd8fe607c00422b6c4f468aab071d31f1e4c22d997af5ed3ea0c"
+    },
+    {
+      "path": "tsconfig.json",
+      "sha256": "db8d0e5727af2f626ba3c4fd899d630402dfcfe8db0334b67f07b923c2470f8c"
+    },
+    {
+      "path": "vitest.config.ts",
+      "sha256": "67c2d7a0bb9ef3d7718a26da9f1a30459380665d32f89f9e3a6f22fd2099490b"
+    },
+    {
+      "path": "eslint.config.mjs",
+      "sha256": "f2e7f081efb9a35c30102aa14fee9fd444eea0eab18d863873ca5cf7d938caaa"
+    },
+    {
+      "path": "scripts/check-niyama-decisions.mjs",
+      "sha256": "e5d0d9f4a7f5625a1892d9626c7f3404318fdd4a1b135ebcb60c8c5302ce5b84"
+    },
+    {
+      "path": "src/middleware.ts",
+      "sha256": "618ca2a92369407ac1d916e58db7763ac399daa2a7257fca28abedb3022717da"
+    }
+  ],
+  "auditPrograms": [
+    {
+      "path": "audits/midas-t7-20261012/typecheck-with-delivered-t4.mjs",
+      "sha256": "89741498855d5916b45abb2715a7fe177e24a6e10e2a32948d1534974b3cd136"
+    },
+    {
+      "path": "audits/midas-t7-20261012/reproduce-baseline.mjs",
+      "sha256": "562f3896e22dfc2e2ce22050e01643a4f6b9f650cea1c7d32a12d76d63f732d4"
+    }
+  ],
+  "dependencies": [
+    {
+      "path": "src/lib/trading/backtest-client.ts",
+      "sha": "fee8c02f6f265bea819c5b1cd5a96ba02ba47f56",
+      "sha256": "59d1d00a3aeee61dc87625ee7dff66d5d555b654ae9a8353a6aca156860e42d6"
+    },
+    {
+      "path": "src/lib/trading/backtest-contract.ts",
+      "sha": "fee8c02f6f265bea819c5b1cd5a96ba02ba47f56",
+      "sha256": "9c2b023e8b422d4df2749c900ed7088d4f27015096fd1e2a307c80f6544a531e"
+    },
+    {
+      "path": "src/types/trading-backtest.ts",
+      "sha": "fee8c02f6f265bea819c5b1cd5a96ba02ba47f56",
+      "sha256": "030fd87fc2c33bf5c575c7250dee64998339f6cb2027083c65e5d7bd948e8b12"
+    },
+    {
+      "path": "src/lib/exchange/candle-contract.ts",
+      "sha": "fee8c02f6f265bea819c5b1cd5a96ba02ba47f56",
+      "sha256": "835f8a8bc2a54019f2916453e19cea0b60682e5a1b5c1a600f62a1ef4898fb0f"
+    }
+  ],
+  "overlayReceipt": {
+    "path": "audits/midas-t7-20261012/typecheck-overlay.json",
+    "sha256": "7fb6255b058c1593685b128e77afa85c03d773809cd4c70a49abd557f37e0630"
+  },
+  "browser": "NOT_RUN_NO_ASSIGNED_SLOT",
+  "visual": "NOT_DISPLAYED_NOT_VALIDATED",
+  "build": "NOT_RUN_NO_ASSIGNED_SLOT",
+  "api_db_provider": "SYNTHETIC_ONLY_NO_REAL_CALLS",
+  "graph": "PARTIAL_AND_PRECEDES_FINAL_DELTA; CRITICAL warning issued; see detect-staged.log",
+  "integrationBlockers": [
+    "T1 assembly with T4 engines and one final SHA",
+    "T3 TypeScript adapter not delivered, waiting on T1 PaperQuote.pair SHA",
+    "T1 distinct build/browser slot and T8 independent recipe"
+  ],
+  "disk": "13GiB available,99% on final check; no cleanup/install/build",
+  "logNormalization": "Trailing blank lines at EOF normalized after capture for git diff --check; no diagnostic/result line removed; command exits are tool-returned exits.",
+  "gitnexusStaged": {
+    "command": "GITNEXUS_HOME=/private/tmp/midas-t7-gitnexus-20261012/home GITNEXUS_STORAGE_ROOT=/private/tmp/midas-t7-gitnexus-20261012/index node /Users/matissdornier/.npm/_npx/e46929201c1128dd/node_modules/gitnexus/dist/cli/index.js detect-changes --scope staged --limit 300 --repo midas-t7-20261012",
+    "exit": 0,
+    "files": 97,
+    "symbols": 166,
+    "processes": 19,
+    "risk": "CRITICAL",
+    "path": "audits/midas-t7-20261012/detect-staged.log",
+    "sha256": "542f404b05a81a34b390e48e0908cb46817e094f19c78722f8c2aad5c564de46",
+    "limits": "Partial/stale graph; CLI still prints first15 symbols/10 flows despite limit300. Output receipt itself not yet staged in this run."
+  }
+}

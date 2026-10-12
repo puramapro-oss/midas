@@ -1,0 +1,36 @@
+
+  GitNexus Detect Changes (1.6.12)
+Changes: 38 files, 46 symbols
+Affected processes: 26
+Risk level: critical
+
+Changed symbols:
+  Const CACHE_VERSION → public/sw.js
+  Const STATIC_CACHE → public/sw.js
+  Const TRADING_CACHE → public/sw.js
+  Const STATIC_MAX_AGE → public/sw.js
+  Const TRADING_MAX_AGE → public/sw.js
+  Const STATIC_PATTERNS → public/sw.js
+  Function addCacheTimestamp → public/sw.js
+  Function POST → src/app/api/account/delete/route.ts
+  Function DELETE → src/app/api/account/delete/route.ts
+  Function GET → src/app/api/auth/callback/route.ts
+  Function POST → src/app/api/legal/accept/route.ts
+  Function POST → src/app/api/legal/cookie-consent/route.ts
+  Function GET → src/app/api/legal/my-data/route.ts
+  Property exportedAt → src/app/api/legal/my-data/route.ts
+  Property compte → src/app/api/legal/my-data/route.ts
+... and 31 more
+
+Affected execution flows:
+  • AdminPartnerDetailPage → SyncPendingLegalAcceptance (4 steps) — changed: initAuth, useAuth
+  • AdminPartnerDetailPage → SignOut (4 steps) — changed: signOut, initAuth, useAuth
+  • DashboardShell → SyncPendingLegalAcceptance (4 steps) — changed: initAuth, useAuth
+  • DashboardShell → SignOut (4 steps) — changed: signOut, initAuth, useAuth
+  • BacktestingPage → SyncPendingLegalAcceptance (4 steps) — changed: initAuth, useAuth
+  • BacktestingPage → SignOut (4 steps) — changed: signOut, initAuth, useAuth
+  • ReferralPage → SyncPendingLegalAcceptance (4 steps) — changed: initAuth, useAuth
+  • AdminPartnerDetailPage → From (5 steps) — changed: initAuth, fetchProfile, useAuth
+  • ReferralPage → SignOut (4 steps) — changed: signOut, initAuth, useAuth
+  • SettingsPage → SyncPendingLegalAcceptance (4 steps) — changed: initAuth, useAuth
+... and 16 more

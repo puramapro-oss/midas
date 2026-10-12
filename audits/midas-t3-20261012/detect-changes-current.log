@@ -1,0 +1,34 @@
+Changes: 25 files, 141 symbols
+Affected processes: 13
+Risk level: high
+
+Changed symbols:
+  Const SYMBOL_TO_COINGECKO → src/app/api/cron/check-positions/route.ts
+  Property SOL → src/app/api/cron/check-positions/route.ts
+  Function GET → src/app/api/cron/check-positions/route.ts
+  Function GET → src/app/api/cron/monitor-crash/route.ts
+  Function POST → src/app/api/paper/trades/[id]/close/route.ts
+  Function publishHeartbeat → src/lib/agents/execution-agent-scoring.test.ts
+  Function analyzeExecution → src/lib/agents/execution-agent.ts
+  Property data → src/lib/agents/execution-agent.ts
+  Property timestamp → src/lib/agents/execution-agent.ts
+  Function analyzeRisk → src/lib/agents/risk-agent.ts
+  Function checkKillSwitch → src/lib/trading/execution-gates.ts
+  Function checkDecisionLatency → src/lib/trading/execution-gates.ts
+  Function checkPriceStaleness → src/lib/trading/execution-gates.ts
+  Property passed → src/lib/trading/execution-gates.ts
+  Property reason → src/lib/trading/execution-gates.ts
+... and 126 more
+
+Affected execution flows:
+  • POST → LogAudit (3 steps) — changed: executeTrade
+  • POST → BuildKey (4 steps) — changed: executeTrade
+  • Simulate → PctDrop (4 steps) — changed: simulate
+  • POST → FailResult (3 steps) — changed: executeTrade
+  • Simulate → Level1PositionSizing (3 steps) — changed: simulate
+  • Simulate → Level2ValidateStopLoss (3 steps) — changed: simulate
+  • Simulate → Level3TrailingStopReady (3 steps) — changed: simulate
+  • GET → FetchCoinGecko (3 steps) — changed: GET
+  • POST → CreateServiceClient (3 steps) — changed: executeTrade
+  • POST → FetchCoinGeckoOhlc (3 steps) — changed: POST
+... and 3 more

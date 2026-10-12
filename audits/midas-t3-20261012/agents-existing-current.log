@@ -1,0 +1,44 @@
+(node:31550) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/agents/execution-agent-scoring.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:31550) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+✔ Excellent R/R (>= 2.0) receives score >= 8 and bullish signal (8.294709ms)
+✔ Good R/R (1.5-2.0) receives score 5-7 and bullish signal (3.285958ms)
+✔ Poor R/R (< 1.5) receives score <= 4 and bearish signal (1.743292ms)
+✔ Labels candle-range slippage as a simulation assumption (1.517208ms)
+✔ Low volatility cannot justify a maker route or rebate without executable quotes (1.592125ms)
+✔ High candle volatility cannot promise an immediate executable market fill (1.869ms)
+✔ Returns complete data structure with all required fields (1.947541ms)
+✔ Publishes signals to agent-bus on successful analysis (2.650125ms)
+(node:31551) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/agents/risk-agent-shield-l1-l4.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ SHIELD approves a fully valid trade (all 9 levels pass) (8.596875ms)
+✔ SHIELD invariant: approved = criticalFailures===0 AND failedCount<=1 (4.05625ms)
+✔ L1 Drawdown Limit: blocks on excessive daily/weekly/total drawdown (critical) (6.018875ms)
+✔ L2 Position Size: respects regime limits (critical) (2.799584ms)
+✔ L3 Risk/Reward Ratio: enforces 2.0 minimum (high severity) (3.63325ms)
+✔ L4 Daily Limits: blocks when trade or position limits reached (high severity) (5.020625ms)
+(node:31552) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/agents/risk-agent-shield-l5-l9.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ L5 Market Regime: hard blocks crash, cautions on high volatility/strong bear (critical for crash) (9.841125ms)
+✔ L6 Spread Check: tolerates normal ranges, rejects extreme volatility (medium severity) (8.045417ms)
+✔ L7 Signal Quality: enforces minimum composite score and confidence (high severity) (3.393875ms)
+✔ L8 Anti-Manipulation: blocks likely manipulated markets (critical) (2.068083ms)
+✔ L9 Correlation Veto: blocks highly correlated trades (high severity) (3.009959ms)
+✔ SHIELD calculates correct max_position_size_pct based on regime and drawdown (3.845916ms)
+✔ SHIELD assigns correct risk_level based on failures (4.66075ms)
+✔ SHIELD returns correct AgentResult structure (2.515917ms)
+✔ SHIELD signal is neutral when approved, bearish when rejected (1.829125ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 139.8685

@@ -1,0 +1,20 @@
+(node:15536) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/paper-manual.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:15536) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+✔ a confirmed operation replays before reading a new quote or rerunning risk (40.557542ms)
+✔ changed intent and pending operation cannot produce another trade (3.533625ms)
+✔ a new operation preserves exact intent, observed timestamp and operation UUID (2.574167ms)
+✔ missing quote cannot create a paper trade (3.452375ms)
+✔ stale quote cannot create a paper trade (3.925208ms)
+✔ foreign quote cannot create a paper trade (3.629541ms)
+✔ missing UUID or explicit stop/target and invalid quote amounts fail before market access (1.929333ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 182.356667

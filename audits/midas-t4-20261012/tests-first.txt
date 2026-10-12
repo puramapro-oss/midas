@@ -1,0 +1,118 @@
+(node:44815) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/src/lib/trading/backtest-position-capital.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ closeTrade: capital moves by exactly netPnl, never by notional + netPnl (regression) (2.141209ms)
+✔ closeTrade: property — over N random open/close round-trips, capital delta always equals netPnl (fuzz, LCG seed=1337) (10.275833ms)
+(node:44816) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/src/lib/trading/backtest-position-closing.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✖ checkPositionClose: buy position hits stop loss (3.279292ms)
+✔ checkPositionClose: buy position hits take profit (0.113125ms)
+✔ checkPositionClose: buy position with trailing stop (above entry) (0.0675ms)
+✖ checkPositionClose: sell position hits stop loss (0.104916ms)
+✔ checkPositionClose: sell position hits take profit (0.053583ms)
+✔ closeTrade: winning trade increments consecutiveWins (0.13325ms)
+✔ closeTrade: losing trade increments consecutiveLosses (0.058667ms)
+✔ closeTrade: consecutive wins tracked correctly (0.075ms)
+✔ calculateEquity: no position returns capital (0.119292ms)
+✔ calculateEquity: buy position with profit increases equity (0.256416ms)
+✔ calculateEquity: sell position with profit increases equity (0.061209ms)
+✔ closeTrade: null position is handled gracefully (0.046959ms)
+(node:44817) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/src/lib/trading/backtest-position-opening.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ openTrade: opens buy position with correct slippage (3.668625ms)
+✔ openTrade: opens sell position with correct slippage (0.185583ms)
+✔ openTrade: zero priceDiff is rejected (fail-closed) (0.111458ms)
+✔ openTrade: position notional plus entry fee is capped by available capital (0.371792ms)
+(node:44818) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/src/lib/trading/backtest-stats.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ buildSummary: empty trades returns zero stats (0.566209ms)
+✔ buildSummary: winning + losing = total trades (0.166375ms)
+✔ buildSummary: win rate in [0, 100] (0.095292ms)
+✔ buildSummary: total PnL equals sum of trade PnLs (0.076625ms)
+✔ buildSummary: profit factor caps at 999 when no losses (0.063958ms)
+✔ buildSummary: profit factor calculated correctly with wins and losses (0.05175ms)
+✔ buildSummary: avg win and avg loss calculated correctly (0.057ms)
+✔ buildSummary: best and worst trades identified (0.056458ms)
+✔ buildSummary: total fees accumulated correctly (0.069833ms)
+✔ buildSummary: max consecutive wins and losses tracked (0.097917ms)
+✔ buildDrawdownCurve: empty equity curve returns empty array (0.053916ms)
+✔ buildDrawdownCurve: no drawdown when equity only increases (0.058375ms)
+✔ buildDrawdownCurve: drawdown calculated correctly (0.043125ms)
+✔ buildMonthlyReturns: empty trades returns empty array (0.071291ms)
+✔ buildMonthlyReturns: groups trades by month correctly (9.747583ms)
+✔ buildMonthlyReturns: counts winning and losing months (0.108167ms)
+(node:44819) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/src/lib/trading/recorded-performance.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ recorded performance uses net fees, true rolling periods and total gain/loss profit factor (2.468458ms)
+✔ undefined ratios stay null, simultaneous settlements do not invent an order, and invalid history fails (6.397292ms)
+✔ paper history paginates past a provider row cap without omitting fees or mixing accounts/modes (0.333458ms)
+✔ failed, partial, duplicate, oversized or changing history never becomes a successful empty report (0.347166ms)
+✔ CSV text cannot become a formula and quotes/newlines remain a single cell (0.12125ms)
+(node:44820) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/src/lib/trading/recorded-report.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ 120 closed positions plus open/failed positions: page differs from totals, CSV and JSON agree with independent 120*(10-2) (18.029459ms)
+✔ gross and already-net historical producers agree; unknown provenance fails without guessing (0.310208ms)
+✔ invalid units, dates, currencies and non-finite data cannot become totals (0.477834ms)
+✔ period uses close date, explicit UTC boundaries, date-only end includes the full day (0.305958ms)
+✔ undefined empty metrics stay null and pagination rejects ambiguous parameters (0.198375ms)
+ℹ tests 44
+ℹ suites 0
+ℹ pass 42
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 131.398833
+
+✖ failing tests:
+
+test at src/lib/trading/backtest-position-closing.test.ts:60:1
+✖ checkPositionClose: buy position hits stop loss (3.279292ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  48500 !== 49000
+
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/src/lib/trading/backtest-position-closing.test.ts:79:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 48500,
+    expected: 49000,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at src/lib/trading/backtest-position-closing.test.ts:137:1
+✖ checkPositionClose: sell position hits stop loss (0.104916ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  51500 !== 51000
+
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/src/lib/trading/backtest-position-closing.test.ts:156:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 51500,
+    expected: 51000,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

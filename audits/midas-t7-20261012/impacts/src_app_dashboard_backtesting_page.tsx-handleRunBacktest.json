@@ -1,0 +1,11 @@
+{
+  "error": "Target 'handleRunBacktest' not found",
+  "target": {
+    "name": "handleRunBacktest"
+  },
+  "direction": "upstream",
+  "impactedCount": null,
+  "risk": "UNKNOWN"
+}
+
+  GitNexus Impact (1.6.12)

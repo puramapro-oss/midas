@@ -1,0 +1,32 @@
+[
+  {
+    "path": "supabase/migrations/20261011153000_atomic_paper_execution.sql",
+    "source_commit": "e3ae5f817bcd1a5d543f09b7da9691e862fcd42e",
+    "equal": true,
+    "sha256": "f574051f7001cca04385d499be93612de0b8a2290555b165c8045d2069eacefe"
+  },
+  {
+    "path": "supabase/migrations/20261011194000_atomic_paper_observation.sql",
+    "source_commit": "e3ae5f817bcd1a5d543f09b7da9691e862fcd42e",
+    "equal": true,
+    "sha256": "3874fd09107cfa8dbb3421a7d3549c35bdb629e36c3a2228101e0a27a98e11db"
+  },
+  {
+    "path": "tests/paper/package.json",
+    "source_commit": "d66d47c231123f427a0b423a10991ce98c87e25e",
+    "equal": true,
+    "sha256": "10c1888f12ac27c1a9f415eccd27c20f39e895d4ec47d7d030e270611a8cad24"
+  },
+  {
+    "path": "tests/paper/package-lock.json",
+    "source_commit": "d66d47c231123f427a0b423a10991ce98c87e25e",
+    "equal": true,
+    "sha256": "d0fe5d41a3f6a0ae9b510e1f73783562131edf58ffd908e1aa2930575e1e0ca3"
+  },
+  {
+    "path": "tests/paper/.gitignore",
+    "source_commit": "d66d47c231123f427a0b423a10991ce98c87e25e",
+    "equal": true,
+    "sha256": "4d56952b0fb13bf8f9b6c13a6d4c34a075bac3af447636a1df4335d7576e2f97"
+  }
+]

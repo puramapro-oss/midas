@@ -6,7 +6,6 @@
 // =============================================================================
 
 import { createExchangeClient } from '@/lib/exchange/ccxt-client';
-import { getBalance } from '@/lib/exchange/helpers';
 import { normalizeQuantity } from '@/lib/trading/execution-safety';
 import type { Exchange } from 'ccxt';
 import type { AuditSink } from '../audit.ts';
@@ -15,7 +14,8 @@ import { BrokerConnectionError, BrokerPrecisionError, BrokerValidationError } fr
 import { generateClientOrderId, type IdempotencyStore } from '../idempotency.ts';
 import { PaperOrderEngine } from '../paper-engine.ts';
 import { createBrokerRateLimiter } from '../rate-limiter.ts';
-import { withRetry, type WithRetryOptions } from '../retry.ts';
+import { createSingleFlight } from '../../cache/single-flight.ts';
+import { BrokerError } from '../errors.ts';
 import type {
   AccountSnapshot,
   BrokerConnector,
@@ -30,14 +30,30 @@ import { mapCcxtError } from './ccxt-errors.ts';
 import type { FillPlanner } from './mock.ts';
 import { DEFAULT_FILL_PLANNER } from './mock.ts';
 
-/** Retries on ccxt failures mapped to our typed taxonomy, never on a raw ccxt error. */
-function withBinanceRetry<T>(fn: (attempt: number) => Promise<T>, options?: WithRetryOptions): Promise<T> {
-  return withRetry(
-    (attempt) => fn(attempt).catch((error: unknown) => {
-      throw mapCcxtError(error);
-    }),
-    options,
-  );
+/** CCXT does not expose a reliable per-call abort here. Bound the local read,
+ * reject late completion, and never retry an ambiguous or refused response. */
+async function withBinanceRetry<T>(fn: () => Promise<T>, signal: AbortSignal, timeoutMs = 10_000): Promise<T> {
+  if (signal.aborted) throw new BrokerError('BROKER_CANCELLED', 'Broker read cancelled', false);
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  let abort: () => void = () => {};
+  try {
+    return await Promise.race([Promise.resolve().then(fn).catch((error: unknown) => { throw mapCcxtError(error); }),
+      new Promise<never>((_, reject) => {
+        abort = () => reject(new BrokerError('BROKER_CANCELLED', 'Broker read cancelled', false));
+        signal.addEventListener('abort', abort, { once: true });
+        timer = setTimeout(() => reject(new BrokerError('BROKER_READ_UNKNOWN', 'Broker read timeout; result unknown', false)), timeoutMs);
+      }),
+    ]);
+  } finally { clearTimeout(timer); signal.removeEventListener('abort', abort); }
+}
+
+function validBalance(value: unknown): boolean {
+  if (!value || typeof value !== 'object') return false;
+  const balance = value as Record<string, unknown>;
+  return ['free', 'used', 'total'].every(key => {
+    const amounts = balance[key];
+    return amounts && typeof amounts === 'object' && !Array.isArray(amounts) && Object.values(amounts).every(n => typeof n === 'number' && Number.isFinite(n) && n >= 0);
+  });
 }
 
 export interface BinanceConnectorOptions {
@@ -45,6 +61,7 @@ export interface BinanceConnectorOptions {
   auditSink?: AuditSink;
   idempotencyStore?: IdempotencyStore;
   fillPlanner?: FillPlanner;
+  timeoutMs?: number;
 }
 
 export class BinanceConnector implements BrokerConnector {
@@ -52,12 +69,19 @@ export class BinanceConnector implements BrokerConnector {
   private readonly credentials: BinanceCredentials;
   private client: Exchange | null = null;
   private connected = false;
+  private readsBlocked = false;
+  private lifecycle = new AbortController();
+  private generation = 0;
+  private readonly coalesce = createSingleFlight();
   private readonly disconnectHandlers: DisconnectHandler[] = [];
   private readonly engine: PaperOrderEngine;
   private readonly fillPlanner: FillPlanner;
   private readonly options: BinanceConnectorOptions;
 
   constructor(rawCredentials: unknown, options: BinanceConnectorOptions) {
+    if (options.timeoutMs !== undefined && (!Number.isFinite(options.timeoutMs) || options.timeoutMs < 1 || options.timeoutMs > 30_000)) {
+      throw new BrokerValidationError('Invalid read timeout');
+    }
     this.options = options;
     this.credentials = validateCredentials('binance', rawCredentials);
     if (!this.credentials.testnet) {
@@ -82,12 +106,25 @@ export class BinanceConnector implements BrokerConnector {
     return this.client;
   }
 
+  private async boundedRead<T>(load: () => Promise<T>, signal: AbortSignal): Promise<T> {
+    if (signal.aborted) throw Object.assign(new BrokerError('BROKER_CANCELLED', 'Broker read cancelled before send', false), { state: 'cancelled', phases: ['cancelled'] });
+    if (this.readsBlocked) throw Object.assign(new BrokerError('BROKER_RATE_LIMIT', 'Binance reads paused after provider throttle; Retry-After unavailable', false), { state: 'failed', phases: ['failed'] });
+    try { return await withBinanceRetry(load, signal, this.options.timeoutMs); }
+    catch (error) {
+      if (error instanceof BrokerError) {
+        if (error.code === 'BROKER_RATE_LIMIT') this.readsBlocked = true;
+        const state = ['BROKER_READ_UNKNOWN', 'BROKER_TIMEOUT', 'BROKER_CONNECTION', 'BROKER_UNKNOWN'].includes(error.code) ? 'unknown' : error.code === 'BROKER_CANCELLED' ? 'cancelled' : 'failed';
+        throw Object.assign(new BrokerError(error.code, error.message, false), { state, phases: ['sent', state] });
+      }
+      throw new BrokerError('BROKER_READ_UNKNOWN', 'Broker read result unknown', false);
+    }
+  }
+
   async validateCredentials(): Promise<void> {
     const client = this.ensureClient();
-    // Direct fetchBalance (not the helpers.ts testConnection bool-swallow): we
-    // need the real ccxt error mapped+retried, not a flattened true/false that
-    // would mislabel a transient network blip as bad credentials.
-    await withBinanceRetry(() => client.fetchBalance());
+    const signal = this.lifecycle.signal;
+    const balance = await this.coalesce(`account:${this.generation}`, () => this.boundedRead(() => client.fetchBalance(), signal));
+    if (!validBalance(balance)) throw new BrokerValidationError('Invalid Binance balances');
     await this.options.auditSink?.record({
       type: 'credentials_validated',
       brokerKind: 'binance',
@@ -98,11 +135,20 @@ export class BinanceConnector implements BrokerConnector {
   }
 
   async connect(): Promise<void> {
+    this.lifecycle.abort();
+    this.lifecycle = new AbortController();
+    const generation = ++this.generation;
+    this.connected = false;
+    this.client = null;
     await this.validateCredentials();
+    if (generation !== this.generation) throw new BrokerConnectionError('Connection superseded');
     this.connected = true;
   }
 
   async disconnect(): Promise<void> {
+    ++this.generation;
+    this.lifecycle.abort();
+    this.client = null;
     this.connected = false;
     for (const handler of this.disconnectHandlers) handler('manual_disconnect');
   }
@@ -117,26 +163,16 @@ export class BinanceConnector implements BrokerConnector {
 
   async getAccountSnapshot(): Promise<AccountSnapshot> {
     if (!this.connected) throw new BrokerConnectionError();
-    const client = this.ensureClient();
-    const balance = await withBinanceRetry(() => getBalance(client));
-    const currencies = new Set([...Object.keys(balance.total), ...Object.keys(balance.free), ...Object.keys(balance.used)]);
-    return {
-      brokerKind: 'binance',
-      accountId: this.credentials.apiKey.slice(0, 6),
-      balances: [...currencies].map((currency) => ({
-        currency,
-        free: balance.free[currency] ?? 0,
-        used: balance.used[currency] ?? 0,
-        total: balance.total[currency] ?? 0,
-      })),
-      equity: balance.totalUsd,
-      timestamp: Date.now(),
-    };
+    // The shared numeric equity contract lacks a reliable valuation currency.
+    // Preserve native balances in CCXT; never value USDT/USDC at USD parity.
+    throw new BrokerValidationError('Binance account equity unavailable: verified valuation currency contract required');
   }
 
   private async loadMarket(symbol: string) {
     const client = this.ensureClient();
-    await withBinanceRetry(() => client.loadMarkets());
+    const signal = this.lifecycle.signal; const generation = this.generation;
+    await this.coalesce(`markets:${generation}`, () => this.boundedRead(() => client.loadMarkets(), signal));
+    if (generation !== this.generation || signal.aborted) throw new BrokerConnectionError('Market read superseded');
     const market = client.markets?.[symbol];
     if (!market) throw new BrokerValidationError(`Symbole inconnu: ${symbol}`);
     return { client, market };
@@ -159,16 +195,16 @@ export class BinanceConnector implements BrokerConnector {
   async getMarketSnapshot(symbol: string): Promise<MarketSnapshot> {
     if (!this.connected) throw new BrokerConnectionError();
     const client = this.ensureClient();
-    const ticker = await withBinanceRetry(() => client.fetchTicker(symbol));
-    const last = Number(ticker.last ?? 0);
-    if (!Number.isFinite(last) || last <= 0) throw new BrokerConnectionError('Ticker Binance invalide');
-    return {
-      symbol,
-      bid: Number(ticker.bid ?? last),
-      ask: Number(ticker.ask ?? last),
-      last,
-      timestamp: Date.now(),
-    };
+    const signal = this.lifecycle.signal; const generation = this.generation;
+    const ticker = await this.coalesce(`ticker:${generation}:${symbol}`, () => this.boundedRead(() => client.fetchTicker(symbol), signal));
+    if (generation !== this.generation || signal.aborted) throw new BrokerConnectionError('Market read superseded');
+    const { last, bid, ask, timestamp } = ticker;
+    if (ticker.symbol !== symbol || typeof last !== 'number' || typeof bid !== 'number' || typeof ask !== 'number' ||
+      ![last, bid, ask].every(n => Number.isFinite(n) && n > 0) || bid > ask || typeof timestamp !== 'number' ||
+      !Number.isSafeInteger(timestamp) || timestamp < Date.now() - 120_000 || timestamp > Date.now() + 5000) {
+      throw new BrokerValidationError('Invalid, mismatched or stale Binance ticker');
+    }
+    return { symbol, bid, ask, last, timestamp };
   }
 
   async placeOrder(request: OrderRequest): Promise<OrderResult> {

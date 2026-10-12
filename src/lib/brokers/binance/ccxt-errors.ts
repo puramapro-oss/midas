@@ -50,11 +50,11 @@ export function mapCcxtError(error: unknown): BrokerError {
     error instanceof ccxt.InsufficientFunds ||
     error instanceof ccxt.OrderNotFound
   ) {
-    return new BrokerValidationError(error.message);
+    return new BrokerValidationError('Requête Binance refusée');
   }
 
   if (error instanceof Error) {
-    return new BrokerError('BROKER_UNKNOWN', error.message, false);
+    return new BrokerError('BROKER_UNKNOWN', 'Résultat Binance inconnu', false);
   }
 
   return new BrokerError('BROKER_UNKNOWN', 'Erreur Binance inconnue', false);

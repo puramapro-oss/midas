@@ -110,14 +110,14 @@ test('openTrade: zero priceDiff is rejected (fail-closed)', () => {
   };
   const candle = createCandle(50000);
 
-  openTrade(state, signal, candle, defaultConfig);
+  openTrade(state, signal, candle, { ...defaultConfig, stop_loss_pct: 0 });
 
   // Should not open position
   assert.equal(state.position, null);
   assert.equal(state.totalFees, 0);
 });
 
-test('openTrade: insufficient capital is rejected', () => {
+test('openTrade: position notional plus entry fee is capped by available capital', () => {
   const state = createState();
   state.capital = 100; // Limited capital
 
@@ -133,6 +133,6 @@ test('openTrade: insufficient capital is rejected', () => {
 
   openTrade(state, signal, candle, defaultConfig);
 
-  // Should not open position (position cost exceeds capital)
-  assert.equal(state.position, null);
+  assert.ok(state.position);
+  assert.ok(state.position.entryPrice * state.position.quantity + state.position.entryFee <= 100 + 1e-9);
 });

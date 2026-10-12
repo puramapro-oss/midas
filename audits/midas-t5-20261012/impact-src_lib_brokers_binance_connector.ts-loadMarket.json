@@ -1,0 +1,67 @@
+{
+  "target": {
+    "id": "Method:src/lib/brokers/binance/connector.ts:BinanceConnector.loadMarket#1",
+    "name": "loadMarket",
+    "type": "Method",
+    "filePath": "src/lib/brokers/binance/connector.ts"
+  },
+  "direction": "upstream",
+  "impactedCount": 3,
+  "risk": "LOW",
+  "riskSharedAxes": "LOW",
+  "riskScale": {
+    "comparableAcrossKinds": true,
+    "unusedAxes": []
+  },
+  "epistemic": "exact",
+  "summary": {
+    "direct": 2,
+    "processes_affected": 0,
+    "modules_affected": 1
+  },
+  "byDepthCounts": {
+    "1": 2,
+    "2": 1
+  },
+  "affected_processes": [],
+  "affected_modules": [
+    {
+      "name": "Brokers",
+      "hits": 3,
+      "impact": "direct"
+    }
+  ],
+  "byDepth": {
+    "1": [
+      {
+        "depth": 1,
+        "id": "Method:src/lib/brokers/binance/connector.ts:BinanceConnector.getSymbolInfo#1",
+        "name": "getSymbolInfo",
+        "filePath": "src/lib/brokers/binance/connector.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": []
+      },
+      {
+        "depth": 1,
+        "id": "Method:src/lib/brokers/binance/connector.ts:BinanceConnector.placeOrder#1",
+        "name": "placeOrder",
+        "filePath": "src/lib/brokers/binance/connector.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": []
+      }
+    ],
+    "2": [
+      {
+        "depth": 2,
+        "id": "Method:src/lib/brokers/binance/connector.ts:BinanceConnector.closePosition#1",
+        "name": "closePosition",
+        "filePath": "src/lib/brokers/binance/connector.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": []
+      }
+    ]
+  }
+}

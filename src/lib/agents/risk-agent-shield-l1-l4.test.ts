@@ -181,14 +181,16 @@ test('L3 Risk/Reward Ratio: enforces 2.0 minimum (high severity)', async (_t) =>
   assert.equal(riskData.checks[2].passed, false);
   assert.ok(riskData.checks[2].message.includes('1.50'));
 
-  // Zero risk (SL = entry) → ratio = 0
+  // Zero risk (SL = entry) is invalid before the nine-level calculation.
   result = await analyzeRisk(riskParams({
     entry_price: 50000,
     stop_loss: 50000,
     take_profit: 52000,
   }));
   riskData = result.data as RiskData;
-  assert.equal(riskData.checks[2].passed, false);
+  assert.equal(riskData.approved, false);
+  assert.equal(riskData.checks.length, 1);
+  assert.equal(riskData.critical_failures, 1);
 });
 
 test('L4 Daily Limits: blocks when trade or position limits reached (high severity)', async (_t) => {

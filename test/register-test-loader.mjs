@@ -33,6 +33,12 @@ function firstExistingCandidate(baseUrl) {
 
 registerHooks({
   resolve(specifier, context, nextResolve) {
+    // Shared test-only adapter delivered by T5 in register-market-tests.mjs.
+    // Node ESM needs the extension; keep the production Next imports unchanged.
+    if (specifier === 'next/server' || specifier === 'next/headers') {
+      return nextResolve(`${specifier}.js`, context);
+    }
+
     // Strip query parameters for file resolution, but preserve them in the final URL
     const queryIndex = specifier.indexOf('?');
     const bareSpecifier = queryIndex === -1 ? specifier : specifier.slice(0, queryIndex);

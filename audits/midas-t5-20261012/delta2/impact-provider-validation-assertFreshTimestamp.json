@@ -1,0 +1,9 @@
+{
+  "error": "Target 'assertFreshTimestamp' not found",
+  "target": {
+    "name": "assertFreshTimestamp"
+  },
+  "direction": "upstream",
+  "impactedCount": null,
+  "risk": "UNKNOWN"
+}

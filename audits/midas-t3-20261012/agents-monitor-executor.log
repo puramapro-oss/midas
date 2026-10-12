@@ -1,0 +1,47 @@
+(node:6613) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/agents/execution-agent-invalid.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:6613) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+✔ the execution agent publishes a simulation without executable price, route or invented rebate (11.342542ms)
+✔ invalid market or numeric evidence does not yield an execution-ready signal (3.012ms)
+(node:6614) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/agents/risk-agent-invalid.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ valid input still runs all nine existing shield levels (1.919209ms)
+✔ invalid numeric, direction, counts and candles never approve or compute a fictitious risk (0.415625ms)
+(node:6615) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/trade-executor.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:6615) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+✔ a decision blocked by simulation never reaches paper execution, and clears the lock (19.174958ms)
+✔ a passing simulation executes the paper trade and leaves the successful audit to atomic persistence (3.122125ms)
+✔ a duplicate submission is rejected before simulation runs, and never double-executes (4.143875ms)
+✔ a hold decision is never subject to the idempotency gate (nothing to deduplicate) (3.036125ms)
+✔ a thrown error from the simulation pipeline clears the lock and returns a safe failure result (2.266333ms)
+✔ an unconfirmed persistence result retains the pair guard for reconciliation (2.406333ms)
+✔ checkIdempotency throwing (store outage) fails closed — never executes a trade (2.333417ms)
+✔ a concurrent decision for the SAME user (different pair) is rejected before simulation runs, and releases the idempotency slot (2.474ms)
+✔ the decision lock is released exactly once after a successful execution (no permanent hold) (2.038041ms)
+(node:6616) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/trade-monitor.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:6616) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+✔ fresh observed price and owner are passed to the atomic RPC wrapper (14.723709ms)
+✔ two positions on one market share one observed quote (3.357875ms)
+✔ live rows cannot reach paper persistence (2.037083ms)
+✔ a cross-account row fails the inventory before fetching quotes (2.527292ms)
+✔ a truncated inventory cannot be reported as completely checked (1.715125ms)
+✔ unconfirmed persistence for one position does not stop its neighbour (2.118042ms)
+✔ reconciled closes add no new action and missing account is rejected (1.841958ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 126.578958

@@ -1,0 +1,15 @@
+{
+  "positions": 120,
+  "displayed": 10,
+  "gross": 1200,
+  "fees": 240,
+  "net": 960,
+  "currency": "USDT",
+  "asOf": "2026-10-12T00:00:00.000Z",
+  "sameFixture": "synthetic-history.mjs",
+  "paperHandler": "PASS",
+  "jsonHandler": "PASS",
+  "csvHandler": "PASS",
+  "pdfText": "PASS",
+  "screen": "NOT_TESTED_T7"
+}

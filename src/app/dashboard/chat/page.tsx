@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import {
   Sparkles,
   User,
@@ -43,75 +43,69 @@ export default function ChatPage() {
   const [loading, setLoading] = useState(false);
   const [activeConv, setActiveConv] = useState<string | null>(null);
   const [sidebarOpen, setSidebarOpen] = useState(true);
-  const [questionsUsed, setQuestionsUsed] = useState(0);
-  const [questionsLimit, setQuestionsLimit] = useState(5);
+  const [questionsUsed, setQuestionsUsed] = useState<number | null>(null);
+  const [questionsLimit, setQuestionsLimit] = useState<number | null>(null);
+  const [sendError, setSendError] = useState<string | null>(null);
+  const requestRef = useRef<AbortController | null>(null);
+  const reduceMotion = useReducedMotion();
+  useEffect(() => () => { requestRef.current?.abort(); requestRef.current = null; }, []);
   const [conversations, _setConversations] = useState<ConversationItem[]>([]);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-  }, [messages]);
+    messagesEndRef.current?.scrollIntoView?.({ behavior: reduceMotion ? 'instant' : 'smooth' });
+  }, [messages, reduceMotion]);
 
   const formatTime = (d: Date) =>
     d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
 
   const handleSend = async () => {
-    if (!input.trim() || loading) return;
-
+    if (!input.trim() || requestRef.current) return;
     const text = input.trim();
-    const userMessage: ChatMessage = {
-      id: `msg-${Date.now()}`,
-      role: 'user',
-      content: text,
-      timestamp: formatTime(new Date()),
-    };
-
-    setMessages((prev) => [...prev, userMessage]);
-    setInput('');
+    const controller = new AbortController();
+    requestRef.current = controller;
+    const timer = setTimeout(() => controller.abort(), 45_000);
     setLoading(true);
-
+    setSendError(null);
+    setQuestionsUsed(null); setQuestionsLimit(null);
     try {
-      const res = await fetch('/api/chat', {
-        method: 'POST',
+      const res = await fetch('/api/chat', { method: 'POST', signal: controller.signal,
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          message: text,
-          conversationId: activeConv ?? undefined,
-        }),
-      });
-      const data = await res.json();
+        body: JSON.stringify({ message: text, conversationId: activeConv ?? undefined }) });
+      if (requestRef.current !== controller) return;
       if (!res.ok) {
         if (res.status === 429) {
-          setQuestionsUsed(data.used ?? questionsLimit);
-          setQuestionsLimit(data.limit ?? questionsLimit);
+          const limits = await res.json().catch(() => null);
+          if (requestRef.current !== controller) return;
+          if (Number.isSafeInteger(limits?.used) && limits.used >= 0 && Number.isSafeInteger(limits?.limit) && limits.limit > 0) {
+            setQuestionsUsed(limits.used); setQuestionsLimit(limits.limit);
+          }
         }
-        throw new Error(data?.error || 'Erreur réseau');
+        throw new Error(res.status === 401 ? 'Session expirée. Reconnecte-toi.' : res.status === 403 ? 'Accès refusé.' : res.status === 429 ? 'Limite atteinte. Patiente avant de réessayer.' : 'Assistant indisponible. Aucune réponse confirmée.');
       }
-      if (data.conversationId && !activeConv) setActiveConv(data.conversationId);
-      setMessages((prev) => [
-        ...prev,
-        {
-          id: `msg-${Date.now() + 1}`,
-          role: 'assistant',
-          content: data.response ?? 'Réponse vide.',
-          timestamp: formatTime(new Date()),
-        },
-      ]);
-      setQuestionsUsed((p) => p + 1);
+      const data = await res.json();
+      if (typeof data?.response !== 'string' || !data.response.trim() || typeof data.conversationId !== 'string'
+        || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(data.conversationId)
+        || (activeConv && data.conversationId !== activeConv)) throw new Error('Réponse non vérifiable.');
+      if (requestRef.current !== controller) return;
+      setActiveConv(data.conversationId);
+      const stamp = formatTime(new Date());
+      setMessages((previous) => [...previous,
+        { id: crypto.randomUUID(), role: 'user', content: text, timestamp: stamp },
+        { id: crypto.randomUUID(), role: 'assistant', content: data.response, timestamp: stamp }]);
+      setInput((current) => current.trim() === text ? '' : current);
     } catch (err) {
-      const msg = err instanceof Error ? err.message : 'Erreur inconnue';
-      setMessages((prev) => [
-        ...prev,
-        {
-          id: `msg-err-${Date.now()}`,
-          role: 'assistant',
-          content: `⚠️ ${msg}`,
-          timestamp: formatTime(new Date()),
-        },
-      ]);
+      if (requestRef.current !== controller) return;
+      setSendError((err instanceof Error && !controller.signal.aborted ? err.message : 'Connexion interrompue ou délai dépassé.') + ' Ton texte est conservé. Aucun renvoi automatique ; une demande interrompue peut avoir été reçue.');
     } finally {
-      setLoading(false);
+      clearTimeout(timer);
+      if (requestRef.current === controller) { requestRef.current = null; setLoading(false); }
     }
+  };
+
+  const newConversation = () => {
+    requestRef.current?.abort(); requestRef.current = null;
+    setLoading(false); setMessages([]); setActiveConv(null); setSendError(null);
   };
 
   const handleSuggestedQuestion = (question: string) => {
@@ -119,14 +113,14 @@ export default function ChatPage() {
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === 'Enter' && !e.shiftKey) {
+    if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
       e.preventDefault();
       handleSend();
     }
   };
 
   return (
-    <div className="flex h-[calc(100vh-8rem)] rounded-2xl border border-white/[0.06] bg-white/[0.02] backdrop-blur-xl overflow-hidden" data-testid="chat-page">
+    <div className="flex h-[calc(100dvh-8rem)] min-h-80 rounded-2xl border border-white/[0.06] bg-white/[0.02] backdrop-blur-xl overflow-hidden" data-testid="chat-page">
       <ChatSidebar
         sidebarOpen={sidebarOpen}
         conversations={conversations}
@@ -134,6 +128,7 @@ export default function ChatPage() {
         questionsUsed={questionsUsed}
         questionsLimit={questionsLimit}
         onSetActiveConv={setActiveConv}
+        onNewConversation={newConversation}
       />
 
       {/* Chat Area */}
@@ -145,6 +140,7 @@ export default function ChatPage() {
               onClick={() => setSidebarOpen((prev) => !prev)}
               className="hidden md:flex items-center justify-center w-8 h-8 rounded-lg hover:bg-white/[0.04] text-white/40 hover:text-white/60 transition-colors"
               data-testid="toggle-sidebar"
+              aria-label="Afficher ou masquer l’historique" aria-expanded={sidebarOpen}
             >
               <ChevronLeft className={cn('h-4 w-4 transition-transform', !sidebarOpen && 'rotate-180')} />
             </button>
@@ -154,16 +150,14 @@ export default function ChatPage() {
               </div>
               <div>
                 <h2 className="text-sm font-semibold text-white">MIDAS AI</h2>
-                <p className="text-[10px] text-emerald-400 flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.5)]" />
-                  En ligne
-                </p>
+                <p className="text-xs text-white/60">Assistant pédagogique · disponibilité vérifiée à l’envoi</p>
               </div>
             </div>
           </div>
           <button
-            className="flex items-center justify-center w-8 h-8 rounded-lg hover:bg-white/[0.04] text-white/30 hover:text-red-400 transition-colors"
+            className="flex items-center justify-center w-8 h-8 rounded-lg hover:bg-white/[0.04] text-white/60 hover:text-red-400 transition-colors"
             data-testid="clear-chat-button"
+            aria-label="Effacer l’affichage local et commencer une conversation" onClick={newConversation}
           >
             <Trash2 className="h-4 w-4" />
           </button>
@@ -171,12 +165,12 @@ export default function ChatPage() {
 
         <AIDisclosure
           appName="MIDAS"
-          extra="Les analyses et signaux ne constituent pas un conseil en investissement."
-          className="px-4 py-2 text-[10px] text-white/30 border-b border-white/[0.04] text-center"
+          extra="Échanges pédagogiques uniquement. Mémoire personnalisée indisponible ; aucune action financière."
+          className="px-4 py-2 text-xs text-white/60 border-b border-white/[0.04] text-center"
         />
 
         {/* Messages */}
-        <div className="flex-1 overflow-y-auto px-4 py-4 space-y-4" data-testid="messages-area">
+        <div className="flex-1 overflow-y-auto px-4 py-4 space-y-4" data-testid="messages-area" role="log" aria-label="Messages confirmés" aria-live="polite">
           {messages.map((msg, index) => (
             <motion.div
               key={msg.id}
@@ -211,8 +205,8 @@ export default function ChatPage() {
                     : 'bg-white/[0.04] border border-white/[0.06] text-white/80'
                 )}
               >
-                <div className="whitespace-pre-wrap">{msg.content}</div>
-                <p className="text-[10px] text-white/20 mt-2 text-right">
+                <div className="whitespace-pre-wrap break-words">{msg.content}</div>
+                <p className="text-xs text-white/60 mt-2 text-right">
                   {msg.timestamp}
                 </p>
               </div>
@@ -259,6 +253,7 @@ export default function ChatPage() {
           </div>
         )}
 
+        {sendError && <p role="alert" className="mx-4 p-3 border border-amber-500/30 rounded-xl text-sm text-amber-100">{sendError}</p>}
         <ChatInput
           input={input}
           loading={loading}

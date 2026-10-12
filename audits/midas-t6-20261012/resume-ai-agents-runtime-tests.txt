@@ -1,0 +1,348 @@
+(node:41325) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/src/lib/agents/agent-bus.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:41325) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+✔ readAllHeartbeats — missing/expired heartbeat returns stopped (6.536334ms)
+✔ readAllHeartbeats — Redis error during read returns status: error (1.248958ms)
+✔ readRecentSignals — drops malformed JSON entries (1.061125ms)
+✔ publishSignal — verifies ltrim bounds (SIGNAL_MAX) (0.970166ms)
+✔ publishHeartbeat — silent catch doesnt hide valid heartbeat (1.055583ms)
+✔ readRecentSignals — returns empty array on Redis error (1.01325ms)
+(node:41326) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/src/lib/agents/calendar-agent.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:41326) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+✔ calendar-agent: network failure returns neutral + low confidence + honest reasoning (6.982833ms)
+✔ calendar-agent: empty events array returns neutral + clear reasoning (1.676792ms)
+✔ calendar-agent: malformed event (missing fields) does not crash (2.187875ms)
+✔ calendar-agent: successful fetch with bullish event returns bullish signal (1.58575ms)
+✔ calendar-agent: unlock event returns bearish/neutral signal (1.698791ms)
+(node:41327) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/src/lib/agents/defi-agent.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ defi-agent: all data sources fail returns neutral + low confidence (8600.477959ms)
+✔ defi-agent: malformed TVL data (missing fields) does not crash (10.132792ms)
+✔ defi-agent: empty array responses return neutral (1.489291ms)
+✔ defi-agent: TVL increasing returns bullish signal (2.404125ms)
+✔ defi-agent: TVL decreasing returns bearish signal (1.218ms)
+✔ defi-agent: HTTP error returns neutral + low confidence (0.978ms)
+(node:41621) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/src/lib/agents/execution-agent-scoring.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:41621) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+✔ Excellent R/R (>= 2.0) receives score >= 8 and bullish signal (4.375959ms)
+✔ Good R/R (1.5-2.0) receives score 5-7 and bullish signal (1.2595ms)
+✔ Poor R/R (< 1.5) receives score <= 4 and bearish signal (0.997959ms)
+✔ Estimates slippage from recent volatility (high - low) (0.91225ms)
+✔ Recommends maker order for favorable conditions (low volatility, wide spread) (1.293125ms)
+✔ Recommends market order for urgent conditions (high volatility, tight spread) (1.08325ms)
+✔ Returns complete data structure with all required fields (1.023583ms)
+✔ Publishes signals to agent-bus on successful analysis (1.001875ms)
+(node:41623) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/src/lib/agents/execution-agent-validation.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:41623) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+✔ HOLD action returns neutral signal with confidence 1.0 (4.431916ms)
+✔ Insufficient candles (<5) returns low confidence with warning (1.588333ms)
+✔ Rejects BUY with invalid SL/TP (SL >= entry or TP <= entry) (1.274875ms)
+✔ Rejects SELL with invalid SL/TP (SL <= entry or TP >= entry) (1.146417ms)
+✔ Validates correct BUY parameters and computes R/R (1.122667ms)
+✔ Validates correct SELL parameters and computes R/R (1.415833ms)
+(node:41626) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/src/lib/agents/macro-agent.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ macro-agent: all data sources fail returns neutral + low confidence (8594.508375ms)
+✔ macro-agent: malformed Fear & Greed response does not crash (10.318834ms)
+✔ macro-agent: Fear & Greed extreme fear returns bullish (contrarian) (1.494708ms)
+✔ macro-agent: Fear & Greed extreme greed returns bearish (contrarian) (1.823792ms)
+✔ macro-agent: high 10Y yields add bearish pressure (1.267ms)
+✔ macro-agent: HTTP error on one source uses available data (0.990084ms)
+✔ macro-agent: empty FRED CSV returns null (0.88325ms)
+(node:41893) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/src/lib/agents/memory-agent.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:41893) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+✔ memory-agent: DB failure (7.155959ms)
+✔ memory-agent: empty history (1.284042ms)
+✔ memory-agent: high winrate is not a bullish permission (0.986583ms)
+✔ memory-agent: low winrate is not a bearish permission (0.811542ms)
+✔ memory-agent: null and undefined PnL are never converted to zero (0.783083ms)
+✔ memory-agent: small sample is not predictive confidence (0.725417ms)
+✔ memory-agent: query throws (0.732541ms)
+(node:41894) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/src/lib/agents/memory-history.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ two accounts and modes return only their own rows, including resumed lookup (1.363458ms)
+✔ missing identity/mode, foreign row, unknown provenance, truncation and DB failure are explicit (1.019917ms)
+(node:41895) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/src/lib/agents/onchain-agent.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:41895) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+✔ onchain-agent: all data sources fail returns neutral + low confidence (31.067167ms)
+✔ onchain-agent: partial data available produces valid result (3.293708ms)
+✔ onchain-agent: extreme funding rate produces bearish signal (3.400875ms)
+✔ onchain-agent: whale accumulation produces bullish signal (2.780375ms)
+✔ onchain-agent: malformed whale data does not crash (2.54375ms)
+Pattern detection error: Error: Pattern detection error
+    at detectAdvancedPatterns (file:///Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/src/lib/agents/pattern-agent.test.ts:147:15)
+    at analyzePatterns (file:///Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/src/lib/agents/pattern-agent.ts?case=6:300:24)
+    at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/src/lib/agents/pattern-agent.test.ts:163:24)
+    at async Test.run (node:internal/test_runner/test:1409:7)
+    at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+(node:41896) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/src/lib/agents/pattern-agent.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:41896) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+✔ pattern-agent: insufficient candles (<50) returns neutral + 0 confidence + error (7.069167ms)
+✔ pattern-agent: exactly 50 candles produces valid result (2.753375ms)
+✔ pattern-agent: malformed candles (NaN, undefined) do not crash (2.5235ms)
+✔ pattern-agent: strong uptrend produces bullish signal (2.28425ms)
+✔ pattern-agent: strong downtrend produces bearish signal (2.601959ms)
+✔ pattern-agent: detectAdvancedPatterns throws does not crash (2.636083ms)
+✔ pattern-agent: flat market produces neutral signal (2.075458ms)
+(node:41897) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/src/lib/agents/risk-agent-shield-l1-l4.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ SHIELD approves a fully valid trade (all 9 levels pass) (6.093833ms)
+✔ SHIELD invariant: approved = criticalFailures===0 AND failedCount<=1 (2.562625ms)
+✔ L1 Drawdown Limit: blocks on excessive daily/weekly/total drawdown (critical) (2.05075ms)
+✔ L2 Position Size: respects regime limits (critical) (1.599583ms)
+✔ L3 Risk/Reward Ratio: enforces 2.0 minimum (high severity) (1.467125ms)
+✔ L4 Daily Limits: blocks when trade or position limits reached (high severity) (1.439292ms)
+(node:41898) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/src/lib/agents/risk-agent-shield-l5-l9.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ L5 Market Regime: hard blocks crash, cautions on high volatility/strong bear (critical for crash) (5.639917ms)
+✔ L6 Spread Check: tolerates normal ranges, rejects extreme volatility (medium severity) (1.864167ms)
+✔ L7 Signal Quality: enforces minimum composite score and confidence (high severity) (2.013834ms)
+✔ L8 Anti-Manipulation: blocks likely manipulated markets (critical) (1.643417ms)
+✔ L9 Correlation Veto: blocks highly correlated trades (high severity) (1.709125ms)
+✔ SHIELD calculates correct max_position_size_pct based on regime and drawdown (1.450792ms)
+✔ SHIELD assigns correct risk_level based on failures (1.532083ms)
+✔ SHIELD returns correct AgentResult structure (1.141542ms)
+✔ SHIELD signal is neutral when approved, bearish when rejected (1.317ms)
+(node:41899) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/src/lib/agents/sentiment-agent.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:41899) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+✔ sentiment-agent: all data sources fail returns neutral + low confidence (12.853584ms)
+✔ sentiment-agent: Fear & Greed extreme fear returns bullish (5.127583ms)
+✔ sentiment-agent: Claude analysis enhances signal (4.142833ms)
+✔ sentiment-agent: Claude unavailable still produces result from other sources (4.257542ms)
+✔ sentiment-agent: malformed news data does not crash (4.007542ms)
+✔ sentiment-agent: high FOMO index produces bearish contrarian signal (4.016875ms)
+(node:41900) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/src/lib/agents/sentiment-source-boundary.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:41900) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+(node:41900) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+✔ MOCK invalid sources are unavailable; hostile news preserves provenance only as data (10.792791ms)
+(node:41901) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/src/lib/agents/technical-agent-scorers-momentum-advanced.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ scoreWilliamsR — insufficient data returns neutral (0.444791ms)
+✔ scoreWilliamsR — score is bounded to [-1, 1] (0.351583ms)
+✔ scoreMFI — insufficient data returns neutral (0.146625ms)
+✔ scoreMFI — score is bounded to [-1, 1] (0.248667ms)
+✔ scoreStochRSI — insufficient data returns neutral (0.116459ms)
+✔ scoreStochRSI — score is bounded to [-1, 1] (0.271875ms)
+✔ scoreMFI — zero volume array returns neutral (0.142875ms)
+(node:41903) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/src/lib/agents/technical-agent-scorers-momentum-oscillators.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ scoreRSI — insufficient data returns neutral (0.538667ms)
+✔ scoreRSI — score is bounded to [-1, 1] (0.193666ms)
+✔ scoreRSI — flat prices returns neutral or bounded score (0.082541ms)
+✔ scoreMACD — insufficient data returns neutral (0.206625ms)
+✔ scoreMACD — score is bounded to [-1, 1] (0.22925ms)
+✔ scoreStochastic — insufficient data returns neutral (0.151417ms)
+✔ scoreStochastic — score is bounded to [-1, 1] (0.321333ms)
+✔ scoreCCI — insufficient data returns neutral (0.114208ms)
+✔ scoreCCI — score is bounded to [-1, 1] (0.358708ms)
+✔ scoreRSI — extreme oversold returns high bullish score (0.125833ms)
+✔ scoreRSI — extreme overbought returns high bearish score (0.071625ms)
+(node:41904) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/src/lib/agents/technical-agent-scorers-trend.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ scoreBollinger — insufficient data returns neutral (0.552667ms)
+✔ scoreBollinger — flat prices (upper === lower) returns neutral without NaN (0.424917ms)
+✔ scoreBollinger — score is bounded to [-1, 1] (0.280125ms)
+✔ scoreEMACross — insufficient data returns neutral (0.1165ms)
+✔ scoreEMACross — score is bounded to [-1, 1] (0.159667ms)
+✔ scoreEMA200Position — insufficient data returns neutral (0.061583ms)
+✔ scoreEMA200Position — score is bounded to [-1, 1] (0.104875ms)
+✔ scoreADX — insufficient data returns neutral (0.278167ms)
+✔ scoreADX — score is bounded to [-1, 1] (0.300333ms)
+✔ scoreADX — returns numeric adx value (0.2095ms)
+(node:41905) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/src/lib/agents/technical-agent-scorers-volume.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ scoreOBV — insufficient data returns neutral (0.432959ms)
+✔ scoreOBV — score is bounded to [-1, 1] (0.140958ms)
+✔ scoreForceIndex — score is bounded to [-1, 1] (0.283291ms)
+✔ scoreElderRay — score is bounded to [-1, 1] (0.145625ms)
+✔ scoreVolumeProfile — score is bounded to [-1, 1] (0.213958ms)
+✔ scoreOBV — persistent decline (negative cumulative OBV) is never misclassified as bullish (regression) (0.10525ms)
+✔ scoreOBV — property: signal direction matches current vs smaOBV regardless of sign (fuzz, LCG seed=31, 2000 tirages) (10.22325ms)
+✔ scoreOBV — zero volume returns bounded score (0.115833ms)
+✔ scoreForceIndex — single candle returns neutral or bounded (0.073083ms)
+(node:41906) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/src/lib/agents/technical-agent.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ analyzeTechnical — empty candles array returns neutral with error (0.493917ms)
+✔ analyzeTechnical — single candle returns neutral with error (0.093042ms)
+✔ analyzeTechnical — less than 200 candles returns error (0.093083ms)
+✔ analyzeTechnical — flat price series returns neutral without crash (5.126875ms)
+✔ analyzeTechnical — valid candles returns bounded score (2.496708ms)
+✔ analyzeTechnical — result contains regime and atr_value in data (1.979083ms)
+✔ analyzeTechnical — doesnt throw on internal scorer errors (1.814458ms)
+✔ analyzeTechnical — all indicator scores are bounded (1.641417ms)
+✔ analyzeTechnical — reasoning is non-empty string (1.456917ms)
+✔ analyzeTechnical — timestamp is recent Date (1.654208ms)
+(node:41908) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/src/lib/ai/chat-context.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:41908) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+(node:41908) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+✔ MOCK sources: public observations preserve source dates and hostile text only as data (1.078ms)
+✔ MOCK failures: unknown availability is explicit, with no fabricated index or raw errors (0.472834ms)
+(node:41909) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/src/lib/ai/claude-client.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:41909) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+▶ SMARANA boundary — synthetic provider, network forbidden
+  ✔ existing system education remains available with explicit scope and separate timings (0.795292ms)
+  ✔ two accounts, duplicate and resumed personal calls fail before any memory/provider access (0.257791ms)
+  ✔ foreign roles and invalid mandatory inputs cannot reach adapter (0.091875ms)
+  ✔ empty/partial/refusal/invalid outputs rejected without echoing them (0.660709ms)
+  ✔ budget is validated and exhaustion prevents calls (0.121458ms)
+  ✔ pre-abort prevents call; mid-flight cancellation discards late response without retry (0.169166ms)
+  ✔ timeout bounds local waiting, no retry or claimed upstream cancellation (5.062042ms)
+✔ SMARANA boundary — synthetic provider, network forbidden (13.749542ms)
+ℹ MOCK_TIMINGS_MS {"localPreparationMs":0.05412499999999909,"adapterWaitMs":0.08170800000000611,"providerMs":null,"localRestitutionMs":0.007583999999994262}; browserRestitutionMs=UNTESTED
+(node:41910) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/src/lib/ai/confluence-scoring.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ four distinct directional agents are required to reach quorum (0.444417ms)
+✔ low-confidence agents do not count toward the quorum (0.070375ms)
+✔ the risk agent is never a confluence source (0.06025ms)
+✔ dominant direction requires a clear margin between camps (0.080333ms)
+✔ the confluence multiplier only rewards met quorums and stays in (0.5, 1.5] (0.420458ms)
+✔ confluence weights favour technical agreement over calendar agreement (0.043708ms)
+(node:41911) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/src/lib/ai/conversation-boundaries.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ MOCK chat: account B cannot supply history to account A; revoked/missing owner is denied (50.037666ms)
+✔ MOCK chat: storage failure is unavailable and never exposes database text (5.611459ms)
+✔ MOCK chat/coach: consent unavailable and repeated mission attempts cause zero writes or model calls (10.411625ms)
+✔ MOCK dispatcher: duplicate agents run once, skipped candles preserve labels and memory never publishes (10.811791ms)
+✔ MOCK dispatcher: pre-abort prevents dispatch, mid-flight abort discards result without retry (7.352167ms)
+✔ MOCK dispatcher: malformed JSON cannot implicitly launch all agents (6.537167ms)
+(node:41912) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/src/lib/ai/coordinator-brief-rules-diversification.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:41912) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+✔ BRIEF RULE 5: Diversification cap clamps position_size_pct (13.239666ms)
+✔ BRIEF RULE 5: Forces hold when exposure already maxed (7.023666ms)
+(node:41913) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/src/lib/ai/coordinator-brief-rules-ema-rr.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:41913) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+✔ BRIEF RULE 2: BUY blocked when price < EMA200 (11.570791ms)
+✔ BRIEF RULE 2: SELL blocked when price > EMA200 (6.972958ms)
+✔ BRIEF RULE 4: R/R auto-adjustment to reach 2.0 minimum (6.355667ms)
+(node:41915) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/src/lib/ai/coordinator-brief-rules-shield-score.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:41915) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+✔ BRIEF RULE 6: Shield veto forces hold (before D2=A) (12.017584ms)
+✔ BRIEF RULE 7: Confluences <4 forces hold (6.754292ms)
+✔ BRIEF RULE 1: Composite score <70% forces hold (5.600583ms)
+(node:41916) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/src/lib/ai/coordinator-claude-fallback.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:41916) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+✔ Claude failure fallback: uses rule-based decision (12.534334ms)
+✔ Claude failure fallback: D2=A still applies to fallback decision (7.179ms)
+(node:41917) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/src/lib/ai/coordinator-d2a-guard.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:41917) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+✔ D2=A guard: UNCONDITIONALLY returns hold with zeros regardless of internal computation (10.960791ms)
+✔ D2=A guard: applies even when Claude suggests SELL (7.127ms)
+✔ D2=A guard: applies even when shield rejects (5.614ms)
+(node:41918) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/src/lib/ai/dynamic-weighting.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ weights sum to exactly 1 in every market regime (0.408166ms)
+✔ normalization rescues a zeroed weight set to the defaults (0.292709ms)
+✔ crash regimes shift weight from technical towards sentiment (0.060333ms)
+✔ performance blending never breaks the sum-to-one invariant (0.444625ms)
+✔ a consistently strong performer gains weight after blending (0.085625ms)
+✔ calculateFinalWeights without performances equals the regime weights (0.064541ms)
+✔ unknown regimes are impossible by typing, but the map covers all declared regimes (0.062834ms)
+(node:41919) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/src/lib/ai/model-json.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ valid JSON and one markdown fence are accepted and validated (0.856709ms)
+✔ syntactically valid but wrong model output is rejected (0.215791ms)
+✔ parse errors never echo private source material (0.075916ms)
+✔ contradictory claimed risk/reward is rejected, never repaired (0.431959ms)
+✔ invalid price directions and non-finite or excessive sizes are rejected (0.104333ms)
+✔ sell decisions require a stop above entry and a target below entry (0.07175ms)
+✔ unknown permissions, execution claims, missing keys and contradiction rejected (0.141541ms)
+(node:41930) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/src/lib/ai/scoring.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ the risk agent never contributes to the directional composite (1.017833ms)
+✔ composite score is a weighted average clamped to [-1, 1] (0.093ms)
+✔ signal thresholds map the composite to bullish / bearish / neutral (0.070167ms)
+✔ unknown agents fall back to a small default weight instead of being dropped (0.045708ms)
+✔ confidence is boosted by alignment and never exceeds 0.95 (0.052125ms)
+✔ normalizeScore maps the input range onto [-1, 1] and clamps outside values (0.056917ms)
+✔ directional score is zero unless the composite signal matches the direction (0.049ms)
+✔ a single agent with a NaN score never poisons the whole composite (regression) (0.049ms)
+✔ a single agent with Infinity confidence never poisons the whole composite (regression) (0.0705ms)
+✔ property: NaN/Infinity on a random subset of agents never leaks into the composite (fuzz, LCG seed=53, 2000 tirages) (3.701208ms)
+✔ property: composite stays within [-1, 1] for any agent scores (2.372708ms)
+✔ local proof never inherits credentials or arbitrary preload settings (0.408ms)
+✔ local proof binds to loopback with an explicit port and no shell (0.410041ms)
+ℹ tests 190
+ℹ suites 0
+ℹ pass 190
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19864.95575

@@ -7,6 +7,7 @@ import type { CoordinatorDecision } from '@/lib/agents/types';
 import { createServiceClient } from '@/lib/supabase/server';
 import { RiskManager, type UserProfile, type OpenPosition, type TradeHistory } from './risk-manager';
 import { fetchKlines } from '@/lib/exchange/binance-public';
+import { validatePaperDecision, hasUsableCrashHistory } from './paper-validation';
 import { checkKillSwitch, checkDecisionLatency, checkPriceStaleness } from './execution-gates';
 
 export interface SimulationResult {
@@ -30,6 +31,10 @@ export async function simulate(
   let dataQualityScore = 100;
   let shieldPassed = true;
   let exchangeReady = true;
+
+  const invalid = validatePaperDecision(decision);
+  if (invalid.length) return { passed: false, reasons: invalid, estimated_slippage_pct: 0,
+    data_quality_score: 0, shield_passed: false, exchange_ready: false };
 
   // 0. Kill-switch global — fail-closed : indisponible ou activé = aucune
   //    exécution. Un opérateur super_admin peut stopper tout MIDAS d'un
@@ -119,7 +124,7 @@ export async function simulate(
       monthly_loss_limit_usd: tradingSettings?.monthly_loss_limit_usd ?? 2000,
       max_position_size_pct: tradingSettings?.max_position_size_pct ?? 2,
       max_concurrent_positions: tradingSettings?.max_concurrent_positions ?? 5,
-      capital_usd: Number(tradingSettings.paper_capital ?? tradingSettings.capital_usd),
+      capital_usd: Number(tradingSettings.paper_capital),
     };
 
     quoteAmount = requestedQuoteAmount ?? userProfile.capital_usd * decision.position_size_pct / 100;
@@ -127,9 +132,8 @@ export async function simulate(
     if (!Number.isFinite(quoteAmount) || quoteAmount <= 0 ||
         !Number.isFinite(userProfile.capital_usd) || userProfile.capital_usd <= 0 ||
         !Number.isFinite(effectiveDecision.position_size_pct) ||
-        ![userProfile.daily_loss_limit_usd, userProfile.weekly_loss_limit_usd,
-          userProfile.monthly_loss_limit_usd, userProfile.max_position_size_pct,
-          userProfile.max_concurrent_positions].every(v => Number.isFinite(v) && v > 0)) {
+        ![userProfile.daily_loss_limit_usd, userProfile.weekly_loss_limit_usd, userProfile.monthly_loss_limit_usd].every(v => Number.isFinite(v) && v >= 0) ||
+        ![userProfile.max_position_size_pct, userProfile.max_concurrent_positions].every(v => Number.isFinite(v) && v > 0)) {
       reasons.push('Invalid paper capital or quote amount');
       shieldPassed = false;
     }
@@ -157,9 +161,10 @@ export async function simulate(
 
     const { data: historyData, error: historyError, count: historyCount } = await supabase
       .from('trades')
-      .select('pnl, closed_at', { count: 'exact' })
+      .select('pnl, fees, pnl_basis, closed_at, created_at', { count: 'exact' })
       .eq('user_id', userId)
       .eq('status', 'closed')
+      .eq('is_paper_trade', true)
       .order('closed_at', { ascending: false })
       .gte('closed_at', new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString())
       .limit(5000);
@@ -167,13 +172,15 @@ export async function simulate(
     const recentTrades: TradeHistory[] = (Array.isArray(historyData) ? historyData : [])
       .filter((t) => t.closed_at)
       .map((t) => ({
-        pnl: Number(t.pnl ?? 0),
+        pnl: t.pnl_basis === 'gross' ? Number(t.pnl) - Number(t.fees) : Number(t.pnl),
         closed_at: new Date(t.closed_at as string).getTime(),
       }));
 
     if (positionsError || !Array.isArray(positionsData) || historyError || !Array.isArray(historyData) || historyCount !== historyData.length || positionsCount !== positionsData.length ||
         recentTrades.length !== historyData.length ||
-        historyData.some(t => t.pnl == null) ||
+        historyData.some(t => t.pnl == null || t.pnl === '' || t.fees == null || t.fees === '' ||
+          !Number.isFinite(Number(t.fees)) || Number(t.fees) < 0 || !['gross','net'].includes(t.pnl_basis) ||
+          !Number.isFinite(Date.parse(t.created_at)) || Date.parse(t.closed_at) < Date.parse(t.created_at) || Date.parse(t.closed_at) > Date.now()) ||
         positionsData.some(p => p.quote_amount == null || Number(p.quote_amount) <= 0 || Number(p.quantity) <= 0) ||
         recentTrades.some(t => !Number.isFinite(t.pnl) || !Number.isFinite(t.closed_at)) ||
         openPositions.some(p => ![p.entry_price, p.quantity, p.allocation_pct, p.opened_at].every(Number.isFinite))) {
@@ -187,7 +194,7 @@ export async function simulate(
     let btcPriceHistory: { timestamp: number; price: number }[] = [];
     try {
       const btcCandles = await fetchKlines('BTC/USDT', '1m', 61);
-      if (btcCandles.length < 2) {
+      if (!hasUsableCrashHistory(btcCandles)) {
         shieldPassed = false;
         reasons.push('BTC crash-protection data unavailable');
       } else {
@@ -213,19 +220,9 @@ export async function simulate(
     }
   }
 
-  // 4. Check exchange connection
-  const { data: exchangeConn, error: exchangeError } = await supabase
-    .from('exchange_connections')
-    .select('is_active')
-    .eq('user_id', userId)
-    .eq('is_active', true)
-    .limit(1)
-    .single();
-
-  if (exchangeError || !exchangeConn) {
-    exchangeReady = false;
-    reasons.push('No active exchange connection found');
-  }
+  // Paper simulation has no exchange credential dependency. This flag means
+  // the educational path is available, never that an exchange is connected.
+  exchangeReady = true;
 
   // 5. Confidence threshold
   if (decision.confidence < 0.5) {
@@ -271,12 +268,12 @@ export function checkDataQuality(decision: CoordinatorDecision): {
     score -= 20;
   }
 
-  if (decision.agent_results.length === 0) {
+  if (decision.strategy !== 'manual' && (!Array.isArray(decision.agent_results) || decision.agent_results.length === 0)) {
     reasons.push('No agent results available — insufficient data');
     score -= 25;
   }
 
-  if (decision.composite_score === 0) {
+  if (decision.strategy !== 'manual' && decision.composite_score === 0) {
     reasons.push('Composite score is zero — suspicious');
     score -= 15;
   }

@@ -21,7 +21,7 @@ const PASS: GateResult = { passed: true, reason: '' };
 export function checkKillSwitch(
   settings: { trading_halted: boolean; halted_reason: string | null } | null
 ): GateResult {
-  if (!settings) {
+  if (!settings || typeof settings.trading_halted !== 'boolean') {
     return { passed: false, reason: 'Kill-switch state unavailable — execution blocked (fail-closed)' };
   }
   if (settings.trading_halted) {
@@ -31,6 +31,9 @@ export function checkKillSwitch(
 }
 
 export function checkDecisionLatency(createdAtMs: number, nowMs: number): GateResult {
+  if (!Number.isFinite(createdAtMs) || createdAtMs <= 0 || !Number.isFinite(nowMs) || nowMs <= 0) {
+    return { passed: false, reason: 'Invalid decision latency timestamp — rejected' };
+  }
   const ageMs = nowMs - createdAtMs;
   if (ageMs > MAX_DECISION_LATENCY_MS || ageMs < 0) {
     return {
@@ -42,8 +45,11 @@ export function checkDecisionLatency(createdAtMs: number, nowMs: number): GateRe
 }
 
 export function checkPriceStaleness(lastCandleTimestampMs: number, nowMs: number): GateResult {
+  if (!Number.isFinite(lastCandleTimestampMs) || lastCandleTimestampMs <= 0 || !Number.isFinite(nowMs) || nowMs <= 0) {
+    return { passed: false, reason: 'Invalid market timestamp — freshness unavailable' };
+  }
   const stalenessMs = nowMs - lastCandleTimestampMs;
-  if (stalenessMs > MAX_PRICE_STALENESS_MS) {
+  if (stalenessMs < 0 || stalenessMs > MAX_PRICE_STALENESS_MS) {
     return {
       passed: false,
       reason: `Market data is stale (${Math.round(stalenessMs / 1000)}s old, max ${Math.round(MAX_PRICE_STALENESS_MS / 1000)}s) — rejected`,

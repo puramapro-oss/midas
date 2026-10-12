@@ -1,3 +1,5 @@
+import { readPaperTrades, recordedError, RECORDED_CACHE } from '@/lib/trading/recorded-performance';
+import { recordedPeriod, selectRecordedPeriod, recordedCsv } from '@/lib/trading/recorded-report';
 import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
 import { createServerClient } from '@supabase/ssr';
@@ -14,86 +16,26 @@ async function getAuthUser() {
       },
     }
   );
-  const { data: { user } } = await supabase.auth.getUser();
-  return { user, supabase };
-}
-
-function escapeCSV(value: string | number | null | undefined): string {
-  if (value === null || value === undefined) return '';
-  const str = String(value);
-  if (str.includes(',') || str.includes('"') || str.includes('\n')) {
-    return `"${str.replace(/"/g, '""')}"`;
-  }
-  return str;
+  const { data: { user }, error } = await supabase.auth.getUser();
+  return { user: error ? null : user, supabase };
 }
 
 export async function GET(request: Request) {
   try {
     const { user, supabase } = await getAuthUser();
-    if (!user) {
-      return NextResponse.json({ error: 'Non autorise' }, { status: 401 });
-    }
-
-    const { searchParams } = new URL(request.url);
-    const from = searchParams.get('from');
-    const to = searchParams.get('to');
-
-    let query = supabase
-      .from('trades')
-      .select('id, pair, side, strategy, amount, entry_price, exit_price, stop_loss, take_profit, pnl, fee, status, exchange, is_paper_trade, created_at, updated_at')
-      .eq('user_id', user.id)
-      .order('created_at', { ascending: false });
-
-    if (from) {
-      query = query.gte('created_at', from);
-    }
-    if (to) {
-      query = query.lte('created_at', to);
-    }
-
-    const { data: trades, error: tradesError } = await query;
-
-    if (tradesError) {
-      return NextResponse.json({ error: 'Erreur recuperation trades', details: tradesError.message }, { status: 500 });
-    }
-
-    const headers = [
-      'ID', 'Paire', 'Direction', 'Strategie', 'Montant', 'Prix Entree',
-      'Prix Sortie', 'Stop Loss', 'Take Profit', 'PnL', 'Frais',
-      'Statut', 'Exchange', 'Paper Trade', 'Date Creation', 'Date MAJ',
-    ];
-
-    const rows = (trades ?? []).map((t) => [
-      escapeCSV(t.id),
-      escapeCSV(t.pair),
-      escapeCSV(t.side),
-      escapeCSV(t.strategy),
-      escapeCSV(t.amount),
-      escapeCSV(t.entry_price),
-      escapeCSV(t.exit_price),
-      escapeCSV(t.stop_loss),
-      escapeCSV(t.take_profit),
-      escapeCSV(t.pnl),
-      escapeCSV(t.fee),
-      escapeCSV(t.status),
-      escapeCSV(t.exchange),
-      escapeCSV(t.is_paper_trade ? 'Oui' : 'Non'),
-      escapeCSV(t.created_at),
-      escapeCSV(t.updated_at),
-    ].join(','));
-
-    const csv = [headers.join(','), ...rows].join('\n');
-    const filename = `midas-trades-${new Date().toISOString().split('T')[0]}.csv`;
-
-    return new NextResponse(csv, {
-      status: 200,
-      headers: {
-        'Content-Type': 'text/csv; charset=utf-8',
-        'Content-Disposition': `attachment; filename="${filename}"`,
-      },
-    });
+    if (!user) return NextResponse.json({ code: 'UNAUTHENTICATED', error: 'Non authentifié' }, { status: 401, headers: RECORDED_CACHE });
+    const asOf = Date.now();
+    const period = recordedPeriod(new URL(request.url).searchParams, asOf);
+    const trades = selectRecordedPeriod(await readPaperTrades(supabase, user.id, asOf), period);
+    return new NextResponse(recordedCsv(trades, asOf), { headers: { ...RECORDED_CACHE,
+      'Content-Type': 'text/csv; charset=utf-8',
+      'Content-Disposition': `attachment; filename="midas-paper-${new Date(asOf).toISOString().slice(0, 10)}.csv"`,
+      'X-Midas-Currency': 'USDT', 'X-Midas-Period-Basis': period.basis,
+      'X-Midas-As-Of': new Date(asOf).toISOString(), 'X-Midas-Atomic-Snapshot': 'false',
+      'X-Midas-Period-Start': period.startInclusive, 'X-Midas-Period-End-Exclusive': period.endExclusive,
+    } });
   } catch (error) {
-    const message = error instanceof Error ? error.message : 'Erreur interne';
-    return NextResponse.json({ error: message }, { status: 500 });
+    const failure = recordedError(error);
+    return NextResponse.json(failure.body, { status: failure.status, headers: RECORDED_CACHE });
   }
 }

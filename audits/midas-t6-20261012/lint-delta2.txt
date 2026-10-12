@@ -1,0 +1,5 @@
+
+/Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/src/lib/agents/sentiment-agent.test.ts
+  360:1  error  File has too many lines (323). Maximum allowed is 300  max-lines
+
+✖ 1 problem (1 error, 0 warnings)

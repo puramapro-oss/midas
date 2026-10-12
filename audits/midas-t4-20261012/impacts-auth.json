@@ -1,0 +1,102 @@
+[
+  {
+    "file": "src/app/api/export/report/route.ts",
+    "result": {
+      "target": {
+        "id": "Function:src/app/api/export/report/route.ts:getAuthUser",
+        "name": "getAuthUser",
+        "type": "Function",
+        "filePath": "src/app/api/export/report/route.ts"
+      },
+      "direction": "upstream",
+      "impactedCount": 1,
+      "risk": "LOW",
+      "riskSharedAxes": "LOW",
+      "riskScale": {
+        "comparableAcrossKinds": true,
+        "unusedAxes": []
+      },
+      "epistemic": "exact",
+      "summary": {
+        "direct": 1,
+        "processes_affected": 0,
+        "modules_affected": 1
+      },
+      "byDepthCounts": {
+        "1": 1
+      },
+      "affected_processes": [],
+      "affected_modules": [
+        {
+          "name": "Hooks",
+          "hits": 1,
+          "impact": "direct"
+        }
+      ],
+      "byDepth": {
+        "1": [
+          {
+            "depth": 1,
+            "id": "Function:src/app/api/export/report/route.ts:GET",
+            "name": "GET",
+            "filePath": "src/app/api/export/report/route.ts",
+            "relationType": "CALLS",
+            "confidence": 0.85,
+            "processes": []
+          }
+        ]
+      }
+    },
+    "timing": "after first auth error guard edit; pre-edit obligation missed for this helper"
+  },
+  {
+    "file": "src/app/api/export/trades/route.ts",
+    "result": {
+      "target": {
+        "id": "Function:src/app/api/export/trades/route.ts:getAuthUser",
+        "name": "getAuthUser",
+        "type": "Function",
+        "filePath": "src/app/api/export/trades/route.ts"
+      },
+      "direction": "upstream",
+      "impactedCount": 1,
+      "risk": "LOW",
+      "riskSharedAxes": "LOW",
+      "riskScale": {
+        "comparableAcrossKinds": true,
+        "unusedAxes": []
+      },
+      "epistemic": "exact",
+      "summary": {
+        "direct": 1,
+        "processes_affected": 0,
+        "modules_affected": 1
+      },
+      "byDepthCounts": {
+        "1": 1
+      },
+      "affected_processes": [],
+      "affected_modules": [
+        {
+          "name": "Hooks",
+          "hits": 1,
+          "impact": "direct"
+        }
+      ],
+      "byDepth": {
+        "1": [
+          {
+            "depth": 1,
+            "id": "Function:src/app/api/export/trades/route.ts:GET",
+            "name": "GET",
+            "filePath": "src/app/api/export/trades/route.ts",
+            "relationType": "CALLS",
+            "confidence": 0.85,
+            "processes": []
+          }
+        ]
+      }
+    },
+    "timing": "after first auth error guard edit; pre-edit obligation missed for this helper"
+  }
+]

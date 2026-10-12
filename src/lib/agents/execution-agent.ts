@@ -1,8 +1,7 @@
 // =============================================================================
 // MIDAS — Execution Agent
-// Simule l'exécution d'un ordre (validation params, calcul slippage, route).
-// En production, branche sur trade-executor.ts. En standalone via /api/agents/run,
-// fait un dry-run : valide les paramètres et publie un signal "execution_ready".
+// Analyse pédagogique uniquement. Aucune exécution, cotation exécutable ou
+// promesse de frais fournisseur ne peut être déduite de bougies OHLC.
 // =============================================================================
 
 import type { AgentResult, Candle } from './types';
@@ -19,8 +18,7 @@ interface ExecutionInput {
 }
 
 /**
- * Dry-run d'exécution. Vérifie cohérence des paramètres, estime le slippage
- * basé sur le spread bid/ask récent, calcule la route optimale (maker/taker).
+ * Simulation de sensibilité à la volatilité, sans carnet d'ordres ni fill.
  */
 export async function analyzeExecution(input: ExecutionInput): Promise<AgentResult> {
   const startMs = Date.now();
@@ -32,11 +30,20 @@ export async function analyzeExecution(input: ExecutionInput): Promise<AgentResu
   if (input.action === 'hold') {
     reasons.push('Action HOLD : aucune exécution requise');
     confidence = 1;
+  } else if (!['buy', 'sell'].includes(input.action) ||
+      !/^[A-Z0-9]{2,20}\/USDT$/.test(input.pair) || input.pair === 'USDT/USDT' ||
+      ![input.entry_price, input.stop_loss, input.take_profit, input.position_size_usd].every(v => Number.isFinite(v) && v > 0) ||
+      !Array.isArray(input.candles) || input.candles.some((c, i) =>
+        !Number.isFinite(c.timestamp) || ![c.open, c.high, c.low, c.close].every(v => Number.isFinite(v) && v > 0) ||
+        !Number.isFinite(c.volume) || c.volume < 0 || c.high < Math.max(c.open, c.close, c.low) ||
+        c.low > Math.min(c.open, c.close) || (i > 0 && c.timestamp <= input.candles[i - 1].timestamp))) {
+    reasons.push('Paramètres ou historique invalides : simulation indisponible');
+    signal = 'bearish'; score = -1; confidence = 0;
   } else if (input.candles.length < 5) {
     reasons.push('Données de marché insuffisantes pour estimer le slippage');
     confidence = 0.2;
   } else {
-    // Estimation du spread via la volatilité récente (high-low des 5 dernières candles)
+    // Hypothèse de sensibilité issue du range OHLC; aucun spread observé.
     const recent = input.candles.slice(-5);
     const avgRange =
       recent.reduce((s, c) => s + (c.high - c.low) / c.close, 0) / recent.length;
@@ -44,7 +51,7 @@ export async function analyzeExecution(input: ExecutionInput): Promise<AgentResu
     const slippageUsd = input.position_size_usd * estimatedSlippagePct;
 
     reasons.push(
-      `Slippage estimé : ${(estimatedSlippagePct * 100).toFixed(3)}% (~${slippageUsd.toFixed(2)}$)`,
+      `Hypothèse de slippage simulé : ${(estimatedSlippagePct * 100).toFixed(3)}% (~${slippageUsd.toFixed(2)} USDT), non exécutable`,
     );
 
     // Validation entry/SL/TP cohérence
@@ -73,7 +80,7 @@ export async function analyzeExecution(input: ExecutionInput): Promise<AgentResu
         signal = 'bullish';
         score = 0.4;
         confidence = 0.85;
-        reasons.push('R/R favorable, route maker recommandée');
+        reasons.push('R/R favorable pour la simulation');
       } else if (rr >= 1.5) {
         signal = 'bullish';
         score = 0.2;
@@ -85,12 +92,7 @@ export async function analyzeExecution(input: ExecutionInput): Promise<AgentResu
         reasons.push('⚠️ R/R insuffisant (< 1.5)');
       }
 
-      // Routing recommandation
-      if (estimatedSlippagePct < 0.001) {
-        reasons.push('Recommandation : limit order maker (-0.025% de fees)');
-      } else {
-        reasons.push('Recommandation : market order taker (slippage acceptable)');
-      }
+      reasons.push('Frais, spread et prix exécutable indisponibles : aucun ordre ni route fournisseur validés');
     }
   }
 
@@ -103,7 +105,8 @@ export async function analyzeExecution(input: ExecutionInput): Promise<AgentResu
     data: {
       action: input.action,
       pair: input.pair,
-      candles_analyzed: input.candles.length,
+      candles_analyzed: Array.isArray(input.candles) ? input.candles.length : 0,
+      price_basis: 'ohlc_simulation', executable: false,
       duration_ms: Date.now() - startMs,
     },
     timestamp: new Date(),

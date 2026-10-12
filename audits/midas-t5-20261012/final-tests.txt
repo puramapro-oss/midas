@@ -1,0 +1,720 @@
+TAP version 13
+# (node:7319) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/app/api/market/market.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:7319) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+# (node:7319) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+# Subtest: route candles: closes, devise, provenance et no-store
+ok 1 - route candles: closes, devise, provenance et no-store
+  ---
+  duration_ms: 4.597333
+  type: 'test'
+  ...
+# Subtest: route candles: validation et annulation sans appel
+ok 2 - route candles: validation et annulation sans appel
+  ---
+  duration_ms: 1.189458
+  type: 'test'
+  ...
+# Subtest: route candles: refus 401, pas de source de secours
+ok 3 - route candles: refus 401, pas de source de secours
+  ---
+  duration_ms: 0.672
+  type: 'test'
+  ...
+# Subtest: route candles: refus 403, pas de source de secours
+ok 4 - route candles: refus 403, pas de source de secours
+  ---
+  duration_ms: 0.40525
+  type: 'test'
+  ...
+# Subtest: route candles: refus 429, pas de source de secours
+ok 5 - route candles: refus 429, pas de source de secours
+  ---
+  duration_ms: 0.457875
+  type: 'test'
+  ...
+# Subtest: route candles: refus 503, pas de source de secours
+ok 6 - route candles: refus 503, pas de source de secours
+  ---
+  duration_ms: 101.08
+  type: 'test'
+  ...
+# Subtest: prices: IDs explicites, USD indicatif, POL pas MATIC implicite
+ok 7 - prices: IDs explicites, USD indicatif, POL pas MATIC implicite
+  ---
+  duration_ms: 0.832875
+  type: 'test'
+  ...
+# Subtest: prices partiels ne deviennent jamais un succès; catalogue reste non vérifié
+ok 8 - prices partiels ne deviennent jamais un succès; catalogue reste non vérifié
+  ---
+  duration_ms: 0.371291
+  type: 'test'
+  ...
+# (node:7320) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/brokers/binance/ccxt-errors.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: auth-family ccxt errors map to BrokerAuthError (non-retryable)
+ok 9 - auth-family ccxt errors map to BrokerAuthError (non-retryable)
+  ---
+  duration_ms: 0.467666
+  type: 'test'
+  ...
+# Subtest: rate-limit ccxt errors map to BrokerRateLimitError (retryable, with retryAfterMs)
+ok 10 - rate-limit ccxt errors map to BrokerRateLimitError (retryable, with retryAfterMs)
+  ---
+  duration_ms: 0.124417
+  type: 'test'
+  ...
+# Subtest: timeout maps to BrokerTimeoutError, network/maintenance maps to BrokerConnectionError, both retryable
+ok 11 - timeout maps to BrokerTimeoutError, network/maintenance maps to BrokerConnectionError, both retryable
+  ---
+  duration_ms: 0.1095
+  type: 'test'
+  ...
+# Subtest: request-shape errors map to BrokerValidationError (non-retryable)
+ok 12 - request-shape errors map to BrokerValidationError (non-retryable)
+  ---
+  duration_ms: 0.1375
+  type: 'test'
+  ...
+# Subtest: an already-mapped BrokerError passes through unchanged (no double-wrapping)
+ok 13 - an already-mapped BrokerError passes through unchanged (no double-wrapping)
+  ---
+  duration_ms: 0.068792
+  type: 'test'
+  ...
+# Subtest: unrecognized errors fall back to a non-retryable BrokerError, never crash
+ok 14 - unrecognized errors fall back to a non-retryable BrokerError, never crash
+  ---
+  duration_ms: 0.057375
+  type: 'test'
+  ...
+# (node:7322) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/brokers/binance/connector.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:7322) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+# (node:7322) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+# Subtest: Binance réel: testnet obligatoire et budget fini
+ok 15 - Binance réel: testnet obligatoire et budget fini
+  ---
+  duration_ms: 0.925125
+  type: 'test'
+  ...
+# Subtest: balances malformées refusées avant validation des credentials
+ok 16 - balances malformées refusées avant validation des credentials
+  ---
+  duration_ms: 0.520708
+  type: 'test'
+  ...
+# Subtest: pas de faux equity USD; marché conserve symbole et temps fournisseur
+ok 17 - pas de faux equity USD; marché conserve symbole et temps fournisseur
+  ---
+  duration_ms: 1.031208
+  type: 'test'
+  ...
+# Subtest: prix malformés, périmés et mauvais symbole refusés
+ok 18 - prix malformés, périmés et mauvais symbole refusés
+  ---
+  duration_ms: 0.789583
+  type: 'test'
+  ...
+# Subtest: lectures concurrentes coalescées sans cache de résultat terminé
+ok 19 - lectures concurrentes coalescées sans cache de résultat terminé
+  ---
+  duration_ms: 4.502333
+  type: 'test'
+  ...
+# Subtest: 401 et 5xx/timeout CCXT ne sont pas répétés et erreurs brutes supprimées
+ok 20 - 401 et 5xx/timeout CCXT ne sont pas répétés et erreurs brutes supprimées
+  ---
+  duration_ms: 1.446416
+  type: 'test'
+  ...
+# Subtest: quota refusé: aucune répétition ni reconnexion contournant le refus
+ok 21 - quota refusé: aucune répétition ni reconnexion contournant le refus
+  ---
+  duration_ms: 0.5515
+  type: 'test'
+  ...
+# Subtest: timeout non coopératif: rejet borné, réponse tardive sans reconnexion
+ok 22 - timeout non coopératif: rejet borné, réponse tardive sans reconnexion
+  ---
+  duration_ms: 6.592625
+  type: 'test'
+  ...
+# Subtest: disconnect puis nouvelle connexion: ancien client ne réactive rien
+ok 23 - disconnect puis nouvelle connexion: ancien client ne réactive rien
+  ---
+  duration_ms: 0.679459
+  type: 'test'
+  ...
+# (node:7323) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/brokers/metaapi/connector.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: metaapi: compte valide préserve devise, marge et fonds disponibles
+ok 24 - metaapi: compte valide préserve devise, marge et fonds disponibles
+  ---
+  duration_ms: 10.83625
+  type: 'test'
+  ...
+# Subtest: metaapi: 200 malformé ne valide pas des identifiants
+ok 25 - metaapi: 200 malformé ne valide pas des identifiants
+  ---
+  duration_ms: 1.226833
+  type: 'test'
+  ...
+# Subtest: metaapi: prix exact, fraîcheur, horodatage fournisseur, OHLC non inventé
+ok 26 - metaapi: prix exact, fraîcheur, horodatage fournisseur, OHLC non inventé
+  ---
+  duration_ms: 1.965708
+  type: 'test'
+  ...
+# Subtest: metaapi: refus 401 une seule demande
+ok 27 - metaapi: refus 401 une seule demande
+  ---
+  duration_ms: 0.494958
+  type: 'test'
+  ...
+# Subtest: metaapi: refus 403 une seule demande
+ok 28 - metaapi: refus 403 une seule demande
+  ---
+  duration_ms: 0.147584
+  type: 'test'
+  ...
+# Subtest: metaapi: refus 429 une seule demande
+ok 29 - metaapi: refus 429 une seule demande
+  ---
+  duration_ms: 0.11825
+  type: 'test'
+  ...
+# Subtest: metaapi: refus 451 une seule demande
+ok 30 - metaapi: refus 451 une seule demande
+  ---
+  duration_ms: 0.112917
+  type: 'test'
+  ...
+# Subtest: metaapi: déconnexion invalide une connexion tardive
+ok 31 - metaapi: déconnexion invalide une connexion tardive
+  ---
+  duration_ms: 2.205917
+  type: 'test'
+  ...
+# Subtest: metaapi: timeout JSON, résultat inconnu sans fuite d’erreur brute
+ok 32 - metaapi: timeout JSON, résultat inconnu sans fuite d’erreur brute
+  ---
+  duration_ms: 5.357417
+  type: 'test'
+  ...
+# Subtest: metaapi: 202 accepté ne confirme ni résultat ni authentification
+ok 33 - metaapi: 202 accepté ne confirme ni résultat ni authentification
+  ---
+  duration_ms: 0.34275
+  type: 'test'
+  ...
+# Subtest: metaapi: compte coalescé, ancienne lecture rejetée après une demande plus récente
+ok 34 - metaapi: compte coalescé, ancienne lecture rejetée après une demande plus récente
+  ---
+  duration_ms: 0.554834
+  type: 'test'
+  ...
+# Subtest: metaapi: prix tardif après déconnexion ne devient pas un snapshot
+ok 35 - metaapi: prix tardif après déconnexion ne devient pas un snapshot
+  ---
+  duration_ms: 0.419708
+  type: 'test'
+  ...
+# Subtest: fundednext: compte valide préserve devise, marge et fonds disponibles
+ok 36 - fundednext: compte valide préserve devise, marge et fonds disponibles
+  ---
+  duration_ms: 0.449416
+  type: 'test'
+  ...
+# Subtest: fundednext: 200 malformé ne valide pas des identifiants
+ok 37 - fundednext: 200 malformé ne valide pas des identifiants
+  ---
+  duration_ms: 0.426375
+  type: 'test'
+  ...
+# Subtest: fundednext: prix exact, fraîcheur, horodatage fournisseur, OHLC non inventé
+ok 38 - fundednext: prix exact, fraîcheur, horodatage fournisseur, OHLC non inventé
+  ---
+  duration_ms: 0.445542
+  type: 'test'
+  ...
+# Subtest: fundednext: refus 401 une seule demande
+ok 39 - fundednext: refus 401 une seule demande
+  ---
+  duration_ms: 0.105667
+  type: 'test'
+  ...
+# Subtest: fundednext: refus 403 une seule demande
+ok 40 - fundednext: refus 403 une seule demande
+  ---
+  duration_ms: 0.0865
+  type: 'test'
+  ...
+# Subtest: fundednext: refus 429 une seule demande
+ok 41 - fundednext: refus 429 une seule demande
+  ---
+  duration_ms: 0.082625
+  type: 'test'
+  ...
+# Subtest: fundednext: refus 451 une seule demande
+ok 42 - fundednext: refus 451 une seule demande
+  ---
+  duration_ms: 0.09325
+  type: 'test'
+  ...
+# Subtest: fundednext: déconnexion invalide une connexion tardive
+ok 43 - fundednext: déconnexion invalide une connexion tardive
+  ---
+  duration_ms: 0.721042
+  type: 'test'
+  ...
+# Subtest: fundednext: timeout JSON, résultat inconnu sans fuite d’erreur brute
+ok 44 - fundednext: timeout JSON, résultat inconnu sans fuite d’erreur brute
+  ---
+  duration_ms: 6.015542
+  type: 'test'
+  ...
+# Subtest: fundednext: 202 accepté ne confirme ni résultat ni authentification
+ok 45 - fundednext: 202 accepté ne confirme ni résultat ni authentification
+  ---
+  duration_ms: 0.245667
+  type: 'test'
+  ...
+# Subtest: fundednext: compte coalescé, ancienne lecture rejetée après une demande plus récente
+ok 46 - fundednext: compte coalescé, ancienne lecture rejetée après une demande plus récente
+  ---
+  duration_ms: 0.483875
+  type: 'test'
+  ...
+# Subtest: fundednext: prix tardif après déconnexion ne devient pas un snapshot
+ok 47 - fundednext: prix tardif après déconnexion ne devient pas un snapshot
+  ---
+  duration_ms: 0.313792
+  type: 'test'
+  ...
+# Subtest: FundedNext sans bridge authentifié ne tente aucun réseau réel
+ok 48 - FundedNext sans bridge authentifié ne tente aucun réseau réel
+  ---
+  duration_ms: 0.281291
+  type: 'test'
+  ...
+# (node:7325) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/cache/single-flight.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 100 concurrent requests for the same key perform one fetch
+ok 49 - 100 concurrent requests for the same key perform one fetch
+  ---
+  duration_ms: 0.724584
+  type: 'test'
+  ...
+# Subtest: rejected and synchronously thrown loads release the slot for a retry
+ok 50 - rejected and synchronously thrown loads release the slot for a retry
+  ---
+  duration_ms: 0.217708
+  type: 'test'
+  ...
+# Subtest: different account keys never share a result
+ok 51 - different account keys never share a result
+  ---
+  duration_ms: 0.077666
+  type: 'test'
+  ...
+# Subtest: capacity is bounded without rejecting callers joining an existing load
+ok 52 - capacity is bounded without rejecting callers joining an existing load
+  ---
+  duration_ms: 0.620792
+  type: 'test'
+  ...
+# (node:7326) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/data/binance-contract.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: ticker: symbol/timestamps/unités et validation intégrale
+ok 53 - ticker: symbol/timestamps/unités et validation intégrale
+  ---
+  duration_ms: 12.274625
+  type: 'test'
+  ...
+# Subtest: order book: niveaux exacts, absence de filtre partiel, doublons/désordre/croisement rejetés
+ok 54 - order book: niveaux exacts, absence de filtre partiel, doublons/désordre/croisement rejetés
+  ---
+  duration_ms: 1.479958
+  type: 'test'
+  ...
+# Subtest: trades/whales: seuil en BTC, ordre et IDs, aucune fausse équivalence USD
+ok 55 - trades/whales: seuil en BTC, ordre et IDs, aucune fausse équivalence USD
+  ---
+  duration_ms: 1.41225
+  type: 'test'
+  ...
+# (node:7327) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/data/binance.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: binance data: fetchAggTrades returns empty array on network error
+ok 56 - binance data: fetchAggTrades returns empty array on network error
+  ---
+  duration_ms: 1.050625
+  type: 'test'
+  ...
+# Subtest: binance data: fetchOrderBook returns null on network error
+ok 57 - binance data: fetchOrderBook returns null on network error
+  ---
+  duration_ms: 0.265584
+  type: 'test'
+  ...
+# Subtest: binance data: fetchTicker24h returns null on error
+ok 58 - binance data: fetchTicker24h returns null on error
+  ---
+  duration_ms: 0.208334
+  type: 'test'
+  ...
+# Subtest: binance data: fetchWhaleTrades filters correctly
+ok 59 - binance data: fetchWhaleTrades filters correctly
+  ---
+  duration_ms: 0.190125
+  type: 'test'
+  ...
+# (node:7328) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/data/market-prices.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: USD explicite et horodatage observé, sans conversion implicite
+ok 60 - USD explicite et horodatage observé, sans conversion implicite
+  ---
+  duration_ms: 10.848125
+  type: 'test'
+  ...
+# Subtest: aucun prix partiel, négatif, sans volume ou périmé
+ok 61 - aucun prix partiel, négatif, sans volume ou périmé
+  ---
+  duration_ms: 1.106459
+  type: 'test'
+  ...
+# Subtest: identifiants invalides rejetés avant requête
+ok 62 - identifiants invalides rejetés avant requête
+  ---
+  duration_ms: 0.127625
+  type: 'test'
+  ...
+# (node:7329) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/data/no-fallback.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:7329) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+# (node:7329) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+# Subtest: quota, exception ou absence primaire: jamais un relais
+ok 63 - quota, exception ou absence primaire: jamais un relais
+  ---
+  duration_ms: 0.528584
+  type: 'test'
+  ...
+# Subtest: news valide conserve source/date; malformé/refus ne déclenche pas Reddit
+ok 64 - news valide conserve source/date; malformé/refus ne déclenche pas Reddit
+  ---
+  duration_ms: 12.203167
+  type: 'test'
+  ...
+# (node:7330) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/data/read-transport.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 100 lecteurs partagent un GET, annulation individuelle et résultats isolés
+ok 65 - 100 lecteurs partagent un GET, annulation individuelle et résultats isolés
+  ---
+  duration_ms: 13.297709
+  type: 'test'
+  ...
+# Subtest: dernier abandon arrête amont; sa réponse tardive ne remplace pas la nouvelle lecture
+ok 66 - dernier abandon arrête amont; sa réponse tardive ne remplace pas la nouvelle lecture
+  ---
+  duration_ms: 0.698834
+  type: 'test'
+  ...
+# Subtest: HTTP 401 terminal, sans relais ni retry immédiat
+ok 67 - HTTP 401 terminal, sans relais ni retry immédiat
+  ---
+  duration_ms: 0.66775
+  type: 'test'
+  ...
+# Subtest: HTTP 403 terminal, sans relais ni retry immédiat
+ok 68 - HTTP 403 terminal, sans relais ni retry immédiat
+  ---
+  duration_ms: 0.196042
+  type: 'test'
+  ...
+# Subtest: HTTP 418 terminal, sans relais ni retry immédiat
+ok 69 - HTTP 418 terminal, sans relais ni retry immédiat
+  ---
+  duration_ms: 0.160917
+  type: 'test'
+  ...
+# Subtest: HTTP 429 terminal, sans relais ni retry immédiat
+ok 70 - HTTP 429 terminal, sans relais ni retry immédiat
+  ---
+  duration_ms: 0.124917
+  type: 'test'
+  ...
+# Subtest: HTTP 451 terminal, sans relais ni retry immédiat
+ok 71 - HTTP 451 terminal, sans relais ni retry immédiat
+  ---
+  duration_ms: 0.12025
+  type: 'test'
+  ...
+# Subtest: Retry-After secondes/date, délai écoulé et malformed
+ok 72 - Retry-After secondes/date, délai écoulé et malformed
+  ---
+  duration_ms: 0.04025
+  type: 'test'
+  ...
+# Subtest: 5xx retry borné, récupération confirmée et limite ferme
+ok 73 - 5xx retry borné, récupération confirmée et limite ferme
+  ---
+  duration_ms: 203.909542
+  type: 'test'
+  ...
+# Subtest: timeout avant headers et pendant JSON reste inconnu; 202 ne confirme pas de résultat
+ok 74 - timeout avant headers et pendant JSON reste inconnu; 202 ne confirme pas de résultat
+  ---
+  duration_ms: 12.27675
+  type: 'test'
+  ...
+# Subtest: JSON malformé, réseau inconnu, capacité et signal déjà annulé
+ok 75 - JSON malformé, réseau inconnu, capacité et signal déjà annulé
+  ---
+  duration_ms: 10.840667
+  type: 'test'
+  ...
+# Subtest: budgets invalides rejetés avant réseau et auth distincte jamais coalescée
+ok 76 - budgets invalides rejetés avant réseau et auth distincte jamais coalescée
+  ---
+  duration_ms: 0.358667
+  type: 'test'
+  ...
+# (node:7356) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/exchange/binance-public-contract.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: refus 401: aucune autre origine et aucun résultat de substitution
+ok 77 - refus 401: aucune autre origine et aucun résultat de substitution
+  ---
+  duration_ms: 10.920583
+  type: 'test'
+  ...
+# Subtest: refus 403: aucune autre origine et aucun résultat de substitution
+ok 78 - refus 403: aucune autre origine et aucun résultat de substitution
+  ---
+  duration_ms: 0.373416
+  type: 'test'
+  ...
+# Subtest: refus 418: aucune autre origine et aucun résultat de substitution
+ok 79 - refus 418: aucune autre origine et aucun résultat de substitution
+  ---
+  duration_ms: 0.262833
+  type: 'test'
+  ...
+# Subtest: refus 429: aucune autre origine et aucun résultat de substitution
+ok 80 - refus 429: aucune autre origine et aucun résultat de substitution
+  ---
+  duration_ms: 0.239875
+  type: 'test'
+  ...
+# Subtest: refus 451: aucune autre origine et aucun résultat de substitution
+ok 81 - refus 451: aucune autre origine et aucun résultat de substitution
+  ---
+  duration_ms: 0.36875
+  type: 'test'
+  ...
+# Subtest: bougies rejetées intégralement: volume invalide
+ok 82 - bougies rejetées intégralement: volume invalide
+  ---
+  duration_ms: 0.715209
+  type: 'test'
+  ...
+# Subtest: bougies rejetées intégralement: timestamp invalide
+ok 83 - bougies rejetées intégralement: timestamp invalide
+  ---
+  duration_ms: 0.240916
+  type: 'test'
+  ...
+# Subtest: bougies rejetées intégralement: doublon
+ok 84 - bougies rejetées intégralement: doublon
+  ---
+  duration_ms: 0.217458
+  type: 'test'
+  ...
+# Subtest: bougies rejetées intégralement: trou
+ok 85 - bougies rejetées intégralement: trou
+  ---
+  duration_ms: 0.241875
+  type: 'test'
+  ...
+# Subtest: bougies rejetées intégralement: désordre
+ok 86 - bougies rejetées intégralement: désordre
+  ---
+  duration_ms: 0.410833
+  type: 'test'
+  ...
+# Subtest: bougies rejetées intégralement: bougie incomplète
+ok 87 - bougies rejetées intégralement: bougie incomplète
+  ---
+  duration_ms: 0.268458
+  type: 'test'
+  ...
+# Subtest: bougies rejetées intégralement: OHLC incohérent
+ok 88 - bougies rejetées intégralement: OHLC incohérent
+  ---
+  duration_ms: 0.605625
+  type: 'test'
+  ...
+# Subtest: bougie valide: préserver OHLC, volume nul et timestamp fournisseur
+ok 89 - bougie valide: préserver OHLC, volume nul et timestamp fournisseur
+  ---
+  duration_ms: 0.323625
+  type: 'test'
+  ...
+# (node:7357) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/exchange/binance-public-history.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 1001 bougies: deux pages bornées, ordre, provenance et limites exclusives
+ok 90 - 1001 bougies: deux pages bornées, ordre, provenance et limites exclusives
+  ---
+  duration_ms: 15.318542
+  type: 'test'
+  ...
+# Subtest: pagination partielle, hors bornes ou doublon rejetés; reprise explicite complète
+ok 91 - pagination partielle, hors bornes ou doublon rejetés; reprise explicite complète
+  ---
+  duration_ms: 9.223584
+  type: 'test'
+  ...
+# Subtest: annulation entre pages: aucune lecture de la page suivante
+ok 92 - annulation entre pages: aucune lecture de la page suivante
+  ---
+  duration_ms: 0.543042
+  type: 'test'
+  ...
+# Subtest: bornes impossibles et symboles injectés rejetés avant réseau
+ok 93 - bornes impossibles et symboles injectés rejetés avant réseau
+  ---
+  duration_ms: 0.187584
+  type: 'test'
+  ...
+# Subtest: dernière bougie périmée rejetée, requête ferme endTime avant la bougie courante
+ok 94 - dernière bougie périmée rejetée, requête ferme endTime avant la bougie courante
+  ---
+  duration_ms: 0.270292
+  type: 'test'
+  ...
+# Subtest: cotations paper gardent heure exchange, rejettent stale et ne sont pas des fills
+ok 95 - cotations paper gardent heure exchange, rejettent stale et ne sont pas des fills
+  ---
+  duration_ms: 0.472375
+  type: 'test'
+  ...
+# Subtest: CoinGecko seulement explicite: USD, intervalle réel, volume absent et temps converti
+ok 96 - CoinGecko seulement explicite: USD, intervalle réel, volume absent et temps converti
+  ---
+  duration_ms: 0.335167
+  type: 'test'
+  ...
+# (node:7358) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/exchange/binance-public.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: binance-public: pairToSymbol preserves explicit base/quote
+ok 97 - binance-public: pairToSymbol preserves explicit base/quote
+  ---
+  duration_ms: 0.449167
+  type: 'test'
+  ...
+# Subtest: binance-public: valid controlled data preserves complete values
+ok 98 - binance-public: valid controlled data preserves complete values
+  ---
+  duration_ms: 11.151709
+  type: 'test'
+  ...
+# Subtest: binance-public: unknown pair refusal keeps requested source and currency
+ok 99 - binance-public: unknown pair refusal keeps requested source and currency
+  ---
+  duration_ms: 0.418375
+  type: 'test'
+  ...
+# Subtest: binance-public: NaN/Infinity rejects the entire series without hiding holes
+ok 100 - binance-public: NaN/Infinity rejects the entire series without hiding holes
+  ---
+  duration_ms: 0.80375
+  type: 'test'
+  ...
+# Subtest: binance-public: timeout bounds an uncooperative fetch and leaves result unknown
+ok 101 - binance-public: timeout bounds an uncooperative fetch and leaves result unknown
+  ---
+  duration_ms: 11.720375
+  type: 'test'
+  ...
+# Subtest: binance-public: malformed JSON is an explicit failed result
+ok 102 - binance-public: malformed JSON is an explicit failed result
+  ---
+  duration_ms: 0.397625
+  type: 'test'
+  ...
+# Subtest: binance-public: 500 retries twice on the same origin then fails
+ok 103 - binance-public: 500 retries twice on the same origin then fails
+  ---
+  duration_ms: 101.188625
+  type: 'test'
+  ...
+# Subtest: binance-public: 451 never relays through a proxy or another provider
+ok 104 - binance-public: 451 never relays through a proxy or another provider
+  ---
+  duration_ms: 0.365625
+  type: 'test'
+  ...
+# Subtest: binance-public: empty success body differs from network uncertainty
+ok 105 - binance-public: empty success body differs from network uncertainty
+  ---
+  duration_ms: 0.537666
+  type: 'test'
+  ...
+# Subtest: binance-public: zero volume remains valid
+ok 106 - binance-public: zero volume remains valid
+  ---
+  duration_ms: 0.245292
+  type: 'test'
+  ...
+# (node:7360) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/exchange/candle-contract.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: fenêtre exclusive arrondie sur bougies entières closes
+ok 107 - fenêtre exclusive arrondie sur bougies entières closes
+  ---
+  duration_ms: 0.523041
+  type: 'test'
+  ...
+# Subtest: bornes invalides/futures et limite 5000
+ok 108 - bornes invalides/futures et limite 5000
+  ---
+  duration_ms: 0.140583
+  type: 'test'
+  ...
+1..108
+# tests 108
+# suites 0
+# pass 108
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2173.68125

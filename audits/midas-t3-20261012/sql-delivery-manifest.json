@@ -1,0 +1,108 @@
+{
+  "base": "9cf7b1d5c349b2d8b1dc2da6463c01bdb217bded",
+  "node": "v24.21.0",
+  "postgres": "18.4",
+  "database": "127.0.0.1:5643/midas_ci",
+  "cluster_stopped": true,
+  "sources": [
+    {
+      "path": "supabase/migrations/001_initial_schema.sql",
+      "sha256": "63f2b89281a54a675ff0817be578cf30dafb9b73ce494e8e8242d13ca8cc9da6"
+    },
+    {
+      "path": "supabase/migrations/007_trade_execution_intents.sql",
+      "sha256": "346c03c849d0f2cf5f7a42fc2771a8ec490530cc14295f87eb69eace39e54502"
+    },
+    {
+      "path": "supabase/migrations/010_paper_trade_atomic_quota.sql",
+      "sha256": "03c65cc8ece90d711a2fbad157572c1fe5690b99254a4192124e3ce3af25e88e"
+    },
+    {
+      "path": "supabase/migrations/011_midas_m3_risk_hardening.sql",
+      "sha256": "b2d1afa7b63d3482cc9230dd684fdbb97fc8b081862a7eb599a88517119145a3"
+    },
+    {
+      "path": "supabase/migrations/20261011153000_atomic_paper_execution.sql",
+      "sha256": "f574051f7001cca04385d499be93612de0b8a2290555b165c8045d2069eacefe"
+    },
+    {
+      "path": "supabase/migrations/20261011194000_atomic_paper_observation.sql",
+      "sha256": "3874fd09107cfa8dbb3421a7d3549c35bdb629e36c3a2228101e0a27a98e11db"
+    },
+    {
+      "path": "supabase/migrations/20261012010000_paper_admission_guards.sql",
+      "sha256": "11b089fe9e26375a6e7a4d53d807f21da5d21c0f1173f33dc81180ea2ee5f5e9"
+    },
+    {
+      "path": "tests/paper/atomic.test.mjs",
+      "sha256": "68685bc35e193d62e88a87e2ee40dd764bd528c7a747b994037e4fa0975c36c8"
+    },
+    {
+      "path": "tests/paper/postgres.integration.mjs",
+      "sha256": "2839bfca3513c683209806b19a902c4108d62f7ca8a183f97a6138182ecc2045"
+    },
+    {
+      "path": "tests/paper/schema.mjs",
+      "sha256": "c383879c21dfba595f8d53df502f8507cac85d90acc340efb6c4f6feb305c5a6"
+    },
+    {
+      "path": "tests/paper/package.json",
+      "sha256": "10c1888f12ac27c1a9f415eccd27c20f39e895d4ec47d7d030e270611a8cad24"
+    },
+    {
+      "path": "tests/paper/package-lock.json",
+      "sha256": "d0fe5d41a3f6a0ae9b510e1f73783562131edf58ffd908e1aa2930575e1e0ca3"
+    },
+    {
+      "path": "tests/paper/.gitignore",
+      "sha256": "4d56952b0fb13bf8f9b6c13a6d4c34a075bac3af447636a1df4335d7576e2f97"
+    }
+  ],
+  "commands": [
+    {
+      "command": "env -i PATH=<Node24>/bin:/usr/bin:/bin node --test tests/paper/atomic.test.mjs",
+      "log": "atomic-final.log",
+      "exit": 0,
+      "tests": 29,
+      "pass": 29,
+      "fail": 0,
+      "skip": 0
+    },
+    {
+      "command": "env -i PATH=<Node24>/bin:/usr/bin:/bin MIDAS_TEST_DATABASE_IS_DISPOSABLE=true TEST_DATABASE_URL=postgresql://matissdornier@127.0.0.1:5643/midas_ci node --test tests/paper/postgres.integration.mjs",
+      "log": "postgres-current.log",
+      "exit": 0,
+      "tests": 14,
+      "pass": 14,
+      "fail": 0,
+      "skip": 0
+    },
+    {
+      "command": "env -i PATH=<Node24>/bin:/usr/bin:/bin node node_modules/eslint/bin/eslint.js tests/paper/atomic.test.mjs tests/paper/postgres.integration.mjs tests/paper/schema.mjs",
+      "log": "lint-sql-tests.log",
+      "exit": 0
+    }
+  ],
+  "evidence": [
+    {
+      "path": "audits/midas-t3-20261012/atomic-final.log",
+      "sha256": "5b4a1e7df2069e535d02e047ffc5fe30f1b0e26379a7b6247e57fe7f15e76373"
+    },
+    {
+      "path": "audits/midas-t3-20261012/postgres-current.log",
+      "sha256": "3231609785187d1a37789f3d393cdeadbfee591ee041c2b5f1caee204a6bcb55"
+    },
+    {
+      "path": "audits/midas-t3-20261012/lint-sql-tests.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audits/midas-t3-20261012/postgres-identity.log",
+      "sha256": "45c448654ab71d29768b7219a510b756a951c8f9da27a60e10b85cb14b386f1b"
+    },
+    {
+      "path": "audits/midas-t3-20261012/postgres-stop.log",
+      "sha256": "a55c52ab4ada73a0c30fa1e59dc9652ccbb71f2bf952929c80346b1b6f99fcd6"
+    }
+  ]
+}

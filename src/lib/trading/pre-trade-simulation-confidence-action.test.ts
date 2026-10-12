@@ -37,7 +37,7 @@ test('simulate: low confidence fails simulation', async (t) => {
           select: () => ({
             eq: () => ({
               single: async () => ({
-                data: { capital_usd: 10000 },
+                data: { paper_capital: 10000, capital_usd: 10000 },
                 error: null,
               }),
             }),
@@ -116,7 +116,7 @@ test('simulate: low confidence fails simulation', async (t) => {
     strategy: 'smart-entry',
     confidence: 0.3, // Below 0.5 threshold
     reasoning: 'test',
-    composite_score: 70,
+    composite_score: 0.7,
     risk_reward_ratio: 2,
     agent_results: [],
     approved_by_shield: true,
@@ -149,7 +149,7 @@ test('simulate: hold action fails simulation', async (t) => {
           select: () => ({
             eq: () => ({
               single: async () => ({
-                data: { capital_usd: 10000 },
+                data: { paper_capital: 10000, capital_usd: 10000 },
                 error: null,
               }),
             }),
@@ -228,7 +228,7 @@ test('simulate: hold action fails simulation', async (t) => {
     strategy: 'smart-entry',
     confidence: 0.8,
     reasoning: 'test',
-    composite_score: 70,
+    composite_score: 0.7,
     risk_reward_ratio: 2,
     agent_results: [],
     approved_by_shield: true,
@@ -238,5 +238,5 @@ test('simulate: hold action fails simulation', async (t) => {
   const result = await mod.simulate(decision, 'user-123');
 
   assert.equal(result.passed, false);
-  assert.ok(result.reasons.includes('Decision action is "hold" — nothing to execute'));
+  assert.ok(result.reasons.includes('A paper operation requires buy or sell'));
 });

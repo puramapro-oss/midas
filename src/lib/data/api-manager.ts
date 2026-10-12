@@ -1,7 +1,7 @@
 // =============================================================================
-// MIDAS — API Manager (fallback + rate-limit + cache)
-// Centralise tous les providers data. Tracker des appels par jour, fallback
-// automatique en cas de quota dépassé, alerte email à 80%.
+// MIDAS — API Manager (explicit source + rate-limit + cache)
+// Centralise tous les providers data. Tracker des appels par jour, arrêt
+// explicite en cas de quota dépassé, alerte email à 80%.
 // =============================================================================
 
 import { redis, cacheGet, cacheSet } from '@/lib/cache/upstash';
@@ -28,7 +28,7 @@ export const API_QUOTAS: Record<string, { limit: number; period: 'day' | 'month'
 };
 
 // -----------------------------------------------------------------------------
-// Carte de fallback — si la source primaire est down/quota dépassé
+// Carte historique conservée pour compatibilité — aucun relais automatique
 // -----------------------------------------------------------------------------
 export const FALLBACK_MAP: Record<string, string[]> = {
   coinmarketcap: ['coinpaprika', 'binance', 'coingecko'],
@@ -192,7 +192,7 @@ async function sendQuotaAlert(api: string, count: number, limit: number): Promis
         <h2>⚠️ Quota API à 80%</h2>
         <p><strong>API :</strong> ${api}</p>
         <p><strong>Usage :</strong> ${count} / ${limit}</p>
-        <p>Le fallback automatique s'activera à 100%. Vérifie le dashboard admin.</p>
+        <p>Les lectures de cette source s'arrêteront à 100%. Vérifie le dashboard admin.</p>
       `,
     });
   } catch {
@@ -201,35 +201,28 @@ async function sendQuotaAlert(api: string, count: number, limit: number): Promis
 }
 
 // -----------------------------------------------------------------------------
-// Wrapper de récupération avec fallback
+// Wrapper historique de récupération de la source explicite
 // -----------------------------------------------------------------------------
 export interface ApiSource<T> {
   name: string;
   fetch: () => Promise<T | null>;
 }
 
-/**
- * Tente la source primaire, puis chaque fallback dans l'ordre, jusqu'à obtenir
- * un résultat non null. Track l'usage de chaque API tentée.
- */
+/** Legacy name retained for consumers. An unknown failure cannot authorize a
+ * different provider, currency, geographic relay, or quota source. */
 export async function fetchWithFallback<T>(
   primary: ApiSource<T>,
-  fallbacks: Array<ApiSource<T>> = [],
-): Promise<{ data: T | null; source: string }> {
-  const tries: Array<ApiSource<T>> = [primary, ...fallbacks];
-  for (const src of tries) {
-    if (await isQuotaExhausted(src.name)) continue;
-    try {
-      const data = await src.fetch();
-      await trackApiCall(src.name);
-      if (data !== null && data !== undefined) {
-        return { data, source: src.name };
-      }
-    } catch {
-      // try next
-    }
+  _fallbacks: Array<ApiSource<T>> = [],
+): Promise<{ data: T | null; source: string; unavailable_reason?: string }> {
+  if (await isQuotaExhausted(primary.name)) return { data: null, source: 'none', unavailable_reason: 'quota_exhausted' };
+  try {
+    const data = await primary.fetch();
+    await trackApiCall(primary.name);
+    return data !== null && data !== undefined ? { data, source: primary.name } :
+      { data: null, source: 'none', unavailable_reason: 'primary_unavailable' };
+  } catch {
+    return { data: null, source: 'none', unavailable_reason: 'primary_unavailable' };
   }
-  return { data: null, source: 'none' };
 }
 
 // -----------------------------------------------------------------------------

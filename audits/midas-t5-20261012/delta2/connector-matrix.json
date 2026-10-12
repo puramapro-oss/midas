@@ -1,0 +1,369 @@
+{
+  "base": "158ebe5a836c6e970b181292b8e55ef0f7c49f20",
+  "evidence": "delta2/gate-results.json; delta2/latency.json; lot1 REPORT.md retained as historical evidence",
+  "connectors": [
+    {
+      "connector": "binance",
+      "source": "src/lib/data/binance.ts",
+      "consumers": [
+        "src/lib/agents/onchain-agent.ts",
+        "src/app/api/trade/close/route.ts"
+      ],
+      "configuration": "PUBLIC_KEYLESS_CODE",
+      "required_key_names": [],
+      "authenticated": "NOT_APPLICABLE_PUBLIC",
+      "reachable": "NOT_TESTED",
+      "live_tested": false,
+      "local_contract": "CONTROLLED_PASS",
+      "scope": "Public closed candles/history, ticker24h/depth/aggTrades/whales; binance-advanced remains T1 source-only",
+      "sources": [
+        "src/lib/data/binance.ts",
+        "src/lib/exchange/binance-public.ts"
+      ]
+    },
+    {
+      "connector": "coingecko",
+      "source": "src/lib/data/coingecko.ts",
+      "consumers": [
+        "src/app/api/cron/analyze-markets/route.ts",
+        "src/app/api/cron/check-positions/route.ts"
+      ],
+      "configuration": "PUBLIC_KEYLESS_CODE",
+      "required_key_names": [],
+      "authenticated": "NOT_APPLICABLE_PUBLIC",
+      "reachable": "NOT_TESTED",
+      "live_tested": false,
+      "local_contract": "CONTROLLED_DELTA2_PASS_WITH_DOCUMENTED_LIMITS",
+      "scope": "Local validated USD legacy simple/price, markets and historical samples plus lot1 market-prices; exact IDs, freshness, no source/currency substitution. Samples are not regular candles.",
+      "sources": [
+        "src/lib/data/coingecko.ts",
+        "src/lib/data/market-prices.ts",
+        "src/lib/exchange/binance-public.ts"
+      ],
+      "shared_cache_qualified": "NOT_USED"
+    },
+    {
+      "connector": "coinpaprika",
+      "source": "src/lib/data/coinpaprika.ts",
+      "consumers": [],
+      "configuration": "PUBLIC_KEYLESS_CODE",
+      "required_key_names": [],
+      "authenticated": "NOT_APPLICABLE_PUBLIC",
+      "reachable": "NOT_TESTED",
+      "live_tested": false,
+      "local_contract": "SOURCE_ONLY_NOT_REPLAYED",
+      "delta2_status": "NOT_REQUALIFIED_NO_LIVE_CLAIM"
+    },
+    {
+      "connector": "coinmarketcap",
+      "source": "src/lib/data/coinmarketcap.ts",
+      "consumers": [],
+      "configuration": "UNKNOWN_NOT_INSPECTED",
+      "required_key_names": [
+        "COINMARKETCAP_API_KEY"
+      ],
+      "authenticated": "UNKNOWN",
+      "reachable": "NOT_TESTED",
+      "live_tested": false,
+      "local_contract": "CONTROLLED_DELTA2_PASS_WITH_DOCUMENTED_LIMITS",
+      "scope": "Local quote/listings/global contract; exact unambiguous symbol, USD, freshness and envelope checks; legacy null/[] means unavailable, not confirmed absence. Shared cache boundary remains T1.",
+      "shared_cache_qualified": false
+    },
+    {
+      "connector": "defillama",
+      "source": "src/lib/data/defillama.ts",
+      "consumers": [
+        "src/lib/agents/onchain-agent.ts"
+      ],
+      "configuration": "PUBLIC_KEYLESS_CODE",
+      "required_key_names": [],
+      "authenticated": "NOT_APPLICABLE_PUBLIC",
+      "reachable": "NOT_TESTED",
+      "live_tested": false,
+      "local_contract": "CONTROLLED_DELTA2_PASS_WITH_DOCUMENTED_LIMITS",
+      "scope": "Local current TVL and UTC 1/7/30-day reference contract; empty/stale/reversed/duplicate history or missing/zero reference rejects.",
+      "shared_cache_qualified": "NOT_USED"
+    },
+    {
+      "connector": "etherscan",
+      "source": "src/lib/data/etherscan.ts",
+      "consumers": [
+        "src/lib/agents/onchain-agent.ts"
+      ],
+      "configuration": "UNKNOWN_NOT_INSPECTED",
+      "required_key_names": [
+        "ETHERSCAN_API_KEY"
+      ],
+      "authenticated": "UNKNOWN",
+      "reachable": "NOT_TESTED",
+      "live_tested": false,
+      "local_contract": "CONTROLLED_DELTA2_PASS_WITH_DOCUMENTED_LIMITS",
+      "scope": "Local Ethereum chainid=1 V2 price/gas/recent-tx contract; status0 fails; decimals retained; tx endpoint remains first 50 only, no exhaustive-history claim. Shared cache boundary remains T1.",
+      "shared_cache_qualified": false
+    },
+    {
+      "connector": "dune",
+      "source": "src/lib/data/dune.ts",
+      "consumers": [],
+      "configuration": "UNKNOWN_NOT_INSPECTED",
+      "required_key_names": [
+        "DUNE_API_KEY"
+      ],
+      "authenticated": "UNKNOWN",
+      "reachable": "NOT_TESTED",
+      "live_tested": false,
+      "local_contract": "SOURCE_ONLY_NOT_REPLAYED",
+      "delta2_status": "NOT_REQUALIFIED_NO_LIVE_CLAIM"
+    },
+    {
+      "connector": "fear-greed",
+      "source": "src/lib/data/fear-greed.ts",
+      "consumers": [
+        "src/lib/agents/sentiment-agent.ts",
+        "src/lib/ai/chat-context.ts",
+        "src/lib/trading/market-regime.ts",
+        "src/app/api/cron/update-fear-greed/route.ts"
+      ],
+      "configuration": "PUBLIC_KEYLESS_CODE",
+      "required_key_names": [],
+      "authenticated": "NOT_APPLICABLE_PUBLIC",
+      "reachable": "NOT_TESTED",
+      "live_tested": false,
+      "local_contract": "CONTROLLED_DELTA2_PASS_WITH_DOCUMENTED_LIMITS",
+      "scope": "Local validated current and daily newest-first history; malformed/stale/gapped/duplicate data rejected; no neutral value invented by this adapter.",
+      "shared_cache_qualified": "NOT_USED"
+    },
+    {
+      "connector": "newsapi",
+      "source": "src/lib/data/newsapi.ts",
+      "consumers": [
+        "src/lib/agents/sentiment-agent.ts"
+      ],
+      "configuration": "UNKNOWN_NOT_INSPECTED",
+      "required_key_names": [
+        "NEWSAPI_API_KEY"
+      ],
+      "authenticated": "UNKNOWN",
+      "reachable": "NOT_TESTED",
+      "live_tested": false,
+      "local_contract": "SOURCE_ONLY_NOT_REPLAYED",
+      "delta2_status": "NOT_REQUALIFIED_NO_LIVE_CLAIM"
+    },
+    {
+      "connector": "free-crypto-news",
+      "source": "src/lib/data/free-crypto-news.ts",
+      "consumers": [
+        "src/lib/agents/sentiment-agent.ts",
+        "src/lib/ai/chat-context.ts",
+        "src/app/api/cron/check-news/route.ts"
+      ],
+      "configuration": "PUBLIC_KEYLESS_CODE",
+      "required_key_names": [],
+      "authenticated": "NOT_APPLICABLE_PUBLIC",
+      "reachable": "NOT_TESTED",
+      "live_tested": false,
+      "local_contract": "CONTROLLED_PASS",
+      "scope": "Requested source only, malformed/refused unavailable, no Reddit relay"
+    },
+    {
+      "connector": "reddit",
+      "source": "src/lib/data/reddit.ts",
+      "consumers": [
+        "src/lib/agents/sentiment-agent.ts"
+      ],
+      "configuration": "PUBLIC_KEYLESS_CODE",
+      "required_key_names": [],
+      "authenticated": "NOT_APPLICABLE_PUBLIC",
+      "reachable": "NOT_TESTED",
+      "live_tested": false,
+      "local_contract": "SOURCE_ONLY_NOT_REPLAYED",
+      "delta2_status": "NOT_REQUALIFIED_NO_LIVE_CLAIM"
+    },
+    {
+      "connector": "youtube",
+      "source": "src/lib/data/youtube.ts",
+      "consumers": [
+        "src/lib/agents/sentiment-agent.ts"
+      ],
+      "configuration": "UNKNOWN_NOT_INSPECTED",
+      "required_key_names": [
+        "YOUTUBE_API_KEY"
+      ],
+      "authenticated": "UNKNOWN",
+      "reachable": "NOT_TESTED",
+      "live_tested": false,
+      "local_contract": "SOURCE_ONLY_NOT_REPLAYED",
+      "delta2_status": "NOT_REQUALIFIED_NO_LIVE_CLAIM"
+    },
+    {
+      "connector": "google-trends",
+      "source": "src/lib/data/google-trends.ts",
+      "consumers": [
+        "src/lib/agents/sentiment-agent.ts"
+      ],
+      "configuration": "PUBLIC_KEYLESS_CODE",
+      "required_key_names": [],
+      "authenticated": "NOT_APPLICABLE_PUBLIC",
+      "reachable": "NOT_TESTED",
+      "live_tested": false,
+      "local_contract": "SOURCE_ONLY_NOT_REPLAYED",
+      "delta2_status": "NOT_REQUALIFIED_NO_LIVE_CLAIM"
+    },
+    {
+      "connector": "coinmarketcal",
+      "source": "src/lib/data/coinmarketcal.ts",
+      "consumers": [
+        "src/lib/agents/calendar-agent.ts",
+        "src/lib/ai/chat-context.ts",
+        "src/app/api/cron/events-sync/route.ts"
+      ],
+      "configuration": "UNKNOWN_NOT_INSPECTED",
+      "required_key_names": [
+        "COINMARKETCAL_API_KEY"
+      ],
+      "authenticated": "UNKNOWN",
+      "reachable": "NOT_TESTED",
+      "live_tested": false,
+      "local_contract": "SOURCE_ONLY_NOT_REPLAYED",
+      "delta2_status": "NOT_REQUALIFIED_NO_LIVE_CLAIM"
+    },
+    {
+      "connector": "whale-alert",
+      "source": "src/lib/data/whale-alert.ts",
+      "consumers": [],
+      "configuration": "UNKNOWN_NOT_INSPECTED",
+      "required_key_names": [
+        "WHALE_ALERT_API_KEY"
+      ],
+      "authenticated": "UNKNOWN",
+      "reachable": "NOT_TESTED",
+      "live_tested": false,
+      "local_contract": "SOURCE_ONLY_NOT_REPLAYED",
+      "delta2_status": "NOT_REQUALIFIED_NO_LIVE_CLAIM"
+    },
+    {
+      "connector": "binance-broker",
+      "source": "src/lib/brokers/binance/connector.ts",
+      "application_wired": false,
+      "configuration": "UNKNOWN_NOT_INSPECTED",
+      "authenticated": "UNKNOWN",
+      "reachable": "NOT_TESTED",
+      "live_tested": false,
+      "local_contract": "CONTROLLED_REAL_CLASS_PASS",
+      "blocker": "NO_SYNTHETIC_PROVIDER_SESSION_ATTESTED; no live request authorized in T1 execution contract",
+      "scope": "CCXT factory replaced by controlled client; testnet guard; reliable equity valuation unavailable so account snapshot explicitly rejected",
+      "required_access": "Existing authorized testnet session, read-only API credentials and reliable valuation/currency contract; availability UNKNOWN, secrets not inspected"
+    },
+    {
+      "connector": "metaapi-broker",
+      "source": "src/lib/brokers/metaapi/connector.ts",
+      "application_wired": false,
+      "configuration": "UNKNOWN_NOT_INSPECTED",
+      "authenticated": "UNKNOWN",
+      "reachable": "NOT_TESTED",
+      "live_tested": false,
+      "local_contract": "CONTROLLED_REAL_CLASS_PASS",
+      "blocker": "NO_SYNTHETIC_PROVIDER_SESSION_ATTESTED; no live request authorized in T1 execution contract",
+      "scope": "Real class with controlled fetch; explicit endpoint required for network; no provisioning",
+      "required_access": "Existing authorized accountId/token/region endpoint and provider permission evidence; availability UNKNOWN, secrets not inspected"
+    },
+    {
+      "connector": "fundednext-broker",
+      "source": "src/lib/brokers/fundednext/connector.ts",
+      "application_wired": false,
+      "configuration": "UNKNOWN_NOT_INSPECTED",
+      "authenticated": "UNKNOWN",
+      "reachable": "NOT_TESTED",
+      "live_tested": false,
+      "local_contract": "CONTROLLED_REAL_CLASS_PASS",
+      "blocker": "NO_SYNTHETIC_PROVIDER_SESSION_ATTESTED; no live request authorized in T1 execution contract",
+      "scope": "Real class with injected bridge only; absent authenticated provisioning/mapping blocks default network",
+      "required_access": "Authenticated bridge and provisioned account mapping absent from code; no paid provisioning authorized"
+    },
+    {
+      "connector": "ccxt-binance",
+      "source": "src/lib/exchange/ccxt-client.ts",
+      "owner": "T1",
+      "consumers": [
+        "src/app/api/exchange/test/route.ts",
+        "src/app/api/exchange/balance/route.ts"
+      ],
+      "configuration": "UNKNOWN_NOT_INSPECTED",
+      "authenticated": "UNKNOWN",
+      "reachable": "NOT_TESTED",
+      "live_tested": false,
+      "local_contract": "SOURCE_ONLY_NOT_REPLAYED",
+      "scope": "Shared factory supports this exchange; presence does not prove connected user account or availability",
+      "delta2_status": "NOT_REQUALIFIED_NO_LIVE_CLAIM"
+    },
+    {
+      "connector": "ccxt-kraken",
+      "source": "src/lib/exchange/ccxt-client.ts",
+      "owner": "T1",
+      "consumers": [
+        "src/app/api/exchange/test/route.ts",
+        "src/app/api/exchange/balance/route.ts"
+      ],
+      "configuration": "UNKNOWN_NOT_INSPECTED",
+      "authenticated": "UNKNOWN",
+      "reachable": "NOT_TESTED",
+      "live_tested": false,
+      "local_contract": "SOURCE_ONLY_NOT_REPLAYED",
+      "scope": "Shared factory supports this exchange; presence does not prove connected user account or availability",
+      "delta2_status": "NOT_REQUALIFIED_NO_LIVE_CLAIM"
+    },
+    {
+      "connector": "ccxt-bybit",
+      "source": "src/lib/exchange/ccxt-client.ts",
+      "owner": "T1",
+      "consumers": [
+        "src/app/api/exchange/test/route.ts",
+        "src/app/api/exchange/balance/route.ts"
+      ],
+      "configuration": "UNKNOWN_NOT_INSPECTED",
+      "authenticated": "UNKNOWN",
+      "reachable": "NOT_TESTED",
+      "live_tested": false,
+      "local_contract": "SOURCE_ONLY_NOT_REPLAYED",
+      "scope": "Shared factory supports this exchange; presence does not prove connected user account or availability",
+      "delta2_status": "NOT_REQUALIFIED_NO_LIVE_CLAIM"
+    },
+    {
+      "connector": "ccxt-okx",
+      "source": "src/lib/exchange/ccxt-client.ts",
+      "owner": "T1",
+      "consumers": [
+        "src/app/api/exchange/test/route.ts",
+        "src/app/api/exchange/balance/route.ts"
+      ],
+      "configuration": "UNKNOWN_NOT_INSPECTED",
+      "authenticated": "UNKNOWN",
+      "reachable": "NOT_TESTED",
+      "live_tested": false,
+      "local_contract": "SOURCE_ONLY_NOT_REPLAYED",
+      "scope": "Shared factory supports this exchange; presence does not prove connected user account or availability",
+      "delta2_status": "NOT_REQUALIFIED_NO_LIVE_CLAIM"
+    },
+    {
+      "connector": "ccxt-coinbase",
+      "source": "src/lib/exchange/ccxt-client.ts",
+      "owner": "T1",
+      "consumers": [
+        "src/app/api/exchange/test/route.ts",
+        "src/app/api/exchange/balance/route.ts"
+      ],
+      "configuration": "UNKNOWN_NOT_INSPECTED",
+      "authenticated": "UNKNOWN",
+      "reachable": "NOT_TESTED",
+      "live_tested": false,
+      "local_contract": "SOURCE_ONLY_NOT_REPLAYED",
+      "scope": "Shared factory supports this exchange; presence does not prove connected user account or availability",
+      "delta2_status": "NOT_REQUALIFIED_NO_LIVE_CLAIM"
+    }
+  ],
+  "provider_live": false,
+  "configuration_rule": "Code/endpoint presence is not deployed configuration. No environment/secret inspected.",
+  "consumer_rule": "Static import examples only; no route accessibility or runtime wiring inferred.",
+  "authentication_rule": "Controlled responses do not establish provider authentication.",
+  "shared_cache_blocker": "shared-cache-boundary.json: controlled reproduction of older cache write overwriting newer value; T1 exclusive owner"
+}

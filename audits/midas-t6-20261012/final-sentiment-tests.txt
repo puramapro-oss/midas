@@ -1,0 +1,26 @@
+(node:79393) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/src/lib/agents/sentiment-agent.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:79393) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+✔ sentiment-agent: all data sources fail returns neutral + low confidence (17.092625ms)
+✔ sentiment-agent: Fear & Greed extreme fear returns bullish (7.778667ms)
+✔ sentiment-agent: Claude analysis enhances signal (4.863834ms)
+✔ sentiment-agent: Claude unavailable still produces result from other sources (5.219125ms)
+✔ sentiment-agent: malformed news data does not crash (4.158458ms)
+✔ sentiment-agent: high FOMO index produces bearish contrarian signal (4.070208ms)
+(node:79394) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/src/lib/agents/sentiment-source-boundary.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:79394) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+(node:79394) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+✔ MOCK invalid sources are unavailable; hostile news preserves provenance only as data (16.588208ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 118.481958

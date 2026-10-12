@@ -1,3 +1,42 @@
+# Plan T1 — état courant : assemblage complet du 12 octobre 2026
+
+Cette section prévaut sur les anciennes attentes ci-dessous. Rapport autoritatif : `audits/midas-t1-20261012/INTEGRATION-FINALE.md`; SHA exact après commit dans la boîte canonique T1 à destination de T7/T8.
+
+- [x] Réception SHA et snapshots T2–T7, réconciliation séquentielle, conservation des worktrees/index producteurs.
+- [x] Intégration des moteurs T3/T4/T5/T6 et UI T7, huit erreurs nullable traitées, raccordement paper durable et correctifs transversaux T1.
+- [x] Dépendances réelles Node24/npm11 et packages externes résolus; ni stub ni contrôle désactivé.
+- [x] Gates légères finales : lint/typecheck/NIYAMA PASS; unit 844 PASS/1 SKIP PG; React 60, paper 48, quota/runtime 54, historique 11, service worker 5 PASS. Empreintes et commandes dans le rapport.
+- [ ] Qualification complète du commit : gates lourdes et recette indépendante manquantes; ne jamais reprendre les totaux producteurs ci-dessous.
+- [ ] Build/démarrage, Chrome+WebKit, PostgreSQL concurrent et recette T8 : BLOQUÉS DISK_PRESSURE 12GiB/99%, marge sûre requise.
+- [ ] Source originale des huit deltas ChatGPT absents et provenance immuable des quatre packages externes.
+- [ ] Validation finale indépendante T7/T8 sur le SHA remis; un message publié n'est ni ACK ni PASS.
+
+DÉPLOYÉ=NON; D1=C/D2=A/D4=A/NIYAMA maintenus. Aucun autre terminal à attendre pour l'assemblage local, responsabilité T1 explicitement reprise.
+
+## Historique antérieur — ne pas consommer comme état courant
+
+Dernière demande exécutée : handoffs T2–T7 revérifiés, aucune nouvelle livraison. Correctif commun de résolution next/server repris de l'adaptateur T5, 8tests de routes PASS puis suite unitaire globale679cas/678PASS/1SKIP PostgreSQL/0FAIL; Vitest4PASS, TypeScriptPASS, lintglobal0erreur/2avertissements + lint du chargeur corrigé PASS. Aucun commit final, build/PG/browser/T8 non exécutés. Reprise de la session T3 exacte tentée et refusée pour active writer; contrôle de l'app Codex interdit. Reprendre DANS la session ouverte, ne pas créer un remplaçant ni forcer le créneau. Détails et empreintes des handoffs dans le rapport de reprise.
+
+Lot T5 transféré `158ebe5a836c6e970b181292b8e55ef0f7c49f20`, appliqué SANS COMMIT sur `df14d1f2f3064f4673a76aaa8fa679bc10dcefb9`, avec complément T1 de liaison PaperQuote.pair. 110 tests ciblés et lint des deux fichiers corrigés PASS; TypeScript global PASS après régénération officielle `next typegen`. Build de cet assemblage NON TESTÉ, créneau réservé T3 encore OPEN. Ce WIP n'est ni une livraison ni le candidat final. Voir `audits/midas-t1-20261012/INTEGRATION-EN-COURS.md`. Les résultats T5 ci-dessous restent attachés au lot producteur, pas à l'assemblage.
+
+## Livraison T5 — 2026-10-12
+
+Owner : T5 (`01a12d50-5104-7e50-95e3-63e4e4a63cf9`), worktree `midas-t5-data-20261012`.
+Base vérifiée : `9cf7b1d5c349b2d8b1dc2da6463c01bdb217bded`; SHA de livraison = commit portant `audits/midas-t5-20261012/REPORT.md`, publié dans la boîte canonique T5.
+Statut : contrats locaux T5 vérifiés avec réponses contrôlées; intégration et fournisseurs réels NON VALIDÉS.
+
+- Affectation T1 et anciens travaux Binance/MetaApi/FundedNext vérifiés; helpers PR24 repris exactement. Aucun moteur paper, secret, chiffrement, identité, manifest ni contrat broker partagé modifié.
+- Données exactes et closes, historique borné/paginé complet ou refusé, provenance, aucune substitution fournisseur/devise, transport borné/dédupliqué/annulable, réponses tardives invalidées. Broker Binance refuse l’équité non valorisable; FundedNext réel reste bloqué faute de bridge authentifié.
+- `env -i PATH=/usr/bin:/bin <Node24.21.0> audits/midas-t5-20261012/run-gate.mjs` : 108/108 tests PASS; correction de trois annotations TS du test historique suivie des seuls 10/10 tests touchés PASS. Typecheck global et lint T5 PASS. Commandes, SHA256 des fichiers/dépendances et logs : `gate-results.json`.
+- Latence mesurée de quatre adaptateurs réels sur fetch contrôlé : 106 lectures chacun, 6 erreurs injectées détectées chacun; `latency.json`. Aucun chiffre de latence fournisseur.
+- Matrice 15 sources data + 3 brokers + 5 entrées CCXT partagées : configuré/authentifié/joignable/testé restent distincts. Autres adaptateurs inventoriés, non requalifiés.
+- Limite actuelle : build/runtime intégré attend créneau T1/T8 (séquence lourde réservée T1 puis T3/T7). Graphe GitNexus tronqué, portée minimale seulement; aucun index final exhaustif revendiqué. Chargeur commun Next/React corrigé seulement en WIP T1, non copié.
+- Reprise suivante : T1 intègre les blobs exacts remis, T4/T6 consomment les contrats du rapport; T7 rapproche POL et refuse les réponses anciennes; T8 vérifie le SHA intégré, build et runtime synthétique. Aucun PASS inchangé à rejouer.
+
+Les entrées ci-dessous sont historiques; leurs cases/coches et anciens PASS ne qualifient pas ce lot T5 ni l’assemblage courant.
+
+---
+
 # MIDAS — Task Plan
 
 ## Reprise T1–T8 du 2026-10-12 — état courant prioritaire
@@ -9,6 +48,9 @@
 - [ ] Provenance immuable des quatre packages `../packages/*` : ils existent et se résolvent mais ne sont pas suivis par le dépôt parent; ne pas les certifier depuis son SHA.
 - [ ] Huit deltas ChatGPT non publiés : NON RÉCUPÉRÉS. Les blobs PR24 ne prouvent pas leur équivalence.
 - [ ] Lots propriétaires, transfert explicite, intégration séquentielle, validation T8 sur un SHA unique.
+- [ ] Finir l'intégration T5 préparée : attendre FINISHED T3 puis T6 et allocation explicite du prochain build; lint global/build du delta, detect_changes staged, commit ciblé avec référence au producteur158ebe5. Ne pas recopier PaperQuote.pair depuis le WIP dans T3.
+- [ ] T3 : ses tests SQL atomic/PGlite et postgres.integration n'importent pas PaperQuote; ils peuvent utiliser le créneau ouvert sans attendre ce nouveau SHA. Le raccordement TypeScript reste dépendant de la livraison T1.
+- [ ] T6 : transfert du snapshot reçu, 18 fichiers produit/tests conformes au manifeste et à l'index, mais aucun commit/build ni revue finale T2/T4; ne pas confondre revue locale et intégration.
 - [x] Delta commun T1 : CI Chromium/WebKit et runtime synthétique codés; lint/TypeScript/build locaux PASS, unit588PASS/1SKIP PG, Vitest4PASS. Rapport `audits/midas-t1-20261012/LOCAL-VALIDATION.md`.
 - [ ] E2E global : erreur WebKit onboarding/sw.js (11/12 visuels ciblés PASS après relance sandbox); 16 HTTP PASS séparément. PG T3 et recette finale T8 non exécutés sur assemblage. Aucune addition de tests de branches.
 - Les coches historiques ci-dessous ne constituent pas une recette fraîche de ce nouvel assemblage. D1=C, D2=A, D4=A et NIYAMA conservés; aucune action distante.

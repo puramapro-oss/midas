@@ -1,19 +1,14 @@
-// =============================================================================
-// MIDAS — MetaApi connector: real sandbox-backed adapter
-// Thin REST client over MetaApi Cloud's documented shape (no SDK dependency
-// added). fetchImpl is injectable so tests never touch the network — the
-// default points at a sandbox region and is only exercised once real
-// per-user credentials arrive in a future phase. Order routing stays paper
-// (paper-engine.ts) — see README.md.
-// =============================================================================
-
+// Existing metaapi read adapter. Provider authentication is not inferred from mocks.
+// Paper order routing is preserved; no real order endpoint is called.
 import type { AuditSink } from '../audit.ts';
 import { validateCredentials, type MetaApiCredentials } from '../credentials.ts';
-import { BrokerAuthError, BrokerConnectionError, BrokerPrecisionError, BrokerTimeoutError, BrokerValidationError } from '../errors.ts';
+import { BrokerConnectionError, BrokerPrecisionError, BrokerValidationError } from '../errors.ts';
 import { generateClientOrderId, type IdempotencyStore } from '../idempotency.ts';
 import { PaperOrderEngine } from '../paper-engine.ts';
 import { createBrokerRateLimiter } from '../rate-limiter.ts';
-import { withRetry } from '../retry.ts';
+import { createJsonReader } from '../../data/read-transport.ts';
+import { confirmedBody } from '../../data/broker-read.ts';
+import { assertMtAccount, parseMtPrice } from '../../data/mt-read-contract.ts';
 import type {
   AccountSnapshot,
   BrokerConnector,
@@ -40,18 +35,7 @@ export interface MetaApiConnectorOptions {
   timeoutMs?: number;
 }
 
-interface MetaApiAccountInformation {
-  balance: number;
-  equity: number;
-  currency: string;
-}
-
-interface MetaApiPrice {
-  bid: number;
-  ask: number;
-}
-
-const DEFAULT_BASE_URL = 'https://mt-client-api-v1.sandbox.agiliumtrade.ai';
+const DEFAULT_BASE_URL = 'https://controlled-bridge.invalid';
 const DEFAULT_TIMEOUT_MS = 10_000;
 
 export class MetaApiConnector implements BrokerConnector {
@@ -61,7 +45,10 @@ export class MetaApiConnector implements BrokerConnector {
   private readonly disconnectHandlers: DisconnectHandler[] = [];
   private readonly engine: PaperOrderEngine;
   private readonly fillPlanner: MetaApiFillPlanner;
-  private readonly fetchImpl: FetchImpl;
+  private readonly readJSON: ReturnType<typeof createJsonReader>;
+  private lifecycle = new AbortController();
+  private generation = 0;
+  private accountRead = 0;
   private readonly baseUrl: string;
   private readonly timeoutMs: number;
   private readonly options: MetaApiConnectorOptions;
@@ -75,33 +62,26 @@ export class MetaApiConnector implements BrokerConnector {
       rateLimiter: createBrokerRateLimiter('metaapi'),
     });
     this.fillPlanner = options.fillPlanner ?? DEFAULT_METAAPI_FILL_PLANNER;
-    this.fetchImpl = options.fetchImpl ?? fetch;
+    this.readJSON = createJsonReader(options.fetchImpl);
     this.baseUrl = options.baseUrl ?? DEFAULT_BASE_URL;
     this.timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
   }
 
-  private async request<T>(path: string): Promise<T> {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), this.timeoutMs);
-    try {
-      const response = await this.fetchImpl(`${this.baseUrl}${path}`, {
-        headers: { 'auth-token': this.credentials.token },
-        signal: controller.signal,
-      });
-      if (response.status === 401 || response.status === 403) throw new BrokerAuthError();
-      if (!response.ok) throw new BrokerConnectionError(`MetaApi HTTP ${response.status}`);
-      return (await response.json()) as T;
-    } catch (error) {
-      if (error instanceof BrokerAuthError || error instanceof BrokerConnectionError) throw error;
-      if (error instanceof Error && error.name === 'AbortError') throw new BrokerTimeoutError();
-      throw new BrokerConnectionError(error instanceof Error ? error.message : 'MetaApi unreachable');
-    } finally {
-      clearTimeout(timeout);
-    }
+  private async request(path: string): Promise<unknown> {
+    if (!this.options.fetchImpl && !this.options.baseUrl) throw new BrokerValidationError('Explicit authorized MetaApi endpoint required');
+    return confirmedBody(await this.readJSON(`${this.baseUrl}${path}`, {
+      headers: { 'auth-token': this.credentials.token }, signal: this.lifecycle.signal, timeoutMs: this.timeoutMs, maxAttempts: 2,
+    }));
+  }
+
+  private async readAccount() {
+    const info = await this.request(`/users/current/accounts/${encodeURIComponent(this.credentials.accountId)}/account-information`);
+    assertMtAccount(info);
+    return info;
   }
 
   async validateCredentials(): Promise<void> {
-    await withRetry(() => this.request<MetaApiAccountInformation>(`/users/current/accounts/${this.credentials.accountId}/account-information`));
+    await this.readAccount();
     await this.options.auditSink?.record({
       type: 'credentials_validated',
       brokerKind: 'metaapi',
@@ -112,11 +92,18 @@ export class MetaApiConnector implements BrokerConnector {
   }
 
   async connect(): Promise<void> {
+    this.lifecycle.abort();
+    this.lifecycle = new AbortController();
+    const generation = ++this.generation;
+    this.connected = false;
     await this.validateCredentials();
+    if (generation !== this.generation) throw new BrokerConnectionError('Connection superseded');
     this.connected = true;
   }
 
   async disconnect(): Promise<void> {
+    ++this.generation;
+    this.lifecycle.abort();
     this.connected = false;
     for (const handler of this.disconnectHandlers) handler('manual_disconnect');
   }
@@ -131,13 +118,14 @@ export class MetaApiConnector implements BrokerConnector {
 
   async getAccountSnapshot(): Promise<AccountSnapshot> {
     if (!this.connected) throw new BrokerConnectionError();
-    const info = await withRetry(() =>
-      this.request<MetaApiAccountInformation>(`/users/current/accounts/${this.credentials.accountId}/account-information`),
-    );
+    const sequence = ++this.accountRead;
+    const generation = this.generation;
+    const info = await this.readAccount();
+    if (!this.connected || generation !== this.generation || sequence !== this.accountRead) throw new BrokerConnectionError('Account read superseded');
     return {
       brokerKind: 'metaapi',
       accountId: this.credentials.accountId,
-      balances: [{ currency: info.currency, free: info.balance, used: info.equity - info.balance, total: info.equity }],
+      balances: [{ currency: info.currency, free: info.freeMargin, used: info.margin, total: info.equity }],
       equity: info.equity,
       timestamp: Date.now(),
     };
@@ -151,11 +139,11 @@ export class MetaApiConnector implements BrokerConnector {
 
   async getMarketSnapshot(symbol: string): Promise<MarketSnapshot> {
     if (!this.connected) throw new BrokerConnectionError();
+    const generation = this.generation;
     const encodedSymbol = encodeURIComponent(symbol.replace('/', ''));
-    const price = await withRetry(() =>
-      this.request<MetaApiPrice>(`/users/current/accounts/${this.credentials.accountId}/symbols/${encodedSymbol}/current-price`),
-    );
-    return { symbol, bid: price.bid, ask: price.ask, last: (price.bid + price.ask) / 2, timestamp: Date.now() };
+    const price = await this.request(`/users/current/accounts/${encodeURIComponent(this.credentials.accountId)}/symbols/${encodedSymbol}/current-price`);
+    if (!this.connected || generation !== this.generation) throw new BrokerConnectionError('Market read superseded');
+    return parseMtPrice(price, symbol);
   }
 
   async placeOrder(request: OrderRequest): Promise<OrderResult> {
