@@ -13,6 +13,21 @@ Cette section prévaut sur les anciennes attentes ci-dessous. Rapport autoritati
 
 DÉPLOYÉ=NON; D1=C/D2=A/D4=A/NIYAMA maintenus. Aucun autre terminal à attendre pour l'assemblage local, responsabilité T1 explicitement reprise.
 
+## MIDAS-OSIRIS-01 — OSIRIS autonome / God’s Eye View
+
+Exigence utilisateur ajoutée le 12 octobre 2026. [Dossier de reprise et critères](audits/midas-t1-20261012/OSIRIS-INTEGRATION.md). Base produit `8870071c069a57211b8e37abf1721fff715f4822`; responsable suivi MIDAS : T1 canonique. Responsable/source OSIRIS : UNKNOWN, **BLOCKED_SOURCE_OWNER**, aucune affectation produit OSIRIS prête.
+
+- [x] LOCKS, handoffs, branches, 50 worktrees Git MIDAS consultables et WIP T1–T8 inspectés sans mutation des producteurs; mention FINAL16 « Alias OSIRIS non attribué » retrouvée, aucun raccordement/source exploitable.
+- [x] Ajouter les exigences au suivi existant sans créer une seconde implémentation, sans rendre OSIRIS obligatoire et sans toucher au trading.
+- [ ] Recevoir la source autonome/globe, SHA, contrat et handoff du responsable; réconcilier les écarts exacts avant toute édition.
+- [ ] Réutiliser OSIRIS et son globe; activation isolée/optionnelle, indisponibilité explicite limitée à ce parcours, aucun prérequis OSIRIS pour MIDAS.
+- [ ] Vérifier avions, bateaux, satellites, météo, historique et scénarios; afficher par couche source, date d'observation/réception, fraîcheur, couverture, incertitudes, licence/attribution et limites.
+- [ ] Prouver mobile fluide et repli 2D canonique lors d'absence/perte WebGL; aucun résultat simulé présenté comme observation réelle.
+- [ ] Tests coupures/timeouts, quotas/429, données périmées/futures, courses de réponses, provenance manquante; tests de non-régression paper avec OSIRIS absent, sain et dégradé sur le même SHA intégré.
+- [ ] Recette T7/T8 liée au SHA exact, versions OSIRIS et fixtures; ne pas déduire ces PASS des suites MIDAS précédentes. Build/navigateurs/PG soumis à marge disque sûre et créneau unique.
+
+État OSIRIS : EXIGENCE=SUIVIE; CODE=NON_IMPLÉMENTÉ; TESTÉ=NON; INTÉGRÉ=NON; DÉPLOYÉ=NON. Toutes les cases produit restent ouvertes faute de source/ownership démontrés.
+
 ## Historique antérieur — ne pas consommer comme état courant
 
 Dernière demande exécutée : handoffs T2–T7 revérifiés, aucune nouvelle livraison. Correctif commun de résolution next/server repris de l'adaptateur T5, 8tests de routes PASS puis suite unitaire globale679cas/678PASS/1SKIP PostgreSQL/0FAIL; Vitest4PASS, TypeScriptPASS, lintglobal0erreur/2avertissements + lint du chargeur corrigé PASS. Aucun commit final, build/PG/browser/T8 non exécutés. Reprise de la session T3 exacte tentée et refusée pour active writer; contrôle de l'app Codex interdit. Reprendre DANS la session ouverte, ne pas créer un remplaçant ni forcer le créneau. Détails et empreintes des handoffs dans le rapport de reprise.

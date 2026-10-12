@@ -1,3 +1,11 @@
+## Exigence ajoutée — MIDAS-OSIRIS-01, 12 octobre 2026
+
+Raccordement **OSIRIS autonome / God’s Eye View** enregistré, **NON TERMINÉ**. Base produit intégrée `8870071c069a57211b8e37abf1721fff715f4822`; ce jalon modifie seulement le suivi documentaire T1, pas le produit. Dossier : [OSIRIS-INTEGRATION.md](audits/midas-t1-20261012/OSIRIS-INTEGRATION.md).
+
+Source/globe/contrat et propriétaire OSIRIS non retrouvés dans les périmètres vérifiés. `FINAL16_20261012_INDEX.json:31` indique seulement « Alias OSIRIS non attribué » : ce n'est ni un handoff ni une libération. Les six couches (avions, bateaux, satellites, météo, historique, scénarios), leur provenance/licence, le mobile/repli 2D et les tests de panne restent NON VÉRIFIÉS. Aucun moteur parallèle, endpoint, fournisseur ou clé inventé; MIDAS conserve son produit inchangé et aucune dépendance OSIRIS obligatoire n'est ajoutée.
+
+Prochaine action : obtenir le chemin/dépôt canonique OSIRIS + SHA/contrat/globe + responsable et transfert borné, puis compléter uniquement le raccordement manquant. Critères et matrice de tests dans le dossier; T7/T8 ne doivent pas certifier OSIRIS avec les preuves paper antérieures. `BLOCKED_SOURCE_OWNER`; gates lourdes également `DISK_PRESSURE` (12GiB/99%). Coordination T1 canonique inchangée.
+
 ## État prioritaire T1 — assemblage complet local du 12 octobre 2026
 
 Les attentes T3/T6 et anciens comptages ci-dessous sont HISTORIQUES, remplacés par la reprise complète explicitement demandée par l'utilisateur. T2–T7 reçus et assemblés dans la seule branche `codex/midas-t1-integration-20261012`; sources producteurs/WIP préservés. Détails, SHA, snapshots et reste exact : `audits/midas-t1-20261012/INTEGRATION-FINALE.md`.
