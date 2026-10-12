@@ -1,0 +1,26 @@
+[
+  {
+    "name": "audits/midas-t1-20261012/authenticated-final/auth-expiry-before.tap",
+    "rawSha256": "a75aaab9fa5b1419fee30b9a0c9fe75df03caf0490b66acfc313d2dcbc809b21",
+    "normalizedSha256": "6598df607b2847f148b4134b8d52381e238e0342228f925cce18da20e7c6588e",
+    "normalization": "trailing spaces and blank lines at EOF only; diagnostics unchanged"
+  },
+  {
+    "name": "audits/midas-t1-20261012/authenticated-final/auth-schema-race-before.tap",
+    "rawSha256": "c95e77b82d85c49991d5a5f887a548334b140a402ca9ec5dec29fba2871fea47",
+    "normalizedSha256": "fb636d1a03145274c05a77a5ed701dfbf40dc4b656b1201ee784bcaaa295c045",
+    "normalization": "trailing spaces and blank lines at EOF only; diagnostics unchanged"
+  },
+  {
+    "name": "audits/midas-t1-20261012/authenticated-final/authenticated-next.log",
+    "rawSha256": "7dcbdcf7a2ddb8eb20605a7aa2c042ded303c6e9d9a6f6131ab026dc6bedf90f",
+    "normalizedSha256": "44802ae5053f9117ae7c95d0e6d6795ad3c0b70d5178e5b4cd241c3e39b4419a",
+    "normalization": "trailing spaces and blank lines at EOF only; diagnostics unchanged"
+  },
+  {
+    "name": "audits/midas-t1-20261012/authenticated-final/keyless-build.log",
+    "rawSha256": "40a316ab7c9cb0c8623ae1c1760386933b0f0bf2451972c8331868c88136dade",
+    "normalizedSha256": "f97b78bdcc271f936d74af04a277edac2143e52c875678551339dc9ff4d4e2ce",
+    "normalization": "trailing spaces and blank lines at EOF only; diagnostics unchanged"
+  }
+]

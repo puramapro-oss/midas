@@ -84,30 +84,13 @@ export async function POST(req: NextRequest) {
     }
     const supabase = createServiceClient().schema('midas');
 
-    // 2. Persister avec title/description (la lib ne connaît que la logique, pas les champs métier)
-    const { error: insertError } = await supabase
-      .from('missions_collectives')
-      .insert({
-        id: result.mission.id,
-        organizer_id: user.id,
-        title: validated.title,
-        description: validated.description,
-        min_participants: result.mission.minParticipants,
-        max_participants: result.mission.maxParticipants,
-        status: result.mission.status,
-      });
-
+    // One transaction: never leave an orphan mission without its organizer.
+    const { error: insertError } = await supabase.rpc('create_collective_mission', {
+      p_id: result.mission.id, p_organizer: user.id, p_title: validated.title,
+      p_description: validated.description, p_min: result.mission.minParticipants,
+      p_max: result.mission.maxParticipants,
+    });
     if (insertError) throw insertError;
-
-    // 3. Ajouter organisateur comme participant
-    const { error: participantError } = await supabase
-      .from('missions_collectives_participants')
-      .insert({
-        mission_id: result.mission.id,
-        user_id: user.id,
-      });
-
-    if (participantError) throw participantError;
 
     return respond({ mission: result.mission }, 201);
   } catch (error) {

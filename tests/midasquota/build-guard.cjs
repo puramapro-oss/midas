@@ -38,6 +38,8 @@ for (const name of ['readFile', 'open']) {
 }
 function allowedAddress(host, port) {
   return (['localhost', '127.0.0.1', '::1'].includes(host) && Number(port) === 4611)
+    || (typeof process !== 'undefined' && process.env.MIDAS_LOCAL_AUTH === '1'
+      && host === '127.0.0.1' && Number(port) === 4612)
     || (['fonts.googleapis.com', 'fonts.gstatic.com'].includes(host) && Number(port) === 443);
 }
 const originalFetch = globalThis.fetch;
@@ -54,9 +56,11 @@ const connect = net.Socket.prototype.connect;
 // Turbopack's PostCSS worker receives its single parent IPC port in argv[2].
 // This does not authorize fetch, arbitrary Node children, or other loopback ports.
 const workerArgs = typeof process === 'undefined' ? [] : process.argv;
-const workerDirectory = typeof __dirname === 'undefined' ? null : path.resolve(__dirname, '../../.next/build/chunks');
+const workerMode = typeof process === 'undefined' ? null : process.env.MIDAS_LOCAL_BUILD_IPC;
+const workerDirectory = typeof __dirname === 'undefined' ? null : path.resolve(__dirname,
+  workerMode === 'dev' ? '../../.next/dev/build/chunks' : '../../.next/build/chunks');
 const workerScript = workerArgs[1] && path.resolve(workerArgs[1]);
-let ipcPort = typeof process !== 'undefined' && process.env.MIDAS_LOCAL_BUILD_IPC === '1'
+let ipcPort = ['1', 'dev'].includes(workerMode)
   && workerArgs.length === 3 && workerDirectory && workerScript
   && path.dirname(workerScript) === workerDirectory
   && /^pool_entry-\[turbopack-node\]_transforms_postcss_ts_[a-zA-Z0-9_-]+\._\.js$/.test(path.basename(workerScript))

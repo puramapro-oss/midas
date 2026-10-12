@@ -1,0 +1,1634 @@
+[
+  {
+    "startedAt": "2026-10-12T23:21:47.147Z",
+    "sha": "0c68f2aa66b38b20d79078591ae371e168d5affe",
+    "dirty": true,
+    "mode": "production",
+    "node": "v24.21.0",
+    "versions": {
+      "auth": "v2.197.0",
+      "postgres": "postgres (PostgreSQL) 18.4 (Homebrew)",
+      "postgrest": "PostgREST 16.2"
+    },
+    "migrations": [
+      "002_exchange_connections_midas_schema.sql",
+      "007_trade_execution_intents.sql",
+      "008_security_hardening.sql",
+      "010_paper_trade_atomic_quota.sql",
+      "011_midas_m3_risk_hardening.sql",
+      "20261011153000_atomic_paper_execution.sql",
+      "20261011194000_atomic_paper_observation.sql",
+      "20261012010000_paper_admission_guards.sql",
+      "migrations/v7.0-entraide.sql",
+      "20261013010000_authenticated_permissions.sql"
+    ],
+    "projects": [
+      {
+        "name": "Desktop Chrome",
+        "browser": "chromium",
+        "pageErrors": [],
+        "consoleErrors": [
+          "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+          "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+          "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+          "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+          "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+          "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+          "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+          "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+          "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+          "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+          "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+          "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+          "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+          "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+          "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+          "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+          "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+          "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+          "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+          "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+          "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+          "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+          "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+          "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+          "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+          "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+          "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+          "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+          "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+          "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+        ],
+        "externalRequests": [],
+        "requestFailures": [
+          {
+            "path": "/forgot-password",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/legal/cookies",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/alerts",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/markets",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/help",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/alerts",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/backtesting",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/help",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/chat",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/settings",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/auth/v1/logout",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/login",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/forgot-password",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/register",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/forgot-password",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/markets",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/markets",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/backtesting",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/paper",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/backtesting",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/alerts",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/markets",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/chat",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/settings",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/alerts",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/markets",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/backtesting",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/settings",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/chat",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/alerts",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/paper",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/alerts",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/backtesting",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/chat",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/alerts",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/markets",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/chat",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/help",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/settings",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/chat",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/paper",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/help",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/chat",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/settings",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/alerts",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/alerts",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/markets",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/help",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/chat",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/help",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/markets",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/chat",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/markets",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/backtesting",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/alerts",
+            "error": "net::ERR_ABORTED"
+          }
+        ],
+        "samples": [
+          133,
+          130,
+          127,
+          126,
+          132,
+          122,
+          131,
+          129,
+          127,
+          126,
+          124
+        ],
+        "version": "151.0.7922.34",
+        "uiPageSizes": [
+          50,
+          50,
+          20
+        ],
+        "authenticatedApi": {
+          "A": 120,
+          "net": 960,
+          "forgedUserIgnored": true,
+          "niyama": 403,
+          "B": 2
+        },
+        "uiLogoutRevoked": true,
+        "missionPermissions": {
+          "cookieOrganizer": true,
+          "anonymous": 401,
+          "foreignOrganizer": 403,
+          "join": 200,
+          "list": 200
+        },
+        "performance": {
+          "scope": "same process; HTTP cache disabled by safety routing; emulated device",
+          "n": 10,
+          "coldMs": 133,
+          "p50": 127,
+          "p95": 132,
+          "p99": 132
+        },
+        "passed": true,
+        "scriptResponses": 425,
+        "responseCounts": {
+          "/api/legal/cookie-consent 200": 1,
+          "/auth/v1/token 200": 13,
+          "/api/notifications 200": 13,
+          "/api/paper/trades 200": 17,
+          "/api/daily-gift 200": 1,
+          "/api/export/report 200": 2,
+          "/api/export/trades 403": 1,
+          "/api/trade/history 403": 1,
+          "/api/entraide/missions 201": 1,
+          "/auth/v1/logout 204": 1,
+          "/api/paper/trades 401": 1,
+          "/api/entraide/missions 401": 1,
+          "/api/entraide/missions/878c078e-b213-4310-b617-a60ab5116716/actions 403": 2,
+          "/api/entraide/missions/878c078e-b213-4310-b617-a60ab5116716/actions 200": 1,
+          "/api/entraide/missions 200": 1
+        }
+      },
+      {
+        "name": "iPhone 14",
+        "browser": "webkit",
+        "pageErrors": [
+          "/127.0.0.1:4612/register?_rsc=5CB68i4pnAekjehf due to access control checks.",
+          "/127.0.0.1:4612/legal/disclaimer?_rsc=5CB68i4pnAekjehf due to access control checks."
+        ],
+        "consoleErrors": [
+          "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+          "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+          "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+          "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+          "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+          "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+          "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+          "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+          "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+          "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+          "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+          "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+          "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+          "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+          "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+          "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+          "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+          "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+          "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+          "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+          "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+          "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+          "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+          "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+          "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+          "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+          "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+          "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+          "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+          "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+        ],
+        "externalRequests": [],
+        "requestFailures": [
+          {
+            "path": "/login",
+            "error": "cancelled"
+          },
+          {
+            "path": "/register",
+            "error": "cancelled"
+          },
+          {
+            "path": "/forgot-password",
+            "error": "cancelled"
+          },
+          {
+            "path": "/register",
+            "error": "cancelled"
+          },
+          {
+            "path": "/legal/disclaimer",
+            "error": "cancelled"
+          },
+          {
+            "path": "/register",
+            "error": "cancelled"
+          },
+          {
+            "path": "/legal/disclaimer",
+            "error": "cancelled"
+          },
+          {
+            "path": "/register",
+            "error": "cancelled"
+          },
+          {
+            "path": "/legal/disclaimer",
+            "error": "cancelled"
+          },
+          {
+            "path": "/register",
+            "error": "cancelled"
+          },
+          {
+            "path": "/legal/disclaimer",
+            "error": "cancelled"
+          },
+          {
+            "path": "/register",
+            "error": "cancelled"
+          },
+          {
+            "path": "/legal/disclaimer",
+            "error": "cancelled"
+          },
+          {
+            "path": "/legal/disclaimer",
+            "error": "cancelled"
+          },
+          {
+            "path": "/register",
+            "error": "cancelled"
+          },
+          {
+            "path": "/register",
+            "error": "cancelled"
+          },
+          {
+            "path": "/legal/disclaimer",
+            "error": "cancelled"
+          },
+          {
+            "path": "/register",
+            "error": "cancelled"
+          },
+          {
+            "path": "/legal/disclaimer",
+            "error": "cancelled"
+          }
+        ],
+        "samples": [
+          139,
+          243,
+          139,
+          239,
+          135,
+          254,
+          139,
+          134,
+          136,
+          249,
+          137
+        ],
+        "version": "26.5",
+        "uiPageSizes": [
+          50,
+          50,
+          20
+        ],
+        "authenticatedApi": {
+          "A": 120,
+          "net": 960,
+          "forgedUserIgnored": true,
+          "niyama": 403,
+          "B": 2
+        },
+        "uiLogoutRevoked": true,
+        "missionPermissions": {
+          "cookieOrganizer": true,
+          "anonymous": 401,
+          "foreignOrganizer": 403,
+          "join": 200,
+          "list": 200
+        },
+        "performance": {
+          "scope": "same process; HTTP cache disabled by safety routing; emulated device",
+          "n": 10,
+          "coldMs": 139,
+          "p50": 139,
+          "p95": 254,
+          "p99": 254
+        },
+        "failureDocument": {
+          "readyState": "complete",
+          "scripts": [
+            {
+              "src": "/_next/static/chunks/2to4knr38obmf.js",
+              "type": ""
+            },
+            {
+              "src": "/_next/static/chunks/3dszp2gxbvzxy.js",
+              "type": ""
+            },
+            {
+              "src": "/_next/static/chunks/0lrvo8fikoits.js",
+              "type": ""
+            },
+            {
+              "src": "/_next/static/chunks/turbopack-0k2fy5al28_lx.js",
+              "type": ""
+            },
+            {
+              "src": "/_next/static/chunks/0k6h08q3yd-n6.js",
+              "type": ""
+            },
+            {
+              "src": "/_next/static/chunks/2qx90n8-br-gy.js",
+              "type": ""
+            },
+            {
+              "src": "/_next/static/chunks/0bwvo185-dgw6.js",
+              "type": ""
+            },
+            {
+              "src": "/_next/static/chunks/1ik09mtonvq2g.js",
+              "type": ""
+            },
+            {
+              "src": "/_next/static/chunks/2ofkzct3n6cal.js",
+              "type": ""
+            },
+            {
+              "src": null,
+              "type": ""
+            },
+            {
+              "src": "/_next/static/chunks/0cz1d0mv5g_q7.js",
+              "type": ""
+            },
+            {
+              "src": null,
+              "type": ""
+            },
+            {
+              "src": "/_next/static/chunks/1dp80d2vpltl9.js",
+              "type": ""
+            },
+            {
+              "src": null,
+              "type": ""
+            },
+            {
+              "src": null,
+              "type": ""
+            }
+          ],
+          "next": true,
+          "flightChunks": 0,
+          "hydrated": false
+        },
+        "scriptResponses": 433,
+        "responseCounts": {
+          "/api/legal/cookie-consent 200": 1,
+          "/auth/v1/token 200": 13,
+          "/api/notifications 200": 13,
+          "/api/paper/trades 200": 17,
+          "/api/daily-gift 200": 1,
+          "/api/export/report 200": 2,
+          "/api/export/trades 403": 1,
+          "/api/trade/history 403": 1,
+          "/api/entraide/missions 201": 1,
+          "/auth/v1/logout 204": 1,
+          "/api/paper/trades 401": 1,
+          "/api/entraide/missions 401": 1,
+          "/api/entraide/missions/50de5a33-62ec-47f2-b722-498afdb094b0/actions 403": 2,
+          "/api/entraide/missions/50de5a33-62ec-47f2-b722-498afdb094b0/actions 200": 1,
+          "/api/entraide/missions 200": 1
+        }
+      }
+    ],
+    "buildId": "RQorjWxf0xoxRHu_iPcyg",
+    "passed": false,
+    "failure": "AssertionError [ERR_ASSERTION]: Uncaught browser errors\n+ actual - expected\n\n+ [\n+   '/127.0.0.1:4612/register?_rsc=5CB68i4pnAekjehf due to access control checks.',\n+   '/127.0.0.1:4612/legal/disclaimer?_rsc=5CB68i4pnAekjehf due to access control checks.'\n+ ]\n- []\n\n    at browserAcceptance (file:///Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/tests/authenticated/browser-acceptance.mjs:120:14)\n    at async file:///Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/tests/authenticated/run-local.mjs:68:3",
+    "rawReport": "/var/folders/92/_vfyprhx7b9dk6tbbv83yhnc0000gn/T/midas-auth-local-olCBYC/report.json",
+    "rawReportSha256": "80d9a25395be40abd467b166d515e415c3a28a57effb2b31135da3b2e392e148"
+  },
+  {
+    "startedAt": "2026-10-12T23:29:57.555Z",
+    "sha": "0c68f2aa66b38b20d79078591ae371e168d5affe",
+    "dirty": true,
+    "mode": "production",
+    "node": "v24.21.0",
+    "versions": {
+      "auth": "v2.197.0",
+      "postgres": "postgres (PostgreSQL) 18.4 (Homebrew)",
+      "postgrest": "PostgREST 16.2"
+    },
+    "migrations": [
+      "002_exchange_connections_midas_schema.sql",
+      "007_trade_execution_intents.sql",
+      "008_security_hardening.sql",
+      "010_paper_trade_atomic_quota.sql",
+      "011_midas_m3_risk_hardening.sql",
+      "20261011153000_atomic_paper_execution.sql",
+      "20261011194000_atomic_paper_observation.sql",
+      "20261012010000_paper_admission_guards.sql",
+      "migrations/v7.0-entraide.sql",
+      "20261013010000_authenticated_permissions.sql"
+    ],
+    "projects": [
+      {
+        "name": "Desktop Chrome",
+        "browser": "chromium",
+        "pageErrors": [],
+        "consoleErrors": [
+          "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+          "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+          "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+          "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+          "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+          "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+          "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+          "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+          "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+          "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+          "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+        ],
+        "externalRequests": [],
+        "requestFailures": [
+          {
+            "path": "/forgot-password",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/alerts",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/backtesting",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/markets",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/alerts",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/backtesting",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/chat",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/auth/v1/logout",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/settings",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/markets",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/backtesting",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/chat",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/help",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/markets",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/alerts",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/paper",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/backtesting",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/chat",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/settings",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/help",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/auth/v1/logout",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "path": "/forgot-password",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/help",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/settings",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/paper",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/backtesting",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/chat",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/chat",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/markets",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/backtesting",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/paper",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/alerts",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/chat",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/help",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/help",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/markets",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/paper",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/backtesting",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/chat",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/markets",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/markets",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/alerts",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/settings",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/markets",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/paper",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/backtesting",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/alerts",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/chat",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/help",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/settings",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/paper",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/backtesting",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/chat",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/help",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/backtesting",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/markets",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/chat",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/settings",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/alerts",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/paper",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/help",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/settings",
+            "error": "net::ERR_ABORTED"
+          }
+        ],
+        "samples": [
+          133,
+          140,
+          128,
+          126,
+          130,
+          129,
+          126,
+          128,
+          131,
+          124,
+          125
+        ],
+        "version": "151.0.7922.34",
+        "optionalGift": "unavailable_503_no_reward_claim",
+        "uiPageSizes": [
+          50,
+          50,
+          20
+        ],
+        "authenticatedApi": {
+          "A": 120,
+          "net": 960,
+          "forgedUserIgnored": true,
+          "niyama": 403,
+          "B": 2
+        },
+        "uiLogoutRevoked": true,
+        "missionPermissions": {
+          "cookieOrganizer": true,
+          "anonymous": 401,
+          "foreignOrganizer": 403,
+          "join": 200,
+          "list": 200
+        },
+        "profileLogoutDuringAuthOutage": {
+          "localAccessDenied": true,
+          "recoveredByRealLogin": true,
+          "serverRevocation": "NOT_PROVEN_OFFLINE"
+        },
+        "failureDocument": {
+          "readyState": "complete",
+          "scripts": [
+            {
+              "src": "/_next/static/chunks/2to4knr38obmf.js",
+              "type": ""
+            },
+            {
+              "src": "/_next/static/chunks/3dszp2gxbvzxy.js",
+              "type": ""
+            },
+            {
+              "src": "/_next/static/chunks/0lrvo8fikoits.js",
+              "type": ""
+            },
+            {
+              "src": "/_next/static/chunks/turbopack-0k2fy5al28_lx.js",
+              "type": ""
+            },
+            {
+              "src": "/_next/static/chunks/0k6h08q3yd-n6.js",
+              "type": ""
+            },
+            {
+              "src": "/_next/static/chunks/2qx90n8-br-gy.js",
+              "type": ""
+            },
+            {
+              "src": "/_next/static/chunks/0bwvo185-dgw6.js",
+              "type": ""
+            },
+            {
+              "src": "/_next/static/chunks/1ik09mtonvq2g.js",
+              "type": ""
+            },
+            {
+              "src": "/_next/static/chunks/33r9spk6r3os5.js",
+              "type": ""
+            },
+            {
+              "src": "/_next/static/chunks/1ijp30gwbm32y.js",
+              "type": ""
+            },
+            {
+              "src": "/_next/static/chunks/37yqa5d5234qh.js",
+              "type": ""
+            },
+            {
+              "src": "/_next/static/chunks/0g61bv4uq3rl0.js",
+              "type": ""
+            },
+            {
+              "src": "/_next/static/chunks/21hdq6-t6xbbs.js",
+              "type": ""
+            },
+            {
+              "src": "/_next/static/chunks/1-s9jhm80g2cd.js",
+              "type": ""
+            },
+            {
+              "src": "/_next/static/chunks/0wua3vyoeftyw.js",
+              "type": ""
+            },
+            {
+              "src": "/_next/static/chunks/2ofkzct3n6cal.js",
+              "type": ""
+            },
+            {
+              "src": null,
+              "type": ""
+            },
+            {
+              "src": "/_next/static/chunks/0cz1d0mv5g_q7.js",
+              "type": ""
+            },
+            {
+              "src": "/_next/static/chunks/24fslx1-4kkgc.js",
+              "type": ""
+            },
+            {
+              "src": "/_next/static/chunks/2_vqsu014r86-.js",
+              "type": ""
+            },
+            {
+              "src": "/_next/static/chunks/1g1149i6knocj.js",
+              "type": ""
+            },
+            {
+              "src": "/_next/static/chunks/32kj5rmj1ursa.js",
+              "type": ""
+            },
+            {
+              "src": "/_next/static/chunks/0n41zvd6-1tma.js",
+              "type": ""
+            },
+            {
+              "src": "/_next/static/chunks/3-5ys6766g-r3.js",
+              "type": ""
+            },
+            {
+              "src": null,
+              "type": ""
+            },
+            {
+              "src": "/_next/static/chunks/1dp80d2vpltl9.js",
+              "type": ""
+            },
+            {
+              "src": null,
+              "type": ""
+            },
+            {
+              "src": null,
+              "type": ""
+            }
+          ],
+          "next": true,
+          "flightChunks": 0,
+          "hydrated": true
+        },
+        "scriptResponses": 374,
+        "responseCounts": {
+          "/api/legal/cookie-consent 200": 1,
+          "/auth/v1/token 200": 15,
+          "/api/notifications 200": 15,
+          "/api/paper/trades 200": 18,
+          "/api/daily-gift 503": 3,
+          "/api/export/report 200": 2,
+          "/api/export/trades 403": 1,
+          "/api/trade/history 403": 1,
+          "/api/entraide/missions 201": 1,
+          "/auth/v1/logout 204": 1,
+          "/api/paper/trades 401": 2,
+          "/api/entraide/missions 401": 1,
+          "/api/entraide/missions/d4026ee5-b362-4a43-8235-b3db18191bde/actions 403": 2,
+          "/api/entraide/missions/d4026ee5-b362-4a43-8235-b3db18191bde/actions 200": 1,
+          "/api/entraide/missions 200": 1
+        }
+      }
+    ],
+    "buildId": "d1pRv4QQv3Qd-5SZaIAzq",
+    "passed": false,
+    "failure": "locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('a[href=\"/register\"]').first()\u001b[22m\n\n    at browserAcceptance (/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/tests/authenticated/browser-acceptance.mjs:127:57)\n    at async file:///Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/tests/authenticated/run-local.mjs:68:3",
+    "rawReport": "/var/folders/92/_vfyprhx7b9dk6tbbv83yhnc0000gn/T/midas-auth-local-rf1Bil/report.json",
+    "rawReportSha256": "ae46cb16e20303059319fd8894bfd9ca4d45c8d6df779133cf29e003b7b9b647"
+  },
+  {
+    "startedAt": "2026-10-12T23:31:01.285Z",
+    "sha": "0c68f2aa66b38b20d79078591ae371e168d5affe",
+    "dirty": true,
+    "mode": "production",
+    "node": "v24.21.0",
+    "versions": {
+      "auth": "v2.197.0",
+      "postgres": "postgres (PostgreSQL) 18.4 (Homebrew)",
+      "postgrest": "PostgREST 16.2"
+    },
+    "migrations": [
+      "002_exchange_connections_midas_schema.sql",
+      "007_trade_execution_intents.sql",
+      "008_security_hardening.sql",
+      "010_paper_trade_atomic_quota.sql",
+      "011_midas_m3_risk_hardening.sql",
+      "20261011153000_atomic_paper_execution.sql",
+      "20261011194000_atomic_paper_observation.sql",
+      "20261012010000_paper_admission_guards.sql",
+      "migrations/v7.0-entraide.sql",
+      "20261013010000_authenticated_permissions.sql"
+    ],
+    "projects": [
+      {
+        "name": "Desktop Chrome",
+        "browser": "chromium",
+        "pageErrors": [],
+        "consoleErrors": [
+          "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+          "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+          "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+          "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+          "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+          "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+          "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+          "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+          "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+          "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        ],
+        "externalRequests": [],
+        "requestFailures": [
+          {
+            "path": "/dashboard/backtesting",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/markets",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/alerts",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/alerts",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/backtesting",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/chat",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/auth/v1/logout",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/login",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/forgot-password",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/register",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/alerts",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/markets",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/markets",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/backtesting",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/chat",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/alerts",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/paper",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/auth/v1/logout",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "path": "/dashboard/backtesting",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/markets",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/alerts",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/paper",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/chat",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/markets",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/settings",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/backtesting",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/help",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/settings",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/chat",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/settings",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/markets",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/alerts",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/paper",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/backtesting",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/paper",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/help",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/markets",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/alerts",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/chat",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/help",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/settings",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/paper",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/markets",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/alerts",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/chat",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/settings",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/help",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/backtesting",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/markets",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/chat",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/backtesting",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/paper",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/alerts",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/help",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/chat",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "path": "/dashboard/alerts",
+            "error": "net::ERR_ABORTED"
+          }
+        ],
+        "samples": [
+          126,
+          130,
+          131,
+          120,
+          124,
+          129,
+          124,
+          125,
+          122,
+          129,
+          126
+        ],
+        "version": "151.0.7922.34",
+        "optionalGift": "unavailable_503_no_reward_claim",
+        "uiPageSizes": [
+          50,
+          50,
+          20
+        ],
+        "authenticatedApi": {
+          "A": 120,
+          "net": 960,
+          "forgedUserIgnored": true,
+          "niyama": 403,
+          "B": 2
+        },
+        "uiLogoutRevoked": true,
+        "missionPermissions": {
+          "cookieOrganizer": true,
+          "anonymous": 401,
+          "foreignOrganizer": 403,
+          "join": 200,
+          "list": 200
+        },
+        "profileLogoutDuringAuthOutage": {
+          "localAccessDenied": true,
+          "recoveredByRealLogin": true,
+          "serverRevocation": "NOT_PROVEN_OFFLINE"
+        },
+        "performance": {
+          "scope": "same process; HTTP cache disabled by safety routing; emulated device",
+          "n": 10,
+          "coldMs": 126,
+          "p50": 125,
+          "p95": 131,
+          "p99": 131
+        },
+        "passed": true,
+        "scriptResponses": 507,
+        "responseCounts": {
+          "/api/legal/cookie-consent 200": 1,
+          "/auth/v1/token 200": 16,
+          "/api/notifications 200": 15,
+          "/api/paper/trades 200": 18,
+          "/api/daily-gift 503": 2,
+          "/api/export/report 200": 2,
+          "/api/export/trades 403": 1,
+          "/api/trade/history 403": 1,
+          "/api/entraide/missions 201": 1,
+          "/auth/v1/logout 204": 1,
+          "/api/paper/trades 401": 2,
+          "/api/entraide/missions 401": 1,
+          "/api/entraide/missions/f970b8ed-5561-4c25-9042-034d3116afe7/actions 403": 2,
+          "/api/entraide/missions/f970b8ed-5561-4c25-9042-034d3116afe7/actions 200": 1,
+          "/api/entraide/missions 200": 1
+        }
+      },
+      {
+        "name": "iPhone 14",
+        "browser": "webkit",
+        "pageErrors": [],
+        "consoleErrors": [
+          "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+          "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+          "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+          "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+          "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+          "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+          "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+          "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+          "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        ],
+        "externalRequests": [],
+        "requestFailures": [
+          {
+            "path": "/login",
+            "error": "cancelled"
+          },
+          {
+            "path": "/register",
+            "error": "cancelled"
+          },
+          {
+            "path": "/forgot-password",
+            "error": "cancelled"
+          },
+          {
+            "path": "/login",
+            "error": "cancelled"
+          },
+          {
+            "path": "/register",
+            "error": "cancelled"
+          },
+          {
+            "path": "/forgot-password",
+            "error": "cancelled"
+          },
+          {
+            "path": "/dashboard/help",
+            "error": "cancelled"
+          },
+          {
+            "path": "/legal/privacy",
+            "error": "cancelled"
+          },
+          {
+            "path": "/login",
+            "error": "cancelled"
+          }
+        ],
+        "samples": [
+          161,
+          136,
+          139,
+          126,
+          144,
+          135,
+          140,
+          150,
+          134,
+          138,
+          139
+        ],
+        "version": "26.5",
+        "optionalGift": "unavailable_503_no_reward_claim",
+        "uiPageSizes": [
+          50,
+          50,
+          20
+        ],
+        "authenticatedApi": {
+          "A": 120,
+          "net": 960,
+          "forgedUserIgnored": true,
+          "niyama": 403,
+          "B": 2
+        },
+        "uiLogoutRevoked": true,
+        "missionPermissions": {
+          "cookieOrganizer": true,
+          "anonymous": 401,
+          "foreignOrganizer": 403,
+          "join": 200,
+          "list": 200
+        },
+        "profileLogoutDuringAuthOutage": {
+          "localAccessDenied": true,
+          "recoveredByRealLogin": true,
+          "serverRevocation": "NOT_PROVEN_OFFLINE"
+        },
+        "performance": {
+          "scope": "same process; HTTP cache disabled by safety routing; emulated device",
+          "n": 10,
+          "coldMs": 161,
+          "p50": 138,
+          "p95": 150,
+          "p99": 150
+        },
+        "passed": true,
+        "scriptResponses": 522,
+        "responseCounts": {
+          "/api/legal/cookie-consent 200": 1,
+          "/auth/v1/token 200": 16,
+          "/api/notifications 200": 15,
+          "/api/paper/trades 200": 18,
+          "/api/daily-gift 503": 2,
+          "/api/export/report 200": 2,
+          "/api/export/trades 403": 1,
+          "/api/trade/history 403": 1,
+          "/api/entraide/missions 201": 1,
+          "/auth/v1/logout 204": 2,
+          "/api/paper/trades 401": 2,
+          "/api/entraide/missions 401": 1,
+          "/api/entraide/missions/9e19ad6e-2bfb-4f3b-b236-f2a5b8cdeb08/actions 403": 2,
+          "/api/entraide/missions/9e19ad6e-2bfb-4f3b-b236-f2a5b8cdeb08/actions 200": 1,
+          "/api/entraide/missions 200": 1
+        }
+      }
+    ],
+    "buildId": "sRYPT8d1-XLd81xVSNE_V",
+    "passed": true,
+    "rawReport": "/var/folders/92/_vfyprhx7b9dk6tbbv83yhnc0000gn/T/midas-auth-local-XTj6U7/report.json",
+    "rawReportSha256": "f53f70196eaad26e0232d41059dfa0f30687934593c8e17e25edc91d19fe41ae"
+  }
+]

@@ -8,8 +8,10 @@ export function localTlsFixture(environment = process.env) {
     let value = environment.MIDAS_SYNTHETIC_TLS_FIXTURE;
     if (!value) {
       const pem = execFileSync('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes',
-        '-keyout', '/dev/stdout', '-out', '/dev/stdout', '-days', '1', '-subj', '/CN=127.0.0.1'],
-      { encoding: 'utf8', env: { PATH: environment.PATH ?? '/usr/bin:/bin' }, stdio: ['ignore', 'pipe', 'pipe'] });
+        '-keyout', '/dev/stdout', '-out', '/dev/stdout', '-days', '1', '-subj', '/CN=127.0.0.1',
+        '-config', '/dev/stdin', '-extensions', 'local_test'],
+      { encoding: 'utf8', input: '[req]\ndistinguished_name=dn\n[dn]\n[local_test]\nsubjectAltName=IP:127.0.0.1\nbasicConstraints=critical,CA:TRUE\n',
+        env: { PATH: environment.PATH ?? '/usr/bin:/bin' }, stdio: ['pipe', 'pipe', 'pipe'] });
       value = JSON.stringify({
         key: pem.match(/-----BEGIN (?:RSA )?PRIVATE KEY-----[\s\S]+?-----END (?:RSA )?PRIVATE KEY-----/)?.[0],
         cert: pem.match(/-----BEGIN CERTIFICATE-----[\s\S]+?-----END CERTIFICATE-----/)?.[0],

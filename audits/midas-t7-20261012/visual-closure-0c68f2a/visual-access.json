@@ -1,0 +1,32 @@
+{
+  "recorded_at": "2026-10-12T22:53:54.989798+00:00",
+  "type": "Tool-result transcription, no screenshot or browser assertion",
+  "allowed_origin": "http://127.0.0.1:4717/",
+  "allowed_window_title": "MIDAS T7 — recette synthétique",
+  "target_url": "http://127.0.0.1:4717/?page=form&scenario=confirmed&w=390",
+  "direct_target_call": "await cua.getBrowser({url: \"http://127.0.0.1:4717/?page=form&scenario=confirmed&w=390\"})",
+  "direct_target_result": "No browser is available",
+  "inventory_call": "await cua.getState()",
+  "relevant_inventory": {
+    "safari_running": true,
+    "browsers": [],
+    "window_ids_exposed": false
+  },
+  "getApp_or_ax_or_screenshot_calls_this_resume": 0,
+  "prior_automatic_review_refusal": "AX access to a private Safari conversation outside task scope; no bypass attempted",
+  "current_visual_status": "NON_TESTE",
+  "checks": {
+    "form_after_patch_320_390_1440": "NON_TESTE",
+    "long_data_320_390_1440": "NON_TESTE",
+    "uncertain_form_recovery_render": "NON_TESTE",
+    "keyboard_tab_shift_tab_arrows_enter_escape": "NON_TESTE",
+    "focus_visibility": "NON_TESTE",
+    "responsive_completion": "NON_TESTE",
+    "accessibility_announcements": "NON_TESTE",
+    "reduced_motion": "NON_TESTE",
+    "zoom_200": "NON_TESTE",
+    "low_end_device_performance": "NON_TESTE"
+  },
+  "resolution": "Follow user fallback: stop only verified owned server, preserve evidence and explicitly release to T1/T8; do not hold a slot waiting for visual access",
+  "future_user_action": "After a fresh T1 allocation and bench update/restart, open the target URL in Safari, select only the window MIDAS T7 — recette synthétique, leave that local page foreground and confirm its selection. Do not inspect any other window. The URL is offline after this closure."
+}

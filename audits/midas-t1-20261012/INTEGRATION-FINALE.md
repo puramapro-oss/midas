@@ -1,6 +1,12 @@
 # MIDAS — assemblage local T1 du 12 octobre 2026
 
-## Actualisation après libération disque
+## État courant — 13 octobre, Auth réelle et permissions
+
+Le rapport courant est [AUTH-LOCAL.md](AUTH-LOCAL.md); il réconcilie les dettes T2–T6 et les réceptions T7/T8 avec les changements effectivement intégrés. Après libération explicite T7, backend Auth jetable et fixtures A/B exécutés réellement, correctifs SQL/permissions et WebKit/RSC démontrés. Deux builds PASS, PostgreSQL 14/14/1 PASS, Auth 7 PASS, parcours Chrome/WebKit PASS, suite publique 498 PASS/492 SKIP/0 FAIL; détails des gates légères et métriques dans le rapport, sans addition interbranche.
+
+T7 8773973/74e2e4d et T8 512c198 sont déjà reçus; six preuves exactes de clôture T7 66035b4 ajoutées à ce lot. Aucun nouveau PASS visuel ni ACK T8 inventé. T1 seul auteur de l'assemblage, producteurs intacts, D1=C/D2=A/D4=A/NIYAMA maintenus. SHA exact, contrôle de contenu et 19 régressions postcommit dans la boîte canonique T1. OSIRIS demeure séparé/bloqué sur sa source; huit patchs originaux ci-dessous non récupérés et provenance immuable packages non prouvée. Les blocages disque/Auth/T7 réservés des sections historiques ne sont plus actuels. Aucun déploiement.
+
+## Historique — actualisation après libération disque
 
 Le rapport courant est [CLOTURE-LOCALE.md](CLOTURE-LOCALE.md) : build, PostgreSQL, Chromium/WebKit et mesures locales exécutés, erreurs corrigées; 498PASS/492SKIP/0FAIL E2E, pas de certification globale. Les sections suivantes conservent la provenance de l'assemblage `8870071c...` et ses preuves historiques; leurs blocages disque et « non exécuté » ne sont plus l'état courant. Les limites OSIRIS/source absente, deltas ChatGPT invisibles, provenance packages et recette indépendante restent distinctes. SHA final et liaison des preuves publiés après commit dans la boîte T1.
 

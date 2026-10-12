@@ -1,0 +1,94 @@
+
+/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t1-20261012/run-integration-gates.mjs
+  57:1  warning  Unexpected console statement. Only these console methods are allowed: warn, error  no-console
+  58:1  warning  Unexpected console statement. Only these console methods are allowed: warn, error  no-console
+
+/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t4-20261012/parity-qa.mjs
+  30:3  warning  Unexpected console statement. Only these console methods are allowed: warn, error  no-console
+
+/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t4-20261012/pdf-qa.mjs
+  24:1  warning  Unexpected console statement. Only these console methods are allowed: warn, error  no-console
+
+/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t4-20261012/reproduce-before.mjs
+  68:1  warning  Unexpected console statement. Only these console methods are allowed: warn, error  no-console
+
+/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t4-20261012/run-tests.mjs
+  19:1  warning  Unexpected console statement. Only these console methods are allowed: warn, error  no-console
+
+/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t5-20261012/benchmark.mjs
+  74:1  warning  Unexpected console statement. Only these console methods are allowed: warn, error  no-console
+
+/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t5-20261012/delta2/benchmark-lot1-dependencies.mjs
+  74:1  warning  Unexpected console statement. Only these console methods are allowed: warn, error  no-console
+
+/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t5-20261012/delta2/benchmark.mjs
+  55:1  warning  Unexpected console statement. Only these console methods are allowed: warn, error  no-console
+
+/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t5-20261012/delta2/impact-helpers.mjs
+  9:2  warning  Unexpected console statement. Only these console methods are allowed: warn, error  no-console
+
+/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t5-20261012/delta2/impact-new.mjs
+  9:2  warning  Unexpected console statement. Only these console methods are allowed: warn, error  no-console
+
+/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t5-20261012/delta2/impact.mjs
+  17:2  warning  Unexpected console statement. Only these console methods are allowed: warn, error  no-console
+
+/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t5-20261012/delta2/reproduce-shared-cache.mjs
+  34:1  warning  Unexpected console statement. Only these console methods are allowed: warn, error  no-console
+
+/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t5-20261012/delta2/run-gate.mjs
+  50:3  warning  Unexpected console statement. Only these console methods are allowed: warn, error  no-console
+
+/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t5-20261012/run-gate.mjs
+  47:3  warning  Unexpected console statement. Only these console methods are allowed: warn, error  no-console
+
+/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t6-20261012/before/reproduce-integration.mjs
+  46:1  warning  Unexpected console statement. Only these console methods are allowed: warn, error  no-console
+
+/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t6-20261012/before/reproduce-model.mjs
+  15:1  warning  Unexpected console statement. Only these console methods are allowed: warn, error  no-console
+
+/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t6-20261012/reproduce-chat.mjs
+  45:1  warning  Unexpected console statement. Only these console methods are allowed: warn, error  no-console
+
+/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t7-20261012/reproduce-baseline.mjs
+  89:1  warning  Unexpected console statement. Only these console methods are allowed: warn, error  no-console
+
+/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t7-20261012/typecheck-with-delivered-t4.mjs
+  34:1   warning  Unexpected console statement. Only these console methods are allowed: warn, error  no-console
+  35:46  warning  Unexpected console statement. Only these console methods are allowed: warn, error  no-console
+
+/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t7-20261012/visual-followup/run.mjs
+  57:46  warning  Unexpected console statement. Only these console methods are allowed: warn, error  no-console
+  84:40  warning  Unexpected console statement. Only these console methods are allowed: warn, error  no-console
+
+/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t7-20261012/visual-followup/view.tsx
+  58:294  warning  Do not use `location.assign()` to navigate to internal Next.js pages. Use `redirect()` in the render phase, or `useRouter().push()` in Client Components' event handlers instead. See: https://nextjs.org/docs/messages/no-location-assign-relative-destination  @next/next/no-location-assign-relative-destination
+
+/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t7-20261012/visual-review/run.mjs
+  57:46  warning  Unexpected console statement. Only these console methods are allowed: warn, error  no-console
+  84:40  warning  Unexpected console statement. Only these console methods are allowed: warn, error  no-console
+
+/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t7-20261012/visual-review/validate.mjs
+  44:91  warning  Unexpected console statement. Only these console methods are allowed: warn, error  no-console
+
+/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t7-20261012/visual-review/view.tsx
+  58:294  warning  Do not use `location.assign()` to navigate to internal Next.js pages. Use `redirect()` in the render phase, or `useRouter().push()` in Client Components' event handlers instead. See: https://nextjs.org/docs/messages/no-location-assign-relative-destination  @next/next/no-location-assign-relative-destination
+
+/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t8-20261012/browser-followup.mjs
+  18:9  warning  'chromium' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+  20:9  warning  'spki' is assigned a value but never used. Allowed unused vars must match /^_/u      @typescript-eslint/no-unused-vars
+
+/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t8-20261012/reconciliation-regressions.test.mjs
+  7:1  warning  Unexpected console statement. Only these console methods are allowed: warn, error  no-console
+
+/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t8-20261012/runtime-isolation.test.mjs
+  8:1  warning  Unexpected console statement. Only these console methods are allowed: warn, error  no-console
+
+/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t8-20261012/webkit-keyboard-control.mjs
+  25:1  warning  Unexpected console statement. Only these console methods are allowed: warn, error  no-console
+
+✖ 33 problems (0 errors, 33 warnings)
+
+
+STDERR

@@ -1,4 +1,16 @@
-## Complément courant — bâtiments 3D OSIRIS, 13 octobre 2026
+## État courant — Auth réelle et clôture locale T1, 13 octobre 2026
+
+Ce jalon remplace les blocages runtime et réservations historiques ci-dessous. Rapport : [AUTH-LOCAL.md](audits/midas-t1-20261012/AUTH-LOCAL.md), commandes : [tests/authenticated/README.md](tests/authenticated/README.md). Départ 0c68f2aa66b38b20d79078591ae371e168d5affe; SHA intégré exact et liaison postcommit publiés dans la boîte canonique T1 pour T7/T8 existants, sans rouvrir de session.
+
+T7 a explicitement libéré son créneau à 22:51:38 UTC et livré 66035b48e7b10f7e31118560b360e739c5314847 : six preuves importées exactement, pas nouveau PASS visuel. T1 seul auteur du backend jetable GoTrue/PostgREST/PG, fixtures A/B chargées réellement, correctifs SQL billing/mission atomique CAS, permissions serveur, disponibilité optionnelle et WebKit/RSC. Aucun travail/index producteur modifié, T3/T6 WIP conservés; D1=C/D2=A/D4=A/NIYAMA inchangés.
+
+Contenu candidat testé : lint 0 erreur/33 avertissements, tsc PASS, unitaires 861 PASS/1 SKIP, React 63 PASS, paper/PGlite 48 PASS, quota 63 PASS, historique 11 PASS, SW 5 PASS, fixture/garde Auth 5 PASS, NIYAMA PASS. Auth réelle 7 PASS; PostgreSQL 14 paper/14 quota/1 daily PASS, ferme séparément le SKIP unitaire. Deux builds production 176 pages PASS (Auth/keyless), parcours Auth Chrome/WebKit PASS, E2E publics 498 PASS/492 SKIP/0 FAIL/0 flaky. Aucune addition interbranche, aucun SKIP assimilé à un PASS. Mesures locales et détails UI/API/SQL/export dans le rapport.
+
+Empreinte testée a597cada677085f6c7e17af5e8cabb0274a09ec264af8cc326971537d64ab803; seul delta ultérieur parmi ses intrants : README Auth documentaire. Preuves précommit liées au contenu, pas fausse exécution du futur SHA. Postcommit : vérifier blobs/dépendances, lancer les 19 régressions QA immuables puis publier SHA et libération du créneau dans T1.md.
+
+RESTE : validation indépendante T8 et limites de revue T7 (pas certification visuelle complète), scénarios navigateur A tardif/expiration non certifiés au même niveau que les tests React/backend. OSIRIS séparé BLOCKED_SOURCE_OWNER; huit patchs originaux ChatGPT non récupérés; provenance immuable des quatre packages non fournie pour hors Mac/CI. Aucune clé fournisseur requise pour cette recette locale. DÉPLOYÉ=NON.
+
+## Historique — bâtiments 3D OSIRIS, 13 octobre 2026
 
 `MIDAS-OSIRIS-3D-01` ajouté au [dossier OSIRIS existant](audits/midas-t1-20261012/OSIRIS-INTEGRATION.md) : recherche/sélection, trois modes de vue, imports autorisés, mesures/précision, dates/annotations, intérieur conditionné aux données et droits, observé/reconstruit/hypothèse, progressif/LOD et matrice de recette. **Exigences seulement : CODE/TESTÉ/INTÉGRÉ/DÉPLOYÉ=NON.** La reconstruction prévue doit être retrouvée chez son propriétaire, aucun second moteur créé.
 

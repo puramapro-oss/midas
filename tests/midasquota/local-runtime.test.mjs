@@ -73,9 +73,9 @@ test('local proof never inherits credentials or arbitrary preload settings', () 
   assert.equal(new URL(env.NEXT_PUBLIC_SUPABASE_URL).hostname, '127.0.0.1');
 });
 
-test('only the build launcher grants the narrowly scoped worker IPC flag', () => {
+test('only build/dev launchers grant their distinct narrowly scoped worker IPC flag', () => {
   assert.equal(localRuntimeEnvironment({ MIDAS_LOCAL_BUILD_IPC: '1' }).MIDAS_LOCAL_BUILD_IPC, '0');
-  assert.equal(localRuntimeEnvironment({}, 'dev').MIDAS_LOCAL_BUILD_IPC, '0');
+  assert.equal(localRuntimeEnvironment({}, 'dev').MIDAS_LOCAL_BUILD_IPC, 'dev');
   assert.equal(localRuntimeEnvironment({}, 'build').MIDAS_LOCAL_BUILD_IPC, '1');
 });
 
@@ -99,6 +99,16 @@ test('PostCSS worker can connect once to its explicit parent IPC port', () => {
   new Socket().connect({ host: '127.0.0.1', port: 51234 });
   assert.equal(calls.socket, 1);
   assert.throws(() => new Socket().connect({ host: '127.0.0.1', port: 51234 }), /disabled/);
+});
+
+test('dev IPC is one-shot and limited to the dev PostCSS worker, never the build worker', () => {
+  const { Socket, calls } = guardedWorker({ mode: 'dev', script: worker.replace('/.next/', '/.next/dev/') });
+  new Socket().connect({ host: '127.0.0.1', port: 51234 });
+  assert.equal(calls.socket, 1);
+  assert.throws(() => new Socket().connect({ host: '127.0.0.1', port: 51234 }), /disabled/);
+  for (const config of [{ mode: 'dev' }, { script: worker.replace('/.next/', '/.next/dev/') }]) {
+    assert.throws(() => new (guardedWorker(config).Socket)().connect({ host: '127.0.0.1', port: 51234 }), /disabled/);
+  }
 });
 
 test('worker IPC authorization never opens other addresses, ports, sockets or fetch', async () => {

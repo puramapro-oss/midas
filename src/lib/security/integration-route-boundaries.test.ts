@@ -19,10 +19,11 @@ function missions(mode = 'ok', identity = 'user-A') {
     } };
   const load = sourceLoader({ 'next/server': { NextResponse: TestResponse },
     '@/lib/supabase/server': { createClient: async () => client, createServiceClient: () => {
-      calls.push('service'); return { schema: (name: string) => { assert.equal(name, 'midas'); return { from: (table: string) => ({ insert: async (row: Record<string, unknown>) => {
-        writes.push(row); if (mode === `throw-${table}`) throw new Error(sentinel);
-        return { error: mode === `error-${table}` ? { message: sentinel } : null };
-      } }) }; } };
+      calls.push('service'); return { schema: (name: string) => { assert.equal(name, 'midas'); return { rpc: async (name: string, row: Record<string, unknown>) => {
+        assert.equal(name, 'create_collective_mission'); writes.push(row);
+        if (mode.startsWith('throw-')) throw new Error(sentinel);
+        return { error: mode.startsWith('error-') ? { message: sentinel } : null };
+      } }; } };
     } }, '@purama/entraide': { createMissionCollective: (input: Record<string, unknown>) => ({ ok: true, mission: { ...input, status: 'ouverte' } }) } });
   const route = load('src/app/api/entraide/missions/route.ts');
   return { calls, writes, get reads() { return reads; }, get: () => route.GET(), post: (body: unknown = draft) => route.POST(new Request('https://local.test/api/entraide/missions', { method: 'POST', body: JSON.stringify(body) })) };
@@ -42,7 +43,7 @@ test('missions follow authenticated read policy and bind all writes to the cooki
     assert.equal((await response.json()).missions[0].missions_collectives_participants[0].user_id, 'user-B');
     assert.deepEqual(read.calls, ['read-client']);
     const write = missions('ok', identity); assert.equal((await write.post()).status, 201);
-    assert.deepEqual(write.calls, ['service']); assert.equal(write.writes[0].organizer_id, identity); assert.equal(write.writes[1].user_id, identity);
+    assert.deepEqual(write.calls, ['service']); assert.equal(write.writes.length, 1); assert.equal(write.writes[0].p_organizer, identity);
     const forged = missions('ok', identity); assert.equal((await forged.post({ ...draft, organizer_id: 'forged' })).status, 400); assert.deepEqual(forged.calls, []);
   }
 });

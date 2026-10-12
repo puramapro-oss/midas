@@ -6,12 +6,14 @@ import { alreadyClaimedToday, computeStreak, pickGift } from '@/lib/engagement/d
 export async function GET() {
   try {
     const supabase = await createClient();
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user) return NextResponse.json({ error: 'Non autorisé' }, { status: 401 });
+    const { data: { user }, error: authError } = await supabase.auth.getUser();
+    if (authError || !user) return NextResponse.json({ error: 'Non autorisé' }, { status: 401, headers: { 'Cache-Control': 'private, no-store' } });
 
-    const { data: profile } = await supabase.schema('midas').from('profiles')
+    const { data: profile, error: profileError } = await supabase.schema('midas').from('profiles')
       .select('last_daily_gift, daily_gift_streak')
       .eq('id', user.id).single();
+
+    if (profileError || !profile) return NextResponse.json({ error: 'Cadeau indisponible' }, { status: 503, headers: { 'Cache-Control': 'private, no-store' } });
 
     const lastGift = profile?.last_daily_gift ? new Date(profile.last_daily_gift) : null;
     const now = new Date();
@@ -21,7 +23,7 @@ export async function GET() {
       available: canClaim,
       streak: profile?.daily_gift_streak ?? 0,
       last_claimed: profile?.last_daily_gift,
-    });
+    }, { headers: { 'Cache-Control': 'private, no-store' } });
   } catch {
     return NextResponse.json({ error: 'Erreur serveur' }, { status: 500 });
   }
@@ -31,12 +33,14 @@ export async function GET() {
 export async function POST() {
   try {
     const supabase = await createClient();
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user) return NextResponse.json({ error: 'Non autorisé' }, { status: 401 });
+    const { data: { user }, error: authError } = await supabase.auth.getUser();
+    if (authError || !user) return NextResponse.json({ error: 'Non autorisé' }, { status: 401, headers: { 'Cache-Control': 'private, no-store' } });
 
-    const { data: profile } = await supabase.schema('midas').from('profiles')
+    const { data: profile, error: profileError } = await supabase.schema('midas').from('profiles')
       .select('last_daily_gift, daily_gift_streak, purama_points, purama_points_lifetime, daily_questions_limit, daily_questions_used')
       .eq('id', user.id).single();
+
+    if (profileError || !profile) return NextResponse.json({ error: 'Cadeau indisponible' }, { status: 503, headers: { 'Cache-Control': 'private, no-store' } });
 
     const lastGift = profile?.last_daily_gift ? new Date(profile.last_daily_gift) : null;
     const now = new Date();

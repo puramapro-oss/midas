@@ -1,6 +1,23 @@
 # Plan T1 — priorité recette MIDAS, compléments OSIRIS différés
 
-## Bâtiments 3D — MIDAS-OSIRIS-3D-01
+## État courant — recette Auth réelle et remise T8, 13 octobre 2026
+
+Cette section prévaut sur les cases historiques ci-dessous. Rapport et commandes : audits/midas-t1-20261012/AUTH-LOCAL.md et tests/authenticated/README.md.
+
+- [x] Réconcilier T2–T8 : WIP/index producteurs conservés; clôture T7 66035b4 reçue, six fichiers exacts; créneau explicitement libéré.
+- [x] Installer/raccorder le vrai backend Auth jetable local (GoTrue/PostgREST/PG), charger fixtures A/B et comparer UI/API/SQL/export; aucun fournisseur ni secret réel.
+- [x] Reproduire et corriger billing SQL 42703, création mission atomique, persistance CAS et refus de permissions; Auth réelle 7 PASS.
+- [x] Corriger les défauts locaux tutorial400/capacité optionnelle et WebKit/RSC; deux parcours Auth Chrome/WebKit sans pageerror, navigation normale maintenue.
+- [x] Gates légères PASS selon rapport; deux builds production 176 pages; PostgreSQL 14/14/1; E2E publics 498 PASS/492 SKIP/0 FAIL, mesures locales et limites enregistrées.
+- [x] Réconcilier dettes T2–T6 avec les deltas intégrés; aucune API fournisseur requise pour les preuves synthétiques.
+- [ ] Clôture T1 : commit ciblé après GitNexus, liaison des empreintes au SHA et 19 régressions postcommit. Résultat exact publié dans T1.md sans auto-référence du commit.
+- [ ] T8 existant : ACK et recette indépendante sur le SHA livré; publication seule ne vaut pas validation. Pas de session rouverte.
+- [ ] T7/T8 : revue visuelle complète et scénarios navigateur temporels encore non certifiés; distinguer les preuves React/backend déjà PASS.
+- [ ] Externe : source/SHA/contrats/propriétaire/données OSIRIS, huit patchs ChatGPT originaux et provenance immuable des quatre packages. OSIRIS reste séparé; aucun moteur substitut.
+
+Les anciennes mentions « T7 réservé », « Auth non chargé » et blocages disque sont désormais historiques, pas des interventions humaines à répéter. CODE/TESTÉ selon rapport; INTÉGRÉ après commit; DÉPLOYÉ=NON. D1=C/D2=A/D4=A/NIYAMA maintenus.
+
+## Historique — bâtiments 3D — MIDAS-OSIRIS-3D-01
 
 - [x] Recontrôler LOCKS, handoffs/SHA/diffs/index T2–T8 et priorité MIDAS : inchangés; créneau T7 conservé. T1 seul auteur du suivi documentaire, aucun fichier producteur attribué.
 - [x] Rechercher spécifications et moteur existants; recherche bornée élargie, aucun OSIRIS bâtiment identifié. Ne pas confondre le globe décrit par PURUSHA avec le producteur attendu.

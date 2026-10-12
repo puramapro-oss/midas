@@ -11,7 +11,6 @@ import Header from '@/components/layout/Header';
 import ChatModal from '@/components/chat/ChatModal';
 import DisclaimerBanner from '@/components/shared/DisclaimerBanner';
 import { useAuth } from '@/hooks/useAuth';
-import { createClient } from '@/lib/supabase/client';
 
 const ParticleBackground = dynamic(() => import('@/components/shared/ParticleBackground'), {
   ssr: false,
@@ -72,19 +71,12 @@ function DashboardSession({ children, auth }: { children: React.ReactNode; auth:
   }, [loading, profile, router]);
 
   useEffect(() => {
-    if (loading || !profile?.onboarding_completed || !user) return;
-    let cancelled = false;
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    void (async () => {
-      try {
-        const { data, error } = await createClient().from('profiles').select('tutorial_completed').eq('id', user.id).single();
-        if (!cancelled && !error && data && !data.tutorial_completed) {
-          timer = setTimeout(() => { if (!cancelled) setShowTutorial(true); }, 1500);
-        }
-      } catch { /* Optional tutorial unavailable; no confirmation inferred. */ }
-    })();
-    return () => { cancelled = true; clearTimeout(timer); };
-  }, [loading, profile?.onboarding_completed, user]);
+    // Reuse the authenticated profile. An absent optional capability is not
+    // confirmation that the tutorial is available or incomplete.
+    if (loading || !profile?.onboarding_completed || profile.tutorial_completed !== false || !user) return;
+    const timer = setTimeout(() => setShowTutorial(true), 1500);
+    return () => clearTimeout(timer);
+  }, [loading, profile?.onboarding_completed, profile?.tutorial_completed, user]);
 
   return (
     <div className="trading relative min-h-screen bg-[var(--bg-primary)] text-white flex" data-testid="dashboard-layout">

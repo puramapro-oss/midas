@@ -3,7 +3,7 @@ import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => ({
-  auth: { user: { id: 'alice' } as { id: string } | null, loading: false, profile: null },
+  auth: { user: { id: 'alice' } as { id: string } | null, loading: false, profile: null as { onboarding_completed: boolean; tutorial_completed?: boolean } | null },
   reduced: true, replace: vi.fn(), single: vi.fn(),
 }));
 vi.mock('@/hooks/useAuth', () => ({ useAuth: () => mocks.auth }));
@@ -29,6 +29,7 @@ let root: Root, container: HTMLDivElement;
 beforeEach(() => {
   vi.clearAllMocks(); vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
   mocks.auth.user = { id: 'alice' }; mocks.auth.loading = false; mocks.reduced = true;
+  mocks.auth.profile = null;
   container = document.createElement('div'); document.body.append(container); root = createRoot(container);
 });
 afterEach(async () => { await act(async () => root.unmount()); container.remove(); vi.unstubAllGlobals(); });
@@ -58,4 +59,17 @@ it('ne monte pas les effets ambiants lorsque la réduction des animations est de
   mocks.reduced = false; await render();
   expect(container.querySelector('[data-module="ParticleBackground"]')).not.toBeNull();
   expect(container.querySelector('[data-module="SubconsciousEngine"]')).not.toBeNull();
+});
+
+it('ne confond pas une capacité tutoriel absente avec un tutoriel incomplet', async () => {
+  vi.useFakeTimers();
+  try {
+    mocks.auth.profile = { onboarding_completed: true };
+    await render(); await act(async () => vi.advanceTimersByTime(1600));
+    expect(mocks.single).not.toHaveBeenCalled();
+    expect(container.querySelector('[data-module="TutorialOverlay"]')).toBeNull();
+    mocks.auth.profile = { onboarding_completed: true, tutorial_completed: false };
+    await render(); await act(async () => vi.advanceTimersByTime(1600));
+    expect(container.querySelector('[data-module="TutorialOverlay"]')).not.toBeNull();
+  } finally { vi.useRealTimers(); }
 });
