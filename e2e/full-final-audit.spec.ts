@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { dismissCookies, collectErrors, PUBLIC_PAGES } from './helpers';
+import { expectUnavailablePrices } from './local-provider-contracts';
 
 // ============================================================
 // 1. PUBLIC PAGES — accessible sans auth, HTTP 200, pas d'erreur JS
@@ -10,11 +11,8 @@ test.describe('Public pages load correctly', () => {
       const errors = collectErrors(page);
       const response = await page.goto(path, { waitUntil: 'domcontentloaded' });
       expect(response?.status()).toBe(200);
-      // Allow React hydration warnings but no real errors
-      const criticalErrors = errors.filter(
-        (e) => !e.includes('Hydration') && !e.includes('hydrat') && !e.includes('minified React')
-      );
-      expect(criticalErrors).toHaveLength(0);
+      await page.waitForLoadState('load');
+      expect(errors).toHaveLength(0);
     });
   }
 });
@@ -88,20 +86,21 @@ test.describe('Login page elements', () => {
     expect(page.url()).toContain('/forgot-password');
   });
 
-  test('Google button triggers OAuth flow', async ({ page }) => {
+  test('Google button emits the bounded local OAuth request (no provider authentication)', async ({ page, context }) => {
     await page.goto('/login');
     await dismissCookies(page);
-    const [popup] = await Promise.all([
-      page.waitForEvent('popup', { timeout: 5000 }).catch(() => null),
+    const appOrigin = new URL(page.url()).origin;
+    await context.route(url => url.pathname === '/auth/v1/authorize', route => route.abort('blockedbyclient'));
+    const [authorization] = await Promise.all([
+      page.waitForRequest(request => new URL(request.url()).pathname === '/auth/v1/authorize', { timeout: 5000 }),
       page.locator('[data-testid="google-button"]').click(),
     ]);
-    // Either redirects to Google or opens popup
-    if (popup) {
-      expect(popup.url()).toContain('google');
-    } else {
-      // May redirect in same window
-      await page.waitForURL(/google|accounts\.google|auth\.purama/, { timeout: 5000 }).catch(() => {});
-    }
+    const url = new URL(authorization.url());
+    expect(authorization.method()).toBe('GET');
+    expect(authorization.isNavigationRequest()).toBe(true);
+    expect(url.origin).toBe('http://127.0.0.1:4643');
+    expect(url.searchParams.get('provider')).toBe('google');
+    expect(url.searchParams.get('redirect_to')).toBe(`${appOrigin}/api/auth/callback`);
   });
 });
 
@@ -238,12 +237,11 @@ test.describe('Landing page', () => {
 // 8. API ROUTES — public endpoints return correct status
 // ============================================================
 test.describe('API routes', () => {
-  test('/api/status returns JSON with status:ok', async ({ request }) => {
+  test('/api/status reports degraded when market provider is unavailable', async ({ request }) => {
     const response = await request.get('/api/status');
     expect(response.status()).toBe(200);
     const json = await response.json();
-    expect(json.status).toBe('ok');
-    expect(json.app).toBeTruthy();
+    expect(json).toMatchObject({ status: 'degraded', app: 'midas', services: { public_market_data: 'degraded' } });
   });
 
   test('/api/chat requires auth (401)', async ({ request }) => {
@@ -277,10 +275,9 @@ test.describe('API routes', () => {
     expect(response.status()).toBe(404);
   });
 
-  test('/api/market/prices returns data', async ({ request }) => {
+  test('/api/market/prices reports unavailable without inventing prices', async ({ request }) => {
     const response = await request.get('/api/market/prices');
-    // Should return 200 with price data or empty array
-    expect([200, 500]).toContain(response.status()); // 500 if Binance API is down
+    await expectUnavailablePrices(response);
   });
 });
 

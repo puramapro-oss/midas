@@ -1,0 +1,458 @@
+✖ 25 concurrent admissions: exactly three positions and three quota uses (3.030042ms)
+✖ 25 concurrent admissions at the last daily slot: exactly one persists (0.827584ms)
+✖ settings capacity and plan capacity both apply (0.049542ms)
+✖ failed INSERT rolls back the daily allowance (0.0275ms)
+✖ expired quota resets in admission; unknown expiry does not reopen exhausted quota (0.0405ms)
+✖ cron reset and concurrent admissions serialize on the same account row (0.021167ms)
+✖ negative counter, non-finite amount, oversized amount and real execution fail closed (0.041958ms)
+✖ closed trade cannot reopen or move to a different account (0.042333ms)
+✖ authenticated clients cannot call RPC, insert directly, or reset quota (0.044ms)
+✖ SQL plan limits exactly match the current canonical TypeScript constants (0.042875ms)
+✖ REPEATABLE READ: stale concurrent snapshot aborts instead of admitting a fourth position (0.025875ms)
+✖ SERIALIZABLE: stale concurrent snapshot aborts instead of admitting a fourth position (0.023209ms)
+✖ distinct accounts retain independent capacities (0.01475ms)
+✖ real paper engine payload and RPC response persist once and enforce the last quota slot (0.059333ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 0
+ℹ fail 14
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 108.149291
+
+✖ failing tests:
+
+test at tests/midasquota/atomic-quota.test.mjs:56:1
+✖ 25 concurrent admissions: exactly three positions and three quota uses (3.030042ms)
+  error: no PostgreSQL user name specified in startup packet
+      at parseErrorMessage (/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/pg-protocol/dist/parser.js:306:11)
+      at Parser.handlePacket (/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/pg-protocol/dist/parser.js:143:27)
+      at Parser.parse (/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/pg-protocol/dist/parser.js:37:38)
+      at Socket.<anonymous> (/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/pg-protocol/dist/index.js:12:42)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:568:12)
+      at readableAddChunkPushByteMode (node:internal/streams/readable:519:3)
+      at Readable.push (node:internal/streams/readable:399:5)
+      at Pipe.onStreamRead (node:internal/stream_base_commons:189:23) {
+    length: 125,
+    severity: 'FATAL',
+    code: '28000',
+    detail: undefined,
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'backend_startup.c',
+    line: '849',
+    routine: 'ProcessStartupPacket'
+  }
+
+test at tests/midasquota/atomic-quota.test.mjs:61:1
+✖ 25 concurrent admissions at the last daily slot: exactly one persists (0.827584ms)
+  error: no PostgreSQL user name specified in startup packet
+      at parseErrorMessage (/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/pg-protocol/dist/parser.js:306:11)
+      at Parser.handlePacket (/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/pg-protocol/dist/parser.js:143:27)
+      at Parser.parse (/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/pg-protocol/dist/parser.js:37:38)
+      at Socket.<anonymous> (/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/pg-protocol/dist/index.js:12:42)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:568:12)
+      at readableAddChunkPushByteMode (node:internal/streams/readable:519:3)
+      at Readable.push (node:internal/streams/readable:399:5)
+      at Pipe.onStreamRead (node:internal/stream_base_commons:189:23) {
+    length: 125,
+    severity: 'FATAL',
+    code: '28000',
+    detail: undefined,
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'backend_startup.c',
+    line: '849',
+    routine: 'ProcessStartupPacket'
+  }
+
+test at tests/midasquota/atomic-quota.test.mjs:66:1
+✖ settings capacity and plan capacity both apply (0.049542ms)
+  error: no PostgreSQL user name specified in startup packet
+      at parseErrorMessage (/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/pg-protocol/dist/parser.js:306:11)
+      at Parser.handlePacket (/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/pg-protocol/dist/parser.js:143:27)
+      at Parser.parse (/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/pg-protocol/dist/parser.js:37:38)
+      at Socket.<anonymous> (/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/pg-protocol/dist/index.js:12:42)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:568:12)
+      at readableAddChunkPushByteMode (node:internal/streams/readable:519:3)
+      at Readable.push (node:internal/streams/readable:399:5)
+      at Pipe.onStreamRead (node:internal/stream_base_commons:189:23) {
+    length: 125,
+    severity: 'FATAL',
+    code: '28000',
+    detail: undefined,
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'backend_startup.c',
+    line: '849',
+    routine: 'ProcessStartupPacket'
+  }
+
+test at tests/midasquota/atomic-quota.test.mjs:70:1
+✖ failed INSERT rolls back the daily allowance (0.0275ms)
+  error: no PostgreSQL user name specified in startup packet
+      at parseErrorMessage (/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/pg-protocol/dist/parser.js:306:11)
+      at Parser.handlePacket (/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/pg-protocol/dist/parser.js:143:27)
+      at Parser.parse (/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/pg-protocol/dist/parser.js:37:38)
+      at Socket.<anonymous> (/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/pg-protocol/dist/index.js:12:42)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:568:12)
+      at readableAddChunkPushByteMode (node:internal/streams/readable:519:3)
+      at Readable.push (node:internal/streams/readable:399:5)
+      at Pipe.onStreamRead (node:internal/stream_base_commons:189:23) {
+    length: 125,
+    severity: 'FATAL',
+    code: '28000',
+    detail: undefined,
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'backend_startup.c',
+    line: '849',
+    routine: 'ProcessStartupPacket'
+  }
+
+test at tests/midasquota/atomic-quota.test.mjs:74:1
+✖ expired quota resets in admission; unknown expiry does not reopen exhausted quota (0.0405ms)
+  error: no PostgreSQL user name specified in startup packet
+      at parseErrorMessage (/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/pg-protocol/dist/parser.js:306:11)
+      at Parser.handlePacket (/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/pg-protocol/dist/parser.js:143:27)
+      at Parser.parse (/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/pg-protocol/dist/parser.js:37:38)
+      at Socket.<anonymous> (/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/pg-protocol/dist/index.js:12:42)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:568:12)
+      at readableAddChunkPushByteMode (node:internal/streams/readable:519:3)
+      at Readable.push (node:internal/streams/readable:399:5)
+      at Pipe.onStreamRead (node:internal/stream_base_commons:189:23) {
+    length: 125,
+    severity: 'FATAL',
+    code: '28000',
+    detail: undefined,
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'backend_startup.c',
+    line: '849',
+    routine: 'ProcessStartupPacket'
+  }
+
+test at tests/midasquota/atomic-quota.test.mjs:79:1
+✖ cron reset and concurrent admissions serialize on the same account row (0.021167ms)
+  error: no PostgreSQL user name specified in startup packet
+      at parseErrorMessage (/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/pg-protocol/dist/parser.js:306:11)
+      at Parser.handlePacket (/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/pg-protocol/dist/parser.js:143:27)
+      at Parser.parse (/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/pg-protocol/dist/parser.js:37:38)
+      at Socket.<anonymous> (/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/pg-protocol/dist/index.js:12:42)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:568:12)
+      at readableAddChunkPushByteMode (node:internal/streams/readable:519:3)
+      at Readable.push (node:internal/streams/readable:399:5)
+      at Pipe.onStreamRead (node:internal/stream_base_commons:189:23) {
+    length: 125,
+    severity: 'FATAL',
+    code: '28000',
+    detail: undefined,
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'backend_startup.c',
+    line: '849',
+    routine: 'ProcessStartupPacket'
+  }
+
+test at tests/midasquota/atomic-quota.test.mjs:88:1
+✖ negative counter, non-finite amount, oversized amount and real execution fail closed (0.041958ms)
+  error: no PostgreSQL user name specified in startup packet
+      at parseErrorMessage (/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/pg-protocol/dist/parser.js:306:11)
+      at Parser.handlePacket (/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/pg-protocol/dist/parser.js:143:27)
+      at Parser.parse (/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/pg-protocol/dist/parser.js:37:38)
+      at Socket.<anonymous> (/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/pg-protocol/dist/index.js:12:42)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:568:12)
+      at readableAddChunkPushByteMode (node:internal/streams/readable:519:3)
+      at Readable.push (node:internal/streams/readable:399:5)
+      at Pipe.onStreamRead (node:internal/stream_base_commons:189:23) {
+    length: 125,
+    severity: 'FATAL',
+    code: '28000',
+    detail: undefined,
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'backend_startup.c',
+    line: '849',
+    routine: 'ProcessStartupPacket'
+  }
+
+test at tests/midasquota/atomic-quota.test.mjs:94:1
+✖ closed trade cannot reopen or move to a different account (0.042333ms)
+  error: no PostgreSQL user name specified in startup packet
+      at parseErrorMessage (/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/pg-protocol/dist/parser.js:306:11)
+      at Parser.handlePacket (/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/pg-protocol/dist/parser.js:143:27)
+      at Parser.parse (/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/pg-protocol/dist/parser.js:37:38)
+      at Socket.<anonymous> (/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/pg-protocol/dist/index.js:12:42)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:568:12)
+      at readableAddChunkPushByteMode (node:internal/streams/readable:519:3)
+      at Readable.push (node:internal/streams/readable:399:5)
+      at Pipe.onStreamRead (node:internal/stream_base_commons:189:23) {
+    length: 125,
+    severity: 'FATAL',
+    code: '28000',
+    detail: undefined,
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'backend_startup.c',
+    line: '849',
+    routine: 'ProcessStartupPacket'
+  }
+
+test at tests/midasquota/atomic-quota.test.mjs:100:1
+✖ authenticated clients cannot call RPC, insert directly, or reset quota (0.044ms)
+  error: no PostgreSQL user name specified in startup packet
+      at parseErrorMessage (/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/pg-protocol/dist/parser.js:306:11)
+      at Parser.handlePacket (/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/pg-protocol/dist/parser.js:143:27)
+      at Parser.parse (/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/pg-protocol/dist/parser.js:37:38)
+      at Socket.<anonymous> (/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/pg-protocol/dist/index.js:12:42)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:568:12)
+      at readableAddChunkPushByteMode (node:internal/streams/readable:519:3)
+      at Readable.push (node:internal/streams/readable:399:5)
+      at Pipe.onStreamRead (node:internal/stream_base_commons:189:23) {
+    length: 125,
+    severity: 'FATAL',
+    code: '28000',
+    detail: undefined,
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'backend_startup.c',
+    line: '849',
+    routine: 'ProcessStartupPacket'
+  }
+
+test at tests/midasquota/atomic-quota.test.mjs:113:1
+✖ SQL plan limits exactly match the current canonical TypeScript constants (0.042875ms)
+  error: no PostgreSQL user name specified in startup packet
+      at parseErrorMessage (/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/pg-protocol/dist/parser.js:306:11)
+      at Parser.handlePacket (/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/pg-protocol/dist/parser.js:143:27)
+      at Parser.parse (/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/pg-protocol/dist/parser.js:37:38)
+      at Socket.<anonymous> (/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/pg-protocol/dist/index.js:12:42)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:568:12)
+      at readableAddChunkPushByteMode (node:internal/streams/readable:519:3)
+      at Readable.push (node:internal/streams/readable:399:5)
+      at Pipe.onStreamRead (node:internal/stream_base_commons:189:23) {
+    length: 125,
+    severity: 'FATAL',
+    code: '28000',
+    detail: undefined,
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'backend_startup.c',
+    line: '849',
+    routine: 'ProcessStartupPacket'
+  }
+
+test at tests/midasquota/atomic-quota.test.mjs:124:3
+✖ REPEATABLE READ: stale concurrent snapshot aborts instead of admitting a fourth position (0.025875ms)
+  error: no PostgreSQL user name specified in startup packet
+      at parseErrorMessage (/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/pg-protocol/dist/parser.js:306:11)
+      at Parser.handlePacket (/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/pg-protocol/dist/parser.js:143:27)
+      at Parser.parse (/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/pg-protocol/dist/parser.js:37:38)
+      at Socket.<anonymous> (/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/pg-protocol/dist/index.js:12:42)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:568:12)
+      at readableAddChunkPushByteMode (node:internal/streams/readable:519:3)
+      at Readable.push (node:internal/streams/readable:399:5)
+      at Pipe.onStreamRead (node:internal/stream_base_commons:189:23) {
+    length: 125,
+    severity: 'FATAL',
+    code: '28000',
+    detail: undefined,
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'backend_startup.c',
+    line: '849',
+    routine: 'ProcessStartupPacket'
+  }
+
+test at tests/midasquota/atomic-quota.test.mjs:124:3
+✖ SERIALIZABLE: stale concurrent snapshot aborts instead of admitting a fourth position (0.023209ms)
+  error: no PostgreSQL user name specified in startup packet
+      at parseErrorMessage (/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/pg-protocol/dist/parser.js:306:11)
+      at Parser.handlePacket (/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/pg-protocol/dist/parser.js:143:27)
+      at Parser.parse (/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/pg-protocol/dist/parser.js:37:38)
+      at Socket.<anonymous> (/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/pg-protocol/dist/index.js:12:42)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:568:12)
+      at readableAddChunkPushByteMode (node:internal/streams/readable:519:3)
+      at Readable.push (node:internal/streams/readable:399:5)
+      at Pipe.onStreamRead (node:internal/stream_base_commons:189:23) {
+    length: 125,
+    severity: 'FATAL',
+    code: '28000',
+    detail: undefined,
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'backend_startup.c',
+    line: '849',
+    routine: 'ProcessStartupPacket'
+  }
+
+test at tests/midasquota/atomic-quota.test.mjs:137:1
+✖ distinct accounts retain independent capacities (0.01475ms)
+  error: no PostgreSQL user name specified in startup packet
+      at parseErrorMessage (/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/pg-protocol/dist/parser.js:306:11)
+      at Parser.handlePacket (/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/pg-protocol/dist/parser.js:143:27)
+      at Parser.parse (/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/pg-protocol/dist/parser.js:37:38)
+      at Socket.<anonymous> (/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/pg-protocol/dist/index.js:12:42)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:568:12)
+      at readableAddChunkPushByteMode (node:internal/streams/readable:519:3)
+      at Readable.push (node:internal/streams/readable:399:5)
+      at Pipe.onStreamRead (node:internal/stream_base_commons:189:23) {
+    length: 125,
+    severity: 'FATAL',
+    code: '28000',
+    detail: undefined,
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'backend_startup.c',
+    line: '849',
+    routine: 'ProcessStartupPacket'
+  }
+
+test at tests/midasquota/atomic-quota.test.mjs:144:1
+✖ real paper engine payload and RPC response persist once and enforce the last quota slot (0.059333ms)
+  error: no PostgreSQL user name specified in startup packet
+      at parseErrorMessage (/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/pg-protocol/dist/parser.js:306:11)
+      at Parser.handlePacket (/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/pg-protocol/dist/parser.js:143:27)
+      at Parser.parse (/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/pg-protocol/dist/parser.js:37:38)
+      at Socket.<anonymous> (/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/pg-protocol/dist/index.js:12:42)
+      at Socket.emit (node:events:514:28)
+      at addChunk (node:internal/streams/readable:568:12)
+      at readableAddChunkPushByteMode (node:internal/streams/readable:519:3)
+      at Readable.push (node:internal/streams/readable:399:5)
+      at Pipe.onStreamRead (node:internal/stream_base_commons:189:23) {
+    length: 125,
+    severity: 'FATAL',
+    code: '28000',
+    detail: undefined,
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'backend_startup.c',
+    line: '849',
+    routine: 'ProcessStartupPacket'
+  }

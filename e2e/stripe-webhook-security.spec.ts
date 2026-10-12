@@ -1,8 +1,7 @@
 // =============================================================================
 // MIDAS — E2E /api/stripe/webhook garde-fous sécurité (V4.1)
-// Vérifie que le webhook refuse toute requête sans signature Stripe valide.
-// Les cases métier (invoice.paid, account.updated, etc.) sont couvertes par
-// les tests unitaires et les tests d'intégration Stripe CLI en staging.
+// Recette locale sans clé : signature absente et configuration indisponible.
+// Ne prouve ni une signature cryptographique valide ni un paiement/provider.
 // =============================================================================
 
 import { test, expect } from '@playwright/test';
@@ -20,7 +19,7 @@ test.describe('/api/stripe/webhook — sécurité signature', () => {
     expect(body.error).toBe('Signature manquante');
   });
 
-  test('POST avec signature invalide → 400 "Signature invalide"', async ({
+  test('POST avec signature mais sans configuration webhook → 500 explicite, aucun paiement', async ({
     request,
   }) => {
     const response = await request.post('/api/stripe/webhook', {
@@ -30,8 +29,8 @@ test.describe('/api/stripe/webhook — sécurité signature', () => {
         'stripe-signature': 't=1,v1=definitely-not-a-real-signature',
       },
     });
-    expect(response.status()).toBe(400);
+    expect(response.status()).toBe(500);
     const body = await response.json();
-    expect(body.error).toBe('Signature invalide');
+    expect(body.error).toBe('Webhook secret non configure');
   });
 });

@@ -1,9 +1,9 @@
-import test, { before, after } from 'node:test';
+import test, { before, after, mock } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { randomUUID } from 'node:crypto';
 import pg from 'pg';
-import { stripTypeScriptTypes } from 'node:module';
+import '../../test/register-test-loader.mjs';
 
 // Explicit local Unix socket only: this suite cannot target a remote database.
 const host = process.env.MIDAS_TEST_PG_SOCKET;
@@ -141,36 +141,62 @@ test('distinct accounts retain independent capacities', async () => {
   assert.deepEqual(await state(a),{used:3,open:3}); assert.deepEqual(await state(b),{used:3,open:3});
 });
 
-test('real paper engine payload and RPC response persist once and enforce the last quota slot', async () => {
+test('current paper engine persists and replays its durable receipt at the last quota slot', async () => {
+  // The preceding tests intentionally cover the legacy 010 migration. This
+  // consumer test must use the complete CURRENT migration chain and real engine.
+  await pool.query('ALTER TABLE auth.users ADD COLUMN email text');
+  for (const file of ['011_midas_m3_risk_hardening.sql', '20261011153000_atomic_paper_execution.sql',
+    '20261011194000_atomic_paper_observation.sql', '20261012010000_paper_admission_guards.sql']) {
+    await pool.query(readFileSync(new URL(`../../supabase/migrations/${file}`, import.meta.url), 'utf8'));
+  }
   const id=await account({used:4});
+  let sqlError;
+  let loseResponse = true;
   const client={
-    from(table) {
-      assert.equal(table,'trading_settings'); let columns, user;
-      const q={select(value){columns=value;return q;},eq(key,value){assert.equal(key,'user_id');user=value;return q;},
-        async single(){return {data:(await pool.query(`SELECT ${columns} FROM trading_settings WHERE user_id=$1`,[user])).rows[0]};}};
-      return q;
-    },
-    rpc(name,args) {
-      assert.equal(name,'execute_paper_trade_atomic');
-      return {async single(){
-        try { return {data:await execute(args.p_trade.user_id,args.p_trade),error:null}; }
-        catch(error){ return {data:null,error:{message:error.message,code:error.code}}; }
-      }};
+    async rpc(name,args) {
+      assert.equal(name,'midas_execute_paper_trade');
+      const connection = await pool.connect();
+      try {
+        await connection.query('SET ROLE service_role');
+        const result = await connection.query('SELECT public.midas_execute_paper_trade($1,$2,$3,$4,$5,$6) AS receipt',
+          [args.p_user_id, args.p_operation_id, args.p_decision, args.p_quote_amount, args.p_daily_limit, args.p_max_positions]);
+        if (loseResponse) { loseResponse = false; return {data:null,error:{message:'response lost after COMMIT'}}; }
+        return {data:result.rows[0].receipt,error:null};
+      } catch(error) {
+        sqlError = error;
+        return {data:null,error:{message:error.message,code:error.code}};
+      } finally { await connection.query('RESET ROLE'); connection.release(); }
     },
   };
-  globalThis.__midasPaperClient=client;
-  const js=stripTypeScriptTypes(readFileSync(new URL('../../src/lib/trading/paper-trading-engine.ts',import.meta.url),'utf8'))
-    .replace(/^import .*createServiceClient.*$/m,'const createServiceClient=()=>globalThis.__midasPaperClient;');
-  const {executePaperTrade}=await import(`data:text/javascript;base64,${Buffer.from(js).toString('base64')}`);
+  const mocked = mock.module(new URL('../../src/lib/supabase/server.ts',import.meta.url).href,
+    {namedExports:{createServiceClient:()=>client}});
+  const {executePaperTrade}=await import('../../src/lib/trading/paper-trading-engine.ts');
   const decision={action:'buy',pair:'BTC/USDT',entry_price:100,stop_loss:90,take_profit:130,position_size_pct:1,
-    strategy:'test',confidence:0.8,reasoning:'local',composite_score:75,risk_reward_ratio:3,agent_results:[]};
+    strategy:'test',confidence:0.8,reasoning:'local',composite_score:0.75,risk_reward_ratio:3,agent_results:[],
+    created_at:Date.now(),observed_at:Date.now(),price_source:'binance_aggTrades'};
+  const options={operationId:randomUUID(),quoteAmount:100,dailyLimit:5,maxPositions:3};
   try {
-    const first=await executePaperTrade(decision,id,100);
-    assert.equal(first.success,true); assert.ok(first.trade_id);
-    const row=(await pool.query('SELECT * FROM trades WHERE id=$1',[first.trade_id])).rows[0];
-    assert.equal(row.user_id,id); assert.equal(Number(row.quote_amount),100); assert.equal(row.is_paper_trade,true);
-    const second=await executePaperTrade(decision,id,100);
-    assert.equal(second.success,false); assert.equal(second.quota_exceeded,true);
+    const lost=await executePaperTrade(decision,id,options);
+    assert.equal(sqlError,undefined);
+    assert.equal(lost.success,false); assert.equal(lost.state,'reconciliation_required');
+    assert.equal(lost.operation_id,options.operationId);
     assert.deepEqual(await state(id),{used:5,open:1});
-  }finally{delete globalThis.__midasPaperClient;}
+    const first=await executePaperTrade(decision,id,options);
+    assert.equal(first.success,true); assert.ok(first.trade_id);
+    assert.equal(first.operation_id,options.operationId); assert.equal(first.audit_status,'recorded');
+    assert.deepEqual(await executePaperTrade(decision,id,options),first);
+    const row=(await pool.query('SELECT * FROM trades WHERE id=$1',[first.trade_id])).rows[0];
+    assert.equal(row.user_id,id); assert.equal(row.is_paper_trade,true);
+    // Canonical SQL applies 0.05% simulated slippage then truncates quantity to
+    // eight decimals; the persisted allocation is not the requested amount.
+    assert.equal(first.executed_price,100.05); assert.equal(first.executed_quantity,0.99950024);
+    assert.equal(row.quote_amount,'99.99999901'); assert.equal(Number(row.fees),first.fees);
+    const second=await executePaperTrade(decision,id,{...options,operationId:randomUUID()});
+    assert.equal(second.success,false); assert.equal(second.state,'reconciliation_required');
+    assert.match(sqlError?.message ?? '',/daily limit reached/);
+    assert.deepEqual(await state(id),{used:5,open:1});
+    for (const table of ['trade_execution_intents','trade_audit_logs']) {
+      assert.equal((await pool.query(`SELECT count(*)::int AS n FROM ${table} WHERE user_id=$1`,[id])).rows[0].n,1);
+    }
+  }finally{mocked.restore();}
 });

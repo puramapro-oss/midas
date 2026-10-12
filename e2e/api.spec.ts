@@ -1,45 +1,34 @@
 import { test, expect } from '@playwright/test';
+import { expectUnavailablePrices } from './local-provider-contracts';
 
 test.describe('API routes', () => {
-  test('GET /api/market/prices returns data', async ({ request }) => {
+  test('GET /api/market/prices reports unavailable without provider I/O', async ({ request }) => {
     const response = await request.get('/api/market/prices');
-    expect([200, 307]).toContain(response.status());
+    await expectUnavailablePrices(response);
   });
 
-  test('POST /api/chat without auth does not return success data', async ({ request }) => {
+  test('POST /api/chat without auth returns 401', async ({ request }) => {
     const response = await request.post('/api/chat', {
       data: { message: 'test' },
     });
-    // Middleware may redirect (200 HTML) or route returns 401
-    const contentType = response.headers()['content-type'] ?? '';
-    if (contentType.includes('application/json')) {
-      const body = await response.json();
-      expect(body.error).toBeTruthy();
-    }
-    // If HTML was returned, the auth middleware blocked access (redirect to login)
+    expect(response.status()).toBe(401);
+    expect(await response.json()).toEqual({ error: 'Non autorise' });
   });
 
-  test('POST /api/trade/execute without auth does not return trade', async ({ request }) => {
+  test('POST /api/trade/execute is forbidden by NIYAMA', async ({ request }) => {
     const response = await request.post('/api/trade/execute', {
       data: { pair: 'BTC/USDT', side: 'buy', amount: 100 },
     });
-    const contentType = response.headers()['content-type'] ?? '';
-    if (contentType.includes('application/json')) {
-      const body = await response.json();
-      expect(body.trade).toBeFalsy();
-    }
+    expect(response.status()).toBe(403);
+    expect(await response.json()).toEqual({ error: 'MIDAS est limité à l’information générale et à la simulation éducative.' });
   });
 
-  test('POST /api/signals/generate requires valid auth', async ({ request }) => {
+  test('POST /api/signals/generate is forbidden by NIYAMA', async ({ request }) => {
     const response = await request.post('/api/signals/generate', {
       data: {},
     });
-    // Should not return successful signal generation
-    const contentType = response.headers()['content-type'] ?? '';
-    if (contentType.includes('application/json')) {
-      const body = await response.json();
-      expect(body.generated).toBeFalsy();
-    }
+    expect(response.status()).toBe(403);
+    expect(await response.json()).toEqual({ error: 'MIDAS est limité à l’information générale et à la simulation éducative.' });
   });
 
   test('Security headers are present on API', async ({ request }) => {

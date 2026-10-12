@@ -4,13 +4,14 @@ import path from 'node:path';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 
-export function localRuntimeEnvironment(parent = process.env) {
+export function localRuntimeEnvironment(parent = process.env, mode = 'start') {
   // Explicit allowlist: never inherit provider credentials or NODE_OPTIONS.
   const env = Object.fromEntries(['PATH', 'TMPDIR', 'TMP', 'TEMP', 'SystemRoot', 'WINDIR']
     .filter(key => parent[key] !== undefined).map(key => [key, parent[key]]));
   return {
     ...env,
     NEXT_TELEMETRY_DISABLED: '1',
+    MIDAS_LOCAL_BUILD_IPC: mode === 'build' ? '1' : '0',
     NODE_OPTIONS: `--require ${JSON.stringify(path.join(root, 'tests/midasquota/build-guard.cjs'))}`,
     NEXT_PUBLIC_SUPABASE_URL: 'http://127.0.0.1:4643',
     NEXT_PUBLIC_SUPABASE_ANON_KEY: 'local-proof-synthetic-anon-not-a-credential',
@@ -39,7 +40,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   if (Number(process.versions.node.split('.')[0]) !== 24) throw new Error('Local MIDAS proof requires Node 24');
   const args = localRuntimeArgs(process.argv.slice(2));
   const child = spawn(process.execPath, [path.join(root, 'node_modules/next/dist/bin/next'), ...args], {
-    cwd: root, env: localRuntimeEnvironment(), stdio: 'inherit',
+    cwd: root, env: localRuntimeEnvironment(process.env, args[0]), stdio: 'inherit',
   });
   for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => child.kill(signal));
   child.on('error', error => { console.error(error.message); process.exitCode = 1; });

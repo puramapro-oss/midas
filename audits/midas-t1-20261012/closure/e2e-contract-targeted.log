@@ -1,0 +1,23 @@
+
+Running 18 tests using 1 worker
+
+  ✓   1 [Desktop Chrome] › e2e/api.spec.ts:5:7 › API routes › GET /api/market/prices reports unavailable without provider I/O (27ms)
+  ✓   2 [Desktop Chrome] › e2e/api.spec.ts:10:7 › API routes › POST /api/chat without auth returns 401 (144ms)
+  ✓   3 [Desktop Chrome] › e2e/api.spec.ts:18:7 › API routes › POST /api/trade/execute is forbidden by NIYAMA (6ms)
+  ✓   4 [Desktop Chrome] › e2e/api.spec.ts:26:7 › API routes › POST /api/signals/generate is forbidden by NIYAMA (4ms)
+  ✓   5 [Desktop Chrome] › e2e/full-final-audit.spec.ts:89:7 › Login page elements › Google button emits the bounded local OAuth request (no provider authentication) (1.3s)
+  ✓   6 [Desktop Chrome] › e2e/full-final-audit.spec.ts:151:7 › Pricing page › Pricing NIYAMA : aucun CTA d’achat, lien retour accueil présent (127ms)
+  ✓   7 [Desktop Chrome] › e2e/full-final-audit.spec.ts:264:7 › API routes › /api/stripe/checkout bloqué NIYAMA D2=A (403 éducation-only) (6ms)
+  ✓   8 [Desktop Chrome] › e2e/full-final-audit.spec.ts:271:7 › API routes › /api/keys/save n’existe plus (404 — suppression NIYAMA, aucune clé exchange collectée) (7ms)
+  ✓   9 [Desktop Chrome] › e2e/full-final-audit.spec.ts:278:7 › API routes › /api/market/prices reports unavailable without inventing prices (4ms)
+  ✓  10 [iPhone 14] › e2e/api.spec.ts:5:7 › API routes › GET /api/market/prices reports unavailable without provider I/O (16ms)
+  ✓  11 [iPhone 14] › e2e/api.spec.ts:10:7 › API routes › POST /api/chat without auth returns 401 (5ms)
+  ✓  12 [iPhone 14] › e2e/api.spec.ts:18:7 › API routes › POST /api/trade/execute is forbidden by NIYAMA (4ms)
+  ✓  13 [iPhone 14] › e2e/api.spec.ts:26:7 › API routes › POST /api/signals/generate is forbidden by NIYAMA (3ms)
+  ✓  14 [iPhone 14] › e2e/full-final-audit.spec.ts:89:7 › Login page elements › Google button emits the bounded local OAuth request (no provider authentication) (1.6s)
+  ✓  15 [iPhone 14] › e2e/full-final-audit.spec.ts:151:7 › Pricing page › Pricing NIYAMA : aucun CTA d’achat, lien retour accueil présent (232ms)
+  ✓  16 [iPhone 14] › e2e/full-final-audit.spec.ts:264:7 › API routes › /api/stripe/checkout bloqué NIYAMA D2=A (403 éducation-only) (3ms)
+  ✓  17 [iPhone 14] › e2e/full-final-audit.spec.ts:271:7 › API routes › /api/keys/save n’existe plus (404 — suppression NIYAMA, aucune clé exchange collectée) (6ms)
+  ✓  18 [iPhone 14] › e2e/full-final-audit.spec.ts:278:7 › API routes › /api/market/prices reports unavailable without inventing prices (4ms)
+
+  18 passed (5.5s)

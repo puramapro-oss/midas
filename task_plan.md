@@ -1,13 +1,14 @@
-# Plan T1 — état courant : assemblage complet du 12 octobre 2026
+# Plan T1 — état courant : clôture locale du 12 octobre 2026
 
-Cette section prévaut sur les anciennes attentes ci-dessous. Rapport autoritatif : `audits/midas-t1-20261012/INTEGRATION-FINALE.md`; SHA exact après commit dans la boîte canonique T1 à destination de T7/T8.
+Cette section prévaut sur les anciennes attentes ci-dessous. Rapport courant : `audits/midas-t1-20261012/CLOTURE-LOCALE.md`; traçabilité des imports : `INTEGRATION-FINALE.md`; SHA exact après commit dans la boîte canonique T1 à destination de T7/T8.
 
 - [x] Réception SHA et snapshots T2–T7, réconciliation séquentielle, conservation des worktrees/index producteurs.
 - [x] Intégration des moteurs T3/T4/T5/T6 et UI T7, huit erreurs nullable traitées, raccordement paper durable et correctifs transversaux T1.
 - [x] Dépendances réelles Node24/npm11 et packages externes résolus; ni stub ni contrôle désactivé.
-- [x] Gates légères finales : lint/typecheck/NIYAMA PASS; unit 844 PASS/1 SKIP PG; React 60, paper 48, quota/runtime 54, historique 11, service worker 5 PASS. Empreintes et commandes dans le rapport.
-- [ ] Qualification complète du commit : gates lourdes et recette indépendante manquantes; ne jamais reprendre les totaux producteurs ci-dessous.
-- [ ] Build/démarrage, Chrome+WebKit, PostgreSQL concurrent et recette T8 : BLOQUÉS DISK_PRESSURE 12GiB/99%, marge sûre requise.
+- [x] Gates légères : lint/typecheck/NIYAMA PASS; unit 844 PASS/1 SKIP PG; React60, paper48, quota/runtime62, historique11, service worker5 PASS. Commandes et fraîcheur dans le rapport, digest final0f137645515f8d129b7e07f7ce717947c9049c6bd6a5fa4e26a56ab56b00d658.
+- [x] Build/démarrage réels PASS,176pages. E2E Chrome+WebKit 498PASS/492SKIP/0FAIL/0flaky; performances loopback et SW actif. Pas de validation physique/visuelle/provider déduite; skips legacy mixtes explicitement non certifiés.
+- [x] PostgreSQL local dédié : paper14, quota14, daily-report schema1 PASS, aucun skip. Clusters T1 arrêtés, aucun tiers touché; marge disque24GiB, plus de blocage disque.
+- [ ] Qualification complète : rattachement post-commit au SHA final, 19 tests immuables T8 puis recette indépendante; ne jamais reprendre les totaux producteurs ci-dessous.
 - [ ] Source originale des huit deltas ChatGPT absents et provenance immuable des quatre packages externes.
 - [ ] Validation finale indépendante T7/T8 sur le SHA remis; un message publié n'est ni ACK ni PASS.
 
@@ -24,7 +25,7 @@ Exigence utilisateur ajoutée le 12 octobre 2026. [Dossier de reprise et critèr
 - [ ] Vérifier avions, bateaux, satellites, météo, historique et scénarios; afficher par couche source, date d'observation/réception, fraîcheur, couverture, incertitudes, licence/attribution et limites.
 - [ ] Prouver mobile fluide et repli 2D canonique lors d'absence/perte WebGL; aucun résultat simulé présenté comme observation réelle.
 - [ ] Tests coupures/timeouts, quotas/429, données périmées/futures, courses de réponses, provenance manquante; tests de non-régression paper avec OSIRIS absent, sain et dégradé sur le même SHA intégré.
-- [ ] Recette T7/T8 liée au SHA exact, versions OSIRIS et fixtures; ne pas déduire ces PASS des suites MIDAS précédentes. Build/navigateurs/PG soumis à marge disque sûre et créneau unique.
+- [ ] Recette T7/T8 liée au SHA exact, versions OSIRIS et fixtures; ne pas déduire ces PASS des suites MIDAS. Build/navigateurs/PG MIDAS désormais exécutés, aucune preuve OSIRIS pour autant.
 
 État OSIRIS : EXIGENCE=SUIVIE; CODE=NON_IMPLÉMENTÉ; TESTÉ=NON; INTÉGRÉ=NON; DÉPLOYÉ=NON. Toutes les cases produit restent ouvertes faute de source/ownership démontrés.
 

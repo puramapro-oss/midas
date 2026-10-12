@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { expectUnavailablePrices } from './local-provider-contracts';
 
 /**
  * Mission M4 — Dashboard + parcours E2E.
@@ -96,17 +97,10 @@ test.describe('M4 — API backtesting : contrat auth', () => {
   });
 });
 
-test.describe('M4 — API données marché (publiques, pédagogiques — providers réels gratuits sans clé)', () => {
-  test('GET /api/market/prices → 200 avec objet prices', async ({ request }) => {
+test.describe('M4 — API données marché (providers indisponibles dans la recette isolée)', () => {
+  test('GET /api/market/prices → 503 explicite sans prix fabriqué', async ({ request }) => {
     const res = await request.get('/api/market/prices');
-    // Providers externes réels (CoinGecko) : on tolère un échec amont ponctuel
-    // (502/504 déjà gérés explicitement par la route) sans faire échouer le
-    // contrat de forme, mais le succès doit avoir la forme attendue.
-    expect([200, 502, 504]).toContain(res.status());
-    if (res.status() === 200) {
-      const body = await res.json();
-      expect(typeof body.prices).toBe('object');
-    }
+    await expectUnavailablePrices(res);
   });
 
   test('GET /api/market/pairs → 200 avec paires Binance statiques', async ({ request }) => {

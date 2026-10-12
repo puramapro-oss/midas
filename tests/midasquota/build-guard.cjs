@@ -51,10 +51,23 @@ globalThis.fetch = async function(input, init) {
 };
 const net = require('node:net');
 const connect = net.Socket.prototype.connect;
+// Turbopack's PostCSS worker receives its single parent IPC port in argv[2].
+// This does not authorize fetch, arbitrary Node children, or other loopback ports.
+const workerArgs = typeof process === 'undefined' ? [] : process.argv;
+const workerDirectory = typeof __dirname === 'undefined' ? null : path.resolve(__dirname, '../../.next/build/chunks');
+const workerScript = workerArgs[1] && path.resolve(workerArgs[1]);
+let ipcPort = typeof process !== 'undefined' && process.env.MIDAS_LOCAL_BUILD_IPC === '1'
+  && workerArgs.length === 3 && workerDirectory && workerScript
+  && path.dirname(workerScript) === workerDirectory
+  && /^pool_entry-\[turbopack-node\]_transforms_postcss_ts_[a-zA-Z0-9_-]+\._\.js$/.test(path.basename(workerScript))
+  && /^[1-9][0-9]{3,4}$/.test(workerArgs[2]) && Number(workerArgs[2]) <= 65535
+  ? Number(workerArgs[2]) : null;
 net.Socket.prototype.connect = function(...args) {
   const normalized = Array.isArray(args[0]) ? args[0] : args;
   const first = normalized[0];
   const options = first && typeof first === 'object' ? first : { port: first, host: normalized[1] };
-  if (options.path || !allowedAddress(options.host, options.port)) throw new Error('External socket disabled for local proof');
+  const parentIpc = ipcPort !== null && options.host === '127.0.0.1' && Number(options.port) === ipcPort;
+  if (options.path || (!parentIpc && !allowedAddress(options.host, options.port))) throw new Error('External socket disabled for local proof');
+  if (parentIpc) ipcPort = null;
   return connect.apply(this, args);
 };

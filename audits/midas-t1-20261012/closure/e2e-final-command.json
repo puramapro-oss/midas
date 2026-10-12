@@ -1,0 +1,14 @@
+{
+  "command": [
+    "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+    "node_modules/@playwright/test/cli.js",
+    "test",
+    "--reporter=list,json"
+  ],
+  "startedAt": "2026-10-12T14:53:15.156Z",
+  "finishedAt": "2026-10-12T14:55:41.900Z",
+  "status": 0,
+  "signal": null,
+  "sourceManifest": "integrated-gates/2026-10-12T14-52-41-280Z-typecheck.json",
+  "sourceDigest": "0f137645515f8d129b7e07f7ce717947c9049c6bd6a5fa4e26a56ab56b00d658"
+}

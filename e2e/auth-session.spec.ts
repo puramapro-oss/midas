@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 
-test.describe('Auth Session Security', () => {
+// Anonymous local preference checks, not proof of an authenticated session or revocation.
+test.describe('Anonymous auth preferences', () => {
   test.beforeEach(async ({ page }) => {
     // Pre-accept cookies to prevent banner from overlaying the form
     await page.goto('/login');
@@ -62,12 +63,11 @@ test.describe('Auth Session Security', () => {
     await expect.poll(() => page.evaluate(() => localStorage.getItem('midas_remember'))).toBe('false');
   });
 
-  test('signout button sets forced logout flag and redirects to /login', async ({ page }) => {
+  test('synthetic forced-logout marker persists on the anonymous login page', async ({ page }) => {
     // Go to dashboard (will be redirected to login if not authenticated)
     await page.goto('/dashboard');
 
-    // If we end up on login, simulate what happens when user clicks logout
-    // by testing the UserMenu's logout function directly
+    // Set the marker directly. This does not exercise UserMenu or server signout.
     await page.goto('/login');
 
     // Simulate forced logout flag being set (as handleLogout does)
@@ -85,7 +85,7 @@ test.describe('Auth Session Security', () => {
     await expect(page.locator('[data-testid="login-button"]')).toBeVisible();
   });
 
-  test('forced logout flag prevents auto-reconnection on page reload', async ({ page }) => {
+  test('forced-logout marker leaves anonymous login visible after reload', async ({ page }) => {
     // Set the forced logout flag
     await page.evaluate(() => {
       localStorage.setItem('midas_forced_logout', 'true');
@@ -99,7 +99,7 @@ test.describe('Auth Session Security', () => {
     await expect(page.locator('[data-testid="remember-me-checkbox"]')).toBeVisible();
   });
 
-  test('session without remember-me is cleared when midas_session_valid is missing', async ({ page }) => {
+  test('false remember-me preference clears when its local session marker is missing', async ({ page }) => {
     // Simulate: user logged in without remember-me, browser was closed (sessionStorage cleared)
     await page.evaluate(() => {
       localStorage.setItem('midas_remember', 'false');
@@ -115,7 +115,7 @@ test.describe('Auth Session Security', () => {
     expect(remember).toBeNull();
   });
 
-  test('session with remember-me survives page reload', async ({ page }) => {
+  test('true remember-me preference survives page reload with a synthetic local marker', async ({ page }) => {
     // Simulate: user logged in with remember-me
     await page.evaluate(() => {
       localStorage.setItem('midas_remember', 'true');

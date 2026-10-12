@@ -1,10 +1,13 @@
 import { defineConfig, devices } from '@playwright/test';
+import { localTlsFixture } from './tests/midasquota/local-tls-fixture.mjs';
 
-const port = Number(process.env.MIDAS_E2E_PORT ?? '4611');
-if (!Number.isInteger(port) || port < 1024 || port > 65535) {
-  throw new Error('MIDAS_E2E_PORT must be a non-privileged integer port');
+const { spki } = localTlsFixture();
+
+const port = Number(process.env.MIDAS_E2E_PORT ?? '4612');
+if (port !== 4612) {
+  throw new Error('MIDAS_E2E_PORT must use the T1-reserved TLS port 4612');
 }
-const baseURL = `http://127.0.0.1:${port}`;
+const baseURL = `https://127.0.0.1:${port}`;
 if (process.env.PLAYWRIGHT_BASE_URL && process.env.PLAYWRIGHT_BASE_URL !== baseURL) {
   throw new Error('External or unattested Playwright servers are not allowed');
 }
@@ -20,6 +23,8 @@ export default defineConfig({
   expect: { timeout: 10000 },
   use: {
     baseURL,
+    // Synthetic TLS fixture; this context-wide option is not provider TLS proof.
+    ignoreHTTPSErrors: true,
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
     video: 'on-first-retry',
@@ -29,7 +34,11 @@ export default defineConfig({
   projects: [
     {
       name: 'Desktop Chrome',
-      use: { ...devices['Desktop Chrome'] },
+      use: { ...devices['Desktop Chrome'],
+        // Chromium service workers require certificate-level trust, not merely
+        // Playwright context ignoreHTTPSErrors. Pin this ephemeral public key.
+        launchOptions: { args: [`--ignore-certificate-errors-spki-list=${spki}`] },
+      },
     },
     {
       name: 'iPhone 14',
@@ -38,8 +47,9 @@ export default defineConfig({
   ],
   webServer: {
     // Build the candidate with local-runtime.mjs build before running this suite.
-    command: `node tests/midasquota/local-runtime.mjs start ${port}`,
+    command: 'node tests/midasquota/local-https.mjs',
     url: baseURL,
+    ignoreHTTPSErrors: true,
     reuseExistingServer: false,
     timeout: 120_000,
   },

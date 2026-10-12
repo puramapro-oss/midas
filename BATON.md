@@ -1,4 +1,14 @@
-## Exigence ajoutée — MIDAS-OSIRIS-01, 12 octobre 2026
+## État courant — clôture locale après libération disque, 12 octobre 2026
+
+Rapport prioritaire : [CLOTURE-LOCALE.md](audits/midas-t1-20261012/CLOTURE-LOCALE.md). T1 canonique, assemblage T2–T8 préservé; complément sur base `d2d81db754535ea94fa65dba4ec718e53d196f46`. Digest produit/tests/config final `0f137645515f8d129b7e07f7ce717947c9049c6bd6a5fa4e26a56ab56b00d658` (1008 entrées). SHA exact après commit et résultats post-commit publiés dans la boîte T1 existante à destination de T7/T8.
+
+Build production PASS (176 pages), TypeScript PASS, lint0erreur/23avertissements, unit844PASS/1SKIP PG, React60PASS, paper48PASS, quota/runtime62PASS, historique11PASS, SW5PASS, NIYAMA PASS. PostgreSQL réel : paper14PASS, quota14PASS, schéma daily-report1PASS (couvre séparément le skip unitaire). E2E complet 14:53–14:55 UTC : **498PASS/492SKIP/0FAIL/0flaky**, Chromium et WebKit, SW réellement activé. Les skips sont hérités et mixtes, PAS tous externes ni des PASS. Mesures loopback seulement; pas de certification visuelle/mobile physique/provider.
+
+Le disque n'est plus le blocage : dernières24GiB; aucun nettoyage T1. Harnais SQL réaligné sur le moteur réel, build IPC borné et TLS local/CSP/service worker corrigés sans modifier les migrations produit ni désactiver les contrôles. Clusters/serveurs T1 arrêtés, aucun tiers touché. Gates sérialisées, producteurs intacts. D1=C/D2=A/D4=A/NIYAMA conservés; DÉPLOYÉ=NON.
+
+Reste : OSIRIS source/globe/contrat/owner introuvables (`BLOCKED_SOURCE_OWNER`, pas de code ni preuve d'intégration), huit deltas ChatGPT originaux non récupérés, provenance immuable packages inconnue, couverture auth/provider/legacy non certifiée. Prochaine action locale : commit ciblé, rattachement des empreintes au SHA exact, 19 régressions immuables T8 et déclenchement de la session canonique T8; publication seule ≠ ACK/recette indépendante. Détails et interventions indispensables dans le rapport.
+
+## Historique — exigence ajoutée MIDAS-OSIRIS-01 avant libération disque
 
 Raccordement **OSIRIS autonome / God’s Eye View** enregistré, **NON TERMINÉ**. Base produit intégrée `8870071c069a57211b8e37abf1721fff715f4822`; ce jalon modifie seulement le suivi documentaire T1, pas le produit. Dossier : [OSIRIS-INTEGRATION.md](audits/midas-t1-20261012/OSIRIS-INTEGRATION.md).
 

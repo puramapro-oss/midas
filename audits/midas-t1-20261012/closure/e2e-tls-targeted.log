@@ -1,0 +1,97 @@
+
+Running 48 tests using 1 worker
+
+  ✘   1 [iPhone 14] › e2e/api.spec.ts:5:7 › API routes › GET /api/market/prices reports unavailable without provider I/O (30ms)
+  ✓   2 [iPhone 14] › e2e/api.spec.ts:10:7 › API routes › POST /api/chat without auth does not return success data (174ms)
+  ✓   3 [iPhone 14] › e2e/api.spec.ts:23:7 › API routes › POST /api/trade/execute without auth does not return trade (6ms)
+  ✓   4 [iPhone 14] › e2e/api.spec.ts:34:7 › API routes › POST /api/signals/generate requires valid auth (6ms)
+  ✓   5 [iPhone 14] › e2e/api.spec.ts:46:7 › API routes › Security headers are present on API (6ms)
+  ✓   6 [iPhone 14] › e2e/auth-session.spec.ts:14:7 › Auth Session Security › login page shows "Rester connecte" checkbox (822ms)
+  ✓   7 [iPhone 14] › e2e/auth-session.spec.ts:21:7 › Auth Session Security › remember-me checkbox toggles correctly (1.3s)
+  ✓   8 [iPhone 14] › e2e/auth-session.spec.ts:30:7 › Auth Session Security › remember-me checkbox is near login button and Google button (314ms)
+  ✓   9 [iPhone 14] › e2e/auth-session.spec.ts:37:7 › Auth Session Security › login stores remember-me preference in localStorage (1.3s)
+  ✓  10 [iPhone 14] › e2e/auth-session.spec.ts:56:7 › Auth Session Security › login without remember-me stores false preference (1.3s)
+  ✓  11 [iPhone 14] › e2e/auth-session.spec.ts:65:7 › Auth Session Security › signout button sets forced logout flag and redirects to /login (399ms)
+  ✓  12 [iPhone 14] › e2e/auth-session.spec.ts:88:7 › Auth Session Security › forced logout flag prevents auto-reconnection on page reload (338ms)
+  ✓  13 [iPhone 14] › e2e/auth-session.spec.ts:102:7 › Auth Session Security › session without remember-me is cleared when midas_session_valid is missing (867ms)
+  ✓  14 [iPhone 14] › e2e/auth-session.spec.ts:118:7 › Auth Session Security › session with remember-me survives page reload (857ms)
+  ✓  15 [iPhone 14] › e2e/auth.spec.ts:8:7 › Authentication - Login › login page loads with email and password inputs (247ms)
+  ✓  16 [iPhone 14] › e2e/auth.spec.ts:14:7 › Authentication - Login › empty form submission shows validation errors (318ms)
+  ✓  17 [iPhone 14] › e2e/auth.spec.ts:22:7 › Authentication - Login › Google OAuth button exists (247ms)
+  ✓  18 [iPhone 14] › e2e/auth.spec.ts:26:7 › Authentication - Login › "Pas encore de compte" link goes to /register (289ms)
+  ✓  19 [iPhone 14] › e2e/auth.spec.ts:40:7 › Authentication - Register › register page loads with name, email, password fields (264ms)
+  ✓  20 [iPhone 14] › e2e/auth.spec.ts:48:7 › Authentication - Register › empty form submission shows validation errors (1.2s)
+  ✓  21 [iPhone 14] › e2e/auth.spec.ts:56:7 › Authentication - Register › Google OAuth button exists on register page (264ms)
+  ✓  22 [iPhone 14] › e2e/auth.spec.ts:60:7 › Authentication - Register › "Deja un compte" link goes to /login (336ms)
+  ✓  23 [iPhone 14] › e2e/landing.spec.ts:13:7 › Landing page (NIYAMA D2=A) › H1 annonce éducation sans ordre réel (214ms)
+  ✓  24 [iPhone 14] › e2e/landing.spec.ts:19:7 › Landing page (NIYAMA D2=A) › page has correct meta title (210ms)
+  ✓  25 [iPhone 14] › e2e/landing.spec.ts:24:7 › Landing page (NIYAMA D2=A) › badge Information générale · Éducation visible (215ms)
+  ✓  26 [iPhone 14] › e2e/landing.spec.ts:28:7 › Landing page (NIYAMA D2=A) › mention aucune clé API collectée (222ms)
+  ✓  27 [iPhone 14] › e2e/landing.spec.ts:32:7 › Landing page (NIYAMA D2=A) › 2 cartes : Apprentissage général + Limites explicites (223ms)
+  ✓  28 [iPhone 14] › e2e/landing.spec.ts:37:7 › Landing page (NIYAMA D2=A) › CTA register + lien disclaimer existent (224ms)
+  ✓  29 [iPhone 14] › e2e/landing.spec.ts:42:7 › Landing page (NIYAMA D2=A) › footer légal : CGU, CGV, Confidentialité, Mentions légales (248ms)
+  ✓  30 [iPhone 14] › e2e/landing.spec.ts:48:7 › Landing page (NIYAMA D2=A) › responsive: mobile 375px affiche le H1 sans overflow (267ms)
+  ✓  31 [iPhone 14] › e2e/landing.spec.ts:58:7 › Landing page (NIYAMA D2=A) › responsive: desktop 1440px sans sidebar (304ms)
+  ✓  32 [iPhone 14] › e2e/landing.spec.ts:65:7 › Landing page (NIYAMA D2=A) › page scrolls to bottom without error (545ms)
+  ✓  33 [iPhone 14] › e2e/m4-dashboard-parcours.spec.ts:27:7 › M4 — Onboarding → compte simulé → dashboard (contrat auth) › onboarding est public et affiche le CTA d'activation (230ms)
+  ✓  34 [iPhone 14] › e2e/m4-dashboard-parcours.spec.ts:38:9 › M4 — Onboarding → compte simulé → dashboard (contrat auth) › /dashboard/markets redirige vers /login?next=... quand non-authentifié (241ms)
+  ✓  35 [iPhone 14] › e2e/m4-dashboard-parcours.spec.ts:38:9 › M4 — Onboarding → compte simulé → dashboard (contrat auth) › /dashboard/backtesting redirige vers /login?next=... quand non-authentifié (276ms)
+  ✓  36 [iPhone 14] › e2e/m4-dashboard-parcours.spec.ts:38:9 › M4 — Onboarding → compte simulé → dashboard (contrat auth) › /dashboard/paper redirige vers /login?next=... quand non-authentifié (255ms)
+  ✓  37 [iPhone 14] › e2e/m4-dashboard-parcours.spec.ts:38:9 › M4 — Onboarding → compte simulé → dashboard (contrat auth) › /dashboard/settings redirige vers /login?next=... quand non-authentifié (390ms)
+  ✓  38 [iPhone 14] › e2e/m4-dashboard-parcours.spec.ts:44:7 › M4 — Onboarding → compte simulé → dashboard (contrat auth) › settings/exchanges est neutralisé (NIYAMA) vers /dashboard/help, qui redemande l'auth (251ms)
+  ✓  39 [iPhone 14] › e2e/m4-dashboard-parcours.spec.ts:54:7 › M4 — API paper trading (ouverture/clôture) : contrat auth + méthodes › GET /api/paper/trades sans auth → 401 (12ms)
+  ✓  40 [iPhone 14] › e2e/m4-dashboard-parcours.spec.ts:59:7 › M4 — API paper trading (ouverture/clôture) : contrat auth + méthodes › POST /api/paper/trades sans auth → 401 (avant toute validation Zod) (4ms)
+  ✓  41 [iPhone 14] › e2e/m4-dashboard-parcours.spec.ts:68:7 › M4 — API paper trading (ouverture/clôture) : contrat auth + méthodes › POST /api/paper/trades avec body invalide sans auth → reste 401 (auth avant Zod) (2ms)
+  ✓  42 [iPhone 14] › e2e/m4-dashboard-parcours.spec.ts:75:7 › M4 — API paper trading (ouverture/clôture) : contrat auth + méthodes › POST /api/paper/trades/:id/close sans auth → 401 (4ms)
+  ✓  43 [iPhone 14] › e2e/m4-dashboard-parcours.spec.ts:80:7 › M4 — API paper trading (ouverture/clôture) : contrat auth + méthodes › GET /api/paper/trades/:id/close (méthode non supportée) → 405 (2ms)
+  ✓  44 [iPhone 14] › e2e/m4-dashboard-parcours.spec.ts:87:7 › M4 — API backtesting : contrat auth › POST /api/backtest/run sans auth → 401 (5ms)
+  ✘  45 [iPhone 14] › e2e/m4-dashboard-parcours.spec.ts:101:7 › M4 — API données marché (providers indisponibles dans la recette isolée) › GET /api/market/prices → 503 explicite sans prix fabriqué (5ms)
+  ✓  46 [iPhone 14] › e2e/m4-dashboard-parcours.spec.ts:106:7 › M4 — API données marché (providers indisponibles dans la recette isolée) › GET /api/market/pairs → 200 avec paires Binance statiques (16ms)
+  ✓  47 [iPhone 14] › e2e/m4-dashboard-parcours.spec.ts:113:7 › M4 — API données marché (providers indisponibles dans la recette isolée) › GET /api/market/candles sans paramètre pair → 400 (5ms)
+  ✓  48 [iPhone 14] › e2e/m4-dashboard-parcours.spec.ts:118:7 › M4 — API données marché (providers indisponibles dans la recette isolée) › GET /api/market/candles avec paire valide → 200 ou 503 (jamais de donnée inventée) (4ms)
+
+
+  1) [iPhone 14] › e2e/api.spec.ts:5:7 › API routes › GET /api/market/prices reports unavailable without provider I/O 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+       at local-provider-contracts.ts:11
+
+       9 |     unavailable_reason: 'network_error', error: 'Prix indicatifs indisponibles',
+      10 |     read: { state: 'unknown', reason: 'network_error', status: 0, attempts: 1, phases: ['sent', 'unknown'] } });
+    > 11 |   expect(Number.isFinite(Date.parse(body.fetched_at))).toBe(true);
+         |                                                        ^
+      12 | }
+      13 |
+        at expectUnavailablePrices (/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/e2e/local-provider-contracts.ts:11:56)
+        at /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/e2e/api.spec.ts:7:5
+
+    Error Context: test-results/api-API-routes-GET-api-mar-54d1f-ilable-without-provider-I-O-iPhone-14/error-context.md
+
+  2) [iPhone 14] › e2e/m4-dashboard-parcours.spec.ts:101:7 › M4 — API données marché (providers indisponibles dans la recette isolée) › GET /api/market/prices → 503 explicite sans prix fabriqué 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+       at local-provider-contracts.ts:11
+
+       9 |     unavailable_reason: 'network_error', error: 'Prix indicatifs indisponibles',
+      10 |     read: { state: 'unknown', reason: 'network_error', status: 0, attempts: 1, phases: ['sent', 'unknown'] } });
+    > 11 |   expect(Number.isFinite(Date.parse(body.fetched_at))).toBe(true);
+         |                                                        ^
+      12 | }
+      13 |
+        at expectUnavailablePrices (/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/e2e/local-provider-contracts.ts:11:56)
+        at /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/e2e/m4-dashboard-parcours.spec.ts:103:5
+
+    Error Context: test-results/m4-dashboard-parcours-M4-—-cf500-xplicite-sans-prix-fabriqué-iPhone-14/error-context.md
+
+  2 failed
+    [iPhone 14] › e2e/api.spec.ts:5:7 › API routes › GET /api/market/prices reports unavailable without provider I/O 
+    [iPhone 14] › e2e/m4-dashboard-parcours.spec.ts:101:7 › M4 — API données marché (providers indisponibles dans la recette isolée) › GET /api/market/prices → 503 explicite sans prix fabriqué 
+  46 passed (17.4s)

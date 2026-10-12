@@ -1,5 +1,13 @@
 # MIDAS-OSIRIS-01 — raccordement OSIRIS / God’s Eye View
 
+## Actualisation de clôture — 12 octobre 2026 après libération disque
+
+**OSIRIS reste BLOCKED_SOURCE_OWNER.** La nouvelle reprise ne fournit toujours ni dépôt/source autonome, globe, SHA, contrat ni handoff propriétaire accessible. Les recherches ci-dessous ont été recontrôlées dans la reprise; le résultat négatif reste borné aux périmètres consultables, jamais une absence universelle. Aucun composant de remplacement ni clé/dépendance obligatoire ajouté.
+
+Le disque n'est plus un blocage (24GiB disponibles). Build MIDAS PASS, PostgreSQL paper14/quota14/daily-report1 PASS, E2E Chromium/WebKit498PASS/492SKIP/0FAIL, performances loopback mesurées : [CLOTURE-LOCALE.md](CLOTURE-LOCALE.md). **Aucun de ces PASS ne valide les six couches, leurs licences/provenance, le globe mobile/repli2D ou la non-régression avec OSIRIS raccordé.** Ces cases restent ouvertes faute de source; seul le suivi est livré. L'intervention indispensable reste le chemin/dépôt accessible + SHA/contrat/globe + handoff du responsable.
+
+Les mentions de disque12GiB et de gates lourdes non exécutées ci-dessous sont le cliché historique du jalon documentaire `d2d81db...`; elles ne décrivent plus l'état de validation MIDAS courant.
+
 ## État et périmètre
 
 Exigence utilisateur du 12 octobre 2026, ajoutée au suivi T1 existant. **BLOCKED_SOURCE_OWNER**, pas d'intégration terminée.

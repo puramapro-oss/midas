@@ -1,5 +1,9 @@
 # MIDAS — assemblage local T1 du 12 octobre 2026
 
+## Actualisation après libération disque
+
+Le rapport courant est [CLOTURE-LOCALE.md](CLOTURE-LOCALE.md) : build, PostgreSQL, Chromium/WebKit et mesures locales exécutés, erreurs corrigées; 498PASS/492SKIP/0FAIL E2E, pas de certification globale. Les sections suivantes conservent la provenance de l'assemblage `8870071c...` et ses preuves historiques; leurs blocages disque et « non exécuté » ne sont plus l'état courant. Les limites OSIRIS/source absente, deltas ChatGPT invisibles, provenance packages et recette indépendante restent distinctes. SHA final et liaison des preuves publiés après commit dans la boîte T1.
+
 ## Statut et autorité
 
 Coordinateur canonique T1, session `01a12d4c-8f63-73f1-b72a-9a102d1aa82f`, branche `codex/midas-t1-integration-20261012`, worktree `/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012`. Base commune `9cf7b1d5c349b2d8b1dc2da6463c01bdb217bded`; HEAD avant assemblage `df14d1f2f3064f4673a76aaa8fa679bc10dcefb9`, après le commit dépendances `d66d47c231123f427a0b423a10991ce98c87e25e`.

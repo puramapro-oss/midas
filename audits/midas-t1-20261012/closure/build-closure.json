@@ -1,0 +1,14 @@
+{
+  "command": [
+    "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+    "tests/midasquota/local-runtime.mjs",
+    "build"
+  ],
+  "startedAt": "2026-10-12T14:39:45.393Z",
+  "finishedAt": "2026-10-12T14:39:52.616Z",
+  "status": 0,
+  "signal": null,
+  "watchdog": false,
+  "diskBefore": 26486398976,
+  "diskAfter": 26484928512
+}

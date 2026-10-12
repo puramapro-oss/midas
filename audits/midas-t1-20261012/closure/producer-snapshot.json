@@ -1,0 +1,82 @@
+{
+  "at": "2026-10-12T14:43:21.283Z",
+  "producers": {
+    "T2": {
+      "cwd": "/Users/matissdornier/purama/midas/.worktrees/midas-t2-identity-20261012",
+      "head": "e4b24a1cf66a5a759ab6f9bbc361c1b67a8d86e7",
+      "branch": "codex/midas-t2-identity-20261012",
+      "gitDir": "/Users/matissdornier/purama/midas/.git/worktrees/midas-t2-identity-20261012",
+      "commonDir": "/Users/matissdornier/purama/midas/.git",
+      "status": "",
+      "diffHeadBinaryFullIndexSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "diffCachedBinaryFullIndexSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "handoffSha256": "30f02956aa37158053034633fedc3ac81641d25ece50bc32aee82842129a4941"
+    },
+    "T3": {
+      "cwd": "/Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012",
+      "head": "9b2220591a67b30aebf5dd8df01cef9b1123fed6",
+      "branch": "codex/midas-t3-paper-20261012",
+      "gitDir": "/Users/matissdornier/purama/midas/.git/worktrees/midas-t3-paper-20261012",
+      "commonDir": "/Users/matissdornier/purama/midas/.git",
+      "status": " M src/app/api/cron/check-positions/route.ts\n M src/app/api/cron/monitor-crash/route.ts\n M src/app/api/paper/trades/[id]/close/route.ts\n M src/app/api/trade/close/route.ts\n M src/app/api/trade/execute/route.ts\n M src/lib/agents/execution-agent-scoring.test.ts\n M src/lib/agents/execution-agent.ts\n M src/lib/agents/risk-agent-shield-l1-l4.test.ts\n M src/lib/agents/risk-agent-shield-l5-l9.test.ts\n M src/lib/agents/risk-agent.ts\n M src/lib/trading/execution-gates.ts\n M src/lib/trading/paper-trading-engine-basic.test.ts\n M src/lib/trading/paper-trading-engine-edge-cases.test.ts\n M src/lib/trading/paper-trading-engine.ts\n M src/lib/trading/pre-trade-simulation-checks.test.ts\n M src/lib/trading/pre-trade-simulation-confidence-action.test.ts\n M src/lib/trading/pre-trade-simulation-klines-success.test.ts\n M src/lib/trading/pre-trade-simulation-profile-exchange.test.ts\n M src/lib/trading/pre-trade-simulation.ts\n M src/lib/trading/trade-executor.test.ts\n M src/lib/trading/trade-executor.ts\n M src/lib/trading/trade-monitor.test.ts\n M src/lib/trading/trade-monitor.ts\n?? audits/midas-t3-20261012/REPORT.md\n?? audits/midas-t3-20261012/agents-existing-current.log\n?? audits/midas-t3-20261012/agents-existing.log\n?? audits/midas-t3-20261012/agents-monitor-executor.log\n?? audits/midas-t3-20261012/detect-changes-current.log\n?? audits/midas-t3-20261012/detect-changes-current.stderr.log\n?? audits/midas-t3-20261012/detect-changes.log\n?? audits/midas-t3-20261012/detect-changes.stderr.log\n?? audits/midas-t3-20261012/impacts-new.json\n?? audits/midas-t3-20261012/impacts.json\n?? audits/midas-t3-20261012/index.log\n?? audits/midas-t3-20261012/lint-agents-tests.log\n?? audits/midas-t3-20261012/lint-position.log\n?? audits/midas-t3-20261012/lint.log\n?? audits/midas-t3-20261012/manual.log\n?? audits/midas-t3-20261012/monitor-current.log\n?? audits/midas-t3-20261012/niyama.log\n?? audits/midas-t3-20261012/paper-current.log\n?? audits/midas-t3-20261012/paper-first.log\n?? audits/midas-t3-20261012/position.log\n?? audits/midas-t3-20261012/postgres-first.log\n?? audits/midas-t3-20261012/reconciliation.md\n?? audits/midas-t3-20261012/reproduce-commands.json\n?? audits/midas-t3-20261012/typecheck-current.log\n?? audits/midas-t3-20261012/typecheck-pre-dependencies.log\n?? audits/midas-t3-20261012/unit-adapted.log\n?? audits/midas-t3-20261012/unit-current.log\n?? audits/midas-t3-20261012/unit-first.log\n?? src/lib/agents/execution-agent-invalid.test.ts\n?? src/lib/agents/risk-agent-invalid.test.ts\n?? src/lib/trading/execution-gates-invalid.test.ts\n?? src/lib/trading/paper-manual.test.ts\n?? src/lib/trading/paper-manual.ts\n?? src/lib/trading/paper-outcome.ts\n?? src/lib/trading/paper-position.test.ts\n?? src/lib/trading/paper-position.ts\n?? src/lib/trading/paper-validation.ts\n?? tests/paper/executor.test.mjs\n?? tests/paper/monitor.test.mjs\n?? tests/paper/simulation.test.mjs\n",
+      "diffHeadBinaryFullIndexSha256": "bdf56986f5dec819980af43222ffb101be72689f67e251bbfbda28147c57a72e",
+      "diffCachedBinaryFullIndexSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "handoffSha256": "ebe5da39cc9436931ae6120e3a48c8ff429dc8ac562a9cdddf60a8816b75d4bb"
+    },
+    "T4": {
+      "cwd": "/Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012",
+      "head": "fee8c02f6f265bea819c5b1cd5a96ba02ba47f56",
+      "branch": "codex/midas-t4-reports-20261012",
+      "gitDir": "/Users/matissdornier/purama/midas/.git/worktrees/midas-t4-reports-20261012",
+      "commonDir": "/Users/matissdornier/purama/midas/.git",
+      "status": "",
+      "diffHeadBinaryFullIndexSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "diffCachedBinaryFullIndexSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "handoffSha256": "69da2813b89afa953bf0614d79a7c2aa4a7358dff3b43eb1a8480ca6fab13acd"
+    },
+    "T5": {
+      "cwd": "/Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012",
+      "head": "21848e540e29f273cd2ad61221b2cbb7f3de40cd",
+      "branch": "codex/midas-t5-data-20261012",
+      "gitDir": "/Users/matissdornier/purama/midas/.git/worktrees/midas-t5-data-20261012",
+      "commonDir": "/Users/matissdornier/purama/midas/.git",
+      "status": "",
+      "diffHeadBinaryFullIndexSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "diffCachedBinaryFullIndexSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "handoffSha256": "575119a9fc26911d6f26fdb7a0f1c9f9a0ee04aca3f95923f62540fd80c1a4bc"
+    },
+    "T6": {
+      "cwd": "/Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012",
+      "head": "9cf7b1d5c349b2d8b1dc2da6463c01bdb217bded",
+      "branch": "codex/midas-t6-agents-20261012",
+      "gitDir": "/Users/matissdornier/purama/midas/.git/worktrees/midas-t6-agents-20261012",
+      "commonDir": "/Users/matissdornier/purama/midas/.git",
+      "status": "M  BATON.md\nA  audits/midas-t6-20261012/FLOW.md\nA  audits/midas-t6-20261012/VALIDATION.md\nA  audits/midas-t6-20261012/baseline-tests.txt\nA  audits/midas-t6-20261012/before/reproduce-integration.mjs\nA  audits/midas-t6-20261012/before/reproduce-model.mjs\nA  audits/midas-t6-20261012/before/snapshot.json\nA  audits/midas-t6-20261012/client-tests.txt\nA  audits/midas-t6-20261012/detect-changes-staged-stderr.txt\nA  audits/midas-t6-20261012/detect-changes-staged.json\nA  audits/midas-t6-20261012/detect-changes-stderr.txt\nA  audits/midas-t6-20261012/detect-changes-unstaged.json\nA  audits/midas-t6-20261012/eof-normalization.json\nA  audits/midas-t6-20261012/final-ai-agents-tests.txt\nA  audits/midas-t6-20261012/final-delta-tests.txt\nA  audits/midas-t6-20261012/final-sentiment-tests.txt\nA  audits/midas-t6-20261012/gitnexus-index.txt\nA  audits/midas-t6-20261012/impact-askClaude.json\nA  audits/midas-t6-20261012/impact-askClaudeJSON.json\nA  audits/midas-t6-20261012/impact-chat.json\nA  audits/midas-t6-20261012/impact-coach.json\nA  audits/midas-t6-20261012/impact-context.json\nA  audits/midas-t6-20261012/impact-coordinate.json\nA  audits/midas-t6-20261012/impact-dispatch.json\nA  audits/midas-t6-20261012/impact-history.json\nA  audits/midas-t6-20261012/impact-imported-runtime.json\nA  audits/midas-t6-20261012/impact-marketSnapshot.json\nA  audits/midas-t6-20261012/impact-memory.json\nA  audits/midas-t6-20261012/impact-sentiment.json\nA  audits/midas-t6-20261012/impact-stream.json\nA  audits/midas-t6-20261012/impact-userSnapshot.json\nA  audits/midas-t6-20261012/lint-delta.txt\nA  audits/midas-t6-20261012/lint-delta2.txt\nA  audits/midas-t6-20261012/lint-final.txt\nA  audits/midas-t6-20261012/lint-sentiment-tests.txt\nA  audits/midas-t6-20261012/reproduce-chat.mjs\nA  audits/midas-t6-20261012/resume-ai-agents-runtime-tests.txt\nA  audits/midas-t6-20261012/resume-build-loopback.txt\nA  audits/midas-t6-20261012/resume-build-network.txt\nA  audits/midas-t6-20261012/resume-build.txt\nA  audits/midas-t6-20261012/resume-detect-changes-stderr.txt\nA  audits/midas-t6-20261012/resume-detect-changes.json\nA  audits/midas-t6-20261012/resume-eof-normalization.json\nA  audits/midas-t6-20261012/resume-lint-runtime.txt\nA  audits/midas-t6-20261012/resume-niyama.txt\nA  audits/midas-t6-20261012/resume-typecheck.txt\nA  audits/midas-t6-20261012/resume-validation-inputs.json\nA  audits/midas-t6-20261012/route-context-tests.txt\nA  audits/midas-t6-20261012/runtime-import.json\nA  audits/midas-t6-20261012/targeted-first.txt\nA  audits/midas-t6-20261012/typecheck-final.txt\nA  audits/midas-t6-20261012/typecheck-first.txt\nA  audits/midas-t6-20261012/typecheck-node20-types.txt\nA  audits/midas-t6-20261012/validation-inputs.json\nM  src/app/api/agents/run/route.ts\nM  src/app/api/chat/route.ts\nM  src/app/api/partner/coach/route.ts\nM  src/lib/agents/memory-agent.test.ts\nM  src/lib/agents/memory-agent.ts\nA  src/lib/agents/memory-history.test.ts\nA  src/lib/agents/memory-history.ts\nM  src/lib/agents/sentiment-agent.test.ts\nM  src/lib/agents/sentiment-agent.ts\nA  src/lib/agents/sentiment-source-boundary.test.ts\nA  src/lib/ai/chat-context.test.ts\nM  src/lib/ai/chat-context.ts\nA  src/lib/ai/claude-client.test.ts\nM  src/lib/ai/claude-client.ts\nA  src/lib/ai/conversation-boundaries.test.ts\nM  src/lib/ai/coordinator.ts\nA  src/lib/ai/model-json.test.ts\nA  src/lib/ai/model-json.ts\nM  task_plan.md\nM  test/register-test-loader.mjs\nA  tests/midasquota/local-runtime.mjs\nA  tests/midasquota/local-runtime.test.mjs\n",
+      "diffHeadBinaryFullIndexSha256": "c610cad106761eb7f2b8eb0cdaf7bd28e052c397dbdb834494a75e77e56557ed",
+      "diffCachedBinaryFullIndexSha256": "c610cad106761eb7f2b8eb0cdaf7bd28e052c397dbdb834494a75e77e56557ed",
+      "handoffSha256": "83b024ded02816c881eb03655775481a1e815a337579a41dc6d701c1f8dc5001"
+    },
+    "T7": {
+      "cwd": "/Users/matissdornier/purama/midas/.worktrees/midas-t7-ui-20261012",
+      "head": "4a2b59bc14a658a45f7dec9cae6077ebdae56e4c",
+      "branch": "codex/midas-t7-ui-20261012",
+      "gitDir": "/Users/matissdornier/purama/midas/.git/worktrees/midas-t7-ui-20261012",
+      "commonDir": "/Users/matissdornier/purama/midas/.git",
+      "status": "",
+      "diffHeadBinaryFullIndexSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "diffCachedBinaryFullIndexSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "handoffSha256": "1c30abcc73ad7a0408a9cdafca804c8ea9f12cc53a8634b2041bd2af58c48b61"
+    },
+    "T8": {
+      "cwd": "/Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012",
+      "head": "90ee0beeed1f0cafe039e23ad7dfffb1e5898714",
+      "branch": "codex/midas-t8-qa-20261012",
+      "gitDir": "/Users/matissdornier/purama/midas/.git/worktrees/midas-t8-qa-20261012",
+      "commonDir": "/Users/matissdornier/purama/midas/.git",
+      "status": "",
+      "diffHeadBinaryFullIndexSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "diffCachedBinaryFullIndexSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "handoffSha256": "58cc2872632b5780950b96fca9b38dbb78e02e67a68fc0b55ef90c021864d596"
+    }
+  }
+}

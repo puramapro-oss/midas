@@ -75,6 +75,9 @@ const nextConfig: NextConfig = {
   transpilePackages: ["@purama/smarana", "@purama/retention", "@purama/antifraud", "@purama/entraide"],
   experimental: {
     externalDir: true,
+    // Node preloads are outside Turbopack's dependency graph: a previous
+    // rejected IPC connection must not be replayed from the persistent cache.
+    ...(process.env.MIDAS_LOCAL_BUILD_IPC === '1' ? { turbopackFileSystemCacheForBuild: false } : {}),
   },
   outputFileTracingRoot: monorepoRoot(__dirname),
   turbopack: {
