@@ -1,5 +1,31 @@
 # MIDAS-OSIRIS-01 — raccordement OSIRIS / God’s Eye View
 
+## Exigences complémentaires et recherche actualisée — réception QA512c198
+
+État courant : **BLOQUÉ_SOURCE_ET_DONNÉES**, pas un raccordement livré. La recherche ciblée de cette reprise dans les racines accessibles, les52 worktrees enregistrés MIDAS, les branches et la coordination ne fournit toujours pas le dépôt autonome/globe/contrat/handoff OSIRIS. La mention « Alias OSIRIS non attribué » reste une simple exclusion de mandat. L'ancien chemin `/Users/matissdornier/reprise` et le worktree `/private/tmp/r5_midas_daily_perf_fix` ne sont pas accessibles ici ; aucune conclusion universelle d'absence. La recette T8 de27b9e5a ne fournit ni la source OSIRIS ni une validation de ses couches.
+
+Propriété : T1 garde le suivi et le futur complément consommateur MIDAS, conditionné au contrat livré ; le responsable OSIRIS est UNKNOWN, aucune propriété de son moteur/globe supposée. T7 garde sa revue visuelle en cours ; T5 reste la source des contrats de données existants, T6 celle des agents déjà intégrés. Pas de second propriétaire sur leurs fichiers ni d'architecture parallèle. Demande de localisation source/SHA/handoff et dataset inédit autorisé publiée et adressée à l'utilisateur ; rien reçu à ce jalon.
+
+Compléments convenus, **critères à vérifier après livraison**, pas capacités revendiquées :
+
+- Rendu progressif : réutiliser le globe/rendu2D OSIRIS ; afficher séparément les couches prêtes/en chargement/en erreur avec leur couverture et provenance, conserver les interactions utilisables. Annuler les traitements obsolètes, borner les files et arrêter le travail hors écran. Aucune attente OSIRIS dans le démarrage ou le moteur de risque MIDAS.
+- Reconnexion : utiliser les identités/cursors/revisions du contrat existant pour reprendre après coupure, signaler le trou éventuel, rejeter les réponses tardives d'une ancienne sélection. Retries bornés et `Retry-After` documenté, aucune tempête réseau ; absence de contrat de reprise = état inconnu visible, pas reprise inventée.
+- Déduplication : définir la clé à partir de l'identité canonique source/événement/version, pas seulement latitude/longitude ou heure arrondie. Préserver les révisions légitimes et les observations de producteurs distincts ; tester doublons, hors ordre et replay après reconnexion. Ne pas fusionner un scénario et une observation.
+- Fraîcheur/provenance : temps observé/émis/reçu, horlogeUTC, source et transformation, couverture/licence et incertitude par couche. Montrer le dernier succès et le statut dégradé sans maquiller le cache en direct ; seuils conformes au contrat, jamais arbitraires.
+- Performances : même jeu, taille/couches/étendue/version et SHA pour baseline et candidat ; mesurer premier contexte visible, chargements progressifs, interaction, reconnect, frames longues, mémoire/CPU et réseau, desktop et mobile/repli2D. Rapporter distributions et échecs avec n, matériel, cache et charge. Les latences landing T8 ne mesurent pas le globe.
+
+### Prévisions : réemploi et comparaison hors échantillon
+
+Point d'entrée existant : `src/lib/ai/coordinator.ts`, agents techniques/sentiment/onchain/calendrier/pattern/risque ; contrats d'observation dans `src/lib/agents/types.ts`. Aucun contrat OSIRIS ni résultat probabiliste de prévision n'a été reçu. D2=A reste applicable : aucun conseil exécutable, changement de permissions ou activation d'agent interdit sous couvert de benchmark. Aucun nouvel orchestrateur, mémoire ou agent concurrent.
+
+Avant implémentation, réconcilier les entrées/sorties réellement admises par ces agents. Préparer deux traitements hors ligne identiques (mêmes versions, paramètres et données de base), seuls les signaux OSIRIS autorisés variant. Geler les fenêtres d'apprentissage/réglage avant le jeu inédit ; chaque entrée doit avoir été réellement disponible au temps de décision, en distinguant observation et publication/révision. Séparer les événements corrélés et les horizons, conserver les trous et un bras sans signal. Pas de sélection après observation du résultat.
+
+Rapporter taille/couverture/abstentions, résultats appariés avec/sans signaux, dispersion/incertitude et coûts/latence. Choisir les métriques selon le contrat de sortie accepté ; si des probabilités sont effectivement livrées, vérifier calibration et score probabiliste approprié, sans transformer un score d'agent en probabilité à l'aveugle. Aucun gain ni rentabilité revendiqué sans données/protocole et sorties auditables. Le seul CSV retrouvé `audits/midas-t4-20261012/synthetic-trades.csv` contient120trades synthétiques : **ce n'est pas un jeu inédit admissible**.
+
+**Polymarket : analyse et simulation uniquement.** Réutiliser uniquement une source de données autorisée et les agents existants après contrat. Aucun wallet, dépôt, signature, position/ordre réel, nouvelle clé ou stratégie exécutante. Aucun connecteur ni accèsPolymarket retrouvé n'est supposé exister. MIDAS ne dépend pas de ces signaux pour autoriser/refuser une exécution paper ; aucune altération de l'autorité de risque.
+
+Déblocage externe exact : fournir (1) chemin/dépôt accessible du véritable OSIRIS + SHA et handoff du responsable identifiant globe/contrat/périmètre transférable ; (2) emplacement/version/licence d'un jeu inédit horodaté autorisé, avec dates de disponibilité et cibles/horizons du protocole existant. Puis T1 complète les seuls manques, T7 reçoit le rendu et T8 le SHA exact pour la matrice ci-dessous. Sans ces sources, **aucun code ni résultat expérimental ne peut être honnêtement livré**.
+
 ## Actualisation de clôture — 12 octobre 2026 après libération disque
 
 **OSIRIS reste BLOCKED_SOURCE_OWNER.** La nouvelle reprise ne fournit toujours ni dépôt/source autonome, globe, SHA, contrat ni handoff propriétaire accessible. Les recherches ci-dessous ont été recontrôlées dans la reprise; le résultat négatif reste borné aux périmètres consultables, jamais une absence universelle. Aucun composant de remplacement ni clé/dépendance obligatoire ajouté.

@@ -1,3 +1,5 @@
+> État courant : [recette indépendante du candidat intégré27b9e5a](RECETTE-27b9e5a.md). Le rapport ci-dessous conserve la livraison historique sur df14 ; ses défauts guard/réconciliation ont maintenant été retestés sur le SHA livré.
+
 # T8 — livraison des reproductions indépendantes
 
 État au 2026-10-12 : **QA locale livrable, recette intégrée BLOQUÉE**.

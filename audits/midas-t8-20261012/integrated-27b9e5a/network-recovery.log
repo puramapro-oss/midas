@@ -1,0 +1,11 @@
+✔ WebKit diagnostic: offline emulation with a synthetic service worker (372.358875ms)
+✔ Desktop Chrome: real local interruption and recovery (2396.007375ms)
+✔ iPhone 14: real local interruption and recovery (2372.898083ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5335.126084

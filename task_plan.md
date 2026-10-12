@@ -1,4 +1,17 @@
-# Plan T1 — état courant : clôture locale du 12 octobre 2026
+# Plan T1 — réception QA512c198 et compléments non clos
+
+- [x] Réconcilier les handoffs, SHA, propriété et WIP ; T8 a livré512c198, T7 a ACK27b9e5a mais n'a pas transféré sa nouvelle revue visuelle.
+- [x] Appliquer les69chemins QA exacts et réconcilier BATON/task_plan sous propriété T1, sans changement produit/config/dépendances.
+- [ ] Finaliser les contrôles du delta QA, contrôle GitNexus et commit de réception ; lier les preuves produit de27b9e5a au nouveau SHA par empreintes vérifiées, sans prétendre les avoir réexécutées.
+- [ ] Recevoir le commit/handoff visuel T7 et la libération explicite de son créneau4717 ; préserver le WIP. Aucune session T7/T8 à rouvrir.
+- [ ] T1 : combler la couverture locale T8-06/08 auth synthétique A/B, révocation/expiration/logout et chaîne UI/API/SQL/export ; ce manque local n'est pas un blocage externe.
+- [ ] T1 runtime / T7 revue UI : arbitrer T8-11 WebKit/RSC intermittent, corriger seulement un défaut produit reproduit, revalider sur le SHA concerné.
+- [ ] Recevoir source/globe/SHA/contrat/handoff OSIRIS ; réutiliser son rendu progressif autonome, contexte optionnel, fraîcheur/provenance, reconnexion/déduplication et mesurer les performances. Aucun couplage au moteur de risque MIDAS.
+- [ ] Réutiliser les agents existants ; protocole avec/sans signaux sur données inédites horodatées, sans fuite temporelle. Polymarket analyse/simulation uniquement. Dataset autorisé et source de signaux non reçus.
+
+Rapport courant : `audits/midas-t1-20261012/RECEPTION-QA-512c198.md`. D1=C/D2=A/D4=A/NIYAMA intacts ; DÉPLOYÉ=NON. Le lot QA ne ferme ni OSIRIS ni la recette complète.
+
+## Historique T1 — clôture locale du 12 octobre 2026
 
 Cette section prévaut sur les anciennes attentes ci-dessous. Rapport courant : `audits/midas-t1-20261012/CLOTURE-LOCALE.md`; traçabilité des imports : `INTEGRATION-FINALE.md`; SHA exact après commit dans la boîte canonique T1 à destination de T7/T8.
 
@@ -50,6 +63,24 @@ Statut : contrats locaux T5 vérifiés avec réponses contrôlées; intégration
 - Reprise suivante : T1 intègre les blobs exacts remis, T4/T6 consomment les contrats du rapport; T7 rapproche POL et refuse les réponses anciennes; T8 vérifie le SHA intégré, build et runtime synthétique. Aucun PASS inchangé à rejouer.
 
 Les entrées ci-dessous sont historiques; leurs cases/coches et anciens PASS ne qualifient pas ce lot T5 ni l’assemblage courant.
+## Historique reçu T8 — recette du candidat 27b9e5a
+
+Les cases suivantes décrivent l'exécution du producteur T8 sur27b9e5a, pas une nouvelle exécution T1 du commit de réception.
+
+- [x] Lire le handoff T1, vérifier SHA intégré, worktree propre,1017entrées uniques, dépendances/configuration et environnement synthétique sans DB réelle.
+- [x] Réserver le créneau T8 sans forcer de verrou ; utiliser les binaires existants ; sérialiser build, PostgreSQL et navigateurs.
+- [x] Retester les19régressions sur les blobs du SHA livré ; conserver l'erreur de collecte distincte des résultats des tests.
+- [x] Exécuter build176pages et TypeScript local/tsconfig explicite ; rapprocher les autres gates T1 fraîches sans les répéter inutilement.
+- [x] Exécuter PostgreSQL multi-session exclusif :14paper+14quota+1schémaPASS ; cluster arrêté.
+- [x] Exécuter E2E Chrome et WebKit :498PASS/492SKIP/0FAIL, attester PID/cwd/BuildID/SHA et absence de serveur inconnu.
+- [x] Ajouter et tester QA clavier/tactile, réseau/offline/reprise, contrôler les limites WebKit avec fixtures minimales ; afficher quatre captures, conserver les échecs exploratoires.
+- [x] Mesurer froid/chaud et percentiles, comparer les mêmes tests à la baselineT1 ; consigner CPU/RSS et absence de baseline ressources historique.
+- [x] Publier matrice des14exigences et990cas E2E dans audits/midas-t8-20261012/RECETTE-27b9e5a.md et integrated-27b9e5a/.
+- [ ] T1/T2/T3/T4/T7 : intégrer backend/fixture synthétique deux comptes et dataset commun pour auth/expiration/logout/UI/API/stockage/export. NON EXÉCUTÉ côté T8 faute de contrat intégré.
+- [ ] T1/T7 : expliquer/corriger T8-11/P2 préchargement WebKit intermittent ; aucun correctif reçu, retest après intégration nécessaire.
+- [ ] T1 : intégrer le nouveau commit QA, résoudre provenance packages/sources OSIRIS/deltas originaux manquants. Fournisseurs, mobile physique et production restent non certifiés.
+
+État : VALIDATION_LOCALE_PARTIELLE ; jamais une certification globale. Remise et SHA du commit QA dans .coord/handoffs/MIDAS-T1-20261012/T8.md. Aucun fichier produit/config/workflow d'un autre propriétaire modifié.
 
 ---
 

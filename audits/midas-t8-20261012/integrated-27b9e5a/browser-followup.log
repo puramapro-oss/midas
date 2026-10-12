@@ -1,0 +1,20 @@
+✔ iPhone 14: rapid-prefetch (2318.281958ms)
+✔ iPhone 14: mobile-keyboard-touch (2804.695709ms)
+✖ iPhone 14: offline-recovery (955.74525ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 2
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6338.073417
+
+✖ failing tests:
+
+test at ../midas-t8-qa-20261012/audits/midas-t8-20261012/browser-followup.mjs:58:3
+✖ iPhone 14: offline-recovery (955.74525ms)
+  page.evaluate: TypeError: Load failed
+      at TestContext.<anonymous> (/Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/browser-followup.mjs:111:37) {
+    log: []
+  }

@@ -1,0 +1,191 @@
+{
+  "sha": "27b9e5aeaebc501324dcebbbda0fe57ac3f3a6de",
+  "stats": {
+    "startTime": "2026-10-12T16:43:06.242Z",
+    "duration": 145208.28,
+    "expected": 498,
+    "skipped": 492,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "byFile": {
+    "api.spec.ts": {
+      "passed": 10
+    },
+    "audit-100.spec.ts": {
+      "skipped": 52
+    },
+    "audit-buttons.spec.ts": {
+      "skipped": 2
+    },
+    "audit-live.spec.ts": {
+      "skipped": 14
+    },
+    "auth-session.spec.ts": {
+      "passed": 18
+    },
+    "auth.spec.ts": {
+      "passed": 16
+    },
+    "bloc-v7.spec.ts": {
+      "skipped": 18
+    },
+    "bloc1.spec.ts": {
+      "skipped": 14
+    },
+    "bloc2.spec.ts": {
+      "skipped": 14
+    },
+    "bloc3.spec.ts": {
+      "skipped": 14
+    },
+    "bloc4.spec.ts": {
+      "skipped": 18
+    },
+    "bugfixes.spec.ts": {
+      "skipped": 8
+    },
+    "checkout-redirect.spec.ts": {
+      "skipped": 12
+    },
+    "commission-engine.spec.ts": {
+      "passed": 22
+    },
+    "connect-withdraw.spec.ts": {
+      "passed": 16
+    },
+    "dashboard.spec.ts": {
+      "passed": 6
+    },
+    "dispatch-stripe-invoice.spec.ts": {
+      "passed": 14
+    },
+    "final-bugs.spec.ts": {
+      "skipped": 20
+    },
+    "full-audit.spec.ts": {
+      "skipped": 16
+    },
+    "full-final-audit.spec.ts": {
+      "passed": 112
+    },
+    "karma-split-dispatch.spec.ts": {
+      "passed": 20
+    },
+    "karma-split.spec.ts": {
+      "passed": 30
+    },
+    "landing.spec.ts": {
+      "passed": 20
+    },
+    "legal-complete.spec.ts": {
+      "skipped": 18
+    },
+    "legal-compliance.spec.ts": {
+      "skipped": 12
+    },
+    "local-closure.spec.ts": {
+      "passed": 18
+    },
+    "local-performance.spec.ts": {
+      "passed": 2
+    },
+    "m4-dashboard-parcours.spec.ts": {
+      "passed": 32
+    },
+    "p4-p5.spec.ts": {
+      "passed": 34
+    },
+    "particles-everywhere.spec.ts": {
+      "skipped": 8
+    },
+    "particles.spec.ts": {
+      "skipped": 2
+    },
+    "perf.spec.ts": {
+      "skipped": 4
+    },
+    "phase14.spec.ts": {
+      "skipped": 58
+    },
+    "pwa.spec.ts": {
+      "passed": 6
+    },
+    "security.spec.ts": {
+      "passed": 8
+    },
+    "signout-critical.spec.ts": {
+      "skipped": 12
+    },
+    "signout-flow.spec.ts": {
+      "skipped": 12
+    },
+    "sim21.spec.ts": {
+      "skipped": 96
+    },
+    "stripe-connect-api.spec.ts": {
+      "passed": 14
+    },
+    "stripe-connect-lib.spec.ts": {
+      "passed": 22
+    },
+    "stripe-connect-pages.spec.ts": {
+      "passed": 14
+    },
+    "stripe-webhook-security.spec.ts": {
+      "passed": 4
+    },
+    "three-bugs.spec.ts": {
+      "skipped": 18
+    },
+    "tutorial-guide.spec.ts": {
+      "skipped": 10
+    },
+    "v3-features.spec.ts": {
+      "passed": 60
+    },
+    "verify-auth.spec.ts": {
+      "skipped": 14
+    },
+    "verify-buttons.spec.ts": {
+      "skipped": 26
+    }
+  },
+  "byProject": {
+    "Desktop Chrome": {
+      "passed": 249,
+      "skipped": 246
+    },
+    "iPhone 14": {
+      "passed": 249,
+      "skipped": 246
+    }
+  },
+  "skippedFiles": {
+    "audit-100.spec.ts": 52,
+    "audit-buttons.spec.ts": 2,
+    "audit-live.spec.ts": 14,
+    "bloc-v7.spec.ts": 18,
+    "bloc1.spec.ts": 14,
+    "bloc2.spec.ts": 14,
+    "bloc3.spec.ts": 14,
+    "bloc4.spec.ts": 18,
+    "bugfixes.spec.ts": 8,
+    "checkout-redirect.spec.ts": 12,
+    "final-bugs.spec.ts": 20,
+    "full-audit.spec.ts": 16,
+    "legal-complete.spec.ts": 18,
+    "legal-compliance.spec.ts": 12,
+    "particles-everywhere.spec.ts": 8,
+    "particles.spec.ts": 2,
+    "perf.spec.ts": 4,
+    "phase14.spec.ts": 58,
+    "signout-critical.spec.ts": 12,
+    "signout-flow.spec.ts": 12,
+    "sim21.spec.ts": 96,
+    "three-bugs.spec.ts": 18,
+    "tutorial-guide.spec.ts": 10,
+    "verify-auth.spec.ts": 14,
+    "verify-buttons.spec.ts": 26
+  }
+}

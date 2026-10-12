@@ -1,0 +1,20 @@
+{
+  "at": "2026-10-12T16:43:03.656555+00:00",
+  "sha": "27b9e5aeaebc501324dcebbbda0fe57ac3f3a6de",
+  "worktree": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012",
+  "buildId": "c9wyMxrJQsu8RHy_AqJMu",
+  "files": {
+    ".next/BUILD_ID": "01ce6531152942fa01c5b11b90daf8efac6f759d97cab861b8e8cc10bbe8bf66",
+    ".next/build-manifest.json": "d06b603212397859ee90d894a2d6b5c0900ce060ff2adb24f5085bda4bbeb44f",
+    ".next/routes-manifest.json": "89572a34e9154067324e2b077ebb264b6beff6ab5daa417ac6a37f460264a864",
+    "playwright.config.ts": "d5e3279f0fa3e363577e7518dfdc10fd9496ad72432e593e46cd5d72c9a600b5",
+    "tests/midasquota/local-https.mjs": "f27c8b8fa76205640c1fbcdbdf025f1e69754bd8c363af62143094c24810de8b",
+    "tests/midasquota/local-runtime.mjs": "945b24a8c894b340589e2532df17eff37e47664e0bc98c25ed8aeb8a3d957daf"
+  },
+  "reuseExistingServer": false,
+  "ports": [
+    4611,
+    4612
+  ],
+  "databaseMode": "unavailable synthetic credentials, external sockets denied by preload"
+}

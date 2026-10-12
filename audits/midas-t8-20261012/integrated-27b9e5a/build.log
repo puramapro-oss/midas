@@ -1,0 +1,51 @@
+▲ Next.js 16.3.5 (Turbopack)
+✓ Running next.config.ts took 116ms
+- Experiments (use with caution):
+  ✓ externalDir
+  ⨯ turbopackFileSystemCacheForBuild
+
+⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+  Creating an optimized production build ...
+Turbopack build encountered 3 warnings:
+[next]/internal/font/google/dm_sans_740c2525.module.css
+Warning: Error while requesting resource
+There was an issue establishing a connection while requesting https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap
+
+
+[next]/internal/font/google/jetbrains_mono_6203e799.module.css
+Warning: Error while requesting resource
+There was an issue establishing a connection while requesting https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap
+
+
+[next]/internal/font/google/orbitron_39bc8f2c.module.css
+Warning: Error while requesting resource
+There was an issue establishing a connection while requesting https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&display=swap
+
+
+
+> Build error occurred
+Error: Turbopack build failed with 3 errors:
+[next]/internal/font/google/dm_sans_740c2525.module.css
+Error: next/font: error:
+Failed to fetch DM Sans from Google Fonts.
+If you are offline or behind a proxy, self-host the font with next/font/local, or set HTTP_PROXY/HTTPS_PROXY so Next.js can reach fonts.googleapis.com.
+
+
+[next]/internal/font/google/jetbrains_mono_6203e799.module.css
+Error: next/font: error:
+Failed to fetch JetBrains Mono from Google Fonts.
+If you are offline or behind a proxy, self-host the font with next/font/local, or set HTTP_PROXY/HTTPS_PROXY so Next.js can reach fonts.googleapis.com.
+
+
+[next]/internal/font/google/orbitron_39bc8f2c.module.css
+Error: next/font: error:
+Failed to fetch Orbitron from Google Fonts.
+If you are offline or behind a proxy, self-host the font with next/font/local, or set HTTP_PROXY/HTTPS_PROXY so Next.js can reach fonts.googleapis.com.
+
+
+    at ignore-listed frames

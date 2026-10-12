@@ -1,0 +1,134 @@
+{
+  "sha": "27b9e5aeaebc501324dcebbbda0fe57ac3f3a6de",
+  "scope": "public loopback production; cold browser context then 10 warm navigations; no OS cache flush or physical device",
+  "projects": [
+    {
+      "name": "rapid-prefetch",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "requestsFailed": [
+        {
+          "url": "https://127.0.0.1:4612/register?_rsc=5CB68i4pnAekjehf",
+          "error": "cancelled"
+        },
+        {
+          "url": "https://127.0.0.1:4612/legal/disclaimer?_rsc=5CB68i4pnAekjehf",
+          "error": "cancelled"
+        },
+        {
+          "url": "https://127.0.0.1:4612/register?_rsc=5CB68i4pnAekjehf",
+          "error": "cancelled"
+        },
+        {
+          "url": "https://127.0.0.1:4612/legal/disclaimer?_rsc=5CB68i4pnAekjehf",
+          "error": "cancelled"
+        },
+        {
+          "url": "https://127.0.0.1:4612/register?_rsc=5CB68i4pnAekjehf",
+          "error": "cancelled"
+        },
+        {
+          "url": "https://127.0.0.1:4612/legal/disclaimer?_rsc=5CB68i4pnAekjehf",
+          "error": "cancelled"
+        },
+        {
+          "url": "https://127.0.0.1:4612/register?_rsc=5CB68i4pnAekjehf",
+          "error": "cancelled"
+        },
+        {
+          "url": "https://127.0.0.1:4612/legal/disclaimer?_rsc=5CB68i4pnAekjehf",
+          "error": "cancelled"
+        }
+      ],
+      "focus": [],
+      "externalRequests": [],
+      "passed": true
+    },
+    {
+      "name": "mobile-keyboard-touch",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "requestsFailed": [],
+      "focus": [
+        {
+          "tag": "A",
+          "label": "Aller au contenu principal",
+          "testId": null
+        },
+        {
+          "tag": "A",
+          "label": "Accéder à l’espace éducatif",
+          "testId": null
+        },
+        {
+          "tag": "A",
+          "label": "Lire l’avertissement",
+          "testId": null
+        },
+        {
+          "tag": "A",
+          "label": "CGU",
+          "testId": null
+        },
+        {
+          "tag": "A",
+          "label": "CGV",
+          "testId": null
+        },
+        {
+          "tag": "A",
+          "label": "Confidentialité",
+          "testId": null
+        },
+        {
+          "tag": "A",
+          "label": "Mentions légales",
+          "testId": null
+        },
+        {
+          "tag": "A",
+          "label": "En savoir plus",
+          "testId": null
+        },
+        {
+          "tag": "BUTTON",
+          "label": "",
+          "testId": null
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Personnaliser",
+          "testId": "cookie-customize-toggle"
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Refuser",
+          "testId": "cookie-refuse"
+        }
+      ],
+      "externalRequests": [],
+      "focusStyles": {
+        "outline": "3px solid oklab(1 0 0 / 0.6)",
+        "boxShadow": "none"
+      },
+      "overflowPx": 0,
+      "passed": true
+    },
+    {
+      "name": "offline-recovery",
+      "consoleErrors": [
+        "Failed to load resource: WebKit encountered an internal error"
+      ],
+      "pageErrors": [],
+      "requestsFailed": [
+        {
+          "url": "https://127.0.0.1:4612/api/market/prices",
+          "error": "WebKit encountered an internal error"
+        }
+      ],
+      "focus": [],
+      "externalRequests": []
+    }
+  ],
+  "serverReadyMs": 671
+}

@@ -1,4 +1,31 @@
-## État courant — clôture locale après libération disque, 12 octobre 2026
+## État courant T1 — réception QA512c198, 12 octobre 2026
+
+T1 canonique conserve la branche `codex/midas-t1-integration-20261012`. Base intégrée `27b9e5aeaebc501324dcebbbda0fe57ac3f3a6de`; lot T8 reçu `512c1988df79436faef1d871c4585434567908e9`, import exact des69chemins audit, documents réconciliés sans remplacement du suivi T1. Aucun delta produit/config/dépendances. Rapport de réception : [RECEPTION-QA-512c198.md](audits/midas-t1-20261012/RECEPTION-QA-512c198.md). SHA exact du commit de réception et contrôles post-commit dans la boîte canonique T1.
+
+Recette indépendante T8 sur27b9e5a : build176pages et tscPASS, PostgreSQL14paper/14quota/1dailyPASS, E2E498PASS/492SKIP/0FAIL. Ces preuves restent attachées au sujet exécuté, pas à une prétendue nouvelle exécution. Les19régressions ont passé mais le collecteur initial a échoué, les échecs exploratoires restent conservés. T8-06/08 authA/B/révocation/logout/UI/API/SQL/export non testés et T8-11 WebKit intermittent ouvert : PAS de certification complète.
+
+T7 ACK27b9e5a, revue visuelle EN COURS dans son worktree, WIP préservé, aucun nouveau correctif transféré. Créneau visuel4717 réservé T7 ; aucun build/PG/navigateur T1 concurrent. Passations publiées dans T1.md, aucune session T7/T8 rouverte.
+
+OSIRIS/prévisions : recherche actualisée négative bornée aux sources accessibles. Source/globe/contrat/SHA/handoff du propriétaire et dataset inédit autorisé nécessaires ; aucun remplacement OSIRIS ni nouvel agent parallèle. Exigences progressif/reconnexion/déduplication/performance et comparaison avec/sans signaux ajoutées au dossier existant. Polymarket analyse/simulation uniquement. D1=C/D2=A/D4=A/NIYAMA intacts, DÉPLOYÉ=NON.
+
+## Livraison source T8 — historique reçu, recette indépendante du 12 octobre 2026
+
+owner: codex/T8, session 01a12d50-29ec-7563-8c69-91eff4bc0dd8
+worktree: /Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012
+branch: codex/midas-t8-qa-20261012
+subject_sha: 27b9e5aeaebc501324dcebbbda0fe57ac3f3a6de
+subject_worktree: /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012
+phase: VALIDATION_LOCALE_PARTIELLE_LIVREE — RECETTE_COMPLETE_NON_CERTIFIEE
+preuve: audits/midas-t8-20261012/RECETTE-27b9e5a.md et integrated-27b9e5a/ ; identités/empreintes avant et après chaque gate
+resultats: build176pagesPASS ; tsc local tsconfig explicitePASS ; PostgreSQL14+14+1PASS sans skip ; E2E498PASS/492SKIP/0FAIL/0flaky ; 19régressionsPASS avec erreur finale du collecteur initial explicitée ; probes supplémentaires6PASS/2FAIL exploratoires expliqués, dont 1 diagnostic synthétique
+limites: anomalie intermittente WebKit préchargement T8-11/P2 ouverte ; authA/B, expiration/logout et comparaison UI/API/SQL/export NON EXÉCUTÉES ; fournisseurs/production non validés ; baselineCPU/RSS historique absente
+commande_confirmee: env -i PATH=/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin:/usr/bin:/bin /private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node tests/midasquota/local-https.mjs (cwdT1, https://127.0.0.1:4612)
+next: T1 reçoit commitQA via handoffT8 ; intégrer les scénarios pérennes et fixture synthétique auth/dataset avec propriétaires ; investiguer T8-11 puis livrer nouveauSHA pour retest affecté
+heavy_slot: RELEASED ; clusterT8 arrêté, ports4611/4612/4620/5643/55439 sans listener ; aucun verrou/processus tiers touché
+handoff: /Users/matissdornier/purama/.coord/handoffs/MIDAS-T1-20261012/T8.md
+production: NON_TESTEE_NON_DEPLOYEE
+
+## Historique T1 — clôture locale après libération disque, 12 octobre 2026
 
 Rapport prioritaire : [CLOTURE-LOCALE.md](audits/midas-t1-20261012/CLOTURE-LOCALE.md). T1 canonique, assemblage T2–T8 préservé; complément sur base `d2d81db754535ea94fa65dba4ec718e53d196f46`. Digest produit/tests/config final `0f137645515f8d129b7e07f7ce717947c9049c6bd6a5fa4e26a56ab56b00d658` (1008 entrées). SHA exact après commit et résultats post-commit publiés dans la boîte T1 existante à destination de T7/T8.
 

@@ -1,0 +1,26 @@
+
+> test:postgres
+> node --test postgres.integration.mjs
+
+✔ two PostgreSQL sessions replay one operation after a real row-lock wait (47.378625ms)
+✔ two distinct operations compete atomically for the final daily quota slot (20.185458ms)
+✔ two PostgreSQL closing requests charge one exit fee and preserve the first close (20.375583ms)
+✔ concurrent allocations cannot both spend the final available capital including fees (21.81275ms)
+✔ concurrent allocations cannot both spend the final pair exposure budget (21.298042ms)
+✔ a close exhausting a realized loss budget blocks an opening that waited on the same account (20.494667ms)
+✔ a stale REPEATABLE READ admission aborts instead of spending the old account snapshot (4.945125ms)
+✔ admission refuses created_at that expires while waiting for the account lock (1126.231292ms)
+✔ admission refuses observed_at that expires while waiting for the account lock (1126.79175ms)
+✔ disconnect before COMMIT rolls back operation, audit and receipt; the waiting same UUID can recover once (28.113792ms)
+✔ a committed receipt is recoverable over a new connection after the response is discarded (9.749209ms)
+✔ concurrent observations cannot move a trailing stop backwards or overwrite a newer observation (22.002458ms)
+✔ an audit failure on real PostgreSQL rolls back all execution effects (2.046542ms)
+✔ real PostgreSQL roles, account RLS and obsolete/new RPC privileges prevent direct or cross-account mutations (4.40525ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2524.82875
