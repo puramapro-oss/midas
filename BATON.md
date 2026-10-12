@@ -1,4 +1,12 @@
-## Complément courant — SpiderFoot étudié, MIDAS reste prioritaire
+## Complément courant — observation et trafic autorisés, 12 octobre 2026
+
+`MIDAS-OSIRIS-OBS-01` inscrit dans le [suivi OSIRIS existant](audits/midas-t1-20261012/OSIRIS-INTEGRATION.md) : radar météorologique, circulation publique, capteurs autorisés, comptage/catégories/congestion et vitesse calibrée sur vidéos autorisées. Droits, couverture, temps/fraîcheur, précision/incertitude, quotas/coûts/révocation, reprise/déduplication et tests documentés. **CONÇU_PARTIELLEMENT seulement; CODE/TESTÉ/INTÉGRÉ/DÉPLOYÉ=NON.** Aucune source ni caméra interrogée, aucun connecteur/globe/registre de preuves de remplacement créé.
+
+Base documentaire f7ce1d68310642fd21002113b9192b224d4de0f0, produit inchangé7cd76ee00b0c8bac36b9ac4848794d048717affd. T1 seul auteur des trois documents; missions T2–T8 conservées, SHA/index/diffs/handoffs identiques au contrôle21:09UTC. T7 conserve4717/PID43225; aucun lot nouveau ni libération reçus. Priorité MIDAS Auth réel A/B, WebKit/RSC, build/PG/navigateurs/permissions/performance inchangée; recette finale NON CERTIFIÉE, pas de réexécution inutile des PASS légers.
+
+Recherche complémentaire bornée : aucun composant OSIRIS/PRAMANA/radar/traffic nommé dans les50HEAD MIDAS accessibles sur52, ni les sources AKASHA/PURAMA-AI/packages consultées. SATYA existe (`/Users/matissdornier/purama/satya`, HEAD00c19d9, WIP préservé), mais son analyse de contenu ne prouve pas une chaîne de mesure/provenance OSIRIS; pas de passeport SATYA retrouvé dans l'assemblage actuel. Source/globe/contrats/handoffs nominatifs OSIRIS–VAJRA–SATYA/PRAMANA restent à recevoir, avec données/licences/calibrations autorisées. Responsables/actions exactes dans le dossier et T1.md. Les huit deltas originaux et provenance packages restent ouverts. D1=C/D2=A/D4=A/NIYAMA préservés.
+
+## Complément précédent — SpiderFoot étudié, MIDAS reste prioritaire
 
 Exigence `MIDAS-SPIDERFOOT-01` ajoutée au [suivi OSIRIS existant](audits/midas-t1-20261012/OSIRIS-INTEGRATION.md). T1 canonique seul responsable de l'étude et du contrat consommateur; aucun fichier produit ni application étrangère modifié. Recherche locale bornée : aucun raccordement nommé dans les32worktrees AKASHA suivis ni les sources courantes AKASHA/PURAMA-AI/packages; les passations FINAL16 T02 décrivent VAJRA non formalisé. OSIRIS/VAJRA source/owner/contrat restent à recevoir. Travaux et verrous étrangers préservés.
 

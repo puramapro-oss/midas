@@ -1,4 +1,16 @@
-# Plan T1 — priorité recette MIDAS, complément SpiderFoot différé
+# Plan T1 — priorité recette MIDAS, compléments OSIRIS différés
+
+## Observation et trafic autorisés — MIDAS-OSIRIS-OBS-01
+
+- [x] Recontrôler LOCKS, handoffs, branches/SHA et WIP T2–T8 : aucun delta à recevoir depuisf7ce1d6; T7 garde4717, huit missions inchangées. T1 seul auteur du suivi documentaire.
+- [x] Rechercher les composants existants : OSIRIS/VAJRA/PRAMANA non retrouvés dans le périmètre accessible; SATYA présent sans preuve du raccordement observation. Aucun producteur de remplacement ni accès à une caméra.
+- [x] Ajouter sources autorisées, droits/couverture/temps/précision/quota/coût/révocation, calibration vidéo, dédup/reprise et protocole de test au dossier OSIRIS existant. Spécification partielle, pas code/test/intégration.
+- [ ] **Priorité avant tout code observation :** terminer les correctifs/validations MIDAS ci-dessous après libération explicite du créneau T7.
+- [ ] Recevoir source/globe/SHA/handoff OSIRIS, contrats existants AKASHA/VAJRA/SATYA/PRAMANA et transfert nominatif des seuls fichiers manquants. Affectation d'implémentation NON PRÊTE; pas de seconde architecture.
+- [ ] Qualifier chaque source et jeu autorisé, versions/calibrations/vérité terrain et seuils d'acceptation avant essai. Aucun coût, quota, droit ou résultat supposé.
+- [ ] Exécuter la matrice observation/vidéo/permissions/panne/performance et non-régression paper sur SHA unique; actuellement tous NON EXÉCUTÉS. MIDAS indépendant du producteur, moteur de risque inchangé.
+
+## Étude SpiderFoot — MIDAS-SPIDERFOOT-01
 
 - [x] Relire LOCKS/handoffs T2–T8 et vérifier SHA/diffs; préserver T3/T6 et créneau visuel T7. Aucun nouveau lot reçu depuis7cd76ee.
 - [x] Étudier SpiderFoot et rechercher l'existant AKASHA/OSIRIS/VAJRA en lecture seule; nommer T1 seul responsable du suivi consommateur.

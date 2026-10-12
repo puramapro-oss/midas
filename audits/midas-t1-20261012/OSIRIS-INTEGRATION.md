@@ -1,5 +1,79 @@
 # MIDAS-OSIRIS-01 — raccordement OSIRIS / God’s Eye View
 
+## MIDAS-OSIRIS-OBS-01 — observation et trafic autorisés, 12 octobre 2026
+
+**CONÇU_PARTIELLEMENT; CODE=NON; TESTÉ=NON; INTÉGRÉ=NON; DÉPLOYÉ=NON; BLOQUÉ_SOURCE_OWNER.** Ce complément ajoute des critères au raccordement existant, sans implémenter un autre OSIRIS. Aucun connecteur, flux vidéo, collecte, scan, installation ou achat. Les correctifs/validations MIDAS en cours restent prioritaires; les capacités ci-dessous ne sont pas disponibles ni prouvées par ce document.
+
+### Propriété et continuité vérifiées
+
+Responsable unique du suivi : **T1 canonique**, session01a12d4c-8f63-73f1-b72a-9a102d1aa82f, `/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012`, branche `codex/midas-t1-integration-20261012`, basef7ce1d68310642fd21002113b9192b224d4de0f0, produit7cd76ee00b0c8bac36b9ac4848794d048717affd. Fichiers autorisés : ce rapport, BATON/task_plan, registre d'affectations et boîte T1. Aucune attribution prête sur un producteur, un globe ou un contrat étranger; fichiers transversaux MIDAS restent T1. Les huit missions sont conservées, pas de second chef ni session T7/T8 rouverte.
+
+Recontrôle21:09UTC : HEAD/branche/status/diffs/index/handoffs T2–T8 identiques au relevéf7ce1d6. T3 conserve63chemins WIP et T6 conserve76chemins indexés. T7 HEAD74e2e4d garde explicitement4717, listener PID43225 vérifié; aucune nouvelle livraison ni libération. T8 reste512c198, déjà intégréf6da3a2. Le lot T7 produit8773973 et son suivi74e2e4d sont déjà reçus dans7cd76ee; ne pas les réimporter. La priorité Auth A/B et gates runtime reste ouverte, pas remplacée par cet ajout.
+
+Recherche complémentaire en lecture seule, **pas preuve d'absence universelle** :
+
+- Trois inventaires de racines (`/Users/matissdornier/purama`, `/Users/matissdornier/purama-worktrees`, `/Users/matissdornier`) ne donnent aucun dossier nommé OSIRIS/PRAMANA/VAJRA/radar/traffic. Recherche des termes OSIRIS/God's Eye, SATYA/PRAMANA, weather-radar, vehicle-count, traffic-camera dans `HEAD:src`/`HEAD:sql` des52worktrees MIDAS :50accessibles, zéro correspondance; `/private/tmp/r2_midas_e2e_p11` non lisible comme dépôt et `/private/tmp/r5_midas_daily_perf_fix` absent. Les sources courantes AKASHA/PURAMA-AI/packages consultées ne fournissent pas de pipeline nommé; les mentions SATYA des packages sont documentaires. Aucun fichier secret lu.
+- SATYA existe à `/Users/matissdornier/purama/satya`, HEAD00c19d9636a57e43bf41259902ab5f5584a34520. WIP package.json/package-lock.json/task_plan et non-suivis conservés. `src/lib/analysis-types.ts` décrit l'analyse de contenu; `src/app/api/ai/analyze/route.ts` transmet un texte/une URL dans un prompt puis stocke une analyse. La présence de `video` dans son schéma **ne prouve ni décodage vidéo, ni comptage, ni vitesse calibrée, ni chaîne de preuves OSIRIS**. Pas de passeport SATYA/PRAMANA retrouvé dans le MIDAS actuel; un souvenir historique n'est pas un contrat importable. Aucun appel SATYA effectué, aucune performance/permission de ce service certifiée.
+- LOCKS confirme le coordinateur MIDAS existant. FINAL16 T03 a livré le lot AKASHA chat2af30ba, mais sa réservation KARTA/SMARANA reste maintenue; T02 conserve ses chantiers sécurité. Les constats VAJRA non formalisé de leurs handoffs restent des dépendances, pas une permission de créer ce service. Aucun auteur nouveau attribué à AKASHA/SATYA/VAJRA.
+- GitNexus T1 explicite `midas-t1-20261012`, indexf7ce1d6/identité schema4 courants : recherche observation/traffic sans parcours produit; recherche preuves renvoie des éléments génériques. Vérification par les sources ci-dessus, sans conclure à l'exhaustivité du graphe ni réindexer les dépôts tiers.
+
+### Réemploi et frontière de consommation
+
+OSIRIS reste propriétaire de l'observation et de son globe autonome; AKASHA de la recherche existante; VAJRA de l'autorisation existante; SATYA/PRAMANA des preuves selon leur **contrat à recevoir**, sans nouveau registre parallèle. Un score d'analyse de contenu ou une empreinte ne prouve pas à lui seul l'exactitude d'un comptage ni le droit de réutiliser une vidéo. Ne pas détourner le stockage d'analyses SATYA ni créer une seconde mémoire, identité, permission ou orchestration.
+
+MIDAS ne reçoit que les agrégats pertinents autorisés : zone/segment non individuel, intervalle, comptage par catégorie, congestion et éventuellement vitesse estimée avec unité/calibration/incertitude, accompagnés de provenance et qualité. Aucun flux brut, plaque, visage, identifiant de véhicule, trajectoire individuelle ou identifiant persistant inter-caméras transmis à MIDAS. La sélection/agrégation doit aussi empêcher la ré-identification par faible effectif ou recoupement. Réutiliser les composants MIDAS registry/transport/quota et agents déjà décrits ci-dessous **après** mapping accepté du vrai contrat; leurs interfaces ne sont pas supposées compatibles aujourd'hui.
+
+Absence/coupure/révocation OSIRIS : contexte explicitement indisponible, MIDAS démarre et son trading simulé fonctionne sans lui. Aucun effet sur admission, risque, prix, solde, limites, atomicité ou reçus paper; D1=C/D2=A/D4=A/NIYAMA et Polymarket analyse/simulation seulement. Ne pas relier ces signaux au moteur de risque.
+
+### Sources et fiche de qualification obligatoire
+
+| Famille demandée | Périmètre admissible après vérification | État actuel |
+|---|---|---|
+| Radar météorologique | Observation météo ouverte ou sous licence explicitement réutilisable; conserver résolution spatiale/temporelle, unité, couverture et traitement; prévision séparée. Aucun radar policier/militaire. | Aucun producteur ni droit validé. |
+| Circulation publique | Comptages, vitesses/congestion agrégées et événements publics réutilisables; segment/sens, intervalle et méthode connus. Public ne signifie pas autorisé à redistribuer. | Aucun flux validé. |
+| Capteurs | Inventaire et habilitation explicites par capteur/zone/période/finalité, révocables; santé/calibration et limites documentées. | Inventaire/habilitations non reçus. |
+| Vidéos | Enregistrements/flux explicitement autorisés pour l'analyse et les essais; minimisation à la source, zones exclues, durée de conservation et suppression définies. Aucun accès déduit d'une URL publique. | Vidéo/calibration/vérité terrain non reçues. |
+
+Pour chaque source, avant toute requête : identifiant/version/propriétaire; référence vérifiable des droits d'accès **et** de traitement/réutilisation/cache/affichage/export; licence/attribution et échéance; couverture géographique/temporelle et trous; temps d'observation/publication/révision/réception UTC; dernière réussite et seuil de fraîcheur justifié; résolution, précision/incertitude et taux de couverture; quotas/fenêtres/concurrence; coût/unité/devise/plafond et conditions tarifaires datées; politique de rétention et référence de permission/révocation. Valeur absente = inconnue, jamais gratuite, zéro erreur ou illimitée. Aucun achat, changement de clé ou accès nouveau.
+
+Autorisation inconnue/expirée/retirée : refuser collecte, nouvelle analyse, reprise, export et résultat tardif; appliquer aux caches/résultats existants le retrait/rétention prévu par le contrat, sans conservation illicite au nom de l'audit. Tracer la décision minimale autorisée par SATYA/PRAMANA existant. Réévaluer côté serveur avant job différé, accès et export; isolation utilisateurs/organisations. Aucun contournement, système policier/militaire/privé sans habilitation, surveillance de personnes, reconnaissance faciale, lecture de plaques, biométrie, audio ou données compromises.
+
+### Vidéo : mesure bornée, pas suivi de personnes
+
+Limiter le traitement aux véhicules, catégories et agrégats de congestion. Si nécessaire pour éviter un double comptage, identifiants techniques éphémères dans une seule séquence/caméra, non exportés et détruits selon la rétention autorisée; jamais ré-identification ou suivi entre caméras. Le protocole doit éviter de collecter/persister les informations personnelles inutiles; masquer les zones/personnes/plaques chez le producteur autorisé avant tout transfert hors de son périmètre. Masquage aval ne légitime pas un accès brut non autorisé.
+
+Vitesse toujours **estimation**, jamais mesure certifiée par défaut : calibration versionnée du plan de chaussée, échelle/distance de référence, zone de validité, horodatage réel des images et incertitude. Évaluer distorsion/perspective, frames perdues, horloge variable, occlusion et changement de caméra; rejeter la vitesse hors zone/calibration ou quand la qualité est insuffisante. Pas de conversion pixel→km/h par constante arbitraire, de vitesse déduite du seul FPS annoncé, ni d'imputation silencieuse. Les détails algorithmiques restent à réconcilier avec le producteur existant, pas une nouvelle implémentation proposée.
+
+Affichage et exports portent un type distinct **observation / estimation / simulation**, méthode/version et provenance. Comptage issu d'un modèle et vitesse estimée ne deviennent pas une vérité terrain; scénario ne devient pas historique observé. Zéro véhicule observé avec couverture valable se distingue de caméra coupée/zone masquée/détection incertaine. Congestion : définition et seuils du contrat visibles, état inconnu si données insuffisantes.
+
+### Continuité, rendu et limites de ressources
+
+Reprise par identifiant source/événement/segment/intervalle/révision selon le contrat canonique, pas par identité individuelle. Dédupliquer les reprises sans effacer corrections/retraits légitimes; conserver lignée des republications pour éviter le double comptage multi-sources. Curseur révoqué, trou, hors ordre, redémarrage, changement de calibration et horloge future traités explicitement. Timeout/annulation, backoff borné, Retry-After, quotas et files bornées; aucune tempête de retry ni remplacement silencieux par un autre producteur. Un replay/cache ne rajeunit pas l'observation.
+
+Réutiliser rendu progressif du globe et repli2D existants : couches indépendantes, état périmé/partiel/interdit visible, légende/provenance/licence et détails accessibles sur mobile, travail hors écran suspendu et traitements obsolètes annulés. Pas de trafic brut/vidéo téléchargé par MIDAS pour afficher un agrégat. Les budgets CPU/RAM/GPU/réseau/latence et fréquence des mises à jour doivent être fixés avant comparaison; aucun objectif ni mesure inventé tant que plateforme et producteur ne sont pas livrés.
+
+### Matrice d'acceptation — tout NON EXÉCUTÉ
+
+Tests uniquement sur sources et jeux autorisés/versionnés; vérité terrain annotée indépendamment avec ambiguïtés revues. Séparer réglage/calibration et jeu inédit par séquence/temps/site pour éviter la fuite entre frames voisines. Figer seuils d'acceptation et taille minimale avant essai; publier résultats par jour/nuit/météo/densité/occlusion/catégorie et les abstentions, sans cacher les sous-groupes en échec.
+
+| Contrôle | Preuve à produire sur le SHA exact |
+|---|---|
+| Comptage/catégories/congestion | Vérité terrain et protocole d'appariement; faux positifs/négatifs, précision/rappel, erreur absolue et biais de comptage par fenêtre/classe, confusion catégories et couverture. Pas de pourcentage trompeur quand référence=0. |
+| Vitesse calibrée | Référence indépendante autorisée, unité et incertitude; MAE/biais/quantiles d'erreur, taille/couverture et abstentions. Calibration invalide/caméra déplacée/horloge ou frames manquantes doivent invalider l'estimation, pas produire zéro. |
+| Droits et protection des personnes | Absence/expiration/révocation avant requête, pendant traitement/retry et avant export; refus vérifiable, données minimales, aucun identifiant inter-caméras, aucun log sensible; A/B/UI/API/SQL/export cloisonnés. |
+| Coupures/quota/reprise | 401/403/429/5xx/timeout, coupure réelle du banc autorisé puis reprise, duplications/hors ordre/corrections/retraits et redémarrage : appels bornés, compte stable, trous visibles, pas de double traitement. |
+| Fraîcheur/provenance | Observation/cache périmés, publication tardive, horloge future, couverture partielle, licence/méthode absentes : statut explicite, aucune confusion observation/estimation/simulation ni âge remis à zéro. |
+| Performance/rendu | Baseline et candidat mêmes données/calibration/SHA, n/cache/matériel/charge; latence ingestion→indicateur/rendu p50/p95/p99, débit/pertes/files, CPU/RAM/GPU/réseau et consommation énergétique si mesurable; reprise, interactions, mobile et repli2D. Coût estimé séparé du coût réellement observé. |
+| Non-régression MIDAS | Producteur absent, lent, périmé, révoqué et payload malveillant : démarrage/parcours autorisés et résultats paper identiques sur fixtures identiques; aucune influence sur risque/argent ni action réelle. Build, PG et navigateurs sérialisés, preuves d'un SHA unique. |
+
+### Dépendances, responsables et passage à l'implémentation
+
+1. **Priorité T7/T1/T8** : l'utilisateur sélectionne Safari « MIDAS T7 — recette synthétique », `http://127.0.0.1:4717/?page=form&scenario=confirmed&w=390`; T7 termine sa revue et libère explicitement le créneau. T1 termine Auth réel local A/B et diagnostic WebKit/RSC; T8 garde la recette indépendante du SHA remis. Ces dernières tâches sont des dettes locales, pas des blocages fournisseur impossibles.
+2. **Responsable OSIRIS/contrats ou utilisateur** : fournir chemin accessible, SHA, emplacement du globe et sortie observation existante, handoff nominatif avec fichiers transférables et contrats AKASHA/VAJRA/SATYA/PRAMANA. Si composant manquant : nommer la dépendance et le responsable, ne pas en bâtir un autre. T1 ne choisit pas un propriétaire producteur à partir d'un verrou ancien ou du silence.
+3. **Responsable sources/essais** : fournir inventaire des sources/capteurs/vidéos autorisés, versions/licences/périmètres/révocation, calibration et vérité terrain indépendante. Pas de clé privée à transmettre à ce dossier. T1 peut ensuite préparer l'évaluation avec l'owner, sans achat ni collecte implicite.
+
+Après priorité MIDAS et réception des contrats : T1 réconcilie les seuls manques, attribue chaque fichier une fois, publie base/SHA/dépendances/tests/handoff; T7/T8 conservent leurs rôles. Aujourd'hui seule l'affectation **documentaire T1** est prête. Le commit et les contrôles d'identité sont remis dans T1.md; aucun résultat observation, précision, permission runtime, performance ou intégration n'est revendiqué. Huit deltas ChatGPT d'origine et provenance immuable des quatre packages restent suivis dans le bilan général.
+
 ## MIDAS-SPIDERFOOT-01 — examen préalable, 12 octobre 2026
 
 **CONÇU_PARTIELLEMENT, CODE=NON, TESTÉ=NON, INTÉGRÉ=NON, DÉPLOYÉ=NON.** Étude et exigences seulement; aucun SpiderFoot installé/lancé, aucun scan, aucune collecte métier ni appel à une API de renseignement. Les consultations externes portent seulement sur les sources techniques officielles. Priorité absolue aux corrections/validations MIDAS déjà engagées : produit7cd76ee, données A/B préparées mais Auth réel et gates runtime encore ouverts. T7 conserve le créneau4717, sans nouvelle libération observée; aucun lourd concurrent ni session T7/T8 rouverte.
