@@ -10,7 +10,7 @@ Cette section prévaut sur les cases historiques ci-dessous. Rapport et commande
 - [x] Corriger les défauts locaux tutorial400/capacité optionnelle et WebKit/RSC; deux parcours Auth Chrome/WebKit sans pageerror, navigation normale maintenue.
 - [x] Gates légères PASS selon rapport; deux builds production 176 pages; PostgreSQL 14/14/1; E2E publics 498 PASS/492 SKIP/0 FAIL, mesures locales et limites enregistrées.
 - [x] Réconcilier dettes T2–T6 avec les deltas intégrés; aucune API fournisseur requise pour les preuves synthétiques.
-- [ ] Clôture T1 : commit ciblé après GitNexus, liaison des empreintes au SHA et 19 régressions postcommit. Résultat exact publié dans T1.md sans auto-référence du commit.
+- [x] Clôture produit T1 : commit 10f0b6f664e2b65575f493b0184bd85c9425f7ef après GitNexus, 2 190 comparaisons d'identité sans écart, 19 régressions postcommit PASS; commande de passation complétée avec le SHA explicite requis. La référence documentaire finale et la libération sont publiées dans T1.md, sans nouvelle exécution des PASS inchangés.
 - [ ] T8 existant : ACK et recette indépendante sur le SHA livré; publication seule ne vaut pas validation. Pas de session rouverte.
 - [ ] T7/T8 : revue visuelle complète et scénarios navigateur temporels encore non certifiés; distinguer les preuves React/backend déjà PASS.
 - [ ] Externe : source/SHA/contrats/propriétaire/données OSIRIS, huit patchs ChatGPT originaux et provenance immuable des quatre packages. OSIRIS reste séparé; aucun moteur substitut.

@@ -81,8 +81,10 @@ Les huit modifications originales de l'environnement ChatGPT restent **NON RÉCU
 
 T8 existant reprend le SHA exact publié dans T1.md, réserve le créneau, vérifie HEAD/status et dépendances, puis commandes dans tests/authenticated/README.md. Ne pas lancer une nouvelle session. Les19régressions QA immuables peuvent être exécutées sur le SHA livré :
 ```sh
-node --test --test-concurrency=1 audits/midas-t8-20261012/runtime-isolation.test.mjs audits/midas-t8-20261012/reconciliation-regressions.test.mjs
+MIDAS_QA_SOURCE_SHA="$(git rev-parse HEAD)" node --test --test-concurrency=1 audits/midas-t8-20261012/runtime-isolation.test.mjs audits/midas-t8-20261012/reconciliation-regressions.test.mjs
 ```
+
+Le produit a été committé dans **10f0b6f664e2b65575f493b0184bd85c9425f7ef**. Contrôle postcommit : 2 190 comparaisons sans écart, sources dans les blobs du commit, dépendances et WIP producteurs identiques; worktree propre. Les 19 régressions ci-dessus ont PASS sur ce SHA avec MIDAS_QA_SOURCE_SHA explicite. Premier appel sans cette variable refusé avant assertions (2 suites en erreur); commande documentaire corrigée ici, sans changement produit ni assertion. Résumés observés et identités dans la boîte T1 (T1-10f0b6f-postcommit.json et T1-10f0b6f-qa19.json). Le commit documentaire suivant conserve ces preuves par identité des blobs; ne pas prétendre à une nouvelle exécution ni à un ACK T8. Les quatre logs normalisés ne diffèrent que par leurs espaces finaux; empreintes avant/après dans log-normalization.json.
 
 T8 doit rendre son ACK/rapport sur ce SHA, pas sur27b9e5a. La réception et une recette T1 ne remplacent pas ce rôle indépendant. Revue T7 formulaire320/390/1440, clavier/zoom/motion/jeux longs, mesures CPU/RSS et scénario navigateur A tardif/expiration restent non certifiés; les preuves par niveaux ci-dessus ne les remplacent pas.
 
