@@ -1,5 +1,15 @@
 # Plan T1 — priorité recette MIDAS, compléments OSIRIS différés
 
+## Bâtiments 3D — MIDAS-OSIRIS-3D-01
+
+- [x] Recontrôler LOCKS, handoffs/SHA/diffs/index T2–T8 et priorité MIDAS : inchangés; créneau T7 conservé. T1 seul auteur du suivi documentaire, aucun fichier producteur attribué.
+- [x] Rechercher spécifications et moteur existants; recherche bornée élargie, aucun OSIRIS bâtiment identifié. Ne pas confondre le globe décrit par PURUSHA avec le producteur attendu.
+- [x] Consigner exigences de recherche/modes/imports/mesures/dates/annotations/intérieur autorisé, distinction observé/reconstruction/hypothèse, progressif/LOD et critères de tests dans OSIRIS-INTEGRATION.md. Exigences seulement, pas implémentation ni recette.
+- [ ] **Priorité avant code3D :** terminer MIDAS Auth A/B, WebKit/RSC et gates runtime après libération explicite T7; T8 reste valideur indépendant du SHA exact.
+- [ ] Recevoir chemin/SHA/specifications3D/handoff propriétaire OSIRIS avec moteur/globe/importeurs/contrats et fichiers transférables. Affectation produit NON PRÊTE; aucun remplacement.
+- [ ] Recevoir modèles/relevés autorisés, versions/licences/droits extérieurs et intérieurs distincts, dates/référentiels/précision et références de mesure. Figer seuils avant tests.
+- [ ] Compléter seulement les manques transférés puis recette géolocalisation/dimensions/données manquantes/permissions/résilience/performance/mobile/2D et non-régression paper sur SHA unique. Actuellement tous NON EXÉCUTÉS.
+
 ## Observation et trafic autorisés — MIDAS-OSIRIS-OBS-01
 
 - [x] Recontrôler LOCKS, handoffs, branches/SHA et WIP T2–T8 : aucun delta à recevoir depuisf7ce1d6; T7 garde4717, huit missions inchangées. T1 seul auteur du suivi documentaire.

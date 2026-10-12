@@ -1,4 +1,12 @@
-## Complément courant — observation et trafic autorisés, 12 octobre 2026
+## Complément courant — bâtiments 3D OSIRIS, 13 octobre 2026
+
+`MIDAS-OSIRIS-3D-01` ajouté au [dossier OSIRIS existant](audits/midas-t1-20261012/OSIRIS-INTEGRATION.md) : recherche/sélection, trois modes de vue, imports autorisés, mesures/précision, dates/annotations, intérieur conditionné aux données et droits, observé/reconstruit/hypothèse, progressif/LOD et matrice de recette. **Exigences seulement : CODE/TESTÉ/INTÉGRÉ/DÉPLOYÉ=NON.** La reconstruction prévue doit être retrouvée chez son propriétaire, aucun second moteur créé.
+
+Base documentaire e509bdbd91a6421a5fe85d56e14ef2fbec1c541b, produit inchangé7cd76ee00b0c8bac36b9ac4848794d048717affd. T1 seul auteur des trois documents; contrôle22:15UTC :2 185comparaisons sans écart, T2–T8 SHA/index/diffs/handoffs inchangés. T7 conserve4717/PID43225. POLICY_OK,43GiB libres. Aucun nouveau test runtime; MIDAS Auth A/B/WebKit/build/PG/permissions/performance reste prioritaire et NON CLOS.
+
+Recherche élargie dans173dossiers source/docs/specs/packages,157documents racine et briefs accessibles : pas de source/specification bâtiment OSIRIS identifiée. Le brief PURUSHA décrit un autre globe, pas une livraison OSIRIS. Affectation produit NON PRÊTE : recevoir source/SHA/specifications3D/handoff propriétaire puis modèles/relevés et droits autorisés. Actions/responsables dans le dossier et boîte T1; aucune session T7/T8 rouverte, aucun WIP étranger touché. D1=C/D2=A/D4=A/NIYAMA préservés. Huit deltas originaux et provenance packages restent ouverts.
+
+## Complément précédent — observation et trafic autorisés, 12 octobre 2026
 
 `MIDAS-OSIRIS-OBS-01` inscrit dans le [suivi OSIRIS existant](audits/midas-t1-20261012/OSIRIS-INTEGRATION.md) : radar météorologique, circulation publique, capteurs autorisés, comptage/catégories/congestion et vitesse calibrée sur vidéos autorisées. Droits, couverture, temps/fraîcheur, précision/incertitude, quotas/coûts/révocation, reprise/déduplication et tests documentés. **CONÇU_PARTIELLEMENT seulement; CODE/TESTÉ/INTÉGRÉ/DÉPLOYÉ=NON.** Aucune source ni caméra interrogée, aucun connecteur/globe/registre de preuves de remplacement créé.
 

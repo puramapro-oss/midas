@@ -1,5 +1,58 @@
 # MIDAS-OSIRIS-01 — raccordement OSIRIS / God’s Eye View
 
+## MIDAS-OSIRIS-3D-01 — bâtiments, 13 octobre 2026 (Europe/Paris)
+
+**EXIGENCES CONSIGNÉES; CODE=NON; TESTÉ=NON; INTÉGRÉ=NON; DÉPLOYÉ=NON; BLOQUÉ_SOURCE_OWNER.** La reconstruction déjà prévue selon le mandat utilisateur doit être retrouvée et complétée chez OSIRIS, pas recréée. Ni les spécifications originales, ni le moteur/globe, ni un modèle autorisé n'ont été retrouvés dans les périmètres ci-dessous. Ce constat borné ne signifie pas que le projet n'existe pas.
+
+### Reprise et auteur unique
+
+T1 canonique reste seul auteur du suivi, session `01a12d4c-8f63-73f1-b72a-9a102d1aa82f`, worktree `/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012`, branche `codex/midas-t1-integration-20261012`, base `e509bdbd91a6421a5fe85d56e14ef2fbec1c541b`, produit inchangé `7cd76ee00b0c8bac36b9ac4848794d048717affd`. Autorisés : ce dossier, BATON.md, task_plan.md, registre d'affectations et boîte T1. Exclusions : moteur/importeurs/globe OSIRIS, applications étrangères, WIP producteurs, secrets, données non autorisées, achats et déploiements. Affectation d'implémentation **NON PRÊTE**, propriétaire OSIRIS **UNKNOWN**; aucune seconde équipe ni second moteur.
+
+Contrôle 12 octobre à22:15UTC : 2 185 comparaisons d'identité sans écart avec le relevé e509bdb (intrants produit/HEAD, dépendances et états T2–T8), pas des tests runtime. T3 conserve63chemins WIP, T6 conserve76chemins indexés. Handoffs inchangés : T7 `74e2e4d` conserve explicitement le créneau4717, listener PID43225 vérifié; T8 `512c198` déjà intégré dans f6da3a2. Les correctifs T7 `8773973` sont déjà dans7cd76ee. Aucune réimportation ni libération déduite du silence. POLICY_OK,43GiB libres; le disque n'est pas le blocage actuel. MIDAS Auth A/B, WebKit/RSC et gates runtime restent prioritaires et ouverts.
+
+### Existant recherché, limites explicites
+
+- LOCKS racine confirme T1 MIDAS; FINAL16 T03 a repris KARTA/SMARANA le13octobre et T02 garde son lot sécurité. Aucun handoff nominatif OSIRIS/3D retrouvé, aucun fichier étranger transféré.
+- Recherche ciblée de `OSIRIS`, `God’s Eye`, `Cesium`, `3D Tiles`, `IFCLoader`, `web-ifc`, photogrammétrie, LiDAR et reconstruction3D dans173dossiers `src`/`docs`/`specs` et packages des applications canoniques PURAMA, hors secrets/dépendances/artefacts/worktrees : seul résultat, `purusha/docs/briefs/PURUSHA-BRIEF.md:411`, une spécification de globe d'impact social. Ce n'est ni du code OSIRIS ni une reconstruction de bâtiments. Aucun emprunt à PURUSHA.
+- Recherche dans157documents/inventaires racine : seule mention OSIRIS, exclusion d'attribution dans `FINAL16_20261012_INDEX.json`. Inventaire des noms de fichiers dans PURAMA/purama-worktrees/Downloads et recherche des briefs accessibles : aucun dossier/spec/moteur 3D OSIRIS identifié. `Downloads/PURAMA_16_TERMINAUX_2026-10-12.txt:422` exige propriétaire et frontière autonome prouvés; `PURAMA_8_BRIEFS_FABLE5.txt:367` interdit de réécrire le connecteur. Les mentions LiDAR du brief robot/armure sont des candidats matériels, pas une implémentation bâtiment. Corpus sans rapport non retenu.
+- GitNexus T1, contexte/index e509bdb et identité schema4 courants : recherche des concepts3D renvoie le suivi et des résultats MIDAS génériques, aucun parcours bâtiment identifié. Vérifications de source ci-dessus nécessaires; graphe global partiel, aucune preuve d'absence exhaustive. `public/globe.svg` reste une icône, pas un globe exploitable.
+
+### Capacités à rapprocher des spécifications originales — toutes NON VÉRIFIÉES
+
+| Fonction demandée | Critère pour compléter l'existant après handoff |
+|---|---|
+| Recherche/sélection | Réutiliser recherche et identifiant canonique bâtiment; lever les homonymies/adresses ambiguës, montrer source et emprise. Conserver sélection/révision/date entre globe, détails et repli2D; ignorer une réponse tardive après changement de sélection. Pas d'association silencieuse au bâtiment voisin. |
+| Photoréaliste / filaire / piétonne | Réutiliser les modes du moteur livré; afficher modes réellement disponibles et leurs données. Une apparence photoréaliste ne prouve ni observation ni précision. Navigation piétonne sans inventer accès, étages ou intérieur; retour2D et clavier/tactile utilisables. |
+| BIM/IFC, photogrammétrie, LiDAR, géographie | Inventorier les importeurs/version du producteur avant tout ajout. Droits de lecture/traitement/affichage/cache/export et périmètre extérieur/intérieur vérifiés; provenance, empreinte/version/date et transformations conservées. Unités, axes, références horizontale/verticale et précision explicites; ambiguïté = import à résoudre ou refus, pas valeur par défaut cachée. Fichiers malformés/surdimensionnés et références externes non autorisées refusés avec limites de ressources. |
+| Mesures et précision | Lier chaque mesure à géométrie, version, unité, référentiel, méthode/calibration et incertitude. Précision inconnue visible; pas de décimales trompeuses ni garantie de mesure légale. Distinguer erreur de reconstruction, précision source et approximation du niveau de détail; ne pas changer silencieusement la mesure selon le zoom. |
+| Comparaison de dates / annotations | Dates d'acquisition et de publication/révision séparées, géométries recalées selon le contrat existant. Un changement de couverture, précision ou traitement n'est pas automatiquement une modification du bâtiment. Annotation liée à bâtiment/géométrie/révision/date/auteur autorisé; ne pas déplacer sans avertissement une annotation après révision. |
+| Intérieurs | Refuser si données ou permission spécifiques absentes/expirées/révoquées. Pas d'intérieur généré, plan, matériau, occupant ou usage déduit de la façade; aucun accès privé implicite. Montrer « données intérieures indisponibles » sans fuite par aperçu, export, cache ou résultat tardif. |
+| Vérité des données | Marquage permanent par objet/couche : **géométrie observée / reconstruction / hypothèse**; source, fraîcheur, couverture, méthode/incertitude et licence accessibles. Une texture, un scénario ou une interpolation ne devient pas une observation. Zones manquantes explicitement absentes, aucun remplissage présenté comme réel. |
+| Progressif / niveaux de détail | Réutiliser chargeur/LOD/cache du moteur existant, budgets mémoire/GPU/réseau et annulations bornés, libération des ressources après changement de bâtiment ou démontage. Priorité à l'emprise visible; état incomplet lisible. Révocation/quotas/coupure/reprise/déduplication conformes aux contrats déjà exigés; cache ne rajeunit pas les données. Mobile et repli2D gardent provenance/permissions/sélection, sans télécharger tout le modèle. |
+
+OSIRIS garde modèles, rendu et autonomie. MIDAS consomme uniquement les indicateurs pertinents explicitement autorisés par le contrat livré, jamais plans intérieurs ni données d'occupants par défaut. Source absente/périmée/interdite = contexte indisponible visible; aucune dépendance du démarrage, des agents existants ou du moteur de risque. Aucun effet sur prix, solde, admission, limites ou reçus paper. D1=C/D2=A/D4=A/NIYAMA et Polymarket analyse/simulation seulement restent inchangés.
+
+### Recette à exécuter sur le moteur réel — aucun résultat revendiqué
+
+Jeux d'essai autorisés/versionnés avec mesures de référence indépendantes, couverture et incertitude documentées; seuils fixés avec le contrat existant avant mesure. Pas de seuil numérique arbitraire ou de fixture inventée présentée comme relevé réel.
+
+| Groupe | Cas et preuves attendus |
+|---|---|
+| Géolocalisation / dimensions | Bâtiments voisins/homonymes, coordonnées/axes/unités/référentiels contradictoires ou absents, décalage connu, géométrie partielle; erreur position/dimension avec distribution, unités, référence et abstentions. Pas de zéro erreur quand référence absente. |
+| Dates / géométrie / imports | Révision, différences de couverture/LOD, jeux incomplets, fichier corrompu/trop volumineux, dépendance externe refusée; classifications observé/reconstruit/hypothèse et annotations cohérentes à l'écran et dans l'export. |
+| Permissions / intérieur | Utilisateurs A/B, autorisation extérieure sans intérieur, expiration/révocation pendant import/chargement/retry, cache/export/URL directe; refus côté serveur et aucune géométrie intérieure restituée sans droit. |
+| Résilience | Coupure,401/403/429/5xx, quota, reprise hors ordre/doublon/révision, horloge future et données périmées; requêtes bornées, trous visibles, aucune réponse de sélection ou permission précédente appliquée. |
+| Performance / modes | Même SHA/dataset/matériel/cache : premier rendu utile, latences p50/p95/p99, frames longues, pic et résidu mémoire/GPU, octets et erreurs; répétition recherche→sélection→modes→changement→démontage. Chrome, iPhone14/WebKit et repli2D, n et budget publiés; aucune fluidité déduite d'une capture ou d'un test source. |
+| MIDAS indépendant | OSIRIS absent, lent, révoqué, périmé ou payload hostile : parcours et trading simulé sur mêmes fixtures inchangés; build/PG/permissions/navigateurs sur SHA final unique, sans ordre réel. |
+
+### Blocages et actions exactes
+
+1. **Source/propriétaire OSIRIS — utilisateur ou propriétaire à identifier** : donner chemin/dépôt accessible, SHA, spécifications 3D déjà acceptées et handoff indiquant moteur/globe/importeurs/contrats existants, fichiers transférables et verrous. T1 peut alors rapprocher chaque ligne de code; aucune affectation produit prête aujourd'hui.
+2. **Données — propriétaire des relevés** : fournir emplacements/versions/licences et permissions explicites des modèles/relevés extérieurs et, séparément, intérieurs, avec référentiels, dates, précision et références de mesure. Aucun secret à publier dans les rapports.
+3. **Priorité MIDAS — T7 puis T1/T8** : sélectionner la fenêtre Safari locale déjà demandée par T7 (« MIDAS T7 — recette synthétique », `http://127.0.0.1:4717/?page=form&scenario=confirmed&w=390`); T7 termine et libère explicitement le créneau. T1 garde Auth réel local A/B et WebKit/RSC; T8 garde la recette indépendante. Dettes locales encore ouvertes, pas impossibilités fournisseur.
+
+Passation et SHA documentaire exact publiés dans T1.md aux sessions existantes; publication ne vaut ni ACK ni validation. Aucun code/importeur/mesure/performance 3D livré par ce jalon; les huit deltas ChatGPT originaux et la provenance des quatre packages restent ouverts dans le bilan MIDAS.
+
 ## MIDAS-OSIRIS-OBS-01 — observation et trafic autorisés, 12 octobre 2026
 
 **CONÇU_PARTIELLEMENT; CODE=NON; TESTÉ=NON; INTÉGRÉ=NON; DÉPLOYÉ=NON; BLOQUÉ_SOURCE_OWNER.** Ce complément ajoute des critères au raccordement existant, sans implémenter un autre OSIRIS. Aucun connecteur, flux vidéo, collecte, scan, installation ou achat. Les correctifs/validations MIDAS en cours restent prioritaires; les capacités ci-dessous ne sont pas disponibles ni prouvées par ce document.
