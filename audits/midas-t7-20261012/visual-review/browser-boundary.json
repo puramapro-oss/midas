@@ -1,0 +1,20 @@
+{
+  "recordedAt": "2026-10-12T18:16:19.766650+00:00",
+  "classification": "PARTIAL_VISUAL_REVIEW_BLOCKED_NATIVE_WINDOW_SELECTION",
+  "observed": {
+    "visibility": "hidden",
+    "requestAnimationFrameCount": 0,
+    "directURLLookup": "No browser is available",
+    "inventoryBrowsers": []
+  },
+  "autoReviewRejection": "Reading the complete accessibility tree of the foreground private ChatGPT conversation is outside task scope, even with output filtering. Select the local T7 window first.",
+  "safeAttempt": "Open a dedicated native window: tool returned user changed app; re-query required; no window created.",
+  "userQuestion": "Select Safari MIDAS T7 — recette synthétique at 127.0.0.1:4717 and leave selected.",
+  "remaining": [
+    "patched paper form visual",
+    "markets/chat/settings/long fixtures visual",
+    "keyboard and visible focus",
+    "system reduced-motion and performance"
+  ],
+  "server": "Stopped owned PID88305 via SIGTERM; no other process stopped."
+}

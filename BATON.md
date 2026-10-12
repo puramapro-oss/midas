@@ -1,4 +1,12 @@
-## État courant T1 — réception QA512c198, 12 octobre 2026
+## État courant T1 — T7 reçu, auth corrigée, données A/B préparées
+
+Base f6da3a2ca4dc43725530d808eca72c1a40ec223f (T8 déjà intégré). T7 877397385f5a9d3478cdb72049aa9d3e00f5a7d9 reçu et patch de deux composants appliqué exactement; suivi74e2e4d36c32334e9a1e3a688a58283998947742 reçu, preuves seulement. Rapport : [RECEPTION-T7-8773973.md](audits/midas-t1-20261012/RECEPTION-T7-8773973.md). SHA intégré et preuve post-commit publiés dans la boîte T1 à destination des sessions T7/T8 existantes, sans les rouvrir.
+
+T1 seul auteur des corrections logout/courses auth et tests, données122positions A/B et typage des six copies de banc T7; worktrees producteurs/index/WIP préservés. Gates du contenu final : lint0erreur/33avertissements, tscPASS, unit856PASS/1SKIP, React62PASS, fixture4PASS, NIYAMA PASS. Manifest1035entrées digest31289b47935653f55efd92c97805e1377d6c36863c4c4be29410e542bc856c5c. Ne pas additionner ces suites aux comptages historiques. Profil synthétique complet du banc n'est pas une identité Auth.
+
+Créneau lourd toujours T7_VISUAL_ONLY_4717_RESERVED, listener43225 préservé. Build/PG/navigateurs/perf NON REJOUÉS; aucun PASS global du nouveau produit. T7 : sélectionner fenêtre locale via utilisateur, finir visuel/clavier, libérer explicitement4717. T1 : runtime Auth réel local encore à raccorder pour T8-06/08, données prêtes mais non chargées; dette locale, pas besoin de secrets réels. T1/T8 : T8-11 WebKit/RSC et recette indépendante après libération. OSIRIS/source/owner/dataset inédit toujours manquants; aucun remplacement. D1=C/D2=A/D4=A/NIYAMA intacts; DÉPLOYÉ=NON.
+
+## Historique — réception QA512c198, 12 octobre 2026
 
 T1 canonique conserve la branche `codex/midas-t1-integration-20261012`. Base intégrée `27b9e5aeaebc501324dcebbbda0fe57ac3f3a6de`; lot T8 reçu `512c1988df79436faef1d871c4585434567908e9`, import exact des69chemins audit, documents réconciliés sans remplacement du suivi T1. Aucun delta produit/config/dépendances. Rapport de réception : [RECEPTION-QA-512c198.md](audits/midas-t1-20261012/RECEPTION-QA-512c198.md). SHA exact du commit de réception et contrôles post-commit dans la boîte canonique T1.
 

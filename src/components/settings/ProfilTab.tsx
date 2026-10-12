@@ -4,7 +4,7 @@ import { Camera, LogOut } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Badge } from '@/components/ui/Badge';
-import { createClient } from '@/lib/supabase/client';
+import { signOutAndClearLocalSession } from '@/lib/supabase/logout';
 import PasswordChangeForm from './PasswordChangeForm';
 
 const PLAN_LABEL: Record<string, string> = { free: 'Free', pro: 'Pro', ultra: 'Ultra' };
@@ -16,23 +16,8 @@ interface ProfilTabProps {
   plan: string;
 }
 
-function handleLogout() {
-  try { localStorage.setItem('midas_forced_logout', 'true'); } catch { /* ignore */ }
-  document.cookie.split(';').forEach((c) => {
-    const name = c.trim().split('=')[0];
-    document.cookie = `${name}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/`;
-  });
-  try {
-    const keys = Object.keys(localStorage);
-    for (const key of keys) {
-      if (key.startsWith('sb-') || key.startsWith('supabase')) {
-        localStorage.removeItem(key);
-      }
-    }
-    localStorage.removeItem('midas_remember');
-    sessionStorage.removeItem('midas_session_valid');
-  } catch { /* ignore */ }
-  try { createClient().auth.signOut({ scope: 'local' }); } catch { /* ignore */ }
+async function handleLogout() {
+  await signOutAndClearLocalSession();
   // Purge état après signOut — navigation dure volontaire
   // eslint-disable-next-line @next/next/no-location-assign-relative-destination
   window.location.href = '/login';

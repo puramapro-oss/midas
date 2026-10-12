@@ -1,4 +1,20 @@
-# Plan T1 — réception QA512c198 et compléments non clos
+# Plan T1 — réception T7 et préparation recette authentifiée
+
+- [x] T8 intégré dans f6da3a2, handoffs/SHA/index/WIP T2–T8 recontrôlés; aucun producteur modifié.
+- [x] Recevoir8773973, vérifier40artefacts et appliquer exactement BottomNav/PaperOpenForm; recevoir19artefacts complémentaires74e2e4d après transfert explicite.
+- [x] Corriger le typage de six copies de banc intégrées, sans exclusion de contrôle; conserver blobs producteurs et preuves historiques.
+- [x] Corriger logout/courses de sessions dans le périmètre transféré T1; reproductions rouges, tests ciblés puis suites globales unit/React PASS.
+- [x] Préparer données A/B122positions et oracles du parcours authentifié,4testsPASS; aucun faux service Auth, token ou chargement DB.
+- [x] Gates légères sur le contenu : lint/tsc/NIYAMA PASS, unit856PASS1SKIP, React62PASS; preuves et manifeste1035entrées.
+- [ ] Recevoir libération explicite du créneau T7 puis build/démarrage/PG/navigateurs/perf concernés. Aucun lourd concurrent, aucun serveur tiers arrêté.
+- [ ] T1 : Auth réel local jetable, chargement données et parcours A/B/révocation/expiration/logout/UI/API/SQL/export T8-06/08; préparation seule terminée.
+- [ ] T7 : visuel/clavier/jeux longs après patch. T1/T8 : reproduire et résoudre T8-11 WebKit/RSC.
+- [ ] T8 existant : valider le SHA remis après commit; publication de passation ne vaut pas ACK ou PASS.
+- [ ] OSIRIS réel/source/contrat/owner et dataset inédit autorisé à recevoir; compléments conditionnels décrits dans OSIRIS-INTEGRATION.md.
+
+Rapport courant : audits/midas-t1-20261012/RECEPTION-T7-8773973.md. SHA après commit dans la boîte canonique T1; DÉPLOYÉ=NON, D1=C/D2=A/D4=A/NIYAMA inchangés. Les listes ci-dessous sont historiques.
+
+## Historique — réception QA512c198 et compléments non clos
 
 - [x] Réconcilier les handoffs, SHA, propriété et WIP ; T8 a livré512c198, T7 a ACK27b9e5a mais n'a pas transféré sa nouvelle revue visuelle.
 - [x] Appliquer les69chemins QA exacts et réconcilier BATON/task_plan sous propriété T1, sans changement produit/config/dépendances.

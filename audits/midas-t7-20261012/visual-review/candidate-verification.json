@@ -1,0 +1,9 @@
+{
+  "candidate": "27b9e5aeaebc501324dcebbbda0fe57ac3f3a6de",
+  "inputs": 1008,
+  "sourceDigest": "0f137645515f8d129b7e07f7ce717947c9049c6bd6a5fa4e26a56ab56b00d658",
+  "mismatches": [],
+  "head": "27b9e5aeaebc501324dcebbbda0fe57ac3f3a6de",
+  "gitStatus": "",
+  "proof": "independent SHA256 of every source/test/config input against worktree and committed Git blob"
+}

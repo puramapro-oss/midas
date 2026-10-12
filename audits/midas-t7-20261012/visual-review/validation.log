@@ -1,0 +1,1 @@
+{"pass":true,"typecheck":0,"lint":[{"file":"src/components/layout/BottomNav.tsx","errorCount":0,"warningCount":0,"messages":[]},{"file":"src/app/dashboard/paper/PaperOpenForm.tsx","errorCount":0,"warningCount":0,"messages":[]}],"react":{"exitCode":0},"sourceDrift":[]}

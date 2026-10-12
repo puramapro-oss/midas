@@ -52,12 +52,12 @@ export default function BottomNav() {
               >
                 <item.icon
                   className={`w-5 h-5 transition-colors duration-200 ${
-                    active ? 'text-[var(--gold-primary)] drop-shadow-[0_0_6px_rgba(255,215,0,0.4)]' : 'text-[var(--text-tertiary)]'
+                    active ? 'text-[var(--gold-primary)] drop-shadow-[0_0_6px_rgba(255,215,0,0.4)]' : 'text-[var(--text-secondary)]'
                   }`}
                 />
               </motion.div>
               <span className={`text-xs font-medium transition-colors duration-200 ${
-                active ? 'text-[var(--gold-primary)]' : 'text-[var(--text-tertiary)]'
+                active ? 'text-[var(--gold-primary)]' : 'text-[var(--text-secondary)]'
               }`}>
                 {item.label}
               </span>

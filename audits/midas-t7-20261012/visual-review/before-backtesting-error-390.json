@@ -1,0 +1,91 @@
+{
+  "page": "backtesting",
+  "scenario": "error",
+  "width": 390,
+  "height": 850,
+  "at": "2026-10-12T18:03:37.706Z",
+  "overflow": [],
+  "documentWidth": 390,
+  "reducedMotion": false,
+  "requests": [
+    {
+      "url": "/api/notifications",
+      "method": "GET"
+    }
+  ],
+  "focus": "<body><div id=\"root\"><div class=\"trading relative min-h-screen bg-[var(--bg-primary)] text-white flex\"><aside data-testid=\"sidebar\" class=\"hidden md:flex flex-col h-screen sticky top-0 bg-[var(--bg-secondary)]/60 backdrop-blur-xl border-r border-[var(--border-subtle)] z-30\" style=\"width: 240px;\"><div class=\"flex items-center justify-between h-16 px-4 border-b border-[var(--border-subtle)]\"><div st",
+  "focusStyle": {
+    "outline": "3px none rgb(248, 250, 252)",
+    "boxShadow": "none"
+  },
+  "navColors": [
+    {
+      "text": "Dashboard",
+      "color": "rgba(248, 250, 252, 0.6)",
+      "background": "rgba(0, 0, 0, 0)",
+      "height": 0
+    },
+    {
+      "text": "Marchés",
+      "color": "rgba(248, 250, 252, 0.6)",
+      "background": "rgba(0, 0, 0, 0)",
+      "height": 0
+    },
+    {
+      "text": "Alertes",
+      "color": "rgba(248, 250, 252, 0.6)",
+      "background": "rgba(0, 0, 0, 0)",
+      "height": 0
+    },
+    {
+      "text": "Simulation",
+      "color": "rgba(248, 250, 252, 0.6)",
+      "background": "rgba(0, 0, 0, 0)",
+      "height": 0
+    },
+    {
+      "text": "Backtesting",
+      "color": "rgb(255, 215, 0)",
+      "background": "rgba(0, 0, 0, 0)",
+      "height": 0
+    },
+    {
+      "text": "Chat IA",
+      "color": "rgba(248, 250, 252, 0.6)",
+      "background": "rgba(0, 0, 0, 0)",
+      "height": 0
+    },
+    {
+      "text": "Dashboard",
+      "color": "rgba(248, 250, 252, 0.4)",
+      "background": "oklab(0.171166 0.000831 -0.023524 / 0.9)",
+      "height": 49.984375
+    },
+    {
+      "text": "Marchés",
+      "color": "rgba(248, 250, 252, 0.4)",
+      "background": "oklab(0.171166 0.000831 -0.023524 / 0.9)",
+      "height": 49.984375
+    },
+    {
+      "text": "Simulation",
+      "color": "rgba(248, 250, 252, 0.4)",
+      "background": "oklab(0.171166 0.000831 -0.023524 / 0.9)",
+      "height": 49.984375
+    },
+    {
+      "text": "Chat",
+      "color": "rgba(248, 250, 252, 0.4)",
+      "background": "oklab(0.171166 0.000831 -0.023524 / 0.9)",
+      "height": 49.984375
+    },
+    {
+      "text": "Aide",
+      "color": "rgba(248, 250, 252, 0.4)",
+      "background": "oklab(0.171166 0.000831 -0.023524 / 0.9)",
+      "height": 49.984375
+    }
+  ],
+  "alerts": [],
+  "statuses": []
+}

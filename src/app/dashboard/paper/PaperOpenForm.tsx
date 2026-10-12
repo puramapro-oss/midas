@@ -149,8 +149,8 @@ export default function PaperOpenForm({ onClose, onRecorded }: PaperOpenFormProp
         <p id="paper-open-help" className="text-sm text-white/60">
           Capital fictif, aucun ordre réel. Choisis un stop et un objectif au moins 1,5 fois supérieur au stop.
         </p>
-        {message && <p role={confirmed ? 'status' : 'alert'} className="text-sm text-amber-200">{message}</p>}
-        <div className="flex justify-end">
+        {message && <p role={confirmed ? 'status' : 'alert'} className="break-words text-sm text-amber-200">{message}</p>}
+        <div className="flex flex-col justify-end gap-2 sm:flex-row">
           <Button
             variant="primary"
             type="submit"

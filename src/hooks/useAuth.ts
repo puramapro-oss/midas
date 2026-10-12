@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
+import { beginLocalAuthentication, isLocalLogoutRequested, signOutAndClearLocalSession, subscribeToLocalLogout } from '@/lib/supabase/logout';
 import { SUPER_ADMIN_EMAIL } from '@/types/database';
 import type { Profile } from '@/types/database';
 import type { AuthChangeEvent, Session, User } from '@supabase/supabase-js';
@@ -69,7 +70,7 @@ export function useAuth(): UseAuthReturn {
       try {
         const { data, error } = await supabase
           .from('profiles').select('*').eq('id', userId).single();
-        if (mounted.current && generation.current === revision && activeUserId.current === userId) {
+        if (mounted.current && generation.current === revision && activeUserId.current === userId && !isLocalLogoutRequested()) {
           setProfile(!error && data?.id === userId ? data as Profile : null);
         }
       } catch {
@@ -80,6 +81,7 @@ export function useAuth(): UseAuthReturn {
   );
 
   const applySession = useCallback((currentSession: Session | null) => {
+    if (isLocalLogoutRequested()) currentSession = null;
     const revision = ++generation.current;
     const id = currentSession?.user.id ?? null;
     if (activeUserId.current !== id || !id) setProfile(null);
@@ -109,14 +111,14 @@ export function useAuth(): UseAuthReturn {
   useEffect(() => {
     mounted.current = true;
     const authGeneration = generation;
+    const unsubscribeLogout = subscribeToLocalLogout(() => { void applySession(null); });
     const initAuth = async () => {
       try {
         // Check if user explicitly logged out
-        const forcedLogout = localStorage.getItem('midas_forced_logout');
-        if (forcedLogout === 'true') {
+        if (isLocalLogoutRequested()) {
           // User explicitly signed out — do not restore session
           try {
-            await supabase.auth.signOut({ scope: 'local' });
+            await signOutAndClearLocalSession();
           } catch { /* ignore */ }
           setLoading(false);
           return;
@@ -128,14 +130,7 @@ export function useAuth(): UseAuthReturn {
         if (rememberMe === 'false' && !sessionValid) {
           // Browser was closed and user didn't check "remember me" — clear session
           try {
-            const keys = Object.keys(localStorage);
-            for (const key of keys) {
-              if (key.startsWith('sb-') || key.startsWith('supabase')) {
-                localStorage.removeItem(key);
-              }
-            }
-            localStorage.removeItem('midas_remember');
-            await supabase.auth.signOut({ scope: 'local' });
+            await signOutAndClearLocalSession();
           } catch { /* ignore */ }
           setLoading(false);
           return;
@@ -164,6 +159,7 @@ export function useAuth(): UseAuthReturn {
 
     return () => {
       mounted.current = false;
+      unsubscribeLogout();
       authGeneration.current++;
       subscription.unsubscribe();
     };
@@ -171,10 +167,16 @@ export function useAuth(): UseAuthReturn {
 
   const signIn = useCallback(
     async (email: string, password: string): Promise<{ error: string | null }> => {
+      if (!(await beginLocalAuthentication()) || isLocalLogoutRequested()) return { error: 'Connexion annulée par une déconnexion.' };
       const { error } = await supabase.auth.signInWithPassword({
         email,
         password,
       });
+
+      if (isLocalLogoutRequested()) {
+        await signOutAndClearLocalSession();
+        return { error: 'Connexion annulée par une déconnexion.' };
+      }
 
       if (error) {
         return { error: error.message };
@@ -190,6 +192,7 @@ export function useAuth(): UseAuthReturn {
       password: string,
       fullName: string
     ): Promise<{ error: string | null }> => {
+      if (!(await beginLocalAuthentication()) || isLocalLogoutRequested()) return { error: 'Connexion annulée par une déconnexion.' };
       const { error } = await supabase.auth.signUp({
         email,
         password,
@@ -197,6 +200,11 @@ export function useAuth(): UseAuthReturn {
           data: { full_name: fullName },
         },
       });
+
+      if (isLocalLogoutRequested()) {
+        await signOutAndClearLocalSession();
+        return { error: 'Connexion annulée par une déconnexion.' };
+      }
 
       if (error) {
         return { error: error.message };
@@ -207,12 +215,18 @@ export function useAuth(): UseAuthReturn {
   );
 
   const signInWithGoogle = useCallback(async (): Promise<{ error: string | null }> => {
+    if (!(await beginLocalAuthentication()) || isLocalLogoutRequested()) return { error: 'Connexion annulée par une déconnexion.' };
     const { error } = await supabase.auth.signInWithOAuth({
       provider: 'google',
       options: {
         redirectTo: `${window.location.origin}/api/auth/callback`,
       },
     });
+
+    if (isLocalLogoutRequested()) {
+      await signOutAndClearLocalSession();
+      return { error: 'Connexion annulée par une déconnexion.' };
+    }
 
     if (error) {
       return { error: error.message };
@@ -229,40 +243,8 @@ export function useAuth(): UseAuthReturn {
     setProfile(null);
     setSession(null);
 
-    // Set forced logout flag BEFORE clearing storage
-    try {
-      localStorage.setItem('midas_forced_logout', 'true');
-    } catch { /* ignore */ }
-
-    // Clear all auth data from storage
-    try {
-      const keys = Object.keys(localStorage);
-      for (const key of keys) {
-        if (key.startsWith('sb-') || key.startsWith('supabase')) {
-          localStorage.removeItem(key);
-        }
-      }
-      localStorage.removeItem('midas_remember');
-      sessionStorage.removeItem('midas_session_valid');
-    } catch {
-      // storage unavailable
-    }
-
-    // Clear all cookies
-    try {
-      document.cookie.split(';').forEach((c) => {
-        const name = c.trim().split('=')[0];
-        document.cookie = `${name}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/`;
-      });
-    } catch { /* ignore */ }
-
-    // Then call Supabase signOut — wrapped in try/catch so it never blocks navigation
-    try {
-      await supabase.auth.signOut({ scope: 'local' });
-    } catch {
-      // signOut can fail if session is already expired — that's fine
-    }
-  }, [supabase]);
+    await signOutAndClearLocalSession();
+  }, []);
 
   const resetPassword = useCallback(async (email: string): Promise<{ error: string | null }> => {
     const { error } = await supabase.auth.resetPasswordForEmail(email, {

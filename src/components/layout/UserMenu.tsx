@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Settings, CreditCard, LogOut, ChevronDown, User } from 'lucide-react';
 import type { Profile } from '@/types/database';
 import { getInitials } from '@/lib/utils/formatters';
-import { createClient } from '@/lib/supabase/client';
+import { signOutAndClearLocalSession } from '@/lib/supabase/logout';
 
 interface UserMenuProps {
   profile: Profile | null;
@@ -19,41 +19,8 @@ const planLabels: Record<string, { label: string; color: string }> = {
   ultra: { label: 'Ultra', color: 'text-purple-400 bg-purple-500/10' },
 };
 
-function handleLogout() {
-  // 1. Set forced logout flag FIRST — prevents auto-reconnection
-  try {
-    localStorage.setItem('midas_forced_logout', 'true');
-  } catch { /* ignore */ }
-
-  // 2. Clear all Supabase cookies
-  document.cookie.split(';').forEach((c) => {
-    const name = c.trim().split('=')[0];
-    document.cookie = `${name}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/`;
-  });
-
-  // 3. Clear localStorage auth data + session markers
-  try {
-    const keys = Object.keys(localStorage);
-    for (const key of keys) {
-      if (key.startsWith('sb-') || key.startsWith('supabase')) {
-        localStorage.removeItem(key);
-      }
-    }
-    localStorage.removeItem('midas_remember');
-    sessionStorage.removeItem('midas_session_valid');
-  } catch {
-    // storage unavailable
-  }
-
-  // 4. Call Supabase signOut (fire-and-forget, don't await)
-  try {
-    const supabase = createClient();
-    supabase.auth.signOut({ scope: 'local' });
-  } catch {
-    // ignore — we're leaving the page anyway
-  }
-
-  // 5. Hard redirect — this is the only thing that matters
+async function handleLogout() {
+  await signOutAndClearLocalSession();
   // Purge totale de l'état client après signOut (CLAUDE.md erreur 13) — router.push garderait le state
   // eslint-disable-next-line @next/next/no-location-assign-relative-destination
   window.location.href = '/login';

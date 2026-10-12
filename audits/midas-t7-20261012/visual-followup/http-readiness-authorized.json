@@ -1,0 +1,41 @@
+{
+  "at": "2026-10-12T19:04:13.183655+00:00",
+  "purpose": "HTTP fixture availability only; no visual validation",
+  "checks": [
+    {
+      "route": "/?page=form&scenario=confirmed&w=390",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 857,
+      "sha256": "4487944b20c17f08eb43c9da8d01b4818ce41eb4bbec2964204ac88af0080793"
+    },
+    {
+      "route": "/?page=form&scenario=confirmed&w=320",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 857,
+      "sha256": "c4c854d43685ee7fc85b11d4ae12522d2d4c9bdfc8a42299577f6fcea08ccfc9"
+    },
+    {
+      "route": "/?page=paper&scenario=long&w=1440",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 891,
+      "sha256": "6f261d6de47adcf43b58d9c84212f4680fc620ff1d184fb45f70970010be38b9"
+    },
+    {
+      "route": "/view?page=form&scenario=confirmed",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 518,
+      "sha256": "9531f85f7a00c2042062736151ed3b6482053a6785b0bf5b4dbb697aca39de17"
+    },
+    {
+      "route": "/view.js",
+      "status": 200,
+      "contentType": "text/javascript",
+      "bytes": 1423727,
+      "sha256": "a1e1e8eebf1bf52ad55e67613e9837d674cb604e65394cfb54eaeca675b730c7"
+    }
+  ]
+}
