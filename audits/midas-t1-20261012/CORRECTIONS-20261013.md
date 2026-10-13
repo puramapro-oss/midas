@@ -1,5 +1,17 @@
 # Corrections T1 — 13 octobre 2026
 
+## Contrôle postcommit et suivi du garde réseau
+
+Le premier commit correctif `f24d8a08f1a5da5f6a0fe804010524ebaeb30fb1` a ensuite échoué à la QA immuable :18PASS/1FAIL, pas19PASS. Le test T8 sans objet global `process` révélait une ReferenceError dans le nouvel opt-in market du garde. Preuve brute conservée dans corrections-20261013/f24d8a0-postcommit-qa-failed.json. Aucun test T8 changé : T1 ajoute le contrôle `typeof process` et une régression propre vérifiant le refus avant tout fetch. Aucun droit réseau élargi.
+
+Seuls tests/midasquota/build-guard.cjs et tests/authenticated/guard.test.mjs changent après f24d8a0 hors documentation/preuves. Impact GitNexus globalThis.fetch UNKNOWN (fonction anonyme absente du graphe), revue directe du garde et de ses consommateurs build/runtime/Auth. Reçu guard-followup-inputs.json :1004intrants comparés,139intrants SQL inchangés, sept producteurs HEAD/index/diffs/handoffs et dépendances inchangés. Les tests produit inchangés sont réutilisés, pas déclarés rejoués.
+
+Retests affectés : garde/fixtures4PASS (02:27:07.567UTC), lint0erreur/51avertissements (02:28:07.071UTC), build keylessPASS (02:30:31.319UTC), nouveau build Auth et banc Chrome/WebKitPASS dans corrections-20261013/midas-auth-local-txFCFk/report.json. Intrants des nouvelles gates :04d8505a70bc79cb75ec01b768bc7b36bdb2cfcf22e8372fdd7aa5e10f8efe6c. Le SHA observé par le banc est f24d8a0 avec correctif WIP : liaison aux blobs du commit suivant publiée hors candidat, aucune prétendue exécution d'un futur SHA.
+
+Les16contrôles critiques par moteur passent de nouveau, pageErrors=[] et externalRequests=[]; paper320/390/1440=document320/390/1440; réponse A réellement délivrée après B avec /sw.js contrôleur, caches privés vides. Valkey123commandes,0rejet, un NOSCRIPT→EVAL attendu. Mesures Auth de cette tentative : Chrome130ms froid,p50=128,p95/p99=134; WebKit261ms froid,p50=145,p95/p99=246;10chauds chacun, machine partagée, aucune amélioration revendiquée. La tentative précédente8gzOwJ demeure conservée, non remplacée.
+
+Suite publique reprise après le build keyless : 498 PASS, 492 SKIP, 0 FAIL, 0 flaky, preuve integrated-gates/2026-10-13T02-30-55-902Z-publicE2E.json et public-results.json. Les avertissements Upstash indisponible en preuve locale et antifraud identity_fingerprints restent visibles dans le log, pas convertis en preuve de disponibilité. Mesures publiques : Chrome visible63/26/27ms, WebKit74/34/41ms, overflow0. Les19régressions QA immuables seront exécutées sur le commit suivant avant remise; résultat exact, liaison des intrants, SHA livré et libération publiés dans la boîte T1. Tant que le reçu postcommit PASS manque, ce document seul ne déclare pas le candidat prêt. Les réserves de couverture ci-dessous et l'absence d'ACK indépendant demeurent.
+
 ## Sujet et statut
 
 Base c6d17641ab3a8680028c93d9e83613cfe9a3ca65; assemblage unique T1, branche codex/midas-t1-integration-20261012. Le SHA du commit contenant ce rapport est publié dans la boîte canonique T1 après vérification des blobs; ne pas confondre une preuve précommit avec une exécution du futur SHA. CODE/TESTÉ local selon les limites ci-dessous; INTÉGRÉ dans ce candidat après commit; DÉPLOYÉ=NON; ACK indépendant T8=NON REÇU.

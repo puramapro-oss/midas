@@ -1,0 +1,27 @@
+
+Running 990 tests using 1 worker
+·····°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°·················°°°°°°°°°°°°°°°°°°°°°°°°
+°°°°°°°°°°°°°°°°°°°°°°°°°·····························°°°°°°°°°°°°°°°°°°········
+················································································
+···°°°°°°°°°°°°°°°·········LOCAL_PERFORMANCE {"project":"Desktop Chrome","samples":[{"run":0,"visibleContentMs":63,"domContentLoadedMs":31,"ttfbMs":7,"transferBytes":11235,"overflowPx":0},{"run":1,"visibleContentMs":26,"domContentLoadedMs":15,"ttfbMs":6,"transferBytes":11235,"overflowPx":0},{"run":2,"visibleContentMs":27,"domContentLoadedMs":15,"ttfbMs":6,"transferBytes":34697,"overflowPx":0}]}
+··································°°°°°°°°°°°°°°°°°°°
+°°°°°°°°°°°°°°°°°·······°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°
+°°°°···························°°°°°°°°°°°°°°······························°°°°°
+°°°°°°°°°°°°°°°·····°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°·················°°°°°°°°°
+°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°·····························°°°°°°°°°°°
+°°°°°°°·········································································
+··················°°°°°°°°°°°°°°°·········LOCAL_PERFORMANCE {"project":"iPhone 14","samples":[{"run":0,"visibleContentMs":74,"domContentLoadedMs":30,"ttfbMs":5,"transferBytes":11264,"overflowPx":0},{"run":1,"visibleContentMs":34,"domContentLoadedMs":12,"ttfbMs":6,"transferBytes":11264,"overflowPx":0},{"run":2,"visibleContentMs":41,"domContentLoadedMs":19,"ttfbMs":5,"transferBytes":11264,"overflowPx":0}]}
+··································°°°°
+°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°·······°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°
+°°°°°°°°°°°°°°°°°°°···························°°°°°°°°°°°°°°····················
+··········°°°°°°°°°°°°°°°°°°°°
+  492 skipped
+  498 passed (2.4m)
+
+STDERR
+[antifraud] detectCollusionClusters: lecture des signaux impossible, détection ignorée — unknown table identity_fingerprints
+[WebServer] [rate-limit] Upstash indisponible, requête autorisée — External fetch disabled for local proof
+[WebServer] [rate-limit] Upstash indisponible, requête autorisée — External fetch disabled for local proof
+[antifraud] detectCollusionClusters: lecture des signaux impossible, détection ignorée — unknown table identity_fingerprints
+[WebServer] [rate-limit] Upstash indisponible, requête autorisée — External fetch disabled for local proof
+[WebServer] [rate-limit] Upstash indisponible, requête autorisée — External fetch disabled for local proof

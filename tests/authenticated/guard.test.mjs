@@ -4,6 +4,19 @@ import vm from 'node:vm';
 import path from 'node:path';
 import { readFileSync } from 'node:fs';
 const source = readFileSync(new URL('../midasquota/build-guard.cjs', import.meta.url), 'utf8');
+test('without a process global the guard refuses network without invoking fetch', async () => {
+  class Socket { connect() { throw new Error('Unexpected socket'); } }
+  const modules = { 'node:fs': { promises: {} }, 'node:path': path, 'node:net': { Socket } };
+  let calls = 0;
+  const context = vm.createContext({ URL, Buffer, require: name => modules[name],
+    fetch: async () => { calls += 1; return 200; } });
+  vm.runInContext(source, context);
+  for (const url of ['https://api.binance.com/api/v3/aggTrades', 'https://127.0.0.1:4612/auth/v1/user', 'https://foreign.invalid']) {
+    await assert.rejects(context.fetch(url), /External fetch disabled/);
+  }
+  assert.equal(calls, 0);
+});
+
 test('Auth opt-in opens only the reserved same-origin TLS endpoint', async () => {
   for (const enabled of ['0', '1']) {
     class Socket { connect() { return this; } }

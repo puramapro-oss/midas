@@ -47,7 +47,7 @@ globalThis.fetch = async function(input, init) {
   const url = new URL(typeof input === 'string' || input instanceof URL ? input : input.url);
   // Explicit test-only redirection of two read-only raw-data paths. All other
   // provider traffic remains denied; no business response is intercepted.
-  if (process.env.MIDAS_LOCAL_AUTH === '1' && process.env.MIDAS_LOCAL_MARKET_FIXTURES === '1'
+  if (typeof process !== 'undefined' && process.env.MIDAS_LOCAL_AUTH === '1' && process.env.MIDAS_LOCAL_MARKET_FIXTURES === '1'
       && url.origin === 'https://api.binance.com' && !url.username && !url.password
       && ['GET', undefined].includes(init?.method ?? (typeof input === 'object' ? input.method : undefined))
       && ['/api/v3/aggTrades', '/api/v3/klines'].includes(url.pathname)) {

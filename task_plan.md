@@ -10,6 +10,7 @@ Priorité et détail : audits/midas-t1-20261012/CORRECTIONS-20261013.md. Cette s
 - [x] Exécuter paper mutations/perte de réponse/rejeu/refus/SQL/export, backtest Pro positif/Free403/historique paginé/timeout, réponse A tardive native sous SW sur les deux moteurs, avec Auth/PG/Valkey jetables.
 - [x] Gates affectées et deux builds PASS; E2E498PASS/492SKIP; conserver échecs et réutiliser seulement backend7/PG29 à139intrants inchangés.
 - [x] Réconcilier344instances nommées,52équivalents bornés/40partiels/252sans nouvelle équivalence complète; aucun SKIP→PASS.
+- [x] Corriger le défaut du garde révélé par QA postcommit f24d8a0 (18PASS/1FAIL conservé), sans changer la QA T8; garde4PASS, lint, deux builds/recette Auth et E2E498PASS/492SKIP repris. Seuls deux fichiers harnais/test changent; preuves produit et SQL inchangées conservées par identité.
 - [ ] Livraison SHA final après GitNexus/diff/identités, puis ACK/retest indépendant T8. Référence exacte et créneau dans T1.md, pas de nouvelle session.
 - [ ] T7 après T8 : S01–04, paper/register/backtest, longs textes, keyboard/focus/zoom200% réel, bandeau/navigation mobile; NON TESTÉ visuellement de façon exhaustive.
 - [ ] Restes locaux : PM-04/BT-03 matrice complète, PM-05 expiration/bascule durant mutation, résidus T2 et26groupes du crosswalk, dettesT6 selon ownership; ne pas les classer externes.
