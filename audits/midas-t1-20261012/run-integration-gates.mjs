@@ -45,13 +45,20 @@ const commands = {
   niyama: ['scripts/check-niyama-decisions.mjs'],
   historical: ['--test', '--test-concurrency=1', '--test-reporter=tap', 'tests/r3-fault-market-prices.spec.cjs', 'tests/cron-prime-tranches-atomic-claim.spec.cjs'],
   serviceWorker: ['--test', '--test-concurrency=1', '--test-reporter=tap', 'public/sw.test.cjs'],
+  authFixtures: ['--test', '--test-concurrency=1', '--test-reporter=tap', 'tests/authenticated/guard.test.mjs', 'tests/authenticated/market-fixture.test.mjs'],
+  publicBuild: ['tests/midasquota/local-runtime.mjs', 'build'],
+  publicE2E: ['node_modules/@playwright/test/cli.js', 'test', '--reporter=dot,json'],
 };
 const label = process.argv[2];
 if (!Object.hasOwn(commands, label)) throw new Error('Choose one explicit gate: ' + Object.keys(commands).join(', '));
 const startedAt = new Date().toISOString();
-const run = spawnSync(process.execPath, commands[label], { cwd: root, env, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024, timeout: 240_000 });
-const record = { label, startedAt, finishedAt: new Date().toISOString(), command: [process.execPath, ...commands[label]], status: run.status, signal: run.signal, error: run.error?.message ?? null, ...manifest };
 const stamp = startedAt.replaceAll(/[:.]/g, '-');
+if (label === 'publicE2E') {
+  env.PLAYWRIGHT_BROWSERS_PATH = '/private/tmp/midas-t1-node24-20261012.NRxe8k/playwright-browsers';
+  env.PLAYWRIGHT_JSON_OUTPUT_FILE = path.join(output, stamp + '-public-results.json');
+}
+const run = spawnSync(process.execPath, commands[label], { cwd: root, env, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024, timeout: label === 'publicE2E' ? 900_000 : 240_000 });
+const record = { label, startedAt, finishedAt: new Date().toISOString(), command: [process.execPath, ...commands[label]], status: run.status, signal: run.signal, error: run.error?.message ?? null, ...manifest };
 writeFileSync(path.join(output, `${stamp}-${label}.log`), (run.stdout ?? '') + '\nSTDERR\n' + (run.stderr ?? ''));
 writeFileSync(path.join(output, `${stamp}-${label}.json`), JSON.stringify(record, null, 2) + '\n');
 console.log(JSON.stringify({ label, status: run.status, signal: run.signal, sourceDigest: manifest.sourceDigest, evidence: `${stamp}-${label}` }));

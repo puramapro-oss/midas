@@ -106,6 +106,7 @@ export default function UserMenu({ profile }: UserMenuProps) {
             <div className="py-1">
               <Link
                 href="/dashboard/settings"
+                prefetch={false}
                 onClick={() => setOpen(false)}
                 className="flex items-center gap-2.5 px-3 py-2 text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-white/[0.04] transition-colors"
               >
@@ -114,6 +115,7 @@ export default function UserMenu({ profile }: UserMenuProps) {
               </Link>
               <Link
                 href="/pricing"
+                prefetch={false}
                 onClick={() => setOpen(false)}
                 className="flex items-center gap-2.5 px-3 py-2 text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-white/[0.04] transition-colors"
               >
@@ -122,6 +124,7 @@ export default function UserMenu({ profile }: UserMenuProps) {
               </Link>
               <Link
                 href="/dashboard/settings"
+                prefetch={false}
                 onClick={() => setOpen(false)}
                 className="flex items-center gap-2.5 px-3 py-2 text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-white/[0.04] transition-colors"
               >

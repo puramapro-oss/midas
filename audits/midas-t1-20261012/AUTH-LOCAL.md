@@ -1,5 +1,7 @@
 # MIDAS T1 — Auth, permissions et clôture locale, 13 octobre 2026
 
+> Mise à jour13octobre : ce rapport décrit le jalon c6 historique. Lire [CORRECTIONS-20261013.md](CORRECTIONS-20261013.md) pour la correction des défauts T8 et les nouveaux parcours critiques. Les résultats ci-dessous ne constituent pas un ACK indépendant du nouveau candidat.
+
 ## Sujet, propriété, provenance
 
 T1 canonique, session01a12d4c-8f63-73f1-b72a-9a102d1aa82f, branche codex/midas-t1-integration-20261012, worktree /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012. Départ0c68f2aa66b38b20d79078591ae371e168d5affe, précédent produit7cd76ee00b0c8bac36b9ac4848794d048717affd. Commit final et liaison des empreintes publiés après commit dans la boîte canonique T1, à destination des sessions T7/T8 déjà ouvertes. Aucun second coordinateur, aucune session relancée.
@@ -66,7 +68,7 @@ Ce ne sont ni mesures de téléphone physique, ni seuils de charge, ni comparais
 | Responsable source | Livraison réellement intégrée | État actuel de la dette |
 | --- | --- | --- |
 | T2 | e4b24a1,37chemins dans8870071 | cookie serveur conservé; preuve Auth réelle A/B ajoutée localement |
-| T3 | 9b22205 + WIP explicitement transféré, empreintes ci-dessus | atomicité/quotas/risk intégrés; PG14/14 et non-régression paper repassés |
+| T3 | 9b22205 et livraison SQL_ONLY; WIP TypeScript NON transféré, empreintes ci-dessus | atomicité/quotas/risk intégrés selon les deltas déjà reçus; PG14/14 et non-régression paper repassés; aucun transfert déduit du WIP conservé |
 | T4 | fee8c02,77chemins | oracles net/frais réutilisés; UI/API/SQL/export maintenant exercés |
 | T5 | 158ebe5→21848e5,74chemins delta | transport/provenance et CAS Upstash intégrés; preuve modèle/SDK, pas Redis distant réel |
 | T6 | index9cf7b1d,71/76fichiers, documents réconciliés/3runtime communs exclus | SSH SMARANA résolu par vendoringd493b9f; PostCSS IPC corrigé, build réel PASS; service IA distant non requis |

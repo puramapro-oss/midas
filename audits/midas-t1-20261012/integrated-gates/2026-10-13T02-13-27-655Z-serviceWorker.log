@@ -1,0 +1,42 @@
+TAP version 13
+# Subtest: account A data is never cached or returned to B after logout/offline
+ok 1 - account A data is never cached or returned to B after logout/offline
+  ---
+  duration_ms: 10.945417
+  type: 'test'
+  ...
+# Subtest: activation purges every legacy MIDAS cache including private data and leaves other apps intact
+ok 2 - activation purges every legacy MIDAS cache including private data and leaves other apps intact
+  ---
+  duration_ms: 1.113208
+  type: 'test'
+  ...
+# Subtest: only known same-origin public assets use Cache Storage
+ok 3 - only known same-origin public assets use Cache Storage
+  ---
+  duration_ms: 1.422417
+  type: 'test'
+  ...
+# Subtest: static responses marked private or no-store are not cached
+ok 4 - static responses marked private or no-store are not cached
+  ---
+  duration_ms: 0.992875
+  type: 'test'
+  ...
+# Subtest: offline navigation uses only the public shell; mutation requests are not intercepted
+ok 5 - offline navigation uses only the public shell; mutation requests are not intercepted
+  ---
+  duration_ms: 0.568084
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 49.931083
+
+STDERR

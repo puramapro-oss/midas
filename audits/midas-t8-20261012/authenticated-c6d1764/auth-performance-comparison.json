@@ -1,0 +1,97 @@
+{
+  "sha": "c6d17641ab3a8680028c93d9e83613cfe9a3ca65",
+  "baseline": {
+    "source": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t1-20261012/authenticated-final/browser-runs.json",
+    "sha256": "f5efef1d6df1d55fd3fd82d1414f5e25b620cfd4bd0e5adabf1a3947a7d73db9",
+    "sha": "0c68f2aa66b38b20d79078591ae371e168d5affe",
+    "dirty": true,
+    "note": "T1 precommit run, final blobs bound by T1 input manifest. No new execution at c6d1764 claimed."
+  },
+  "projects": [
+    {
+      "name": "Desktop Chrome",
+      "browserVersion": "151.0.7922.34",
+      "samples": [
+        125,
+        122,
+        123,
+        121,
+        120,
+        120,
+        121,
+        124,
+        121,
+        121,
+        125
+      ],
+      "T8": {
+        "scope": "same process; HTTP cache disabled by safety routing; emulated device",
+        "n": 10,
+        "coldMs": 125,
+        "p50": 121,
+        "p95": 125,
+        "p99": 125
+      },
+      "T1": {
+        "scope": "same process; HTTP cache disabled by safety routing; emulated device",
+        "n": 10,
+        "coldMs": 126,
+        "p50": 125,
+        "p95": 131,
+        "p99": 131
+      },
+      "deltaMs": {
+        "coldMs": -1,
+        "p50": -4,
+        "p95": -6,
+        "p99": -6
+      },
+      "currentPageErrors": 0
+    },
+    {
+      "name": "iPhone 14",
+      "browserVersion": "26.5",
+      "samples": [
+        152,
+        133,
+        136,
+        135,
+        135,
+        134,
+        136,
+        145,
+        135,
+        136,
+        143
+      ],
+      "T8": {
+        "scope": "same process; HTTP cache disabled by safety routing; emulated device",
+        "n": 10,
+        "coldMs": 152,
+        "p50": 135,
+        "p95": 145,
+        "p99": 145
+      },
+      "T1": {
+        "scope": "same process; HTTP cache disabled by safety routing; emulated device",
+        "n": 10,
+        "coldMs": 161,
+        "p50": 138,
+        "p95": 150,
+        "p99": 150
+      },
+      "deltaMs": {
+        "coldMs": -9,
+        "p50": -3,
+        "p95": -5,
+        "p99": -5
+      },
+      "currentPageErrors": 4
+    }
+  ],
+  "limitations": [
+    "One cold sample and 10 same-process navigations; HTTP cache disabled in both protocols.",
+    "Shared Mac, no causal improvement claim; current WebKit gate failed despite recorded navigation timing.",
+    "Authenticated CPU/RSS baseline not supplied."
+  ]
+}

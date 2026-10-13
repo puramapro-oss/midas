@@ -20,7 +20,7 @@ export default function PaperTradesTable({ trades, loading, closingId, onClose, 
   return (
     <Card>
       <CardContent className="p-0">
-        <div role="region" aria-label="Historique des positions simulées" tabIndex={0} className="overflow-x-auto rounded-xl">
+        <div role="region" aria-label="Historique des positions simulées" tabIndex={0} className="relative overflow-x-auto rounded-xl">
         {loading ? (
           <div role="status" className="p-8 text-center text-white/50 flex items-center justify-center gap-2">
             <Loader2 className="size-5 animate-spin" />

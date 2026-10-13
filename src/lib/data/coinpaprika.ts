@@ -4,25 +4,11 @@
 // =============================================================================
 
 import { cacheGetOrSet } from '@/lib/cache/upstash';
+import { providerJSON, assertFinite, assertFreshTimestamp, assertText, unavailableRead, uniqueObservations } from './provider-validation';
 
 const PAPRIKA_BASE = 'https://api.coinpaprika.com/v1';
-const TIMEOUT_MS = 15000;
-
-async function paprikaFetch<T>(path: string): Promise<T | null> {
-  const ctrl = new AbortController();
-  const t = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
-  try {
-    const res = await fetch(`${PAPRIKA_BASE}${path}`, {
-      headers: { Accept: 'application/json' },
-      signal: ctrl.signal,
-    });
-    if (!res.ok) return null;
-    return (await res.json()) as T;
-  } catch {
-    return null;
-  } finally {
-    clearTimeout(t);
-  }
+async function paprikaFetch<T>(path: string, signal?: AbortSignal): Promise<T> {
+  return await providerJSON(`${PAPRIKA_BASE}${path}`, { signal }) as T;
 }
 
 export interface PaprikaTicker {
@@ -59,19 +45,39 @@ export interface PaprikaTicker {
 }
 
 export async function fetchTickers(): Promise<PaprikaTicker[]> {
-  return cacheGetOrSet(
-    'paprika:tickers',
-    async () => (await paprikaFetch<PaprikaTicker[]>('/tickers')) ?? [],
+  const data = await cacheGetOrSet(
+    'paprika:tickers:v2',
+    async (signal) => validateTickers(await paprikaFetch<PaprikaTicker[]>('/tickers', signal)),
     120,
   );
+  return validateTickers(data);
+}
+
+function validateTickers(data: PaprikaTicker[]): PaprikaTicker[] {
+  if (!Array.isArray(data)) unavailableRead('invalid_payload');
+  for (const ticker of data) {
+    assertText(ticker?.id); assertText(ticker.symbol); assertText(ticker.name);
+    assertFreshTimestamp(Date.parse(ticker.last_updated));
+    assertFinite(ticker.quotes?.USD?.price, Number.MIN_VALUE);
+    assertFinite(ticker.quotes.USD.volume_24h, 0); assertFinite(ticker.quotes.USD.market_cap, 0);
+    assertFinite(ticker.rank, 0); assertFinite(ticker.circulating_supply, 0);
+  }
+  return uniqueObservations(data, row => row.id);
 }
 
 export async function fetchTickerById(id: string): Promise<PaprikaTicker | null> {
-  return cacheGetOrSet(
-    `paprika:ticker:${id}`,
-    async () => paprikaFetch<PaprikaTicker>(`/tickers/${id}`),
+  assertText(id);
+  const data = await cacheGetOrSet(
+    `paprika:ticker:v2:${id}`,
+    async (signal) => {
+      const ticker = validateTickers([await paprikaFetch<PaprikaTicker>(`/tickers/${encodeURIComponent(id)}`, signal)])[0];
+      if (ticker.id !== id) unavailableRead('invalid_payload');
+      return ticker;
+    },
     60,
   );
+  if (data.id !== id) unavailableRead('invalid_payload');
+  return validateTickers([data])[0];
 }
 
 export interface PaprikaEvent {
@@ -86,11 +92,14 @@ export interface PaprikaEvent {
 }
 
 export async function fetchEvents(coinId: string): Promise<PaprikaEvent[]> {
-  return cacheGetOrSet(
-    `paprika:events:${coinId}`,
-    async () => (await paprikaFetch<PaprikaEvent[]>(`/coins/${coinId}/events`)) ?? [],
+  const data = await cacheGetOrSet(
+    `paprika:events:v2:${coinId}`,
+    async (signal) => paprikaFetch<PaprikaEvent[]>(`/coins/${encodeURIComponent(coinId)}/events`, signal),
     3600,
   );
+  if (!Array.isArray(data)) unavailableRead('invalid_payload');
+  for (const event of data) { assertText(event?.id); assertText(event.name); assertFinite(Date.parse(event.date)); }
+  return uniqueObservations(data, event => event.id);
 }
 
 export interface PaprikaTweet {
@@ -106,9 +115,15 @@ export interface PaprikaTweet {
 }
 
 export async function fetchTwitter(coinId: string): Promise<PaprikaTweet[]> {
-  return cacheGetOrSet(
-    `paprika:twitter:${coinId}`,
-    async () => (await paprikaFetch<PaprikaTweet[]>(`/coins/${coinId}/twitter`)) ?? [],
+  const data = await cacheGetOrSet(
+    `paprika:twitter:v2:${coinId}`,
+    async (signal) => paprikaFetch<PaprikaTweet[]>(`/coins/${encodeURIComponent(coinId)}/twitter`, signal),
     600,
   );
+  if (!Array.isArray(data)) unavailableRead('invalid_payload');
+  for (const tweet of data) {
+    assertText(tweet?.status_id); assertText(tweet.status); assertFreshTimestamp(Date.parse(tweet.date), 7 * 86400_000);
+    assertFinite(tweet.like_count, 0); assertFinite(tweet.retweet_count, 0);
+  }
+  return uniqueObservations(data, tweet => tweet.status_id);
 }

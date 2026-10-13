@@ -1,0 +1,34 @@
+{
+  "status": "PREPARATION_VALIDATED_NO_PRODUCT_TEST_RUN",
+  "checked_at_utc": "2026-10-13T01:02:40.426778+00:00",
+  "subject": "c6d17641ab3a8680028c93d9e83613cfe9a3ca65",
+  "head_unchanged": "9b2220591a67b30aebf5dd8df01cef9b1123fed6",
+  "preexisting_wip_entries_unchanged": 63,
+  "index_diff_empty": true,
+  "new_files_only_in_assigned_audit_directory": true,
+  "source_blobs_sha256_verified": 27,
+  "decimal_oracles_verified": [
+    "F01",
+    "F02",
+    "F03",
+    "F04",
+    "F05",
+    "F06",
+    "F07",
+    "F08",
+    "F09",
+    "F10"
+  ],
+  "sql_assertions_runtime": "NOT_EXECUTED",
+  "database_connections": 0,
+  "migrations_applied": 0,
+  "product_or_shared_config_files_modified": 0,
+  "note": "wip-before.index_tree records HEAD^{tree}, not an independently captured index tree; empty index diff is checked explicitly here.",
+  "artifacts_sha256": {
+    "README.md": "ada5dfe4c043008182b408784602d9330ee18ed1fe1706318f240e45f03e8d5c",
+    "fixtures.json": "50e4e63c98493b17acd0107cc165cb9dd656989f73c74fa71b80a75241472461",
+    "assertions.sql": "4a80017f76f6a0d04bf57d6e5479094213a2f43162ab44c0149c5f382685320e",
+    "source-manifest.json": "be83477c9a0568a40f00198465e4fc326a490ebd4c1c7dda97bc01cdf8faa10f",
+    "wip-before.json": "0fff09c4d5874d8af44323895fe532252cbb6b8f9770aefbf50a2a9bc6b19030"
+  }
+}

@@ -54,8 +54,8 @@ export async function analyzeCalendar(pair: string): Promise<AgentResult> {
   try {
   const coin = extractCoin(pair);
 
-  // Appel CoinMarketCal — fallback intégré dans le provider
-  const events = await getUpcomingEvents([coin]).catch(() => [] as CryptoEvent[]);
+  // A provider refusal must reach the explicit unavailable result below.
+  const events = await getUpcomingEvents([coin]);
 
   const enriched = events.map((e) => {
     const imp = assessEventImpact(e);
@@ -158,14 +158,14 @@ export async function analyzeCalendar(pair: string): Promise<AgentResult> {
   };
   } catch (error) {
     // Fail-closed sur erreur interne (donnee malformee, throw inattendu, etc.)
-    const errorMsg = error instanceof Error ? error.message : String(error);
+    const state = error && typeof error === 'object' && 'state' in error ? error.state : 'unknown';
     return {
       agent_name: 'calendar',
       signal: 'neutral',
       score: 0,
       confidence: 0,
-      reasoning: `Erreur interne analyse calendrier ${pair}: ${errorMsg}`,
-      data: { error: 'internal_error', message: errorMsg },
+      reasoning: `Source calendrier indisponible pour ${pair}; absence d'événements non démontrée.`,
+      data: { availability: 'unavailable', source: 'coinmarketcal', state, error: 'source_unavailable' },
       timestamp: new Date(),
     };
   }

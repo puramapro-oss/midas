@@ -1,6 +1,21 @@
 # Plan T1 — priorité recette MIDAS, compléments OSIRIS différés
 
-## État courant — recette Auth réelle et remise T8, 13 octobre 2026
+## État courant — correctifs T8/T5 et parcours critiques, 13 octobre 2026
+
+Priorité et détail : audits/midas-t1-20261012/CORRECTIONS-20261013.md. Cette section supersède les anciens gels et états ci-dessous.
+
+- [x] Reprendre après libération T8 explicite00:34:20UTC; recevoir e3cae31/e2decd8, QA T2–T7 exactes sans toucher leurs WIP.
+- [x] Corriger T8-AUTH-01 RSC et T8-AUTH-02 overflow; clics réels/largeurs320/390/1440 Chrome/WebKit, aucune CSP/erreur/overflow masqué.
+- [x] Corriger lecteurs/sentiment/CCXT T5 et calendar, contrats unavailable/unknown; régressions unitaires et React.
+- [x] Exécuter paper mutations/perte de réponse/rejeu/refus/SQL/export, backtest Pro positif/Free403/historique paginé/timeout, réponse A tardive native sous SW sur les deux moteurs, avec Auth/PG/Valkey jetables.
+- [x] Gates affectées et deux builds PASS; E2E498PASS/492SKIP; conserver échecs et réutiliser seulement backend7/PG29 à139intrants inchangés.
+- [x] Réconcilier344instances nommées,52équivalents bornés/40partiels/252sans nouvelle équivalence complète; aucun SKIP→PASS.
+- [ ] Livraison SHA final après GitNexus/diff/identités, puis ACK/retest indépendant T8. Référence exacte et créneau dans T1.md, pas de nouvelle session.
+- [ ] T7 après T8 : S01–04, paper/register/backtest, longs textes, keyboard/focus/zoom200% réel, bandeau/navigation mobile; NON TESTÉ visuellement de façon exhaustive.
+- [ ] Restes locaux : PM-04/BT-03 matrice complète, PM-05 expiration/bascule durant mutation, résidus T2 et26groupes du crosswalk, dettesT6 selon ownership; ne pas les classer externes.
+- [ ] OSIRIS et compléments : source/globe/spec/owner/datasets autorisés manquants; huit patches originaux et provenance immuable packages non reçus. Aucune API fournisseur requise pour recette locale. Aucun ordre réel/déploiement.
+
+## Historique — recette Auth réelle et remise T8, 13 octobre 2026
 
 Cette section prévaut sur les cases historiques ci-dessous. Rapport et commandes : audits/midas-t1-20261012/AUTH-LOCAL.md et tests/authenticated/README.md.
 

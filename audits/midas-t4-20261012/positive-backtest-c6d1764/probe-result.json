@@ -1,0 +1,154 @@
+{
+  "subject_sha": "c6d17641ab3a8680028c93d9e83613cfe9a3ca65",
+  "node": "v24.21.0",
+  "typescript": "5.9.3",
+  "zod": "4.4.3",
+  "pdf_lib": "1.17.1",
+  "scope": "offline committed-source probe; external HTTP/auth/DB/rate boundaries simulated; no E2E browser proof",
+  "checks": [
+    "real DCA + real provider parser/transport + handler + client agree with Fraction oracle",
+    "forced final liquidation variant includes both fees and adverse exit slippage",
+    "five incomplete/invalid/transport variants reject with 503 and no result",
+    "real first DCA signal invariant under complete future suffix change; next opening determines fill",
+    "same independently mapped position reconciles paper GET/JSON/CSV in gross and already-net alternatives",
+    "CSV quoting/newline round trip and spreadsheet formula neutralization",
+    "exact final close excluded by timestamp to, included by date-only to and inclusive from",
+    "DB error on same fixture gives 503 with no valid totals",
+    "actual weekly PDF generator executed on independent net record; text/render checks separate"
+  ],
+  "failures": [
+    {
+      "variant": "missing",
+      "status": 503,
+      "body": {
+        "code": "HISTORY_INCOMPLETE",
+        "error": "Historique reel insuffisant pour cette periode; aucun backtest synthetique genere"
+      }
+    },
+    {
+      "variant": "duplicate",
+      "status": 503,
+      "body": {
+        "code": "HISTORY_INCOMPLETE",
+        "error": "Historique reel insuffisant pour cette periode; aucun backtest synthetique genere"
+      }
+    },
+    {
+      "variant": "invalid-ohlc",
+      "status": 503,
+      "body": {
+        "code": "HISTORY_INCOMPLETE",
+        "error": "Historique reel insuffisant pour cette periode; aucun backtest synthetique genere"
+      }
+    },
+    {
+      "variant": "wrong-close-time",
+      "status": 503,
+      "body": {
+        "code": "HISTORY_INCOMPLETE",
+        "error": "Historique reel insuffisant pour cette periode; aucun backtest synthetique genere"
+      }
+    },
+    {
+      "variant": "transport-error",
+      "status": 503,
+      "body": {
+        "code": "HISTORY_INCOMPLETE",
+        "error": "Historique reel insuffisant pour cette periode; aucun backtest synthetique genere"
+      }
+    }
+  ],
+  "dbFailure": {
+    "status": 503,
+    "body": {
+      "code": "HISTORY_UNAVAILABLE",
+      "error": "Historique indisponible ou non vérifiable. Aucun total calculé."
+    }
+  },
+  "calls": [
+    {
+      "variant": "positive",
+      "url": "https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=4h&limit=180&endTime=1790899199999&startTime=1788307200000",
+      "method": "GET"
+    },
+    {
+      "variant": "timeout",
+      "url": "https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=4h&limit=180&endTime=1790899199999&startTime=1788307200000",
+      "method": "GET"
+    },
+    {
+      "variant": "missing",
+      "url": "https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=4h&limit=180&endTime=1790899199999&startTime=1788307200000",
+      "method": "GET"
+    },
+    {
+      "variant": "duplicate",
+      "url": "https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=4h&limit=180&endTime=1790899199999&startTime=1788307200000",
+      "method": "GET"
+    },
+    {
+      "variant": "invalid-ohlc",
+      "url": "https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=4h&limit=180&endTime=1790899199999&startTime=1788307200000",
+      "method": "GET"
+    },
+    {
+      "variant": "wrong-close-time",
+      "url": "https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=4h&limit=180&endTime=1790899199999&startTime=1788307200000",
+      "method": "GET"
+    },
+    {
+      "variant": "transport-error",
+      "url": "https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=4h&limit=180&endTime=1790899199999&startTime=1788307200000",
+      "method": "GET"
+    }
+  ],
+  "causalTrace": {
+    "baseline": [
+      {
+        "count": 51,
+        "last": 1789027200000,
+        "signal": {
+          "action": "buy",
+          "confidence": 0.6,
+          "entry_price": 100,
+          "stop_loss": 94,
+          "take_profit": 108,
+          "reasoning": "Achat DCA programmé à 100.00. RSI neutre à 50.0 → montant standard (100.00$)."
+        }
+      }
+    ],
+    "altered": [
+      {
+        "count": 51,
+        "last": 1789027200000,
+        "signal": {
+          "action": "buy",
+          "confidence": 0.6,
+          "entry_price": 100,
+          "stop_loss": 94,
+          "take_profit": 108,
+          "reasoning": "Achat DCA programmé à 100.00. RSI neutre à 50.0 → montant standard (100.00$)."
+        }
+      }
+    ]
+  },
+  "timeout": {
+    "trade": {
+      "entry_date": "2026-09-10T12:00:00.000Z",
+      "exit_date": "2026-10-02T00:00:00.000Z",
+      "side": "buy",
+      "entry_price": 102.05099999999999,
+      "exit_price": 105.947,
+      "quantity": 65.32681371732424,
+      "pnl": 240.92541964312022,
+      "pnl_pct": 3.6138812946468097,
+      "fees": 13.587846599576007,
+      "signal_confidence": 0.6,
+      "exit_reason": "timeout"
+    },
+    "finalEquity": {
+      "timestamp": 1790899200000,
+      "value": 10240.925419643121
+    }
+  }
+}

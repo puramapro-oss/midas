@@ -24,6 +24,11 @@ export function createExchangeClient(
   if (!isSupportedExchange(exchangeName)) {
     throw new Error(`Unsupported exchange: ${exchangeName}. Supported: ${SUPPORTED_EXCHANGES.join(', ')}`);
   }
+  // These adapters do not configure a spot sandbox here. Never silently fall
+  // through to a live endpoint when the caller explicitly requested testnet.
+  if (options.testnet && (exchangeName === 'kraken' || exchangeName === 'coinbase')) {
+    throw new Error('Sandbox unavailable for this exchange');
+  }
 
   const baseConfig: Record<string, unknown> = {
     apiKey: options.apiKey,

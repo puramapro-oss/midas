@@ -1,10 +1,7 @@
-// =============================================================================
-// MIDAS — CoinMarketCal Events Provider
-// Recupere les evenements crypto a venir depuis CoinMarketCal API
-// =============================================================================
-
-const COINMARKETCAL_BASE = 'https://developers.coinmarketcal.com/v1';
-const REQUEST_TIMEOUT_MS = 15000;
+// V1 retired on 2026-07-14. Never treat a retired source as an empty calendar.
+// Canonical migration: https://coinmarketcal.com/developer/docs/migration-v1
+// V2 needs a new verified contract (slugs, estimated dates, nullable tier fields).
+import { unavailableRead, assertFinite } from './provider-validation';
 
 export interface CryptoEvent {
   id: string;
@@ -20,123 +17,9 @@ export interface CryptoEvent {
   description: string;
 }
 
-interface CoinMarketCalRawEvent {
-  id: number;
-  title: { en: string };
-  coins: Array<{ id: string; symbol: string; name: string }>;
-  date_event: string;
-  categories: Array<{ id: number; name: string }>;
-  source: string;
-  is_hot: boolean;
-  vote_count: number;
-  positive_vote_count: number;
-  percentage: number;
-  description: { en: string };
-}
-
-interface CoinMarketCalResponse {
-  status: { error_code: number; error_message: string };
-  body: CoinMarketCalRawEvent[];
-}
-
-function getApiKey(): string {
-  const key = process.env.COINMARKETCAL_API_KEY;
-  if (!key) {
-    throw new Error('[MIDAS:CoinMarketCal] COINMARKETCAL_API_KEY manquante');
-  }
-  return key;
-}
-
-function mapEvent(raw: CoinMarketCalRawEvent): CryptoEvent {
-  return {
-    id: String(raw.id),
-    title: raw.title.en,
-    coins: raw.coins,
-    date_event: raw.date_event,
-    categories: raw.categories.map((c) => c.name),
-    source: raw.source,
-    is_hot: raw.is_hot,
-    vote_count: raw.vote_count,
-    positive_vote_count: raw.positive_vote_count,
-    confidence_pct: raw.percentage,
-    description: raw.description.en,
-  };
-}
-
-async function fetchCoinMarketCal<T>(
-  endpoint: string,
-  params?: Record<string, string>
-): Promise<T> {
-  const url = new URL(`${COINMARKETCAL_BASE}${endpoint}`);
-
-  if (params) {
-    Object.entries(params).forEach(([key, value]) => {
-      url.searchParams.set(key, value);
-    });
-  }
-
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
-
-  try {
-    const response = await fetch(url.toString(), {
-      headers: {
-        Accept: 'application/json',
-        'x-api-key': getApiKey(),
-      },
-      signal: controller.signal,
-    });
-
-    if (!response.ok) {
-      const body = await response.text().catch(() => 'unknown');
-      throw new Error(
-        `[MIDAS:CoinMarketCal] HTTP ${response.status} sur ${endpoint}: ${body.slice(0, 200)}`
-      );
-    }
-
-    return (await response.json()) as T;
-  } catch (error) {
-    if (error instanceof Error && error.name === 'AbortError') {
-      throw new Error(
-        `[MIDAS:CoinMarketCal] Timeout sur ${endpoint} apres ${REQUEST_TIMEOUT_MS}ms`
-      );
-    }
-    throw error;
-  } finally {
-    clearTimeout(timeout);
-  }
-}
-
-/**
- * Recupere les evenements crypto a venir.
- * Retourne une liste vide si l'API est indisponible: aucune donnee inventee.
- * @param coins - Filtrer par symboles (ex: ['BTC', 'ETH'])
- */
-export async function getUpcomingEvents(coins?: string[]): Promise<CryptoEvent[]> {
-  try {
-    const params: Record<string, string> = {
-      max: '50',
-      dateRangeStart: new Date().toISOString().split('T')[0],
-      dateRangeEnd: new Date(Date.now() + 90 * 24 * 60 * 60 * 1000)
-        .toISOString()
-        .split('T')[0],
-      showOnly: 'hot_events',
-    };
-
-    if (coins && coins.length > 0) {
-      params['coins'] = coins.join(',');
-    }
-
-    const data = await fetchCoinMarketCal<CoinMarketCalResponse>('/events', params);
-
-    if (!data.body || data.body.length === 0) {
-      return [];
-    }
-
-    return data.body.map(mapEvent);
-  } catch {
-    return [];
-  }
+/** Explicit unavailable until the V2 source/entitlement contract is integrated. */
+export async function getUpcomingEvents(_coins?: string[]): Promise<CryptoEvent[]> {
+  unavailableRead('retired_endpoint');
 }
 
 /**
@@ -147,6 +30,9 @@ export function assessEventImpact(event: CryptoEvent): {
   sentiment: 'bullish' | 'bearish' | 'neutral';
   daysUntil: number;
 } {
+  assertFinite(Date.parse(event.date_event));
+  assertFinite(event.vote_count, 0); assertFinite(event.positive_vote_count, 0); assertFinite(event.confidence_pct, 0);
+  if (event.positive_vote_count > event.vote_count || event.confidence_pct > 100) unavailableRead('invalid_payload');
   const daysUntil = Math.max(
     0,
     Math.floor(

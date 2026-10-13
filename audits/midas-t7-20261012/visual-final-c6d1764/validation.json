@@ -1,0 +1,108 @@
+{
+  "recordedAt": "2026-10-13T01:00:48.928215+00:00",
+  "subject": "c6d17641ab3a8680028c93d9e83613cfe9a3ca65",
+  "status": "PASS_DOCUMENTARY_SCOPE_AND_IDENTITIES_ONLY",
+  "sourceComparisons": [
+    {
+      "path": "src/app/dashboard/paper/page.tsx",
+      "result": "PASS_COMMITTED_BLOB_IDENTITY"
+    },
+    {
+      "path": "src/app/dashboard/paper/PaperOpenForm.tsx",
+      "result": "PASS_COMMITTED_BLOB_IDENTITY"
+    },
+    {
+      "path": "src/app/dashboard/paper/PaperTradesTable.tsx",
+      "result": "PASS_COMMITTED_BLOB_IDENTITY"
+    },
+    {
+      "path": "src/app/dashboard/paper/paper-view.ts",
+      "result": "PASS_COMMITTED_BLOB_IDENTITY"
+    },
+    {
+      "path": "src/app/dashboard/paper/paper-ui.test.tsx",
+      "result": "PASS_COMMITTED_BLOB_IDENTITY"
+    },
+    {
+      "path": "src/lib/trading/paper-outcome.ts",
+      "result": "PASS_COMMITTED_BLOB_IDENTITY"
+    },
+    {
+      "path": "src/app/register/page.tsx",
+      "result": "PASS_COMMITTED_BLOB_IDENTITY"
+    },
+    {
+      "path": "src/app/register/RegisterForm.tsx",
+      "result": "PASS_COMMITTED_BLOB_IDENTITY"
+    },
+    {
+      "path": "src/app/register/RegisterOAuth.tsx",
+      "result": "PASS_COMMITTED_BLOB_IDENTITY"
+    },
+    {
+      "path": "src/app/register/register-schema.ts",
+      "result": "PASS_COMMITTED_BLOB_IDENTITY"
+    },
+    {
+      "path": "src/components/auth/PasswordStrength.tsx",
+      "result": "PASS_COMMITTED_BLOB_IDENTITY"
+    },
+    {
+      "path": "src/components/ui/Select.tsx",
+      "result": "PASS_COMMITTED_BLOB_IDENTITY"
+    },
+    {
+      "path": "src/components/ui/Button.tsx",
+      "result": "PASS_COMMITTED_BLOB_IDENTITY"
+    },
+    {
+      "path": "src/components/ui/Card.tsx",
+      "result": "PASS_COMMITTED_BLOB_IDENTITY"
+    },
+    {
+      "path": "src/app/globals.css",
+      "result": "PASS_COMMITTED_BLOB_IDENTITY"
+    },
+    {
+      "path": "src/app/layout.tsx",
+      "result": "PASS_COMMITTED_BLOB_IDENTITY"
+    },
+    {
+      "path": "src/app/dashboard/DashboardShell.tsx",
+      "result": "PASS_COMMITTED_BLOB_IDENTITY"
+    },
+    {
+      "path": "src/app/dashboard/layout.tsx",
+      "result": "PASS_COMMITTED_BLOB_IDENTITY"
+    },
+    {
+      "path": "package.json",
+      "result": "PASS_COMMITTED_BLOB_IDENTITY"
+    },
+    {
+      "path": "package-lock.json",
+      "result": "PASS_COMMITTED_BLOB_IDENTITY"
+    }
+  ],
+  "sourceComparisonsPass": 20,
+  "productFilesChanged": false,
+  "historicalEvidenceChanged": false,
+  "browserLaunched": false,
+  "serverStarted": false,
+  "runtimeTestsRun": 0,
+  "heavyTestsRun": 0,
+  "screensDisplayed": 0,
+  "visual": "NON_TESTE",
+  "keyboard": "NON_TESTE",
+  "zoom200": "NON_TESTE",
+  "releaseOrFinalAck": false,
+  "checks": [
+    "20 exact committed blob hashes/sizes",
+    "JSON parse",
+    "git diff --check",
+    "only own dossier and BATON/task_plan changed",
+    "browser metadata probe only"
+  ],
+  "command": "python3 inline: git show/hashlib/json/scope assertions; git diff --check",
+  "precommitGraph": "detect-changes --scope staged --repo midas-t7-20261012; result in detect-staged.log; historical partial index only"
+}

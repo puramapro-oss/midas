@@ -17,7 +17,7 @@ const PAGE_SIZE = 50;
 export default function PaperTradingPage() {
   const { user, loading } = useAuth();
   if (loading && !user) return <p role="status">Vérification de la session…</p>;
-  if (!user) return <p role="alert">Session expirée. <Link href="/login" className="underline">Se reconnecter</Link></p>;
+  if (!user) return <p role="alert">Session expirée. <Link prefetch={false} href="/login" className="underline">Se reconnecter</Link></p>;
   // A different account must never inherit the previous account's data or draft.
   return <PaperWorkspace key={user.id} />;
 }
@@ -150,7 +150,7 @@ function PaperWorkspace() {
       </div>
       {(error || actionError) && <div role="alert" className="flex items-start gap-3 p-4 rounded-xl border border-amber-500/30 bg-amber-500/5 text-sm text-amber-100">
         <AlertCircle className="size-5 shrink-0" /><div>{error || actionError}
-          {sessionExpired && <Link href="/login" className="block underline mt-2">Se reconnecter</Link>}
+          {sessionExpired && <Link prefetch={false} href="/login" className="block underline mt-2">Se reconnecter</Link>}
         </div>
       </div>}
       {stale && <p role="status" className="text-sm text-amber-200">Données potentiellement périmées. Actualise avant de clôturer une position.</p>}

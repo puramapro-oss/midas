@@ -49,6 +49,18 @@ const eslintConfig = [
     files: ["tests/**/*.cjs"],
     rules: { "@typescript-eslint/no-require-imports": "off" },
   },
+  {
+    // Exact immutable T2 evidence: CommonJS is the native Node file format,
+    // as for tests/**/*.cjs above. All other checks still apply.
+    files: ["audits/midas-t2-20261012/c6-security-blobs.cjs"],
+    rules: { "@typescript-eslint/no-require-imports": "off" },
+  },
+  {
+    // Exact immutable T6 evidence: `module` is an isolated vm sandbox record,
+    // not the Next application module. Keep the producer bytes/verdict intact.
+    files: ["audits/midas-t6-20261012/consumer-audit-c6d1764/probe.mjs"],
+    rules: { "@next/next/no-assign-module-variable": "off" },
+  },
 ];
 
 export default eslintConfig;

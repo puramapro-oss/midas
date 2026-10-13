@@ -34,6 +34,7 @@ export default function BottomNav() {
           return (
             <Link
               key={item.href}
+              prefetch={false}
               href={item.href}
               aria-current={active ? 'page' : undefined}
               className="relative min-w-0 flex flex-1 flex-col items-center gap-0.5 px-1 py-1.5 rounded-lg transition-colors"

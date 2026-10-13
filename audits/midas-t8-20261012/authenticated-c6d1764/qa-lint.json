@@ -1,0 +1,166 @@
+[
+  {
+    "file": "authenticated-extension-loader.mjs",
+    "command": [
+      "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+      "node_modules/eslint/bin/eslint.js",
+      "--stdin",
+      "--stdin-filename",
+      "audits/midas-t8-20261012/authenticated-extension-loader.mjs",
+      "--format",
+      "json"
+    ],
+    "exitCode": 0,
+    "results": [
+      {
+        "filePath": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t8-20261012/authenticated-extension-loader.mjs",
+        "messages": [],
+        "suppressedMessages": [],
+        "errorCount": 0,
+        "fatalErrorCount": 0,
+        "warningCount": 0,
+        "fixableErrorCount": 0,
+        "fixableWarningCount": 0,
+        "usedDeprecatedRules": []
+      }
+    ],
+    "stderr": ""
+  },
+  {
+    "file": "authenticated-extension.mjs",
+    "command": [
+      "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+      "node_modules/eslint/bin/eslint.js",
+      "--stdin",
+      "--stdin-filename",
+      "audits/midas-t8-20261012/authenticated-extension.mjs",
+      "--format",
+      "json"
+    ],
+    "exitCode": 0,
+    "results": [
+      {
+        "filePath": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t8-20261012/authenticated-extension.mjs",
+        "messages": [
+          {
+            "ruleId": "no-console",
+            "severity": 1,
+            "message": "Unexpected console statement. Only these console methods are allowed: warn, error.",
+            "line": 74,
+            "column": 9,
+            "nodeType": "MemberExpression",
+            "messageId": "limited",
+            "endLine": 74,
+            "endColumn": 20,
+            "suggestions": [
+              {
+                "fix": {
+                  "range": [
+                    4879,
+                    4951
+                  ],
+                  "text": ""
+                },
+                "messageId": "removeConsole",
+                "data": {
+                  "propertyName": "log"
+                },
+                "desc": "Remove the console.log()."
+              }
+            ]
+          },
+          {
+            "ruleId": "no-console",
+            "severity": 1,
+            "message": "Unexpected console statement. Only these console methods are allowed: warn, error.",
+            "line": 168,
+            "column": 9,
+            "nodeType": "MemberExpression",
+            "messageId": "limited",
+            "endLine": 168,
+            "endColumn": 20,
+            "suggestions": [
+              {
+                "fix": {
+                  "range": [
+                    11012,
+                    11078
+                  ],
+                  "text": ""
+                },
+                "messageId": "removeConsole",
+                "data": {
+                  "propertyName": "log"
+                },
+                "desc": "Remove the console.log()."
+              }
+            ]
+          }
+        ],
+        "suppressedMessages": [],
+        "errorCount": 0,
+        "fatalErrorCount": 0,
+        "warningCount": 2,
+        "fixableErrorCount": 0,
+        "fixableWarningCount": 0,
+        "source": "import assert from 'node:assert/strict';\nimport { createRequire } from 'node:module';\nimport { setTimeout as delay } from 'node:timers/promises';\nimport path from 'node:path';\nimport { browserAcceptance as ownerAcceptance } from '/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/tests/authenticated/browser-acceptance.mjs';\nconst require = createRequire('/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/package.json');\nconst { chromium, webkit, devices, expect } = require('@playwright/test');\nconst base = 'https://127.0.0.1:4612';\n\nexport async function browserAcceptance(input) {\n  await ownerAcceptance(input);\n  await authenticatedExtension(input);\n}\n\nexport async function authenticatedExtension({ backend, tls, report }) {\n  report.independentT8 = [];\n  for (const [name, engine] of [['Desktop Chrome', chromium], ['iPhone 14', webkit]]) {\n    if (process.env.MIDAS_QA_FOCUS?.startsWith('webkit-') && engine !== webkit) continue;\n    const row = { name, checks: [], pageErrors: [], consoleErrors: [], externalRequests: [], failures: [] };\n    report.independentT8.push(row);\n    const browser = await engine.launch(engine === chromium ? { args: [`--ignore-certificate-errors-spki-list=${tls.spki}`] } : {});\n    try {\n      row.version = browser.version();\n      // WebKit's service-worker fetch bypasses Playwright route interception.\n      // Isolate only the delayed transport experiment, explicitly recording this\n      // limit; native SW coverage and its failed capture remain separate evidence.\n      row.serviceWorkers = process.env.MIDAS_QA_FOCUS === 'webkit-late-isolated' ? 'block' : 'allow';\n      const context = await browser.newContext({ ...devices[name], ignoreHTTPSErrors: true, locale: 'fr-FR', serviceWorkers: row.serviceWorkers });\n      context.setDefaultTimeout(15000);\n      context.setDefaultNavigationTimeout(30000);\n      await context.route('**/*', route => {\n        const url = new URL(route.request().url());\n        if (url.origin === base) return route.continue();\n        row.externalRequests.push(url.origin + url.pathname);\n        return route.abort();\n      });\n      const page = await context.newPage();\n      page.on('pageerror', error => row.pageErrors.push(error.message));\n      page.on('console', message => { if (message.type() === 'error') row.consoleErrors.push(message.text()); });\n      row.paperRequests = [];\n      page.on('request', request => { const url = new URL(request.url()); if (url.pathname === '/api/paper/trades') row.paperRequests.push(url.pathname + url.search); });\n      const call = url => page.evaluate(async url => {\n        const response = await fetch(url); return { status: response.status, body: await response.json() };\n      }, url);\n      const session = async () => {\n        const packed = (await context.cookies()).filter(c => /auth-token(?:\\.\\d+)?$/.test(c.name))\n          .sort((a, b) => a.name.localeCompare(b.name)).map(c => c.value).join('');\n        assert.ok(packed.startsWith('base64-'), 'A real local session cookie is required');\n        return JSON.parse(Buffer.from(packed.slice(7), 'base64url').toString());\n      };\n      const login = async index => {\n        await page.goto(base + '/login?next=/dashboard/paper');\n        const refuse = page.getByTestId('cookie-refuse');\n        if (index === 0) { await expect(refuse).toBeVisible(); await refuse.click(); }\n        await page.getByTestId('email-input').fill(backend.users[index].email);\n        await page.getByTestId('password-input').fill(backend.users[index].password);\n        await page.getByTestId('login-button').click();\n        await expect(page).toHaveURL(base + '/dashboard/paper');\n        await expect(page.getByTestId('paper-stat-total')).toHaveText(index ? '2' : '120');\n      };\n      const check = async (id, body) => {\n        if (process.env.MIDAS_QA_FOCUS === 'webkit-late-isolated' && id !== 'A_LATE_AFTER_B_LOGIN') {\n          row.checks.push({ id, status: 'NOT_RERUN', reason: 'Only delayed transport experiment; previous results preserved' }); return;\n        }\n        if (process.env.MIDAS_QA_FOCUS === 'webkit-diagnostics' && !['A_LATE_AFTER_B_LOGIN', 'LAYOUT_KEYBOARD_CONSOLE'].includes(id)) {\n          row.checks.push({ id, status: 'NOT_RERUN', reason: 'Unchanged PASS in independent-corrected-report.json' }); return;\n        }\n        const started = performance.now();\n        try { const detail = await body(); row.checks.push({ id, status: 'PASS', detail, elapsedMs: Math.round(performance.now() - started) }); }\n        catch (error) {\n          row.checks.push({ id, status: 'FAIL', error: error.message, elapsedMs: Math.round(performance.now() - started) }); row.failures.push(id);\n          await page.screenshot({ path: path.join(backend.directory, engine.name() + '-' + id + '-failure.png'), fullPage: true });\n        }\n        console.log('T8_INDEPENDENT_CHECK', name, id, row.checks.at(-1).status);\n      };\n      await login(0);\n      const skip = page.getByRole('button', { name: 'Passer \u2192', exact: true });\n      await expect(skip).toBeVisible(); await skip.click();\n      const affirmation = page.getByRole('dialog', { name: 'Affirmation du jour' });\n      await affirmation.getByRole('button', { name: \"J'integre\" }).click();\n      await check('A_LATE_AFTER_B_LOGIN', async () => {\n        await expect(page.locator('[data-testid^=\"paper-row-\"]')).toHaveCount(50);\n        let release;\n        const released = new Promise(resolve => { release = resolve; });\n        let captured;\n        const received = new Promise(resolve => { captured = resolve; });\n        let held = false;\n        let delivery;\n        const pattern = '**/api/paper/trades?*';\n        const handler = async route => {\n          if (held) return route.fallback();\n          held = true;\n          const response = await route.fetch();\n          const body = await response.json();\n          captured({ status: response.status(), count: body.stats?.total });\n          await released;\n          try { await route.fulfill({ response }); delivery = 'fulfilled'; }\n          catch { delivery = 'request_already_cancelled'; }\n        };\n        await context.route(pattern, handler);\n        try {\n          const next = page.getByRole('button', { name: 'Suivant', exact: true });\n          if (process.env.MIDAS_QA_FOCUS?.startsWith('webkit-')) {\n            await next.focus(); await expect(next).toBeFocused(); await page.keyboard.press('Enter');\n          } else await next.click();\n          const capturedValue = await Promise.race([received, delay(15000).then(() => { throw new Error('No actual A pagination response captured'); })]);\n          assert.deepEqual(capturedValue, { status: 200, count: 120 });\n          await page.getByTestId('user-menu-trigger').click();\n          await page.getByTestId('signout-button').click();\n          await expect(page).toHaveURL(/\\/login/);\n          await login(1);\n          release();\n          await expect.poll(() => delivery).toBeTruthy();\n          await expect(page.getByTestId('paper-stat-total')).toHaveText('2');\n          await expect(page.getByTestId('paper-stat-pnl')).toHaveText('-24,00 USDT');\n          assert.equal((await call('/api/paper/trades')).body.stats.total, 2);\n          return { source: 'real A response delayed at browser transport', activation: process.env.MIDAS_QA_FOCUS ? 'keyboard Enter' : 'click', A: 120, B: 2, delivery };\n        } finally { release(); await context.unroute(pattern, handler); }\n      });\n      // A failed prerequisite cannot turn B's assertions into misleading results.\n      if (row.failures.includes('A_LATE_AFTER_B_LOGIN')) {\n        const current = await call('/api/paper/trades');\n        if (current.status === 200 && current.body.stats?.total !== 2) {\n          await page.getByTestId('user-menu-trigger').click();\n          await page.getByTestId('signout-button').click();\n          await expect(page).toHaveURL(/\\/login/);\n          await login(1);\n        } else if (current.status !== 200) await login(1);\n      }\n      await check('B_UI_API_SQL_EXPORT', async () => {\n        const sql = await backend.admin.query(\"SELECT count(*)::int AS count, sum(CASE WHEN pnl_basis = 'gross' THEN pnl - fees ELSE pnl END)::float8 AS net FROM public.trades WHERE user_id=$1 AND is_paper_trade AND status='closed'\", [backend.users[1].id]);\n        const expected = sql.rows[0];\n        assert.deepEqual(expected, { count: 2, net: -24 });\n        const api = await call('/api/paper/trades?user_id=' + backend.users[0].id);\n        const exported = await call('/api/export/report?from=2026-10-01&to=2026-10-12');\n        assert.equal(api.status, 200); assert.equal(exported.status, 200);\n        assert.equal(api.body.stats.total, expected.count); assert.equal(api.body.stats.totalPnl, expected.net);\n        assert.equal(exported.body.summary.totalTrades, expected.count); assert.equal(exported.body.summary.netPnl, expected.net);\n        await expect(page.getByTestId('paper-stat-total')).toHaveText(String(expected.count));\n        await expect(page.getByTestId('paper-stat-pnl')).toHaveText('-24,00 USDT');\n        return { sql: expected, currency: exported.body.scope.currency, forgedAUserIgnored: true };\n      });\n      await check('SQL_FAILURE_NO_FALSE_ZERO_AND_RECOVERY', async () => {\n        await backend.admin.query('REVOKE SELECT ON public.trades FROM authenticated');\n        let failed;\n        try {\n          await page.reload();\n          await expect(page.getByRole('alert')).toBeVisible();\n          await expect(page.getByTestId('paper-stat-total')).toHaveText('\u2014');\n          await expect(page.getByTestId('paper-stat-pnl')).toHaveText('\u2014');\n          const api = await call('/api/paper/trades');\n          const exported = await call('/api/export/report?from=2026-10-01&to=2026-10-12');\n          assert.ok(api.status >= 500, 'SQL failure must not return a false API success');\n          assert.ok(exported.status >= 500, 'SQL failure must not return an empty successful export');\n          failed = { api: api.status, export: exported.status, ui: 'unavailable_not_zero' };\n        } finally { await backend.admin.query('GRANT SELECT ON public.trades TO authenticated'); }\n        await page.reload();\n        await expect(page.getByTestId('paper-stat-total')).toHaveText('2');\n        await expect(page.getByTestId('paper-stat-pnl')).toHaveText('-24,00 USDT');\n        assert.equal((await call('/api/export/report?from=2026-10-01&to=2026-10-12')).body.summary.netPnl, -24);\n        return { fault: 'temporary least-privilege denial in exclusive disposable SQL', failed, recovered: true };\n      });\n      await check('REAL_TIME_BROWSER_SESSION_ROTATION', async () => {\n        const before = await session();\n        const claims = JSON.parse(Buffer.from(before.access_token.split('.')[1], 'base64url'));\n        const waitMs = Math.max(0, (claims.exp + 32) * 1000 - Date.now());\n        assert.ok(waitMs < 160000, 'Expiry fixture unexpectedly long');\n        console.log('T8_REAL_CLOCK_WAIT', name, Math.ceil(waitMs / 1000));\n        await delay(waitMs);\n        assert.equal((await backend.request('/rest/v1/trades?select=id', { token: before.access_token })).status, 401, 'Old access JWT actually expired');\n        const api = await call('/api/paper/trades');\n        assert.equal(api.status, 200, 'Real browser session should refresh');\n        assert.equal(api.body.stats.total, 2);\n        const after = await session();\n        const afterClaims = JSON.parse(Buffer.from(after.access_token.split('.')[1], 'base64url'));\n        assert.ok(afterClaims.exp > claims.exp, 'Browser has a new real access token');\n        await page.reload();\n        await expect(page.getByTestId('paper-stat-total')).toHaveText('2');\n        return { waitedMs: waitMs, oldToken: 'expired_401', rotation: 'confirmed', api: 200, B: 2, clockMocked: false };\n      });\n      await check('LAYOUT_KEYBOARD_CONSOLE', async () => {\n        const dimensions = await page.evaluate(() => ({ width: innerWidth, scrollWidth: document.documentElement.scrollWidth }));\n        row.layout = await page.evaluate(() => ({ width: innerWidth, scrollWidth: document.documentElement.scrollWidth,\n          overflowing: [...document.querySelectorAll('body *')].map(el => ({ tag: el.tagName, testId: el.getAttribute('data-testid'),\n            class: typeof el.className === 'string' ? el.className : '', right: Math.round(el.getBoundingClientRect().right),\n            width: Math.round(el.getBoundingClientRect().width) })).filter(el => el.right > innerWidth + 1).slice(0, 30) }));\n        // Start from a visible, named control; assert real keyboard focus and activation.\n        const trigger = page.getByTestId('user-menu-trigger');\n        await trigger.focus(); await expect(trigger).toBeFocused(); await page.keyboard.press('Enter');\n        const logout = page.getByTestId('signout-button'); await expect(logout).toBeVisible();\n        await logout.focus(); await expect(logout).toBeFocused();\n        await page.screenshot({ path: path.join(backend.directory, engine.name() + '-t8-focus.png'), fullPage: true });\n        assert.ok(dimensions.scrollWidth <= dimensions.width + 1, 'Paper page horizontal overflow: ' + JSON.stringify(dimensions));\n        assert.deepEqual(row.pageErrors, [], 'No unhandled browser exception');\n        assert.deepEqual(row.externalRequests, [], 'No provider access');\n        return { dimensions, keyboard: 'named-control focus and Enter', consoleErrorsRecorded: row.consoleErrors.length };\n      });\n      row.passed = row.failures.length === 0;\n      await context.close();\n    } finally { await browser.close(); }\n  }\n  assert.ok(report.independentT8.every(row => row.passed), 'Independent T8 checks failed; see per-check evidence');\n}\n",
+        "usedDeprecatedRules": []
+      }
+    ],
+    "stderr": ""
+  },
+  {
+    "file": "authenticated-independent-entry.mjs",
+    "command": [
+      "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+      "node_modules/eslint/bin/eslint.js",
+      "--stdin",
+      "--stdin-filename",
+      "audits/midas-t8-20261012/authenticated-independent-entry.mjs",
+      "--format",
+      "json"
+    ],
+    "exitCode": 0,
+    "results": [
+      {
+        "filePath": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t8-20261012/authenticated-independent-entry.mjs",
+        "messages": [],
+        "suppressedMessages": [],
+        "errorCount": 0,
+        "fatalErrorCount": 0,
+        "warningCount": 0,
+        "fixableErrorCount": 0,
+        "fixableWarningCount": 0,
+        "usedDeprecatedRules": []
+      }
+    ],
+    "stderr": ""
+  },
+  {
+    "file": "authenticated-independent-loader.mjs",
+    "command": [
+      "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+      "node_modules/eslint/bin/eslint.js",
+      "--stdin",
+      "--stdin-filename",
+      "audits/midas-t8-20261012/authenticated-independent-loader.mjs",
+      "--format",
+      "json"
+    ],
+    "exitCode": 0,
+    "results": [
+      {
+        "filePath": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t8-20261012/authenticated-independent-loader.mjs",
+        "messages": [],
+        "suppressedMessages": [],
+        "errorCount": 0,
+        "fatalErrorCount": 0,
+        "warningCount": 0,
+        "fixableErrorCount": 0,
+        "fixableWarningCount": 0,
+        "usedDeprecatedRules": []
+      }
+    ],
+    "stderr": ""
+  }
+]

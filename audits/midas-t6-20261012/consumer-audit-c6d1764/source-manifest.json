@@ -1,0 +1,273 @@
+{
+  "audited_sha": "c6d17641ab3a8680028c93d9e83613cfe9a3ca65",
+  "captured_at": "2026-10-13T01:01:02.271346+00:00",
+  "method": "git show SHA:path; no product working-tree source used for audit",
+  "source_blobs": [
+    {
+      "path": "src/lib/ai/coordinator.ts",
+      "blob": "24f95be37061659a6305e46824e1255d3734f875",
+      "sha256": "63f7bb7bbb3f24277f2a20d35768dc8af039cd8e34a798d119518ab30ef78bd6",
+      "lines": 340
+    },
+    {
+      "path": "src/lib/ai/scoring.ts",
+      "blob": "bba86a6dd09f1b49e3817fd1bf2cfb6211deefd7",
+      "sha256": "271aff1ebf0106e2ef19df5de17dbfee8f07974f5ee54ca505b6f5f78174bdee",
+      "lines": 130
+    },
+    {
+      "path": "src/lib/ai/confluence-scoring.ts",
+      "blob": "38c77aae2309b0420a2535faa1879af5256dda6f",
+      "sha256": "078ce2cdcb66ac10b97e0cd6973e25e723fbca79e03451b0ad0d1b98ae47e556",
+      "lines": 105
+    },
+    {
+      "path": "src/lib/ai/dynamic-weighting.ts",
+      "blob": "2fe6d07e447a22ce0b30e617f0ed7d25b7e0df62",
+      "sha256": "a6c5de0ad8e7a9c7244548e245f55cc3a1bcacaf4f4683fb712cf7c11474d996",
+      "lines": 196
+    },
+    {
+      "path": "src/lib/ai/model-json.ts",
+      "blob": "a5c2d0144b19d7f43f799bc93aadbfeffe4d3711",
+      "sha256": "71e10223e88e04668b1b4f0d589e9dc2ef614754f4ce3483789cceca79337b17",
+      "lines": 114
+    },
+    {
+      "path": "src/lib/ai/claude-client.ts",
+      "blob": "6f5584730dea8a116db6d843a636503c5666c73f",
+      "sha256": "306d89a9eecf9e094446724037520665a6b0951f4b0546500d4c78a9127b157c",
+      "lines": 136
+    },
+    {
+      "path": "src/lib/ai/chat-context.ts",
+      "blob": "0118cbcae347dd51d7399829e8abae9894e65b14",
+      "sha256": "5f3856e74f379d1fb0796d23c5b0e9a0b672135ea0fa7636115b0fdc45cd3aae",
+      "lines": 40
+    },
+    {
+      "path": "src/lib/ai/model-json.test.ts",
+      "blob": "8c07501877f0d7ecb9f8cde56bd49092cd9061bc",
+      "sha256": "04bacb85169aac902c97e9d10dedb613dd5567bf890cc0e43530e43532abd5f4",
+      "lines": 50
+    },
+    {
+      "path": "src/lib/ai/claude-client.test.ts",
+      "blob": "cfb1d84eb3bb3edebb364efaae6f6a9080a500e3",
+      "sha256": "9ec41983a9e974fa49b36352165a603a7c4d95377c830a16222bcaa93f9d0499",
+      "lines": 80
+    },
+    {
+      "path": "src/lib/ai/chat-context.test.ts",
+      "blob": "4aa0bfe9ad296e07d2f7f0d78ec0072e209c44a5",
+      "sha256": "ee78d5dd07996a23bb6e81704c295289a155787f6ed975111b44621aaf949f2b",
+      "lines": 48
+    },
+    {
+      "path": "src/lib/ai/conversation-boundaries.test.ts",
+      "blob": "d6dfb15b1e8ecba411fd173d794b122655608203",
+      "sha256": "6a61fa43857d75d68d7f169e96c390eabab8b63f5c6a60da6962eb36fb9a5fad",
+      "lines": 168
+    },
+    {
+      "path": "src/lib/ai/scoring.test.ts",
+      "blob": "d9e38c04902886ce6fecfef4b8989b290909d19f",
+      "sha256": "be3606632e9287adf808c7ee95fbe276d80be5265ae2364c749af73bb2c4588c",
+      "lines": 120
+    },
+    {
+      "path": "src/lib/ai/confluence-scoring.test.ts",
+      "blob": "3b0d0359c724e9aad1182d3b3d16cd06e3009cd1",
+      "sha256": "015fb26d2a7c4e3efd6444e75fb94df13d94ff306eb1393e2cb72ebe653b8baa",
+      "lines": 63
+    },
+    {
+      "path": "src/lib/ai/coordinator-d2a-guard.test.ts",
+      "blob": "b188bac61e5964d8562cf673506e44576e7b684e",
+      "sha256": "b15791b326499921e674b8f71039efa66517d943dff325f45983371c9fc9a353",
+      "lines": 320
+    },
+    {
+      "path": "src/lib/agents/types.ts",
+      "blob": "e90b27dccbcba7b96d68f923885814ed42ff0566",
+      "sha256": "1c0719309776ba068fe1dbeccc1246a6507603e914d9164cf68a9d18cda7a9b2",
+      "lines": 66
+    },
+    {
+      "path": "src/lib/agents/agent-bus.ts",
+      "blob": "73c26c3ce7acf13d39574475e65b9610676775cf",
+      "sha256": "2237a4300dc1ee829d1489fdba89e4f6b20f0209a1c6e6acb5f238da2af1d876",
+      "lines": 120
+    },
+    {
+      "path": "src/lib/agents/agent-bus.test.ts",
+      "blob": "533ee4f09aa95fa5ed584f6492f5241f1aac1be6",
+      "sha256": "c3a3b4534116a81e4684e32c6b4fca089e4578a2bdb1d01d9b9aed98655f0ce3",
+      "lines": 200
+    },
+    {
+      "path": "src/lib/agents/calendar-agent.ts",
+      "blob": "a04b484901add001f147421075bbab31aeeab48c",
+      "sha256": "61c57dbc4b7b3e3f942332b56800205c7e9d3430330c7a79438c64383866c22f",
+      "lines": 172
+    },
+    {
+      "path": "src/lib/agents/calendar-agent.test.ts",
+      "blob": "3efdabc622fd2d00b97bff63bd09c3b919a58aae",
+      "sha256": "37163c6ded38d8021324e5dde9ef227789359f95a530e0547a0f44beebd6c6bb",
+      "lines": 135
+    },
+    {
+      "path": "src/lib/agents/macro-agent.ts",
+      "blob": "5ac26ec5afd7caca1ae5665a87bced93c26f84e0",
+      "sha256": "789db9b4405704b16cf6981f321e115e76be304673f38485120cb2479c634610",
+      "lines": 155
+    },
+    {
+      "path": "src/lib/agents/macro-agent.test.ts",
+      "blob": "7ec76f7017d9b5936c6e2a4f949624334dc5ef76",
+      "sha256": "4a91597c899d1a40f290638882e021bc39b3866c772767f44293299ee7455857",
+      "lines": 131
+    },
+    {
+      "path": "src/lib/agents/defi-agent.ts",
+      "blob": "6a594cf57852b798c0fa9f6813d7c95c0a8bc628",
+      "sha256": "ae614dbe4043624b0c14abf227e15ed3b5fc4b6bf42ddd5a7f69b08dd6ec4072",
+      "lines": 153
+    },
+    {
+      "path": "src/lib/agents/defi-agent.test.ts",
+      "blob": "45d2921e7059746034e59af739564c93ab72ad37",
+      "sha256": "1a62a49802bddcf40d7c5952bef5f23dc92eb01015de833b74d5492f54dd5320",
+      "lines": 129
+    },
+    {
+      "path": "src/lib/agents/onchain-agent.ts",
+      "blob": "910e926d51cf76899bd2bcbaaaaf1afdbd8c9f12",
+      "sha256": "176accc7a719c08c8e4672a542388cd2b2b5dbf9305488db42ecd78d25e1a882",
+      "lines": 224
+    },
+    {
+      "path": "src/lib/agents/onchain-agent-signals.ts",
+      "blob": "3b56e0ac80179818953489db2fa4f1adcd85da77",
+      "sha256": "f3860aed937121c39e97ba7a2250e1192fca12ccb345739cc764a52b18143edc",
+      "lines": 152
+    },
+    {
+      "path": "src/lib/agents/memory-agent.ts",
+      "blob": "1a5538deae057a7ff9a9684f999f19a72eabf863",
+      "sha256": "e4a9bdeb642ecc67df336199a622d0e1b82740430b99039d0e3f05f705068cc4",
+      "lines": 28
+    },
+    {
+      "path": "src/lib/agents/memory-agent.test.ts",
+      "blob": "647405f62fbbd45d60fec7cbc1883ca114fe9573",
+      "sha256": "e2320da9dcb23b4200947ef3fd35c6ed00e98b67d158aa2e4cc0eb6e47da1487",
+      "lines": 36
+    },
+    {
+      "path": "src/lib/agents/memory-history.ts",
+      "blob": "db8d77872fec7497ce351bd9ebbdf90f62b0a8ab",
+      "sha256": "5b1083a065ae885146cbf3b3fa9f48e93f54f0f995f92cf51a470065135b6031",
+      "lines": 36
+    },
+    {
+      "path": "src/lib/agents/memory-history.test.ts",
+      "blob": "0686601fa19affc89d0309ee6cc4b33b1229fdc5",
+      "sha256": "28ff31e29eaed41317cdad32bdc0fe89fe0b93ba9bf1e0d939a05ffdafe4d871",
+      "lines": 27
+    },
+    {
+      "path": "src/lib/agents/sentiment-agent.ts",
+      "blob": "2518d1bca32281796548ad7f8756c75738c1fa0a",
+      "sha256": "5d3e366da1671767c02df43424b0a538316bfbf02b2960a5a6798b497d71d523",
+      "lines": 257
+    },
+    {
+      "path": "src/app/api/chat/route.ts",
+      "blob": "fb502beee5add2de688e2ed11043687da1b7b7e4",
+      "sha256": "b6f2cac9f0d1c1139ac34fbc59772474a46aeebd8e67d6a32a8816995410f1b7",
+      "lines": 208
+    },
+    {
+      "path": "src/app/api/partner/coach/route.ts",
+      "blob": "1b3e3a08a6f97a3373f98a4269b9fdfe05b49f07",
+      "sha256": "013a59f93378ebe765c527c208146d6a6f1dbcb30ecae10becfb61fac85d0366",
+      "lines": 136
+    },
+    {
+      "path": "src/app/api/agents/run/route.ts",
+      "blob": "e4ae228509776254d87d3f97497afee22ac9a259",
+      "sha256": "d66e6a82ba9698176991df4bf38279b103ddabb60924f35f09cd35989dd2ec86",
+      "lines": 281
+    },
+    {
+      "path": "src/app/api/agents/status/route.ts",
+      "blob": "342c50bd62bfaa7e0eba2de17f33fcfe9c9fec48",
+      "sha256": "a319e290abdebfd4315f5920688363bffd9fe683c34fd004d2027cc6bad52caf",
+      "lines": 48
+    },
+    {
+      "path": "src/app/api/analysis/coordinator/route.ts",
+      "blob": "7136ecd260c1b479ce5d496a300ac1320ab96f87",
+      "sha256": "709b699fdf2da52b7304ab7868e6b989b0747fb7bbb36e9444bf860e6b0d4e2d",
+      "lines": 90
+    },
+    {
+      "path": "src/app/api/cron/deep-analysis/route.ts",
+      "blob": "9e77934896104be7dee7fc1d6b4b4836a3115f38",
+      "sha256": "3be4e1ec180fc0e3a9148180dc39b001c2f1c19f51a898ca3892ba4c6c4da4ad",
+      "lines": 82
+    },
+    {
+      "path": "src/lib/signals/generate-verified-signal.ts",
+      "blob": "4cdba62b7c89f03529045934dfb65c81412463d8",
+      "sha256": "e76479ecd29204eabb03badbbd1c7cd9b0511109fab4be5db3887be5ddef235d",
+      "lines": 59
+    },
+    {
+      "path": "src/app/api/legal/my-data/route.ts",
+      "blob": "ade9337b0fecf5e67e0b2220f94c75bd9616ebd0",
+      "sha256": "2721e6b5b1f65770c403f49fc3df1ed39c57cf3ba0c3ad9505908de737d9225f",
+      "lines": 139
+    },
+    {
+      "path": "src/middleware.ts",
+      "blob": "ffae9f7179c8e9a2c78267c5bf737f0e975bf5c9",
+      "sha256": "dac7c4a486947c1a2e3aaa83343d3d1706c09fed8ebf519bb6c2618d118a9a69",
+      "lines": 199
+    }
+  ],
+  "coordination_readonly": [
+    {
+      "path": "/Users/matissdornier/purama/AGENTS.md",
+      "sha256": "df217ec3e11b3590ec1ef9f6a41fd5428af95fee4616be059cab66470d049fa8",
+      "note": "Coordination snapshot only; may change while T1 assembles"
+    },
+    {
+      "path": "/Users/matissdornier/purama/POLITIQUE-GLOBALE.md",
+      "sha256": "6efa04c45fa62cf5395ce4301fd077dda7c2a6b4550dde37d21229b34a0034ea",
+      "note": "Coordination snapshot only; may change while T1 assembles"
+    },
+    {
+      "path": "/Users/matissdornier/purama/LOCKS.md",
+      "sha256": "27a5188ef5b47e544d31332ce8be54b6fcfd2f085dbba84a886ec3324375d7fd",
+      "note": "Coordination snapshot only; may change while T1 assembles"
+    },
+    {
+      "path": "/Users/matissdornier/purama/midas/OWNERSHIP-MIDAS-T1-20261012.md",
+      "sha256": "c5e00282a62b5a781ad6ecd44a4c319ea0cb44e25147a1ef1c33213e4c021bb8",
+      "note": "Coordination snapshot only; may change while T1 assembles"
+    },
+    {
+      "path": "/Users/matissdornier/purama/.coord/handoffs/MIDAS-T1-20261012/T1.md",
+      "sha256": "733f0c9c4a1a7ac3a7594052ef2fa317ad922eb74458676544bd016b3e939ff7",
+      "note": "Coordination snapshot only; may change while T1 assembles"
+    },
+    {
+      "path": "/Users/matissdornier/purama/.coord/handoffs/MIDAS-T1-20261012/T5.md",
+      "sha256": "3ac30668f705a537d0bb1604f3aa842a59c3351ab19ab853d772564b2e1f4d1d",
+      "note": "Coordination snapshot only; may change while T1 assembles"
+    }
+  ]
+}

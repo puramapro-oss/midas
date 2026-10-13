@@ -29,3 +29,25 @@ export function assertFreshTimestamp(ms: number, maxAgeMs = 300_000, now = Date.
 export function assertDecimal(value: unknown): asserts value is string {
   if (typeof value !== 'string' || !/^\d+(?:\.\d+)?$/.test(value) || !Number.isFinite(Number(value))) throw Error('Invalid provider decimal');
 }
+
+/** A semantic refusal is not an empty successful observation. No provider text. */
+export function unavailableRead(reason: 'not_configured' | 'invalid_payload' | 'pending_result' | 'incomplete_result' | 'retired_endpoint', state: 'failed' | 'unknown' = 'failed'): never {
+  const now = Date.now();
+  throw new ProviderReadError({ state, reason, phases: [state], status: 0, body: null, attempts: 0, started_at: now, completed_at: now });
+}
+
+export function assertText(value: unknown): asserts value is string {
+  if (typeof value !== 'string' || !value.trim()) unavailableRead('invalid_payload');
+}
+
+/** Exact duplicate IDs coalesce; contradictory observations never overwrite. */
+export function uniqueObservations<T>(items: T[], identity: (item: T) => string): T[] {
+  const byId = new Map<string, T>();
+  for (const item of items) {
+    const id = identity(item); assertText(id);
+    const previous = byId.get(id);
+    if (previous && JSON.stringify(previous) !== JSON.stringify(item)) unavailableRead('invalid_payload');
+    byId.set(id, item);
+  }
+  return [...byId.values()];
+}

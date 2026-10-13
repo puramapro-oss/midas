@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import { chromium, webkit, devices, expect } from '@playwright/test';
+import { criticalJourneys } from './critical-journeys.mjs';
 
 const base = 'https://127.0.0.1:4612';
-export async function browserAcceptance({ backend, tls, report }) {
+export async function browserAcceptance({ backend, tls, report, fixtures, redis, barrier }) {
   for (const [name, engine] of [['Desktop Chrome', chromium], ['iPhone 14', webkit]]) {
     const row = { name, browser: engine.name(), pageErrors: [], consoleErrors: [], externalRequests: [], responses: [], requestFailures: [], scripts: [], samples: [] };
     report.projects.push(row);
@@ -78,6 +79,11 @@ export async function browserAcceptance({ backend, tls, report }) {
       assert.equal(created.status, 201); const missionId = created.body.mission.id;
       assert.deepEqual(created.body.mission.participantIds, [backend.users[0].id]);
       await page.screenshot({ path: path.join(backend.directory, engine.name() + '-paper.png'), fullPage: true });
+      await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
+      row.nativeServiceWorker = await page.evaluate(() => ({ controller: navigator.serviceWorker.controller.scriptURL }));
+      const lateA = barrier.arm('GET', '/api/paper/trades?offset=50&limit=50');
+      await page.getByRole('button', { name: 'Précédent' }).click();
+      const heldA = await lateA.held; assert.equal(heldA.status, 200); assert.equal(heldA.body.stats.total, 120);
       // Real UI logout; refresh token retained only in memory to prove revocation.
       const cookies = await context.cookies();
       const packed = cookies.filter(cookie => /auth-token(?:\.\d+)?$/.test(cookie.name)).sort((a, b) => a.name.localeCompare(b.name)).map(cookie => cookie.value).join('');
@@ -94,8 +100,16 @@ export async function browserAcceptance({ backend, tls, report }) {
       assert.equal(revoked.status, 400); row.uiLogoutRevoked = true;
       await login(1);
       console.log('LOCAL_AUTH_LOGIN_B_PASS', name);
+      lateA.release();
+      await expect.poll(() => barrier.observations.at(-1)?.outcome).toMatch(/DELIVERED_AFTER_RELEASE|CANCELLED_BEFORE_DELIVERY/);
+      row.nativeServiceWorker.lateAOutcome = barrier.observations.at(-1).outcome;
       await expect(page.getByTestId('paper-stat-pnl')).toContainText('24,00 USDT');
       assert.equal((await call('/api/paper/trades')).body.stats.total, 2);
+      const privateCache = await page.evaluate(async () => {
+        const urls = []; for (const key of await caches.keys()) for (const request of await (await caches.open(key)).keys()) urls.push(new URL(request.url).pathname);
+        return urls.filter(url => url.startsWith('/api/') || url.startsWith('/auth/') || url.startsWith('/rest/'));
+      });
+      assert.deepEqual(privateCache, []); row.nativeServiceWorker.privateCache = privateCache;
       const bReport = await call('/api/export/report?from=2026-10-01&to=2026-10-12');
       assert.equal(bReport.body.summary.netPnl, -24); row.authenticatedApi.B = 2;
       const act = action => call(`/api/entraide/missions/${missionId}/actions`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action }) });
@@ -117,6 +131,27 @@ export async function browserAcceptance({ backend, tls, report }) {
       await context.unroute('**/auth/v1/logout*');
       await login(1);
       row.profileLogoutDuringAuthOutage = { localAccessDenied: true, recoveredByRealLogin: true, serverRevocation: 'NOT_PROVEN_OFFLINE' };
+      // Verify actual client navigations, not only direct document requests.
+      await page.setViewportSize({ width: 1440, height: 1000 });
+      row.shellNavigation = [];
+      for (const target of ['/dashboard/alerts', '/dashboard/backtesting', '/dashboard/settings', '/dashboard/paper']) {
+        await page.getByTestId('sidebar').locator(`a[href="${target}"]`).click();
+        await expect(page).toHaveURL(base + target);
+        row.shellNavigation.push(target);
+      }
+      // The URL changes before the client navigation has rendered. Wait for
+      // its real data before starting the separate document/layout checks.
+      await expect(page.getByTestId('paper-stat-total')).toHaveText('2');
+      row.paperLayout = [];
+      for (const width of [320, 390, 1440]) {
+        await page.setViewportSize({ width, height: 900 }); await page.goto(base + '/dashboard/paper');
+        await expect(page.getByTestId('paper-table')).toBeVisible();
+        const region = page.getByRole('region', { name: 'Historique des positions simulées' }); await region.focus();
+        const metrics = await page.evaluate(() => ({ viewport: innerWidth, document: document.documentElement.scrollWidth }));
+        row.paperLayout.push(metrics); assert.ok(metrics.document <= metrics.viewport, JSON.stringify(metrics));
+        if (width === 390) await page.screenshot({ path: path.join(backend.directory, engine.name() + '-paper-390.png'), fullPage: true });
+      }
+      await page.setViewportSize(devices[name].viewport);
       for (let run = 0; run < 11; run++) {
         const started = performance.now();
         await page.goto(base + '/dashboard/paper', { waitUntil: 'domcontentloaded' });
@@ -124,9 +159,14 @@ export async function browserAcceptance({ backend, tls, report }) {
         row.samples.push(Math.round(performance.now() - started));
       }
       // Normal links still work after removing speculative viewport preloads.
+      await criticalJourneys({ page, backend, fixtures, redis, row, call, barrier });
       await page.goto(base);
       await page.locator('a[href="/register"]').first().click();
       await expect(page).toHaveURL(base + '/register');
+      for (const target of ['/legal/cgu', '/legal/cgv', '/legal/privacy', '/login']) {
+        await page.goto(base + '/register');
+        await page.locator(`a[href="${target}"]`).first().click(); await expect(page).toHaveURL(base + target);
+      }
       await page.goto(base);
       await page.locator('a[href="/legal/disclaimer"]').first().click();
       await expect(page).toHaveURL(base + '/legal/disclaimer');

@@ -1,0 +1,2 @@
+"id","pair","side","strategy","quantity_base","quote_amount_USDT","entry_price_USDT","exit_price_USDT","recorded_pnl_USDT","pnl_basis","gross_pnl_USDT","fees_USDT","net_pnl_USDT","status","exchange","created_at_UTC","updated_at_UTC","closed_at_UTC"
+"00000000-0000-4000-8000-000000000044","BTC/USDT","buy","dca","65.32681371732434","6666.666666666667","102.051","107.099973225","316.17016666666666","net","329.8333333333333","13.663166666666667","316.17016666666666","closed","synthetic-audit","2026-09-10T12:00:00.000Z","2026-10-02T00:00:00.000Z","2026-10-02T00:00:00.000Z"

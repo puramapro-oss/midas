@@ -1,0 +1,36 @@
+[
+  {
+    "file": "audits/midas-t8-20261012/authenticated-validation.py",
+    "check": "Python AST parse",
+    "status": "PASS"
+  },
+  {
+    "file": "audits/midas-t8-20261012/classify-historical-skips.py",
+    "check": "Python AST parse",
+    "status": "PASS"
+  },
+  {
+    "file": "audits/midas-t8-20261012/authenticated-extension-loader.mjs",
+    "check": "Node24 --check",
+    "exitCode": 0,
+    "stderr": ""
+  },
+  {
+    "file": "audits/midas-t8-20261012/authenticated-extension.mjs",
+    "check": "Node24 --check",
+    "exitCode": 0,
+    "stderr": ""
+  },
+  {
+    "file": "audits/midas-t8-20261012/authenticated-independent-entry.mjs",
+    "check": "Node24 --check",
+    "exitCode": 0,
+    "stderr": ""
+  },
+  {
+    "file": "audits/midas-t8-20261012/authenticated-independent-loader.mjs",
+    "check": "Node24 --check",
+    "exitCode": 0,
+    "stderr": ""
+  }
+]

@@ -1,0 +1,51 @@
+{
+  "startedAt": "2026-10-13T00:13:50.202Z",
+  "sha": "c6d17641ab3a8680028c93d9e83613cfe9a3ca65",
+  "dirty": false,
+  "mode": "production",
+  "node": "v24.21.0",
+  "versions": {
+    "auth": "v2.197.0",
+    "postgres": "postgres (PostgreSQL) 18.4 (Homebrew)",
+    "postgrest": "PostgREST 16.2"
+  },
+  "migrations": [
+    "002_exchange_connections_midas_schema.sql",
+    "007_trade_execution_intents.sql",
+    "008_security_hardening.sql",
+    "010_paper_trade_atomic_quota.sql",
+    "011_midas_m3_risk_hardening.sql",
+    "20261011153000_atomic_paper_execution.sql",
+    "20261011194000_atomic_paper_observation.sql",
+    "20261012010000_paper_admission_guards.sql",
+    "migrations/v7.0-entraide.sql",
+    "20261013010000_authenticated_permissions.sql"
+  ],
+  "projects": [],
+  "buildId": "rIZf3TaNopbWKVofljg8A",
+  "independentT8": [
+    {
+      "name": "Desktop Chrome",
+      "checks": [
+        {
+          "id": "A_LATE_AFTER_B_LOGIN",
+          "status": "FAIL",
+          "error": "locator.click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Suivant', exact: true })\n    - locator resolved to <button class=\"rounded-lg border border-white/20 px-4 py-2 disabled:opacity-50\">Suivant</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div data-testid=\"cookie-banner\" class=\"fixed bottom-0 left-0 right-0 z-[9998] p-4 sm:p-6\">…</div> intercepts pointer events\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div data-testid=\"cookie-banner\" class=\"fixed bottom-0 left-0 right-0 z-[9998] p-4 sm:p-6\">…</div> intercepts pointer events\n    - retrying click action\n      - waiting 100ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div data-testid=\"cookie-banner\" class=\"fixed bottom-0 left-0 right-0 z-[9998] p-4 sm:p-6\">…</div> intercepts pointer events\n    - retrying click action\n      - waiting 500ms\n    26 × waiting for element to be visible, enabled and stable\n       - element is visible, enabled and stable\n       - scrolling into view if needed\n       - done scrolling\n       - <div class=\"fixed inset-0 z-[9999] flex items-center justify-center bg-black/60 backdrop-blur-sm px-4\">…</div> intercepts pointer events\n     - retrying click action\n       - waiting 500ms\n",
+          "elapsedMs": 15003
+        }
+      ],
+      "pageErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+        "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+      ],
+      "externalRequests": [],
+      "failures": [
+        "A_LATE_AFTER_B_LOGIN"
+      ],
+      "version": "151.0.7922.34"
+    }
+  ],
+  "passed": false,
+  "failure": "locator.fill: Timeout 15000ms exceeded.\nCall log:\n  - waiting for getByTestId('email-input')\n\n    at login (/Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/authenticated-extension.mjs:48:47)\n    at async authenticatedExtension (/Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/authenticated-extension.mjs:101:58)\n    at async file:///Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/tests/authenticated/run-local.mjs:68:3"
+}

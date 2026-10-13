@@ -1,0 +1,20 @@
+{
+  "at": "2026-10-13T00:28:28.484084+00:00",
+  "subjectSha": "c6d17641ab3a8680028c93d9e83613cfe9a3ca65",
+  "buildId": "99FdrUBsoVyv4rYsXh-Zc",
+  "processes": [
+    {
+      "port": 4611,
+      "pid": 19640,
+      "command": "19640 19639 next-server (v16.3.5)",
+      "cwd": "p19640\nfcwd\nn/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012"
+    },
+    {
+      "port": 4612,
+      "pid": 19639,
+      "command": "19639 19635 node tests/midasquota/local-https.mjs",
+      "cwd": "p19639\nfcwd\nn/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012"
+    }
+  ],
+  "firstAttempt": "ps read EPERM under sandbox; read-only retry"
+}

@@ -1,0 +1,39 @@
+{
+  "at": "2026-10-13T00:34:20.546162+00:00",
+  "ports": {
+    "4611": {
+      "exitCode": 1,
+      "listeners": ""
+    },
+    "4612": {
+      "exitCode": 1,
+      "listeners": ""
+    },
+    "4643": {
+      "exitCode": 1,
+      "listeners": ""
+    },
+    "4644": {
+      "exitCode": 1,
+      "listeners": ""
+    },
+    "4645": {
+      "exitCode": 1,
+      "listeners": ""
+    },
+    "5643": {
+      "exitCode": 1,
+      "listeners": ""
+    },
+    "55439": {
+      "exitCode": 1,
+      "listeners": ""
+    },
+    "4717": {
+      "exitCode": 1,
+      "listeners": ""
+    }
+  },
+  "heavySlot": "T8_RELEASED",
+  "note": "Owned runtimes stopped themselves; no foreign process stopped"
+}

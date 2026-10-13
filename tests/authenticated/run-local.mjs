@@ -13,6 +13,11 @@ import { localRuntimeEnvironment } from '../midasquota/local-runtime.mjs';
 import { localChildReadiness } from '../midasquota/local-https-readiness.mjs';
 import { localRedirectHeaders, localTlsFixture } from '../midasquota/local-tls-fixture.mjs';
 import { browserAcceptance } from './browser-acceptance.mjs';
+import { startValkey } from './valkey.mjs';
+import market from './market-fixture.cjs';
+import { responseBarrier } from './response-barrier.mjs';
+import positiveFixture from '../../audits/midas-t4-20261012/positive-backtest-c6d1764/fixture.json' with { type: 'json' };
+import { historicalFixtureResponse } from '../../audits/midas-t4-20261012/positive-backtest-c6d1764/history-response.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 assert.ok(process.argv.slice(2).every(value => value === '--dev'), 'Only optional --dev supported');
@@ -23,14 +28,17 @@ const caPath = path.join(backend.directory, 'local-public-ca.pem');
 const report = { startedAt: new Date().toISOString(), sha: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(),
   dirty: Boolean(execFileSync('git', ['status', '--porcelain'], { cwd: root, encoding: 'utf8' }).trim()),
   mode: development ? 'development-not-build-proof' : 'production', node: process.version, versions: backend.versions,
-  migrations: [...backend.migrations, 'migrations/v7.0-entraide.sql', '20261013010000_authenticated_permissions.sql'], projects: [] };
+  migrations: [...backend.migrations, 'migrations/v7.0-entraide.sql', '20261013010000_authenticated_permissions.sql'], projects: [], upstreamErrors: [] };
 const environment = mode => ({ ...localRuntimeEnvironment(process.env, mode), MIDAS_LOCAL_AUTH: '1',
+  MIDAS_LOCAL_MARKET_FIXTURES: '1', UPSTASH_REDIS_REST_URL: 'https://127.0.0.1:4612/redis',
   NEXT_PUBLIC_SUPABASE_URL: 'https://127.0.0.1:4612', NEXT_PUBLIC_SUPABASE_ANON_KEY: backend.anonKey,
   SUPABASE_SERVICE_ROLE_KEY: backend.serviceKey, NODE_EXTRA_CA_CERTS: caPath });
 const sensitive = [backend.anonKey, backend.serviceKey, ...backend.users.map(user => user.password)];
 const sanitize = value => sensitive.reduce((value, secret) => value.replaceAll(secret, '[ephemeral-redacted]'), String(value))
   .replace(/eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/g, '[jwt-redacted]');
-let child; let server; let logs = ''; let readiness;
+let child; let server; let logs = ''; let readiness; let redis;
+const fixtures = { mode: 'available', reads: [] };
+const barrier = responseBarrier();
 function launch(command) {
   const args = ['node_modules/next/dist/bin/next', command, ...(command === 'build' ? [] : ['--hostname', '127.0.0.1', '--port', '4611'])];
   const process = spawn(globalThis.process.execPath, args, { cwd: root, env: environment(command), stdio: ['ignore', 'pipe', 'pipe'] });
@@ -38,6 +46,8 @@ function launch(command) {
   return process;
 }
 try {
+  redis = await startValkey(process.env.MIDAS_VALKEY_DIRECTORY, backend.directory);
+  report.versions.valkey = redis.version;
   const tls = localTlsFixture({ PATH: process.env.PATH });
   await writeFile(caPath, tls.cert, { flag: 'wx', mode: 0o600 });
   console.log('LOCAL_AUTH_BACKEND_READY');
@@ -48,16 +58,35 @@ try {
     report.buildId = (await readFile(path.join(root, '.next/BUILD_ID'), 'utf8')).trim();
     console.log('LOCAL_AUTH_BUILD_PASS');
   }
-  server = https.createServer({ key: tls.key, cert: tls.cert }, (request, response) => {
+  server = https.createServer({ key: tls.key, cert: tls.cert }, async (request, response) => {
     if (request.headers.host !== '127.0.0.1:4612' || !request.url?.startsWith('/') || request.url.startsWith('//')) { response.writeHead(400).end(); return; }
+    if (request.url === '/redis' || request.url === '/redis/pipeline') { void redis.handle(request, response); return; }
+    if (request.url.startsWith('/market-fixture/api/v3/')) {
+      if (request.method !== 'GET') { response.writeHead(405).end(); return; }
+      const url = new URL(request.url.slice('/market-fixture'.length), 'https://api.binance.com');
+      let result;
+      if (fixtures.mode === 'positive') {
+        try {
+          const pinned = historicalFixtureResponse(url, { method: request.method }, positiveFixture);
+          result = pinned ? { status: pinned.status, body: await pinned.json() } : null;
+        } catch { result = { status: 400, body: { code: 'PINNED_FIXTURE_MISMATCH' } }; }
+      } else result = market.marketFixture(url, Date.now(), fixtures.mode);
+      fixtures.reads.push({ path: url.pathname, query: url.search, mode: fixtures.mode, status: result?.status ?? 404 });
+      response.writeHead(result?.status ?? 404, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }).end(JSON.stringify(result?.body ?? null)); return;
+    }
     const isBackend = request.url.startsWith('/auth/v1/') || request.url.startsWith('/rest/v1/');
     if (!isBackend && !readiness?.isReady()) { response.writeHead(503).end(); return; }
     const upstream = http.request({ hostname: '127.0.0.1', port: isBackend ? 4643 : 4611, method: request.method,
       path: request.url, headers: { ...request.headers, ...(isBackend ? { host: '127.0.0.1:4643' } : {}),
         'x-forwarded-proto': 'https', 'x-forwarded-host': '127.0.0.1:4612' } }, result => {
-      response.writeHead(result.statusCode ?? 502, localRedirectHeaders(result.headers)); result.pipe(response);
+      const headers = localRedirectHeaders(result.headers);
+      if (barrier.intercept(request, response, result, headers)) return;
+      response.writeHead(result.statusCode ?? 502, headers); result.pipe(response);
     });
-    upstream.on('error', () => { if (!response.headersSent) response.writeHead(502); response.end(); });
+    upstream.on('error', error => {
+      report.upstreamErrors.push({ path: new URL(request.url, 'https://127.0.0.1:4612').pathname, code: error.code ?? 'UNKNOWN', at: new Date().toISOString() });
+      if (!response.headersSent) response.writeHead(502); response.end();
+    });
     request.on('aborted', () => upstream.destroy()); request.pipe(upstream);
   });
   server.listen(4612, '127.0.0.1'); await once(server, 'listening');
@@ -65,7 +94,9 @@ try {
   const deadline = Date.now() + 60000;
   while (!readiness.isReady() && Date.now() < deadline && child.exitCode === null) await delay(100);
   assert.equal(readiness.isReady(), true, 'Owned app readiness');
-  await browserAcceptance({ backend, tls, report });
+  await browserAcceptance({ backend, tls, report, fixtures, redis, barrier });
+  assert.equal(redis.stats.rejectedRequests, 0, 'No unsupported Redis operation');
+  assert.ok(redis.stats.errors.every(error => error.command.toLowerCase() === 'evalsha' && /NOSCRIPT/.test(error.message)), 'Only native initial script-cache miss may recover via EVAL');
   report.passed = true;
 } catch (error) {
   report.passed = false; report.failure = sanitize(error.stack ?? error.message);
@@ -75,6 +106,11 @@ try {
   if (child?.exitCode === null && child?.signalCode === null) { const exited = once(child, 'exit'); child.kill('SIGTERM'); await exited; }
   if (server) { server.closeAllConnections(); await new Promise(resolve => server.close(resolve)); }
   await backend.stop();
+  await redis?.stop();
+  report.syntheticMarket = fixtures;
+  report.responseBarriers = barrier.observations;
+  report.backtestRequests = barrier.requests;
+  report.realValkey = redis?.stats;
   await writeFile(path.join(backend.directory, 'next.log'), logs, { flag: 'wx', mode: 0o600 });
   await writeFile(path.join(backend.directory, 'report.json'), sanitize(JSON.stringify(report, null, 2)) + '\n', { flag: 'wx' });
   console.log(JSON.stringify({ passed: report.passed, report: path.join(backend.directory, 'report.json'), log: path.join(backend.directory, 'next.log') }));

@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: reproduces 008 missing billing column; additive correction preserves normal profile updates
+ok 1 - reproduces 008 missing billing column; additive correction preserves normal profile updates
+  ---
+  duration_ms: 1632.826541
+  type: 'test'
+  ...
+# Subtest: PostgreSQL oracle matches A/B mixed gross/net fixtures exactly
+ok 2 - PostgreSQL oracle matches A/B mixed gross/net fixtures exactly
+  ---
+  duration_ms: 0.802958
+  type: 'test'
+  ...
+# Subtest: real JWT and PostgREST RLS isolate A/B; anonymous access sees no private row
+ok 3 - real JWT and PostgREST RLS isolate A/B; anonymous access sees no private row
+  ---
+  duration_ms: 10.980833
+  type: 'test'
+  ...
+# Subtest: profile billing/role escalation denied; owner deletion and trade mutations have no effect
+ok 4 - profile billing/role escalation denied; owner deletion and trade mutations have no effect
+  ---
+  duration_ms: 10.600958
+  type: 'test'
+  ...
+# Subtest: mission creation and CAS preserve metadata and deny direct authenticated RPC
+ok 5 - mission creation and CAS preserve metadata and deny direct authenticated RPC
+  ---
+  duration_ms: 10.311584
+  type: 'test'
+  ...
+# Subtest: mission transaction rolls back a forced participant insertion failure
+ok 6 - mission transaction rolls back a forced participant insertion failure
+  ---
+  duration_ms: 1.039042
+  type: 'test'
+  ...
+# Subtest: real expiry denies JWT, refresh restores access, then server logout invalidates refresh
+ok 7 - real expiry denies JWT, refresh restores access, then server logout invalidates refresh
+  ---
+  duration_ms: 150991.681666
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 152880.927333

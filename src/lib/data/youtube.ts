@@ -3,8 +3,10 @@
 // Recupere les videos crypto tendances via YouTube Data API v3
 // =============================================================================
 
+import { providerJSON, assertText, assertDecimal, assertFreshTimestamp, unavailableRead, uniqueObservations } from './provider-validation';
+
 const YOUTUBE_BASE = 'https://www.googleapis.com/youtube/v3';
-const REQUEST_TIMEOUT_MS = 15000;
+
 const DEFAULT_MAX_RESULTS = 20;
 
 export interface CryptoVideo {
@@ -56,7 +58,7 @@ interface YouTubeVideoStatsResponse {
 function getApiKey(): string {
   const key = process.env.YOUTUBE_API_KEY;
   if (!key) {
-    throw new Error('[MIDAS:YouTube] YOUTUBE_API_KEY manquante');
+    unavailableRead('not_configured');
   }
   return key;
 }
@@ -72,38 +74,12 @@ async function fetchYouTube<T>(
     url.searchParams.set(key, value);
   });
 
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
-
-  try {
-    const response = await fetch(url.toString(), {
-      headers: { Accept: 'application/json' },
-      signal: controller.signal,
-    });
-
-    if (!response.ok) {
-      const body = await response.text().catch(() => 'unknown');
-      throw new Error(
-        `[MIDAS:YouTube] HTTP ${response.status} sur ${endpoint}: ${body.slice(0, 200)}`
-      );
-    }
-
-    return (await response.json()) as T;
-  } catch (error) {
-    if (error instanceof Error && error.name === 'AbortError') {
-      throw new Error(
-        `[MIDAS:YouTube] Timeout sur ${endpoint} apres ${REQUEST_TIMEOUT_MS}ms`
-      );
-    }
-    throw error;
-  } finally {
-    clearTimeout(timeout);
-  }
+  return await providerJSON(url.toString(), { headers: { Accept: 'application/json' } }) as T;
 }
 
 /**
  * Recupere les videos crypto tendances depuis YouTube.
- * Fallback vers un tableau vide si l'API est indisponible.
+ * Échantillon borné de la première page, pas un inventaire exhaustif. Une panne rejette.
  * @param query - Terme de recherche (defaut: 'crypto trading analysis')
  * @param maxResults - Nombre max de resultats (defaut: 20)
  */
@@ -111,57 +87,45 @@ export async function getTrendingCryptoVideos(
   query: string = 'crypto trading analysis',
   maxResults: number = DEFAULT_MAX_RESULTS
 ): Promise<CryptoVideo[]> {
-  try {
-    const publishedAfter = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
-
-    const searchData = await fetchYouTube<YouTubeSearchResponse>('/search', {
-      part: 'snippet',
-      q: query,
-      type: 'video',
-      order: 'viewCount',
-      maxResults: String(Math.min(50, Math.max(1, maxResults))),
-      publishedAfter,
-      relevanceLanguage: 'en',
-      videoDuration: 'medium',
-    });
-
-    if (!searchData.items || searchData.items.length === 0) {
-      return [];
-    }
-
-    const videoIds = searchData.items.map((item) => item.id.videoId).join(',');
-
-    const statsData = await fetchYouTube<YouTubeVideoStatsResponse>('/videos', {
-      part: 'statistics',
-      id: videoIds,
-    });
-
-    const statsMap = new Map<string, YouTubeVideoStatsItem>();
-    for (const item of statsData.items) {
-      statsMap.set(item.id, item);
-    }
-
-    return searchData.items.map((item): CryptoVideo => {
-      const stats = statsMap.get(item.id.videoId);
-      return {
-        id: item.id.videoId,
-        title: item.snippet.title,
-        channel_name: item.snippet.channelTitle,
-        channel_id: item.snippet.channelId,
-        published_at: item.snippet.publishedAt,
-        view_count: stats ? parseInt(stats.statistics.viewCount, 10) : 0,
-        like_count: stats ? parseInt(stats.statistics.likeCount, 10) : 0,
-        comment_count: stats ? parseInt(stats.statistics.commentCount, 10) : 0,
-        description_excerpt: item.snippet.description.slice(0, 300),
-        thumbnail_url:
-          item.snippet.thumbnails.medium?.url ??
-          item.snippet.thumbnails.default?.url ??
-          '',
-      };
-    });
-  } catch {
-    return [];
+  if (!Number.isInteger(maxResults) || maxResults < 1 || maxResults > 50) unavailableRead('invalid_payload');
+  const publishedAfter = new Date(Date.now() - 7 * 86400_000).toISOString();
+  const searchData = await fetchYouTube<YouTubeSearchResponse>('/search', {
+    part: 'snippet', q: query, type: 'video', order: 'viewCount',
+    maxResults: String(maxResults), publishedAfter, relevanceLanguage: 'en', videoDuration: 'medium',
+  });
+  if (!Array.isArray(searchData?.items) || searchData.items.length > maxResults ||
+      !Number.isSafeInteger(searchData.pageInfo?.totalResults) || searchData.pageInfo.totalResults < searchData.items.length) unavailableRead('invalid_payload');
+  const items = uniqueObservations(searchData.items, item => item?.id?.videoId);
+  for (const item of items) {
+    assertText(item.snippet?.title); assertText(item.snippet.channelId);
+    if (typeof item.snippet.description !== 'string') unavailableRead('invalid_payload');
+    assertFreshTimestamp(Date.parse(item.snippet.publishedAt), 7 * 86400_000);
   }
+  if (!items.length) return [];
+  const statsData = await fetchYouTube<YouTubeVideoStatsResponse>('/videos', { part: 'statistics', id: items.map(item => item.id.videoId).join(',') });
+  if (!Array.isArray(statsData?.items)) unavailableRead('invalid_payload');
+  const statsItems = uniqueObservations(statsData.items, item => item?.id);
+  if (statsItems.some(row => !items.some(item => item.id.videoId === row.id))) unavailableRead('invalid_payload');
+  const statsMap = new Map(statsItems.map(item => [item.id, item]));
+  const count = (value: unknown) => {
+    assertDecimal(value);
+    const number = Number(value);
+    if (!Number.isSafeInteger(number)) unavailableRead('invalid_payload');
+    return number;
+  };
+  return items.map((item): CryptoVideo => {
+    const stats = statsMap.get(item.id.videoId)?.statistics;
+    if (!stats) unavailableRead('incomplete_result', 'unknown');
+    // Disabled/missing counters are unknown, never fabricated as zero.
+    return {
+      id: item.id.videoId, title: item.snippet.title,
+      channel_name: item.snippet.channelTitle, channel_id: item.snippet.channelId,
+      published_at: item.snippet.publishedAt, view_count: count(stats.viewCount),
+      like_count: count(stats.likeCount), comment_count: count(stats.commentCount),
+      description_excerpt: item.snippet.description.slice(0, 300),
+      thumbnail_url: item.snippet.thumbnails?.medium?.url ?? item.snippet.thumbnails?.default?.url ?? '',
+    };
+  });
 }
 
 /**

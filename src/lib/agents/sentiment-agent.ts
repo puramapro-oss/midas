@@ -25,7 +25,7 @@ interface SentimentData {
     newsapi: { score: number; bullish: number; bearish: number } | null;
     reddit: { score: number; posts: number };
     youtube: { score: number; videos: number };
-    google_trends: { bitcoin: number | null; ethereum: number | null; crypto: number | null; fomoIndex: number } | null;
+    google_trends: { bitcoin: number | null; ethereum: number | null; crypto: number | null; fomoIndex: number | null } | null;
     free_crypto_news: { items: number };
   };
 }
@@ -129,6 +129,7 @@ export async function analyzeSentiment(pair: string): Promise<AgentResult> {
 
   // NewsAPI mainstream
   const newsApi = newsApiResult.status === 'fulfilled' && newsApiResult.value &&
+    Array.isArray(newsApiResult.value.articles) && newsApiResult.value.articles.length > 0 &&
     Number.isFinite(newsApiResult.value.sentimentScore) && Math.abs(newsApiResult.value.sentimentScore) <= 100 ? newsApiResult.value : null;
   const newsApiScore = newsApi && Number.isFinite(newsApi.sentimentScore) ? newsApi.sentimentScore / 100 : 0; // -1..+1
 
@@ -143,10 +144,11 @@ export async function analyzeSentiment(pair: string): Promise<AgentResult> {
   const ytScore = typeof ytSent.score === 'number' && Number.isFinite(ytSent.score) ? Math.max(-1, Math.min(1, ytSent.score)) : 0;
 
   // Google Trends FOMO
-  const trends = trendsResult.status === 'fulfilled' && trendsResult.value && Number.isFinite(trendsResult.value.fomoIndex) &&
+  const trends = trendsResult.status === 'fulfilled' && trendsResult.value && typeof trendsResult.value.fomoIndex === 'number' &&
+    [trendsResult.value.bitcoin, trendsResult.value.ethereum, trendsResult.value.crypto].some(value => typeof value === 'number' && Number.isFinite(value)) &&
     trendsResult.value.fomoIndex >= 0 && trendsResult.value.fomoIndex <= 100 ? trendsResult.value : null;
   // FOMO élevé = signal contrariant (le retail est dans le trade → souvent un top)
-  const trendsScore = trends && Number.isFinite(trends.fomoIndex) ? -((trends.fomoIndex - 50) / 100) : 0;
+  const trendsScore = trends && typeof trends.fomoIndex === 'number' ? -((trends.fomoIndex - 50) / 100) : 0;
 
   // Claude analysis (si on a des donnees)
   let claudeAnalysis: SentimentClaudeResponse | null = null;
@@ -175,15 +177,17 @@ export async function analyzeSentiment(pair: string): Promise<AgentResult> {
   const claudeScore = claudeAnalysis?.score ?? 0;
   const claudeActualWeight = claudeAnalysis ? W_CLAUDE : 0;
 
-  const totalWeight = W_FEAR_GREED + W_NEWSAPI + W_REDDIT + W_YOUTUBE + W_TRENDS + claudeActualWeight;
+  const weights = { fearGreed: fearGreedAvailable ? W_FEAR_GREED : 0, news: newsApi ? W_NEWSAPI : 0,
+    reddit: redditPosts.length ? W_REDDIT : 0, youtube: ytVideos.length ? W_YOUTUBE : 0, trends: trends ? W_TRENDS : 0 };
+  const totalWeight = Object.values(weights).reduce((sum, weight) => sum + weight, 0) + claudeActualWeight;
 
   const compositeScore =
     totalWeight > 0
-      ? (fearGreedScore * W_FEAR_GREED +
-          newsApiScore * W_NEWSAPI +
-          redditScore * W_REDDIT +
-          ytScore * W_YOUTUBE +
-          trendsScore * W_TRENDS +
+      ? (fearGreedScore * weights.fearGreed +
+          newsApiScore * weights.news +
+          redditScore * weights.reddit +
+          ytScore * weights.youtube +
+          trendsScore * weights.trends +
           claudeScore * claudeActualWeight) /
         totalWeight
       : 0;
@@ -250,7 +254,18 @@ export async function analyzeSentiment(pair: string): Promise<AgentResult> {
       fear_greed_value: fearGreedAvailable ? fearGreedValue : null,
       fear_greed_classification: fearGreedAvailable ? fearGreedClassification : null,
       fear_greed_source_timestamp: fearGreedResult.status === 'fulfilled' ? fearGreedResult.value?.timestamp || null : null,
-      source_status: Object.fromEntries([['fear_greed', fearGreedResult], ['newsapi', newsApiResult], ['reddit', redditResult], ['youtube', youtubeResult], ['trends', trendsResult], ['news', fcnResult]].map(([name, result]) => [name, typeof result === 'object' && result.status === 'rejected' ? 'unavailable' : 'received_availability_not_attested'])),
+      source_status: { fear_greed: fearGreedAvailable ? 'available' : 'unavailable',
+        newsapi: newsApi ? 'available_bounded_sample' : 'unavailable_or_empty',
+        reddit: redditPosts.length ? 'available_bounded_sample' : 'unavailable_or_empty',
+        youtube: ytVideos.length ? 'available_bounded_sample' : 'unavailable_or_empty',
+        trends: trends ? 'available_daily_sample' : 'unavailable', news: headlines.length ? 'available_bounded_sample' : 'unavailable_or_empty' },
+      source_failures: Object.fromEntries(Object.entries({ fear_greed: fearGreedResult, newsapi: newsApiResult, reddit: redditResult, youtube: youtubeResult, trends: trendsResult, news: fcnResult })
+        .filter(([, result]) => result.status === 'rejected').map(([name, result]) => {
+          const reason = result.status === 'rejected' ? result.reason : null;
+          return [name, { state: ['failed', 'unknown', 'cancelled'].includes(reason?.state) ? reason.state : 'unknown',
+            status: typeof reason?.status === 'number' ? reason.status : null,
+            retryAfterMs: typeof reason?.retryAfterMs === 'number' ? reason.retryAfterMs : null }];
+        })),
     },
     timestamp: new Date(),
   };

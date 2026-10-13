@@ -17,6 +17,7 @@ export interface ReadOptions {
   timeoutMs?: number;
   maxAttempts?: number;
   headers?: Record<string, string>;
+  jsonPrefix?: 'google-xssi';
 }
 export function retryAfterMs(value: string | null, now = Date.now()): number | undefined {
   if (value === null) return undefined;
@@ -85,7 +86,11 @@ export function createJsonReader(fetchImpl: typeof fetch = (...args) => fetch(..
           progress(finish('unknown', 'body_pending'));
           if (status === 202) { void response.body?.cancel().catch(() => {}); return finish('unknown', 'provider_pending', null, retry_after_ms); }
           let body: unknown;
-          try { body = await abortable(response.json(), controller.signal); }
+          try {
+            body = options.jsonPrefix === 'google-xssi'
+              ? JSON.parse((await abortable(response.text(), controller.signal)).replace(/^\)\]\}',?\s*/, ''))
+              : await abortable(response.json(), controller.signal);
+          }
           catch (error) {
             if (controller.signal.aborted) throw error;
             return finish('failed', 'malformed_json');
@@ -123,7 +128,7 @@ export function createJsonReader(fetchImpl: typeof fetch = (...args) => fetch(..
       reason: 'cancelled', attempts: 0, started_at: Date.now(), completed_at: Date.now() });
     if (options.signal?.aborted) return cancelled();
     // Readers are per credential scope; differing headers are never coalesced.
-    const key = JSON.stringify([url, timeout, attempts, Object.entries(options.headers ?? {}).sort()]);
+    const key = JSON.stringify([url, timeout, attempts, options.jsonPrefix, Object.entries(options.headers ?? {}).sort()]);
     let entry = pending.get(key);
     if (!entry) {
       if (pending.size >= maxPending) return { ...cancelled(), state: 'failed', phases: ['failed'], reason: 'capacity' };

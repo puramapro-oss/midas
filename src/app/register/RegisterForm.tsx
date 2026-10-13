@@ -48,12 +48,12 @@ export function RegisterForm({
     <form onSubmit={onSubmit} className="space-y-4">
       {/* Full name */}
       <div>
-        <label className="block text-xs text-[var(--text-secondary)] mb-1.5 ml-1">
+        <label htmlFor="register-fullname" className="block text-xs text-[var(--text-secondary)] mb-1.5 ml-1">
           Nom complet
         </label>
         <div className="relative">
           <User className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[var(--text-tertiary)]" />
-          <input aria-label="Votre nom complet"
+          <input id="register-fullname" autoComplete="name" aria-invalid={Boolean(errors.fullName)} aria-describedby={errors.fullName ? 'register-fullname-error' : undefined}
             type="text"
             value={fullName}
             onChange={(e) => onFullNameChange(e.target.value)}
@@ -63,18 +63,18 @@ export function RegisterForm({
           />
         </div>
         {errors.fullName && (
-          <p className="text-red-400 text-xs mt-1 ml-1" data-testid="fullname-error">{errors.fullName}</p>
+          <p id="register-fullname-error" className="text-red-400 text-xs mt-1 ml-1 break-words" data-testid="fullname-error">{errors.fullName}</p>
         )}
       </div>
 
       {/* Email */}
       <div>
-        <label className="block text-xs text-[var(--text-secondary)] mb-1.5 ml-1">
+        <label htmlFor="register-email" className="block text-xs text-[var(--text-secondary)] mb-1.5 ml-1">
           Email
         </label>
         <div className="relative">
           <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[var(--text-tertiary)]" />
-          <input autoComplete="email" aria-label="votre@email.com"
+          <input id="register-email" autoComplete="email" aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? 'register-email-error' : undefined}
             type="email"
             value={email}
             onChange={(e) => onEmailChange(e.target.value)}
@@ -84,18 +84,18 @@ export function RegisterForm({
           />
         </div>
         {errors.email && (
-          <p className="text-red-400 text-xs mt-1 ml-1" data-testid="email-error">{errors.email}</p>
+          <p id="register-email-error" className="text-red-400 text-xs mt-1 ml-1 break-words" data-testid="email-error">{errors.email}</p>
         )}
       </div>
 
       {/* Password */}
       <div>
-        <label className="block text-xs text-[var(--text-secondary)] mb-1.5 ml-1">
+        <label htmlFor="register-password" className="block text-xs text-[var(--text-secondary)] mb-1.5 ml-1">
           Mot de passe
         </label>
         <div className="relative">
           <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[var(--text-tertiary)]" />
-          <input aria-label="8 caracteres min, majuscule + chiffre"
+          <input id="register-password" autoComplete="new-password" aria-invalid={Boolean(errors.password)} aria-describedby={errors.password ? 'register-password-error' : undefined}
             type={showPassword ? 'text' : 'password'}
             value={password}
             onChange={(e) => onPasswordChange(e.target.value)}
@@ -107,6 +107,9 @@ export function RegisterForm({
             type="button"
             onClick={() => onShowPasswordChange(!showPassword)}
             data-testid="toggle-password"
+            aria-label={showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
+            aria-pressed={showPassword}
+            aria-controls="register-password"
             className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[var(--text-tertiary)] hover:text-[var(--text-secondary)] transition-colors"
           >
             {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -116,18 +119,18 @@ export function RegisterForm({
           <PasswordStrength password={password} />
         </div>
         {errors.password && (
-          <p className="text-red-400 text-xs mt-1 ml-1" data-testid="password-error">{errors.password}</p>
+          <p id="register-password-error" className="text-red-400 text-xs mt-1 ml-1 break-words" data-testid="password-error">{errors.password}</p>
         )}
       </div>
 
       {/* Confirm password */}
       <div>
-        <label className="block text-xs text-[var(--text-secondary)] mb-1.5 ml-1">
+        <label htmlFor="register-confirm" className="block text-xs text-[var(--text-secondary)] mb-1.5 ml-1">
           Confirmer le mot de passe
         </label>
         <div className="relative">
           <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[var(--text-tertiary)]" />
-          <input aria-label="Confirmez votre mot de passe"
+          <input id="register-confirm" autoComplete="new-password" aria-invalid={Boolean(errors.confirmPassword)} aria-describedby={errors.confirmPassword ? 'register-confirm-error' : undefined}
             type={showConfirm ? 'text' : 'password'}
             value={confirmPassword}
             onChange={(e) => onConfirmPasswordChange(e.target.value)}
@@ -139,13 +142,16 @@ export function RegisterForm({
             type="button"
             onClick={() => onShowConfirmChange(!showConfirm)}
             data-testid="toggle-confirm-password"
+            aria-label={showConfirm ? 'Masquer la confirmation du mot de passe' : 'Afficher la confirmation du mot de passe'}
+            aria-pressed={showConfirm}
+            aria-controls="register-confirm"
             className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[var(--text-tertiary)] hover:text-[var(--text-secondary)] transition-colors"
           >
             {showConfirm ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
           </button>
         </div>
         {errors.confirmPassword && (
-          <p className="text-red-400 text-xs mt-1 ml-1" data-testid="confirm-error">{errors.confirmPassword}</p>
+          <p id="register-confirm-error" className="text-red-400 text-xs mt-1 ml-1 break-words" data-testid="confirm-error">{errors.confirmPassword}</p>
         )}
       </div>
 
@@ -155,6 +161,11 @@ export function RegisterForm({
           type="button"
           onClick={() => onAcceptCguChange(!acceptCgu)}
           data-testid="cgu-checkbox"
+          role="checkbox"
+          aria-checked={acceptCgu}
+          aria-labelledby="register-consent-label"
+          aria-invalid={Boolean(errors.acceptCgu)}
+          aria-describedby={errors.acceptCgu ? 'register-cgu-error' : undefined}
           className={`mt-0.5 h-5 w-5 rounded-md border flex-shrink-0 flex items-center justify-center transition-all ${
             acceptCgu
               ? 'bg-[#FFD700] border-[#FFD700]'
@@ -163,10 +174,11 @@ export function RegisterForm({
         >
           {acceptCgu && <Check className="h-3.5 w-3.5 text-[#0A0A0F]" />}
         </button>
-        <label className="text-xs text-[var(--text-secondary)] leading-relaxed">
+        <span id="register-consent-label" className="text-xs text-[var(--text-secondary)] leading-relaxed">
           J&apos;accepte les{' '}
           <Link
             href="/legal/cgu"
+            prefetch={false}
             data-testid="cgu-link"
             className="text-[#FFD700]/80 hover:text-[#FFD700] underline underline-offset-2 transition-colors"
           >
@@ -175,6 +187,7 @@ export function RegisterForm({
           {', les '}
           <Link
             href="/legal/cgv"
+            prefetch={false}
             data-testid="cgv-link"
             className="text-[#FFD700]/80 hover:text-[#FFD700] underline underline-offset-2 transition-colors"
           >
@@ -183,15 +196,16 @@ export function RegisterForm({
           {' et la '}
           <Link
             href="/legal/privacy"
+            prefetch={false}
             data-testid="privacy-link"
             className="text-[#FFD700]/80 hover:text-[#FFD700] underline underline-offset-2 transition-colors"
           >
             Politique de Confidentialite
           </Link>
-        </label>
+        </span>
       </div>
       {errors.acceptCgu && (
-        <p className="text-red-400 text-xs ml-1" data-testid="cgu-error">{errors.acceptCgu}</p>
+        <p id="register-cgu-error" className="text-red-400 text-xs ml-1 break-words" data-testid="cgu-error">{errors.acceptCgu}</p>
       )}
 
       {/* Submit */}

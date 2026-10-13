@@ -61,7 +61,7 @@ export default function Sidebar() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.15 }}
             >
-              <Link href="/dashboard" aria-label="Tableau de bord">
+              <Link prefetch={false} href="/dashboard" aria-label="Tableau de bord">
                 <MidasLogo size="md" glow />
               </Link>
             </motion.div>
@@ -85,6 +85,7 @@ export default function Sidebar() {
           return (
             <Link
               key={item.href}
+              prefetch={false}
               href={item.href}
               aria-label={item.label}
               aria-current={active ? 'page' : undefined}
@@ -122,12 +123,14 @@ export default function Sidebar() {
       </nav>
 
       {/* Bottom nav */}
-      <div className="py-4 px-2 space-y-1 border-t border-[var(--border-subtle)]">
+      {/* Reserve the fixed legal banner's bottom space; links remain clickable. */}
+      <div className="pt-4 pb-14 px-2 space-y-1 border-t border-[var(--border-subtle)]">
         {bottomItems.map((item) => {
           const active = isActive(item.href);
           return (
             <Link
               key={item.href}
+              prefetch={false}
               href={item.href}
               aria-label={item.label}
               aria-current={active ? 'page' : undefined}

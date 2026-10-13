@@ -5,6 +5,7 @@
 // =============================================================================
 
 import { cacheGetOrSet } from '@/lib/cache/upstash';
+import { providerJSON, unavailableRead, assertText, assertFreshTimestamp } from './provider-validation';
 
 const DUNE_BASE = 'https://api.dune.com/api/v1';
 const TIMEOUT_MS = 30000;
@@ -42,6 +43,10 @@ export interface DuneQueryResult<Row = Record<string, unknown>> {
   execution_id: string;
   query_id: number;
   state: string;
+  execution_ended_at?: string;
+  next_uri?: string;
+  next_offset?: number;
+  coverage?: 'complete' | 'partial';
   result?: {
     rows: Row[];
     metadata: {
@@ -59,11 +64,23 @@ export async function fetchDuneResults<Row = Record<string, unknown>>(
   queryId: number,
   cacheTtlSec = 600,
 ): Promise<DuneQueryResult<Row> | null> {
-  return cacheGetOrSet(
-    `dune:results:${queryId}`,
-    async () => duneFetch<DuneQueryResult<Row>>(`/query/${queryId}/results`),
+  if (!Number.isSafeInteger(queryId) || queryId <= 0 || !Number.isSafeInteger(cacheTtlSec) || cacheTtlSec <= 0 || cacheTtlSec > 86400) unavailableRead('invalid_payload');
+  const key = getKey();
+  if (!key) unavailableRead('not_configured');
+  const validate = (data: DuneQueryResult<Row>) => {
+    if (data?.query_id !== queryId) unavailableRead('invalid_payload');
+    assertText(data.execution_id);
+    if (data.state === 'QUERY_STATE_PENDING' || data.state === 'QUERY_STATE_EXECUTING') unavailableRead('pending_result', 'unknown');
+    if (data.state !== 'QUERY_STATE_COMPLETED' || !Array.isArray(data.result?.rows) || !Array.isArray(data.result?.metadata?.column_names)) unavailableRead('invalid_payload');
+    if (data.result.metadata.row_count !== data.result.rows.length) unavailableRead('incomplete_result', 'unknown');
+    assertFreshTimestamp(Date.parse(data.execution_ended_at ?? ''), cacheTtlSec * 1000);
+    return { ...data, coverage: data.next_uri || data.next_offset != null ? 'partial' as const : 'complete' as const };
+  };
+  return validate(await cacheGetOrSet(
+    `dune:results:v2:${queryId}`,
+    async (signal) => validate(await providerJSON(`${DUNE_BASE}/query/${queryId}/results`, { signal, headers: { 'X-Dune-API-Key': key } }) as DuneQueryResult<Row>),
     cacheTtlSec,
-  );
+  ));
 }
 
 /**

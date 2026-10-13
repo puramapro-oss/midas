@@ -1,0 +1,85 @@
+{
+  "checkedAtUtc": "2026-10-13T01:08:28.525112+00:00",
+  "scope": "DOCUMENTARY_CONSISTENCY_ONLY_NOT_PRODUCT_TEST",
+  "productSha": "c6d17641ab3a8680028c93d9e83613cfe9a3ca65",
+  "evidenceCommit": "e3cae315f0181a87b152c49de4c074434a1a7af9",
+  "result": "CONSISTENT",
+  "instances": 344,
+  "uniqueCases": 172,
+  "projects": {
+    "Desktop Chrome": 172,
+    "iPhone 14": 172
+  },
+  "classifications": {
+    "PARTIEL": 162,
+    "EQUIVALENT_LOCAL_BORNE": 90,
+    "ATTENDU_A_REFORMULER": 54,
+    "SANS_EQUIVALENT_EXECUTE": 38
+  },
+  "originalSkippedUnchanged": 492,
+  "fixedGitBlobsVerified": 57,
+  "postShaGroups": [
+    "AUTH_BAD_CREDENTIALS",
+    "AUTH_EXTRA_ROUTES",
+    "AUTH_FORMS",
+    "AUTH_GUARDS",
+    "AUTH_LOGOUT",
+    "AUTH_RECOVERY",
+    "AUTH_REGISTER",
+    "AUTH_SHELL",
+    "CONTACT_FORM",
+    "COOKIE_UI",
+    "LEGAL_COPY",
+    "LEGAL_LINKS",
+    "NIYAMA_REMOVED",
+    "ONBOARDING",
+    "PERF_PUBLIC",
+    "PUBLIC_ACCORDION",
+    "PUBLIC_CONTENT_ERRORS",
+    "PUBLIC_COPY",
+    "PUBLIC_CTA",
+    "PUBLIC_ERRORS",
+    "PUBLIC_LINKS",
+    "PUBLIC_REDIRECTS",
+    "PUBLIC_RESPONSIVE",
+    "PUBLIC_STATUS",
+    "PUBLIC_THEME",
+    "STATUS_DEGRADED"
+  ],
+  "additionalCriticalProtocols": 10,
+  "markdownLinksResolved": 5,
+  "newProductTestExecutions": 0,
+  "heavyExecutions": 0,
+  "mutableProductSourceRead": false,
+  "gitnexus": {
+    "result": "UNKNOWN",
+    "reason": "Repository midas-t8-qa-20261012 not found; available index midas-t1-20261012. No reindex or borrowed T1 graph."
+  },
+  "artifacts": [
+    {
+      "path": "audits/midas-t8-20261012/reconciliation-c6d1764/MATRICE-172.md",
+      "bytes": 42074,
+      "sha256": "e2ccaeedd15a8fef25cb8fdf06f39b4e16069d4c1ffdea037771c45d849532b0"
+    },
+    {
+      "path": "audits/midas-t8-20261012/reconciliation-c6d1764/POST-SHA-RECETTE.md",
+      "bytes": 13663,
+      "sha256": "662e146d002477d422dd453c899e00873f0fcfd333a43212bda538a2cba82644"
+    },
+    {
+      "path": "audits/midas-t8-20261012/reconciliation-c6d1764/README.md",
+      "bytes": 8497,
+      "sha256": "a303d6b01989dfabf95d5ec3f0183e415163e20214f03dfcabd79b1d0c58344c"
+    },
+    {
+      "path": "audits/midas-t8-20261012/reconciliation-c6d1764/committed-inputs.json",
+      "bytes": 16488,
+      "sha256": "a35fc0af51cb0dc3e59ba13e08ef2412f4be281aba097fb54ad2635cd662d652"
+    },
+    {
+      "path": "audits/midas-t8-20261012/reconciliation-c6d1764/crosswalk-344.json",
+      "bytes": 914042,
+      "sha256": "8c74902459613bbe4e663eb5c0373b0f422d1232df22c0dfdb8cfc405d192cfa"
+    }
+  ]
+}

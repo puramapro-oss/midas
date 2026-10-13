@@ -1,0 +1,16 @@
+{
+  "source": "/tmp/midas-auth-local-f3HkXL",
+  "imported": {
+    "report.json": "e226bca11d4f0eb05e9ac72cd445bd44f796a161bd6c3de8a2da77ed07d4c017",
+    "next.log": "c2e797ef0f82ec0486c521266a6dd67cf993e3e6964711288b31ed9a08ec7fd1",
+    "chromium-paper-390.png": "f07a398cf07de1c0e38a66da3a5a35a2745ac8e26dd42b7c7cfd74ff745627a6",
+    "chromium-paper.png": "141b629d474966ea20999e7e72641a3a7dadd5a6cb31fa6bca5b86f11fc953f0",
+    "webkit-failure.png": "61fa3b1f31cdaeae10be570c4196fde0a507df3baf7775cd5b147d14f741514f",
+    "webkit-paper-390.png": "a02b3b8ebfa674fb215999270714f0fee9ac779d20d447115ab4d262adf60bb6",
+    "webkit-paper.png": "d43c8f490141e3ecfb92db84b1009c96f8349406ac63b405ca9f8f700fba1192"
+  },
+  "sha": "c6d17641ab3a8680028c93d9e83613cfe9a3ca65",
+  "dirty": true,
+  "passed": false,
+  "provenance": "LOCAL_PRECOMMIT_CONTENT_NOT_FUTURE_SHA_EXECUTION"
+}

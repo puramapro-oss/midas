@@ -1,0 +1,23 @@
+{
+  "at": "2026-10-13T00:38:46.054080+00:00",
+  "subjectSha": "c6d17641ab3a8680028c93d9e83613cfe9a3ca65",
+  "fullDiffCheck": {
+    "exitCode": 2,
+    "output": "audits/midas-t8-20261012/authenticated-c6d1764/build-restore-keyless.log:21: trailing whitespace.\n+  Generating static pages using 15 workers (44/176) \naudits/midas-t8-20261012/authenticated-c6d1764/build-restore-keyless.log:22: trailing whitespace.\n+  Generating static pages using 15 workers (88/176) \naudits/midas-t8-20261012/authenticated-c6d1764/build-restore-keyless.log:23: trailing whitespace.\n+  Generating static pages using 15 workers (132/176) \naudits/midas-t8-20261012/authenticated-c6d1764/build-restore-keyless.log:287: new blank line at EOF.\naudits/midas-t8-20261012/authenticated-c6d1764/build.log:21: trailing whitespace.\n+  Generating static pages using 15 workers (44/176) \naudits/midas-t8-20261012/authenticated-c6d1764/build.log:22: trailing whitespace.\n+  Generating static pages using 15 workers (88/176) \naudits/midas-t8-20261012/authenticated-c6d1764/build.log:23: trailing whitespace.\n+  Generating static pages using 15 workers (132/176) \naudits/midas-t8-20261012/authenticated-c6d1764/build.log:287: new blank line at EOF.\naudits/midas-t8-20261012/authenticated-c6d1764/independent-corrected-next.log:21: trailing whitespace.\n+  Generating static pages using 15 workers (44/176) \naudits/midas-t8-20261012/authenticated-c6d1764/independent-corrected-next.log:22: trailing whitespace.\n+  Generating static pages using 15 workers (88/176) \naudits/midas-t8-20261012/authenticated-c6d1764/independent-corrected-next.log:23: trailing whitespace.\n+  Generating static pages using 15 workers (132/176) \naudits/midas-t8-20261012/authenticated-c6d1764/independent-harness-error-next.log:21: trailing whitespace.\n+  Generating static pages using 15 workers (44/176) \naudits/midas-t8-20261012/authenticated-c6d1764/independent-harness-error-next.log:22: trailing whitespace.\n+  Generating static pages using 15 workers (88/176) \naudits/midas-t8-20261012/authenticated-c6d1764/independent-harness-error-next.log:23: trailing whitespace.\n+  Generating static pages using 15 workers (132/176) \naudits/midas-t8-20261012/authenticated-c6d1764/independent-webkit-diagnostic-next.log:21: trailing whitespace.\n+  Generating static pages using 15 workers (44/176) \naudits/midas-t8-20261012/authenticated-c6d1764/independent-webkit-diagnostic-next.log:22: trailing whitespace.\n+  Generating static pages using 15 workers (88/176) \naudits/midas-t8-20261012/authenticated-c6d1764/independent-webkit-diagnostic-next.log:23: trailing whitespace.\n+  Generating static pages using 15 workers (132/176) \naudits/midas-t8-20261012/authenticated-c6d1764/initial-next.log:21: trailing whitespace.\n+  Generating static pages using 15 workers (44/176) \naudits/midas-t8-20261012/authenticated-c6d1764/initial-next.log:22: trailing whitespace.\n+  Generating static pages using 15 workers (88/176) \naudits/midas-t8-20261012/authenticated-c6d1764/initial-next.log:23: trailing whitespace.\n+  Generating static pages using 15 workers (132/176) \naudits/midas-t8-20261012/authenticated-c6d1764/webkit-late-isolated-next.log:21: trailing whitespace.\n+  Generating static pages using 15 workers (44/176) \naudits/midas-t8-20261012/authenticated-c6d1764/webkit-late-isolated-next.log:22: trailing whitespace.\n+  Generating static pages using 15 workers (88/176) \naudits/midas-t8-20261012/authenticated-c6d1764/webkit-late-isolated-next.log:23: trailing whitespace.\n+  Generating static pages using 15 workers (132/176) \n"
+  },
+  "authoredDiffCheck": {
+    "exitCode": 0,
+    "excluded": "authenticated-c6d1764/*.log"
+  },
+  "reason": "Native Next progress whitespace and carriage returns preserved byte for byte in raw logs; evidence hashes must remain intact. No product file changed.",
+  "stagedScopeAllowed": true,
+  "rawLogFiles": [
+    "audits/midas-t8-20261012/authenticated-c6d1764/build-restore-keyless.log",
+    "audits/midas-t8-20261012/authenticated-c6d1764/build.log",
+    "audits/midas-t8-20261012/authenticated-c6d1764/independent-corrected-next.log",
+    "audits/midas-t8-20261012/authenticated-c6d1764/independent-harness-error-next.log",
+    "audits/midas-t8-20261012/authenticated-c6d1764/independent-webkit-diagnostic-next.log",
+    "audits/midas-t8-20261012/authenticated-c6d1764/initial-next.log",
+    "audits/midas-t8-20261012/authenticated-c6d1764/webkit-late-isolated-next.log"
+  ]
+}

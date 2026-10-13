@@ -1,0 +1,45 @@
+MIDAS
+Rapport hebdomadaire - positions paper clôturées
+Pour : T4 SYNTHÉTIQUE \u{1f9ea}
+nom-long-nom-long-nom-long-nom-long-nom-long-nom-long-nom-long-nom-long-nom-long-nom-long-
+nom-long-nom-long-nom-long-nom-long-nom-long-nom-long-nom-long-nom-long-
+MARQUEUR-FINAL-NOM-T4
+t4-synthetic@example.invalid
+Début inclus : 2026-09-25T04:00:00.000Z
+Fin exclue : 2026-10-02T04:00:00.000Z
+Lecture : 2026-10-02T04:00:00.000Z (UTC)
+
+
+Performance réalisée
+Positions clôturées : 1
+Gagnantes : 1 | Perdantes : 0 | Équilibre : 0
+Taux de réussite : 100.00 %
+P&L brut : 329.83 USDT
+Frais enregistrés : 13.66 USDT
+P&L net : 316.17 USDT
+Drawdown réalisé en montant : 0.00 USDT
+Profit factor : Indéfini (aucune perte)
+
+
+Toutes les paires clôturées
+BTC/USDT | 1 positions | Net : 316.17 USDT
+
+
+Périmètre et limites
+Devise : USDT, sans conversion EUR ou USD. P&L net réalisé après frais enregistrés. Les positions
+ouvertes et leur P&L latent sont exclus.
+Lecture paginée contrôlée, au plus 10000 positions du compte ; absence de snapshot transactionnel
+atomique. Une mutation de même cardinalité antérieure à la borne peut ne pas être détectée.
+Drawdown calculé sur les clôtures regroupées par instant, sans capital de référence ni valorisation des
+positions ouvertes. Aucun ratio annualisé dérivé de cet historique réalisé.
+Les chiffres décrivent un historique paper. Ils ne garantissent aucun rendement futur et ne constituent
+pas une validation scientifique globale. Aucun diagnostic IA ou effet du SHIELD n’est déduit de ces
+chiffres.
+Les caractères hors police sont conservés sous forme \u{codepoint}. Les lignes longues sont repliées
+et toutes les pages sont conservées.
+
+
+
+
+MIDAS | USDT | 1/1
+

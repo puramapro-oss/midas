@@ -48,6 +48,9 @@ export async function POST(request: Request) {
         { status: 400 }
       );
     }
+    if (testnet && (exchange === 'kraken' || exchange === 'coinbase')) {
+      return NextResponse.json({ connected: false, state: 'unavailable', error: 'Sandbox indisponible' }, { status: 422 });
+    }
 
     try {
       const client = createExchangeClient(exchange, {
@@ -58,6 +61,9 @@ export async function POST(request: Request) {
 
       // Test the connection by fetching balance
       const balance = await client.fetchBalance();
+      if (!balance || !balance.total || Object.values(balance.total).some(value => typeof value !== 'number' || !Number.isFinite(value) || value < 0)) {
+        return NextResponse.json({ connected: false, state: 'unknown', error: 'Solde non vérifiable' }, { status: 502 });
+      }
 
       const totalUsd = Object.entries(balance.total ?? {})
         .filter(([, value]) => (value as number) > 0)
@@ -65,21 +71,20 @@ export async function POST(request: Request) {
 
       return NextResponse.json({
         connected: true,
+        state: 'read_verified',
+        tradingPermission: 'unknown',
+        activated: false,
         assetsCount: totalUsd,
         exchange,
       });
-    } catch (exchangeError) {
-      const errorMessage = exchangeError instanceof Error
-        ? exchangeError.message
-        : 'Erreur de connexion inconnue';
-
+    } catch {
       return NextResponse.json({
         connected: false,
-        error: errorMessage,
-      });
+        state: 'unknown',
+        error: 'Lecture exchange non confirmée',
+      }, { status: 502 });
     }
-  } catch (error) {
-    const message = error instanceof Error ? error.message : 'Erreur interne';
-    return NextResponse.json({ error: message }, { status: 500 });
+  } catch {
+    return NextResponse.json({ error: 'Erreur interne', state: 'unknown' }, { status: 500 });
   }
 }

@@ -1,0 +1,81 @@
+{
+  "startedAt": "2026-10-13T00:30:45.112Z",
+  "sha": "c6d17641ab3a8680028c93d9e83613cfe9a3ca65",
+  "dirty": false,
+  "mode": "production",
+  "node": "v24.21.0",
+  "versions": {
+    "auth": "v2.197.0",
+    "postgres": "postgres (PostgreSQL) 18.4 (Homebrew)",
+    "postgrest": "PostgREST 16.2"
+  },
+  "migrations": [
+    "002_exchange_connections_midas_schema.sql",
+    "007_trade_execution_intents.sql",
+    "008_security_hardening.sql",
+    "010_paper_trade_atomic_quota.sql",
+    "011_midas_m3_risk_hardening.sql",
+    "20261011153000_atomic_paper_execution.sql",
+    "20261011194000_atomic_paper_observation.sql",
+    "20261012010000_paper_admission_guards.sql",
+    "migrations/v7.0-entraide.sql",
+    "20261013010000_authenticated_permissions.sql"
+  ],
+  "projects": [],
+  "buildId": "xtCV7QQAtYWO5_YSoyjcZ",
+  "independentT8": [
+    {
+      "name": "iPhone 14",
+      "checks": [
+        {
+          "id": "A_LATE_AFTER_B_LOGIN",
+          "status": "PASS",
+          "detail": {
+            "source": "real A response delayed at browser transport",
+            "activation": "keyboard Enter",
+            "A": 120,
+            "B": 2,
+            "delivery": "fulfilled"
+          },
+          "elapsedMs": 4004
+        },
+        {
+          "id": "B_UI_API_SQL_EXPORT",
+          "status": "NOT_RERUN",
+          "reason": "Only delayed transport experiment; previous results preserved"
+        },
+        {
+          "id": "SQL_FAILURE_NO_FALSE_ZERO_AND_RECOVERY",
+          "status": "NOT_RERUN",
+          "reason": "Only delayed transport experiment; previous results preserved"
+        },
+        {
+          "id": "REAL_TIME_BROWSER_SESSION_ROTATION",
+          "status": "NOT_RERUN",
+          "reason": "Only delayed transport experiment; previous results preserved"
+        },
+        {
+          "id": "LAYOUT_KEYBOARD_CONSOLE",
+          "status": "NOT_RERUN",
+          "reason": "Only delayed transport experiment; previous results preserved"
+        }
+      ],
+      "pageErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+      ],
+      "externalRequests": [],
+      "failures": [],
+      "version": "26.5",
+      "serviceWorkers": "block",
+      "paperRequests": [
+        "/api/paper/trades?offset=0&limit=50",
+        "/api/paper/trades?offset=50&limit=50",
+        "/api/paper/trades?offset=0&limit=50",
+        "/api/paper/trades"
+      ],
+      "passed": true
+    }
+  ],
+  "passed": true
+}

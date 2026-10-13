@@ -1,0 +1,135 @@
+{
+  "history": {
+    "trades": [
+      {
+        "id": "00000000-0000-4000-8000-000000000044",
+        "user_id": "00000000-0000-4000-8000-000000000004",
+        "is_paper_trade": true,
+        "pair": "BTC/USDT",
+        "side": "buy",
+        "strategy": "dca",
+        "status": "closed",
+        "quantity": 65.32681371732434,
+        "quote_amount": 6666.666666666667,
+        "entry_price": 102.051,
+        "exit_price": 107.099973225,
+        "stop_loss": 98.98947,
+        "take_profit": 107.15355,
+        "pnl": 329.8333333333333,
+        "pnl_basis": "gross",
+        "fees": 13.663166666666667,
+        "exchange": "synthetic-audit",
+        "created_at": "2026-09-10T12:00:00.000Z",
+        "updated_at": "2026-10-02T00:00:00.000Z",
+        "closed_at": "2026-10-02T00:00:00.000Z",
+        "recordedPnl": 329.8333333333333,
+        "pnlBasis": "gross",
+        "grossPnl": 329.8333333333333,
+        "netPnl": 316.17016666666666
+      }
+    ],
+    "stats": {
+      "total": 1,
+      "open": 0,
+      "closed": 1,
+      "cancelled": 0,
+      "error": 0,
+      "wins": 1,
+      "losses": 0,
+      "breakeven": 0,
+      "winRate": 100,
+      "totalPnl": 316.17016666666666,
+      "grossPnl": 329.8333333333333,
+      "totalFees": 13.663166666666667,
+      "openFees": 0
+    },
+    "pagination": {
+      "offset": 0,
+      "limit": 50,
+      "returned": 1,
+      "total": 1,
+      "hasMore": false
+    },
+    "scope": {
+      "mode": "paper",
+      "currency": "USDT",
+      "asOf": "2026-10-02T04:00:00.000Z",
+      "pnlBasis": "realized_net_of_recorded_fees",
+      "completenessChecked": true,
+      "atomicSnapshot": false,
+      "maximumPositions": 10000
+    }
+  },
+  "report": {
+    "generatedAt": "2026-10-02T04:00:00.000Z",
+    "scope": {
+      "mode": "paper",
+      "currency": "USDT",
+      "asOf": "2026-10-02T04:00:00.000Z",
+      "pnlBasis": "realized_net_of_recorded_fees",
+      "completenessChecked": true,
+      "atomicSnapshot": false,
+      "maximumPositions": 10000
+    },
+    "summary": {
+      "totalPnl": 316.17016666666666,
+      "totalFees": 13.663166666666667,
+      "grossPnl": 329.8333333333333,
+      "totalTrades": 1,
+      "winningTrades": 1,
+      "losingTrades": 0,
+      "breakevenTrades": 0,
+      "winRate": 100,
+      "avgWin": 316.17016666666666,
+      "avgLoss": null,
+      "bestTrade": 316.17016666666666,
+      "worstTrade": 316.17016666666666,
+      "profitFactor": null,
+      "maxDrawdown": 0,
+      "periodPnl": {
+        "day": 316.17016666666666,
+        "week": 316.17016666666666,
+        "month": 316.17016666666666
+      },
+      "closedTrades": 1,
+      "openPositions": 0,
+      "netPnl": 316.17016666666666
+    },
+    "bestTrade": {
+      "pair": "BTC/USDT",
+      "pnl": 316.17016666666666
+    },
+    "worstTrade": {
+      "pair": "BTC/USDT",
+      "pnl": 316.17016666666666
+    },
+    "strategyBreakdown": [
+      {
+        "strategy": "dca",
+        "trades": 1,
+        "pnl": 316.17016666666666,
+        "grossPnl": 329.8333333333333,
+        "fees": 13.663166666666667,
+        "winRate": 100
+      }
+    ],
+    "pairBreakdown": [
+      {
+        "pair": "BTC/USDT",
+        "trades": 1,
+        "pnl": 316.17016666666666,
+        "grossPnl": 329.8333333333333,
+        "fees": 13.663166666666667,
+        "winRate": 100
+      }
+    ],
+    "period": {
+      "active": true,
+      "from": 1790308800000,
+      "to": 1790913600000,
+      "basis": "closed_at",
+      "startInclusive": "2026-09-25T04:00:00.000Z",
+      "endExclusive": "2026-10-02T04:00:00.000Z"
+    }
+  }
+}

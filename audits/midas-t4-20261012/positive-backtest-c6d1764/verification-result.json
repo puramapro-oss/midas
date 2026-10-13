@@ -1,0 +1,14 @@
+{
+  "subject_sha": "c6d17641ab3a8680028c93d9e83613cfe9a3ca65",
+  "checked_at_utc": "2026-10-13T01:05:37.479Z",
+  "status": "PACKET_CONSISTENCY_PASS",
+  "checks": [
+    "saved runtime evidence vs independent oracle and PDF tokens",
+    "server fixture accepts exact string/URL/Request GET and rejects methods/query drift",
+    "committed paper formatter/parser and period helpers match the prepared browser expectations",
+    "browser-recipe syntax only; browser execution NOT RUN"
+  ],
+  "source_probe_repeated": false,
+  "pdf_regenerated": false,
+  "delta": "Request-method guard checked separately; PDF NaN assertion corrected to whole tokens. Product source probe unchanged."
+}

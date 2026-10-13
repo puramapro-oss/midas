@@ -1,4 +1,12 @@
-## État courant — Auth réelle et clôture locale T1, 13 octobre 2026
+## État courant — correctifs après recette T8, 13 octobre 2026
+
+Rapport prioritaire : [CORRECTIONS-20261013.md](audits/midas-t1-20261012/CORRECTIONS-20261013.md). Base c6d1764, T8 e3cae31/e2decd8 reçus, créneau libéré00:34:20UTC puis corrections exclusives T1. Défauts RSC/WebKit et document paper390→1002 corrigés; lecteurs/sentiment/CCXT durcis; fixtures quotes/historique et Valkey réels locaux raccordés. Mutations paper UI/API/SQL/audit/export et backtest positif oracle T4 passent Chrome/WebKit, réponse A tardive livrée sous SW actif sans fuite. CSP/NIYAMA/droits production inchangés.
+
+Gates contenu courant : lint0erreur/51avertissements, tscPASS, unit877PASS/1SKIP, React65PASS, paper48PASS, quota63PASS, historique11PASS, SW5PASS, garde/fixtures3PASS, NIYAMAPASS; builds Auth/keyless et E2E498PASS/492SKIP. Backend7/PG29 c6 réutilisés par139intrants inchangés, PAS rejoués; nouvelles mutations exécutées contre PG.12tentatives Auth échouées conservées, finale8gzOwJPASS. Digest gates3f432fe9dd9ed7d60008681ead32038990a8c84719eff2839c864d8af61bd903; liaison blobs/SHA final publiée dans T1.md après commit.
+
+344instances réconciliées sans annuler les SKIP : overlay52équivalents bornés/40partiels/252sans nouvelle équivalence complète. Reste exact dans le rapport/crosswalk : fautes exhaustives UI, expiration/bascule pendant mutation, dettes consommateursT6, revue visuelleT7 et ACK indépendantT8. Sept propriétaires HEAD/index/diffs/handoffs inchangés; aucun autre groupe/session touché. Prochain créneau T8, T7 seulement après libération et allocation; OSIRIS/source canonique et patches originaux/packages restent distincts. DÉPLOYÉ=NON, RECETTE_GLOBALE_NON_CERTIFIÉE.
+
+## Historique — Auth réelle et clôture locale T1, 13 octobre 2026
 
 Ce jalon remplace les blocages runtime et réservations historiques ci-dessous. Rapport : [AUTH-LOCAL.md](audits/midas-t1-20261012/AUTH-LOCAL.md), commandes : [tests/authenticated/README.md](tests/authenticated/README.md). Départ 0c68f2aa66b38b20d79078591ae371e168d5affe; SHA intégré exact et liaison postcommit publiés dans la boîte canonique T1 pour T7/T8 existants, sans rouvrir de session.
 

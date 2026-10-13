@@ -47,7 +47,7 @@ const SubconsciousEngine = dynamic(() => import('@/components/shared/Subconsciou
 export default function DashboardShell({ children }: { children: React.ReactNode }) {
   const auth = useAuth();
   if (!auth.user) return <main id="contenu-principal" className="p-6 text-white" role={auth.loading ? 'status' : 'alert'}>
-    {auth.loading ? 'Vérification de la session…' : <>Session expirée. <Link href="/login" className="underline">Se reconnecter</Link></>}
+    {auth.loading ? 'Vérification de la session…' : <>Session expirée. <Link prefetch={false} href="/login" className="underline">Se reconnecter</Link></>}
   </main>;
   return <MotionConfig reducedMotion="user"><DashboardSession key={auth.user.id} auth={auth}>{children}</DashboardSession></MotionConfig>;
 }

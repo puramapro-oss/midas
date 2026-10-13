@@ -18,3 +18,24 @@ test('Auth opt-in opens only the reserved same-origin TLS endpoint', async () =>
     }
   }
 });
+
+test('raw market opt-in redirects only exact read paths; no provider fallback', async () => {
+  for (const flags of [{}, { MIDAS_LOCAL_AUTH: '1' }, { MIDAS_LOCAL_MARKET_FIXTURES: '1' }, { MIDAS_LOCAL_AUTH: '1', MIDAS_LOCAL_MARKET_FIXTURES: '1' }]) {
+    class Socket { connect() { return this; } }
+    const modules = { 'node:fs': { promises: {} }, 'node:path': path, 'node:net': { Socket } };
+    const calls = [];
+    const context = vm.createContext({ URL, Buffer, __dirname: '/local/tests/midasquota', process: { argv: ['node', 'ordinary'], env: flags },
+      require: name => modules[name], fetch: async (...args) => { calls.push(args); return 200; } });
+    vm.runInContext(source, context);
+    const quote = 'https://api.binance.com/api/v3/aggTrades?symbol=BTCUSDT&limit=1';
+    if (Object.keys(flags).length === 2) {
+      assert.equal(await context.fetch(quote), 200);
+      assert.equal(calls[0][0], 'https://127.0.0.1:4612/market-fixture/api/v3/aggTrades?symbol=BTCUSDT&limit=1');
+      assert.equal(calls[0][1].redirect, 'error');
+    } else await assert.rejects(context.fetch(quote), /disabled/);
+    const count = calls.length;
+    for (const url of [quote.replace('api.binance.com', 'private.invalid'), quote.replace('/aggTrades', '/order'), quote.replace('https:', 'http:')]) await assert.rejects(context.fetch(url), /disabled/);
+    await assert.rejects(context.fetch(quote, { method: 'POST' }), /disabled/);
+    assert.equal(calls.length, count);
+  }
+});

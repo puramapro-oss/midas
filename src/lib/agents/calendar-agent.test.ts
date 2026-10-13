@@ -20,12 +20,11 @@ test('calendar-agent: network failure returns neutral + low confidence + honest 
   const result = await analyzeCalendar('BTC/USDT');
 
   assert.equal(result.signal, 'neutral', 'signal should be neutral on fetch failure');
-  assert.ok(result.confidence <= 0.35, `confidence should be low, got ${result.confidence}`);
-  assert.ok(
-    result.reasoning.includes('0 events') || result.reasoning.includes('fallback'),
-    'reasoning should mention data unavailability'
-  );
-  assert.equal(result.data.source, 'fallback', 'source should indicate fallback');
+  assert.equal(result.confidence, 0);
+  assert.match(result.reasoning, /indisponible/);
+  assert.equal(result.data.source, 'coinmarketcal');
+  assert.equal(result.data.availability, 'unavailable');
+  assert.equal(result.data.state, 'unknown');
 });
 
 test('calendar-agent: empty events array returns neutral + clear reasoning', async (t) => {

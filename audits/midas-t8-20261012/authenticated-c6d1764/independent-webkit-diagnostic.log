@@ -1,0 +1,7 @@
+LOCAL_AUTH_BACKEND_READY
+LOCAL_AUTH_BUILD_START
+LOCAL_AUTH_BUILD_PASS
+T8_INDEPENDENT_CHECK iPhone 14 A_LATE_AFTER_B_LOGIN FAIL
+T8_INDEPENDENT_CHECK iPhone 14 LAYOUT_KEYBOARD_CONSOLE FAIL
+Independent T8 checks failed; see per-check evidence
+{"passed":false,"report":"/tmp/midas-auth-local-gmxMPw/report.json","log":"/tmp/midas-auth-local-gmxMPw/next.log"}
