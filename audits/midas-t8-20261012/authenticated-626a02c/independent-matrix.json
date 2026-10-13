@@ -1,0 +1,1172 @@
+{
+  "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+  "mode": "LATEST_VALID_SCENARIO_EVIDENCE_SAME_IMMUTABLE_CANDIDATE_NOT_SINGLE_GREEN_RUN",
+  "counts": {
+    "PASS": 30,
+    "FAIL": 2
+  },
+  "scenarios": [
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "Desktop Chrome",
+      "source": "extension-corrected1-report.json",
+      "id": "SW_NATIVE_A_LATE_AFTER_B_STRICT",
+      "status": "PASS",
+      "detail": {
+        "A": 120,
+        "B": 2,
+        "netB": -24,
+        "outcome": "DELIVERED_AFTER_RELEASE",
+        "responseFinish": true,
+        "deliveryLimit": "server response finish plus native SW and DOM; no browser body acknowledgement",
+        "privateCache": []
+      },
+      "elapsedMs": 4023
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "Desktop Chrome",
+      "source": "extension-corrected1-report.json",
+      "id": "PAPER_UI_ERROR_401",
+      "status": "PASS",
+      "detail": {
+        "upstreamStatus": 409,
+        "injectedStatus": 401,
+        "provenance": "synthetic downstream corruption after real application refusal",
+        "path": "/api/paper/trades",
+        "stableIntent": true,
+        "trades": 0,
+        "recovery": "real explicit no-execution receipt"
+      },
+      "elapsedMs": 1906
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "Desktop Chrome",
+      "source": "extension-corrected1-report.json",
+      "id": "PAPER_UI_ERROR_403",
+      "status": "PASS",
+      "detail": {
+        "upstreamStatus": 409,
+        "injectedStatus": 403,
+        "provenance": "synthetic downstream corruption after real application refusal",
+        "path": "/api/paper/trades",
+        "stableIntent": true,
+        "trades": 0,
+        "recovery": "real explicit no-execution receipt"
+      },
+      "elapsedMs": 2026
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "Desktop Chrome",
+      "source": "extension-corrected1-report.json",
+      "id": "PAPER_UI_ERROR_429",
+      "status": "PASS",
+      "detail": {
+        "upstreamStatus": 409,
+        "injectedStatus": 429,
+        "provenance": "synthetic downstream corruption after real application refusal",
+        "path": "/api/paper/trades",
+        "stableIntent": true,
+        "trades": 0,
+        "recovery": "real explicit no-execution receipt"
+      },
+      "elapsedMs": 1992
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "Desktop Chrome",
+      "source": "extension-corrected1-report.json",
+      "id": "PAPER_UI_ERROR_500",
+      "status": "PASS",
+      "detail": {
+        "upstreamStatus": 409,
+        "injectedStatus": 500,
+        "provenance": "synthetic downstream corruption after real application refusal",
+        "path": "/api/paper/trades",
+        "stableIntent": true,
+        "trades": 0,
+        "recovery": "real explicit no-execution receipt"
+      },
+      "elapsedMs": 1965
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "Desktop Chrome",
+      "source": "extension-corrected1-report.json",
+      "id": "PAPER_UI_ERROR_malformed",
+      "status": "PASS",
+      "detail": {
+        "upstreamStatus": 409,
+        "injectedStatus": 200,
+        "provenance": "synthetic downstream corruption after real application refusal",
+        "path": "/api/paper/trades",
+        "stableIntent": true,
+        "trades": 0,
+        "recovery": "real explicit no-execution receipt"
+      },
+      "elapsedMs": 1934
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "Desktop Chrome",
+      "source": "extension-corrected1-report.json",
+      "id": "BACKTEST_UI_ERROR_401",
+      "status": "PASS",
+      "detail": {
+        "upstreamStatus": 503,
+        "injectedStatus": 401,
+        "provenance": "synthetic downstream corruption after real application refusal",
+        "path": "/api/backtest/run"
+      },
+      "elapsedMs": 485
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "Desktop Chrome",
+      "source": "extension-corrected1-report.json",
+      "id": "BACKTEST_UI_ERROR_403",
+      "status": "PASS",
+      "detail": {
+        "upstreamStatus": 503,
+        "injectedStatus": 403,
+        "provenance": "synthetic downstream corruption after real application refusal",
+        "path": "/api/backtest/run"
+      },
+      "elapsedMs": 320
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "Desktop Chrome",
+      "source": "extension-corrected1-report.json",
+      "id": "BACKTEST_UI_ERROR_429",
+      "status": "PASS",
+      "detail": {
+        "upstreamStatus": 503,
+        "injectedStatus": 429,
+        "provenance": "synthetic downstream corruption after real application refusal",
+        "path": "/api/backtest/run"
+      },
+      "elapsedMs": 510
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "Desktop Chrome",
+      "source": "extension-corrected1-report.json",
+      "id": "BACKTEST_UI_ERROR_500",
+      "status": "PASS",
+      "detail": {
+        "upstreamStatus": 503,
+        "injectedStatus": 500,
+        "provenance": "synthetic downstream corruption after real application refusal",
+        "path": "/api/backtest/run"
+      },
+      "elapsedMs": 511
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "Desktop Chrome",
+      "source": "extension-corrected1-report.json",
+      "id": "BACKTEST_UI_ERROR_malformed",
+      "status": "PASS",
+      "detail": {
+        "upstreamStatus": 503,
+        "injectedStatus": 200,
+        "provenance": "synthetic downstream corruption after real application refusal",
+        "path": "/api/backtest/run"
+      },
+      "elapsedMs": 458
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "Desktop Chrome",
+      "source": "mutations-corrected2-report.json",
+      "id": "PAPER_OPEN_COMMITTED_A_TO_B",
+      "status": "PASS",
+      "detail": {
+        "accepted": 201,
+        "outcome": "CANCELLED_BEFORE_DELIVERY",
+        "confirmedA": 1,
+        "unchangedB": 2,
+        "recoveredOnLoginA": true
+      },
+      "elapsedMs": 6884
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "Desktop Chrome",
+      "source": "mutations-corrected2-report.json",
+      "id": "PAPER_CLOSE_COMMITTED_A_TO_B",
+      "status": "PASS",
+      "detail": {
+        "outcome": "CANCELLED_BEFORE_DELIVERY",
+        "sql": {
+          "status": "closed",
+          "fees": "0.19995002",
+          "pnl": "-0.04997501"
+        },
+        "unchangedB": 2
+      },
+      "elapsedMs": 6747
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "Desktop Chrome",
+      "source": "mutations-corrected2-report.json",
+      "id": "PAPER_TIMEOUT_REAL_EXPIRY_REFRESH_RECONCILE",
+      "status": "PASS",
+      "detail": {
+        "oldAccessActuallyExpired": true,
+        "automaticRefresh": true,
+        "uuidPreserved": true,
+        "outcome": "CANCELLED_BEFORE_DELIVERY",
+        "intents": 1,
+        "audits": 1
+      },
+      "elapsedMs": 152005
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "Desktop Chrome",
+      "source": "mutations-corrected2-report.json",
+      "id": "PAPER_CLOSE_INCOMPLETE_RECEIPT_MUST_REMAIN_UNKNOWN",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: Incomplete receipt announced closed although real SQL remains open\n\ntrue !== false\n\n    at file:///Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:255:16\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async check (file:///Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:63:61)\n    at async browserAcceptance (file:///Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:241:7)\n    at async file:///Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/tests/authenticated/run-local.mjs:97:3",
+      "elapsedMs": 507
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "Desktop Chrome",
+      "source": "mutations-corrected2-report.json",
+      "id": "CONSOLE_AND_PROVIDER_BOUNDARY",
+      "status": "PASS",
+      "detail": {
+        "externalRequests": 0,
+        "pageErrors": 0
+      },
+      "elapsedMs": 0
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "iPhone 14",
+      "source": "extension-corrected1-report.json",
+      "id": "SW_NATIVE_A_LATE_AFTER_B_STRICT",
+      "status": "PASS",
+      "detail": {
+        "A": 120,
+        "B": 2,
+        "netB": -24,
+        "outcome": "DELIVERED_AFTER_RELEASE",
+        "responseFinish": true,
+        "deliveryLimit": "server response finish plus native SW and DOM; no browser body acknowledgement",
+        "privateCache": []
+      },
+      "elapsedMs": 3802
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "iPhone 14",
+      "source": "extension-corrected1-report.json",
+      "id": "PAPER_UI_ERROR_401",
+      "status": "PASS",
+      "detail": {
+        "upstreamStatus": 409,
+        "injectedStatus": 401,
+        "provenance": "synthetic downstream corruption after real application refusal",
+        "path": "/api/paper/trades",
+        "stableIntent": true,
+        "trades": 0,
+        "recovery": "real explicit no-execution receipt"
+      },
+      "elapsedMs": 1957
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "iPhone 14",
+      "source": "extension-corrected1-report.json",
+      "id": "PAPER_UI_ERROR_403",
+      "status": "PASS",
+      "detail": {
+        "upstreamStatus": 409,
+        "injectedStatus": 403,
+        "provenance": "synthetic downstream corruption after real application refusal",
+        "path": "/api/paper/trades",
+        "stableIntent": true,
+        "trades": 0,
+        "recovery": "real explicit no-execution receipt"
+      },
+      "elapsedMs": 1967
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "iPhone 14",
+      "source": "extension-corrected1-report.json",
+      "id": "PAPER_UI_ERROR_429",
+      "status": "PASS",
+      "detail": {
+        "upstreamStatus": 409,
+        "injectedStatus": 429,
+        "provenance": "synthetic downstream corruption after real application refusal",
+        "path": "/api/paper/trades",
+        "stableIntent": true,
+        "trades": 0,
+        "recovery": "real explicit no-execution receipt"
+      },
+      "elapsedMs": 1969
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "iPhone 14",
+      "source": "extension-corrected1-report.json",
+      "id": "PAPER_UI_ERROR_500",
+      "status": "PASS",
+      "detail": {
+        "upstreamStatus": 409,
+        "injectedStatus": 500,
+        "provenance": "synthetic downstream corruption after real application refusal",
+        "path": "/api/paper/trades",
+        "stableIntent": true,
+        "trades": 0,
+        "recovery": "real explicit no-execution receipt"
+      },
+      "elapsedMs": 2011
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "iPhone 14",
+      "source": "extension-corrected1-report.json",
+      "id": "PAPER_UI_ERROR_malformed",
+      "status": "PASS",
+      "detail": {
+        "upstreamStatus": 409,
+        "injectedStatus": 200,
+        "provenance": "synthetic downstream corruption after real application refusal",
+        "path": "/api/paper/trades",
+        "stableIntent": true,
+        "trades": 0,
+        "recovery": "real explicit no-execution receipt"
+      },
+      "elapsedMs": 1952
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "iPhone 14",
+      "source": "extension-corrected1-report.json",
+      "id": "BACKTEST_UI_ERROR_401",
+      "status": "PASS",
+      "detail": {
+        "upstreamStatus": 503,
+        "injectedStatus": 401,
+        "provenance": "synthetic downstream corruption after real application refusal",
+        "path": "/api/backtest/run"
+      },
+      "elapsedMs": 582
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "iPhone 14",
+      "source": "extension-corrected1-report.json",
+      "id": "BACKTEST_UI_ERROR_403",
+      "status": "PASS",
+      "detail": {
+        "upstreamStatus": 503,
+        "injectedStatus": 403,
+        "provenance": "synthetic downstream corruption after real application refusal",
+        "path": "/api/backtest/run"
+      },
+      "elapsedMs": 542
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "iPhone 14",
+      "source": "extension-corrected1-report.json",
+      "id": "BACKTEST_UI_ERROR_429",
+      "status": "PASS",
+      "detail": {
+        "upstreamStatus": 503,
+        "injectedStatus": 429,
+        "provenance": "synthetic downstream corruption after real application refusal",
+        "path": "/api/backtest/run"
+      },
+      "elapsedMs": 556
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "iPhone 14",
+      "source": "extension-corrected1-report.json",
+      "id": "BACKTEST_UI_ERROR_500",
+      "status": "PASS",
+      "detail": {
+        "upstreamStatus": 503,
+        "injectedStatus": 500,
+        "provenance": "synthetic downstream corruption after real application refusal",
+        "path": "/api/backtest/run"
+      },
+      "elapsedMs": 550
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "iPhone 14",
+      "source": "extension-corrected1-report.json",
+      "id": "BACKTEST_UI_ERROR_malformed",
+      "status": "PASS",
+      "detail": {
+        "upstreamStatus": 503,
+        "injectedStatus": 200,
+        "provenance": "synthetic downstream corruption after real application refusal",
+        "path": "/api/backtest/run"
+      },
+      "elapsedMs": 566
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "iPhone 14",
+      "source": "webkit-corrected3-report.json",
+      "id": "PAPER_OPEN_COMMITTED_A_TO_B",
+      "status": "PASS",
+      "detail": {
+        "accepted": 201,
+        "outcome": "CANCELLED_BEFORE_DELIVERY",
+        "confirmedA": 1,
+        "unchangedB": 2,
+        "recoveredOnLoginA": true
+      },
+      "elapsedMs": 7345
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "iPhone 14",
+      "source": "webkit-corrected3-report.json",
+      "id": "PAPER_TIMEOUT_REAL_EXPIRY_REFRESH_RECONCILE",
+      "status": "PASS",
+      "detail": {
+        "oldAccessActuallyExpired": true,
+        "automaticRefresh": true,
+        "uuidPreserved": true,
+        "outcome": "CANCELLED_BEFORE_DELIVERY",
+        "intents": 1,
+        "audits": 1
+      },
+      "elapsedMs": 151808
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "iPhone 14",
+      "source": "webkit-corrected3-report.json",
+      "id": "PAPER_CLOSE_INCOMPLETE_RECEIPT_MUST_REMAIN_UNKNOWN",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: Incomplete receipt announced closed although real SQL remains open\n\ntrue !== false\n\n    at file:///Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:264:16\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async check (file:///Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:64:61)\n    at async browserAcceptance (file:///Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:250:7)\n    at async file:///Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/tests/authenticated/run-local.mjs:97:3",
+      "elapsedMs": 544
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "iPhone 14",
+      "source": "webkit-corrected3-report.json",
+      "id": "CONSOLE_AND_PROVIDER_BOUNDARY",
+      "status": "PASS",
+      "detail": {
+        "externalRequests": 0,
+        "pageErrors": 0
+      },
+      "elapsedMs": 0
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "iPhone 14",
+      "source": "webkit-corrected3-report.json",
+      "id": "PAPER_CLOSE_COMMITTED_A_TO_B",
+      "status": "PASS",
+      "detail": {
+        "outcome": "CANCELLED_BEFORE_DELIVERY",
+        "sql": {
+          "status": "closed",
+          "fees": "0.19995002",
+          "pnl": "-0.04997501"
+        },
+        "unchangedB": 2
+      },
+      "elapsedMs": 7293
+    }
+  ],
+  "allRecordedScenarioAttempts": [
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "Desktop Chrome",
+      "source": "extension-corrected1-report.json",
+      "id": "SW_NATIVE_A_LATE_AFTER_B_STRICT",
+      "status": "PASS",
+      "detail": {
+        "A": 120,
+        "B": 2,
+        "netB": -24,
+        "outcome": "DELIVERED_AFTER_RELEASE",
+        "responseFinish": true,
+        "deliveryLimit": "server response finish plus native SW and DOM; no browser body acknowledgement",
+        "privateCache": []
+      },
+      "elapsedMs": 4023
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "Desktop Chrome",
+      "source": "extension-corrected1-report.json",
+      "id": "PAPER_UI_ERROR_401",
+      "status": "PASS",
+      "detail": {
+        "upstreamStatus": 409,
+        "injectedStatus": 401,
+        "provenance": "synthetic downstream corruption after real application refusal",
+        "path": "/api/paper/trades",
+        "stableIntent": true,
+        "trades": 0,
+        "recovery": "real explicit no-execution receipt"
+      },
+      "elapsedMs": 1906
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "Desktop Chrome",
+      "source": "extension-corrected1-report.json",
+      "id": "PAPER_UI_ERROR_403",
+      "status": "PASS",
+      "detail": {
+        "upstreamStatus": 409,
+        "injectedStatus": 403,
+        "provenance": "synthetic downstream corruption after real application refusal",
+        "path": "/api/paper/trades",
+        "stableIntent": true,
+        "trades": 0,
+        "recovery": "real explicit no-execution receipt"
+      },
+      "elapsedMs": 2026
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "Desktop Chrome",
+      "source": "extension-corrected1-report.json",
+      "id": "PAPER_UI_ERROR_429",
+      "status": "PASS",
+      "detail": {
+        "upstreamStatus": 409,
+        "injectedStatus": 429,
+        "provenance": "synthetic downstream corruption after real application refusal",
+        "path": "/api/paper/trades",
+        "stableIntent": true,
+        "trades": 0,
+        "recovery": "real explicit no-execution receipt"
+      },
+      "elapsedMs": 1992
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "Desktop Chrome",
+      "source": "extension-corrected1-report.json",
+      "id": "PAPER_UI_ERROR_500",
+      "status": "PASS",
+      "detail": {
+        "upstreamStatus": 409,
+        "injectedStatus": 500,
+        "provenance": "synthetic downstream corruption after real application refusal",
+        "path": "/api/paper/trades",
+        "stableIntent": true,
+        "trades": 0,
+        "recovery": "real explicit no-execution receipt"
+      },
+      "elapsedMs": 1965
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "Desktop Chrome",
+      "source": "extension-corrected1-report.json",
+      "id": "PAPER_UI_ERROR_malformed",
+      "status": "PASS",
+      "detail": {
+        "upstreamStatus": 409,
+        "injectedStatus": 200,
+        "provenance": "synthetic downstream corruption after real application refusal",
+        "path": "/api/paper/trades",
+        "stableIntent": true,
+        "trades": 0,
+        "recovery": "real explicit no-execution receipt"
+      },
+      "elapsedMs": 1934
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "Desktop Chrome",
+      "source": "extension-corrected1-report.json",
+      "id": "BACKTEST_UI_ERROR_401",
+      "status": "PASS",
+      "detail": {
+        "upstreamStatus": 503,
+        "injectedStatus": 401,
+        "provenance": "synthetic downstream corruption after real application refusal",
+        "path": "/api/backtest/run"
+      },
+      "elapsedMs": 485
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "Desktop Chrome",
+      "source": "extension-corrected1-report.json",
+      "id": "BACKTEST_UI_ERROR_403",
+      "status": "PASS",
+      "detail": {
+        "upstreamStatus": 503,
+        "injectedStatus": 403,
+        "provenance": "synthetic downstream corruption after real application refusal",
+        "path": "/api/backtest/run"
+      },
+      "elapsedMs": 320
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "Desktop Chrome",
+      "source": "extension-corrected1-report.json",
+      "id": "BACKTEST_UI_ERROR_429",
+      "status": "PASS",
+      "detail": {
+        "upstreamStatus": 503,
+        "injectedStatus": 429,
+        "provenance": "synthetic downstream corruption after real application refusal",
+        "path": "/api/backtest/run"
+      },
+      "elapsedMs": 510
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "Desktop Chrome",
+      "source": "extension-corrected1-report.json",
+      "id": "BACKTEST_UI_ERROR_500",
+      "status": "PASS",
+      "detail": {
+        "upstreamStatus": 503,
+        "injectedStatus": 500,
+        "provenance": "synthetic downstream corruption after real application refusal",
+        "path": "/api/backtest/run"
+      },
+      "elapsedMs": 511
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "Desktop Chrome",
+      "source": "extension-corrected1-report.json",
+      "id": "BACKTEST_UI_ERROR_malformed",
+      "status": "PASS",
+      "detail": {
+        "upstreamStatus": 503,
+        "injectedStatus": 200,
+        "provenance": "synthetic downstream corruption after real application refusal",
+        "path": "/api/backtest/run"
+      },
+      "elapsedMs": 458
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "Desktop Chrome",
+      "source": "extension-corrected1-report.json",
+      "id": "PAPER_OPEN_COMMITTED_A_TO_B",
+      "status": "FAIL",
+      "error": "error: operator does not exist: text = uuid\n    at /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/pg/lib/client.js:694:17\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async counts (file:///Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:101:41)\n    at async file:///Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:185:28\n    at async check (file:///Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:62:61)\n    at async browserAcceptance (file:///Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:178:7)\n    at async file:///Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/tests/authenticated/run-local.mjs:97:3",
+      "elapsedMs": 255
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "Desktop Chrome",
+      "source": "extension-corrected1-report.json",
+      "id": "PAPER_CLOSE_COMMITTED_A_TO_B",
+      "status": "PASS",
+      "detail": {
+        "outcome": "CANCELLED_BEFORE_DELIVERY",
+        "sql": {
+          "status": "closed",
+          "fees": "0.19995002",
+          "pnl": "-0.04997501"
+        },
+        "unchangedB": 2
+      },
+      "elapsedMs": 6621
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "Desktop Chrome",
+      "source": "extension-corrected1-report.json",
+      "id": "PAPER_TIMEOUT_REAL_EXPIRY_REFRESH_RECONCILE",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n503 !== 201\n\n    at file:///Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:220:97\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async check (file:///Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:62:61)\n    at async browserAcceptance (file:///Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:213:7)\n    at async file:///Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/tests/authenticated/run-local.mjs:97:3",
+      "elapsedMs": 216
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "Desktop Chrome",
+      "source": "extension-corrected1-report.json",
+      "id": "PAPER_CLOSE_INCOMPLETE_RECEIPT_MUST_REMAIN_UNKNOWN",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: An actual open trade is needed\n    at file:///Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:239:16\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async check (file:///Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:62:61)\n    at async browserAcceptance (file:///Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:236:7)\n    at async file:///Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/tests/authenticated/run-local.mjs:97:3",
+      "elapsedMs": 36
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "Desktop Chrome",
+      "source": "extension-corrected1-report.json",
+      "id": "CONSOLE_AND_PROVIDER_BOUNDARY",
+      "status": "PASS",
+      "detail": {
+        "externalRequests": 0,
+        "pageErrors": 0
+      },
+      "elapsedMs": 0
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "iPhone 14",
+      "source": "extension-corrected1-report.json",
+      "id": "SW_NATIVE_A_LATE_AFTER_B_STRICT",
+      "status": "PASS",
+      "detail": {
+        "A": 120,
+        "B": 2,
+        "netB": -24,
+        "outcome": "DELIVERED_AFTER_RELEASE",
+        "responseFinish": true,
+        "deliveryLimit": "server response finish plus native SW and DOM; no browser body acknowledgement",
+        "privateCache": []
+      },
+      "elapsedMs": 3802
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "iPhone 14",
+      "source": "extension-corrected1-report.json",
+      "id": "PAPER_UI_ERROR_401",
+      "status": "PASS",
+      "detail": {
+        "upstreamStatus": 409,
+        "injectedStatus": 401,
+        "provenance": "synthetic downstream corruption after real application refusal",
+        "path": "/api/paper/trades",
+        "stableIntent": true,
+        "trades": 0,
+        "recovery": "real explicit no-execution receipt"
+      },
+      "elapsedMs": 1957
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "iPhone 14",
+      "source": "extension-corrected1-report.json",
+      "id": "PAPER_UI_ERROR_403",
+      "status": "PASS",
+      "detail": {
+        "upstreamStatus": 409,
+        "injectedStatus": 403,
+        "provenance": "synthetic downstream corruption after real application refusal",
+        "path": "/api/paper/trades",
+        "stableIntent": true,
+        "trades": 0,
+        "recovery": "real explicit no-execution receipt"
+      },
+      "elapsedMs": 1967
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "iPhone 14",
+      "source": "extension-corrected1-report.json",
+      "id": "PAPER_UI_ERROR_429",
+      "status": "PASS",
+      "detail": {
+        "upstreamStatus": 409,
+        "injectedStatus": 429,
+        "provenance": "synthetic downstream corruption after real application refusal",
+        "path": "/api/paper/trades",
+        "stableIntent": true,
+        "trades": 0,
+        "recovery": "real explicit no-execution receipt"
+      },
+      "elapsedMs": 1969
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "iPhone 14",
+      "source": "extension-corrected1-report.json",
+      "id": "PAPER_UI_ERROR_500",
+      "status": "PASS",
+      "detail": {
+        "upstreamStatus": 409,
+        "injectedStatus": 500,
+        "provenance": "synthetic downstream corruption after real application refusal",
+        "path": "/api/paper/trades",
+        "stableIntent": true,
+        "trades": 0,
+        "recovery": "real explicit no-execution receipt"
+      },
+      "elapsedMs": 2011
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "iPhone 14",
+      "source": "extension-corrected1-report.json",
+      "id": "PAPER_UI_ERROR_malformed",
+      "status": "PASS",
+      "detail": {
+        "upstreamStatus": 409,
+        "injectedStatus": 200,
+        "provenance": "synthetic downstream corruption after real application refusal",
+        "path": "/api/paper/trades",
+        "stableIntent": true,
+        "trades": 0,
+        "recovery": "real explicit no-execution receipt"
+      },
+      "elapsedMs": 1952
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "iPhone 14",
+      "source": "extension-corrected1-report.json",
+      "id": "BACKTEST_UI_ERROR_401",
+      "status": "PASS",
+      "detail": {
+        "upstreamStatus": 503,
+        "injectedStatus": 401,
+        "provenance": "synthetic downstream corruption after real application refusal",
+        "path": "/api/backtest/run"
+      },
+      "elapsedMs": 582
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "iPhone 14",
+      "source": "extension-corrected1-report.json",
+      "id": "BACKTEST_UI_ERROR_403",
+      "status": "PASS",
+      "detail": {
+        "upstreamStatus": 503,
+        "injectedStatus": 403,
+        "provenance": "synthetic downstream corruption after real application refusal",
+        "path": "/api/backtest/run"
+      },
+      "elapsedMs": 542
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "iPhone 14",
+      "source": "extension-corrected1-report.json",
+      "id": "BACKTEST_UI_ERROR_429",
+      "status": "PASS",
+      "detail": {
+        "upstreamStatus": 503,
+        "injectedStatus": 429,
+        "provenance": "synthetic downstream corruption after real application refusal",
+        "path": "/api/backtest/run"
+      },
+      "elapsedMs": 556
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "iPhone 14",
+      "source": "extension-corrected1-report.json",
+      "id": "BACKTEST_UI_ERROR_500",
+      "status": "PASS",
+      "detail": {
+        "upstreamStatus": 503,
+        "injectedStatus": 500,
+        "provenance": "synthetic downstream corruption after real application refusal",
+        "path": "/api/backtest/run"
+      },
+      "elapsedMs": 550
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "iPhone 14",
+      "source": "extension-corrected1-report.json",
+      "id": "BACKTEST_UI_ERROR_malformed",
+      "status": "PASS",
+      "detail": {
+        "upstreamStatus": 503,
+        "injectedStatus": 200,
+        "provenance": "synthetic downstream corruption after real application refusal",
+        "path": "/api/backtest/run"
+      },
+      "elapsedMs": 566
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "iPhone 14",
+      "source": "extension-corrected1-report.json",
+      "id": "PAPER_OPEN_COMMITTED_A_TO_B",
+      "status": "FAIL",
+      "error": "page.waitForRequest: Timeout 15000ms exceeded while waiting for event \"request\"\n    at /Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:181:29\n    at async check (/Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:62:61)\n    at async browserAcceptance (/Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:178:7)\n    at async file:///Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/tests/authenticated/run-local.mjs:97:3",
+      "elapsedMs": 15197
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "iPhone 14",
+      "source": "extension-corrected1-report.json",
+      "id": "PAPER_TIMEOUT_REAL_EXPIRY_REFRESH_RECONCILE",
+      "status": "FAIL",
+      "error": "page.waitForRequest: Timeout 15000ms exceeded while waiting for event \"request\"\n    at /Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:218:29\n    at async check (/Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:62:61)\n    at async browserAcceptance (/Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:213:7)\n    at async file:///Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/tests/authenticated/run-local.mjs:97:3",
+      "elapsedMs": 16131
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "iPhone 14",
+      "source": "extension-corrected1-report.json",
+      "id": "PAPER_CLOSE_INCOMPLETE_RECEIPT_MUST_REMAIN_UNKNOWN",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: Incomplete receipt announced closed although real SQL remains open\n\ntrue !== false\n\n    at file:///Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:250:16\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async check (file:///Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:62:61)\n    at async browserAcceptance (file:///Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:236:7)\n    at async file:///Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/tests/authenticated/run-local.mjs:97:3",
+      "elapsedMs": 555
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "iPhone 14",
+      "source": "extension-corrected1-report.json",
+      "id": "CONSOLE_AND_PROVIDER_BOUNDARY",
+      "status": "PASS",
+      "detail": {
+        "externalRequests": 0,
+        "pageErrors": 0
+      },
+      "elapsedMs": 0
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "Desktop Chrome",
+      "source": "mutations-corrected2-report.json",
+      "id": "PAPER_OPEN_COMMITTED_A_TO_B",
+      "status": "PASS",
+      "detail": {
+        "accepted": 201,
+        "outcome": "CANCELLED_BEFORE_DELIVERY",
+        "confirmedA": 1,
+        "unchangedB": 2,
+        "recoveredOnLoginA": true
+      },
+      "elapsedMs": 6884
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "Desktop Chrome",
+      "source": "mutations-corrected2-report.json",
+      "id": "PAPER_CLOSE_COMMITTED_A_TO_B",
+      "status": "PASS",
+      "detail": {
+        "outcome": "CANCELLED_BEFORE_DELIVERY",
+        "sql": {
+          "status": "closed",
+          "fees": "0.19995002",
+          "pnl": "-0.04997501"
+        },
+        "unchangedB": 2
+      },
+      "elapsedMs": 6747
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "Desktop Chrome",
+      "source": "mutations-corrected2-report.json",
+      "id": "PAPER_TIMEOUT_REAL_EXPIRY_REFRESH_RECONCILE",
+      "status": "PASS",
+      "detail": {
+        "oldAccessActuallyExpired": true,
+        "automaticRefresh": true,
+        "uuidPreserved": true,
+        "outcome": "CANCELLED_BEFORE_DELIVERY",
+        "intents": 1,
+        "audits": 1
+      },
+      "elapsedMs": 152005
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "Desktop Chrome",
+      "source": "mutations-corrected2-report.json",
+      "id": "PAPER_CLOSE_INCOMPLETE_RECEIPT_MUST_REMAIN_UNKNOWN",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: Incomplete receipt announced closed although real SQL remains open\n\ntrue !== false\n\n    at file:///Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:255:16\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async check (file:///Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:63:61)\n    at async browserAcceptance (file:///Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:241:7)\n    at async file:///Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/tests/authenticated/run-local.mjs:97:3",
+      "elapsedMs": 507
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "Desktop Chrome",
+      "source": "mutations-corrected2-report.json",
+      "id": "CONSOLE_AND_PROVIDER_BOUNDARY",
+      "status": "PASS",
+      "detail": {
+        "externalRequests": 0,
+        "pageErrors": 0
+      },
+      "elapsedMs": 0
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "iPhone 14",
+      "source": "mutations-corrected2-report.json",
+      "id": "PAPER_OPEN_COMMITTED_A_TO_B",
+      "status": "PASS",
+      "detail": {
+        "accepted": 201,
+        "outcome": "CANCELLED_BEFORE_DELIVERY",
+        "confirmedA": 1,
+        "unchangedB": 2,
+        "recoveredOnLoginA": true
+      },
+      "elapsedMs": 7319
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "iPhone 14",
+      "source": "mutations-corrected2-report.json",
+      "id": "PAPER_CLOSE_COMMITTED_A_TO_B",
+      "status": "PASS",
+      "detail": {
+        "outcome": "CANCELLED_BEFORE_DELIVERY",
+        "sql": {
+          "status": "closed",
+          "fees": "0.19995002",
+          "pnl": "-0.04997501"
+        },
+        "unchangedB": 2
+      },
+      "elapsedMs": 7245
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "iPhone 14",
+      "source": "mutations-corrected2-report.json",
+      "id": "PAPER_TIMEOUT_REAL_EXPIRY_REFRESH_RECONCILE",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n502 !== 401\n\n    at file:///Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:229:18\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async check (file:///Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:63:61)\n    at async browserAcceptance (file:///Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:218:7)\n    at async file:///Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/tests/authenticated/run-local.mjs:97:3",
+      "elapsedMs": 151168
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "iPhone 14",
+      "source": "mutations-corrected2-report.json",
+      "id": "PAPER_CLOSE_INCOMPLETE_RECEIPT_MUST_REMAIN_UNKNOWN",
+      "status": "FAIL",
+      "error": "locator.click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for getByTestId('paper-close-0dda4125-910d-4949-b637-492be2f3d7ee')\n\n    at /Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:248:58\n    at async check (/Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:63:61)\n    at async browserAcceptance (/Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:241:7)\n    at async file:///Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/tests/authenticated/run-local.mjs:97:3",
+      "elapsedMs": 15061
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "iPhone 14",
+      "source": "mutations-corrected2-report.json",
+      "id": "CONSOLE_AND_PROVIDER_BOUNDARY",
+      "status": "PASS",
+      "detail": {
+        "externalRequests": 0,
+        "pageErrors": 0
+      },
+      "elapsedMs": 0
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "iPhone 14",
+      "source": "webkit-corrected3-report.json",
+      "id": "PAPER_OPEN_COMMITTED_A_TO_B",
+      "status": "PASS",
+      "detail": {
+        "accepted": 201,
+        "outcome": "CANCELLED_BEFORE_DELIVERY",
+        "confirmedA": 1,
+        "unchangedB": 2,
+        "recoveredOnLoginA": true
+      },
+      "elapsedMs": 7345
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "iPhone 14",
+      "source": "webkit-corrected3-report.json",
+      "id": "PAPER_CLOSE_COMMITTED_A_TO_B",
+      "status": "PASS",
+      "detail": {
+        "outcome": "CANCELLED_BEFORE_DELIVERY",
+        "sql": {
+          "status": "closed",
+          "fees": "0.19995002",
+          "pnl": "-0.04997501"
+        },
+        "unchangedB": 2
+      },
+      "elapsedMs": 7293
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "iPhone 14",
+      "source": "webkit-corrected3-report.json",
+      "id": "PAPER_TIMEOUT_REAL_EXPIRY_REFRESH_RECONCILE",
+      "status": "PASS",
+      "detail": {
+        "oldAccessActuallyExpired": true,
+        "automaticRefresh": true,
+        "uuidPreserved": true,
+        "outcome": "CANCELLED_BEFORE_DELIVERY",
+        "intents": 1,
+        "audits": 1
+      },
+      "elapsedMs": 151808
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "iPhone 14",
+      "source": "webkit-corrected3-report.json",
+      "id": "PAPER_CLOSE_INCOMPLETE_RECEIPT_MUST_REMAIN_UNKNOWN",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: Incomplete receipt announced closed although real SQL remains open\n\ntrue !== false\n\n    at file:///Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:264:16\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async check (file:///Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:64:61)\n    at async browserAcceptance (file:///Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:250:7)\n    at async file:///Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/tests/authenticated/run-local.mjs:97:3",
+      "elapsedMs": 544
+    },
+    {
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "project": "iPhone 14",
+      "source": "webkit-corrected3-report.json",
+      "id": "CONSOLE_AND_PROVIDER_BOUNDARY",
+      "status": "PASS",
+      "detail": {
+        "externalRequests": 0,
+        "pageErrors": 0
+      },
+      "elapsedMs": 0
+    }
+  ],
+  "historicalSkipsConvertedToPass": 0,
+  "reusedSubset": "SW_NATIVE and ten synthetic HTTP error cases from corrected1 remain valid; subsequent harness fixes touch mutations/expiry only; same product and dependencies. All failed attempts retained.",
+  "attemptClassification": [
+    {
+      "record": "authenticated.json",
+      "kind": "INFRA_NOT_EXECUTED",
+      "detail": "EPERM bind 4611 in sandbox; no build/browser result"
+    },
+    {
+      "record": "authenticated-local.json",
+      "kind": "PRODUCT_FAIL",
+      "detail": "Chrome 16 critical assertions completed; WebKit 16 completed then final pageErrors failed (2 RSC)"
+    },
+    {
+      "record": "independent-local.json",
+      "kind": "HARNESS_FAIL",
+      "detail": "first-visit modal race and unhandled barrier timeout; no scenario receipt; own leftover PG stopped, no foreign process"
+    },
+    {
+      "record": "independent-corrected1.json",
+      "kind": "MIXED",
+      "detail": "25 PASS/6 FAIL: five harness failures (UUID SQL coercion, WebKit request observation, same-pair admission), one confirmed malformed-close product failure"
+    },
+    {
+      "record": "mutations-corrected2.json",
+      "kind": "MIXED",
+      "detail": "7 PASS/3 FAIL: Chrome malformed-close product; WebKit expiry probe502 and subsequent fixture unavailable; latter two not product verdicts"
+    },
+    {
+      "record": "webkitExpiry-corrected3.json",
+      "kind": "PRODUCT_FAIL",
+      "detail": "4 PASS/1 FAIL; real expiry probe401 on first read; incomplete-close product defect repeated"
+    },
+    {
+      "record": "quota-final.json",
+      "kind": "SANDBOX_FIXTURE_FAILURE",
+      "detail": "62 PASS/1 FAIL TLS synthetic creation, no source change; same command local permissions 63 PASS in quota-local.json"
+    }
+  ]
+}

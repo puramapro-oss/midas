@@ -1,0 +1,23 @@
+{
+  "at": "2026-10-13T12:48:40.672193+00:00",
+  "os": {
+    "exit": 0,
+    "value": "ProductName:\t\tmacOS\nProductVersion:\t\t26.7\nBuildVersion:\t\t25G229",
+    "error": ""
+  },
+  "machine": {
+    "exit": 0,
+    "value": "arm64",
+    "error": ""
+  },
+  "cpu": {
+    "exit": 1,
+    "value": "",
+    "error": "sysctl: sysctl fmt -1 1024 1: Operation not permitted"
+  },
+  "ramBytes": {
+    "exit": 1,
+    "value": "",
+    "error": "sysctl: sysctl fmt -1 1024 1: Operation not permitted"
+  }
+}

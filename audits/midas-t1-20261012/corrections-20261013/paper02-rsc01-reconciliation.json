@@ -1,0 +1,1354 @@
+{
+  "at": "2026-10-13T17:49:37.051Z",
+  "base": "626a02c065a9d675130a9075d64363fb38e76d90",
+  "mode": "PRECOMMIT_RECONCILIATION_NOT_NEW_TEST_EXECUTION",
+  "sourceDigest": "ea535e3cd38d29f62d024ffab20dca94b67eb59a711c04c28087bf6aa7abe946",
+  "owners": [
+    {
+      "role": "T2",
+      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t2-identity-20261012",
+      "head": "e4b24a1cf66a5a759ab6f9bbc361c1b67a8d86e7",
+      "branch": "codex/midas-t2-identity-20261012",
+      "gitDir": "/Users/matissdornier/purama/midas/.git/worktrees/midas-t2-identity-20261012",
+      "statusCount": 3,
+      "staged": 0,
+      "headDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "indexDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wipIdenticalTo1225": true,
+      "handoffSha256": "1eaf2eecfdabd09d8a15e179f49c4efd346f60658d9c5ce423035ba47f60c283",
+      "packages": [
+        {
+          "name": "purama-antifraud",
+          "resolved": "/Users/matissdornier/purama/packages/purama-antifraud",
+          "manifestUnchanged": true
+        },
+        {
+          "name": "purama-entraide",
+          "resolved": "/Users/matissdornier/purama/packages/purama-entraide",
+          "manifestUnchanged": true
+        },
+        {
+          "name": "purama-retention",
+          "resolved": "/Users/matissdornier/purama/packages/purama-retention",
+          "manifestUnchanged": true
+        },
+        {
+          "name": "eslint-config-purama",
+          "resolved": "/Users/matissdornier/purama/packages/eslint-config-purama",
+          "manifestUnchanged": true
+        }
+      ]
+    },
+    {
+      "role": "T3",
+      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012",
+      "head": "9b2220591a67b30aebf5dd8df01cef9b1123fed6",
+      "branch": "codex/midas-t3-paper-20261012",
+      "gitDir": "/Users/matissdornier/purama/midas/.git/worktrees/midas-t3-paper-20261012",
+      "statusCount": 69,
+      "staged": 0,
+      "headDiffSha256": "f2e18144c16c6d5f12d6f4f3bc4d3fadf841811ede67ec641513e842c2a38db4",
+      "indexDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wipIdenticalTo1225": true,
+      "handoffSha256": "48dcc7d2b34e1177819d2b5313c8e9813e842d43b07547e46c07b44c97274fab",
+      "packages": [
+        {
+          "name": "purama-antifraud",
+          "resolved": "/Users/matissdornier/purama/packages/purama-antifraud",
+          "manifestUnchanged": true
+        },
+        {
+          "name": "purama-entraide",
+          "resolved": "/Users/matissdornier/purama/packages/purama-entraide",
+          "manifestUnchanged": true
+        },
+        {
+          "name": "purama-retention",
+          "resolved": "/Users/matissdornier/purama/packages/purama-retention",
+          "manifestUnchanged": true
+        },
+        {
+          "name": "eslint-config-purama",
+          "resolved": "/Users/matissdornier/purama/packages/eslint-config-purama",
+          "manifestUnchanged": true
+        }
+      ]
+    },
+    {
+      "role": "T4",
+      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012",
+      "head": "fee8c02f6f265bea819c5b1cd5a96ba02ba47f56",
+      "branch": "codex/midas-t4-reports-20261012",
+      "gitDir": "/Users/matissdornier/purama/midas/.git/worktrees/midas-t4-reports-20261012",
+      "statusCount": 23,
+      "staged": 0,
+      "headDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "indexDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wipIdenticalTo1225": true,
+      "handoffSha256": "822715ace98d2c3ba1c1bbdd4e186aa0587f7f271ebfc0de437a6f2d2df3cf27",
+      "packages": [
+        {
+          "name": "purama-antifraud",
+          "resolved": "/Users/matissdornier/purama/packages/purama-antifraud",
+          "manifestUnchanged": true
+        },
+        {
+          "name": "purama-entraide",
+          "resolved": "/Users/matissdornier/purama/packages/purama-entraide",
+          "manifestUnchanged": true
+        },
+        {
+          "name": "purama-retention",
+          "resolved": "/Users/matissdornier/purama/packages/purama-retention",
+          "manifestUnchanged": true
+        },
+        {
+          "name": "eslint-config-purama",
+          "resolved": "/Users/matissdornier/purama/packages/eslint-config-purama",
+          "manifestUnchanged": true
+        }
+      ]
+    },
+    {
+      "role": "T5",
+      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012",
+      "head": "21848e540e29f273cd2ad61221b2cbb7f3de40cd",
+      "branch": "codex/midas-t5-data-20261012",
+      "gitDir": "/Users/matissdornier/purama/midas/.git/worktrees/midas-t5-data-20261012",
+      "statusCount": 0,
+      "staged": 0,
+      "headDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "indexDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wipIdenticalTo1225": true,
+      "handoffSha256": "3ac30668f705a537d0bb1604f3aa842a59c3351ab19ab853d772564b2e1f4d1d",
+      "packages": [
+        {
+          "name": "purama-antifraud",
+          "resolved": "/Users/matissdornier/purama/packages/purama-antifraud",
+          "manifestUnchanged": true
+        },
+        {
+          "name": "purama-entraide",
+          "resolved": "/Users/matissdornier/purama/packages/purama-entraide",
+          "manifestUnchanged": true
+        },
+        {
+          "name": "purama-retention",
+          "resolved": "/Users/matissdornier/purama/packages/purama-retention",
+          "manifestUnchanged": true
+        },
+        {
+          "name": "eslint-config-purama",
+          "resolved": "/Users/matissdornier/purama/packages/eslint-config-purama",
+          "manifestUnchanged": true
+        }
+      ]
+    },
+    {
+      "role": "T6",
+      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012",
+      "head": "9cf7b1d5c349b2d8b1dc2da6463c01bdb217bded",
+      "branch": "codex/midas-t6-agents-20261012",
+      "gitDir": "/Users/matissdornier/purama/midas/.git/worktrees/midas-t6-agents-20261012",
+      "statusCount": 83,
+      "staged": 76,
+      "headDiffSha256": "3e760970f8a4ea9824dcc9f7a4fe1bf390151125e01a77a9e6a14cfe3b92db8a",
+      "indexDiffSha256": "3e760970f8a4ea9824dcc9f7a4fe1bf390151125e01a77a9e6a14cfe3b92db8a",
+      "wipIdenticalTo1225": true,
+      "handoffSha256": "81417011f1741619439e228cb94775746b5c8702c931975ec991fd019919b57b",
+      "packages": [
+        {
+          "name": "purama-antifraud",
+          "resolved": "/Users/matissdornier/purama/packages/purama-antifraud",
+          "manifestUnchanged": true
+        },
+        {
+          "name": "purama-entraide",
+          "resolved": "/Users/matissdornier/purama/packages/purama-entraide",
+          "manifestUnchanged": true
+        },
+        {
+          "name": "purama-retention",
+          "resolved": "/Users/matissdornier/purama/packages/purama-retention",
+          "manifestUnchanged": true
+        },
+        {
+          "name": "eslint-config-purama",
+          "resolved": "/Users/matissdornier/purama/packages/eslint-config-purama",
+          "manifestUnchanged": true
+        }
+      ]
+    },
+    {
+      "role": "T7",
+      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t7-ui-20261012",
+      "head": "b00f1558e184a73b4e021b0f3631747a3f91f0a3",
+      "branch": "codex/midas-t7-ui-20261012",
+      "gitDir": "/Users/matissdornier/purama/midas/.git/worktrees/midas-t7-ui-20261012",
+      "statusCount": 0,
+      "staged": 0,
+      "headDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "indexDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wipIdenticalTo1225": true,
+      "handoffSha256": "4d7705c64ce123cdca8fe7c295ac41852b54d67c45c5a111fe069bdf9b41eb92",
+      "packages": [
+        {
+          "name": "purama-antifraud",
+          "resolved": "/Users/matissdornier/purama/packages/purama-antifraud",
+          "manifestUnchanged": true
+        },
+        {
+          "name": "purama-entraide",
+          "resolved": "/Users/matissdornier/purama/packages/purama-entraide",
+          "manifestUnchanged": true
+        },
+        {
+          "name": "purama-retention",
+          "resolved": "/Users/matissdornier/purama/packages/purama-retention",
+          "manifestUnchanged": true
+        },
+        {
+          "name": "eslint-config-purama",
+          "resolved": "/Users/matissdornier/purama/packages/eslint-config-purama",
+          "manifestUnchanged": true
+        }
+      ]
+    },
+    {
+      "role": "T8",
+      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012",
+      "head": "86964786340fe2b6137a1f0384cde19c0f87d4a0",
+      "branch": "codex/midas-t8-qa-20261012",
+      "gitDir": "/Users/matissdornier/purama/midas/.git/worktrees/midas-t8-qa-20261012",
+      "statusCount": 0,
+      "staged": 0,
+      "headDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "indexDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wipIdenticalTo1225": "NEW_QA_COMMIT_RELEASED",
+      "handoffSha256": "7f5244f1e2b6e8ddbc016d0558e2022de83237212d282443c4ec363b8cf7de44",
+      "packages": [
+        {
+          "name": "purama-antifraud",
+          "resolved": "/Users/matissdornier/purama/packages/purama-antifraud",
+          "manifestUnchanged": true
+        },
+        {
+          "name": "purama-entraide",
+          "resolved": "/Users/matissdornier/purama/packages/purama-entraide",
+          "manifestUnchanged": true
+        },
+        {
+          "name": "purama-retention",
+          "resolved": "/Users/matissdornier/purama/packages/purama-retention",
+          "manifestUnchanged": true
+        },
+        {
+          "name": "eslint-config-purama",
+          "resolved": "/Users/matissdornier/purama/packages/eslint-config-purama",
+          "manifestUnchanged": true
+        }
+      ]
+    }
+  ],
+  "qa": {
+    "sourceCommit": "86964786340fe2b6137a1f0384cde19c0f87d4a0",
+    "excluded": [
+      "BATON.md",
+      "task_plan.md"
+    ],
+    "imported": [
+      {
+        "path": "audits/midas-t8-20261012/RECETTE-626a02c.md",
+        "sha256": "66d905d07714eae6963b58d165e61f487383eebb820e78f993dd00a6358bdfd2",
+        "matchesSourceBlob": true
+      },
+      {
+        "path": "audits/midas-t8-20261012/authenticated-626a02c/authenticated-local.json",
+        "sha256": "ebcae733651735f2dda64e3a8100fba0becf4a783cae74d704a5c66fe718e750",
+        "matchesSourceBlob": true
+      },
+      {
+        "path": "audits/midas-t8-20261012/authenticated-626a02c/authenticated-local.log",
+        "sha256": "f1b9b8f3e98f2adb05bfea05b0316d5c09e162bdb2c69e75866009821d283efe",
+        "matchesSourceBlob": true
+      },
+      {
+        "path": "audits/midas-t8-20261012/authenticated-626a02c/authenticated.json",
+        "sha256": "32d40098204cfcf3ac22d814ab47b09d473a6875ee392b736741abc68e99dafb",
+        "matchesSourceBlob": true
+      },
+      {
+        "path": "audits/midas-t8-20261012/authenticated-626a02c/authenticated.log",
+        "sha256": "cb96f3561a3628e19f4d3b78a69781047488dca3ad4d23d12536ad289848a722",
+        "matchesSourceBlob": true
+      },
+      {
+        "path": "audits/midas-t8-20261012/authenticated-626a02c/delivery-manifest.json",
+        "sha256": "7f228032c0ff095087afff6d605ea3f2aabccc0a66e3015dc25acbec5032fdd6",
+        "matchesSourceBlob": true
+      },
+      {
+        "path": "audits/midas-t8-20261012/authenticated-626a02c/environment.json",
+        "sha256": "7ea22c9afa78d9925d09bc68256a44390d105a40707891f1e70419fff9c40ae0",
+        "matchesSourceBlob": true
+      },
+      {
+        "path": "audits/midas-t8-20261012/authenticated-626a02c/extension-attempt1.mjs",
+        "sha256": "333463b2c0fc22a7e1305b18406e7220dae2ffa376ae270ec4bb78089ac36ed9",
+        "matchesSourceBlob": true
+      },
+      {
+        "path": "audits/midas-t8-20261012/authenticated-626a02c/extension-attempt2.mjs",
+        "sha256": "b7115d10e4607dfd5b732edc8b89a9c3f80018f756af1374d630f2513bb38141",
+        "matchesSourceBlob": true
+      },
+      {
+        "path": "audits/midas-t8-20261012/authenticated-626a02c/extension-attempt3.mjs",
+        "sha256": "e1b683fa0308a0297315dbaa9cf4a4d3e9160531f9ceb26b9a6ec914af0df455",
+        "matchesSourceBlob": true
+      },
+      {
+        "path": "audits/midas-t8-20261012/authenticated-626a02c/extension-corrected1-chromium-PAPER_CLOSE_INCOMPLETE_RECEIPT_MUST_REMAIN_UNKNOWN-failure.png",
+        "sha256": "fd67d31e2e5f37c2ae0dcda7e6e10d25b82c63144189852317b4eb99eace46b6",
+        "matchesSourceBlob": true
+      },
+      {
+        "path": "audits/midas-t8-20261012/authenticated-626a02c/extension-corrected1-chromium-PAPER_OPEN_COMMITTED_A_TO_B-failure.png",
+        "sha256": "04ad707509945107937e03544597d9457f66afb8203e99c04b77e59570deebd9",
+        "matchesSourceBlob": true
+      },
+      {
+        "path": "audits/midas-t8-20261012/authenticated-626a02c/extension-corrected1-chromium-PAPER_TIMEOUT_REAL_EXPIRY_REFRESH_RECONCILE-failure.png",
+        "sha256": "33aefb4d6a6a407d60bcaa717212856318b6de42e185c5bea8dde0ebf002ff9e",
+        "matchesSourceBlob": true
+      },
+      {
+        "path": "audits/midas-t8-20261012/authenticated-626a02c/extension-corrected1-next.log",
+        "sha256": "2d2b7dff8920953355dde774d4f633c9850b66fb94779bcbb5ba2186fcf9342c",
+        "matchesSourceBlob": true
+      },
+      {
+        "path": "audits/midas-t8-20261012/authenticated-626a02c/extension-corrected1-report.json",
+        "sha256": "42ab72cbd738ae0f2fe8adf1dcbadf513058bb82b6665494e52ccd0d270f4bea",
+        "matchesSourceBlob": true
+      },
+      {
+        "path": "audits/midas-t8-20261012/authenticated-626a02c/extension-corrected1-webkit-PAPER_CLOSE_INCOMPLETE_RECEIPT_MUST_REMAIN_UNKNOWN-failure.png",
+        "sha256": "1c64f08e27a03de957b0dc9ce3d99703f32f07d6e68c7ef73f490f1695b33996",
+        "matchesSourceBlob": true
+      },
+      {
+        "path": "audits/midas-t8-20261012/authenticated-626a02c/extension-corrected1-webkit-PAPER_OPEN_COMMITTED_A_TO_B-failure.png",
+        "sha256": "d09734e019e13c551691cb90cdaa57092668672718c16b3519fd221304f86a58",
+        "matchesSourceBlob": true
+      },
+      {
+        "path": "audits/midas-t8-20261012/authenticated-626a02c/extension-corrected1-webkit-PAPER_TIMEOUT_REAL_EXPIRY_REFRESH_RECONCILE-failure.png",
+        "sha256": "903702c3d87e8d8ee59fcc305c6c8e17b2dafc3b9405791c611b785f71e0b3cb",
+        "matchesSourceBlob": true
+      },
+      {
+        "path": "audits/midas-t8-20261012/authenticated-626a02c/gitnexus-detect-changes.json",
+        "sha256": "f19b1f4c447f6acff9a99e379278b57ce2c385402017040e2187d42e39e43394",
+        "matchesSourceBlob": true
+      },
+      {
+        "path": "audits/midas-t8-20261012/authenticated-626a02c/historical-492.json",
+        "sha256": "584e4d51374a0079ba4fbfec70842a43eaa575d983559e0d3720436247809cca",
+        "matchesSourceBlob": true
+      },
+      {
+        "path": "audits/midas-t8-20261012/authenticated-626a02c/independent-corrected1.json",
+        "sha256": "60facaf18473f98559d6a883d3076b9b95d9f6c9a91ac443d4947015068704d4",
+        "matchesSourceBlob": true
+      },
+      {
+        "path": "audits/midas-t8-20261012/authenticated-626a02c/independent-corrected1.log",
+        "sha256": "8c96d1a104f711f170ad7105b4f382120d11abcbf287cea0664ef0a1563fee51",
+        "matchesSourceBlob": true
+      },
+      {
+        "path": "audits/midas-t8-20261012/authenticated-626a02c/independent-local.json",
+        "sha256": "c97132d0061729722813a84c1e9892c6c1c5ac1fa53f9364290204d90793f26b",
+        "matchesSourceBlob": true
+      },
+      {
+        "path": "audits/midas-t8-20261012/authenticated-626a02c/independent-local.log",
+        "sha256": "dfe7a97b9d978003132fa54c276a03c64c826096feab4635bc095e2de2c98295",
+        "matchesSourceBlob": true
+      },
+      {
+        "path": "audits/midas-t8-20261012/authenticated-626a02c/independent-matrix.json",
+        "sha256": "0cf160f41dff2c220b80dbfb7b0fd112cdc8eff5014cb71c5163304b66885ff8",
+        "matchesSourceBlob": true
+      },
+      {
+        "path": "audits/midas-t8-20261012/authenticated-626a02c/mutations-corrected2-chromium-PAPER_CLOSE_INCOMPLETE_RECEIPT_MUST_REMAIN_UNKNOWN-failure.png",
+        "sha256": "3ca3104d769372526aca0ebc598d84e1c8ffc6a97863e4479f832e1edbad6778",
+        "matchesSourceBlob": true
+      },
+      {
+        "path": "audits/midas-t8-20261012/authenticated-626a02c/mutations-corrected2-next.log",
+        "sha256": "3b26437db307cf4c48d0d1b4f3275ad61e5e473e074f09f67da81f9ebddc1c07",
+        "matchesSourceBlob": true
+      },
+      {
+        "path": "audits/midas-t8-20261012/authenticated-626a02c/mutations-corrected2-report.json",
+        "sha256": "0fd6a0340253ed4c4302379a6399a43eadeb8d788bdf91c23c72eea8ae82bb11",
+        "matchesSourceBlob": true
+      },
+      {
+        "path": "audits/midas-t8-20261012/authenticated-626a02c/mutations-corrected2-webkit-PAPER_CLOSE_INCOMPLETE_RECEIPT_MUST_REMAIN_UNKNOWN-failure.png",
+        "sha256": "3cf7d249b9d6cee3b798597424538b700859767e3d3e47a965d7ef1d0d2be6b0",
+        "matchesSourceBlob": true
+      },
+      {
+        "path": "audits/midas-t8-20261012/authenticated-626a02c/mutations-corrected2-webkit-PAPER_TIMEOUT_REAL_EXPIRY_REFRESH_RECONCILE-failure.png",
+        "sha256": "061ce65cd697c4261dbbf6cbb8789dbe7c1a97f4074c5c591e5856ee35d602bd",
+        "matchesSourceBlob": true
+      },
+      {
+        "path": "audits/midas-t8-20261012/authenticated-626a02c/mutations-corrected2.json",
+        "sha256": "8f9c71bef07afb1501528e943ab5bb74f7230387c53d640f88ccca937558a065",
+        "matchesSourceBlob": true
+      },
+      {
+        "path": "audits/midas-t8-20261012/authenticated-626a02c/mutations-corrected2.log",
+        "sha256": "4d44a8bfc803e577f7ce00dc0983450c5e042e774458c81f9f5095f6c78069c0",
+        "matchesSourceBlob": true
+      },
+      {
+        "path": "audits/midas-t8-20261012/authenticated-626a02c/niyama-final.json",
+        "sha256": "cc5a1d321feb694e21015e94fc4359a6ecc53d150d943806b47a1af4b8725282",
+        "matchesSourceBlob": true
+      },
+      {
+        "path": "audits/midas-t8-20261012/authenticated-626a02c/niyama-final.log",
+        "sha256": "0b0d932b7c40b852e662df24bf00c462d6ad15f70a10b697928fb3b018c3ecc1",
+        "matchesSourceBlob": true
+      },
+      {
+        "path": "audits/midas-t8-20261012/authenticated-626a02c/owner-chromium-paper-390.png",
+        "sha256": "b8fc4118560f0c9521f1387c441d18766e78a946f0d058790bafbb65f4bd9f72",
+        "matchesSourceBlob": true
+      },
+      {
+        "path": "audits/midas-t8-20261012/authenticated-626a02c/owner-chromium-paper.png",
+        "sha256": "35f91c32b2f97de2c982eb65096d633844ad8c9ff113cab246daf5e5400fe5d0",
+        "matchesSourceBlob": true
+      },
+      {
+        "path": "audits/midas-t8-20261012/authenticated-626a02c/owner-chromium-positive-backtest.png",
+        "sha256": "b1e9ef49f448e46a307639b6b7531b43b85d056cf52114cd789506b69dac7c09",
+        "matchesSourceBlob": true
+      },
+      {
+        "path": "audits/midas-t8-20261012/authenticated-626a02c/owner-next.log",
+        "sha256": "7e7ae420f58a099bd45f03115555f1d1f611bc722f228792f25496f59eefd7f0",
+        "matchesSourceBlob": true
+      },
+      {
+        "path": "audits/midas-t8-20261012/authenticated-626a02c/owner-report.json",
+        "sha256": "695b6608a853eee3a2e6d1a096f55ed1580fae2940f25592cdc055eb70017ea9",
+        "matchesSourceBlob": true
+      },
+      {
+        "path": "audits/midas-t8-20261012/authenticated-626a02c/owner-webkit-failure.png",
+        "sha256": "465d751d1055e02cef49bb9eb4645a5ab5e622b1a84e1ede767faf15646a3a7a",
+        "matchesSourceBlob": true
+      },
+      {
+        "path": "audits/midas-t8-20261012/authenticated-626a02c/owner-webkit-paper-390.png",
+        "sha256": "0a21498051d8914a5bf8be576c1c50e4384215ff402de20da5fa71144e7e7766",
+        "matchesSourceBlob": true
+      },
+      {
+        "path": "audits/midas-t8-20261012/authenticated-626a02c/owner-webkit-paper.png",
+        "sha256": "2946788a25b5f93a7876abbba0c1eafba89e341dd8dc2020ebbb480032c47015",
+        "matchesSourceBlob": true
+      },
+      {
+        "path": "audits/midas-t8-20261012/authenticated-626a02c/owner-webkit-positive-backtest.png",
+        "sha256": "9d982b7506416fec11673b0cf8cf40f90adc2b32b4734d48ba04530e3c1764a3",
+        "matchesSourceBlob": true
+      },
+      {
+        "path": "audits/midas-t8-20261012/authenticated-626a02c/performance.json",
+        "sha256": "f2e63f3aab47c86c0cd2d4f0405826080a86c39775dd8f6a552c33e616172215",
+        "matchesSourceBlob": true
+      },
+      {
+        "path": "audits/midas-t8-20261012/authenticated-626a02c/precommit-validation.json",
+        "sha256": "5c7540e77cad566a4b5ea09cae998a11465ba6e41b309a958cc4930d0ee9cfe3",
+        "matchesSourceBlob": true
+      },
+      {
+        "path": "audits/midas-t8-20261012/authenticated-626a02c/preflight.json",
+        "sha256": "309ed43bb3d7af1c45cbe0522e006e9c13eb05700d214ede132fb4bee4bd856e",
+        "matchesSourceBlob": true
+      },
+      {
+        "path": "audits/midas-t8-20261012/authenticated-626a02c/public-990.json",
+        "sha256": "0109718359ac6d043480e8b5f4d941ffa11ed9b25e2d79162eec609de85c330f",
+        "matchesSourceBlob": true
+      },
+      {
+        "path": "audits/midas-t8-20261012/authenticated-626a02c/quota-final.json",
+        "sha256": "cd8b2fc932024029e64638c7564694218fe73e962a7295618269ab9c8d4b33a9",
+        "matchesSourceBlob": true
+      },
+      {
+        "path": "audits/midas-t8-20261012/authenticated-626a02c/quota-final.log",
+        "sha256": "a803f8593728b0b8d64efe6c3aa70cba72d215e9a528ba2ce75377052f3f5f67",
+        "matchesSourceBlob": true
+      },
+      {
+        "path": "audits/midas-t8-20261012/authenticated-626a02c/quota-local.json",
+        "sha256": "10653c7f71887f7c5c2cf1cf054d50a603b00938d6e5c1f5420e10d530a5dab1",
+        "matchesSourceBlob": true
+      },
+      {
+        "path": "audits/midas-t8-20261012/authenticated-626a02c/quota-local.log",
+        "sha256": "0851c55264e49dc9ec17f76e2549d31f97ced2b140578e2ed558b4d42872d869",
+        "matchesSourceBlob": true
+      },
+      {
+        "path": "audits/midas-t8-20261012/authenticated-626a02c/requirements.json",
+        "sha256": "15c10a3e84ea88a5ee94360b07299de9401ac415e1777b9384a9dd5eedbf2d5f",
+        "matchesSourceBlob": true
+      },
+      {
+        "path": "audits/midas-t8-20261012/authenticated-626a02c/reuse.json",
+        "sha256": "11df8e8c9570241b0d5bc8cd294c3688837a73a4bdbe11a4a1a2946077f28ea9",
+        "matchesSourceBlob": true
+      },
+      {
+        "path": "audits/midas-t8-20261012/authenticated-626a02c/typecheck-final.json",
+        "sha256": "1bdfb8e0b1973858f47597763ebdd3f7e3fafd91ae0d1b1292942c34eb932354",
+        "matchesSourceBlob": true
+      },
+      {
+        "path": "audits/midas-t8-20261012/authenticated-626a02c/typecheck-final.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "matchesSourceBlob": true
+      },
+      {
+        "path": "audits/midas-t8-20261012/authenticated-626a02c/webkit-corrected3-next.log",
+        "sha256": "aa0ce2b752b571b2ed9fc1bcf9e21435146055f016deb432521fe2fc3af4bc60",
+        "matchesSourceBlob": true
+      },
+      {
+        "path": "audits/midas-t8-20261012/authenticated-626a02c/webkit-corrected3-report.json",
+        "sha256": "bf62500e2cbd8cb8f9d84103c403999c44ccb5806bc86e1c28e75b877d45feae",
+        "matchesSourceBlob": true
+      },
+      {
+        "path": "audits/midas-t8-20261012/authenticated-626a02c/webkit-corrected3-webkit-PAPER_CLOSE_INCOMPLETE_RECEIPT_MUST_REMAIN_UNKNOWN-failure.png",
+        "sha256": "8ce10598d85879ad4e2626eb3a0e106f04f7823a20475a717236467609d87742",
+        "matchesSourceBlob": true
+      },
+      {
+        "path": "audits/midas-t8-20261012/authenticated-626a02c/webkitExpiry-corrected3.json",
+        "sha256": "c0e867fdfa353efac25fa0e5bac657a2549b1cd3af7675beb5e3f986e94196d4",
+        "matchesSourceBlob": true
+      },
+      {
+        "path": "audits/midas-t8-20261012/authenticated-626a02c/webkitExpiry-corrected3.log",
+        "sha256": "4046090a5ec8c9fbd86cb498d446a21a0f13f12e190475bf9f48f6b87a5b0e2c",
+        "matchesSourceBlob": true
+      },
+      {
+        "path": "audits/midas-t8-20261012/candidate-626a02c-extension.mjs",
+        "sha256": "ceda8965b139f5f75eb75d177bff1dd3a5f7736e3aa7ba6054ab5fed0f81901c",
+        "matchesSourceBlob": true
+      },
+      {
+        "path": "audits/midas-t8-20261012/candidate-626a02c-loader.mjs",
+        "sha256": "bafed44fb8bcf45d23ed14b77358b0785c06363b8b12da5541891106e6b5096c",
+        "matchesSourceBlob": true
+      },
+      {
+        "path": "audits/midas-t8-20261012/candidate-626a02c.py",
+        "sha256": "65e682fcf644b1c7e94efd63098b386a2026786f402fe668a8db05e0bb98679a",
+        "matchesSourceBlob": true
+      },
+      {
+        "path": "audits/midas-t8-20261012/reconcile-626a02c.py",
+        "sha256": "a228eec5e32c6be42a8f6c676c7c2d504a225693843cc50e9096dd29369086ce",
+        "matchesSourceBlob": true
+      }
+    ]
+  },
+  "sqlReuse": {
+    "count": 140,
+    "inputs": [
+      {
+        "path": "package-lock.json",
+        "sha256": "d6e49d121a4066acba452de8b999c964f7070b18872bfe0da8902573891e5702",
+        "unchanged": true
+      },
+      {
+        "path": "package.json",
+        "sha256": "d5f06715b4619ff85e01e4fe9cb46b2429081b359194d38414c36bf7a468ba48",
+        "unchanged": true
+      },
+      {
+        "path": "src/app/api/cron/daily-report/route.schema.test.ts",
+        "sha256": "493a9c64d9a051f93f697abed2a817a634826f2376c5f1eee96e3d7fe2a90af2",
+        "unchanged": true
+      },
+      {
+        "path": "src/app/api/cron/daily-report/route.ts",
+        "sha256": "03f66a26dadb06e25cc5d800202ede09f095c4fa3b614e44987dd02c280be00a",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/cache/signal-cache.ts",
+        "sha256": "eaff538b7e8a7e07570de99b97cca47de8b05ba21b0e693c3e774a11a2fcfd64",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/cache/single-flight.test.ts",
+        "sha256": "17a6ef5466ff8a5433eb374eca4b989d80772b1c21625ced9af48d9252019894",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/cache/single-flight.ts",
+        "sha256": "4557cd436ae7483ed984c3fe13b991cdff6887d005eeb24c475e327df0644b3a",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/cache/upstash.test.ts",
+        "sha256": "9795083b8ca44eab268ffcb63b7edca1bfe42aba16ff8dc10aba4f7c3eaef419",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/cache/upstash.ts",
+        "sha256": "5d50bda57e75982da1fdbb09b2312eeeab7ac1577b87f9673451c704de2b4500",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/supabase/client.ts",
+        "sha256": "3f422a007435b0f5088587d86ecf18e43fb69c568842200032b224f84e14d84c",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/supabase/logout.test.ts",
+        "sha256": "a1019397191a1f2d1d00e21bd34939de41e5119da321f67aff9109346213ee2a",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/supabase/logout.ts",
+        "sha256": "05e4fe212d31e0ef4adca273576e1a643718ebd398f43aacc38739ca12afa4d7",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/supabase/middleware.ts",
+        "sha256": "03617549870e289c691f620afcea39e29dc0839b2a0a3c10c131c6c033615fc0",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/supabase/server.ts",
+        "sha256": "fa8e26cdc12f49fd12de77de635761a699673ea129f55e2111adbf5c42f63322",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/advanced-orders.test.ts",
+        "sha256": "6788f3058884ddad36458f9f000ef413ff4f7e8278e1892ebdd5b4156f6a05ec",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/advanced-orders.ts",
+        "sha256": "1fdec5affd049279671a64d8f00f2662ed8f617e47be312676b05436fef6a0ed",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/backtest-api.test.ts",
+        "sha256": "74c072f5e98da219b3f931ede1a75b2f6c2a29284d1a095752a61806ca671f47",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/backtest-causality.test.ts",
+        "sha256": "2bccc22893426ce137e6163e6c94ca782f8d4bb812750c9bc6493d466169b7e1",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/backtest-client.ts",
+        "sha256": "59d1d00a3aeee61dc87625ee7dff66d5d555b654ae9a8353a6aca156860e42d6",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/backtest-contract.ts",
+        "sha256": "9c2b023e8b422d4df2749c900ed7088d4f27015096fd1e2a307c80f6544a531e",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/backtest-engine.test.ts",
+        "sha256": "78a82bd929805d36917c8f2415e9c02dc7f6db4e335c78835566d52890eceeb9",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/backtest-engine.ts",
+        "sha256": "a725cf57ad0f49ddf54bfceae4a1f2ee2a4df47806792ecc264220d288767f30",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/backtest-position-capital.test.ts",
+        "sha256": "9adf5077eea422fc1312c21e676089ef5050166a0f985ddbacd02c63858b5354",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/backtest-position-closing.test.ts",
+        "sha256": "d632de361550f3b9818a0fd5443646c36b16c2b172ba1a329404ec545360e079",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/backtest-position-opening.test.ts",
+        "sha256": "a15b3affb952ec58757c49ba3110b16bb731fd82c266871d9c3421b3bcaab4ee",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/backtest-position.ts",
+        "sha256": "a131ced3ced21394013447a65a9706105bb6f27ad370ba4f9ea77bfe35ceebb9",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/backtest-ratios.test.ts",
+        "sha256": "480db324a4e1ad03f0b08eb711e541609aad0535d8b75ca1fc2c08ec21b89f11",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/backtest-stats.test.ts",
+        "sha256": "40c2edfc37146aafc4b0b04819f4d6d45e73c1d16f382f212c95e258190bc0a7",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/backtest-stats.ts",
+        "sha256": "e2a44d71c2a37ea82b99c8a41b1b82638ed845117489c60812ab0c05eb0c3c7a",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/constants.ts",
+        "sha256": "5d9805f66a4bf783bf9b2a74239a2b1ba5deb87521e7d595ec7083d63d5dca1c",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/constants/strategy-matrix-bear.ts",
+        "sha256": "e5c526d5930104e5471672047f99d0a42d89cf229a497acf8c871ca1f40d68d3",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/constants/strategy-matrix-bull.ts",
+        "sha256": "b4033208bbf2fe08eebccc1ba0974c01ef561c32e4d46a10b63daa73e9172f48",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/constants/strategy-matrix-ranging.ts",
+        "sha256": "4bf494426fd46b53e091962d4c74db588c3093a1706be2924030feb327bc8e16",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/constants/strategy-matrix-types.ts",
+        "sha256": "41b92845e27d49bac27541ae574c3f255e94e440cd4bbef4569ae920e8d4a41e",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/constants/strategy-matrix-volatility.ts",
+        "sha256": "d14a14f1162d75a7a318e0486af27084bb2062ca770d592e449a8c6ac9f8ccc5",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/constants/strategy-matrix.ts",
+        "sha256": "2fa861afbe20610330de87233055fce5375d7d50710eb59081fdc663abae0b3b",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/drawdown.test.ts",
+        "sha256": "a03e5bc699c241f52959256f8f0544014636fb442951bdac40f8d433bfccde8a",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/drawdown.ts",
+        "sha256": "da19317084e32ca0836755136375155a3e715248ee1391a9adb6c510f2ebef8f",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/execution-gates-invalid.test.ts",
+        "sha256": "59fc84bf47d67b091b376f8691842352d0879b82c0353f5f7492beb84aab0be2",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/execution-gates.test.ts",
+        "sha256": "d2bd2796e8a0113c820f6bdec770dbdbfa1473052775a3e03595d0301ca16c08",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/execution-gates.ts",
+        "sha256": "adc0b6cc0a6f361f1f98b2ad0d4aae2efc819987b68f663c34878169b6fe2911",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/execution-safety.test.ts",
+        "sha256": "e4d83a0c887ec76e0de9374d98c520f4e4ab3f6db9afbed85d0166273c4b9a34",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/execution-safety.ts",
+        "sha256": "583aefc799a964ad85e19e42dddc653b9dd512bc49085e1e3dee8934da9cf268",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/idempotency.test.ts",
+        "sha256": "c0458d3c19b9ceef88f4a2b1881cce6686e726080201f2bac53ade7976a6ce0c",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/idempotency.ts",
+        "sha256": "a61621f58b6d6f16d43d417b1a0fd84e329db5c8b05aa32f300c32d1419a7376",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/kelly-sizing.test.ts",
+        "sha256": "cee80470e8a1ac422ff6ece74ec3555310bfe4c4151e4b3818d3069cf654f25d",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/kelly-sizing.ts",
+        "sha256": "801737e9f529103ca2207ab40a03cbd1b2bb0e938f8cef69d70a2935b833368c",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/market-regime.test.ts",
+        "sha256": "13627bee6ce1118890d9855e2ec268f6a48b70051202c6b09e37f20feb88b83f",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/market-regime.ts",
+        "sha256": "bd996a937ae028b56379d3e20ac3ccea668405751675e31f70648075abbab147",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/paper-manual.test.ts",
+        "sha256": "de0c5f9c3b3039197aa249b3f26333e24ecb280ad9919928a752d8fd57e4f243",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/paper-manual.ts",
+        "sha256": "49ba395769c765a96635fb9c322dd8de24b512fc77ef1f664bc709f9fda2c064",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/paper-outcome.ts",
+        "sha256": "c9df3ee5e4a18965a98a9caca2fbf910e701132a679a52ff2bdd994dcc4d2330",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/paper-position.test.ts",
+        "sha256": "5ea5efd1ffbb6c298e30e3fd734c6d814e88dd8be9fdf7b614dc5915037d2ce5",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/paper-position.ts",
+        "sha256": "275138011ef4795735574f0622e41070308aebb826f88abc36fc2e9bd8b307d5",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/paper-route-integration.test.ts",
+        "sha256": "2e8d465fcda894d9dd959216fe8a5c9d8a0f9bf1286ec0eca552d6e90c928a93",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/paper-trading-engine-basic.test.ts",
+        "sha256": "c5f2320a0887db81c9998e8eea9b8e3998beb22e374301ae56e4c12ba862248f",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/paper-trading-engine-edge-cases.test.ts",
+        "sha256": "1d3158b4344953f8622557d6813f982037e7ba9b04c1492a36d019a98e16cdc3",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/paper-trading-engine.ts",
+        "sha256": "cb4989b523d047690baecc33e14cf57041d4c39ea359b463d566c26c3d5eb3e3",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/paper-trading.test.ts",
+        "sha256": "9c4fee2183990fdc406101c14589ccafe800b64af09bf774e48976ddaa47dda5",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/paper-trading.ts",
+        "sha256": "ea06ea4a44e9b7dabccc5be94fcf796281b35ef5dba84b93fb1242933bced16e",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/paper-validation.ts",
+        "sha256": "170779a5f8246cc2c3daee2388d495ca023dbe5232458d5c3057ac9220731a7c",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/pnl-consistency.test.ts",
+        "sha256": "04cc0534320abc4e06ead6017cd90b1d5524a0a9f323d60910c3df75919132f3",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/pnl-consistency.ts",
+        "sha256": "aa2da95e541ce09e9f1733c7fc7bb67407904ba24ad50cd72d82b8f08d4eaa91",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/portfolio-rebalancer.test.ts",
+        "sha256": "86d077bf1199f96f937fb47bd7205e77d996c634abf58d7bb9345b5451e75f46",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/portfolio-rebalancer.ts",
+        "sha256": "7e0b84e3809c99a01bc26e2014245d3dcb70216c13852962be22e44bc6944350",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/position-sizer.test.ts",
+        "sha256": "293de64d6615425bfeffbafee9653b0522f1acb0ac3411b363aa9b13fc5d9d14",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/position-sizer.ts",
+        "sha256": "a8231d6b6d8ed9d7a5c0d81b737a4468ccb13712e9932b7b2ed7694dab4d9876",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/pre-trade-simulation-checks.test.ts",
+        "sha256": "99392ec3667865154baec8d1e2383c91a11dfa06d084d6f865c316febe0a8b03",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/pre-trade-simulation-confidence-action.test.ts",
+        "sha256": "cda606d2b28aeb512ef88f26213d52477d3ba37bdd5fb2beb961348f4986886d",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/pre-trade-simulation-klines-success.test.ts",
+        "sha256": "9f23c311e1f1200c4d639b949d3aabcd072907e2714ddc92951d047537d4eac0",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/pre-trade-simulation-profile-exchange.test.ts",
+        "sha256": "f20761d83916005f00a361aefd4f60365d0bf5520ad3d714dd64dad4e759d885",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/pre-trade-simulation.ts",
+        "sha256": "25f6166a1bd7fd0a5366f8ed803cc2bbf898aeca02fa41db25c5e93c9733b543",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/reconciliation.ts",
+        "sha256": "ddd8745aee7ccb2fd338c2540c5bd250d7aceb54ddd125164408110d85618fbb",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/recorded-crons.test.ts",
+        "sha256": "41509c7e95e481134996af50b176ba326375ed1e801055589dbb934b77c799fc",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/recorded-performance.test.ts",
+        "sha256": "4d3944ad242c7e2170e967532c741f6d2fc587b40809cf957b4f97d7ccaa4c7c",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/recorded-performance.ts",
+        "sha256": "177cc0da3f9c84289b28b2a67d28337a9e9b930b2e626ac03beab76dbee7a8e7",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/recorded-pnl.ts",
+        "sha256": "0cf0a9fc3a79098e87485e33ee30ecb5ff7135bb66c6d5b116e21f941a95d120",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/recorded-report.test.ts",
+        "sha256": "2180352073ace27ad0b5bf25248d5ba10ce682e9e11704b5ab59c84887d86f42",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/recorded-report.ts",
+        "sha256": "41baf5846855f8466bb4f4839fbd9461a58738c8be9ba3e37a70d3af1f600c38",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/recorded-routes.test.ts",
+        "sha256": "da3396e4fe7fb55f777ebe07c1eed5fdc7a5ea6397dedf621398578ff371c069",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/risk-levels.test.ts",
+        "sha256": "5df8ae6a13ddefa06754a92ed0d376930e8cd68a7bf7db815037df5283d855dc",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/risk-levels.ts",
+        "sha256": "de444e4f41bf9e834a7e8f68682ef7f18758aee62a6b1ba9af110540ba3770cb",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/risk-manager.test.ts",
+        "sha256": "9c7504e810c6fe5e9fbe305320f7e0ec71aa1d44bc1c5e3ee3264bd080b83dc8",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/risk-manager.ts",
+        "sha256": "65d8902936c5c5e1a6b0135be6bd1aeac0ad29330426104212fc3f877cfdc769",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/slippage-estimator.test.ts",
+        "sha256": "a7da141f549903c7a97dc149ff78de41a283ee0b6e45c37bf431864d54e18b1e",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/slippage-estimator.ts",
+        "sha256": "0c87d7fa394b1c9f738eb11d0274211969384a6ff6f6dece74d6b213a4ae31e8",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/strategies/base-strategy.ts",
+        "sha256": "d5f6009c02b0a11a51d29dc4f848809e9d04efcadc0a7d46eee888c9c95ac72f",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/strategies/dca.ts",
+        "sha256": "015d76c8c9222a5c40a29399d88962dbda70ee11b2645016f756de0630e98ee8",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/strategies/grid.ts",
+        "sha256": "3f6c2aa8a4aca80ce2a2bc5cb5a6855ca4d4df167e5d6cb12d5317a574368abb",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/strategies/mean-reversion.ts",
+        "sha256": "fa7d64b41fbc5cb7f917706cfa4b0979c815b6906f4c06cc127d24936f5eae97",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/strategies/momentum.ts",
+        "sha256": "59956a8d81b5112d8686ba582cbf56b5f01dc07f96f8f2f348083aa5b929caad",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/strategies/scalping.ts",
+        "sha256": "26a0d655b0d4119e10d0c090e87a2abdec56eaa5110e34a04a5b9dc68a616da9",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/strategies/smart-entry.test.ts",
+        "sha256": "e68a5cf8b9f3840ee5295351925308df2868d82193a1e1422dc1da1302e522b1",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/strategies/smart-entry.ts",
+        "sha256": "73d90851fb531835f3f0c030d3d521cf5c14a8cc330bd2c8a9e3dcf5fc72b84b",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/strategies/swing.ts",
+        "sha256": "06cf63fff98f73f2c09626f070fb23a55cb873d05f02e982713fbbef68b6a1db",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/strategy-selector.test.ts",
+        "sha256": "02d67ad1e582157039dbe78a6c0fe3c695261000fda607ccadb238f9fe285d28",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/strategy-selector.ts",
+        "sha256": "f712ae3813a4628ff9696821c9a4ba435489f59c2c5230117196701d23a32f2c",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/trade-executor.test.ts",
+        "sha256": "ea4f927d55be9329de72171ef4c94ec7fb3351f4c6f269b0c3e047126fef2f3d",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/trade-executor.ts",
+        "sha256": "3a4ad70f8b5762e6b73c1a36be52019865259baed222e30c88df400e7474fd5e",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/trade-monitor.test.ts",
+        "sha256": "e24bafa3f6982ff870e8a872c1a6946f132dce5bf9d41bb07c7184f7176615b4",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/trade-monitor.ts",
+        "sha256": "36f9a0d12631e2ca397b8fd58d57bc16681d484d8eacbf741b3a0af7ef19d716",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/trade-quota.stress.test.ts",
+        "sha256": "0fcae727330ea4dc6a5e320ef51acb4fd6aaf9b69dd73e8d3e914d0ed9dee579",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/trade-quota.ts",
+        "sha256": "1a13e1d127310a09e48ec488c6b22d4dcf44aeed71c904b743fec1588badcd61",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/trading/utils.ts",
+        "sha256": "bdb174c657c5e256bec5ab985544ae80eeda4b39972adfb90594c30a8fb66dac",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/utils/constants.ts",
+        "sha256": "8d1fdcd7f462c9eae1c06cd844614524c9bbfc462c556f8be022f59fc07e86cf",
+        "unchanged": true
+      },
+      {
+        "path": "supabase/migrations/001_initial_schema.sql",
+        "sha256": "63f2b89281a54a675ff0817be578cf30dafb9b73ce494e8e8242d13ca8cc9da6",
+        "unchanged": true
+      },
+      {
+        "path": "supabase/migrations/002_exchange_connections_midas_schema.sql",
+        "sha256": "581b88a4bf6ae250de2c1a25b5539e0fc38a103d93ec4131b06c2901ce4652e0",
+        "unchanged": true
+      },
+      {
+        "path": "supabase/migrations/003_legal_core.sql",
+        "sha256": "708328cec66880cfb505a5f8deb0b05a2392bef8eb4736927d3de852cd6e7571",
+        "unchanged": true
+      },
+      {
+        "path": "supabase/migrations/004_retention_ladder.sql",
+        "sha256": "26ad558555ade9370e6d795d2a0d968c8b9fa4776a2a2148c0f19b2ad9fcde4c",
+        "unchanged": true
+      },
+      {
+        "path": "supabase/migrations/005_antifraud_identity.sql",
+        "sha256": "2d473633c308d3ad2b9549f607bcf21add2a1f0b7cccd094710f86d33afc4a65",
+        "unchanged": true
+      },
+      {
+        "path": "supabase/migrations/006_antifraud_commission_status.sql",
+        "sha256": "ec7a992f6a847b15eb9d0c33bed4cbdc0dc1e2be38cb42c22aee54bb3b7e936b",
+        "unchanged": true
+      },
+      {
+        "path": "supabase/migrations/007_trade_execution_intents.sql",
+        "sha256": "346c03c849d0f2cf5f7a42fc2771a8ec490530cc14295f87eb69eace39e54502",
+        "unchanged": true
+      },
+      {
+        "path": "supabase/migrations/008_security_hardening.sql",
+        "sha256": "5e0f6ef60c3c4f7efff2d3efee35fa4c3eeb3e576f63d6625482cb45eea8d3ac",
+        "unchanged": true
+      },
+      {
+        "path": "supabase/migrations/009_daily_gift_atomic_claim.sql",
+        "sha256": "888742ce0800c75d3971addc7edf45eb826a48f6bb70df17741878286f2508fc",
+        "unchanged": true
+      },
+      {
+        "path": "supabase/migrations/010_paper_trade_atomic_quota.sql",
+        "sha256": "03c65cc8ece90d711a2fbad157572c1fe5690b99254a4192124e3ce3af25e88e",
+        "unchanged": true
+      },
+      {
+        "path": "supabase/migrations/011_midas_m3_risk_hardening.sql",
+        "sha256": "b2d1afa7b63d3482cc9230dd684fdbb97fc8b081862a7eb599a88517119145a3",
+        "unchanged": true
+      },
+      {
+        "path": "supabase/migrations/012_handle_new_user_search_path.sql",
+        "sha256": "8a6a8dfb0c7a74ec2de7d63e9392523e298c36a69a6e28bfb1eb7d5603bbfc94",
+        "unchanged": true
+      },
+      {
+        "path": "supabase/migrations/20261011153000_atomic_paper_execution.sql",
+        "sha256": "f574051f7001cca04385d499be93612de0b8a2290555b165c8045d2069eacefe",
+        "unchanged": true
+      },
+      {
+        "path": "supabase/migrations/20261011194000_atomic_paper_observation.sql",
+        "sha256": "3874fd09107cfa8dbb3421a7d3549c35bdb629e36c3a2228101e0a27a98e11db",
+        "unchanged": true
+      },
+      {
+        "path": "supabase/migrations/20261012010000_paper_admission_guards.sql",
+        "sha256": "11b089fe9e26375a6e7a4d53d807f21da5d21c0f1173f33dc81180ea2ee5f5e9",
+        "unchanged": true
+      },
+      {
+        "path": "supabase/migrations/20261013010000_authenticated_permissions.sql",
+        "sha256": "e48b7722578c41ff0faa8b514d4b8ea5d5176db56b8cc8b4651f2c5548f7c285",
+        "unchanged": true
+      },
+      {
+        "path": "test/register-test-loader.mjs",
+        "sha256": "3745e5c1a4643a8704d67c24a2f83978e04b078f6cecc6e27985e2503e59b2b2",
+        "unchanged": true
+      },
+      {
+        "path": "tests/authenticated/backend.integration.mjs",
+        "sha256": "b24624d73a31b9ad361f238221f6c1c96bf252a338461fd682f62c241f8e368f",
+        "unchanged": true
+      },
+      {
+        "path": "tests/authenticated/backend.mjs",
+        "sha256": "d255a43be6e0bae9fb5863686e2f8d2d8a8dcab75789a9b315f3d2aa1359c52d",
+        "unchanged": true
+      },
+      {
+        "path": "tests/authenticated/history-fixture.mjs",
+        "sha256": "e253fdbcc6fca5d4055a9a20e1cd08f59faccf8cb7cf9030f084fe688a0e48ab",
+        "unchanged": true
+      },
+      {
+        "path": "tests/authenticated/run-postgres.mjs",
+        "sha256": "775e9fe55f2287d1beb29fab82860eb2b268849d6f6d79bba2dcd71e65d73cf1",
+        "unchanged": true
+      },
+      {
+        "path": "tests/midasquota/atomic-quota.test.mjs",
+        "sha256": "39678d43093c320460d0f8f39e6221d12f2c05ab0be9e41fe09ce297a512ed8a",
+        "unchanged": true
+      },
+      {
+        "path": "tests/paper/.gitignore",
+        "sha256": "4d56952b0fb13bf8f9b6c13a6d4c34a075bac3af447636a1df4335d7576e2f97",
+        "unchanged": true
+      },
+      {
+        "path": "tests/paper/README.md",
+        "sha256": "9905cf1a6fc8b4bbab69df086d1db47b106a8d2dac72a1e2ba25370eacbeaa58",
+        "unchanged": true
+      },
+      {
+        "path": "tests/paper/atomic.test.mjs",
+        "sha256": "68685bc35e193d62e88a87e2ee40dd764bd528c7a747b994037e4fa0975c36c8",
+        "unchanged": true
+      },
+      {
+        "path": "tests/paper/executor.test.mjs",
+        "sha256": "96ef8ba695de8679060341cb57af96bf1cf75dc7adeb957aedbf1b4102c941c6",
+        "unchanged": true
+      },
+      {
+        "path": "tests/paper/monitor.test.mjs",
+        "sha256": "cb5cf8f709548ac5b8d8ab0e5b4355ab0266221e1355dc4aa8cc03424aebd7a7",
+        "unchanged": true
+      },
+      {
+        "path": "tests/paper/package-lock.json",
+        "sha256": "d0fe5d41a3f6a0ae9b510e1f73783562131edf58ffd908e1aa2930575e1e0ca3",
+        "unchanged": true
+      },
+      {
+        "path": "tests/paper/package.json",
+        "sha256": "10c1888f12ac27c1a9f415eccd27c20f39e895d4ec47d7d030e270611a8cad24",
+        "unchanged": true
+      },
+      {
+        "path": "tests/paper/postgres.integration.mjs",
+        "sha256": "2839bfca3513c683209806b19a902c4108d62f7ca8a183f97a6138182ecc2045",
+        "unchanged": true
+      },
+      {
+        "path": "tests/paper/schema.mjs",
+        "sha256": "c383879c21dfba595f8d53df502f8507cac85d90acc340efb6c4f6feb305c5a6",
+        "unchanged": true
+      },
+      {
+        "path": "tests/paper/simulation.test.mjs",
+        "sha256": "f921aac62090152369b89611b4ff4fbbb209f82089f73f52155fbe8c5f41ef50",
+        "unchanged": true
+      },
+      {
+        "path": "tsconfig.json",
+        "sha256": "db8d0e5727af2f626ba3c4fd899d630402dfcfe8db0334b67f07b923c2470f8c",
+        "unchanged": true
+      },
+      {
+        "path": "schema.sql",
+        "sha256": "83747b0d335d0340b027bb0f68ac53a7a5eb0cdecd6a20c1a7f7a4f02f231704",
+        "unchanged": true
+      },
+      {
+        "path": "migrations/v7.0-entraide.sql",
+        "sha256": "ca16117919dca2703780b14b064383f992739a3f6d601cbf738d9887511d1f24",
+        "unchanged": true
+      }
+    ],
+    "results": [
+      {
+        "label": "backend",
+        "passed": 7,
+        "result": "HISTORICAL_REUSED_NOT_REEXECUTED",
+        "executedSha": "c6d17641ab3a8680028c93d9e83613cfe9a3ca65",
+        "candidate": "626a02c065a9d675130a9075d64363fb38e76d90",
+        "record": {
+          "path": "audits/midas-t8-20261012/authenticated-c6d1764/backend.json",
+          "sha256": "faeb0c38dce3f292b6d373b01486cb565a310679f28e0fb94dbf3186e7ecf581"
+        },
+        "log": {
+          "path": "audits/midas-t8-20261012/authenticated-c6d1764/backend.log",
+          "sha256": "3c40f8c1e55556a49eda787f36e5723a2431a5fdca46e66b5fb044b75e4c2813"
+        },
+        "command": [
+          "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+          "--test",
+          "--test-reporter=tap",
+          "tests/authenticated/backend.integration.mjs"
+        ]
+      },
+      {
+        "label": "postgres",
+        "passed": 29,
+        "result": "HISTORICAL_REUSED_NOT_REEXECUTED",
+        "executedSha": "c6d17641ab3a8680028c93d9e83613cfe9a3ca65",
+        "candidate": "626a02c065a9d675130a9075d64363fb38e76d90",
+        "record": {
+          "path": "audits/midas-t8-20261012/authenticated-c6d1764/postgres.json",
+          "sha256": "7ce1b188f2e5e105a1db1318bf440cbfedcbd5a6f6d9a717d449f49d042af37c"
+        },
+        "log": {
+          "path": "audits/midas-t8-20261012/authenticated-c6d1764/postgres.log",
+          "sha256": "26c0d6877e3996db309ccbfe53136c9ccd7e4042e5883fc5d2a5e567ce3681a7"
+        },
+        "command": [
+          "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+          "tests/authenticated/run-postgres.mjs"
+        ]
+      }
+    ],
+    "mode": "HISTORICAL_REUSED_NOT_REEXECUTED"
+  },
+  "dependencies": {
+    "purama-antifraud": {
+      "sha256": "08af52147ff8245cc1925da48d7aef7f512e44bb8a2019965e638e4e3456a880",
+      "matchesT8": true,
+      "unchanged": true
+    },
+    "purama-entraide": {
+      "sha256": "a639d64f5b06ba0bcdcd3f740fd7dea80143000be28cdcb2f36044594f3d5cf8",
+      "matchesT8": true,
+      "unchanged": true
+    },
+    "purama-retention": {
+      "sha256": "6b426460981c10e8bea0bfae40f57ffb62410cb26094f9d9c395cd2d93f38318",
+      "matchesT8": true,
+      "unchanged": true
+    },
+    "eslint-config-purama": {
+      "sha256": "2274791553aab1839e0820e79d451d0b7c5702f5d73442c824545f52f7b694a0",
+      "matchesT8": true,
+      "unchanged": true
+    }
+  },
+  "installedLockUnchanged": true,
+  "failures": []
+}

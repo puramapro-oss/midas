@@ -27,9 +27,55 @@ function snapshot(total = 0) {
 const mount = async (node: React.ReactNode = <PaperPage />) => { await act(async () => root.render(node)); };
 const click = async (selector: string) => { await act(async () => (container.querySelector(selector) as HTMLButtonElement).click()); };
 const text = () => container.textContent ?? '';
+function closeReceipt() {
+  return { is_paper: true, price_basis: 'public_observation_simulation', replayed: false,
+    actions: [{ position_id: 'one', action: 'close_manual', reason: 'manual', new_stop_loss: null, close_price: 110 }],
+    trade: { ...snapshot(1).trades[0], user_id: 'alice', is_paper_trade: true, exchange: 'binance',
+      status: 'closed', exit_price: 110, fees: .21, pnl: 10, pnl_basis: 'gross',
+      stop_loss: 95, take_profit: 115, updated_at: '2026-10-02T00:00:00Z', closed_at: '2026-10-02T00:00:00Z' } };
+}
 function deferred<T>() { let resolve!: (v:T)=>void; const promise = new Promise<T>((r)=>{resolve=r;}); return { promise, resolve }; }
 
 describe('paper — états et contrat de présentation', () => {
+  it.each([
+    ['reçu T8 incomplet', { trade: { id: 'one', status: 'closed', closed_at: '2026-10-02T00:00:00Z' } }],
+    ['propriétaire absent', { ...closeReceipt(), trade: { ...closeReceipt().trade, user_id: undefined } }],
+    ['autre propriétaire', { ...closeReceipt(), trade: { ...closeReceipt().trade, user_id: 'bob' } }],
+    ['autre position', { ...closeReceipt(), trade: { ...closeReceipt().trade, id: 'two' } }],
+    ['frais absents', { ...closeReceipt(), trade: { ...closeReceipt().trade, fees: undefined } }],
+    ['frais négatifs', { ...closeReceipt(), trade: { ...closeReceipt().trade, fees: -.2 } }],
+    ['frais perdus', { ...closeReceipt(), trade: { ...closeReceipt().trade, fees: .01 } }],
+    ['montant changé', { ...closeReceipt(), trade: { ...closeReceipt().trade, quantity: 2, quote_amount: 200 } }],
+    ['P&L non fini', { ...closeReceipt(), trade: { ...closeReceipt().trade, pnl: Infinity } }],
+    ['base P&L absente', { ...closeReceipt(), trade: { ...closeReceipt().trade, pnl_basis: undefined } }],
+    ['ordre réel', { ...closeReceipt(), trade: { ...closeReceipt().trade, is_paper_trade: false } }],
+    ['action étrangère', { ...closeReceipt(), actions: [{ ...closeReceipt().actions[0], position_id: 'two' }] }],
+  ])('clôture HTTP200 %s : inconnu, relecture sans POST ni faux succès', async (_name, body) => {
+    network.mockResolvedValueOnce(reply(snapshot(1))).mockResolvedValueOnce(reply(body)).mockResolvedValue(reply(snapshot(1)));
+    await mount(); await click('[data-testid="paper-close-one"]');
+    expect(mocks.success).not.toHaveBeenCalled(); expect(text()).toContain('Clôture non confirmée');
+    expect(container.querySelector('[data-testid="paper-stat-pnl"]')?.textContent).toBe('—');
+    await click('[data-testid="paper-refresh"]');
+    expect(text()).toContain('Clôture non confirmée');
+    expect((container.querySelector('[data-testid="paper-close-one"]') as HTMLButtonElement).disabled).toBe(true);
+    expect(network.mock.calls.filter(call => call[1]?.method === 'POST')).toHaveLength(1);
+    expect(network.mock.calls.at(-1)?.[1].cache).toBe('no-store');
+  });
+  it('confirme seulement le reçu complet lié au compte et à la position', async () => {
+    network.mockResolvedValueOnce(reply(snapshot(1))).mockResolvedValueOnce(reply(closeReceipt())).mockResolvedValue(reply(snapshot()));
+    await mount(); await click('[data-testid="paper-close-one"]');
+    expect(mocks.success).toHaveBeenCalledOnce();
+    expect(network.mock.calls.filter(call => call[1]?.method === 'POST')).toHaveLength(1);
+  });
+  it('ignore une clôture complète tardive après changement de compte', async () => {
+    const pending = deferred<ReturnType<typeof reply>>();
+    network.mockResolvedValueOnce(reply(snapshot(1))).mockReturnValueOnce(pending.promise).mockResolvedValue(reply(snapshot()));
+    await mount(); await click('[data-testid="paper-close-one"]');
+    const signal = network.mock.calls[1][1].signal;
+    mocks.auth.user = { id: 'bob' }; await mount(); await act(async () => pending.resolve(reply(closeReceipt())));
+    expect(signal.aborted).toBe(true); expect(mocks.success).not.toHaveBeenCalled();
+    expect(container.querySelector('[data-testid="paper-stat-total"]')?.textContent).toBe('0');
+  });
   it.each([400,401,403,429,500,503])('HTTP %s ne produit ni historique vide ni total zéro', async (status) => {
     network.mockResolvedValue(reply({trades:[],stats:{}},status)); await mount();
     expect(container.querySelector('[role="alert"]')).not.toBeNull();

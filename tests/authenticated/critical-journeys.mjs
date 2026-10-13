@@ -5,6 +5,7 @@ import path from 'node:path';
 import positiveFixture from '../../audits/midas-t4-20261012/positive-backtest-c6d1764/fixture.json' with { type: 'json' };
 import positiveExpected from '../../audits/midas-t4-20261012/positive-backtest-c6d1764/expected.json' with { type: 'json' };
 import { runPositiveBacktestOnExistingPage } from '../../audits/midas-t4-20261012/positive-backtest-c6d1764/browser-recipe.mjs';
+import { incompleteCloseRegression } from './incomplete-close-regression.mjs';
 const base = 'https://127.0.0.1:4612';
 const round8 = value => Math.round(value * 1e8) / 1e8;
 
@@ -89,9 +90,14 @@ export async function criticalJourneys({ page, backend, fixtures, redis, row, ca
   const both = await Promise.all([post('/api/paper/trades', intent), post('/api/paper/trades', intent)]);
   assert.deepEqual(both.map(r => r.status), [200, 200]); checks.push('paper_ui_http_sql_audit_receipt_independent_amounts', 'duplicate_uuid_replay_without_quote_no_duplicate');
   await expect(page.getByTestId('paper-close-' + receipt.trade_id)).toBeVisible();
+  row.critical.incompleteClose = await incompleteCloseRegression({ page, fixtures, barrier, tradeId: receipt.trade_id, sql });
+  checks.push('incomplete_http200_close_unknown_no_toast_sql_open_authenticated_reread');
+  await page.goto(base + '/dashboard/paper');
+  await expect(page.getByTestId('paper-close-' + receipt.trade_id)).toBeEnabled();
   const closedResponse = page.waitForResponse(r => r.url().endsWith('/' + receipt.trade_id + '/close'));
   await page.getByTestId('paper-close-' + receipt.trade_id).click();
   assert.equal((await closedResponse).status(), 200);
+  await expect(page.getByText('Clôture simulée confirmée.', { exact: false })).toBeVisible();
   const closed = await sql(); const gross = round8((100 - 100.05) * quantity); const fees = round8(entryFee + round8(100 * quantity * .001));
   assert.equal(closed.status, 'closed'); assert.equal(Number(closed.pnl), gross); assert.equal(Number(closed.fees), fees);
   fixtures.mode = 'outage';

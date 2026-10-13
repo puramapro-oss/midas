@@ -201,6 +201,7 @@ function LoginContent() {
               </label>
               <Link
                 href="/forgot-password"
+                prefetch={false}
                 data-testid="forgot-password-link"
                 className="text-xs text-[#FFD700]/70 hover:text-[#FFD700] transition-colors"
               >
@@ -261,6 +262,7 @@ function LoginContent() {
             Pas encore de compte ?{' '}
             <Link
               href="/register"
+              prefetch={false}
               data-testid="register-link"
               className="text-[#FFD700] hover:text-[#FFE44D] font-medium transition-colors"
             >

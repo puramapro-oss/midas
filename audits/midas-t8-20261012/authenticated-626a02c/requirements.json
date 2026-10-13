@@ -1,0 +1,221 @@
+{
+  "subjectSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+  "rows": [
+    {
+      "id": "ENV-01",
+      "requirement": "SHA/worktree/dependencies/test config/DB safety",
+      "journey": "before/after every runner invocation",
+      "result": "PASS",
+      "evidence": "preflight.json; *-local.json; mutations-corrected2.json",
+      "limit": "1058 commit/input hashes, 4 packages and installed lock; fresh loopback-only backend, no .env or remote DB",
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90"
+    },
+    {
+      "id": "GATE-01",
+      "requirement": "installation",
+      "journey": "reuse installed Node24/lock/packages",
+      "result": "REUSED_VERIFIED",
+      "evidence": "reuse.json",
+      "limit": "No npm ci; no implicit download",
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90"
+    },
+    {
+      "id": "GATE-02",
+      "requirement": "TypeScript",
+      "journey": "local TypeScript with tsconfig.json, noEmit, incremental=false",
+      "result": "PASS",
+      "evidence": "typecheck-final.json",
+      "limit": "5.62s; no build cache claimed as compiler proof",
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90"
+    },
+    {
+      "id": "GATE-03",
+      "requirement": "lint/build",
+      "journey": "lint/keyless historical matched; Auth production new",
+      "result": "PASS_BOUNDED",
+      "evidence": "reuse.json; authenticated-local.log",
+      "limit": "Lint 0 errors/51 warnings reused; Auth build PASS; overall Auth scenario FAIL is retained",
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90"
+    },
+    {
+      "id": "AUTH-01",
+      "requirement": "real login/refusal/permissions",
+      "journey": "wrong password GoTrue400; 16 anonymous routes401;9redirects307;mission foreign refusals",
+      "result": "PASS_LOCAL",
+      "evidence": "owner-report.json",
+      "limit": "Ordinary synthetic A/B and Pro/Free; no purchase/admin shortcut",
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90"
+    },
+    {
+      "id": "AUTH-02",
+      "requirement": "logout and Auth outage",
+      "journey": "normal refresh revoked400; outage browser denied and relogin",
+      "result": "PASS_PARTIAL",
+      "evidence": "owner-report.json",
+      "limit": "Server revocation during Auth outage UNKNOWN; browser back/reload matrix not exhaustive",
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90"
+    },
+    {
+      "id": "AUTH-03",
+      "requirement": "expiration while paper request unknown",
+      "journey": "actual120s JWT expiry, old access401, browser token rotation, same UUID200",
+      "result": "PASS_LOCAL",
+      "evidence": "mutations-corrected2-report.json; webkit-corrected3-report.json",
+      "limit": "Both engines; WebKit earlier gateway502 retained, final probe401. Expiry without usable refresh NOT EXECUTED",
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90"
+    },
+    {
+      "id": "ISO-01",
+      "requirement": "late account A read after B under SW",
+      "journey": "A120 held GET then B2/net-24; release and DOM/cache checks",
+      "result": "PASS_BOUNDED",
+      "evidence": "extension-corrected1-report.json",
+      "limit": "Native SW controller, response finish and bounded DOM observer; no browser-body acknowledgement; no indefinite noninterference proof",
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90"
+    },
+    {
+      "id": "ISO-02",
+      "requirement": "A open/close commits while switching to B",
+      "journey": "real SQL commit held; switch B; release; Bunchanged; relogin A",
+      "result": "PASS_LOCAL",
+      "evidence": "mutations-corrected2-report.json; webkit-corrected3-report.json",
+      "limit": "Both actual POST responses CANCELLED_BEFORE_DELIVERY. Proves cancellation/isolation/recovery, not late body delivery",
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90"
+    },
+    {
+      "id": "PAPER-01",
+      "requirement": "positive open/close UI/API/SQL/audit/export amounts",
+      "journey": "independent arithmetic, identity receipts, fees and net, CSV",
+      "result": "PASS_LOCAL",
+      "evidence": "owner-report.json",
+      "limit": "Synthetic raw market responses; real Auth/SQL/Valkey; no real exchange",
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90"
+    },
+    {
+      "id": "PAPER-02",
+      "requirement": "duplicate/replay/unknown",
+      "journey": "double UI disabled, UUID replay200/changed409/parallel; lost body after SQL commit",
+      "result": "PASS_LOCAL",
+      "evidence": "owner-report.json; independent-matrix.json",
+      "limit": "Stable identity; exactly one intent and audit",
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90"
+    },
+    {
+      "id": "PAPER-03",
+      "requirement": "refusals/staleness/panne/reprise",
+      "journey": "stale/outage/incomplete crash/kill/risk/lock; no SQL mutation",
+      "result": "PASS_LOCAL",
+      "evidence": "owner-report.json",
+      "limit": "Synthetic source refusal, not provider authentication/reachability",
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90"
+    },
+    {
+      "id": "PAPER-04",
+      "requirement": "401/403/429/500/malformed mutation error",
+      "journey": "one-shot downstream status corruption after real refusal409, unknown then retry explicit refusal",
+      "result": "PASS_SIMULATED_TRANSPORT",
+      "evidence": "extension-corrected1-report.json",
+      "limit": "10 assertions=5x2; no real business401/429 or Retry-After proof; close variants not exhaustively covered",
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90"
+    },
+    {
+      "id": "PAPER-05",
+      "requirement": "incomplete close receipt must stay unknown",
+      "journey": "real close503 → synthetic200{id,status,closed_at}; toast confirmed while SQLopen",
+      "result": "FAIL_P1",
+      "evidence": "mutations-corrected2-report.json; webkit-corrected3-report.json",
+      "limit": "T8-626-PAPER-02 both engines, no real close falsely claimed by test",
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90"
+    },
+    {
+      "id": "BT-01",
+      "requirement": "positive and paginated backtest",
+      "journey": "ordinary Pro 1y/4h/3pages zero oracle; DCA net316.1701666666667 fees13.663166666666667",
+      "result": "PASS_LOCAL",
+      "evidence": "owner-report.json",
+      "limit": "UI/API independent T4 oracle, no paper SQL mutation; no accepted storage/export contract exists",
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90"
+    },
+    {
+      "id": "BT-02",
+      "requirement": "errors/timeout/double action/recovery",
+      "journey": "partial history503; native30s timeout; 401/403/429/500/malformed downstream",
+      "result": "PASS_BOUNDED",
+      "evidence": "owner-report.json; extension-corrected1-report.json",
+      "limit": "Transport errors synthetic; native timeout/error UI preserved; Pro→Free403 performed but delayed result terminal outcome not awaited",
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90"
+    },
+    {
+      "id": "BT-03",
+      "requirement": "hard expiry and guaranteed late result across accounts",
+      "journey": "all terminal late-body delivery and revoked refresh combinations",
+      "result": "NOT_EXECUTED",
+      "evidence": "owner-report.json",
+      "limit": "Do not infer from native cancellation or paper renewal scenario",
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90"
+    },
+    {
+      "id": "SQL-01",
+      "requirement": "PostgreSQL multi-session",
+      "journey": "14paper+14quota+daily-report plus7backend historical",
+      "result": "REUSED_NOT_REEXECUTED",
+      "evidence": "reuse.json",
+      "limit": "140 selected inputs incl omitted v7.0-entraide migration matched old/candidate manifests; fresh browser mutations use SQL independently",
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90"
+    },
+    {
+      "id": "UI-01",
+      "requirement": "paper overflow/focus/mobile",
+      "journey": "document=viewport320/390/1440; region focus; screenshot390 inspected",
+      "result": "PASS_BOUNDED",
+      "evidence": "owner-report.json; owner-webkit-paper-390.png",
+      "limit": "Historical overflow closed in this scope; exhaustive visual/accessibility review reserved T7",
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90"
+    },
+    {
+      "id": "UI-02",
+      "requirement": "RSC/console",
+      "journey": "actual shell navigation and final uncaught error assertion",
+      "result": "FAIL_P2",
+      "evidence": "owner-report.json",
+      "limit": "T8-626-RSC-01 register/forgot-password WebKit; former four paths not observed",
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90"
+    },
+    {
+      "id": "PUBLIC-01",
+      "requirement": "public E2E and all skipped identities",
+      "journey": "DesktopChrome+iPhone14 WebKit990 instances",
+      "result": "REUSED_498_PASS_492_SKIP",
+      "evidence": "public-990.json; historical-492.json",
+      "limit": "344pertinent/82legacy/62NIYAMA/4provider; zero skips converted",
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90"
+    },
+    {
+      "id": "NIYAMA-01",
+      "requirement": "educational restrictions maintained",
+      "journey": "static checker plus actual protected403 routes",
+      "result": "PASS_LOCAL",
+      "evidence": "niyama-final.json; owner-report.json",
+      "limit": "26 read inputs (including nine previously omitted) explicitly commit-matched; no controls disabled",
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90"
+    },
+    {
+      "id": "PERF-01",
+      "requirement": "navigation repeat latency and resources",
+      "journey": "paper2positions 11samples + RUSAGE children",
+      "result": "MEASURED_WITH_LIMITS",
+      "evidence": "performance.json",
+      "limit": "First sample is not true cold-start; no mutation/backtest percentile or comparable CPU/RSS baseline",
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90"
+    },
+    {
+      "id": "PROD-01",
+      "requirement": "real providers/device/production",
+      "journey": "not authorized",
+      "result": "NOT_EXECUTED",
+      "evidence": "RECETTE-626a02c.md",
+      "limit": "No provider, order, physical iPhone, deploy, remote migration or production proof",
+      "candidateSha": "626a02c065a9d675130a9075d64363fb38e76d90"
+    }
+  ]
+}

@@ -160,6 +160,14 @@ export async function browserAcceptance({ backend, tls, report, fixtures, redis,
       }
       // Normal links still work after removing speculative viewport preloads.
       await criticalJourneys({ page, backend, fixtures, redis, row, call, barrier });
+      row.loginNavigation = [];
+      for (const target of ['/register', '/forgot-password']) {
+        await page.goto(base + '/login');
+        await page.locator(`a[href="${target}"]`).click();
+        await expect(page).toHaveURL(base + target);
+        await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+        row.loginNavigation.push(target);
+      }
       await page.goto(base);
       await page.locator('a[href="/register"]').first().click();
       await expect(page).toHaveURL(base + '/register');
@@ -177,7 +185,7 @@ export async function browserAcceptance({ backend, tls, report, fixtures, redis,
       }
       const sorted = [...row.samples.slice(1)].sort((a, b) => a - b);
       row.performance = { scope: 'same process; HTTP cache disabled by safety routing; emulated device', n: sorted.length,
-        coldMs: row.samples[0], p50: sorted[Math.ceil(sorted.length * 0.5) - 1], p95: sorted[Math.ceil(sorted.length * 0.95) - 1], p99: sorted.at(-1) };
+        firstAfterLoginMs: row.samples[0], p50: sorted[Math.ceil(sorted.length * 0.5) - 1], p95: sorted[Math.ceil(sorted.length * 0.95) - 1], p99: sorted.at(-1) };
       assert.deepEqual(row.pageErrors, [], 'Uncaught browser errors');
       assert.deepEqual(row.externalRequests, [], 'No provider required');
       row.passed = true;

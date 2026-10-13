@@ -1,0 +1,89 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.11 [39m[90m/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012[39m
+
+ [31m❯[39m src/app/dashboard/paper/paper-ui.test.tsx [2m([22m[2m40 tests[22m[2m | [22m[31m11 failed[39m[2m)[22m[33m 434[2mms[22m[39m
+[31m     [31m×[31m clôture HTTP200 reçu T8 incomplet : inconnu, relecture sans POST ni faux succès[39m[32m 67[2mms[22m[39m
+[31m     [31m×[31m clôture HTTP200 propriétaire absent : inconnu, relecture sans POST ni faux succès[39m[32m 17[2mms[22m[39m
+[31m     [31m×[31m clôture HTTP200 autre propriétaire : inconnu, relecture sans POST ni faux succès[39m[32m 16[2mms[22m[39m
+     [32m✓[39m clôture HTTP200 autre position : inconnu, relecture sans POST ni faux succès[32m 20[2mms[22m[39m
+[31m     [31m×[31m clôture HTTP200 frais absents : inconnu, relecture sans POST ni faux succès[39m[32m 13[2mms[22m[39m
+[31m     [31m×[31m clôture HTTP200 frais négatifs : inconnu, relecture sans POST ni faux succès[39m[32m 12[2mms[22m[39m
+[31m     [31m×[31m clôture HTTP200 frais perdus : inconnu, relecture sans POST ni faux succès[39m[32m 12[2mms[22m[39m
+[31m     [31m×[31m clôture HTTP200 montant changé : inconnu, relecture sans POST ni faux succès[39m[32m 12[2mms[22m[39m
+[31m     [31m×[31m clôture HTTP200 P&L non fini : inconnu, relecture sans POST ni faux succès[39m[32m 16[2mms[22m[39m
+[31m     [31m×[31m clôture HTTP200 base P&L absente : inconnu, relecture sans POST ni faux succès[39m[32m 13[2mms[22m[39m
+[31m     [31m×[31m clôture HTTP200 ordre réel : inconnu, relecture sans POST ni faux succès[39m[32m 10[2mms[22m[39m
+[31m     [31m×[31m clôture HTTP200 action étrangère : inconnu, relecture sans POST ni faux succès[39m[32m 6[2mms[22m[39m
+     [32m✓[39m confirme seulement le reçu complet lié au compte et à la position[32m 5[2mms[22m[39m
+     [32m✓[39m ignore une clôture complète tardive après changement de compte[32m 11[2mms[22m[39m
+     [32m✓[39m HTTP 400 ne produit ni historique vide ni total zéro[32m 5[2mms[22m[39m
+     [32m✓[39m HTTP 401 ne produit ni historique vide ni total zéro[32m 8[2mms[22m[39m
+     [32m✓[39m HTTP 403 ne produit ni historique vide ni total zéro[32m 4[2mms[22m[39m
+     [32m✓[39m HTTP 429 ne produit ni historique vide ni total zéro[32m 4[2mms[22m[39m
+     [32m✓[39m HTTP 500 ne produit ni historique vide ni total zéro[32m 6[2mms[22m[39m
+     [32m✓[39m HTTP 503 ne produit ni historique vide ni total zéro[32m 4[2mms[22m[39m
+     [32m✓[39m refuse une enveloppe 200 incomplète/invalide[32m 4[2mms[22m[39m
+     [32m✓[39m refuse une enveloppe 200 incomplète/invalide[32m 4[2mms[22m[39m
+     [32m✓[39m refuse une enveloppe 200 incomplète/invalide[32m 4[2mms[22m[39m
+     [32m✓[39m refuse une enveloppe 200 incomplète/invalide[32m 4[2mms[22m[39m
+     [32m✓[39m distingue le vide validé et le taux indéfini[32m 5[2mms[22m[39m
+     [32m✓[39m affiche le total serveur hors page et le net sans seconde soustraction de frais[32m 25[2mms[22m[39m
+     [32m✓[39m invalide le succès précédent après erreur, sans perdre le montant saisi[32m 19[2mms[22m[39m
+     [32m✓[39m ignore une réponse tardive appartenant au compte précédent[32m 7[2mms[22m[39m
+     [32m✓[39m retire les données à la déconnexion[32m 23[2mms[22m[39m
+     [32m✓[39m sort du chargement après délai réseau et permet une nouvelle lecture[32m 9[2mms[22m[39m
+     [32m✓[39m déduplique la clôture et refuse de confirmer un 200 vide[32m 8[2mms[22m[39m
+     [32m✓[39m arrête la clôture quand la page redevient visible et exige une actualisation[32m 9[2mms[22m[39m
+     [32m✓[39m ne lance pas de pagination pendant une clôture en cours[32m 27[2mms[22m[39m
+     [32m✓[39m rapproche une clôture incertaine avec la nouvelle lecture sans renvoyer le POST[32m 7[2mms[22m[39m
+     [32m✓[39m ne choisit pas un stop ou objectif financier à la place de l’utilisateur[32m 2[2mms[22m[39m
+     [32m✓[39m déduplique, conserve le brouillon et reprend le même UUID après 200 vide[32m 4[2mms[22m[39m
+     [32m✓[39m refuse un reçu pour un autre UUID[32m 2[2mms[22m[39m
+     [32m✓[39m annule au changement de compte et ignore le reçu tardif[32m 2[2mms[22m[39m
+   [32m✓[39m refuse une page manquante présentée comme historique complet[32m 5[2mms[22m[39m
+   [32m✓[39m formatte les petites quantités, zéros, montants non finis et dates UTC explicitement[32m 1[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 11 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m src/app/dashboard/paper/paper-ui.test.tsx[2m > [22mpaper — états et contrat de présentation[2m > [22mclôture HTTP200 reçu T8 incomplet : inconnu, relecture sans POST ni faux succès
+[41m[1m FAIL [22m[49m src/app/dashboard/paper/paper-ui.test.tsx[2m > [22mpaper — états et contrat de présentation[2m > [22mclôture HTTP200 propriétaire absent : inconnu, relecture sans POST ni faux succès
+[41m[1m FAIL [22m[49m src/app/dashboard/paper/paper-ui.test.tsx[2m > [22mpaper — états et contrat de présentation[2m > [22mclôture HTTP200 autre propriétaire : inconnu, relecture sans POST ni faux succès
+[41m[1m FAIL [22m[49m src/app/dashboard/paper/paper-ui.test.tsx[2m > [22mpaper — états et contrat de présentation[2m > [22mclôture HTTP200 frais absents : inconnu, relecture sans POST ni faux succès
+[41m[1m FAIL [22m[49m src/app/dashboard/paper/paper-ui.test.tsx[2m > [22mpaper — états et contrat de présentation[2m > [22mclôture HTTP200 frais négatifs : inconnu, relecture sans POST ni faux succès
+[41m[1m FAIL [22m[49m src/app/dashboard/paper/paper-ui.test.tsx[2m > [22mpaper — états et contrat de présentation[2m > [22mclôture HTTP200 frais perdus : inconnu, relecture sans POST ni faux succès
+[41m[1m FAIL [22m[49m src/app/dashboard/paper/paper-ui.test.tsx[2m > [22mpaper — états et contrat de présentation[2m > [22mclôture HTTP200 montant changé : inconnu, relecture sans POST ni faux succès
+[41m[1m FAIL [22m[49m src/app/dashboard/paper/paper-ui.test.tsx[2m > [22mpaper — états et contrat de présentation[2m > [22mclôture HTTP200 P&L non fini : inconnu, relecture sans POST ni faux succès
+[41m[1m FAIL [22m[49m src/app/dashboard/paper/paper-ui.test.tsx[2m > [22mpaper — états et contrat de présentation[2m > [22mclôture HTTP200 base P&L absente : inconnu, relecture sans POST ni faux succès
+[41m[1m FAIL [22m[49m src/app/dashboard/paper/paper-ui.test.tsx[2m > [22mpaper — états et contrat de présentation[2m > [22mclôture HTTP200 ordre réel : inconnu, relecture sans POST ni faux succès
+[41m[1m FAIL [22m[49m src/app/dashboard/paper/paper-ui.test.tsx[2m > [22mpaper — états et contrat de présentation[2m > [22mclôture HTTP200 action étrangère : inconnu, relecture sans POST ni faux succès
+[31m[1mAssertionError[22m: expected "vi.fn()" to not be called at all, but actually been called 1 times[90m
+
+Received:
+
+[1m  1st vi.fn() call:
+
+[22m    Array [
+      "Clôture simulée confirmée. Actualisation de l’historique…",
+    ]
+[31m[90m
+
+Number of calls: [1m1[22m
+[31m[39m
+[36m [2m❯[22m src/app/dashboard/paper/paper-ui.test.tsx:[2m56:31[22m[39m
+    [90m 54|[39m     network.mockResolvedValueOnce(reply(snapshot(1))).mockResolvedValu…
+    [90m 55|[39m     [35mawait[39m [34mmount[39m()[33m;[39m [35mawait[39m [34mclick[39m([32m'[data-testid="paper-close-one"]'[39m)[33m;[39m
+    [90m 56|[39m     expect(mocks.success).not.toHaveBeenCalled(); expect(text()).toCon…
+    [90m   |[39m                               [31m^[39m
+    [90m 57|[39m     expect(container.querySelector('[data-testid="paper-stat-pnl"]')?.…
+    [90m 58|[39m     [35mawait[39m [34mclick[39m([32m'[data-testid="paper-refresh"]'[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/11]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m11 failed[39m[22m[2m | [22m[1m[32m29 passed[39m[22m[90m (40)[39m
+[2m   Start at [22m 19:34:34
+[2m   Duration [22m 1.26s[2m (transform 63ms, setup 0ms, import 278ms, tests 434ms, environment 448ms)[22m

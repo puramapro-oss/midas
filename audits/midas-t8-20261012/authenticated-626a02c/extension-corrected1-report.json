@@ -1,0 +1,973 @@
+{
+  "startedAt": "2026-10-13T12:33:40.103Z",
+  "sha": "626a02c065a9d675130a9075d64363fb38e76d90",
+  "dirty": false,
+  "mode": "production",
+  "node": "v24.21.0",
+  "versions": {
+    "auth": "v2.197.0",
+    "postgres": "postgres (PostgreSQL) 18.4 (Homebrew)",
+    "postgrest": "PostgREST 16.2",
+    "valkey": "Valkey server v=8.1.10 sha=00000000:1 malloc=libc bits=64 build=6d54e0846fb4b277"
+  },
+  "migrations": [
+    "002_exchange_connections_midas_schema.sql",
+    "007_trade_execution_intents.sql",
+    "008_security_hardening.sql",
+    "010_paper_trade_atomic_quota.sql",
+    "011_midas_m3_risk_hardening.sql",
+    "20261011153000_atomic_paper_execution.sql",
+    "20261011194000_atomic_paper_observation.sql",
+    "20261012010000_paper_admission_guards.sql",
+    "migrations/v7.0-entraide.sql",
+    "20261013010000_authenticated_permissions.sql"
+  ],
+  "projects": [],
+  "upstreamErrors": [],
+  "buildId": "9Er21k73L_qm8DOu0znD6",
+  "independentT8": [
+    {
+      "name": "Desktop Chrome",
+      "checks": [
+        {
+          "id": "SW_NATIVE_A_LATE_AFTER_B_STRICT",
+          "status": "PASS",
+          "detail": {
+            "A": 120,
+            "B": 2,
+            "netB": -24,
+            "outcome": "DELIVERED_AFTER_RELEASE",
+            "responseFinish": true,
+            "deliveryLimit": "server response finish plus native SW and DOM; no browser body acknowledgement",
+            "privateCache": []
+          },
+          "elapsedMs": 4023
+        },
+        {
+          "id": "PAPER_UI_ERROR_401",
+          "status": "PASS",
+          "detail": {
+            "upstreamStatus": 409,
+            "injectedStatus": 401,
+            "provenance": "synthetic downstream corruption after real application refusal",
+            "path": "/api/paper/trades",
+            "stableIntent": true,
+            "trades": 0,
+            "recovery": "real explicit no-execution receipt"
+          },
+          "elapsedMs": 1906
+        },
+        {
+          "id": "PAPER_UI_ERROR_403",
+          "status": "PASS",
+          "detail": {
+            "upstreamStatus": 409,
+            "injectedStatus": 403,
+            "provenance": "synthetic downstream corruption after real application refusal",
+            "path": "/api/paper/trades",
+            "stableIntent": true,
+            "trades": 0,
+            "recovery": "real explicit no-execution receipt"
+          },
+          "elapsedMs": 2026
+        },
+        {
+          "id": "PAPER_UI_ERROR_429",
+          "status": "PASS",
+          "detail": {
+            "upstreamStatus": 409,
+            "injectedStatus": 429,
+            "provenance": "synthetic downstream corruption after real application refusal",
+            "path": "/api/paper/trades",
+            "stableIntent": true,
+            "trades": 0,
+            "recovery": "real explicit no-execution receipt"
+          },
+          "elapsedMs": 1992
+        },
+        {
+          "id": "PAPER_UI_ERROR_500",
+          "status": "PASS",
+          "detail": {
+            "upstreamStatus": 409,
+            "injectedStatus": 500,
+            "provenance": "synthetic downstream corruption after real application refusal",
+            "path": "/api/paper/trades",
+            "stableIntent": true,
+            "trades": 0,
+            "recovery": "real explicit no-execution receipt"
+          },
+          "elapsedMs": 1965
+        },
+        {
+          "id": "PAPER_UI_ERROR_malformed",
+          "status": "PASS",
+          "detail": {
+            "upstreamStatus": 409,
+            "injectedStatus": 200,
+            "provenance": "synthetic downstream corruption after real application refusal",
+            "path": "/api/paper/trades",
+            "stableIntent": true,
+            "trades": 0,
+            "recovery": "real explicit no-execution receipt"
+          },
+          "elapsedMs": 1934
+        },
+        {
+          "id": "BACKTEST_UI_ERROR_401",
+          "status": "PASS",
+          "detail": {
+            "upstreamStatus": 503,
+            "injectedStatus": 401,
+            "provenance": "synthetic downstream corruption after real application refusal",
+            "path": "/api/backtest/run"
+          },
+          "elapsedMs": 485
+        },
+        {
+          "id": "BACKTEST_UI_ERROR_403",
+          "status": "PASS",
+          "detail": {
+            "upstreamStatus": 503,
+            "injectedStatus": 403,
+            "provenance": "synthetic downstream corruption after real application refusal",
+            "path": "/api/backtest/run"
+          },
+          "elapsedMs": 320
+        },
+        {
+          "id": "BACKTEST_UI_ERROR_429",
+          "status": "PASS",
+          "detail": {
+            "upstreamStatus": 503,
+            "injectedStatus": 429,
+            "provenance": "synthetic downstream corruption after real application refusal",
+            "path": "/api/backtest/run"
+          },
+          "elapsedMs": 510
+        },
+        {
+          "id": "BACKTEST_UI_ERROR_500",
+          "status": "PASS",
+          "detail": {
+            "upstreamStatus": 503,
+            "injectedStatus": 500,
+            "provenance": "synthetic downstream corruption after real application refusal",
+            "path": "/api/backtest/run"
+          },
+          "elapsedMs": 511
+        },
+        {
+          "id": "BACKTEST_UI_ERROR_malformed",
+          "status": "PASS",
+          "detail": {
+            "upstreamStatus": 503,
+            "injectedStatus": 200,
+            "provenance": "synthetic downstream corruption after real application refusal",
+            "path": "/api/backtest/run"
+          },
+          "elapsedMs": 458
+        },
+        {
+          "id": "PAPER_OPEN_COMMITTED_A_TO_B",
+          "status": "FAIL",
+          "error": "error: operator does not exist: text = uuid\n    at /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/pg/lib/client.js:694:17\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async counts (file:///Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:101:41)\n    at async file:///Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:185:28\n    at async check (file:///Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:62:61)\n    at async browserAcceptance (file:///Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:178:7)\n    at async file:///Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/tests/authenticated/run-local.mjs:97:3",
+          "elapsedMs": 255
+        },
+        {
+          "id": "PAPER_CLOSE_COMMITTED_A_TO_B",
+          "status": "PASS",
+          "detail": {
+            "outcome": "CANCELLED_BEFORE_DELIVERY",
+            "sql": {
+              "status": "closed",
+              "fees": "0.19995002",
+              "pnl": "-0.04997501"
+            },
+            "unchangedB": 2
+          },
+          "elapsedMs": 6621
+        },
+        {
+          "id": "PAPER_TIMEOUT_REAL_EXPIRY_REFRESH_RECONCILE",
+          "status": "FAIL",
+          "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n503 !== 201\n\n    at file:///Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:220:97\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async check (file:///Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:62:61)\n    at async browserAcceptance (file:///Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:213:7)\n    at async file:///Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/tests/authenticated/run-local.mjs:97:3",
+          "elapsedMs": 216
+        },
+        {
+          "id": "PAPER_CLOSE_INCOMPLETE_RECEIPT_MUST_REMAIN_UNKNOWN",
+          "status": "FAIL",
+          "error": "AssertionError [ERR_ASSERTION]: An actual open trade is needed\n    at file:///Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:239:16\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async check (file:///Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:62:61)\n    at async browserAcceptance (file:///Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:236:7)\n    at async file:///Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/tests/authenticated/run-local.mjs:97:3",
+          "elapsedMs": 36
+        },
+        {
+          "id": "CONSOLE_AND_PROVIDER_BOUNDARY",
+          "status": "PASS",
+          "detail": {
+            "externalRequests": 0,
+            "pageErrors": 0
+          },
+          "elapsedMs": 0
+        }
+      ],
+      "pageErrors": [],
+      "externalRequests": [],
+      "transportFaults": [
+        {
+          "upstreamStatus": 409,
+          "injectedStatus": 401,
+          "provenance": "synthetic downstream corruption after real application refusal",
+          "path": "/api/paper/trades"
+        },
+        {
+          "upstreamStatus": 409,
+          "injectedStatus": 403,
+          "provenance": "synthetic downstream corruption after real application refusal",
+          "path": "/api/paper/trades"
+        },
+        {
+          "upstreamStatus": 409,
+          "injectedStatus": 429,
+          "provenance": "synthetic downstream corruption after real application refusal",
+          "path": "/api/paper/trades"
+        },
+        {
+          "upstreamStatus": 409,
+          "injectedStatus": 500,
+          "provenance": "synthetic downstream corruption after real application refusal",
+          "path": "/api/paper/trades"
+        },
+        {
+          "upstreamStatus": 409,
+          "injectedStatus": 200,
+          "provenance": "synthetic downstream corruption after real application refusal",
+          "path": "/api/paper/trades"
+        },
+        {
+          "upstreamStatus": 503,
+          "injectedStatus": 401,
+          "provenance": "synthetic downstream corruption after real application refusal",
+          "path": "/api/backtest/run"
+        },
+        {
+          "upstreamStatus": 503,
+          "injectedStatus": 403,
+          "provenance": "synthetic downstream corruption after real application refusal",
+          "path": "/api/backtest/run"
+        },
+        {
+          "upstreamStatus": 503,
+          "injectedStatus": 429,
+          "provenance": "synthetic downstream corruption after real application refusal",
+          "path": "/api/backtest/run"
+        },
+        {
+          "upstreamStatus": 503,
+          "injectedStatus": 500,
+          "provenance": "synthetic downstream corruption after real application refusal",
+          "path": "/api/backtest/run"
+        },
+        {
+          "upstreamStatus": 503,
+          "injectedStatus": 200,
+          "provenance": "synthetic downstream corruption after real application refusal",
+          "path": "/api/backtest/run"
+        }
+      ]
+    },
+    {
+      "name": "iPhone 14",
+      "checks": [
+        {
+          "id": "SW_NATIVE_A_LATE_AFTER_B_STRICT",
+          "status": "PASS",
+          "detail": {
+            "A": 120,
+            "B": 2,
+            "netB": -24,
+            "outcome": "DELIVERED_AFTER_RELEASE",
+            "responseFinish": true,
+            "deliveryLimit": "server response finish plus native SW and DOM; no browser body acknowledgement",
+            "privateCache": []
+          },
+          "elapsedMs": 3802
+        },
+        {
+          "id": "PAPER_UI_ERROR_401",
+          "status": "PASS",
+          "detail": {
+            "upstreamStatus": 409,
+            "injectedStatus": 401,
+            "provenance": "synthetic downstream corruption after real application refusal",
+            "path": "/api/paper/trades",
+            "stableIntent": true,
+            "trades": 0,
+            "recovery": "real explicit no-execution receipt"
+          },
+          "elapsedMs": 1957
+        },
+        {
+          "id": "PAPER_UI_ERROR_403",
+          "status": "PASS",
+          "detail": {
+            "upstreamStatus": 409,
+            "injectedStatus": 403,
+            "provenance": "synthetic downstream corruption after real application refusal",
+            "path": "/api/paper/trades",
+            "stableIntent": true,
+            "trades": 0,
+            "recovery": "real explicit no-execution receipt"
+          },
+          "elapsedMs": 1967
+        },
+        {
+          "id": "PAPER_UI_ERROR_429",
+          "status": "PASS",
+          "detail": {
+            "upstreamStatus": 409,
+            "injectedStatus": 429,
+            "provenance": "synthetic downstream corruption after real application refusal",
+            "path": "/api/paper/trades",
+            "stableIntent": true,
+            "trades": 0,
+            "recovery": "real explicit no-execution receipt"
+          },
+          "elapsedMs": 1969
+        },
+        {
+          "id": "PAPER_UI_ERROR_500",
+          "status": "PASS",
+          "detail": {
+            "upstreamStatus": 409,
+            "injectedStatus": 500,
+            "provenance": "synthetic downstream corruption after real application refusal",
+            "path": "/api/paper/trades",
+            "stableIntent": true,
+            "trades": 0,
+            "recovery": "real explicit no-execution receipt"
+          },
+          "elapsedMs": 2011
+        },
+        {
+          "id": "PAPER_UI_ERROR_malformed",
+          "status": "PASS",
+          "detail": {
+            "upstreamStatus": 409,
+            "injectedStatus": 200,
+            "provenance": "synthetic downstream corruption after real application refusal",
+            "path": "/api/paper/trades",
+            "stableIntent": true,
+            "trades": 0,
+            "recovery": "real explicit no-execution receipt"
+          },
+          "elapsedMs": 1952
+        },
+        {
+          "id": "BACKTEST_UI_ERROR_401",
+          "status": "PASS",
+          "detail": {
+            "upstreamStatus": 503,
+            "injectedStatus": 401,
+            "provenance": "synthetic downstream corruption after real application refusal",
+            "path": "/api/backtest/run"
+          },
+          "elapsedMs": 582
+        },
+        {
+          "id": "BACKTEST_UI_ERROR_403",
+          "status": "PASS",
+          "detail": {
+            "upstreamStatus": 503,
+            "injectedStatus": 403,
+            "provenance": "synthetic downstream corruption after real application refusal",
+            "path": "/api/backtest/run"
+          },
+          "elapsedMs": 542
+        },
+        {
+          "id": "BACKTEST_UI_ERROR_429",
+          "status": "PASS",
+          "detail": {
+            "upstreamStatus": 503,
+            "injectedStatus": 429,
+            "provenance": "synthetic downstream corruption after real application refusal",
+            "path": "/api/backtest/run"
+          },
+          "elapsedMs": 556
+        },
+        {
+          "id": "BACKTEST_UI_ERROR_500",
+          "status": "PASS",
+          "detail": {
+            "upstreamStatus": 503,
+            "injectedStatus": 500,
+            "provenance": "synthetic downstream corruption after real application refusal",
+            "path": "/api/backtest/run"
+          },
+          "elapsedMs": 550
+        },
+        {
+          "id": "BACKTEST_UI_ERROR_malformed",
+          "status": "PASS",
+          "detail": {
+            "upstreamStatus": 503,
+            "injectedStatus": 200,
+            "provenance": "synthetic downstream corruption after real application refusal",
+            "path": "/api/backtest/run"
+          },
+          "elapsedMs": 566
+        },
+        {
+          "id": "PAPER_OPEN_COMMITTED_A_TO_B",
+          "status": "FAIL",
+          "error": "page.waitForRequest: Timeout 15000ms exceeded while waiting for event \"request\"\n    at /Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:181:29\n    at async check (/Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:62:61)\n    at async browserAcceptance (/Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:178:7)\n    at async file:///Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/tests/authenticated/run-local.mjs:97:3",
+          "elapsedMs": 15197
+        },
+        {
+          "id": "PAPER_TIMEOUT_REAL_EXPIRY_REFRESH_RECONCILE",
+          "status": "FAIL",
+          "error": "page.waitForRequest: Timeout 15000ms exceeded while waiting for event \"request\"\n    at /Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:218:29\n    at async check (/Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:62:61)\n    at async browserAcceptance (/Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:213:7)\n    at async file:///Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/tests/authenticated/run-local.mjs:97:3",
+          "elapsedMs": 16131
+        },
+        {
+          "id": "PAPER_CLOSE_INCOMPLETE_RECEIPT_MUST_REMAIN_UNKNOWN",
+          "status": "FAIL",
+          "error": "AssertionError [ERR_ASSERTION]: Incomplete receipt announced closed although real SQL remains open\n\ntrue !== false\n\n    at file:///Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:250:16\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async check (file:///Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:62:61)\n    at async browserAcceptance (file:///Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:236:7)\n    at async file:///Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/tests/authenticated/run-local.mjs:97:3",
+          "elapsedMs": 555
+        },
+        {
+          "id": "CONSOLE_AND_PROVIDER_BOUNDARY",
+          "status": "PASS",
+          "detail": {
+            "externalRequests": 0,
+            "pageErrors": 0
+          },
+          "elapsedMs": 0
+        }
+      ],
+      "pageErrors": [],
+      "externalRequests": [],
+      "transportFaults": [
+        {
+          "upstreamStatus": 409,
+          "injectedStatus": 401,
+          "provenance": "synthetic downstream corruption after real application refusal",
+          "path": "/api/paper/trades"
+        },
+        {
+          "upstreamStatus": 409,
+          "injectedStatus": 403,
+          "provenance": "synthetic downstream corruption after real application refusal",
+          "path": "/api/paper/trades"
+        },
+        {
+          "upstreamStatus": 409,
+          "injectedStatus": 429,
+          "provenance": "synthetic downstream corruption after real application refusal",
+          "path": "/api/paper/trades"
+        },
+        {
+          "upstreamStatus": 409,
+          "injectedStatus": 500,
+          "provenance": "synthetic downstream corruption after real application refusal",
+          "path": "/api/paper/trades"
+        },
+        {
+          "upstreamStatus": 409,
+          "injectedStatus": 200,
+          "provenance": "synthetic downstream corruption after real application refusal",
+          "path": "/api/paper/trades"
+        },
+        {
+          "upstreamStatus": 503,
+          "injectedStatus": 401,
+          "provenance": "synthetic downstream corruption after real application refusal",
+          "path": "/api/backtest/run"
+        },
+        {
+          "upstreamStatus": 503,
+          "injectedStatus": 403,
+          "provenance": "synthetic downstream corruption after real application refusal",
+          "path": "/api/backtest/run"
+        },
+        {
+          "upstreamStatus": 503,
+          "injectedStatus": 429,
+          "provenance": "synthetic downstream corruption after real application refusal",
+          "path": "/api/backtest/run"
+        },
+        {
+          "upstreamStatus": 503,
+          "injectedStatus": 500,
+          "provenance": "synthetic downstream corruption after real application refusal",
+          "path": "/api/backtest/run"
+        },
+        {
+          "upstreamStatus": 503,
+          "injectedStatus": 200,
+          "provenance": "synthetic downstream corruption after real application refusal",
+          "path": "/api/backtest/run"
+        }
+      ],
+      "incompleteClose": {
+        "upstreamStatus": 503,
+        "injectedStatus": 200,
+        "provenance": "synthetic downstream corruption after real application refusal",
+        "path": "/api/paper/trades/3bfb8381-e29e-4c39-a3de-97f8177d032d/close",
+        "successToast": true,
+        "sqlStatus": "open"
+      }
+    }
+  ],
+  "passed": false,
+  "failure": "AssertionError [ERR_ASSERTION]: Independent T8 defects remain; inspect per-scenario results\n\nfalse !== true\n\n    at browserAcceptance (file:///Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:257:10)\n    at async file:///Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/tests/authenticated/run-local.mjs:97:3",
+  "syntheticMarket": {
+    "mode": "available",
+    "reads": [
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=BTCUSDT&limit=1",
+        "mode": "outage",
+        "status": 503
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=BTCUSDT&limit=1",
+        "mode": "outage",
+        "status": 503
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=BTCUSDT&limit=1",
+        "mode": "outage",
+        "status": 503
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=BTCUSDT&limit=1",
+        "mode": "outage",
+        "status": 503
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=BTCUSDT&limit=1",
+        "mode": "outage",
+        "status": 503
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=BTCUSDT&limit=1",
+        "mode": "outage",
+        "status": 503
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=BTCUSDT&limit=1",
+        "mode": "outage",
+        "status": 503
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=BTCUSDT&limit=1",
+        "mode": "outage",
+        "status": 503
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=BTCUSDT&limit=1",
+        "mode": "outage",
+        "status": 503
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=BTCUSDT&limit=1",
+        "mode": "outage",
+        "status": 503
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=BTCUSDT&limit=1",
+        "mode": "outage",
+        "status": 503
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=BTCUSDT&limit=1",
+        "mode": "outage",
+        "status": 503
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=BTCUSDT&limit=1",
+        "mode": "outage",
+        "status": 503
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=BTCUSDT&limit=1",
+        "mode": "outage",
+        "status": 503
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=BTCUSDT&limit=1",
+        "mode": "outage",
+        "status": 503
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=BTCUSDT&limit=1",
+        "mode": "outage",
+        "status": 503
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=BTCUSDT&limit=1",
+        "mode": "outage",
+        "status": 503
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=BTCUSDT&limit=1",
+        "mode": "outage",
+        "status": 503
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=BTCUSDT&limit=1",
+        "mode": "outage",
+        "status": 503
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=BTCUSDT&limit=1",
+        "mode": "outage",
+        "status": 503
+      },
+      {
+        "path": "/api/v3/klines",
+        "query": "?symbol=BTCUSDT&interval=4h&limit=539&endTime=1791892799999&startTime=1784131200000",
+        "mode": "incomplete",
+        "status": 200
+      },
+      {
+        "path": "/api/v3/klines",
+        "query": "?symbol=BTCUSDT&interval=4h&limit=539&endTime=1791892799999&startTime=1784131200000",
+        "mode": "incomplete",
+        "status": 200
+      },
+      {
+        "path": "/api/v3/klines",
+        "query": "?symbol=BTCUSDT&interval=4h&limit=539&endTime=1791892799999&startTime=1784131200000",
+        "mode": "incomplete",
+        "status": 200
+      },
+      {
+        "path": "/api/v3/klines",
+        "query": "?symbol=BTCUSDT&interval=4h&limit=539&endTime=1791892799999&startTime=1784131200000",
+        "mode": "incomplete",
+        "status": 200
+      },
+      {
+        "path": "/api/v3/klines",
+        "query": "?symbol=BTCUSDT&interval=4h&limit=539&endTime=1791892799999&startTime=1784131200000",
+        "mode": "incomplete",
+        "status": 200
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=BTCUSDT&limit=1",
+        "mode": "available",
+        "status": 200
+      },
+      {
+        "path": "/api/v3/klines",
+        "query": "?symbol=BTCUSDT&interval=1m&limit=61&endTime=1791894839999",
+        "mode": "available",
+        "status": 200
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=BTCUSDT&limit=1",
+        "mode": "available",
+        "status": 200
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=BTCUSDT&limit=1",
+        "mode": "available",
+        "status": 200
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=BTCUSDT&limit=1",
+        "mode": "outage",
+        "status": 503
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=BTCUSDT&limit=1",
+        "mode": "outage",
+        "status": 503
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=BTCUSDT&limit=1",
+        "mode": "outage",
+        "status": 503
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=BTCUSDT&limit=1",
+        "mode": "outage",
+        "status": 503
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=BTCUSDT&limit=1",
+        "mode": "outage",
+        "status": 503
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=BTCUSDT&limit=1",
+        "mode": "outage",
+        "status": 503
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=BTCUSDT&limit=1",
+        "mode": "outage",
+        "status": 503
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=BTCUSDT&limit=1",
+        "mode": "outage",
+        "status": 503
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=BTCUSDT&limit=1",
+        "mode": "outage",
+        "status": 503
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=BTCUSDT&limit=1",
+        "mode": "outage",
+        "status": 503
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=BTCUSDT&limit=1",
+        "mode": "outage",
+        "status": 503
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=BTCUSDT&limit=1",
+        "mode": "outage",
+        "status": 503
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=BTCUSDT&limit=1",
+        "mode": "outage",
+        "status": 503
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=BTCUSDT&limit=1",
+        "mode": "outage",
+        "status": 503
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=BTCUSDT&limit=1",
+        "mode": "outage",
+        "status": 503
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=BTCUSDT&limit=1",
+        "mode": "outage",
+        "status": 503
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=BTCUSDT&limit=1",
+        "mode": "outage",
+        "status": 503
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=BTCUSDT&limit=1",
+        "mode": "outage",
+        "status": 503
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=BTCUSDT&limit=1",
+        "mode": "outage",
+        "status": 503
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=BTCUSDT&limit=1",
+        "mode": "outage",
+        "status": 503
+      },
+      {
+        "path": "/api/v3/klines",
+        "query": "?symbol=BTCUSDT&interval=4h&limit=539&endTime=1791892799999&startTime=1784131200000",
+        "mode": "incomplete",
+        "status": 200
+      },
+      {
+        "path": "/api/v3/klines",
+        "query": "?symbol=BTCUSDT&interval=4h&limit=539&endTime=1791892799999&startTime=1784131200000",
+        "mode": "incomplete",
+        "status": 200
+      },
+      {
+        "path": "/api/v3/klines",
+        "query": "?symbol=BTCUSDT&interval=4h&limit=539&endTime=1791892799999&startTime=1784131200000",
+        "mode": "incomplete",
+        "status": 200
+      },
+      {
+        "path": "/api/v3/klines",
+        "query": "?symbol=BTCUSDT&interval=4h&limit=539&endTime=1791892799999&startTime=1784131200000",
+        "mode": "incomplete",
+        "status": 200
+      },
+      {
+        "path": "/api/v3/klines",
+        "query": "?symbol=BTCUSDT&interval=4h&limit=539&endTime=1791892799999&startTime=1784131200000",
+        "mode": "incomplete",
+        "status": 200
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=BTCUSDT&limit=1",
+        "mode": "available",
+        "status": 200
+      },
+      {
+        "path": "/api/v3/klines",
+        "query": "?symbol=BTCUSDT&interval=1m&limit=61&endTime=1791894839999",
+        "mode": "available",
+        "status": 200
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=BTCUSDT&limit=1",
+        "mode": "available",
+        "status": 200
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=BTCUSDT&limit=1",
+        "mode": "outage",
+        "status": 503
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=BTCUSDT&limit=1",
+        "mode": "outage",
+        "status": 503
+      }
+    ]
+  },
+  "responseBarriers": [
+    {
+      "method": "GET",
+      "path": "/api/paper/trades?offset=50&limit=50",
+      "status": 200,
+      "mode": "hold",
+      "outcome": "DELIVERED_AFTER_RELEASE",
+      "bytes": 26564,
+      "capturedAt": "2026-10-13T12:33:51.700Z",
+      "bodySha256": "307e765d72ac08b1c2b00b31931479a7670e6e0cf9cb3f54454475dd31ee0d90",
+      "releasedAt": "2026-10-13T12:33:54.684Z"
+    },
+    {
+      "method": "POST",
+      "path": "/api/paper/trades",
+      "status": 201,
+      "mode": "hold",
+      "outcome": "DELIVERED_AFTER_RELEASE",
+      "bytes": 368,
+      "capturedAt": "2026-10-13T12:34:12.821Z",
+      "bodySha256": "d26e588ecfdb4c7350591efcceb03adc06a0c112772f87433468bcff55de7790",
+      "releasedAt": "2026-10-13T12:34:12.822Z"
+    },
+    {
+      "method": "POST",
+      "path": "/api/paper/trades/31de9178-f6bc-413e-a38d-5d220693e3f9/close",
+      "status": 200,
+      "mode": "hold",
+      "outcome": "CANCELLED_BEFORE_DELIVERY",
+      "bytes": 1576,
+      "capturedAt": "2026-10-13T12:34:13.103Z",
+      "bodySha256": "3c526265034bf24a9cedd3ae7bf748f24707f4b7869adb1a66aafea13dbdf88e",
+      "releasedAt": "2026-10-13T12:34:14.223Z"
+    },
+    {
+      "method": "POST",
+      "path": "/api/paper/trades",
+      "status": 503,
+      "mode": "hold",
+      "outcome": "DELIVERED_AFTER_RELEASE",
+      "bytes": 388,
+      "capturedAt": "2026-10-13T12:34:19.739Z",
+      "bodySha256": "1fa2aa6ebb90d27a958169b7f6d402e82348a41dd811d174290d41475bf14628",
+      "releasedAt": "2026-10-13T12:34:19.740Z"
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper/trades?offset=50&limit=50",
+      "status": 200,
+      "mode": "hold",
+      "outcome": "DELIVERED_AFTER_RELEASE",
+      "bytes": 26564,
+      "capturedAt": "2026-10-13T12:34:27.869Z",
+      "bodySha256": "0d30fb5f07ab4008140f21c69ec5d301e2e56f34b4a4e604e9f67083306e2631",
+      "releasedAt": "2026-10-13T12:34:29.552Z"
+    },
+    {
+      "method": "POST",
+      "path": "/api/paper/trades",
+      "status": 201,
+      "mode": "hold",
+      "outcome": "DELIVERED_AFTER_RELEASE",
+      "bytes": 368,
+      "capturedAt": "2026-10-13T12:34:47.986Z",
+      "bodySha256": "a746aa9dcd03a319a46706a2d95b90abb826b28ac7e4c28cc77c5febf8b698d7",
+      "releasedAt": "2026-10-13T12:35:02.896Z"
+    },
+    {
+      "method": "POST",
+      "path": "/api/paper/trades",
+      "status": 503,
+      "mode": "hold",
+      "outcome": "DELIVERED_AFTER_RELEASE",
+      "bytes": 388,
+      "capturedAt": "2026-10-13T12:35:04.229Z",
+      "bodySha256": "440fc4c5346061256b97049552d25f70da730823fbfd146ab80d284a3e50d44a",
+      "releasedAt": "2026-10-13T12:35:19.160Z"
+    }
+  ],
+  "backtestRequests": [],
+  "realValkey": {
+    "commands": 77,
+    "errors": [
+      {
+        "command": "evalsha",
+        "message": "\"NOSCRIPT No matching script.\""
+      }
+    ],
+    "rejectedRequests": 0
+  }
+}

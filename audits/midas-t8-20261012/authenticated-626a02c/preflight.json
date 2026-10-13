@@ -1,0 +1,17 @@
+{
+  "sha": "626a02c065a9d675130a9075d64363fb38e76d90",
+  "worktree": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012",
+  "clean": true,
+  "verifiedInputs": 1058,
+  "manifest": "audits/midas-t1-20261012/integrated-gates/2026-10-13T02-30-55-902Z-publicE2E.json",
+  "manifestSha256": "8f41b6510d00fa280fcab567950a97024fb958dd6d7e80574618794717abc532",
+  "inputsDigest": "6b2bf310c266adf7b5d831673daa5495ea6d572d7f0343cd1626d18da1af2990",
+  "dependencies": {
+    "purama-antifraud": "08af52147ff8245cc1925da48d7aef7f512e44bb8a2019965e638e4e3456a880",
+    "purama-entraide": "a639d64f5b06ba0bcdcd3f740fd7dea80143000be28cdcb2f36044594f3d5cf8",
+    "purama-retention": "6b426460981c10e8bea0bfae40f57ffb62410cb26094f9d9c395cd2d93f38318",
+    "eslint-config-purama": "2274791553aab1839e0820e79d451d0b7c5702f5d73442c824545f52f7b694a0"
+  },
+  "installedLockSha256": "ef6f03ce37d94d3735a2f01fc25219684ca27b9ab24276f653193db408ad2c93",
+  "freeBytes": 38158213120
+}

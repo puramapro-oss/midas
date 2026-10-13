@@ -1,6 +1,20 @@
 # Plan T1 — priorité recette MIDAS, compléments OSIRIS différés
 
-## État courant — correctifs T8/T5 et parcours critiques, 13 octobre 2026
+## État courant — correctifs PAPER02/RSC01, 13 octobre 2026
+
+Rapport : audits/midas-t1-20261012/CORRECTIONS-PAPER02-RSC01-20261013.md. Cette section remplace les anciens gels/PASS globaux ci-dessous ;626 REFUSÉ par T8.
+
+- [x] Lire T8 intégralement, accepter libération13:07:54UTC, recevoir64fichiers QA8696478 identiques ; préserver WIP/index/HEAD T2–T7.
+- [x] Reproduire P1 (11RED), contrôler reçu complet propriétaire/montants/frais, garder inconnu et relecture fiable sans faux toast ni nouvel ordre ; React ciblé40PASS.
+- [x] Corriger P2 register/forgot-password sans filtre/CSP ; deux vrais clics et pageerrors=[] Chrome/WebKit ; paper320/390/1440 sans overflow document.
+- [x] Banc Auth production17contrôles critiques par moteur, UI/API/SQL/export, build ; gates lint/tsc/unit/React/paper/quota/NIYAMA/build/E2E selon rapport. Échec quota sandbox conservé puis63PASS sans changement de code.
+- [x] Réconcilier1065intrants/dépendances,64QA et140SQL inchangés ; backend7/PG29 réutilisés, pas rejoués. Aucun SKIP converti enPASS.
+- [ ] Commit/scellement exact et retest indépendant T8 : consulter T1.md pour le SHA postcommit et son créneau ; ne pas modifier le candidat pendant la recette.
+- [ ] T7 revue finale affichée/clavier/focus/zoom200% après libération T8 et allocation explicite.
+- [ ] Six lots T2/T3/T4/T6 et consommateurs T1 dépendants : fichiers/critères/contrats dans T1-LOTS-626a02c.md/.json ; aucun lot nouveau remis, ne pas importer WIP.
+- [ ] Résidus344/26groupes,492SKIP et limites PM/BT/sécurité/performance maintenus. OSIRIS/source canonique, originaux ChatGPT/packages/dataset distincts ; aucune clé fournisseur requise ici.
+
+## Historique — correctifs T8/T5 et parcours critiques, 13 octobre 2026
 
 Priorité et détail : audits/midas-t1-20261012/CORRECTIONS-20261013.md. Cette section supersède les anciens gels et états ci-dessous.
 

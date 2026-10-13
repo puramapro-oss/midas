@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/Button';
 import { useAuth } from '@/hooks/useAuth';
 import PaperOpenForm from './PaperOpenForm';
 import PaperTradesTable from './PaperTradesTable';
+import { verifiedPaperClose } from './paper-close-receipt';
 import { formatPaperDate, formatPaperNumber, paperReadError, parsePaperSnapshot, type PaperSnapshot } from './paper-view';
 
 const PAGE_SIZE = 50;
@@ -19,10 +20,10 @@ export default function PaperTradingPage() {
   if (loading && !user) return <p role="status">Vérification de la session…</p>;
   if (!user) return <p role="alert">Session expirée. <Link prefetch={false} href="/login" className="underline">Se reconnecter</Link></p>;
   // A different account must never inherit the previous account's data or draft.
-  return <PaperWorkspace key={user.id} />;
+  return <PaperWorkspace key={user.id} ownerId={user.id} />;
 }
 
-function PaperWorkspace() {
+function PaperWorkspace({ ownerId }: { ownerId: string }) {
   const [snapshot, setSnapshot] = useState<PaperSnapshot | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -92,6 +93,8 @@ function PaperWorkspace() {
 
   const handleClosePosition = async (id: string) => {
     if (closing.current || stale || !snapshot || uncertainIds.includes(id)) return;
+    const expected = snapshot.trades.find(trade => trade.id === id && trade.status === 'open');
+    if (!expected) return;
     closing.current = true;
     setClosingId(id);
     setCloseError(null);
@@ -102,8 +105,7 @@ function PaperWorkspace() {
       const res = await fetch(`/api/paper/trades/${encodeURIComponent(id)}/close`, { method: 'POST', signal: controller.signal });
       if (!res.ok) throw new Error('unconfirmed');
       const json = await res.json();
-      if (json?.trade?.id !== id || json.trade.status !== 'closed' || typeof json.trade.closed_at !== 'string'
-        || !Number.isFinite(Date.parse(json.trade.closed_at))) throw new Error('unconfirmed');
+      if (!verifiedPaperClose(json, ownerId, expected)) throw new Error('unconfirmed');
       if (!mounted.current) return;
       toast.success('Clôture simulée confirmée. Actualisation de l’historique…');
       await fetchTrades();

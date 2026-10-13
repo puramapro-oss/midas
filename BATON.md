@@ -1,4 +1,12 @@
-## État courant — correctifs après recette T8, 13 octobre 2026
+## État courant — PAPER02/RSC01 après refus626, 13 octobre 2026
+
+Rapport prioritaire : [CORRECTIONS-PAPER02-RSC01-20261013.md](audits/midas-t1-20261012/CORRECTIONS-PAPER02-RSC01-20261013.md). T8 libéré13:07:54UTC, QA8696478 reçue (64 fichiers exacts). Les anciennes conclusions globales RSC ci-dessous sont historiques :626 était REFUSÉ. T1 a corrigé le reçu de clôture incomplet (propriétaire/montants/frais, inconnu/relecture) et les préchargements register/forgot-password, sans filtre/CSP affaiblie. Sept fichiers fonctionnels, aucun WIP producteur importé.
+
+Sur contenu précommit : React ciblé40PASS après11RED ; Auth production Chrome/WebKit17contrôles critiques chacunPASS, zéro pageerror non filtrée, paper320/390/1440 sans overflow document. Lint0erreur/60warnings, tscPASS, unit877PASS/1SKIP, React79PASS, paper48PASS, quota63PASS après échec sandbox TLS conservé, NIYAMAPASS, deux builds176pagesPASS, public498PASS/492SKIP. Digest1065intrants ea535e3cd38d29f62d024ffab20dca94b67eb59a711c04c28087bf6aa7abe946. Backend7/PG29 historiques réutilisés par140intrants inchangés, NON RÉEXÉCUTÉS ; mutations Auth sur PG réel jetable. Aucune somme interbranche.
+
+SHA immuable, contrôle postcommit et nouvelle allocation T8 publiés par T1 dans la boîte canonique hors candidat. T7 seulement après libération T8. Six lots/28chemins T2/T3/T4/T6 toujours réservés, aucun nouveau transfert reçu ; WIP/HEAD/index préservés.492SKIP,344instances et restes locaux détaillés restent ouverts ; pas de clôture globale ni ACK indépendant présumé. OSIRIS/source canonique et dépendances externes distincts, aucun fournisseur nécessaire à la recette locale. D1=C/D2=A/D4=A/NIYAMA inchangés ; DÉPLOYÉ=NON.
+
+## Historique — correctifs après première recette T8, 13 octobre 2026
 
 Suivi postcommit : f24d8a0 a révélé18PASS/1FAIL dans la QA immuable (garde réseau sans global process). Correctif T1 borné et régression ajoutés, garde/fixtures4PASS, lintPASS, deux builds et banc Auth Chrome/WebKit de nouveauPASS (txFCFk); E2E publics repris498PASS/492SKIP/0FAIL/0flaky (02:30:55.902UTC). Intrants courant04d8505a70bc79cb75ec01b768bc7b36bdb2cfcf22e8372fdd7aa5e10f8efe6c,1004identités/139SQL/sept propriétaires vérifiés. L'échec est conservé; SHA suivant et QA postcommit exactes dans la boîte T1 avant gel/remise. Aucun ACK indépendant présumé.
 

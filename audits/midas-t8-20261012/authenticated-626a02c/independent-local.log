@@ -1,0 +1,13 @@
+LOCAL_AUTH_BACKEND_READY
+LOCAL_AUTH_BUILD_START
+LOCAL_AUTH_BUILD_PASS
+file:///Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/tests/authenticated/response-barrier.mjs:20
+        const timeout = setTimeout(() => reject(new Error('Real response barrier capture timeout')), 15000);
+                                                ^
+
+Error: Real response barrier capture timeout
+    at Timeout._onTimeout (file:///Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/tests/authenticated/response-barrier.mjs:20:49)
+    at listOnTimeout (node:internal/timers:685:17)
+    at process.processTimers (node:internal/timers:618:7)
+
+Node.js v24.21.0
