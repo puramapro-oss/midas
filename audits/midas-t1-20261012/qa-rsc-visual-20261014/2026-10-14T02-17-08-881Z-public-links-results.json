@@ -1,0 +1,173 @@
+{
+  "config": {
+    "argv": [
+      "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+      "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/@playwright/test/cli.js",
+      "test",
+      "e2e/auth-links-rsc.spec.ts",
+      "--reporter=list,json"
+    ],
+    "configFile": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/playwright.config.ts",
+    "rootDir": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "Desktop Chrome",
+        "name": "Desktop Chrome",
+        "testDir": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "iPhone 14",
+        "name": "iPhone 14",
+        "testDir": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.62.1",
+    "workers": 1,
+    "webServer": {
+      "command": "node tests/midasquota/local-https.mjs",
+      "url": "https://127.0.0.1:4612",
+      "ignoreHTTPSErrors": true,
+      "reuseExistingServer": false,
+      "timeout": 120000
+    }
+  },
+  "suites": [
+    {
+      "title": "auth-links-rsc.spec.ts",
+      "file": "auth-links-rsc.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Auth links navigate by user intent without speculative login RSC requests or pageerrors",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Desktop Chrome",
+              "projectName": "Desktop Chrome",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5465,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-14T02:17:10.494Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "32d1f929e3e55e2fe876-8edc82bf7156731877b1",
+          "file": "auth-links-rsc.spec.ts",
+          "line": 5,
+          "column": 5
+        },
+        {
+          "title": "Auth links navigate by user intent without speculative login RSC requests or pageerrors",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone 14",
+              "projectName": "iPhone 14",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6071,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-14T02:17:16.395Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "32d1f929e3e55e2fe876-96ba94b8d3ad0021ddf1",
+          "file": "auth-links-rsc.spec.ts",
+          "line": 5,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-14T02:17:09.384Z",
+    "duration": 13466.548999999999,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

@@ -114,7 +114,7 @@ export default function AgentsPage() {
       <AIDisclosure
         appName="MIDAS"
         extra="Ce n'est pas un conseil personnalisé : MIDAS n'est ni CIF (conseiller en investissement financier) ni PSAN (prestataire de services sur actifs numériques)."
-        className="text-[11px] text-white/40 border border-white/[0.06] bg-white/[0.02] rounded-xl px-4 py-2.5"
+        className="text-[11px] text-white/70 border border-white/[0.06] bg-white/[0.02] rounded-xl px-4 py-2.5"
       />
 
       {error && (
@@ -154,30 +154,30 @@ export default function AgentsPage() {
           const meta = AGENT_META[a.name] ?? { icon: Bot, label: a.name, color: 'text-white' };
           const Icon = meta.icon;
           return (
-            <Card key={a.name}>
+            <Card key={a.name} className="min-w-0">
               <CardContent className="p-4">
-                <div className="flex items-start justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className={`p-2 rounded-lg bg-white/5 ${meta.color}`}>
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div className="flex min-w-0 flex-1 items-start gap-3">
+                    <div className={`shrink-0 p-2 rounded-lg bg-white/5 ${meta.color}`}>
                       <Icon className="size-5" />
                     </div>
-                    <div>
-                      <div className="text-white font-semibold">{meta.label}</div>
-                      <div className="text-xs text-white/40">{a.name}</div>
+                    <div className="min-w-0 flex-1">
+                      <div className="text-white font-semibold [overflow-wrap:anywhere]">{meta.label}</div>
+                      <div className="text-xs text-white/70 [overflow-wrap:anywhere]">{a.name}</div>
                     </div>
                   </div>
                   {a.status === 'running' && now - a.last_beat_ms < 60_000 ? (
-                    <Badge variant="success">
+                    <Badge variant="success" className="shrink-0">
                       <CheckCircle2 className="size-3 mr-1 inline" /> ACTIF
                     </Badge>
                   ) : a.status === 'error' ? (
-                    <Badge variant="danger">
+                    <Badge variant="danger" className="shrink-0">
                       <XCircle className="size-3 mr-1 inline" /> ERREUR
                     </Badge>
                   ) : a.status === 'safe_mode' ? (
-                    <Badge variant="warning">SAFE</Badge>
+                    <Badge variant="warning" className="shrink-0">SAFE</Badge>
                   ) : (
-                    <Badge variant="default">STOPPÉ</Badge>
+                    <Badge variant="default" className="shrink-0">STOPPÉ</Badge>
                   )}
                 </div>
                 <div className="mt-3 text-xs text-white/50">
@@ -186,7 +186,7 @@ export default function AgentsPage() {
                     : 'Aucun heartbeat'}
                 </div>
                 {a.last_error && (
-                  <div className="mt-2 text-xs text-red-400 break-words">{a.last_error}</div>
+                  <div className="mt-2 text-xs text-red-400 [overflow-wrap:anywhere]">{a.last_error}</div>
                 )}
               </CardContent>
             </Card>
@@ -195,19 +195,20 @@ export default function AgentsPage() {
       </div>
 
       <Card>
-        <CardContent className="p-0 overflow-hidden">
+        <CardContent className="p-0 min-w-0">
           <h3 className="px-5 pt-5 pb-3 text-white font-semibold">Observations publiques</h3>
           {signals.length === 0 ? (
-            <div className="px-5 pb-5 text-white/40 text-sm">
+            <div className="px-5 pb-5 text-white/70 text-sm">
               {verified ? 'Aucune observation enregistrée dans cette lecture vérifiée.' : 'Observations indisponibles, leur absence n’est pas établie.'}
             </div>
           ) : (
             <div className="divide-y divide-white/5">
               {signals.slice(0, 10).map((s, i) => (
                 <div key={i} className="px-5 py-3 hover:bg-white/[0.02]">
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-2 flex-1 min-w-0">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <div className="flex flex-wrap items-baseline gap-2 flex-1 basis-full sm:basis-auto min-w-0">
                       <Badge
+                        className="shrink-0"
                         variant={
                           s.direction === 'bullish'
                             ? 'success'
@@ -218,16 +219,16 @@ export default function AgentsPage() {
                       >
                         {s.direction.toUpperCase()}
                       </Badge>
-                      <span className="text-white/80 font-medium">{s.agent}</span>
-                      {s.symbol && <span className="text-white/50 text-xs">{s.symbol}</span>}
+                      <span className="min-w-0 max-w-full text-white/80 font-medium [overflow-wrap:anywhere]">{s.agent}</span>
+                      {s.symbol && <span className="min-w-0 max-w-full text-white/70 text-xs [overflow-wrap:anywhere]">{s.symbol}</span>}
                     </div>
-                    <span className="text-white/40 text-xs flex-shrink-0">
+                    <span className="text-white/70 text-xs shrink-0">
                       {Math.round(s.confidence * 100)}% heuristique
                     </span>
                   </div>
-                  <p className="text-white/60 text-xs mt-1 line-clamp-2">{s.reasoning}</p>
+                  <p className="text-white/60 text-xs mt-1 [overflow-wrap:anywhere]">{s.reasoning}</p>
                   <p className="text-white/60 text-xs mt-1">{signalFreshness(s, now)}. Confiance non calibrée.</p>
-                  {s.data?.sources.map((source, index) => <p key={index} className="text-white/60 text-xs mt-1 break-words">
+                  {s.data?.sources.map((source, index) => <p key={index} className="text-white/60 text-xs mt-1 [overflow-wrap:anywhere]">
                     Source : {source.source} · observation : {source.observed_at} · validité : {source.valid_until ?? 'inconnue'}
                   </p>)}
                 </div>

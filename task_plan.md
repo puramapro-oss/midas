@@ -1,6 +1,19 @@
 # Plan T1 — priorité recette MIDAS, compléments OSIRIS différés
 
-## État courant — 14 octobre 2026, AUTH01 et lots remis
+## État courant — 14 octobre 2026, refus955 traité localement
+
+- [x] Recevoir les sept ACK, rapprochements T2–T6 et QA T7 ; préserver WIP et candidat jusqu'à release T8 explicite02:02:13.581645Z.
+- [x] Corriger quatre composants RSC01/V05/V06/V07 ; régressions React95PASS, typecheck/lint/buildPASS et deux E2E publics Chrome/WebKitPASS, échecs conservés.
+- [x] Rapprocher1105intrants finaux/58dépendances et neuf suites inchangées, sans rejouer ni additionner les PASS historiques.
+- [ ] SHA scellé/allocation nouvelle : référence exacte postcommit dans boîte T1 hors candidat ; conserver gel pendant QA.
+- [ ] T8 ACK/résultats indépendants RSC Auth/R1/expiration/SEC-C1 ; anciennes préconditions manquantes corrigées dans sa seule enveloppe QA, sans modifier protections produit.
+- [ ] T7 afficher V05/V06/V07 et terminer les seuls contrôles non conclus ; parallèle fixtures4717/Auth seulement après BUILD_END et ressources isolées, performance exclusive.
+- [ ] Après validation suffisante/releases, démarrer et vérifier démo réelle selon protocole Ouvrir MIDAS ; aucun lien prétendu actif avant preuve.
+- [ ] Limites exactes :492SKIP/1SKIP,crosswalk344,performance,APIs non validées,OSIRIS source absente,originaux huit patches et provenance packages. Pas de faux PASS global.
+
+Rapport prioritaire : audits/midas-t1-20261012/qa-rsc-visual-20261014/REPORT.md. Aucun nouveau terminal ni autre groupe.
+
+## Historique — 14 octobre 2026, AUTH01 et lots remis
 
 - [x] Recevoir seulement deltas transférés T2/T3/T4/T6/T5 et QA T7/T8 ; sept WIP/index préservés, auteur produit T1 seul.
 - [x] Corriger refresh serveur/browser AUTH01, R1 login, PM04/05, consommateurs C01/C02, WhaleAlert et V03-R1 ; protections intactes.

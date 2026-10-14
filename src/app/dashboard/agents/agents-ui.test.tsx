@@ -55,3 +55,25 @@ it('unmount aborts status and a late response never restores an old view', async
   await act(async () => resolve(reply(snapshot())));
   expect(signal.aborted).toBe(true); expect(container.textContent).toBe('Autre parcours');
 });
+
+it('V05/V06 preserve complete long names, symbols and confidence in wrappable readable containers', async () => {
+  const now = Date.now(), name = 'AgentInconnu'.repeat(24), symbol = 'PAIRE'.repeat(25);
+  network.mockResolvedValue(reply({ ts: now,
+    agents: [{ name, status: 'safe_mode', last_beat_ms: now, seconds_since_last_beat: 0 }],
+    signals: [{ agent: name, type: 'observation', symbol, direction: 'neutral', confidence: .5,
+      reasoning: 'Explication complète '.repeat(30), ts: now }],
+  }));
+  await mount();
+  const card = container.querySelector('[data-testid="agents-grid"]')!;
+  expect(card.textContent).toContain(name); expect(card.textContent).toContain('SAFE');
+  expect(card.querySelector('.min-w-0')).not.toBeNull();
+  const names = Array.from(container.querySelectorAll('div,span')).filter(e => e.childElementCount === 0 && e.textContent === name);
+  expect(names).toHaveLength(3);
+  for (const element of names) expect(element.className).toContain('[overflow-wrap:anywhere]');
+  const confidence = Array.from(container.querySelectorAll('span')).find(e => e.textContent === '50% heuristique')!;
+  expect(confidence.className).toContain('text-white/70');
+  expect(confidence.parentElement!.className).toContain('flex-wrap');
+  expect(container.querySelector('[class*="line-clamp"]')).toBeNull();
+  expect(container.textContent).toContain(symbol);
+  // DOM contract only; actual geometry/contrast belongs to the browser review.
+});

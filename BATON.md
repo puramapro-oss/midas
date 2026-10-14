@@ -1,4 +1,10 @@
-## État courant — AUTH01 et lots intégrés, 14 octobre 2026
+## État courant — correctifs après QA955, 14 octobre 2026
+
+T8 RELEASE02:02:13.581645Z reçue ;955363a refuséRSC01, pas ancien gel. T1 seul corrige ForgotPassword préchargements, Agents débordement/contraste, disclaimer contraste et nombre KPI backtest indivisible. Rapport [qa-rsc-visual-20261014/REPORT.md](audits/midas-t1-20261012/qa-rsc-visual-20261014/REPORT.md), closure1105intrants/58dépendances. React95PASS, typecheckPASS, lint0erreur81warnings, production176pagesPASS, nouveau parcours public Chrome/WebKit2PASS. Échecs initiaux conservés ; moteur/SQL/permissions inchangés, preuves unit/paper/quota/backend/PG/NIYAMA conservées par identité et non rejouées.
+
+T2–T6 reçus, T7 QA244ea7c reçu161contenus EVIDENCE_ONLY ; T8 prépare ses oracles corrigés hors candidat (ACK02:18:50). SHA immuable et allocations exactes publiés après commit dans T1.md ; gel pendant nouvelle QA. RSC natif après Auth/R1/expiration/SEC-C1, revue T7 V05/V06/V07 et limites clavier/zoom/performance restent requis. Aucun ACK global ni URL démo active ici. D1=C/D2=A/D4=A/NIYAMA intacts, aucun secret/API réel requis, DÉPLOYÉ=NON.
+
+## Historique — AUTH01 et lots intégrés, 14 octobre 2026
 
 Priorité : [rapport final local](audits/midas-t1-20261012/finalization-20261014/REPORT.md), reçus/closure-proof/reuse-proof adjacents. Cette section remplace les anciennes cases de lots non reçus/gel998. Remises strictes T2/T3/T4/T6 et patches isolés T2R1/T5 reçus ; T6C01/C02 preuves seules, pas doublon. Sept index/diffs producteurs préservés. T1 seul auteur produit.
 

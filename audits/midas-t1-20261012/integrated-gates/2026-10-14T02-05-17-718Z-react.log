@@ -1,0 +1,96 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.11 [39m[90m/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012[39m
+
+ [32m✓[39m src/app/dashboard/paper/paper-ui.test.tsx [2m([22m[2m42 tests[22m[2m)[22m[33m 450[2mms[22m[39m
+ [32m✓[39m src/app/dashboard/dashboard-ux.test.tsx [2m([22m[2m25 tests[22m[2m)[22m[32m 209[2mms[22m[39m
+ [32m✓[39m src/app/dashboard/backtesting/page.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 64[2mms[22m[39m
+ [31m❯[39m src/app/dashboard/agents/agents-ui.test.tsx [2m([22m[2m7 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[32m 63[2mms[22m[39m
+   [32m✓[39m HTTP 403 is unavailable, never a verified empty bus[32m 23[2mms[22m[39m
+   [32m✓[39m HTTP 503 is unavailable, never a verified empty bus[32m 4[2mms[22m[39m
+   [32m✓[39m 200 malformed is not an empty success; a real empty snapshot is explicit[32m 7[2mms[22m[39m
+   [32m✓[39m successful polling cannot erase a failed/uncertain cycle and never retries POST[32m 11[2mms[22m[39m
+   [32m✓[39m unknown and stale freshness remain visible with provenance and uncalibrated confidence[32m 6[2mms[22m[39m
+   [32m✓[39m unmount aborts status and a late response never restores an old view[32m 3[2mms[22m[39m
+[31m   [31m×[31m V05/V06 preserve complete long names, symbols and confidence in wrappable readable containers[39m[32m 8[2mms[22m[39m
+ [32m✓[39m src/components/ui/Select.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 34[2mms[22m[39m
+ [32m✓[39m src/components/settings/PasswordChangeForm.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 34[2mms[22m[39m
+ [32m✓[39m src/app/register/RegisterForm.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 30[2mms[22m[39m
+ [32m✓[39m src/components/layout/logout-navigation.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 29[2mms[22m[39m
+ [32m✓[39m src/app/dashboard/DashboardShell.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+ [31m❯[39m src/app/dashboard/backtesting/BacktestResults.test.tsx [2m([22m[2m1 test[22m[2m | [22m[31m1 failed[39m[2m)[22m[32m 35[2mms[22m[39m
+[31m   [31m×[31m V07 keeps complete KPI digits together, allows the unit to wrap and retains undefined ratios[39m[32m 34[2mms[22m[39m
+ [31m❯[39m src/app/forgot-password/page.test.tsx [2m([22m[2m1 test[22m[2m | [22m[31m1 failed[39m[2m)[22m[32m 18[2mms[22m[39m
+[31m   [31m×[31m RSC01 both recovery states keep real login links without speculative prefetch[39m[32m 18[2mms[22m[39m
+ [31m❯[39m src/components/shared/DisclaimerBanner.test.tsx [2m([22m[2m1 test[22m[2m | [22m[31m1 failed[39m[2m)[22m[32m 15[2mms[22m[39m
+[31m   [31m×[31m V06 uses the readable theme foreground and preserves the complete warning and dismissal[39m[32m 15[2mms[22m[39m
+
+[2m Test Files [22m [1m[31m4 failed[39m[22m[2m | [22m[1m[32m8 passed[39m[22m[90m (12)[39m
+[2m      Tests [22m [1m[31m4 failed[39m[22m[2m | [22m[1m[32m91 passed[39m[22m[90m (95)[39m
+[2m   Start at [22m 04:05:18
+[2m   Duration [22m 5.96s[2m (transform 195ms, setup 0ms, import 1.42s, tests 1.00s, environment 2.82s)[22m
+
+
+STDERR
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 4 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m src/app/forgot-password/page.test.tsx[2m > [22mRSC01 both recovery states keep real login links without speculative prefetch
+[31m[1mAssertionError[22m: expected 'undefined' to be 'false' // Object.is equality[39m
+
+Expected: [32m"false"[39m
+Received: [31m"undefined"[39m
+
+[36m [2m❯[22m check src/app/forgot-password/page.test.tsx:[2m16:74[22m[39m
+    [90m 14|[39m   [35mconst[39m check [33m=[39m (count[33m:[39m number) [33m=>[39m {
+    [90m 15|[39m     const links = container.querySelectorAll('a[href="/login"]'); expe…
+    [90m 16|[39m     for (const link of links) expect(link.getAttribute('data-prefetch'…
+    [90m   |[39m                                                                          [31m^[39m
+    [90m 17|[39m   }[33m;[39m
+    [90m 18|[39m   [34mcheck[39m([34m1[39m)[33m;[39m
+[90m [2m❯[22m src/app/forgot-password/page.test.tsx:[2m18:3[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/components/shared/DisclaimerBanner.test.tsx[2m > [22mV06 uses the readable theme foreground and preserves the complete warning and dismissal
+[31m[1mAssertionError[22m: expected 'fixed bottom-[calc(3.5rem+env(safe-ar…' to contain 'text-[var(--text-primary)]'[39m
+
+Expected: [32m"[7mtext-[var(--text-prim[27mary)]"[39m
+Received: [31m"[7mfixed bottom-[calc(3.5rem+env(safe-area-inset-bottom))] md:bottom-0 left-0 right-0 z-40 bg-[var(--bg-secondary)]/95 backdrop-blur-md border-t border-[var(--border-subtle)] px-4 py-2 md:py-2.5 flex items-center justify-center gap-2 text-xs text-[var(--text-terti[27mary)]"[39m
+
+[36m [2m❯[22m src/components/shared/DisclaimerBanner.test.tsx:[2m11:28[22m[39m
+    [90m  9|[39m   [35mawait[39m [34mact[39m([35masync[39m () [33m=>[39m root[33m.[39m[34mrender[39m([33m<[39m[33mDisclaimerBanner[39m [33m/[39m[33m>[39m))[33m;[39m
+    [90m 10|[39m   const banner = container.querySelector('[data-testid="disclaimer-ban…
+    [90m 11|[39m   [34mexpect[39m(banner[33m.[39mclassName)[33m.[39m[34mtoContain[39m([32m'text-[var(--text-primary)]'[39m)[33m;[39m
+    [90m   |[39m                            [31m^[39m
+    [90m 12|[39m   expect(banner.textContent).toBe('Le trading comporte des risques de …
+    [90m 13|[39m   await act(async () => (banner.querySelector('button[aria-label="Ferm…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/app/dashboard/agents/agents-ui.test.tsx[2m > [22mV05/V06 preserve complete long names, symbols and confidence in wrappable readable containers
+[31m[1mAssertionError[22m: expected null not to be null[39m
+[36m [2m❯[22m src/app/dashboard/agents/agents-ui.test.tsx:[2m69:46[22m[39m
+    [90m 67|[39m   [35mconst[39m card [33m=[39m container[33m.[39m[34mquerySelector[39m([32m'[data-testid="agents-grid"]'[39m)[33m![39m[33m;[39m
+    [90m 68|[39m   expect(card.textContent).toContain(name); expect(card.textContent).t…
+    [90m 69|[39m   [34mexpect[39m(card[33m.[39m[34mquerySelector[39m([32m'.min-w-0'[39m))[33m.[39mnot[33m.[39m[34mtoBeNull[39m()[33m;[39m
+    [90m   |[39m                                              [31m^[39m
+    [90m 70|[39m   const names = Array.from(container.querySelectorAll('div,span')).fil…
+    [90m 71|[39m   [34mexpect[39m(names)[33m.[39m[34mtoHaveLength[39m([34m3[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/app/dashboard/backtesting/BacktestResults.test.tsx[2m > [22mV07 keeps complete KPI digits together, allows the unit to wrap and retains undefined ratios
+[31m[1mTypeError[22m: Cannot read properties of null (reading 'querySelector')[39m
+[36m [2m❯[22m src/app/dashboard/backtesting/BacktestResults.test.tsx:[2m22:22[22m[39m
+    [90m 20|[39m   await act(async () => root.render(<BacktestResults result={result} /…
+    [90m 21|[39m   const kpi = container.querySelector('[data-testid="result-p&l-net-si…
+    [90m 22|[39m   const number = kpi.querySelector('[data-testid="backtest-kpi-number"…
+    [90m   |[39m                      [31m^[39m
+    [90m 23|[39m   expect(number.textContent).toBe(formatPaperNumber(result.total_pnl_p…
+    [90m 24|[39m   [34mexpect[39m(number[33m.[39mclassName)[33m.[39m[34mtoContain[39m([32m'whitespace-nowrap'[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯[22m[39m
+

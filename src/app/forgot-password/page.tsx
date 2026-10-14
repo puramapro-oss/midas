@@ -44,6 +44,7 @@ export default function ForgotPasswordPage() {
       <div className="w-full max-w-md space-y-8">
         <Link
           href="/login"
+          prefetch={false}
           className="inline-flex items-center gap-2 text-sm text-white/40 hover:text-white/60 transition-colors"
         >
           <ArrowLeft className="h-4 w-4" />
@@ -63,6 +64,7 @@ export default function ForgotPasswordPage() {
             </p>
             <Link
               href="/login"
+              prefetch={false}
               className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#FFD700]/10 border border-[#FFD700]/20 text-[#FFD700] text-sm font-semibold hover:bg-[#FFD700]/20 transition-all"
             >
               Retour a la connexion

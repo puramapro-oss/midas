@@ -43,7 +43,8 @@ export default function BacktestResults({ result }: BacktestResultsProps) {
   const resultCards = [
     {
       label: 'P&L net simulé',
-      value: `${formatPaperNumber(result.total_pnl_pct, true)} %`,
+      value: formatPaperNumber(result.total_pnl_pct, true),
+      unit: '%',
       sub: `${formatPaperNumber(result.total_pnl, true)} USDT`,
       icon: <TrendingUp className="h-4 w-4" />,
       color: result.total_pnl_pct >= 0 ? 'text-emerald-400' : 'text-red-400',
@@ -51,7 +52,8 @@ export default function BacktestResults({ result }: BacktestResultsProps) {
     },
     {
       label: 'Win Rate',
-      value: result.win_rate === null ? 'Indéfini' : `${formatPaperNumber(result.win_rate)} %`,
+      value: result.win_rate === null ? 'Indéfini' : formatPaperNumber(result.win_rate),
+      unit: result.win_rate === null ? null : '%',
       sub: `${result.total_trades} trades`,
       icon: <Target className="h-4 w-4" />,
       color: 'text-[#FFD700]',
@@ -60,6 +62,7 @@ export default function BacktestResults({ result }: BacktestResultsProps) {
     {
       label: 'Sharpe Ratio',
       value: result.sharpe_ratio === null ? 'Indéfini' : formatPaperNumber(result.sharpe_ratio),
+      unit: null,
       sub: 'Estimation sur la période simulée',
       icon: <BarChart3 className="h-4 w-4" />,
       color: 'text-white',
@@ -67,7 +70,8 @@ export default function BacktestResults({ result }: BacktestResultsProps) {
     },
     {
       label: 'Max Drawdown',
-      value: `${formatPaperNumber(result.max_drawdown_pct)} %`,
+      value: formatPaperNumber(result.max_drawdown_pct),
+      unit: '%',
       sub: `Profit Factor: ${result.profit_factor === null ? 'Indéfini' : formatPaperNumber(result.profit_factor)}`,
       icon: <ArrowUpRight className="h-4 w-4" />,
       color: result.max_drawdown_pct > 15 ? 'text-red-400' : 'text-orange-400',
@@ -95,7 +99,7 @@ export default function BacktestResults({ result }: BacktestResultsProps) {
         <p className="text-xs text-white/60">Montants en USDT. Frais simulés déjà inclus : {formatPaperNumber(result.total_fees)} USDT. Les ratios indéfinis ne sont pas des zéros.</p>
 
         {/* KPI Grid */}
-        <div className="grid grid-cols-1 min-[360px]:grid-cols-2 xl:grid-cols-4 gap-4">
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,17rem),1fr))] gap-4">
           {resultCards.map((card, index) => (
             <motion.div
               key={card.label}
@@ -112,8 +116,8 @@ export default function BacktestResults({ result }: BacktestResultsProps) {
                 <span className="text-xs text-white/60">{card.label}</span>
                 <div className={cn('opacity-60', card.color)}>{card.icon}</div>
               </div>
-              <p className={cn('text-xl font-bold font-mono break-words', card.color)}>
-                {card.value}
+              <p className={cn('text-xl font-bold font-mono', card.color)}>
+                <span className="whitespace-nowrap" data-testid="backtest-kpi-number">{card.value}</span>{card.unit && <> <span>{card.unit}</span></>}
               </p>
               <p className="text-xs text-white/60 mt-1">{card.sub}</p>
             </motion.div>

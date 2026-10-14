@@ -1,0 +1,102 @@
+
+Running 2 tests using 1 worker
+
+  ✘  1 [Desktop Chrome] › e2e/auth-links-rsc.spec.ts:5:5 › Auth links navigate by user intent without speculative login RSC requests or pageerrors (30.1s)
+  ✘  2 [iPhone 14] › e2e/auth-links-rsc.spec.ts:5:5 › Auth links navigate by user intent without speculative login RSC requests or pageerrors (30.1s)
+
+
+  1) [Desktop Chrome] › e2e/auth-links-rsc.spec.ts:5:5 › Auth links navigate by user intent without speculative login RSC requests or pageerrors 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for getByTestId('register-link')
+        - locator resolved to <a href="/register" data-testid="register-link" class="text-[#FFD700] hover:text-[#FFE44D] font-medium transition-colors">S'inscrire</a>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is not stable
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is not stable
+        - retrying click action
+          - waiting 100ms
+        - waiting for element to be visible, enabled and stable
+        - element is not stable
+      52 × retrying click action
+           - waiting 500ms
+           - waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <div class="p-5 sm:p-6">…</div> from <div data-testid="cookie-banner" class="fixed bottom-0 left-0 right-0 z-[9998] p-4 sm:p-6">…</div> subtree intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+
+
+      21 |   await returning.click();
+      22 |   await expect(page.getByTestId('login-button')).toBeVisible();
+    > 23 |   await page.getByTestId('register-link').click();
+         |                                           ^
+      24 |   await expect(page.getByTestId('register-button')).toBeVisible();
+      25 |   await page.locator('a[href="/login"]').first().click();
+      26 |   await expect(page.getByTestId('login-button')).toBeVisible();
+        at /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/e2e/auth-links-rsc.spec.ts:23:43
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/auth-links-rsc-Auth-links--51aa7--RSC-requests-or-pageerrors-Desktop-Chrome/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/auth-links-rsc-Auth-links--51aa7--RSC-requests-or-pageerrors-Desktop-Chrome/error-context.md
+
+  2) [iPhone 14] › e2e/auth-links-rsc.spec.ts:5:5 › Auth links navigate by user intent without speculative login RSC requests or pageerrors 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for getByTestId('register-link')
+        - locator resolved to <a href="/register" data-testid="register-link" class="text-[#FFD700] hover:text-[#FFE44D] font-medium transition-colors">S'inscrire</a>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is not stable
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is not stable
+        - retrying click action
+          - waiting 100ms
+        - waiting for element to be visible, enabled and stable
+        - element is not stable
+      50 × retrying click action
+           - waiting 500ms
+           - waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <button type="button" data-testid="cookie-refuse" class="flex-1 py-2.5 px-4 rounded-xl border border-white/[0.08] bg-white/[0.03] text-white/60 text-xs font-medium hover:bg-white/[0.06] hover:text-white/80 transition-all">Refuser</button> from <div data-testid="cookie-banner" class="fixed bottom-0 left-0 right-0 z-[9998] p-4 sm:p-6">…</div> subtree intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+
+
+      21 |   await returning.click();
+      22 |   await expect(page.getByTestId('login-button')).toBeVisible();
+    > 23 |   await page.getByTestId('register-link').click();
+         |                                           ^
+      24 |   await expect(page.getByTestId('register-button')).toBeVisible();
+      25 |   await page.locator('a[href="/login"]').first().click();
+      26 |   await expect(page.getByTestId('login-button')).toBeVisible();
+        at /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/e2e/auth-links-rsc.spec.ts:23:43
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/auth-links-rsc-Auth-links--51aa7--RSC-requests-or-pageerrors-iPhone-14/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/auth-links-rsc-Auth-links--51aa7--RSC-requests-or-pageerrors-iPhone-14/error-context.md
+
+  2 failed
+    [Desktop Chrome] › e2e/auth-links-rsc.spec.ts:5:5 › Auth links navigate by user intent without speculative login RSC requests or pageerrors 
+    [iPhone 14] › e2e/auth-links-rsc.spec.ts:5:5 › Auth links navigate by user intent without speculative login RSC requests or pageerrors 
+
+STDERR

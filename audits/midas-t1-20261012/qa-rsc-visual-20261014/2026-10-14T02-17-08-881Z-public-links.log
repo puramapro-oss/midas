@@ -1,0 +1,9 @@
+
+Running 2 tests using 1 worker
+
+  ✓  1 [Desktop Chrome] › e2e/auth-links-rsc.spec.ts:5:5 › Auth links navigate by user intent without speculative login RSC requests or pageerrors (5.5s)
+  ✓  2 [iPhone 14] › e2e/auth-links-rsc.spec.ts:5:5 › Auth links navigate by user intent without speculative login RSC requests or pageerrors (6.1s)
+
+  2 passed (13.5s)
+
+STDERR
