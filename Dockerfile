@@ -3,6 +3,7 @@
 FROM node:24-bookworm-slim AS dependencies
 WORKDIR /workspace/source
 COPY source/package.json source/package-lock.json ./
+COPY source/vendor/purama-smarana-0.1.0.tgz ./vendor/purama-smarana-0.1.0.tgz
 COPY packages /workspace/packages
 RUN --mount=type=cache,target=/root/.npm,sharing=locked npm ci
 
