@@ -23,14 +23,16 @@ import { historicalFixtureResponse } from '../../audits/midas-t4-20261012/positi
 import { backtestFaultResponse } from '../../audits/midas-t4-20261012/bt-faults-626a02c/cases.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
-assert.ok(process.argv.slice(2).every(value => value === '--dev'), 'Only optional --dev supported');
+assert.ok(process.argv.slice(2).every(value => value === '--dev' || value === '--serve'), 'Only optional --dev and --serve supported');
 const development = process.argv.includes('--dev');
+const persistent = process.argv.includes('--serve');
+const localDemoAccount = Object.freeze({ email: 'demo-pro@midas-qa.invalid', password: 'MIDAS-local-demo-only-2026!' });
 await assertFreePorts([4611, 4612]);
-const backend = await startBackend({ authDirectory: process.env.MIDAS_AUTH_DIRECTORY });
+const backend = await startBackend({ authDirectory: process.env.MIDAS_AUTH_DIRECTORY, allowSignup: persistent });
 const caPath = path.join(backend.directory, 'local-public-ca.pem');
 const report = { startedAt: new Date().toISOString(), sha: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(),
   dirty: Boolean(execFileSync('git', ['status', '--porcelain'], { cwd: root, encoding: 'utf8' }).trim()),
-  mode: development ? 'development-not-build-proof' : 'production', node: process.version, versions: backend.versions,
+  mode: persistent ? 'persistent-isolated-development' : development ? 'development-not-build-proof' : 'production', node: process.version, versions: backend.versions,
   migrations: [...backend.migrations, 'migrations/v7.0-entraide.sql', '20261013010000_authenticated_permissions.sql'], projects: [], upstreamErrors: [] };
 const candidates = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', '-z'], { cwd: root, encoding: 'utf8' }).split('\0');
 report.inputs = {};
@@ -53,7 +55,8 @@ const fixtures = { mode: 'available', reads: [], btFaults: { version: 1, mode: n
 const barrier = responseBarrier();
 const authDiagnostics = authObserver();
 function launch(command) {
-  const args = ['node_modules/next/dist/bin/next', command, ...(command === 'build' ? [] : ['--hostname', '127.0.0.1', '--port', '4611'])];
+  const args = ['node_modules/next/dist/bin/next', command,
+    ...(command === 'build' ? persistent ? ['--webpack'] : [] : ['--hostname', '127.0.0.1', '--port', '4611'])];
   const process = spawn(globalThis.process.execPath, args, { cwd: root, env: environment(command), stdio: ['ignore', 'pipe', 'pipe'] });
   for (const stream of [process.stdout, process.stderr]) stream.on('data', value => { logs += sanitize(value); });
   return process;
@@ -126,11 +129,31 @@ try {
   const deadline = Date.now() + 60000;
   while (!readiness.isReady() && Date.now() < deadline && child.exitCode === null) await delay(100);
   assert.equal(readiness.isReady(), true, 'Owned app readiness');
-  await browserAcceptance({ backend, tls, report, fixtures, redis, barrier });
-  assert.ok(!authDiagnostics.events.some(event => event.errorCode === 'refresh_token_already_used'), 'Auth refresh-token reuse error is never an expected/filtered error');
-  assert.ok(!authDiagnostics.events.some(event => event.path.startsWith('/api/') && event.path !== '/api/auth/callback' && event.setCookie?.refresh), 'API responses must not overwrite the browser-owned Auth session');
-  assert.equal(redis.stats.rejectedRequests, 0, 'No unsupported Redis operation');
-  assert.ok(redis.stats.errors.every(error => error.command.toLowerCase() === 'evalsha' && /NOSCRIPT/.test(error.message)), 'Only native initial script-cache miss may recover via EVAL');
+  if (persistent) {
+    const created = await backend.request('/auth/v1/admin/users', { token: backend.serviceKey,
+      body: { ...localDemoAccount, email_confirm: true, user_metadata: { full_name: 'Démo locale MIDAS' } } });
+    assert.equal(created.status, 200, 'Persistent local demo account creation');
+    await backend.admin.query("UPDATE public.profiles SET plan='pro',role='user',onboarding_completed=true WHERE id=$1", [created.body.id]);
+    await backend.admin.query('INSERT INTO public.trading_settings(user_id) VALUES($1) ON CONFLICT (user_id) DO NOTHING', [created.body.id]);
+    const receipt = path.join(backend.directory, 'persistent-runtime.json');
+    await writeFile(receipt, JSON.stringify({ url: 'https://127.0.0.1:4612/', sha: report.sha,
+      backend: { kind: 'isolated-loopback', directory: backend.directory, signup: true },
+      account: { email: localDemoAccount.email, password: localDemoAccount.password, fixture: 'public-synthetic-local-only', plan: 'pro' } }, null, 2) + '\n',
+    { flag: 'wx', mode: 0o600 });
+    report.runtimeReady = true;
+    console.log(JSON.stringify({ ready: true, url: 'https://127.0.0.1:4612/', receipt,
+      account: { ...localDemoAccount, fixture: 'public-synthetic-local-only' } }));
+    await new Promise(resolve => {
+      process.once('SIGINT', resolve);
+      process.once('SIGTERM', resolve);
+    });
+  } else {
+    await browserAcceptance({ backend, tls, report, fixtures, redis, barrier });
+    assert.ok(!authDiagnostics.events.some(event => event.errorCode === 'refresh_token_already_used'), 'Auth refresh-token reuse error is never an expected/filtered error');
+    assert.ok(!authDiagnostics.events.some(event => event.path.startsWith('/api/') && event.path !== '/api/auth/callback' && event.setCookie?.refresh), 'API responses must not overwrite the browser-owned Auth session');
+    assert.equal(redis.stats.rejectedRequests, 0, 'No unsupported Redis operation');
+    assert.ok(redis.stats.errors.every(error => error.command.toLowerCase() === 'evalsha' && /NOSCRIPT/.test(error.message)), 'Only native initial script-cache miss may recover via EVAL');
+  }
   report.passed = true;
 } catch (error) {
   report.passed = false; report.failure = sanitize(error.stack ?? error.message);

@@ -30,7 +30,7 @@ export async function assertFreePorts(ports) {
 
 /** Ports/DB names are fixed, never accepted from a URL/environment. */
 export async function startBackend({ authDirectory, postgresDirectory = '/opt/homebrew/opt/postgresql@18/bin',
-  postgrestBinary = '/opt/homebrew/bin/postgrest', applyCorrections = true } = {}) {
+  postgrestBinary = '/opt/homebrew/bin/postgrest', applyCorrections = true, allowSignup = false } = {}) {
   assert.equal(Number(process.versions.node.split('.')[0]), 24, 'Node 24 required');
   assert.ok(path.isAbsolute(authDirectory ?? ''), 'Absolute verified Auth bundle required');
   const archive = await readFile(path.join(authDirectory, 'auth-v2.197.0-darwin-arm64.tar.gz'));
@@ -93,7 +93,7 @@ export async function startBackend({ authDirectory, postgresDirectory = '/opt/ho
       GOTRUE_DB_NAMESPACE: 'auth', GOTRUE_DB_MAX_POOL_SIZE: '4', GOTRUE_JWT_SECRET: secret,
       GOTRUE_JWT_AUD: 'authenticated', GOTRUE_JWT_ADMIN_ROLES: 'service_role', GOTRUE_JWT_DEFAULT_GROUP_NAME: 'authenticated',
       GOTRUE_JWT_EXP: '120', GOTRUE_EXTERNAL_EMAIL_ENABLED: 'true', GOTRUE_MAILER_AUTOCONFIRM: 'true',
-      GOTRUE_DISABLE_SIGNUP: 'true', GOTRUE_SECURITY_REFRESH_TOKEN_ROTATION_ENABLED: 'true',
+      GOTRUE_DISABLE_SIGNUP: allowSignup ? 'false' : 'true', GOTRUE_SECURITY_REFRESH_TOKEN_ROTATION_ENABLED: 'true',
       GOTRUE_SECURITY_REFRESH_TOKEN_REUSE_INTERVAL: '0', LOG_LEVEL: 'error',
     }, authDirectory);
     await waitFor('http://127.0.0.1:4644/health', auth);
