@@ -4,7 +4,7 @@
 // reste la source de vérité pour le statut/dates live de l'abonnement.
 
 import { isEligibleForDiscount50 } from '@purama/retention';
-import { stripe } from './stripe/client';
+import { getStripe } from './stripe/client';
 import { createServiceClient } from './supabase/server';
 import { PLANS, type MidasPlan } from './stripe/plans';
 
@@ -52,7 +52,7 @@ export async function getActiveSince(userId: string): Promise<Date | null> {
   const profile = await getProfile(userId);
   if (!profile?.stripe_subscription_id) return null;
   try {
-    const sub = await stripe.subscriptions.retrieve(profile.stripe_subscription_id);
+    const sub = await getStripe().subscriptions.retrieve(profile.stripe_subscription_id);
     const startDate = (sub as unknown as { start_date?: number }).start_date;
     if (!startDate || (sub.status !== 'active' && sub.status !== 'trialing')) return null;
     return new Date(startDate * 1000);
@@ -106,7 +106,7 @@ export async function applyDiscount50(userId: string): Promise<{ applied: boolea
   }
 
   try {
-    await stripe.subscriptions.update(profile.stripe_subscription_id!, {
+    await getStripe().subscriptions.update(profile.stripe_subscription_id!, {
       discounts: [{ coupon: SAVE50_COUPON_ID }],
       cancel_at_period_end: false,
     });
@@ -123,7 +123,7 @@ export async function pauseSubscription(userId: string, months: 1 | 2 | 3): Prom
   const profile = await getProfile(userId);
   if (!profile?.stripe_subscription_id) throw new Error('Abonnement introuvable.');
   const resumesAt = Math.floor(Date.now() / 1000) + months * 30 * 24 * 60 * 60;
-  await stripe.subscriptions.update(profile.stripe_subscription_id, {
+  await getStripe().subscriptions.update(profile.stripe_subscription_id, {
     pause_collection: { behavior: 'void', resumes_at: resumesAt },
   });
 }
@@ -135,6 +135,7 @@ export async function downgradeTier(userId: string): Promise<void> {
   if (!profile?.stripe_subscription_id) throw new Error('Abonnement introuvable.');
   if (profile.plan !== 'ultra') throw new Error('Aucun palier inférieur payant disponible.');
 
+  const stripe = getStripe();
   const stripeSub = await stripe.subscriptions.retrieve(profile.stripe_subscription_id);
   const itemId = stripeSub.items.data[0]?.id;
   if (!itemId) throw new Error('Ligne d’abonnement introuvable.');
@@ -151,6 +152,7 @@ export async function applyAnnualDiscount(userId: string): Promise<void> {
   if (!profile?.stripe_subscription_id) throw new Error('Abonnement introuvable.');
   if (profile.plan === 'free') throw new Error('Aucun abonnement payant actif.');
 
+  const stripe = getStripe();
   const stripeSub = await stripe.subscriptions.retrieve(profile.stripe_subscription_id);
   const itemId = stripeSub.items.data[0]?.id;
   if (!itemId) throw new Error('Ligne d’abonnement introuvable.');
@@ -166,7 +168,7 @@ export async function recordCancelWithFeedback(userId: string, reason: string): 
   const profile = await getProfile(userId);
   if (!profile?.stripe_subscription_id) throw new Error('Abonnement introuvable.');
 
-  await stripe.subscriptions.update(profile.stripe_subscription_id, { cancel_at_period_end: true });
+  await getStripe().subscriptions.update(profile.stripe_subscription_id, { cancel_at_period_end: true });
   await logRetentionEvent(userId, 'feedback', 'accepted', { reason });
 }
 

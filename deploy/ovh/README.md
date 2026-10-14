@@ -3,7 +3,9 @@
 Ce dossier prépare le service Docker `purama-midas` sans modifier le serveur. Le coffre canonique reste
 `/opt/purama/apps/midas/runtime/.env` (`root:root`, dossier `0700`, fichier `0600`). Compose l'utilise comme
 secret BuildKit pendant la compilation et comme `env_file` à l'exécution. Le fichier n'est jamais copié dans
-l'image. `LIVE_TRADING_ENABLED=false` est imposé à la compilation et à l'exécution.
+l'image. La compilation n'exporte depuis ce secret que `NEXT_PUBLIC_SUPABASE_URL` et
+`NEXT_PUBLIC_SUPABASE_ANON_KEY`; les secrets Supabase serveur et courtier ne sont pas transmis à `next build`.
+`LIVE_TRADING_ENABLED=false` est imposé à la compilation et à l'exécution.
 
 Disposition attendue avant un futur déploiement explicitement autorisé :
 
@@ -19,6 +21,12 @@ Variables nécessaires au contrôle courtier : `CRON_SECRET`, `METAAPI_TOKEN`, `
 `LIVE_TRADING_ENABLED=false`. En production Binance (`BINANCE_TESTNET=false`), le contrôle refuse une clé
 ayant le trading ou les retraits actifs. Aucun ordre n'est envoyé : MetaApi effectue uniquement les GET compte,
 identité de provisioning et positions ; Binance effectue uniquement le GET signé du compte.
+
+Le staging exige un projet Supabase distinct du projet PURAMA existant. Les valeurs
+`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` et
+`SUPABASE_SERVICE_ROLE_KEY` doivent toutes appartenir à ce même projet isolé. Ne jamais réutiliser le mot de
+passe, la base, les volumes Docker ou la clé service-role du stack `/opt/supabase/docker`. L'URL publique et la
+clé anon sont figées dans l'image ; les deux valeurs serveur restent disponibles uniquement à l'exécution.
 
 ## Validation sans déploiement
 

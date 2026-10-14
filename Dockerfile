@@ -14,7 +14,11 @@ COPY --from=dependencies /workspace/source/node_modules ./node_modules
 COPY --from=dependencies /workspace/packages /workspace/packages
 COPY source/ ./
 RUN --mount=type=secret,id=midas_env,target=/run/secrets/midas_env,required=true \
-    set -a; . /run/secrets/midas_env; set +a; \
+    NEXT_PUBLIC_SUPABASE_URL="$(sed -n 's/^NEXT_PUBLIC_SUPABASE_URL=//p' /run/secrets/midas_env | tail -n 1)"; \
+    NEXT_PUBLIC_SUPABASE_ANON_KEY="$(sed -n 's/^NEXT_PUBLIC_SUPABASE_ANON_KEY=//p' /run/secrets/midas_env | tail -n 1)"; \
+    test -n "$NEXT_PUBLIC_SUPABASE_URL"; \
+    test -n "$NEXT_PUBLIC_SUPABASE_ANON_KEY"; \
+    export NEXT_PUBLIC_SUPABASE_URL NEXT_PUBLIC_SUPABASE_ANON_KEY; \
     LIVE_TRADING_ENABLED=false NEXT_PRIVATE_STANDALONE=true npm run build
 
 FROM node:24-bookworm-slim AS runtime
