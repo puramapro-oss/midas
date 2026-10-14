@@ -1,4 +1,4 @@
-# MIDAS sur OVH — lot de raccordement non déployé
+# MIDAS sur OVH
 
 Ce dossier prépare le service Docker `purama-midas` sans modifier le serveur. Le coffre canonique reste
 `/opt/purama/apps/midas/runtime/.env` (`root:root`, dossier `0700`, fichier `0600`). Compose l'utilise comme
@@ -43,3 +43,29 @@ unset MIDAS_CRON_SECRET
 
 La réponse contient uniquement les états, les noms de variables manquantes, les latences, le type de cible et
 l'état des permissions. Elle ne contient ni clé, ni identifiant de compte, ni solde, ni position.
+
+## Staging isolé
+
+`compose.staging.yaml` crée uniquement `purama-midas-staging`, sur son propre réseau Docker et sur
+`127.0.0.1:4620`. Il ne rejoint pas Traefik, ne publie aucun domaine et impose
+`LIVE_TRADING_ENABLED=false`. Le chemin `MIDAS_DEPLOY_ROOT` doit désigner une release immuable contenant
+`source/` et `packages/`; cela empêche un lancement accidentel depuis le dossier de production mutable.
+
+Le coffre `/opt/purama/apps/midas/runtime/.env` est lu par Docker comme secret BuildKit et comme
+`env_file`; il n'est ni copié dans l'image, ni monté dans le conteneur, ni modifiable par MIDAS.
+
+```bash
+export MIDAS_DEPLOY_ROOT=/opt/purama/apps/midas/staging/releases/<sha>
+export MIDAS_IMAGE_TAG=<sha>
+docker compose -f "$MIDAS_DEPLOY_ROOT/source/deploy/ovh/compose.staging.yaml" config --quiet
+docker compose -f "$MIDAS_DEPLOY_ROOT/source/deploy/ovh/compose.staging.yaml" up -d --build app
+```
+
+Accès opérateur sans exposition publique :
+
+```bash
+ssh -N -L 4620:127.0.0.1:4620 root@<hote-ovh>
+```
+
+Puis ouvrir `http://127.0.0.1:4620`. Le fichier `compose.yaml` reste réservé à une éventuelle activation
+de production explicitement autorisée ; le staging ne doit jamais l'utiliser.

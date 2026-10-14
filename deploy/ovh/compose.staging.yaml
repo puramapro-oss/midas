@@ -1,0 +1,45 @@
+name: purama-midas-staging
+
+services:
+  app:
+    image: purama-midas-staging:${MIDAS_IMAGE_TAG:-local}
+    container_name: purama-midas-staging
+    build:
+      context: ${MIDAS_DEPLOY_ROOT:?MIDAS_DEPLOY_ROOT must name an immutable staging release}
+      dockerfile: source/Dockerfile
+      secrets:
+        - midas_env
+    env_file:
+      - /opt/purama/apps/midas/runtime/.env
+    environment:
+      LIVE_TRADING_ENABLED: "false"
+      NODE_ENV: production
+      PORT: "3000"
+      HOSTNAME: 0.0.0.0
+    restart: unless-stopped
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=128m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 256
+    mem_limit: 2g
+    cpus: "2.0"
+    ports:
+      - 127.0.0.1:4620:3000
+    networks:
+      - staging
+    labels:
+      traefik.enable: "false"
+
+networks:
+  staging:
+    name: purama-midas-staging
+    driver: bridge
+
+secrets:
+  midas_env:
+    file: /opt/purama/apps/midas/runtime/.env
