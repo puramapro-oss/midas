@@ -56,7 +56,7 @@ const barrier = responseBarrier();
 const authDiagnostics = authObserver();
 function launch(command) {
   const args = ['node_modules/next/dist/bin/next', command,
-    ...(command === 'build' ? persistent ? ['--webpack'] : [] : ['--hostname', '127.0.0.1', '--port', '4611'])];
+    ...(command === 'build' ? [] : ['--hostname', '127.0.0.1', '--port', '4611'])];
   const process = spawn(globalThis.process.execPath, args, { cwd: root, env: environment(command), stdio: ['ignore', 'pipe', 'pipe'] });
   for (const stream of [process.stdout, process.stderr]) stream.on('data', value => { logs += sanitize(value); });
   return process;
