@@ -1293,3 +1293,13 @@ complet, preuves et blocages exacts : `AUDIT-M6-INTEGRATION-GLOBALE.md` et
 - [ ] Fournir la configuration d'un Supabase de staging isolé et `CRON_SECRET`; le build applicatif est bloqué honnêtement, aucun conteneur n'est démarré.
 - [ ] Remplacer le jeton MetaApi invalide et corriger la configuration/liste IP Binance rejetée, sans activer trading ni retraits.
 - [ ] Après résolution externe, rebâtir le release exact, démarrer sur `127.0.0.1:4620`, exécuter readiness et parcours navigateur, puis seulement publier une URL de tunnel vérifiée.
+
+## T1 — build et sécurité des dépendances — 2026-10-15
+
+- [x] Supprimer les initialisations Supabase/Stripe au chargement qui empêchaient la collecte Next sans configuration runtime; ajouter les régressions fail-closed.
+- [x] Mettre à niveau les dépendances de production vulnérables sans correction majeure aveugle; audit production frais à 0.
+- [x] Limiter le secret BuildKit aux deux variables Supabase publiques requises au build et conserver tous les secrets serveur hors compilation.
+- [x] Exécuter les gates affectées, TypeScript, lint, Vitest et paper; documenter honnêtement la suite native Node en échec.
+- [ ] Créer ou fournir un Supabase staging isolé et renseigner directement `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` et `CRON_SECRET` dans le coffre OVH.
+- [ ] Corriger côté fournisseur l'association MetaApi compte/jeton et la clé/liste IP Binance Testnet; trading et retraits restent désactivés.
+- [ ] Après nouvelle autorisation de déploiement, produire une release immuable depuis `cb9a338f`, construire puis démarrer le seul staging loopback sur `127.0.0.1:4620` et exécuter readiness/parcours navigateur.
