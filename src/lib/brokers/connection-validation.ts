@@ -1,27 +1,15 @@
 import { z } from 'zod';
 import { createExchangeClient } from '@/lib/exchange/ccxt-client';
-import { assertMtAccount } from '@/lib/data/mt-read-contract';
 
 const common = { label: z.string().trim().min(1).max(50) };
 
-export const brokerConnectionSchema = z.discriminatedUnion('provider', [
-  z.object({
+export const brokerConnectionSchema = z.object({
     ...common,
     provider: z.literal('binance'),
     environment: z.enum(['testnet', 'mainnet_readonly']),
     apiKey: z.string().trim().min(10).max(256),
     secret: z.string().trim().min(10).max(256),
-  }).strict(),
-  z.object({
-    ...common,
-    provider: z.literal('metaapi'),
-    environment: z.literal('demo'),
-    platform: z.enum(['mt4', 'mt5']),
-    accountId: z.string().trim().min(1).max(128),
-    token: z.string().trim().min(10).max(1024),
-    region: z.string().trim().regex(/^[a-z0-9-]{2,32}$/),
-  }).strict(),
-]);
+  }).strict();
 
 export type BrokerConnectionInput = z.infer<typeof brokerConnectionSchema>;
 
@@ -37,8 +25,7 @@ export type VerifiedBrokerConnection = {
 
 type ExchangeReader = { fetchBalance(): Promise<unknown>; close?(): Promise<void> };
 type Dependencies = {
-  createBinance?: (input: Extract<BrokerConnectionInput, { provider: 'binance' }>) => ExchangeReader;
-  fetchImpl?: typeof fetch;
+  createBinance?: (input: BrokerConnectionInput) => ExchangeReader;
   now?: () => Date;
   timeoutMs?: number;
 };
@@ -75,36 +62,21 @@ export async function validateBrokerConnection(raw: unknown, dependencies: Depen
   const input = brokerConnectionSchema.parse(raw);
   const verifiedAt = (dependencies.now ?? (() => new Date()))().toISOString();
 
-  if (input.provider === 'binance') {
-    const client = dependencies.createBinance?.(input) ?? createExchangeClient('binance', {
+  const client = dependencies.createBinance?.(input) ?? createExchangeClient('binance', {
       apiKey: input.apiKey,
       secret: input.secret,
       testnet: input.environment === 'testnet',
     });
-    try {
-      const balance = await withTimeout(client.fetchBalance(), dependencies.timeoutMs ?? 10_000);
-      assertBalance(balance);
-    } finally {
-      await client.close?.().catch(() => undefined);
-    }
-    return { input, verified: { provider: 'binance', environment: input.environment, platform: null,
-      region: null, permissions: ['read'], ordersEnabled: false, verifiedAt } };
+  try {
+    const balance = await withTimeout(client.fetchBalance(), dependencies.timeoutMs ?? 10_000);
+    assertBalance(balance);
+  } finally {
+    await client.close?.().catch(() => undefined);
   }
-
-  const response = await (dependencies.fetchImpl ?? fetch)(
-    `https://mt-client-api-v1.${input.region}.agiliumtrade.ai/users/current/accounts/${encodeURIComponent(input.accountId)}/account-information`,
-    { method: 'GET', headers: { 'auth-token': input.token }, signal: AbortSignal.timeout(dependencies.timeoutMs ?? 10_000), cache: 'no-store' },
-  );
-  if (!response.ok) throw new Error('PROVIDER_REJECTED');
-  const account = await response.json();
-  assertMtAccount(account);
-  if ((account as unknown as { type?: unknown }).type !== 'ACCOUNT_TRADE_MODE_DEMO') throw new Error('DEMO_REQUIRED');
-  return { input, verified: { provider: 'metaapi', environment: 'demo', platform: input.platform,
-    region: input.region, permissions: ['read'], ordersEnabled: false, verifiedAt } };
+  return { input, verified: { provider: 'binance', environment: input.environment, platform: null,
+    region: null, permissions: ['read'], ordersEnabled: false, verifiedAt } };
 }
 
 export function encryptedBrokerFields(input: BrokerConnectionInput) {
-  return input.provider === 'binance'
-    ? { identifier: input.apiKey, secret: input.secret }
-    : { identifier: input.accountId, secret: input.token };
+  return { identifier: input.apiKey, secret: input.secret };
 }

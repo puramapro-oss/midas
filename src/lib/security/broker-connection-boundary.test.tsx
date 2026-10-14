@@ -7,6 +7,8 @@ const route = readFileSync(join(root, 'src/app/api/broker-connections/route.ts')
 const validation = readFileSync(join(root, 'src/lib/brokers/connection-validation.ts'), 'utf8');
 const middleware = readFileSync(join(root, 'src/middleware.ts'), 'utf8');
 const migration = readFileSync(join(root, 'supabase/migrations/20261014180000_broker_connections_readonly.sql'), 'utf8');
+const metaApiServer = readFileSync(join(root, 'src/lib/brokers/metaapi/server-config.ts'), 'utf8');
+const settingsPage = readFileSync(join(root, 'src/app/dashboard/settings/exchanges/page.tsx'), 'utf8');
 
 describe('broker connection security boundary', () => {
   it('authenticates each route request and never uses privileged or decrypted credentials', () => {
@@ -18,7 +20,14 @@ describe('broker connection security boundary', () => {
   it('contains no provider order, withdrawal or cancellation call', () => {
     expect(validation).not.toMatch(/createOrder|placeOrder|cancelOrder|withdraw|\/order\b/i);
     expect(validation).toContain('fetchBalance()');
-    expect(validation).toContain("method: 'GET'");
+  });
+
+  it('keeps the personal MetaApi token server-only and live execution disabled', () => {
+    expect(metaApiServer).toContain("import 'server-only'");
+    expect(metaApiServer).toContain("required(environment, 'METAAPI_TOKEN')");
+    expect(metaApiServer).toContain('LIVE_TRADING_ENABLED must remain false');
+    expect(metaApiServer).not.toMatch(/NEXT_PUBLIC_|console\.|createOrder|placeOrder|withdraw/i);
+    expect(settingsPage).not.toMatch(/token\s*:\s*secret|name=["']METAAPI_TOKEN/i);
   });
 
   it('keeps legacy exchange APIs blocked while exposing only the authenticated settings page', () => {

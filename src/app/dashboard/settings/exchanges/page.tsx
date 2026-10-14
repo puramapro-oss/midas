@@ -17,13 +17,10 @@ type Connection = {
 
 export default function ExchangesSettingsPage() {
   const router = useRouter();
-  const [provider, setProvider] = useState<'binance' | 'metaapi'>('binance');
   const [environment, setEnvironment] = useState<'testnet' | 'mainnet_readonly'>('testnet');
-  const [platform, setPlatform] = useState<'mt4' | 'mt5'>('mt5');
   const [label, setLabel] = useState('Compte démo');
   const [identifier, setIdentifier] = useState('');
   const [secret, setSecret] = useState('');
-  const [region, setRegion] = useState('london');
   const [connections, setConnections] = useState<Connection[]>([]);
   const [status, setStatus] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -53,9 +50,7 @@ export default function ExchangesSettingsPage() {
     event.preventDefault();
     setBusy(true);
     setStatus('Validation en lecture seule en cours…');
-    const payload = provider === 'binance'
-      ? { provider, environment, label, apiKey: identifier, secret }
-      : { provider, environment: 'demo', platform, label, accountId: identifier, token: secret, region };
+    const payload = { provider: 'binance', environment, label, apiKey: identifier, secret };
     try {
       const response = await fetch('/api/broker-connections', {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload),
@@ -116,36 +111,24 @@ export default function ExchangesSettingsPage() {
       <form onSubmit={submit} className="space-y-5 rounded-2xl border border-white/10 bg-white/[0.03] p-5">
         <div className="grid gap-4 sm:grid-cols-2">
           <label className="space-y-2 text-sm text-white/70">Fournisseur
-            <select className={fieldClass} value={provider} onChange={(event) => setProvider(event.target.value as 'binance' | 'metaapi')}>
-              <option value="binance">Binance</option><option value="metaapi">MetaTrader via MetaApi</option>
-            </select>
+            <input className={fieldClass} value="Binance" readOnly />
           </label>
-          {provider === 'binance' ? (
-            <label className="space-y-2 text-sm text-white/70">Environnement
+          <label className="space-y-2 text-sm text-white/70">Environnement
               <select className={fieldClass} value={environment} onChange={(event) => setEnvironment(event.target.value as typeof environment)}>
                 <option value="testnet">Binance Testnet</option><option value="mainnet_readonly">Binance personnel — lecture seule</option>
               </select>
-            </label>
-          ) : (
-            <label className="space-y-2 text-sm text-white/70">Plateforme démo
-              <select className={fieldClass} value={platform} onChange={(event) => setPlatform(event.target.value as typeof platform)}>
-                <option value="mt5">MetaTrader 5</option><option value="mt4">MetaTrader 4</option>
-              </select>
-            </label>
-          )}
+          </label>
           <label className="space-y-2 text-sm text-white/70">Nom local
             <input className={fieldClass} value={label} maxLength={50} required onChange={(event) => setLabel(event.target.value)} />
           </label>
-          {provider === 'metaapi' && <label className="space-y-2 text-sm text-white/70">Région MetaApi
-            <input className={fieldClass} value={region} pattern="[a-z0-9-]{2,32}" required onChange={(event) => setRegion(event.target.value)} />
-          </label>}
-          <label className="space-y-2 text-sm text-white/70">{provider === 'binance' ? 'Clé API' : 'Identifiant du compte MetaApi'}
+          <label className="space-y-2 text-sm text-white/70">Clé API
             <input className={fieldClass} value={identifier} autoComplete="off" required onChange={(event) => setIdentifier(event.target.value)} />
           </label>
-          <label className="space-y-2 text-sm text-white/70">{provider === 'binance' ? 'Secret API' : 'Jeton MetaApi'}
+          <label className="space-y-2 text-sm text-white/70">Secret API
             <input className={fieldClass} type="password" value={secret} autoComplete="new-password" required onChange={(event) => setSecret(event.target.value)} />
           </label>
         </div>
+        <p className="text-xs text-white/50">MetaTrader/MetaApi personnel est configuré uniquement par secret serveur ; aucun jeton MetaApi ne transite par cette page.</p>
         <button disabled={busy} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#FFD700] px-4 font-semibold text-black disabled:opacity-50">
           {busy ? <RefreshCw className="h-4 w-4 animate-spin" /> : <KeyRound className="h-4 w-4" />} Vérifier et enregistrer
         </button>

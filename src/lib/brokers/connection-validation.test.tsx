@@ -23,22 +23,8 @@ describe('read-only broker connection validation', () => {
       .rejects.toThrow('INVALID_BALANCE');
   });
 
-  it('requires an actual MetaApi demo account and a fixed provider hostname', async () => {
-    const fetchImpl = vi.fn().mockResolvedValue(new Response(JSON.stringify({ balance: 1000, equity: 1000, currency: 'USD', margin: 0,
-      freeMargin: 1000, type: 'ACCOUNT_TRADE_MODE_DEMO' }), { status: 200 }));
-    const result = await validateBrokerConnection(meta, { fetchImpl, now: () => new Date('2026-10-14T12:00:00Z') });
-    expect(result.verified.ordersEnabled).toBe(false);
-    const [url, options] = fetchImpl.mock.calls[0];
-    expect(url).toBe('https://mt-client-api-v1.new-york.agiliumtrade.ai/users/current/accounts/account-1/account-information');
-    expect(options.headers).toEqual({ 'auth-token': meta.token });
-  });
-
-  it('rejects live MetaApi accounts and region based URL injection', async () => {
-    const live = vi.fn().mockResolvedValue(new Response(JSON.stringify({ balance: 1, equity: 1, currency: 'USD', margin: 0,
-      freeMargin: 1, type: 'ACCOUNT_TRADE_MODE_REAL' }), { status: 200 }));
-    await expect(validateBrokerConnection(meta, { fetchImpl: live })).rejects.toThrow('DEMO_REQUIRED');
-    await expect(validateBrokerConnection({ ...meta, region: 'x.example.com/path' }, { fetchImpl: live })).rejects.toThrow();
-    expect(live).toHaveBeenCalledOnce();
+  it('rejects MetaApi tokens from the browser-facing connection contract', async () => {
+    await expect(validateBrokerConnection(meta)).rejects.toThrow();
   });
 
   it('keeps credentials out of the verification receipt', async () => {

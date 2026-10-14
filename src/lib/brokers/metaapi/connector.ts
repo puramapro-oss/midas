@@ -8,7 +8,8 @@ import { PaperOrderEngine } from '../paper-engine.ts';
 import { createBrokerRateLimiter } from '../rate-limiter.ts';
 import { createJsonReader } from '../../data/read-transport.ts';
 import { confirmedBody } from '../../data/broker-read.ts';
-import { assertMtAccount, parseMtPrice } from '../../data/mt-read-contract.ts';
+import { assertMtAccount, parseMtDeals, parseMtPositions, parseMtPrice, parseMtProvisioning,
+  type MtDealRead, type MtProvisioningRead } from '../../data/mt-read-contract.ts';
 import type {
   AccountSnapshot,
   BrokerConnector,
@@ -31,11 +32,13 @@ export interface MetaApiConnectorOptions {
   fillPlanner?: MetaApiFillPlanner;
   fetchImpl?: FetchImpl;
   baseUrl?: string;
+  provisioningBaseUrl?: string;
   /** Request timeout — MetaApi REST calls must never hang the lifecycle. */
   timeoutMs?: number;
 }
 
 const DEFAULT_BASE_URL = 'https://controlled-bridge.invalid';
+const DEFAULT_PROVISIONING_BASE_URL = 'https://mt-provisioning-api-v1.agiliumtrade.agiliumtrade.ai';
 const DEFAULT_TIMEOUT_MS = 10_000;
 
 export class MetaApiConnector implements BrokerConnector {
@@ -51,6 +54,7 @@ export class MetaApiConnector implements BrokerConnector {
   private accountRead = 0;
   private readonly baseUrl: string;
   private readonly timeoutMs: number;
+  private readonly provisioningBaseUrl: string;
   private readonly options: MetaApiConnectorOptions;
 
   constructor(rawCredentials: unknown, options: MetaApiConnectorOptions) {
@@ -64,7 +68,18 @@ export class MetaApiConnector implements BrokerConnector {
     this.fillPlanner = options.fillPlanner ?? DEFAULT_METAAPI_FILL_PLANNER;
     this.readJSON = createJsonReader(options.fetchImpl);
     this.baseUrl = options.baseUrl ?? DEFAULT_BASE_URL;
+    this.provisioningBaseUrl = options.provisioningBaseUrl ?? DEFAULT_PROVISIONING_BASE_URL;
     this.timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
+  }
+
+  private async requestProvisioning(path: string): Promise<unknown> {
+    if (!this.options.fetchImpl && !this.options.provisioningBaseUrl) {
+      throw new BrokerValidationError('Explicit authorized MetaApi provisioning endpoint required');
+    }
+    return confirmedBody(await this.readJSON(`${this.provisioningBaseUrl}${path}`, {
+      headers: { 'auth-token': this.credentials.token }, signal: this.lifecycle.signal,
+      timeoutMs: this.timeoutMs, maxAttempts: 2,
+    }));
   }
 
   private async request(path: string): Promise<unknown> {
@@ -146,6 +161,31 @@ export class MetaApiConnector implements BrokerConnector {
     return parseMtPrice(price, symbol);
   }
 
+  async getProvisioningStatus(): Promise<MtProvisioningRead> {
+    if (!this.connected) throw new BrokerConnectionError();
+    const generation = this.generation;
+    const status = parseMtProvisioning(await this.requestProvisioning(
+      `/users/current/accounts/${encodeURIComponent(this.credentials.accountId)}`,
+    ));
+    if (!this.connected || generation !== this.generation) throw new BrokerConnectionError('Status read superseded');
+    if (status.id !== this.credentials.accountId) throw new BrokerValidationError('MetaApi account identity mismatch');
+    return status;
+  }
+
+  async getHistory(startTime: Date, endTime: Date, limit = 100): Promise<MtDealRead[]> {
+    if (!this.connected) throw new BrokerConnectionError();
+    if (!Number.isInteger(limit) || limit < 1 || limit > 1000 || !Number.isFinite(startTime.getTime()) ||
+        !Number.isFinite(endTime.getTime()) || startTime >= endTime) {
+      throw new BrokerValidationError('Invalid history range or limit');
+    }
+    const generation = this.generation;
+    const path = `/users/current/accounts/${encodeURIComponent(this.credentials.accountId)}/history-deals/time/` +
+      `${encodeURIComponent(startTime.toISOString())}/${encodeURIComponent(endTime.toISOString())}?offset=0&limit=${limit}`;
+    const deals = parseMtDeals(await this.request(path));
+    if (!this.connected || generation !== this.generation) throw new BrokerConnectionError('History read superseded');
+    return deals;
+  }
+
   async placeOrder(request: OrderRequest): Promise<OrderResult> {
     if (!this.connected) throw new BrokerConnectionError();
     const info = await this.getSymbolInfo(request.symbol);
@@ -168,18 +208,11 @@ export class MetaApiConnector implements BrokerConnector {
 
   async getPositions(): Promise<Position[]> {
     if (!this.connected) throw new BrokerConnectionError();
-    const positions: Position[] = [];
-    for (const open of this.engine.getOpenPositions()) {
-      const ticker = await this.getMarketSnapshot(open.symbol);
-      const direction = open.side === 'buy' ? 1 : -1;
-      positions.push({
-        symbol: open.symbol,
-        side: open.side,
-        quantity: open.quantity,
-        entryPrice: open.entryPrice,
-        unrealizedPnl: (ticker.last - open.entryPrice) * open.quantity * direction,
-      });
-    }
+    const generation = this.generation;
+    const positions = parseMtPositions(await this.request(
+      `/users/current/accounts/${encodeURIComponent(this.credentials.accountId)}/positions`,
+    ));
+    if (!this.connected || generation !== this.generation) throw new BrokerConnectionError('Positions read superseded');
     return positions;
   }
 

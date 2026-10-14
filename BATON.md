@@ -187,3 +187,9 @@ déploiement: aucun — worktree local uniquement, 0 push/merge/deploy. Preuves 
 - Preuves fraîches : lint global PASS avec 81 avertissements historiques, TypeScript PASS, Vitest 105/105 PASS, régressions ciblées 39/39 PASS, backend réel PostgreSQL/Auth/RLS 8/8 PASS sur ports secondaires. La gate initiale Vitest a révélé 7 échecs `scrollIntoView` ; garde de capacité ajoutée après impact GitNexus indisponible et portée directe bornée, puis suite verte.
 - Secrets : aucun fichier `.env*` lu ou modifié ; aucune valeur affichée. Les variables fournisseur étaient absentes du processus, donc Binance/MetaApi réels restent NON TESTÉS. Les fixtures synthétiques n'exigent aucune clé.
 - À faire sur le SHA committé : une seule compilation/parcours intégré Auth + compte + paper + backtest, puis lancement persistant local et contrôle de la page `/dashboard/settings/exchanges`. Aucun fournisseur payant, ordre réel, migration distante ou déploiement.
+## Jalon T1 — MetaApi / Vantage lecture seule — 2026-10-14
+
+- Connecteur MetaApi existant complété sans doublon : provisioning/identité Vantage, compte, positions fournisseur, historique borné, cotations et reconnexion. Configuration strictement serveur ; saisie MetaApi retirée du frontend ; `LIVE_TRADING_ENABLED=true` refusé.
+- Preuves fraîches : ciblés Node 30/30, ciblés Vitest 9/9, typecheck PASS, lint ciblé PASS, unit 916 PASS/1 SKIP PostgreSQL, Vitest 105/105, build Node 24 synthétique allowlisté PASS (177 pages). Le build direct sans configuration a échoué sur Supabase requis par une route cron inchangée ; aucun échec masqué.
+- Runtime réel : `midas.purama.dev` répond `402 DEPLOYMENT_DISABLED` sur Vercel ; aucune preuve OVH (`NOT_BUILT_FOR_OVH`). MetaApi et Binance réels NON TESTÉS car variables absentes ; aucun `.env*` lu ou modifié.
+- Rapport : `audits/midas-t1-20261014/METAAPI-VANTAGE-OVH.md`. Aucun ordre réel, push, déploiement ou migration distante. D2=A/NIYAMA conservés.

@@ -100,3 +100,55 @@ test('FundedNext sans bridge authentifié ne tente aucun réseau réel', async t
   const connector = new FundedNextConnector(funded, { userId: 'synthetic-user' });
   await assert.rejects(connector.connect(), /bridge|provision/i); assert.equal(calls, 0);
 });
+
+test('MetaApi lit les positions fournisseur sans les confondre avec le moteur paper', async () => {
+  const seen: string[] = [];
+  const connector = new MetaApiConnector(credentials, { userId: 'synthetic-user', fetchImpl: async url => {
+    seen.push(String(url));
+    if (String(url).endsWith('account-information')) return Response.json(account);
+    if (String(url).endsWith('/positions')) return Response.json([{ id: 'p-1', type: 'POSITION_TYPE_BUY',
+      symbol: 'EURUSD', volume: 0.1, openPrice: 1.08, unrealizedProfit: 12.5 }]);
+    return Response.json({}, { status: 404 });
+  } });
+  await connector.connect();
+  assert.deepEqual(await connector.getPositions(), [{ symbol: 'EURUSD', side: 'buy', quantity: 0.1,
+    entryPrice: 1.08, unrealizedPnl: 12.5 }]);
+  assert.equal(seen.some(url => url.endsWith('/positions')), true);
+  assert.equal(seen.some(url => /order|trade/i.test(new URL(url).pathname)), false);
+});
+
+test('MetaApi valide identité, serveur, état de connexion et historique borné', async () => {
+  const start = new Date('2026-10-01T00:00:00.000Z');
+  const end = new Date('2026-10-02T00:00:00.000Z');
+  const connector = new MetaApiConnector(credentials, { userId: 'synthetic-user', fetchImpl: async url => {
+    const path = String(url);
+    if (path.endsWith('account-information')) return Response.json(account);
+    if (path.includes('mt-provisioning-api')) return Response.json({ id: credentials.accountId,
+      name: 'MIDAS-Vantage-MT4-RO', server: 'VantageMarkets-Live 6', platform: 'mt4',
+      state: 'DEPLOYED', connectionStatus: 'CONNECTED' });
+    if (path.includes('/history-deals/time/')) return Response.json({ deals: [{ id: 'd-1', positionId: 'p-1',
+      orderId: 'o-1', type: 'DEAL_TYPE_BUY', symbol: 'EURUSD', volume: 0.1, price: 1.08,
+      profit: 4, commission: -0.2, swap: 0, time: '2026-10-01T10:00:00.000Z' }] });
+    return Response.json({}, { status: 404 });
+  } });
+  await connector.connect();
+  assert.equal((await connector.getProvisioningStatus()).connectionStatus, 'CONNECTED');
+  assert.deepEqual(await connector.getHistory(start, end, 25), [{ id: 'd-1', positionId: 'p-1',
+    orderId: 'o-1', type: 'DEAL_TYPE_BUY', symbol: 'EURUSD', volume: 0.1, price: 1.08,
+    profit: 4, commission: -0.2, swap: 0, timestamp: Date.parse('2026-10-01T10:00:00.000Z') }]);
+  await assert.rejects(connector.getHistory(end, start), /range/);
+  await assert.rejects(connector.getHistory(start, end, 1001), /limit/);
+});
+
+test('MetaApi se reconnecte avec une nouvelle génération après coupure', async () => {
+  let calls = 0;
+  const connector = new MetaApiConnector(credentials, { userId: 'synthetic-user', fetchImpl: async () => {
+    calls++;
+    return Response.json(account);
+  } });
+  await connector.connect();
+  await connector.disconnect();
+  await connector.connect();
+  assert.equal(connector.isConnected(), true);
+  assert.equal(calls, 2);
+});

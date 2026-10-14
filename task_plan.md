@@ -1261,3 +1261,13 @@ complet, preuves et blocages exacts : `AUDIT-M6-INTEGRATION-GLOBALE.md` et
 - [ ] Compiler et exécuter le parcours intégré sur le SHA committé exact, puis démarrer l'instance locale persistante.
 - [ ] Vérifier visuellement le nouveau parcours de connexion sans fournir ni lire de clé réelle.
 - [ ] Publier les prérequis externes exacts : clé Binance Testnet, clé Binance personnelle strictement lecture seule, compte MetaApi démo déployé ; fournisseur réel NON VALIDÉ tant qu'ils ne sont pas saisis par l'utilisateur.
+## T1 — finalisation MetaApi / Vantage / hébergement — 2026-10-14
+
+- [x] Réconcilier dépôt, branches, worktrees et lot MetaApi historique sans importer de WIP.
+- [x] Vérifier domaine, Vercel et preuves OVH sans déployer.
+- [x] Compléter le connecteur MT4 MetaApi existant pour les lectures compte/positions/historique/cotation/provisioning et la reconnexion.
+- [x] Déplacer la configuration Vantage vers une frontière `server-only`, refuser l'activation live et supprimer la saisie du jeton dans le frontend.
+- [x] Exécuter tests affectés, suites unitaires, typecheck, lint et build Node 24 synthétique.
+- [ ] Saisir directement les variables dans un gestionnaire de secrets de runtime autorisé, puis exécuter la recette MetaApi réelle en lecture seule.
+- [ ] Fournir une clé Binance Testnet puis une clé personnelle strictement lecture seule pour les deux recettes séparées.
+- [ ] Choisir et autoriser explicitement un déploiement Vercel réactivé ou une cible OVH préparée ; aucun service public MIDAS n'est actuellement prouvé utilisable.

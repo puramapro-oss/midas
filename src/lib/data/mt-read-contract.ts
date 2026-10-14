@@ -9,6 +9,29 @@ export interface MtAccountRead {
   margin: number;
   freeMargin: number;
 }
+
+export interface MtProvisioningRead {
+  id: string;
+  name: string;
+  server: string;
+  platform: 'mt4' | 'mt5';
+  state: string;
+  connectionStatus: string;
+}
+
+export interface MtDealRead {
+  id: string;
+  positionId: string | null;
+  orderId: string | null;
+  type: string;
+  symbol: string | null;
+  volume: number;
+  price: number;
+  profit: number;
+  commission: number;
+  swap: number;
+  timestamp: number;
+}
 export function assertMtAccount(value: unknown): asserts value is MtAccountRead {
   if (!value || typeof value !== 'object') throw new BrokerValidationError('Invalid account response');
   const row = value as Record<string, unknown>;
@@ -30,4 +53,54 @@ export function parseMtPrice(value: unknown, symbol: string, now = Date.now()) {
   }
   return { symbol, bid: row.bid, ask: row.ask, last: row.bid / 2 + row.ask / 2, timestamp,
     provider_symbol: providerSymbol, timestamp_basis: 'provider' as const, last_basis: 'midpoint' as const };
+}
+
+export function parseMtProvisioning(value: unknown): MtProvisioningRead {
+  if (!value || typeof value !== 'object') throw new BrokerValidationError('Invalid provisioning response');
+  const row = value as Record<string, unknown>;
+  const platform = typeof row.platform === 'string' ? row.platform.toLowerCase() : '';
+  if (typeof row.id !== 'string' || typeof row.name !== 'string' || typeof row.server !== 'string' ||
+      (platform !== 'mt4' && platform !== 'mt5') || typeof row.state !== 'string' ||
+      typeof row.connectionStatus !== 'string') {
+    throw new BrokerValidationError('Invalid provisioning identity or connection state');
+  }
+  return { id: row.id, name: row.name, server: row.server, platform,
+    state: row.state, connectionStatus: row.connectionStatus };
+}
+
+export function parseMtPositions(value: unknown): import('../brokers/types.ts').Position[] {
+  if (!Array.isArray(value)) throw new BrokerValidationError('Invalid positions response');
+  return value.map((entry) => {
+    if (!entry || typeof entry !== 'object') throw new BrokerValidationError('Invalid position response');
+    const row = entry as Record<string, unknown>;
+    const side = row.type === 'POSITION_TYPE_BUY' ? 'buy' : row.type === 'POSITION_TYPE_SELL' ? 'sell' : null;
+    if (!side || typeof row.symbol !== 'string' || typeof row.volume !== 'number' || row.volume <= 0 ||
+        typeof row.openPrice !== 'number' || row.openPrice <= 0 || typeof row.unrealizedProfit !== 'number' ||
+        ![row.volume, row.openPrice, row.unrealizedProfit].every(Number.isFinite)) {
+      throw new BrokerValidationError('Invalid position amounts or type');
+    }
+    return { symbol: row.symbol, side, quantity: row.volume, entryPrice: row.openPrice,
+      unrealizedPnl: row.unrealizedProfit };
+  });
+}
+
+export function parseMtDeals(value: unknown): MtDealRead[] {
+  const rows = Array.isArray(value) ? value : value && typeof value === 'object' && Array.isArray((value as { deals?: unknown }).deals)
+    ? (value as { deals: unknown[] }).deals : null;
+  if (!rows) throw new BrokerValidationError('Invalid deals response');
+  return rows.map((entry) => {
+    if (!entry || typeof entry !== 'object') throw new BrokerValidationError('Invalid deal response');
+    const row = entry as Record<string, unknown>;
+    const timestamp = typeof row.time === 'string' ? Date.parse(row.time) : NaN;
+    const numeric = ['volume', 'price', 'profit', 'commission', 'swap'] as const;
+    if (typeof row.id !== 'string' || typeof row.type !== 'string' || !Number.isSafeInteger(timestamp) ||
+        numeric.some((key) => typeof row[key] !== 'number' || !Number.isFinite(row[key]))) {
+      throw new BrokerValidationError('Invalid deal identity, time or amounts');
+    }
+    return { id: row.id, positionId: typeof row.positionId === 'string' ? row.positionId : null,
+      orderId: typeof row.orderId === 'string' ? row.orderId : null, type: row.type,
+      symbol: typeof row.symbol === 'string' ? row.symbol : null, volume: row.volume as number,
+      price: row.price as number, profit: row.profit as number, commission: row.commission as number,
+      swap: row.swap as number, timestamp };
+  });
 }
