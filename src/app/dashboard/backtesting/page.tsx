@@ -53,7 +53,9 @@ export default function BacktestingPage() {
     const alert = errorRef.current;
     if (!alert) return;
     alert.focus({ preventScroll: true });
-    alert.scrollIntoView({ block: 'center', inline: 'nearest' });
+    if (typeof alert.scrollIntoView === 'function') {
+      alert.scrollIntoView({ block: 'center', inline: 'nearest' });
+    }
   }, [error]);
 
   const isFreeUser = !authLoading && (profile?.plan ?? 'free') === 'free';

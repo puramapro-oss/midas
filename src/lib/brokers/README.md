@@ -8,11 +8,12 @@ contrat gravé (Tissma, 2026-09-05, **D2=A**) : MIDAS reste en simulation
 l'exécuteur de l'app. Un patch antérieur ayant réintroduit ce chemin a déjà
 été détecté et reverté (`ERRORS.md`, 2026-09-18, incident "Harden-trading").
 
-**Rien dans `src/lib/brokers/**` n'est importé par `src/app/**`,
-`src/lib/trading/trade-executor.ts`, ou `src/middleware.ts`.** Ce module
-construit l'architecture d'intégration (interfaces, lifecycle, résilience)
-sans rouvrir ce contrat. Avant de câbler quoi que ce soit ici à l'app vivante,
-une décision explicite doit lever D2=A — ce n'est pas une décision technique.
+L'autorisation locale du 2026-10-14 ouvre une exception étroite :
+`/api/broker-connections` peut importer `connection-validation.ts` pour
+authentifier un compte et lire son solde, sans exposer de méthode d'ordre.
+`src/lib/trading/trade-executor.ts` et les connecteurs d'ordre restent
+déconnectés de l'app. D2=A et NIYAMA restent donc inchangés ; les identifiants
+stockés ne donnent à MIDAS qu'une capacité de lecture.
 
 ## Pourquoi l'exécution d'ordre reste "paper" même dans les connecteurs "réels"
 
@@ -35,6 +36,8 @@ revue séparément (pas un sous-produit de M2).
 - `types.ts` — contrat `BrokerConnector` commun aux 3 brokers
 - `errors.ts` — taxonomie d'erreurs typées
 - `credentials.ts` — schémas Zod par broker, aucune clé codée en dur
+- `connection-validation.ts` — validation réseau strictement GET/lecture seule,
+  Binance testnet ou personnel et MetaApi démo uniquement
 - `idempotency.ts` — clé déterministe + store de déduplication
 - `retry.ts` — backoff exponentiel + jitter, retry uniquement sur erreurs transitoires
 - `rate-limiter.ts` — token bucket par broker

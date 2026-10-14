@@ -76,7 +76,6 @@ const EDUCATION_ONLY_PAGE_PREFIXES = [
   '/dashboard/agents',
   '/dashboard/analysis',
   '/dashboard/wealth',
-  '/dashboard/settings/exchanges',
   '/dashboard/settings/abonnement',
   '/dashboard/help/connect-binance',
   '/dashboard/help/referral-wallet',

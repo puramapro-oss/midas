@@ -8,7 +8,7 @@ import { historyOracleSql } from './history-fixture.mjs';
 
 let backend; let sessions;
 before(async () => {
-  backend = await startBackend({ authDirectory: process.env.MIDAS_AUTH_DIRECTORY, applyCorrections: false });
+  backend = await startBackend({ authDirectory: process.env.MIDAS_AUTH_DIRECTORY, applyCorrections: false, portSet: 'secondary' });
   sessions = [];
   for (const user of backend.users) {
     const result = await backend.request('/auth/v1/token?grant_type=password', { body: { email: user.email, password: user.password } });
@@ -58,6 +58,44 @@ test('real JWT and PostgREST RLS isolate A/B; anonymous access sees no private r
     assert.deepEqual(other.body, []);
   }
   assert.deepEqual((await backend.request('/rest/v1/trades')).body, []);
+});
+
+test('read-only broker credentials are RPC-only, tenant-isolated and revocable with append-only audit', async () => {
+  const headers = { 'Content-Profile': 'midas', 'Accept-Profile': 'midas' };
+  const direct = await backend.request('/rest/v1/broker_connections', { token: sessions[0].access_token, headers, body: {
+    user_id: backend.users[0].id, provider: 'binance', environment: 'testnet', label: 'forbidden',
+    identifier_encrypted: 'plaintext', identifier_iv: 'plaintext', secret_encrypted: 'plaintext', secret_iv: 'plaintext',
+  } });
+  assert.equal(direct.status, 403);
+
+  const store = (index, provider, environment, platform = null) => backend.request('/rest/v1/rpc/store_broker_connection', {
+    token: sessions[index].access_token, headers, body: { p_provider: provider, p_environment: environment,
+      p_platform: platform, p_label: `fixture-${index}`, p_region: provider === 'metaapi' ? 'new-york' : null,
+      p_identifier_encrypted: `cipher-id-${index}`, p_identifier_iv: `iv-id-${index}`,
+      p_secret_encrypted: `cipher-secret-${index}`, p_secret_iv: `iv-secret-${index}` },
+  });
+  const a = await store(0, 'binance', 'testnet'); const b = await store(1, 'metaapi', 'demo', 'mt5');
+  assert.equal(a.status, 200, JSON.stringify(a.body)); assert.equal(b.status, 200, JSON.stringify(b.body));
+
+  const ownA = await backend.request('/rest/v1/broker_connections?select=id,user_id,provider,permissions', { token: sessions[0].access_token, headers });
+  const ownB = await backend.request('/rest/v1/broker_connections?select=id,user_id,provider,permissions', { token: sessions[1].access_token, headers });
+  assert.deepEqual(ownA.body.map(row => [row.user_id, row.provider, row.permissions]), [[backend.users[0].id, 'binance', ['read']]]);
+  assert.deepEqual(ownB.body.map(row => [row.user_id, row.provider, row.permissions]), [[backend.users[1].id, 'metaapi', ['read']]]);
+  const secretProjection = await backend.request('/rest/v1/broker_connections?select=secret_encrypted', { token: sessions[0].access_token, headers });
+  assert.equal(secretProjection.status, 403);
+
+  const forbidden = await backend.request('/rest/v1/rpc/revoke_broker_connection', { token: sessions[0].access_token, headers, body: { p_id: b.body } });
+  assert.equal(forbidden.status, 200); assert.equal(forbidden.body, false);
+  const revoked = await backend.request('/rest/v1/rpc/revoke_broker_connection', { token: sessions[0].access_token, headers, body: { p_id: a.body } });
+  assert.equal(revoked.status, 200); assert.equal(revoked.body, true);
+  assert.deepEqual((await backend.request('/rest/v1/broker_connections?select=id,provider', { token: sessions[0].access_token, headers })).body, []);
+  const audit = await backend.request('/rest/v1/broker_connection_audit?select=user_id,provider,action,outcome,metadata&order=occurred_at', {
+    token: sessions[0].access_token, headers,
+  });
+  assert.deepEqual(audit.body.map(row => row.action), ['validated', 'revoked']);
+  assert.ok(audit.body.every(row => row.user_id === backend.users[0].id && JSON.stringify(row.metadata) === '{}'));
+  const mutateAudit = await backend.request('/rest/v1/broker_connection_audit', { token: sessions[0].access_token, headers, method: 'DELETE' });
+  assert.equal(mutateAudit.status, 403);
 });
 
 test('profile billing/role escalation denied; owner deletion and trade mutations have no effect', async () => {

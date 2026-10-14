@@ -1,64 +1,172 @@
 'use client';
 
-import { motion } from 'framer-motion';
-import { ArrowLeft, FlaskConical, ShieldCheck } from 'lucide-react';
+import { FormEvent, useCallback, useEffect, useState } from 'react';
+import { ArrowLeft, KeyRound, RefreshCw, ShieldCheck, Trash2 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
-import Link from 'next/link';
 
-// Ancienne page de connexion de clés API exchange réelles — retirée (D1=C/D2=A
-// NIYAMA, aucune clé réelle). Remplacée par un écran de confirmation du compte
-// simulé, seul mode de fonctionnement de MIDAS. Route déjà neutralisée par
-// EDUCATION_ONLY_PAGE_PREFIXES dans le middleware (redirect /dashboard/help) ;
-// ce contenu reste défensif si la route est un jour atteinte directement.
+type Connection = {
+  id: string;
+  provider: 'binance' | 'metaapi';
+  environment: 'testnet' | 'mainnet_readonly' | 'demo';
+  platform: 'mt4' | 'mt5' | null;
+  label: string;
+  validation_state: string;
+  permissions: string[];
+  last_validated_at: string;
+};
+
 export default function ExchangesSettingsPage() {
   const router = useRouter();
+  const [provider, setProvider] = useState<'binance' | 'metaapi'>('binance');
+  const [environment, setEnvironment] = useState<'testnet' | 'mainnet_readonly'>('testnet');
+  const [platform, setPlatform] = useState<'mt4' | 'mt5'>('mt5');
+  const [label, setLabel] = useState('Compte démo');
+  const [identifier, setIdentifier] = useState('');
+  const [secret, setSecret] = useState('');
+  const [region, setRegion] = useState('london');
+  const [connections, setConnections] = useState<Connection[]>([]);
+  const [status, setStatus] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  const refresh = useCallback(async () => {
+    const response = await fetch('/api/broker-connections', { cache: 'no-store' });
+    const body = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(body.error ?? 'Connexions indisponibles');
+    setConnections(body.connections ?? []);
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    fetch('/api/broker-connections', { cache: 'no-store' })
+      .then(async (response) => {
+        const body = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(body.error ?? 'Connexions indisponibles');
+        if (active) setConnections(body.connections ?? []);
+      })
+      .catch(() => {
+        if (active) setStatus('État des connexions inconnu. Réessaie sans ressaisir de secret.');
+      });
+    return () => { active = false; };
+  }, []);
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setBusy(true);
+    setStatus('Validation en lecture seule en cours…');
+    const payload = provider === 'binance'
+      ? { provider, environment, label, apiKey: identifier, secret }
+      : { provider, environment: 'demo', platform, label, accountId: identifier, token: secret, region };
+    try {
+      const response = await fetch('/api/broker-connections', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload),
+      });
+      const body = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(body.error ?? 'Connexion non vérifiée');
+      setIdentifier('');
+      setSecret('');
+      setStatus('Connexion vérifiée et chiffrée. Aucun ordre fournisseur n’est activé.');
+      await refresh();
+    } catch (error) {
+      setStatus(error instanceof Error ? error.message : 'État de connexion inconnu');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function revoke(id: string) {
+    setBusy(true);
+    setStatus('Révocation locale en cours…');
+    try {
+      const response = await fetch('/api/broker-connections', {
+        method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id }),
+      });
+      const body = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(body.error ?? 'Révocation non confirmée');
+      setStatus(body.message);
+      await refresh();
+    } catch (error) {
+      setStatus(error instanceof Error ? error.message : 'État de révocation inconnu');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const fieldClass = 'min-h-11 w-full rounded-xl border border-white/10 bg-black/30 px-3 text-sm text-white outline-none focus:border-[#FFD700]/70';
 
   return (
     <div className="space-y-6" data-testid="exchanges-page">
       <div className="flex items-center gap-4">
-        <motion.button
-          whileTap={{ scale: 0.95 }}
-          onClick={() => router.push('/dashboard/settings')}
-          aria-label="Retour aux paramètres"
-          className="flex items-center justify-center w-10 h-10 rounded-xl bg-white/[0.04] border border-white/[0.06] text-white/60 hover:text-white hover:bg-white/[0.08] transition-all"
-          data-testid="back-button"
-        >
+        <button type="button" onClick={() => router.push('/dashboard/settings')} aria-label="Retour aux paramètres"
+          className="flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-white/70 hover:text-white">
           <ArrowLeft className="h-4 w-4" />
-        </motion.button>
+        </button>
         <div>
-          <h1 className="text-2xl font-bold text-white font-[family-name:var(--font-orbitron)]">
-            Compte simulé
-          </h1>
-          <p className="text-sm text-white/40 mt-1">Aucune connexion à un exchange réel</p>
+          <h1 className="font-[family-name:var(--font-orbitron)] text-2xl font-bold text-white">Connexions courtier</h1>
+          <p className="mt-1 text-sm text-white/50">Validation de compte et données uniquement — exécution réelle désactivée</p>
         </div>
       </div>
 
-      <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="rounded-2xl border border-[#FFD700]/20 bg-[#FFD700]/[0.03] p-6 flex flex-col sm:flex-row items-start gap-4"
-        data-testid="simulated-account-status"
-      >
-        <div className="w-12 h-12 rounded-xl bg-[#FFD700]/10 border border-[#FFD700]/20 flex items-center justify-center shrink-0">
-          <ShieldCheck className="h-5 w-5 text-[#FFD700]" />
+      <div className="rounded-2xl border border-[#FFD700]/25 bg-[#FFD700]/[0.04] p-4 text-sm text-white/70" role="note">
+        <div className="flex items-start gap-3"><ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#FFD700]" />
+          <p><strong className="text-white">NIYAMA actif.</strong> MIDAS vérifie l’accès en lecture et chiffre les identifiants par compte.
+            Les ordres restent simulés. Pour Binance personnel, désactive aussi trading et retraits côté fournisseur.</p>
         </div>
-        <div className="flex-1">
-          <h3 className="text-sm font-semibold text-white">Ton compte simulé est actif</h3>
-          <p className="text-xs text-white/50 mt-2 leading-relaxed">
-            MIDAS fonctionne exclusivement en mode simulation : capital fictif, prix réels du marché,
-            aucun ordre envoyé à un exchange. Aucune clé API réelle n&apos;est demandée ni stockée —
-            c&apos;est un choix de conception, pas une limitation technique temporaire.
-          </p>
-          <Link
-            href="/dashboard/paper"
-            className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#FFD700]/10 border border-[#FFD700]/20 text-[#FFD700] text-sm font-semibold hover:bg-[#FFD700]/20 transition-colors"
-            data-testid="goto-paper-trading"
-          >
-            <FlaskConical className="h-4 w-4" />
-            Aller au Paper Trading
-          </Link>
+      </div>
+
+      <form onSubmit={submit} className="space-y-5 rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+        <div className="grid gap-4 sm:grid-cols-2">
+          <label className="space-y-2 text-sm text-white/70">Fournisseur
+            <select className={fieldClass} value={provider} onChange={(event) => setProvider(event.target.value as 'binance' | 'metaapi')}>
+              <option value="binance">Binance</option><option value="metaapi">MetaTrader via MetaApi</option>
+            </select>
+          </label>
+          {provider === 'binance' ? (
+            <label className="space-y-2 text-sm text-white/70">Environnement
+              <select className={fieldClass} value={environment} onChange={(event) => setEnvironment(event.target.value as typeof environment)}>
+                <option value="testnet">Binance Testnet</option><option value="mainnet_readonly">Binance personnel — lecture seule</option>
+              </select>
+            </label>
+          ) : (
+            <label className="space-y-2 text-sm text-white/70">Plateforme démo
+              <select className={fieldClass} value={platform} onChange={(event) => setPlatform(event.target.value as typeof platform)}>
+                <option value="mt5">MetaTrader 5</option><option value="mt4">MetaTrader 4</option>
+              </select>
+            </label>
+          )}
+          <label className="space-y-2 text-sm text-white/70">Nom local
+            <input className={fieldClass} value={label} maxLength={50} required onChange={(event) => setLabel(event.target.value)} />
+          </label>
+          {provider === 'metaapi' && <label className="space-y-2 text-sm text-white/70">Région MetaApi
+            <input className={fieldClass} value={region} pattern="[a-z0-9-]{2,32}" required onChange={(event) => setRegion(event.target.value)} />
+          </label>}
+          <label className="space-y-2 text-sm text-white/70">{provider === 'binance' ? 'Clé API' : 'Identifiant du compte MetaApi'}
+            <input className={fieldClass} value={identifier} autoComplete="off" required onChange={(event) => setIdentifier(event.target.value)} />
+          </label>
+          <label className="space-y-2 text-sm text-white/70">{provider === 'binance' ? 'Secret API' : 'Jeton MetaApi'}
+            <input className={fieldClass} type="password" value={secret} autoComplete="new-password" required onChange={(event) => setSecret(event.target.value)} />
+          </label>
         </div>
-      </motion.div>
+        <button disabled={busy} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#FFD700] px-4 font-semibold text-black disabled:opacity-50">
+          {busy ? <RefreshCw className="h-4 w-4 animate-spin" /> : <KeyRound className="h-4 w-4" />} Vérifier et enregistrer
+        </button>
+      </form>
+
+      {status && <p role="status" aria-live="polite" className="rounded-xl border border-white/10 bg-black/30 p-3 text-sm text-white/70">{status}</p>}
+
+      <section aria-labelledby="connections-title" className="space-y-3">
+        <h2 id="connections-title" className="text-lg font-semibold text-white">Connexions enregistrées</h2>
+        {connections.length === 0 ? <p className="text-sm text-white/50">Aucune connexion validée pour ce compte.</p> : connections.map((connection) => (
+          <article key={connection.id} className="flex flex-col gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-4 sm:flex-row sm:items-center sm:justify-between">
+            <div><p className="font-medium text-white">{connection.label}</p>
+              <p className="text-xs text-white/50">{connection.provider} · {connection.environment}{connection.platform ? ` · ${connection.platform}` : ''} · lecture seule</p>
+              <p className="mt-1 text-xs text-white/40">Vérifiée {new Date(connection.last_validated_at).toLocaleString('fr-FR')}</p></div>
+            <button type="button" disabled={busy} onClick={() => revoke(connection.id)}
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-red-400/30 px-3 text-sm text-red-300 disabled:opacity-50">
+              <Trash2 className="h-4 w-4" /> Révoquer dans MIDAS
+            </button>
+          </article>
+        ))}
+      </section>
     </div>
   );
 }

@@ -1250,3 +1250,14 @@ complet, preuves et blocages exacts : `AUDIT-M6-INTEGRATION-GLOBALE.md` et
 - [x] Vérifier le backend réel jetable sous Node 24 : 7/7 contrôles PostgreSQL/Auth/RLS/permissions PASS.
 - [ ] Démarrer l'instance sur le SHA final et vérifier dans le navigateur création de compte, connexion, paper ouverture/clôture et backtest positif.
 - [ ] Publier l'URL réellement joignable, les limites du backend jetable et les seuls blocages externes.
+
+## T1 — deux modes de connexion courtier locale (2026-10-14)
+
+- [x] Réutiliser le backend Auth/PostgreSQL/PostgREST existant et préserver D2=A/NIYAMA.
+- [x] Ajouter la validation réseau lecture seule Binance Testnet/personnel et MetaApi MT4/MT5 démo, sans méthode d'ordre.
+- [x] Ajouter coffre chiffré, séparation RLS A/B, permissions minimales, révocation locale et journal d'audit.
+- [x] Exposer le parcours authentifié `/dashboard/settings/exchanges` et conserver `/api/exchange/**` bloqué.
+- [x] Tester contrats fournisseur synthétiques 9/9, régressions UI/contrats 39/39, Vitest complet 105/105 et PostgreSQL/Auth/RLS 8/8.
+- [ ] Compiler et exécuter le parcours intégré sur le SHA committé exact, puis démarrer l'instance locale persistante.
+- [ ] Vérifier visuellement le nouveau parcours de connexion sans fournir ni lire de clé réelle.
+- [ ] Publier les prérequis externes exacts : clé Binance Testnet, clé Binance personnelle strictement lecture seule, compte MetaApi démo déployé ; fournisseur réel NON VALIDÉ tant qu'ils ne sont pas saisis par l'utilisateur.

@@ -179,3 +179,11 @@ déploiement: aucun — worktree local uniquement, 0 push/merge/deploy. Preuves 
 - Validation affectée : syntaxe Node et `git diff --check` PASS; PostgreSQL/Auth réel Node 24, 7/7 PASS (RLS A/B, permissions, transaction, expiration/refresh/logout). Une première exécution Node 26 a été refusée par la garde de version; une première exécution Node 24 sous sandbox a été refusée `listen EPERM`, puis la relance loopback autorisée a passé.
 - GitNexus `detect-changes` : deux fichiers touchés, aucun symbole indexé chevauché; index canonique ancien, exhaustivité non revendiquée.
 - Prochaine reprise : démarrer `node tests/authenticated/run-local.mjs --serve` avec le runtime Node 24 et le bundle Auth local vérifié, puis valider compte/login, paper et backtest sur l'URL HTTPS publiée. Aucun fournisseur, ordre réel, secret ou déploiement.
+
+## Jalon T1 — connexions courtiers personnelles et multi-clients — 2026-10-14
+
+- Candidat : branche `codex/midas-t1-integration-20261012`, parent `6ec0b650368c18a4132667f9923be5bf231b4d26`; SHA exact publié après commit dans `.coord/handoffs/MIDAS-T1-20261012/T1.md`.
+- Ajout borné : validation lecture seule Binance Testnet ou compte personnel, et MetaApi MT4/MT5 **démo uniquement** ; stockage AES-256-GCM par propriétaire, RLS A/B, RPC de création/révocation, audit append-only. Aucun connecteur d'ordre n'est raccordé ; D2=A et NIYAMA restent actifs.
+- Preuves fraîches : lint global PASS avec 81 avertissements historiques, TypeScript PASS, Vitest 105/105 PASS, régressions ciblées 39/39 PASS, backend réel PostgreSQL/Auth/RLS 8/8 PASS sur ports secondaires. La gate initiale Vitest a révélé 7 échecs `scrollIntoView` ; garde de capacité ajoutée après impact GitNexus indisponible et portée directe bornée, puis suite verte.
+- Secrets : aucun fichier `.env*` lu ou modifié ; aucune valeur affichée. Les variables fournisseur étaient absentes du processus, donc Binance/MetaApi réels restent NON TESTÉS. Les fixtures synthétiques n'exigent aucune clé.
+- À faire sur le SHA committé : une seule compilation/parcours intégré Auth + compte + paper + backtest, puis lancement persistant local et contrôle de la page `/dashboard/settings/exchanges`. Aucun fournisseur payant, ordre réel, migration distante ou déploiement.
