@@ -1243,3 +1243,10 @@ fusionnés** — conflit réel non résolu sur `src/lib/trading/pre-trade-simula
 `idempotency.ts`/`idempotency.test.ts`/`risk-manager.test.ts`/`ERRORS.md` pour M1). Détail
 complet, preuves et blocages exacts : `AUDIT-M6-INTEGRATION-GLOBALE.md` et
 `CERTIFICATION-M6-FINALE.md`.
+## T1 — mise en service locale isolée (2026-10-14)
+
+- [x] Recevoir les verdicts frais T8 build/typecheck et T7 A02 sur `a62c493`.
+- [x] Ajouter un mode serveur persistant au banc Auth/PostgreSQL/PostgREST/Valkey existant sans modifier ses valeurs par défaut ni les protections paper/NIYAMA (`8d3294b`).
+- [x] Vérifier le backend réel jetable sous Node 24 : 7/7 contrôles PostgreSQL/Auth/RLS/permissions PASS.
+- [ ] Démarrer l'instance sur le SHA final et vérifier dans le navigateur création de compte, connexion, paper ouverture/clôture et backtest positif.
+- [ ] Publier l'URL réellement joignable, les limites du backend jetable et les seuls blocages externes.

@@ -172,3 +172,10 @@ next: intégrer `m4/dashboard-parcours-e2e` dans `main` (aucun conflit textuel a
 sensible: src/lib/data/binance.ts (fix tuple — scope M1, pas retouché au-delà du prérequis) ; next.config.ts (monorepoRoot, partagé entre agents worktree) ; src/app/api/cron/daily-report/route.schema.test.ts + src/app/api/legal/my-data/route.test.ts (node:test mock exports→namedExports, Node 26)
 écarts: test:unit 108/109 — 1 échec pré-existant hors-scope M4 documenté dans ERRORS.md ; aucun nouvel écart introduit par M4
 déploiement: aucun — worktree local uniquement, 0 push/merge/deploy. Preuves : tsc --noEmit 0 erreur, next build 0 erreur, e2e/m4-dashboard-parcours.spec.ts 32/32 PASS (16 Desktop Chrome + 16 iPhone 14), régression complète antérieure 478/478 PASS (0 fail, 492 skips documentés NIYAMA)
+## Jalon T1 — runtime local persistant isolé — 2026-10-14
+
+- Produit de départ validé indépendamment : `a62c493479dd2f009503728ee55d03fded99d615`; T8 typecheck et build Webpack production PASS, T7 A02 Chrome 320/390 PASS 2/2.
+- Delta T1 : commit `8d3294b` limité à `tests/authenticated/backend.mjs` et `tests/authenticated/run-local.mjs`. Le mode `--serve` conserve un backend Auth/PostgreSQL/PostgREST/Valkey jetable sur loopback, autorise les inscriptions locales et provisionne un compte Pro synthétique. Le mode de recette existant reste inchangé et interdit toujours les inscriptions.
+- Validation affectée : syntaxe Node et `git diff --check` PASS; PostgreSQL/Auth réel Node 24, 7/7 PASS (RLS A/B, permissions, transaction, expiration/refresh/logout). Une première exécution Node 26 a été refusée par la garde de version; une première exécution Node 24 sous sandbox a été refusée `listen EPERM`, puis la relance loopback autorisée a passé.
+- GitNexus `detect-changes` : deux fichiers touchés, aucun symbole indexé chevauché; index canonique ancien, exhaustivité non revendiquée.
+- Prochaine reprise : démarrer `node tests/authenticated/run-local.mjs --serve` avec le runtime Node 24 et le bundle Auth local vérifié, puis valider compte/login, paper et backtest sur l'URL HTTPS publiée. Aucun fournisseur, ordre réel, secret ou déploiement.
