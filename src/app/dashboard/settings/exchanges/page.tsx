@@ -3,6 +3,7 @@
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import { ArrowLeft, KeyRound, RefreshCw, ShieldCheck, Trash2 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
+import { VantageStatusPanel } from '@/components/brokers/VantageStatusPanel';
 
 type Connection = {
   id: string;
@@ -107,6 +108,8 @@ export default function ExchangesSettingsPage() {
             Les ordres restent simulés. Pour Binance personnel, désactive aussi trading et retraits côté fournisseur.</p>
         </div>
       </div>
+
+      <VantageStatusPanel />
 
       <form onSubmit={submit} className="space-y-5 rounded-2xl border border-white/10 bg-white/[0.03] p-5">
         <div className="grid gap-4 sm:grid-cols-2">

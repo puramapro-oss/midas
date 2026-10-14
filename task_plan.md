@@ -1,5 +1,18 @@
 # Plan T1 — priorité recette MIDAS, compléments OSIRIS différés
 
+## État courant — 15 octobre 2026, Vantage MT4 prêt en lecture seule
+
+- [x] Vérifier sans valeur le coffre OVH : dossier0700/fichier0600 root:root; MetaApi présent, région London, live false.
+- [x] Résoudre le 404 par le nouvel identifiant du tenant et vérifier en GET : provisioning, compte, positions, historique30j, symboles et EURUSD `HTTP200`.
+- [x] Ajouter l'API super-admin et l'interface Vantage fail-closed, sans identité/secret, avec séparation solde/équité/marges et relecture manuelle.
+- [x] Compléter Compose staging port4620 : healthcheck, arrêt gracieux, logs bornés, limites et protections existantes préservées.
+- [x] Valider le delta : Node24 cible33, unit931+1SKIP, Vitest107, typecheck, lint ciblé et build178 pages PASS.
+- [ ] Confirmer manuellement dans MetaApi que le credential du compte est le mot de passe investisseur; aucun ordre de test.
+- [ ] Provisionner Supabase staging isolé et saisir directement les variables manquantes plus `CRON_SECRET` dans le coffre; production interdite.
+- [ ] Après ces deux actions, construire/démarrer le release staging sur loopback4620 et vérifier Auth/UI Vantage/healthcheck. Aucun live trading.
+
+Rapport : `audits/midas-t1-20261012/VANTAGE-METAAPI-OVH-20261015.md`.
+
 ## État courant — 15 octobre 2026, déblocage local/API GET-only
 
 - [x] Corriger les 33 échecs historiques sous Node24 sans affaiblir les assertions : option officielle `namedExports`; suite complète 926 PASS/1 SKIP/0 FAIL.
@@ -7,8 +20,8 @@
 - [x] Exécuter typecheck, lint, Vitest, paper, quota/runtime, NIYAMA et build canonique : PASS selon BATON; PostgreSQL lourd non relancé sans cluster jetable explicitement réservé.
 - [x] Diagnostiquer MetaApi/Binance par GET uniquement depuis l'OVH, sans valeur de secret ni mutation; causes et actions humaines bornées consignées dans BATON.
 - [x] Vérifier les alertes dépendances : 0 production; cinq nœuds d'une chaîne ESLint dev sans correctif compatible disponible. Ne pas appliquer la rétrogradation majeure proposée par npm.
-- [ ] MetaApi : remplacer manuellement dans le coffre l'ancien `METAAPI_ACCOUNT_ID` par le `_id` du compte `MIDAS-Vantage-MT4-RO` du tenant courant, puis relancer les GET.
-- [ ] Binance : choisir explicitement testnet/production, fournir une paire du même environnement, autoriser l'IP `144.217.14.210` et lecture seule, puis relancer le GET signé. Trading/retrait désactivés.
+- [x] MetaApi : nouvel identifiant présent et relu par GET; identité Vantage exacte et données lecture seule confirmées.
+- [ ] Binance : différé hors mission actuelle à la demande utilisateur; ne pas relancer ni modifier.
 - [ ] Supabase staging : provisionner une instance/projet isolé, renseigner uniquement son URL/anon/service-role dans le coffre sécurisé et autoriser séparément migrations/déploiement staging. Ne jamais réutiliser la production.
 
 Commit produit : `39894b28fbf72167baacf3d5aa8cbe7cd0d2f20e`. Aucun déploiement; `LIVE_TRADING_ENABLED=false` obligatoire.

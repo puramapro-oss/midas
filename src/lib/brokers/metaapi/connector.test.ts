@@ -117,6 +117,15 @@ test('MetaApi lit les positions fournisseur sans les confondre avec le moteur pa
   assert.equal(seen.some(url => /order|trade/i.test(new URL(url).pathname)), false);
 });
 
+test('MetaApi préserve séparément solde, équité et marge du compte fournisseur', async () => {
+  const connector = new MetaApiConnector(credentials, {
+    userId: 'synthetic-user',
+    fetchImpl: async () => Response.json(account),
+  });
+  await connector.connect();
+  assert.deepEqual(await connector.getAccountDetails(), account);
+});
+
 test('MetaApi valide identité, serveur, état de connexion et historique borné', async () => {
   const start = new Date('2026-10-01T00:00:00.000Z');
   const end = new Date('2026-10-02T00:00:00.000Z');

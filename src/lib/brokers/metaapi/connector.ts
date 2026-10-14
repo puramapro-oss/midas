@@ -9,7 +9,7 @@ import { createBrokerRateLimiter } from '../rate-limiter.ts';
 import { createJsonReader } from '../../data/read-transport.ts';
 import { confirmedBody } from '../../data/broker-read.ts';
 import { assertMtAccount, parseMtDeals, parseMtPositions, parseMtPrice, parseMtProvisioning,
-  type MtDealRead, type MtProvisioningRead } from '../../data/mt-read-contract.ts';
+  type MtAccountRead, type MtDealRead, type MtProvisioningRead } from '../../data/mt-read-contract.ts';
 import type {
   AccountSnapshot,
   BrokerConnector,
@@ -144,6 +144,14 @@ export class MetaApiConnector implements BrokerConnector {
       equity: info.equity,
       timestamp: Date.now(),
     };
+  }
+
+  async getAccountDetails(): Promise<MtAccountRead> {
+    if (!this.connected) throw new BrokerConnectionError();
+    const generation = this.generation;
+    const info = await this.readAccount();
+    if (!this.connected || generation !== this.generation) throw new BrokerConnectionError('Account read superseded');
+    return info;
   }
 
   async getSymbolInfo(symbol: string): Promise<SymbolInfo> {
