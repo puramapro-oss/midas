@@ -1281,3 +1281,15 @@ complet, preuves et blocages exacts : `AUDIT-M6-INTEGRATION-GLOBALE.md` et
 - [ ] Saisir directement les variables dans un gestionnaire de secrets de runtime autorisé, puis exécuter la recette MetaApi réelle en lecture seule.
 - [ ] Fournir une clé Binance Testnet puis une clé personnelle strictement lecture seule pour les deux recettes séparées.
 - [ ] Choisir et autoriser explicitement un déploiement Vercel réactivé ou une cible OVH préparée ; aucun service public MIDAS n'est actuellement prouvé utilisable.
+
+## T1 — staging OVH isolé — 2026-10-14
+
+- [x] Vérifier ressources, port 4620, Docker/Compose et état des autres applications avant écriture.
+- [x] Créer une release immuable et un Compose staging isolé, loopback seulement, sans Traefik, avec limites et durcissement.
+- [x] Raccorder le coffre OVH au conteneur sans incorporer ni afficher de secret; forcer `LIVE_TRADING_ENABLED=false`.
+- [x] Compiler jusqu'à la collecte Next : dépendances, compilation et TypeScript PASS.
+- [x] Exécuter les sondes MetaApi/Binance en lecture seule, deux tentatives, sans méthode d'ordre.
+- [x] Exécuter les tests ciblés sécurité/readiness (7/7) et simulation paper (7/7), puis l'audit npm production.
+- [ ] Fournir la configuration d'un Supabase de staging isolé et `CRON_SECRET`; le build applicatif est bloqué honnêtement, aucun conteneur n'est démarré.
+- [ ] Remplacer le jeton MetaApi invalide et corriger la configuration/liste IP Binance rejetée, sans activer trading ni retraits.
+- [ ] Après résolution externe, rebâtir le release exact, démarrer sur `127.0.0.1:4620`, exécuter readiness et parcours navigateur, puis seulement publier une URL de tunnel vérifiée.
