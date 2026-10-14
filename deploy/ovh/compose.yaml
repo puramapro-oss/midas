@@ -1,0 +1,47 @@
+name: purama-midas
+
+services:
+  app:
+    image: purama-midas:${MIDAS_IMAGE_TAG:-local}
+    container_name: purama-midas
+    build:
+      context: ${MIDAS_DEPLOY_ROOT:-/opt/purama/apps/midas}
+      dockerfile: source/Dockerfile
+      secrets:
+        - midas_env
+    env_file:
+      - /opt/purama/apps/midas/runtime/.env
+    environment:
+      LIVE_TRADING_ENABLED: "false"
+      NODE_ENV: production
+      PORT: "3000"
+      HOSTNAME: 0.0.0.0
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=128m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - 127.0.0.1:4620:3000
+    networks:
+      - edge
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: supabase_default
+      traefik.http.routers.midas.rule: Host(`midas.purama.dev`)
+      traefik.http.routers.midas.entrypoints: websecure
+      traefik.http.routers.midas.tls: "true"
+      traefik.http.routers.midas.tls.certresolver: mytlschallenge
+      traefik.http.services.midas.loadbalancer.server.port: "3000"
+
+networks:
+  edge:
+    external: true
+    name: supabase_default
+
+secrets:
+  midas_env:
+    file: /opt/purama/apps/midas/runtime/.env

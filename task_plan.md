@@ -1,5 +1,15 @@
 # Plan T1 — priorité recette MIDAS, compléments OSIRIS différés
 
+## État courant — raccordement OVH préparé, non déployé
+
+- [x] Vérifier en lecture seule le coffre OVH : `/opt/purama/apps/midas/runtime`0700 et `.env`0600, root:root; aucune valeur lue.
+- [x] Vérifier Docker/Traefik : Compose2.40.3, réseau externe `supabase_default`, zéro conteneur/image MIDAS actif; préserver toutes les autres applications.
+- [x] Ajouter Dockerfile Node24, Compose durci, coffre hors image, loopback4620, Traefik `midas.purama.dev`, utilisateur non-root, filesystem read-only et `LIVE_TRADING_ENABLED=false` forcé.
+- [x] Ajouter la sonde GET-only protégée : MetaApi compte/identité/positions; Binance compte, testnet par défaut et refus fail-closed des permissions production dangereuses/inconnues.
+- [x] Valider : tests ciblés8/8, TypeScript, lint ciblé, build177pages et `docker compose config --quiet` PASS.
+- [ ] Après autorisation explicite seulement : transférer le SHA scellé et les quatre packages locaux, construire l'image sur une cible isolée, démarrer le service puis exécuter un unique GET authentifié par fournisseur.
+- [ ] Tant que l'étape précédente n'est pas autorisée : image conteneur, service OVH et GET réels = BLOCKED/NON TESTÉS, pas FAIL; aucun ordre réel ni activation live.
+
 ## État courant — 14 octobre 2026, refus955 traité localement
 
 - [x] Recevoir les sept ACK, rapprochements T2–T6 et QA T7 ; préserver WIP et candidat jusqu'à release T8 explicite02:02:13.581645Z.

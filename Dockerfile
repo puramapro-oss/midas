@@ -1,0 +1,35 @@
+# syntax=docker/dockerfile:1.7
+
+FROM node:24-bookworm-slim AS dependencies
+WORKDIR /workspace/source
+COPY source/package.json source/package-lock.json ./
+COPY packages /workspace/packages
+RUN --mount=type=cache,target=/root/.npm,sharing=locked npm ci
+
+FROM node:24-bookworm-slim AS builder
+WORKDIR /workspace/source
+ENV NEXT_TELEMETRY_DISABLED=1
+COPY --from=dependencies /workspace/source/node_modules ./node_modules
+COPY --from=dependencies /workspace/packages /workspace/packages
+COPY source/ ./
+RUN --mount=type=secret,id=midas_env,target=/run/secrets/midas_env,required=true \
+    set -a; . /run/secrets/midas_env; set +a; \
+    LIVE_TRADING_ENABLED=false NEXT_PRIVATE_STANDALONE=true npm run build
+
+FROM node:24-bookworm-slim AS runtime
+WORKDIR /app/source
+ENV NODE_ENV=production \
+    NEXT_TELEMETRY_DISABLED=1 \
+    HOSTNAME=0.0.0.0 \
+    PORT=3000 \
+    LIVE_TRADING_ENABLED=false
+RUN groupadd --system --gid 1001 nodejs \
+    && useradd --system --uid 1001 --gid nodejs nextjs
+COPY --from=builder --chown=nextjs:nodejs /workspace/source/.next/standalone /app/
+COPY --from=builder --chown=nextjs:nodejs /workspace/source/.next/static /app/source/.next/static
+COPY --from=builder --chown=nextjs:nodejs /workspace/source/public /app/source/public
+USER nextjs
+EXPOSE 3000
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
+  CMD node -e "fetch('http://127.0.0.1:3000/api/status').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+CMD ["node", "server.js"]

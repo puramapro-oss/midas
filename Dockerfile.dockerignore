@@ -1,0 +1,12 @@
+source/.git
+source/.next
+source/node_modules
+source/.env*
+source/test-results
+source/playwright-report
+source/mobile
+source/.worktrees
+runtime
+**/*.pem
+**/*.key
+**/.DS_Store
