@@ -1,7 +1,8 @@
 # MIDAS sur OVH
 
-Ce dossier prépare le service Docker `purama-midas` sans modifier le serveur. Le coffre canonique reste
-`/opt/purama/apps/midas/runtime/.env` (`root:root`, dossier `0700`, fichier `0600`). Compose l'utilise comme
+Ce dossier prépare le service Docker `purama-midas` sans modifier le serveur. Le coffre du staging est
+`/opt/purama/apps/midas/staging/runtime/.env` (`root:root`, dossier `0700`, fichier `0600`), distinct du coffre
+historique `/opt/purama/apps/midas/runtime/.env`. Compose utilise uniquement le coffre staging comme
 secret BuildKit pendant la compilation et comme `env_file` à l'exécution. Le fichier n'est jamais copié dans
 l'image. La compilation n'exporte depuis ce secret que `NEXT_PUBLIC_SUPABASE_URL` et
 `NEXT_PUBLIC_SUPABASE_ANON_KEY`; les secrets Supabase serveur et courtier ne sont pas transmis à `next build`.
@@ -13,7 +14,7 @@ Disposition attendue avant un futur déploiement explicitement autorisé :
 /opt/purama/apps/midas/
   source/       # ce dépôt MIDAS au SHA autorisé
   packages/     # purama-antifraud, purama-entraide, purama-retention, eslint-config-purama
-  runtime/.env  # coffre existant, jamais dans Git
+  staging/runtime/.env  # coffre staging isolé, jamais dans Git
 ```
 
 Variables nécessaires au contrôle courtier : `CRON_SECRET`, `METAAPI_TOKEN`, `METAAPI_ACCOUNT_ID`,
@@ -22,20 +23,26 @@ Variables nécessaires au contrôle courtier : `CRON_SECRET`, `METAAPI_TOKEN`, `
 ayant le trading ou les retraits actifs. Aucun ordre n'est envoyé : MetaApi effectue uniquement les GET compte,
 identité de provisioning et positions ; Binance effectue uniquement le GET signé du compte.
 
-Le staging exige un projet Supabase distinct du projet PURAMA existant. Les valeurs
+Le staging exige un projet Supabase distinct du projet PURAMA existant. `supabase.staging.yaml` réutilise les
+images locales PostgreSQL/Auth/REST/Realtime/Kong mais crée ses propres conteneurs, réseau et volumes. Il
+n'expose que Kong sur `127.0.0.1:4621`; PostgreSQL n'est jamais publié sur l'hôte. Les valeurs
 `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` et
 `SUPABASE_SERVICE_ROLE_KEY` doivent toutes appartenir à ce même projet isolé. Ne jamais réutiliser le mot de
 passe, la base, les volumes Docker ou la clé service-role du stack `/opt/supabase/docker`. L'URL publique et la
 clé anon sont figées dans l'image ; les deux valeurs serveur restent disponibles uniquement à l'exécution.
+Le futur conteneur applicatif rejoint explicitement ce réseau externe dédié afin que
+`SUPABASE_URL=http://kong:8000` reste interne à Docker ; son réseau applicatif et son port loopback restent
+séparés.
 
 ## Validation sans déploiement
 
 ```bash
 cd /opt/purama/apps/midas/source
-docker compose -f deploy/ovh/compose.yaml config --quiet
+docker compose --env-file /opt/purama/apps/midas/staging/supabase/.env \
+  -f deploy/ovh/supabase.staging.yaml config --quiet
 docker buildx build --check \
   --file Dockerfile \
-  --secret id=midas_env,src=/opt/purama/apps/midas/runtime/.env \
+  --secret id=midas_env,src=/opt/purama/apps/midas/staging/runtime/.env \
   /opt/purama/apps/midas
 ```
 
@@ -59,7 +66,7 @@ l'état des permissions. Elle ne contient ni clé, ni identifiant de compte, ni 
 `LIVE_TRADING_ENABLED=false`. Le chemin `MIDAS_DEPLOY_ROOT` doit désigner une release immuable contenant
 `source/` et `packages/`; cela empêche un lancement accidentel depuis le dossier de production mutable.
 
-Le coffre `/opt/purama/apps/midas/runtime/.env` est lu par Docker comme secret BuildKit et comme
+Le coffre `/opt/purama/apps/midas/staging/runtime/.env` est lu par Docker comme secret BuildKit et comme
 `env_file`; il n'est ni copié dans l'image, ni monté dans le conteneur, ni modifiable par MIDAS.
 
 ```bash

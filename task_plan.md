@@ -1329,3 +1329,14 @@ complet, preuves et blocages exacts : `AUDIT-M6-INTEGRATION-GLOBALE.md` et
 - [ ] Créer ou fournir un Supabase staging isolé et renseigner directement `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` et `CRON_SECRET` dans le coffre OVH.
 - [ ] Corriger côté fournisseur l'association MetaApi compte/jeton et la clé/liste IP Binance Testnet; trading et retraits restent désactivés.
 - [ ] Après nouvelle autorisation de déploiement, produire une release immuable depuis `cb9a338f`, construire puis démarrer le seul staging loopback sur `127.0.0.1:4620` et exécuter readiness/parcours navigateur.
+
+## T1 — Supabase staging OVH isolé (2026-10-15)
+
+- [x] Vérifier ressources, images déjà disponibles, pile Supabase de production et absence d'un staging MIDAS existant.
+- [x] Créer des volumes, un réseau, une base et des identifiants strictement isolés sans réutiliser de secret ni de donnée de production.
+- [x] Raccorder les variables Supabase et `CRON_SECRET` au coffre staging séparé avec permissions `0700/0600`; confirmer `LIVE_TRADING_ENABLED=false`.
+- [x] Appliquer la chaîne SQL fraîche et rendre explicite l'absence des deux schémas optionnels partenariat/récompenses.
+- [x] Vérifier Auth, triggers de profils, RLS A/B, refus d'escalade de rôle et mise à jour de profil autorisée avec fixtures supprimées.
+- [x] Valider la pile OVH 5/5, les healthchecks disponibles, le bind loopback, l'absence de port PostgreSQL et l'absence de redémarrage de la base de production.
+- [x] Rejouer la suite Auth/PostgreSQL affectée : 8/8 PASS sous Node 24.
+- [ ] Construire et démarrer le conteneur applicatif MIDAS sur `127.0.0.1:4620` seulement après une nouvelle autorisation explicite de déploiement d'application.

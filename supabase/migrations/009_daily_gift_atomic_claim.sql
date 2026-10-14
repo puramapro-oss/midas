@@ -16,20 +16,24 @@
 
 DO $$
 BEGIN
+  IF to_regclass('midas.daily_gifts') IS NULL THEN
+    RAISE NOTICE 'daily_gifts absent: optional rewards schema not applied';
+    RETURN;
+  END IF;
+
   IF NOT EXISTS (
     SELECT 1 FROM information_schema.columns
     WHERE table_schema = 'midas' AND table_name = 'daily_gifts' AND column_name = 'gift_date'
   ) THEN
     ALTER TABLE midas.daily_gifts ADD COLUMN gift_date DATE NOT NULL DEFAULT (now()::date);
   END IF;
-END $$;
 
--- Backfill défensif (lignes déjà existantes avant l'ajout de la colonne) :
--- déduit gift_date de opened_at pour ne pas fausser un futur claim.
-UPDATE midas.daily_gifts SET gift_date = opened_at::date WHERE gift_date IS DISTINCT FROM opened_at::date;
+  -- Backfill défensif (lignes déjà existantes avant l'ajout de la colonne) :
+  -- déduit gift_date de opened_at pour ne pas fausser un futur claim.
+  UPDATE midas.daily_gifts
+  SET gift_date = opened_at::date
+  WHERE gift_date IS DISTINCT FROM opened_at::date;
 
-DO $$
-BEGIN
   IF NOT EXISTS (
     SELECT 1 FROM pg_constraint WHERE conname = 'daily_gifts_user_date_unique'
   ) THEN

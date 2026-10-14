@@ -106,11 +106,7 @@ export async function startBackend({ authDirectory, postgresDirectory = '/opt/ho
     // Auth's own versioned migrations created auth.users, uid(), role(), jwt().
     assert.equal((await admin.query("SELECT to_regprocedure('auth.uid()') IS NOT NULL AS ready")).rows[0].ready, true);
     await admin.query(await migration('001_initial_schema.sql'));
-    const legacy = await readFile(path.join(root, 'schema.sql'), 'utf8');
-    const profiles = legacy.match(/CREATE TABLE IF NOT EXISTS midas\.profiles \([\s\S]*?\n\);/);
-    assert.ok(profiles, 'Canonical legacy profiles DDL required by migration 002');
-    await admin.query(profiles[0]); // No legacy seeds, auth replacement or production identities.
-    const migrations = ['002_exchange_connections_midas_schema.sql', '007_trade_execution_intents.sql',
+    const migrations = ['001a_midas_profiles.sql', '002_exchange_connections_midas_schema.sql', '007_trade_execution_intents.sql',
       '008_security_hardening.sql', '010_paper_trade_atomic_quota.sql', '011_midas_m3_risk_hardening.sql',
       '20261011153000_atomic_paper_execution.sql', '20261011194000_atomic_paper_observation.sql', '20261012010000_paper_admission_guards.sql',
       '20261014180000_broker_connections_readonly.sql'];

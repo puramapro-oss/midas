@@ -43,7 +43,7 @@ Les résultats d'exécution de cette extension sont dans le dossier de reprise T
 
 Oracle positif supplémentaire T4 : paquet exact `audits/midas-t4-20261012/positive-backtest-c6d1764/`, BTC/USDT4h septembre2026, résultat net316.1701666666667USDT/une transaction, frais13.663166666666667USDT. Le navigateur sélectionne la période historique par une horloge locale figée pour ce seul scénario; données/oracle ne sont ni des prix live ni une prévision. UI/API et absence de mutation SQL paper sont comparées. Une autre simulation annuelle plate teste séparément trois pages complètes et zéro transaction. Aucun stockage/export backtest nouveau n'est supposé.
 
-Les migrations sont un assemblage local borné, pas la certification de toute l'histoire SQL : 001, DDL midas.profiles de schema.sql, 002,007,008,010,011 et migrations paper/observation/admission, entraide v7 et correction20261013010000. La fonction auth.uid simulée du runner paper/daily n'est pas une preuve Auth; cette preuve vient du banc GoTrue distinct.
+Les migrations sont un assemblage local borné, pas la certification de toute l'histoire SQL : 001, 001a, 002,007,008,010,011 et migrations paper/observation/admission, entraide v7 et correction20261013010000. La fonction auth.uid simulée du runner paper/daily n'est pas une preuve Auth; cette preuve vient du banc GoTrue distinct.
 
 ## Recette publique et limites
 

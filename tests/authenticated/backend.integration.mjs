@@ -104,6 +104,11 @@ test('profile billing/role escalation denied; owner deletion and trade mutations
     const response = await backend.request(`/rest/v1/profiles?id=eq.${id}`, { token, method: 'PATCH', body });
     assert.equal(response.status, 403); assert.equal(response.body.code, '42501');
   }
+  const midasEscalation = await backend.request(`/rest/v1/profiles?id=eq.${id}`, {
+    token, method: 'PATCH', body: { role: 'super_admin' },
+    headers: { 'Accept-Profile': 'midas', 'Content-Profile': 'midas' },
+  });
+  assert.equal(midasEscalation.status, 403); assert.equal(midasEscalation.body.code, '42501');
   await backend.request(`/rest/v1/profiles?id=eq.${id}`, { token, method: 'DELETE' });
   assert.equal((await backend.request('/rest/v1/profiles', { token })).body.length, 1);
   await backend.request('/rest/v1/trades', { token, method: 'DELETE' });

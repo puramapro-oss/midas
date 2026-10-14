@@ -10,7 +10,7 @@ services:
       secrets:
         - midas_env
     env_file:
-      - /opt/purama/apps/midas/runtime/.env
+      - /opt/purama/apps/midas/staging/runtime/.env
     environment:
       LIVE_TRADING_ENABLED: "false"
       NODE_ENV: production
@@ -44,6 +44,7 @@ services:
         max-file: "3"
     networks:
       - staging
+      - supabase-staging
     labels:
       traefik.enable: "false"
 
@@ -51,7 +52,10 @@ networks:
   staging:
     name: purama-midas-staging
     driver: bridge
+  supabase-staging:
+    name: purama-midas-supabase-staging
+    external: true
 
 secrets:
   midas_env:
-    file: /opt/purama/apps/midas/runtime/.env
+    file: /opt/purama/apps/midas/staging/runtime/.env
