@@ -45,8 +45,16 @@ export default function BacktestingPage() {
   const [error, setError] = useState<string | null>(null);
   const [planRequired, setPlanRequired] = useState(false);
   const activeRequest = useRef<AbortController | null>(null);
+  const errorRef = useRef<HTMLDivElement | null>(null);
   const mounted = useRef(false);
   useEffect(() => { mounted.current = true; return () => { mounted.current = false; activeRequest.current?.abort(); }; }, []);
+  useEffect(() => {
+    if (!error) return;
+    const alert = errorRef.current;
+    if (!alert) return;
+    alert.focus({ preventScroll: true });
+    alert.scrollIntoView({ block: 'center', inline: 'nearest' });
+  }, [error]);
 
   const isFreeUser = !authLoading && (profile?.plan ?? 'free') === 'free';
 
@@ -210,8 +218,10 @@ export default function BacktestingPage() {
 
       {error && (
         <div
+          ref={errorRef}
           role="alert"
-          className="flex items-start gap-3 p-4 rounded-xl border border-amber-500/30 bg-amber-500/5"
+          tabIndex={-1}
+          className="flex scroll-mt-20 items-start gap-3 rounded-xl border border-amber-500/30 bg-amber-500/5 p-4 outline-none focus-visible:ring-2 focus-visible:ring-amber-400/70"
           data-testid="backtest-error"
         >
           <AlertCircle className="size-5 text-amber-400 flex-shrink-0 mt-0.5" />

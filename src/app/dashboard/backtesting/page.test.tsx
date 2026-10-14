@@ -71,3 +71,45 @@ describe('V03-R1 unknown metric warnings', () => {
     });
   }
 });
+
+describe('mobile validation error recovery', () => {
+  it('focuses the alert and brings it into view without issuing a request', async () => {
+    const previousScrollIntoView = HTMLElement.prototype.scrollIntoView;
+    const scrollIntoView = vi.fn();
+    Object.defineProperty(HTMLElement.prototype, 'scrollIntoView', {
+      configurable: true,
+      value: scrollIntoView,
+    });
+
+    try {
+      await act(async () => root.render(<BacktestingPage />));
+      const capital = container.querySelector('[data-testid="capital-input"]') as HTMLInputElement;
+      const valueSetter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set;
+      expect(valueSetter).toBeDefined();
+      await act(async () => {
+        valueSetter!.call(capital, '0');
+        capital.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+      await act(async () => {
+        (container.querySelector('[data-testid="run-backtest-button"]') as HTMLButtonElement).click();
+      });
+
+      const alert = container.querySelector('[data-testid="backtest-error"]') as HTMLDivElement;
+      expect(alert).not.toBeNull();
+      expect(alert.tabIndex).toBe(-1);
+      expect(document.activeElement).toBe(alert);
+      expect(scrollIntoView).toHaveBeenCalledOnce();
+      expect(scrollIntoView).toHaveBeenCalledWith({ block: 'center', inline: 'nearest' });
+      expect(network).not.toHaveBeenCalled();
+    } finally {
+      if (previousScrollIntoView) {
+        Object.defineProperty(HTMLElement.prototype, 'scrollIntoView', {
+          configurable: true,
+          value: previousScrollIntoView,
+        });
+      } else {
+        Reflect.deleteProperty(HTMLElement.prototype, 'scrollIntoView');
+      }
+    }
+  });
+});
