@@ -1,5 +1,18 @@
 # Plan T1 — priorité recette MIDAS, compléments OSIRIS différés
 
+## État courant — 15 octobre 2026, déblocage local/API GET-only
+
+- [x] Corriger les 33 échecs historiques sous Node24 sans affaiblir les assertions : option officielle `namedExports`; suite complète 926 PASS/1 SKIP/0 FAIL.
+- [x] Corriger le parseur MetaApi pour les champs canoniques `_id` et `version` et garder le refus fail-closed; cible MetaApi/readiness 37/37.
+- [x] Exécuter typecheck, lint, Vitest, paper, quota/runtime, NIYAMA et build canonique : PASS selon BATON; PostgreSQL lourd non relancé sans cluster jetable explicitement réservé.
+- [x] Diagnostiquer MetaApi/Binance par GET uniquement depuis l'OVH, sans valeur de secret ni mutation; causes et actions humaines bornées consignées dans BATON.
+- [x] Vérifier les alertes dépendances : 0 production; cinq nœuds d'une chaîne ESLint dev sans correctif compatible disponible. Ne pas appliquer la rétrogradation majeure proposée par npm.
+- [ ] MetaApi : remplacer manuellement dans le coffre l'ancien `METAAPI_ACCOUNT_ID` par le `_id` du compte `MIDAS-Vantage-MT4-RO` du tenant courant, puis relancer les GET.
+- [ ] Binance : choisir explicitement testnet/production, fournir une paire du même environnement, autoriser l'IP `144.217.14.210` et lecture seule, puis relancer le GET signé. Trading/retrait désactivés.
+- [ ] Supabase staging : provisionner une instance/projet isolé, renseigner uniquement son URL/anon/service-role dans le coffre sécurisé et autoriser séparément migrations/déploiement staging. Ne jamais réutiliser la production.
+
+Commit produit : `39894b28fbf72167baacf3d5aa8cbe7cd0d2f20e`. Aucun déploiement; `LIVE_TRADING_ENABLED=false` obligatoire.
+
 ## État courant — raccordement OVH préparé, non déployé
 
 - [x] Vérifier en lecture seule le coffre OVH : `/opt/purama/apps/midas/runtime`0700 et `.env`0600, root:root; aucune valeur lue.
