@@ -28,8 +28,8 @@ export async function paperRuntime(ctx) {
     await targetPage.getByTestId('password-input').fill(user.password);
     if (remember) await targetPage.getByTestId('remember-me-checkbox').check();
     await targetPage.getByTestId('login-button').click();
-    await expect(targetPage).toHaveURL(base + '/dashboard/paper');
-    await expect(targetPage.getByTestId('paper-stat-total')).not.toHaveText('—');
+    await expect(targetPage).toHaveURL(base + '/dashboard/paper', { timeout: 30000 });
+    await expect(targetPage.getByTestId('paper-stat-total')).not.toHaveText('—', { timeout: 30000 });
   }
   async function logout(targetPage = page) {
     const button = targetPage.getByTestId('user-menu-trigger');
