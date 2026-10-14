@@ -17,7 +17,7 @@ import type { CoordinatorDecision } from '@/lib/agents/types';
 
 test('generateVerifiedSignal: throws on insufficient candles', async (t) => {
   t.mock.module('@/lib/ai/coordinator', {
-    exports: {
+    namedExports: {
       coordinate: async () => {
         throw new Error('Should not be called when candles insufficient');
       },
@@ -25,7 +25,7 @@ test('generateVerifiedSignal: throws on insufficient candles', async (t) => {
   });
 
   t.mock.module('@/lib/exchange/binance-public', {
-    exports: {
+    namedExports: {
       fetchKlinesWithSource: async () => ({
         candles: Array.from({ length: 50 }, (_, i) => ({
           timestamp: Date.now() - i * 3600000,
@@ -54,7 +54,7 @@ test('generateVerifiedSignal: throws on insufficient candles', async (t) => {
 
 test('generateVerifiedSignal: agent() helper returns null for missing agent', async (t) => {
   t.mock.module('@/lib/ai/coordinator', {
-    exports: {
+    namedExports: {
       coordinate: async () =>
         ({
           action: 'hold',
@@ -85,7 +85,7 @@ test('generateVerifiedSignal: agent() helper returns null for missing agent', as
   });
 
   t.mock.module('@/lib/exchange/binance-public', {
-    exports: {
+    namedExports: {
       fetchKlinesWithSource: async () => ({
         candles: Array.from({ length: 200 }, (_, i) => ({
           timestamp: Date.now() - i * 3600000,
@@ -111,7 +111,7 @@ test('generateVerifiedSignal: agent() helper returns null for missing agent', as
 
 test('generateVerifiedSignal: entry_price falls back to last candle close', async (t) => {
   t.mock.module('@/lib/ai/coordinator', {
-    exports: {
+    namedExports: {
       coordinate: async () => ({
         action: 'hold',
         pair: 'BTC/USDT',
@@ -134,7 +134,7 @@ test('generateVerifiedSignal: entry_price falls back to last candle close', asyn
   const LAST_CANDLE_CLOSE = 51234.56;
 
   t.mock.module('@/lib/exchange/binance-public', {
-    exports: {
+    namedExports: {
       fetchKlinesWithSource: async () => ({
         candles: [
           ...Array.from({ length: 199 }, (_, i) => ({
@@ -172,7 +172,7 @@ test('generateVerifiedSignal: entry_price falls back to last candle close', asyn
 
 test('generateVerifiedSignal: returns correct structure', async (t) => {
   t.mock.module('@/lib/ai/coordinator', {
-    exports: {
+    namedExports: {
       coordinate: async () =>
         ({
           action: 'buy',
@@ -203,7 +203,7 @@ test('generateVerifiedSignal: returns correct structure', async (t) => {
   });
 
   t.mock.module('@/lib/exchange/binance-public', {
-    exports: {
+    namedExports: {
       fetchKlinesWithSource: async () => ({
         candles: Array.from({ length: 200 }, (_, i) => ({
           timestamp: Date.now() - i * 3600000,
@@ -246,7 +246,7 @@ test('generateVerifiedSignal: returns correct structure', async (t) => {
 
 test('generateVerifiedSignal: expires_at is ~4h in future', async (t) => {
   t.mock.module('@/lib/ai/coordinator', {
-    exports: {
+    namedExports: {
       coordinate: async () => ({
         action: 'hold',
         pair: 'BTC/USDT',
@@ -267,7 +267,7 @@ test('generateVerifiedSignal: expires_at is ~4h in future', async (t) => {
   });
 
   t.mock.module('@/lib/exchange/binance-public', {
-    exports: {
+    namedExports: {
       fetchKlinesWithSource: async () => ({
         candles: Array.from({ length: 200 }, (_, i) => ({
           timestamp: Date.now() - i * 3600000,

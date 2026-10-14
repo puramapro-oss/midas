@@ -18,7 +18,7 @@ test('SMARANA boundary — synthetic provider, network forbidden', async t => {
     return specifier === 'server-only' ? { url: 'data:text/javascript,export{}', shortCircuit: true } : next(specifier, context);
   } });
   t.after(() => hooks.deregister());
-  t.mock.module('@purama/smarana', { exports: { smarana: { ask: async (o: Record<string, unknown>) => { calls++; options = o; return reply(); } } } });
+  t.mock.module('@purama/smarana', { namedExports: { smarana: { ask: async (o: Record<string, unknown>) => { calls++; options = o; return reply(); } } } });
   const client = await import('./claude-client.ts');
   const ask = (controls = {}) => client.askClaude('Stable rules', 'Public observation', 1024, undefined, controls);
   await t.test('existing system education remains available with explicit scope and separate timings', async () => {

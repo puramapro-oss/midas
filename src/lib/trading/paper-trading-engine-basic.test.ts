@@ -10,7 +10,7 @@ const decision: CoordinatorDecision = { action: 'buy', pair: 'BTC/USDT', entry_p
 
 for (const [label, change] of [ ['hold', { action: 'hold' }], ['zero', { entry_price: 0 }], ['negative', { entry_price: -1 }] ] as const) {
   test(`executePaperTrade rejects ${label} before persistence`, async t => {
-    t.mock.module('@/lib/supabase/server', { exports: { createServiceClient: () => { throw new Error('must not read'); } } });
+    t.mock.module('@/lib/supabase/server', { namedExports: { createServiceClient: () => { throw new Error('must not read'); } } });
     const { executePaperTrade } = await import(`./paper-trading-engine.ts?case=${label}`);
     const result = await executePaperTrade({ ...decision, ...change }, 'user-123', { operationId });
     assert.equal(result.success, false); assert.equal(result.state, 'not_executed'); assert.equal(result.executed_quantity, 0);
@@ -23,7 +23,7 @@ for (const side of ['buy', 'sell'] as const) {
       slippage_pct: 0.05, is_paper: true, error: null, timestamp: Date.now(), state: 'paper_executed', audit_status: 'recorded' };
     const request = { ...decision, action: side, stop_loss: side === 'buy' ? 95 : 105, take_profit: side === 'buy' ? 110 : 90 };
     let calls = 0;
-    t.mock.module('@/lib/supabase/server', { exports: { createServiceClient: () => ({ rpc: async (name: string, args: Record<string, unknown>) => {
+    t.mock.module('@/lib/supabase/server', { namedExports: { createServiceClient: () => ({ rpc: async (name: string, args: Record<string, unknown>) => {
       calls++; assert.equal(name, 'midas_execute_paper_trade'); assert.equal(args.p_operation_id, operationId);
       assert.deepEqual(args.p_decision, request); assert.equal(args.p_quote_amount, 100);
       return { data: receipt, error: null };
@@ -34,7 +34,7 @@ for (const side of ['buy', 'sell'] as const) {
   });
 }
 test('a database or transport failure reports an unknown outcome without a fictitious fill', async t => {
-  t.mock.module('@/lib/supabase/server', { exports: { createServiceClient: () => ({ rpc: async () => ({ data: null, error: { message: 'private database detail' } }) }) } });
+  t.mock.module('@/lib/supabase/server', { namedExports: { createServiceClient: () => ({ rpc: async () => ({ data: null, error: { message: 'private database detail' } }) }) } });
   const { executePaperTrade } = await import(`./paper-trading-engine.ts?${'case=database-error'}`);
   const result = await executePaperTrade(decision, 'user-123', { operationId });
   assert.equal(result.state, 'reconciliation_required'); assert.equal(result.audit_status, 'unknown');

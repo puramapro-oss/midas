@@ -16,7 +16,7 @@ import type { CoordinatorDecision } from '@/lib/agents/types';
 test('signalStrength: weak signal for composite_score < 0.4', async (t) => {
   // Mock the module to access the non-exported signalStrength function
   t.mock.module('@/lib/ai/coordinator', {
-    exports: {
+    namedExports: {
       coordinate: async () => ({
         action: 'hold',
         pair: 'BTC/USDT',
@@ -37,7 +37,7 @@ test('signalStrength: weak signal for composite_score < 0.4', async (t) => {
   });
 
   t.mock.module('@/lib/exchange/binance-public', {
-    exports: {
+    namedExports: {
       fetchKlinesWithSource: async () => ({
         candles: Array.from({ length: 200 }, (_, i) => ({
           timestamp: Date.now() - i * 3600000,
@@ -61,7 +61,7 @@ test('signalStrength: weak signal for composite_score < 0.4', async (t) => {
 
 test('signalStrength: moderate signal for 0.4 <= composite_score < 0.7', async (t) => {
   t.mock.module('@/lib/ai/coordinator', {
-    exports: {
+    namedExports: {
       coordinate: async () => ({
         action: 'hold',
         pair: 'BTC/USDT',
@@ -82,7 +82,7 @@ test('signalStrength: moderate signal for 0.4 <= composite_score < 0.7', async (
   });
 
   t.mock.module('@/lib/exchange/binance-public', {
-    exports: {
+    namedExports: {
       fetchKlinesWithSource: async () => ({
         candles: Array.from({ length: 200 }, (_, i) => ({
           timestamp: Date.now() - i * 3600000,
@@ -106,7 +106,7 @@ test('signalStrength: moderate signal for 0.4 <= composite_score < 0.7', async (
 
 test('signalStrength: strong signal for 0.7 <= composite_score < 0.85', async (t) => {
   t.mock.module('@/lib/ai/coordinator', {
-    exports: {
+    namedExports: {
       coordinate: async () => ({
         action: 'hold',
         pair: 'BTC/USDT',
@@ -127,7 +127,7 @@ test('signalStrength: strong signal for 0.7 <= composite_score < 0.85', async (t
   });
 
   t.mock.module('@/lib/exchange/binance-public', {
-    exports: {
+    namedExports: {
       fetchKlinesWithSource: async () => ({
         candles: Array.from({ length: 200 }, (_, i) => ({
           timestamp: Date.now() - i * 3600000,
@@ -151,7 +151,7 @@ test('signalStrength: strong signal for 0.7 <= composite_score < 0.85', async (t
 
 test('signalStrength: very_strong signal for composite_score >= 0.85', async (t) => {
   t.mock.module('@/lib/ai/coordinator', {
-    exports: {
+    namedExports: {
       coordinate: async () => ({
         action: 'hold',
         pair: 'BTC/USDT',
@@ -172,7 +172,7 @@ test('signalStrength: very_strong signal for composite_score >= 0.85', async (t)
   });
 
   t.mock.module('@/lib/exchange/binance-public', {
-    exports: {
+    namedExports: {
       fetchKlinesWithSource: async () => ({
         candles: Array.from({ length: 200 }, (_, i) => ({
           timestamp: Date.now() - i * 3600000,
@@ -196,7 +196,7 @@ test('signalStrength: very_strong signal for composite_score >= 0.85', async (t)
 
 test('signalStrength: uses Math.abs for negative scores', async (t) => {
   t.mock.module('@/lib/ai/coordinator', {
-    exports: {
+    namedExports: {
       coordinate: async () => ({
         action: 'hold',
         pair: 'BTC/USDT',
@@ -217,7 +217,7 @@ test('signalStrength: uses Math.abs for negative scores', async (t) => {
   });
 
   t.mock.module('@/lib/exchange/binance-public', {
-    exports: {
+    namedExports: {
       fetchKlinesWithSource: async () => ({
         candles: Array.from({ length: 200 }, (_, i) => ({
           timestamp: Date.now() - i * 3600000,

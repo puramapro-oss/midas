@@ -39,7 +39,7 @@ function fakeRedisStore() {
 
 test('first submission for a (user, pair, side) is never a duplicate', async (t) => {
   const fake = fakeRedisStore();
-  t.mock.module('../cache/upstash.ts', { exports: { redis: fake } });
+  t.mock.module('../cache/upstash.ts', { namedExports: { redis: fake } });
   const { checkIdempotency } = await import(`./idempotency.ts?case=${1}`);
 
   const isDuplicate = await checkIdempotency('user-1', 'BTC/USDT', 'buy');
@@ -48,7 +48,7 @@ test('first submission for a (user, pair, side) is never a duplicate', async (t)
 
 test('a second concurrent submission for the same triple is blocked atomically', async (t) => {
   const fake = fakeRedisStore();
-  t.mock.module('../cache/upstash.ts', { exports: { redis: fake } });
+  t.mock.module('../cache/upstash.ts', { namedExports: { redis: fake } });
   const { checkIdempotency } = await import(`./idempotency.ts?case=${2}`);
 
   // Two "requests" racing to submit the identical trade intent.
@@ -63,7 +63,7 @@ test('a second concurrent submission for the same triple is blocked atomically',
 
 test('different pairs for the same user never collide', async (t) => {
   const fake = fakeRedisStore();
-  t.mock.module('../cache/upstash.ts', { exports: { redis: fake } });
+  t.mock.module('../cache/upstash.ts', { namedExports: { redis: fake } });
   const { checkIdempotency } = await import(`./idempotency.ts?case=${3}`);
 
   const btc = await checkIdempotency('user-3', 'BTC/USDT', 'buy');
@@ -75,7 +75,7 @@ test('different pairs for the same user never collide', async (t) => {
 
 test('different sides on the same pair never collide', async (t) => {
   const fake = fakeRedisStore();
-  t.mock.module('../cache/upstash.ts', { exports: { redis: fake } });
+  t.mock.module('../cache/upstash.ts', { namedExports: { redis: fake } });
   const { checkIdempotency } = await import(`./idempotency.ts?case=${4}`);
 
   const buy = await checkIdempotency('user-4', 'BTC/USDT', 'buy');
@@ -87,7 +87,7 @@ test('different sides on the same pair never collide', async (t) => {
 
 test('a resubmission after the lock is cleared is treated as a fresh attempt, not a duplicate', async (t) => {
   const fake = fakeRedisStore();
-  t.mock.module('../cache/upstash.ts', { exports: { redis: fake } });
+  t.mock.module('../cache/upstash.ts', { namedExports: { redis: fake } });
   const { checkIdempotency, clearIdempotency } = await import(`./idempotency.ts?case=${5}`);
 
   const firstAttempt = await checkIdempotency('user-5', 'SOL/USDT', 'buy');
@@ -109,7 +109,7 @@ test('the lock sets an expiry so it cannot become a permanent block', async (t) 
     if (opts) seenOptions.push(opts);
     return spySet(key, value, opts);
   };
-  t.mock.module('../cache/upstash.ts', { exports: { redis: fake } });
+  t.mock.module('../cache/upstash.ts', { namedExports: { redis: fake } });
   const { checkIdempotency } = await import(`./idempotency.ts?case=${6}`);
 
   await checkIdempotency('user-6', 'BTC/USDT', 'buy');
@@ -131,7 +131,7 @@ test('the lock sets an expiry so it cannot become a permanent block', async (t) 
 
 test('acquireUserDecisionLock: the first caller gets the lock, a concurrent second caller for the SAME user is rejected', async (t) => {
   const fake = fakeRedisStore();
-  t.mock.module('../cache/upstash.ts', { exports: { redis: fake } });
+  t.mock.module('../cache/upstash.ts', { namedExports: { redis: fake } });
   const { acquireUserDecisionLock } = await import(`./idempotency.ts?case=${7}`);
 
   const first = await acquireUserDecisionLock('user-7');
@@ -143,7 +143,7 @@ test('acquireUserDecisionLock: the first caller gets the lock, a concurrent seco
 
 test('acquireUserDecisionLock: two DIFFERENT users never collide on the same lock', async (t) => {
   const fake = fakeRedisStore();
-  t.mock.module('../cache/upstash.ts', { exports: { redis: fake } });
+  t.mock.module('../cache/upstash.ts', { namedExports: { redis: fake } });
   const { acquireUserDecisionLock } = await import(`./idempotency.ts?case=${8}`);
 
   const userA = await acquireUserDecisionLock('user-8a');
@@ -155,7 +155,7 @@ test('acquireUserDecisionLock: two DIFFERENT users never collide on the same loc
 
 test('releaseUserDecisionLock frees the lock for an immediate next decision of the same user', async (t) => {
   const fake = fakeRedisStore();
-  t.mock.module('../cache/upstash.ts', { exports: { redis: fake } });
+  t.mock.module('../cache/upstash.ts', { namedExports: { redis: fake } });
   const { acquireUserDecisionLock, releaseUserDecisionLock } = await import(`./idempotency.ts?case=${9}`);
 
   const first = await acquireUserDecisionLock('user-9');

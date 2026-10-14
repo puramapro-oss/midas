@@ -21,7 +21,7 @@ function candles(count = 10, basePrice = 50000): Candle[] {
 
 test('Excellent R/R (>= 2.0) receives score >= 8 and bullish signal', async (t) => {
   t.mock.module('./agent-bus', {
-    exports: {
+    namedExports: {
       publishHeartbeat: async () => {},
       publishSignal: async () => {},
     },
@@ -48,7 +48,7 @@ test('Excellent R/R (>= 2.0) receives score >= 8 and bullish signal', async (t) 
 
 test('Good R/R (1.5-2.0) receives score 5-7 and bullish signal', async (t) => {
   t.mock.module('./agent-bus', {
-    exports: {
+    namedExports: {
       publishHeartbeat: async () => {},
       publishSignal: async () => {},
     },
@@ -75,7 +75,7 @@ test('Good R/R (1.5-2.0) receives score 5-7 and bullish signal', async (t) => {
 
 test('Poor R/R (< 1.5) receives score <= 4 and bearish signal', async (t) => {
   t.mock.module('./agent-bus', {
-    exports: {
+    namedExports: {
       publishHeartbeat: async () => {},
       publishSignal: async () => {},
     },
@@ -102,7 +102,7 @@ test('Poor R/R (< 1.5) receives score <= 4 and bearish signal', async (t) => {
 
 test('Labels candle-range slippage as a simulation assumption', async (t) => {
   t.mock.module('./agent-bus', {
-    exports: {
+    namedExports: {
       publishHeartbeat: async () => {},
       publishSignal: async () => {},
     },
@@ -134,7 +134,7 @@ test('Labels candle-range slippage as a simulation assumption', async (t) => {
 
 test('Low volatility cannot justify a maker route or rebate without executable quotes', async (t) => {
   t.mock.module('./agent-bus', {
-    exports: {
+    namedExports: {
       publishHeartbeat: async () => {},
       publishSignal: async () => {},
     },
@@ -166,7 +166,7 @@ test('Low volatility cannot justify a maker route or rebate without executable q
 
 test('High candle volatility cannot promise an immediate executable market fill', async (t) => {
   t.mock.module('./agent-bus', {
-    exports: {
+    namedExports: {
       publishHeartbeat: async () => {},
       publishSignal: async () => {},
     },
@@ -197,7 +197,7 @@ test('High candle volatility cannot promise an immediate executable market fill'
 
 test('Returns complete data structure with all required fields', async (t) => {
   t.mock.module('./agent-bus', {
-    exports: {
+    namedExports: {
       publishHeartbeat: async () => {},
       publishSignal: async () => {},
     },
@@ -230,7 +230,7 @@ test('A successful account-specific simulation never publishes to the global age
   let publishedSignal: unknown = null;
 
   t.mock.module('./agent-bus', {
-    exports: {
+    namedExports: {
       publishHeartbeat: async () => {},
       publishSignal: async (signal: unknown) => {
         publishedSignal = signal;

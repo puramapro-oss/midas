@@ -24,7 +24,7 @@ test('generateAndPersistSignals: all signals succeed', async (t) => {
   ];
 
   t.mock.module('@/lib/signals/generate-verified-signal', {
-    exports: {
+    namedExports: {
       generateVerifiedSignal: async (pair: string) => {
         const signal = mockSignals.find((s) => s.pair === pair);
         if (!signal) throw new Error(`No mock for ${pair}`);
@@ -65,7 +65,7 @@ test('generateAndPersistSignals: all signals succeed', async (t) => {
 
 test('generateAndPersistSignals: partial success - some pairs fail', async (t) => {
   t.mock.module('@/lib/signals/generate-verified-signal', {
-    exports: {
+    namedExports: {
       generateVerifiedSignal: async (pair: string) => {
         if (pair === 'BTC/USDT') {
           return { pair: 'BTC/USDT', direction: 'buy', strength: 'strong' };
@@ -104,7 +104,7 @@ test('generateAndPersistSignals: partial success - some pairs fail', async (t) =
 
 test('generateAndPersistSignals: all signals fail', async (t) => {
   t.mock.module('@/lib/signals/generate-verified-signal', {
-    exports: {
+    namedExports: {
       generateVerifiedSignal: async (pair: string) => {
         throw new Error(`No data for ${pair}`);
       },
@@ -133,7 +133,7 @@ test('generateAndPersistSignals: all signals fail', async (t) => {
 
 test('generateAndPersistSignals: DB insert error throws', async (t) => {
   t.mock.module('@/lib/signals/generate-verified-signal', {
-    exports: {
+    namedExports: {
       generateVerifiedSignal: async (pair: string) => ({
         pair,
         direction: 'hold',
@@ -168,7 +168,7 @@ test('generateAndPersistSignals: disables expired signals before generating', as
   let disabledExpiredSignals = false;
 
   t.mock.module('@/lib/signals/generate-verified-signal', {
-    exports: {
+    namedExports: {
       generateVerifiedSignal: async (pair: string) => {
         // Verify that expired signals were disabled before we're called
         if (!disabledExpiredSignals) {
@@ -202,7 +202,7 @@ test('generateAndPersistSignals: disables expired signals before generating', as
 
 test('generateAndPersistSignals: handles non-Error rejection reasons', async (t) => {
   t.mock.module('@/lib/signals/generate-verified-signal', {
-    exports: {
+    namedExports: {
       generateVerifiedSignal: async (pair: string) => {
         if (pair === 'BTC/USDT') {
           return { pair: 'BTC/USDT', direction: 'buy', strength: 'strong' };
@@ -240,13 +240,13 @@ test('generateAndPersistSignals: handles non-Error rejection reasons', async (t)
 test('generateAndPersistSignals: SIGNAL_PAIRS constant is exported', async (t) => {
   // Mock the claude-client dependency to avoid importing server-only package
   t.mock.module('@/lib/ai/claude-client', {
-    exports: {
+    namedExports: {
       askClaude: async () => ({ decision: { action: 'hold' } }),
     },
   });
 
   t.mock.module('@/lib/signals/generate-verified-signal', {
-    exports: {
+    namedExports: {
       generateVerifiedSignal: async () => ({ pair: 'BTC/USDT', direction: 'hold' }),
     },
   });

@@ -7,7 +7,7 @@ const chart=(step=10)=>Array.from({length:8},(_,i)=>({date:last-(7-i)*86400,tvl:
 const stable=(step=2)=>chart(step).map(p=>({date:String(p.date),totalCirculatingUSD:{peggedUSD:p.tvl}}));
 async function run(t:TestContext,tvl:unknown,coins:unknown){
   const calls:unknown[]=[];
-  t.mock.module('./agent-bus',{exports:{publishSignal:async(s:unknown)=>{calls.push(s);},publishHeartbeat:async(s:unknown)=>{calls.push(s);}}});
+  t.mock.module('./agent-bus',{namedExports:{publishSignal:async(s:unknown)=>{calls.push(s);},publishHeartbeat:async(s:unknown)=>{calls.push(s);}}});
   t.mock.method(globalThis,'fetch',async(url:string | URL | Request)=>{
     if(tvl==='ERROR') throw new Error('synthetic outage');
     return Response.json(String(url).includes('historicalChainTvl')?tvl:coins);

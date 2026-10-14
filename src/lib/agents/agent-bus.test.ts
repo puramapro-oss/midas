@@ -11,7 +11,7 @@ async function setup(t:TestContext, rows:unknown=[]){
  const redis={get:async(_key:string):Promise<unknown>=>null,set:async(...a:unknown[])=>{calls.push(['set',...a]);},
   lpush:async(...a:unknown[])=>{calls.push(['lpush',...a]);return 1;},ltrim:async(...a:unknown[])=>{calls.push(['ltrim',...a]);return 'OK';},
   lrange:async(...a:unknown[])=>{calls.push(['lrange',...a]);if(rows==='ERROR')throw new Error('private connection credentials');return rows;}};
- t.mock.module('@/lib/cache/upstash',{exports:{redis}});
+ t.mock.module('@/lib/cache/upstash',{namedExports:{redis}});
  const bus=await import(`./agent-bus.ts?fixture=${++serial}`);
  return {bus,redis,calls};
 }

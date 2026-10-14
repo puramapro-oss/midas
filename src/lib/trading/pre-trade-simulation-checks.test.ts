@@ -15,13 +15,13 @@ test('checkDataQuality: missing pair fails', async (t) => {
   };
 
   t.mock.module('@/lib/supabase/server', {
-    exports: { createServiceClient: () => ({}) },
+    namedExports: { createServiceClient: () => ({}) },
   });
   t.mock.module('./risk-manager', {
-    exports: { RiskManager: mockRiskManager },
+    namedExports: { RiskManager: mockRiskManager },
   });
   t.mock.module('@/lib/exchange/binance-public', {
-    exports: { fetchKlines: async () => [] },
+    namedExports: { fetchKlines: async () => [] },
   });
 
   const mod = await import(`./pre-trade-simulation?case=${1}`);
@@ -57,13 +57,13 @@ test('checkDataQuality: zero entry_price fails', async (t) => {
   };
 
   t.mock.module('@/lib/supabase/server', {
-    exports: { createServiceClient: () => ({}) },
+    namedExports: { createServiceClient: () => ({}) },
   });
   t.mock.module('./risk-manager', {
-    exports: { RiskManager: mockRiskManager },
+    namedExports: { RiskManager: mockRiskManager },
   });
   t.mock.module('@/lib/exchange/binance-public', {
-    exports: { fetchKlines: async () => [] },
+    namedExports: { fetchKlines: async () => [] },
   });
 
   const mod = await import(`./pre-trade-simulation?case=${2}`);
@@ -99,13 +99,13 @@ test('estimateSlippage: major pairs get low slippage', async (t) => {
   };
 
   t.mock.module('@/lib/supabase/server', {
-    exports: { createServiceClient: () => ({}) },
+    namedExports: { createServiceClient: () => ({}) },
   });
   t.mock.module('./risk-manager', {
-    exports: { RiskManager: mockRiskManager },
+    namedExports: { RiskManager: mockRiskManager },
   });
   t.mock.module('@/lib/exchange/binance-public', {
-    exports: { fetchKlines: async () => [] },
+    namedExports: { fetchKlines: async () => [] },
   });
 
   const mod = await import(`./pre-trade-simulation?case=${3}`);

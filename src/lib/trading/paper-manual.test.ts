@@ -8,9 +8,9 @@ const receipt = { success: true, trade_id: '00000000-0000-4000-8000-000000000001
 function setup(t: TestContext, data: unknown = null, quote: unknown = { pair: 'BTC/USDT', price: 100, observed_at: Date.now(), source: 'binance_aggTrades' }) {
   let reads = 0; const decisions: Array<Record<string, unknown>> = [];
   const q = { select: () => q, eq: () => q, maybeSingle: async () => ({ data, error: null }) };
-  t.mock.module('@/lib/supabase/server', { exports: { createServiceClient: () => ({ from: () => q }) } });
-  t.mock.module('@/lib/exchange/binance-public', { exports: { fetchPaperQuote: async () => { reads++; return quote; } } });
-  t.mock.module('./trade-executor', { exports: { executeTrade: async (decision: Record<string, unknown>, user: string, options: Record<string, unknown>) => {
+  t.mock.module('@/lib/supabase/server', { namedExports: { createServiceClient: () => ({ from: () => q }) } });
+  t.mock.module('@/lib/exchange/binance-public', { namedExports: { fetchPaperQuote: async () => { reads++; return quote; } } });
+  t.mock.module('./trade-executor', { namedExports: { executeTrade: async (decision: Record<string, unknown>, user: string, options: Record<string, unknown>) => {
     assert.equal(user, 'account-a'); assert.equal(options.operationId, operation); decisions.push(decision); return receipt;
   } } });
   return { decisions, reads: () => reads };

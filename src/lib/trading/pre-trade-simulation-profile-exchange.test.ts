@@ -55,13 +55,13 @@ test('simulate: missing profile fails simulation', async (t) => {
   };
 
   t.mock.module('@/lib/supabase/server', {
-    exports: { createServiceClient: () => fakeClient },
+    namedExports: { createServiceClient: () => fakeClient },
   });
   t.mock.module('./risk-manager', {
-    exports: { RiskManager: class {} },
+    namedExports: { RiskManager: class {} },
   });
   t.mock.module('@/lib/exchange/binance-public', {
-    exports: { fetchKlines: async () => [] },
+    namedExports: { fetchKlines: async () => [] },
   });
 
   const mod = await import(`./pre-trade-simulation?case=${4}`);
@@ -163,13 +163,13 @@ test('simulate: paper does not require an exchange connection', async (t) => {
   };
 
   t.mock.module('@/lib/supabase/server', {
-    exports: { createServiceClient: () => fakeClient },
+    namedExports: { createServiceClient: () => fakeClient },
   });
   t.mock.module('./risk-manager', {
-    exports: { RiskManager: mockRiskManager },
+    namedExports: { RiskManager: mockRiskManager },
   });
   t.mock.module('@/lib/exchange/binance-public', {
-    exports: {
+    namedExports: {
       fetchKlines: async () => [
         { timestamp: 1, open: 50000, high: 50100, low: 49900, close: 50050, volume: 100 },
         { timestamp: 2, open: 50050, high: 50150, low: 49950, close: 50100, volume: 100 },

@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 
 test('connection registration stays unverified/inactive; unknown write has no fallback insertion', async t => {
   let countUnknown = false; let writeUnknown = false; const writes: Record<string, unknown>[] = [];
-  t.mock.module('next/headers', { exports: { cookies: async () => ({ getAll: () => [] }) } });
-  t.mock.module('@/lib/exchange/encryption', { exports: { encrypt: () => ({ encrypted: 'synthetic-encrypted', iv: 'synthetic-iv' }) } });
+  t.mock.module('next/headers', { namedExports: { cookies: async () => ({ getAll: () => [] }) } });
+  t.mock.module('@/lib/exchange/encryption', { namedExports: { encrypt: () => ({ encrypted: 'synthetic-encrypted', iv: 'synthetic-iv' }) } });
   const client = { auth: { getUser: async () => ({ data: { user: { id: 'synthetic' } } }) }, from: (table: string) => {
     let writing = false;
     const query = {
@@ -16,7 +16,7 @@ test('connection registration stays unverified/inactive; unknown write has no fa
       then: (resolve: (value: unknown) => void) => resolve(writing ? {} : { count: countUnknown ? null : 0, error: null }),
     }; return query;
   } };
-  t.mock.module('@/lib/supabase/request-client', { exports: { createReadOnlyServerClient: () => client } });
+  t.mock.module('@/lib/supabase/request-client', { namedExports: { createReadOnlyServerClient: () => client } });
   const { POST } = await import('../../app/api/exchange/connect/route.ts');
   const request = () => new Request('http://localhost/api/exchange/connect', { method: 'POST', body: JSON.stringify({ exchange: 'binance', apiKey: 'synthetic-key', apiSecret: 'synthetic-secret', isTestnet: true }) });
   const good = await POST(request()); assert.equal(good.status, 200);

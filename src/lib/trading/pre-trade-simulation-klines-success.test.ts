@@ -91,13 +91,13 @@ test('simulate: fetchKlines throwing is caught and fails simulation', async (t) 
   };
 
   t.mock.module('@/lib/supabase/server', {
-    exports: { createServiceClient: () => fakeClient },
+    namedExports: { createServiceClient: () => fakeClient },
   });
   t.mock.module('./risk-manager', {
-    exports: { RiskManager: mockRiskManager },
+    namedExports: { RiskManager: mockRiskManager },
   });
   t.mock.module('@/lib/exchange/binance-public', {
-    exports: {
+    namedExports: {
       fetchKlines: async () => {
         throw new Error('Network error: ECONNREFUSED');
       },
@@ -211,13 +211,13 @@ test('simulate: fully valid decision passes simulation', async (t) => {
   };
 
   t.mock.module('@/lib/supabase/server', {
-    exports: { createServiceClient: () => fakeClient },
+    namedExports: { createServiceClient: () => fakeClient },
   });
   t.mock.module('./risk-manager', {
-    exports: { RiskManager: mockRiskManager },
+    namedExports: { RiskManager: mockRiskManager },
   });
   t.mock.module('@/lib/exchange/binance-public', {
-    exports: {
+    namedExports: {
       fetchKlines: async () => Array.from({ length: 61 }, (_, i) => ({ timestamp: Date.now()-(61-i)*60000, open: 50000, high: 50100, low: 49900, close: 50000, volume: 100 })),
     },
   });

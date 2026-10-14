@@ -15,14 +15,14 @@ const scenarios = [
 for (const [index, scenario] of scenarios.entries()) {
   test(`memory-agent: ${scenario.name}`, async t => {
     let busCalls = 0;
-    t.mock.module('./agent-bus', { exports: { publishSignal: async () => { busCalls++; }, publishHeartbeat: async () => { busCalls++; } } });
+    t.mock.module('./agent-bus', { namedExports: { publishSignal: async () => { busCalls++; }, publishHeartbeat: async () => { busCalls++; } } });
     const timestamp = new Date().toISOString();
     const rows = scenario.pnl.map((pnl, i) => ({ id: String(i), user_id: scope.userId, is_paper_trade: true, pair: 'BTC/USDT', strategy: 'trend', status: 'closed',
       side: 'buy', quantity: 1, quote_amount: 100, entry_price: 100, exit_price: 110, stop_loss: null, take_profit: null, exchange: 'paper',
       created_at: timestamp, updated_at: timestamp, closed_at: timestamp, pnl, fees: 0, pnl_basis: 'net' }));
     const query = { select: () => query, eq: () => query, gte: () => query, lte: () => query, order: () => query,
       limit: async () => { if (scenario.throws) throw new Error('PRIVATE_DB'); return { data: rows, count: rows.length, error: scenario.error ? { message: 'PRIVATE_DB' } : null }; } };
-    t.mock.module('@/lib/supabase/server', { exports: { createServiceClient: () => ({ from: () => query }) } });
+    t.mock.module('@/lib/supabase/server', { namedExports: { createServiceClient: () => ({ from: () => query }) } });
     const { analyzeMemory } = await import(`./memory-agent.ts?case=${index}`);
     const result = await analyzeMemory('BTC/USDT', scope);
     assert.equal(result.signal, 'neutral'); assert.equal(result.score, 0); assert.equal(result.confidence, 0);

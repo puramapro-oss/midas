@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 
 test('sentiment-agent: all data sources fail returns neutral + low confidence', async (t) => {
   t.mock.module('@/lib/data/fear-greed', {
-    exports: {
+    namedExports: {
       getCurrentIndex: async () => {
         throw new Error('Fear & Greed API down');
       },
@@ -17,7 +17,7 @@ test('sentiment-agent: all data sources fail returns neutral + low confidence', 
   });
 
   t.mock.module('@/lib/data/newsapi', {
-    exports: {
+    namedExports: {
       fetchCryptoNews: async () => {
         throw new Error('NewsAPI error');
       },
@@ -25,7 +25,7 @@ test('sentiment-agent: all data sources fail returns neutral + low confidence', 
   });
 
   t.mock.module('@/lib/data/reddit', {
-    exports: {
+    namedExports: {
       getCryptoSubredditPosts: async () => {
         throw new Error('Reddit API error');
       },
@@ -34,7 +34,7 @@ test('sentiment-agent: all data sources fail returns neutral + low confidence', 
   });
 
   t.mock.module('@/lib/data/youtube', {
-    exports: {
+    namedExports: {
       getTrendingCryptoVideos: async () => {
         throw new Error('YouTube API error');
       },
@@ -43,7 +43,7 @@ test('sentiment-agent: all data sources fail returns neutral + low confidence', 
   });
 
   t.mock.module('@/lib/data/google-trends', {
-    exports: {
+    namedExports: {
       fetchCryptoTrends: async () => {
         throw new Error('Trends API error');
       },
@@ -51,7 +51,7 @@ test('sentiment-agent: all data sources fail returns neutral + low confidence', 
   });
 
   t.mock.module('@/lib/data/free-crypto-news', {
-    exports: {
+    namedExports: {
       fetchFreeCryptoNews: async () => {
         throw new Error('Crypto news error');
       },
@@ -60,7 +60,7 @@ test('sentiment-agent: all data sources fail returns neutral + low confidence', 
   });
 
   t.mock.module('@/lib/ai/claude-client', {
-    exports: {
+    namedExports: {
       askClaudeJSON: async () => {
         throw new Error('Claude unavailable');
       },
@@ -82,43 +82,43 @@ test('sentiment-agent: all data sources fail returns neutral + low confidence', 
 
 test('sentiment-agent: Fear & Greed extreme fear returns bullish', async (t) => {
   t.mock.module('@/lib/data/fear-greed', {
-    exports: {
+    namedExports: {
       getCurrentIndex: async () => ({ value: 15, value_classification: 'Extreme Fear', timestamp: '', time_until_update: null }),
       fearGreedToSignal: () => ({ signal: 'bullish', score: 0.6 }),
     },
   });
 
   t.mock.module('@/lib/data/newsapi', {
-    exports: { fetchCryptoNews: async () => null },
+    namedExports: { fetchCryptoNews: async () => null },
   });
 
   t.mock.module('@/lib/data/reddit', {
-    exports: {
+    namedExports: {
       getCryptoSubredditPosts: async () => [],
       analyzeRedditSentiment: () => ({ score: 0 }),
     },
   });
 
   t.mock.module('@/lib/data/youtube', {
-    exports: {
+    namedExports: {
       getTrendingCryptoVideos: async () => [],
       analyzeYouTubeSentiment: () => ({ score: 0 }),
     },
   });
 
   t.mock.module('@/lib/data/google-trends', {
-    exports: { fetchCryptoTrends: async () => null },
+    namedExports: { fetchCryptoTrends: async () => null },
   });
 
   t.mock.module('@/lib/data/free-crypto-news', {
-    exports: {
+    namedExports: {
       fetchFreeCryptoNews: async () => [],
       coinToNewsCategory: () => 'bitcoin',
     },
   });
 
   t.mock.module('@/lib/ai/claude-client', {
-    exports: { askClaudeJSON: async () => null },
+    namedExports: { askClaudeJSON: async () => null },
   });
 
   const { analyzeSentiment } = await import(`./sentiment-agent.ts?case=${2}`);
@@ -131,36 +131,36 @@ test('sentiment-agent: Fear & Greed extreme fear returns bullish', async (t) => 
 
 test('sentiment-agent: Claude analysis enhances signal', async (t) => {
   t.mock.module('@/lib/data/fear-greed', {
-    exports: {
+    namedExports: {
       getCurrentIndex: async () => ({ value: 50, value_classification: 'Neutral', timestamp: '', time_until_update: null }),
       fearGreedToSignal: () => ({ signal: 'neutral', score: 0 }),
     },
   });
 
   t.mock.module('@/lib/data/newsapi', {
-    exports: { fetchCryptoNews: async () => null },
+    namedExports: { fetchCryptoNews: async () => null },
   });
 
   t.mock.module('@/lib/data/reddit', {
-    exports: {
+    namedExports: {
       getCryptoSubredditPosts: async () => [],
       analyzeRedditSentiment: () => ({ score: 0 }),
     },
   });
 
   t.mock.module('@/lib/data/youtube', {
-    exports: {
+    namedExports: {
       getTrendingCryptoVideos: async () => [],
       analyzeYouTubeSentiment: () => ({ score: 0 }),
     },
   });
 
   t.mock.module('@/lib/data/google-trends', {
-    exports: { fetchCryptoTrends: async () => null },
+    namedExports: { fetchCryptoTrends: async () => null },
   });
 
   t.mock.module('@/lib/data/free-crypto-news', {
-    exports: {
+    namedExports: {
       fetchFreeCryptoNews: async () => [
         { title: 'Bitcoin ETF approval imminent', url: 'http://example.com', published_at: new Date().toISOString() },
         { title: 'Major institution buys BTC', url: 'http://example.com', published_at: new Date().toISOString() },
@@ -170,7 +170,7 @@ test('sentiment-agent: Claude analysis enhances signal', async (t) => {
   });
 
   t.mock.module('@/lib/ai/claude-client', {
-    exports: {
+    namedExports: {
       askClaudeJSON: async () => ({
         overall_sentiment: 'bullish',
         score: 0.7,
@@ -194,36 +194,36 @@ test('sentiment-agent: Claude analysis enhances signal', async (t) => {
 
 test('sentiment-agent: Claude unavailable still produces result from other sources', async (t) => {
   t.mock.module('@/lib/data/fear-greed', {
-    exports: {
+    namedExports: {
       getCurrentIndex: async () => ({ value: 85, value_classification: 'Extreme Greed', timestamp: '', time_until_update: null }),
       fearGreedToSignal: () => ({ signal: 'bearish', score: -0.6 }),
     },
   });
 
   t.mock.module('@/lib/data/newsapi', {
-    exports: { fetchCryptoNews: async () => ({ sentimentScore: -20, bullishCount: 2, bearishCount: 8 }) },
+    namedExports: { fetchCryptoNews: async () => ({ sentimentScore: -20, bullishCount: 2, bearishCount: 8 }) },
   });
 
   t.mock.module('@/lib/data/reddit', {
-    exports: {
+    namedExports: {
       getCryptoSubredditPosts: async () => [{ title: 'Market crash incoming', score: 100 }],
       analyzeRedditSentiment: () => ({ score: -0.3 }),
     },
   });
 
   t.mock.module('@/lib/data/youtube', {
-    exports: {
+    namedExports: {
       getTrendingCryptoVideos: async () => [],
       analyzeYouTubeSentiment: () => ({ score: 0 }),
     },
   });
 
   t.mock.module('@/lib/data/google-trends', {
-    exports: { fetchCryptoTrends: async () => ({ bitcoin: 80, ethereum: 70, crypto: 75, fomoIndex: 90 }) },
+    namedExports: { fetchCryptoTrends: async () => ({ bitcoin: 80, ethereum: 70, crypto: 75, fomoIndex: 90 }) },
   });
 
   t.mock.module('@/lib/data/free-crypto-news', {
-    exports: {
+    namedExports: {
       fetchFreeCryptoNews: async () => [
         { title: 'Market concerns grow', url: 'http://example.com', published_at: new Date().toISOString() },
       ],
@@ -232,7 +232,7 @@ test('sentiment-agent: Claude unavailable still produces result from other sourc
   });
 
   t.mock.module('@/lib/ai/claude-client', {
-    exports: {
+    namedExports: {
       askClaudeJSON: async () => {
         throw new Error('Claude timeout');
       },
@@ -250,43 +250,43 @@ test('sentiment-agent: Claude unavailable still produces result from other sourc
 
 test('sentiment-agent: malformed news data does not crash', async (t) => {
   t.mock.module('@/lib/data/fear-greed', {
-    exports: {
+    namedExports: {
       getCurrentIndex: async () => ({ value: 50, value_classification: 'Neutral', timestamp: '', time_until_update: null }),
       fearGreedToSignal: () => ({ signal: 'neutral', score: 0 }),
     },
   });
 
   t.mock.module('@/lib/data/newsapi', {
-    exports: { fetchCryptoNews: async () => ({ sentimentScore: NaN, bullishCount: undefined, bearishCount: null } as never) },
+    namedExports: { fetchCryptoNews: async () => ({ sentimentScore: NaN, bullishCount: undefined, bearishCount: null } as never) },
   });
 
   t.mock.module('@/lib/data/reddit', {
-    exports: {
+    namedExports: {
       getCryptoSubredditPosts: async () => [{ title: undefined, score: NaN } as never],
       analyzeRedditSentiment: () => ({ score: NaN }),
     },
   });
 
   t.mock.module('@/lib/data/youtube', {
-    exports: {
+    namedExports: {
       getTrendingCryptoVideos: async () => [],
       analyzeYouTubeSentiment: () => ({ score: undefined }),
     },
   });
 
   t.mock.module('@/lib/data/google-trends', {
-    exports: { fetchCryptoTrends: async () => ({ bitcoin: null, ethereum: undefined, crypto: NaN, fomoIndex: 50 }) },
+    namedExports: { fetchCryptoTrends: async () => ({ bitcoin: null, ethereum: undefined, crypto: NaN, fomoIndex: 50 }) },
   });
 
   t.mock.module('@/lib/data/free-crypto-news', {
-    exports: {
+    namedExports: {
       fetchFreeCryptoNews: async () => [{ title: undefined } as never],
       coinToNewsCategory: () => 'general',
     },
   });
 
   t.mock.module('@/lib/ai/claude-client', {
-    exports: { askClaudeJSON: async () => null },
+    namedExports: { askClaudeJSON: async () => null },
   });
 
   const { analyzeSentiment } = await import(`./sentiment-agent.ts?case=${5}`);
@@ -301,45 +301,45 @@ test('sentiment-agent: malformed news data does not crash', async (t) => {
 
 test('sentiment-agent: high FOMO index produces bearish contrarian signal', async (t) => {
   t.mock.module('@/lib/data/fear-greed', {
-    exports: {
+    namedExports: {
       getCurrentIndex: async () => ({ value: 50, value_classification: 'Neutral', timestamp: '', time_until_update: null }),
       fearGreedToSignal: () => ({ signal: 'neutral', score: 0 }),
     },
   });
 
   t.mock.module('@/lib/data/newsapi', {
-    exports: { fetchCryptoNews: async () => null },
+    namedExports: { fetchCryptoNews: async () => null },
   });
 
   t.mock.module('@/lib/data/reddit', {
-    exports: {
+    namedExports: {
       getCryptoSubredditPosts: async () => [],
       analyzeRedditSentiment: () => ({ score: 0 }),
     },
   });
 
   t.mock.module('@/lib/data/youtube', {
-    exports: {
+    namedExports: {
       getTrendingCryptoVideos: async () => [],
       analyzeYouTubeSentiment: () => ({ score: 0 }),
     },
   });
 
   t.mock.module('@/lib/data/google-trends', {
-    exports: {
+    namedExports: {
       fetchCryptoTrends: async () => ({ bitcoin: 100, ethereum: 100, crypto: 100, fomoIndex: 95 }),
     },
   });
 
   t.mock.module('@/lib/data/free-crypto-news', {
-    exports: {
+    namedExports: {
       fetchFreeCryptoNews: async () => [],
       coinToNewsCategory: () => 'general',
     },
   });
 
   t.mock.module('@/lib/ai/claude-client', {
-    exports: { askClaudeJSON: async () => null },
+    namedExports: { askClaudeJSON: async () => null },
   });
 
   const { analyzeSentiment } = await import(`./sentiment-agent.ts?case=${6}`);

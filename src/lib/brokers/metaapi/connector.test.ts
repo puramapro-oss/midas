@@ -123,8 +123,8 @@ test('MetaApi valide identité, serveur, état de connexion et historique borné
   const connector = new MetaApiConnector(credentials, { userId: 'synthetic-user', fetchImpl: async url => {
     const path = String(url);
     if (path.endsWith('account-information')) return Response.json(account);
-    if (path.includes('mt-provisioning-api')) return Response.json({ id: credentials.accountId,
-      name: 'MIDAS-Vantage-MT4-RO', server: 'VantageMarkets-Live 6', platform: 'mt4',
+    if (path.includes('mt-provisioning-api')) return Response.json({ _id: credentials.accountId,
+      name: 'MIDAS-Vantage-MT4-RO', server: 'VantageMarkets-Live 6', version: 4,
       state: 'DEPLOYED', connectionStatus: 'CONNECTED' });
     if (path.includes('/history-deals/time/')) return Response.json({ deals: [{ id: 'd-1', positionId: 'p-1',
       orderId: 'o-1', type: 'DEAL_TYPE_BUY', symbol: 'EURUSD', volume: 0.1, price: 1.08,

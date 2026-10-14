@@ -9,7 +9,7 @@ import type { Candle } from '@/lib/agents/types';
 
 test('pattern-agent: insufficient candles (<50) returns neutral + 0 confidence + error', async (t) => {
   t.mock.module('@/lib/analysis/patterns-advanced', {
-    exports: {
+    namedExports: {
       detectAdvancedPatterns: () => [],
     },
   });
@@ -34,7 +34,7 @@ test('pattern-agent: insufficient candles (<50) returns neutral + 0 confidence +
 
 test('pattern-agent: exactly 50 candles produces valid result', async (t) => {
   t.mock.module('@/lib/analysis/patterns-advanced', {
-    exports: {
+    namedExports: {
       detectAdvancedPatterns: () => [],
     },
   });
@@ -58,7 +58,7 @@ test('pattern-agent: exactly 50 candles produces valid result', async (t) => {
 
 test('pattern-agent: malformed candles (NaN, undefined) do not crash', async (t) => {
   t.mock.module('@/lib/analysis/patterns-advanced', {
-    exports: {
+    namedExports: {
       detectAdvancedPatterns: () => [],
     },
   });
@@ -86,7 +86,7 @@ test('pattern-agent: malformed candles (NaN, undefined) do not crash', async (t)
 
 test('pattern-agent: strong uptrend produces bullish signal', async (t) => {
   t.mock.module('@/lib/analysis/patterns-advanced', {
-    exports: {
+    namedExports: {
       detectAdvancedPatterns: () => [],
     },
   });
@@ -114,7 +114,7 @@ test('pattern-agent: strong uptrend produces bullish signal', async (t) => {
 
 test('pattern-agent: strong downtrend produces bearish signal', async (t) => {
   t.mock.module('@/lib/analysis/patterns-advanced', {
-    exports: {
+    namedExports: {
       detectAdvancedPatterns: () => [],
     },
   });
@@ -142,7 +142,7 @@ test('pattern-agent: strong downtrend produces bearish signal', async (t) => {
 
 test('pattern-agent: detectAdvancedPatterns throws does not crash', async (t) => {
   t.mock.module('@/lib/analysis/patterns-advanced', {
-    exports: {
+    namedExports: {
       detectAdvancedPatterns: () => {
         throw new Error('Pattern detection error');
       },
@@ -169,7 +169,7 @@ test('pattern-agent: detectAdvancedPatterns throws does not crash', async (t) =>
 
 test('pattern-agent: flat market produces neutral signal', async (t) => {
   t.mock.module('@/lib/analysis/patterns-advanced', {
-    exports: {
+    namedExports: {
       detectAdvancedPatterns: () => [],
     },
   });

@@ -5,7 +5,7 @@ const base = () => ({ pair: 'BTC/USDT', action: 'buy' as const, entry_price: 100
 
 test('the execution agent returns a private simulation without publishing account-specific inputs', async t => {
   const signals: Array<Record<string, unknown>> = [];
-  t.mock.module('./agent-bus', { exports: { publishHeartbeat: async () => {}, publishSignal: async (value: Record<string, unknown>) => { signals.push(value); } } });
+  t.mock.module('./agent-bus', { namedExports: { publishHeartbeat: async () => {}, publishSignal: async (value: Record<string, unknown>) => { signals.push(value); } } });
   const { analyzeExecution } = await import(`./execution-agent.ts?${'valid'}`);
   const result = await analyzeExecution(base());
   assert.equal(result.data.executable, false); assert.equal(result.data.price_basis, 'ohlc_simulation');
@@ -13,7 +13,7 @@ test('the execution agent returns a private simulation without publishing accoun
   assert.equal(signals.length, 0);
 });
 test('invalid market or numeric evidence does not yield an execution-ready signal', async t => {
-  t.mock.module('./agent-bus', { exports: { publishHeartbeat: async () => {}, publishSignal: async () => {} } });
+  t.mock.module('./agent-bus', { namedExports: { publishHeartbeat: async () => {}, publishSignal: async () => {} } });
   const { analyzeExecution } = await import(`./execution-agent.ts?${'invalid'}`);
   for (const patch of [{ entry_price: NaN }, { position_size_usd: Infinity }, { pair: 'BTC/USD' },
     { candles: [{ ...base().candles[0], close: 0 }] }, { candles: [...base().candles].reverse() }]) {

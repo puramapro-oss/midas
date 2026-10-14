@@ -63,15 +63,15 @@ test('a decision blocked by simulation never reaches paper execution, and clears
   let paperExecuted = false;
   let cleared = false;
 
-  t.mock.module('@/lib/supabase/server', { exports: { createServiceClient: () => supabase } });
+  t.mock.module('@/lib/supabase/server', { namedExports: { createServiceClient: () => supabase } });
   t.mock.module('./pre-trade-simulation', {
-    exports: { simulate: async () => ({ passed: false, reasons: ['L2 rejects a missing or zero stop loss'] }) },
+    namedExports: { simulate: async () => ({ passed: false, reasons: ['L2 rejects a missing or zero stop loss'] }) },
   });
   t.mock.module('./paper-trading-engine', {
-    exports: { findPaperExecution: async () => null, executePaperTrade: async () => { paperExecuted = true; throw new Error('must not be called'); } },
+    namedExports: { findPaperExecution: async () => null, executePaperTrade: async () => { paperExecuted = true; throw new Error('must not be called'); } },
   });
   t.mock.module('./idempotency', {
-    exports: {
+    namedExports: {
       checkIdempotency: async () => false,
       clearIdempotency: async () => { cleared = true; },
       acquireUserDecisionLock: async () => true,
@@ -93,12 +93,12 @@ test('a decision blocked by simulation never reaches paper execution, and clears
 test('a passing simulation executes the paper trade and leaves the successful audit to atomic persistence', async (t) => {
   const supabase = mockSupabase();
 
-  t.mock.module('@/lib/supabase/server', { exports: { createServiceClient: () => supabase } });
+  t.mock.module('@/lib/supabase/server', { namedExports: { createServiceClient: () => supabase } });
   t.mock.module('./pre-trade-simulation', {
-    exports: { simulate: async () => ({ passed: true, reasons: [] }) },
+    namedExports: { simulate: async () => ({ passed: true, reasons: [] }) },
   });
   t.mock.module('./paper-trading-engine', {
-    exports: { findPaperExecution: async () => null,
+    namedExports: { findPaperExecution: async () => null,
       executePaperTrade: async () => ({
         success: true,
         trade_id: 'trade-1',
@@ -114,7 +114,7 @@ test('a passing simulation executes the paper trade and leaves the successful au
     },
   });
   t.mock.module('./idempotency', {
-    exports: {
+    namedExports: {
       checkIdempotency: async () => false,
       clearIdempotency: async () => { throw new Error('must not be called on success'); },
       acquireUserDecisionLock: async () => true,
@@ -135,12 +135,12 @@ test('a duplicate submission is rejected before simulation runs, and never doubl
   let simulateCalls = 0;
   let paperCalls = 0;
 
-  t.mock.module('@/lib/supabase/server', { exports: { createServiceClient: () => supabase } });
+  t.mock.module('@/lib/supabase/server', { namedExports: { createServiceClient: () => supabase } });
   t.mock.module('./pre-trade-simulation', {
-    exports: { simulate: async () => { simulateCalls++; return { passed: true, reasons: [] }; } },
+    namedExports: { simulate: async () => { simulateCalls++; return { passed: true, reasons: [] }; } },
   });
   t.mock.module('./paper-trading-engine', {
-    exports: { findPaperExecution: async () => null,
+    namedExports: { findPaperExecution: async () => null,
       executePaperTrade: async () => {
         paperCalls++;
         return {
@@ -151,7 +151,7 @@ test('a duplicate submission is rejected before simulation runs, and never doubl
     },
   });
   t.mock.module('./idempotency', {
-    exports: {
+    namedExports: {
       checkIdempotency: async () => true, // duplicate detected
       clearIdempotency: async () => {},
       acquireUserDecisionLock: async () => true,
@@ -174,13 +174,13 @@ test('a hold decision is never subject to the idempotency gate (nothing to dedup
   const supabase = mockSupabase();
   let idempotencyChecked = false;
 
-  t.mock.module('@/lib/supabase/server', { exports: { createServiceClient: () => supabase } });
+  t.mock.module('@/lib/supabase/server', { namedExports: { createServiceClient: () => supabase } });
   t.mock.module('./pre-trade-simulation', {
-    exports: { simulate: async () => ({ passed: false, reasons: ['Decision action is "hold" — nothing to execute'] }) },
+    namedExports: { simulate: async () => ({ passed: false, reasons: ['Decision action is "hold" — nothing to execute'] }) },
   });
-  t.mock.module('./paper-trading-engine', { exports: { findPaperExecution: async () => null, executePaperTrade: async () => { throw new Error('unused'); } } });
+  t.mock.module('./paper-trading-engine', { namedExports: { findPaperExecution: async () => null, executePaperTrade: async () => { throw new Error('unused'); } } });
   t.mock.module('./idempotency', {
-    exports: {
+    namedExports: {
       checkIdempotency: async () => { idempotencyChecked = true; return false; },
       clearIdempotency: async () => {},
       acquireUserDecisionLock: async () => true,
@@ -198,13 +198,13 @@ test('a thrown error from the simulation pipeline clears the lock and returns a 
   const supabase = mockSupabase();
   let cleared = false;
 
-  t.mock.module('@/lib/supabase/server', { exports: { createServiceClient: () => supabase } });
+  t.mock.module('@/lib/supabase/server', { namedExports: { createServiceClient: () => supabase } });
   t.mock.module('./pre-trade-simulation', {
-    exports: { simulate: async () => { throw new Error('boom: database unreachable'); } },
+    namedExports: { simulate: async () => { throw new Error('boom: database unreachable'); } },
   });
-  t.mock.module('./paper-trading-engine', { exports: { findPaperExecution: async () => null, executePaperTrade: async () => { throw new Error('unused'); } } });
+  t.mock.module('./paper-trading-engine', { namedExports: { findPaperExecution: async () => null, executePaperTrade: async () => { throw new Error('unused'); } } });
   t.mock.module('./idempotency', {
-    exports: {
+    namedExports: {
       checkIdempotency: async () => false,
       clearIdempotency: async () => { cleared = true; },
       acquireUserDecisionLock: async () => true,
@@ -227,12 +227,12 @@ test('an unconfirmed persistence result retains the pair guard for reconciliatio
   const supabase = mockSupabase();
   let cleared = false;
 
-  t.mock.module('@/lib/supabase/server', { exports: { createServiceClient: () => supabase } });
+  t.mock.module('@/lib/supabase/server', { namedExports: { createServiceClient: () => supabase } });
   t.mock.module('./pre-trade-simulation', {
-    exports: { simulate: async () => ({ passed: true, reasons: [] }) },
+    namedExports: { simulate: async () => ({ passed: true, reasons: [] }) },
   });
   t.mock.module('./paper-trading-engine', {
-    exports: { findPaperExecution: async () => null,
+    namedExports: { findPaperExecution: async () => null,
       executePaperTrade: async () => ({
         success: false, trade_id: null, order_id: null, executed_price: 0, executed_quantity: 0,
         fees: 0, slippage_pct: 0, is_paper: true, error: 'Persistence unconfirmed', state: 'reconciliation_required', audit_status: 'unknown', timestamp: Date.now(),
@@ -240,7 +240,7 @@ test('an unconfirmed persistence result retains the pair guard for reconciliatio
     },
   });
   t.mock.module('./idempotency', {
-    exports: {
+    namedExports: {
       checkIdempotency: async () => false,
       clearIdempotency: async () => { cleared = true; },
       acquireUserDecisionLock: async () => true,
@@ -266,15 +266,15 @@ test('checkIdempotency throwing (store outage) fails closed — never executes a
   let simulateCalls = 0;
   let paperCalls = 0;
 
-  t.mock.module('@/lib/supabase/server', { exports: { createServiceClient: () => supabase } });
+  t.mock.module('@/lib/supabase/server', { namedExports: { createServiceClient: () => supabase } });
   t.mock.module('./pre-trade-simulation', {
-    exports: { simulate: async () => { simulateCalls++; return { passed: true, reasons: [] }; } },
+    namedExports: { simulate: async () => { simulateCalls++; return { passed: true, reasons: [] }; } },
   });
   t.mock.module('./paper-trading-engine', {
-    exports: { findPaperExecution: async () => null, executePaperTrade: async () => { paperCalls++; throw new Error('must not be called'); } },
+    namedExports: { findPaperExecution: async () => null, executePaperTrade: async () => { paperCalls++; throw new Error('must not be called'); } },
   });
   t.mock.module('./idempotency', {
-    exports: {
+    namedExports: {
       checkIdempotency: async () => { throw new Error('Redis unavailable'); },
       clearIdempotency: async () => {},
       acquireUserDecisionLock: async () => true,
@@ -303,15 +303,15 @@ test('a concurrent decision for the SAME user (different pair) is rejected befor
   let paperCalls = 0;
   let idempotencyCleared = false;
 
-  t.mock.module('@/lib/supabase/server', { exports: { createServiceClient: () => supabase } });
+  t.mock.module('@/lib/supabase/server', { namedExports: { createServiceClient: () => supabase } });
   t.mock.module('./pre-trade-simulation', {
-    exports: { simulate: async () => { simulateCalls++; return { passed: true, reasons: [] }; } },
+    namedExports: { simulate: async () => { simulateCalls++; return { passed: true, reasons: [] }; } },
   });
   t.mock.module('./paper-trading-engine', {
-    exports: { findPaperExecution: async () => null, executePaperTrade: async () => { paperCalls++; throw new Error('must not be called'); } },
+    namedExports: { findPaperExecution: async () => null, executePaperTrade: async () => { paperCalls++; throw new Error('must not be called'); } },
   });
   t.mock.module('./idempotency', {
-    exports: {
+    namedExports: {
       checkIdempotency: async () => false, // not a (pair, side) duplicate
       clearIdempotency: async () => { idempotencyCleared = true; },
       acquireUserDecisionLock: async () => false, // another decision for this user is already in flight
@@ -334,12 +334,12 @@ test('the decision lock is released exactly once after a successful execution (n
   let acquireCalls = 0;
   let releaseCalls = 0;
 
-  t.mock.module('@/lib/supabase/server', { exports: { createServiceClient: () => supabase } });
+  t.mock.module('@/lib/supabase/server', { namedExports: { createServiceClient: () => supabase } });
   t.mock.module('./pre-trade-simulation', {
-    exports: { simulate: async () => ({ passed: true, reasons: [] }) },
+    namedExports: { simulate: async () => ({ passed: true, reasons: [] }) },
   });
   t.mock.module('./paper-trading-engine', {
-    exports: { findPaperExecution: async () => null,
+    namedExports: { findPaperExecution: async () => null,
       executePaperTrade: async () => ({
         success: true, trade_id: 't9', order_id: 'o9', executed_price: 1, executed_quantity: 1,
         fees: 0, slippage_pct: 0, is_paper: true, error: null, timestamp: Date.now(),
@@ -347,7 +347,7 @@ test('the decision lock is released exactly once after a successful execution (n
     },
   });
   t.mock.module('./idempotency', {
-    exports: {
+    namedExports: {
       checkIdempotency: async () => false,
       clearIdempotency: async () => { throw new Error('must not be called on success'); },
       acquireUserDecisionLock: async () => { acquireCalls++; return true; },

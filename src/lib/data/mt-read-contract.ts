@@ -58,13 +58,16 @@ export function parseMtPrice(value: unknown, symbol: string, now = Date.now()) {
 export function parseMtProvisioning(value: unknown): MtProvisioningRead {
   if (!value || typeof value !== 'object') throw new BrokerValidationError('Invalid provisioning response');
   const row = value as Record<string, unknown>;
-  const platform = typeof row.platform === 'string' ? row.platform.toLowerCase() : '';
-  if (typeof row.id !== 'string' || typeof row.name !== 'string' || typeof row.server !== 'string' ||
+  const id = typeof row.id === 'string' ? row.id : typeof row._id === 'string' ? row._id : '';
+  const platform = typeof row.platform === 'string'
+    ? row.platform.toLowerCase()
+    : row.version === 4 ? 'mt4' : row.version === 5 ? 'mt5' : '';
+  if (!id || typeof row.name !== 'string' || typeof row.server !== 'string' ||
       (platform !== 'mt4' && platform !== 'mt5') || typeof row.state !== 'string' ||
       typeof row.connectionStatus !== 'string') {
     throw new BrokerValidationError('Invalid provisioning identity or connection state');
   }
-  return { id: row.id, name: row.name, server: row.server, platform,
+  return { id, name: row.name, server: row.server, platform,
     state: row.state, connectionStatus: row.connectionStatus };
 }
 

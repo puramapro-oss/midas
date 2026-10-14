@@ -19,7 +19,7 @@ import assert from 'node:assert/strict';
 test('formatPnl: positive values get + prefix', async (t) => {
   // Mock lucide-react to avoid React dependency in test environment
   t.mock.module('lucide-react', {
-    exports: {
+    namedExports: {
       Users: () => null,
       Trophy: () => null,
       Copy: () => null,
@@ -37,7 +37,7 @@ test('formatPnl: positive values get + prefix', async (t) => {
 
 test('formatPnl: negative values keep - sign', async (t) => {
   t.mock.module('lucide-react', {
-    exports: {
+    namedExports: {
       Users: () => null,
       Trophy: () => null,
       Copy: () => null,
@@ -55,7 +55,7 @@ test('formatPnl: negative values keep - sign', async (t) => {
 
 test('formatPnl: zero gets + prefix', async (t) => {
   t.mock.module('lucide-react', {
-    exports: {
+    namedExports: {
       Users: () => null,
       Trophy: () => null,
       Copy: () => null,
@@ -71,7 +71,7 @@ test('formatPnl: zero gets + prefix', async (t) => {
 
 test('formatPnl: rounds to exactly 2 decimal places', async (t) => {
   t.mock.module('lucide-react', {
-    exports: {
+    namedExports: {
       Users: () => null,
       Trophy: () => null,
       Copy: () => null,
@@ -89,7 +89,7 @@ test('formatPnl: rounds to exactly 2 decimal places', async (t) => {
 
 test('formatPnl: handles edge cases without crashing', async (t) => {
   t.mock.module('lucide-react', {
-    exports: {
+    namedExports: {
       Users: () => null,
       Trophy: () => null,
       Copy: () => null,
@@ -115,7 +115,7 @@ test('formatPnl: handles edge cases without crashing', async (t) => {
 
 test('formatPnl: very large numbers', async (t) => {
   t.mock.module('lucide-react', {
-    exports: {
+    namedExports: {
       Users: () => null,
       Trophy: () => null,
       Copy: () => null,
@@ -135,7 +135,7 @@ test('formatPnl: very large numbers', async (t) => {
 
 test('tabs constant structure', async (t) => {
   t.mock.module('lucide-react', {
-    exports: {
+    namedExports: {
       Users: () => null,
       Trophy: () => null,
       Copy: () => null,

@@ -55,32 +55,32 @@ function mockAgentResult(name: string, signal: 'bullish' | 'bearish' | 'neutral'
 test('D2=A guard: UNCONDITIONALLY returns hold with zeros regardless of internal computation', async (t) => {
   // Mock all agent dependencies
   t.mock.module('@/lib/agents/technical-agent', {
-    exports: {
+    namedExports: {
       analyzeTechnical: async () => mockAgentResult('technical', 'bullish', 0.8, 0.9),
     },
   });
   t.mock.module('@/lib/agents/sentiment-agent', {
-    exports: {
+    namedExports: {
       analyzeSentiment: async () => mockAgentResult('sentiment', 'bullish', 0.7, 0.8),
     },
   });
   t.mock.module('@/lib/agents/onchain-agent', {
-    exports: {
+    namedExports: {
       analyzeOnChain: async () => mockAgentResult('onchain', 'bullish', 0.6, 0.7),
     },
   });
   t.mock.module('@/lib/agents/calendar-agent', {
-    exports: {
+    namedExports: {
       analyzeCalendar: async () => mockAgentResult('calendar', 'neutral', 0, 0.5),
     },
   });
   t.mock.module('@/lib/agents/pattern-agent', {
-    exports: {
+    namedExports: {
       analyzePatterns: async () => mockAgentResult('pattern', 'bullish', 0.75, 0.85),
     },
   });
   t.mock.module('@/lib/agents/risk-agent', {
-    exports: {
+    namedExports: {
       analyzeRisk: async () => ({
         ...mockAgentResult('risk', 'neutral', 0, 0.95),
         data: {
@@ -98,12 +98,12 @@ test('D2=A guard: UNCONDITIONALLY returns hold with zeros regardless of internal
     },
   });
   t.mock.module('@/lib/ai/scoring', {
-    exports: {
+    namedExports: {
       calculateCompositeScore: () => ({ score: 0.85, confidence: 0.88 }),
     },
   });
   t.mock.module('@/lib/ai/confluence-scoring', {
-    exports: {
+    namedExports: {
       analyzeConfluences: () => ({
         points: [
           { source: 'technical', signal: 'bullish', weight: 1 },
@@ -121,7 +121,7 @@ test('D2=A guard: UNCONDITIONALLY returns hold with zeros regardless of internal
     },
   });
   t.mock.module('@/lib/ai/dynamic-weighting', {
-    exports: {
+    namedExports: {
       calculateFinalWeights: () => ({
         technical: 0.3,
         sentiment: 0.2,
@@ -133,7 +133,7 @@ test('D2=A guard: UNCONDITIONALLY returns hold with zeros regardless of internal
     },
   });
   t.mock.module('@/lib/ai/claude-client', {
-    exports: {
+    namedExports: {
       askClaudeJSON: async () => ({
         action: 'buy',
         entry_price: 50000,
@@ -177,22 +177,22 @@ test('D2=A guard: UNCONDITIONALLY returns hold with zeros regardless of internal
 
 test('D2=A guard: applies even when Claude suggests SELL', async (t) => {
   t.mock.module('@/lib/agents/technical-agent', {
-    exports: { analyzeTechnical: async () => mockAgentResult('technical', 'bearish', -0.8, 0.9) },
+    namedExports: { analyzeTechnical: async () => mockAgentResult('technical', 'bearish', -0.8, 0.9) },
   });
   t.mock.module('@/lib/agents/sentiment-agent', {
-    exports: { analyzeSentiment: async () => mockAgentResult('sentiment', 'bearish', -0.7, 0.8) },
+    namedExports: { analyzeSentiment: async () => mockAgentResult('sentiment', 'bearish', -0.7, 0.8) },
   });
   t.mock.module('@/lib/agents/onchain-agent', {
-    exports: { analyzeOnChain: async () => mockAgentResult('onchain', 'bearish', -0.6, 0.7) },
+    namedExports: { analyzeOnChain: async () => mockAgentResult('onchain', 'bearish', -0.6, 0.7) },
   });
   t.mock.module('@/lib/agents/calendar-agent', {
-    exports: { analyzeCalendar: async () => mockAgentResult('calendar', 'neutral', 0, 0.5) },
+    namedExports: { analyzeCalendar: async () => mockAgentResult('calendar', 'neutral', 0, 0.5) },
   });
   t.mock.module('@/lib/agents/pattern-agent', {
-    exports: { analyzePatterns: async () => mockAgentResult('pattern', 'bearish', -0.75, 0.85) },
+    namedExports: { analyzePatterns: async () => mockAgentResult('pattern', 'bearish', -0.75, 0.85) },
   });
   t.mock.module('@/lib/agents/risk-agent', {
-    exports: {
+    namedExports: {
       analyzeRisk: async () => ({
         ...mockAgentResult('risk', 'neutral', 0, 0.95),
         data: {
@@ -210,23 +210,23 @@ test('D2=A guard: applies even when Claude suggests SELL', async (t) => {
     },
   });
   t.mock.module('@/lib/ai/scoring', {
-    exports: { calculateCompositeScore: () => ({ score: -0.85, confidence: 0.88 }) },
+    namedExports: { calculateCompositeScore: () => ({ score: -0.85, confidence: 0.88 }) },
   });
   t.mock.module('@/lib/ai/confluence-scoring', {
-    exports: {
+    namedExports: {
       analyzeConfluences: () => ({ points: [], total_bullish: 0, total_bearish: 4, min_required: 4, met: true }),
       getDominantDirection: () => 'bearish',
       getConfluenceMultiplier: () => 1.5,
     },
   });
   t.mock.module('@/lib/ai/dynamic-weighting', {
-    exports: {
+    namedExports: {
       calculateFinalWeights: () => ({ technical: 0.3, sentiment: 0.2, onchain: 0.2, calendar: 0.1, pattern: 0.2 }),
       weightsToRecord: (w: AgentWeights) => w,
     },
   });
   t.mock.module('@/lib/ai/claude-client', {
-    exports: {
+    namedExports: {
       askClaudeJSON: async () => ({
         action: 'sell',
         entry_price: 50000,
@@ -254,22 +254,22 @@ test('D2=A guard: applies even when Claude suggests SELL', async (t) => {
 
 test('D2=A guard: applies even when shield rejects', async (t) => {
   t.mock.module('@/lib/agents/technical-agent', {
-    exports: { analyzeTechnical: async () => mockAgentResult('technical', 'bullish', 0.8, 0.9) },
+    namedExports: { analyzeTechnical: async () => mockAgentResult('technical', 'bullish', 0.8, 0.9) },
   });
   t.mock.module('@/lib/agents/sentiment-agent', {
-    exports: { analyzeSentiment: async () => mockAgentResult('sentiment', 'bullish', 0.7, 0.8) },
+    namedExports: { analyzeSentiment: async () => mockAgentResult('sentiment', 'bullish', 0.7, 0.8) },
   });
   t.mock.module('@/lib/agents/onchain-agent', {
-    exports: { analyzeOnChain: async () => mockAgentResult('onchain', 'bullish', 0.6, 0.7) },
+    namedExports: { analyzeOnChain: async () => mockAgentResult('onchain', 'bullish', 0.6, 0.7) },
   });
   t.mock.module('@/lib/agents/calendar-agent', {
-    exports: { analyzeCalendar: async () => mockAgentResult('calendar', 'neutral', 0, 0.5) },
+    namedExports: { analyzeCalendar: async () => mockAgentResult('calendar', 'neutral', 0, 0.5) },
   });
   t.mock.module('@/lib/agents/pattern-agent', {
-    exports: { analyzePatterns: async () => mockAgentResult('pattern', 'bullish', 0.75, 0.85) },
+    namedExports: { analyzePatterns: async () => mockAgentResult('pattern', 'bullish', 0.75, 0.85) },
   });
   t.mock.module('@/lib/agents/risk-agent', {
-    exports: {
+    namedExports: {
       analyzeRisk: async () => ({
         ...mockAgentResult('risk', 'bearish', -1, 0.95),
         data: {
@@ -287,23 +287,23 @@ test('D2=A guard: applies even when shield rejects', async (t) => {
     },
   });
   t.mock.module('@/lib/ai/scoring', {
-    exports: { calculateCompositeScore: () => ({ score: 0.85, confidence: 0.88 }) },
+    namedExports: { calculateCompositeScore: () => ({ score: 0.85, confidence: 0.88 }) },
   });
   t.mock.module('@/lib/ai/confluence-scoring', {
-    exports: {
+    namedExports: {
       analyzeConfluences: () => ({ points: [], total_bullish: 4, total_bearish: 0, min_required: 4, met: true }),
       getDominantDirection: () => 'bullish',
       getConfluenceMultiplier: () => 1.5,
     },
   });
   t.mock.module('@/lib/ai/dynamic-weighting', {
-    exports: {
+    namedExports: {
       calculateFinalWeights: () => ({ technical: 0.3, sentiment: 0.2, onchain: 0.2, calendar: 0.1, pattern: 0.2 }),
       weightsToRecord: (w: AgentWeights) => w,
     },
   });
   t.mock.module('@/lib/ai/claude-client', {
-    exports: {
+    namedExports: {
       askClaudeJSON: async () => ({
         action: 'buy',
         entry_price: 50000,

@@ -6,7 +6,7 @@ let serial = 0;
 const observed = Math.floor(Date.now() / 1000) - 60;
 async function run(t: TestContext, fng: unknown, csv: string) {
   const published: unknown[] = [];
-  t.mock.module('./agent-bus', { exports: {
+  t.mock.module('./agent-bus', { namedExports: {
     publishSignal: async (s: unknown) => { published.push(s); },
     publishHeartbeat: async (s: unknown) => { published.push(s); },
   } });

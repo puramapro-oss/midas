@@ -10,14 +10,14 @@ const load = () => import(`./paper-position.ts?variant=${variant++}`);
 function setup(t: TestContext, status = 'closed', receipt: unknown = { trade: closed, replayed: true, actions: [] }, failure = false) {
   let quotes = 0; const writes: Array<Record<string, unknown>> = [];
   const q = { select: () => q, eq: () => q, maybeSingle: async () => ({ data: { ...closed, status }, error: null }) };
-  t.mock.module('@/lib/supabase/server', { exports: { createServiceClient: () => ({ from: () => q,
+  t.mock.module('@/lib/supabase/server', { namedExports: { createServiceClient: () => ({ from: () => q,
     rpc: (name: string, args: Record<string, unknown>) => ({ abortSignal: async () => {
       assert.equal(name, 'midas_apply_paper_observation'); writes.push(args);
       if (failure) throw new Error('response lost');
       return { data: receipt, error: null };
     } }),
   }) } });
-  t.mock.module('@/lib/exchange/binance-public', { exports: { fetchPaperQuote: async () => {
+  t.mock.module('@/lib/exchange/binance-public', { namedExports: { fetchPaperQuote: async () => {
     quotes++; return { pair: 'BTC/USDT', price: 110, observed_at: Date.now(), source: 'binance_aggTrades' };
   } } });
   return { writes, quotes: () => quotes };

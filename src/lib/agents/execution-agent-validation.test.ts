@@ -21,7 +21,7 @@ function candles(count = 10, basePrice = 50000): Candle[] {
 
 test('HOLD action returns neutral signal with confidence 1.0', async (t) => {
   t.mock.module('./agent-bus', {
-    exports: {
+    namedExports: {
       publishHeartbeat: async () => {},
       publishSignal: async () => {},
     },
@@ -48,7 +48,7 @@ test('HOLD action returns neutral signal with confidence 1.0', async (t) => {
 
 test('Insufficient candles (<5) returns low confidence with warning', async (t) => {
   t.mock.module('./agent-bus', {
-    exports: {
+    namedExports: {
       publishHeartbeat: async () => {},
       publishSignal: async () => {},
     },
@@ -72,7 +72,7 @@ test('Insufficient candles (<5) returns low confidence with warning', async (t) 
 
 test('Rejects BUY with invalid SL/TP (SL >= entry or TP <= entry)', async (t) => {
   t.mock.module('./agent-bus', {
-    exports: {
+    namedExports: {
       publishHeartbeat: async () => {},
       publishSignal: async () => {},
     },
@@ -113,7 +113,7 @@ test('Rejects BUY with invalid SL/TP (SL >= entry or TP <= entry)', async (t) =>
 
 test('Rejects SELL with invalid SL/TP (SL <= entry or TP >= entry)', async (t) => {
   t.mock.module('./agent-bus', {
-    exports: {
+    namedExports: {
       publishHeartbeat: async () => {},
       publishSignal: async () => {},
     },
@@ -152,7 +152,7 @@ test('Rejects SELL with invalid SL/TP (SL <= entry or TP >= entry)', async (t) =
 
 test('Validates correct BUY parameters and computes R/R', async (t) => {
   t.mock.module('./agent-bus', {
-    exports: {
+    namedExports: {
       publishHeartbeat: async () => {},
       publishSignal: async () => {},
     },
@@ -178,7 +178,7 @@ test('Validates correct BUY parameters and computes R/R', async (t) => {
 
 test('Validates correct SELL parameters and computes R/R', async (t) => {
   t.mock.module('./agent-bus', {
-    exports: {
+    namedExports: {
       publishHeartbeat: async () => {},
       publishSignal: async () => {},
     },

@@ -11,10 +11,10 @@ const whale = (time=now) => ({price:50000,qty:10,quoteQty:500000,time,isBuyerMak
 const history = () => Array.from({length:8},(_,i)=>({date:Math.floor(now/1000)-(7-i)*86400,totalLiquidityUSD:100+i*10}));
 async function run(t:TestContext, fixtures:Record<string,unknown>={}) {
   const get = async (key:string) => { if(fixtures[key] === 'ERROR') throw new Error('private upstream detail'); return fixtures[key] ?? null; };
-  t.mock.module('@/lib/exchange/binance-advanced',{exports:{getAdvancedData:()=>get('futures'),analyzeFuturesSentiment:()=>({signal:'NEUTRAL',confidence:0,reasons:[]})}});
-  t.mock.module('@/lib/data/binance',{exports:{fetchWhaleTrades:()=>get('whales')}});
-  t.mock.module('@/lib/data/defillama',{exports:{getTVL:()=>get('tvl'),analyzeTVLTrend:()=>({trend:'bullish',change7d:999})}});
-  t.mock.module('@/lib/data/etherscan',{exports:{fetchEthPrice:()=>get('eth'),fetchGasOracle:()=>get('gas')}});
+  t.mock.module('@/lib/exchange/binance-advanced',{namedExports:{getAdvancedData:()=>get('futures'),analyzeFuturesSentiment:()=>({signal:'NEUTRAL',confidence:0,reasons:[]})}});
+  t.mock.module('@/lib/data/binance',{namedExports:{fetchWhaleTrades:()=>get('whales')}});
+  t.mock.module('@/lib/data/defillama',{namedExports:{getTVL:()=>get('tvl'),analyzeTVLTrend:()=>({trend:'bullish',change7d:999})}});
+  t.mock.module('@/lib/data/etherscan',{namedExports:{fetchEthPrice:()=>get('eth'),fetchGasOracle:()=>get('gas')}});
   t.mock.method(globalThis,'fetch',async()=>{throw new Error('UNMOCKED_NETWORK_FORBIDDEN');});
   try { const {analyzeOnChain}=await import(`./onchain-agent.ts?fixture=${++serial}`); return await analyzeOnChain('BTC/USDT'); }
   finally {t.mock.reset();}

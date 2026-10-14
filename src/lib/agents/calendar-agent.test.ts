@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 
 test('calendar-agent: network failure returns neutral + low confidence + honest reasoning', async (t) => {
   t.mock.module('@/lib/data/coinmarketcal', {
-    exports: {
+    namedExports: {
       getUpcomingEvents: async () => {
         throw new Error('Network error');
       },
@@ -29,7 +29,7 @@ test('calendar-agent: network failure returns neutral + low confidence + honest 
 
 test('calendar-agent: empty events array returns neutral + clear reasoning', async (t) => {
   t.mock.module('@/lib/data/coinmarketcal', {
-    exports: {
+    namedExports: {
       getUpcomingEvents: async () => [],
       assessEventImpact: () => ({ daysUntil: 0, impact: 'low' as const, sentiment: 'neutral' as const }),
     },
@@ -46,7 +46,7 @@ test('calendar-agent: empty events array returns neutral + clear reasoning', asy
 
 test('calendar-agent: malformed event (missing fields) does not crash', async (t) => {
   t.mock.module('@/lib/data/coinmarketcal', {
-    exports: {
+    namedExports: {
       getUpcomingEvents: async () => [
         {
           id: '1',
@@ -73,7 +73,7 @@ test('calendar-agent: successful fetch with bullish event returns bullish signal
   const futureDate = new Date(Date.now() + 3 * 86400000).toISOString();
 
   t.mock.module('@/lib/data/coinmarketcal', {
-    exports: {
+    namedExports: {
       getUpcomingEvents: async () => [
         {
           id: '123',
@@ -105,7 +105,7 @@ test('calendar-agent: unlock event returns bearish/neutral signal', async (t) =>
   const futureDate = new Date(Date.now() + 5 * 86400000).toISOString();
 
   t.mock.module('@/lib/data/coinmarketcal', {
-    exports: {
+    namedExports: {
       getUpcomingEvents: async () => [
         {
           id: '456',
