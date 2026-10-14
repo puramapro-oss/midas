@@ -54,7 +54,7 @@ window.fetch = async (input, init={}) => {
   else {status=503;body={error:'Unimplemented synthetic route'};}
   return new Response(JSON.stringify(body),{status,headers:{'Content-Type':'application/json'}});
 };
-const pages: Record<string, React.ReactElement>={paper:<PaperPage/>,form:<PaperOpenForm onClose={()=>{}}/>,markets:<MarketsPage/>,backtesting:<BacktestingPage/>,settings:<SettingsPage/>,chat:<ChatPage/>,session:<PaperPage/>};
+const pages: Record<string, React.ReactElement>={paper:<PaperPage/>,form:<PaperOpenForm ownerId={profile.id} onClose={()=>{}}/>,markets:<MarketsPage/>,backtesting:<BacktestingPage/>,settings:<SettingsPage/>,chat:<ChatPage/>,session:<PaperPage/>};
 createRoot(document.getElementById('root')!).render(<MotionConfig reducedMotion="user"><div className="trading relative min-h-screen bg-[var(--bg-primary)] text-white flex"><Sidebar/><div className="relative flex-1 flex flex-col min-h-screen min-w-0"><Header profile={profile} onOpenChat={()=>location.assign('/view?page=chat')}/><main id="contenu-principal" className="flex-1 p-4 md:p-6 pb-20 md:pb-6">{pages[page]||pages.paper}</main></div><BottomNav/><Toaster/></div></MotionConfig>);
 // Passive instrumentation, never clicks, submits or changes a product state.
 function evidence() {

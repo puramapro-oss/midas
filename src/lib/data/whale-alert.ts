@@ -3,7 +3,7 @@
 // Recupere les grosses transactions crypto via Whale Alert API
 // =============================================================================
 
-import { providerJSON, assertText, assertFinite, assertFreshTimestamp, unavailableRead, uniqueObservations } from './provider-validation';
+import { ProviderReadError, providerJSON, assertText, assertFinite, assertFreshTimestamp, unavailableRead, uniqueObservations } from './provider-validation';
 
 const WHALE_ALERT_BASE = 'https://api.whale-alert.io/v1';
 const DEFAULT_MIN_VALUE_USD = 100_000;
@@ -53,12 +53,13 @@ interface WhaleAlertResponse {
   transactions: WhaleAlertRawTransaction[];
 }
 
-function getApiKey(): string {
-  const key = process.env.WHALE_ALERT_API_KEY;
-  if (!key) {
-    unavailableRead('not_configured');
-  }
-  return key;
+function getApiKey(): never {
+  // This legacy contract is not requalified; credentials must not enable it.
+  const now = Date.now();
+  throw new ProviderReadError({
+    state: 'failed', reason: 'contract_not_requalified', phases: ['failed'],
+    status: 0, body: null, attempts: 0, started_at: now, completed_at: now,
+  });
 }
 
 function normalizeOwnerType(type: string): 'exchange' | 'unknown' | 'whale' {

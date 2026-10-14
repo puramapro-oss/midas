@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
-import { createServerClient } from '@supabase/ssr';
+import { createReadOnlyServerClient as createServerClient } from '@/lib/supabase/request-client';
 import { z } from 'zod';
 import { analyzeOnChain } from '@/lib/agents/onchain-agent';
 

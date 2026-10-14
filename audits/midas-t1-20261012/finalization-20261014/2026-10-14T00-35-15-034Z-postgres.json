@@ -1,0 +1,14 @@
+{
+  "gate": "postgres",
+  "startedAt": "2026-10-14T00:35:15.034Z",
+  "finishedAt": "2026-10-14T00:35:19.243Z",
+  "command": [
+    "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+    "tests/authenticated/run-postgres.mjs"
+  ],
+  "status": 0,
+  "signal": null,
+  "error": null,
+  "inputs": "inputs-postgres-2026-10-14t00-35-15-034z.json",
+  "provenance": "LOCAL_PRECOMMIT_CONTENT_NOT_FUTURE_SHA_EXECUTION"
+}

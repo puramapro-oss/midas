@@ -16,7 +16,7 @@ test('connection registration stays unverified/inactive; unknown write has no fa
       then: (resolve: (value: unknown) => void) => resolve(writing ? {} : { count: countUnknown ? null : 0, error: null }),
     }; return query;
   } };
-  t.mock.module('@supabase/ssr', { exports: { createServerClient: () => client } });
+  t.mock.module('@/lib/supabase/request-client', { exports: { createReadOnlyServerClient: () => client } });
   const { POST } = await import('../../app/api/exchange/connect/route.ts');
   const request = () => new Request('http://localhost/api/exchange/connect', { method: 'POST', body: JSON.stringify({ exchange: 'binance', apiKey: 'synthetic-key', apiSecret: 'synthetic-secret', isTestnet: true }) });
   const good = await POST(request()); assert.equal(good.status, 200);

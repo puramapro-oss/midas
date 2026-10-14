@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+    "/Users/matissdornier/.npm/_npx/e46929201c1128dd/node_modules/gitnexus/dist/cli/index.js",
+    "detect-changes",
+    "--scope",
+    "staged",
+    "--repo",
+    "midas-t4-20261012",
+    "--limit",
+    "100"
+  ],
+  "env": {
+    "PATH": "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin:/usr/bin:/bin",
+    "GITNEXUS_HOME": "/private/tmp/midas-t4-gitnexus-20261012/home",
+    "GITNEXUS_STORAGE_ROOT": "/private/tmp/midas-t4-gitnexus-20261012/index"
+  },
+  "exitCode": 0,
+  "elapsedSeconds": 0.5010455830488354,
+  "scope": "staged before commit; later additions only these graph output files"
+}

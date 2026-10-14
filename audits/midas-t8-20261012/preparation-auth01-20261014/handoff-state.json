@@ -1,0 +1,22 @@
+{
+  "at": "2026-10-13T23:23:17.781948+00:00",
+  "t1HandoffSha256": "52617b621743f988ba440aa259826520358508fc0eefce75175a7356d82b161f",
+  "latestT1Section": "Coordination compl\u00e9mentaire \u2014 2026-10-13 23:19 UTC\n\nAUTHOR_PRODUCT=T1_ONLY\nBASE=998299f5281983dd3bdddce44a983eabb6bbf4c1\nNEW_SHA=NOT_YET_COMMITTED\nHEAVY_SLOT=T1_FOCUSED_PM05_DIAGNOSTIC\nT8_ACK_PREPARATION=2026-10-13T23:12:56.146820+00:00\nT7_T8_PARALLEL=CONDITIONAL_ON_IMMUTABLE_SHA_AND_RESOURCE_ISOLATION\n\nInstruction utilisateur re\u00e7ue : sept sessions existantes actives sur leurs compl\u00e9ments, sans r\u00e9ouverture des fichiers produit transf\u00e9r\u00e9s. T2 s\u00e9curit\u00e9 AUTH01 (ACK23:14), T3 PM preuves (alerte23:17), T4 BT, T5 inventaire API, T6 consommateurs, T7 visuel, T8 recette ind\u00e9pendante. Aucune nouvelle session, aucun audit d\u00e9j\u00e0 livr\u00e9 redemand\u00e9. T1 accuse r\u00e9ception des nouveaux constats seulement et reste auteur produit/banc unique.\n\nRapport `/private/tmp/midas-auth-local-Z6PTqg/report.json` : build PASS, Chrome18PM04+2PM05 ouverture PASS ; PM05 cl\u00f4ture/bascule \u00e9choue sur absence de confirmation malgr\u00e9 POST200. Les2PM05 cl\u00f4ture et3rollback ne sont PAS valid\u00e9s ; WebKit non atteint. Champ historique `notTested=[]` insuffisant signal\u00e9 par T3, \u00e0 corriger dans le harnais ; aucun PASS global inf\u00e9r\u00e9. Diagnostic cibl\u00e9 lanc\u00e9, re\u00e7u synth\u00e9tique et \u00e9tat UI seront conserv\u00e9s avant assertion. Aucun secret r\u00e9el ou appel fournisseur.\n\nAllocation apr\u00e8s SHA : viser T7/T8 parall\u00e8les avec ports/bases/builds/artefacts distincts, suivant proposition d'isolation T8 et contr\u00f4le ressources frais. Derni\u00e8re mesure23:13 :48Gio RAM/16CPU/32Gio libres ; ce seul inventaire ne prouve pas capacit\u00e9 simultan\u00e9e. L'ancien interdit g\u00e9n\u00e9ral de parall\u00e9lisme sera remplac\u00e9 par une allocation pr\u00e9cise ; pour l'instant le banc T1 utilise toujours4611/4612/4643/4644/4645/5643/5644/55439 et4717 n'est pas r\u00e9serv\u00e9. Aucun lourd producteur avant allocation. Pas d'ACK ind\u00e9pendant pr\u00e9sum\u00e9 ni SHA annonc\u00e9 avant commit/gates.",
+  "t1Head": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+  "t1WipCount": 327,
+  "pmDeltaObservation": [
+    {
+      "path": "audits/midas-t3-20261012/pm-faults-626a02c/cases.mjs",
+      "sha256": "ef45f707a0ccaf4f87c5a5ac50de9f3bc05bb69a26f2925ae76bf47e48119a69"
+    },
+    {
+      "path": "audits/midas-t3-20261012/pm-faults-626a02c/rollback-fixture.mjs",
+      "sha256": "003c6a8666dd842c1b71f6416c501bc4ccb8c1120702443b7f83ddb67b5f3ec6"
+    }
+  ],
+  "owner": "T1",
+  "T8HeavyAllocation": "NONE",
+  "T8ProcessesStarted": 0,
+  "pmDeltaObservedAt": "2026-10-13T23:25:26.740817+00:00",
+  "patchFormat": "zero context documentary diff; not an instruction to apply"
+}

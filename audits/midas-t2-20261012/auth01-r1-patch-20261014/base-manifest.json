@@ -1,0 +1,32 @@
+{
+  "captured_at": "2026-10-13T23:38:09.868639+00:00",
+  "source_worktree": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012",
+  "candidate_base": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+  "source_kind": "exact AUTH01 WIP examined, not committed fix",
+  "base_files": [
+    {
+      "path": "src/app/login/page.tsx",
+      "sha256": "8245df71878793bf6648601ae3d1c19490924a5b9336da7d6ec2a4cd0692f3c1",
+      "git_blob": "b9997e0ae1cef57017544562a4850a32b4a5fd6c"
+    },
+    {
+      "path": "src/hooks/useAuth.ts",
+      "sha256": "f198e00fddbe54b4c66378676471d02896a3fe9a527af11f1e0235a319617c6d",
+      "git_blob": "5b56a338e7e02bf9bd2ef369650764e088881a5c"
+    },
+    {
+      "path": "src/lib/supabase/client.ts",
+      "sha256": "3f422a007435b0f5088587d86ecf18e43fb69c568842200032b224f84e14d84c",
+      "git_blob": "0c3a03e78a98e419d6f15e16674eed442e54f0c3"
+    },
+    {
+      "path": "src/lib/supabase/logout.ts",
+      "sha256": "05e4fe212d31e0ef4adca273576e1a643718ebd398f43aacc38739ca12afa4d7",
+      "git_blob": "2ce21cc15dee91bdbeaec3e97ad20109d257fb34"
+    }
+  ],
+  "prior_QA_seal_sha256": "5cd523f33d70e1c9801d3e5ab2c4370d8553a95b387607342a09dccc77775ed1",
+  "T2_head": "4bac75dde3c38eeee4ea67a348d7b0c4acc62fda",
+  "T2_initial_status": "?? audits/midas-t2-20261012/C6D1764-PAPER-BACKTEST-SECURITY.md\n?? audits/midas-t2-20261012/C6D1764-SECURITY-BLOBS.json\n?? audits/midas-t2-20261012/auth01-20261014/\n?? audits/midas-t2-20261012/auth01-r1-patch-20261014/\n?? audits/midas-t2-20261012/c6-security-blobs.cjs\n",
+  "SDK_GetUser_source_sha256": "02ea73ec42f9f0d95d20332b3d25a2d0c45ef1677985da3e0ddacdd4e2c6ff53"
+}

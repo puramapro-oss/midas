@@ -1,0 +1,24 @@
+{
+  "timestamp": "2026-10-13T23:39:50.314048+00:00",
+  "base": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+  "t1_head": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+  "paths": {
+    "src/lib/data/whale-alert.ts": {
+      "base_sha256": "7eba2c3a226cbfe2ce422e1eb5adbbda0b8453344e5c609ce84cd1d20d95b6d1",
+      "wip_sha256": "7eba2c3a226cbfe2ce422e1eb5adbbda0b8453344e5c609ce84cd1d20d95b6d1",
+      "index_sha256": "7eba2c3a226cbfe2ce422e1eb5adbbda0b8453344e5c609ce84cd1d20d95b6d1",
+      "blob": "32691dcaaa4f6abcbe6abf2f24a783707e25f233",
+      "patched_sha256": "175d0522564abdbb18db8ad6303ec5f58175faee94dba4a6b960d873ced14508"
+    },
+    "src/lib/data/legacy-readers-boundary.test.ts": {
+      "base_sha256": "e2d45fba85ee668bc41c2c9e4c2e0406a71c837cdb3fa7fdda6bf2416fbddd15",
+      "wip_sha256": "e2d45fba85ee668bc41c2c9e4c2e0406a71c837cdb3fa7fdda6bf2416fbddd15",
+      "index_sha256": "e2d45fba85ee668bc41c2c9e4c2e0406a71c837cdb3fa7fdda6bf2416fbddd15",
+      "blob": "df1bf94d35041efd35837a483400439231ef4d05",
+      "patched_sha256": "9583ff23e7cfc454d486f69fdd3e32d21f28b90772e244d61d755bb9711982e7"
+    }
+  },
+  "patch_sha256": "0d3005fc21301ba2f7cdc94f78a36f799f85c84bbb7bfb4cfd6a1e8ba3bc65bf",
+  "product_applied": false,
+  "t5_head": "21848e540e29f273cd2ad61221b2cbb7f3de40cd"
+}

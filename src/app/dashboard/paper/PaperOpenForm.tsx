@@ -1,11 +1,13 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { X } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { Select } from '@/components/ui/Select';
 import { parsePaperReceipt } from '@/lib/trading/paper-outcome';
+import { useManualRetryAfter } from '@/hooks/useManualRetryAfter';
+import { readPendingPaper, rememberPaperOpen, type PendingOpen } from './paper-pending';
 
 const PAIR_OPTIONS = [
   { value: 'BTC/USDT', label: 'BTC/USDT' },
@@ -22,32 +24,54 @@ const SIDE_OPTIONS = [
 ];
 
 interface PaperOpenFormProps {
+  ownerId: string;
   onClose: () => void;
   onRecorded?: () => void;
+  /** Supplied by the authenticated workspace; standalone previews have no session. */
+  confirmSession?: () => boolean;
 }
 
-export default function PaperOpenForm({ onClose, onRecorded }: PaperOpenFormProps) {
-  const [pair, setPair] = useState('BTC/USDT');
-  const [side, setSide] = useState<'buy' | 'sell'>('buy');
-  const [quoteAmount, setQuoteAmount] = useState('1000');
-  const [stopLossPct, setStopLossPct] = useState('');
-  const [takeProfitPct, setTakeProfitPct] = useState('');
+const subscribeToClient = () => () => {};
+const clientReady = () => true;
+const serverReady = () => false;
+
+export default function PaperOpenForm(props: PaperOpenFormProps) {
+  // No sessionStorage read during SSR and no cascading restoration effect.
+  const ready = useSyncExternalStore(subscribeToClient, clientReady, serverReady);
+  if (!ready) return <p role="status">Vérification des intentions conservées…</p>;
+  return <RestoredPaperOpenForm key={props.ownerId} {...props} />;
+}
+
+function RestoredPaperOpenForm({ ownerId, onClose, onRecorded, confirmSession }: PaperOpenFormProps) {
+  const [restored] = useState(() => {
+    try { return { open: readPendingPaper(ownerId).open, blocked: false }; }
+    catch { return { open: null, blocked: true }; }
+  });
+  const [pair, setPair] = useState(restored.open?.pair ?? 'BTC/USDT');
+  const [side, setSide] = useState<'buy' | 'sell'>(restored.open?.side ?? 'buy');
+  const [quoteAmount, setQuoteAmount] = useState(String(restored.open?.quoteAmount ?? '1000'));
+  const [stopLossPct, setStopLossPct] = useState(String(restored.open?.stopLossPct ?? ''));
+  const [takeProfitPct, setTakeProfitPct] = useState(String(restored.open?.takeProfitPct ?? ''));
   const [pending, setPending] = useState(false);
-  const [uncertain, setUncertain] = useState(false);
-  const [message, setMessage] = useState<string | null>(null);
+  const [uncertain, setUncertain] = useState(restored.open !== null);
+  const [message, setMessage] = useState<string | null>(restored.blocked
+    ? 'Reprise locale indisponible. Aucune nouvelle ouverture autorisée avant vérification des intentions conservées.'
+    : restored.open ? `Ouverture non confirmée. Vérifie avec le même identifiant : ${restored.open.operation_id}. Aucun montant exécuté n’est confirmé.` : null);
   const [confirmed, setConfirmed] = useState(false);
+  const [storageBlocked, setStorageBlocked] = useState(restored.blocked);
+  const retryAfter = useManualRetryAfter();
   const mounted = useRef(false);
   const inFlight = useRef(false);
   const controller = useRef<AbortController | null>(null);
-  const intent = useRef<{ operation_id: string; pair: string; side: 'buy' | 'sell'; quoteAmount: number; stopLossPct: number; takeProfitPct: number } | null>(null);
+  const intent = useRef<PendingOpen | null>(restored.open);
 
   useEffect(() => {
     mounted.current = true;
     return () => { mounted.current = false; controller.current?.abort(); };
-  }, []);
+  }, [ownerId]);
 
   async function handleOpenPosition() {
-    if (inFlight.current || confirmed) return;
+    if (inFlight.current || confirmed || storageBlocked || retryAfter.blocked()) return;
     if (!intent.current) {
       const amount = Number(quoteAmount), stop = Number(stopLossPct), target = Number(takeProfitPct);
       if (![amount, stop, target].every(Number.isFinite) || amount <= 0 || amount > 1_000_000 ||
@@ -58,6 +82,12 @@ export default function PaperOpenForm({ onClose, onRecorded }: PaperOpenFormProp
       intent.current = { operation_id: crypto.randomUUID(), pair, side, quoteAmount: amount, stopLossPct: stop, takeProfitPct: target };
     }
     const operation = intent.current;
+    try { rememberPaperOpen(ownerId, operation); }
+    catch {
+      setStorageBlocked(true);
+      setMessage('Reprise locale indisponible. Aucun POST envoyé : conserve cette intention avant de réessayer.');
+      return;
+    }
     inFlight.current = true;
     setPending(true);
     setMessage(null);
@@ -67,13 +97,15 @@ export default function PaperOpenForm({ onClose, onRecorded }: PaperOpenFormProp
     try {
       const response = await fetch('/api/paper/trades', { method: 'POST', cache: 'no-store',
         headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(operation), signal: request.signal });
+      if (mounted.current) retryAfter.observe(response);
       const body = await response.json();
-      if (!mounted.current) return;
+      if (!mounted.current || (confirmSession && !confirmSession())) return;
       if (request.signal.aborted) throw new Error('unconfirmed');
       if (!response.ok) {
         // Only an explicit no-execution receipt permits changing this intent.
         if (body?.success === false && body.operation_id === operation.operation_id &&
             body.state === 'not_executed' && body.audit_status === 'not_recorded') {
+          rememberPaperOpen(ownerId, null);
           intent.current = null;
           setUncertain(false);
           setMessage('Position non ouverte. Vérifie tes paramètres ou réessaie plus tard.');
@@ -82,6 +114,7 @@ export default function PaperOpenForm({ onClose, onRecorded }: PaperOpenFormProp
         throw new Error('unconfirmed');
       }
       parsePaperReceipt(body, operation.operation_id);
+      rememberPaperOpen(ownerId, null);
       setUncertain(false);
       setConfirmed(true);
       setMessage('Position simulée enregistrée. Actualisation de l’historique…');
@@ -98,7 +131,7 @@ export default function PaperOpenForm({ onClose, onRecorded }: PaperOpenFormProp
   }
 
   return (
-    <Card data-testid="paper-open-form">
+    <Card data-testid="paper-open-form" data-retry-delay={retryAfter.retry?.delay ?? ''} data-retry-not-before={retryAfter.retry?.notBefore ?? ''} data-retry-received-at={retryAfter.retry?.receivedAt ?? ''}>
       <CardContent className="p-5 space-y-4">
         <form className="space-y-4" onSubmit={(event) => { event.preventDefault(); void handleOpenPosition(); }}>
         <div className="flex items-center justify-between">
@@ -150,11 +183,12 @@ export default function PaperOpenForm({ onClose, onRecorded }: PaperOpenFormProp
           Capital fictif, aucun ordre réel. Choisis un stop et un objectif au moins 1,5 fois supérieur au stop.
         </p>
         {message && <p role={confirmed ? 'status' : 'alert'} className="break-words text-sm text-amber-200">{message}</p>}
+        {retryAfter.waiting && <p role="status" className="text-sm text-amber-200">Limite temporaire. Patiente avant de vérifier manuellement. Aucune relance automatique.</p>}
         <div className="flex flex-col justify-end gap-2 sm:flex-row">
           <Button
             variant="primary"
             type="submit"
-            disabled={pending || confirmed}
+            disabled={pending || confirmed || storageBlocked || retryAfter.waiting}
             data-testid="paper-open-submit"
           >
             {pending ? 'Vérification en cours…' : confirmed ? 'Position enregistrée' : uncertain ? 'Vérifier cette ouverture' : 'Ouvrir la position simulée'}

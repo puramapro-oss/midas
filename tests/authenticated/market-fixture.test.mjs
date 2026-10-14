@@ -12,5 +12,6 @@ test('synthetic raw fixture is closed, contiguous, bounded and explicit about fa
   url.searchParams.set('limit', '1001'); assert.equal(market.marketFixture(url, now).status, 400);
   const quote = new URL('https://api.binance.com/api/v3/aggTrades?symbol=BTCUSDT&limit=1');
   assert.equal(market.marketFixture(quote, now).body[0].T, now);
+  assert.equal(market.marketFixture(quote, now, 'malformed_quote').body[0].p, 'not-a-price');
   assert.ok(market.marketFixture(quote, now, 'stale').body[0].T < now - 120000);
 });

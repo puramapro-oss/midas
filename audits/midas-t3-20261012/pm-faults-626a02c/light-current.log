@@ -1,0 +1,430 @@
+TAP version 13
+# Subtest: catalog is immutable, unique and covers all 25 assigned continuations
+ok 1 - catalog is immutable, unique and covers all 25 assigned continuations
+  ---
+  duration_ms: 0.695958
+  type: 'test'
+  ...
+# Subtest: missing adapter is PRECONDITION_NOT_READY before any preparation
+ok 2 - missing adapter is PRECONDITION_NOT_READY before any preparation
+  ---
+  duration_ms: 0.411125
+  type: 'test'
+  ...
+# Subtest: Retry-After "2" is bounded or rejected
+ok 3 - Retry-After "2" is bounded or rejected
+  ---
+  duration_ms: 0.110417
+  type: 'test'
+  ...
+# Subtest: Retry-After "0" is bounded or rejected
+ok 4 - Retry-After "0" is bounded or rejected
+  ---
+  duration_ms: 0.062041
+  type: 'test'
+  ...
+# Subtest: Retry-After "999999999999999999999999999999999999" is bounded or rejected
+ok 5 - Retry-After "999999999999999999999999999999999999" is bounded or rejected
+  ---
+  duration_ms: 0.03675
+  type: 'test'
+  ...
+# Subtest: Retry-After "Wed, 14 Oct 2026 12:00:02 GMT" is bounded or rejected
+ok 6 - Retry-After "Wed, 14 Oct 2026 12:00:02 GMT" is bounded or rejected
+  ---
+  duration_ms: 0.595125
+  type: 'test'
+  ...
+# Subtest: Retry-After "Wed, 14 Oct 2026 11:59:00 GMT" is bounded or rejected
+ok 7 - Retry-After "Wed, 14 Oct 2026 11:59:00 GMT" is bounded or rejected
+  ---
+  duration_ms: 0.092875
+  type: 'test'
+  ...
+# Subtest: Retry-After "Wed, 14 Oct 2026 12:10:00 GMT" is bounded or rejected
+ok 8 - Retry-After "Wed, 14 Oct 2026 12:10:00 GMT" is bounded or rejected
+  ---
+  duration_ms: 0.04425
+  type: 'test'
+  ...
+# Subtest: Retry-After "-1" is bounded or rejected
+ok 9 - Retry-After "-1" is bounded or rejected
+  ---
+  duration_ms: 0.047708
+  type: 'test'
+  ...
+# Subtest: Retry-After "1.5" is bounded or rejected
+ok 10 - Retry-After "1.5" is bounded or rejected
+  ---
+  duration_ms: 0.077417
+  type: 'test'
+  ...
+# Subtest: Retry-After "Infinity" is bounded or rejected
+ok 11 - Retry-After "Infinity" is bounded or rejected
+  ---
+  duration_ms: 0.039875
+  type: 'test'
+  ...
+# Subtest: Retry-After "1e3" is bounded or rejected
+ok 12 - Retry-After "1e3" is bounded or rejected
+  ---
+  duration_ms: 0.028708
+  type: 'test'
+  ...
+# Subtest: Retry-After "" is bounded or rejected
+ok 13 - Retry-After "" is bounded or rejected
+  ---
+  duration_ms: 0.021625
+  type: 'test'
+  ...
+# Subtest: Retry-After null is bounded or rejected
+ok 14 - Retry-After null is bounded or rejected
+  ---
+  duration_ms: 0.022208
+  type: 'test'
+  ...
+# Subtest: Retry-After "Tue, 14 Oct 2026 12:00:02 GMT" is bounded or rejected
+ok 15 - Retry-After "Tue, 14 Oct 2026 12:00:02 GMT" is bounded or rejected
+  ---
+  duration_ms: 0.024083
+  type: 'test'
+  ...
+# Subtest: Retry-After requires an explicit positive safe bound
+ok 16 - Retry-After requires an explicit positive safe bound
+  ---
+  duration_ms: 2.366125
+  type: 'test'
+  ...
+# Subtest: unknown retains identity and verified total; unavailable cannot become zero
+ok 17 - unknown retains identity and verified total; unavailable cannot become zero
+  ---
+  duration_ms: 0.528042
+  type: 'test'
+  ...
+# Subtest: refusal permits one blocked audit, never execution or quota consumption
+ok 18 - refusal permits one blocked audit, never execution or quota consumption
+  ---
+  duration_ms: 0.643583
+  type: 'test'
+  ...
+# Subtest: F01 committed open and close preserve ledger and charge each fee once
+ok 19 - F01 committed open and close preserve ledger and charge each fee once
+  ---
+  duration_ms: 0.484875
+  type: 'test'
+  ...
+# Subtest: open assertion rejects second trade
+ok 20 - open assertion rejects second trade
+  ---
+  duration_ms: 0.102458
+  type: 'test'
+  ...
+# Subtest: open assertion rejects duplicate intent
+ok 21 - open assertion rejects duplicate intent
+  ---
+  duration_ms: 0.075708
+  type: 'test'
+  ...
+# Subtest: open assertion rejects duplicate business audit
+ok 22 - open assertion rejects duplicate business audit
+  ---
+  duration_ms: 0.071959
+  type: 'test'
+  ...
+# Subtest: open assertion rejects second quota charge
+ok 23 - open assertion rejects second quota charge
+  ---
+  duration_ms: 0.068042
+  type: 'test'
+  ...
+# Subtest: open assertion rejects missing quota charge
+ok 24 - open assertion rejects missing quota charge
+  ---
+  duration_ms: 0.054167
+  type: 'test'
+  ...
+# Subtest: open assertion rejects wrong fees
+ok 25 - open assertion rejects wrong fees
+  ---
+  duration_ms: 0.066833
+  type: 'test'
+  ...
+# Subtest: open assertion rejects changed input
+ok 26 - open assertion rejects changed input
+  ---
+  duration_ms: 0.132708
+  type: 'test'
+  ...
+# Subtest: open assertion rejects wrong receipt identity
+ok 27 - open assertion rejects wrong receipt identity
+  ---
+  duration_ms: 0.069042
+  type: 'test'
+  ...
+# Subtest: open assertion rejects history mutation
+ok 28 - open assertion rejects history mutation
+  ---
+  duration_ms: 0.077875
+  type: 'test'
+  ...
+# Subtest: open assertion rejects foreign audit
+ok 29 - open assertion rejects foreign audit
+  ---
+  duration_ms: 0.140083
+  type: 'test'
+  ...
+# Subtest: open assertion rejects different settings
+ok 30 - open assertion rejects different settings
+  ---
+  duration_ms: 0.097417
+  type: 'test'
+  ...
+# Subtest: close assertion rejects fee twice
+ok 31 - close assertion rejects fee twice
+  ---
+  duration_ms: 0.139667
+  type: 'test'
+  ...
+# Subtest: close assertion rejects net mislabeled gross
+ok 32 - close assertion rejects net mislabeled gross
+  ---
+  duration_ms: 0.092583
+  type: 'test'
+  ...
+# Subtest: close assertion rejects opening receipt changed
+ok 33 - close assertion rejects opening receipt changed
+  ---
+  duration_ms: 0.176042
+  type: 'test'
+  ...
+# Subtest: close assertion rejects extra close audit
+ok 34 - close assertion rejects extra close audit
+  ---
+  duration_ms: 0.087917
+  type: 'test'
+  ...
+# Subtest: close assertion rejects extra quota
+ok 35 - close assertion rejects extra quota
+  ---
+  duration_ms: 0.065666
+  type: 'test'
+  ...
+# Subtest: close assertion rejects foreign close
+ok 36 - close assertion rejects foreign close
+  ---
+  duration_ms: 0.055333
+  type: 'test'
+  ...
+# Subtest: recovery is the same POST and durable identity owned by A
+ok 37 - recovery is the same POST and durable identity owned by A
+  ---
+  duration_ms: 0.205041
+  type: 'test'
+  ...
+# Subtest: a recovered HTTP receipt must exactly match SQL and the active owner
+ok 38 - a recovered HTTP receipt must exactly match SQL and the active owner
+  ---
+  duration_ms: 0.249541
+  type: 'test'
+  ...
+# Subtest: late open after switch_to_b requires delivered POST and isolated A
+ok 39 - late open after switch_to_b requires delivered POST and isolated A
+  ---
+  duration_ms: 0.47425
+  type: 'test'
+  ...
+# Subtest: late open after expire_without_refresh requires delivered POST and isolated A
+ok 40 - late open after expire_without_refresh requires delivered POST and isolated A
+  ---
+  duration_ms: 0.303667
+  type: 'test'
+  ...
+# Subtest: late close after switch_to_b requires delivered POST and isolated A
+ok 41 - late close after switch_to_b requires delivered POST and isolated A
+  ---
+  duration_ms: 0.393958
+  type: 'test'
+  ...
+# Subtest: late close after expire_without_refresh requires delivered POST and isolated A
+ok 42 - late close after expire_without_refresh requires delivered POST and isolated A
+  ---
+  duration_ms: 0.369541
+  type: 'test'
+  ...
+# Subtest: fixture DDL scopes faults to user plus operation or trade, and compiles a terminated block
+ok 43 - fixture DDL scopes faults to user plus operation or trade, and compiles a terminated block
+  ---
+  duration_ms: 0.491042
+  type: 'test'
+  ...
+# Subtest: database guard rejects remote, inherited SSL, wrong DB or a caller transaction before any DDL
+ok 44 - database guard rejects remote, inherited SSL, wrong DB or a caller transaction before any DDL
+  ---
+  duration_ms: 0.728958
+  type: 'test'
+  ...
+# Subtest: snapshots require an account and preserve complete receipts, audits and quota
+ok 45 - snapshots require an account and preserve complete receipts, audits and quota
+  ---
+  duration_ms: 0.305833
+  type: 'test'
+  ...
+# Subtest: fixture open_audit commits before HTTP callback and restores after
+ok 46 - fixture open_audit commits before HTTP callback and restores after
+  ---
+  duration_ms: 0.162833
+  type: 'test'
+  ...
+# Subtest: fixture open_receipt commits before HTTP callback and restores after
+ok 47 - fixture open_receipt commits before HTTP callback and restores after
+  ---
+  duration_ms: 0.107291
+  type: 'test'
+  ...
+# Subtest: fixture close_audit commits before HTTP callback and restores after
+ok 48 - fixture close_audit commits before HTTP callback and restores after
+  ---
+  duration_ms: 0.426541
+  type: 'test'
+  ...
+# Subtest: callback failure always cleans up and cannot become a PASS
+ok 49 - callback failure always cleans up and cannot become a PASS
+  ---
+  duration_ms: 0.283291
+  type: 'test'
+  ...
+# Subtest: partial ledger mutation is rejected even when the HTTP callback completes
+ok 50 - partial ledger mutation is rejected even when the HTTP callback completes
+  ---
+  duration_ms: 0.320792
+  type: 'test'
+  ...
+# Subtest: ddlFailure reconciles catalog before cleanup and retains the failure
+ok 51 - ddlFailure reconciles catalog before cleanup and retains the failure
+  ---
+  duration_ms: 0.106375
+  type: 'test'
+  ...
+# Subtest: lostCommit reconciles catalog before cleanup and retains the failure
+ok 52 - lostCommit reconciles catalog before cleanup and retains the failure
+  ---
+  duration_ms: 0.071
+  type: 'test'
+  ...
+# Subtest: failed cleanup is explicit, with both causes retained
+ok 53 - failed cleanup is explicit, with both causes retained
+  ---
+  duration_ms: 0.099375
+  type: 'test'
+  ...
+# Subtest: adapter lifecycle PM04_open_stale_quote_recovery
+ok 54 - adapter lifecycle PM04_open_stale_quote_recovery
+  ---
+  duration_ms: 0.328667
+  type: 'test'
+  ...
+# Subtest: adapter lifecycle PM04_open_malformed_quote_recovery
+ok 55 - adapter lifecycle PM04_open_malformed_quote_recovery
+  ---
+  duration_ms: 0.118666
+  type: 'test'
+  ...
+# Subtest: adapter lifecycle PM04_open_missing_crash_history_recovery
+ok 56 - adapter lifecycle PM04_open_missing_crash_history_recovery
+  ---
+  duration_ms: 0.103375
+  type: 'test'
+  ...
+# Subtest: adapter lifecycle PM04_open_401_committed_recovery
+ok 57 - adapter lifecycle PM04_open_401_committed_recovery
+  ---
+  duration_ms: 0.095375
+  type: 'test'
+  ...
+# Subtest: adapter lifecycle PM04_open_403_committed_recovery
+ok 58 - adapter lifecycle PM04_open_403_committed_recovery
+  ---
+  duration_ms: 0.091041
+  type: 'test'
+  ...
+# Subtest: adapter lifecycle PM04_open_429_committed_recovery
+ok 59 - adapter lifecycle PM04_open_429_committed_recovery
+  ---
+  duration_ms: 0.086166
+  type: 'test'
+  ...
+# Subtest: adapter lifecycle PM04_open_500_committed_recovery
+ok 60 - adapter lifecycle PM04_open_500_committed_recovery
+  ---
+  duration_ms: 0.076584
+  type: 'test'
+  ...
+# Subtest: adapter lifecycle PM04_open_timeout_committed_recovery
+ok 61 - adapter lifecycle PM04_open_timeout_committed_recovery
+  ---
+  duration_ms: 0.089459
+  type: 'test'
+  ...
+# Subtest: adapter lifecycle PM04_open_malformed_committed_recovery
+ok 62 - adapter lifecycle PM04_open_malformed_committed_recovery
+  ---
+  duration_ms: 0.091417
+  type: 'test'
+  ...
+# Subtest: adapter lifecycle PM04_close_401_committed_recovery
+ok 63 - adapter lifecycle PM04_close_401_committed_recovery
+  ---
+  duration_ms: 0.147625
+  type: 'test'
+  ...
+# Subtest: adapter lifecycle PM04_close_403_committed_recovery
+ok 64 - adapter lifecycle PM04_close_403_committed_recovery
+  ---
+  duration_ms: 0.101125
+  type: 'test'
+  ...
+# Subtest: adapter lifecycle PM04_close_429_committed_recovery
+ok 65 - adapter lifecycle PM04_close_429_committed_recovery
+  ---
+  duration_ms: 0.107542
+  type: 'test'
+  ...
+# Subtest: adapter lifecycle PM04_close_500_committed_recovery
+ok 66 - adapter lifecycle PM04_close_500_committed_recovery
+  ---
+  duration_ms: 0.113042
+  type: 'test'
+  ...
+# Subtest: adapter lifecycle PM04_close_timeout_committed_recovery
+ok 67 - adapter lifecycle PM04_close_timeout_committed_recovery
+  ---
+  duration_ms: 0.092875
+  type: 'test'
+  ...
+# Subtest: adapter lifecycle PM04_close_malformed_committed_recovery
+ok 68 - adapter lifecycle PM04_close_malformed_committed_recovery
+  ---
+  duration_ms: 0.067542
+  type: 'test'
+  ...
+# Subtest: a failed observation still removes fault and restores prepared fixture
+ok 69 - a failed observation still removes fault and restores prepared fixture
+  ---
+  duration_ms: 0.124791
+  type: 'test'
+  ...
+# Subtest: Retry-After case cannot silently pass without a declared cap
+ok 70 - Retry-After case cannot silently pass without a declared cap
+  ---
+  duration_ms: 0.051708
+  type: 'test'
+  ...
+1..70
+# tests 70
+# suites 0
+# pass 70
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 62.27875

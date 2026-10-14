@@ -2,7 +2,7 @@ import { readPaperTrades, recordedError, RECORDED_CACHE } from '@/lib/trading/re
 import { recordedPeriod, selectRecordedPeriod, buildRecordedReport } from '@/lib/trading/recorded-report';
 import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
-import { createServerClient } from '@supabase/ssr';
+import { createReadOnlyServerClient as createServerClient } from '@/lib/supabase/request-client';
 
 async function getAuthUser() {
   const cookieStore = await cookies();

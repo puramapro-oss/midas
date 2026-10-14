@@ -1,0 +1,41 @@
+{
+  "at": "2026-10-13T20:28:52.049725+00:00",
+  "scope": "own QA artifacts only, not product test PASS",
+  "pythonAst": "PASS2",
+  "nodeSyntax": "PASS3",
+  "jsonParse": "PASS",
+  "copiedArtifactHashes": "PASS",
+  "boundedSecretPatterns": {
+    "matches": 0,
+    "notExhaustiveSecretAudit": true
+  },
+  "initialHarnessSourceMatchesExecutedHash": true,
+  "executionSubjectBeforeAfter": true,
+  "candidateCleanAndPortsFree": "postflight.json",
+  "requirementsRows": 71,
+  "publicSkippedRemain": 492,
+  "diffCheck": {
+    "fullStagedExit": 2,
+    "warnings": 9,
+    "reason": "Original build logs retained byte-for-byte with progress trailing spaces/CR; artifact hashes match originals",
+    "scopedCommand": [
+      "git",
+      "diff",
+      "--cached",
+      "--check",
+      "--",
+      ".",
+      ":(exclude)audits/midas-t8-20261012/authenticated-998299f/owner-next.log",
+      ":(exclude)audits/midas-t8-20261012/authenticated-998299f/extension-initial-next.log",
+      ":(exclude)audits/midas-t8-20261012/authenticated-998299f/extension-diagnostic-next.log"
+    ],
+    "scopedExit": 0,
+    "stdout": "audits/midas-t8-20261012/authenticated-998299f/extension-diagnostic-next.log:21: trailing whitespace.\n+  Generating static pages using 15 workers (44/176) \naudits/midas-t8-20261012/authenticated-998299f/extension-diagnostic-next.log:22: trailing whitespace.\n+  Generating static pages using 15 workers (88/176) \naudits/midas-t8-20261012/authenticated-998299f/extension-diagnostic-next.log:23: trailing whitespace.\n+  Generating static pages using 15 workers (132/176) \naudits/midas-t8-20261012/authenticated-998299f/extension-initial-next.log:21: trailing whitespace.\n+  Generating static pages using 15 workers (44/176) \naudits/midas-t8-20261012/authenticated-998299f/extension-initial-next.log:22: trailing whitespace.\n+  Generating static pages using 15 workers (88/176) \naudits/midas-t8-20261012/authenticated-998299f/extension-initial-next.log:23: trailing whitespace.\n+  Generating static pages using 15 workers (132/176) \naudits/midas-t8-20261012/authenticated-998299f/owner-next.log:21: trailing whitespace.\n+  Generating static pages using 15 workers (44/176) \naudits/midas-t8-20261012/authenticated-998299f/owner-next.log:22: trailing whitespace.\n+  Generating static pages using 15 workers (88/176) \naudits/midas-t8-20261012/authenticated-998299f/owner-next.log:23: trailing whitespace.\n+  Generating static pages using 15 workers (132/176) \n"
+  },
+  "metadataValidationCorrection": "First inline checker stopped at KeyError file: owner manifest uses path, other manifests use file. Corrected checker supports both. No product rerun or product change.",
+  "graph": "ATTEMPTED_NOT_CERTIFIED: see gitnexus-detect-changes.json",
+  "stagedOwnership": {
+    "paths": 59,
+    "onlyOwnAuditAndContinuity": true
+  }
+}

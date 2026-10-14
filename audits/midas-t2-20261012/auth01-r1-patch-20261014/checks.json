@@ -1,0 +1,22 @@
+[
+  {
+    "name": "lint-page",
+    "command": [
+      "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+      "node_modules/eslint/bin/eslint.js",
+      "--stdin",
+      "--stdin-filename",
+      "src/app/login/page.tsx"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "syntax-test",
+    "command": [
+      "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+      "--check",
+      "audits/midas-t2-20261012/auth01-r1-patch-20261014/acceptance.test.mjs"
+    ],
+    "exit_code": 0
+  }
+]

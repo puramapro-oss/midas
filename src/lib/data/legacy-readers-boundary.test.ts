@@ -17,7 +17,7 @@ test('T5 legacy readers: refusal, unknown, schema, freshness, identity and cover
   const y = await import('./youtube.ts');
   const w = await import('./whale-alert.ts');
   const c = await import('./coinmarketcal.ts');
-  const readers = [() => p.fetchTickers(), () => d.fetchDuneResults(1), () => n.fetchCryptoNews(), () => g.fetchCryptoTrends(), () => r.getHotPosts('bitcoin'), () => y.getTrendingCryptoVideos(), () => w.getRecentTransactions()];
+  const readers = [() => p.fetchTickers(), () => d.fetchDuneResults(1), () => n.fetchCryptoNews(), () => g.fetchCryptoTrends(), () => r.getHotPosts('bitcoin'), () => y.getTrendingCryptoVideos()];
   for (const status of [403, 202]) await t.test(`all active readers preserve HTTP ${status}`, async () => {
     responder = () => new Response(null, { status });
     for (const read of readers) await assert.rejects(read(), (error: ProviderReadError) => error.state === (status === 202 ? 'unknown' : 'failed') && error.status === status);
@@ -71,12 +71,33 @@ test('T5 legacy readers: refusal, unknown, schema, freshness, identity and cover
     assert.equal((await y.getTrendingCryptoVideos())[0].view_count, 10);
     for (const items of [[], [{ id: 'other', statistics: {} }], [{ id: 'video1', statistics: { viewCount: '-1', likeCount: '0', commentCount: '0' } }]]) { stats = { items }; await assert.rejects(y.getTrendingCryptoVideos()); }
   });
-  await t.test('Whale: incomplete cursor unknown; duplicates do not double flows', async () => {
-    const tx = { id: '1', hash: 'synthetic', blockchain: 'bitcoin', symbol: 'btc', transaction_type: 'transfer', from: { owner_type: 'unknown' }, to: { owner_type: 'exchange' }, timestamp: Math.floor(Date.now() / 1000), amount: 1, amount_usd: 100000 };
-    responder = () => Response.json({ result: 'success', count: 2, cursor: '', transactions: [tx, tx] });
-    const values = await w.getRecentTransactions(); assert.equal(values.length, 1); assert.equal(w.analyzeExchangeFlows(values).inflows_usd, 100000);
-    responder = () => Response.json({ result: 'success', count: 1, cursor: 'next', transactions: [tx] }); await assert.rejects(w.getRecentTransactions(), (e: ProviderReadError) => e.state === 'unknown');
-    responder = () => Response.json({ result: 'success', count: 1, cursor: '', transactions: [{ ...tx, amount_usd: -1 }] }); await assert.rejects(w.getRecentTransactions());
+  await t.test('Whale: unqualified contract refuses with absent, placeholder or synthetic credentials', async () => {
+    responder = () => { throw new Error('Whale guard must run before HTTP'); };
+    const before = calls;
+    for (const key of [undefined, 'YOUR_API_KEY', 'synthetic-reader-test']) {
+      if (key === undefined) delete process.env.WHALE_ALERT_API_KEY;
+      else process.env.WHALE_ALERT_API_KEY = key;
+      for (const minimum of [undefined, 0, 250_000]) {
+        await assert.rejects(w.getRecentTransactions(minimum), (e: ProviderReadError) => {
+          assert.equal(e.message, 'Provider read failed: contract_not_requalified');
+          assert.equal(e.state, 'failed'); assert.equal(e.status, 0);
+          assert.deepEqual(e.phases, ['failed']); assert.equal(e.retryAfterMs, undefined);
+          return true;
+        });
+      }
+    }
+    assert.equal(calls, before);
+  });
+  await t.test('Whale: local flow analysis still deduplicates and rejects invalid observations', () => {
+    const tx = { id: '1', hash: 'synthetic', blockchain: 'bitcoin', symbol: 'btc', transaction_type: 'transfer' as const,
+      from_address: 'synthetic-from', from_owner: '', from_owner_type: 'unknown' as const,
+      to_address: 'synthetic-to', to_owner: 'Synthetic exchange', to_owner_type: 'exchange' as const,
+      timestamp: Math.floor(Date.now() / 1000), amount: 1, amount_usd: 100000 };
+    const result = w.analyzeExchangeFlows([tx, tx]);
+    assert.equal(result.transaction_count, 1); assert.equal(result.inflows_usd, 100000);
+    assert.throws(() => w.analyzeExchangeFlows([tx, { ...tx, amount_usd: 200000 }]));
+    assert.throws(() => w.analyzeExchangeFlows([{ ...tx, amount_usd: -1 }]));
+    assert.throws(() => w.analyzeExchangeFlows([{ ...tx, timestamp: 1 }]));
   });
   await t.test('429 cooldown is shared, never retried immediately or called success', async () => {
     responder = () => new Response(null, { status: 429, headers: { 'Retry-After': '60' } });

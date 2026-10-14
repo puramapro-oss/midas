@@ -1,0 +1,10 @@
+{
+  "command": [
+    "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+    "node_modules/eslint/bin/eslint.js",
+    "audits/midas-t3-20261012/pm-faults-626a02c/cases.mjs",
+    "audits/midas-t3-20261012/pm-faults-626a02c/cases.test.mjs",
+    "audits/midas-t3-20261012/pm-faults-626a02c/rollback-fixture.mjs"
+  ],
+  "exit_code": 1
+}

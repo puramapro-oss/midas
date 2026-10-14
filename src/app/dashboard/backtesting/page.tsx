@@ -17,6 +17,21 @@ import {
   tpOptions,
 } from './constants';
 
+const metricWarnings: Record<string, string> = {
+  annualization_assumes_uncorrelated_returns: 'Les ratios annualisés supposent des rendements non corrélés dans le temps.',
+  simulated_fees_and_slippage: 'Les frais et le glissement de prix sont simulés, pas des coûts d’exécution observés.',
+  stop_before_target_if_intrabar_order_unknown: 'Si stop et objectif sont touchés dans la même bougie sans ordre connu, le stop est appliqué en premier.',
+  trailing_extremes_apply_next_bar: 'Les nouveaux extrêmes du stop suiveur ne s’appliquent qu’à la bougie suivante.',
+  final_position_forced_closed: 'Toute position encore ouverte est clôturée artificiellement à la fin de la période.',
+  historical_simulation_not_future_guarantee: 'Cette simulation historique ne garantit aucun résultat futur.',
+  no_closed_trades: 'Aucune transaction clôturée : les statistiques de transactions ne sont pas disponibles.',
+  short_history_less_than_30_days: 'Historique inférieur à 30 jours : les ratios annualisés sont peu représentatifs.',
+  invalid_or_irregular_equity: 'Courbe de capital invalide ou irrégulière : certains ratios ne sont pas calculables.',
+  sharpe_undefined: 'Ratio de Sharpe indéfini avec ces observations.',
+  sortino_undefined: 'Ratio de Sortino indéfini avec ces observations.',
+  profit_factor_undefined: 'Facteur de profit indéfini avec ces observations.',
+};
+
 export default function BacktestingPage() {
   const { profile, loading: authLoading } = useAuth();
   const [pair, setPair] = useState('BTC/USDT');
@@ -207,7 +222,7 @@ export default function BacktestingPage() {
       {result && <div className="space-y-2 text-sm text-white/70 break-words" role="status">
         <p>Source : {result.market_data_source}. Couverture complète : {result.coverage.candles} bougies de 4 h, dont {result.coverage.warmup_candles} de préparation. Fenêtre UTC du {new Date(result.coverage.first_open_time).toLocaleString('fr-FR', { timeZone: 'UTC' })} au {new Date(result.coverage.end_exclusive).toLocaleString('fr-FR', { timeZone: 'UTC' })} (fin exclue).</p>
         <p>Hypothèses : exécution à l’ouverture suivante, stop prioritaire si stop et objectif sont touchés, frais et glissement simulés, position finale clôturée. Valorisation en fin de bougie ; rendements mensuels réalisés, mois sans clôture omis.</p>
-        {result.result.summary.metric_warnings.map((warning, index) => <p key={index}>{warning}</p>)}
+        {result.result.summary.metric_warnings.map((warning, index) => <p key={index}>{Object.hasOwn(metricWarnings, warning) ? metricWarnings[warning] : `Limite statistique non reconnue : ${warning}`}</p>)}
       </div>}
       <BacktestResults result={result?.result.summary ?? null} />
     </div>

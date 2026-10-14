@@ -1,0 +1,42 @@
+{
+  "at": "2026-10-13T20:22:09.564888+00:00",
+  "baseline": "fee8c02f6f265bea819c5b1cd5a96ba02ba47f56",
+  "allocationBase": "626a02c065a9d675130a9075d64363fb38e76d90",
+  "latestCandidate": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+  "threeInitialProductBlobsEqual626and998": true,
+  "productAfter": {
+    "src/lib/trading/backtest-client.ts": "c2a7cf24c11cf23212826ec74af1022e8009f72f6a6ccd505c87a6889dbc423e",
+    "src/lib/trading/backtest-contract.ts": "ca57a8a20a966871edeadb9c12c2cbae95f7564f120a76238f8cde1436303cca",
+    "src/app/api/backtest/run/route.ts": "e97e1fc24e8be759730d39c4056954a97e10e2c4ae7e9dc34960b348b317e3dc"
+  },
+  "dependencyInputs": {
+    "audits/midas-t4-20261012/source-loader.mjs": {
+      "local": "df0f493b20ae8f07bb9a03eeab84ab3e43dd1d0d6708a95b2963b9576499c555",
+      "candidate998": "df0f493b20ae8f07bb9a03eeab84ab3e43dd1d0d6708a95b2963b9576499c555",
+      "equal": true
+    },
+    "audits/midas-t4-20261012/positive-backtest-c6d1764/fixture.json": {
+      "local": "eaa71f9676b0ec80c29fbedbbbbef7835606eecd2001d585e1ac1ccd47b770ba",
+      "candidate998": "eaa71f9676b0ec80c29fbedbbbbef7835606eecd2001d585e1ac1ccd47b770ba",
+      "equal": true
+    },
+    "audits/midas-t4-20261012/positive-backtest-c6d1764/actual-backtest.json": {
+      "local": "63b042457fb533b4e18415787bda064150ae546e477bd2efa6b01c4b5fbf6ccc",
+      "candidate998": "63b042457fb533b4e18415787bda064150ae546e477bd2efa6b01c4b5fbf6ccc",
+      "equal": true
+    },
+    "audits/midas-t4-20261012/positive-backtest-c6d1764/history-response.mjs": {
+      "local": "8028462c7496fab97662483272cfd62e7c221331263c89c551afffc6216829d4",
+      "candidate998": "8028462c7496fab97662483272cfd62e7c221331263c89c551afffc6216829d4",
+      "equal": true
+    },
+    "src/lib/trading/backtest-api.test.ts": {
+      "local": "74c072f5e98da219b3f931ede1a75b2f6c2a29284d1a095752a61806ca671f47",
+      "candidate998": "74c072f5e98da219b3f931ede1a75b2f6c2a29284d1a095752a61806ca671f47",
+      "equal": true
+    }
+  },
+  "preservedUntracked": 23,
+  "positivePackRerun": false,
+  "heavyTests": false
+}

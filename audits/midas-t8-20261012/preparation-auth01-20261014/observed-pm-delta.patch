@@ -1,0 +1,26 @@
+--- T3-26f551a/cases.mjs
++++ T1-WIP-observed/cases.mjs
+@@ -250 +250 @@
+-  return withRollbackFixture({ admin: context.backend.admin, disposable: pm.disposableDatabase,
++  return withRollbackFixture({ admin: context.backend.admin, disposable: pm.disposableDatabase, expectedDatabase: pm.expectedDatabase,
+--- T3-26f551a/rollback-fixture.mjs
++++ T1-WIP-observed/rollback-fixture.mjs
+@@ -35 +35 @@
+-export async function assertDisposableDatabase(admin, disposable) {
++export async function assertDisposableDatabase(admin, disposable, expectedDatabase = 'midas_ci') {
+@@ -39 +39,2 @@
+-  assert.equal(p.database, 'midas_ci', 'Only midas_ci is authorized');
++  assert.ok(['midas_ci', 'midas_auth_t1'].includes(expectedDatabase), 'Only the two fixed disposable runners are authorized');
++  assert.equal(p.database, expectedDatabase, 'Exact disposable runner database required');
+@@ -48 +49 @@
+-    result = await admin.query(`SELECT current_database() AS database, inet_server_addr()::text AS host,
++    result = await admin.query(`SELECT current_database() AS database, host(inet_server_addr()) AS host,
+@@ -53 +54 @@
+-  assert.equal(db?.database, 'midas_ci');
++  assert.equal(db?.database, expectedDatabase);
+@@ -91 +92 @@
+-export async function withRollbackFixture({ admin, disposable, ...target }, exercise) {
++export async function withRollbackFixture({ admin, disposable, expectedDatabase = 'midas_ci', ...target }, exercise) {
+@@ -95 +96 @@
+-  await assertDisposableDatabase(admin, disposable);
++  await assertDisposableDatabase(admin, disposable, expectedDatabase);

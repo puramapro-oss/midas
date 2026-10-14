@@ -1,0 +1,18 @@
+{
+  "source": "/private/tmp/midas-auth-local-GDu7fT",
+  "imported": {
+    "report.json": "a18f578b441f95f1d5b11956da0e54a4c5f32beb8fd80a936f4d7396ee428004",
+    "next.log": "aa0554a93f1de0a664d3ff9868da110ad1e495f1369696476186013b7f173154",
+    "chromium-paper-390.png": "bc683337926cd6669db2da3334263ce6656014235590a8abc6db22064575d82f",
+    "chromium-paper.png": "cc22f0ca2b2b84b18f7586b66b13d85c333f4105924556ad588caf3afa43be49",
+    "chromium-positive-backtest.png": "d4ea8cabee1b6e0d273fca2b0e5d0afcecc49f02722d30a088e1cfd37cc4f1ec",
+    "webkit-failure.png": "a5deafb22130117a3267f07e273ecf7f8d2e3f04ba359de4a0684fe58c26ba5f",
+    "webkit-paper-390.png": "886dad016d149ffe0d2fd8e92ae5ba9f7d674ee1f139806b79f17dae3556f119",
+    "webkit-paper.png": "e9a47a771266d9526c360e0a278b9b5417bded2a1fea13f7ef8cf77d29b4bdb8",
+    "webkit-positive-backtest.png": "e504ad04a37deaa65a1b008f383b97f57955071d976641aa606ba9c4078a67be"
+  },
+  "sha": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+  "dirty": true,
+  "passed": false,
+  "provenance": "LOCAL_PRECOMMIT_CONTENT_NOT_FUTURE_SHA_EXECUTION"
+}

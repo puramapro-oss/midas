@@ -1,0 +1,27 @@
+{
+  "timestamp": "2026-10-13T23:43:49.912138+00:00",
+  "t1_head": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+  "targets": {
+    "src/lib/data/whale-alert.ts": {
+      "working_tree": "7eba2c3a226cbfe2ce422e1eb5adbbda0b8453344e5c609ce84cd1d20d95b6d1",
+      "index": "7eba2c3a226cbfe2ce422e1eb5adbbda0b8453344e5c609ce84cd1d20d95b6d1",
+      "head": "7eba2c3a226cbfe2ce422e1eb5adbbda0b8453344e5c609ce84cd1d20d95b6d1",
+      "equal_preparation_base": true
+    },
+    "src/lib/data/legacy-readers-boundary.test.ts": {
+      "working_tree": "e2d45fba85ee668bc41c2c9e4c2e0406a71c837cdb3fa7fdda6bf2416fbddd15",
+      "index": "e2d45fba85ee668bc41c2c9e4c2e0406a71c837cdb3fa7fdda6bf2416fbddd15",
+      "head": "e2d45fba85ee668bc41c2c9e4c2e0406a71c837cdb3fa7fdda6bf2416fbddd15",
+      "equal_preparation_base": true
+    }
+  },
+  "authority": {
+    "AGENTS.md": "7957d73c2153688abbec7522c2d3c614d2793898c834a08ec3334aaa2e66de07",
+    "POLITIQUE-GLOBALE.md": "6efa04c45fa62cf5395ce4301fd077dda7c2a6b4550dde37d21229b34a0034ea",
+    "midas/OWNERSHIP-MIDAS-T1-20261012.md": "c0e480a2ed7886defd29a2adcfa3f89fa3b8f1c85b6097e9744c47e66a0f8918",
+    ".coord/handoffs/MIDAS-T1-20261012/T1.md": "448b7b9ae8fb45f8951ecf57f14ee49282ead17566e51ede1ee03bc1b94069e2",
+    ".coord/handoffs/MIDAS-T1-20261012/T1-LOTS-626a02c.md": "cc7e9d53de3cd907c96f7cb366c8fa57664e876e5753f4522157f87c895b5cbe"
+  },
+  "t5_status": "?? audits/midas-t5-20261012/whale-guard-998299f/\n",
+  "t1_target_status": ""
+}

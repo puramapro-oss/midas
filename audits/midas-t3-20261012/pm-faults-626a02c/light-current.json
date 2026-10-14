@@ -1,0 +1,10 @@
+{
+  "command": [
+    "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+    "--test",
+    "--test-reporter=tap",
+    "audits/midas-t3-20261012/pm-faults-626a02c/cases.test.mjs"
+  ],
+  "exit_code": 0,
+  "time": "2026-10-13T20:21:32.057206+00:00"
+}

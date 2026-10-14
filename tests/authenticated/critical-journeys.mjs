@@ -6,6 +6,7 @@ import positiveFixture from '../../audits/midas-t4-20261012/positive-backtest-c6
 import positiveExpected from '../../audits/midas-t4-20261012/positive-backtest-c6d1764/expected.json' with { type: 'json' };
 import { runPositiveBacktestOnExistingPage } from '../../audits/midas-t4-20261012/positive-backtest-c6d1764/browser-recipe.mjs';
 import { incompleteCloseRegression } from './incomplete-close-regression.mjs';
+import { runBT03UpstreamRecovery, runBT04LateParameters } from '../../audits/midas-t4-20261012/bt-faults-626a02c/cases.mjs';
 const base = 'https://127.0.0.1:4612';
 const round8 = value => Math.round(value * 1e8) / 1e8;
 
@@ -93,9 +94,10 @@ export async function criticalJourneys({ page, backend, fixtures, redis, row, ca
   row.critical.incompleteClose = await incompleteCloseRegression({ page, fixtures, barrier, tradeId: receipt.trade_id, sql });
   checks.push('incomplete_http200_close_unknown_no_toast_sql_open_authenticated_reread');
   await page.goto(base + '/dashboard/paper');
-  await expect(page.getByTestId('paper-close-' + receipt.trade_id)).toBeEnabled();
+  await expect(page.getByTestId('paper-close-' + receipt.trade_id)).toBeDisabled();
+  await expect(page.getByTestId('paper-reconcile-' + receipt.trade_id)).toBeEnabled();
   const closedResponse = page.waitForResponse(r => r.url().endsWith('/' + receipt.trade_id + '/close'));
-  await page.getByTestId('paper-close-' + receipt.trade_id).click();
+  await page.getByTestId('paper-reconcile-' + receipt.trade_id).click();
   assert.equal((await closedResponse).status(), 200);
   await expect(page.getByText('Clôture simulée confirmée.', { exact: false })).toBeVisible();
   const closed = await sql(); const gross = round8((100 - 100.05) * quantity); const fees = round8(entryFee + round8(100 * quantity * .001));
@@ -199,6 +201,8 @@ export async function criticalJourneys({ page, backend, fixtures, redis, row, ca
     await page.screenshot({ path: path.join(backend.directory, row.browser + '-positive-backtest.png'), fullPage: true });
     checks.push('positive_dca_ui_real_api_independent_t4_oracle_316_17016667_no_paper_mutation');
   } finally { fixtures.mode = 'available'; await page.clock.setSystemTime(new Date()); }
+  await runBT03UpstreamRecovery({ page, backend, fixtures, row, call });
+  await runBT04LateParameters({ page, backend, fixtures, row, call });
   await page.goto(base + '/dashboard/backtesting');
   const accountBacktest = barrier.arm('POST', '/api/backtest/run');
   await page.getByTestId('run-backtest-button').click(); assert.equal((await accountBacktest.held).status, 200);

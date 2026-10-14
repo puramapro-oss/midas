@@ -1,0 +1,128 @@
+{
+  "kind": "ISOLATED_MOCK_REGRESSIONS_NOT_PRODUCT_VALIDATION",
+  "utc_start": "2026-10-13T23:39:02.731Z",
+  "utc_end": "2026-10-13T23:39:02.823Z",
+  "node": "v24.21.0",
+  "typescript": "5.9.3",
+  "audited_head_base": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+  "source_kind": "T1_WORKING_FILES_SNAPSHOT_NOT_COMMITTED_BLOBS",
+  "command": "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node /Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/audits/midas-t6-20261012/consumer-c01-c02-verification-20261014/probe.mjs",
+  "loaded_sources": {
+    "src/lib/ai/scoring.ts": "c9f7b98b3f6b116ff453d3133411b45a0a9b1897af7ac84b2e44a2a1ee75a73e",
+    "src/lib/agents/public-observation.ts": "11af4b9aa8415001f315724899688e6fce2a3362f7d3a09ac342fb7a39d960f6",
+    "src/lib/agents/request-lifetime.ts": "1539e905fbf00840a34791b9a470ab73baf0894948949bab7ad812007fe26852",
+    "src/lib/agents/agent-bus.ts": "7314a3cb413ff0ec425849b7cfbd88640229435a159b5d0a63243ff5397da395",
+    "src/app/api/agents/run/route.ts": "749df247e1b16824cd278f0c6473550575648e303efe34f02d3025451bd21e46"
+  },
+  "cases": [
+    {
+      "id": "C01_PARALLEL_FAILURE_THEN_ABORT_AND_LATE_PUBLICATION",
+      "status": "PASS_PROTECTION_LOCAL_MOCK_ONLY",
+      "expected": 0,
+      "actual": 0,
+      "evidence": {
+        "response_status": 503,
+        "body": {
+          "error": "AGENT_BUS_WRITE_UNCONFIRMED",
+          "publication": "unknown"
+        },
+        "aborted_after_response": true,
+        "events": [
+          {
+            "op": "SET_START",
+            "key": "agent:hb:master",
+            "after_response": false
+          },
+          {
+            "op": "SET_DONE",
+            "key": "agent:hb:master",
+            "after_response": false
+          },
+          {
+            "op": "SET_START",
+            "key": "agent:hb:macro",
+            "after_response": false
+          },
+          {
+            "op": "SET_START",
+            "key": "agent:hb:defi",
+            "after_response": false
+          },
+          {
+            "op": "SET_DONE",
+            "key": "agent:hb:defi",
+            "after_response": true
+          }
+        ]
+      },
+      "local_ms": 30.967749999999995
+    },
+    {
+      "id": "C02_CONTRADICTORY_AVAILABILITY",
+      "status": "PASS_PROTECTION_LOCAL_MOCK_ONLY",
+      "expected": 0,
+      "actual": 0,
+      "evidence": {
+        "input": {
+          "available": true,
+          "availability": "unavailable",
+          "score": 0.4,
+          "signal": "bullish",
+          "confidence": 0.8
+        },
+        "admitted_count": 0,
+        "response_status": 200,
+        "publication": "confirmed",
+        "consensus": {
+          "available": false,
+          "unavailable_reason": "no_admissible_observations",
+          "confidence_kind": "heuristic_uncalibrated",
+          "direction": "neutral",
+          "bullish_count": 0,
+          "bearish_count": 0,
+          "neutral_count": 0,
+          "avg_confidence": 0,
+          "composite_score": 0
+        },
+        "published": []
+      },
+      "local_ms": 13.690415999999999
+    },
+    {
+      "id": "C02_NEUTRAL_WITH_DIRECTIONAL_SCORE",
+      "status": "PASS_PROTECTION_LOCAL_MOCK_ONLY",
+      "expected": 0,
+      "actual": 0,
+      "evidence": {
+        "input": {
+          "available": true,
+          "availability": "available",
+          "score": 0.4,
+          "signal": "neutral",
+          "confidence": 0.8
+        },
+        "admitted_count": 0,
+        "response_status": 200,
+        "publication": "confirmed",
+        "consensus": {
+          "available": false,
+          "unavailable_reason": "no_admissible_observations",
+          "confidence_kind": "heuristic_uncalibrated",
+          "direction": "neutral",
+          "bullish_count": 0,
+          "bearish_count": 0,
+          "neutral_count": 0,
+          "avg_confidence": 0,
+          "composite_score": 0
+        },
+        "published": []
+      },
+      "local_ms": 11.222290999999984
+    }
+  ],
+  "local_total_ms": 92.32950000000001,
+  "provider_ms": null,
+  "provider_calls": 0,
+  "network_calls": 0,
+  "limits": "VM route with synthetic auth/agents/Redis; no Next middleware, RLS, browser, provider or real cancellation proof."
+}

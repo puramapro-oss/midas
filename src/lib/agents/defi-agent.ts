@@ -5,47 +5,29 @@
 // =============================================================================
 
 import type { AgentResult } from './types';
-import { publishHeartbeat, publishSignal } from './agent-bus';
+import { sevenDayChange } from './onchain-agent-signals';
 
-interface ChartPoint {
-  date: string;
-  totalLiquidityUSD?: number;
-  tvl?: number;
-}
-
-async function fetchGlobalTvlChart(): Promise<ChartPoint[] | null> {
+type DatedChange = NonNullable<ReturnType<typeof sevenDayChange>>;
+async function fetchGlobalTvlChart(): Promise<DatedChange | null> {
   try {
-    const res = await fetch('https://api.llama.fi/v2/historicalChainTvl', {
-      next: { revalidate: 600 },
+    const res = await fetch('https://api.llama.fi/v2/historicalChainTvl', { next: { revalidate: 600 } });
+    if (!res.ok) return null;
+    return sevenDayChange(await res.json(), row => {
+      if (row.tvl !== undefined && row.totalLiquidityUSD !== undefined && row.tvl !== row.totalLiquidityUSD) return null;
+      return row.tvl ?? row.totalLiquidityUSD;
     });
-    if (!res.ok) return null;
-    return (await res.json()) as ChartPoint[];
-  } catch {
-    return null;
-  }
+  } catch { return null; }
 }
 
-interface StablecoinSnapshot {
-  totalCirculatingUSD?: { peggedUSD?: number };
-  date?: string;
-}
-
-async function fetchStablecoinsFlow(): Promise<{ delta_pct: number } | null> {
+async function fetchStablecoinsFlow(): Promise<DatedChange | null> {
   try {
-    const res = await fetch(
-      'https://stablecoins.llama.fi/stablecoincharts/all?stablecoin=1',
-      { next: { revalidate: 600 } },
-    );
+    const res = await fetch('https://stablecoins.llama.fi/stablecoincharts/all?stablecoin=1', { next: { revalidate: 600 } });
     if (!res.ok) return null;
-    const data = (await res.json()) as StablecoinSnapshot[];
-    if (!Array.isArray(data) || data.length < 8) return null;
-    const last = data[data.length - 1].totalCirculatingUSD?.peggedUSD ?? 0;
-    const weekAgo = data[data.length - 8].totalCirculatingUSD?.peggedUSD ?? 0;
-    if (weekAgo === 0) return null;
-    return { delta_pct: ((last - weekAgo) / weekAgo) * 100 };
-  } catch {
-    return null;
-  }
+    return sevenDayChange(await res.json(), row => {
+      const amounts = row.totalCirculatingUSD;
+      return amounts && typeof amounts === 'object' ? (amounts as Record<string, unknown>).peggedUSD : null;
+    });
+  } catch { return null; }
 }
 
 /**
@@ -66,11 +48,8 @@ export async function analyzeDefi(pair: string): Promise<AgentResult> {
   const reasons: string[] = [];
 
   let tvlDeltaPct: number | null = null;
-  if (chart && chart.length >= 8) {
-    const last = chart[chart.length - 1].tvl ?? chart[chart.length - 1].totalLiquidityUSD ?? 0;
-    const weekAgo = chart[chart.length - 8].tvl ?? chart[chart.length - 8].totalLiquidityUSD ?? 0;
-    if (weekAgo > 0) {
-      tvlDeltaPct = ((last - weekAgo) / weekAgo) * 100;
+  if (chart) {
+    tvlDeltaPct = chart.delta_pct;
       if (tvlDeltaPct > 5) {
         score += 0.35;
         confidence += 0.15;
@@ -82,7 +61,6 @@ export async function analyzeDefi(pair: string): Promise<AgentResult> {
       } else {
         reasons.push(`TVL DeFi ${tvlDeltaPct >= 0 ? '+' : ''}${tvlDeltaPct.toFixed(1)}% sur 7j — stable`);
       }
-    }
   } else {
     reasons.push('Données TVL DeFi indisponibles');
   }
@@ -107,7 +85,7 @@ export async function analyzeDefi(pair: string): Promise<AgentResult> {
 
   // Decrease confidence when data sources are unavailable
   if (!chart && !stablecoins) {
-    confidence = 0.3; // Both sources failed
+    confidence = 0; // Absence is not neutral evidence.
   } else if (!chart || !stablecoins) {
     confidence = Math.max(0.4, confidence - 0.1); // One source failed
   }
@@ -124,30 +102,21 @@ export async function analyzeDefi(pair: string): Promise<AgentResult> {
     confidence,
     reasoning: reasons.join(' • '),
     data: {
+      symbol: pair,
+      available: !!(chart || stablecoins),
+      availability: chart && stablecoins ? 'available' : chart || stablecoins ? 'partial' : 'unavailable',
+      unavailable_reason: chart || stablecoins ? null : 'no_valid_source_observation',
+      confidence_kind: 'heuristic_uncalibrated',
+      sources: [
+        { source: 'https://api.llama.fi/v2/historicalChainTvl', available: !!chart, observed_at: chart?.observed_at ?? null, period_start: chart?.period_start ?? null, freshness: 'unknown' },
+        { source: 'https://stablecoins.llama.fi/stablecoincharts/all?stablecoin=1', available: !!stablecoins, observed_at: stablecoins?.observed_at ?? null, period_start: stablecoins?.period_start ?? null, freshness: 'unknown' },
+      ],
       tvl_delta_pct: tvlDeltaPct,
       stablecoins_delta_pct: stableDelta,
       duration_ms: Date.now() - startMs,
     },
     timestamp: new Date(),
   };
-
-  await publishHeartbeat({
-    name: 'defi',
-    status: 'running',
-    last_beat_ms: Date.now(),
-    metrics: { last_score: result.score, duration_ms: Date.now() - startMs },
-  });
-
-  await publishSignal({
-    agent: 'defi',
-    type: 'defi_flow',
-    symbol: pair,
-    direction: signal,
-    confidence,
-    reasoning: result.reasoning,
-    data: result.data,
-    ts: Date.now(),
-  });
 
   return result;
 }

@@ -16,6 +16,32 @@ const DEFAULT_WEIGHTS: Record<string, number> = {
   risk: 0.15,
 };
 
+/** Shared admission for composite and confluence; legacy metadata is UNKNOWN.
+ * Duplicate names are all excluded, including conflicting/invalid copies, so
+ * input order cannot select a preferred vote. No fallback weight is invented.
+ */
+export function admitObservations(results: AgentResult[], weights: Record<string, number> = DEFAULT_WEIGHTS): AgentResult[] {
+  const counts = new Map<string, number>();
+  for (const r of results) if (r && typeof r.agent_name === 'string') {
+    counts.set(r.agent_name, (counts.get(r.agent_name) ?? 0) + 1);
+  }
+  return results.filter(r => {
+    if (!r || r.agent_name === 'risk' || !Object.hasOwn(DEFAULT_WEIGHTS, r.agent_name)
+      || counts.get(r.agent_name) !== 1) return false;
+    const weight = Object.hasOwn(weights, r.agent_name) ? weights[r.agent_name] : undefined;
+    if (typeof weight !== 'number' || !Number.isFinite(weight) || weight <= 0) return false;
+    const d = r.data;
+    if (!d || d.available !== true || (d.error !== undefined && d.error !== null)
+      || (d.unavailable_reason !== undefined && d.unavailable_reason !== null)
+      || (d.availability !== undefined && !['available', 'partial'].includes(String(d.availability)))) return false;
+    if (!Number.isFinite(r.score) || Math.abs(r.score) > 1 || !Number.isFinite(r.confidence)
+      || r.confidence < 0 || r.confidence > 1) return false;
+    // Existing neutral band, no new financial threshold or calibration.
+    return r.signal === 'neutral' ? Math.abs(r.score) <= 0.15
+      : r.signal === 'bullish' ? r.score > 0 : r.signal === 'bearish' && r.score < 0;
+  }).sort((a, b) => a.agent_name.localeCompare(b.agent_name));
+}
+
 // --- Score Normalization ---
 
 /**
@@ -43,6 +69,9 @@ interface CompositeScoreResult {
   signal: 'bullish' | 'bearish' | 'neutral';
   weighted_contributions: Record<string, number>;
   alignment: number;
+  available: boolean;
+  unavailable_reason: 'no_admissible_observations' | null;
+  confidence_kind: 'heuristic_uncalibrated';
 }
 
 /**
@@ -55,40 +84,24 @@ export function calculateCompositeScore(
 ): CompositeScoreResult {
   const effectiveWeights = weights ?? DEFAULT_WEIGHTS;
 
+  const admitted = admitObservations(agentResults, effectiveWeights);
+  // Scale the arithmetic only, preserving ratios even for very large finite weights.
+  const scale = Math.max(...admitted.map(r => effectiveWeights[r.agent_name]), 0);
   let weightedSum = 0;
   let totalWeight = 0;
   let weightedConfidence = 0;
   const contributions: Record<string, number> = {};
-
-  for (const result of agentResults) {
-    // Le risk agent n'est pas inclus dans le score directionnel
-    if (result.agent_name === 'risk') continue;
-
-    // Un agent corrompu (score/confidence non-fini) ne doit jamais empoisonner
-    // tout le composite : weightedSum += NaN rend TOUT le score final NaN,
-    // meme pour les agents sains qui suivent dans la boucle. On l'exclut
-    // plutot (equivalent a un poids 0), comme Promise.allSettled isole une
-    // source qui echoue sans faire tomber les autres.
-    if (!Number.isFinite(result.score) || !Number.isFinite(result.confidence)) continue;
-
-    const weight = effectiveWeights[result.agent_name] ?? 0.1;
-    const contribution = result.score * weight;
-
-    weightedSum += contribution;
-    totalWeight += weight;
-    weightedConfidence += result.confidence * weight;
-    contributions[result.agent_name] = contribution;
+  for (const r of admitted) {
+    const weight = effectiveWeights[r.agent_name];
+    contributions[r.agent_name] = r.score * weight;
+    weightedSum += r.score * (weight / scale);
+    totalWeight += weight / scale;
+    weightedConfidence += r.confidence * (weight / scale);
   }
-
   const compositeScore = totalWeight > 0 ? weightedSum / totalWeight : 0;
   const compositeConfidence = totalWeight > 0 ? weightedConfidence / totalWeight : 0;
-
-  // Calculate alignment (how much agents agree)
-  const directionalResults = agentResults.filter((r) => r.agent_name !== 'risk');
-  const bullishCount = directionalResults.filter((r) => r.signal === 'bullish').length;
-  const bearishCount = directionalResults.filter((r) => r.signal === 'bearish').length;
-  const total = directionalResults.length;
-  const alignment = total > 0 ? Math.max(bullishCount, bearishCount) / total : 0;
+  const counts = ['bullish', 'bearish', 'neutral'].map(signal => admitted.filter(r => r.signal === signal).length);
+  const alignment = admitted.length > 0 ? Math.max(...counts) / admitted.length : 0;
 
   // Determine signal
   let signal: CompositeScoreResult['signal'];
@@ -109,6 +122,9 @@ export function calculateCompositeScore(
     signal,
     weighted_contributions: contributions,
     alignment,
+    available: admitted.length > 0,
+    unavailable_reason: admitted.length > 0 ? null : 'no_admissible_observations',
+    confidence_kind: 'heuristic_uncalibrated',
   };
 }
 

@@ -1,0 +1,20 @@
+✔ R1 revoked fresh stored session stays on login after remote 401 (28.478458ms)
+✔ valid current bearer resumes only after successful remote verification (1.607416ms)
+✔ 403, 500, malformed JSON and unavailable transport leave the form usable (2.759ms)
+✔ remote identity must match the locally displayed user (0.704834ms)
+✔ late A 200 cannot redirect or clear B, even when transport ignores abort (1.425833ms)
+✔ late A 401 cannot redirect or clear B, even when transport ignores abort (1.299792ms)
+✔ same-user token rotation invalidates the old response and permits the new one (1.136791ms)
+✔ local logout invalidates a late success before any SDK SIGNED_OUT event (0.659958ms)
+✔ SDK SIGNED_OUT invalidates a late success without a storage flag (0.6995ms)
+✔ unmount cancels the verifier and drops a late success (0.716333ms)
+✔ loading, absent session/user and forced logout never start verification (2.379709ms)
+✔ verified resumption preserves next URL validation (2.807084ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 219.420834

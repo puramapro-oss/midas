@@ -1,6 +1,7 @@
 import type { BacktestResult } from '@/types/trading';
 import { historicalWindow, type CandleInterval } from '../exchange/candle-contract.ts';
-import { backtestWarmup } from './backtest-contract.ts';
+import { backtestWarmup, boundedBacktestRetryAfter } from './backtest-contract.ts';
+import { retryAfterMs } from '../data/read-transport.ts';
 export interface BacktestRequest {
   pair: string; strategy: string; timeframe: string; capital: number;
   startDate: string; endDate: string; stopLossPct: number; takeProfitPct: number;
@@ -14,11 +15,57 @@ export interface BacktestReply {
   coverage: { complete: true; first_open_time: number; end_exclusive: number; candles: number; warmup_candles: number };
 }
 
+export class BacktestRequestError extends Error {
+  readonly code: string;
+  readonly status: number;
+  readonly retryAfterMs?: number;
+  constructor(message: string, code: string, status: number, retryAfterMs?: number) {
+    super(message);
+    this.name = 'BacktestRequestError';
+    this.code = code;
+    this.status = status;
+    this.retryAfterMs = retryAfterMs;
+  }
+}
+
 export async function requestBacktest(request: BacktestRequest, signal?: AbortSignal): Promise<BacktestReply> {
-  const response = await fetch('/api/backtest/run', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(request), signal });
-  const body = await response.json().catch(() => null);
-  if (!response.ok) throw new Error(typeof body?.error === 'string' ? body.error : `Simulation indisponible (${response.status})`);
+  // Keep the submitted parameters even if the caller reuses its mutable object.
+  request = { ...request };
+  signal?.throwIfAborted();
+  const { response, body } = await new Promise<{ response: Response; body: unknown }>((resolve, reject) => {
+    const cleanup = () => signal?.removeEventListener('abort', abort);
+    const abort = () => { cleanup(); reject(signal?.reason); };
+    signal?.addEventListener('abort', abort, { once: true });
+    // Race the entire read, including JSON, against cancellation. Some transports
+    // finish after abort; their late resolution must not hold the form or replace B.
+    const read = async () => {
+      const response = await fetch('/api/backtest/run', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(request), signal });
+      signal?.throwIfAborted();
+      const body: unknown = await response.json().catch(() => null);
+      signal?.throwIfAborted();
+      return { response, body };
+    };
+    void read().then(value => { cleanup(); resolve(value); }, () => {
+      cleanup();
+      reject(signal?.aborted ? signal.reason : new BacktestRequestError('Simulation inaccessible', 'BACKTEST_NETWORK_ERROR', 0));
+    });
+  });
+  signal?.throwIfAborted();
+  // JSON is untrusted. Its complete shape is validated below before returning.
+  const payload = body as BacktestReply & { error?: string; code?: string; retry_after_ms?: number } | null;
+  if (!response.ok) {
+    const header = response.headers.get('retry-after');
+    const parsedHeader = header !== null && (/^\d+(?:\.\d+)?$/.test(header.trim()) ||
+      (Number.isFinite(Date.parse(header)) && new Date(header).toUTCString() === header)) ? retryAfterMs(header) : undefined;
+    const delay = boundedBacktestRetryAfter(payload?.retry_after_ms) ?? boundedBacktestRetryAfter(parsedHeader);
+    throw new BacktestRequestError(typeof payload?.error === 'string' ? payload.error : `Simulation indisponible (${response.status})`,
+      typeof payload?.code === 'string' ? payload.code : 'BACKTEST_HTTP_ERROR', response.status, delay);
+  }
+  return validateBacktestReply(payload, request);
+}
+
+function validateBacktestReply(body: BacktestReply | null, request: BacktestRequest): BacktestReply {
   const summary = body?.result?.summary;
   const config = body?.result?.config;
   const coverage = body?.coverage;
@@ -35,10 +82,10 @@ export async function requestBacktest(request: BacktestRequest, signal?: AbortSi
     throw new Error('Réponse de simulation incohérente ou incomplète');
   }
   for (const name of ['total_pnl', 'total_pnl_pct', 'total_trades', 'max_drawdown', 'max_drawdown_pct', 'winning_trades', 'losing_trades', 'breakeven_trades',
-    'max_consecutive_wins', 'max_consecutive_losses', 'avg_win', 'avg_loss', 'avg_holding_time_hours', 'best_trade', 'worst_trade', 'total_fees']) {
+    'max_consecutive_wins', 'max_consecutive_losses', 'avg_win', 'avg_loss', 'avg_holding_time_hours', 'best_trade', 'worst_trade', 'total_fees'] as const) {
     if (typeof summary[name] !== 'number' || !Number.isFinite(summary[name])) throw new Error('Résultat financier invalide');
   }
-  for (const name of ['win_rate', 'sharpe_ratio', 'sortino_ratio', 'profit_factor', 'calmar_ratio', 'recovery_factor', 'annualized_return_pct']) {
+  for (const name of ['win_rate', 'sharpe_ratio', 'sortino_ratio', 'profit_factor', 'calmar_ratio', 'recovery_factor', 'annualized_return_pct'] as const) {
     if (summary[name] !== null && (typeof summary[name] !== 'number' || !Number.isFinite(summary[name]))) throw new Error('Ratio financier invalide');
   }
   const result = body.result as BacktestResult;

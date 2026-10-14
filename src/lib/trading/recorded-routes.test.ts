@@ -12,7 +12,7 @@ function setup(mode = 'ok') {
       data: mode === 'partial' && start ? [] : rows.slice(start, start + 37).map((t: { pnl_basis: string }) => ({ ...t, pnl_basis: mode === 'basis' ? null : t.pnl_basis })), count: rows.length, error: null }); } };
   const db = { auth: { getUser: async () => ({ data: { user: mode === 'anon' ? null : { id: 'owner' } }, error: null }) }, from: () => query };
   return sourceLoader({ 'next/server': { NextResponse: TestResponse }, 'next/headers': { cookies: async () => ({ getAll: () => [] }) },
-    '@supabase/ssr': { createServerClient: () => db }, '@/lib/trading/paper-manual': {}, '@/lib/utils/rate-limiter': {} });
+    '@/lib/supabase/request-client': { createReadOnlyServerClient: () => db }, '@/lib/trading/paper-manual': {}, '@/lib/utils/rate-limiter': {} });
 }
 test('actual GET paper handler: 120 positions, 10 displayed, gross1200 fees240 net960', async () => {
   const route = setup()('src/app/api/paper/trades/route.ts');

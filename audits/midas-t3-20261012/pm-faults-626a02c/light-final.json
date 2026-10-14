@@ -1,0 +1,15 @@
+{
+  "command": [
+    "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+    "--test",
+    "--test-reporter=tap",
+    "audits/midas-t3-20261012/pm-faults-626a02c/cases.test.mjs"
+  ],
+  "exit_code": 0,
+  "inputs_sha256": {
+    "audits/midas-t3-20261012/pm-faults-626a02c/cases.mjs": "98221b39cb51dbe86c23d38a9e97fcec0485f38c5a9c1d62d4f3888726c5b69c",
+    "audits/midas-t3-20261012/pm-faults-626a02c/cases.test.mjs": "dccfc5e1dcdf9a782a73e05ba4ea1b4294385948c8234823cc407cfe5e245193",
+    "audits/midas-t3-20261012/pm-faults-626a02c/rollback-fixture.mjs": "e89a6b8bb4e43cf6303332b59cb29b91d27599e26fcc01549a1391ce6a3ec83f"
+  },
+  "utc": "2026-10-13T20:34:49.576729+00:00"
+}

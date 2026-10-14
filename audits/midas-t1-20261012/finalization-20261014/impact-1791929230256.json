@@ -1,0 +1,381 @@
+{
+  "at": "2026-10-13T22:07:09.786Z",
+  "results": [
+    {
+      "target": "coordinateAnalysis",
+      "result": {
+        "error": "Target 'coordinateAnalysis' not found",
+        "target": {
+          "name": "coordinateAnalysis"
+        },
+        "direction": "upstream",
+        "impactedCount": null,
+        "risk": "UNKNOWN"
+      }
+    },
+    {
+      "target": "POST",
+      "result": {
+        "target": {
+          "id": "Function:src/app/api/agents/run/route.ts:POST",
+          "name": "POST",
+          "type": "Function",
+          "filePath": "src/app/api/agents/run/route.ts"
+        },
+        "direction": "upstream",
+        "impactedCount": 0,
+        "risk": "UNKNOWN",
+        "riskSharedAxes": "UNKNOWN",
+        "riskScale": {
+          "comparableAcrossKinds": true,
+          "unusedAxes": []
+        },
+        "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe.",
+        "epistemic": "lower-bound",
+        "boundaries": [
+          "3 call sites invoking `POST` were dropped at index time because the receiver's type could not be established (e.g. an unresolved constructor, factory or chained expression). Those callers are absent from this result — actual impact may be higher."
+        ],
+        "causes": {
+          "scopeExtractionFiles": 0,
+          "receiverTyping": 3,
+          "dispatchBoundary": 0,
+          "externalBoundary": 0,
+          "undecidedSatisfaction": 0,
+          "callableValueReferences": 0
+        },
+        "summary": {
+          "direct": 0,
+          "processes_affected": 0,
+          "modules_affected": 0
+        },
+        "byDepthCounts": {},
+        "affected_processes": [],
+        "affected_modules": [],
+        "byDepth": {},
+        "staleness": {
+          "status": "behind",
+          "commitsBehind": 1,
+          "hint": "⚠️ Index is 1 commit behind HEAD. Run analyze tool to update."
+        }
+      }
+    },
+    {
+      "target": "computeConsensus",
+      "result": {
+        "target": {
+          "id": "Function:src/app/api/agents/run/route.ts:computeConsensus",
+          "name": "computeConsensus",
+          "type": "Function",
+          "filePath": "src/app/api/agents/run/route.ts"
+        },
+        "direction": "upstream",
+        "impactedCount": 1,
+        "risk": "LOW",
+        "riskSharedAxes": "LOW",
+        "riskScale": {
+          "comparableAcrossKinds": true,
+          "unusedAxes": []
+        },
+        "epistemic": "exact",
+        "summary": {
+          "direct": 1,
+          "processes_affected": 1,
+          "modules_affected": 1
+        },
+        "byDepthCounts": {
+          "1": 1
+        },
+        "affected_processes": [
+          {
+            "name": "POST",
+            "type": "Function",
+            "filePath": "src/app/api/agents/run/route.ts",
+            "affected_process_count": 9,
+            "total_hits": 9,
+            "earliest_broken_step": 1
+          }
+        ],
+        "affected_modules": [
+          {
+            "name": "Agents",
+            "hits": 1,
+            "impact": "direct"
+          }
+        ],
+        "byDepth": {
+          "1": [
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/agents/run/route.ts:POST",
+              "name": "POST",
+              "filePath": "src/app/api/agents/run/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": [
+                {
+                  "id": "proc_169_post",
+                  "label": "POST → Empty",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_163_post",
+                  "label": "POST → Numeric",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_50_post",
+                  "label": "POST → CreateClient",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_179_post",
+                  "label": "POST → PairToSymbol",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_4_post",
+                  "label": "POST → FetchFredSeries",
+                  "processType": "intra_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_31_post",
+                  "label": "POST → HB_KEY",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_51_post",
+                  "label": "POST → PublishSignal",
+                  "processType": "intra_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_164_post",
+                  "label": "POST → ValidCandle",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_3_post",
+                  "label": "POST → FetchFearGreed",
+                  "processType": "intra_community",
+                  "step": 1
+                }
+              ]
+            }
+          ]
+        },
+        "staleness": {
+          "status": "behind",
+          "commitsBehind": 1,
+          "hint": "⚠️ Index is 1 commit behind HEAD. Run analyze tool to update."
+        }
+      }
+    },
+    {
+      "target": "GET",
+      "result": {
+        "target": {
+          "id": "Function:src/app/api/agents/status/route.ts:GET",
+          "name": "GET",
+          "type": "Function",
+          "filePath": "src/app/api/agents/status/route.ts"
+        },
+        "direction": "upstream",
+        "impactedCount": 0,
+        "risk": "UNKNOWN",
+        "riskSharedAxes": "UNKNOWN",
+        "riskScale": {
+          "comparableAcrossKinds": true,
+          "unusedAxes": []
+        },
+        "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe.",
+        "epistemic": "lower-bound",
+        "boundaries": [
+          "17 call sites invoking `GET` were dropped at index time because the receiver's type could not be established (e.g. an unresolved constructor, factory or chained expression). Those callers are absent from this result — actual impact may be higher."
+        ],
+        "causes": {
+          "scopeExtractionFiles": 0,
+          "receiverTyping": 17,
+          "dispatchBoundary": 0,
+          "externalBoundary": 0,
+          "undecidedSatisfaction": 0,
+          "callableValueReferences": 0
+        },
+        "summary": {
+          "direct": 0,
+          "processes_affected": 0,
+          "modules_affected": 0
+        },
+        "byDepthCounts": {},
+        "affected_processes": [],
+        "affected_modules": [],
+        "byDepth": {},
+        "staleness": {
+          "status": "behind",
+          "commitsBehind": 1,
+          "hint": "⚠️ Index is 1 commit behind HEAD. Run analyze tool to update."
+        }
+      }
+    },
+    {
+      "target": "analyzeExecution",
+      "result": {
+        "target": {
+          "id": "Function:src/lib/agents/execution-agent.ts:analyzeExecution",
+          "name": "analyzeExecution",
+          "type": "Function",
+          "filePath": "src/lib/agents/execution-agent.ts"
+        },
+        "direction": "upstream",
+        "impactedCount": 1,
+        "risk": "LOW",
+        "riskSharedAxes": "LOW",
+        "riskScale": {
+          "comparableAcrossKinds": true,
+          "unusedAxes": []
+        },
+        "epistemic": "exact",
+        "summary": {
+          "direct": 1,
+          "processes_affected": 1,
+          "modules_affected": 1
+        },
+        "byDepthCounts": {
+          "1": 1
+        },
+        "affected_processes": [
+          {
+            "name": "POST",
+            "type": "Function",
+            "filePath": "src/app/api/agents/run/route.ts",
+            "affected_process_count": 9,
+            "total_hits": 9,
+            "earliest_broken_step": 1
+          }
+        ],
+        "affected_modules": [
+          {
+            "name": "Agents",
+            "hits": 1,
+            "impact": "direct"
+          }
+        ],
+        "byDepth": {
+          "1": [
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/agents/run/route.ts:POST",
+              "name": "POST",
+              "filePath": "src/app/api/agents/run/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": [
+                {
+                  "id": "proc_164_post",
+                  "label": "POST → ValidCandle",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_169_post",
+                  "label": "POST → Empty",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_163_post",
+                  "label": "POST → Numeric",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_50_post",
+                  "label": "POST → CreateClient",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_179_post",
+                  "label": "POST → PairToSymbol",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_4_post",
+                  "label": "POST → FetchFredSeries",
+                  "processType": "intra_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_31_post",
+                  "label": "POST → HB_KEY",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_51_post",
+                  "label": "POST → PublishSignal",
+                  "processType": "intra_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_3_post",
+                  "label": "POST → FetchFearGreed",
+                  "processType": "intra_community",
+                  "step": 1
+                }
+              ]
+            }
+          ]
+        },
+        "staleness": {
+          "status": "behind",
+          "commitsBehind": 1,
+          "hint": "⚠️ Index is 1 commit behind HEAD. Run analyze tool to update."
+        }
+      }
+    }
+  ],
+  "limitation": "Index 626a02c; direct source/diff review required for newer symbols.",
+  "repos": {
+    "repositories": [
+      {
+        "name": "midas-t1-20261012",
+        "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012",
+        "indexedAt": "2026-10-13T17:33:44.051Z",
+        "lastCommit": "626a02c065a9d675130a9075d64363fb38e76d90",
+        "remoteUrl": "https://github.com/puramapro-oss/midas",
+        "stats": {
+          "files": 1987,
+          "nodes": 21253,
+          "edges": 38800,
+          "communities": 536,
+          "processes": 238,
+          "embeddings": 0
+        },
+        "staleness": {
+          "status": "behind",
+          "commitsBehind": 1,
+          "hint": "⚠️ Index is 1 commit behind HEAD. Run analyze tool to update."
+        },
+        "branch": "codex/midas-t1-integration-20261012",
+        "storagePath": "/private/tmp/midas-t1-node24-20261012.NRxe8k/gitnexus-indexes/midas-t1-integration-20261012-d91ad47f0842",
+        "contentRetention": "full",
+        "sourceAvailable": true
+      }
+    ],
+    "pagination": {
+      "total": 1,
+      "limit": 50,
+      "offset": 0,
+      "returned": 1,
+      "hasMore": false
+    }
+  }
+}

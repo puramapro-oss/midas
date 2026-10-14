@@ -1,0 +1,346 @@
+{
+  "at": "2026-10-13T23:18:01.337125+00:00",
+  "kind": "LIGHT_METADATA_ONLY_NO_RUNTIME_TEST",
+  "allocation": "NONE_T1_AUTH01_INTEGRATION_SERIAL",
+  "qaBase": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+  "nextSubject": null,
+  "worktrees": {
+    "T8": {
+      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012",
+      "head": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "branch": "codex/midas-t8-qa-20261012",
+      "gitDir": "/Users/matissdornier/purama/midas/.git/worktrees/midas-t8-qa-20261012",
+      "wipCount": 0,
+      "statusSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "buildDirectory": {
+        "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/.next",
+        "exists": false,
+        "realpath": "/Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/.next"
+      },
+      "nodeModulesExists": false
+    },
+    "T1": {
+      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012",
+      "head": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "branch": "codex/midas-t1-integration-20261012",
+      "gitDir": "/Users/matissdornier/purama/midas/.git/worktrees/midas-t1-integration-20261012",
+      "wipCount": 324,
+      "statusSha256": "7b1fd452f13550635d76e60d47f9d7f772c3b5443ad2689994ee5375e1f5f474",
+      "buildDirectory": {
+        "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/.next",
+        "exists": true,
+        "realpath": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/.next"
+      },
+      "nodeModulesExists": true
+    },
+    "T7": {
+      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t7-ui-20261012",
+      "head": "b00f1558e184a73b4e021b0f3631747a3f91f0a3",
+      "branch": "codex/midas-t7-ui-20261012",
+      "gitDir": "/Users/matissdornier/purama/midas/.git/worktrees/midas-t7-ui-20261012",
+      "wipCount": 9,
+      "statusSha256": "065ee046cfc907117ff5a0240dd1d4014f98149e8c9d3a45da32d24b0f5916f3",
+      "buildDirectory": {
+        "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t7-ui-20261012/.next",
+        "exists": false,
+        "realpath": "/Users/matissdornier/purama/midas/.worktrees/midas-t7-ui-20261012/.next"
+      },
+      "nodeModulesExists": true
+    }
+  },
+  "commands": [
+    {
+      "command": [
+        "/usr/bin/sw_vers"
+      ],
+      "exitCode": 0,
+      "stdout": "ProductName:\t\tmacOS\nProductVersion:\t\t26.7\nBuildVersion:\t\t25G229",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/uname",
+        "-sm"
+      ],
+      "exitCode": 0,
+      "stdout": "Darwin arm64",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/bin/df",
+        "-h",
+        "/System/Volumes/Data"
+      ],
+      "exitCode": 0,
+      "stdout": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   926Gi   858Gi    32Gi    97%     35M  334M    9%   /System/Volumes/Data",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/sbin/sysctl",
+        "-n",
+        "hw.memsize"
+      ],
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "sysctl: sysctl fmt -1 1024 1: Operation not permitted"
+    },
+    {
+      "command": [
+        "/usr/bin/memory_pressure",
+        "-Q"
+      ],
+      "exitCode": 0,
+      "stdout": "The system has 51539607552 (3145728 pages with a page size of 16384).\nSystem-wide memory free percentage: 77%",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/vm_stat"
+      ],
+      "exitCode": 0,
+      "stdout": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    17628.\nPages active:                                1188452.\nPages inactive:                              1179219.\nPages speculative:                              7536.\nPages throttled:                                   0.\nPages wired down:                             356080.\nPages purgeable:                               93536.\n\"Translation faults\":                    30021535920.\nPages copy-on-write:                      2184312582.\nPages zero filled:                       13833587602.\nPages reactivated:                        2386598082.\nPages purged:                              505467910.\nFile-backed pages:                            872286.\nAnonymous pages:                             1502921.\nPages stored in compressor:                  1576845.\nPages occupied by compressor:                 336459.\nDecompressions:                           3933188346.\nCompressions:                             4253185368.\nPageins:                                   690151896.\nPageouts:                                    3825613.\nSwapins:                                    26860958.\nSwapouts:                                   40817765.",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/sbin/lsof",
+        "-nP",
+        "-iTCP:4611,4612,4643,4644,4645,5643,5644,55439,4717,4718,4719,5743,5744,5745,5746,55440",
+        "-sTCP:LISTEN"
+      ],
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+        "--version"
+      ],
+      "exitCode": 0,
+      "stdout": "v24.21.0",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/homebrew/opt/postgresql@18/bin/postgres",
+        "--version"
+      ],
+      "exitCode": 0,
+      "stdout": "postgres (PostgreSQL) 18.4 (Homebrew)",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/postgrest",
+        "--version"
+      ],
+      "exitCode": 0,
+      "stdout": "PostgREST 16.2",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/private/tmp/midas-t1-valkey-20261013.0pGK2c/valkey-8.1.10/src/valkey-server",
+        "--version"
+      ],
+      "exitCode": 0,
+      "stdout": "Valkey server v=8.1.10 sha=00000000:1 malloc=libc bits=64 build=6d54e0846fb4b277",
+      "stderr": ""
+    }
+  ],
+  "binaries": [
+    {
+      "path": "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+      "exists": true,
+      "realpath": "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+      "size": 122129232,
+      "executable": true,
+      "sha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b"
+    },
+    {
+      "path": "/private/tmp/midas-t1-auth-20261013.DRRYpD/gotrue",
+      "exists": true,
+      "realpath": "/private/tmp/midas-t1-auth-20261013.DRRYpD/auth",
+      "size": 51627202,
+      "executable": true,
+      "sha256": "54a5afe7997bd16ab5244ab12c02905048b270a8f76eebf95739a6d364ffe01f"
+    },
+    {
+      "path": "/private/tmp/midas-t1-auth-20261013.DRRYpD/auth",
+      "exists": true,
+      "realpath": "/private/tmp/midas-t1-auth-20261013.DRRYpD/auth",
+      "size": 51627202,
+      "executable": true,
+      "sha256": "54a5afe7997bd16ab5244ab12c02905048b270a8f76eebf95739a6d364ffe01f"
+    },
+    {
+      "path": "/opt/homebrew/opt/postgresql@18/bin/postgres",
+      "exists": true,
+      "realpath": "/opt/homebrew/Cellar/postgresql@18/18.4/bin/postgres",
+      "size": 9038944,
+      "executable": true,
+      "sha256": "39b8b7bf14bf780e89a11fff48369676ae8ad5ff87e3ad52945a6c828ba3214b"
+    },
+    {
+      "path": "/opt/homebrew/opt/postgresql@18/bin/initdb",
+      "exists": true,
+      "realpath": "/opt/homebrew/Cellar/postgresql@18/18.4/bin/initdb",
+      "size": 214320,
+      "executable": true,
+      "sha256": "fe96cd8f89ac3e1bea69893bb34e720461a2e3737e496d54826f48941f3e404c"
+    },
+    {
+      "path": "/opt/homebrew/bin/postgrest",
+      "exists": true,
+      "realpath": "/opt/homebrew/Cellar/postgrest/16.2/bin/postgrest",
+      "size": 110891312,
+      "executable": true,
+      "sha256": "8e7a05839b0a6abd674bf4ea5728ca729fca11062f1bf8ca8809850f1661f3ed"
+    },
+    {
+      "path": "/private/tmp/midas-t1-valkey-20261013.0pGK2c/valkey-8.1.10/src/valkey-server",
+      "exists": true,
+      "realpath": "/private/tmp/midas-t1-valkey-20261013.0pGK2c/valkey-8.1.10/src/valkey-server",
+      "size": 2583936,
+      "executable": true,
+      "sha256": "1ea891284d27bfb9512b2f9b83e7eb4fa49b98f092623604d8009870939c5c99"
+    },
+    {
+      "path": "/private/tmp/midas-t1-node24-20261012.NRxe8k/playwright-browsers/chromium-1234/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+      "exists": true,
+      "realpath": "/private/tmp/midas-t1-node24-20261012.NRxe8k/playwright-browsers/chromium-1234/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+      "size": 52112,
+      "executable": true
+    },
+    {
+      "path": "/private/tmp/midas-t1-node24-20261012.NRxe8k/playwright-browsers/webkit-2336/pw_run.sh",
+      "exists": true,
+      "realpath": "/private/tmp/midas-t1-node24-20261012.NRxe8k/playwright-browsers/webkit-2336/pw_run.sh",
+      "size": 3049,
+      "executable": true
+    },
+    {
+      "path": "/private/tmp/midas-t1-node24-20261012.NRxe8k/playwright-browsers/webkit-2336/Playwright.app/Contents/MacOS/Playwright",
+      "exists": true,
+      "realpath": "/private/tmp/midas-t1-node24-20261012.NRxe8k/playwright-browsers/webkit-2336/Playwright.app/Contents/MacOS/Playwright",
+      "size": 171232,
+      "executable": true
+    }
+  ],
+  "packages": [
+    {
+      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/next/package.json",
+      "exists": true,
+      "realpath": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/next/package.json",
+      "size": 3173,
+      "executable": false,
+      "sha256": "73192ad53e2c6f25f5f81177819607dff0b254548932a0a225aad09307fd6772",
+      "version": "16.3.5"
+    },
+    {
+      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/react/package.json",
+      "exists": true,
+      "realpath": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/react/package.json",
+      "size": 1248,
+      "executable": false,
+      "sha256": "e60b92f6031f023907bbfab8f96e63e44307776ec1488f310ba61d41b8cda8cc",
+      "version": "19.2.4"
+    },
+    {
+      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/typescript/package.json",
+      "exists": true,
+      "realpath": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/typescript/package.json",
+      "size": 3620,
+      "executable": false,
+      "sha256": "822ef7ca6452205657b6288b066481ecf508bfbf43455d715cf7d3ec457561e6",
+      "version": "5.9.3"
+    },
+    {
+      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/playwright/package.json",
+      "exists": true,
+      "realpath": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/playwright/package.json",
+      "size": 1416,
+      "executable": false,
+      "sha256": "ca170ec143a88ed3043ac953eb3b2377b2b97304104f4e1e23316684ce2c35af",
+      "version": "1.62.1"
+    },
+    {
+      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/@playwright/test/package.json",
+      "exists": true,
+      "realpath": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/@playwright/test/package.json",
+      "size": 754,
+      "executable": false,
+      "sha256": "be51f784a5742a1aa075e0173f5f04f189a791cc30c40e3bb18be584f696764e",
+      "version": "1.62.1"
+    },
+    {
+      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/playwright-core/package.json",
+      "exists": true,
+      "realpath": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/playwright-core/package.json",
+      "size": 876,
+      "executable": false,
+      "sha256": "07c47543631fef9508760365dee9fbe958c562093ec8d122543949ed231f233f",
+      "version": "1.62.1"
+    },
+    {
+      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/pg/package.json",
+      "exists": true,
+      "realpath": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/pg/package.json",
+      "size": 1668,
+      "executable": false,
+      "sha256": "e42dd36cba6e9dd8dbb6f773a2f7be8a8c3c273e18b155e42e75961a4cb8bc28",
+      "version": "8.23.0"
+    }
+  ],
+  "limitations": [
+    "No socket bind, DB connection, browser launch, build, install or provider request.",
+    "lsof observes listeners only within current permissions, not an allocation or a live bind proof.",
+    "T1 worktree is mutable; these observations are not a candidate seal."
+  ],
+  "unmatchedBrowserPatterns": [
+    "chromium_headless_shell-1234/**/headless_shell",
+    "webkit-2336/**/Contents/MacOS/MiniBrowser"
+  ],
+  "installedLock": {
+    "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/.package-lock.json",
+    "exists": true,
+    "realpath": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/.package-lock.json",
+    "size": 383669,
+    "executable": false,
+    "sha256": "ef6f03ce37d94d3735a2f01fc25219684ca27b9ab24276f653193db408ad2c93"
+  },
+  "playwrightBrowserRegistry": {
+    "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/playwright-core/browsers.json",
+    "exists": true,
+    "realpath": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/playwright-core/browsers.json",
+    "size": 1780,
+    "executable": false,
+    "sha256": "f306eed529599b1eaf2f8a85db9de2b23e1a3fe36c2b66434b7c9434fb627a99"
+  },
+  "playwrightResolvedExecutables": {
+    "command": [
+      "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+      "--input-type=module",
+      "-e",
+      "import { createRequire } from 'node:module'; const r=createRequire(process.cwd()+'/package.json'); const p=r('playwright'); console.log(JSON.stringify(Object.fromEntries(['chromium','webkit'].map(k=>[k,p[k].executablePath()]))));"
+    ],
+    "status": 0,
+    "engines": {
+      "chromium": {
+        "path": "/private/tmp/midas-t1-node24-20261012.NRxe8k/playwright-browsers/chromium-1234/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+        "exists": true,
+        "size": 52112
+      },
+      "webkit": {
+        "path": "/private/tmp/midas-t1-node24-20261012.NRxe8k/playwright-browsers/webkit-2336/pw_run.sh",
+        "exists": true,
+        "size": 3049
+      }
+    },
+    "scope": "package resolution only; browser not launched"
+  },
+  "browserPatternNote": "Unmatched exploratory globs are not missing required browsers; playwrightResolvedExecutables is the authoritative metadata-only resolution, both paths exist."
+}

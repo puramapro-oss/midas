@@ -1,0 +1,3589 @@
+{
+  "at": "2026-10-13T22:05:02.024Z",
+  "results": [
+    {
+      "target": "updateSession",
+      "result": {
+        "target": {
+          "id": "Function:src/lib/supabase/middleware.ts:updateSession",
+          "name": "updateSession",
+          "type": "Function",
+          "filePath": "src/lib/supabase/middleware.ts"
+        },
+        "direction": "upstream",
+        "impactedCount": 1,
+        "risk": "LOW",
+        "riskSharedAxes": "LOW",
+        "riskScale": {
+          "comparableAcrossKinds": true,
+          "unusedAxes": []
+        },
+        "epistemic": "exact",
+        "summary": {
+          "direct": 1,
+          "processes_affected": 0,
+          "modules_affected": 1
+        },
+        "byDepthCounts": {
+          "1": 1
+        },
+        "affected_processes": [],
+        "affected_modules": [
+          {
+            "name": "Supabase",
+            "hits": 1,
+            "impact": "direct"
+          }
+        ],
+        "byDepth": {
+          "1": [
+            {
+              "depth": 1,
+              "id": "Function:src/middleware.ts:middleware",
+              "name": "middleware",
+              "filePath": "src/middleware.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            }
+          ]
+        },
+        "staleness": {
+          "status": "behind",
+          "commitsBehind": 1,
+          "hint": "⚠️ Index is 1 commit behind HEAD. Run analyze tool to update."
+        }
+      }
+    },
+    {
+      "target": "createClient",
+      "result": {
+        "target": {
+          "id": "Function:src/lib/supabase/server.ts:createClient",
+          "name": "createClient",
+          "type": "Function",
+          "filePath": "src/lib/supabase/server.ts"
+        },
+        "direction": "upstream",
+        "impactedCount": 59,
+        "risk": "CRITICAL",
+        "riskSharedAxes": "CRITICAL",
+        "riskScale": {
+          "comparableAcrossKinds": true,
+          "unusedAxes": []
+        },
+        "epistemic": "exact",
+        "summary": {
+          "direct": 57,
+          "processes_affected": 8,
+          "modules_affected": 4
+        },
+        "byDepthCounts": {
+          "1": 57,
+          "2": 2
+        },
+        "affected_processes": [
+          {
+            "name": "POST",
+            "type": "Function",
+            "filePath": "src/app/api/agents/run/route.ts",
+            "affected_process_count": 9,
+            "total_hits": 10,
+            "earliest_broken_step": 1
+          },
+          {
+            "name": "POST",
+            "type": "Function",
+            "filePath": "src/app/api/stripe/retention/annual/route.ts",
+            "affected_process_count": 4,
+            "total_hits": 4,
+            "earliest_broken_step": 1
+          },
+          {
+            "name": "POST",
+            "type": "Function",
+            "filePath": "src/app/api/stripe/retention/discount50/route.ts",
+            "affected_process_count": 4,
+            "total_hits": 4,
+            "earliest_broken_step": 1
+          },
+          {
+            "name": "GET",
+            "type": "Function",
+            "filePath": "src/app/api/agents/status/route.ts",
+            "affected_process_count": 2,
+            "total_hits": 3,
+            "earliest_broken_step": 1
+          },
+          {
+            "name": "POST",
+            "type": "Function",
+            "filePath": "src/app/api/daily-gift/route.ts",
+            "affected_process_count": 2,
+            "total_hits": 2,
+            "earliest_broken_step": 1
+          },
+          {
+            "name": "GET",
+            "type": "Function",
+            "filePath": "src/app/api/entraide/matches/route.ts",
+            "affected_process_count": 2,
+            "total_hits": 2,
+            "earliest_broken_step": 1
+          },
+          {
+            "name": "GET",
+            "type": "Function",
+            "filePath": "src/app/api/cron/email-sequence/route.ts",
+            "affected_process_count": 1,
+            "total_hits": 1,
+            "earliest_broken_step": 1
+          },
+          {
+            "name": "GET",
+            "type": "Function",
+            "filePath": "src/app/api/daily-gift/route.ts",
+            "affected_process_count": 1,
+            "total_hits": 1,
+            "earliest_broken_step": 1
+          }
+        ],
+        "affected_modules": [
+          {
+            "name": "Hooks",
+            "hits": 50,
+            "impact": "direct"
+          },
+          {
+            "name": "Agents",
+            "hits": 4,
+            "impact": "direct"
+          },
+          {
+            "name": "Annual",
+            "hits": 4,
+            "impact": "direct"
+          },
+          {
+            "name": "Engagement",
+            "hits": 1,
+            "impact": "direct"
+          }
+        ],
+        "byDepth": {
+          "1": [
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/account/delete/route.ts:DELETE",
+              "name": "DELETE",
+              "filePath": "src/app/api/account/delete/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/account/delete/route.ts:POST",
+              "name": "POST",
+              "filePath": "src/app/api/account/delete/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/achievements/route.ts:GET",
+              "name": "GET",
+              "filePath": "src/app/api/achievements/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/agents/run/route.ts:getAuthUser",
+              "name": "getAuthUser",
+              "filePath": "src/app/api/agents/run/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": [
+                {
+                  "id": "proc_50_post",
+                  "label": "POST → CreateClient",
+                  "processType": "cross_community",
+                  "step": 2
+                }
+              ]
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/agents/status/route.ts:getAuthUser",
+              "name": "getAuthUser",
+              "filePath": "src/app/api/agents/status/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": [
+                {
+                  "id": "proc_107_get",
+                  "label": "GET → CreateClient",
+                  "processType": "cross_community",
+                  "step": 2
+                }
+              ]
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/alerts/route.ts:DELETE",
+              "name": "DELETE",
+              "filePath": "src/app/api/alerts/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/alerts/route.ts:GET",
+              "name": "GET",
+              "filePath": "src/app/api/alerts/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/alerts/route.ts:PATCH",
+              "name": "PATCH",
+              "filePath": "src/app/api/alerts/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/alerts/route.ts:POST",
+              "name": "POST",
+              "filePath": "src/app/api/alerts/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/boutique/route.ts:GET",
+              "name": "GET",
+              "filePath": "src/app/api/boutique/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/boutique/route.ts:POST",
+              "name": "POST",
+              "filePath": "src/app/api/boutique/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/breathing/route.ts:GET",
+              "name": "GET",
+              "filePath": "src/app/api/breathing/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/breathing/route.ts:POST",
+              "name": "POST",
+              "filePath": "src/app/api/breathing/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/ceremonies/route.ts:GET",
+              "name": "GET",
+              "filePath": "src/app/api/ceremonies/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/challenges/route.ts:GET",
+              "name": "GET",
+              "filePath": "src/app/api/challenges/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/challenges/route.ts:POST",
+              "name": "POST",
+              "filePath": "src/app/api/challenges/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/collaborative-missions/route.ts:GET",
+              "name": "GET",
+              "filePath": "src/app/api/collaborative-missions/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/collaborative-missions/route.ts:POST",
+              "name": "POST",
+              "filePath": "src/app/api/collaborative-missions/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/community-goals/route.ts:GET",
+              "name": "GET",
+              "filePath": "src/app/api/community-goals/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/community/buddy/route.ts:GET",
+              "name": "GET",
+              "filePath": "src/app/api/community/buddy/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/community/buddy/route.ts:POST",
+              "name": "POST",
+              "filePath": "src/app/api/community/buddy/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/community/circles/route.ts:GET",
+              "name": "GET",
+              "filePath": "src/app/api/community/circles/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/community/circles/route.ts:POST",
+              "name": "POST",
+              "filePath": "src/app/api/community/circles/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/community/wall/route.ts:GET",
+              "name": "GET",
+              "filePath": "src/app/api/community/wall/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/community/wall/route.ts:POST",
+              "name": "POST",
+              "filePath": "src/app/api/community/wall/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/cron/email-sequence/route.ts:GET",
+              "name": "GET",
+              "filePath": "src/app/api/cron/email-sequence/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": [
+                {
+                  "id": "proc_59_get",
+                  "label": "GET → Wrap",
+                  "processType": "intra_community",
+                  "step": 1
+                }
+              ]
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/cross-promo/route.ts:GET",
+              "name": "GET",
+              "filePath": "src/app/api/cross-promo/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/daily-gift/route.ts:GET",
+              "name": "GET",
+              "filePath": "src/app/api/daily-gift/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": [
+                {
+                  "id": "proc_41_get",
+                  "label": "GET → CalendarDay",
+                  "processType": "cross_community",
+                  "step": 1
+                }
+              ]
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/daily-gift/route.ts:POST",
+              "name": "POST",
+              "filePath": "src/app/api/daily-gift/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": [
+                {
+                  "id": "proc_61_post",
+                  "label": "POST → IsConsecutiveDay",
+                  "processType": "intra_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_101_post",
+                  "label": "POST → CalendarDay",
+                  "processType": "intra_community",
+                  "step": 1
+                }
+              ]
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/entraide/matches/route.ts:GET",
+              "name": "GET",
+              "filePath": "src/app/api/entraide/matches/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": [
+                {
+                  "id": "proc_227_get",
+                  "label": "GET → From",
+                  "processType": "intra_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_226_get",
+                  "label": "GET → From",
+                  "processType": "intra_community",
+                  "step": 1
+                }
+              ]
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/entraide/missions/[id]/actions/route.ts:POST",
+              "name": "POST",
+              "filePath": "src/app/api/entraide/missions/[id]/actions/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/entraide/missions/route.ts:GET",
+              "name": "GET",
+              "filePath": "src/app/api/entraide/missions/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/entraide/missions/route.ts:POST",
+              "name": "POST",
+              "filePath": "src/app/api/entraide/missions/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/feedback/route.ts:POST",
+              "name": "POST",
+              "filePath": "src/app/api/feedback/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/golden-hour/route.ts:GET",
+              "name": "GET",
+              "filePath": "src/app/api/golden-hour/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/gratitude/route.ts:GET",
+              "name": "GET",
+              "filePath": "src/app/api/gratitude/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/gratitude/route.ts:POST",
+              "name": "POST",
+              "filePath": "src/app/api/gratitude/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/legal/accept/route.ts:POST",
+              "name": "POST",
+              "filePath": "src/app/api/legal/accept/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/legal/cookie-consent/route.ts:POST",
+              "name": "POST",
+              "filePath": "src/app/api/legal/cookie-consent/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/legal/my-data/route.ts:GET",
+              "name": "GET",
+              "filePath": "src/app/api/legal/my-data/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/lottery/route.ts:GET",
+              "name": "GET",
+              "filePath": "src/app/api/lottery/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/mentorship/route.ts:GET",
+              "name": "GET",
+              "filePath": "src/app/api/mentorship/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/notifications/preferences/route.ts:GET",
+              "name": "GET",
+              "filePath": "src/app/api/notifications/preferences/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/notifications/preferences/route.ts:PATCH",
+              "name": "PATCH",
+              "filePath": "src/app/api/notifications/preferences/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/points/route.ts:GET",
+              "name": "GET",
+              "filePath": "src/app/api/points/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/points/route.ts:POST",
+              "name": "POST",
+              "filePath": "src/app/api/points/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/review-prompt/route.ts:GET",
+              "name": "GET",
+              "filePath": "src/app/api/review-prompt/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/review-prompt/route.ts:POST",
+              "name": "POST",
+              "filePath": "src/app/api/review-prompt/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/share/route.ts:GET",
+              "name": "GET",
+              "filePath": "src/app/api/share/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/share/route.ts:POST",
+              "name": "POST",
+              "filePath": "src/app/api/share/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/stripe/retention/annual/route.ts:POST",
+              "name": "POST",
+              "filePath": "src/app/api/stripe/retention/annual/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": [
+                {
+                  "id": "proc_207_post",
+                  "label": "POST → From",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_173_post",
+                  "label": "POST → Result",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_206_post",
+                  "label": "POST → From",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_93_post",
+                  "label": "POST → CreateServiceClient",
+                  "processType": "cross_community",
+                  "step": 1
+                }
+              ]
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/stripe/retention/cancel/route.ts:POST",
+              "name": "POST",
+              "filePath": "src/app/api/stripe/retention/cancel/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/stripe/retention/discount50/route.ts:POST",
+              "name": "POST",
+              "filePath": "src/app/api/stripe/retention/discount50/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": [
+                {
+                  "id": "proc_119_post",
+                  "label": "POST → Result",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_143_post",
+                  "label": "POST → From",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_141_post",
+                  "label": "POST → From",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_23_post",
+                  "label": "POST → CreateServiceClient",
+                  "processType": "cross_community",
+                  "step": 1
+                }
+              ]
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/stripe/retention/eligibility/route.ts:GET",
+              "name": "GET",
+              "filePath": "src/app/api/stripe/retention/eligibility/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/stripe/retention/palier/route.ts:POST",
+              "name": "POST",
+              "filePath": "src/app/api/stripe/retention/palier/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/stripe/retention/pause/route.ts:POST",
+              "name": "POST",
+              "filePath": "src/app/api/stripe/retention/pause/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/app/dashboard/ma-memoire/page.tsx:DashboardMaMemoirePage",
+              "name": "DashboardMaMemoirePage",
+              "filePath": "src/app/dashboard/ma-memoire/page.tsx",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            }
+          ],
+          "2": [
+            {
+              "depth": 2,
+              "id": "Function:src/app/api/agents/run/route.ts:POST",
+              "name": "POST",
+              "filePath": "src/app/api/agents/run/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": [
+                {
+                  "id": "proc_164_post",
+                  "label": "POST → ValidCandle",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_169_post",
+                  "label": "POST → Empty",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_163_post",
+                  "label": "POST → Numeric",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_50_post",
+                  "label": "POST → CreateClient",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_179_post",
+                  "label": "POST → PairToSymbol",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_4_post",
+                  "label": "POST → FetchFredSeries",
+                  "processType": "intra_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_31_post",
+                  "label": "POST → HB_KEY",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_51_post",
+                  "label": "POST → PublishSignal",
+                  "processType": "intra_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_3_post",
+                  "label": "POST → FetchFearGreed",
+                  "processType": "intra_community",
+                  "step": 1
+                }
+              ]
+            },
+            {
+              "depth": 2,
+              "id": "Function:src/app/api/agents/status/route.ts:GET",
+              "name": "GET",
+              "filePath": "src/app/api/agents/status/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": [
+                {
+                  "id": "proc_107_get",
+                  "label": "GET → CreateClient",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_99_get",
+                  "label": "GET → HB_KEY",
+                  "processType": "intra_community",
+                  "step": 1
+                }
+              ]
+            }
+          ]
+        },
+        "staleness": {
+          "status": "behind",
+          "commitsBehind": 1,
+          "hint": "⚠️ Index is 1 commit behind HEAD. Run analyze tool to update."
+        }
+      }
+    },
+    {
+      "target": "createClient",
+      "result": {
+        "target": {
+          "id": "Function:src/lib/supabase/client.ts:createClient",
+          "name": "createClient",
+          "type": "Function",
+          "filePath": "src/lib/supabase/client.ts"
+        },
+        "direction": "upstream",
+        "impactedCount": 29,
+        "risk": "HIGH",
+        "riskSharedAxes": "MEDIUM",
+        "riskScale": {
+          "comparableAcrossKinds": true,
+          "unusedAxes": []
+        },
+        "epistemic": "exact",
+        "summary": {
+          "direct": 13,
+          "processes_affected": 3,
+          "modules_affected": 2
+        },
+        "byDepthCounts": {
+          "1": 13,
+          "2": 13,
+          "3": 3
+        },
+        "affected_processes": [
+          {
+            "name": "AdminPartnerDetailPage",
+            "type": "Function",
+            "filePath": "src/app/admin/partenaires/[id]/page.tsx",
+            "affected_process_count": 5,
+            "total_hits": 10,
+            "earliest_broken_step": 1
+          },
+          {
+            "name": "ChannelRegistrationPage",
+            "type": "Function",
+            "filePath": "src/app/partenariat/[canal]/page.tsx",
+            "affected_process_count": 5,
+            "total_hits": 5,
+            "earliest_broken_step": 2
+          },
+          {
+            "name": "Pricing",
+            "type": "Function",
+            "filePath": "src/components/landing/Pricing.tsx",
+            "affected_process_count": 5,
+            "total_hits": 5,
+            "earliest_broken_step": 2
+          }
+        ],
+        "affected_modules": [
+          {
+            "name": "Hooks",
+            "hits": 28,
+            "impact": "direct"
+          },
+          {
+            "name": "Guide",
+            "hits": 1,
+            "impact": "indirect"
+          }
+        ],
+        "byDepth": {
+          "1": [
+            {
+              "depth": 1,
+              "id": "Function:src/app/admin/partenaires/[id]/page.tsx:AdminPartnerDetailPage.fetchPartner@19:2",
+              "name": "fetchPartner",
+              "filePath": "src/app/admin/partenaires/[id]/page.tsx",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/app/admin/partenaires/[id]/page.tsx:AdminPartnerDetailPage.updateStatus@45:2",
+              "name": "updateStatus",
+              "filePath": "src/app/admin/partenaires/[id]/page.tsx",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/app/admin/partenaires/page.tsx:AdminPartenairesPage.fetchPartners@18:2",
+              "name": "fetchPartners",
+              "filePath": "src/app/admin/partenaires/page.tsx",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/app/dashboard/guide/page.tsx:GuidePage.relaunchTutorial@66:2",
+              "name": "relaunchTutorial",
+              "filePath": "src/app/dashboard/guide/page.tsx",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/app/dashboard/partenaire/coach/page.tsx:CoachPage.fn@21:12.fetchMessages@24:4",
+              "name": "fetchMessages",
+              "filePath": "src/app/dashboard/partenaire/coach/page.tsx",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/app/dashboard/settings/page.tsx:SettingsSession.handleSave@132:2",
+              "name": "handleSave",
+              "filePath": "src/app/dashboard/settings/page.tsx",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/app/p/[slug]/page.tsx:PartnerProfilePage.fn@17:12.fetchPartner@20:4",
+              "name": "fetchPartner",
+              "filePath": "src/app/p/[slug]/page.tsx",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/components/shared/TutorialOverlay.tsx:TutorialOverlay.completeTutorial@120:2",
+              "name": "completeTutorial",
+              "filePath": "src/components/shared/TutorialOverlay.tsx",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/hooks/useAuth.ts:useAuth.supabase@37:2",
+              "name": "supabase",
+              "filePath": "src/hooks/useAuth.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/hooks/usePartnership.ts:usePartnership.supabase@37:2",
+              "name": "supabase",
+              "filePath": "src/hooks/usePartnership.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/hooks/useProfile.ts:useProfile",
+              "name": "useProfile",
+              "filePath": "src/hooks/useProfile.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/hooks/useRealtime.ts:useRealtime",
+              "name": "useRealtime",
+              "filePath": "src/hooks/useRealtime.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/lib/supabase/logout.ts:signOutAndClearLocalSession",
+              "name": "signOutAndClearLocalSession",
+              "filePath": "src/lib/supabase/logout.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            }
+          ],
+          "2": [
+            {
+              "depth": 2,
+              "id": "Function:src/app/admin/partenaires/[id]/page.tsx:AdminPartnerDetailPage",
+              "name": "AdminPartnerDetailPage",
+              "filePath": "src/app/admin/partenaires/[id]/page.tsx",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": [
+                {
+                  "id": "proc_118_adminpartnerdetailpa",
+                  "label": "AdminPartnerDetailPage → From",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_13_adminpartnerdetailpa",
+                  "label": "AdminPartnerDetailPage → IsLocalLogoutRequested",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_49_adminpartnerdetailpa",
+                  "label": "AdminPartnerDetailPage → SubscribeToLocalLogout",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_120_adminpartnerdetailpa",
+                  "label": "AdminPartnerDetailPage → From",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_0_adminpartnerdetailpa",
+                  "label": "AdminPartnerDetailPage → SyncPendingLegalAcceptance",
+                  "processType": "cross_community",
+                  "step": 1
+                }
+              ]
+            },
+            {
+              "depth": 2,
+              "id": "Function:src/app/admin/partenaires/page.tsx:AdminPartenairesPage",
+              "name": "AdminPartenairesPage",
+              "filePath": "src/app/admin/partenaires/page.tsx",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 2,
+              "id": "Function:src/app/dashboard/partenaire/coach/page.tsx:CoachPage",
+              "name": "CoachPage",
+              "filePath": "src/app/dashboard/partenaire/coach/page.tsx",
+              "relationType": "CALLS",
+              "confidence": 0.8,
+              "processes": []
+            },
+            {
+              "depth": 2,
+              "id": "Function:src/app/p/[slug]/page.tsx:PartnerProfilePage",
+              "name": "PartnerProfilePage",
+              "filePath": "src/app/p/[slug]/page.tsx",
+              "relationType": "CALLS",
+              "confidence": 0.8,
+              "processes": []
+            },
+            {
+              "depth": 2,
+              "id": "Function:src/components/layout/UserMenu.tsx:handleLogout",
+              "name": "handleLogout",
+              "filePath": "src/components/layout/UserMenu.tsx",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 2,
+              "id": "Function:src/components/settings/ProfilTab.tsx:handleLogout",
+              "name": "handleLogout",
+              "filePath": "src/components/settings/ProfilTab.tsx",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 2,
+              "id": "Function:src/components/shared/TutorialOverlay.tsx:TutorialOverlay.handleNext@130:2",
+              "name": "handleNext",
+              "filePath": "src/components/shared/TutorialOverlay.tsx",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 2,
+              "id": "Function:src/components/shared/TutorialOverlay.tsx:TutorialOverlay.handleSkip@138:2",
+              "name": "handleSkip",
+              "filePath": "src/components/shared/TutorialOverlay.tsx",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 2,
+              "id": "Function:src/hooks/useAuth.ts:useAuth.fn@110:12.initAuth@114:4",
+              "name": "initAuth",
+              "filePath": "src/hooks/useAuth.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 2,
+              "id": "Function:src/hooks/useAuth.ts:useAuth.signIn@167:2",
+              "name": "signIn",
+              "filePath": "src/hooks/useAuth.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 2,
+              "id": "Function:src/hooks/useAuth.ts:useAuth.signInWithGoogle@216:2",
+              "name": "signInWithGoogle",
+              "filePath": "src/hooks/useAuth.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 2,
+              "id": "Function:src/hooks/useAuth.ts:useAuth.signOut@236:2",
+              "name": "signOut",
+              "filePath": "src/hooks/useAuth.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 2,
+              "id": "Function:src/hooks/useAuth.ts:useAuth.signUp@188:2",
+              "name": "signUp",
+              "filePath": "src/hooks/useAuth.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            }
+          ],
+          "3": [
+            {
+              "depth": 3,
+              "id": "Function:mobile/stores/auth.ts:useAuthStore.signOut@88:2",
+              "name": "signOut",
+              "filePath": "mobile/stores/auth.ts",
+              "relationType": "CALLS",
+              "confidence": 0.7,
+              "processes": []
+            },
+            {
+              "depth": 3,
+              "id": "Function:mobile/stores/auth.ts:useAuthStore.signUp@74:2",
+              "name": "signUp",
+              "filePath": "mobile/stores/auth.ts",
+              "relationType": "CALLS",
+              "confidence": 0.7,
+              "processes": []
+            },
+            {
+              "depth": 3,
+              "id": "Function:src/hooks/useAuth.ts:useAuth",
+              "name": "useAuth",
+              "filePath": "src/hooks/useAuth.ts",
+              "relationType": "CALLS",
+              "confidence": 0.8,
+              "processes": [
+                {
+                  "id": "proc_174_pricing",
+                  "label": "Pricing → From",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_84_channelregistrationp",
+                  "label": "ChannelRegistrationPage → IsLocalLogoutRequested",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_0_adminpartnerdetailpa",
+                  "label": "AdminPartnerDetailPage → SyncPendingLegalAcceptance",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_78_channelregistrationp",
+                  "label": "ChannelRegistrationPage → SyncPendingLegalAcceptance",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_115_pricing",
+                  "label": "Pricing → SyncPendingLegalAcceptance",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_172_pricing",
+                  "label": "Pricing → From",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_106_channelregistrationp",
+                  "label": "ChannelRegistrationPage → SubscribeToLocalLogout",
+                  "processType": "intra_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_13_adminpartnerdetailpa",
+                  "label": "AdminPartnerDetailPage → IsLocalLogoutRequested",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_118_adminpartnerdetailpa",
+                  "label": "AdminPartnerDetailPage → From",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_161_channelregistrationp",
+                  "label": "ChannelRegistrationPage → From",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_137_pricing",
+                  "label": "Pricing → SubscribeToLocalLogout",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_121_pricing",
+                  "label": "Pricing → IsLocalLogoutRequested",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_159_channelregistrationp",
+                  "label": "ChannelRegistrationPage → From",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_49_adminpartnerdetailpa",
+                  "label": "AdminPartnerDetailPage → SubscribeToLocalLogout",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_120_adminpartnerdetailpa",
+                  "label": "AdminPartnerDetailPage → From",
+                  "processType": "cross_community",
+                  "step": 2
+                }
+              ]
+            }
+          ]
+        },
+        "staleness": {
+          "status": "behind",
+          "commitsBehind": 1,
+          "hint": "⚠️ Index is 1 commit behind HEAD. Run analyze tool to update."
+        }
+      }
+    },
+    {
+      "target": "analyzeOnChain",
+      "result": {
+        "target": {
+          "id": "Function:src/lib/agents/onchain-agent.ts:analyzeOnChain",
+          "name": "analyzeOnChain",
+          "type": "Function",
+          "filePath": "src/lib/agents/onchain-agent.ts"
+        },
+        "direction": "upstream",
+        "impactedCount": 7,
+        "risk": "CRITICAL",
+        "riskSharedAxes": "LOW",
+        "riskScale": {
+          "comparableAcrossKinds": true,
+          "unusedAxes": []
+        },
+        "epistemic": "exact",
+        "summary": {
+          "direct": 3,
+          "processes_affected": 5,
+          "modules_affected": 4
+        },
+        "byDepthCounts": {
+          "1": 3,
+          "2": 3,
+          "3": 1
+        },
+        "affected_processes": [
+          {
+            "name": "GET",
+            "type": "Function",
+            "filePath": "src/app/api/cron/generate-signals/route.ts",
+            "affected_process_count": 9,
+            "total_hits": 23,
+            "earliest_broken_step": 2
+          },
+          {
+            "name": "POST",
+            "type": "Function",
+            "filePath": "src/app/api/signals/generate/route.ts",
+            "affected_process_count": 9,
+            "total_hits": 23,
+            "earliest_broken_step": 2
+          },
+          {
+            "name": "POST",
+            "type": "Function",
+            "filePath": "src/app/api/analysis/coordinator/route.ts",
+            "affected_process_count": 9,
+            "total_hits": 14,
+            "earliest_broken_step": 1
+          },
+          {
+            "name": "GET",
+            "type": "Function",
+            "filePath": "src/app/api/cron/deep-analysis/route.ts",
+            "affected_process_count": 9,
+            "total_hits": 14,
+            "earliest_broken_step": 1
+          },
+          {
+            "name": "POST",
+            "type": "Function",
+            "filePath": "src/app/api/agents/run/route.ts",
+            "affected_process_count": 9,
+            "total_hits": 9,
+            "earliest_broken_step": 1
+          }
+        ],
+        "affected_modules": [
+          {
+            "name": "Signals",
+            "hits": 3,
+            "impact": "indirect"
+          },
+          {
+            "name": "Agents",
+            "hits": 2,
+            "impact": "direct"
+          },
+          {
+            "name": "Ai",
+            "hits": 1,
+            "impact": "direct"
+          },
+          {
+            "name": "Exchange",
+            "hits": 1,
+            "impact": "indirect"
+          }
+        ],
+        "byDepth": {
+          "1": [
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/agents/run/route.ts:POST",
+              "name": "POST",
+              "filePath": "src/app/api/agents/run/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": [
+                {
+                  "id": "proc_169_post",
+                  "label": "POST → Empty",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_163_post",
+                  "label": "POST → Numeric",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_50_post",
+                  "label": "POST → CreateClient",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_179_post",
+                  "label": "POST → PairToSymbol",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_4_post",
+                  "label": "POST → FetchFredSeries",
+                  "processType": "intra_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_31_post",
+                  "label": "POST → HB_KEY",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_51_post",
+                  "label": "POST → PublishSignal",
+                  "processType": "intra_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_164_post",
+                  "label": "POST → ValidCandle",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_3_post",
+                  "label": "POST → FetchFearGreed",
+                  "processType": "intra_community",
+                  "step": 1
+                }
+              ]
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/analysis/onchain/route.ts:POST",
+              "name": "POST",
+              "filePath": "src/app/api/analysis/onchain/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/lib/ai/coordinator.ts:coordinate",
+              "name": "coordinate",
+              "filePath": "src/lib/ai/coordinator.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": [
+                {
+                  "id": "proc_124_post",
+                  "label": "POST → ExtractPrices",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_139_get",
+                  "label": "GET → LastValue",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_144_get",
+                  "label": "GET → ExtractCoinSymbol",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_80_post",
+                  "label": "POST → SecondToLast",
+                  "processType": "cross_community",
+                  "step": 4
+                },
+                {
+                  "id": "proc_16_get",
+                  "label": "GET → ExtractPrices",
+                  "processType": "cross_community",
+                  "step": 4
+                },
+                {
+                  "id": "proc_117_post",
+                  "label": "POST → SecondToLast",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_122_post",
+                  "label": "POST → ExtractCoinSymbol",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_87_post",
+                  "label": "POST → ExtractPrices",
+                  "processType": "cross_community",
+                  "step": 4
+                },
+                {
+                  "id": "proc_146_get",
+                  "label": "GET → ExtractPrices",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_8_get",
+                  "label": "GET → LastValue",
+                  "processType": "cross_community",
+                  "step": 4
+                },
+                {
+                  "id": "proc_79_post",
+                  "label": "POST → LastValue",
+                  "processType": "cross_community",
+                  "step": 4
+                },
+                {
+                  "id": "proc_85_post",
+                  "label": "POST → ExtractCoinSymbol",
+                  "processType": "cross_community",
+                  "step": 4
+                },
+                {
+                  "id": "proc_145_get",
+                  "label": "GET → CoinToNewsCategory",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_9_get",
+                  "label": "GET → SecondToLast",
+                  "processType": "cross_community",
+                  "step": 4
+                },
+                {
+                  "id": "proc_14_get",
+                  "label": "GET → ExtractCoinSymbol",
+                  "processType": "cross_community",
+                  "step": 4
+                },
+                {
+                  "id": "proc_140_get",
+                  "label": "GET → SecondToLast",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_123_post",
+                  "label": "POST → CoinToNewsCategory",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_15_get",
+                  "label": "GET → CoinToNewsCategory",
+                  "processType": "cross_community",
+                  "step": 4
+                },
+                {
+                  "id": "proc_86_post",
+                  "label": "POST → CoinToNewsCategory",
+                  "processType": "cross_community",
+                  "step": 4
+                },
+                {
+                  "id": "proc_116_post",
+                  "label": "POST → LastValue",
+                  "processType": "cross_community",
+                  "step": 2
+                }
+              ]
+            }
+          ],
+          "2": [
+            {
+              "depth": 2,
+              "id": "Function:src/app/api/analysis/coordinator/route.ts:POST",
+              "name": "POST",
+              "filePath": "src/app/api/analysis/coordinator/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": [
+                {
+                  "id": "proc_176_post",
+                  "label": "POST → ValidCandle",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_116_post",
+                  "label": "POST → LastValue",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_178_post",
+                  "label": "POST → Empty",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_123_post",
+                  "label": "POST → CoinToNewsCategory",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_117_post",
+                  "label": "POST → SecondToLast",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_122_post",
+                  "label": "POST → ExtractCoinSymbol",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_124_post",
+                  "label": "POST → ExtractPrices",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_187_post",
+                  "label": "POST → PairToSymbol",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_175_post",
+                  "label": "POST → Numeric",
+                  "processType": "cross_community",
+                  "step": 1
+                }
+              ]
+            },
+            {
+              "depth": 2,
+              "id": "Function:src/app/api/cron/deep-analysis/route.ts:GET",
+              "name": "GET",
+              "filePath": "src/app/api/cron/deep-analysis/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": [
+                {
+                  "id": "proc_145_get",
+                  "label": "GET → CoinToNewsCategory",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_140_get",
+                  "label": "GET → SecondToLast",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_147_get",
+                  "label": "GET → Numeric",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_139_get",
+                  "label": "GET → LastValue",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_144_get",
+                  "label": "GET → ExtractCoinSymbol",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_154_get",
+                  "label": "GET → Empty",
+                  "processType": "intra_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_146_get",
+                  "label": "GET → ExtractPrices",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_148_get",
+                  "label": "GET → ValidCandle",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_155_get",
+                  "label": "GET → PairToSymbol",
+                  "processType": "cross_community",
+                  "step": 1
+                }
+              ]
+            },
+            {
+              "depth": 2,
+              "id": "Function:src/lib/signals/generate-verified-signal.ts:generateVerifiedSignal",
+              "name": "generateVerifiedSignal",
+              "filePath": "src/lib/signals/generate-verified-signal.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": [
+                {
+                  "id": "proc_16_get",
+                  "label": "GET → ExtractPrices",
+                  "processType": "cross_community",
+                  "step": 3
+                },
+                {
+                  "id": "proc_80_post",
+                  "label": "POST → SecondToLast",
+                  "processType": "cross_community",
+                  "step": 3
+                },
+                {
+                  "id": "proc_97_post",
+                  "label": "POST → PairToSymbol",
+                  "processType": "cross_community",
+                  "step": 3
+                },
+                {
+                  "id": "proc_18_get",
+                  "label": "GET → ValidCandle",
+                  "processType": "cross_community",
+                  "step": 3
+                },
+                {
+                  "id": "proc_8_get",
+                  "label": "GET → LastValue",
+                  "processType": "cross_community",
+                  "step": 3
+                },
+                {
+                  "id": "proc_17_get",
+                  "label": "GET → Numeric",
+                  "processType": "cross_community",
+                  "step": 3
+                },
+                {
+                  "id": "proc_27_get",
+                  "label": "GET → Empty",
+                  "processType": "cross_community",
+                  "step": 3
+                },
+                {
+                  "id": "proc_87_post",
+                  "label": "POST → ExtractPrices",
+                  "processType": "cross_community",
+                  "step": 3
+                },
+                {
+                  "id": "proc_9_get",
+                  "label": "GET → SecondToLast",
+                  "processType": "cross_community",
+                  "step": 3
+                },
+                {
+                  "id": "proc_28_get",
+                  "label": "GET → PairToSymbol",
+                  "processType": "cross_community",
+                  "step": 3
+                },
+                {
+                  "id": "proc_79_post",
+                  "label": "POST → LastValue",
+                  "processType": "cross_community",
+                  "step": 3
+                },
+                {
+                  "id": "proc_85_post",
+                  "label": "POST → ExtractCoinSymbol",
+                  "processType": "cross_community",
+                  "step": 3
+                },
+                {
+                  "id": "proc_88_post",
+                  "label": "POST → Numeric",
+                  "processType": "cross_community",
+                  "step": 3
+                },
+                {
+                  "id": "proc_89_post",
+                  "label": "POST → ValidCandle",
+                  "processType": "cross_community",
+                  "step": 3
+                },
+                {
+                  "id": "proc_15_get",
+                  "label": "GET → CoinToNewsCategory",
+                  "processType": "cross_community",
+                  "step": 3
+                },
+                {
+                  "id": "proc_86_post",
+                  "label": "POST → CoinToNewsCategory",
+                  "processType": "cross_community",
+                  "step": 3
+                },
+                {
+                  "id": "proc_96_post",
+                  "label": "POST → Empty",
+                  "processType": "cross_community",
+                  "step": 3
+                },
+                {
+                  "id": "proc_14_get",
+                  "label": "GET → ExtractCoinSymbol",
+                  "processType": "cross_community",
+                  "step": 3
+                }
+              ]
+            }
+          ],
+          "3": [
+            {
+              "depth": 3,
+              "id": "Function:src/lib/signals/generate-and-persist.ts:generateAndPersistSignals",
+              "name": "generateAndPersistSignals",
+              "filePath": "src/lib/signals/generate-and-persist.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": [
+                {
+                  "id": "proc_18_get",
+                  "label": "GET → ValidCandle",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_27_get",
+                  "label": "GET → Empty",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_87_post",
+                  "label": "POST → ExtractPrices",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_8_get",
+                  "label": "GET → LastValue",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_17_get",
+                  "label": "GET → Numeric",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_16_get",
+                  "label": "GET → ExtractPrices",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_97_post",
+                  "label": "POST → PairToSymbol",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_80_post",
+                  "label": "POST → SecondToLast",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_15_get",
+                  "label": "GET → CoinToNewsCategory",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_86_post",
+                  "label": "POST → CoinToNewsCategory",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_89_post",
+                  "label": "POST → ValidCandle",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_14_get",
+                  "label": "GET → ExtractCoinSymbol",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_96_post",
+                  "label": "POST → Empty",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_9_get",
+                  "label": "GET → SecondToLast",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_79_post",
+                  "label": "POST → LastValue",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_85_post",
+                  "label": "POST → ExtractCoinSymbol",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_88_post",
+                  "label": "POST → Numeric",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_28_get",
+                  "label": "GET → PairToSymbol",
+                  "processType": "cross_community",
+                  "step": 2
+                }
+              ]
+            }
+          ]
+        },
+        "staleness": {
+          "status": "behind",
+          "commitsBehind": 1,
+          "hint": "⚠️ Index is 1 commit behind HEAD. Run analyze tool to update."
+        }
+      }
+    },
+    {
+      "target": "calculateCompositeScore",
+      "result": {
+        "target": {
+          "id": "Function:src/lib/ai/scoring.ts:calculateCompositeScore",
+          "name": "calculateCompositeScore",
+          "type": "Function",
+          "filePath": "src/lib/ai/scoring.ts"
+        },
+        "direction": "upstream",
+        "impactedCount": 6,
+        "risk": "HIGH",
+        "riskSharedAxes": "LOW",
+        "riskScale": {
+          "comparableAcrossKinds": true,
+          "unusedAxes": []
+        },
+        "epistemic": "exact",
+        "summary": {
+          "direct": 2,
+          "processes_affected": 4,
+          "modules_affected": 3
+        },
+        "byDepthCounts": {
+          "1": 2,
+          "2": 3,
+          "3": 1
+        },
+        "affected_processes": [
+          {
+            "name": "GET",
+            "type": "Function",
+            "filePath": "src/app/api/cron/generate-signals/route.ts",
+            "affected_process_count": 9,
+            "total_hits": 23,
+            "earliest_broken_step": 2
+          },
+          {
+            "name": "POST",
+            "type": "Function",
+            "filePath": "src/app/api/signals/generate/route.ts",
+            "affected_process_count": 9,
+            "total_hits": 23,
+            "earliest_broken_step": 2
+          },
+          {
+            "name": "POST",
+            "type": "Function",
+            "filePath": "src/app/api/analysis/coordinator/route.ts",
+            "affected_process_count": 9,
+            "total_hits": 14,
+            "earliest_broken_step": 1
+          },
+          {
+            "name": "GET",
+            "type": "Function",
+            "filePath": "src/app/api/cron/deep-analysis/route.ts",
+            "affected_process_count": 9,
+            "total_hits": 14,
+            "earliest_broken_step": 1
+          }
+        ],
+        "affected_modules": [
+          {
+            "name": "Signals",
+            "hits": 3,
+            "impact": "indirect"
+          },
+          {
+            "name": "Ai",
+            "hits": 2,
+            "impact": "direct"
+          },
+          {
+            "name": "Exchange",
+            "hits": 1,
+            "impact": "indirect"
+          }
+        ],
+        "byDepth": {
+          "1": [
+            {
+              "depth": 1,
+              "id": "Function:src/lib/ai/coordinator.ts:coordinate",
+              "name": "coordinate",
+              "filePath": "src/lib/ai/coordinator.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": [
+                {
+                  "id": "proc_124_post",
+                  "label": "POST → ExtractPrices",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_139_get",
+                  "label": "GET → LastValue",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_144_get",
+                  "label": "GET → ExtractCoinSymbol",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_80_post",
+                  "label": "POST → SecondToLast",
+                  "processType": "cross_community",
+                  "step": 4
+                },
+                {
+                  "id": "proc_16_get",
+                  "label": "GET → ExtractPrices",
+                  "processType": "cross_community",
+                  "step": 4
+                },
+                {
+                  "id": "proc_117_post",
+                  "label": "POST → SecondToLast",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_122_post",
+                  "label": "POST → ExtractCoinSymbol",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_87_post",
+                  "label": "POST → ExtractPrices",
+                  "processType": "cross_community",
+                  "step": 4
+                },
+                {
+                  "id": "proc_146_get",
+                  "label": "GET → ExtractPrices",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_8_get",
+                  "label": "GET → LastValue",
+                  "processType": "cross_community",
+                  "step": 4
+                },
+                {
+                  "id": "proc_79_post",
+                  "label": "POST → LastValue",
+                  "processType": "cross_community",
+                  "step": 4
+                },
+                {
+                  "id": "proc_85_post",
+                  "label": "POST → ExtractCoinSymbol",
+                  "processType": "cross_community",
+                  "step": 4
+                },
+                {
+                  "id": "proc_145_get",
+                  "label": "GET → CoinToNewsCategory",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_9_get",
+                  "label": "GET → SecondToLast",
+                  "processType": "cross_community",
+                  "step": 4
+                },
+                {
+                  "id": "proc_14_get",
+                  "label": "GET → ExtractCoinSymbol",
+                  "processType": "cross_community",
+                  "step": 4
+                },
+                {
+                  "id": "proc_140_get",
+                  "label": "GET → SecondToLast",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_123_post",
+                  "label": "POST → CoinToNewsCategory",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_15_get",
+                  "label": "GET → CoinToNewsCategory",
+                  "processType": "cross_community",
+                  "step": 4
+                },
+                {
+                  "id": "proc_86_post",
+                  "label": "POST → CoinToNewsCategory",
+                  "processType": "cross_community",
+                  "step": 4
+                },
+                {
+                  "id": "proc_116_post",
+                  "label": "POST → LastValue",
+                  "processType": "cross_community",
+                  "step": 2
+                }
+              ]
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/lib/ai/scoring.ts:calculateDirectionalScore",
+              "name": "calculateDirectionalScore",
+              "filePath": "src/lib/ai/scoring.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            }
+          ],
+          "2": [
+            {
+              "depth": 2,
+              "id": "Function:src/app/api/analysis/coordinator/route.ts:POST",
+              "name": "POST",
+              "filePath": "src/app/api/analysis/coordinator/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": [
+                {
+                  "id": "proc_176_post",
+                  "label": "POST → ValidCandle",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_116_post",
+                  "label": "POST → LastValue",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_178_post",
+                  "label": "POST → Empty",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_123_post",
+                  "label": "POST → CoinToNewsCategory",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_117_post",
+                  "label": "POST → SecondToLast",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_122_post",
+                  "label": "POST → ExtractCoinSymbol",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_124_post",
+                  "label": "POST → ExtractPrices",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_187_post",
+                  "label": "POST → PairToSymbol",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_175_post",
+                  "label": "POST → Numeric",
+                  "processType": "cross_community",
+                  "step": 1
+                }
+              ]
+            },
+            {
+              "depth": 2,
+              "id": "Function:src/app/api/cron/deep-analysis/route.ts:GET",
+              "name": "GET",
+              "filePath": "src/app/api/cron/deep-analysis/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": [
+                {
+                  "id": "proc_145_get",
+                  "label": "GET → CoinToNewsCategory",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_140_get",
+                  "label": "GET → SecondToLast",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_147_get",
+                  "label": "GET → Numeric",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_139_get",
+                  "label": "GET → LastValue",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_144_get",
+                  "label": "GET → ExtractCoinSymbol",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_154_get",
+                  "label": "GET → Empty",
+                  "processType": "intra_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_146_get",
+                  "label": "GET → ExtractPrices",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_148_get",
+                  "label": "GET → ValidCandle",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_155_get",
+                  "label": "GET → PairToSymbol",
+                  "processType": "cross_community",
+                  "step": 1
+                }
+              ]
+            },
+            {
+              "depth": 2,
+              "id": "Function:src/lib/signals/generate-verified-signal.ts:generateVerifiedSignal",
+              "name": "generateVerifiedSignal",
+              "filePath": "src/lib/signals/generate-verified-signal.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": [
+                {
+                  "id": "proc_16_get",
+                  "label": "GET → ExtractPrices",
+                  "processType": "cross_community",
+                  "step": 3
+                },
+                {
+                  "id": "proc_80_post",
+                  "label": "POST → SecondToLast",
+                  "processType": "cross_community",
+                  "step": 3
+                },
+                {
+                  "id": "proc_97_post",
+                  "label": "POST → PairToSymbol",
+                  "processType": "cross_community",
+                  "step": 3
+                },
+                {
+                  "id": "proc_18_get",
+                  "label": "GET → ValidCandle",
+                  "processType": "cross_community",
+                  "step": 3
+                },
+                {
+                  "id": "proc_8_get",
+                  "label": "GET → LastValue",
+                  "processType": "cross_community",
+                  "step": 3
+                },
+                {
+                  "id": "proc_17_get",
+                  "label": "GET → Numeric",
+                  "processType": "cross_community",
+                  "step": 3
+                },
+                {
+                  "id": "proc_27_get",
+                  "label": "GET → Empty",
+                  "processType": "cross_community",
+                  "step": 3
+                },
+                {
+                  "id": "proc_87_post",
+                  "label": "POST → ExtractPrices",
+                  "processType": "cross_community",
+                  "step": 3
+                },
+                {
+                  "id": "proc_9_get",
+                  "label": "GET → SecondToLast",
+                  "processType": "cross_community",
+                  "step": 3
+                },
+                {
+                  "id": "proc_28_get",
+                  "label": "GET → PairToSymbol",
+                  "processType": "cross_community",
+                  "step": 3
+                },
+                {
+                  "id": "proc_79_post",
+                  "label": "POST → LastValue",
+                  "processType": "cross_community",
+                  "step": 3
+                },
+                {
+                  "id": "proc_85_post",
+                  "label": "POST → ExtractCoinSymbol",
+                  "processType": "cross_community",
+                  "step": 3
+                },
+                {
+                  "id": "proc_88_post",
+                  "label": "POST → Numeric",
+                  "processType": "cross_community",
+                  "step": 3
+                },
+                {
+                  "id": "proc_89_post",
+                  "label": "POST → ValidCandle",
+                  "processType": "cross_community",
+                  "step": 3
+                },
+                {
+                  "id": "proc_15_get",
+                  "label": "GET → CoinToNewsCategory",
+                  "processType": "cross_community",
+                  "step": 3
+                },
+                {
+                  "id": "proc_86_post",
+                  "label": "POST → CoinToNewsCategory",
+                  "processType": "cross_community",
+                  "step": 3
+                },
+                {
+                  "id": "proc_96_post",
+                  "label": "POST → Empty",
+                  "processType": "cross_community",
+                  "step": 3
+                },
+                {
+                  "id": "proc_14_get",
+                  "label": "GET → ExtractCoinSymbol",
+                  "processType": "cross_community",
+                  "step": 3
+                }
+              ]
+            }
+          ],
+          "3": [
+            {
+              "depth": 3,
+              "id": "Function:src/lib/signals/generate-and-persist.ts:generateAndPersistSignals",
+              "name": "generateAndPersistSignals",
+              "filePath": "src/lib/signals/generate-and-persist.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": [
+                {
+                  "id": "proc_18_get",
+                  "label": "GET → ValidCandle",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_27_get",
+                  "label": "GET → Empty",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_87_post",
+                  "label": "POST → ExtractPrices",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_8_get",
+                  "label": "GET → LastValue",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_17_get",
+                  "label": "GET → Numeric",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_16_get",
+                  "label": "GET → ExtractPrices",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_97_post",
+                  "label": "POST → PairToSymbol",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_80_post",
+                  "label": "POST → SecondToLast",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_15_get",
+                  "label": "GET → CoinToNewsCategory",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_86_post",
+                  "label": "POST → CoinToNewsCategory",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_89_post",
+                  "label": "POST → ValidCandle",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_14_get",
+                  "label": "GET → ExtractCoinSymbol",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_96_post",
+                  "label": "POST → Empty",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_9_get",
+                  "label": "GET → SecondToLast",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_79_post",
+                  "label": "POST → LastValue",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_85_post",
+                  "label": "POST → ExtractCoinSymbol",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_88_post",
+                  "label": "POST → Numeric",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_28_get",
+                  "label": "GET → PairToSymbol",
+                  "processType": "cross_community",
+                  "step": 2
+                }
+              ]
+            }
+          ]
+        },
+        "staleness": {
+          "status": "behind",
+          "commitsBehind": 1,
+          "hint": "⚠️ Index is 1 commit behind HEAD. Run analyze tool to update."
+        }
+      }
+    },
+    {
+      "target": "analyzeConfluences",
+      "result": {
+        "target": {
+          "id": "Function:src/lib/ai/confluence-scoring.ts:analyzeConfluences",
+          "name": "analyzeConfluences",
+          "type": "Function",
+          "filePath": "src/lib/ai/confluence-scoring.ts"
+        },
+        "direction": "upstream",
+        "impactedCount": 5,
+        "risk": "HIGH",
+        "riskSharedAxes": "LOW",
+        "riskScale": {
+          "comparableAcrossKinds": true,
+          "unusedAxes": []
+        },
+        "epistemic": "exact",
+        "summary": {
+          "direct": 1,
+          "processes_affected": 4,
+          "modules_affected": 3
+        },
+        "byDepthCounts": {
+          "1": 1,
+          "2": 3,
+          "3": 1
+        },
+        "affected_processes": [
+          {
+            "name": "GET",
+            "type": "Function",
+            "filePath": "src/app/api/cron/generate-signals/route.ts",
+            "affected_process_count": 9,
+            "total_hits": 23,
+            "earliest_broken_step": 2
+          },
+          {
+            "name": "POST",
+            "type": "Function",
+            "filePath": "src/app/api/signals/generate/route.ts",
+            "affected_process_count": 9,
+            "total_hits": 23,
+            "earliest_broken_step": 2
+          },
+          {
+            "name": "POST",
+            "type": "Function",
+            "filePath": "src/app/api/analysis/coordinator/route.ts",
+            "affected_process_count": 9,
+            "total_hits": 14,
+            "earliest_broken_step": 1
+          },
+          {
+            "name": "GET",
+            "type": "Function",
+            "filePath": "src/app/api/cron/deep-analysis/route.ts",
+            "affected_process_count": 9,
+            "total_hits": 14,
+            "earliest_broken_step": 1
+          }
+        ],
+        "affected_modules": [
+          {
+            "name": "Signals",
+            "hits": 3,
+            "impact": "indirect"
+          },
+          {
+            "name": "Ai",
+            "hits": 1,
+            "impact": "direct"
+          },
+          {
+            "name": "Exchange",
+            "hits": 1,
+            "impact": "indirect"
+          }
+        ],
+        "byDepth": {
+          "1": [
+            {
+              "depth": 1,
+              "id": "Function:src/lib/ai/coordinator.ts:coordinate",
+              "name": "coordinate",
+              "filePath": "src/lib/ai/coordinator.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": [
+                {
+                  "id": "proc_9_get",
+                  "label": "GET → SecondToLast",
+                  "processType": "cross_community",
+                  "step": 4
+                },
+                {
+                  "id": "proc_124_post",
+                  "label": "POST → ExtractPrices",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_139_get",
+                  "label": "GET → LastValue",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_144_get",
+                  "label": "GET → ExtractCoinSymbol",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_80_post",
+                  "label": "POST → SecondToLast",
+                  "processType": "cross_community",
+                  "step": 4
+                },
+                {
+                  "id": "proc_16_get",
+                  "label": "GET → ExtractPrices",
+                  "processType": "cross_community",
+                  "step": 4
+                },
+                {
+                  "id": "proc_117_post",
+                  "label": "POST → SecondToLast",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_122_post",
+                  "label": "POST → ExtractCoinSymbol",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_87_post",
+                  "label": "POST → ExtractPrices",
+                  "processType": "cross_community",
+                  "step": 4
+                },
+                {
+                  "id": "proc_146_get",
+                  "label": "GET → ExtractPrices",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_8_get",
+                  "label": "GET → LastValue",
+                  "processType": "cross_community",
+                  "step": 4
+                },
+                {
+                  "id": "proc_79_post",
+                  "label": "POST → LastValue",
+                  "processType": "cross_community",
+                  "step": 4
+                },
+                {
+                  "id": "proc_85_post",
+                  "label": "POST → ExtractCoinSymbol",
+                  "processType": "cross_community",
+                  "step": 4
+                },
+                {
+                  "id": "proc_145_get",
+                  "label": "GET → CoinToNewsCategory",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_14_get",
+                  "label": "GET → ExtractCoinSymbol",
+                  "processType": "cross_community",
+                  "step": 4
+                },
+                {
+                  "id": "proc_140_get",
+                  "label": "GET → SecondToLast",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_123_post",
+                  "label": "POST → CoinToNewsCategory",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_15_get",
+                  "label": "GET → CoinToNewsCategory",
+                  "processType": "cross_community",
+                  "step": 4
+                },
+                {
+                  "id": "proc_86_post",
+                  "label": "POST → CoinToNewsCategory",
+                  "processType": "cross_community",
+                  "step": 4
+                },
+                {
+                  "id": "proc_116_post",
+                  "label": "POST → LastValue",
+                  "processType": "cross_community",
+                  "step": 2
+                }
+              ]
+            }
+          ],
+          "2": [
+            {
+              "depth": 2,
+              "id": "Function:src/app/api/analysis/coordinator/route.ts:POST",
+              "name": "POST",
+              "filePath": "src/app/api/analysis/coordinator/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": [
+                {
+                  "id": "proc_124_post",
+                  "label": "POST → ExtractPrices",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_176_post",
+                  "label": "POST → ValidCandle",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_116_post",
+                  "label": "POST → LastValue",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_178_post",
+                  "label": "POST → Empty",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_123_post",
+                  "label": "POST → CoinToNewsCategory",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_117_post",
+                  "label": "POST → SecondToLast",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_122_post",
+                  "label": "POST → ExtractCoinSymbol",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_187_post",
+                  "label": "POST → PairToSymbol",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_175_post",
+                  "label": "POST → Numeric",
+                  "processType": "cross_community",
+                  "step": 1
+                }
+              ]
+            },
+            {
+              "depth": 2,
+              "id": "Function:src/app/api/cron/deep-analysis/route.ts:GET",
+              "name": "GET",
+              "filePath": "src/app/api/cron/deep-analysis/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": [
+                {
+                  "id": "proc_145_get",
+                  "label": "GET → CoinToNewsCategory",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_140_get",
+                  "label": "GET → SecondToLast",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_147_get",
+                  "label": "GET → Numeric",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_139_get",
+                  "label": "GET → LastValue",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_144_get",
+                  "label": "GET → ExtractCoinSymbol",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_154_get",
+                  "label": "GET → Empty",
+                  "processType": "intra_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_146_get",
+                  "label": "GET → ExtractPrices",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_148_get",
+                  "label": "GET → ValidCandle",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_155_get",
+                  "label": "GET → PairToSymbol",
+                  "processType": "cross_community",
+                  "step": 1
+                }
+              ]
+            },
+            {
+              "depth": 2,
+              "id": "Function:src/lib/signals/generate-verified-signal.ts:generateVerifiedSignal",
+              "name": "generateVerifiedSignal",
+              "filePath": "src/lib/signals/generate-verified-signal.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": [
+                {
+                  "id": "proc_28_get",
+                  "label": "GET → PairToSymbol",
+                  "processType": "cross_community",
+                  "step": 3
+                },
+                {
+                  "id": "proc_16_get",
+                  "label": "GET → ExtractPrices",
+                  "processType": "cross_community",
+                  "step": 3
+                },
+                {
+                  "id": "proc_80_post",
+                  "label": "POST → SecondToLast",
+                  "processType": "cross_community",
+                  "step": 3
+                },
+                {
+                  "id": "proc_97_post",
+                  "label": "POST → PairToSymbol",
+                  "processType": "cross_community",
+                  "step": 3
+                },
+                {
+                  "id": "proc_18_get",
+                  "label": "GET → ValidCandle",
+                  "processType": "cross_community",
+                  "step": 3
+                },
+                {
+                  "id": "proc_8_get",
+                  "label": "GET → LastValue",
+                  "processType": "cross_community",
+                  "step": 3
+                },
+                {
+                  "id": "proc_17_get",
+                  "label": "GET → Numeric",
+                  "processType": "cross_community",
+                  "step": 3
+                },
+                {
+                  "id": "proc_27_get",
+                  "label": "GET → Empty",
+                  "processType": "cross_community",
+                  "step": 3
+                },
+                {
+                  "id": "proc_87_post",
+                  "label": "POST → ExtractPrices",
+                  "processType": "cross_community",
+                  "step": 3
+                },
+                {
+                  "id": "proc_9_get",
+                  "label": "GET → SecondToLast",
+                  "processType": "cross_community",
+                  "step": 3
+                },
+                {
+                  "id": "proc_79_post",
+                  "label": "POST → LastValue",
+                  "processType": "cross_community",
+                  "step": 3
+                },
+                {
+                  "id": "proc_85_post",
+                  "label": "POST → ExtractCoinSymbol",
+                  "processType": "cross_community",
+                  "step": 3
+                },
+                {
+                  "id": "proc_88_post",
+                  "label": "POST → Numeric",
+                  "processType": "cross_community",
+                  "step": 3
+                },
+                {
+                  "id": "proc_89_post",
+                  "label": "POST → ValidCandle",
+                  "processType": "cross_community",
+                  "step": 3
+                },
+                {
+                  "id": "proc_15_get",
+                  "label": "GET → CoinToNewsCategory",
+                  "processType": "cross_community",
+                  "step": 3
+                },
+                {
+                  "id": "proc_86_post",
+                  "label": "POST → CoinToNewsCategory",
+                  "processType": "cross_community",
+                  "step": 3
+                },
+                {
+                  "id": "proc_96_post",
+                  "label": "POST → Empty",
+                  "processType": "cross_community",
+                  "step": 3
+                },
+                {
+                  "id": "proc_14_get",
+                  "label": "GET → ExtractCoinSymbol",
+                  "processType": "cross_community",
+                  "step": 3
+                }
+              ]
+            }
+          ],
+          "3": [
+            {
+              "depth": 3,
+              "id": "Function:src/lib/signals/generate-and-persist.ts:generateAndPersistSignals",
+              "name": "generateAndPersistSignals",
+              "filePath": "src/lib/signals/generate-and-persist.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": [
+                {
+                  "id": "proc_14_get",
+                  "label": "GET → ExtractCoinSymbol",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_18_get",
+                  "label": "GET → ValidCandle",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_27_get",
+                  "label": "GET → Empty",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_87_post",
+                  "label": "POST → ExtractPrices",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_8_get",
+                  "label": "GET → LastValue",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_17_get",
+                  "label": "GET → Numeric",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_16_get",
+                  "label": "GET → ExtractPrices",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_97_post",
+                  "label": "POST → PairToSymbol",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_80_post",
+                  "label": "POST → SecondToLast",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_15_get",
+                  "label": "GET → CoinToNewsCategory",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_86_post",
+                  "label": "POST → CoinToNewsCategory",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_89_post",
+                  "label": "POST → ValidCandle",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_96_post",
+                  "label": "POST → Empty",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_9_get",
+                  "label": "GET → SecondToLast",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_79_post",
+                  "label": "POST → LastValue",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_85_post",
+                  "label": "POST → ExtractCoinSymbol",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_88_post",
+                  "label": "POST → Numeric",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_28_get",
+                  "label": "GET → PairToSymbol",
+                  "processType": "cross_community",
+                  "step": 2
+                }
+              ]
+            }
+          ]
+        },
+        "staleness": {
+          "status": "behind",
+          "commitsBehind": 1,
+          "hint": "⚠️ Index is 1 commit behind HEAD. Run analyze tool to update."
+        }
+      }
+    },
+    {
+      "target": "publishSignal",
+      "result": {
+        "target": {
+          "id": "Function:src/lib/agents/agent-bus.ts:publishSignal",
+          "name": "publishSignal",
+          "type": "Function",
+          "filePath": "src/lib/agents/agent-bus.ts"
+        },
+        "direction": "upstream",
+        "impactedCount": 4,
+        "risk": "LOW",
+        "riskSharedAxes": "LOW",
+        "riskScale": {
+          "comparableAcrossKinds": true,
+          "unusedAxes": []
+        },
+        "epistemic": "exact",
+        "summary": {
+          "direct": 4,
+          "processes_affected": 1,
+          "modules_affected": 1
+        },
+        "byDepthCounts": {
+          "1": 4
+        },
+        "affected_processes": [
+          {
+            "name": "POST",
+            "type": "Function",
+            "filePath": "src/app/api/agents/run/route.ts",
+            "affected_process_count": 9,
+            "total_hits": 13,
+            "earliest_broken_step": 1
+          }
+        ],
+        "affected_modules": [
+          {
+            "name": "Agents",
+            "hits": 4,
+            "impact": "direct"
+          }
+        ],
+        "byDepth": {
+          "1": [
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/agents/run/route.ts:POST",
+              "name": "POST",
+              "filePath": "src/app/api/agents/run/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": [
+                {
+                  "id": "proc_169_post",
+                  "label": "POST → Empty",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_163_post",
+                  "label": "POST → Numeric",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_50_post",
+                  "label": "POST → CreateClient",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_179_post",
+                  "label": "POST → PairToSymbol",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_4_post",
+                  "label": "POST → FetchFredSeries",
+                  "processType": "intra_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_31_post",
+                  "label": "POST → HB_KEY",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_51_post",
+                  "label": "POST → PublishSignal",
+                  "processType": "intra_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_164_post",
+                  "label": "POST → ValidCandle",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_3_post",
+                  "label": "POST → FetchFearGreed",
+                  "processType": "intra_community",
+                  "step": 1
+                }
+              ]
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/lib/agents/defi-agent.ts:analyzeDefi",
+              "name": "analyzeDefi",
+              "filePath": "src/lib/agents/defi-agent.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/lib/agents/execution-agent.ts:analyzeExecution",
+              "name": "analyzeExecution",
+              "filePath": "src/lib/agents/execution-agent.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/lib/agents/macro-agent.ts:analyzeMacro",
+              "name": "analyzeMacro",
+              "filePath": "src/lib/agents/macro-agent.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": [
+                {
+                  "id": "proc_51_post",
+                  "label": "POST → PublishSignal",
+                  "processType": "intra_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_4_post",
+                  "label": "POST → FetchFredSeries",
+                  "processType": "intra_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_31_post",
+                  "label": "POST → HB_KEY",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_3_post",
+                  "label": "POST → FetchFearGreed",
+                  "processType": "intra_community",
+                  "step": 2
+                }
+              ]
+            }
+          ]
+        },
+        "staleness": {
+          "status": "behind",
+          "commitsBehind": 1,
+          "hint": "⚠️ Index is 1 commit behind HEAD. Run analyze tool to update."
+        }
+      }
+    },
+    {
+      "target": "publishHeartbeat",
+      "result": {
+        "target": {
+          "id": "Function:src/lib/agents/agent-bus.ts:publishHeartbeat",
+          "name": "publishHeartbeat",
+          "type": "Function",
+          "filePath": "src/lib/agents/agent-bus.ts"
+        },
+        "direction": "upstream",
+        "impactedCount": 4,
+        "risk": "LOW",
+        "riskSharedAxes": "LOW",
+        "riskScale": {
+          "comparableAcrossKinds": true,
+          "unusedAxes": []
+        },
+        "epistemic": "exact",
+        "summary": {
+          "direct": 4,
+          "processes_affected": 1,
+          "modules_affected": 1
+        },
+        "byDepthCounts": {
+          "1": 4
+        },
+        "affected_processes": [
+          {
+            "name": "POST",
+            "type": "Function",
+            "filePath": "src/app/api/agents/run/route.ts",
+            "affected_process_count": 9,
+            "total_hits": 13,
+            "earliest_broken_step": 1
+          }
+        ],
+        "affected_modules": [
+          {
+            "name": "Agents",
+            "hits": 4,
+            "impact": "direct"
+          }
+        ],
+        "byDepth": {
+          "1": [
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/agents/run/route.ts:POST",
+              "name": "POST",
+              "filePath": "src/app/api/agents/run/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": [
+                {
+                  "id": "proc_169_post",
+                  "label": "POST → Empty",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_163_post",
+                  "label": "POST → Numeric",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_50_post",
+                  "label": "POST → CreateClient",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_179_post",
+                  "label": "POST → PairToSymbol",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_4_post",
+                  "label": "POST → FetchFredSeries",
+                  "processType": "intra_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_31_post",
+                  "label": "POST → HB_KEY",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_51_post",
+                  "label": "POST → PublishSignal",
+                  "processType": "intra_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_164_post",
+                  "label": "POST → ValidCandle",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_3_post",
+                  "label": "POST → FetchFearGreed",
+                  "processType": "intra_community",
+                  "step": 1
+                }
+              ]
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/lib/agents/defi-agent.ts:analyzeDefi",
+              "name": "analyzeDefi",
+              "filePath": "src/lib/agents/defi-agent.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/lib/agents/execution-agent.ts:analyzeExecution",
+              "name": "analyzeExecution",
+              "filePath": "src/lib/agents/execution-agent.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:src/lib/agents/macro-agent.ts:analyzeMacro",
+              "name": "analyzeMacro",
+              "filePath": "src/lib/agents/macro-agent.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": [
+                {
+                  "id": "proc_51_post",
+                  "label": "POST → PublishSignal",
+                  "processType": "intra_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_4_post",
+                  "label": "POST → FetchFredSeries",
+                  "processType": "intra_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_31_post",
+                  "label": "POST → HB_KEY",
+                  "processType": "cross_community",
+                  "step": 2
+                },
+                {
+                  "id": "proc_3_post",
+                  "label": "POST → FetchFearGreed",
+                  "processType": "intra_community",
+                  "step": 2
+                }
+              ]
+            }
+          ]
+        },
+        "staleness": {
+          "status": "behind",
+          "commitsBehind": 1,
+          "hint": "⚠️ Index is 1 commit behind HEAD. Run analyze tool to update."
+        }
+      }
+    }
+  ],
+  "limitation": "Index 626a02c; direct source/diff review required for newer symbols.",
+  "repos": {
+    "repositories": [
+      {
+        "name": "midas-t1-20261012",
+        "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012",
+        "indexedAt": "2026-10-13T17:33:44.051Z",
+        "lastCommit": "626a02c065a9d675130a9075d64363fb38e76d90",
+        "remoteUrl": "https://github.com/puramapro-oss/midas",
+        "stats": {
+          "files": 1987,
+          "nodes": 21253,
+          "edges": 38800,
+          "communities": 536,
+          "processes": 238,
+          "embeddings": 0
+        },
+        "staleness": {
+          "status": "behind",
+          "commitsBehind": 1,
+          "hint": "⚠️ Index is 1 commit behind HEAD. Run analyze tool to update."
+        },
+        "branch": "codex/midas-t1-integration-20261012",
+        "storagePath": "/private/tmp/midas-t1-node24-20261012.NRxe8k/gitnexus-indexes/midas-t1-integration-20261012-d91ad47f0842",
+        "contentRetention": "full",
+        "sourceAvailable": true
+      }
+    ],
+    "pagination": {
+      "total": 1,
+      "limit": 50,
+      "offset": 0,
+      "returned": 1,
+      "hasMore": false
+    }
+  }
+}

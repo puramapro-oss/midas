@@ -1,0 +1,118 @@
+{
+  "utc": "2026-10-13T23:41:09.273727+00:00",
+  "scope": "T6 new QA evidence only; T1 already owns and authored corrections",
+  "files": {
+    "REPORT.md": {
+      "sha256": "6f463a69ea1ba826fea7166f3bf5caaebc26eac410663528220c3ffe42030f15",
+      "bytes": 6821
+    },
+    "T1-owner-directive.md": {
+      "sha256": "6be088d987b3534f92e3890304adc9dc1c3ed03bebd8fd0d267f74a1f55ec532",
+      "bytes": 1732
+    },
+    "T6-handoff-before.md": {
+      "sha256": "39aeb9a8e406ae2fd59b4ed8048e59e7470b7f4ba22ad717e5e02f2cb23dbe11",
+      "bytes": 36849
+    },
+    "ack-owner.json": {
+      "sha256": "de90081831a56a1f712dfc725411b238b079624b684c9f8e76b71da0ca26b960",
+      "bytes": 355
+    },
+    "coordination-fingerprints.json": {
+      "sha256": "2b20e1ecf722bb322226679c9c0e27e1665bad6814b934368346ff40fbf50b2b",
+      "bytes": 1130
+    },
+    "execution.json": {
+      "sha256": "d8d7226e5e9f0d9d72fef58e33385a2e3be1c28fa04cf0826ad953187119a7af",
+      "bytes": 699
+    },
+    "observed-T1-C01-C02.patch": {
+      "sha256": "5bb48f5310d9c6a38b9e863276fd490ed9f8e484b525a6d3a7b3164363bfa484",
+      "bytes": 2097
+    },
+    "observed-patch-verification.json": {
+      "sha256": "ccb6ef8ce510af65ae5ff6236cc1ed9c543b2f1982659cbbcb887e9603c7b5f6",
+      "bytes": 1142
+    },
+    "patch-replay/src/lib/agents/public-observation.ts": {
+      "sha256": "11af4b9aa8415001f315724899688e6fce2a3362f7d3a09ac342fb7a39d960f6",
+      "bytes": 2625
+    },
+    "patch-replay/src/lib/agents/request-lifetime.ts": {
+      "sha256": "1539e905fbf00840a34791b9a470ab73baf0894948949bab7ad812007fe26852",
+      "bytes": 1728
+    },
+    "preservation-after.json": {
+      "sha256": "3ded0e058deee4a4cd15da9c6a63d0ffe4977d2fe7e2253376371dff55a1c909",
+      "bytes": 515
+    },
+    "preservation-before.json": {
+      "sha256": "7ad3cdc4dd12f828238e865c9a04b2cd7b693f51b3dfe7e138998b9952808b88",
+      "bytes": 31778
+    },
+    "probe-results.json": {
+      "sha256": "2a003b02e1d2783db26b97deb4f762e7fb0eccd649c2bba84ed1453865b3dab1",
+      "bytes": 4249
+    },
+    "probe.log": {
+      "sha256": "c761269267221aed835f591c842e3c1e86bb93acf2a098537d35627b3017dbdc",
+      "bytes": 319
+    },
+    "probe.mjs": {
+      "sha256": "176ec8dc4f4b6c728e18d11cf85bddc8bd641d15a59d8f7c37695adab2982fa6",
+      "bytes": 9002
+    },
+    "red-green-comparison.json": {
+      "sha256": "80ac426c82dec08f2837d7b172212b2b48c2a9aea276003c3af0e2e58d45c7bb",
+      "bytes": 1237
+    },
+    "red-proof-reference.json": {
+      "sha256": "56764da8b99e7574385684c5dee954d98ef4dead0bf2ce003faca2ab94572bce",
+      "bytes": 832
+    },
+    "snapshot/package-lock.json": {
+      "sha256": "d6e49d121a4066acba452de8b999c964f7070b18872bfe0da8902573891e5702",
+      "bytes": 442828
+    },
+    "snapshot/package.json": {
+      "sha256": "d5f06715b4619ff85e01e4fe9cb46b2429081b359194d38414c36bf7a468ba48",
+      "bytes": 2980
+    },
+    "snapshot/src/app/api/agents/run/route.ts": {
+      "sha256": "749df247e1b16824cd278f0c6473550575648e303efe34f02d3025451bd21e46",
+      "bytes": 10615
+    },
+    "snapshot/src/lib/agents/agent-bus.ts": {
+      "sha256": "7314a3cb413ff0ec425849b7cfbd88640229435a159b5d0a63243ff5397da395",
+      "bytes": 8738
+    },
+    "snapshot/src/lib/agents/public-observation.test.ts": {
+      "sha256": "2267b585d6719bb4f9ee37531bbac4832e1fcd1a05bdca07682a3af922e7d638",
+      "bytes": 2523
+    },
+    "snapshot/src/lib/agents/public-observation.ts": {
+      "sha256": "11af4b9aa8415001f315724899688e6fce2a3362f7d3a09ac342fb7a39d960f6",
+      "bytes": 2625
+    },
+    "snapshot/src/lib/agents/request-lifetime.test.ts": {
+      "sha256": "03a240c738ad72e10544524f02fb65c0f742e0f135027c882d0756147cb930f0",
+      "bytes": 1770
+    },
+    "snapshot/src/lib/agents/request-lifetime.ts": {
+      "sha256": "1539e905fbf00840a34791b9a470ab73baf0894948949bab7ad812007fe26852",
+      "bytes": 1728
+    },
+    "snapshot/src/lib/ai/scoring.ts": {
+      "sha256": "c9f7b98b3f6b116ff453d3133411b45a0a9b1897af7ac84b2e44a2a1ee75a73e",
+      "bytes": 5801
+    },
+    "source-manifest.json": {
+      "sha256": "a4abf13c3267b987c190ad627a47e247f4e94cf69a7c8e80bfde37d40ebd256f",
+      "bytes": 3078
+    }
+  },
+  "excludes": [
+    "proof-index.json",
+    "handoff-receipt.json"
+  ]
+}

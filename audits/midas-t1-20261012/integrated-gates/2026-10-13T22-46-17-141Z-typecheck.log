@@ -1,0 +1,4 @@
+audits/midas-t7-20261012/visual-followup/view.tsx(57,75): error TS2741: Property 'ownerId' is missing in type '{ onClose: () => void; }' but required in type 'PaperOpenFormProps'.
+audits/midas-t7-20261012/visual-review/view.tsx(57,75): error TS2741: Property 'ownerId' is missing in type '{ onClose: () => void; }' but required in type 'PaperOpenFormProps'.
+
+STDERR

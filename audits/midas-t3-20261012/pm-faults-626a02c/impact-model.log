@@ -1,0 +1,11 @@
+{
+  "error": "Target 'createPaperFixtureModel' not found",
+  "target": {
+    "name": "createPaperFixtureModel"
+  },
+  "direction": "upstream",
+  "impactedCount": null,
+  "risk": "UNKNOWN"
+}
+
+  GitNexus Impact (1.6.12)

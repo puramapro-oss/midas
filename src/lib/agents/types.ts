@@ -29,6 +29,15 @@ export interface CoordinatorDecision {
   approved_by_shield: boolean;
   /** epoch ms — M3 : gate de latence avant exécution (pre-trade-simulation.ts) */
   created_at: number;
+  /** Evidence metadata, never execution authority or calibrated probability. */
+  analysis_evidence?: {
+    availability: 'available' | 'unavailable' | 'unknown';
+    confidence_kind: 'heuristic_uncalibrated';
+    completion_verified: false;
+    model_status: 'returned_unverified' | 'unavailable_fallback';
+    price_state: 'not_applicable_education_only';
+    latency: { local_total_ms: number; provider_ms: null };
+  };
 }
 
 export type MarketRegime =

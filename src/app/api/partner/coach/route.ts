@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
-import { createServerClient } from '@supabase/ssr';
+import { createReadOnlyServerClient as createServerClient } from '@/lib/supabase/request-client';
 import { cookies } from 'next/headers';
 import { z } from 'zod';
 import { AIUnavailableError, assertPersonalMemoryAvailable, askClaudeWithHistoryResult } from '@/lib/ai/claude-client';

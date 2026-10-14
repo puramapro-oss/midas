@@ -226,7 +226,7 @@ test('Returns complete data structure with all required fields', async (t) => {
   assert.ok(result.reasoning.length > 0);
 });
 
-test('Publishes signals to agent-bus on successful analysis', async (t) => {
+test('A successful account-specific simulation never publishes to the global agent bus', async (t) => {
   let publishedSignal: unknown = null;
 
   t.mock.module('./agent-bus', {
@@ -240,7 +240,7 @@ test('Publishes signals to agent-bus on successful analysis', async (t) => {
 
   const { analyzeExecution } = await import(`./execution-agent.ts?case=${14}`);
 
-  await analyzeExecution({
+  const result = await analyzeExecution({
     pair: 'BTC/USDT',
     action: 'buy',
     entry_price: 50000,
@@ -250,6 +250,7 @@ test('Publishes signals to agent-bus on successful analysis', async (t) => {
     candles: candles(),
   });
 
-  assert.ok(publishedSignal !== null, 'Expected publishSignal to be called');
-  assert.ok(typeof publishedSignal === 'object');
+  assert.equal(publishedSignal, null, 'Account inputs must remain scoped to the caller');
+  assert.equal(result.data.executable, false);
+  assert.equal(result.data.price_basis, 'ohlc_simulation');
 });

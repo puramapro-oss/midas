@@ -1,0 +1,11 @@
+{
+  "source": "/private/tmp/midas-auth-local-ghgcwO",
+  "imported": {
+    "report.json": "3c72222fd1b7d485d68b97b228a600457b60df8aeece2e2b255d943e30cd8970",
+    "next.log": "2bb82949472e3dac487b72bf5b9d3a98779307e75dbb1a243fd3bcc63a2132ff"
+  },
+  "sha": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+  "dirty": true,
+  "passed": true,
+  "provenance": "LOCAL_PRECOMMIT_CONTENT_NOT_FUTURE_SHA_EXECUTION"
+}

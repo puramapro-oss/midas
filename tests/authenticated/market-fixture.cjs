@@ -6,7 +6,7 @@ function marketFixture(url, now = Date.now(), mode = 'available') {
   if (mode === 'outage') return { status: 503, body: { code: 'SYNTHETIC_OUTAGE' } };
   const symbol = url.searchParams.get('symbol');
   if (!['BTCUSDT', 'ETHUSDT'].includes(symbol)) return { status: 400, body: { code: 'FIXTURE_PAIR_NOT_AUTHORIZED' } };
-  if (url.pathname.endsWith('/aggTrades')) return { status: 200, body: [{ a: 1, p: '100', q: '1', T: now - (mode === 'stale' ? 300000 : 0), m: false }] };
+  if (url.pathname.endsWith('/aggTrades')) return { status: 200, body: [{ a: 1, p: mode === 'malformed_quote' ? 'not-a-price' : '100', q: '1', T: now - (mode === 'stale' ? 300000 : 0), m: false }] };
   const step = intervals[url.searchParams.get('interval')];
   const limit = Number(url.searchParams.get('limit'));
   const end = Number(url.searchParams.get('endTime')) + 1;

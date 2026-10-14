@@ -80,8 +80,8 @@ export async function startBackend({ authDirectory, postgresDirectory = '/opt/ho
     pgStarted = true;
     const bootstrap = new pg.Client({ host: '127.0.0.1', port: 5643, user: 'postgres', database: 'postgres' });
     await bootstrap.connect();
-    try { await bootstrap.query('CREATE DATABASE midas_auth_t1'); } finally { await bootstrap.end(); }
-    admin = new pg.Client({ host: '127.0.0.1', port: 5643, user: 'postgres', database: 'midas_auth_t1' });
+    try { await bootstrap.query('CREATE DATABASE midas_ci'); } finally { await bootstrap.end(); }
+    admin = new pg.Client({ host: '127.0.0.1', port: 5643, user: 'postgres', database: 'midas_ci' });
     await admin.connect();
     await admin.query(`CREATE ROLE anon; CREATE ROLE authenticated; CREATE ROLE service_role BYPASSRLS;
       CREATE ROLE authenticator NOINHERIT LOGIN; GRANT anon, authenticated, service_role TO authenticator;
@@ -89,7 +89,7 @@ export async function startBackend({ authDirectory, postgresDirectory = '/opt/ho
     const auth = child(path.join(authDirectory, 'auth'), [], {
       GOTRUE_API_HOST: '127.0.0.1', PORT: '4644', API_EXTERNAL_URL: 'http://127.0.0.1:4643/auth/v1',
       GOTRUE_SITE_URL: 'https://127.0.0.1:4612', GOTRUE_DB_DRIVER: 'postgres',
-      GOTRUE_DB_DATABASE_URL: 'postgres://postgres@127.0.0.1:5643/midas_auth_t1?sslmode=disable&search_path=auth',
+      GOTRUE_DB_DATABASE_URL: 'postgres://postgres@127.0.0.1:5643/midas_ci?sslmode=disable&search_path=auth',
       GOTRUE_DB_NAMESPACE: 'auth', GOTRUE_DB_MAX_POOL_SIZE: '4', GOTRUE_JWT_SECRET: secret,
       GOTRUE_JWT_AUD: 'authenticated', GOTRUE_JWT_ADMIN_ROLES: 'service_role', GOTRUE_JWT_DEFAULT_GROUP_NAME: 'authenticated',
       GOTRUE_JWT_EXP: '120', GOTRUE_EXTERNAL_EMAIL_ENABLED: 'true', GOTRUE_MAILER_AUTOCONFIRM: 'true',
@@ -116,7 +116,7 @@ export async function startBackend({ authDirectory, postgresDirectory = '/opt/ho
     await admin.query(`GRANT USAGE ON SCHEMA public, auth, midas TO anon, authenticated, service_role;
       GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO anon, authenticated, service_role;
       GRANT ALL ON ALL TABLES IN SCHEMA midas TO service_role;`);
-    const rest = child(postgrestBinary, [], { PGRST_DB_URI: 'postgres://authenticator@127.0.0.1:5643/midas_auth_t1',
+    const rest = child(postgrestBinary, [], { PGRST_DB_URI: 'postgres://authenticator@127.0.0.1:5643/midas_ci',
       PGRST_DB_SCHEMAS: 'public,midas', PGRST_DB_ANON_ROLE: 'anon', PGRST_JWT_SECRET: secret,
       PGRST_DB_CONFIG: 'false', PGRST_SERVER_HOST: '127.0.0.1', PGRST_SERVER_PORT: '4645', PGRST_LOG_LEVEL: 'crit' });
     await waitFor('http://127.0.0.1:4645/', rest);

@@ -11,7 +11,7 @@ function setup(mode = 'ok') {
   const db = { auth: { getUser: async () => ({ data: { user: mode === 'anonymous' ? null : { id: 'owner' } }, error: null }) }, from: () => query };
   class Strategy { analyze() { return { action: 'buy', confidence: 0.8, entry_price: 100, stop_loss: 95, take_profit: 120 }; } }
   const mocks: Record<string, unknown> = { 'next/server': { NextResponse: TestResponse }, 'next/headers': { cookies: async () => ({ getAll: () => [] }) },
-    '@supabase/ssr': { createServerClient: () => db }, '@/lib/utils/constants': { PLAN_LIMITS: { pro: { limits: { backtesting: true } } } },
+    '@/lib/supabase/request-client': { createReadOnlyServerClient: () => db }, '@/lib/utils/constants': { PLAN_LIMITS: { pro: { limits: { backtesting: true } } } },
     '@/lib/utils/rate-limiter': { checkRateLimit: async () => ({ allowed: mode !== 'rate' }) },
     '@/lib/exchange/binance-public': { fetchHistoricalKlines: async () => {
       if (mode === 'provider-error') throw new Error('PRIVATE_PROVIDER_ERROR');

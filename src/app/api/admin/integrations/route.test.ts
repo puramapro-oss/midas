@@ -9,7 +9,7 @@ register(`data:text/javascript,export async function resolve(specifier, context,
 
 let user: { email: string } | null = null;
 mock.module('next/headers', { namedExports: { cookies: async () => ({ getAll: () => [] }) } });
-mock.module('@supabase/ssr', { namedExports: { createServerClient: () => ({
+mock.module('@/lib/supabase/request-client', { namedExports: { createReadOnlyServerClient: () => ({
   auth: { getUser: async () => ({ data: { user } }) },
 }) } });
 mock.module('../../../../lib/utils/constants.ts', { namedExports: { SUPER_ADMIN_EMAIL: 'admin@example.invalid' } });

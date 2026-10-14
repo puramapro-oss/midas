@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { createServerClient } from '@supabase/ssr';
+import { createReadOnlyServerClient as createServerClient } from '@/lib/supabase/request-client';
 import { cookies } from 'next/headers';
 import { closePaperPosition } from '@/lib/trading/paper-position';
 import { validateOperationId } from '@/lib/trading/paper-validation';

@@ -1,0 +1,10 @@
+{
+  "candidate": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+  "ownerRun": "authenticated-initial.json executed unmodified T1 browser-acceptance. QA extension files were prepared meanwhile but not imported by this process.",
+  "extensionRun": "mutations-initial.json executes fixed own loader/extension after syntax check; no edits while this run is active.",
+  "notRerun": [
+    "20 old downstream status/malformed cases across both engines: PAPER_UI_ERROR and BACKTEST_UI_ERROR excluded by mutation focus. They are not fresh PASS in this report.",
+    "Public E2E, units, lint, TypeScript, quota, NIYAMA, PG multi-session: carried proofs only, exact boundaries in reuse.json."
+  ],
+  "visual": "owner-webkit-paper-390.png displayed by T8; global scroll-width measured at 320/390/1440. T7 exhaustive visual review not replaced."
+}

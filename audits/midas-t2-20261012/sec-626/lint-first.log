@@ -1,0 +1,5 @@
+
+/Users/matissdornier/purama/midas/.worktrees/midas-t2-identity-20261012/tests/authenticated/security-cases.mjs
+  344:1  error  File has too many lines (301). Maximum allowed is 300  max-lines
+
+✖ 1 problem (1 error, 0 warnings)

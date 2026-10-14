@@ -1,0 +1,240 @@
+{
+  "at": "2026-10-13T22:26:38.335Z",
+  "results": [
+    {
+      "target": "PaperOpenForm",
+      "result": {
+        "target": {
+          "id": "Function:src/app/dashboard/paper/PaperOpenForm.tsx:PaperOpenForm",
+          "name": "PaperOpenForm",
+          "type": "Function",
+          "filePath": "src/app/dashboard/paper/PaperOpenForm.tsx"
+        },
+        "direction": "upstream",
+        "impactedCount": 0,
+        "risk": "UNKNOWN",
+        "riskSharedAxes": "UNKNOWN",
+        "riskScale": {
+          "comparableAcrossKinds": true,
+          "unusedAxes": []
+        },
+        "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe.",
+        "epistemic": "exact",
+        "summary": {
+          "direct": 0,
+          "processes_affected": 0,
+          "modules_affected": 0
+        },
+        "byDepthCounts": {},
+        "affected_processes": [],
+        "affected_modules": [],
+        "byDepth": {},
+        "staleness": {
+          "status": "behind",
+          "commitsBehind": 1,
+          "hint": "⚠️ Index is 1 commit behind HEAD. Run analyze tool to update."
+        }
+      }
+    },
+    {
+      "target": "handleOpenPosition",
+      "result": {
+        "target": {
+          "id": "Function:src/app/dashboard/paper/PaperOpenForm.tsx:PaperOpenForm.handleOpenPosition@48:2",
+          "name": "handleOpenPosition",
+          "type": "Function",
+          "filePath": "src/app/dashboard/paper/PaperOpenForm.tsx"
+        },
+        "direction": "upstream",
+        "impactedCount": 1,
+        "risk": "LOW",
+        "riskSharedAxes": "LOW",
+        "riskScale": {
+          "comparableAcrossKinds": true,
+          "unusedAxes": []
+        },
+        "epistemic": "exact",
+        "summary": {
+          "direct": 1,
+          "processes_affected": 1,
+          "modules_affected": 1
+        },
+        "byDepthCounts": {
+          "1": 1
+        },
+        "affected_processes": [
+          {
+            "name": "PaperOpenForm",
+            "type": "Function",
+            "filePath": "src/app/dashboard/paper/PaperOpenForm.tsx",
+            "affected_process_count": 3,
+            "total_hits": 3,
+            "earliest_broken_step": 1
+          }
+        ],
+        "affected_modules": [
+          {
+            "name": "Hooks",
+            "hits": 1,
+            "impact": "direct"
+          }
+        ],
+        "byDepth": {
+          "1": [
+            {
+              "depth": 1,
+              "id": "Function:src/app/dashboard/paper/PaperOpenForm.tsx:PaperOpenForm",
+              "name": "PaperOpenForm",
+              "filePath": "src/app/dashboard/paper/PaperOpenForm.tsx",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": [
+                {
+                  "id": "proc_73_paperopenform",
+                  "label": "PaperOpenForm → HandleSelect",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_180_paperopenform",
+                  "label": "PaperOpenForm → Cn",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_103_paperopenform",
+                  "label": "PaperOpenForm → ValidateOperationId",
+                  "processType": "cross_community",
+                  "step": 1
+                }
+              ]
+            }
+          ]
+        },
+        "staleness": {
+          "status": "behind",
+          "commitsBehind": 1,
+          "hint": "⚠️ Index is 1 commit behind HEAD. Run analyze tool to update."
+        }
+      }
+    },
+    {
+      "target": "handleClosePosition",
+      "result": {
+        "target": {
+          "id": "Function:src/app/dashboard/paper/page.tsx:PaperWorkspace.handleClosePosition@92:2",
+          "name": "handleClosePosition",
+          "type": "Function",
+          "filePath": "src/app/dashboard/paper/page.tsx"
+        },
+        "direction": "upstream",
+        "impactedCount": 0,
+        "risk": "UNKNOWN",
+        "riskSharedAxes": "UNKNOWN",
+        "riskScale": {
+          "comparableAcrossKinds": true,
+          "unusedAxes": []
+        },
+        "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe.",
+        "epistemic": "exact",
+        "summary": {
+          "direct": 0,
+          "processes_affected": 0,
+          "modules_affected": 0
+        },
+        "byDepthCounts": {},
+        "affected_processes": [],
+        "affected_modules": [],
+        "byDepth": {},
+        "staleness": {
+          "status": "behind",
+          "commitsBehind": 1,
+          "hint": "⚠️ Index is 1 commit behind HEAD. Run analyze tool to update."
+        }
+      }
+    },
+    {
+      "target": "responseBarrier",
+      "result": {
+        "target": {
+          "id": "Function:tests/authenticated/response-barrier.mjs:responseBarrier",
+          "name": "responseBarrier",
+          "type": "Function",
+          "filePath": "tests/authenticated/response-barrier.mjs"
+        },
+        "direction": "upstream",
+        "impactedCount": 0,
+        "risk": "UNKNOWN",
+        "riskSharedAxes": "UNKNOWN",
+        "riskScale": {
+          "comparableAcrossKinds": true,
+          "unusedAxes": []
+        },
+        "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe.",
+        "epistemic": "exact",
+        "summary": {
+          "direct": 0,
+          "processes_affected": 0,
+          "modules_affected": 0
+        },
+        "byDepthCounts": {},
+        "affected_processes": [],
+        "affected_modules": [],
+        "byDepth": {},
+        "staleness": {
+          "status": "behind",
+          "commitsBehind": 1,
+          "hint": "⚠️ Index is 1 commit behind HEAD. Run analyze tool to update."
+        }
+      }
+    },
+    {
+      "target": "securityCases",
+      "result": {
+        "error": "Target 'securityCases' not found",
+        "target": {
+          "name": "securityCases"
+        },
+        "direction": "upstream",
+        "impactedCount": null,
+        "risk": "UNKNOWN"
+      }
+    }
+  ],
+  "limitation": "Index 626a02c; direct source/diff review required for newer symbols.",
+  "repos": {
+    "repositories": [
+      {
+        "name": "midas-t1-20261012",
+        "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012",
+        "indexedAt": "2026-10-13T17:33:44.051Z",
+        "lastCommit": "626a02c065a9d675130a9075d64363fb38e76d90",
+        "remoteUrl": "https://github.com/puramapro-oss/midas",
+        "stats": {
+          "files": 1987,
+          "nodes": 21253,
+          "edges": 38800,
+          "communities": 536,
+          "processes": 238,
+          "embeddings": 0
+        },
+        "staleness": {
+          "status": "behind",
+          "commitsBehind": 1,
+          "hint": "⚠️ Index is 1 commit behind HEAD. Run analyze tool to update."
+        },
+        "branch": "codex/midas-t1-integration-20261012",
+        "storagePath": "/private/tmp/midas-t1-node24-20261012.NRxe8k/gitnexus-indexes/midas-t1-integration-20261012-d91ad47f0842",
+        "contentRetention": "full",
+        "sourceAvailable": true
+      }
+    ],
+    "pagination": {
+      "total": 1,
+      "limit": 50,
+      "offset": 0,
+      "returned": 1,
+      "hasMore": false
+    }
+  }
+}

@@ -224,7 +224,7 @@ for (const scenario of ['unauthenticated', 'real-order', 'profile-error', 'rate-
     const m = source('src/app/api/paper/trades/route.ts', {
       'next/server': { NextResponse: TestResponse },
       'next/headers': { cookies: async () => ({ getAll: () => [] }) },
-      '@supabase/ssr': { createServerClient: () => client },
+      '@/lib/supabase/request-client': { createReadOnlyServerClient: () => client },
       '@/lib/utils/rate-limiter': { checkRateLimit: async () => ({ allowed: scenario !== 'rate-limit' }) },
       '@/lib/trading/paper-manual': { executeManualPaperTrade: async (input, user) => {
         executions++; assert.deepEqual(input, routeBody); assert.equal(user, 'user-1');

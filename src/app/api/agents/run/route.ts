@@ -11,7 +11,10 @@ import { analyzeTechnical } from '@/lib/agents/technical-agent';
 import { analyzePatterns } from '@/lib/agents/pattern-agent';
 import { analyzeRisk } from '@/lib/agents/risk-agent';
 import { analyzeExecution } from '@/lib/agents/execution-agent';
-import { publishHeartbeat, publishSignal, type AgentName as BusAgentName } from '@/lib/agents/agent-bus';
+import { AGENT_NAMES, publishHeartbeat, publishSignal, type AgentName as BusAgentName } from '@/lib/agents/agent-bus';
+import { publicObservation } from '@/lib/agents/public-observation';
+import { agentRequestLifetime, AgentRequestInterrupted } from '@/lib/agents/request-lifetime';
+import { admitObservations, calculateCompositeScore } from '@/lib/ai/scoring';
 import { fetchKlinesWithSource } from '@/lib/exchange/binance-public';
 import type { AgentResult, Candle, MarketRegime } from '@/lib/agents/types';
 
@@ -48,25 +51,28 @@ async function getAuthUser() {
 }
 
 export async function POST(req: NextRequest) {
+  const lifetime = agentRequestLifetime(req.signal);
+  let publication: 'not_started' | 'unknown' | 'confirmed' = 'not_started';
   try {
     if (req.signal.aborted) return NextResponse.json({ error: 'AGENTS_CANCELLED' }, { status: 499 });
-    const user = await getAuthUser();
+    const user = await lifetime.run(getAuthUser);
     if (!user) {
       return NextResponse.json({ error: 'Non autorisé' }, { status: 401 });
     }
 
-    const json = await req.json();
+    const json = await lifetime.run(() => req.json());
     const { pair, agents, interval } = bodySchema.parse(json);
     const requested: AgentName[] = [...new Set(agents ?? ALL_AGENTS)];
     if (req.signal.aborted) return NextResponse.json({ error: 'AGENTS_CANCELLED' }, { status: 499 });
 
     // Master heartbeat
-    await publishHeartbeat({
+    publication = 'unknown';
+    await lifetime.run(() => publishHeartbeat({
       name: 'master',
       status: 'running',
       last_beat_ms: Date.now(),
       metrics: { dispatch: requested.length },
-    });
+    }));
 
     // Fetch candles si n'importe quel agent qui en a besoin est demandé
     const needsCandles =
@@ -79,23 +85,24 @@ export async function POST(req: NextRequest) {
     let candleSource = 'none';
     if (needsCandles) {
       try {
-        const result = await fetchKlinesWithSource(pair, interval, 200);
+        const result = await lifetime.run(() => fetchKlinesWithSource(pair, interval, 200));
         candles = result.candles;
         candleSource = result.source;
-        await publishHeartbeat({
+        await lifetime.run(() => publishHeartbeat({
           name: 'market_data',
           status: candles.length > 0 ? 'running' : 'error',
           last_beat_ms: Date.now(),
           last_error: candles.length === 0 ? 'no candles from any source' : null,
           metrics: { candles: candles.length, interval, source: candleSource },
-        });
-      } catch {
-        await publishHeartbeat({
+        }));
+      } catch (error) {
+        if (error instanceof AgentRequestInterrupted || (error instanceof Error && error.message === 'AGENT_BUS_WRITE_UNCONFIRMED')) throw error;
+        await lifetime.run(() => publishHeartbeat({
           name: 'market_data',
           status: 'error',
           last_beat_ms: Date.now(),
           last_error: 'CANDLES_UNAVAILABLE',
-        });
+        }));
       }
     }
     if (req.signal.aborted) return NextResponse.json({ error: 'AGENTS_CANCELLED' }, { status: 499 });
@@ -175,7 +182,7 @@ export async function POST(req: NextRequest) {
       if (tasks.length > previousTaskCount) labels.push(a);
     }
 
-    const settled = await Promise.allSettled(tasks);
+    const settled = await lifetime.run(() => Promise.allSettled(tasks));
     // Existing agents have no upstream cancellation contract. Discard this
     // response; never claim cancellation of their own provider/bus work.
     if (req.signal.aborted) return NextResponse.json({ error: 'AGENTS_CANCELLED' }, { status: 499 });
@@ -194,31 +201,24 @@ export async function POST(req: NextRequest) {
     );
 
     // Global observations only; errors get a heartbeat, never a fabricated signal.
-    await Promise.all(
+    await lifetime.run(() => Promise.all(
       results.map(async (r, i) => {
         // Personal historical observations never enter the global bus.
-        if (labels[i] === 'memory') return;
-        const status = settled[i].status === 'fulfilled' && r.data.availability !== 'unavailable' ? 'running' : 'error';
-        const name = (labels[i] as BusAgentName) ?? 'master';
-        await publishHeartbeat({
+        if (['memory', 'risk', 'execution'].includes(labels[i]) || !(AGENT_NAMES as readonly string[]).includes(labels[i])) return;
+        const observation = settled[i].status === 'fulfilled' ? publicObservation(r, pair) : null;
+        const status = observation ? 'running' : 'error';
+        const name = labels[i] as BusAgentName;
+        await lifetime.run(() => publishHeartbeat({
           name,
           status,
           last_beat_ms: Date.now(),
-          last_error: settled[i].status === 'rejected' ? 'Agent indisponible' : null,
+          last_error: observation ? null : 'OBSERVATION_UNAVAILABLE_OR_UNKNOWN',
           metrics: { score: r.score, confidence: r.confidence },
-        });
-        if (status === 'error') return;
-        await publishSignal({
-          agent: name,
-          type: `${r.agent_name}_signal`,
-          symbol: pair,
-          direction: r.signal,
-          confidence: r.confidence,
-          reasoning: r.reasoning.slice(0, 200),
-          ts: Date.now(),
-        });
+        }));
+        if (observation) await lifetime.run(() => publishSignal(observation));
       }),
-    );
+    ));
+    publication = 'confirmed';
 
     const consensus = computeConsensus(results);
 
@@ -231,15 +231,25 @@ export async function POST(req: NextRequest) {
       candles_source: candleSource,
       results,
       consensus,
+      publication,
       ts: Date.now(),
     });
   } catch (error) {
+    if (error instanceof AgentRequestInterrupted) {
+      return NextResponse.json({ error: error.code, publication, upstream_cancellation: false }, { status: error.code === 'AGENTS_CANCELLED' ? 499 : 504 });
+    }
     const invalid = error instanceof z.ZodError || error instanceof SyntaxError;
-    return NextResponse.json({ error: invalid ? 'INVALID_REQUEST' : 'AGENTS_UNAVAILABLE' }, { status: invalid ? 400 : 503 });
+    const unconfirmed = error instanceof Error && error.message === 'AGENT_BUS_WRITE_UNCONFIRMED';
+    return NextResponse.json({ error: invalid ? 'INVALID_REQUEST' : unconfirmed ? 'AGENT_BUS_WRITE_UNCONFIRMED' : 'AGENTS_UNAVAILABLE', publication }, { status: invalid ? 400 : 503 });
+  } finally {
+    lifetime.dispose();
   }
 }
 
 interface Consensus {
+  available: boolean;
+  unavailable_reason: string | null;
+  confidence_kind: 'heuristic_uncalibrated';
   direction: 'bullish' | 'bearish' | 'neutral';
   bullish_count: number;
   bearish_count: number;
@@ -252,24 +262,23 @@ function computeConsensus(results: AgentResult[]): Consensus {
   let bullish = 0,
     bearish = 0,
     neutral = 0;
-  let scoreSum = 0;
-  let confSum = 0;
-  for (const r of results) {
+  const admitted = admitObservations(results);
+  const composite = calculateCompositeScore(results);
+  for (const r of admitted) {
     if (r.signal === 'bullish') bullish++;
     else if (r.signal === 'bearish') bearish++;
     else neutral++;
-    scoreSum += r.score;
-    confSum += r.confidence;
   }
-  const n = Math.max(1, results.length);
-  const composite = scoreSum / n;
   return {
-    direction: composite > 0.15 ? 'bullish' : composite < -0.15 ? 'bearish' : 'neutral',
+    available: composite.available,
+    unavailable_reason: composite.unavailable_reason,
+    confidence_kind: composite.confidence_kind,
+    direction: composite.signal,
     bullish_count: bullish,
     bearish_count: bearish,
     neutral_count: neutral,
-    avg_confidence: confSum / n,
-    composite_score: composite,
+    avg_confidence: composite.confidence,
+    composite_score: composite.score,
   };
 }
 

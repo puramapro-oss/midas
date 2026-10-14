@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
-import { createServerClient } from '@supabase/ssr';
+import { createReadOnlyServerClient as createServerClient } from '@/lib/supabase/request-client';
 import { createClient } from '@supabase/supabase-js';
 import { buildSubWallets } from '@/lib/wealth/smart-split';
 import { REVENUE_ENGINES, NATURE_REWARDS, REVENUE_SPLIT } from '@/lib/wealth/types';

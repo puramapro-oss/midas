@@ -1,0 +1,25 @@
+{
+  "operation": "only trailing whitespace and blank EOF removed; test counts and errors unchanged",
+  "files": [
+    {
+      "path": "audits/midas-t3-20261012/pm-faults-626a02c/light-red.log",
+      "raw_sha256": "d37df221d2318045642a1b7632897c499c9f79c24ec054762ea4d4ac902e4da0",
+      "normalized_sha256": "0e2e355ec9cb5661dfb55ecef718c2b3c627a7c656c5a724a2d7e0fcd9e78a75"
+    },
+    {
+      "path": "audits/midas-t3-20261012/pm-faults-626a02c/lint-first.log",
+      "raw_sha256": "5a51ec62bb2eb27814344bc1b5d05b26ce328c342239e93ab5fd2944b9903006",
+      "normalized_sha256": "fd78189c18afdf7e58d885f2e6e9433d96ab8207090b4fd33ffe79ecdb8715d9"
+    },
+    {
+      "path": "audits/midas-t3-20261012/pm-faults-626a02c/impact-cases.log",
+      "raw_sha256": "3a956de9d9c174c971d92894602ef385524fa6c984cce34ad7e192d1fa607c53",
+      "normalized_sha256": "7819d7f1ba2ad747c3677cd01228b6f2c398b36449bca034a823001951cf099a"
+    },
+    {
+      "path": "audits/midas-t3-20261012/pm-faults-626a02c/schema-trigger-red.log",
+      "raw_sha256": "ac84e38d274c2876a83ec04318922cde3db234c448b765c949f93e9d2244fb41",
+      "normalized_sha256": "283022a5c55c243f373994fb36ee82576599a2bd8b36987649a8ce6f7a5b0403"
+    }
+  ]
+}

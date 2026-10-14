@@ -1,5 +1,19 @@
 # Plan T1 — priorité recette MIDAS, compléments OSIRIS différés
 
+## État courant — 14 octobre 2026, AUTH01 et lots remis
+
+- [x] Recevoir seulement deltas transférés T2/T3/T4/T6/T5 et QA T7/T8 ; sept WIP/index préservés, auteur produit T1 seul.
+- [x] Corriger refresh serveur/browser AUTH01, R1 login, PM04/05, consommateurs C01/C02, WhaleAlert et V03-R1 ; protections intactes.
+- [x] Gates affectées/build/typecheck/lint/unit/React/paper/quota/NIYAMA/publicE2E ; backend7 etPostgreSQL29 exécutés. Résultats/commandes exacts dans finalization-20261014/REPORT.md.
+- [x] PM04 conservé par identité ; PM05/rollbacks sept cas ciblés par moteur PASS ; rapport global interrompu conservé FAIL, pas faux vert.
+- [ ] SHA immuable et preuve postcommit : référence définitive dans boîte T1, hors candidat gelé.
+- [ ] ACK indépendant T8 : AUTH01/R1/WebKit register-forgot/SEC-C1 build propre et recette intégrée ; release explicite.
+- [ ] T7 visuel affiché/clavier/focus/zoom200% ; fixtures4717 parallèles seulement après allocation, intégré4612 après releaseT8.
+- [ ] 492SKIP/1SKIP, résidus crosswalk344, performances froid/chaud/CPU-RSS, APIs non validées : ne pas assimiler aux PASS.
+- [ ] OSIRIS/source/contrats/données/licences, originaux huit patches et provenance packages manquants ; hors clôture locale, aucun moteur de remplacement.
+
+Cette section supersède les anciens lots « non remis » ci-dessous. Rapport/reçus/identités : audits/midas-t1-20261012/finalization-20261014/. Ne pas solliciter des audits déjà livrés ni modifier le candidat pendant T8.
+
 ## État courant — correctifs PAPER02/RSC01, 13 octobre 2026
 
 Rapport : audits/midas-t1-20261012/CORRECTIONS-PAPER02-RSC01-20261013.md. Cette section remplace les anciens gels/PASS globaux ci-dessous ;626 REFUSÉ par T8.

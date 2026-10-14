@@ -8,6 +8,7 @@ import http from 'node:http';
 import https from 'node:https';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { randomBytes, createHash } from 'node:crypto';
 import { startBackend, assertFreePorts } from './backend.mjs';
 import { localRuntimeEnvironment } from '../midasquota/local-runtime.mjs';
 import { localChildReadiness } from '../midasquota/local-https-readiness.mjs';
@@ -16,8 +17,10 @@ import { browserAcceptance } from './browser-acceptance.mjs';
 import { startValkey } from './valkey.mjs';
 import market from './market-fixture.cjs';
 import { responseBarrier } from './response-barrier.mjs';
+import { authObserver } from './auth-observer.mjs';
 import positiveFixture from '../../audits/midas-t4-20261012/positive-backtest-c6d1764/fixture.json' with { type: 'json' };
 import { historicalFixtureResponse } from '../../audits/midas-t4-20261012/positive-backtest-c6d1764/history-response.mjs';
+import { backtestFaultResponse } from '../../audits/midas-t4-20261012/bt-faults-626a02c/cases.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 assert.ok(process.argv.slice(2).every(value => value === '--dev'), 'Only optional --dev supported');
@@ -29,16 +32,26 @@ const report = { startedAt: new Date().toISOString(), sha: execFileSync('git', [
   dirty: Boolean(execFileSync('git', ['status', '--porcelain'], { cwd: root, encoding: 'utf8' }).trim()),
   mode: development ? 'development-not-build-proof' : 'production', node: process.version, versions: backend.versions,
   migrations: [...backend.migrations, 'migrations/v7.0-entraide.sql', '20261013010000_authenticated_permissions.sql'], projects: [], upstreamErrors: [] };
+const candidates = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', '-z'], { cwd: root, encoding: 'utf8' }).split('\0');
+report.inputs = {};
+for (const file of [...new Set(candidates)].filter(file => /^(src|tests|test|public|supabase|migrations)\//.test(file) || /^(package(-lock)?\.json|.*\.config\.[cm]?[jt]s|tsconfig\.json)$/.test(file) || /^audits\/.*\.(mjs|cjs|json)$/.test(file) && !file.includes('integrated-gates/')).sort()) {
+  if (file.split('/').some(part => part.startsWith('.env'))) continue;
+  report.inputs[file] = createHash('sha256').update(await readFile(path.join(root, file))).digest('hex');
+}
+const serviceMarker = 'midas-synthetic-service-' + randomBytes(16).toString('hex');
 const environment = mode => ({ ...localRuntimeEnvironment(process.env, mode), MIDAS_LOCAL_AUTH: '1',
   MIDAS_LOCAL_MARKET_FIXTURES: '1', UPSTASH_REDIS_REST_URL: 'https://127.0.0.1:4612/redis',
   NEXT_PUBLIC_SUPABASE_URL: 'https://127.0.0.1:4612', NEXT_PUBLIC_SUPABASE_ANON_KEY: backend.anonKey,
-  SUPABASE_SERVICE_ROLE_KEY: backend.serviceKey, NODE_EXTRA_CA_CERTS: caPath });
+  SUPABASE_SERVICE_ROLE_KEY: mode === 'build' ? serviceMarker : backend.serviceKey, NODE_EXTRA_CA_CERTS: caPath });
 const sensitive = [backend.anonKey, backend.serviceKey, ...backend.users.map(user => user.password)];
 const sanitize = value => sensitive.reduce((value, secret) => value.replaceAll(secret, '[ephemeral-redacted]'), String(value))
   .replace(/eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/g, '[jwt-redacted]');
 let child; let server; let logs = ''; let readiness; let redis;
-const fixtures = { mode: 'available', reads: [] };
+const fixtures = { mode: 'available', reads: [], btFaults: { version: 1, mode: null, reads: [] },
+  clientBuild: { released: !report.dirty && !development, sha: report.sha, expectedSha: report.sha,
+    marker: serviceMarker, markerInjected: !development, staticDirectory: path.join(root, '.next/static') } };
 const barrier = responseBarrier();
+const authDiagnostics = authObserver();
 function launch(command) {
   const args = ['node_modules/next/dist/bin/next', command, ...(command === 'build' ? [] : ['--hostname', '127.0.0.1', '--port', '4611'])];
   const process = spawn(globalThis.process.execPath, args, { cwd: root, env: environment(command), stdio: ['ignore', 'pipe', 'pipe'] });
@@ -64,6 +77,23 @@ try {
     if (request.url.startsWith('/market-fixture/api/v3/')) {
       if (request.method !== 'GET') { response.writeHead(405).end(); return; }
       const url = new URL(request.url.slice('/market-fixture'.length), 'https://api.binance.com');
+      if (url.pathname === '/api/v3/klines' && fixtures.btFaults.mode !== null) {
+        const abort = new AbortController();
+        const closed = () => { if (!response.writableEnded) abort.abort(new Error('LOCAL_TRANSPORT_CLOSED')); };
+        response.once('close', closed);
+        const read = { mode: fixtures.btFaults.mode, path: url.pathname, status: null };
+        fixtures.btFaults.reads.push(read);
+        try {
+          const raw = await backtestFaultResponse(url, { method: 'GET', signal: abort.signal }, read.mode);
+          read.status = raw?.status ?? 404;
+          if (!response.destroyed) response.writeHead(read.status, raw ? Object.fromEntries(raw.headers) : {}).end(raw ? await raw.text() : '');
+        } catch (error) {
+          read.error = abort.signal.aborted ? 'TRANSPORT_ABORTED' : 'FIXTURE_FAILURE';
+          if (!response.destroyed) response.writeHead(500).end();
+          if (!abort.signal.aborted) report.upstreamErrors.push({ path: url.pathname, code: read.error });
+        } finally { response.off('close', closed); }
+        return;
+      }
       let result;
       if (fixtures.mode === 'positive') {
         try {
@@ -76,10 +106,12 @@ try {
     }
     const isBackend = request.url.startsWith('/auth/v1/') || request.url.startsWith('/rest/v1/');
     if (!isBackend && !readiness?.isReady()) { response.writeHead(503).end(); return; }
+    const observeAuth = authDiagnostics.request(request);
     const upstream = http.request({ hostname: '127.0.0.1', port: isBackend ? 4643 : 4611, method: request.method,
       path: request.url, headers: { ...request.headers, ...(isBackend ? { host: '127.0.0.1:4643' } : {}),
         'x-forwarded-proto': 'https', 'x-forwarded-host': '127.0.0.1:4612' } }, result => {
       const headers = localRedirectHeaders(result.headers);
+      observeAuth(result);
       if (barrier.intercept(request, response, result, headers)) return;
       response.writeHead(result.statusCode ?? 502, headers); result.pipe(response);
     });
@@ -95,6 +127,8 @@ try {
   while (!readiness.isReady() && Date.now() < deadline && child.exitCode === null) await delay(100);
   assert.equal(readiness.isReady(), true, 'Owned app readiness');
   await browserAcceptance({ backend, tls, report, fixtures, redis, barrier });
+  assert.ok(!authDiagnostics.events.some(event => event.errorCode === 'refresh_token_already_used'), 'Auth refresh-token reuse error is never an expected/filtered error');
+  assert.ok(!authDiagnostics.events.some(event => event.path.startsWith('/api/') && event.path !== '/api/auth/callback' && event.setCookie?.refresh), 'API responses must not overwrite the browser-owned Auth session');
   assert.equal(redis.stats.rejectedRequests, 0, 'No unsupported Redis operation');
   assert.ok(redis.stats.errors.every(error => error.command.toLowerCase() === 'evalsha' && /NOSCRIPT/.test(error.message)), 'Only native initial script-cache miss may recover via EVAL');
   report.passed = true;
@@ -111,6 +145,7 @@ try {
   report.responseBarriers = barrier.observations;
   report.backtestRequests = barrier.requests;
   report.realValkey = redis?.stats;
+  report.authDiagnostics = authDiagnostics.events;
   await writeFile(path.join(backend.directory, 'next.log'), logs, { flag: 'wx', mode: 0o600 });
   await writeFile(path.join(backend.directory, 'report.json'), sanitize(JSON.stringify(report, null, 2)) + '\n', { flag: 'wx' });
   console.log(JSON.stringify({ passed: report.passed, report: path.join(backend.directory, 'report.json'), log: path.join(backend.directory, 'next.log') }));

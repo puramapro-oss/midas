@@ -1,0 +1,66 @@
+✔ import and missing capabilities never start work or report PASS (1.08325ms)
+✔ separate identities and server-side ordinary profiles are preconditions (0.271875ms)
+✔ UUID recipe exercises HTTP, RLS, original replay and separate counters (0.904041ms)
+✔ UUID oracle rejects foreign-replay (0.502708ms)
+✔ UUID oracle rejects history-leak (0.205292ms)
+✔ UUID oracle rejects rls-read (0.143916ms)
+✔ UUID oracle rejects rls-update (0.222167ms)
+✔ UUID oracle rejects close-accepted (0.313834ms)
+✔ UUID oracle rejects close-leak (0.167334ms)
+✔ UUID oracle rejects counter-owner (0.162125ms)
+✔ UUID oracle rejects foreign-refusal-rewrite (0.16025ms)
+✔ forged fields: strict paper, ignored backtest, Free403 before history, real Pro fixture (0.250833ms)
+✔ forged-body oracle rejects forged-accepted (0.096ms)
+✔ forged-body oracle rejects forged-mutates (0.120708ms)
+✔ forged-body oracle rejects free-fetches (0.090334ms)
+✔ forged-body oracle rejects free-forged-pro (0.097125ms)
+✔ forged-body oracle rejects backtest-mutates (0.110458ms)
+✔ forged-body oracle rejects backtest-strict (0.087208ms)
+✔ forged-body oracle rejects missing-cache (0.35075ms)
+✔ real-close local row is checked for both identities and removed after success (0.115834ms)
+✔ real-close oracle rejects real-close-mutates; finally runs on rejection (0.085375ms)
+✔ real-close oracle rejects close-accepted; finally runs on rejection (0.067792ms)
+✔ real-close oracle rejects close-leak; finally runs on rejection (0.057542ms)
+✔ real-close oracle rejects niyama-open; finally runs on rejection (0.068042ms)
+✔ real-close oracle rejects cleanup-lost; finally runs on rejection (0.086625ms)
+✔ ordinary Pro/Free cannot administer or upgrade authority through direct RLS (0.132791ms)
+✔ admin oracle rejects admin-accepted (0.058416ms)
+✔ admin oracle rejects admin-mutates (0.061ms)
+✔ admin oracle rejects rls-escalates (0.048334ms)
+✔ admin oracle rejects rpc-granted (0.04525ms)
+✔ two Pro results delivered B before A retain independent capitals and SQL counters (0.174ms)
+✔ interleaving oracle rejects mixed-result and releases A on error (0.077334ms)
+✔ interleaving oracle rejects mixed-equity and releases A on error (0.059209ms)
+✔ interleaving oracle rejects backtest-mutates and releases A on error (0.057416ms)
+✔ interleaving oracle rejects B-transport-error and releases A on error (0.054375ms)
+✔ profile storage failure needs exact503 and recovery200 after restoration (0.121625ms)
+✔ profile oracle rejects profile-empty-success (0.059834ms)
+✔ profile oracle rejects profile-wrong-error (0.095459ms)
+✔ profile oracle rejects fault-noop (0.043542ms)
+✔ missing profile fault transport is explicit PRECONDITION_NOT_READY (0.047417ms)
+✖ chunk oracle reads only synthetic already-existing static fixture (5.221083ms)
+✔ chunk oracle rejects raw marker without including marker in the error (0.912958ms)
+✔ chunk oracle rejects base64 marker without including marker in the error (0.865875ms)
+✔ chunk oracle rejects service reference without including marker in the error (0.544791ms)
+✔ stale SHA, absent injection, no chunks and symlink never become PASS (0.738833ms)
+ℹ tests 45
+ℹ suites 0
+ℹ pass 44
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 56.368875
+
+✖ failing tests:
+
+test at tests/authenticated/security-cases.test.mjs:282:1
+✖ chunk oracle reads only synthetic already-existing static fixture (5.221083ms)
+  Error: PRECONDITION_NOT_READY: client artifact root without symlink
+      at ready (file:///Users/matissdornier/purama/midas/.worktrees/midas-t2-identity-20261012/tests/authenticated/security-cases.mjs:15:19)
+      at clientServiceMarkerCase (file:///Users/matissdornier/purama/midas/.worktrees/midas-t2-identity-20261012/tests/authenticated/security-cases.mjs:319:3)
+      at async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t2-identity-20261012/tests/authenticated/security-cases.test.mjs:284:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'PRECONDITION_NOT_READY'
+  }

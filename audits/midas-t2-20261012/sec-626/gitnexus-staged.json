@@ -1,0 +1,18 @@
+{
+  "date": "2026-10-13T20:23:52.146244+00:00",
+  "command": [
+    "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+    "/Users/matissdornier/.npm/_npx/e46929201c1128dd/node_modules/gitnexus/dist/cli/index.js",
+    "detect-changes",
+    "--repo",
+    "midas-t2-identity-20261012",
+    "--scope",
+    "staged"
+  ],
+  "env": {
+    "GITNEXUS_HOME": "/private/tmp/midas-t2-security-20261012.SCaCvp/graph-home",
+    "GITNEXUS_STORAGE_PATH": "/private/tmp/midas-t2-security-20261012.SCaCvp/graph"
+  },
+  "exit_code": 0,
+  "scope": "new T2 files staged; graph predates product base; not integration certification"
+}

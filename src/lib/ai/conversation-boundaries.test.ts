@@ -6,6 +6,9 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import ts from 'typescript';
 import { z } from 'zod';
+import { publicObservation } from '../agents/public-observation.ts';
+import { admitObservations, calculateCompositeScore } from './scoring.ts';
+import { agentRequestLifetime, AgentRequestInterrupted } from '../agents/request-lifetime.ts';
 
 class AIUnavailableError extends Error {
   code: string;
@@ -15,7 +18,7 @@ class AIUnavailableError extends Error {
 function loadRoute(path: string, imports: Record<string, unknown>) {
   const exports: Record<string, unknown> = {};
   const context = vm.createContext({
-    exports, Date, Promise, SyntaxError,
+    exports, Date, Promise, SyntaxError, Error,
     process: { env: {} },
     require(name: string) {
       if (name === 'next/server') return { NextResponse: { json: Response.json } };
@@ -54,7 +57,7 @@ function conversationFixture(path: 'chat' | 'partner/coach', owner: string | nul
   };
   const POST = loadRoute(path, {
     'next/headers': { cookies: async () => ({ getAll: () => [] }) },
-    '@supabase/ssr': { createServerClient: () => supabase },
+    '@/lib/supabase/request-client': { createReadOnlyServerClient: () => supabase },
     '@supabase/supabase-js': { createClient() { calls.push('admin'); throw Error('ADMIN_FORBIDDEN'); } },
     '@/lib/ai/claude-client': {
       AIUnavailableError,
@@ -104,7 +107,7 @@ test('MOCK chat/coach: consent unavailable and repeated mission attempts cause z
   }
 });
 
-function dispatcherFixture() {
+function dispatcherFixture(options: { heartbeat?: (value: Record<string, unknown>) => Promise<void>; publicationError?: boolean } = {}) {
   const calls: string[] = [];
   const signals: Array<Record<string, unknown>> = [];
   const heartbeats: Array<Record<string, unknown>> = [];
@@ -112,7 +115,10 @@ function dispatcherFixture() {
   let delayed = false;
   const imports: Record<string, unknown> = {
     '@/lib/supabase/server': { createClient: async () => ({ auth: { getUser: async () => { calls.push('auth'); return { data: { user: { id: 'A' } } }; } } }) },
-    '@/lib/agents/agent-bus': { publishHeartbeat: async (r: Record<string, unknown>) => { heartbeats.push(r); }, publishSignal: async (r: Record<string, unknown>) => { signals.push(r); } },
+    '@/lib/agents/agent-bus': { AGENT_NAMES: ['technical', 'sentiment', 'onchain', 'macro', 'defi', 'risk', 'memory', 'execution'], publishHeartbeat: async (r: Record<string, unknown>) => { heartbeats.push(r); await options.heartbeat?.(r); }, publishSignal: async (r: Record<string, unknown>) => { signals.push(r); if (options.publicationError) throw Error('AGENT_BUS_WRITE_UNCONFIRMED'); } },
+    '@/lib/agents/request-lifetime': { agentRequestLifetime, AgentRequestInterrupted },
+    '@/lib/agents/public-observation': { publicObservation },
+    '@/lib/ai/scoring': { admitObservations, calculateCompositeScore },
     '@/lib/exchange/binance-public': { fetchKlinesWithSource: async () => ({ candles: [], source: 'unavailable' }) },
   };
   for (const [name, symbol] of Object.entries({ macro: 'analyzeMacro', defi: 'analyzeDefi', memory: 'analyzeMemory', sentiment: 'analyzeSentiment', onchain: 'analyzeOnChain', calendar: 'analyzeCalendar', technical: 'analyzeTechnical', pattern: 'analyzePatterns', risk: 'analyzeRisk', execution: 'analyzeExecution' })) {
@@ -121,7 +127,7 @@ function dispatcherFixture() {
       if (name === 'memory') assert.equal(JSON.stringify(scope), JSON.stringify({ userId: 'A', isPaper: true }));
       if (name === 'macro' && delayed) await new Promise<void>(resolve => { finish = resolve; });
       if (name === 'sentiment') throw Error('PRIVATE_AGENT_CANARY');
-      return { agent_name: name, signal: 'neutral', score: 0, confidence: 0, reasoning: name === 'memory' ? 'PRIVATE_HISTORY_CANARY' : 'mock observation', data: { kind: 'simulation' }, timestamp: new Date() };
+      return { agent_name: name, signal: 'neutral', score: 0, confidence: 0, reasoning: name === 'memory' ? 'PRIVATE_HISTORY_CANARY' : 'mock observation', data: { kind: 'simulation', available: true, sources: [{ available: true, source: 'https://example.invalid/public', observed_at: new Date().toISOString() }] }, timestamp: new Date() };
     } };
   }
   return { POST: loadRoute('agents/run', imports), calls, signals, heartbeats, delay: () => { delayed = true; }, finish: () => finish?.() };
@@ -154,10 +160,33 @@ test('MOCK dispatcher: pre-abort prevents dispatch, mid-flight abort discards re
   const pending = f.POST(request({ agents: ['macro'] }, during.signal));
   for (let i = 0; i < 30 && !f.calls.includes('macro'); i++) await new Promise(resolve => setImmediate(resolve));
   assert.ok(f.calls.includes('macro'));
-  during.abort(); f.finish();
+  during.abort();
   assert.equal((await pending).status, 499);
+  f.finish();
   assert.deepEqual(f.calls, ['auth', 'macro']);
   assert.equal(f.signals.length, 0);
+});
+
+test('MOCK dispatcher: cancellation during heartbeat prevents late signal publication', async () => {
+  const controller = new AbortController();
+  let finish: (() => void) | undefined;
+  const f = dispatcherFixture({ heartbeat: async value => {
+    if (value.name === 'macro') await new Promise<void>(resolve => { finish = resolve; });
+  } });
+  const pending = f.POST(request({ agents: ['macro'] }, controller.signal));
+  for (let i = 0; i < 50 && !finish; i++) await new Promise(resolve => setImmediate(resolve));
+  assert.ok(finish); controller.abort();
+  assert.equal((await pending).status, 499);
+  finish(); await new Promise(resolve => setImmediate(resolve));
+  assert.equal(f.signals.length, 0);
+});
+
+test('MOCK dispatcher: partial bus write returns unknown and is not retried', async () => {
+  const f = dispatcherFixture({ publicationError: true });
+  const response = await f.POST(request({ agents: ['macro'] }));
+  assert.equal(response.status, 503);
+  assert.deepEqual(await response.json(), { error: 'AGENT_BUS_WRITE_UNCONFIRMED', publication: 'unknown' });
+  assert.equal(f.signals.length, 1);
 });
 
 test('MOCK dispatcher: malformed JSON cannot implicitly launch all agents', async () => {

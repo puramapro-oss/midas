@@ -1,0 +1,380 @@
+{
+  "utc": "2026-10-13T20:38:12.152117+00:00",
+  "protected_count": 69,
+  "checks": [
+    {
+      "path": "src/app/api/cron/check-positions/route.ts",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "src/app/api/cron/monitor-crash/route.ts",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "src/app/api/paper/trades/[id]/close/route.ts",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "src/app/api/trade/close/route.ts",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "src/app/api/trade/execute/route.ts",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "src/lib/agents/execution-agent-scoring.test.ts",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "src/lib/agents/execution-agent.ts",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "src/lib/agents/risk-agent-shield-l1-l4.test.ts",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "src/lib/agents/risk-agent-shield-l5-l9.test.ts",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "src/lib/agents/risk-agent.ts",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "src/lib/trading/execution-gates.ts",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "src/lib/trading/paper-trading-engine-basic.test.ts",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "src/lib/trading/paper-trading-engine-edge-cases.test.ts",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "src/lib/trading/paper-trading-engine.ts",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "src/lib/trading/pre-trade-simulation-checks.test.ts",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "src/lib/trading/pre-trade-simulation-confidence-action.test.ts",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "src/lib/trading/pre-trade-simulation-klines-success.test.ts",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "src/lib/trading/pre-trade-simulation-profile-exchange.test.ts",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "src/lib/trading/pre-trade-simulation.ts",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "src/lib/trading/trade-executor.test.ts",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "src/lib/trading/trade-executor.ts",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "src/lib/trading/trade-monitor.test.ts",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "src/lib/trading/trade-monitor.ts",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "audits/midas-t3-20261012/REPORT.md",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "audits/midas-t3-20261012/agents-existing-current.log",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "audits/midas-t3-20261012/agents-existing.log",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "audits/midas-t3-20261012/agents-monitor-executor.log",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "audits/midas-t3-20261012/detect-changes-current.log",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "audits/midas-t3-20261012/detect-changes-current.stderr.log",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "audits/midas-t3-20261012/detect-changes.log",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "audits/midas-t3-20261012/detect-changes.stderr.log",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "audits/midas-t3-20261012/fixtures-c6d1764/README.md",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "audits/midas-t3-20261012/fixtures-c6d1764/assertions.sql",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "audits/midas-t3-20261012/fixtures-c6d1764/fixtures.json",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "audits/midas-t3-20261012/fixtures-c6d1764/preparation-check.json",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "audits/midas-t3-20261012/fixtures-c6d1764/source-manifest.json",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "audits/midas-t3-20261012/fixtures-c6d1764/wip-before.json",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "audits/midas-t3-20261012/impacts-new.json",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "audits/midas-t3-20261012/impacts.json",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "audits/midas-t3-20261012/index.log",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "audits/midas-t3-20261012/lint-agents-tests.log",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "audits/midas-t3-20261012/lint-position.log",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "audits/midas-t3-20261012/lint.log",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "audits/midas-t3-20261012/manual.log",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "audits/midas-t3-20261012/monitor-current.log",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "audits/midas-t3-20261012/niyama.log",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "audits/midas-t3-20261012/paper-current.log",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "audits/midas-t3-20261012/paper-first.log",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "audits/midas-t3-20261012/position.log",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "audits/midas-t3-20261012/postgres-first.log",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "audits/midas-t3-20261012/reconciliation.md",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "audits/midas-t3-20261012/reproduce-commands.json",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "audits/midas-t3-20261012/typecheck-current.log",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "audits/midas-t3-20261012/typecheck-pre-dependencies.log",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "audits/midas-t3-20261012/unit-adapted.log",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "audits/midas-t3-20261012/unit-current.log",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "audits/midas-t3-20261012/unit-first.log",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "src/lib/agents/execution-agent-invalid.test.ts",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "src/lib/agents/risk-agent-invalid.test.ts",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "src/lib/trading/execution-gates-invalid.test.ts",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "src/lib/trading/paper-manual.test.ts",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "src/lib/trading/paper-manual.ts",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "src/lib/trading/paper-outcome.ts",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "src/lib/trading/paper-position.test.ts",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "src/lib/trading/paper-position.ts",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "src/lib/trading/paper-validation.ts",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "tests/paper/executor.test.mjs",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "tests/paper/monitor.test.mjs",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    },
+    {
+      "path": "tests/paper/simulation.test.mjs",
+      "sha256_unchanged": true,
+      "status_unchanged": true
+    }
+  ],
+  "product_sources": [
+    {
+      "path": "src/lib/trading/paper-manual.ts",
+      "sha256": "49ba395769c765a96635fb9c322dd8de24b512fc77ef1f664bc709f9fda2c064",
+      "equal_base_candidate_local": true
+    },
+    {
+      "path": "src/lib/trading/paper-outcome.ts",
+      "sha256": "c9df3ee5e4a18965a98a9caca2fbf910e701132a679a52ff2bdd994dcc4d2330",
+      "equal_base_candidate_local": true
+    },
+    {
+      "path": "src/lib/trading/paper-validation.ts",
+      "sha256": "170779a5f8246cc2c3daee2388d495ca023dbe5232458d5c3057ac9220731a7c",
+      "equal_base_candidate_local": true
+    },
+    {
+      "path": "src/lib/trading/trade-executor.ts",
+      "sha256": "3a4ad70f8b5762e6b73c1a36be52019865259baed222e30c88df400e7474fd5e",
+      "equal_base_candidate_local": true
+    },
+    {
+      "path": "src/app/api/paper/trades/[id]/close/route.ts",
+      "sha256": "a7dcd0e05e5911c52e3025f6774bb4b6b5287edbd14df71be477af26fb08e936",
+      "equal_base_candidate_local": true
+    }
+  ],
+  "index_before_stage": "EMPTY",
+  "product_writes_this_lot": 0
+}

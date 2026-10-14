@@ -1,0 +1,142 @@
+assertOpenOnce
+{
+  "error": "Target 'assertOpenOnce' not found",
+  "target": {
+    "name": "assertOpenOnce"
+  },
+  "direction": "upstream",
+  "impactedCount": null,
+  "risk": "UNKNOWN"
+}
+
+  GitNexus Impact (1.6.12)
+
+assertCloseOnce
+{
+  "error": "Target 'assertCloseOnce' not found",
+  "target": {
+    "name": "assertCloseOnce"
+  },
+  "direction": "upstream",
+  "impactedCount": null,
+  "risk": "UNKNOWN"
+}
+
+  GitNexus Impact (1.6.12)
+
+assertTarget
+{
+  "error": "Target 'assertTarget' not found",
+  "target": {
+    "name": "assertTarget"
+  },
+  "direction": "upstream",
+  "impactedCount": null,
+  "risk": "UNKNOWN"
+}
+
+  GitNexus Impact (1.6.12)
+
+recoveryCase
+{
+  "error": "Target 'recoveryCase' not found",
+  "target": {
+    "name": "recoveryCase"
+  },
+  "direction": "upstream",
+  "impactedCount": null,
+  "risk": "UNKNOWN"
+}
+
+  GitNexus Impact (1.6.12)
+
+identityCase
+{
+  "error": "Target 'identityCase' not found",
+  "target": {
+    "name": "identityCase"
+  },
+  "direction": "upstream",
+  "impactedCount": null,
+  "risk": "UNKNOWN"
+}
+
+  GitNexus Impact (1.6.12)
+
+assertLateIdentity
+{
+  "error": "Target 'assertLateIdentity' not found",
+  "target": {
+    "name": "assertLateIdentity"
+  },
+  "direction": "upstream",
+  "impactedCount": null,
+  "risk": "UNKNOWN"
+}
+
+  GitNexus Impact (1.6.12)
+
+requireCaseContext
+{
+  "error": "Target 'requireCaseContext' not found",
+  "target": {
+    "name": "requireCaseContext"
+  },
+  "direction": "upstream",
+  "impactedCount": null,
+  "risk": "UNKNOWN"
+}
+
+  GitNexus Impact (1.6.12)
+
+assertSameMutation
+{
+  "error": "Target 'assertSameMutation' not found",
+  "target": {
+    "name": "assertSameMutation"
+  },
+  "direction": "upstream",
+  "impactedCount": null,
+  "risk": "UNKNOWN"
+}
+
+  GitNexus Impact (1.6.12)
+
+rollbackCase
+{
+  "error": "Target 'rollbackCase' not found",
+  "target": {
+    "name": "rollbackCase"
+  },
+  "direction": "upstream",
+  "impactedCount": null,
+  "risk": "UNKNOWN"
+}
+
+  GitNexus Impact (1.6.12)
+
+runPaperFaultCase
+{
+  "error": "Target 'runPaperFaultCase' not found",
+  "target": {
+    "name": "runPaperFaultCase"
+  },
+  "direction": "upstream",
+  "impactedCount": null,
+  "risk": "UNKNOWN"
+}
+
+  GitNexus Impact (1.6.12)
+
+withRollbackFixture
+{
+  "error": "Target 'withRollbackFixture' not found",
+  "target": {
+    "name": "withRollbackFixture"
+  },
+  "direction": "upstream",
+  "impactedCount": null,
+  "risk": "UNKNOWN"
+}
+
+  GitNexus Impact (1.6.12)

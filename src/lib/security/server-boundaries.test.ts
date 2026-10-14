@@ -13,7 +13,7 @@ mock.module('@/lib/supabase/middleware', { namedExports: { updateSession: async 
   return { user, supabaseResponse };
 } } });
 mock.module('next/headers', { namedExports: { cookies: async () => ({ getAll: () => [] }) } });
-mock.module('@supabase/ssr', { namedExports: { createServerClient: () => ({ auth: { getUser: async () => ({ data: { user }, error: null }) } }) } });
+mock.module('@/lib/supabase/request-client', { namedExports: { createReadOnlyServerClient: () => ({ auth: { getUser: async () => ({ data: { user }, error: null }) } }) } });
 mock.module('@supabase/supabase-js', { namedExports: { createClient: () => { throw new Error('Privileged DB must not be reached'); } } });
 const { middleware, config } = await import('../../middleware.ts');
 const { assertCronAuth } = await import('../cron-auth.ts');

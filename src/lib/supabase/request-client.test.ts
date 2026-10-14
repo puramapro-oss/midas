@@ -1,0 +1,82 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createChunks, stringToBase64URL } from '@supabase/ssr';
+import { createRequestClient, readAccessToken } from './request-client.ts';
+import { readdirSync, readFileSync } from 'node:fs';
+
+const url = 'https://midas-qa.invalid';
+const key = 'sb-midas-qa-auth-token';
+const cookies = (token: string) => createChunks(key, 'base64-' + stringToBase64URL(JSON.stringify({
+  access_token: token, refresh_token: 'must-never-reach-server-auth', expires_at: 0,
+  user: { id: 'forged-cookie-user', role: 'service_role' },
+})), 70);
+
+test('reads the configured project/chunks only; malformed or absent tokens fail closed', async () => {
+  assert.equal(await readAccessToken(url, cookies('opaque-untrusted-bearer')), 'opaque-untrusted-bearer');
+  for (const input of [[], [{ name: key, value: '{' }], [{ name: key, value: 'base64-invalid' }],
+    [{ name: key, value: '{"user":{"id":"admin"}}' }], cookies('bad\r\nheader')]) {
+    assert.equal(await readAccessToken(url, input), null);
+  }
+  assert.equal(await readAccessToken('https://other.invalid', cookies('token')), null);
+});
+
+test('concurrent SSR/API readers verify remotely and use RLS bearer, never refresh a near-expiry cookie', async () => {
+  const calls: string[] = [];
+  const fetcher: typeof fetch = async (input, init) => {
+    const path = new URL(String(input)).pathname;
+    calls.push(path);
+    assert.equal(new Headers(init?.headers).get('authorization'), 'Bearer synthetic-access');
+    assert.ok(!JSON.stringify(init?.body ?? '').includes('must-never-reach-server-auth'));
+    if (path === '/auth/v1/user') return Response.json({ id: 'verified-user', app_metadata: {}, user_metadata: {}, aud: 'authenticated', created_at: '' });
+    assert.equal(path, '/rest/v1/trades');
+    return Response.json([]);
+  };
+  const snapshot = cookies('synthetic-access');
+  await Promise.all(Array.from({ length: 12 }, async () => {
+    const client = await createRequestClient(url, 'synthetic-anon', snapshot, fetcher);
+    const result = await client.auth.getUser();
+    assert.equal(result.data.user?.id, 'verified-user');
+    assert.deepEqual((await client.from('trades').select('id')).data, []);
+  }));
+  assert.equal(calls.length, 24);
+  assert.ok(calls.every(path => path !== '/auth/v1/token'));
+  assert.deepEqual(snapshot, cookies('synthetic-access'));
+});
+
+test('expired/revoked bearer is rejected, not refreshed, hidden, or promoted from cookie user', async () => {
+  let calls = 0;
+  const client = await createRequestClient(url, 'synthetic-anon', cookies('expired'), async input => {
+    calls++;
+    assert.equal(new URL(String(input)).pathname, '/auth/v1/user');
+    return Response.json({ code: 'bad_jwt', message: 'JWT expired' }, { status: 401 });
+  });
+  const result = await client.auth.getUser();
+  assert.equal(result.data.user, null);
+  assert.equal(result.error?.status, 401);
+  assert.equal(calls, 1);
+  const anonymous = await createRequestClient(url, 'synthetic-anon', [], async () => { throw Error('No token must make no auth request'); });
+  assert.equal((await anonymous.auth.getUser()).data.user, null);
+});
+
+test('all request consumers use the refresh-free boundary; only PKCE establishes server cookies', () => {
+  const direct: string[] = [];
+  function walk(directory: URL) {
+    for (const entry of readdirSync(directory, { withFileTypes: true })) {
+      const url = new URL(entry.name + (entry.isDirectory() ? '/' : ''), directory);
+      if (entry.isDirectory()) walk(url);
+      else if (/\.tsx?$/.test(entry.name) && !entry.name.includes('.test.') && /import\s+\{[^}]*createServerClient[^}]*\}\s+from\s+['"]@supabase\/ssr['"]/.test(readFileSync(url, 'utf8'))) direct.push(url.pathname.split('/src/')[1]);
+    }
+  }
+  walk(new URL('../../', import.meta.url));
+  assert.deepEqual(direct, ['app/api/auth/callback/route.ts']);
+});
+
+test('read-only clients preserve each route schema and signed bearer without refresh', async () => {
+  const client = createRequestClient(url, 'synthetic-anon', cookies('synthetic-access'), async (_input, options) => {
+    const headers = new Headers(options?.headers);
+    assert.equal(headers.get('accept-profile'), 'midas');
+    assert.equal(headers.get('authorization'), 'Bearer synthetic-access');
+    return Response.json([]);
+  }, 'midas');
+  assert.deepEqual((await client.from('trades').select('id')).data, []);
+});

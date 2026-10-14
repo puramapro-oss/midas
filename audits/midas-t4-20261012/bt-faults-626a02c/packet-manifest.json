@@ -1,0 +1,29 @@
+{
+  "files": {
+    "audits/midas-t4-20261012/bt-faults-626a02c/GITNEXUS.md": "794ae821be97bb82aedfae755848d44b73fc9a77495f7bdb93597358b976ad0c",
+    "audits/midas-t4-20261012/bt-faults-626a02c/README.md": "ee0fba6b275dbc46a41357571e24fb336f6213b9f0fe9afd13d30925b1173432",
+    "audits/midas-t4-20261012/bt-faults-626a02c/before.json": "b2be95f1d835df2a3777f5dc6c444b59e1907064bdf5ba64573a9eebc480b1ff",
+    "audits/midas-t4-20261012/bt-faults-626a02c/cases-final.json": "dfe97e301e50706b904a796f941d39211532bf404b035b7f524959244fbed587",
+    "audits/midas-t4-20261012/bt-faults-626a02c/cases-final.txt": "c7915641b1adef0e49497b513a112f634269ff2402fba485b996ca73b1c22ee3",
+    "audits/midas-t4-20261012/bt-faults-626a02c/cases.mjs": "5e393c6ef9313f82e2d4dd70a7ae15862f8a09a834d503cda86ed21a6ea631ef",
+    "audits/midas-t4-20261012/bt-faults-626a02c/cases.test.mjs": "96508b2e0424c7c08b091453530b66e95473e15266544cc1905499b75b831f82",
+    "audits/midas-t4-20261012/bt-faults-626a02c/check-types.mjs": "1dde88bd323f594c3b1516da679342ff56b770df490ddf691c9cc39c3947aeeb",
+    "audits/midas-t4-20261012/bt-faults-626a02c/checks.json": "a83ccc54e8528b77fe170cbac3855273c1ed362ac47679945513a1592e7aa2f7",
+    "audits/midas-t4-20261012/bt-faults-626a02c/detect-changes-meta.json": "8e8684f7d1757ce01a6c278eea0e5c8412c60acca2f5e695f0d6b9d0bef4bdb0",
+    "audits/midas-t4-20261012/bt-faults-626a02c/detect-changes.txt": "f1f36752363179606a23092abdc2f46bf25e58a884e380840e1268df1710c4f4",
+    "audits/midas-t4-20261012/bt-faults-626a02c/green-first.txt": "9560023bd10bbfd4cb44f58344bdd32aaea83f428fc06a4efb3b849a1b9b0aab",
+    "audits/midas-t4-20261012/bt-faults-626a02c/lint.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "audits/midas-t4-20261012/bt-faults-626a02c/red.txt": "d37bca43aec4c3471510ec829dc89564c70bcaa2b7469f0d87bc9d8fe9248dbe",
+    "audits/midas-t4-20261012/bt-faults-626a02c/source-state.json": "cad1ee0ca04c85a871bce8d38a0194a22e332e609dd838feb04b3f6a0a7aba81",
+    "audits/midas-t4-20261012/bt-faults-626a02c/tests-final.json": "6150173cbd0207ba8cf702305a72c9679752611948b13b014ff8f536fac3fd72",
+    "audits/midas-t4-20261012/bt-faults-626a02c/tests-final.txt": "a37ebf30f92379c5cde14d416b476ef2adb7ee2e39cde1bb5025b89eae72c499",
+    "audits/midas-t4-20261012/bt-faults-626a02c/types.txt": "4620a249c57295426caeaa51ac54765cdf8da4a920ba3e56dca1fd6ee16b094b"
+  },
+  "productSources": {
+    "src/lib/trading/backtest-client.ts": "c2a7cf24c11cf23212826ec74af1022e8009f72f6a6ccd505c87a6889dbc423e",
+    "src/lib/trading/backtest-contract.ts": "ca57a8a20a966871edeadb9c12c2cbae95f7564f120a76238f8cde1436303cca",
+    "src/app/api/backtest/run/route.ts": "e97e1fc24e8be759730d39c4056954a97e10e2c4ae7e9dc34960b348b317e3dc"
+  },
+  "excluded": "this manifest; old positive pack preserved and excluded from commit",
+  "parent": "fee8c02f6f265bea819c5b1cd5a96ba02ba47f56"
+}

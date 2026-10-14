@@ -5,7 +5,6 @@
 // =============================================================================
 
 import type { AgentResult, Candle } from './types';
-import { publishHeartbeat, publishSignal } from './agent-bus';
 
 interface ExecutionInput {
   pair: string;
@@ -112,23 +111,7 @@ export async function analyzeExecution(input: ExecutionInput): Promise<AgentResu
     timestamp: new Date(),
   };
 
-  await publishHeartbeat({
-    name: 'execution',
-    status: 'running',
-    last_beat_ms: Date.now(),
-    metrics: { last_score: score, duration_ms: Date.now() - startMs },
-  });
-
-  await publishSignal({
-    agent: 'execution',
-    type: 'execution_dryrun',
-    symbol: input.pair,
-    direction: signal,
-    confidence,
-    reasoning: result.reasoning,
-    data: result.data,
-    ts: Date.now(),
-  });
-
+  // This is a caller-specific simulation, not a global source observation.
+  // The dispatcher owns public heartbeats; no personal execution data is sent.
   return result;
 }

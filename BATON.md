@@ -1,4 +1,14 @@
-## État courant — PAPER02/RSC01 après refus626, 13 octobre 2026
+## État courant — AUTH01 et lots intégrés, 14 octobre 2026
+
+Priorité : [rapport final local](audits/midas-t1-20261012/finalization-20261014/REPORT.md), reçus/closure-proof/reuse-proof adjacents. Cette section remplace les anciennes cases de lots non reçus/gel998. Remises strictes T2/T3/T4/T6 et patches isolés T2R1/T5 reçus ; T6C01/C02 preuves seules, pas doublon. Sept index/diffs producteurs préservés. T1 seul auteur produit.
+
+Corrections : refresh uniquement navigateur, vérification bearer/RLS sans refresh/cookie serveur ; login R1 annulable ; PM04/PM05 reçu complet/UUID/propriétaire/expiration/bascule/relecture ; consommateurs/scoring/bus disponibilité et annulation ; WhaleAlert contrat non requalifié ; avertissements BT inconnus sûrs. Protections JWT/CSP/NIYAMA inchangées.
+
+Gates : lint0erreur79warnings,tscPASS,unit911PASS1SKIP,React91,paper48,quota63,historique11,SW5,fixtures5,NIYAMA/build176pagesPASS,E2E498PASS492SKIP ; backend réel7 etPG14+14+1 réexécutés PASS. Broad GDu7fT resteFAIL sur harnais WebKit ;18PM04 inchangés par moteur conservés, sept cas PM05/rollback ciblés par moteur PASS ghgcwO. Aucun faux PASS global/somme interbranches.
+
+SHA immuable/liaison des blobs/allocations publiés après commit dans T1.md hors candidat. T8 indépendant AUTH01/R1/SEC-C1/register-forgot WebKit encore requis ; T7 affichage/zoom/clavier non testé final.492SKIP et limites perf/API/OSIRIS/originaux/packages maintenus. Aucun serveur persistant ni déploiement ; ouverture locale dans le rapport après release du banc. Ne pas rejouer les preuves inchangées.
+
+## Historique — PAPER02/RSC01 après refus626, 13 octobre 2026
 
 Rapport prioritaire : [CORRECTIONS-PAPER02-RSC01-20261013.md](audits/midas-t1-20261012/CORRECTIONS-PAPER02-RSC01-20261013.md). T8 libéré13:07:54UTC, QA8696478 reçue (64 fichiers exacts). Les anciennes conclusions globales RSC ci-dessous sont historiques :626 était REFUSÉ. T1 a corrigé le reçu de clôture incomplet (propriétaire/montants/frais, inconnu/relecture) et les préchargements register/forgot-password, sans filtre/CSP affaiblie. Sept fichiers fonctionnels, aucun WIP producteur importé.
 

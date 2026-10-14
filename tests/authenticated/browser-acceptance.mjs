@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import path from 'node:path';
 import { chromium, webkit, devices, expect } from '@playwright/test';
 import { criticalJourneys } from './critical-journeys.mjs';
+import { securityRuntime } from './security-runtime.mjs';
+import { paperRuntime } from './paper-runtime.mjs';
 
 const base = 'https://127.0.0.1:4612';
 export async function browserAcceptance({ backend, tls, report, fixtures, redis, barrier }) {
@@ -160,6 +162,8 @@ export async function browserAcceptance({ backend, tls, report, fixtures, redis,
       }
       // Normal links still work after removing speculative viewport preloads.
       await criticalJourneys({ page, backend, fixtures, redis, row, call, barrier });
+      await securityRuntime({ page, backend, fixtures, redis, row, call, barrier });
+      await paperRuntime({ page, backend, fixtures, redis, row, call, barrier });
       row.loginNavigation = [];
       for (const target of ['/register', '/forgot-password']) {
         await page.goto(base + '/login');

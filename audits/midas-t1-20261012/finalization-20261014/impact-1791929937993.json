@@ -1,0 +1,245 @@
+{
+  "at": "2026-10-13T22:18:57.575Z",
+  "results": [
+    {
+      "target": "createServerClient",
+      "result": {
+        "status": "ambiguous",
+        "message": "Found 15 symbols matching 'createServerClient' (showing 6 of 15). Blast radius differs per candidate (max 0 impacted at risk UNKNOWN). Disambiguate with target_uid (or file_path/kind) for a single authoritative result.",
+        "target": {
+          "name": "createServerClient"
+        },
+        "direction": "upstream",
+        "totalCandidates": 15,
+        "candidatesTruncated": true,
+        "impactedCount": null,
+        "risk": "UNKNOWN",
+        "maxImpactedCount": 0,
+        "maxRisk": "UNKNOWN",
+        "candidates": [
+          {
+            "uid": "Function:tests/midasquota/execution.test.mjs:fn@215:53.createServerClient@226:25",
+            "name": "createServerClient",
+            "kind": "Function",
+            "filePath": "tests/midasquota/execution.test.mjs",
+            "line": 227,
+            "score": 0.56,
+            "impactedCount": 0,
+            "risk": "UNKNOWN",
+            "riskSharedAxes": "UNKNOWN",
+            "riskScale": {
+              "comparableAcrossKinds": false,
+              "unusedAxes": [
+                {
+                  "axis": "processes",
+                  "reason": "enrichment-skipped"
+                },
+                {
+                  "axis": "modules",
+                  "reason": "enrichment-skipped"
+                }
+              ]
+            },
+            "direct": 0,
+            "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe."
+          },
+          {
+            "uid": "Function:src/lib/trading/backtest-api.test.ts:setup.createServerClient@13:23",
+            "name": "createServerClient",
+            "kind": "Function",
+            "filePath": "src/lib/trading/backtest-api.test.ts",
+            "line": 14,
+            "score": 0.56,
+            "impactedCount": 0,
+            "risk": "UNKNOWN",
+            "riskSharedAxes": "UNKNOWN",
+            "riskScale": {
+              "comparableAcrossKinds": false,
+              "unusedAxes": [
+                {
+                  "axis": "processes",
+                  "reason": "enrichment-skipped"
+                },
+                {
+                  "axis": "modules",
+                  "reason": "enrichment-skipped"
+                }
+              ]
+            },
+            "direct": 0,
+            "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe."
+          },
+          {
+            "uid": "Function:audits/midas-t4-20261012/parity-qa.mjs:createServerClient",
+            "name": "createServerClient",
+            "kind": "Function",
+            "filePath": "audits/midas-t4-20261012/parity-qa.mjs",
+            "line": 10,
+            "score": 0.56,
+            "impactedCount": 0,
+            "risk": "UNKNOWN",
+            "riskSharedAxes": "UNKNOWN",
+            "riskScale": {
+              "comparableAcrossKinds": false,
+              "unusedAxes": [
+                {
+                  "axis": "processes",
+                  "reason": "enrichment-skipped"
+                },
+                {
+                  "axis": "modules",
+                  "reason": "enrichment-skipped"
+                }
+              ]
+            },
+            "direct": 0,
+            "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe."
+          },
+          {
+            "uid": "Function:src/lib/exchange/ccxt-boundary.test.ts:fn@3:94.createServerClient@13:46",
+            "name": "createServerClient",
+            "kind": "Function",
+            "filePath": "src/lib/exchange/ccxt-boundary.test.ts",
+            "line": 14,
+            "score": 0.56,
+            "impactedCount": 0,
+            "risk": "UNKNOWN",
+            "riskSharedAxes": "UNKNOWN",
+            "riskScale": {
+              "comparableAcrossKinds": false,
+              "unusedAxes": [
+                {
+                  "axis": "processes",
+                  "reason": "enrichment-skipped"
+                },
+                {
+                  "axis": "modules",
+                  "reason": "enrichment-skipped"
+                }
+              ]
+            },
+            "direct": 0,
+            "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe."
+          },
+          {
+            "uid": "Function:src/lib/trading/recorded-routes.test.ts:setup.createServerClient@14:23",
+            "name": "createServerClient",
+            "kind": "Function",
+            "filePath": "src/lib/trading/recorded-routes.test.ts",
+            "line": 15,
+            "score": 0.56,
+            "impactedCount": 0,
+            "risk": "UNKNOWN",
+            "riskSharedAxes": "UNKNOWN",
+            "riskScale": {
+              "comparableAcrossKinds": false,
+              "unusedAxes": [
+                {
+                  "axis": "processes",
+                  "reason": "enrichment-skipped"
+                },
+                {
+                  "axis": "modules",
+                  "reason": "enrichment-skipped"
+                }
+              ]
+            },
+            "direct": 0,
+            "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe."
+          },
+          {
+            "uid": "Function:src/lib/security/identity-routes.test.ts:createServerClient",
+            "name": "createServerClient",
+            "kind": "Function",
+            "filePath": "src/lib/security/identity-routes.test.ts",
+            "line": 43,
+            "score": 0.56,
+            "impactedCount": 0,
+            "risk": "UNKNOWN",
+            "riskSharedAxes": "UNKNOWN",
+            "riskScale": {
+              "comparableAcrossKinds": false,
+              "unusedAxes": [
+                {
+                  "axis": "processes",
+                  "reason": "enrichment-skipped"
+                },
+                {
+                  "axis": "modules",
+                  "reason": "enrichment-skipped"
+                }
+              ]
+            },
+            "direct": 0,
+            "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe."
+          }
+        ],
+        "staleness": {
+          "status": "behind",
+          "commitsBehind": 1,
+          "hint": "⚠️ Index is 1 commit behind HEAD. Run analyze tool to update."
+        }
+      }
+    },
+    {
+      "target": "createReadOnlyServerClient",
+      "result": {
+        "error": "Target 'createReadOnlyServerClient' not found",
+        "target": {
+          "name": "createReadOnlyServerClient"
+        },
+        "direction": "upstream",
+        "impactedCount": null,
+        "risk": "UNKNOWN"
+      }
+    },
+    {
+      "target": "publicObservation",
+      "result": {
+        "error": "Target 'publicObservation' not found",
+        "target": {
+          "name": "publicObservation"
+        },
+        "direction": "upstream",
+        "impactedCount": null,
+        "risk": "UNKNOWN"
+      }
+    }
+  ],
+  "limitation": "Index 626a02c; direct source/diff review required for newer symbols.",
+  "repos": {
+    "repositories": [
+      {
+        "name": "midas-t1-20261012",
+        "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012",
+        "indexedAt": "2026-10-13T17:33:44.051Z",
+        "lastCommit": "626a02c065a9d675130a9075d64363fb38e76d90",
+        "remoteUrl": "https://github.com/puramapro-oss/midas",
+        "stats": {
+          "files": 1987,
+          "nodes": 21253,
+          "edges": 38800,
+          "communities": 536,
+          "processes": 238,
+          "embeddings": 0
+        },
+        "staleness": {
+          "status": "behind",
+          "commitsBehind": 1,
+          "hint": "⚠️ Index is 1 commit behind HEAD. Run analyze tool to update."
+        },
+        "branch": "codex/midas-t1-integration-20261012",
+        "storagePath": "/private/tmp/midas-t1-node24-20261012.NRxe8k/gitnexus-indexes/midas-t1-integration-20261012-d91ad47f0842",
+        "contentRetention": "full",
+        "sourceAvailable": true
+      }
+    ],
+    "pagination": {
+      "total": 1,
+      "limit": 50,
+      "offset": 0,
+      "returned": 1,
+      "hasMore": false
+    }
+  }
+}

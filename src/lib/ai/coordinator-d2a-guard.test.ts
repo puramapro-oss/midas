@@ -166,6 +166,13 @@ test('D2=A guard: UNCONDITIONALLY returns hold with zeros regardless of internal
   assert.ok(result.reasoning.includes('Synthèse éducative'), 'reasoning should be wrapped');
   assert.equal(result.approved_by_shield, true, 'approved_by_shield should survive');
   assert.ok(result.agent_results.length > 0, 'agent_results should survive');
+  assert.equal(result.analysis_evidence?.availability, 'unknown');
+  assert.equal(result.analysis_evidence?.confidence_kind, 'heuristic_uncalibrated');
+  assert.equal(result.analysis_evidence?.completion_verified, false);
+  assert.equal(result.analysis_evidence?.model_status, 'returned_unverified');
+  assert.equal(result.analysis_evidence?.price_state, 'not_applicable_education_only');
+  assert.equal(result.analysis_evidence?.latency.provider_ms, null);
+  assert.ok((result.analysis_evidence?.latency.local_total_ms ?? -1) >= 0);
 });
 
 test('D2=A guard: applies even when Claude suggests SELL', async (t) => {

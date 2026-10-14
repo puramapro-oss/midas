@@ -11,7 +11,7 @@ test('testnet never falls through to live; read verification cannot attest trade
   for (const name of ['binance', 'bybit', 'okx'] as const) createExchangeClient(name, { apiKey: 'synthetic', secret: 'synthetic', testnet: true });
   assert.equal(sandbox, 3);
   t.mock.module('next/headers', { exports: { cookies: async () => ({ getAll: () => [] }) } });
-  t.mock.module('@supabase/ssr', { exports: { createServerClient: () => ({ auth: { getUser: async () => ({ data: { user: { id: 'synthetic' } } }) } }) } });
+  t.mock.module('@/lib/supabase/request-client', { exports: { createReadOnlyServerClient: () => ({ auth: { getUser: async () => ({ data: { user: { id: 'synthetic' } } }) } }) } });
   const { POST } = await import('../../app/api/exchange/test/route.ts');
   const request = (exchange = 'binance') => new Request('http://localhost/api/exchange/test', { method: 'POST', body: JSON.stringify({ exchange, apiKey: 'synthetic-key', apiSecret: 'synthetic-secret', testnet: true }) });
   const good = await POST(request()); assert.equal(good.status, 200); const result = await good.json();

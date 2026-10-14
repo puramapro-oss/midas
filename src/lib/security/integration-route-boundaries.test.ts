@@ -65,7 +65,7 @@ test('financer exceptions are sanitized and anonymous writes never acquire a ser
   for (const mode of ['anon', 'auth-throw', 'service-throw', 'query-throw']) {
     let serviceCalls = 0;
     const load = sourceLoader({ 'next/server': { NextResponse: TestResponse }, 'next/headers': { cookies: async () => ({ getAll: () => [] }) },
-      '@supabase/ssr': { createServerClient: () => ({ auth: { getUser: async () => { if (mode === 'auth-throw') throw new Error(sentinel); return { data: { user: mode === 'anon' ? null : { id: 'user-A' } } }; } } }) },
+      '@/lib/supabase/request-client': { createReadOnlyServerClient: () => ({ auth: { getUser: async () => { if (mode === 'auth-throw') throw new Error(sentinel); return { data: { user: mode === 'anon' ? null : { id: 'user-A' } } }; } } }) },
       '@supabase/supabase-js': { createClient: () => {
         serviceCalls++; if (mode === 'service-throw') throw new Error(sentinel);
         return { from: () => { throw new Error(sentinel); } };

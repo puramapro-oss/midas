@@ -19,7 +19,7 @@
 
 import type { Metadata } from 'next';
 import { cookies } from 'next/headers';
-import { createServerClient } from '@supabase/ssr';
+import { createReadOnlyServerClient as createServerClient } from '@/lib/supabase/request-client';
 import { redirect } from 'next/navigation';
 import { stripe } from '@/lib/stripe/client';
 import AbonnementClient from './AbonnementClient';

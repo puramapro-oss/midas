@@ -1,0 +1,22 @@
+✔ two PostgreSQL sessions replay one operation after a real row-lock wait (51.874542ms)
+✔ two distinct operations compete atomically for the final daily quota slot (22.569917ms)
+✔ two PostgreSQL closing requests charge one exit fee and preserve the first close (22.885625ms)
+✔ concurrent allocations cannot both spend the final available capital including fees (23.7575ms)
+✔ concurrent allocations cannot both spend the final pair exposure budget (24.141917ms)
+✔ a close exhausting a realized loss budget blocks an opening that waited on the same account (22.109084ms)
+✔ a stale REPEATABLE READ admission aborts instead of spending the old account snapshot (5.735208ms)
+✔ admission refuses created_at that expires while waiting for the account lock (1126.833917ms)
+✔ admission refuses observed_at that expires while waiting for the account lock (1131.524042ms)
+✔ disconnect before COMMIT rolls back operation, audit and receipt; the waiting same UUID can recover once (34.35ms)
+✔ a committed receipt is recoverable over a new connection after the response is discarded (10.633583ms)
+✔ concurrent observations cannot move a trailing stop backwards or overwrite a newer observation (24.45575ms)
+✔ an audit failure on real PostgreSQL rolls back all execution effects (2.535417ms)
+✔ real PostgreSQL roles, account RLS and obsolete/new RPC privileges prevent direct or cross-account mutations (5.14175ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2561.146708

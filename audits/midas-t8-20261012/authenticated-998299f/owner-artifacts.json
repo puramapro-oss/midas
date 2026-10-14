@@ -1,0 +1,42 @@
+[
+  {
+    "source": "/private/tmp/midas-auth-local-bPhoni/next.log",
+    "path": "owner-next.log",
+    "sha256": "b0b90ba228f13d1ee160604ae47ec789e723f79ffbef90808143843e01a3ec23"
+  },
+  {
+    "source": "/private/tmp/midas-auth-local-bPhoni/chromium-paper-390.png",
+    "path": "owner-chromium-paper-390.png",
+    "sha256": "d12642c5325789b02f7fc10178fe55d95a8eb32b74a10c8f44e77a9514e45730"
+  },
+  {
+    "source": "/private/tmp/midas-auth-local-bPhoni/report.json",
+    "path": "owner-report.json",
+    "sha256": "fcb42a48630f5f8f5b48f469638383678d64cc3c775d4be43151878bd9c6b401"
+  },
+  {
+    "source": "/private/tmp/midas-auth-local-bPhoni/chromium-positive-backtest.png",
+    "path": "owner-chromium-positive-backtest.png",
+    "sha256": "0713101db369a31eba88c98e16d90c7adb73617b5b6f3b7b9dc629037b4169c6"
+  },
+  {
+    "source": "/private/tmp/midas-auth-local-bPhoni/webkit-paper-390.png",
+    "path": "owner-webkit-paper-390.png",
+    "sha256": "97bd2bc67ebde7853abf60dd45f92d95d3c2ba89e9a08d638ad1fe3f7c8e09bc"
+  },
+  {
+    "source": "/private/tmp/midas-auth-local-bPhoni/chromium-paper.png",
+    "path": "owner-chromium-paper.png",
+    "sha256": "bd010727ec06c2712dae690595c7085eedb04dded657187a5bee9694879a49d8"
+  },
+  {
+    "source": "/private/tmp/midas-auth-local-bPhoni/webkit-positive-backtest.png",
+    "path": "owner-webkit-positive-backtest.png",
+    "sha256": "1b8129e6272fa3934ba9035862bd3a01fbf1abf4f6efc819a42178434c7956b9"
+  },
+  {
+    "source": "/private/tmp/midas-auth-local-bPhoni/webkit-paper.png",
+    "path": "owner-webkit-paper.png",
+    "sha256": "fbe143e7d71e361db4a086e0b2a11151fc4a584909f6cce5820bc4bdf7acd233"
+  }
+]

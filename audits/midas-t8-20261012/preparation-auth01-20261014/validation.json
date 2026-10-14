@@ -1,0 +1,57 @@
+{
+  "at": "2026-10-13T23:25:42.647736+00:00",
+  "kind": "DOCUMENT_AND_METADATA_VALIDATION_ONLY",
+  "productTestsExecuted": 0,
+  "checks": {
+    "jsonParses": true,
+    "uniquePlannedRows": 48,
+    "pmCatalogueCount": 25,
+    "noCandidatePass": true,
+    "historicalSkipsUnchanged": 492,
+    "qaReceiptFilesMatch": 57,
+    "producerReceiptBlobsMatch": 7,
+    "expectedMutablePmDifferences": 2,
+    "scopeDocumentationOnly": true,
+    "stagedDiffCheckExitCode": 0,
+    "jwtPatternAbsent": true
+  },
+  "graph": "DETECT_CHANGES_ATTEMPTED_NOT_CERTIFIED_REPOSITORY_NOT_REGISTERED",
+  "artifactsSha256": {
+    "ISOLATION.md": "9666ebda95a55cabc00ef7d2b1d8e9feb2d94bf4c899958efb5a2a2a0bd30909",
+    "RETEST.md": "9844f4921c04091c98c379dc7d48b05349f5db81f1cbeb61dca40a3f35b207de",
+    "gitnexus-detect-changes.json": "db593734b34ab42139efcafd312342a2ced059759088079f613d2d85b47f7651",
+    "handoff-state.json": "a606573c31f8969bc7618043a3f91f904effc1bbb3a74308122df09648daca1d",
+    "latest-owner-evidence.json": "a8c8adf2367cb31c879c7e794408dbf6ae53896261b1cd49cf7277847c05ad7b",
+    "observed-pm-delta.patch": "31b8355f728b8a7a672390c3a87b4f4148663a303a8f6cdb1f86798819a7644c",
+    "preconditions.json": "957760e9fd11b812ee1a0148501c857481bb37a37019f0fbdbc97ba2ae6a7038",
+    "source-manifest.json": "2a207a9104108fcbcb2eb4da275217193a0ed46bf9722a89d96abb88c12e2984",
+    "targeted-matrix.json": "9441ff9a9b535064200055ee0b34415dc75443c4f7053032aa8f1c02f9a263fb"
+  },
+  "scope": "No assertion about final integrated product readiness; no heavy execution.",
+  "documentCheckAttempts": [
+    {
+      "status": "FAILED",
+      "check": "git diff --cached --check",
+      "reason": "Two context-only blank lines in documentary patch were flagged as trailing whitespace. Regenerated the documentary diff with zero context; no product edit."
+    },
+    {
+      "status": "COMPLETE",
+      "check": "JSON/matrix/receipt/scope/JWT pattern and git diff --cached --check",
+      "productTestsExecuted": 0
+    }
+  ],
+  "stagedPaths": [
+    "BATON.md",
+    "audits/midas-t8-20261012/preparation-auth01-20261014/ISOLATION.md",
+    "audits/midas-t8-20261012/preparation-auth01-20261014/RETEST.md",
+    "audits/midas-t8-20261012/preparation-auth01-20261014/gitnexus-detect-changes.json",
+    "audits/midas-t8-20261012/preparation-auth01-20261014/handoff-state.json",
+    "audits/midas-t8-20261012/preparation-auth01-20261014/latest-owner-evidence.json",
+    "audits/midas-t8-20261012/preparation-auth01-20261014/observed-pm-delta.patch",
+    "audits/midas-t8-20261012/preparation-auth01-20261014/preconditions.json",
+    "audits/midas-t8-20261012/preparation-auth01-20261014/source-manifest.json",
+    "audits/midas-t8-20261012/preparation-auth01-20261014/targeted-matrix.json",
+    "audits/midas-t8-20261012/preparation-auth01-20261014/validation.json",
+    "task_plan.md"
+  ]
+}

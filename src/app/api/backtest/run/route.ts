@@ -1,7 +1,7 @@
 import { recordedTimestamp, RECORDED_CACHE } from '@/lib/trading/recorded-performance';
 import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
-import { createServerClient } from '@supabase/ssr';
+import { createReadOnlyServerClient as createServerClient } from '@/lib/supabase/request-client';
 import { z } from 'zod';
 import { runBacktest } from '@/lib/trading/backtest-engine';
 import { MomentumStrategy } from '@/lib/trading/strategies/momentum';
@@ -17,7 +17,7 @@ import type { Candle, BacktestConfig } from '@/types/trading';
 import type { BaseStrategy } from '@/lib/trading/strategies/base-strategy';
 import { fetchHistoricalKlines } from '@/lib/exchange/binance-public';
 import { historicalWindow } from '@/lib/exchange/candle-contract';
-import { BACKTEST_STRATEGIES, BACKTEST_TIMEFRAMES, backtestWarmup } from '@/lib/trading/backtest-contract';
+import { BACKTEST_STRATEGIES, BACKTEST_TIMEFRAMES, backtestWarmup, boundedBacktestRetryAfter } from '@/lib/trading/backtest-contract';
 import { checkRateLimit } from '@/lib/utils/rate-limiter';
 
 const bodySchema = z.object({
@@ -78,6 +78,7 @@ function createStrategy(strategyName: string, pair: string, timeframe: string, c
 
 export async function POST(request: Request) {
   try {
+    request.signal.throwIfAborted();
     const { user, supabase } = await getAuthUser();
     if (!user) {
       return NextResponse.json({ code: 'UNAUTHENTICATED', error: 'Non autorise' }, { status: 401, headers: RECORDED_CACHE });
@@ -85,7 +86,9 @@ export async function POST(request: Request) {
 
     const rl = await checkRateLimit(user.id, 'free' as MidasPlan);
     if (!rl.allowed) {
-      return NextResponse.json({ code: 'RATE_LIMITED', error: 'Trop de requêtes, réessaie dans un instant.' }, { status: 429, headers: RECORDED_CACHE });
+      const retry_after_ms = boundedBacktestRetryAfter(rl.reset - Date.now());
+      return NextResponse.json({ code: 'RATE_LIMITED', error: 'Trop de requêtes, réessaie dans un instant.', retry_after_ms },
+        { status: 429, headers: { ...RECORDED_CACHE, ...(retry_after_ms === undefined ? {} : { 'Retry-After': String(Math.ceil(retry_after_ms / 1000)) }) } });
     }
 
     const body = await request.json().catch(() => null);
@@ -134,14 +137,21 @@ export async function POST(request: Request) {
     let window;
     try { window = historicalWindow(startMs, endMs, timeframe); }
     catch { return NextResponse.json({ code: 'INVALID_QUERY', error: 'Choisis une periode plus courte ou des bougies plus longues (5000 bougies maximum).' }, { status: 400, headers: RECORDED_CACHE }); }
-    const marketData = await fetchHistoricalKlines(pair, timeframe, startMs, endMs);
+    request.signal.throwIfAborted();
+    const marketData = await fetchHistoricalKlines(pair, timeframe, startMs, endMs, { signal: request.signal });
+    request.signal.throwIfAborted();
     const candles = marketData.candles as Candle[];
 
     if (!marketData.complete || !Array.isArray(candles) || candles.length !== window.count ||
         marketData.first !== window.first || marketData.endExclusive !== window.endExclusive ||
         candles[0]?.timestamp !== window.first || !marketData.sources.length ||
         candles.length < backtestWarmup(strategy) + 2) {
-      return NextResponse.json({ code: 'HISTORY_INCOMPLETE', error: 'Historique reel insuffisant pour cette periode; aucun backtest synthetique genere' }, { status: 503, headers: RECORDED_CACHE });
+      const read = 'read' in marketData ? marketData.read : undefined;
+      const retry_after_ms = boundedBacktestRetryAfter(read?.retry_after_ms);
+      const code = read?.reason === 'timeout' ? 'HISTORY_TIMEOUT'
+        : read?.status === 429 || read?.reason === 'provider_cooldown' ? 'HISTORY_RATE_LIMITED' : 'HISTORY_INCOMPLETE';
+      return NextResponse.json({ code, error: 'Historique reel insuffisant pour cette periode; aucun backtest synthetique genere', retry_after_ms },
+        { status: 503, headers: { ...RECORDED_CACHE, ...(retry_after_ms === undefined ? {} : { 'Retry-After': String(Math.ceil(retry_after_ms / 1000)) }) } });
     }
 
     // Build backtest config
@@ -169,12 +179,14 @@ export async function POST(request: Request) {
 
     // Run backtest
     const result = await runBacktest(config, candles, strategyInstance);
+    request.signal.throwIfAborted();
 
     return NextResponse.json({ result, market_data_source: marketData.sources.join(', '),
       coverage: { complete: true, first_open_time: marketData.first, end_exclusive: marketData.endExclusive,
         candles: candles.length, warmup_candles: backtestWarmup(strategy) }, currency: 'USDT', pnl_basis: 'net',
       assumptions: { execution: 'next_bar_open', intrabar: 'stop_before_target', fees: 'simulated', slippage: 'fixed_percentage', finalPosition: 'forced_closed', valuation: 'bar_close', monthlyReturns: 'realized_cash_without_empty_months' } }, { headers: RECORDED_CACHE });
   } catch {
+    if (request.signal.aborted) return NextResponse.json({ code: 'BACKTEST_CANCELLED', error: 'Simulation annulée. Aucun résultat valide.' }, { status: 503, headers: RECORDED_CACHE });
     return NextResponse.json({ code: 'BACKTEST_UNAVAILABLE', error: 'Simulation indisponible ou incomplète. Aucun résultat valide.' }, { status: 503, headers: RECORDED_CACHE });
   }
 }

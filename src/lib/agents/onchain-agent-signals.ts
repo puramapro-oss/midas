@@ -15,15 +15,15 @@ export interface OnChainSignal {
 
 export function buildSignals(
   futures: BinanceAdvancedData,
-  whaleNet: number,
-  whaleCount: number,
-  tvl: { trend: 'bullish' | 'bearish' | 'neutral'; change7d: number },
-  ethActivity: 'low' | 'medium' | 'high',
+  whaleNet: number | null,
+  whaleCount: number | null,
+  tvl: { trend: 'bullish' | 'bearish' | 'neutral'; change7d: number } | null,
+  ethActivity: 'low' | 'medium' | 'high' | null,
 ): OnChainSignal[] {
   const signals: OnChainSignal[] = [];
 
   // Funding rate (brief : >0.001 = danger, <-0.0005 = opportunité)
-  if (futures.fundingRate) {
+  if (futures.fundingRate && Number.isFinite(futures.fundingRate.fundingRate)) {
     const fr = futures.fundingRate.fundingRate;
     if (fr > 0.001) {
       signals.push({
@@ -43,7 +43,7 @@ export function buildSignals(
   }
 
   // Open Interest signal (qualité de tendance)
-  if (futures.openInterest && futures.ticker24h) {
+  if (futures.openInterest && futures.ticker24h && Number.isFinite(futures.openInterest.openInterest) && Number.isFinite(futures.ticker24h.priceChangePercent)) {
     const priceChange = futures.ticker24h.priceChangePercent;
     if (priceChange > 1 && futures.openInterest.openInterest > 0) {
       signals.push({
@@ -63,7 +63,7 @@ export function buildSignals(
   }
 
   // Long/Short ratio top traders (suiveur de smart money)
-  if (futures.topLongShortRatio) {
+  if (futures.topLongShortRatio && Number.isFinite(futures.topLongShortRatio.longAccount) && futures.topLongShortRatio.longAccount >= 0 && futures.topLongShortRatio.longAccount <= 1) {
     const longPct = futures.topLongShortRatio.longAccount;
     if (longPct > 0.65) {
       signals.push({
@@ -83,7 +83,7 @@ export function buildSignals(
   }
 
   // Global retail (contrarian)
-  if (futures.globalRatio) {
+  if (futures.globalRatio && Number.isFinite(futures.globalRatio.longAccount) && futures.globalRatio.longAccount >= 0 && futures.globalRatio.longAccount <= 1) {
     const retailLong = futures.globalRatio.longAccount;
     if (retailLong > 0.7) {
       signals.push({
@@ -103,7 +103,7 @@ export function buildSignals(
   }
 
   // Whales (>100K$ par trade)
-  if (whaleCount > 0) {
+  if (whaleCount !== null && Number.isInteger(whaleCount) && whaleCount > 0 && whaleNet !== null && Number.isFinite(whaleNet)) {
     if (whaleNet > 0) {
       signals.push({
         name: 'whale_accumulation',
@@ -122,14 +122,14 @@ export function buildSignals(
   }
 
   // TVL DeFi
-  if (tvl.change7d > 20) {
+  if (tvl && Number.isFinite(tvl.change7d) && tvl.change7d > 20) {
     signals.push({
       name: 'tvl_explosion',
       signal: 'bullish',
       weight: 0.12,
       description: `TVL DeFi +${tvl.change7d.toFixed(1)}% sur 7j — adoption forte`,
     });
-  } else if (tvl.change7d < -20) {
+  } else if (tvl && Number.isFinite(tvl.change7d) && tvl.change7d < -20) {
     signals.push({
       name: 'tvl_drain',
       signal: 'bearish',
@@ -149,4 +149,41 @@ export function buildSignals(
   }
 
   return signals;
+}
+
+/** Source dates only: never substitute collection/result creation time. */
+export function observationTime(value: unknown, now = Date.now()): number | null {
+  let time: number;
+  if (typeof value === 'number' || (typeof value === 'string' && /^\d+(?:\.\d+)?$/.test(value))) {
+    // Public source timestamps use seconds, or milliseconds for Binance.
+    const numeric = Number(value);
+    time = numeric < 1e12 ? numeric * 1000 : numeric;
+  } else if (typeof value === 'string' && /^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z)?$/.test(value)) {
+    time = Date.parse(value);
+    if (!Number.isFinite(time) || new Date(time).toISOString().slice(0, 10) !== value.slice(0, 10)) return null;
+  } else return null;
+  return Number.isFinite(time) && time > 0 && time <= now ? time : null;
+}
+
+/** Strict chronology and actual seven-day endpoints, not array positions. */
+export function sevenDayChange(
+  input: unknown,
+  amount: (point: Record<string, unknown>) => unknown,
+): { delta_pct: number; observed_at: string; period_start: string; last: number } | null {
+  if (!Array.isArray(input) || input.length < 2) return null;
+  const points: Array<{ time: number; value: number }> = [];
+  for (const row of input) {
+    if (!row || typeof row !== 'object' || Array.isArray(row)) return null;
+    const time = observationTime(row.date);
+    const value = amount(row);
+    if (time === null || (points.length && time <= points[points.length - 1].time) ||
+        typeof value !== 'number' || !Number.isFinite(value) || value < 0) return null;
+    points.push({ time, value });
+  }
+  const last = points[points.length - 1];
+  const first = points.find(p => p.time === last.time - 7 * 86400000);
+  if (!first || first.value <= 0) return null;
+  const delta = ((last.value - first.value) / first.value) * 100;
+  if (!Number.isFinite(delta)) return null;
+  return { delta_pct: delta, last: last.value, observed_at: new Date(last.time).toISOString(), period_start: new Date(first.time).toISOString() };
 }

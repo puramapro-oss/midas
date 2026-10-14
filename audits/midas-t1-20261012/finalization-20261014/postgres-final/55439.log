@@ -1,0 +1,306 @@
+2026-10-14 02:35:18.552 CEST [74263] LOG:  starting PostgreSQL 18.4 (Homebrew) on aarch64-apple-darwin25.4.0, compiled by Apple clang version 21.0.0 (clang-2100.0.123.102), 64-bit
+2026-10-14 02:35:18.553 CEST [74263] LOG:  listening on IPv4 address "127.0.0.1", port 55439
+2026-10-14 02:35:18.553 CEST [74263] LOG:  listening on Unix socket "/private/tmp/midasquota-t1-final-1VnZZI/.s.PGSQL.55439"
+2026-10-14 02:35:18.556 CEST [74269] LOG:  database system was shut down at 2026-10-14 02:35:18 CEST
+2026-10-14 02:35:18.560 CEST [74263] LOG:  database system is ready to accept connections
+2026-10-14 02:35:18.765 CEST [74277] WARNING:  "wal_level" is insufficient to publish logical changes
+2026-10-14 02:35:18.765 CEST [74277] HINT:  Set "wal_level" to "logical" before creating subscriptions.
+2026-10-14 02:35:18.795 CEST [74278] ERROR:  Maximum open positions reached
+2026-10-14 02:35:18.795 CEST [74278] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 36 at RAISE
+2026-10-14 02:35:18.795 CEST [74278] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.795 CEST [74281] ERROR:  Maximum open positions reached
+2026-10-14 02:35:18.795 CEST [74281] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 36 at RAISE
+2026-10-14 02:35:18.795 CEST [74281] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.796 CEST [74282] ERROR:  Maximum open positions reached
+2026-10-14 02:35:18.796 CEST [74282] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 36 at RAISE
+2026-10-14 02:35:18.796 CEST [74282] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.796 CEST [74284] ERROR:  Maximum open positions reached
+2026-10-14 02:35:18.796 CEST [74284] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 36 at RAISE
+2026-10-14 02:35:18.796 CEST [74284] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.796 CEST [74283] ERROR:  Maximum open positions reached
+2026-10-14 02:35:18.796 CEST [74283] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 36 at RAISE
+2026-10-14 02:35:18.796 CEST [74283] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.797 CEST [74285] ERROR:  Maximum open positions reached
+2026-10-14 02:35:18.797 CEST [74285] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 36 at RAISE
+2026-10-14 02:35:18.797 CEST [74285] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.797 CEST [74286] ERROR:  Maximum open positions reached
+2026-10-14 02:35:18.797 CEST [74286] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 36 at RAISE
+2026-10-14 02:35:18.797 CEST [74286] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.798 CEST [74287] ERROR:  Maximum open positions reached
+2026-10-14 02:35:18.798 CEST [74287] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 36 at RAISE
+2026-10-14 02:35:18.798 CEST [74287] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.798 CEST [74288] ERROR:  Maximum open positions reached
+2026-10-14 02:35:18.798 CEST [74288] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 36 at RAISE
+2026-10-14 02:35:18.798 CEST [74288] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.798 CEST [74290] ERROR:  Maximum open positions reached
+2026-10-14 02:35:18.798 CEST [74290] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 36 at RAISE
+2026-10-14 02:35:18.798 CEST [74290] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.799 CEST [74289] ERROR:  Maximum open positions reached
+2026-10-14 02:35:18.799 CEST [74289] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 36 at RAISE
+2026-10-14 02:35:18.799 CEST [74289] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.799 CEST [74291] ERROR:  Maximum open positions reached
+2026-10-14 02:35:18.799 CEST [74291] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 36 at RAISE
+2026-10-14 02:35:18.799 CEST [74291] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.799 CEST [74292] ERROR:  Maximum open positions reached
+2026-10-14 02:35:18.799 CEST [74292] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 36 at RAISE
+2026-10-14 02:35:18.799 CEST [74292] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.800 CEST [74293] ERROR:  Maximum open positions reached
+2026-10-14 02:35:18.800 CEST [74293] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 36 at RAISE
+2026-10-14 02:35:18.800 CEST [74293] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.800 CEST [74294] ERROR:  Maximum open positions reached
+2026-10-14 02:35:18.800 CEST [74294] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 36 at RAISE
+2026-10-14 02:35:18.800 CEST [74294] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.801 CEST [74295] ERROR:  Maximum open positions reached
+2026-10-14 02:35:18.801 CEST [74295] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 36 at RAISE
+2026-10-14 02:35:18.801 CEST [74295] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.801 CEST [74296] ERROR:  Maximum open positions reached
+2026-10-14 02:35:18.801 CEST [74296] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 36 at RAISE
+2026-10-14 02:35:18.801 CEST [74296] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.801 CEST [74297] ERROR:  Maximum open positions reached
+2026-10-14 02:35:18.801 CEST [74297] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 36 at RAISE
+2026-10-14 02:35:18.801 CEST [74297] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.801 CEST [74298] ERROR:  Maximum open positions reached
+2026-10-14 02:35:18.801 CEST [74298] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 36 at RAISE
+2026-10-14 02:35:18.801 CEST [74298] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.802 CEST [74299] ERROR:  Maximum open positions reached
+2026-10-14 02:35:18.802 CEST [74299] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 36 at RAISE
+2026-10-14 02:35:18.802 CEST [74299] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.802 CEST [74300] ERROR:  Maximum open positions reached
+2026-10-14 02:35:18.802 CEST [74300] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 36 at RAISE
+2026-10-14 02:35:18.802 CEST [74300] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.802 CEST [74301] ERROR:  Maximum open positions reached
+2026-10-14 02:35:18.802 CEST [74301] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 36 at RAISE
+2026-10-14 02:35:18.802 CEST [74301] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.805 CEST [74300] ERROR:  Daily trade quota reached
+2026-10-14 02:35:18.805 CEST [74300] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 50 at RAISE
+2026-10-14 02:35:18.805 CEST [74300] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.806 CEST [74299] ERROR:  Daily trade quota reached
+2026-10-14 02:35:18.806 CEST [74299] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 50 at RAISE
+2026-10-14 02:35:18.806 CEST [74299] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.806 CEST [74277] ERROR:  Daily trade quota reached
+2026-10-14 02:35:18.806 CEST [74277] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 50 at RAISE
+2026-10-14 02:35:18.806 CEST [74277] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.806 CEST [74298] ERROR:  Daily trade quota reached
+2026-10-14 02:35:18.806 CEST [74298] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 50 at RAISE
+2026-10-14 02:35:18.806 CEST [74298] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.806 CEST [74295] ERROR:  Daily trade quota reached
+2026-10-14 02:35:18.806 CEST [74295] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 50 at RAISE
+2026-10-14 02:35:18.806 CEST [74295] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.806 CEST [74294] ERROR:  Daily trade quota reached
+2026-10-14 02:35:18.806 CEST [74294] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 50 at RAISE
+2026-10-14 02:35:18.806 CEST [74294] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.806 CEST [74297] ERROR:  Daily trade quota reached
+2026-10-14 02:35:18.806 CEST [74297] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 50 at RAISE
+2026-10-14 02:35:18.806 CEST [74297] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.807 CEST [74296] ERROR:  Daily trade quota reached
+2026-10-14 02:35:18.807 CEST [74296] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 50 at RAISE
+2026-10-14 02:35:18.807 CEST [74296] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.807 CEST [74293] ERROR:  Daily trade quota reached
+2026-10-14 02:35:18.807 CEST [74293] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 50 at RAISE
+2026-10-14 02:35:18.807 CEST [74293] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.807 CEST [74292] ERROR:  Daily trade quota reached
+2026-10-14 02:35:18.807 CEST [74292] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 50 at RAISE
+2026-10-14 02:35:18.807 CEST [74292] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.807 CEST [74291] ERROR:  Daily trade quota reached
+2026-10-14 02:35:18.807 CEST [74291] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 50 at RAISE
+2026-10-14 02:35:18.807 CEST [74291] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.807 CEST [74289] ERROR:  Daily trade quota reached
+2026-10-14 02:35:18.807 CEST [74289] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 50 at RAISE
+2026-10-14 02:35:18.807 CEST [74289] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.807 CEST [74290] ERROR:  Daily trade quota reached
+2026-10-14 02:35:18.807 CEST [74290] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 50 at RAISE
+2026-10-14 02:35:18.807 CEST [74290] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.807 CEST [74288] ERROR:  Daily trade quota reached
+2026-10-14 02:35:18.807 CEST [74288] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 50 at RAISE
+2026-10-14 02:35:18.807 CEST [74288] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.808 CEST [74287] ERROR:  Daily trade quota reached
+2026-10-14 02:35:18.808 CEST [74287] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 50 at RAISE
+2026-10-14 02:35:18.808 CEST [74287] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.808 CEST [74286] ERROR:  Daily trade quota reached
+2026-10-14 02:35:18.808 CEST [74286] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 50 at RAISE
+2026-10-14 02:35:18.808 CEST [74286] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.808 CEST [74285] ERROR:  Daily trade quota reached
+2026-10-14 02:35:18.808 CEST [74285] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 50 at RAISE
+2026-10-14 02:35:18.808 CEST [74285] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.808 CEST [74283] ERROR:  Daily trade quota reached
+2026-10-14 02:35:18.808 CEST [74283] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 50 at RAISE
+2026-10-14 02:35:18.808 CEST [74283] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.808 CEST [74284] ERROR:  Daily trade quota reached
+2026-10-14 02:35:18.808 CEST [74284] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 50 at RAISE
+2026-10-14 02:35:18.808 CEST [74284] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.808 CEST [74282] ERROR:  Daily trade quota reached
+2026-10-14 02:35:18.808 CEST [74282] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 50 at RAISE
+2026-10-14 02:35:18.808 CEST [74282] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.808 CEST [74281] ERROR:  Daily trade quota reached
+2026-10-14 02:35:18.808 CEST [74281] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 50 at RAISE
+2026-10-14 02:35:18.808 CEST [74281] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.809 CEST [74278] ERROR:  Daily trade quota reached
+2026-10-14 02:35:18.809 CEST [74278] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 50 at RAISE
+2026-10-14 02:35:18.809 CEST [74278] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.809 CEST [74280] ERROR:  Daily trade quota reached
+2026-10-14 02:35:18.809 CEST [74280] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 50 at RAISE
+2026-10-14 02:35:18.809 CEST [74280] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.809 CEST [74279] ERROR:  Daily trade quota reached
+2026-10-14 02:35:18.809 CEST [74279] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 50 at RAISE
+2026-10-14 02:35:18.809 CEST [74279] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.811 CEST [74279] ERROR:  Maximum open positions reached
+2026-10-14 02:35:18.811 CEST [74279] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 36 at RAISE
+2026-10-14 02:35:18.811 CEST [74279] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.811 CEST [74279] ERROR:  null value in column "strategy" of relation "trades" violates not-null constraint
+2026-10-14 02:35:18.811 CEST [74279] DETAIL:  Failing row contains (4f2b5811-1b9a-4803-ad53-edcb6ea29b6c, 09fa7831-fee7-4951-8469-d7eb31873aa5, null, null, paper, BTC/USDT, buy, market, null, t, 100, null, null, 1, 100, 90, 130, null, f, null, null, 0.1, open, null, null, null, null, null, null, null, null, null, null, null, null, null, 2026-10-14 02:35:18.811759+02, null, 2026-10-14 02:35:18.811759+02, 2026-10-14 02:35:18.811759+02, null).
+2026-10-14 02:35:18.811 CEST [74279] CONTEXT:  SQL statement "INSERT INTO public.trades (
+	    user_id, exchange, pair, side, type, entry_price, quantity, quote_amount,
+	    stop_loss, take_profit, status, fees, slippage_pct, exchange_order_id, strategy,
+	    confidence, ai_reasoning, composite_score, risk_reward_ratio, agent_results, is_paper_trade
+	  ) VALUES (
+	    candidate.user_id, 'paper', candidate.pair, candidate.side, 'market', candidate.entry_price,
+	    candidate.quantity, candidate.quote_amount, candidate.stop_loss, candidate.take_profit,
+	    'open', candidate.fees, candidate.slippage_pct, candidate.exchange_order_id, candidate.strategy,
+	    candidate.confidence, candidate.ai_reasoning, candidate.composite_score, candidate.risk_reward_ratio,
+	    candidate.agent_results, true
+	  ) RETURNING trades.id"
+	PL/pgSQL function execute_paper_trade_atomic(jsonb) line 66 at SQL statement
+2026-10-14 02:35:18.811 CEST [74279] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.813 CEST [74279] ERROR:  Daily trade quota reached
+2026-10-14 02:35:18.813 CEST [74279] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 50 at RAISE
+2026-10-14 02:35:18.813 CEST [74279] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.815 CEST [74290] ERROR:  Maximum open positions reached
+2026-10-14 02:35:18.815 CEST [74290] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 36 at RAISE
+2026-10-14 02:35:18.815 CEST [74290] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.816 CEST [74294] ERROR:  Maximum open positions reached
+2026-10-14 02:35:18.816 CEST [74294] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 36 at RAISE
+2026-10-14 02:35:18.816 CEST [74294] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.816 CEST [74289] ERROR:  Maximum open positions reached
+2026-10-14 02:35:18.816 CEST [74289] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 36 at RAISE
+2026-10-14 02:35:18.816 CEST [74289] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.816 CEST [74286] ERROR:  Maximum open positions reached
+2026-10-14 02:35:18.816 CEST [74286] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 36 at RAISE
+2026-10-14 02:35:18.816 CEST [74286] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.816 CEST [74281] ERROR:  Maximum open positions reached
+2026-10-14 02:35:18.816 CEST [74281] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 36 at RAISE
+2026-10-14 02:35:18.816 CEST [74281] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.816 CEST [74291] ERROR:  Maximum open positions reached
+2026-10-14 02:35:18.816 CEST [74291] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 36 at RAISE
+2026-10-14 02:35:18.816 CEST [74291] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.816 CEST [74296] ERROR:  Maximum open positions reached
+2026-10-14 02:35:18.816 CEST [74296] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 36 at RAISE
+2026-10-14 02:35:18.816 CEST [74296] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.816 CEST [74282] ERROR:  Maximum open positions reached
+2026-10-14 02:35:18.816 CEST [74282] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 36 at RAISE
+2026-10-14 02:35:18.816 CEST [74282] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.816 CEST [74283] ERROR:  Maximum open positions reached
+2026-10-14 02:35:18.816 CEST [74283] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 36 at RAISE
+2026-10-14 02:35:18.816 CEST [74283] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.816 CEST [74285] ERROR:  Maximum open positions reached
+2026-10-14 02:35:18.816 CEST [74285] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 36 at RAISE
+2026-10-14 02:35:18.816 CEST [74285] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.816 CEST [74287] ERROR:  Maximum open positions reached
+2026-10-14 02:35:18.816 CEST [74287] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 36 at RAISE
+2026-10-14 02:35:18.816 CEST [74287] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.816 CEST [74297] ERROR:  Maximum open positions reached
+2026-10-14 02:35:18.816 CEST [74297] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 36 at RAISE
+2026-10-14 02:35:18.816 CEST [74297] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.816 CEST [74284] ERROR:  Maximum open positions reached
+2026-10-14 02:35:18.816 CEST [74284] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 36 at RAISE
+2026-10-14 02:35:18.816 CEST [74284] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.816 CEST [74288] ERROR:  Maximum open positions reached
+2026-10-14 02:35:18.816 CEST [74288] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 36 at RAISE
+2026-10-14 02:35:18.816 CEST [74288] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.816 CEST [74293] ERROR:  Maximum open positions reached
+2026-10-14 02:35:18.816 CEST [74293] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 36 at RAISE
+2026-10-14 02:35:18.816 CEST [74293] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.817 CEST [74295] ERROR:  Maximum open positions reached
+2026-10-14 02:35:18.817 CEST [74295] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 36 at RAISE
+2026-10-14 02:35:18.817 CEST [74295] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.817 CEST [74298] ERROR:  Maximum open positions reached
+2026-10-14 02:35:18.817 CEST [74298] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 36 at RAISE
+2026-10-14 02:35:18.817 CEST [74298] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.817 CEST [74277] ERROR:  Maximum open positions reached
+2026-10-14 02:35:18.817 CEST [74277] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 36 at RAISE
+2026-10-14 02:35:18.817 CEST [74277] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.817 CEST [74299] ERROR:  Maximum open positions reached
+2026-10-14 02:35:18.817 CEST [74299] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 36 at RAISE
+2026-10-14 02:35:18.817 CEST [74299] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.817 CEST [74300] ERROR:  Maximum open positions reached
+2026-10-14 02:35:18.817 CEST [74300] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 36 at RAISE
+2026-10-14 02:35:18.817 CEST [74300] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.817 CEST [74301] ERROR:  Maximum open positions reached
+2026-10-14 02:35:18.817 CEST [74301] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 36 at RAISE
+2026-10-14 02:35:18.817 CEST [74301] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.817 CEST [74302] ERROR:  Maximum open positions reached
+2026-10-14 02:35:18.817 CEST [74302] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 36 at RAISE
+2026-10-14 02:35:18.817 CEST [74302] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.819 CEST [74302] ERROR:  Invalid trade counter
+2026-10-14 02:35:18.819 CEST [74302] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 41 at RAISE
+2026-10-14 02:35:18.819 CEST [74302] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.819 CEST [74302] ERROR:  Invalid or oversized paper position
+2026-10-14 02:35:18.819 CEST [74302] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 63 at RAISE
+2026-10-14 02:35:18.819 CEST [74302] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.820 CEST [74302] ERROR:  Invalid or oversized paper position
+2026-10-14 02:35:18.820 CEST [74302] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 63 at RAISE
+2026-10-14 02:35:18.820 CEST [74302] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.821 CEST [74302] ERROR:  Invalid or oversized paper position
+2026-10-14 02:35:18.821 CEST [74302] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 63 at RAISE
+2026-10-14 02:35:18.821 CEST [74302] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.821 CEST [74302] ERROR:  Invalid educational trade
+2026-10-14 02:35:18.821 CEST [74302] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 17 at RAISE
+2026-10-14 02:35:18.821 CEST [74302] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.822 CEST [74302] ERROR:  Invalid or oversized paper position
+2026-10-14 02:35:18.822 CEST [74302] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 63 at RAISE
+2026-10-14 02:35:18.822 CEST [74302] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.823 CEST [74302] ERROR:  A position cannot change owner or reopen
+2026-10-14 02:35:18.823 CEST [74302] CONTEXT:  PL/pgSQL function protect_trade_admission() line 5 at RAISE
+2026-10-14 02:35:18.823 CEST [74302] STATEMENT:  UPDATE trades SET status='open' WHERE id=$1
+2026-10-14 02:35:18.823 CEST [74301] ERROR:  A position cannot change owner or reopen
+2026-10-14 02:35:18.823 CEST [74301] CONTEXT:  PL/pgSQL function protect_trade_admission() line 5 at RAISE
+2026-10-14 02:35:18.823 CEST [74301] STATEMENT:  UPDATE trades SET user_id=$2 WHERE id=$1
+2026-10-14 02:35:18.825 CEST [74300] ERROR:  permission denied for function execute_paper_trade_atomic
+2026-10-14 02:35:18.825 CEST [74300] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.825 CEST [74300] ERROR:  new row violates row-level security policy "trades_server_insert_only" for table "trades"
+2026-10-14 02:35:18.825 CEST [74300] STATEMENT:  INSERT INTO trades(user_id,exchange,pair,side,strategy,entry_price,quantity,stop_loss) VALUES($1,'paper','BTC/USDT','buy','test',100,1,90)
+2026-10-14 02:35:18.825 CEST [74300] ERROR:  Trade quota fields are service-owned
+2026-10-14 02:35:18.825 CEST [74300] CONTEXT:  PL/pgSQL function protect_trade_quota_columns() line 9 at RAISE
+2026-10-14 02:35:18.825 CEST [74300] STATEMENT:  UPDATE profiles SET daily_trades_used=100 WHERE id=$1
+2026-10-14 02:35:18.825 CEST [74300] ERROR:  Trade quota fields are service-owned
+2026-10-14 02:35:18.825 CEST [74300] CONTEXT:  PL/pgSQL function protect_trade_quota_columns() line 9 at RAISE
+2026-10-14 02:35:18.825 CEST [74300] STATEMENT:  UPDATE profiles SET plan='ultra' WHERE id=$1
+2026-10-14 02:35:18.825 CEST [74300] ERROR:  new row violates row-level security policy "profiles_server_insert_only" for table "profiles"
+2026-10-14 02:35:18.825 CEST [74300] STATEMENT:  INSERT INTO profiles(id) VALUES($1)
+2026-10-14 02:35:18.828 CEST [74300] ERROR:  could not serialize access due to concurrent update
+2026-10-14 02:35:18.828 CEST [74300] CONTEXT:  SQL statement "SELECT *                     FROM public.profiles p WHERE p.id = candidate.user_id FOR UPDATE"
+	PL/pgSQL function execute_paper_trade_atomic(jsonb) line 21 at SQL statement
+2026-10-14 02:35:18.828 CEST [74300] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.829 CEST [74300] ERROR:  could not serialize access due to concurrent update
+2026-10-14 02:35:18.829 CEST [74300] CONTEXT:  SQL statement "SELECT *                     FROM public.profiles p WHERE p.id = candidate.user_id FOR UPDATE"
+	PL/pgSQL function execute_paper_trade_atomic(jsonb) line 21 at SQL statement
+2026-10-14 02:35:18.829 CEST [74300] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.831 CEST [74297] ERROR:  Maximum open positions reached
+2026-10-14 02:35:18.831 CEST [74297] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 36 at RAISE
+2026-10-14 02:35:18.831 CEST [74297] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.831 CEST [74288] ERROR:  Maximum open positions reached
+2026-10-14 02:35:18.831 CEST [74288] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 36 at RAISE
+2026-10-14 02:35:18.831 CEST [74288] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.831 CEST [74285] ERROR:  Maximum open positions reached
+2026-10-14 02:35:18.831 CEST [74285] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 36 at RAISE
+2026-10-14 02:35:18.831 CEST [74285] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.832 CEST [74287] ERROR:  Maximum open positions reached
+2026-10-14 02:35:18.832 CEST [74287] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 36 at RAISE
+2026-10-14 02:35:18.832 CEST [74287] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.832 CEST [74293] ERROR:  Maximum open positions reached
+2026-10-14 02:35:18.832 CEST [74293] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 36 at RAISE
+2026-10-14 02:35:18.832 CEST [74293] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.832 CEST [74283] ERROR:  Maximum open positions reached
+2026-10-14 02:35:18.832 CEST [74283] CONTEXT:  PL/pgSQL function execute_paper_trade_atomic(jsonb) line 36 at RAISE
+2026-10-14 02:35:18.832 CEST [74283] STATEMENT:  SELECT * FROM execute_paper_trade_atomic($1)
+2026-10-14 02:35:18.876 CEST [74283] ERROR:  Paper daily limit reached
+2026-10-14 02:35:18.876 CEST [74283] CONTEXT:  PL/pgSQL function public.midas_execute_paper_trade(uuid,uuid,jsonb,numeric,integer,integer) line 122 at RAISE
+2026-10-14 02:35:18.876 CEST [74283] STATEMENT:  SELECT public.midas_execute_paper_trade($1,$2,$3,$4,$5,$6) AS receipt
+2026-10-14 02:35:18.950 CEST [74306] WARNING:  "wal_level" is insufficient to publish logical changes
+2026-10-14 02:35:18.950 CEST [74306] HINT:  Set "wal_level" to "logical" before creating subscriptions.
+2026-10-14 02:35:19.129 CEST [74263] LOG:  received fast shutdown request
+2026-10-14 02:35:19.129 CEST [74263] LOG:  aborting any active transactions
+2026-10-14 02:35:19.130 CEST [74263] LOG:  background worker "logical replication launcher" (PID 74272) exited with exit code 1
+2026-10-14 02:35:19.130 CEST [74267] LOG:  shutting down
+2026-10-14 02:35:19.130 CEST [74267] LOG:  checkpoint starting: shutdown immediate
+2026-10-14 02:35:19.201 CEST [74267] LOG:  checkpoint complete: wrote 2093 buffers (12.8%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=0.057 s, sync=0.014 s, total=0.072 s; sync files=761, longest=0.001 s, average=0.001 s; distance=10443 kB, estimate=10443 kB; lsn=0/26B4768, redo lsn=0/26B4768
+2026-10-14 02:35:19.204 CEST [74263] LOG:  database system is shut down

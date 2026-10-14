@@ -1,0 +1,166 @@
+src/app/api/admin/kill-switch/route.ts(69,59): error TS2345: Argument of type '{ p_halted: boolean; p_reason: string | null; }' is not assignable to parameter of type 'undefined'.
+src/app/api/admin/withdrawals/route.ts(46,16): error TS2339: Property 'role' does not exist on type 'never'.
+src/app/api/ai/text-to-speech/route.ts(61,29): error TS2339: Property 'role' does not exist on type 'never'.
+src/app/api/alerts/route.ts(56,9): error TS2353: Object literal may only specify known properties, and 'user_id' does not exist in type 'never[]'.
+src/app/api/alerts/route.ts(126,15): error TS2345: Argument of type '{ is_active: boolean; }' is not assignable to parameter of type 'never'.
+src/app/api/analysis/coordinator/route.ts(82,36): error TS2339: Property 'daily_trades_used' does not exist on type 'never'.
+src/app/api/backtest/run/route.ts(114,17): error TS2339: Property 'role' does not exist on type 'never'.
+src/app/api/backtest/run/route.ts(115,29): error TS2339: Property 'plan' does not exist on type 'never'.
+src/app/api/bot/create/route.ts(73,17): error TS2339: Property 'role' does not exist on type 'never'.
+src/app/api/bot/create/route.ts(74,29): error TS2339: Property 'plan' does not exist on type 'never'.
+src/app/api/bot/create/route.ts(102,23): error TS2339: Property 'is_active' does not exist on type 'never'.
+src/app/api/bot/create/route.ts(110,9): error TS2353: Object literal may only specify known properties, and 'user_id' does not exist in type 'never[]'.
+src/app/api/bot/create/route.ts(113,32): error TS2339: Property 'exchange' does not exist on type 'never'.
+src/app/api/bot/delete/route.ts(54,21): error TS2339: Property 'status' does not exist on type 'never'.
+src/app/api/bot/toggle/route.ts(49,16): error TS2339: Property 'role' does not exist on type 'never'.
+src/app/api/bot/toggle/route.ts(50,16): error TS2339: Property 'paper_trading_until' does not exist on type 'never'.
+src/app/api/bot/toggle/route.ts(51,24): error TS2339: Property 'paper_trading_until' does not exist on type 'never'.
+src/app/api/bot/toggle/route.ts(59,28): error TS2339: Property 'is_paper_trade' does not exist on type 'never'.
+src/app/api/bot/toggle/route.ts(61,29): error TS2339: Property 'paper_trading_until' does not exist on type 'never'.
+src/app/api/bot/toggle/route.ts(68,42): error TS2339: Property 'paper_trading_until' does not exist on type 'never'.
+src/app/api/bot/toggle/route.ts(87,35): error TS2339: Property 'status' does not exist on type 'never'.
+src/app/api/bot/toggle/route.ts(91,15): error TS2345: Argument of type '{ status: string; updated_at: string; }' is not assignable to parameter of type 'never'.
+src/app/api/bot/update/route.ts(79,15): error TS2345: Argument of type 'Record<string, unknown>' is not assignable to parameter of type 'never'.
+src/app/api/chat/route.ts(72,17): error TS2339: Property 'role' does not exist on type 'never'.
+src/app/api/chat/route.ts(73,29): error TS2339: Property 'plan' does not exist on type 'never'.
+src/app/api/chat/route.ts(86,31): error TS2339: Property 'daily_questions_reset_at' does not exist on type 'never'.
+src/app/api/chat/route.ts(87,28): error TS2339: Property 'daily_questions_reset_at' does not exist on type 'never'.
+src/app/api/chat/route.ts(95,19): error TS2345: Argument of type '{ daily_questions_used: number; daily_questions_reset_at: string; }' is not assignable to parameter of type 'never'.
+src/app/api/chat/route.ts(100,26): error TS2339: Property 'daily_questions_used' does not exist on type 'never'.
+src/app/api/chat/route.ts(102,72): error TS2339: Property 'daily_questions_used' does not exist on type 'never'.
+src/app/api/chat/route.ts(116,11): error TS2353: Object literal may only specify known properties, and 'user_id' does not exist in type 'never[]'.
+src/app/api/chat/route.ts(128,38): error TS2339: Property 'id' does not exist on type 'never'.
+src/app/api/chat/route.ts(135,30): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type '{}'.
+  Type 'undefined' is not assignable to type '{}'.
+src/app/api/chat/route.ts(144,17): error TS2339: Property 'role' does not exist on type 'never'.
+src/app/api/chat/route.ts(145,20): error TS2339: Property 'content' does not exist on type 'never'.
+src/app/api/chat/route.ts(152,7): error TS2353: Object literal may only specify known properties, and 'conversation_id' does not exist in type 'never[]'.
+src/app/api/chat/route.ts(160,27): error TS2339: Property 'plan' does not exist on type 'never'.
+src/app/api/chat/route.ts(175,7): error TS2353: Object literal may only specify known properties, and 'conversation_id' does not exist in type 'never[]'.
+src/app/api/chat/route.ts(185,15): error TS2345: Argument of type '{ message_count: number; total_tokens: number; updated_at: string; }' is not assignable to parameter of type 'never'.
+src/app/api/chat/route.ts(190,17): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type '{}'.
+  Type 'undefined' is not assignable to type '{}'.
+src/app/api/chat/route.ts(195,15): error TS2345: Argument of type '{ daily_questions_used: any; }' is not assignable to parameter of type 'never'.
+src/app/api/chat/route.ts(196,39): error TS2339: Property 'daily_questions_used' does not exist on type 'never'.
+src/app/api/connect/onboard/route.ts(79,27): error TS2339: Property 'email' does not exist on type 'never'.
+src/app/api/contest/route.ts(63,41): error TS2339: Property 'id' does not exist on type 'never'.
+src/app/api/contest/route.ts(66,28): error TS2339: Property 'tickets' does not exist on type 'never'.
+src/app/api/contest/route.ts(73,42): error TS2339: Property 'id' does not exist on type 'never'.
+src/app/api/contest/route.ts(76,29): error TS2339: Property 'tickets' does not exist on type 'never'.
+src/app/api/contest/route.ts(85,41): error TS2339: Property 'id' does not exist on type 'never'.
+src/app/api/copy-trading/route.ts(121,18): error TS2339: Property 'user_id' does not exist on type 'never'.
+src/app/api/copy-trading/route.ts(122,18): error TS2339: Property 'copiers_count' does not exist on type 'never'.
+src/app/api/copy-trading/route.ts(122,42): error TS2339: Property 'max_copiers' does not exist on type 'never'.
+src/app/api/copy-trading/route.ts(133,21): error TS2339: Property 'status' does not exist on type 'never'.
+src/app/api/copy-trading/route.ts(140,19): error TS2345: Argument of type '{ status: string; copy_amount: number; copy_ratio: number; stopped_at: null; updated_at: string; }' is not assignable to parameter of type 'never'.
+src/app/api/copy-trading/route.ts(141,30): error TS2339: Property 'id' does not exist on type 'never'.
+src/app/api/copy-trading/route.ts(144,11): error TS2353: Object literal may only specify known properties, and 'copier_id' does not exist in type 'never[]'.
+src/app/api/copy-trading/route.ts(155,17): error TS2345: Argument of type '{ copiers_count: any; updated_at: string; }' is not assignable to parameter of type 'never'.
+src/app/api/copy-trading/route.ts(155,42): error TS2339: Property 'copiers_count' does not exist on type 'never'.
+src/app/api/copy-trading/route.ts(166,17): error TS2345: Argument of type '{ status: string; stopped_at: string; updated_at: string; }' is not assignable to parameter of type 'never'.
+src/app/api/copy-trading/route.ts(178,17): error TS2345: Argument of type '{ status: string; updated_at: string; }' is not assignable to parameter of type 'never'.
+src/app/api/copy-trading/route.ts(190,17): error TS2345: Argument of type '{ status: string; updated_at: string; }' is not assignable to parameter of type 'never'.
+src/app/api/copy-trading/route.ts(208,19): error TS2345: Argument of type '{ display_name: string; bio: string | null; is_public: boolean; updated_at: string; }' is not assignable to parameter of type 'never'.
+src/app/api/copy-trading/route.ts(214,9): error TS2353: Object literal may only specify known properties, and 'user_id' does not exist in type 'never[]'.
+src/app/api/earn/positions/route.ts(45,66): error TS2339: Property 'amount' does not exist on type 'never'.
+src/app/api/earn/positions/route.ts(46,66): error TS2339: Property 'total_earnings' does not exist on type 'never'.
+src/app/api/earn/positions/route.ts(47,66): error TS2339: Property 'daily_earnings' does not exist on type 'never'.
+src/app/api/earn/positions/route.ts(49,48): error TS2339: Property 'apy' does not exist on type 'never'.
+src/app/api/earn/positions/route.ts(118,11): error TS2353: Object literal may only specify known properties, and 'user_id' does not exist in type 'never[]'.
+src/app/api/earn/positions/route.ts(138,9): error TS2353: Object literal may only specify known properties, and 'user_id' does not exist in type 'never[]'.
+src/app/api/earn/positions/route.ts(139,31): error TS2339: Property 'id' does not exist on type 'never'.
+src/app/api/earn/positions/route.ts(159,15): error TS2339: Property 'status' does not exist on type 'never'.
+src/app/api/earn/positions/route.ts(161,15): error TS2339: Property 'lock_period_days' does not exist on type 'never'.
+src/app/api/earn/positions/route.ts(161,43): error TS2339: Property 'expires_at' does not exist on type 'never'.
+src/app/api/earn/positions/route.ts(162,40): error TS2339: Property 'expires_at' does not exist on type 'never'.
+src/app/api/earn/positions/route.ts(172,17): error TS2345: Argument of type '{ status: string; updated_at: string; }' is not assignable to parameter of type 'never'.
+src/app/api/earn/positions/route.ts(176,9): error TS2353: Object literal may only specify known properties, and 'user_id' does not exist in type 'never[]'.
+src/app/api/earn/positions/route.ts(179,20): error TS2339: Property 'asset' does not exist on type 'never'.
+src/app/api/earn/positions/route.ts(180,28): error TS2339: Property 'amount' does not exist on type 'never'.
+src/app/api/earn/positions/route.ts(180,49): error TS2339: Property 'total_earnings' does not exist on type 'never'.
+src/app/api/earn/positions/route.ts(184,25): error TS2339: Property 'asset' does not exist on type 'never'.
+src/app/api/earn/positions/route.ts(184,72): error TS2339: Property 'total_earnings' does not exist on type 'never'.
+src/app/api/earn/positions/route.ts(184,106): error TS2339: Property 'asset' does not exist on type 'never'.
+src/app/api/entraide/matches/route.ts(42,72): error TS2339: Property 'user_id' does not exist on type 'never'.
+src/app/api/entraide/matches/route.ts(53,28): error TS2339: Property 'user_id' does not exist on type 'never'.
+src/app/api/entraide/matches/route.ts(57,21): error TS2339: Property 'user_id' does not exist on type 'never'.
+src/app/api/entraide/matches/route.ts(58,31): error TS2339: Property 'full_name' does not exist on type 'never'.
+src/app/api/exchange/balance/route.ts(58,21): error TS2339: Property 'is_active' does not exist on type 'never'.
+src/app/api/exchange/balance/route.ts(63,37): error TS2339: Property 'exchange' does not exist on type 'never'.
+src/app/api/exchange/balance/route.ts(68,39): error TS2339: Property 'api_key_encrypted' does not exist on type 'never'.
+src/app/api/exchange/balance/route.ts(68,79): error TS2339: Property 'api_key_iv' does not exist on type 'never'.
+src/app/api/exchange/balance/route.ts(69,42): error TS2339: Property 'api_secret_encrypted' does not exist on type 'never'.
+src/app/api/exchange/balance/route.ts(69,85): error TS2339: Property 'api_secret_iv' does not exist on type 'never'.
+src/app/api/exchange/balance/route.ts(74,27): error TS2339: Property 'is_testnet' does not exist on type 'never'.
+src/app/api/exchange/balance/route.ts(104,15): error TS2345: Argument of type '{ last_sync_at: string; }' is not assignable to parameter of type 'never'.
+src/app/api/exchange/balance/route.ts(112,30): error TS2339: Property 'exchange' does not exist on type 'never'.
+src/app/api/exchange/balance/route.ts(113,27): error TS2339: Property 'label' does not exist on type 'never'.
+src/app/api/exchange/balance/route.ts(114,32): error TS2339: Property 'is_testnet' does not exist on type 'never'.
+src/app/api/exchange/connect/route.ts(63,17): error TS2339: Property 'role' does not exist on type 'never'.
+src/app/api/exchange/connect/route.ts(64,29): error TS2339: Property 'plan' does not exist on type 'never'.
+src/app/api/exchange/connect/route.ts(92,11): error TS2353: Object literal may only specify known properties, and 'user_id' does not exist in type 'never[]'.
+src/app/api/exchange/disconnect/route.ts(79,68): error TS2339: Property 'exchange' does not exist on type 'never'.
+src/app/api/kyc/route.ts(88,19): error TS2339: Property 'status' does not exist on type 'never'.
+src/app/api/kyc/route.ts(91,19): error TS2339: Property 'status' does not exist on type 'never'.
+src/app/api/kyc/route.ts(99,9): error TS2353: Object literal may only specify known properties, and 'user_id' does not exist in type 'never[]'.
+src/app/api/kyc/route.ts(122,7): error TS2353: Object literal may only specify known properties, and 'user_id' does not exist in type 'never[]'.
+src/app/api/notifications/route.ts(46,52): error TS2339: Property 'read' does not exist on type 'never'.
+src/app/api/notifications/route.ts(69,55): error TS2345: Argument of type '{ read: boolean; }' is not assignable to parameter of type 'never'.
+src/app/api/paper/trades/route.ts(69,55): error TS2339: Property 'plan' does not exist on type 'never'.
+src/app/api/ranking/route.ts(75,50): error TS2339: Property 'id' does not exist on type 'never'.
+src/app/api/ranking/route.ts(81,21): error TS2339: Property 'pseudo' does not exist on type 'never'.
+src/app/api/ranking/route.ts(82,33): error TS2339: Property 'total_score' does not exist on type 'never'.
+src/app/api/ranking/route.ts(83,32): error TS2339: Property 'risk_score' does not exist on type 'never'.
+src/app/api/ranking/route.ts(84,38): error TS2339: Property 'regularity_score' does not exist on type 'never'.
+src/app/api/ranking/route.ts(85,40): error TS2339: Property 'preservation_score' does not exist on type 'never'.
+src/app/api/ranking/route.ts(86,35): error TS2339: Property 'loyalty_score' does not exist on type 'never'.
+src/app/api/ranking/route.ts(87,19): error TS2339: Property 'rank' does not exist on type 'never'.
+src/app/api/ranking/route.ts(88,34): error TS2339: Property 'prize_amount' does not exist on type 'never'.
+src/app/api/ranking/route.ts(89,20): error TS2339: Property 'user_id' does not exist on type 'never'.
+src/app/api/ranking/route.ts(97,50): error TS2339: Property 'id' does not exist on type 'never'.
+src/app/api/ranking/route.ts(103,26): error TS2339: Property 'pseudo' does not exist on type 'never'.
+src/app/api/ranking/route.ts(104,38): error TS2339: Property 'total_score' does not exist on type 'never'.
+src/app/api/ranking/route.ts(105,37): error TS2339: Property 'risk_score' does not exist on type 'never'.
+src/app/api/ranking/route.ts(106,43): error TS2339: Property 'regularity_score' does not exist on type 'never'.
+src/app/api/ranking/route.ts(107,45): error TS2339: Property 'preservation_score' does not exist on type 'never'.
+src/app/api/ranking/route.ts(108,40): error TS2339: Property 'loyalty_score' does not exist on type 'never'.
+src/app/api/ranking/route.ts(109,24): error TS2339: Property 'rank' does not exist on type 'never'.
+src/app/api/ranking/route.ts(110,39): error TS2339: Property 'prize_amount' does not exist on type 'never'.
+src/app/api/stripe/checkout/route.ts(93,30): error TS2339: Property 'stripe_customer_id' does not exist on type 'never'.
+src/app/api/stripe/checkout/route.ts(98,24): error TS2339: Property 'email' does not exist on type 'never'.
+src/app/api/stripe/checkout/route.ts(110,17): error TS2345: Argument of type '{ stripe_customer_id: any; }' is not assignable to parameter of type 'never'.
+src/app/api/stripe/checkout/route.ts(125,17): error TS2339: Property 'referral_code' does not exist on type 'never'.
+src/app/api/stripe/checkout/route.ts(126,40): error TS2339: Property 'referral_code' does not exist on type 'never'.
+src/app/api/stripe/portal/route.ts(48,19): error TS2339: Property 'stripe_customer_id' does not exist on type 'never'.
+src/app/api/stripe/portal/route.ts(53,25): error TS2339: Property 'stripe_customer_id' does not exist on type 'never'.
+src/app/api/tax/[year]/pdf/route.ts(62,15): error TS2339: Property 'pair' does not exist on type 'never'.
+src/app/api/tax/[year]/pdf/route.ts(63,15): error TS2339: Property 'side' does not exist on type 'never'.
+src/app/api/tax/[year]/pdf/route.ts(64,22): error TS2339: Property 'entry_price' does not exist on type 'never'.
+src/app/api/tax/[year]/pdf/route.ts(65,21): error TS2339: Property 'exit_price' does not exist on type 'never'.
+src/app/api/tax/[year]/pdf/route.ts(66,19): error TS2339: Property 'quantity' does not exist on type 'never'.
+src/app/api/tax/[year]/pdf/route.ts(67,14): error TS2339: Property 'pnl' does not exist on type 'never'.
+src/app/api/tax/[year]/pdf/route.ts(68,15): error TS2339: Property 'fees' does not exist on type 'never'.
+src/app/api/tax/[year]/pdf/route.ts(69,17): error TS2339: Property 'status' does not exist on type 'never'.
+src/app/api/tax/[year]/pdf/route.ts(70,21): error TS2339: Property 'opened_at' does not exist on type 'never'.
+src/app/api/tax/[year]/pdf/route.ts(71,20): error TS2339: Property 'closed_at' does not exist on type 'never'.
+src/app/api/tax/[year]/route.ts(61,15): error TS2339: Property 'pair' does not exist on type 'never'.
+src/app/api/tax/[year]/route.ts(62,15): error TS2339: Property 'side' does not exist on type 'never'.
+src/app/api/tax/[year]/route.ts(63,22): error TS2339: Property 'entry_price' does not exist on type 'never'.
+src/app/api/tax/[year]/route.ts(64,21): error TS2339: Property 'exit_price' does not exist on type 'never'.
+src/app/api/tax/[year]/route.ts(65,19): error TS2339: Property 'quantity' does not exist on type 'never'.
+src/app/api/tax/[year]/route.ts(66,14): error TS2339: Property 'pnl' does not exist on type 'never'.
+src/app/api/tax/[year]/route.ts(67,15): error TS2339: Property 'fees' does not exist on type 'never'.
+src/app/api/tax/[year]/route.ts(68,17): error TS2339: Property 'status' does not exist on type 'never'.
+src/app/api/tax/[year]/route.ts(69,21): error TS2339: Property 'opened_at' does not exist on type 'never'.
+src/app/api/tax/[year]/route.ts(70,20): error TS2339: Property 'closed_at' does not exist on type 'never'.
+src/app/api/wallet/prime/route.ts(38,39): error TS2339: Property 'subscription_started_at' does not exist on type 'never'.
+src/app/api/wallet/prime/route.ts(39,37): error TS2339: Property 'prime_total_credited' does not exist on type 'never'.
+src/app/api/wallet/prime/route.ts(40,57): error TS2339: Property 'subscription_started_at' does not exist on type 'never'.
+src/app/api/wallet/route.ts(45,19): error TS2353: Object literal may only specify known properties, and 'user_id' does not exist in type 'never[]'.
+src/app/dashboard/settings/abonnement/page.tsx(56,16): error TS2339: Property 'stripe_subscription_id' does not exist on type 'never'.
+src/app/dashboard/settings/abonnement/page.tsx(58,63): error TS2339: Property 'stripe_subscription_id' does not exist on type 'never'.
+src/app/dashboard/settings/abonnement/page.tsx(71,25): error TS2339: Property 'plan' does not exist on type 'never'.
+src/app/dashboard/settings/abonnement/page.tsx(72,31): error TS2339: Property 'plan_period' does not exist on type 'never'.
+src/app/dashboard/settings/abonnement/page.tsx(73,31): error TS2339: Property 'streak_days' does not exist on type 'never'.
+
+STDERR

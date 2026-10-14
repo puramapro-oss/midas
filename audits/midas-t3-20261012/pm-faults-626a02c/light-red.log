@@ -1,0 +1,330 @@
+✔ catalog is immutable, unique and covers all 25 assigned continuations (0.615209ms)
+✔ missing adapter is PRECONDITION_NOT_READY before any preparation (0.368625ms)
+✔ Retry-After "2" is bounded or rejected (0.105542ms)
+✔ Retry-After "0" is bounded or rejected (0.058083ms)
+✔ Retry-After "999999999999999999999999999999999999" is bounded or rejected (0.035333ms)
+✔ Retry-After "Wed, 14 Oct 2026 12:00:02 GMT" is bounded or rejected (0.676834ms)
+✔ Retry-After "Wed, 14 Oct 2026 11:59:00 GMT" is bounded or rejected (0.10575ms)
+✔ Retry-After "Wed, 14 Oct 2026 12:10:00 GMT" is bounded or rejected (0.043542ms)
+✔ Retry-After "-1" is bounded or rejected (0.043667ms)
+✔ Retry-After "1.5" is bounded or rejected (0.069958ms)
+✔ Retry-After "Infinity" is bounded or rejected (0.037125ms)
+✔ Retry-After "1e3" is bounded or rejected (0.026917ms)
+✔ Retry-After "" is bounded or rejected (0.019458ms)
+✔ Retry-After null is bounded or rejected (0.016792ms)
+✔ Retry-After "Tue, 14 Oct 2026 12:00:02 GMT" is bounded or rejected (0.021417ms)
+✔ Retry-After requires an explicit positive safe bound (3.724292ms)
+✔ unknown retains identity and verified total; unavailable cannot become zero (0.403458ms)
+✔ refusal permits one blocked audit, never execution or quota consumption (0.717458ms)
+✖ F01 committed open and close preserve ledger and charge each fee once (0.457583ms)
+✔ open assertion rejects second trade (0.088958ms)
+✔ open assertion rejects duplicate intent (0.077292ms)
+✔ open assertion rejects duplicate business audit (0.055875ms)
+✔ open assertion rejects second quota charge (0.0595ms)
+✔ open assertion rejects missing quota charge (0.066333ms)
+✔ open assertion rejects wrong fees (0.066833ms)
+✔ open assertion rejects changed input (0.108833ms)
+✔ open assertion rejects wrong receipt identity (0.06825ms)
+✔ open assertion rejects history mutation (0.074958ms)
+✔ open assertion rejects foreign audit (0.281208ms)
+✔ open assertion rejects different settings (0.063292ms)
+✔ close assertion rejects fee twice (0.069583ms)
+✔ close assertion rejects net mislabeled gross (0.050875ms)
+✔ close assertion rejects opening receipt changed (0.126041ms)
+✔ close assertion rejects extra close audit (0.058125ms)
+✔ close assertion rejects extra quota (0.053125ms)
+✔ close assertion rejects foreign close (0.04775ms)
+✔ recovery is the same POST and durable identity owned by A (0.185167ms)
+✔ a recovered HTTP receipt must exactly match SQL and the active owner (0.140541ms)
+✔ late open after switch_to_b requires delivered POST and isolated A (0.335542ms)
+✔ late open after expire_without_refresh requires delivered POST and isolated A (0.263667ms)
+✔ late close after switch_to_b requires delivered POST and isolated A (0.24175ms)
+✔ late close after expire_without_refresh requires delivered POST and isolated A (0.236417ms)
+✖ fixture DDL scopes faults to user plus operation or trade, and compiles a terminated block (0.597666ms)
+✔ database guard rejects remote, inherited SSL, wrong DB or a caller transaction before any DDL (0.671917ms)
+✔ snapshots require an account and preserve complete receipts, audits and quota (0.293167ms)
+✔ fixture open_audit commits before HTTP callback and restores after (0.167083ms)
+✔ fixture open_receipt commits before HTTP callback and restores after (0.112667ms)
+✔ fixture close_audit commits before HTTP callback and restores after (0.0795ms)
+✔ callback failure always cleans up and cannot become a PASS (0.30925ms)
+✔ partial ledger mutation is rejected even when the HTTP callback completes (0.215ms)
+✔ ddlFailure reconciles catalog before cleanup and retains the failure (0.08875ms)
+✔ lostCommit reconciles catalog before cleanup and retains the failure (0.084167ms)
+✔ failed cleanup is explicit, with both causes retained (0.096833ms)
+✖ adapter lifecycle PM04_open_stale_quote_recovery (0.337875ms)
+✖ adapter lifecycle PM04_open_malformed_quote_recovery (0.124042ms)
+✖ adapter lifecycle PM04_open_missing_crash_history_recovery (0.123667ms)
+✖ adapter lifecycle PM04_open_401_committed_recovery (0.116791ms)
+✖ adapter lifecycle PM04_open_403_committed_recovery (0.102708ms)
+✖ adapter lifecycle PM04_open_429_committed_recovery (0.10475ms)
+✖ adapter lifecycle PM04_open_500_committed_recovery (0.096792ms)
+✖ adapter lifecycle PM04_open_timeout_committed_recovery (0.108792ms)
+✖ adapter lifecycle PM04_open_malformed_committed_recovery (0.117333ms)
+✔ adapter lifecycle PM04_close_401_committed_recovery (0.149334ms)
+✔ adapter lifecycle PM04_close_403_committed_recovery (0.132667ms)
+✔ adapter lifecycle PM04_close_429_committed_recovery (0.111167ms)
+✔ adapter lifecycle PM04_close_500_committed_recovery (0.096667ms)
+✔ adapter lifecycle PM04_close_timeout_committed_recovery (0.090667ms)
+✔ adapter lifecycle PM04_close_malformed_committed_recovery (0.08425ms)
+✔ a failed observation still removes fault and restores prepared fixture (0.069041ms)
+✔ Retry-After case cannot silently pass without a declared cap (0.050417ms)
+ℹ tests 70
+ℹ suites 0
+ℹ pass 59
+ℹ fail 11
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 60.224333
+
+✖ failing tests:
+
+test at audits/midas-t3-20261012/pm-faults-626a02c/cases.test.mjs:105:1
+✖ F01 committed open and close preserve ledger and charge each fee once (0.457583ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + undefined
+  - 'public_observation_simulation'
+
+      at assertRecoveredReceipt (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/audits/midas-t3-20261012/pm-faults-626a02c/cases.mjs:157:10)
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/audits/midas-t3-20261012/pm-faults-626a02c/cases.test.mjs:108:3)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'public_observation_simulation',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at audits/midas-t3-20261012/pm-faults-626a02c/cases.test.mjs:193:1
+✖ fixture DDL scopes faults to user plus operation or trade, and compiles a terminated block (0.597666ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /END;\s*\$fixture\$/. Input:
+
+  'CREATE FUNCTION public.t3_pm_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa() RETURNS trigger LANGUAGE plpgsql SET search_path=pg_catalog AS $fixture$\n' +
+    'BEGIN\n' +
+    "  IF NEW.user_id='a0000000-0000-4000-8000-000000000001'::uuid AND NEW.action='paper_executed' AND NEW.details->>'operation_id'='c0000000-0000-4000-8000-000000000003' THEN\n" +
+    "    RAISE EXCEPTION 'T3_PM_INJECTED_ATOMIC_FAILURE' USING ERRCODE='P0001';\n" +
+    '  END IF;\n' +
+    '  RETURN NEW;\n' +
+    'END $fixture$;\n' +
+    'CREATE TRIGGER t3_pm_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa BEFORE INSERT ON public.trade_audit_logs FOR EACH ROW EXECUTE FUNCTION public.t3_pm_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa();'
+
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/audits/midas-t3-20261012/pm-faults-626a02c/cases.test.mjs:198:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: "CREATE FUNCTION public.t3_pm_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa() RETURNS trigger LANGUAGE plpgsql SET search_path=pg_catalog AS $fixture$\nBEGIN\n  IF NEW.user_id='a0000000-0000-4000-8000-000000000001'::uuid AND NEW.action='paper_executed' AND NEW.details->>'operation_id'='c0000000-0000-4000-8000-000000000003' THEN\n    RAISE EXCEPTION 'T3_PM_INJECTED_ATOMIC_FAILURE' USING ERRCODE='P0001';\n  END IF;\n  RETURN NEW;\nEND $fixture$;\nCREATE TRIGGER t3_pm_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa BEFORE INSERT ON public.trade_audit_logs FOR EACH ROW EXECUTE FUNCTION public.t3_pm_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa();",
+    expected: /END;\s*\$fixture\$/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at audits/midas-t3-20261012/pm-faults-626a02c/cases.test.mjs:283:3
+✖ adapter lifecycle PM04_open_stale_quote_recovery (0.337875ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + undefined
+  - 'public_observation_simulation'
+
+      at assertRecoveredReceipt (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/audits/midas-t3-20261012/pm-faults-626a02c/cases.mjs:157:10)
+      at recoveryCase (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/audits/midas-t3-20261012/pm-faults-626a02c/cases.mjs:255:3)
+      at async runPaperFaultCase (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/audits/midas-t3-20261012/pm-faults-626a02c/cases.mjs:316:11)
+      at async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/audits/midas-t3-20261012/pm-faults-626a02c/cases.test.mjs:284:70)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'public_observation_simulation',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at audits/midas-t3-20261012/pm-faults-626a02c/cases.test.mjs:283:3
+✖ adapter lifecycle PM04_open_malformed_quote_recovery (0.124042ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + undefined
+  - 'public_observation_simulation'
+
+      at assertRecoveredReceipt (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/audits/midas-t3-20261012/pm-faults-626a02c/cases.mjs:157:10)
+      at recoveryCase (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/audits/midas-t3-20261012/pm-faults-626a02c/cases.mjs:255:3)
+      at async runPaperFaultCase (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/audits/midas-t3-20261012/pm-faults-626a02c/cases.mjs:316:11)
+      at async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/audits/midas-t3-20261012/pm-faults-626a02c/cases.test.mjs:284:70)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'public_observation_simulation',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at audits/midas-t3-20261012/pm-faults-626a02c/cases.test.mjs:283:3
+✖ adapter lifecycle PM04_open_missing_crash_history_recovery (0.123667ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + undefined
+  - 'public_observation_simulation'
+
+      at assertRecoveredReceipt (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/audits/midas-t3-20261012/pm-faults-626a02c/cases.mjs:157:10)
+      at recoveryCase (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/audits/midas-t3-20261012/pm-faults-626a02c/cases.mjs:255:3)
+      at async runPaperFaultCase (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/audits/midas-t3-20261012/pm-faults-626a02c/cases.mjs:316:11)
+      at async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/audits/midas-t3-20261012/pm-faults-626a02c/cases.test.mjs:284:70)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'public_observation_simulation',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at audits/midas-t3-20261012/pm-faults-626a02c/cases.test.mjs:283:3
+✖ adapter lifecycle PM04_open_401_committed_recovery (0.116791ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + undefined
+  - 'public_observation_simulation'
+
+      at assertRecoveredReceipt (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/audits/midas-t3-20261012/pm-faults-626a02c/cases.mjs:157:10)
+      at recoveryCase (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/audits/midas-t3-20261012/pm-faults-626a02c/cases.mjs:255:3)
+      at async runPaperFaultCase (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/audits/midas-t3-20261012/pm-faults-626a02c/cases.mjs:316:11)
+      at async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/audits/midas-t3-20261012/pm-faults-626a02c/cases.test.mjs:284:70)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'public_observation_simulation',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at audits/midas-t3-20261012/pm-faults-626a02c/cases.test.mjs:283:3
+✖ adapter lifecycle PM04_open_403_committed_recovery (0.102708ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + undefined
+  - 'public_observation_simulation'
+
+      at assertRecoveredReceipt (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/audits/midas-t3-20261012/pm-faults-626a02c/cases.mjs:157:10)
+      at recoveryCase (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/audits/midas-t3-20261012/pm-faults-626a02c/cases.mjs:255:3)
+      at async runPaperFaultCase (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/audits/midas-t3-20261012/pm-faults-626a02c/cases.mjs:316:11)
+      at async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/audits/midas-t3-20261012/pm-faults-626a02c/cases.test.mjs:284:70)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'public_observation_simulation',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at audits/midas-t3-20261012/pm-faults-626a02c/cases.test.mjs:283:3
+✖ adapter lifecycle PM04_open_429_committed_recovery (0.10475ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + undefined
+  - 'public_observation_simulation'
+
+      at assertRecoveredReceipt (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/audits/midas-t3-20261012/pm-faults-626a02c/cases.mjs:157:10)
+      at recoveryCase (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/audits/midas-t3-20261012/pm-faults-626a02c/cases.mjs:255:3)
+      at async runPaperFaultCase (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/audits/midas-t3-20261012/pm-faults-626a02c/cases.mjs:316:11)
+      at async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/audits/midas-t3-20261012/pm-faults-626a02c/cases.test.mjs:284:70)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'public_observation_simulation',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at audits/midas-t3-20261012/pm-faults-626a02c/cases.test.mjs:283:3
+✖ adapter lifecycle PM04_open_500_committed_recovery (0.096792ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + undefined
+  - 'public_observation_simulation'
+
+      at assertRecoveredReceipt (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/audits/midas-t3-20261012/pm-faults-626a02c/cases.mjs:157:10)
+      at recoveryCase (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/audits/midas-t3-20261012/pm-faults-626a02c/cases.mjs:255:3)
+      at async runPaperFaultCase (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/audits/midas-t3-20261012/pm-faults-626a02c/cases.mjs:316:11)
+      at async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/audits/midas-t3-20261012/pm-faults-626a02c/cases.test.mjs:284:70)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'public_observation_simulation',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at audits/midas-t3-20261012/pm-faults-626a02c/cases.test.mjs:283:3
+✖ adapter lifecycle PM04_open_timeout_committed_recovery (0.108792ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + undefined
+  - 'public_observation_simulation'
+
+      at assertRecoveredReceipt (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/audits/midas-t3-20261012/pm-faults-626a02c/cases.mjs:157:10)
+      at recoveryCase (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/audits/midas-t3-20261012/pm-faults-626a02c/cases.mjs:255:3)
+      at async runPaperFaultCase (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/audits/midas-t3-20261012/pm-faults-626a02c/cases.mjs:316:11)
+      at async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/audits/midas-t3-20261012/pm-faults-626a02c/cases.test.mjs:284:70)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'public_observation_simulation',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at audits/midas-t3-20261012/pm-faults-626a02c/cases.test.mjs:283:3
+✖ adapter lifecycle PM04_open_malformed_committed_recovery (0.117333ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + undefined
+  - 'public_observation_simulation'
+
+      at assertRecoveredReceipt (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/audits/midas-t3-20261012/pm-faults-626a02c/cases.mjs:157:10)
+      at recoveryCase (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/audits/midas-t3-20261012/pm-faults-626a02c/cases.mjs:255:3)
+      at async runPaperFaultCase (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/audits/midas-t3-20261012/pm-faults-626a02c/cases.mjs:316:11)
+      at async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/audits/midas-t3-20261012/pm-faults-626a02c/cases.test.mjs:284:70)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'public_observation_simulation',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

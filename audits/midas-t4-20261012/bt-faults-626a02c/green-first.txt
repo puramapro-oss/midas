@@ -1,0 +1,23 @@
+✔ missing integration capabilities are PRECONDITION_NOT_READY before side effects (0.788708ms)
+✔ raw fault fixture is exact-window GET only, preserves malformed bytes and Retry-After (2.978125ms)
+✔ BT03 real upstream malformed refuses totals then recovers without cached failure (166.196834ms)
+✔ BT03 real upstream incomplete refuses totals then recovers without cached failure (52.861083ms)
+✔ BT03 real upstream stale refuses totals then recovers without cached failure (44.363584ms)
+✔ BT03 real upstream 401 refuses totals then recovers without cached failure (45.787917ms)
+✔ BT03 real upstream 403 refuses totals then recovers without cached failure (37.583666ms)
+✔ BT03 real upstream 500 refuses totals then recovers without cached failure (142.508917ms)
+✔ RED-BT03-01 upstream Retry-After survives route and cooldown recovery (45.587625ms)
+✔ RED-BT03-02 real reader timeout remains distinct and a subsequent request recovers (41.016792ms)
+✔ RED-BT03-03 route propagates cancellation and never runs a result after abort (31.646916ms)
+✔ RED-BT03-04 local 429 exposes bounded delay from the existing limiter reset (42.006125ms)
+✔ RED-BT03-05 client retains HTTP code/status and bounded Retry-After without automatic POST retry (6.657709ms)
+✔ RED-BT04-01 aborted A settles before late JSON; B parameters remain independent (6.898166ms)
+✔ RED-BT04-02 request parameters are snapshotted before the first await (6.833ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 802.020208

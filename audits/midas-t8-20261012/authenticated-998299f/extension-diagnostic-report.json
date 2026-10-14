@@ -1,0 +1,514 @@
+{
+  "startedAt": "2026-10-13T20:21:56.812Z",
+  "sha": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+  "dirty": false,
+  "mode": "production",
+  "node": "v24.21.0",
+  "versions": {
+    "auth": "v2.197.0",
+    "postgres": "postgres (PostgreSQL) 18.4 (Homebrew)",
+    "postgrest": "PostgREST 16.2",
+    "valkey": "Valkey server v=8.1.10 sha=00000000:1 malloc=libc bits=64 build=6d54e0846fb4b277"
+  },
+  "migrations": [
+    "002_exchange_connections_midas_schema.sql",
+    "007_trade_execution_intents.sql",
+    "008_security_hardening.sql",
+    "010_paper_trade_atomic_quota.sql",
+    "011_midas_m3_risk_hardening.sql",
+    "20261011153000_atomic_paper_execution.sql",
+    "20261011194000_atomic_paper_observation.sql",
+    "20261012010000_paper_admission_guards.sql",
+    "migrations/v7.0-entraide.sql",
+    "20261013010000_authenticated_permissions.sql"
+  ],
+  "projects": [],
+  "upstreamErrors": [],
+  "buildId": "b9tjmeGBoJtm5qabzgEw2",
+  "independentT8": [
+    {
+      "name": "iPhone 14",
+      "checks": [
+        {
+          "id": "SW_NATIVE_A_LATE_AFTER_B_STRICT",
+          "status": "PASS",
+          "detail": {
+            "A": 120,
+            "B": 2,
+            "netB": -24,
+            "outcome": "DELIVERED_AFTER_RELEASE",
+            "responseFinish": true,
+            "deliveryLimit": "server response finish plus native SW and DOM; no browser body acknowledgement",
+            "privateCache": []
+          },
+          "elapsedMs": 3783
+        },
+        {
+          "id": "PAPER_OPEN_COMMITTED_A_TO_B",
+          "status": "PASS",
+          "detail": {
+            "accepted": 201,
+            "outcome": "CANCELLED_BEFORE_DELIVERY",
+            "confirmedA": 1,
+            "unchangedB": 2,
+            "recoveredOnLoginA": true
+          },
+          "elapsedMs": 8102
+        },
+        {
+          "id": "PAPER_CLOSE_COMMITTED_A_TO_B",
+          "status": "PASS",
+          "detail": {
+            "outcome": "CANCELLED_BEFORE_DELIVERY",
+            "sql": {
+              "status": "closed",
+              "fees": "0.19995002",
+              "pnl": "-0.04997501"
+            },
+            "unchangedB": 2
+          },
+          "elapsedMs": 7189
+        },
+        {
+          "id": "PAPER_TIMEOUT_REAL_EXPIRY_REFRESH_RECONCILE",
+          "status": "FAIL",
+          "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(packed.startsWith('base64-'))\n\n    at cookieSession (file:///Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-998299f-extension.mjs:117:16)\n    at async file:///Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-998299f-extension.mjs:252:28\n    at async check (file:///Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-998299f-extension.mjs:71:61)\n    at async browserAcceptance (file:///Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-998299f-extension.mjs:232:7)\n    at async file:///Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/tests/authenticated/run-local.mjs:97:3",
+          "elapsedMs": 151221,
+          "browserState": {
+            "path": "/dashboard/paper",
+            "authCookieCount": 0,
+            "expiredMessage": 1,
+            "visibility": "visible"
+          }
+        },
+        {
+          "id": "PAPER_CLOSE_INCOMPLETE_RECEIPT_MUST_REMAIN_UNKNOWN",
+          "status": "PASS",
+          "elapsedMs": 1736
+        },
+        {
+          "id": "PAPER_CLOSE_RECEIPT_MISSING_USER_ID",
+          "status": "PASS",
+          "detail": {
+            "upstreamStatus": 503,
+            "injectedStatus": 200,
+            "provenance": "synthetic downstream corruption after real application refusal",
+            "path": "/api/paper/trades/32b7921d-be84-4c1b-923a-7570016a8f6b/close",
+            "removed": "user_id",
+            "sql": {
+              "status": "open",
+              "fees": "0.10000000",
+              "pnl": null
+            },
+            "authenticatedReread": 200,
+            "mutationBlocked": true,
+            "posts": 1
+          },
+          "elapsedMs": 726
+        },
+        {
+          "id": "PAPER_CLOSE_RECEIPT_MISSING_QUOTE_AMOUNT",
+          "status": "PASS",
+          "detail": {
+            "upstreamStatus": 503,
+            "injectedStatus": 200,
+            "provenance": "synthetic downstream corruption after real application refusal",
+            "path": "/api/paper/trades/32b7921d-be84-4c1b-923a-7570016a8f6b/close",
+            "removed": "quote_amount",
+            "sql": {
+              "status": "open",
+              "fees": "0.10000000",
+              "pnl": null
+            },
+            "authenticatedReread": 200,
+            "mutationBlocked": true,
+            "posts": 1
+          },
+          "elapsedMs": 713
+        },
+        {
+          "id": "PAPER_CLOSE_RECEIPT_MISSING_FEES",
+          "status": "PASS",
+          "detail": {
+            "upstreamStatus": 503,
+            "injectedStatus": 200,
+            "provenance": "synthetic downstream corruption after real application refusal",
+            "path": "/api/paper/trades/32b7921d-be84-4c1b-923a-7570016a8f6b/close",
+            "removed": "fees",
+            "sql": {
+              "status": "open",
+              "fees": "0.10000000",
+              "pnl": null
+            },
+            "authenticatedReread": 200,
+            "mutationBlocked": true,
+            "posts": 1
+          },
+          "elapsedMs": 811
+        },
+        {
+          "id": "PAPER_CLOSE_COMPLETE_RECEIPT_UI_API_SQL_EXPORT",
+          "status": "PASS",
+          "detail": {
+            "httpStatus": 200,
+            "sql": {
+              "status": "closed",
+              "fees": "0.19995002",
+              "pnl": "-0.04997501"
+            },
+            "exportNet": -0.49985006,
+            "sqlNet": -0.49985006,
+            "confirmedToast": true
+          },
+          "elapsedMs": 730
+        },
+        {
+          "id": "CONSOLE_AND_PROVIDER_BOUNDARY",
+          "status": "PASS",
+          "detail": {
+            "externalRequests": 0,
+            "pageErrors": 0
+          },
+          "elapsedMs": 0
+        }
+      ],
+      "pageErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+        "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+        "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+        "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+        "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+        "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+        "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "externalRequests": [],
+      "transportFaults": [],
+      "authTimeline": [
+        {
+          "at": "2026-10-13T20:22:09.472Z",
+          "path": "/auth/v1/token",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "at": "2026-10-13T20:22:13.748Z",
+          "path": "/auth/v1/logout",
+          "method": "POST",
+          "status": 204
+        },
+        {
+          "at": "2026-10-13T20:22:14.824Z",
+          "path": "/auth/v1/token",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "at": "2026-10-13T20:22:19.227Z",
+          "path": "/auth/v1/logout",
+          "method": "POST",
+          "status": 204
+        },
+        {
+          "at": "2026-10-13T20:22:20.375Z",
+          "path": "/auth/v1/token",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "at": "2026-10-13T20:22:20.589Z",
+          "path": "/auth/v1/token",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "at": "2026-10-13T20:22:20.893Z",
+          "path": "/auth/v1/logout",
+          "method": "POST",
+          "status": 204
+        },
+        {
+          "at": "2026-10-13T20:22:21.972Z",
+          "path": "/auth/v1/token",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "at": "2026-10-13T20:22:26.603Z",
+          "path": "/auth/v1/logout",
+          "method": "POST",
+          "status": 204
+        },
+        {
+          "at": "2026-10-13T20:22:27.688Z",
+          "path": "/auth/v1/token",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "at": "2026-10-13T20:22:28.675Z",
+          "path": "/auth/v1/token",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "at": "2026-10-13T20:22:28.887Z",
+          "path": "/auth/v1/logout",
+          "method": "POST",
+          "status": 204
+        },
+        {
+          "at": "2026-10-13T20:22:29.973Z",
+          "path": "/auth/v1/token",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "at": "2026-10-13T20:22:34.572Z",
+          "path": "/auth/v1/logout",
+          "method": "POST",
+          "status": 204
+        },
+        {
+          "at": "2026-10-13T20:22:35.663Z",
+          "path": "/auth/v1/token",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "at": "2026-10-13T20:22:35.861Z",
+          "path": "/auth/v1/token",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "at": "2026-10-13T20:23:05.861Z",
+          "path": "/auth/v1/token",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "at": "2026-10-13T20:23:05.885Z",
+          "path": "/auth/v1/token",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "at": "2026-10-13T20:23:35.864Z",
+          "path": "/auth/v1/token",
+          "method": "POST",
+          "status": 400
+        },
+        {
+          "at": "2026-10-13T20:25:05.869Z",
+          "path": "/auth/v1/token",
+          "method": "POST",
+          "status": 400
+        },
+        {
+          "at": "2026-10-13T20:25:05.895Z",
+          "path": "/api/notifications",
+          "method": "GET",
+          "status": 401
+        },
+        {
+          "at": "2026-10-13T20:25:08.095Z",
+          "path": "/auth/v1/token",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "at": "2026-10-13T20:25:08.293Z",
+          "path": "/auth/v1/token",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "at": "2026-10-13T20:25:08.848Z",
+          "path": "/auth/v1/token",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "at": "2026-10-13T20:25:09.573Z",
+          "path": "/auth/v1/token",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "at": "2026-10-13T20:25:10.283Z",
+          "path": "/auth/v1/token",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "at": "2026-10-13T20:25:11.268Z",
+          "path": "/auth/v1/token",
+          "method": "POST",
+          "status": 200
+        }
+      ],
+      "expiryProbeStatuses": [
+        401
+      ],
+      "recoveryAfterExpiryFailure": "EXPLICIT_UI_LOGIN_BEFORE_INDEPENDENT_CLOSE_ASSERTIONS",
+      "incompleteClose": {
+        "upstreamStatus": 503,
+        "injectedStatus": 200,
+        "provenance": "synthetic downstream corruption after real application refusal",
+        "path": "/api/paper/trades/32b7921d-be84-4c1b-923a-7570016a8f6b/close",
+        "successToast": false,
+        "sqlStatus": "open"
+      }
+    }
+  ],
+  "passed": false,
+  "failure": "AssertionError [ERR_ASSERTION]: Independent T8 defects remain; inspect per-scenario results\n\nfalse !== true\n\n    at browserAcceptance (file:///Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-998299f-extension.mjs:344:10)\n    at async file:///Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/tests/authenticated/run-local.mjs:97:3",
+  "syntheticMarket": {
+    "mode": "available",
+    "reads": [
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=BTCUSDT&limit=1",
+        "mode": "available",
+        "status": 200
+      },
+      {
+        "path": "/api/v3/klines",
+        "query": "?symbol=BTCUSDT&interval=1m&limit=61&endTime=1791922919999",
+        "mode": "available",
+        "status": 200
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=BTCUSDT&limit=1",
+        "mode": "available",
+        "status": 200
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=ETHUSDT&limit=1",
+        "mode": "available",
+        "status": 200
+      },
+      {
+        "path": "/api/v3/klines",
+        "query": "?symbol=BTCUSDT&interval=1m&limit=61&endTime=1791922919999",
+        "mode": "available",
+        "status": 200
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=ETHUSDT&limit=1",
+        "mode": "outage",
+        "status": 503
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=ETHUSDT&limit=1",
+        "mode": "outage",
+        "status": 503
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=ETHUSDT&limit=1",
+        "mode": "outage",
+        "status": 503
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=ETHUSDT&limit=1",
+        "mode": "outage",
+        "status": 503
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=ETHUSDT&limit=1",
+        "mode": "outage",
+        "status": 503
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=ETHUSDT&limit=1",
+        "mode": "outage",
+        "status": 503
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=ETHUSDT&limit=1",
+        "mode": "outage",
+        "status": 503
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=ETHUSDT&limit=1",
+        "mode": "outage",
+        "status": 503
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=ETHUSDT&limit=1",
+        "mode": "available",
+        "status": 200
+      }
+    ]
+  },
+  "responseBarriers": [
+    {
+      "method": "GET",
+      "path": "/api/paper/trades?offset=50&limit=50",
+      "status": 200,
+      "mode": "hold",
+      "outcome": "DELIVERED_AFTER_RELEASE",
+      "bytes": 26564,
+      "capturedAt": "2026-10-13T20:22:13.314Z",
+      "bodySha256": "74c25f6e5f8686374defc7b67d129bbeba2f7858786ef2433ea094c9f2bc9b67",
+      "releasedAt": "2026-10-13T20:22:14.948Z"
+    },
+    {
+      "method": "POST",
+      "path": "/api/paper/trades",
+      "status": 201,
+      "mode": "hold",
+      "outcome": "CANCELLED_BEFORE_DELIVERY",
+      "bytes": 368,
+      "capturedAt": "2026-10-13T20:22:20.803Z",
+      "bodySha256": "dc3d6286bf325cab2a204d9f92f33742cc12335a73ead0871af54d27f102bd60",
+      "releasedAt": "2026-10-13T20:22:22.096Z"
+    },
+    {
+      "method": "POST",
+      "path": "/api/paper/trades/6bf6faf5-2066-493d-af67-2f0ae226bbd0/close",
+      "status": 200,
+      "mode": "hold",
+      "outcome": "CANCELLED_BEFORE_DELIVERY",
+      "bytes": 1574,
+      "capturedAt": "2026-10-13T20:22:28.808Z",
+      "bodySha256": "c9e34f753a686b27c4c47c01b0e5d216757713d4c75100099ba2811a08e3c593",
+      "releasedAt": "2026-10-13T20:22:30.094Z"
+    },
+    {
+      "method": "POST",
+      "path": "/api/paper/trades",
+      "status": 201,
+      "mode": "hold",
+      "outcome": "CANCELLED_BEFORE_DELIVERY",
+      "bytes": 368,
+      "capturedAt": "2026-10-13T20:22:37.571Z",
+      "bodySha256": "1174c45ccd60b4a7cf74e15b555eb1fea3f0c8aee7c24f7971995c1c929be39f",
+      "releasedAt": "2026-10-13T20:25:07.008Z"
+    }
+  ],
+  "backtestRequests": [],
+  "realValkey": {
+    "commands": 11,
+    "errors": [
+      {
+        "command": "evalsha",
+        "message": "\"NOSCRIPT No matching script.\""
+      }
+    ],
+    "rejectedRequests": 0
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "utc": "2026-10-13T23:39:39.407518+00:00",
+  "same_probe_bytes": true,
+  "probe_sha256": "176ec8dc4f4b6c728e18d11cf85bddc8bd641d15a59d8f7c37695adab2982fa6",
+  "same_node_version": "v24.21.0",
+  "same_typescript_version": "5.9.3",
+  "loaded_files": 5,
+  "only_changed_loaded_files": [
+    "src/lib/agents/public-observation.ts",
+    "src/lib/agents/request-lifetime.ts"
+  ],
+  "cases": [
+    {
+      "id": "C01_PARALLEL_FAILURE_THEN_ABORT_AND_LATE_PUBLICATION",
+      "expected": 0,
+      "red_actual": 1,
+      "green_actual": 0,
+      "red_utc": "2026-10-13T23:19:46.583Z",
+      "green_utc": "2026-10-13T23:39:02.823Z"
+    },
+    {
+      "id": "C02_CONTRADICTORY_AVAILABILITY",
+      "expected": 0,
+      "red_actual": 1,
+      "green_actual": 0,
+      "red_utc": "2026-10-13T23:19:46.583Z",
+      "green_utc": "2026-10-13T23:39:02.823Z"
+    },
+    {
+      "id": "C02_NEUTRAL_WITH_DIRECTIONAL_SCORE",
+      "expected": 0,
+      "red_actual": 1,
+      "green_actual": 0,
+      "red_utc": "2026-10-13T23:19:46.583Z",
+      "green_utc": "2026-10-13T23:39:02.823Z"
+    }
+  ],
+  "red_replayed": false,
+  "reason": "Existing immutable red evidence; only two changed source blobs justify green replay; unchanged PASS suites not rerun."
+}

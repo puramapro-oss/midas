@@ -1,0 +1,1073 @@
+{
+  "at": "2026-10-13T23:18:01.337125+00:00",
+  "qaBase": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+  "productLastTested": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+  "productNextSha": null,
+  "committedSources": [
+    {
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "path": "audits/midas-t8-20261012/candidate-998299f.py",
+      "blob": "43147ac41acfb803781b10d683d59ee2416c5e5c",
+      "sha256": "238547ab149cb1532cad7d7719b269b2606f1495aebb576f8d700708e870fea7",
+      "t1WorkingSha256": "238547ab149cb1532cad7d7719b269b2606f1495aebb576f8d700708e870fea7",
+      "t1WorkingEqualToBlob": true
+    },
+    {
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "path": "audits/midas-t8-20261012/candidate-998299f-loader.mjs",
+      "blob": "829652d4adc84e79ae96b8af694e67ffe5a6acb4",
+      "sha256": "93c784318928bcfd6a54a09ca51bdd46a9efe62d61ab9065cba72a6a3e3707f0",
+      "t1WorkingSha256": "93c784318928bcfd6a54a09ca51bdd46a9efe62d61ab9065cba72a6a3e3707f0",
+      "t1WorkingEqualToBlob": true
+    },
+    {
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "path": "audits/midas-t8-20261012/candidate-998299f-extension.mjs",
+      "blob": "dcc9d69d6a9bef54667eb8e88d426f795cb7e82b",
+      "sha256": "04a50d1bd2e35d5b6ec612129b22147c099e4bf09fe092a82bc1ac607d2ea24a",
+      "t1WorkingSha256": "04a50d1bd2e35d5b6ec612129b22147c099e4bf09fe092a82bc1ac607d2ea24a",
+      "t1WorkingEqualToBlob": true
+    },
+    {
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "path": "audits/midas-t8-20261012/RECETTE-998299f.md",
+      "blob": "446657b65af6297c8f2233e1b102c83abf4fd5d5",
+      "sha256": "b3bf5446bbe4659d90d9f5773fbfd3993d800c45b92a7a0e4228cde18ad5a2ea",
+      "t1WorkingSha256": "b3bf5446bbe4659d90d9f5773fbfd3993d800c45b92a7a0e4228cde18ad5a2ea",
+      "t1WorkingEqualToBlob": true
+    },
+    {
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "path": "audits/midas-t8-20261012/authenticated-998299f/auth-expiry-defect.json",
+      "blob": "3bffc7735c4c1b1806fe02b189c581d6bcccfe65",
+      "sha256": "53a6f90dd5f24bc102bfea4296fc58fca25129aa1cfeaec3d935fba5f7d461db",
+      "t1WorkingSha256": "53a6f90dd5f24bc102bfea4296fc58fca25129aa1cfeaec3d935fba5f7d461db",
+      "t1WorkingEqualToBlob": true
+    },
+    {
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "path": "audits/midas-t8-20261012/authenticated-998299f/requirements-matrix.json",
+      "blob": "4a9d604fc6f3e31125fdf8dc33aff74992fbb8ce",
+      "sha256": "a9922914adde5d2a3c0218555d4ef9c742eab371815b6aee855dd02bb360771e",
+      "t1WorkingSha256": "a9922914adde5d2a3c0218555d4ef9c742eab371815b6aee855dd02bb360771e",
+      "t1WorkingEqualToBlob": true
+    },
+    {
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "path": "audits/midas-t8-20261012/authenticated-998299f/performance.json",
+      "blob": "fb30ee114b11149921b37699f219b1d9f529ee4d",
+      "sha256": "b695ff109c2c052c94ec461ae00ae3b1e30768ba683af1879642748fb4b06de8",
+      "t1WorkingSha256": "b695ff109c2c052c94ec461ae00ae3b1e30768ba683af1879642748fb4b06de8",
+      "t1WorkingEqualToBlob": true
+    },
+    {
+      "commit": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "path": "tests/authenticated/run-local.mjs",
+      "blob": "3a1b679945b20670ae908b241fdafc7ea7ea4c44",
+      "sha256": "229b6b1971b03e7689008632eeee482f54dc9da861afa27e2a383879ef0dabe3",
+      "t1WorkingSha256": "0d37bee24fdde50f69895c963a2a01fd438488ccbbc18718b7c3a34b185e6b54",
+      "t1WorkingEqualToBlob": false
+    },
+    {
+      "commit": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "path": "tests/authenticated/run-postgres.mjs",
+      "blob": "7ef4413118b4f7475cec7790ba76341627642fd5",
+      "sha256": "775e9fe55f2287d1beb29fab82860eb2b268849d6f6d79bba2dcd71e65d73cf1",
+      "t1WorkingSha256": "775e9fe55f2287d1beb29fab82860eb2b268849d6f6d79bba2dcd71e65d73cf1",
+      "t1WorkingEqualToBlob": true
+    },
+    {
+      "commit": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "path": "tests/authenticated/backend.mjs",
+      "blob": "277ba52a078537c8b889187cefa34203b5ba05f6",
+      "sha256": "d255a43be6e0bae9fb5863686e2f8d2d8a8dcab75789a9b315f3d2aa1359c52d",
+      "t1WorkingSha256": "d255a43be6e0bae9fb5863686e2f8d2d8a8dcab75789a9b315f3d2aa1359c52d",
+      "t1WorkingEqualToBlob": true
+    },
+    {
+      "commit": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "path": "tests/authenticated/browser-acceptance.mjs",
+      "blob": "7d015f8bb78bce63798f8fd6d24741dcc36dfafe",
+      "sha256": "5ba917ab4c01312d4b57bf7895eaf582ab20eb3ca0d907da2d250d15892fb24e",
+      "t1WorkingSha256": "b1fb7738aee027854429ac0c261527e7651e97fc3299ce43c2455481897da1db",
+      "t1WorkingEqualToBlob": false
+    },
+    {
+      "commit": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "path": "tests/authenticated/valkey.mjs",
+      "blob": "35e86ae80718f4084f67c9e98539bbf35cdf894d",
+      "sha256": "03384dc0847b5d2f3d266736b4b1195a1c95b5cc9603280aefcd2951f594d97e",
+      "t1WorkingSha256": "03384dc0847b5d2f3d266736b4b1195a1c95b5cc9603280aefcd2951f594d97e",
+      "t1WorkingEqualToBlob": true
+    },
+    {
+      "commit": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "path": "playwright.config.ts",
+      "blob": "dad8dff762a431eefae96e58eb7ef9809c8120b4",
+      "sha256": "d5e3279f0fa3e363577e7518dfdc10fd9496ad72432e593e46cd5d72c9a600b5",
+      "t1WorkingSha256": "d5e3279f0fa3e363577e7518dfdc10fd9496ad72432e593e46cd5d72c9a600b5",
+      "t1WorkingEqualToBlob": true
+    },
+    {
+      "commit": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "path": "package.json",
+      "blob": "5656c883d1a3d12253c7db32b4d7558f00e5a837",
+      "sha256": "d5f06715b4619ff85e01e4fe9cb46b2429081b359194d38414c36bf7a468ba48",
+      "t1WorkingSha256": "d5f06715b4619ff85e01e4fe9cb46b2429081b359194d38414c36bf7a468ba48",
+      "t1WorkingEqualToBlob": true
+    },
+    {
+      "commit": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "path": "package-lock.json",
+      "blob": "1c73f07b6a0785e732fcb90f41cc3021e6c4dbc4",
+      "sha256": "d6e49d121a4066acba452de8b999c964f7070b18872bfe0da8902573891e5702",
+      "t1WorkingSha256": "d6e49d121a4066acba452de8b999c964f7070b18872bfe0da8902573891e5702",
+      "t1WorkingEqualToBlob": true
+    },
+    {
+      "commit": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "path": "tsconfig.json",
+      "blob": "5688e4bf2c4127449ca662fdb5cb24998c5017d1",
+      "sha256": "db8d0e5727af2f626ba3c4fd899d630402dfcfe8db0334b67f07b923c2470f8c",
+      "t1WorkingSha256": "db8d0e5727af2f626ba3c4fd899d630402dfcfe8db0334b67f07b923c2470f8c",
+      "t1WorkingEqualToBlob": true
+    },
+    {
+      "commit": "26f551a95ef820cefd25dbf02126b40115f7916e",
+      "path": "audits/midas-t3-20261012/pm-faults-626a02c/cases.mjs",
+      "blob": "4c06414642b458d541eef6c9c4ab84143b3c9d99",
+      "sha256": "98221b39cb51dbe86c23d38a9e97fcec0485f38c5a9c1d62d4f3888726c5b69c",
+      "t1WorkingSha256": "ef45f707a0ccaf4f87c5a5ac50de9f3bc05bb69a26f2925ae76bf47e48119a69",
+      "t1WorkingEqualToBlob": false
+    },
+    {
+      "commit": "26f551a95ef820cefd25dbf02126b40115f7916e",
+      "path": "audits/midas-t3-20261012/pm-faults-626a02c/rollback-fixture.mjs",
+      "blob": "6d9ba0c8b4a008c78d97c201cd453a9cf7c0996d",
+      "sha256": "e89a6b8bb4e43cf6303332b59cb29b91d27599e26fcc01549a1391ce6a3ec83f",
+      "t1WorkingSha256": "003c6a8666dd842c1b71f6416c501bc4ccb8c1120702443b7f83ddb67b5f3ec6",
+      "t1WorkingEqualToBlob": false
+    },
+    {
+      "commit": "26f551a95ef820cefd25dbf02126b40115f7916e",
+      "path": "audits/midas-t3-20261012/pm-faults-626a02c/README.md",
+      "blob": "b4b4e0ba36a0b9c67b834d779aa0d78640956ac4",
+      "sha256": "a251b45f4eb61a4b9c5ac741234b6c505cdd8e613c5363d84ffe1fbfac21bdfd",
+      "t1WorkingSha256": "a251b45f4eb61a4b9c5ac741234b6c505cdd8e613c5363d84ffe1fbfac21bdfd",
+      "t1WorkingEqualToBlob": true
+    },
+    {
+      "commit": "8233aa731619ced62203127c7a1abc10d7f346fe",
+      "path": "audits/midas-t4-20261012/bt-faults-626a02c/cases.mjs",
+      "blob": "b98e41c9e8dd7a4d1fa61330627dc30d60030923",
+      "sha256": "5e393c6ef9313f82e2d4dd70a7ae15862f8a09a834d503cda86ed21a6ea631ef",
+      "t1WorkingSha256": "5e393c6ef9313f82e2d4dd70a7ae15862f8a09a834d503cda86ed21a6ea631ef",
+      "t1WorkingEqualToBlob": true
+    },
+    {
+      "commit": "8233aa731619ced62203127c7a1abc10d7f346fe",
+      "path": "audits/midas-t4-20261012/bt-faults-626a02c/README.md",
+      "blob": "01b029b5e5cd7f3ec79cbe826f48890b68d4d121",
+      "sha256": "ee0fba6b275dbc46a41357571e24fb336f6213b9f0fe9afd13d30925b1173432",
+      "t1WorkingSha256": "ee0fba6b275dbc46a41357571e24fb336f6213b9f0fe9afd13d30925b1173432",
+      "t1WorkingEqualToBlob": true
+    },
+    {
+      "commit": "4bac75dde3c38eeee4ea67a348d7b0c4acc62fda",
+      "path": "tests/authenticated/security-cases.mjs",
+      "blob": "4fd4e5f9dddf030aa6901e91fd812f855f2b471d",
+      "sha256": "b45d31906fd638492f8cee3e0b16a1f287ce246c70f618afb81d9b2ce9217690",
+      "t1WorkingSha256": "b45d31906fd638492f8cee3e0b16a1f287ce246c70f618afb81d9b2ce9217690",
+      "t1WorkingEqualToBlob": true
+    },
+    {
+      "commit": "4bac75dde3c38eeee4ea67a348d7b0c4acc62fda",
+      "path": "audits/midas-t2-20261012/sec-626/REPORT.md",
+      "blob": "0c8612892cdfc3994d804043c88cfadfd41ac476",
+      "sha256": "7550c6a551de54f91137acf7443bdfde5999629b43c9d66445990210c7bd0b15",
+      "t1WorkingSha256": "7550c6a551de54f91137acf7443bdfde5999629b43c9d66445990210c7bd0b15",
+      "t1WorkingEqualToBlob": true
+    }
+  ],
+  "coordinationSnapshots": [
+    {
+      "path": "/Users/matissdornier/purama/AGENTS.md",
+      "exists": true,
+      "realpath": "/Users/matissdornier/purama/AGENTS.md",
+      "size": 6752,
+      "executable": false,
+      "sha256": "7957d73c2153688abbec7522c2d3c614d2793898c834a08ec3334aaa2e66de07"
+    },
+    {
+      "path": "/Users/matissdornier/purama/POLITIQUE-GLOBALE.md",
+      "exists": true,
+      "realpath": "/Users/matissdornier/purama/POLITIQUE-GLOBALE.md",
+      "size": 5318,
+      "executable": false,
+      "sha256": "6efa04c45fa62cf5395ce4301fd077dda7c2a6b4550dde37d21229b34a0034ea"
+    },
+    {
+      "path": "/Users/matissdornier/purama/LOCKS.md",
+      "exists": true,
+      "realpath": "/Users/matissdornier/purama/LOCKS.md",
+      "size": 4656449,
+      "executable": false,
+      "sha256": "379a893ae5ae72390bd86ceaed93f9dd3fde31a8cad9d4e444c4dfdd488d5de4"
+    },
+    {
+      "path": "/Users/matissdornier/purama/midas/OWNERSHIP-MIDAS-T1-20261012.md",
+      "exists": true,
+      "realpath": "/Users/matissdornier/purama/midas/OWNERSHIP-MIDAS-T1-20261012.md",
+      "size": 78259,
+      "executable": false,
+      "sha256": "a04ae09134188765a25a577695b6dd6f2b6c7cc7c6f05525095e10bdf080d81d"
+    },
+    {
+      "path": "/Users/matissdornier/purama/.coord/handoffs/MIDAS-T1-20261012/T1.md",
+      "exists": true,
+      "realpath": "/Users/matissdornier/purama/.coord/handoffs/MIDAS-T1-20261012/T1.md",
+      "size": 106204,
+      "executable": false,
+      "sha256": "511399079cc045c086f8c45f4af9b1579ba15cb98621f92674790186c88d7781"
+    },
+    {
+      "path": "/Users/matissdornier/purama/.coord/handoffs/MIDAS-T1-20261012/T2.md",
+      "exists": true,
+      "realpath": "/Users/matissdornier/purama/.coord/handoffs/MIDAS-T1-20261012/T2.md",
+      "size": 25158,
+      "executable": false,
+      "sha256": "db523e9ee0b280b2cd8af43ae79d4040c8706b6364b86064c367401c6472604f"
+    },
+    {
+      "path": "/Users/matissdornier/purama/.coord/handoffs/MIDAS-T1-20261012/T3.md",
+      "exists": true,
+      "realpath": "/Users/matissdornier/purama/.coord/handoffs/MIDAS-T1-20261012/T3.md",
+      "size": 36701,
+      "executable": false,
+      "sha256": "4f6d6648d12102caa8a858022742e4cc1c4b03d52229e66a908f7b60e193cd8b"
+    },
+    {
+      "path": "/Users/matissdornier/purama/.coord/handoffs/MIDAS-T1-20261012/T4.md",
+      "exists": true,
+      "realpath": "/Users/matissdornier/purama/.coord/handoffs/MIDAS-T1-20261012/T4.md",
+      "size": 33449,
+      "executable": false,
+      "sha256": "6928ac266aa0be7589cf7aefe5daa6ce219c158d25c1aa82a83bdc98a3a43c44"
+    },
+    {
+      "path": "/Users/matissdornier/purama/.coord/handoffs/MIDAS-T1-20261012/T6.md",
+      "exists": true,
+      "realpath": "/Users/matissdornier/purama/.coord/handoffs/MIDAS-T1-20261012/T6.md",
+      "size": 32742,
+      "executable": false,
+      "sha256": "d7632ceb04cd749298e75f32e8ea1b9b1689e13fc442b2289aae5246a56ede2e"
+    },
+    {
+      "path": "/Users/matissdornier/purama/.coord/handoffs/MIDAS-T1-20261012/T7.md",
+      "exists": true,
+      "realpath": "/Users/matissdornier/purama/.coord/handoffs/MIDAS-T1-20261012/T7.md",
+      "size": 45004,
+      "executable": false,
+      "sha256": "4d7705c64ce123cdca8fe7c295ac41852b54d67c45c5a111fe069bdf9b41eb92"
+    },
+    {
+      "path": "/Users/matissdornier/purama/.coord/handoffs/MIDAS-T1-20261012/T8.md",
+      "exists": true,
+      "realpath": "/Users/matissdornier/purama/.coord/handoffs/MIDAS-T1-20261012/T8.md",
+      "size": 55523,
+      "executable": false,
+      "sha256": "26f01a465ba32d38023ecbf136593b0324295e1fa5ed9cf0026e2275e445dc53"
+    },
+    {
+      "path": "/Users/matissdornier/purama/.coord/handoffs/MIDAS-T1-20261012/T1-LOTS-626a02c.md",
+      "exists": true,
+      "realpath": "/Users/matissdornier/purama/.coord/handoffs/MIDAS-T1-20261012/T1-LOTS-626a02c.md",
+      "size": 29239,
+      "executable": false,
+      "sha256": "cc7e9d53de3cd907c96f7cb366c8fa57664e876e5753f4522157f87c895b5cbe"
+    }
+  ],
+  "receiptComparisons": [
+    {
+      "owner": "T2",
+      "commit": "4bac75dde3c38eeee4ea67a348d7b0c4acc62fda",
+      "path": "audits/midas-t2-20261012/sec-626/REPORT.md",
+      "declaredSha256": "7550c6a551de54f91137acf7443bdfde5999629b43c9d66445990210c7bd0b15",
+      "blobSha256": "7550c6a551de54f91137acf7443bdfde5999629b43c9d66445990210c7bd0b15",
+      "currentSha256": "7550c6a551de54f91137acf7443bdfde5999629b43c9d66445990210c7bd0b15",
+      "receiptEqualsBlob": true,
+      "currentEqualsReceipt": true
+    },
+    {
+      "owner": "T2",
+      "commit": "4bac75dde3c38eeee4ea67a348d7b0c4acc62fda",
+      "path": "tests/authenticated/security-cases.mjs",
+      "declaredSha256": "b45d31906fd638492f8cee3e0b16a1f287ce246c70f618afb81d9b2ce9217690",
+      "blobSha256": "b45d31906fd638492f8cee3e0b16a1f287ce246c70f618afb81d9b2ce9217690",
+      "currentSha256": "b45d31906fd638492f8cee3e0b16a1f287ce246c70f618afb81d9b2ce9217690",
+      "receiptEqualsBlob": true,
+      "currentEqualsReceipt": true
+    },
+    {
+      "owner": "T3",
+      "commit": "26f551a95ef820cefd25dbf02126b40115f7916e",
+      "path": "audits/midas-t3-20261012/pm-faults-626a02c/README.md",
+      "declaredSha256": "a251b45f4eb61a4b9c5ac741234b6c505cdd8e613c5363d84ffe1fbfac21bdfd",
+      "blobSha256": "a251b45f4eb61a4b9c5ac741234b6c505cdd8e613c5363d84ffe1fbfac21bdfd",
+      "currentSha256": "a251b45f4eb61a4b9c5ac741234b6c505cdd8e613c5363d84ffe1fbfac21bdfd",
+      "receiptEqualsBlob": true,
+      "currentEqualsReceipt": true
+    },
+    {
+      "owner": "T3",
+      "commit": "26f551a95ef820cefd25dbf02126b40115f7916e",
+      "path": "audits/midas-t3-20261012/pm-faults-626a02c/cases.mjs",
+      "declaredSha256": "98221b39cb51dbe86c23d38a9e97fcec0485f38c5a9c1d62d4f3888726c5b69c",
+      "blobSha256": "98221b39cb51dbe86c23d38a9e97fcec0485f38c5a9c1d62d4f3888726c5b69c",
+      "currentSha256": "ef45f707a0ccaf4f87c5a5ac50de9f3bc05bb69a26f2925ae76bf47e48119a69",
+      "receiptEqualsBlob": true,
+      "currentEqualsReceipt": false
+    },
+    {
+      "owner": "T3",
+      "commit": "26f551a95ef820cefd25dbf02126b40115f7916e",
+      "path": "audits/midas-t3-20261012/pm-faults-626a02c/rollback-fixture.mjs",
+      "declaredSha256": "e89a6b8bb4e43cf6303332b59cb29b91d27599e26fcc01549a1391ce6a3ec83f",
+      "blobSha256": "e89a6b8bb4e43cf6303332b59cb29b91d27599e26fcc01549a1391ce6a3ec83f",
+      "currentSha256": "003c6a8666dd842c1b71f6416c501bc4ccb8c1120702443b7f83ddb67b5f3ec6",
+      "receiptEqualsBlob": true,
+      "currentEqualsReceipt": false
+    },
+    {
+      "owner": "T4",
+      "commit": "8233aa731619ced62203127c7a1abc10d7f346fe",
+      "path": "audits/midas-t4-20261012/bt-faults-626a02c/README.md",
+      "declaredSha256": "ee0fba6b275dbc46a41357571e24fb336f6213b9f0fe9afd13d30925b1173432",
+      "blobSha256": "ee0fba6b275dbc46a41357571e24fb336f6213b9f0fe9afd13d30925b1173432",
+      "currentSha256": "ee0fba6b275dbc46a41357571e24fb336f6213b9f0fe9afd13d30925b1173432",
+      "receiptEqualsBlob": true,
+      "currentEqualsReceipt": true
+    },
+    {
+      "owner": "T4",
+      "commit": "8233aa731619ced62203127c7a1abc10d7f346fe",
+      "path": "audits/midas-t4-20261012/bt-faults-626a02c/cases.mjs",
+      "declaredSha256": "5e393c6ef9313f82e2d4dd70a7ae15862f8a09a834d503cda86ed21a6ea631ef",
+      "blobSha256": "5e393c6ef9313f82e2d4dd70a7ae15862f8a09a834d503cda86ed21a6ea631ef",
+      "currentSha256": "5e393c6ef9313f82e2d4dd70a7ae15862f8a09a834d503cda86ed21a6ea631ef",
+      "receiptEqualsBlob": true,
+      "currentEqualsReceipt": true
+    },
+    {
+      "owner": "T8",
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "path": "audits/midas-t8-20261012/RECETTE-998299f.md",
+      "declaredSha256": "b3bf5446bbe4659d90d9f5773fbfd3993d800c45b92a7a0e4228cde18ad5a2ea",
+      "blobSha256": "b3bf5446bbe4659d90d9f5773fbfd3993d800c45b92a7a0e4228cde18ad5a2ea",
+      "currentSha256": "b3bf5446bbe4659d90d9f5773fbfd3993d800c45b92a7a0e4228cde18ad5a2ea",
+      "receiptEqualsBlob": true,
+      "currentEqualsReceipt": true
+    },
+    {
+      "owner": "T8",
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "path": "audits/midas-t8-20261012/authenticated-998299f/auth-expiry-defect.json",
+      "declaredSha256": "53a6f90dd5f24bc102bfea4296fc58fca25129aa1cfeaec3d935fba5f7d461db",
+      "blobSha256": "53a6f90dd5f24bc102bfea4296fc58fca25129aa1cfeaec3d935fba5f7d461db",
+      "currentSha256": "53a6f90dd5f24bc102bfea4296fc58fca25129aa1cfeaec3d935fba5f7d461db",
+      "receiptEqualsBlob": true,
+      "currentEqualsReceipt": true
+    },
+    {
+      "owner": "T8",
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "path": "audits/midas-t8-20261012/authenticated-998299f/authenticated-initial.json",
+      "declaredSha256": "83890f16b801f07872458837a03d0511116535ba655b1573d78f292c79c3a80d",
+      "blobSha256": "83890f16b801f07872458837a03d0511116535ba655b1573d78f292c79c3a80d",
+      "currentSha256": "83890f16b801f07872458837a03d0511116535ba655b1573d78f292c79c3a80d",
+      "receiptEqualsBlob": true,
+      "currentEqualsReceipt": true
+    },
+    {
+      "owner": "T8",
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "path": "audits/midas-t8-20261012/authenticated-998299f/authenticated-initial.log",
+      "declaredSha256": "1ad72b47c0b78a283d5f947564147eef77746e0185af1da01407dee2d2de193c",
+      "blobSha256": "1ad72b47c0b78a283d5f947564147eef77746e0185af1da01407dee2d2de193c",
+      "currentSha256": "1ad72b47c0b78a283d5f947564147eef77746e0185af1da01407dee2d2de193c",
+      "receiptEqualsBlob": true,
+      "currentEqualsReceipt": true
+    },
+    {
+      "owner": "T8",
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "path": "audits/midas-t8-20261012/authenticated-998299f/delta-and-impact.json",
+      "declaredSha256": "e5459ce17f4353c66a1fc0914d0e6e8b055ad79e12950f8f1e98348cd984b846",
+      "blobSha256": "e5459ce17f4353c66a1fc0914d0e6e8b055ad79e12950f8f1e98348cd984b846",
+      "currentSha256": "e5459ce17f4353c66a1fc0914d0e6e8b055ad79e12950f8f1e98348cd984b846",
+      "receiptEqualsBlob": true,
+      "currentEqualsReceipt": true
+    },
+    {
+      "owner": "T8",
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "path": "audits/midas-t8-20261012/authenticated-998299f/environment.json",
+      "declaredSha256": "b6b6e095c3e83e652d42e1bfc9e9a8570e816343958c52a1a686e5b400bd32bc",
+      "blobSha256": "b6b6e095c3e83e652d42e1bfc9e9a8570e816343958c52a1a686e5b400bd32bc",
+      "currentSha256": "b6b6e095c3e83e652d42e1bfc9e9a8570e816343958c52a1a686e5b400bd32bc",
+      "receiptEqualsBlob": true,
+      "currentEqualsReceipt": true
+    },
+    {
+      "owner": "T8",
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "path": "audits/midas-t8-20261012/authenticated-998299f/execution-boundaries.json",
+      "declaredSha256": "d59f7dc939502ef77a19ca740b9205557fc350b1a32e0dca91999679fa87f392",
+      "blobSha256": "d59f7dc939502ef77a19ca740b9205557fc350b1a32e0dca91999679fa87f392",
+      "currentSha256": "d59f7dc939502ef77a19ca740b9205557fc350b1a32e0dca91999679fa87f392",
+      "receiptEqualsBlob": true,
+      "currentEqualsReceipt": true
+    },
+    {
+      "owner": "T8",
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "path": "audits/midas-t8-20261012/authenticated-998299f/extension-diagnostic-artifacts.json",
+      "declaredSha256": "858ec3275600fab931c0eeb0474df5a882e620cdf8749821ddb3751fb3477b3f",
+      "blobSha256": "858ec3275600fab931c0eeb0474df5a882e620cdf8749821ddb3751fb3477b3f",
+      "currentSha256": "858ec3275600fab931c0eeb0474df5a882e620cdf8749821ddb3751fb3477b3f",
+      "receiptEqualsBlob": true,
+      "currentEqualsReceipt": true
+    },
+    {
+      "owner": "T8",
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "path": "audits/midas-t8-20261012/authenticated-998299f/extension-diagnostic-next.log",
+      "declaredSha256": "1b5897385c91ca786e012b5acc75a0572df9da98e351c24f09db9614a7aa7e49",
+      "blobSha256": "1b5897385c91ca786e012b5acc75a0572df9da98e351c24f09db9614a7aa7e49",
+      "currentSha256": "1b5897385c91ca786e012b5acc75a0572df9da98e351c24f09db9614a7aa7e49",
+      "receiptEqualsBlob": true,
+      "currentEqualsReceipt": true
+    },
+    {
+      "owner": "T8",
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "path": "audits/midas-t8-20261012/authenticated-998299f/extension-diagnostic-report.json",
+      "declaredSha256": "9e7106df3fff73ea414eb97ad2d72349e71b7ce2c27ce2499381014e0a6deff6",
+      "blobSha256": "9e7106df3fff73ea414eb97ad2d72349e71b7ce2c27ce2499381014e0a6deff6",
+      "currentSha256": "9e7106df3fff73ea414eb97ad2d72349e71b7ce2c27ce2499381014e0a6deff6",
+      "receiptEqualsBlob": true,
+      "currentEqualsReceipt": true
+    },
+    {
+      "owner": "T8",
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "path": "audits/midas-t8-20261012/authenticated-998299f/extension-diagnostic-webkit-PAPER_TIMEOUT_REAL_EXPIRY_REFRESH_RECONCILE-failure.png",
+      "declaredSha256": "3d6485872670f1245343059b6ff52050fcd6122f80213546de2eea76745517fb",
+      "blobSha256": "3d6485872670f1245343059b6ff52050fcd6122f80213546de2eea76745517fb",
+      "currentSha256": "3d6485872670f1245343059b6ff52050fcd6122f80213546de2eea76745517fb",
+      "receiptEqualsBlob": true,
+      "currentEqualsReceipt": true
+    },
+    {
+      "owner": "T8",
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "path": "audits/midas-t8-20261012/authenticated-998299f/extension-diagnostic-webkit-complete-receipt.png",
+      "declaredSha256": "af449845829b4237a9e701d1655d8ca0ec6157460bf3f8075a0eef2e625f52dd",
+      "blobSha256": "af449845829b4237a9e701d1655d8ca0ec6157460bf3f8075a0eef2e625f52dd",
+      "currentSha256": "af449845829b4237a9e701d1655d8ca0ec6157460bf3f8075a0eef2e625f52dd",
+      "receiptEqualsBlob": true,
+      "currentEqualsReceipt": true
+    },
+    {
+      "owner": "T8",
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "path": "audits/midas-t8-20261012/authenticated-998299f/extension-diagnostic-webkit-missing-fees.png",
+      "declaredSha256": "3d065831ef86c74b11d6a7286f7192f3075f25187e4267d57e138da480168e3d",
+      "blobSha256": "3d065831ef86c74b11d6a7286f7192f3075f25187e4267d57e138da480168e3d",
+      "currentSha256": "3d065831ef86c74b11d6a7286f7192f3075f25187e4267d57e138da480168e3d",
+      "receiptEqualsBlob": true,
+      "currentEqualsReceipt": true
+    },
+    {
+      "owner": "T8",
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "path": "audits/midas-t8-20261012/authenticated-998299f/extension-diagnostic-webkit-missing-quote_amount.png",
+      "declaredSha256": "35606e2e566555e815beaba4eac5fa96077fc9d0505ef73b8a7cbb667b89ce48",
+      "blobSha256": "35606e2e566555e815beaba4eac5fa96077fc9d0505ef73b8a7cbb667b89ce48",
+      "currentSha256": "35606e2e566555e815beaba4eac5fa96077fc9d0505ef73b8a7cbb667b89ce48",
+      "receiptEqualsBlob": true,
+      "currentEqualsReceipt": true
+    },
+    {
+      "owner": "T8",
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "path": "audits/midas-t8-20261012/authenticated-998299f/extension-diagnostic-webkit-missing-user_id.png",
+      "declaredSha256": "4814079ac983404e8a856687d18fe8969a0d174fc7d706fe10161c982ad438f9",
+      "blobSha256": "4814079ac983404e8a856687d18fe8969a0d174fc7d706fe10161c982ad438f9",
+      "currentSha256": "4814079ac983404e8a856687d18fe8969a0d174fc7d706fe10161c982ad438f9",
+      "receiptEqualsBlob": true,
+      "currentEqualsReceipt": true
+    },
+    {
+      "owner": "T8",
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "path": "audits/midas-t8-20261012/authenticated-998299f/extension-initial-artifacts.json",
+      "declaredSha256": "e13f9e61d475c4b78790a7591dbc7917ec860ccc107df712bbc1f709a0f369b8",
+      "blobSha256": "e13f9e61d475c4b78790a7591dbc7917ec860ccc107df712bbc1f709a0f369b8",
+      "currentSha256": "e13f9e61d475c4b78790a7591dbc7917ec860ccc107df712bbc1f709a0f369b8",
+      "receiptEqualsBlob": true,
+      "currentEqualsReceipt": true
+    },
+    {
+      "owner": "T8",
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "path": "audits/midas-t8-20261012/authenticated-998299f/extension-initial-chromium-complete-receipt.png",
+      "declaredSha256": "9ef8a6736bd376d33a903421fecfbc8edbfa09b6728e79b5c16e0436fac5f1c7",
+      "blobSha256": "9ef8a6736bd376d33a903421fecfbc8edbfa09b6728e79b5c16e0436fac5f1c7",
+      "currentSha256": "9ef8a6736bd376d33a903421fecfbc8edbfa09b6728e79b5c16e0436fac5f1c7",
+      "receiptEqualsBlob": true,
+      "currentEqualsReceipt": true
+    },
+    {
+      "owner": "T8",
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "path": "audits/midas-t8-20261012/authenticated-998299f/extension-initial-chromium-missing-fees.png",
+      "declaredSha256": "ae0a3d2dbb95a751f1dd53e6bc7785120942354c3c6a0f4a8b05be27ccf63f63",
+      "blobSha256": "ae0a3d2dbb95a751f1dd53e6bc7785120942354c3c6a0f4a8b05be27ccf63f63",
+      "currentSha256": "ae0a3d2dbb95a751f1dd53e6bc7785120942354c3c6a0f4a8b05be27ccf63f63",
+      "receiptEqualsBlob": true,
+      "currentEqualsReceipt": true
+    },
+    {
+      "owner": "T8",
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "path": "audits/midas-t8-20261012/authenticated-998299f/extension-initial-chromium-missing-quote_amount.png",
+      "declaredSha256": "b8a9caeb3fd920af0cb82baa0a47623bac8220ae13eb7424f0c5d5f06c6d636c",
+      "blobSha256": "b8a9caeb3fd920af0cb82baa0a47623bac8220ae13eb7424f0c5d5f06c6d636c",
+      "currentSha256": "b8a9caeb3fd920af0cb82baa0a47623bac8220ae13eb7424f0c5d5f06c6d636c",
+      "receiptEqualsBlob": true,
+      "currentEqualsReceipt": true
+    },
+    {
+      "owner": "T8",
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "path": "audits/midas-t8-20261012/authenticated-998299f/extension-initial-chromium-missing-user_id.png",
+      "declaredSha256": "8c477c3cae4fc902d28ab62566b8c0319d8a0abdd6ba675d1d796b8d6877fb33",
+      "blobSha256": "8c477c3cae4fc902d28ab62566b8c0319d8a0abdd6ba675d1d796b8d6877fb33",
+      "currentSha256": "8c477c3cae4fc902d28ab62566b8c0319d8a0abdd6ba675d1d796b8d6877fb33",
+      "receiptEqualsBlob": true,
+      "currentEqualsReceipt": true
+    },
+    {
+      "owner": "T8",
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "path": "audits/midas-t8-20261012/authenticated-998299f/extension-initial-next.log",
+      "declaredSha256": "eccd120109e5aff8b3798b66a0176c8cd19b07ea18bda2ba35ad85d99af5b494",
+      "blobSha256": "eccd120109e5aff8b3798b66a0176c8cd19b07ea18bda2ba35ad85d99af5b494",
+      "currentSha256": "eccd120109e5aff8b3798b66a0176c8cd19b07ea18bda2ba35ad85d99af5b494",
+      "receiptEqualsBlob": true,
+      "currentEqualsReceipt": true
+    },
+    {
+      "owner": "T8",
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "path": "audits/midas-t8-20261012/authenticated-998299f/extension-initial-report.json",
+      "declaredSha256": "885bd916a6831c9940e2f428f9ba2780a7b81aa2ca3afd9e8b9ae3fc62faaa5d",
+      "blobSha256": "885bd916a6831c9940e2f428f9ba2780a7b81aa2ca3afd9e8b9ae3fc62faaa5d",
+      "currentSha256": "885bd916a6831c9940e2f428f9ba2780a7b81aa2ca3afd9e8b9ae3fc62faaa5d",
+      "receiptEqualsBlob": true,
+      "currentEqualsReceipt": true
+    },
+    {
+      "owner": "T8",
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "path": "audits/midas-t8-20261012/authenticated-998299f/extension-initial-source.mjs",
+      "declaredSha256": "de6b021ef9bf6fb9394e6381fbcb90cc534aa3bce9b49fb89f7e7444ed4e2403",
+      "blobSha256": "de6b021ef9bf6fb9394e6381fbcb90cc534aa3bce9b49fb89f7e7444ed4e2403",
+      "currentSha256": "de6b021ef9bf6fb9394e6381fbcb90cc534aa3bce9b49fb89f7e7444ed4e2403",
+      "receiptEqualsBlob": true,
+      "currentEqualsReceipt": true
+    },
+    {
+      "owner": "T8",
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "path": "audits/midas-t8-20261012/authenticated-998299f/extension-initial-webkit-PAPER_CLOSE_COMPLETE_RECEIPT_UI_API_SQL_EXPORT-failure.png",
+      "declaredSha256": "7eb187039171b1a8b624305edf8878923fa3881dca78b3918349e70fb6f6aa69",
+      "blobSha256": "7eb187039171b1a8b624305edf8878923fa3881dca78b3918349e70fb6f6aa69",
+      "currentSha256": "7eb187039171b1a8b624305edf8878923fa3881dca78b3918349e70fb6f6aa69",
+      "receiptEqualsBlob": true,
+      "currentEqualsReceipt": true
+    },
+    {
+      "owner": "T8",
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "path": "audits/midas-t8-20261012/authenticated-998299f/extension-initial-webkit-PAPER_CLOSE_INCOMPLETE_RECEIPT_MUST_REMAIN_UNKNOWN-failure.png",
+      "declaredSha256": "dd966fd967336961aa4d4785aa925bdf22fe2d2b7e3f19c701d1b356950bddb1",
+      "blobSha256": "dd966fd967336961aa4d4785aa925bdf22fe2d2b7e3f19c701d1b356950bddb1",
+      "currentSha256": "dd966fd967336961aa4d4785aa925bdf22fe2d2b7e3f19c701d1b356950bddb1",
+      "receiptEqualsBlob": true,
+      "currentEqualsReceipt": true
+    },
+    {
+      "owner": "T8",
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "path": "audits/midas-t8-20261012/authenticated-998299f/extension-initial-webkit-PAPER_CLOSE_RECEIPT_MISSING_FEES-failure.png",
+      "declaredSha256": "dd732d0bc548c6b22b145080997b1e666433168534d9a5f4270a1946d853625e",
+      "blobSha256": "dd732d0bc548c6b22b145080997b1e666433168534d9a5f4270a1946d853625e",
+      "currentSha256": "dd732d0bc548c6b22b145080997b1e666433168534d9a5f4270a1946d853625e",
+      "receiptEqualsBlob": true,
+      "currentEqualsReceipt": true
+    },
+    {
+      "owner": "T8",
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "path": "audits/midas-t8-20261012/authenticated-998299f/extension-initial-webkit-PAPER_CLOSE_RECEIPT_MISSING_QUOTE_AMOUNT-failure.png",
+      "declaredSha256": "81c5c500e346a0e58d226ad7655068b71d187938134b91021d909a3dd61c3b00",
+      "blobSha256": "81c5c500e346a0e58d226ad7655068b71d187938134b91021d909a3dd61c3b00",
+      "currentSha256": "81c5c500e346a0e58d226ad7655068b71d187938134b91021d909a3dd61c3b00",
+      "receiptEqualsBlob": true,
+      "currentEqualsReceipt": true
+    },
+    {
+      "owner": "T8",
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "path": "audits/midas-t8-20261012/authenticated-998299f/extension-initial-webkit-PAPER_CLOSE_RECEIPT_MISSING_USER_ID-failure.png",
+      "declaredSha256": "d167dc0a11ffe65d85ca8129733bf313bb39ca5aa2222d75aed7edbc4fb07bca",
+      "blobSha256": "d167dc0a11ffe65d85ca8129733bf313bb39ca5aa2222d75aed7edbc4fb07bca",
+      "currentSha256": "d167dc0a11ffe65d85ca8129733bf313bb39ca5aa2222d75aed7edbc4fb07bca",
+      "receiptEqualsBlob": true,
+      "currentEqualsReceipt": true
+    },
+    {
+      "owner": "T8",
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "path": "audits/midas-t8-20261012/authenticated-998299f/extension-initial-webkit-PAPER_TIMEOUT_REAL_EXPIRY_REFRESH_RECONCILE-failure.png",
+      "declaredSha256": "3d6485872670f1245343059b6ff52050fcd6122f80213546de2eea76745517fb",
+      "blobSha256": "3d6485872670f1245343059b6ff52050fcd6122f80213546de2eea76745517fb",
+      "currentSha256": "3d6485872670f1245343059b6ff52050fcd6122f80213546de2eea76745517fb",
+      "receiptEqualsBlob": true,
+      "currentEqualsReceipt": true
+    },
+    {
+      "owner": "T8",
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "path": "audits/midas-t8-20261012/authenticated-998299f/gitnexus-detect-changes.json",
+      "declaredSha256": "fea38e3eac3f057a649edc605303fe6a1821dd92705631aae0c2918c99124030",
+      "blobSha256": "fea38e3eac3f057a649edc605303fe6a1821dd92705631aae0c2918c99124030",
+      "currentSha256": "fea38e3eac3f057a649edc605303fe6a1821dd92705631aae0c2918c99124030",
+      "receiptEqualsBlob": true,
+      "currentEqualsReceipt": true
+    },
+    {
+      "owner": "T8",
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "path": "audits/midas-t8-20261012/authenticated-998299f/historical-492.json",
+      "declaredSha256": "c444db77bd5f2661628dbde96e8a6e26aac80b5998fc0f544aba1033cf955295",
+      "blobSha256": "c444db77bd5f2661628dbde96e8a6e26aac80b5998fc0f544aba1033cf955295",
+      "currentSha256": "c444db77bd5f2661628dbde96e8a6e26aac80b5998fc0f544aba1033cf955295",
+      "receiptEqualsBlob": true,
+      "currentEqualsReceipt": true
+    },
+    {
+      "owner": "T8",
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "path": "audits/midas-t8-20261012/authenticated-998299f/mutations-initial.json",
+      "declaredSha256": "bec301e83130f79e88f7d8761e5c6ae45a8d15ece39112539b304d160cd97e8f",
+      "blobSha256": "bec301e83130f79e88f7d8761e5c6ae45a8d15ece39112539b304d160cd97e8f",
+      "currentSha256": "bec301e83130f79e88f7d8761e5c6ae45a8d15ece39112539b304d160cd97e8f",
+      "receiptEqualsBlob": true,
+      "currentEqualsReceipt": true
+    },
+    {
+      "owner": "T8",
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "path": "audits/midas-t8-20261012/authenticated-998299f/mutations-initial.log",
+      "declaredSha256": "a719f6756cba12a442584b1d4ea440ea5f16067b90687e7eaeb10a1befe0d125",
+      "blobSha256": "a719f6756cba12a442584b1d4ea440ea5f16067b90687e7eaeb10a1befe0d125",
+      "currentSha256": "a719f6756cba12a442584b1d4ea440ea5f16067b90687e7eaeb10a1befe0d125",
+      "receiptEqualsBlob": true,
+      "currentEqualsReceipt": true
+    },
+    {
+      "owner": "T8",
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "path": "audits/midas-t8-20261012/authenticated-998299f/niyama-supplement.json",
+      "declaredSha256": "cabf3fbb9f4ecc234426aa603151428de1a3c2763a1a625c84eca94462ca194a",
+      "blobSha256": "cabf3fbb9f4ecc234426aa603151428de1a3c2763a1a625c84eca94462ca194a",
+      "currentSha256": "cabf3fbb9f4ecc234426aa603151428de1a3c2763a1a625c84eca94462ca194a",
+      "receiptEqualsBlob": true,
+      "currentEqualsReceipt": true
+    },
+    {
+      "owner": "T8",
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "path": "audits/midas-t8-20261012/authenticated-998299f/owner-artifacts.json",
+      "declaredSha256": "74a65c27a380016d4001028df73b07b86d566d1aafcb8b54e34b5c2c4abe1298",
+      "blobSha256": "74a65c27a380016d4001028df73b07b86d566d1aafcb8b54e34b5c2c4abe1298",
+      "currentSha256": "74a65c27a380016d4001028df73b07b86d566d1aafcb8b54e34b5c2c4abe1298",
+      "receiptEqualsBlob": true,
+      "currentEqualsReceipt": true
+    },
+    {
+      "owner": "T8",
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "path": "audits/midas-t8-20261012/authenticated-998299f/owner-chromium-paper-390.png",
+      "declaredSha256": "d12642c5325789b02f7fc10178fe55d95a8eb32b74a10c8f44e77a9514e45730",
+      "blobSha256": "d12642c5325789b02f7fc10178fe55d95a8eb32b74a10c8f44e77a9514e45730",
+      "currentSha256": "d12642c5325789b02f7fc10178fe55d95a8eb32b74a10c8f44e77a9514e45730",
+      "receiptEqualsBlob": true,
+      "currentEqualsReceipt": true
+    },
+    {
+      "owner": "T8",
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "path": "audits/midas-t8-20261012/authenticated-998299f/owner-chromium-paper.png",
+      "declaredSha256": "bd010727ec06c2712dae690595c7085eedb04dded657187a5bee9694879a49d8",
+      "blobSha256": "bd010727ec06c2712dae690595c7085eedb04dded657187a5bee9694879a49d8",
+      "currentSha256": "bd010727ec06c2712dae690595c7085eedb04dded657187a5bee9694879a49d8",
+      "receiptEqualsBlob": true,
+      "currentEqualsReceipt": true
+    },
+    {
+      "owner": "T8",
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "path": "audits/midas-t8-20261012/authenticated-998299f/owner-chromium-positive-backtest.png",
+      "declaredSha256": "0713101db369a31eba88c98e16d90c7adb73617b5b6f3b7b9dc629037b4169c6",
+      "blobSha256": "0713101db369a31eba88c98e16d90c7adb73617b5b6f3b7b9dc629037b4169c6",
+      "currentSha256": "0713101db369a31eba88c98e16d90c7adb73617b5b6f3b7b9dc629037b4169c6",
+      "receiptEqualsBlob": true,
+      "currentEqualsReceipt": true
+    },
+    {
+      "owner": "T8",
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "path": "audits/midas-t8-20261012/authenticated-998299f/owner-next.log",
+      "declaredSha256": "b0b90ba228f13d1ee160604ae47ec789e723f79ffbef90808143843e01a3ec23",
+      "blobSha256": "b0b90ba228f13d1ee160604ae47ec789e723f79ffbef90808143843e01a3ec23",
+      "currentSha256": "b0b90ba228f13d1ee160604ae47ec789e723f79ffbef90808143843e01a3ec23",
+      "receiptEqualsBlob": true,
+      "currentEqualsReceipt": true
+    },
+    {
+      "owner": "T8",
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "path": "audits/midas-t8-20261012/authenticated-998299f/owner-report.json",
+      "declaredSha256": "fcb42a48630f5f8f5b48f469638383678d64cc3c775d4be43151878bd9c6b401",
+      "blobSha256": "fcb42a48630f5f8f5b48f469638383678d64cc3c775d4be43151878bd9c6b401",
+      "currentSha256": "fcb42a48630f5f8f5b48f469638383678d64cc3c775d4be43151878bd9c6b401",
+      "receiptEqualsBlob": true,
+      "currentEqualsReceipt": true
+    },
+    {
+      "owner": "T8",
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "path": "audits/midas-t8-20261012/authenticated-998299f/owner-requirements.json",
+      "declaredSha256": "6e896ab6b41be1f66c7b18849580e63701811e68a22bd560d3deaf01cef2b8bc",
+      "blobSha256": "6e896ab6b41be1f66c7b18849580e63701811e68a22bd560d3deaf01cef2b8bc",
+      "currentSha256": "6e896ab6b41be1f66c7b18849580e63701811e68a22bd560d3deaf01cef2b8bc",
+      "receiptEqualsBlob": true,
+      "currentEqualsReceipt": true
+    },
+    {
+      "owner": "T8",
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "path": "audits/midas-t8-20261012/authenticated-998299f/owner-webkit-paper-390.png",
+      "declaredSha256": "97bd2bc67ebde7853abf60dd45f92d95d3c2ba89e9a08d638ad1fe3f7c8e09bc",
+      "blobSha256": "97bd2bc67ebde7853abf60dd45f92d95d3c2ba89e9a08d638ad1fe3f7c8e09bc",
+      "currentSha256": "97bd2bc67ebde7853abf60dd45f92d95d3c2ba89e9a08d638ad1fe3f7c8e09bc",
+      "receiptEqualsBlob": true,
+      "currentEqualsReceipt": true
+    },
+    {
+      "owner": "T8",
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "path": "audits/midas-t8-20261012/authenticated-998299f/owner-webkit-paper.png",
+      "declaredSha256": "fbe143e7d71e361db4a086e0b2a11151fc4a584909f6cce5820bc4bdf7acd233",
+      "blobSha256": "fbe143e7d71e361db4a086e0b2a11151fc4a584909f6cce5820bc4bdf7acd233",
+      "currentSha256": "fbe143e7d71e361db4a086e0b2a11151fc4a584909f6cce5820bc4bdf7acd233",
+      "receiptEqualsBlob": true,
+      "currentEqualsReceipt": true
+    },
+    {
+      "owner": "T8",
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "path": "audits/midas-t8-20261012/authenticated-998299f/owner-webkit-positive-backtest.png",
+      "declaredSha256": "1b8129e6272fa3934ba9035862bd3a01fbf1abf4f6efc819a42178434c7956b9",
+      "blobSha256": "1b8129e6272fa3934ba9035862bd3a01fbf1abf4f6efc819a42178434c7956b9",
+      "currentSha256": "1b8129e6272fa3934ba9035862bd3a01fbf1abf4f6efc819a42178434c7956b9",
+      "receiptEqualsBlob": true,
+      "currentEqualsReceipt": true
+    },
+    {
+      "owner": "T8",
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "path": "audits/midas-t8-20261012/authenticated-998299f/performance.json",
+      "declaredSha256": "b695ff109c2c052c94ec461ae00ae3b1e30768ba683af1879642748fb4b06de8",
+      "blobSha256": "b695ff109c2c052c94ec461ae00ae3b1e30768ba683af1879642748fb4b06de8",
+      "currentSha256": "b695ff109c2c052c94ec461ae00ae3b1e30768ba683af1879642748fb4b06de8",
+      "receiptEqualsBlob": true,
+      "currentEqualsReceipt": true
+    },
+    {
+      "owner": "T8",
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "path": "audits/midas-t8-20261012/authenticated-998299f/postflight.json",
+      "declaredSha256": "451c102c680f62b111f50f09abbb6977ac6f258edc94f8db89cd7ea79a332124",
+      "blobSha256": "451c102c680f62b111f50f09abbb6977ac6f258edc94f8db89cd7ea79a332124",
+      "currentSha256": "451c102c680f62b111f50f09abbb6977ac6f258edc94f8db89cd7ea79a332124",
+      "receiptEqualsBlob": true,
+      "currentEqualsReceipt": true
+    },
+    {
+      "owner": "T8",
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "path": "audits/midas-t8-20261012/authenticated-998299f/preflight.json",
+      "declaredSha256": "1855d9538521ba1cf99b3cb79c1ffb5e7749b223d5122bd1bc7c778c27305120",
+      "blobSha256": "1855d9538521ba1cf99b3cb79c1ffb5e7749b223d5122bd1bc7c778c27305120",
+      "currentSha256": "1855d9538521ba1cf99b3cb79c1ffb5e7749b223d5122bd1bc7c778c27305120",
+      "receiptEqualsBlob": true,
+      "currentEqualsReceipt": true
+    },
+    {
+      "owner": "T8",
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "path": "audits/midas-t8-20261012/authenticated-998299f/public-990.json",
+      "declaredSha256": "2658fde31b650c17fd6965c1d3fb8d10731e29a706cdb3a583253deb35aad0bf",
+      "blobSha256": "2658fde31b650c17fd6965c1d3fb8d10731e29a706cdb3a583253deb35aad0bf",
+      "currentSha256": "2658fde31b650c17fd6965c1d3fb8d10731e29a706cdb3a583253deb35aad0bf",
+      "receiptEqualsBlob": true,
+      "currentEqualsReceipt": true
+    },
+    {
+      "owner": "T8",
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "path": "audits/midas-t8-20261012/authenticated-998299f/requirements-matrix.json",
+      "declaredSha256": "a9922914adde5d2a3c0218555d4ef9c742eab371815b6aee855dd02bb360771e",
+      "blobSha256": "a9922914adde5d2a3c0218555d4ef9c742eab371815b6aee855dd02bb360771e",
+      "currentSha256": "a9922914adde5d2a3c0218555d4ef9c742eab371815b6aee855dd02bb360771e",
+      "receiptEqualsBlob": true,
+      "currentEqualsReceipt": true
+    },
+    {
+      "owner": "T8",
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "path": "audits/midas-t8-20261012/authenticated-998299f/reuse.json",
+      "declaredSha256": "fa83421f2140ab2b01097473ff5e11234f36278420688ac3886d96fdb2338850",
+      "blobSha256": "fa83421f2140ab2b01097473ff5e11234f36278420688ac3886d96fdb2338850",
+      "currentSha256": "fa83421f2140ab2b01097473ff5e11234f36278420688ac3886d96fdb2338850",
+      "receiptEqualsBlob": true,
+      "currentEqualsReceipt": true
+    },
+    {
+      "owner": "T8",
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "path": "audits/midas-t8-20261012/authenticated-998299f/validation.json",
+      "declaredSha256": "e76175147c478053bf4a54356f50feba6c018cc4f7bc60d8e7f72996e9be3523",
+      "blobSha256": "e76175147c478053bf4a54356f50feba6c018cc4f7bc60d8e7f72996e9be3523",
+      "currentSha256": "e76175147c478053bf4a54356f50feba6c018cc4f7bc60d8e7f72996e9be3523",
+      "receiptEqualsBlob": true,
+      "currentEqualsReceipt": true
+    },
+    {
+      "owner": "T8",
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "path": "audits/midas-t8-20261012/authenticated-998299f/webkitExpiry-diagnostics.json",
+      "declaredSha256": "7a276a3fe42b4385f77794ec59eab0ba62a6d50b6f8a9bea21cfeae57bd7e331",
+      "blobSha256": "7a276a3fe42b4385f77794ec59eab0ba62a6d50b6f8a9bea21cfeae57bd7e331",
+      "currentSha256": "7a276a3fe42b4385f77794ec59eab0ba62a6d50b6f8a9bea21cfeae57bd7e331",
+      "receiptEqualsBlob": true,
+      "currentEqualsReceipt": true
+    },
+    {
+      "owner": "T8",
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "path": "audits/midas-t8-20261012/authenticated-998299f/webkitExpiry-diagnostics.log",
+      "declaredSha256": "71bce82ca1b430124ea67cfb99f4f399a1cbcc8d930de469670339f8ecfd7b8b",
+      "blobSha256": "71bce82ca1b430124ea67cfb99f4f399a1cbcc8d930de469670339f8ecfd7b8b",
+      "currentSha256": "71bce82ca1b430124ea67cfb99f4f399a1cbcc8d930de469670339f8ecfd7b8b",
+      "receiptEqualsBlob": true,
+      "currentEqualsReceipt": true
+    },
+    {
+      "owner": "T8",
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "path": "audits/midas-t8-20261012/candidate-998299f-extension.mjs",
+      "declaredSha256": "04a50d1bd2e35d5b6ec612129b22147c099e4bf09fe092a82bc1ac607d2ea24a",
+      "blobSha256": "04a50d1bd2e35d5b6ec612129b22147c099e4bf09fe092a82bc1ac607d2ea24a",
+      "currentSha256": "04a50d1bd2e35d5b6ec612129b22147c099e4bf09fe092a82bc1ac607d2ea24a",
+      "receiptEqualsBlob": true,
+      "currentEqualsReceipt": true
+    },
+    {
+      "owner": "T8",
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "path": "audits/midas-t8-20261012/candidate-998299f-loader.mjs",
+      "declaredSha256": "93c784318928bcfd6a54a09ca51bdd46a9efe62d61ab9065cba72a6a3e3707f0",
+      "blobSha256": "93c784318928bcfd6a54a09ca51bdd46a9efe62d61ab9065cba72a6a3e3707f0",
+      "currentSha256": "93c784318928bcfd6a54a09ca51bdd46a9efe62d61ab9065cba72a6a3e3707f0",
+      "receiptEqualsBlob": true,
+      "currentEqualsReceipt": true
+    },
+    {
+      "owner": "T8",
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "path": "audits/midas-t8-20261012/candidate-998299f.py",
+      "declaredSha256": "238547ab149cb1532cad7d7719b269b2606f1495aebb576f8d700708e870fea7",
+      "blobSha256": "238547ab149cb1532cad7d7719b269b2606f1495aebb576f8d700708e870fea7",
+      "currentSha256": "238547ab149cb1532cad7d7719b269b2606f1495aebb576f8d700708e870fea7",
+      "receiptEqualsBlob": true,
+      "currentEqualsReceipt": true
+    },
+    {
+      "owner": "T8",
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "path": "audits/midas-t8-20261012/reconcile-998299f.py",
+      "declaredSha256": "d2940e0d6d1428811e6d8af000d68e4a53d719299503991fda4ac413344c3946",
+      "blobSha256": "d2940e0d6d1428811e6d8af000d68e4a53d719299503991fda4ac413344c3946",
+      "currentSha256": "d2940e0d6d1428811e6d8af000d68e4a53d719299503991fda4ac413344c3946",
+      "receiptEqualsBlob": true,
+      "currentEqualsReceipt": true
+    }
+  ],
+  "mutableGateObservations": [
+    {
+      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t1-20261012/integrated-gates/2026-10-13T23-09-32-843Z-authFixtures.json",
+      "sha256": "5c68a5be8088d27fa92162803b20fa5b72034c5c09bae85cefa944d71fe7f4a9",
+      "label": "authFixtures",
+      "producer": "T1",
+      "statusReported": 0,
+      "observedHead": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "sourceDigest": "29f5335390867f873d6fc005a1aaaef66e9ce5a9fb4ba49c9ef96371b4805eb1",
+      "inputCount": 1096,
+      "finishedAt": "2026-10-13T23:09:32.940Z",
+      "independent": false,
+      "candidateSealed": false
+    },
+    {
+      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t1-20261012/integrated-gates/2026-10-13T23-09-32-036Z-historical.json",
+      "sha256": "cf859800541d2a334e37ce1dbecc119ba24aa82561ecb43e2f3ca4a400a664da",
+      "label": "historical",
+      "producer": "T1",
+      "statusReported": 0,
+      "observedHead": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "sourceDigest": "29f5335390867f873d6fc005a1aaaef66e9ce5a9fb4ba49c9ef96371b4805eb1",
+      "inputCount": 1096,
+      "finishedAt": "2026-10-13T23:09:32.357Z",
+      "independent": false,
+      "candidateSealed": false
+    },
+    {
+      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t1-20261012/integrated-gates/2026-10-13T23-06-43-423Z-lint.json",
+      "sha256": "4d1aae9444148e19a9678d5e6ab78306daca024c3e0cf2651960fef307065624",
+      "label": "lint",
+      "producer": "T1",
+      "statusReported": 0,
+      "observedHead": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "sourceDigest": "d54c11a68d2577972d4c6d435948a9b030a43c1633bd9f9d28f5383047b13a63",
+      "inputCount": 1096,
+      "finishedAt": "2026-10-13T23:06:53.552Z",
+      "independent": false,
+      "candidateSealed": false
+    },
+    {
+      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t1-20261012/integrated-gates/2026-10-13T23-09-31-835Z-niyama.json",
+      "sha256": "d277e2f88bd90a7322e353c807b99c3f75f93bbf46addd0819e96b981c7a95dc",
+      "label": "niyama",
+      "producer": "T1",
+      "statusReported": 0,
+      "observedHead": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "sourceDigest": "29f5335390867f873d6fc005a1aaaef66e9ce5a9fb4ba49c9ef96371b4805eb1",
+      "inputCount": 1096,
+      "finishedAt": "2026-10-13T23:09:31.868Z",
+      "independent": false,
+      "candidateSealed": false
+    },
+    {
+      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t1-20261012/integrated-gates/2026-10-13T23-07-31-981Z-paper.json",
+      "sha256": "8dbe039b0bb62407af3e1d02ee96235624313fa8b65c95358cda615008605262",
+      "label": "paper",
+      "producer": "T1",
+      "statusReported": 0,
+      "observedHead": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "sourceDigest": "d54c11a68d2577972d4c6d435948a9b030a43c1633bd9f9d28f5383047b13a63",
+      "inputCount": 1096,
+      "finishedAt": "2026-10-13T23:07:33.090Z",
+      "independent": false,
+      "candidateSealed": false
+    },
+    {
+      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t1-20261012/integrated-gates/2026-10-13T23-09-30-901Z-quota.json",
+      "sha256": "d406beaeecd04aeb953a243c1a7ee3a947306cc95d8f7f06edce4d1ba025592a",
+      "label": "quota",
+      "producer": "T1",
+      "statusReported": 0,
+      "observedHead": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "sourceDigest": "29f5335390867f873d6fc005a1aaaef66e9ce5a9fb4ba49c9ef96371b4805eb1",
+      "inputCount": 1096,
+      "finishedAt": "2026-10-13T23:09:31.626Z",
+      "independent": false,
+      "candidateSealed": false
+    },
+    {
+      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t1-20261012/integrated-gates/2026-10-13T23-02-53-141Z-react.json",
+      "sha256": "412d15bc61ea989ec55ebee09516b163ecd00b203e0e49426734cc88e03e154e",
+      "label": "react",
+      "producer": "T1",
+      "statusReported": 0,
+      "observedHead": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "sourceDigest": "228c487703ceb76432429560e08674deb92fec12fd6f70dedaac0ae4aef4c0b2",
+      "inputCount": 1096,
+      "finishedAt": "2026-10-13T23:02:57.711Z",
+      "independent": false,
+      "candidateSealed": false
+    },
+    {
+      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t1-20261012/integrated-gates/2026-10-13T23-09-32-572Z-serviceWorker.json",
+      "sha256": "0601a555dcb160422a2c7ebcf80e3aa440609617848a5fe08b54a1eb522654f1",
+      "label": "serviceWorker",
+      "producer": "T1",
+      "statusReported": 0,
+      "observedHead": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "sourceDigest": "29f5335390867f873d6fc005a1aaaef66e9ce5a9fb4ba49c9ef96371b4805eb1",
+      "inputCount": 1096,
+      "finishedAt": "2026-10-13T23:09:32.654Z",
+      "independent": false,
+      "candidateSealed": false
+    },
+    {
+      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t1-20261012/integrated-gates/2026-10-13T23-06-21-224Z-typecheck.json",
+      "sha256": "fb70fee3a30b2608c5575e39ff39d33ea45a192581e7593fe60578c6fde1e9b9",
+      "label": "typecheck",
+      "producer": "T1",
+      "statusReported": 0,
+      "observedHead": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "sourceDigest": "d54c11a68d2577972d4c6d435948a9b030a43c1633bd9f9d28f5383047b13a63",
+      "inputCount": 1096,
+      "finishedAt": "2026-10-13T23:06:27.505Z",
+      "independent": false,
+      "candidateSealed": false
+    },
+    {
+      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t1-20261012/integrated-gates/2026-10-13T23-07-06-565Z-unit.json",
+      "sha256": "5e20eb9a77b0784eb7b8df0e70390973b8487ecf0ce8dd88880578609656ba37",
+      "label": "unit",
+      "producer": "T1",
+      "statusReported": 0,
+      "observedHead": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "sourceDigest": "d54c11a68d2577972d4c6d435948a9b030a43c1633bd9f9d28f5383047b13a63",
+      "inputCount": 1096,
+      "finishedAt": "2026-10-13T23:07:22.658Z",
+      "independent": false,
+      "candidateSealed": false
+    }
+  ],
+  "limits": "Committed blobs are baselines/contracts. Mutable copies and producer reports are not independent final-candidate execution evidence.",
+  "receipt": {
+    "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t1-20261012/finalization-20261014/receipt.json",
+    "exists": true,
+    "realpath": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t1-20261012/finalization-20261014/receipt.json",
+    "size": 41815,
+    "executable": false,
+    "sha256": "70eb5bb270cbff779bd9257b8e96c5c2ff1474155281199ba31c88784aa42ba3"
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "base": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+  "timestamp": "2026-10-13T23:42:37.073Z",
+  "node": "v24.21.0",
+  "platform": "darwin",
+  "arch": "arm64",
+  "typescript": "5.9.3",
+  "environment": "env -i PATH=/usr/bin:/bin; synthetic VM and HTTP fixtures",
+  "scratch": "/private/tmp/midas-t5-whale-proof-7GYXT7",
+  "provider_live": false,
+  "real_secrets_loaded": false,
+  "candidate_modified": false,
+  "sources": {
+    "src/lib/data/whale-alert.ts": "7eba2c3a226cbfe2ce422e1eb5adbbda0b8453344e5c609ce84cd1d20d95b6d1",
+    "src/lib/data/provider-validation.ts": "7fd8f9f4eadcd83a9f678fe0b8f046435ccf05e2189917db5ff5f231efac87ec",
+    "src/lib/data/read-transport.ts": "84ac305910221b52cf0f9314e56424b4d9f002865c547c62ad930d0c3f7d698a",
+    "src/lib/data/coinpaprika.ts": "e5efdf7485bf5fbbad5f3212cd2c93ca7943049133099c4efb055b34ddf3da66",
+    "src/lib/data/dune.ts": "1b74f696522623d662dbb4d0b78a8e82938cb018dad2fc09ed1ad48cbe37e574",
+    "src/lib/data/newsapi.ts": "bb67f3bb2196d55daeb5527ddba4ec6721eab0e1e24cebbebd8bcedaaaf522ca",
+    "src/lib/data/google-trends.ts": "5daca742d461ab3ca5eaf295668ef0a2a1388ea0f36b43b54008f6475d290f27",
+    "src/lib/data/reddit.ts": "70c0f624708a0766b6690725187ca00c3231cd096616a6f66029f847ebc50414",
+    "src/lib/data/youtube.ts": "83e7809c1ec13660f4e6702a0ce7b85776e8cc1e8c45723685ea2e7601ea894d",
+    "src/lib/data/coinmarketcal.ts": "675d4f99552dc5199ab0c4c25cd60027f4d2c4649738b6fbece4e0565f1ef50c",
+    "src/lib/data/legacy-readers-boundary.test.ts": "e2d45fba85ee668bc41c2c9e4c2e0406a71c837cdb3fa7fdda6bf2416fbddd15",
+    "test/register-test-loader.mjs": "3745e5c1a4643a8704d67c24a2f83978e04b078f6cecc6e27985e2503e59b2b2",
+    "eslint.config.mjs": "74622e3093d766e76bafbd057f191ef2817e22cfb7cdafb783512ba0d60fef7f"
+  },
+  "checks": [
+    {
+      "name": "patch applies to exact committed blobs",
+      "pass": true
+    },
+    {
+      "name": "guard absent, default/zero/custom threshold",
+      "pass": true,
+      "credential_reads": 0,
+      "fetch_calls": 0
+    },
+    {
+      "name": "guard empty, default/zero/custom threshold",
+      "pass": true,
+      "credential_reads": 0,
+      "fetch_calls": 0
+    },
+    {
+      "name": "guard placeholder, default/zero/custom threshold",
+      "pass": true,
+      "credential_reads": 0,
+      "fetch_calls": 0
+    },
+    {
+      "name": "guard synthetic, default/zero/custom threshold",
+      "pass": true,
+      "credential_reads": 0,
+      "fetch_calls": 0
+    },
+    {
+      "name": "32 concurrent reads refuse; invalid thresholds preserve validation",
+      "pass": true,
+      "credential_reads": 0,
+      "fetch_calls": 0
+    },
+    {
+      "name": "affected adjacent legacy test file under HTTP/cache mocks",
+      "command": [
+        "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+        "--experimental-strip-types",
+        "--experimental-test-module-mocks",
+        "--import",
+        "./deny-network.mjs",
+        "--import",
+        "./test/register-test-loader.mjs",
+        "--test",
+        "--test-concurrency=1",
+        "--test-reporter=tap",
+        "src/lib/data/legacy-readers-boundary.test.ts"
+      ],
+      "exit_code": 0,
+      "counts": {
+        "tests": 14,
+        "pass": 14,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "name": "focused TypeScript program: changed files and imported data modules",
+      "pass": true
+    },
+    {
+      "name": "focused lint, committed config with existing local dependencies",
+      "pass": true
+    }
+  ],
+  "red": {
+    "expected_guard_oracle_failure": true,
+    "original_returned_empty_success": true,
+    "credential_reads": 1,
+    "fetch_calls": 1,
+    "note": "Controlled HTTP response only; no provider contact"
+  },
+  "guarded_read_cases": 44,
+  "typecheck": [],
+  "lint": [
+    {
+      "file": "<scratch>/src/lib/data/whale-alert.ts",
+      "errors": 0,
+      "warnings": 0,
+      "messages": []
+    },
+    {
+      "file": "<scratch>/src/lib/data/legacy-readers-boundary.test.ts",
+      "errors": 0,
+      "warnings": 0,
+      "messages": []
+    }
+  ],
+  "dependencies": {
+    "typescript": {
+      "manifest": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/typescript/package.json",
+      "sha256": "822ef7ca6452205657b6288b066481ecf508bfbf43455d715cf7d3ec457561e6"
+    },
+    "eslint": {
+      "manifest": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/eslint/package.json",
+      "sha256": "361210aa42b55fd814c48a01e3724559ec6f0f3e1c021d0f8aa2e8b00276060e"
+    },
+    "@types/node": {
+      "manifest": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/@types/node/package.json",
+      "sha256": "30af579da31ec3b497b9405bed1592a8c041f15c8e25db3a010e3c67f765ab41"
+    },
+    "eslint-config-next": {
+      "manifest": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/eslint-config-next/package.json",
+      "sha256": "64a4543b6f34494861b93405ec4bb43166d0b910d7a171951550ebb85d978f28"
+    },
+    "@purama/eslint-config": {
+      "manifest": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/@purama/eslint-config/package.json",
+      "sha256": "6aae62a1b893d3c69181297bde54b0b343616b30439d2e3c0f1f204b08f94382"
+    }
+  },
+  "duration_scope": "Light isolated proof only; no application build or integrated provider qualification",
+  "pass": true
+}

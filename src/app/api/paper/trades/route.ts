@@ -1,7 +1,7 @@
 import { readPaperTrades, recordedError, RECORDED_CACHE } from '@/lib/trading/recorded-performance';
 import { paperHistoryResponse, recordedPagination } from '@/lib/trading/recorded-report';
 import { NextResponse } from 'next/server';
-import { createServerClient } from '@supabase/ssr';
+import { createReadOnlyServerClient as createServerClient } from '@/lib/supabase/request-client';
 import { cookies } from 'next/headers';
 import { z } from 'zod';
 import { checkRateLimit } from '@/lib/utils/rate-limiter';

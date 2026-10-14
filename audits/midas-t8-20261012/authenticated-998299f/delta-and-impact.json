@@ -1,0 +1,46 @@
+{
+  "at": "2026-10-13T20:16:30.524918+00:00",
+  "base": "626a02c065a9d675130a9075d64363fb38e76d90",
+  "candidate": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+  "functionalChangedPaths": [
+    "src/app/dashboard/paper/page.tsx",
+    "src/app/dashboard/paper/paper-close-receipt.ts",
+    "src/app/dashboard/paper/paper-ui.test.tsx",
+    "src/app/login/page.tsx",
+    "tests/authenticated/browser-acceptance.mjs",
+    "tests/authenticated/critical-journeys.mjs",
+    "tests/authenticated/incomplete-close-regression.mjs"
+  ],
+  "qaOnlyAdaptations": [
+    "runner exact SHA/output/reference manifest",
+    "loader exact new own extension",
+    "extension keeps native SW in mutation focus; adds three missing-field receipts and complete close SQL/export oracle; observes console and captures screenshots",
+    "reconciliation reads nine new gate manifests with zero differences"
+  ],
+  "gitnexus": {
+    "repo": "midas-t8-qa-20261012",
+    "impactTargets": [
+      "snapshot",
+      "authenticatedExtension",
+      "artifact"
+    ],
+    "result": "UNAVAILABLE_REPOSITORY_NOT_FOUND",
+    "available": "midas-t1-20261012",
+    "boundary": "No borrowed index or claim of graph exhaustiveness. Manual import boundary: one T1 browserAcceptance import intercepted in memory; only existing owned audit files added.",
+    "correctedExportNameFollowup": {
+      "target": "browserAcceptance",
+      "result": "UNAVAILABLE_REPOSITORY_NOT_FOUND",
+      "note": "Actual export name checked after initial alias authenticatedExtension; same missing repository. No graph impact certification."
+    }
+  },
+  "scope": "No product or shared configuration edited. Historical artifacts unchanged.",
+  "webkitDiagnosticAdaptation": {
+    "at": "2026-10-13T20:21:45.867027+00:00",
+    "impactBeforeEdit": "browserAcceptance: repository not found; only T1 indexed",
+    "changes": [
+      "safe response path/status/time and failure state",
+      "explicit UI login after failed expiry to separate close assertions"
+    ],
+    "candidateModified": false
+  }
+}

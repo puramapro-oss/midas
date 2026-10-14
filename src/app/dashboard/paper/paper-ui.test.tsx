@@ -2,7 +2,7 @@ import React, { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { parsePaperSnapshot, formatPaperNumber, formatPaperDate } from './paper-view';
-const mocks = vi.hoisted(() => ({ auth: { user: { id: 'alice' } as {id:string}|null, loading: false }, success: vi.fn() }));
+const mocks = vi.hoisted(() => ({ auth: { user: { id: 'alice' } as {id:string}|null, session: { access_token: 'synthetic-a', expires_at: 4_000_000_000 }, loading: false }, success: vi.fn() }));
 vi.mock('@/hooks/useAuth', () => ({ useAuth: () => mocks.auth }));
 vi.mock('sonner', () => ({ toast: { success: mocks.success } }));
 import PaperPage from './page';
@@ -11,7 +11,9 @@ import PaperOpenForm from './PaperOpenForm';
 let root: Root, container: HTMLDivElement;
 const network = vi.fn();
 beforeEach(() => {
+  sessionStorage.clear();
   vi.clearAllMocks(); mocks.auth.user = { id: 'alice' }; mocks.auth.loading = false;
+  mocks.auth.session = { access_token: 'synthetic-a', expires_at: 4_000_000_000 };
   vi.stubGlobal('fetch', network); vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
   container = document.createElement('div'); document.body.append(container); root = createRoot(container);
 });
@@ -37,6 +39,17 @@ function closeReceipt() {
 function deferred<T>() { let resolve!: (v:T)=>void; const promise = new Promise<T>((r)=>{resolve=r;}); return { promise, resolve }; }
 
 describe('paper — états et contrat de présentation', () => {
+  it('expiration seule pendant clôture : aucune confirmation, intention conservée sans logout', async () => {
+    const pending = deferred<ReturnType<typeof reply>>();
+    network.mockResolvedValueOnce(reply(snapshot(1))).mockReturnValueOnce(pending.promise);
+    await mount(); await click('[data-testid="paper-close-one"]');
+    mocks.auth.session = { access_token: 'synthetic-a', expires_at: 1 };
+    await mount(); await act(async () => pending.resolve(reply(closeReceipt())));
+    expect(mocks.success).not.toHaveBeenCalled();
+    expect(text()).toContain('Session expirée.');
+    expect(sessionStorage.getItem('midas-paper-pending-v1:alice')).toContain('one');
+    expect(network.mock.calls.filter(call => call[1]?.method === 'POST')).toHaveLength(1);
+  });
   it.each([
     ['reçu T8 incomplet', { trade: { id: 'one', status: 'closed', closed_at: '2026-10-02T00:00:00Z' } }],
     ['propriétaire absent', { ...closeReceipt(), trade: { ...closeReceipt().trade, user_id: undefined } }],
@@ -177,14 +190,14 @@ describe('ouverture — reçu durable et identité stable', () => {
       executed_price: 100, executed_quantity: 10, fees: 1, slippage_pct: 0.1, timestamp: Date.now() };
   }
   it('ne choisit pas un stop ou objectif financier à la place de l’utilisateur', async () => {
-    await mount(<PaperOpenForm onClose={vi.fn()}/>); await submit();
+    await mount(<PaperOpenForm ownerId="alice" onClose={vi.fn()}/>); await submit();
     expect(network).not.toHaveBeenCalled(); expect(text()).toContain('Stop entre');
   });
   it('déduplique, conserve le brouillon et reprend le même UUID après 200 vide', async () => {
     const pending = deferred<ReturnType<typeof reply>>();
     const onRecorded = vi.fn();
     network.mockReturnValueOnce(pending.promise).mockImplementationOnce((_url, options) => reply(receipt(JSON.parse(options.body).operation_id)));
-    await mount(<PaperOpenForm onClose={vi.fn()} onRecorded={onRecorded}/>); await prepare();
+    await mount(<PaperOpenForm ownerId="alice" onClose={vi.fn()} onRecorded={onRecorded}/>); await prepare();
     await submit(); await submit(); expect(network).toHaveBeenCalledTimes(1);
     const first = JSON.parse(network.mock.calls[0][1].body);
     await act(async () => pending.resolve(reply({})));
@@ -197,19 +210,31 @@ describe('ouverture — reçu durable et identité stable', () => {
   });
   it('refuse un reçu pour un autre UUID', async () => {
     network.mockResolvedValue(reply(receipt('11111111-1111-4111-8111-111111111111')));
-    const onRecorded = vi.fn(); await mount(<PaperOpenForm onClose={vi.fn()} onRecorded={onRecorded}/>); await prepare(); await submit();
+    const onRecorded = vi.fn(); await mount(<PaperOpenForm ownerId="alice" onClose={vi.fn()} onRecorded={onRecorded}/>); await prepare(); await submit();
     expect(onRecorded).not.toHaveBeenCalled(); expect(text()).toContain('Ouverture non confirmée');
   });
   it('annule au changement de compte et ignore le reçu tardif', async () => {
     const pending = deferred<ReturnType<typeof reply>>(), onRecorded = vi.fn();
     network.mockReturnValue(pending.promise);
-    await mount(<PaperOpenForm key="alice" onClose={vi.fn()} onRecorded={onRecorded}/>); await prepare(); await submit();
+    await mount(<PaperOpenForm key="alice" ownerId="alice" onClose={vi.fn()} onRecorded={onRecorded}/>); await prepare(); await submit();
     const options = network.mock.calls[0][1];
-    await mount(<PaperOpenForm key="bob" onClose={vi.fn()} onRecorded={onRecorded}/>);
+    await mount(<PaperOpenForm key="bob" ownerId="bob" onClose={vi.fn()} onRecorded={onRecorded}/>);
     expect(options.signal.aborted).toBe(true);
     await act(async () => pending.resolve(reply(receipt(JSON.parse(options.body).operation_id))));
     expect(onRecorded).not.toHaveBeenCalled(); expect(text()).not.toContain('enregistrée');
     expect((container.querySelector('#paper-stop') as HTMLInputElement).value).toBe('');
+    await mount(<PaperOpenForm key="alice-restored" ownerId="alice" onClose={vi.fn()} onRecorded={onRecorded}/>);
+    expect(text()).toContain(JSON.parse(options.body).operation_id);
+    expect(network).toHaveBeenCalledTimes(1);
+    network.mockImplementationOnce((_url, retry) => reply(receipt(JSON.parse(retry.body).operation_id)));
+    await submit();
+    expect(JSON.parse(network.mock.calls[1][1].body)).toEqual(JSON.parse(options.body));
+    expect(onRecorded).toHaveBeenCalledOnce();
+  });
+  it('refuse une nouvelle mutation si la reprise locale est corrompue', async () => {
+    sessionStorage.setItem('midas-paper-pending-v1:alice', '{invalid');
+    await mount(<PaperOpenForm ownerId="alice" onClose={vi.fn()}/>); await prepare(); await submit();
+    expect(network).not.toHaveBeenCalled(); expect(text()).toContain('Reprise locale indisponible');
   });
 });
 

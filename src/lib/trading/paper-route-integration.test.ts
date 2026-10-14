@@ -13,7 +13,7 @@ function setup(result: unknown = receipt, mode = 'ok') {
   const db = { auth: { getUser: async () => ({ data: { user: mode === 'anon' ? null : { id: 'owner' } }, error: mode === 'expired' ? {} : null }) },
     from: (table: string) => { assert.equal(table, 'profiles', 'route must never directly insert trades'); return query; } };
   const route = sourceLoader({ 'next/server': { NextResponse: TestResponse }, 'next/headers': { cookies: async () => ({ getAll: () => [] }) },
-    '@supabase/ssr': { createServerClient: () => db }, '@/lib/utils/rate-limiter': { checkRateLimit: async () => ({ allowed: mode !== 'throttle' }) },
+    '@/lib/supabase/request-client': { createReadOnlyServerClient: () => db }, '@/lib/utils/rate-limiter': { checkRateLimit: async () => ({ allowed: mode !== 'throttle' }) },
     '@/lib/trading/paper-manual': { executeManualPaperTrade: async (...args: unknown[]) => { calls.push(args); if (mode === 'throw') throw new Error('PRIVATE_DB'); return result; } } })('src/app/api/paper/trades/route.ts');
   return { calls, post: (body: unknown = intent) => route.POST(new Request('https://local.test/api/paper/trades', { method: 'POST', body: JSON.stringify(body) })) };
 }

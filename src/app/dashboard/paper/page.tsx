@@ -8,22 +8,38 @@ import { Card, CardContent } from '@/components/ui/Card';
 import Badge from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { useAuth } from '@/hooks/useAuth';
+import { useManualRetryAfter } from '@/hooks/useManualRetryAfter';
 import PaperOpenForm from './PaperOpenForm';
 import PaperTradesTable from './PaperTradesTable';
 import { verifiedPaperClose } from './paper-close-receipt';
-import { formatPaperDate, formatPaperNumber, paperReadError, parsePaperSnapshot, type PaperSnapshot } from './paper-view';
+import { readPendingPaper, rememberPaperClose, forgetPaperClose } from './paper-pending';
+import { formatPaperDate, formatPaperNumber, paperReadError, parsePaperSnapshot, type PaperSnapshot, type PaperTrade } from './paper-view';
 
 const PAGE_SIZE = 50;
 
 export default function PaperTradingPage() {
-  const { user, loading } = useAuth();
+  const { user, session, loading } = useAuth();
+  const currentSession = useRef(session);
+  const [expiredToken, setExpiredToken] = useState<string | null>(null);
+  useEffect(() => { currentSession.current = session; }, [session]);
+  const confirmSession = useCallback(() => {
+    const current = currentSession.current;
+    // UI freshness guard only: server Auth/RLS still authorize every request.
+    // Do not confirm a delayed receipt from an expired displayed session, even
+    // when SDK timers were suspended (background tab/offline device).
+    if (!current || !current.expires_at || current.expires_at * 1000 <= Date.now()) {
+      setExpiredToken(current?.access_token ?? 'missing');
+      return false;
+    }
+    return true;
+  }, []);
   if (loading && !user) return <p role="status">Vérification de la session…</p>;
-  if (!user) return <p role="alert">Session expirée. <Link prefetch={false} href="/login" className="underline">Se reconnecter</Link></p>;
+  if (!user || expiredToken === (session?.access_token ?? 'missing')) return <p role="alert">Session expirée. <Link prefetch={false} href="/login" className="underline">Se reconnecter</Link></p>;
   // A different account must never inherit the previous account's data or draft.
-  return <PaperWorkspace key={user.id} ownerId={user.id} />;
+  return <PaperWorkspace key={user.id} ownerId={user.id} confirmSession={confirmSession} />;
 }
 
-function PaperWorkspace({ ownerId }: { ownerId: string }) {
+function PaperWorkspace({ ownerId, confirmSession }: { ownerId: string; confirmSession: () => boolean }) {
   const [snapshot, setSnapshot] = useState<PaperSnapshot | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -40,8 +56,10 @@ function PaperWorkspace({ ownerId }: { ownerId: string }) {
   const closeController = useRef<AbortController | null>(null);
   const mounted = useRef(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
+  const pendingClose = useRef(new Map<string, PaperTrade>());
+  const retryAfter = useManualRetryAfter();
 
-  const fetchTrades = useCallback(async (nextOffset = offset.current) => {
+  const fetchTrades = useCallback(async (nextOffset = offset.current, restoring = false) => {
     const request = ++generation.current;
     readController.current?.abort();
     const controller = new AbortController();
@@ -64,7 +82,14 @@ function PaperWorkspace({ ownerId }: { ownerId: string }) {
       const parsed = parsePaperSnapshot(await res.json(), nextOffset, PAGE_SIZE);
       if (request !== generation.current || !mounted.current) return;
       setSnapshot(parsed);
-      setUncertainIds((previous) => previous.filter((id) => !parsed.trades.some((trade) => trade.id === id && trade.status === 'closed')));
+      if (!restoring) {
+        for (const trade of parsed.trades) {
+          if (trade.status === 'closed' && pendingClose.current.has(trade.id)) {
+            forgetPaperClose(ownerId, trade.id); pendingClose.current.delete(trade.id);
+          }
+        }
+        setUncertainIds((previous) => previous.filter((id) => !parsed.trades.some((trade) => trade.id === id && trade.status === 'closed')));
+      }
       setStale(false);
     } catch (cause) {
       if (request !== generation.current || !mounted.current) return;
@@ -75,13 +100,24 @@ function PaperWorkspace({ ownerId }: { ownerId: string }) {
       clearTimeout(timer);
       if (mounted.current && request === generation.current) setLoading(false);
     }
-  }, []);
+  }, [ownerId]);
 
   useEffect(() => {
     mounted.current = true;
-    void fetchTrades();
+    try {
+      const saved = readPendingPaper(ownerId);
+      pendingClose.current = new Map(saved.closes.map(trade => [trade.id, trade]));
+      setUncertainIds(saved.closes.map(trade => trade.id));
+      if (saved.closes.length) setCloseError('Clôture non confirmée. Vérifie manuellement le reçu conservé pour ce compte.');
+      if (saved.open) setShowForm(true);
+    } catch {
+      setError('Reprise locale indisponible : intentions non vérifiables.');
+      setLoading(false);
+      return () => { mounted.current = false; readController.current?.abort(); closeController.current?.abort(); };
+    }
+    void fetchTrades(0, true);
     return () => { mounted.current = false; readController.current?.abort(); closeController.current?.abort(); };
-  }, [fetchTrades]);
+  }, [fetchTrades, ownerId]);
 
   useEffect(() => {
     if (!snapshot) return;
@@ -91,10 +127,15 @@ function PaperWorkspace({ ownerId }: { ownerId: string }) {
     return () => { clearTimeout(timer); document.removeEventListener('visibilitychange', onVisible); };
   }, [snapshot]);
 
-  const handleClosePosition = async (id: string) => {
-    if (closing.current || stale || !snapshot || uncertainIds.includes(id)) return;
-    const expected = snapshot.trades.find(trade => trade.id === id && trade.status === 'open');
+  const handleClosePosition = async (id: string, reconcile = false) => {
+    if (closing.current || retryAfter.blocked()) return;
+    if (!reconcile && (stale || !snapshot || uncertainIds.includes(id))) return;
+    const expected = reconcile && uncertainIds.includes(id) ? pendingClose.current.get(id)
+      : snapshot?.trades.find(trade => trade.id === id && trade.status === 'open');
     if (!expected) return;
+    try { rememberPaperClose(ownerId, expected); }
+    catch { setError('Reprise locale indisponible. Aucun POST de clôture envoyé.'); return; }
+    pendingClose.current.set(id, expected);
     closing.current = true;
     setClosingId(id);
     setCloseError(null);
@@ -103,10 +144,14 @@ function PaperWorkspace({ ownerId }: { ownerId: string }) {
     const timer = setTimeout(() => controller.abort(), 20_000);
     try {
       const res = await fetch(`/api/paper/trades/${encodeURIComponent(id)}/close`, { method: 'POST', signal: controller.signal });
+      if (mounted.current) retryAfter.observe(res);
       if (!res.ok) throw new Error('unconfirmed');
       const json = await res.json();
       if (!verifiedPaperClose(json, ownerId, expected)) throw new Error('unconfirmed');
-      if (!mounted.current) return;
+      if (!mounted.current || !confirmSession()) return;
+      forgetPaperClose(ownerId, id);
+      pendingClose.current.delete(id);
+      setUncertainIds(previous => previous.filter(value => value !== id));
       toast.success('Clôture simulée confirmée. Actualisation de l’historique…');
       await fetchTrades();
     } catch {
@@ -114,7 +159,7 @@ function PaperWorkspace({ ownerId }: { ownerId: string }) {
       ++generation.current;
       readController.current?.abort();
       setLoading(false);
-      setUncertainIds((previous) => [...previous, id]);
+      setUncertainIds((previous) => [...new Set([...previous, id])]);
       setCloseError('Clôture non confirmée. Actualise l’historique pour vérifier son état avant toute autre action. Aucun P&L de clôture n’est confirmé.');
       setSnapshot(null);
     } finally {
@@ -130,7 +175,7 @@ function PaperWorkspace({ ownerId }: { ownerId: string }) {
   const closeForm = () => { setShowForm(false); toggleRef.current?.focus(); };
 
   return (
-    <div className="space-y-6 min-w-0" data-testid="paper-page">
+    <div className="space-y-6 min-w-0" data-testid="paper-page" data-retry-delay={retryAfter.retry?.delay ?? ''} data-retry-not-before={retryAfter.retry?.notBefore ?? ''} data-retry-received-at={retryAfter.retry?.receivedAt ?? ''}>
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
         <div>
           <h1 className="text-2xl md:text-3xl font-bold text-white flex items-center gap-3"><FlaskConical className="text-purple-400" />Paper Trading</h1>
@@ -148,15 +193,18 @@ function PaperWorkspace({ ownerId }: { ownerId: string }) {
         </div>
       </div>
       <div id="paper-form-panel" hidden={!showForm}>
-        <PaperOpenForm onClose={closeForm} onRecorded={() => { void fetchTrades(0); }} />
+        <PaperOpenForm ownerId={ownerId} onClose={closeForm} confirmSession={confirmSession} onRecorded={() => { void fetchTrades(0); }} />
       </div>
       {(error || actionError) && <div role="alert" className="flex items-start gap-3 p-4 rounded-xl border border-amber-500/30 bg-amber-500/5 text-sm text-amber-100">
         <AlertCircle className="size-5 shrink-0" /><div>{error || actionError}
           {sessionExpired && <Link prefetch={false} href="/login" className="block underline mt-2">Se reconnecter</Link>}
         </div>
       </div>}
+      {uncertainIds.map(id => <Button key={id} variant="secondary" disabled={closingId !== null || retryAfter.waiting}
+        data-testid={'paper-reconcile-' + id} onClick={() => void handleClosePosition(id, true)}>Vérifier cette clôture</Button>)}
+      {retryAfter.waiting && <p role="status" className="text-sm text-amber-200">Limite temporaire. Patiente avant de vérifier manuellement. Aucune relance automatique.</p>}
       {stale && <p role="status" className="text-sm text-amber-200">Données potentiellement périmées. Actualise avant de clôturer une position.</p>}
-      <div className="grid grid-cols-1 min-[360px]:grid-cols-2 xl:grid-cols-4 gap-4" aria-busy={loading}>
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4" aria-busy={loading}>
         <Card><CardContent className="p-5">
           <div className="flex gap-2 text-white/60 text-xs uppercase"><Activity className="size-4" />Positions</div>
           <div className="mt-2 text-2xl font-bold break-words" data-testid="paper-stat-total">{stats?.total ?? '—'}</div>
@@ -169,8 +217,8 @@ function PaperWorkspace({ ownerId }: { ownerId: string }) {
         </CardContent></Card>
         <Card><CardContent className="p-5">
           <div className="flex gap-2 text-white/60 text-xs uppercase"><Trophy className="size-4" />P&L net réalisé</div>
-          <div className={`mt-2 text-xl font-bold break-words ${stats && stats.totalPnl < 0 ? 'text-red-400' : 'text-white'}`} data-testid="paper-stat-pnl">
-            {stats ? `${formatPaperNumber(stats.totalPnl, true)} USDT` : '—'}
+          <div className={`mt-2 text-base sm:text-xl font-bold flex flex-wrap items-baseline gap-x-1 ${stats && stats.totalPnl < 0 ? 'text-red-400' : 'text-white'}`} data-testid="paper-stat-pnl">
+            {stats ? <><span className="whitespace-nowrap tabular-nums">{formatPaperNumber(stats.totalPnl, true)}</span>{' '}<span>USDT</span></> : '—'}
           </div>
           <p className="text-xs text-white/60 mt-1">{stats ? `Frais de clôtures déjà inclus : ${formatPaperNumber(stats.totalFees)} USDT` : 'Montant indisponible'}</p>
         </CardContent></Card>

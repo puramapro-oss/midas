@@ -26,7 +26,7 @@ export function responseBarrier() {
       return { held, release };
     },
     intercept(request, response, upstream, headers) {
-      if (request.url === '/api/backtest/run' && request.method === 'POST') requests.push({ path: request.url, method: request.method, at: new Date().toISOString() });
+      if ((request.url === '/api/backtest/run' || request.url.startsWith('/api/paper/trades')) && request.method === 'POST') requests.push({ path: request.url, method: request.method, at: new Date().toISOString() });
       if (!armed || request.method !== armed.method || request.url !== armed.pathname) return false;
       const entry = armed; armed = undefined;
       const chunks = []; let size = 0;
