@@ -18,7 +18,9 @@ export const binanceCredentialsSchema = z.object({
 export type BinanceCredentials = z.infer<typeof binanceCredentialsSchema>;
 
 export const metaApiCredentialsSchema = z.object({
-  token: z.string().min(10, 'Token MetaApi trop court').max(1024).trim(),
+  // MetaApi access tokens are JWTs and can legitimately exceed 2 KiB. Keep a
+  // finite upper bound for input hardening without rejecting provider tokens.
+  token: z.string().min(10, 'Token MetaApi trop court').max(4096).trim(),
   accountId: z.string().min(1, 'accountId MetaApi requis').trim(),
   region: z.string().min(1).max(32).default('sandbox'),
 });

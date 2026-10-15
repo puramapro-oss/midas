@@ -17,6 +17,15 @@ test('valid metaapi credentials parse with sandbox region default', () => {
   assert.equal(creds.region, 'sandbox');
 });
 
+test('metaapi credentials accept provider-sized tokens but retain a finite bound', () => {
+  assert.equal(validateCredentials('metaapi', {
+    token: 'x'.repeat(4096), accountId: 'acc-1',
+  }).token.length, 4096);
+  assert.throws(() => validateCredentials('metaapi', {
+    token: 'x'.repeat(4097), accountId: 'acc-1',
+  }), BrokerValidationError);
+});
+
 test('metaapi credentials reject a missing accountId', () => {
   assert.throws(() => validateCredentials('metaapi', { token: 'x'.repeat(20), accountId: '' }), BrokerValidationError);
 });
