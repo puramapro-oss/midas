@@ -34,6 +34,7 @@ async function cycle() {
   if (consecutiveFailures >= 3) process.exit(1);
 }
 
-await cycle();
-setInterval(cycle, intervalMs).unref();
-await new Promise(() => {});
+while (true) {
+  await cycle();
+  await new Promise(resolve => setTimeout(resolve, intervalMs));
+}
