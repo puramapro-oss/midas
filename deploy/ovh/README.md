@@ -180,3 +180,8 @@ positives et être approuvées séparément pour les préfixes `MIDAS_KRAKEN_RIS
 invalide ou copiée implicitement depuis l'autre fournisseur rend le profil indisponible. Ces variables
 préparent les plafonds seulement : elles ne remplacent ni D2/NIYAMA, ni le kill switch, ni
 `LIVE_TRADING_ENABLED=false`, et ne constituent pas une autorisation d'ordre.
+
+Le Compose de staging fixe des plafonds conservateurs dédiés aux recettes sans argent réel. Ils rendent
+la sauvegarde des préférences Kraken et Vantage testable tout en laissant chaque propriétaire choisir une
+valeur exacte inférieure ou égale. Ces nombres ne doivent jamais être recopiés comme décision de risque de
+production : le coffre et le déploiement de production conservent leur approbation séparée obligatoire.
