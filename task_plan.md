@@ -3,11 +3,12 @@
 ## État courant — finalisation Kraken/Valkey, Binance désactivé
 
 - [x] Retirer Binance de tous les parcours runtime/readiness/UI/données actifs, garder seulement le client historique dormant et des réponses explicites `disabled`.
-- [x] Raccorder Kraken pour données publiques et GET privés balance/ordres ouverts/clos, sans mutation fournisseur ni déduction des permissions.
+- [x] Raccorder Kraken pour données publiques et GET privés balance/ordres ouverts/clos ; vérifier par `GetApiKeyInfo` les permissions sans exposer la clé ni l'allowlist et refuser tout droit fonds/retrait.
 - [x] Ajouter Valkey staging isolé, persistant, authentifié et fail-closed ; vérifier verrous atomiques, expiration, propriété des jetons, idempotence et reprise locale.
 - [x] Rejouer uniquement les gates affectées puis une gate finale : unit945+1SKIP, Vitest108, paper48, quota63, PostgreSQL14+14+1, NIYAMA, TypeScript, lint et build178 pages PASS.
-- [ ] Sceller le SHA, publier la passation exacte, transférer le release immuable et démarrer uniquement le nouveau staging MIDAS/Valkey sur loopback4620.
-- [ ] Refaire sur le nouveau SHA les GET Kraken et MetaApi, les parcours Auth/paper/backtest et les contrôles desktop/mobile ; aucune commande d'ordre.
+- [x] Sceller le delta produit local `7ef6f8d268b0e64aff6d4e61175a9254ca0fbbdf` et préparer la production immuable/Valkey privé sans la démarrer.
+- [ ] Restaurer l'accès SSH T1 à l'OVH, puis valider `docker compose config` et les GET Kraken/MetaApi sur ce SHA ; aucun ordre. Le refus SSH actuel empêche toute preuve runtime fraîche.
+- [ ] Après autorisation de déploiement distincte seulement, transférer le release immuable avec `LIVE_TRADING_ENABLED=false`, vérifier healthchecks/rollback puis rejouer les parcours affectés.
 - [ ] Activation réelle : BLOQUÉE tant que D2=A/NIYAMA n'est pas remplacé par une décision explicite, que les permissions Kraken et le credential MT4 ne sont pas confirmés humainement, que la rotation des clés n'est pas attestée et qu'une autorisation de production séparée n'est pas donnée.
 
 
