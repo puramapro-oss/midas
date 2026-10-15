@@ -108,10 +108,16 @@ export async function probeMetaApiReadonly(
     await connector.connect();
     const status = await connector.getProvisioningStatus();
     assertVantageMetaApiIdentity(status);
+    await connector.getAccountDetails();
     await connector.getPositions();
+    const historyEnd = new Date();
+    const historyStart = new Date(historyEnd.getTime() - 30 * 24 * 60 * 60 * 1000);
+    await connector.getHistory(historyStart, historyEnd, 50);
+    await connector.getMarketSnapshot('EUR/USD');
     result = {
       status: 'up', evidence: 'authenticated_read_only_get', latencyMs: Date.now() - startedAt,
-      checks: ['account', 'provisioning_identity', 'positions'],
+      checks: ['account', 'provisioning_identity', 'positions', 'history', 'eurusd_quote'],
+      permissions: { trading: 'unknown', funding: 'unknown', withdrawals: 'unknown' },
     };
   } catch {
     result = failed(startedAt, 'provider_rejected');

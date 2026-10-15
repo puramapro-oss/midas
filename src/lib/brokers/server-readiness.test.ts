@@ -28,6 +28,10 @@ function metaFetch(input: string | URL | Request): Promise<Response> {
     return Promise.resolve(Response.json({ balance: 100, equity: 101, currency: 'USD', margin: 1, freeMargin: 100 }));
   }
   if (url.endsWith('/positions')) return Promise.resolve(Response.json([]));
+  if (url.includes('/history-deals/time/')) return Promise.resolve(Response.json([]));
+  if (url.endsWith('/symbols/EURUSD/current-price')) {
+    return Promise.resolve(Response.json({ symbol: 'EURUSD', bid: 1.08, ask: 1.0802, time: new Date().toISOString() }));
+  }
   if (url.endsWith('/users/current/accounts/synthetic-account')) {
     return Promise.resolve(Response.json({ id: 'synthetic-account', name: 'MIDAS-Vantage-MT4-RO',
       server: 'VantageMarkets-Live 6', platform: 'mt4', state: 'DEPLOYED', connectionStatus: 'CONNECTED' }));
@@ -38,7 +42,8 @@ function metaFetch(input: string | URL | Request): Promise<Response> {
 test('MetaApi readiness uses authenticated GETs and returns no account values', async () => {
   const result = await probeMetaApiReadonly(metaEnvironment, metaFetch as typeof fetch);
   assert.equal(result.status, 'up');
-  assert.deepEqual(result.checks, ['account', 'provisioning_identity', 'positions']);
+  assert.deepEqual(result.checks, ['account', 'provisioning_identity', 'positions', 'history', 'eurusd_quote']);
+  assert.deepEqual(result.permissions, { trading: 'unknown', funding: 'unknown', withdrawals: 'unknown' });
   assert.equal(JSON.stringify(result).includes('synthetic-account'), false);
   assert.equal(JSON.stringify(result).includes('101'), false);
 });

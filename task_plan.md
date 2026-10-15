@@ -1,5 +1,15 @@
 # Plan T1 — priorité recette MIDAS, compléments OSIRIS différés
 
+## État courant — vérifications finales Kraken/Vantage, sans activation
+
+- [x] Enregistrer séparément la confirmation opérateur Kraken (droits Spot, WebSocket, retraits/transferts désactivés, allowlist OVH) sans la présenter comme un GET fournisseur.
+- [x] Étendre la sonde MetaApi GET-only aux informations de compte, positions, historique30j et cotation EUR/USD; garder les permissions d'exécution/fonds/retrait à `unknown`.
+- [x] Valider sous Node24 les contrôles risque L1–L9, kill-switch, fraîcheur, idempotence atomique, reprise, états inconnus et rapprochement : 145/145 PASS.
+- [x] Valider TypeScript, lint ciblé et build synthétique Next16.4.1/178 pages sans secret : PASS.
+- [x] Conserver Binance explicitement désactivé et `LIVE_TRADING_ENABLED=false`.
+- [ ] Restaurer l'identité SSH T1 sur `root@144.217.14.210`, puis exécuter la sonde GET-only du conteneur et mesurer Kraken/MetaApi depuis l'OVH; l'accès actuel est refusé avant toute commande distante.
+- [ ] Ne pas qualifier l'exécution réelle : les connecteurs de mutation actuels restent paper-only, D2=A/NIYAMA bloquent les routes réelles et aucune permission MetaApi de trading n'est prouvée sans essai démo autorisé.
+
 ## État courant — finalisation Kraken/Valkey, Binance désactivé
 
 - [x] Retirer Binance de tous les parcours runtime/readiness/UI/données actifs, garder seulement le client historique dormant et des réponses explicites `disabled`.
