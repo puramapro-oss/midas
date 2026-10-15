@@ -7,7 +7,7 @@
 - [x] Valider sous Node24 les contrôles risque L1–L9, kill-switch, fraîcheur, idempotence atomique, reprise, états inconnus et rapprochement : 145/145 PASS.
 - [x] Valider TypeScript, lint ciblé et build synthétique Next16.4.1/178 pages sans secret : PASS.
 - [x] Conserver Binance explicitement désactivé et `LIVE_TRADING_ENABLED=false`.
-- [x] Sceller le delta produit local `3c9747b39b3146d250cb268769b68383510e565d`; aucun push ni déploiement.
+- [x] Sceller le delta produit local `3c9747b765a48269b0b06ae52b0a122d30c9d0d5`; aucun push ni déploiement.
 - [ ] Restaurer l'identité SSH T1 sur `root@144.217.14.210`, puis exécuter la sonde GET-only du conteneur et mesurer Kraken/MetaApi depuis l'OVH; l'accès actuel est refusé avant toute commande distante.
 - [ ] Ne pas qualifier l'exécution réelle : les connecteurs de mutation actuels restent paper-only, D2=A/NIYAMA bloquent les routes réelles et aucune permission MetaApi de trading n'est prouvée sans essai démo autorisé.
 
