@@ -16,8 +16,10 @@ export type ProviderProbe = Readonly<{
   target?: 'testnet' | 'production';
   permissions?: Readonly<{
     trading: 'disabled' | 'enabled' | 'unknown';
+    funding: 'disabled' | 'enabled' | 'unknown';
     withdrawals: 'disabled' | 'enabled' | 'unknown';
   }>;
+  networkRestriction?: 'restricted' | 'unrestricted' | 'unknown';
 }>;
 
 export type BrokerReadiness = Readonly<{
@@ -29,7 +31,9 @@ export type BrokerReadiness = Readonly<{
 
 type ReadonlyBinanceClient = Pick<Exchange, 'fetchBalance' | 'close'>;
 type BinanceClientFactory = (options: { apiKey: string; secret: string; testnet: boolean }) => ReadonlyBinanceClient;
-type ReadonlyKrakenClient = Pick<Exchange, 'fetchBalance' | 'fetchOpenOrders' | 'fetchClosedOrders' | 'close'>;
+type ReadonlyKrakenClient = Pick<Exchange, 'fetchBalance' | 'fetchOpenOrders' | 'fetchClosedOrders' | 'close'> & {
+  privatePostGetApiKeyInfo(): Promise<unknown>;
+};
 type KrakenClientFactory = (options: { apiKey: string; secret: string; testnet: false }) => ReadonlyKrakenClient;
 
 const REQUIRED_METAAPI = ['METAAPI_TOKEN', 'METAAPI_ACCOUNT_ID', 'METAAPI_REGION'] as const;
@@ -126,13 +130,13 @@ export async function probeBinanceReadonly(
 ): Promise<ProviderProbe> {
   return {
     status: 'disabled', evidence: 'none', latencyMs: 0, checks: [], reason: 'provider_disabled',
-    permissions: { trading: 'disabled', withdrawals: 'disabled' },
+    permissions: { trading: 'disabled', funding: 'disabled', withdrawals: 'disabled' },
   };
 }
 
 export async function probeKrakenReadonly(
   environment: ServerEnvironment = process.env,
-  clientFactory: KrakenClientFactory = (options) => createExchangeClient('kraken', options),
+  clientFactory: KrakenClientFactory = (options) => createExchangeClient('kraken', options) as unknown as ReadonlyKrakenClient,
 ): Promise<ProviderProbe> {
   const startedAt = Date.now();
   const missingNames = missing(environment, REQUIRED_KRAKEN);
@@ -154,9 +158,28 @@ export async function probeKrakenReadonly(
 
   let result: ProviderProbe;
   try {
+    const keyInfoResponse = await withTimeout(client.privatePostGetApiKeyInfo(), TIMEOUT_MS);
     const balance = await withTimeout(client.fetchBalance(), TIMEOUT_MS);
     const openOrders = await withTimeout(client.fetchOpenOrders(undefined, undefined, 5), TIMEOUT_MS);
     const closedOrders = await withTimeout(client.fetchClosedOrders(undefined, undefined, 5), TIMEOUT_MS);
+    const keyInfo = keyInfoResponse && typeof keyInfoResponse === 'object' && !Array.isArray(keyInfoResponse)
+      ? keyInfoResponse as { error?: unknown; result?: unknown } : null;
+    const apiErrors = keyInfo?.error;
+    const apiKeyInfo = keyInfo?.result && typeof keyInfo.result === 'object' && !Array.isArray(keyInfo.result)
+      ? keyInfo.result as { permissions?: unknown; ipAllowlist?: unknown } : null;
+    const permissionNames = apiKeyInfo?.permissions;
+    const ipAllowlist = apiKeyInfo?.ipAllowlist;
+    const validKeyInfo = Array.isArray(apiErrors) && apiErrors.length === 0
+      && Array.isArray(permissionNames) && permissionNames.every((permission) => typeof permission === 'string')
+      && Array.isArray(ipAllowlist) && ipAllowlist.every((entry) => typeof entry === 'string');
+    const permissions = new Set(validKeyInfo ? permissionNames as string[] : []);
+    const trading = permissions.has('modify-trades') && permissions.has('close-trades') ? 'enabled' : 'disabled';
+    const withdrawals = permissions.has('withdraw-funds')
+      || permissions.has('add-withdraw-address') || permissions.has('update-withdraw-address')
+      ? 'enabled' : 'disabled';
+    const funding = permissions.has('add-funds') || permissions.has('withdraw-funds') ? 'enabled' : 'disabled';
+    const safePermissions = { trading, funding, withdrawals } as const;
+    const networkRestriction = validKeyInfo && ipAllowlist.length > 0 ? 'restricted' : 'unrestricted';
     const total = balance && typeof balance === 'object' && !Array.isArray(balance)
       ? (balance as { total?: unknown }).total : null;
     const amounts = total && typeof total === 'object' && !Array.isArray(total)
@@ -164,12 +187,17 @@ export async function probeKrakenReadonly(
     const validBalance = total !== null && typeof total === 'object' && !Array.isArray(total)
       && amounts.every((amount) => amount === undefined
         || (typeof amount === 'number' && Number.isFinite(amount) && amount >= 0));
-    result = !validBalance || !Array.isArray(openOrders) || !Array.isArray(closedOrders)
+    result = !validKeyInfo || !validBalance || !Array.isArray(openOrders) || !Array.isArray(closedOrders)
       ? failed(startedAt, 'provider_rejected', { target: 'production' })
+      : funding === 'enabled' || withdrawals === 'enabled'
+        ? failed(startedAt, 'unsafe_permissions', {
+          evidence: 'authenticated_read_only_request', target: 'production',
+          checks: ['api_key_info'], permissions: safePermissions, networkRestriction,
+        })
       : {
         status: 'up', evidence: 'authenticated_read_only_request', latencyMs: Date.now() - startedAt,
-        checks: ['account', 'open_orders', 'closed_orders'], target: 'production',
-        permissions: { trading: 'unknown', withdrawals: 'unknown' },
+        checks: ['api_key_info', 'account', 'open_orders', 'closed_orders'], target: 'production',
+        permissions: safePermissions, networkRestriction,
       };
   } catch {
     result = failed(startedAt, 'provider_rejected', { target: 'production' });

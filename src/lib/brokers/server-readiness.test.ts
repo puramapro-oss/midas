@@ -11,6 +11,9 @@ const hooks = registerHooks({ resolve(specifier, context, next) {
 } });
 process.on('exit', () => hooks.deregister());
 const { probeBinanceReadonly, probeKrakenReadonly, probeMetaApiReadonly } = await import('./server-readiness.ts');
+type TestKrakenClient = Pick<Exchange, 'fetchBalance' | 'fetchOpenOrders' | 'fetchClosedOrders' | 'close'> & {
+  privatePostGetApiKeyInfo(): Promise<unknown>;
+};
 
 const metaEnvironment = {
   METAAPI_TOKEN: 'synthetic-token-00000000',
@@ -68,7 +71,7 @@ test('Binance is disabled without constructing a client even when legacy credent
   assert.equal(constructed, false);
   assert.equal(result.status, 'disabled');
   assert.equal(result.reason, 'provider_disabled');
-  assert.deepEqual(result.permissions, { trading: 'disabled', withdrawals: 'disabled' });
+  assert.deepEqual(result.permissions, { trading: 'disabled', funding: 'disabled', withdrawals: 'disabled' });
 });
 
 test('Kraken readiness authenticates with read-only account and order-list calls only', async () => {
@@ -76,40 +79,56 @@ test('Kraken readiness authenticates with read-only account and order-list calls
   const factory = (options: { apiKey: string; secret: string; testnet: false }) => {
     assert.equal(options.testnet, false);
     return {
+      privatePostGetApiKeyInfo: async () => { calls.push('privatePostGetApiKeyInfo'); return {
+        error: [], result: {
+          apiKey: 'must-never-leave-the-probe',
+          permissions: ['query-funds', 'query-open-trades', 'query-closed-trades', 'modify-trades', 'close-trades'],
+          ipAllowlist: ['192.0.2.1/32'],
+        },
+      }; },
       fetchBalance: async () => { calls.push('fetchBalance'); return { total: { USD: 0 } }; },
       fetchOpenOrders: async () => { calls.push('fetchOpenOrders'); return []; },
       fetchClosedOrders: async () => { calls.push('fetchClosedOrders'); return []; },
       close: async () => { calls.push('close'); },
-    } as unknown as Pick<Exchange, 'fetchBalance' | 'fetchOpenOrders' | 'fetchClosedOrders' | 'close'>;
+    } as unknown as TestKrakenClient;
   };
   const result = await probeKrakenReadonly({
     KRAKEN_API_KEY: 'synthetic-api-key', KRAKEN_API_SECRET: 'synthetic-api-secret', LIVE_TRADING_ENABLED: 'false',
   }, factory);
   assert.equal(result.status, 'up');
   assert.equal(result.evidence, 'authenticated_read_only_request');
-  assert.deepEqual(result.checks, ['account', 'open_orders', 'closed_orders']);
-  assert.deepEqual(result.permissions, { trading: 'unknown', withdrawals: 'unknown' });
-  assert.deepEqual(calls, ['fetchBalance', 'fetchOpenOrders', 'fetchClosedOrders', 'close']);
+  assert.deepEqual(result.checks, ['api_key_info', 'account', 'open_orders', 'closed_orders']);
+  assert.deepEqual(result.permissions, { trading: 'enabled', funding: 'disabled', withdrawals: 'disabled' });
+  assert.equal(result.networkRestriction, 'restricted');
+  assert.equal(JSON.stringify(result).includes('must-never-leave-the-probe'), false);
+  assert.equal(JSON.stringify(result).includes('192.0.2.1'), false);
+  assert.deepEqual(calls, ['privatePostGetApiKeyInfo', 'fetchBalance', 'fetchOpenOrders', 'fetchClosedOrders', 'close']);
 });
 
 test('Kraken readiness accepts an authenticated empty balance', async () => {
   const factory = () => ({
+    privatePostGetApiKeyInfo: async () => ({ error: [], result: {
+      permissions: ['query-funds', 'query-open-trades', 'query-closed-trades'], ipAllowlist: [],
+    } }),
     fetchBalance: async () => ({ total: {} }),
     fetchOpenOrders: async () => [], fetchClosedOrders: async () => [], close: async () => undefined,
-  }) as unknown as Pick<Exchange, 'fetchBalance' | 'fetchOpenOrders' | 'fetchClosedOrders' | 'close'>;
+  }) as unknown as TestKrakenClient;
   const result = await probeKrakenReadonly({
     KRAKEN_API_KEY: 'synthetic-api-key', KRAKEN_API_SECRET: 'synthetic-api-secret', LIVE_TRADING_ENABLED: 'false',
   }, factory);
   assert.equal(result.status, 'up');
-  assert.deepEqual(result.checks, ['account', 'open_orders', 'closed_orders']);
+  assert.deepEqual(result.checks, ['api_key_info', 'account', 'open_orders', 'closed_orders']);
+  assert.deepEqual(result.permissions, { trading: 'disabled', funding: 'disabled', withdrawals: 'disabled' });
+  assert.equal(result.networkRestriction, 'unrestricted');
 });
 
 test('Kraken readiness rejects missing or malformed balance shapes', async () => {
   for (const balance of [{}, { total: { USD: Number.NaN } }, []]) {
     const factory = () => ({
+      privatePostGetApiKeyInfo: async () => ({ error: [], result: { permissions: [], ipAllowlist: [] } }),
       fetchBalance: async () => balance,
       fetchOpenOrders: async () => [], fetchClosedOrders: async () => [], close: async () => undefined,
-    }) as unknown as Pick<Exchange, 'fetchBalance' | 'fetchOpenOrders' | 'fetchClosedOrders' | 'close'>;
+    }) as unknown as TestKrakenClient;
     const result = await probeKrakenReadonly({
       KRAKEN_API_KEY: 'synthetic-api-key', KRAKEN_API_SECRET: 'synthetic-api-secret', LIVE_TRADING_ENABLED: 'false',
     }, factory);
@@ -124,12 +143,44 @@ test('Kraken readiness fails closed for missing configuration, live mode, and pr
   assert.deepEqual(missing.missing, ['KRAKEN_API_KEY', 'KRAKEN_API_SECRET']);
 
   const factory = () => ({
+    privatePostGetApiKeyInfo: async () => ({ error: [], result: { permissions: [], ipAllowlist: [] } }),
     fetchBalance: async () => { throw new Error('synthetic rejection'); },
     fetchOpenOrders: async () => [], fetchClosedOrders: async () => [], close: async () => undefined,
-  }) as unknown as Pick<Exchange, 'fetchBalance' | 'fetchOpenOrders' | 'fetchClosedOrders' | 'close'>;
+  }) as unknown as TestKrakenClient;
   const environment = {
     KRAKEN_API_KEY: 'synthetic-api-key', KRAKEN_API_SECRET: 'synthetic-api-secret', LIVE_TRADING_ENABLED: 'true',
   };
   assert.equal((await probeKrakenReadonly(environment, factory)).reason, 'invalid_configuration');
   assert.equal((await probeKrakenReadonly({ ...environment, LIVE_TRADING_ENABLED: 'false' }, factory)).reason, 'provider_rejected');
+});
+
+test('Kraken readiness fails closed when the key can move funds', async () => {
+  const factory = () => ({
+    privatePostGetApiKeyInfo: async () => ({ error: [], result: {
+      apiKey: 'must-never-leave-the-probe', permissions: ['modify-trades', 'close-trades', 'withdraw-funds'],
+      ipAllowlist: ['192.0.2.1/32'],
+    } }),
+    fetchBalance: async () => ({ total: {} }),
+    fetchOpenOrders: async () => [], fetchClosedOrders: async () => [], close: async () => undefined,
+  }) as unknown as TestKrakenClient;
+  const result = await probeKrakenReadonly({
+    KRAKEN_API_KEY: 'synthetic-api-key', KRAKEN_API_SECRET: 'synthetic-api-secret', LIVE_TRADING_ENABLED: 'false',
+  }, factory);
+  assert.equal(result.status, 'down');
+  assert.equal(result.reason, 'unsafe_permissions');
+  assert.deepEqual(result.permissions, { trading: 'enabled', funding: 'enabled', withdrawals: 'enabled' });
+  assert.equal(JSON.stringify(result).includes('must-never-leave-the-probe'), false);
+});
+
+test('Kraken readiness rejects an incomplete API-key-info receipt', async () => {
+  const factory = () => ({
+    privatePostGetApiKeyInfo: async () => ({ error: [], result: { permissions: ['query-funds'] } }),
+    fetchBalance: async () => ({ total: {} }),
+    fetchOpenOrders: async () => [], fetchClosedOrders: async () => [], close: async () => undefined,
+  }) as unknown as TestKrakenClient;
+  const result = await probeKrakenReadonly({
+    KRAKEN_API_KEY: 'synthetic-api-key', KRAKEN_API_SECRET: 'synthetic-api-secret', LIVE_TRADING_ENABLED: 'false',
+  }, factory);
+  assert.equal(result.status, 'down');
+  assert.equal(result.reason, 'provider_rejected');
 });

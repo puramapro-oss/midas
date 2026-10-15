@@ -34,6 +34,23 @@ Le futur conteneur applicatif rejoint explicitement ce réseau externe dédié a
 `SUPABASE_URL=http://kong:8000` reste interne à Docker ; son réseau applicatif et son port loopback restent
 séparés.
 
+## Production préparée, non activée
+
+`compose.yaml` est une définition hors ligne réservée à une autorisation de production ultérieure. Elle exige
+une release immuable via `MIDAS_DEPLOY_ROOT`, garde `LIVE_TRADING_ENABLED=false`, ne publie aucun port hôte et
+laisse Traefik joindre uniquement le port interne 3000. Son Valkey dédié n'est rattaché qu'au réseau privé
+`purama-midas-valkey`, conserve ses verrous en AOF et refuse les évictions. Les fichiers
+`/opt/purama/apps/midas/runtime/valkey.password` et `/opt/purama/apps/midas/runtime/valkey.acl` doivent être
+créés directement par l'opérateur avec modes `0600`, sans réutiliser les secrets du staging. La définition ne
+doit pas être démarrée tant que D2=A/NIYAMA n'a pas été remplacée par une décision explicite et que les
+permissions fournisseur n'ont pas été prouvées.
+
+Avant toute activation autorisée, sauvegarder séparément la base applicative et le volume
+`purama-midas-valkey-data`, conserver l'image du SHA précédent, valider `docker compose config --quiet`, puis
+déployer le SHA immuable avec `LIVE_TRADING_ENABLED=false`. Le retour arrière consiste à restaurer l'ancien
+`MIDAS_DEPLOY_ROOT`/tag puis, uniquement si nécessaire, les sauvegardes correspondantes. Aucun basculement du
+flag live ne fait partie de ce dépôt ni de cette procédure préparatoire.
+
 ## Validation sans déploiement
 
 ```bash
