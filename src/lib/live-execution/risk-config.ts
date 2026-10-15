@@ -9,6 +9,7 @@ const fields = {
   maxExposure: 'MAX_EXPOSURE',
   maxDailyLoss: 'MAX_DAILY_LOSS',
   maxOpenPositions: 'MAX_OPEN_POSITIONS',
+  maxLeverage: 'MAX_LEVERAGE',
   maxDataAgeMs: 'MAX_DATA_AGE_MS',
   maxSpreadBps: 'MAX_SPREAD_BPS',
   maxSlippageBps: 'MAX_SLIPPAGE_BPS',

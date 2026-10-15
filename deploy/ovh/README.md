@@ -146,9 +146,9 @@ le projet MIDAS reste obligatoire avant production.
 
 ### Limites provider obligatoires
 
-Le noyau live n'a aucune limite implicite. Les sept valeurs suivantes doivent exister, être strictement
+Le noyau live n'a aucune limite implicite. Les huit valeurs suivantes doivent exister, être strictement
 positives et être approuvées séparément pour les préfixes `MIDAS_KRAKEN_RISK_` et `MIDAS_VANTAGE_RISK_` :
-`MAX_ORDER_NOTIONAL`, `MAX_EXPOSURE`, `MAX_DAILY_LOSS`, `MAX_OPEN_POSITIONS`, `MAX_DATA_AGE_MS`,
+`MAX_ORDER_NOTIONAL`, `MAX_EXPOSURE`, `MAX_DAILY_LOSS`, `MAX_OPEN_POSITIONS`, `MAX_LEVERAGE`, `MAX_DATA_AGE_MS`,
 `MAX_SPREAD_BPS` et `MAX_SLIPPAGE_BPS`. `MAX_OPEN_POSITIONS` doit être un entier. Une valeur absente,
 invalide ou copiée implicitement depuis l'autre fournisseur rend le profil indisponible. Ces variables
 préparent les plafonds seulement : elles ne remplacent ni D2/NIYAMA, ni le kill switch, ni

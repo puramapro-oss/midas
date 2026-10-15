@@ -83,13 +83,8 @@ function SettingsSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
   // Profil state
   const [fullName, setFullName] = useState('');
 
-  // Trading state
-  const [riskProfile, setRiskProfile] = useState('moderate');
   const [defaultSl, setDefaultSl] = useState(DEFAULT_LOCAL_PREFS.defaultSl);
   const [defaultTp, setDefaultTp] = useState(DEFAULT_LOCAL_PREFS.defaultTp);
-  const [maxDailyLoss, setMaxDailyLoss] = useState(5);
-  const [autoTrade, setAutoTrade] = useState(false);
-  const [shieldActive, setShieldActive] = useState(true);
 
   // Notifications state (seuls les canaux ont une colonne DB réelle)
   const [notifEmail, setNotifEmail] = useState(true);
@@ -111,10 +106,6 @@ function SettingsSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
       hydrated.current = true;
       if (profile) {
         setFullName(profile.full_name ?? '');
-        setRiskProfile(profile.risk_profile ?? 'moderate');
-        setMaxDailyLoss(Number(profile.max_loss_daily ?? 5));
-        setAutoTrade(Boolean(profile.auto_trade_enabled));
-        setShieldActive(Boolean(profile.shield_active));
         setNotifEmail(Boolean(profile.notification_email));
         setNotifPush(Boolean(profile.notification_push));
         setNotifSms(Boolean(profile.notification_sms));
@@ -180,22 +171,7 @@ function SettingsSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
           />
         );
       case 'trading':
-        return (
-          <TradingTab
-            riskProfile={riskProfile}
-            setRiskProfile={setRiskProfile}
-            defaultSl={defaultSl}
-            setDefaultSl={setDefaultSl}
-            defaultTp={defaultTp}
-            setDefaultTp={setDefaultTp}
-            maxDailyLoss={maxDailyLoss}
-            setMaxDailyLoss={setMaxDailyLoss}
-            autoTrade={autoTrade}
-            setAutoTrade={setAutoTrade}
-            shieldActive={shieldActive}
-            setShieldActive={setShieldActive}
-          />
-        );
+        return <TradingTab />;
       case 'notifications':
         return (
           <NotificationsTab
@@ -265,9 +241,8 @@ function SettingsSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
         transition={{ duration: 0.2 }}
         className="min-w-0 rounded-2xl border border-white/[0.06] bg-white/[0.03] backdrop-blur-xl p-4 sm:p-6 [&_p]:break-words [&_h3]:break-words [&_fieldset]:min-w-0"
       >
-        {activeTab === 'trading' && <p role="status" className="mb-4 text-sm text-amber-200">Les réglages de trading et l’automatisation sont indisponibles dans ce parcours pédagogique.</p>}
         {activeTab === 'interface' && <p className="mb-4 text-sm text-white/70">Thème et langue ont leurs propres commandes. Les autres préférences sont mémorisées sur cet appareil ; leur application aux écrans n’est pas disponible.</p>}
-        <fieldset disabled={saving || !profile || activeTab === 'trading'}>{renderTabContent()}</fieldset>
+        <fieldset disabled={saving || !profile}>{renderTabContent()}</fieldset>
 
         {saveError && (
           <div

@@ -10,6 +10,7 @@ export interface LiveExecutionIntent {
   side: 'buy' | 'sell';
   type: 'market' | 'limit';
   quantity: number;
+  leverage?: number;
   limitPrice?: number;
   stopLoss: number;
   takeProfit: number;
@@ -22,6 +23,7 @@ export interface RiskContext {
   killSwitch: 'armed' | 'clear' | 'unavailable';
   killSwitchObservedAt: number;
   tradingPermission: 'enabled' | 'disabled' | 'unknown';
+  userEmergencyStop: boolean;
   withdrawalsEnabled: boolean;
   credentialProvider: LiveProvider;
   currentExposure: number;
@@ -29,7 +31,7 @@ export interface RiskContext {
   openPositions: number;
   observedSpreadBps: number;
   estimatedSlippageBps: number;
-  limits: { maxOrderNotional: number; maxExposure: number; maxDailyLoss: number; maxOpenPositions: number;
+  limits: { maxOrderNotional: number; maxExposure: number; maxDailyLoss: number; maxOpenPositions: number; maxLeverage: number;
     maxDataAgeMs: number; maxSpreadBps: number; maxSlippageBps: number };
 }
 

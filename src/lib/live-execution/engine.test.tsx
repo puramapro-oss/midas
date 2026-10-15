@@ -8,14 +8,14 @@ const intent: LiveExecutionIntent = { idempotencyKey: 'intent-00000001', ownerId
   provider: 'kraken', symbol: 'BTC/USD', side: 'buy', type: 'limit', quantity: 0.01, limitPrice: 50_000,
   stopLoss: 49_000, takeProfit: 52_000, expectedPrice: 50_000 };
 const risk: RiskContext = { now: 10_000, marketObservedAt: 9_900, killSwitch: 'clear', killSwitchObservedAt: 9_900,
-  tradingPermission: 'enabled', withdrawalsEnabled: false, credentialProvider: 'kraken', currentExposure: 0,
+  tradingPermission: 'enabled', userEmergencyStop: false, withdrawalsEnabled: false, credentialProvider: 'kraken', currentExposure: 0,
   dailyLoss: 0, openPositions: 0, observedSpreadBps: 4, estimatedSlippageBps: 5,
-  limits: { maxOrderNotional: 1_000, maxExposure: 2_000, maxDailyLoss: 200, maxOpenPositions: 3,
+  limits: { maxOrderNotional: 1_000, maxExposure: 2_000, maxDailyLoss: 200, maxOpenPositions: 3, maxLeverage: 1,
     maxDataAgeMs: 1_000, maxSpreadBps: 10, maxSlippageBps: 10 } };
 const allowed = { LIVE_TRADING_ENABLED: 'true', MIDAS_D2_DECISION: 'LIVE_APPROVED', NIYAMA_LIVE_EXECUTION: 'APPROVED',
   LIVE_TRADING_APPROVAL_REF: 'approval:test:0001', MIDAS_KRAKEN_RISK_MAX_ORDER_NOTIONAL: '1000',
   MIDAS_KRAKEN_RISK_MAX_EXPOSURE: '2000', MIDAS_KRAKEN_RISK_MAX_DAILY_LOSS: '200',
-  MIDAS_KRAKEN_RISK_MAX_OPEN_POSITIONS: '3', MIDAS_KRAKEN_RISK_MAX_DATA_AGE_MS: '1000',
+  MIDAS_KRAKEN_RISK_MAX_OPEN_POSITIONS: '3', MIDAS_KRAKEN_RISK_MAX_LEVERAGE: '1', MIDAS_KRAKEN_RISK_MAX_DATA_AGE_MS: '1000',
   MIDAS_KRAKEN_RISK_MAX_SPREAD_BPS: '10', MIDAS_KRAKEN_RISK_MAX_SLIPPAGE_BPS: '10' };
 
 function ledger(existing?: LiveExecutionRecord): LiveExecutionLedger & { mark: ReturnType<typeof vi.fn> } {
@@ -53,6 +53,7 @@ describe('live execution fail-closed kernel', () => {
   it.each([
     [{ ...risk, killSwitch: 'unavailable' as const }, 'KILL_SWITCH_NOT_CLEAR'],
     [{ ...risk, tradingPermission: 'unknown' as const }, 'TRADING_PERMISSION_NOT_CONFIRMED'],
+    [{ ...risk, userEmergencyStop: true }, 'USER_EMERGENCY_STOP_ACTIVE'],
     [{ ...risk, withdrawalsEnabled: true }, 'WITHDRAWAL_PERMISSION_FORBIDDEN'],
     [{ ...risk, marketObservedAt: 1 }, 'MARKET_DATA_STALE'],
     [{ ...risk, currentExposure: 1_900 }, 'MAX_EXPOSURE_EXCEEDED'],
@@ -63,6 +64,13 @@ describe('live execution fail-closed kernel', () => {
     const submit = vi.fn();
     const result = await executeLiveIntent({ intent, risk: unsafe, ledger: ledger(), adapter: { submit, reconcile: vi.fn() }, environment: allowed });
     expect(result.reason).toBe(reason); expect(submit).not.toHaveBeenCalled();
+  });
+
+  it('rejects leverage above the account and provider ceiling before provider access', async () => {
+    const submit = vi.fn();
+    const result = await executeLiveIntent({ intent: { ...intent, leverage: 2 }, risk, ledger: ledger(),
+      adapter: { submit, reconcile: vi.fn() }, environment: allowed });
+    expect(result.reason).toBe('MAX_LEVERAGE_EXCEEDED'); expect(submit).not.toHaveBeenCalled();
   });
 
   it('never resubmits a duplicate uncertain intent and reconciles it instead', async () => {
@@ -120,6 +128,7 @@ describe('provider-specific risk configuration', () => {
   const configured = (prefix: string) => ({
     [`${prefix}MAX_ORDER_NOTIONAL`]: '100', [`${prefix}MAX_EXPOSURE`]: '300',
     [`${prefix}MAX_DAILY_LOSS`]: '25', [`${prefix}MAX_OPEN_POSITIONS`]: '2',
+    [`${prefix}MAX_LEVERAGE`]: '1',
     [`${prefix}MAX_DATA_AGE_MS`]: '5000', [`${prefix}MAX_SPREAD_BPS`]: '8',
     [`${prefix}MAX_SLIPPAGE_BPS`]: '10',
   });

@@ -75,8 +75,10 @@ describe('paramètres — sauvegarde réelle et identité',()=>{
   it('un refetch ne remplace pas les saisies et une déconnexion les retire',async()=>{
     await mount(<SettingsPage/>);await input('[data-testid="settings-name-input"]','Brouillon');mocks.auth.profile={...mocks.auth.profile,full_name:'Ancienne valeur serveur'};await mount(<SettingsPage/>);expect((container.querySelector('[data-testid="settings-name-input"]') as HTMLInputElement).value).toBe('Brouillon');mocks.auth.user=null;await mount(<SettingsPage/>);expect(text()).not.toContain('Brouillon');expect(text()).toContain('Session expirée');
   });
-  it('les réglages financiers sont inactifs et accessibles aux flèches',async()=>{
-    await mount(<SettingsPage/>);const tab=container.querySelector('[role="tab"]') as HTMLButtonElement;tab.focus();await act(async()=>tab.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true})));expect(text()).toContain('indisponibles dans ce parcours');expect(container.querySelector('fieldset')?.disabled).toBe(true);expect(container.querySelector('[data-testid="settings-save-button"]')).toBeNull();expect(document.activeElement?.textContent).toBe('Trading');
+  it('charge les plafonds par fournisseur sans inventer de réglages financiers',async()=>{
+    network.mockResolvedValue(reply({configured:true,ceilings:{maxOrderNotional:100,maxExposure:500,maxDailyLoss:50,maxOpenPositions:3,maxLeverage:1,maxDataAgeMs:5000,maxSpreadBps:10,maxSlippageBps:10},settings:null,liveTradingEnabled:false}));
+    await mount(<SettingsPage/>);const tab=container.querySelector('[role="tab"]') as HTMLButtonElement;tab.focus();await act(async()=>tab.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true})));await act(async()=>{});
+    expect(network).toHaveBeenCalledWith('/api/risk-settings?provider=kraken',expect.objectContaining({cache:'no-store'}));expect(container.querySelector('fieldset')?.disabled).toBe(false);expect((container.querySelector('[data-testid="risk-maxOrderNotional"]') as HTMLInputElement).value).toBe('');expect((container.querySelector('[data-testid="risk-settings-save"]') as HTMLButtonElement).disabled).toBe(true);expect(document.activeElement?.textContent).toBe('Trading');
   });
 });
 

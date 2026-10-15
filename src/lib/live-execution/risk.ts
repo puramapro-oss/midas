@@ -4,14 +4,16 @@ export function assertLiveRisk(intent: LiveExecutionIntent, risk: RiskContext): 
   if (intent.ownerId !== intent.credentialOwnerId) throw new Error('CREDENTIAL_OWNER_MISMATCH');
   if (intent.provider !== risk.credentialProvider) throw new Error('CREDENTIAL_PROVIDER_MISMATCH');
   if (risk.killSwitch !== 'clear') throw new Error('KILL_SWITCH_NOT_CLEAR');
+  if (risk.userEmergencyStop) throw new Error('USER_EMERGENCY_STOP_ACTIVE');
   if (risk.now - risk.killSwitchObservedAt > risk.limits.maxDataAgeMs) throw new Error('KILL_SWITCH_STALE');
   if (risk.tradingPermission !== 'enabled') throw new Error('TRADING_PERMISSION_NOT_CONFIRMED');
   if (risk.withdrawalsEnabled) throw new Error('WITHDRAWAL_PERMISSION_FORBIDDEN');
   if (risk.now - risk.marketObservedAt > risk.limits.maxDataAgeMs) throw new Error('MARKET_DATA_STALE');
-  const numbers = [intent.quantity, intent.expectedPrice, intent.stopLoss, intent.takeProfit,
+  const leverage = intent.leverage ?? 1;
+  const numbers = [intent.quantity, leverage, intent.expectedPrice, intent.stopLoss, intent.takeProfit,
     risk.currentExposure, risk.dailyLoss, risk.observedSpreadBps, risk.estimatedSlippageBps,
     ...Object.values(risk.limits)];
-  if (numbers.some(value => !Number.isFinite(value) || value < 0) || intent.quantity <= 0 || intent.expectedPrice <= 0) {
+  if (numbers.some(value => !Number.isFinite(value) || value < 0) || intent.quantity <= 0 || leverage <= 0 || intent.expectedPrice <= 0) {
     throw new Error('INVALID_RISK_INPUT');
   }
   if (intent.type === 'limit' && (!intent.limitPrice || !Number.isFinite(intent.limitPrice) || intent.limitPrice <= 0)) {
@@ -24,6 +26,7 @@ export function assertLiveRisk(intent: LiveExecutionIntent, risk: RiskContext): 
     throw new Error('INVALID_PROTECTION_LEVELS');
   }
   const notional = intent.quantity * intent.expectedPrice;
+  if (leverage > risk.limits.maxLeverage) throw new Error('MAX_LEVERAGE_EXCEEDED');
   if (notional > risk.limits.maxOrderNotional) throw new Error('MAX_ORDER_NOTIONAL_EXCEEDED');
   if (risk.currentExposure + notional > risk.limits.maxExposure) throw new Error('MAX_EXPOSURE_EXCEEDED');
   if (risk.dailyLoss >= risk.limits.maxDailyLoss) throw new Error('MAX_DAILY_LOSS_REACHED');
