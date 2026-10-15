@@ -51,6 +51,10 @@ Pour le parcours par tunnels locaux, les URL par défaut sont :
 - retour applicatif autorisé par GoTrue :
   `http://127.0.0.1:4623/api/auth/callback`.
 
+Le conteneur Auth reçoit le callback non secret via
+`GOTRUE_EXTERNAL_GOOGLE_REDIRECT_URI`. Ne surcharger
+`MIDAS_GOOGLE_OAUTH_REDIRECT_URI` que si l'origine du callback staging change.
+
 Les tunnels `4623 -> 127.0.0.1:4620` et `4621 -> 127.0.0.1:4621` doivent être
 actifs dans le navigateur qui réalise le consentement. Les variables
 `MIDAS_SUPABASE_EXTERNAL_URL`, `MIDAS_STAGING_SITE_URL` et

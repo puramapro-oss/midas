@@ -5,8 +5,10 @@
 - [x] Diagnostiquer `Unsupported provider`: GoTrue MIDAS healthy, variables Google absentes; code client/callback déjà raccordé.
 - [x] Préparer un fichier OAuth staging dédié hors Git et les URL tunnel distinctes 4621/4623; installer seulement le Compose, sans redémarrage.
 - [x] Valider la régression de configuration 2/2 et `docker compose config --quiet` sur OVH.
-- [ ] Saisie opérateur directe des identifiants dans le coffre dédié `0600`, puis recréation du seul service `auth`.
-- [ ] Vérifier 302 Google, consentement, callback PKCE, session et accès dashboard; cette preuve reste BLOCKED tant que le coffre n'est pas renseigné.
+- [x] Vérifier le coffre dédié `0600`, recréer uniquement Auth et confirmer le provider Google actif sans lire les valeurs.
+- [x] Reproduire puis corriger le callback provider absent dans GoTrue.
+- [x] Vérifier 302 Google vers le callback staging exact.
+- [ ] Remplacer la paire OAuth rejetée `INVALID_CLIENT`, puis vérifier consentement, callback PKCE, session et accès dashboard.
 
 ## État courant — vérifications finales Kraken/Vantage, sans activation
 
