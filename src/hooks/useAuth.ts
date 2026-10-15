@@ -34,6 +34,7 @@ export function useAuth(): UseAuthReturn {
   const generation = useRef(0);
   const activeUserId = useRef<string | null>(null);
   const mounted = useRef(false);
+  const legalAcceptanceSync = useRef<Promise<void> | null>(null);
 
   const supabase = useMemo(() => createClient(), []);
 
@@ -48,21 +49,37 @@ export function useAuth(): UseAuthReturn {
   const syncPendingLegalAcceptance = useCallback(() => {
     try {
       if (localStorage.getItem('midas_pending_legal_accept') !== 'true') return;
-      localStorage.removeItem('midas_pending_legal_accept');
     } catch {
       return;
     }
 
-    for (const docType of ['cgu', 'cgv', 'confidentialite'] as const) {
-      fetch('/api/legal/accept', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ docType }),
-      }).catch(() => {
-        // best-effort, comme l'appel initial dans register/page.tsx — la table upsert
-        // sur (user_id, doc_type) rend un futur POST manuel sans risque de doublon
+    if (legalAcceptanceSync.current) return;
+
+    const pending = Promise.all(
+      (['cgu', 'cgv', 'confidentialite'] as const).map(async (docType) => {
+        const response = await fetch('/api/legal/accept', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ docType }),
+        });
+        if (!response.ok) throw new Error('legal_acceptance_sync_failed');
+      })
+    )
+      .then(() => {
+        try {
+          localStorage.removeItem('midas_pending_legal_accept');
+        } catch {
+          // Une prochaine session retentera si le stockage redevient disponible.
+        }
+      })
+      .catch(() => {
+        // Conserver le flag : un prochain événement de session retentera la série complète.
+      })
+      .finally(() => {
+        if (legalAcceptanceSync.current === pending) legalAcceptanceSync.current = null;
       });
-    }
+
+    legalAcceptanceSync.current = pending;
   }, []);
 
   const fetchProfile = useCallback(

@@ -108,6 +108,34 @@ test('auth callback completes synchronously while its profile is loading', async
     await act(async () => profiles.get('synthetic-b')!.resolve({ data: { id: 'synthetic-b' }, error: null }));
   });
 });
+
+test('pending legal acceptance is submitted once and cleared only after every response succeeds', async () => {
+  currentSession = session('synthetic-legal');
+  await harness(async (_read, dom) => {
+    dom.window.localStorage.setItem('midas_pending_legal_accept', 'true');
+    const responses = [deferred<Response>(), deferred<Response>(), deferred<Response>()];
+    let calls = 0;
+    const fetchMock = mock.method(globalThis, 'fetch', () => responses[calls++]!.promise);
+    try {
+      await act(async () => {
+        authCallback('SIGNED_IN', currentSession);
+        authCallback('TOKEN_REFRESHED', currentSession);
+        await Promise.resolve();
+      });
+      assert.equal(calls, 3);
+      assert.equal(dom.window.localStorage.getItem('midas_pending_legal_accept'), 'true');
+
+      await act(async () => {
+        for (const response of responses) response.resolve(new Response(null, { status: 200 }));
+        await Promise.all(responses.map(({ promise }) => promise));
+        await Promise.resolve();
+      });
+      assert.equal(dom.window.localStorage.getItem('midas_pending_legal_accept'), null);
+    } finally {
+      fetchMock.mock.restore();
+    }
+  });
+});
 test('unavailable browser storage still settles anonymous auth without an unhandled rejection', async () => {
   await harness(async (read) => { assert.equal(read().loading, false); assert.equal(read().user, null); }, true);
 });
