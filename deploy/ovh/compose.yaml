@@ -13,6 +13,28 @@ services:
       - /opt/purama/apps/midas/runtime/.env
     environment:
       LIVE_TRADING_ENABLED: "false"
+      MIDAS_D2_DECISION: "A"
+      NIYAMA_LIVE_EXECUTION: "DENIED"
+      AUTH_URL: https://midas.purama.dev
+      NEXTAUTH_URL: https://midas.purama.dev
+      SITE_URL: https://midas.purama.dev
+      NEXT_PUBLIC_SITE_URL: https://midas.purama.dev
+      MIDAS_KRAKEN_RISK_MAX_ORDER_NOTIONAL: ${MIDAS_KRAKEN_RISK_MAX_ORDER_NOTIONAL:?production Kraken max order notional is required}
+      MIDAS_KRAKEN_RISK_MAX_EXPOSURE: ${MIDAS_KRAKEN_RISK_MAX_EXPOSURE:?production Kraken max exposure is required}
+      MIDAS_KRAKEN_RISK_MAX_DAILY_LOSS: ${MIDAS_KRAKEN_RISK_MAX_DAILY_LOSS:?production Kraken max daily loss is required}
+      MIDAS_KRAKEN_RISK_MAX_OPEN_POSITIONS: ${MIDAS_KRAKEN_RISK_MAX_OPEN_POSITIONS:?production Kraken max open positions is required}
+      MIDAS_KRAKEN_RISK_MAX_LEVERAGE: ${MIDAS_KRAKEN_RISK_MAX_LEVERAGE:?production Kraken max leverage is required}
+      MIDAS_KRAKEN_RISK_MAX_DATA_AGE_MS: ${MIDAS_KRAKEN_RISK_MAX_DATA_AGE_MS:?production Kraken max data age is required}
+      MIDAS_KRAKEN_RISK_MAX_SPREAD_BPS: ${MIDAS_KRAKEN_RISK_MAX_SPREAD_BPS:?production Kraken max spread is required}
+      MIDAS_KRAKEN_RISK_MAX_SLIPPAGE_BPS: ${MIDAS_KRAKEN_RISK_MAX_SLIPPAGE_BPS:?production Kraken max slippage is required}
+      MIDAS_VANTAGE_RISK_MAX_ORDER_NOTIONAL: ${MIDAS_VANTAGE_RISK_MAX_ORDER_NOTIONAL:?production Vantage max order notional is required}
+      MIDAS_VANTAGE_RISK_MAX_EXPOSURE: ${MIDAS_VANTAGE_RISK_MAX_EXPOSURE:?production Vantage max exposure is required}
+      MIDAS_VANTAGE_RISK_MAX_DAILY_LOSS: ${MIDAS_VANTAGE_RISK_MAX_DAILY_LOSS:?production Vantage max daily loss is required}
+      MIDAS_VANTAGE_RISK_MAX_OPEN_POSITIONS: ${MIDAS_VANTAGE_RISK_MAX_OPEN_POSITIONS:?production Vantage max open positions is required}
+      MIDAS_VANTAGE_RISK_MAX_LEVERAGE: ${MIDAS_VANTAGE_RISK_MAX_LEVERAGE:?production Vantage max leverage is required}
+      MIDAS_VANTAGE_RISK_MAX_DATA_AGE_MS: ${MIDAS_VANTAGE_RISK_MAX_DATA_AGE_MS:?production Vantage max data age is required}
+      MIDAS_VANTAGE_RISK_MAX_SPREAD_BPS: ${MIDAS_VANTAGE_RISK_MAX_SPREAD_BPS:?production Vantage max spread is required}
+      MIDAS_VANTAGE_RISK_MAX_SLIPPAGE_BPS: ${MIDAS_VANTAGE_RISK_MAX_SLIPPAGE_BPS:?production Vantage max slippage is required}
       REDIS_URL: redis://valkey:6379
       REDIS_USERNAME: midas
       REDIS_PASSWORD_FILE: /run/secrets/valkey_password
@@ -111,6 +133,8 @@ services:
       - /opt/purama/apps/midas/runtime/.env
     environment:
       LIVE_TRADING_ENABLED: "false"
+      MIDAS_D2_DECISION: "A"
+      NIYAMA_LIVE_EXECUTION: "DENIED"
       MIDAS_WATCHDOG_BASE_URL: http://app:3000
       MIDAS_WATCHDOG_INTERVAL_MS: "300000"
     restart: unless-stopped

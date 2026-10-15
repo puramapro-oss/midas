@@ -1,0 +1,58 @@
+import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
+import test from 'node:test'
+
+const compose = await readFile(new URL('./compose.yaml', import.meta.url), 'utf8')
+const staging = await readFile(new URL('./compose.staging.yaml', import.meta.url), 'utf8')
+const app = compose.slice(compose.indexOf('  app:'), compose.indexOf('\n  valkey:\n'))
+const watchdog = compose.slice(compose.indexOf('  watchdog:'), compose.indexOf('\nnetworks:'))
+
+const riskSuffixes = [
+  'MAX_ORDER_NOTIONAL',
+  'MAX_EXPOSURE',
+  'MAX_DAILY_LOSS',
+  'MAX_OPEN_POSITIONS',
+  'MAX_LEVERAGE',
+  'MAX_DATA_AGE_MS',
+  'MAX_SPREAD_BPS',
+  'MAX_SLIPPAGE_BPS',
+]
+
+test('production remains fail-closed and requires provider-specific server ceilings', () => {
+  assert.match(app, /LIVE_TRADING_ENABLED: "false"/)
+  assert.match(app, /MIDAS_D2_DECISION: "A"/)
+  assert.match(app, /NIYAMA_LIVE_EXECUTION: "DENIED"/)
+  assert.match(watchdog, /LIVE_TRADING_ENABLED: "false"/)
+
+  for (const provider of ['KRAKEN', 'VANTAGE']) {
+    for (const suffix of riskSuffixes) {
+      const name = `MIDAS_${provider}_RISK_${suffix}`
+      assert.ok(
+        app.includes(`${name}: \${${name}:?production ${provider === 'KRAKEN' ? 'Kraken' : 'Vantage'}`),
+        `${name} must be an explicit required production input`,
+      )
+    }
+  }
+})
+
+test('production public URLs and Traefik TLS route are exact', () => {
+  for (const name of ['AUTH_URL', 'NEXTAUTH_URL', 'SITE_URL', 'NEXT_PUBLIC_SITE_URL']) {
+    assert.ok(app.includes(`${name}: https://midas.purama.dev`), name)
+  }
+  assert.match(app, /traefik\.http\.routers\.midas\.rule: Host\(`midas\.purama\.dev`\)/)
+  assert.match(app, /traefik\.http\.routers\.midas\.entrypoints: websecure/)
+  assert.match(app, /traefik\.http\.routers\.midas\.tls: "true"/)
+  assert.match(app, /traefik\.http\.routers\.midas\.tls\.certresolver: mytlschallenge/)
+  assert.doesNotMatch(app, /ports:/)
+})
+
+test('production isolation, persistence and rollback prerequisites stay distinct from staging', () => {
+  assert.match(compose, /read_only: true/)
+  assert.match(compose, /no-new-privileges:true/)
+  assert.match(compose, /name: purama-midas-valkey\n/)
+  assert.match(compose, /internal: true/)
+  assert.match(compose, /name: purama-midas-valkey-data/)
+  assert.match(compose, /\/opt\/purama\/apps\/midas\/runtime\/\.env/)
+  assert.match(staging, /\/opt\/purama\/apps\/midas\/staging\/runtime\/\.env/)
+  assert.doesNotMatch(app, /BINANCE_/)
+})

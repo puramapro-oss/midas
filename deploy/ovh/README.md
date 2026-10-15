@@ -72,6 +72,11 @@ créés directement par l'opérateur avec modes `0600`, sans réutiliser les sec
 doit pas être démarrée tant que D2=A/NIYAMA n'a pas été remplacée par une décision explicite et que les
 permissions fournisseur n'ont pas été prouvées.
 
+Les origines navigateur et OAuth de production sont figées à `https://midas.purama.dev`; aucune redirection
+vers `0.0.0.0`, `localhost` ou le tunnel staging n'est admise. Compose refuse aussi de rendre une configuration
+si l'un des seize plafonds serveur Kraken/Vantage n'est pas fourni explicitement. D2 reste `A`, NIYAMA reste
+refusé et le live reste faux : déployer l'interface en production ne constitue jamais une autorisation d'ordre.
+
 Avant toute activation autorisée, sauvegarder séparément la base applicative et le volume
 `purama-midas-valkey-data`, conserver l'image du SHA précédent, valider `docker compose config --quiet`, puis
 déployer le SHA immuable avec `LIVE_TRADING_ENABLED=false`. Le retour arrière consiste à restaurer l'ancien
@@ -160,6 +165,33 @@ Retour arrière : remettre le tag et `MIDAS_DEPLOY_ROOT` de la release précéde
 `false`, recréer uniquement `app` et `watchdog`, puis vérifier `/api/status`, readiness GET-only et
 réconciliation. Restaurer Supabase/Valkey uniquement si une migration ou une corruption est démontrée ;
 ne jamais restaurer aveuglément un ledger plus ancien qui pourrait permettre une double exécution.
+
+Les scripts associés sont volontairement séparés :
+
+- `production-preflight.sh` ne modifie rien et ne révèle aucune valeur ; il vérifie modes, présence des noms,
+  release immuable, Traefik, réseau et conflit de port ;
+- `backup-production.sh` produit un dump PostgreSQL cohérent et un snapshot RDB Valkey authentifié dans un
+  dossier root-only horodaté avec sommes SHA-256 ; il doit être exécuté avant toute migration autorisée ;
+- `rollback-production.sh` exige un SHA et une release précédente explicites, conserve le live désactivé et
+  ne restaure jamais la base automatiquement.
+
+### Bascule DNS sans suppression de Vercel
+
+Le projet Vercel `midas` et son alias doivent rester intacts jusqu'à validation post-bascule. Tant que le DNS
+public pointe vers Vercel, tester l'origine OVH avec une entrée DNS temporaire dédiée ou une résolution locale.
+Le résolveur Traefik actuel utilise le challenge TLS-ALPN : un certificat public OVH ne peut donc être obtenu
+pour `midas.purama.dev` avant que ce nom atteigne effectivement l'OVH. La procédure sûre est :
+
+1. conserver le TTL court et Vercel ; sauvegarder PostgreSQL/Valkey, figer le SHA et démarrer seulement après
+   autorisation la release avec live faux ;
+2. valider l'application par routage d'origine, puis autoriser le changement DNS vers l'IP OVH ;
+3. vérifier le certificat, `/api/status`, OAuth, session, réglages, paper trading et backtest ;
+4. conserver Vercel et la release précédente pendant la fenêtre d'observation ;
+5. en cas d'échec, remettre l'ancien enregistrement DNS puis exécuter le rollback applicatif seulement si le
+   défaut vient du SHA. Ne restaurer une base que sur preuve de migration incompatible.
+
+La modification DNS, l'autorisation de démarrer la production et toute migration de base restent des décisions
+humaines séparées. Aucun script de ce dépôt ne supprime un projet Vercel ni ne modifie une zone DNS.
 
 ### Supervision PURAMA existante
 
