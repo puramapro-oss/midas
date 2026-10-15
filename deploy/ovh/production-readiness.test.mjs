@@ -7,6 +7,7 @@ const staging = await readFile(new URL('./compose.staging.yaml', import.meta.url
 const supabase = await readFile(new URL('./supabase.production.yaml', import.meta.url), 'utf8')
 const app = compose.slice(compose.indexOf('  app:'), compose.indexOf('\n  valkey:\n'))
 const watchdog = compose.slice(compose.indexOf('  watchdog:'), compose.indexOf('\nnetworks:'))
+const preflight = await readFile(new URL('./production-preflight.sh', import.meta.url), 'utf8')
 
 const riskSuffixes = [
   'MAX_ORDER_NOTIONAL',
@@ -63,4 +64,8 @@ test('production isolation, persistence and rollback prerequisites stay distinct
   assert.match(compose, /\/opt\/purama\/apps\/midas\/runtime\/\.env/)
   assert.match(staging, /\/opt\/purama\/apps\/midas\/staging\/runtime\/\.env/)
   assert.doesNotMatch(app, /BINANCE_/)
+  for (const name of [
+    'NEXT_PUBLIC_SUPABASE_ANON_KEY', 'SUPABASE_SERVICE_ROLE_KEY', 'CRON_SECRET',
+    'METAAPI_TOKEN', 'KRAKEN_API_KEY', 'KRAKEN_API_SECRET',
+  ]) assert.ok(preflight.includes(name), `preflight separation: ${name}`)
 })

@@ -91,7 +91,9 @@ Les secrets d'infrastructure appartiennent au fichier root-only
 `POSTGRES_PASSWORD`, `JWT_SECRET`, `ANON_KEY`, `SERVICE_ROLE_KEY`, `REALTIME_DB_ENC_KEY`, `SECRET_KEY_BASE` et
 `DASHBOARD_PASSWORD`, tous nouveaux et cohérents. Les quatre valeurs Supabase utilisées par l'application et
 `CRON_SECRET` restent dans `/opt/purama/apps/midas/runtime/.env`. Le préflight compare les valeurs sensibles
-avec le staging sans les imprimer et refuse toute égalité.
+avec le staging sans les imprimer et refuse toute égalité. Ce contrôle inclut les jetons MetaApi et Kraken :
+un même compte fournisseur peut rester ciblé, mais ses identifiants production ne doivent pas être ceux du
+staging.
 
 Une fois ces fichiers préparés par l'opérateur, la séquence non destructive est : rendre les deux Compose,
 démarrer le stack Supabase, exécuter une seule fois le profil `setup` depuis la release immuable, puis lancer

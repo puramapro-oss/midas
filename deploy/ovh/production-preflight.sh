@@ -30,7 +30,7 @@ has_variable() {
 
 has_supabase_variable() {
   local name=$1
-  grep -qE "^${name}=.+" "$SUPABASE_SECRET_FILE"
+  grep -qE "^${name}=.+" "$SUPABASE_SECRET_FILE" 2>/dev/null
 }
 
 variables_are_distinct() {
@@ -68,7 +68,8 @@ for name in POSTGRES_PASSWORD JWT_SECRET ANON_KEY SERVICE_ROLE_KEY REALTIME_DB_E
   has_supabase_variable "$name" && pass "supabase-variable:$name" || fail "supabase-variable:$name"
 done
 
-for name in NEXT_PUBLIC_SUPABASE_URL NEXT_PUBLIC_SUPABASE_ANON_KEY SUPABASE_SERVICE_ROLE_KEY CRON_SECRET; do
+for name in NEXT_PUBLIC_SUPABASE_URL NEXT_PUBLIC_SUPABASE_ANON_KEY SUPABASE_SERVICE_ROLE_KEY CRON_SECRET \
+  METAAPI_TOKEN KRAKEN_API_KEY KRAKEN_API_SECRET; do
   variables_are_distinct "$name" && pass "staging-separated:$name" || fail "staging-separated:$name"
 done
 
