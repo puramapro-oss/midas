@@ -13,10 +13,7 @@ services:
         - midas_env
     env_file:
       - /opt/purama/apps/midas/staging/runtime/.env
-    secrets:
-      - source: midas_provider_env
-        target: midas_provider_env
-        mode: 0440
+      - /opt/purama/apps/midas/runtime/.env
     environment:
       LIVE_TRADING_ENABLED: "false"
       NODE_ENV: production
@@ -65,5 +62,3 @@ networks:
 secrets:
   midas_env:
     file: /opt/purama/apps/midas/staging/runtime/.env
-  midas_provider_env:
-    file: /opt/purama/apps/midas/runtime/.env
