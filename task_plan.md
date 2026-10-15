@@ -1408,3 +1408,12 @@ complet, preuves et blocages exacts : `AUDIT-M6-INTEGRATION-GLOBALE.md` et
 - [ ] Créer côté GlitchTip un projet MIDAS, saisir son DSN directement dans le coffre et conserver les reçus d'une transition dégradée puis saine.
 - [ ] Faire approuver et saisir les sept plafonds pour chacun des deux fournisseurs; ils restent non activés pour le réel.
 - [ ] Exécuter une recette de mutation explicitement non financière puis obtenir, séparément, décision D2/NIYAMA, autorisation production et autorisation du premier ordre réel.
+
+## T1 — callback Google staging (2026-10-15)
+
+- [x] Séparer l'origine publique OAuth du listener Docker `0.0.0.0:3000` et refuser toute origine publique non sûre.
+- [x] Utiliser l'URL Supabase interne pour l'échange PKCE serveur tout en conservant l'URL loopback publique pour le navigateur.
+- [x] Cibler `/dashboard/settings` après authentification et couvrir succès, échec et configuration absente par régressions.
+- [x] Valider tests ciblés, lint, TypeScript, builds local/Docker puis recréer uniquement l'application staging au SHA `65038e283d9c29f4255b8c9775a857f7a5f67375`.
+- [x] Vérifier staging healthy, callbacks publics sans `0.0.0.0` et initialisation Google 302 vers le fournisseur.
+- [ ] L'utilisateur doit terminer une connexion Google réelle sur `http://127.0.0.1:4623/login`, puis confirmer la session et l'arrivée sur `/dashboard/settings`; cette étape interactive ne peut pas être automatisée sans sa session Google.
