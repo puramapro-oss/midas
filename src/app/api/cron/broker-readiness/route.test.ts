@@ -8,7 +8,7 @@ mock.module('@/lib/cron-auth', { namedExports: {
 } });
 mock.module('@/lib/brokers/server-readiness', { namedExports: {
   getBrokerReadiness: async () => ({ success: true, mode: 'read_only', liveTradingEnabled: false,
-    providers: { metaapi: { status: 'up' }, binance: { status: 'up' } } }),
+    providers: { metaapi: { status: 'up' }, binance: { status: 'up' }, kraken: { status: 'up' } } }),
 } });
 
 const { GET } = await import('./route.ts');

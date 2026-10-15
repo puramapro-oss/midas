@@ -24,14 +24,17 @@ export type BrokerReadiness = Readonly<{
   success: boolean;
   mode: 'read_only';
   liveTradingEnabled: false;
-  providers: Readonly<{ metaapi: ProviderProbe; binance: ProviderProbe }>;
+  providers: Readonly<{ metaapi: ProviderProbe; binance: ProviderProbe; kraken: ProviderProbe }>;
 }>;
 
 type ReadonlyBinanceClient = Pick<Exchange, 'fetchBalance' | 'close'>;
 type BinanceClientFactory = (options: { apiKey: string; secret: string; testnet: boolean }) => ReadonlyBinanceClient;
+type ReadonlyKrakenClient = Pick<Exchange, 'fetchBalance' | 'fetchOpenOrders' | 'fetchClosedOrders' | 'close'>;
+type KrakenClientFactory = (options: { apiKey: string; secret: string; testnet: false }) => ReadonlyKrakenClient;
 
 const REQUIRED_METAAPI = ['METAAPI_TOKEN', 'METAAPI_ACCOUNT_ID', 'METAAPI_REGION'] as const;
 const REQUIRED_BINANCE = ['BINANCE_API_KEY', 'BINANCE_API_SECRET'] as const;
+const REQUIRED_KRAKEN = ['KRAKEN_API_KEY', 'KRAKEN_API_SECRET'] as const;
 const TIMEOUT_MS = 10_000;
 
 function missing(environment: ServerEnvironment, names: readonly string[]): string[] {
@@ -175,15 +178,63 @@ export async function probeBinanceReadonly(
   return result;
 }
 
+export async function probeKrakenReadonly(
+  environment: ServerEnvironment = process.env,
+  clientFactory: KrakenClientFactory = (options) => createExchangeClient('kraken', options),
+): Promise<ProviderProbe> {
+  const startedAt = Date.now();
+  const missingNames = missing(environment, REQUIRED_KRAKEN);
+  if (missingNames.length) return unavailable(startedAt, missingNames);
+  if (configuredBoolean(environment.LIVE_TRADING_ENABLED, false) !== false) {
+    return failed(startedAt, 'invalid_configuration');
+  }
+
+  let client: ReadonlyKrakenClient;
+  try {
+    client = clientFactory({
+      apiKey: environment.KRAKEN_API_KEY!.trim(),
+      secret: environment.KRAKEN_API_SECRET!.trim(),
+      testnet: false,
+    });
+  } catch {
+    return failed(startedAt, 'invalid_configuration', { target: 'production' });
+  }
+
+  let result: ProviderProbe;
+  try {
+    const balance = await withTimeout(client.fetchBalance(), TIMEOUT_MS);
+    const openOrders = await withTimeout(client.fetchOpenOrders(undefined, undefined, 5), TIMEOUT_MS);
+    const closedOrders = await withTimeout(client.fetchClosedOrders(undefined, undefined, 5), TIMEOUT_MS);
+    result = !balance || typeof balance !== 'object' || !Array.isArray(openOrders) || !Array.isArray(closedOrders)
+      ? failed(startedAt, 'provider_rejected', { target: 'production' })
+      : {
+        status: 'up', evidence: 'authenticated_read_only_get', latencyMs: Date.now() - startedAt,
+        checks: ['account', 'open_orders', 'closed_orders'], target: 'production',
+        permissions: { trading: 'unknown', withdrawals: 'unknown' },
+      };
+  } catch {
+    result = failed(startedAt, 'provider_rejected', { target: 'production' });
+  }
+  try {
+    await client.close?.();
+  } catch {
+    return failed(startedAt, 'provider_rejected', { target: 'production' });
+  }
+  return result;
+}
+
 export async function getBrokerReadiness(environment: ServerEnvironment = process.env): Promise<BrokerReadiness> {
-  const [metaapi, binance] = await Promise.all([
+  const [metaapi, binance, kraken] = await Promise.all([
     probeMetaApiReadonly(environment),
     probeBinanceReadonly(environment),
+    probeKrakenReadonly(environment),
   ]);
   return {
-    success: metaapi.status === 'up' && binance.status === 'up',
+    // Kraken remains an optional provider: when configured it must pass, but
+    // its absence must not impose new credentials on existing MIDAS paths.
+    success: metaapi.status === 'up' && binance.status === 'up' && kraken.status !== 'down',
     mode: 'read_only',
     liveTradingEnabled: false,
-    providers: { metaapi, binance },
+    providers: { metaapi, binance, kraken },
   };
 }
