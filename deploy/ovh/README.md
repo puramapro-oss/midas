@@ -133,3 +133,23 @@ Retour arrière : remettre le tag et `MIDAS_DEPLOY_ROOT` de la release précéde
 `false`, recréer uniquement `app` et `watchdog`, puis vérifier `/api/status`, readiness GET-only et
 réconciliation. Restaurer Supabase/Valkey uniquement si une migration ou une corruption est démontrée ;
 ne jamais restaurer aveuglément un ledger plus ancien qui pourrait permettre une double exécution.
+
+### Supervision PURAMA existante
+
+Le VPS héberge déjà GlitchTip, compatible avec le protocole d'ingestion Sentry. Le watchdog MIDAS peut donc
+l'utiliser sans abonnement ni nouveau service : créer un projet MIDAS dans GlitchTip puis déposer uniquement
+son DSN dans le coffre concerné sous `MIDAS_ALERT_SENTRY_DSN`. Cette variable est une alternative au couple
+`MIDAS_ALERT_WEBHOOK_URL` / `MIDAS_ALERT_WEBHOOK_TOKEN`; configurer les deux transports à la fois est refusé.
+Le watchdog transmet seulement l'état, les codes HTTP, les latences, le nombre d'échecs et l'horodatage. Il ne
+transmet ni secret, ni corps de réponse, ni donnée de compte. Une recette `degraded` puis `healthy` reçue dans
+le projet MIDAS reste obligatoire avant production.
+
+### Limites provider obligatoires
+
+Le noyau live n'a aucune limite implicite. Les sept valeurs suivantes doivent exister, être strictement
+positives et être approuvées séparément pour les préfixes `MIDAS_KRAKEN_RISK_` et `MIDAS_VANTAGE_RISK_` :
+`MAX_ORDER_NOTIONAL`, `MAX_EXPOSURE`, `MAX_DAILY_LOSS`, `MAX_OPEN_POSITIONS`, `MAX_DATA_AGE_MS`,
+`MAX_SPREAD_BPS` et `MAX_SLIPPAGE_BPS`. `MAX_OPEN_POSITIONS` doit être un entier. Une valeur absente,
+invalide ou copiée implicitement depuis l'autre fournisseur rend le profil indisponible. Ces variables
+préparent les plafonds seulement : elles ne remplacent ni D2/NIYAMA, ni le kill switch, ni
+`LIVE_TRADING_ENABLED=false`, et ne constituent pas une autorisation d'ordre.

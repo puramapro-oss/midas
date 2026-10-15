@@ -39,3 +39,25 @@ test('watchdog alert reports provider refusal without exposing its response', as
   });
   assert.equal(result, 'failed');
 });
+
+test('watchdog can reuse a Sentry-compatible PURAMA collector without an added service', async () => {
+  let captured;
+  const result = await deliverWatchdogAlert(event, {
+    sentryDsn: 'https://public-project-key@errors.example.test/42',
+    fetchImpl: async (url, init) => { captured = { url, init }; return new Response(null, { status: 200 }); },
+  });
+  assert.equal(result, 'delivered');
+  assert.equal(captured.url, 'https://errors.example.test/api/42/store/');
+  assert.match(captured.init.headers['x-sentry-auth'], /sentry_key=public-project-key/);
+  const body = JSON.parse(captured.init.body);
+  assert.equal(body.message, 'MIDAS watchdog degraded');
+  assert.deepEqual(body.extra.results, event.results);
+  assert.doesNotMatch(captured.init.body, /errors\.example\.test|public-project-key/);
+});
+
+test('watchdog refuses ambiguous or unsafe Sentry-compatible alert configuration', async () => {
+  assert.equal(await deliverWatchdogAlert(event, { sentryDsn: 'http://errors.example.test/42' }), 'misconfigured');
+  assert.equal(await deliverWatchdogAlert(event, { sentryDsn: 'https://errors.example.test/not-a-project' }), 'misconfigured');
+  assert.equal(await deliverWatchdogAlert(event, { sentryDsn: 'https://key@errors.example.test/42',
+    destination: 'https://alerts.example.test', token: 'synthetic-token' }), 'misconfigured');
+});

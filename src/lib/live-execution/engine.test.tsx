@@ -1,16 +1,22 @@
 import { describe, expect, it, vi } from 'vitest';
 import { KrakenExecutionAdapter, MetaApiExecutionAdapter } from './adapters';
 import { executeLiveIntent } from './engine';
+import { resolveProviderRiskLimits } from './risk-config';
 import type { LiveExecutionIntent, LiveExecutionLedger, LiveExecutionRecord, RiskContext } from './types';
 
 const intent: LiveExecutionIntent = { idempotencyKey: 'intent-00000001', ownerId: 'owner-a', credentialOwnerId: 'owner-a',
   provider: 'kraken', symbol: 'BTC/USD', side: 'buy', type: 'limit', quantity: 0.01, limitPrice: 50_000,
   stopLoss: 49_000, takeProfit: 52_000, expectedPrice: 50_000 };
 const risk: RiskContext = { now: 10_000, marketObservedAt: 9_900, killSwitch: 'clear', killSwitchObservedAt: 9_900,
-  tradingPermission: 'enabled', withdrawalsEnabled: false, currentExposure: 0, dailyLoss: 0, openPositions: 0,
-  limits: { maxOrderNotional: 1_000, maxExposure: 2_000, maxDailyLoss: 200, maxOpenPositions: 3, maxDataAgeMs: 1_000 } };
+  tradingPermission: 'enabled', withdrawalsEnabled: false, credentialProvider: 'kraken', currentExposure: 0,
+  dailyLoss: 0, openPositions: 0, observedSpreadBps: 4, estimatedSlippageBps: 5,
+  limits: { maxOrderNotional: 1_000, maxExposure: 2_000, maxDailyLoss: 200, maxOpenPositions: 3,
+    maxDataAgeMs: 1_000, maxSpreadBps: 10, maxSlippageBps: 10 } };
 const allowed = { LIVE_TRADING_ENABLED: 'true', MIDAS_D2_DECISION: 'LIVE_APPROVED', NIYAMA_LIVE_EXECUTION: 'APPROVED',
-  LIVE_TRADING_APPROVAL_REF: 'approval:test:0001' };
+  LIVE_TRADING_APPROVAL_REF: 'approval:test:0001', MIDAS_KRAKEN_RISK_MAX_ORDER_NOTIONAL: '1000',
+  MIDAS_KRAKEN_RISK_MAX_EXPOSURE: '2000', MIDAS_KRAKEN_RISK_MAX_DAILY_LOSS: '200',
+  MIDAS_KRAKEN_RISK_MAX_OPEN_POSITIONS: '3', MIDAS_KRAKEN_RISK_MAX_DATA_AGE_MS: '1000',
+  MIDAS_KRAKEN_RISK_MAX_SPREAD_BPS: '10', MIDAS_KRAKEN_RISK_MAX_SLIPPAGE_BPS: '10' };
 
 function ledger(existing?: LiveExecutionRecord): LiveExecutionLedger & { mark: ReturnType<typeof vi.fn> } {
   const record = existing ?? { intent, state: 'prepared' as const, updatedAt: risk.now };
@@ -27,12 +33,32 @@ describe('live execution fail-closed kernel', () => {
     expect(store.prepare).not.toHaveBeenCalled(); expect(submit).not.toHaveBeenCalled();
   });
 
+  it('blocks before ledger when provider risk ceilings are not configured', async () => {
+    const store = ledger(); const submit = vi.fn();
+    const result = await executeLiveIntent({ intent, risk, ledger: store, adapter: { submit, reconcile: vi.fn() },
+      environment: { LIVE_TRADING_ENABLED: 'true', MIDAS_D2_DECISION: 'LIVE_APPROVED',
+        NIYAMA_LIVE_EXECUTION: 'APPROVED', LIVE_TRADING_APPROVAL_REF: 'approval:test:0001' } });
+    expect(result.reason).toBe('RISK_LIMITS_NOT_CONFIGURED');
+    expect(store.prepare).not.toHaveBeenCalled(); expect(submit).not.toHaveBeenCalled();
+  });
+
+  it('applies the stricter provider ceiling over an account limit', async () => {
+    const submit = vi.fn();
+    const result = await executeLiveIntent({ intent, risk: { ...risk, limits: { ...risk.limits, maxOrderNotional: 10_000 } },
+      ledger: ledger(), adapter: { submit, reconcile: vi.fn() },
+      environment: { ...allowed, MIDAS_KRAKEN_RISK_MAX_ORDER_NOTIONAL: '100' } });
+    expect(result.reason).toBe('MAX_ORDER_NOTIONAL_EXCEEDED'); expect(submit).not.toHaveBeenCalled();
+  });
+
   it.each([
     [{ ...risk, killSwitch: 'unavailable' as const }, 'KILL_SWITCH_NOT_CLEAR'],
     [{ ...risk, tradingPermission: 'unknown' as const }, 'TRADING_PERMISSION_NOT_CONFIRMED'],
     [{ ...risk, withdrawalsEnabled: true }, 'WITHDRAWAL_PERMISSION_FORBIDDEN'],
     [{ ...risk, marketObservedAt: 1 }, 'MARKET_DATA_STALE'],
     [{ ...risk, currentExposure: 1_900 }, 'MAX_EXPOSURE_EXCEEDED'],
+    [{ ...risk, observedSpreadBps: 11 }, 'MAX_SPREAD_EXCEEDED'],
+    [{ ...risk, estimatedSlippageBps: 11 }, 'MAX_SLIPPAGE_EXCEEDED'],
+    [{ ...risk, credentialProvider: 'metaapi' as const }, 'CREDENTIAL_PROVIDER_MISMATCH'],
   ])('rejects unsafe risk state without provider call', async (unsafe, reason) => {
     const submit = vi.fn();
     const result = await executeLiveIntent({ intent, risk: unsafe, ledger: ledger(), adapter: { submit, reconcile: vi.fn() }, environment: allowed });
@@ -48,6 +74,30 @@ describe('live execution fail-closed kernel', () => {
     expect(submit).not.toHaveBeenCalled(); expect(reconcile).toHaveBeenCalledOnce();
   });
 
+  it('namespaces durable idempotency by owner and provider', async () => {
+    const store = ledger();
+    await executeLiveIntent({ intent, risk, ledger: store, adapter: {
+      submit: vi.fn().mockResolvedValue({ providerOrderId: 'K-1', clientOrderId: intent.idempotencyKey,
+        status: 'filled', filledQuantity: 0.01, averagePrice: 50_000, fees: 1, observedAt: 10_001 }),
+      reconcile: vi.fn(),
+    }, environment: allowed });
+    expect(store.prepare).toHaveBeenCalledWith('owner-a:kraken:intent-00000001', intent);
+    expect(store.mark).toHaveBeenCalledWith('owner-a:kraken:intent-00000001', 'confirmed', expect.any(Object));
+  });
+
+  it('recovers an uncertain submission on a later call without resubmitting', async () => {
+    const existing: LiveExecutionRecord = { intent, state: 'unknown', providerOrderId: 'K-1', updatedAt: 10_000 };
+    const submit = vi.fn();
+    const reconcile = vi.fn().mockRejectedValueOnce(new Error('network down')).mockResolvedValueOnce({
+      providerOrderId: 'K-1', clientOrderId: intent.idempotencyKey, status: 'filled', filledQuantity: 0.01,
+      averagePrice: 50_000, fees: 1, observedAt: 10_002,
+    });
+    const first = await executeLiveIntent({ intent, risk, ledger: ledger(existing), adapter: { submit, reconcile }, environment: allowed });
+    const second = await executeLiveIntent({ intent, risk, ledger: ledger(existing), adapter: { submit, reconcile }, environment: allowed });
+    expect(first.state).toBe('unknown'); expect(second.state).toBe('confirmed');
+    expect(submit).not.toHaveBeenCalled(); expect(reconcile).toHaveBeenCalledTimes(2);
+  });
+
   it('keeps an incomplete HTTP-success receipt unknown after failed reread', async () => {
     const store = ledger();
     const result = await executeLiveIntent({ intent, risk, ledger: store, adapter: {
@@ -55,7 +105,7 @@ describe('live execution fail-closed kernel', () => {
       reconcile: vi.fn().mockRejectedValue(new Error('timeout')),
     }, environment: allowed });
     expect(result).toEqual({ state: 'unknown', replayed: true, reason: 'RECONCILIATION_UNAVAILABLE' });
-    expect(store.mark).toHaveBeenCalledWith(intent.idempotencyKey, 'unknown');
+    expect(store.mark).toHaveBeenCalledWith('owner-a:kraken:intent-00000001', 'unknown');
   });
 
   it('fails closed when the durable ledger is unavailable', async () => {
@@ -63,6 +113,32 @@ describe('live execution fail-closed kernel', () => {
     store.prepare = vi.fn().mockRejectedValue(new Error('redis unavailable'));
     const result = await executeLiveIntent({ intent, risk, ledger: store, adapter: { submit, reconcile: vi.fn() }, environment: allowed });
     expect(result.reason).toBe('DURABLE_LEDGER_UNAVAILABLE'); expect(submit).not.toHaveBeenCalled();
+  });
+});
+
+describe('provider-specific risk configuration', () => {
+  const configured = (prefix: string) => ({
+    [`${prefix}MAX_ORDER_NOTIONAL`]: '100', [`${prefix}MAX_EXPOSURE`]: '300',
+    [`${prefix}MAX_DAILY_LOSS`]: '25', [`${prefix}MAX_OPEN_POSITIONS`]: '2',
+    [`${prefix}MAX_DATA_AGE_MS`]: '5000', [`${prefix}MAX_SPREAD_BPS`]: '8',
+    [`${prefix}MAX_SLIPPAGE_BPS`]: '10',
+  });
+
+  it('keeps Kraken and Vantage limits separate without implicit defaults', () => {
+    const environment = { ...configured('MIDAS_KRAKEN_RISK_'), ...configured('MIDAS_VANTAGE_RISK_'),
+      MIDAS_VANTAGE_RISK_MAX_ORDER_NOTIONAL: '50' };
+    const kraken = resolveProviderRiskLimits('kraken', environment);
+    const vantage = resolveProviderRiskLimits('metaapi', environment);
+    expect(kraken.configured && kraken.limits.maxOrderNotional).toBe(100);
+    expect(vantage.configured && vantage.limits.maxOrderNotional).toBe(50);
+  });
+
+  it('fails closed when any provider limit is absent or invalid', () => {
+    const result = resolveProviderRiskLimits('kraken', { ...configured('MIDAS_KRAKEN_RISK_'),
+      MIDAS_KRAKEN_RISK_MAX_OPEN_POSITIONS: '1.5', MIDAS_KRAKEN_RISK_MAX_SPREAD_BPS: '' });
+    expect(result).toEqual({ configured: false, missingOrInvalid: [
+      'MIDAS_KRAKEN_RISK_MAX_OPEN_POSITIONS', 'MIDAS_KRAKEN_RISK_MAX_SPREAD_BPS',
+    ] });
   });
 });
 

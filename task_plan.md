@@ -1385,3 +1385,14 @@ complet, preuves et blocages exacts : `AUDIT-M6-INTEGRATION-GLOBALE.md` et
 - [ ] Faire approuver des limites chiffrées par propriétaire et fournisseur : ordre, exposition, perte journalière, positions, fraîcheur, symboles, horaires, spread/slippage, réconciliation et états inconnus.
 - [ ] Confirmer le credential MetaApi de trading et les permissions Kraken au moment de la recette, puis exécuter les mutations uniquement sur un environnement non financier autorisé.
 - [ ] Obtenir une décision canonique remplaçant D2=A/NIYAMA, une autorisation de déploiement production et une autorisation distincte du premier ordre réel.
+
+## T1 — derniers blocages risque/supervision (2026-10-15)
+
+- [x] Raccorder le watchdog au GlitchTip PURAMA existant avec un transport Sentry-compatible fail-closed, sans nouvelle dépendance ni abonnement.
+- [x] Exiger des plafonds séparés Kraken/Vantage pour ordre, exposition, perte journalière, positions, fraîcheur, spread et slippage, sans valeur implicite inventée.
+- [x] Renforcer l'isolation d'exécution par propriétaire/fournisseur et refuser un credential d'un autre provider.
+- [x] Vérifier par tests injectés idempotence, résultat inconnu, reconnexion/réconciliation sans resoumission, annulation par identifiant fournisseur et refus d'annulation ambiguë : 22/22 PASS.
+- [x] Valider watchdog 6/6, lint ciblé, TypeScript et build Next Webpack 178 pages.
+- [ ] Créer côté GlitchTip un projet MIDAS, saisir son DSN directement dans le coffre et conserver les reçus d'une transition dégradée puis saine.
+- [ ] Faire approuver et saisir les sept plafonds pour chacun des deux fournisseurs; ils restent non activés pour le réel.
+- [ ] Exécuter une recette de mutation explicitement non financière puis obtenir, séparément, décision D2/NIYAMA, autorisation production et autorisation du premier ordre réel.

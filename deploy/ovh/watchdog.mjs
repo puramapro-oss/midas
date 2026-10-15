@@ -7,6 +7,7 @@ const cronSecret = process.env.CRON_SECRET;
 const alertOptions = {
   destination: process.env.MIDAS_ALERT_WEBHOOK_URL,
   token: process.env.MIDAS_ALERT_WEBHOOK_TOKEN,
+  sentryDsn: process.env.MIDAS_ALERT_SENTRY_DSN,
   timeoutMs: Number(process.env.MIDAS_ALERT_WEBHOOK_TIMEOUT_MS || 5000),
 };
 

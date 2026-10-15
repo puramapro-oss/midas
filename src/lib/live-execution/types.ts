@@ -23,10 +23,14 @@ export interface RiskContext {
   killSwitchObservedAt: number;
   tradingPermission: 'enabled' | 'disabled' | 'unknown';
   withdrawalsEnabled: boolean;
+  credentialProvider: LiveProvider;
   currentExposure: number;
   dailyLoss: number;
   openPositions: number;
-  limits: { maxOrderNotional: number; maxExposure: number; maxDailyLoss: number; maxOpenPositions: number; maxDataAgeMs: number };
+  observedSpreadBps: number;
+  estimatedSlippageBps: number;
+  limits: { maxOrderNotional: number; maxExposure: number; maxDailyLoss: number; maxOpenPositions: number;
+    maxDataAgeMs: number; maxSpreadBps: number; maxSlippageBps: number };
 }
 
 export interface ProviderReceipt {
@@ -48,7 +52,7 @@ export interface LiveExecutionRecord {
 }
 
 export interface LiveExecutionLedger {
-  prepare(intent: LiveExecutionIntent): Promise<{ inserted: boolean; record: LiveExecutionRecord }>;
+  prepare(key: string, intent: LiveExecutionIntent): Promise<{ inserted: boolean; record: LiveExecutionRecord }>;
   mark(key: string, state: ExecutionState, receipt?: ProviderReceipt): Promise<LiveExecutionRecord>;
 }
 
