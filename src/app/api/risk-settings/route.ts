@@ -6,6 +6,32 @@ import { providerRiskCeilings, riskProviderSchema, riskSettingsPatchSchema, vali
 
 const CACHE_HEADERS = { 'Cache-Control': 'no-store, max-age=0' };
 const reply = (body: unknown, status = 200) => NextResponse.json(body, { status, headers: CACHE_HEADERS });
+const PUBLIC_ORIGIN_VARIABLES = ['AUTH_URL', 'NEXTAUTH_URL', 'SITE_URL', 'NEXT_PUBLIC_SITE_URL', 'NEXT_PUBLIC_APP_URL'] as const;
+
+function normalizedOrigin(value: string | null): string | null {
+  if (!value) return null;
+  try {
+    const url = new URL(value);
+    const loopback = url.hostname === '127.0.0.1' || url.hostname === 'localhost';
+    if (url.username || url.password || (url.protocol !== 'https:' && !(loopback && url.protocol === 'http:'))) return null;
+    return url.origin;
+  } catch { return null; }
+}
+
+function mutationOriginAllowed(request: Request): boolean {
+  const origin = request.headers.get('origin');
+  if (!origin) return true;
+  const candidate = normalizedOrigin(origin);
+  if (!candidate) return false;
+  const allowed = new Set<string>();
+  const requestOrigin = normalizedOrigin(request.url);
+  if (requestOrigin) allowed.add(requestOrigin);
+  for (const name of PUBLIC_ORIGIN_VARIABLES) {
+    const configured = normalizedOrigin(process.env[name]?.trim() ?? null);
+    if (configured) allowed.add(configured);
+  }
+  return allowed.has(candidate);
+}
 
 async function authenticatedClient() {
   const cookieStore = await cookies();
@@ -44,8 +70,7 @@ export async function GET(request: Request) {
 }
 
 export async function PATCH(request: Request) {
-  const origin = request.headers.get('origin');
-  if (origin && origin !== new URL(request.url).origin) return reply({ error: 'Origine refusée' }, 403);
+  if (!mutationOriginAllowed(request)) return reply({ error: 'Origine refusée' }, 403);
   const { user } = await authenticatedClient();
   if (!user) return reply({ error: 'Non authentifié' }, 401);
   const parsed = riskSettingsPatchSchema.safeParse(await request.json().catch(() => null));

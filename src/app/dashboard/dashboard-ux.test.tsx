@@ -10,6 +10,7 @@ vi.mock('@/lib/supabase/client', () => ({ createClient: () => ({ from: () => ({ 
 import MarketsPage from './markets/page';
 import ChatPage from './chat/page';
 import SettingsPage from './settings/page';
+import TradingTab from '@/components/settings/TradingTab';
 import BacktestingPage from './backtesting/page';
 import { TRACKED_ASSETS } from './markets/constants';
 import { historicalWindow } from '@/lib/exchange/candle-contract';
@@ -79,6 +80,21 @@ describe('paramètres — sauvegarde réelle et identité',()=>{
     network.mockResolvedValue(reply({configured:true,ceilings:{maxOrderNotional:100,maxExposure:500,maxDailyLoss:50,maxOpenPositions:3,maxLeverage:1,maxDataAgeMs:5000,maxSpreadBps:10,maxSlippageBps:10},settings:null,liveTradingEnabled:false}));
     await mount(<SettingsPage/>);const tab=container.querySelector('[role="tab"]') as HTMLButtonElement;tab.focus();await act(async()=>tab.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true})));await act(async()=>{});
     expect(network).toHaveBeenCalledWith('/api/risk-settings?provider=kraken',expect.objectContaining({cache:'no-store'}));expect(container.querySelector('fieldset')?.disabled).toBe(false);expect((container.querySelector('[data-testid="risk-maxOrderNotional"]') as HTMLInputElement).value).toBe('');expect((container.querySelector('[data-testid="risk-settings-save"]') as HTMLButtonElement).disabled).toBe(true);expect(document.activeElement?.textContent).toBe('Trading');
+  });
+  it('confirme la version sauvegardée puis la recharge après actualisation',async()=>{
+    const ceilings={maxOrderNotional:100,maxExposure:500,maxDailyLoss:50,maxOpenPositions:3,maxLeverage:1,maxDataAgeMs:5000,maxSpreadBps:10,maxSlippageBps:10};
+    const values={...ceilings,maxOrderNotional:25,maxExposure:125,maxDailyLoss:15,maxOpenPositions:2,maxDataAgeMs:3000,maxSpreadBps:8,maxSlippageBps:7,emergencyStop:true};
+    network.mockResolvedValueOnce(reply({configured:true,ceilings,settings:null,liveTradingEnabled:false}))
+      .mockResolvedValueOnce(reply({provider:'kraken',settings:{...values,version:1,updatedAt:'2026-10-15T20:00:00.000Z'},liveTradingEnabled:false}))
+      .mockResolvedValueOnce(reply({configured:true,ceilings,settings:{...values,version:1,updatedAt:'2026-10-15T20:00:00.000Z'},liveTradingEnabled:false}));
+    await mount(<TradingTab key="before-save"/>);
+    for(const [key,value] of Object.entries(values)) if(key!=='emergencyStop') await input(`[data-testid="risk-${key}"]`,String(value));
+    await click('[data-testid="risk-settings-save"]');
+    expect(text()).toContain('Version enregistrée : 1');expect(mocks.success).toHaveBeenCalledTimes(1);
+    await mount(<TradingTab key="after-refresh"/>);await act(async()=>{});
+    expect(text()).toContain('Version enregistrée : 1');
+    expect((container.querySelector('[data-testid="risk-maxOrderNotional"]') as HTMLInputElement).value).toBe('25');
+    expect(network).toHaveBeenCalledTimes(3);
   });
 });
 

@@ -4,6 +4,8 @@ import { after, beforeEach, mock, test } from 'node:test';
 process.env.NEXT_PUBLIC_SUPABASE_URL = 'https://staging.invalid';
 process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY = 'synthetic-public-key';
 process.env.SUPABASE_SERVICE_ROLE_KEY = 'synthetic-service-key';
+const previousAuthUrl = process.env.AUTH_URL;
+process.env.AUTH_URL = 'http://127.0.0.1:4623';
 
 const riskEnvironment = {
   MIDAS_KRAKEN_RISK_MAX_ORDER_NOTIONAL: '100',
@@ -69,6 +71,8 @@ after(() => {
     if (value === undefined) delete process.env[name];
     else process.env[name] = value;
   }
+  if (previousAuthUrl === undefined) delete process.env.AUTH_URL;
+  else process.env.AUTH_URL = previousAuthUrl;
 });
 
 test('risk settings are owner-authenticated and never claim live execution', async () => {
@@ -95,6 +99,17 @@ test('risk settings writes bind the authenticated owner and server ceilings', as
   assert.equal(rpcCalls[0]?.parameters.p_user_id, 'owner-A');
   assert.equal(rpcCalls[0]?.parameters.p_ceiling_max_order_notional, 100);
   assert.equal((await response.json()).liveTradingEnabled, false);
+});
+
+test('risk settings accept the configured browser origin behind the staging proxy', async () => {
+  const response = await PATCH(new Request('http://0.0.0.0:3000/api/risk-settings', {
+    method: 'PATCH', headers: { origin: 'http://127.0.0.1:4623', 'content-type': 'application/json' },
+    body: JSON.stringify(patchBody),
+  }));
+  const body = await response.json();
+  assert.equal(response.status, 200);
+  assert.equal(body.settings.version, 2);
+  assert.equal(rpcCalls.length, 1);
 });
 
 test('risk settings reject cross-origin and above-ceiling writes before storage', async () => {

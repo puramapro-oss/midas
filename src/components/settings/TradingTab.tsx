@@ -42,6 +42,14 @@ function validResponse(value: unknown): value is RiskResponse {
   return Boolean(value && typeof value === 'object' && 'configured' in value && 'liveTradingEnabled' in value);
 }
 
+function validServerSettings(value: unknown): value is ServerSettings {
+  if (!value || typeof value !== 'object') return false;
+  const candidate = value as Partial<ServerSettings>;
+  return fields.every(({ key }) => Number.isFinite(candidate[key])) &&
+    typeof candidate.emergencyStop === 'boolean' && Number.isSafeInteger(candidate.version) &&
+    Number(candidate.version) > 0 && typeof candidate.updatedAt === 'string' && candidate.updatedAt.length > 0;
+}
+
 export default function TradingTab() {
   const [provider, setProvider] = useState<LiveProvider>('kraken');
   const [form, setForm] = useState<RiskForm>(emptyForm);
@@ -61,8 +69,9 @@ export default function TradingTab() {
       .then(({ response, body }) => {
         if (current !== requestNumber.current || controller.signal.aborted) return;
         if (!response.ok || !validResponse(body)) throw new Error('Réglages indisponibles');
+        if (body.settings !== null && !validServerSettings(body.settings)) throw new Error('Réglages indisponibles');
         setConfigured(body.configured); setCeilings(body.ceilings); setForm(toForm(body.settings));
-        setVersion(body.settings?.version ?? 0);
+        setVersion(body.settings?.version ?? 0); setError(null);
       }).catch(() => { if (!controller.signal.aborted) setError('Impossible de charger les limites. Aucun réglage ne sera appliqué.'); })
       .finally(() => { if (current === requestNumber.current && !controller.signal.aborted) setLoading(false); });
     return () => controller.abort();
@@ -87,10 +96,11 @@ export default function TradingTab() {
       const response = await fetch('/api/risk-settings', { method: 'PATCH', headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ provider, expectedVersion: version, ...parsed, emergencyStop: form.emergencyStop }) });
       const body: unknown = await response.json().catch(() => null);
-      if (!response.ok || !body || typeof body !== 'object' || !('settings' in body) || !body.settings) {
-        throw new Error(response.status === 409 ? 'Ces réglages ont changé ailleurs. Recharge cet onglet.' : 'Sauvegarde non confirmée.');
+      const apiError = body && typeof body === 'object' && 'error' in body && typeof body.error === 'string' ? body.error : null;
+      const settings = body && typeof body === 'object' && 'settings' in body ? body.settings : null;
+      if (!response.ok || !validServerSettings(settings)) {
+        throw new Error(response.status === 409 ? 'Ces réglages ont changé ailleurs. Recharge cet onglet.' : apiError ?? 'Sauvegarde non confirmée.');
       }
-      const settings = body.settings as ServerSettings;
       setForm(toForm(settings)); setVersion(settings.version); toast.success('Limites de risque enregistrées');
     } catch (cause) { setError(cause instanceof Error ? cause.message : 'Sauvegarde non confirmée.'); }
     finally { setSaving(false); }
