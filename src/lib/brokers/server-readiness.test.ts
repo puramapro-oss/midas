@@ -25,7 +25,8 @@ const metaEnvironment = {
 function metaFetch(input: string | URL | Request): Promise<Response> {
   const url = String(input);
   if (url.endsWith('/account-information')) {
-    return Promise.resolve(Response.json({ balance: 100, equity: 101, currency: 'USD', margin: 1, freeMargin: 100 }));
+    return Promise.resolve(Response.json({ balance: 100, equity: 101, currency: 'USD', margin: 1, freeMargin: 100,
+      server: 'VantageMarkets-Live 6' }));
   }
   if (url.endsWith('/positions')) return Promise.resolve(Response.json([]));
   if (url.includes('/history-deals/time/')) return Promise.resolve(Response.json([]));
@@ -42,10 +43,43 @@ function metaFetch(input: string | URL | Request): Promise<Response> {
 test('MetaApi readiness uses authenticated GETs and returns no account values', async () => {
   const result = await probeMetaApiReadonly(metaEnvironment, metaFetch as typeof fetch);
   assert.equal(result.status, 'up');
-  assert.deepEqual(result.checks, ['account', 'provisioning_identity', 'positions', 'history', 'eurusd_quote']);
+  assert.deepEqual(result.checks, ['account_server', 'provisioning_identity', 'positions', 'history', 'eurusd_quote']);
   assert.deepEqual(result.permissions, { trading: 'unknown', funding: 'unknown', withdrawals: 'unknown' });
   assert.equal(JSON.stringify(result).includes('synthetic-account'), false);
   assert.equal(JSON.stringify(result).includes('101'), false);
+});
+
+test('MetaApi readiness accepts a least-privilege token denied by provisioning after client identity checks', async () => {
+  const restrictedFetch = (input: string | URL | Request): Promise<Response> => {
+    const url = String(input);
+    if (url.includes('mt-provisioning-api')) return Promise.resolve(Response.json({}, { status: 403 }));
+    return metaFetch(input);
+  };
+  const result = await probeMetaApiReadonly(metaEnvironment, restrictedFetch as typeof fetch);
+  assert.equal(result.status, 'up');
+  assert.deepEqual(result.checks,
+    ['account_server', 'provisioning_scope_denied', 'positions', 'history', 'eurusd_quote']);
+});
+
+test('MetaApi readiness rejects a restricted token when the client account targets another server', async () => {
+  const wrongServerFetch = (input: string | URL | Request): Promise<Response> => {
+    const url = String(input);
+    if (url.endsWith('/account-information')) return Promise.resolve(Response.json({ balance: 100, equity: 101,
+      currency: 'USD', margin: 1, freeMargin: 100, server: 'Other-Broker' }));
+    if (url.includes('mt-provisioning-api')) return Promise.resolve(Response.json({}, { status: 403 }));
+    return metaFetch(input);
+  };
+  const result = await probeMetaApiReadonly(metaEnvironment, wrongServerFetch as typeof fetch);
+  assert.equal(result.status, 'down');
+  assert.equal(result.reason, 'provider_rejected');
+});
+
+test('MetaApi readiness rejects provisioning failures other than an explicit forbidden scope', async () => {
+  const rejectedFetch = (input: string | URL | Request): Promise<Response> => String(input).includes('mt-provisioning-api')
+    ? Promise.resolve(Response.json({}, { status: 401 })) : metaFetch(input);
+  const result = await probeMetaApiReadonly(metaEnvironment, rejectedFetch as typeof fetch);
+  assert.equal(result.status, 'down');
+  assert.equal(result.reason, 'provider_rejected');
 });
 
 test('MetaApi readiness fails closed when live trading is enabled', async () => {

@@ -2,7 +2,10 @@ import 'server-only';
 
 import type { Exchange } from 'ccxt';
 import { createExchangeClient } from '@/lib/exchange/ccxt-client';
-import { assertVantageMetaApiIdentity, createVantageMetaApiReadonlyConnector } from './metaapi/server-config.ts';
+import { BrokerReadError } from '@/lib/data/broker-read.ts';
+import { BrokerValidationError } from './errors.ts';
+import { assertVantageMetaApiIdentity, createVantageMetaApiReadonlyConnector,
+  VANTAGE_METAAPI_IDENTITY } from './metaapi/server-config.ts';
 
 type ServerEnvironment = Readonly<Record<string, string | undefined>>;
 
@@ -106,9 +109,18 @@ export async function probeMetaApiReadonly(
   let result: ProviderProbe;
   try {
     await connector.connect();
-    const status = await connector.getProvisioningStatus();
-    assertVantageMetaApiIdentity(status);
-    await connector.getAccountDetails();
+    const account = await connector.getAccountDetails();
+    if (account.server !== VANTAGE_METAAPI_IDENTITY.server) {
+      throw new BrokerValidationError('MetaApi account server mismatch');
+    }
+    let provisioningCheck = 'provisioning_identity';
+    try {
+      const status = await connector.getProvisioningStatus();
+      assertVantageMetaApiIdentity(status);
+    } catch (error) {
+      if (!(error instanceof BrokerReadError) || error.status !== 403) throw error;
+      provisioningCheck = 'provisioning_scope_denied';
+    }
     await connector.getPositions();
     const historyEnd = new Date();
     const historyStart = new Date(historyEnd.getTime() - 30 * 24 * 60 * 60 * 1000);
@@ -116,7 +128,7 @@ export async function probeMetaApiReadonly(
     await connector.getMarketSnapshot('EUR/USD');
     result = {
       status: 'up', evidence: 'authenticated_read_only_get', latencyMs: Date.now() - startedAt,
-      checks: ['account', 'provisioning_identity', 'positions', 'history', 'eurusd_quote'],
+      checks: ['account_server', provisioningCheck, 'positions', 'history', 'eurusd_quote'],
       permissions: { trading: 'unknown', funding: 'unknown', withdrawals: 'unknown' },
     };
   } catch {

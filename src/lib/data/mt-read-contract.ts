@@ -8,6 +8,8 @@ export interface MtAccountRead {
   currency: string;
   margin: number;
   freeMargin: number;
+  /** Present on MetaApi account-information responses; checked by server readiness. */
+  server?: string;
 }
 
 export interface MtProvisioningRead {
