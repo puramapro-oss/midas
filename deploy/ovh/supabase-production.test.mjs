@@ -44,4 +44,6 @@ test('database migrations are explicit, immutable and fail on first SQL error', 
   assert.match(compose, /MIDAS_DEPLOY_ROOT must name an immutable production release/)
   assert.match(compose, /source\/supabase\/migrations:\/migrations:ro/)
   assert.match(compose, /psql -v ON_ERROR_STOP=1/)
+  assert.match(compose, /SET trading_halted = true/)
+  assert.match(compose, /production kill switch was not armed/)
 })

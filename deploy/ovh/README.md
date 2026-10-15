@@ -193,6 +193,8 @@ Les scripts associés sont volontairement séparés :
 
 - `production-preflight.sh` ne modifie rien et ne révèle aucune valeur ; il vérifie modes, présence des noms,
   release immuable, Traefik, réseau et conflit de port ;
+- le profil `setup` applique les migrations puis arme et relit obligatoirement le kill switch global avant
+  que l'application de production puisse être démarrée ; tout échec SQL arrête la procédure ;
 - `backup-production.sh` refuse tout conteneur autre que `purama-midas-supabase-db-production`, produit un
   dump PostgreSQL cohérent et un snapshot RDB Valkey authentifié dans un
   dossier root-only horodaté avec sommes SHA-256 ; il doit être exécuté avant toute migration autorisée ;

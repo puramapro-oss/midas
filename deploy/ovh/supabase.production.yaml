@@ -226,6 +226,24 @@ services:
         for migration in "$${files[@]}"; do
           psql -v ON_ERROR_STOP=1 -h db -U postgres -d postgres -f "$$migration"
         done
+        psql -v ON_ERROR_STOP=1 -h db -U postgres -d postgres <<'SQL'
+        UPDATE public.system_settings
+        SET trading_halted = true,
+            halted_reason = 'Production initial safety lock',
+            halted_at = now(),
+            halted_by = NULL,
+            updated_at = now()
+        WHERE id = 1;
+        DO $$$$
+        BEGIN
+          IF NOT EXISTS (
+            SELECT 1 FROM public.system_settings WHERE id = 1 AND trading_halted IS TRUE
+          ) THEN
+            RAISE EXCEPTION 'production kill switch was not armed';
+          END IF;
+        END
+        $$$$;
+        SQL
     networks: [production]
 
 networks:
