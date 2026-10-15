@@ -13,7 +13,6 @@ services:
         - midas_env
     env_file:
       - /opt/purama/apps/midas/staging/runtime/.env
-      - /opt/purama/apps/midas/runtime/.env
     environment:
       LIVE_TRADING_ENABLED: "false"
       REDIS_URL: redis://valkey:6379
@@ -102,6 +101,36 @@ services:
       options:
         max-size: "5m"
         max-file: "2"
+
+  watchdog:
+    image: purama-midas-staging:${MIDAS_IMAGE_TAG:-local}
+    container_name: purama-midas-staging-watchdog
+    command: ["node", "/app/watchdog.mjs"]
+    env_file:
+      - /opt/purama/apps/midas/staging/runtime/.env
+    environment:
+      LIVE_TRADING_ENABLED: "false"
+      MIDAS_WATCHDOG_BASE_URL: http://app:3000
+      MIDAS_WATCHDOG_INTERVAL_MS: "300000"
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=16m
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 64
+    mem_limit: 128m
+    cpus: "0.15"
+    depends_on:
+      app:
+        condition: service_healthy
+    networks:
+      - staging
+    logging:
+      driver: local
+      options:
+        max-size: "5m"
+        max-file: "3"
 
 networks:
   staging:

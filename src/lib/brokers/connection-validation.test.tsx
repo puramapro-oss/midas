@@ -3,8 +3,8 @@ import { encryptedBrokerFields, validateBrokerConnection } from './connection-va
 
 const kraken = { provider: 'kraken' as const, environment: 'mainnet_readonly' as const, label: 'Kraken lecture seule', apiKey: 'A'.repeat(20), secret: 'S'.repeat(20) };
 const binance = { provider: 'binance' as const, environment: 'mainnet_readonly' as const, label: 'Ancien Binance', apiKey: 'A'.repeat(20), secret: 'S'.repeat(20) };
-const meta = { provider: 'metaapi' as const, environment: 'demo' as const, platform: 'mt5' as const,
-  label: 'Démo MT5', accountId: 'account-1', token: 'T'.repeat(20), region: 'new-york' };
+const meta = { provider: 'metaapi' as const, environment: 'mainnet_readonly' as const, platform: 'mt4' as const,
+  label: 'Vantage lecture seule', accountId: 'account-1', token: 'T'.repeat(20), region: 'london' };
 
 describe('read-only broker connection validation', () => {
   it('validates Kraken with a read-only call and closes the client', async () => {
@@ -24,8 +24,25 @@ describe('read-only broker connection validation', () => {
       .rejects.toThrow('INVALID_BALANCE');
   });
 
-  it('rejects MetaApi tokens from the browser-facing connection contract', async () => {
-    await expect(validateBrokerConnection(meta)).rejects.toThrow();
+  it('validates MetaApi account identity and connectivity with read-only calls', async () => {
+    const disconnect = vi.fn().mockResolvedValue(undefined);
+    const result = await validateBrokerConnection(meta, { createMetaApi: () => ({
+      connect: vi.fn().mockResolvedValue(undefined), disconnect,
+      getAccountDetails: vi.fn().mockResolvedValue({ equity: 1000, balance: 950, currency: 'USD' }),
+      getProvisioningStatus: vi.fn().mockResolvedValue({ id: meta.accountId, platform: 'mt4', state: 'DEPLOYED', connectionStatus: 'CONNECTED' }),
+    }), now: () => new Date('2026-10-15T12:00:00Z') });
+    expect(result.verified).toEqual({ provider: 'metaapi', environment: 'mainnet_readonly', platform: 'mt4', region: 'london',
+      permissions: ['read'], ordersEnabled: false, verifiedAt: '2026-10-15T12:00:00.000Z' });
+    expect(disconnect).toHaveBeenCalledOnce();
+    expect(encryptedBrokerFields(result.input)).toEqual({ identifier: meta.accountId, secret: meta.token });
+  });
+
+  it('rejects a MetaApi account which is not deployed and connected', async () => {
+    await expect(validateBrokerConnection(meta, { createMetaApi: () => ({
+      connect: async () => undefined, disconnect: async () => undefined,
+      getAccountDetails: async () => ({ equity: 1000, balance: 950, currency: 'USD' }),
+      getProvisioningStatus: async () => ({ id: meta.accountId, platform: 'mt4', state: 'DEPLOYED', connectionStatus: 'DISCONNECTED' }),
+    }) })).rejects.toThrow('METAAPI_ACCOUNT_NOT_CONNECTED');
   });
 
   it('rejects new Binance connections before constructing any exchange client', async () => {

@@ -1,0 +1,70 @@
+import { resolveLiveExecutionAuthority } from './authority';
+import { assertLiveRisk } from './risk';
+import type { ExecutionResult, LiveExecutionAdapter, LiveExecutionIntent, LiveExecutionLedger,
+  LiveExecutionRecord, ProviderReceipt, RiskContext } from './types';
+
+function completeFinalReceipt(receipt: ProviderReceipt): boolean {
+  if (!receipt.providerOrderId || receipt.clientOrderId.length < 8 || !Number.isFinite(receipt.observedAt)) return false;
+  if (receipt.status === 'filled') return Number.isFinite(receipt.filledQuantity) && (receipt.filledQuantity ?? 0) > 0 &&
+    Number.isFinite(receipt.averagePrice) && (receipt.averagePrice ?? 0) > 0 && Number.isFinite(receipt.fees) && (receipt.fees ?? -1) >= 0;
+  return receipt.status === 'rejected' || receipt.status === 'canceled';
+}
+
+async function persistObservation(ledger: LiveExecutionLedger, key: string, receipt: ProviderReceipt): Promise<ExecutionResult> {
+  if (completeFinalReceipt(receipt)) {
+    const state = receipt.status === 'filled' ? 'confirmed' : receipt.status === 'rejected' ? 'rejected' : 'canceled';
+    await ledger.mark(key, state, receipt);
+    return { state, receipt, replayed: false };
+  }
+  await ledger.mark(key, receipt.status === 'submitted' || receipt.status === 'open' || receipt.status === 'partially_filled'
+    ? 'submitted' : 'unknown', receipt);
+  return { state: receipt.status === 'submitted' || receipt.status === 'open' || receipt.status === 'partially_filled'
+    ? 'submitted' : 'unknown', receipt, replayed: false };
+}
+
+async function reconcileOnly(record: LiveExecutionRecord, ledger: LiveExecutionLedger,
+  adapter: LiveExecutionAdapter): Promise<ExecutionResult> {
+  try {
+    const result = await persistObservation(ledger, record.intent.idempotencyKey, await adapter.reconcile(record));
+    return { ...result, replayed: true };
+  } catch {
+    await ledger.mark(record.intent.idempotencyKey, 'unknown');
+    return { state: 'unknown', replayed: true, reason: 'RECONCILIATION_UNAVAILABLE' };
+  }
+}
+
+export async function executeLiveIntent(input: {
+  intent: LiveExecutionIntent;
+  risk: RiskContext;
+  ledger: LiveExecutionLedger;
+  adapter: LiveExecutionAdapter;
+  environment: Readonly<Record<string, string | undefined>>;
+}): Promise<ExecutionResult> {
+  const authority = resolveLiveExecutionAuthority(input.environment);
+  if (!authority.allowed) return { state: 'rejected', replayed: false, reason: authority.reason };
+  try { assertLiveRisk(input.intent, input.risk); } catch (error) {
+    return { state: 'rejected', replayed: false, reason: error instanceof Error ? error.message : 'RISK_REJECTED' };
+  }
+
+  let prepared;
+  try { prepared = await input.ledger.prepare(input.intent); } catch {
+    return { state: 'unknown', replayed: false, reason: 'DURABLE_LEDGER_UNAVAILABLE' };
+  }
+  if (!prepared.inserted) {
+    if (prepared.record.state === 'confirmed' || prepared.record.state === 'rejected' || prepared.record.state === 'canceled') {
+      return { state: prepared.record.state, receipt: prepared.record.receipt, replayed: true };
+    }
+    return reconcileOnly(prepared.record, input.ledger, input.adapter);
+  }
+
+  try {
+    const receipt = await input.adapter.submit(input.intent);
+    const submitted = await persistObservation(input.ledger, input.intent.idempotencyKey, receipt);
+    if (submitted.state === 'confirmed' || submitted.state === 'rejected' || submitted.state === 'canceled') return submitted;
+    return reconcileOnly({ ...prepared.record, state: submitted.state, receipt, providerOrderId: receipt.providerOrderId },
+      input.ledger, input.adapter);
+  } catch {
+    await input.ledger.mark(input.intent.idempotencyKey, 'unknown').catch(() => undefined);
+    return { state: 'unknown', replayed: false, reason: 'SUBMISSION_OUTCOME_UNKNOWN' };
+  }
+}

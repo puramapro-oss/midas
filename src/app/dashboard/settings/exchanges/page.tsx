@@ -18,9 +18,12 @@ type Connection = {
 
 export default function ExchangesSettingsPage() {
   const router = useRouter();
+  const [provider, setProvider] = useState<'kraken' | 'metaapi'>('kraken');
   const [label, setLabel] = useState('Kraken lecture seule');
   const [identifier, setIdentifier] = useState('');
   const [secret, setSecret] = useState('');
+  const [platform, setPlatform] = useState<'mt4' | 'mt5'>('mt4');
+  const [region, setRegion] = useState('london');
   const [connections, setConnections] = useState<Connection[]>([]);
   const [status, setStatus] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -50,7 +53,9 @@ export default function ExchangesSettingsPage() {
     event.preventDefault();
     setBusy(true);
     setStatus('Validation en lecture seule en cours…');
-    const payload = { provider: 'kraken', environment: 'mainnet_readonly', label, apiKey: identifier, secret };
+    const payload = provider === 'kraken'
+      ? { provider, environment: 'mainnet_readonly', label, apiKey: identifier, secret }
+      : { provider, environment: 'mainnet_readonly', label, platform, region, accountId: identifier, token: secret };
     try {
       const response = await fetch('/api/broker-connections', {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload),
@@ -104,7 +109,7 @@ export default function ExchangesSettingsPage() {
       <div className="rounded-2xl border border-[#FFD700]/25 bg-[#FFD700]/[0.04] p-4 text-sm text-white/70" role="note">
         <div className="flex items-start gap-3"><ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#FFD700]" />
           <p><strong className="text-white">NIYAMA actif.</strong> MIDAS vérifie l’accès en lecture et chiffre les identifiants par compte.
-            Les ordres restent simulés. Binance est désactivé ; utilise une clé Kraken restreinte, sans retrait.</p>
+            Les ordres restent simulés. Binance est désactivé ; utilise une clé Kraken sans retrait ou un compte MetaApi autorisé.</p>
         </div>
       </div>
 
@@ -113,7 +118,11 @@ export default function ExchangesSettingsPage() {
       <form onSubmit={submit} className="space-y-5 rounded-2xl border border-white/10 bg-white/[0.03] p-5">
         <div className="grid gap-4 sm:grid-cols-2">
           <label className="space-y-2 text-sm text-white/70">Fournisseur
-            <input className={fieldClass} value="Kraken" readOnly />
+            <select className={fieldClass} value={provider} onChange={(event) => {
+              const next = event.target.value as 'kraken' | 'metaapi';
+              setProvider(next); setLabel(next === 'kraken' ? 'Kraken lecture seule' : 'MetaApi lecture seule');
+              setIdentifier(''); setSecret('');
+            }}><option value="kraken">Kraken</option><option value="metaapi">MetaApi / MT4-MT5</option></select>
           </label>
           <label className="space-y-2 text-sm text-white/70">Environnement
               <input className={fieldClass} value="Compte principal — lecture seule" readOnly />
@@ -121,14 +130,24 @@ export default function ExchangesSettingsPage() {
           <label className="space-y-2 text-sm text-white/70">Nom local
             <input className={fieldClass} value={label} maxLength={50} required onChange={(event) => setLabel(event.target.value)} />
           </label>
-          <label className="space-y-2 text-sm text-white/70">Clé API
+          <label className="space-y-2 text-sm text-white/70">{provider === 'kraken' ? 'Clé API' : 'Identifiant du compte MetaApi'}
             <input className={fieldClass} value={identifier} autoComplete="off" required onChange={(event) => setIdentifier(event.target.value)} />
           </label>
-          <label className="space-y-2 text-sm text-white/70">Secret API
+          <label className="space-y-2 text-sm text-white/70">{provider === 'kraken' ? 'Secret API' : 'Jeton MetaApi'}
             <input className={fieldClass} type="password" value={secret} autoComplete="new-password" required onChange={(event) => setSecret(event.target.value)} />
           </label>
+          {provider === 'metaapi' && <>
+            <label className="space-y-2 text-sm text-white/70">Plateforme
+              <select className={fieldClass} value={platform} onChange={(event) => setPlatform(event.target.value as 'mt4' | 'mt5')}>
+                <option value="mt4">MT4</option><option value="mt5">MT5</option>
+              </select>
+            </label>
+            <label className="space-y-2 text-sm text-white/70">Région MetaApi
+              <input className={fieldClass} value={region} pattern="[a-z0-9-]{2,32}" required onChange={(event) => setRegion(event.target.value)} />
+            </label>
+          </>}
         </div>
-        <p className="text-xs text-white/50">MetaTrader/MetaApi personnel est configuré uniquement par secret serveur ; aucun jeton MetaApi ne transite par cette page.</p>
+        <p className="text-xs text-white/50">Les identifiants sont validés en lecture seule, chiffrés côté serveur puis effacés du formulaire. Ils ne sont jamais renvoyés par l’API.</p>
         <button disabled={busy} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#FFD700] px-4 font-semibold text-black disabled:opacity-50">
           {busy ? <RefreshCw className="h-4 w-4 animate-spin" /> : <KeyRound className="h-4 w-4" />} Vérifier et enregistrer
         </button>

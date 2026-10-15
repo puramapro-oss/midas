@@ -35,6 +35,7 @@ RUN groupadd --system --gid 1001 nodejs \
 COPY --from=builder --chown=nextjs:nodejs /workspace/source/.next/standalone /app/
 COPY --from=builder --chown=nextjs:nodejs /workspace/source/.next/static /app/source/.next/static
 COPY --from=builder --chown=nextjs:nodejs /workspace/source/public /app/source/public
+COPY --from=builder --chown=nextjs:nodejs /workspace/source/deploy/ovh/watchdog.mjs /app/watchdog.mjs
 USER nextjs
 EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \

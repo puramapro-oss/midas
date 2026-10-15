@@ -1,0 +1,84 @@
+import type { LiveExecutionAdapter, LiveExecutionIntent, LiveExecutionRecord, ProviderReceipt } from './types';
+
+export interface KrakenTradeTransport {
+  createOrder(symbol: string, type: string, side: string, amount: number, price?: number,
+    params?: Record<string, unknown>): Promise<unknown>;
+  fetchOrder(id: string, symbol: string): Promise<unknown>;
+  cancelOrder(id: string, symbol: string): Promise<unknown>;
+}
+
+type RawOrder = { id?: unknown; clientOrderId?: unknown; status?: unknown; filled?: unknown; average?: unknown;
+  price?: unknown; fee?: { cost?: unknown }; timestamp?: unknown };
+
+function krakenReceipt(raw: unknown, fallbackClientId: string): ProviderReceipt {
+  const order = raw as RawOrder;
+  const statusMap: Record<string, ProviderReceipt['status']> = { open: 'open', closed: 'filled', canceled: 'canceled',
+    cancelled: 'canceled', rejected: 'rejected', expired: 'canceled' };
+  return { providerOrderId: typeof order?.id === 'string' ? order.id : undefined,
+    clientOrderId: typeof order?.clientOrderId === 'string' ? order.clientOrderId : fallbackClientId,
+    status: statusMap[String(order?.status)] ?? 'unknown',
+    filledQuantity: typeof order?.filled === 'number' ? order.filled : undefined,
+    averagePrice: typeof order?.average === 'number' ? order.average : typeof order?.price === 'number' ? order.price : undefined,
+    fees: typeof order?.fee?.cost === 'number' ? order.fee.cost : undefined,
+    observedAt: typeof order?.timestamp === 'number' ? order.timestamp : Date.now() };
+}
+
+export class KrakenExecutionAdapter implements LiveExecutionAdapter {
+  constructor(private readonly transport: KrakenTradeTransport) {}
+  async submit(intent: LiveExecutionIntent): Promise<ProviderReceipt> {
+    return krakenReceipt(await this.transport.createOrder(intent.symbol, intent.type, intent.side, intent.quantity,
+      intent.limitPrice, { clientOrderId: intent.idempotencyKey }), intent.idempotencyKey);
+  }
+  async reconcile(record: LiveExecutionRecord): Promise<ProviderReceipt> {
+    if (!record.providerOrderId && !record.receipt?.providerOrderId) throw new Error('KRAKEN_ORDER_ID_UNKNOWN');
+    return krakenReceipt(await this.transport.fetchOrder((record.providerOrderId ?? record.receipt?.providerOrderId)!,
+      record.intent.symbol), record.intent.idempotencyKey);
+  }
+  async cancel(record: LiveExecutionRecord): Promise<ProviderReceipt> {
+    const id = record.providerOrderId ?? record.receipt?.providerOrderId;
+    if (!id) throw new Error('KRAKEN_ORDER_ID_UNKNOWN');
+    return krakenReceipt(await this.transport.cancelOrder(id, record.intent.symbol), record.intent.idempotencyKey);
+  }
+}
+
+export interface MetaApiTradeTransport {
+  trade(request: Record<string, unknown>): Promise<unknown>;
+  readOrder(providerOrderId: string): Promise<unknown>;
+}
+
+function metaApiReceipt(raw: unknown, clientOrderId: string): ProviderReceipt {
+  const value = raw as { orderId?: unknown; positionId?: unknown; stringCode?: unknown; status?: unknown;
+    filledVolume?: unknown; openPrice?: unknown; commission?: unknown; time?: unknown };
+  const code = String(value?.stringCode ?? value?.status ?? '');
+  const status: ProviderReceipt['status'] = /DONE|FILLED/i.test(code) ? 'filled' : /REJECT/i.test(code) ? 'rejected' :
+    /CANCEL/i.test(code) ? 'canceled' : /PLACED|OPEN/i.test(code) ? 'open' : 'unknown';
+  const providerOrderId = [value?.orderId, value?.positionId].find(id => typeof id === 'string' || typeof id === 'number');
+  return { providerOrderId: providerOrderId === undefined ? undefined : String(providerOrderId), clientOrderId, status,
+    filledQuantity: typeof value?.filledVolume === 'number' ? value.filledVolume : undefined,
+    averagePrice: typeof value?.openPrice === 'number' ? value.openPrice : undefined,
+    fees: typeof value?.commission === 'number' ? Math.abs(value.commission) : undefined,
+    observedAt: typeof value?.time === 'number' ? value.time : Date.now() };
+}
+
+export class MetaApiExecutionAdapter implements LiveExecutionAdapter {
+  constructor(private readonly transport: MetaApiTradeTransport) {}
+  async submit(intent: LiveExecutionIntent): Promise<ProviderReceipt> {
+    const actionType = intent.type === 'market' ? `ORDER_TYPE_${intent.side.toUpperCase()}` :
+      `ORDER_TYPE_${intent.side.toUpperCase()}_LIMIT`;
+    return metaApiReceipt(await this.transport.trade({ actionType, symbol: intent.symbol.replace('/', ''),
+      volume: intent.quantity, openPrice: intent.limitPrice, stopLoss: intent.stopLoss, takeProfit: intent.takeProfit,
+      comment: intent.idempotencyKey }), intent.idempotencyKey);
+  }
+  async reconcile(record: LiveExecutionRecord): Promise<ProviderReceipt> {
+    const id = record.providerOrderId ?? record.receipt?.providerOrderId;
+    if (!id) throw new Error('METAAPI_ORDER_ID_UNKNOWN');
+    return metaApiReceipt(await this.transport.readOrder(id), record.intent.idempotencyKey);
+  }
+  async cancel(record: LiveExecutionRecord): Promise<ProviderReceipt> {
+    const id = record.providerOrderId ?? record.receipt?.providerOrderId;
+    if (!id) throw new Error('METAAPI_ORDER_ID_UNKNOWN');
+    const receipt = metaApiReceipt(await this.transport.trade({ actionType: 'ORDER_CANCEL', orderId: id,
+      comment: record.intent.idempotencyKey }), record.intent.idempotencyKey);
+    return receipt.status === 'filled' ? { ...receipt, status: 'canceled' } : receipt;
+  }
+}

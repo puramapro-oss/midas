@@ -85,6 +85,12 @@ l'état des permissions. Elle ne contient ni clé, ni identifiant de compte, ni 
 une exécution. Le chemin `MIDAS_DEPLOY_ROOT` doit désigner une release immuable contenant
 `source/` et `packages/`; cela empêche un lancement accidentel depuis le dossier de production mutable.
 
+Le service `watchdog` réutilise exactement la même image immuable, sans port publié et sans accès au réseau
+Valkey. Toutes les cinq minutes, il sonde l'état applicatif, la disponibilité des courtiers en lecture seule et
+la réconciliation. Ses journaux sont limités au chemin, statut HTTP et temps de réponse ; après trois cycles
+dégradés il échoue afin que Docker le redémarre et expose l'incident. Le raccordement à une destination
+d'alerte externe reste une action opérateur explicite et n'est pas simulé ici.
+
 Le coffre `/opt/purama/apps/midas/staging/runtime/.env` est lu par Docker comme secret BuildKit et comme
 `env_file`; il n'est ni copié dans l'image, ni monté dans le conteneur, ni modifiable par MIDAS.
 

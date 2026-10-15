@@ -7,6 +7,7 @@ const route = readFileSync(join(root, 'src/app/api/broker-connections/route.ts')
 const validation = readFileSync(join(root, 'src/lib/brokers/connection-validation.ts'), 'utf8');
 const middleware = readFileSync(join(root, 'src/middleware.ts'), 'utf8');
 const migration = readFileSync(join(root, 'supabase/migrations/20261014180000_broker_connections_readonly.sql'), 'utf8');
+const providerMigration = readFileSync(join(root, 'supabase/migrations/20261015170000_metaapi_readonly_connections.sql'), 'utf8');
 const metaApiServer = readFileSync(join(root, 'src/lib/brokers/metaapi/server-config.ts'), 'utf8');
 const settingsPage = readFileSync(join(root, 'src/app/dashboard/settings/exchanges/page.tsx'), 'utf8');
 
@@ -22,12 +23,14 @@ describe('broker connection security boundary', () => {
     expect(validation).toContain('fetchBalance()');
   });
 
-  it('keeps the personal MetaApi token server-only and live execution disabled', () => {
+  it('keeps the server MetaApi token server-only and client tokens in the encrypted POST flow', () => {
     expect(metaApiServer).toContain("import 'server-only'");
     expect(metaApiServer).toContain("required(environment, 'METAAPI_TOKEN')");
     expect(metaApiServer).toContain('LIVE_TRADING_ENABLED must remain false');
     expect(metaApiServer).not.toMatch(/NEXT_PUBLIC_|console\.|createOrder|placeOrder|withdraw/i);
-    expect(settingsPage).not.toMatch(/token\s*:\s*secret|name=["']METAAPI_TOKEN/i);
+    expect(settingsPage).toContain('type="password"');
+    expect(settingsPage).toContain("method: 'POST'");
+    expect(settingsPage).not.toMatch(/METAAPI_TOKEN|localStorage|sessionStorage|console\./i);
   });
 
   it('keeps legacy exchange APIs blocked while exposing only the authenticated settings page', () => {
@@ -41,5 +44,13 @@ describe('broker connection security boundary', () => {
     expect(migration).not.toMatch(/GRANT (INSERT|UPDATE|DELETE|ALL).*broker_connections TO authenticated/i);
     expect(migration).toContain('broker_connections_owner_read');
     expect(migration).toContain('pg_advisory_xact_lock');
+  });
+
+  it('stores new Kraken and MetaApi connections only as verified read-only records', () => {
+    expect(providerMigration).toContain("p_provider='kraken' AND p_environment='mainnet_readonly'");
+    expect(providerMigration).toContain("p_provider='metaapi' AND p_environment IN ('demo','mainnet_readonly')");
+    expect(providerMigration).toContain("validation_state='verified_read_only'");
+    expect(providerMigration).toContain("permissions=ARRAY['read']::text[]");
+    expect(providerMigration).not.toMatch(/GRANT .*authenticated|trading|withdraw/i);
   });
 });
