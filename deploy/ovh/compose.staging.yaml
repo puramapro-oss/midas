@@ -71,6 +71,12 @@ services:
       - /tmp:rw,noexec,nosuid,nodev,size=32m
     cap_drop:
       - ALL
+    cap_add:
+      # The official image starts as root only long enough to prepare /data,
+      # then drops permanently to its unprivileged redis user.
+      - CHOWN
+      - SETGID
+      - SETUID
     security_opt:
       - no-new-privileges:true
     pids_limit: 128
