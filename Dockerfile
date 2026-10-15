@@ -9,7 +9,9 @@ RUN --mount=type=cache,target=/root/.npm,sharing=locked npm ci
 
 FROM node:24-bookworm-slim AS builder
 WORKDIR /workspace/source
+ARG MIDAS_STAGING_HTTP=0
 ENV NEXT_TELEMETRY_DISABLED=1
+ENV MIDAS_STAGING_HTTP=${MIDAS_STAGING_HTTP}
 COPY --from=dependencies /workspace/source/node_modules ./node_modules
 COPY --from=dependencies /workspace/packages /workspace/packages
 COPY source/ ./

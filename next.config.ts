@@ -28,6 +28,22 @@ function monorepoRoot(appDir: string): string {
 // et les fetch http localhost exigent une politique permissive — on ne durcit
 // qu'en build production (jamais appliquée à la prod tant que non déployée).
 const isDev = process.env.NODE_ENV !== 'production';
+const stagingHttpRequested = process.env.MIDAS_STAGING_HTTP === '1';
+
+function browserSupabaseOrigin(): { origin: string; allowLoopbackHttp: boolean } {
+  const configuredUrl = process.env.NEXT_PUBLIC_SUPABASE_URL ?? 'https://auth.purama.dev';
+  const url = new URL(configuredUrl);
+  const isLoopback = url.hostname === '127.0.0.1' || url.hostname === 'localhost';
+  const allowLoopbackHttp = stagingHttpRequested && isLoopback && url.protocol === 'http:';
+
+  if (url.protocol !== 'https:' && !allowLoopbackHttp) {
+    throw new Error('NEXT_PUBLIC_SUPABASE_URL must use HTTPS outside isolated loopback staging');
+  }
+
+  return { origin: url.origin, allowLoopbackHttp };
+}
+
+const { origin: supabaseBrowserOrigin, allowLoopbackHttp } = browserSupabaseOrigin();
 const csp = isDev
   ? [
       "default-src 'self'",
@@ -35,7 +51,7 @@ const csp = isDev
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
       "font-src 'self' https://fonts.gstatic.com",
       "img-src 'self' data: blob: https:",
-      "connect-src 'self' https://auth.purama.dev https://api.stripe.com ws: wss:",
+      `connect-src 'self' ${supabaseBrowserOrigin} https://api.stripe.com ws: wss:`,
       "frame-src https://js.stripe.com",
       "object-src 'none'",
       "base-uri 'self'",
@@ -52,13 +68,15 @@ const csp = isDev
       // Clients : Supabase (auth+realtime), Stripe — les providers market-data
       // passent par nos routes serveur /api/*, jamais en direct navigateur
       // (vérifié grep 2026-09-18).
-      "connect-src 'self' https://auth.purama.dev https://api.stripe.com wss:",
+      `connect-src 'self' ${supabaseBrowserOrigin} https://api.stripe.com wss:`,
       "frame-src https://js.stripe.com",
       "object-src 'none'",
       "base-uri 'self'",
       "frame-ancestors 'none'",
       "form-action 'self'",
-      "upgrade-insecure-requests",
+      // Le staging OVH est volontairement exposé uniquement sur loopback via
+      // tunnel SSH. Ne pas réécrire son endpoint Supabase HTTP en HTTPS.
+      ...(allowLoopbackHttp ? [] : ["upgrade-insecure-requests"]),
     ].join('; ');
 
 const securityHeaders = [
