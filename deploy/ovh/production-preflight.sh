@@ -38,7 +38,7 @@ variables_are_distinct() {
   local production_value staging_value
   production_value=$(sed -n "s/^${name}=//p" "$SECRET_FILE" | tail -n 1)
   staging_value=$(sed -n "s/^${name}=//p" "$staging_file" | tail -n 1)
-  [[ -n "$production_value" && -n "$staging_value" && "$production_value" != "$staging_value" ]]
+  [[ -n "$production_value" && ( -z "$staging_value" || "$production_value" != "$staging_value" ) ]]
 }
 
 check_mode "$RUNTIME_DIR" 700

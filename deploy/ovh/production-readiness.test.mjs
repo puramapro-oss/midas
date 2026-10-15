@@ -68,4 +68,9 @@ test('production isolation, persistence and rollback prerequisites stay distinct
     'NEXT_PUBLIC_SUPABASE_ANON_KEY', 'SUPABASE_SERVICE_ROLE_KEY', 'CRON_SECRET',
     'METAAPI_TOKEN', 'KRAKEN_API_KEY', 'KRAKEN_API_SECRET',
   ]) assert.ok(preflight.includes(name), `preflight separation: ${name}`)
+  assert.match(
+    preflight,
+    /-n "\$production_value" && \( -z "\$staging_value" \|\| "\$production_value" != "\$staging_value" \)/,
+    'a production secret remains separated when staging is intentionally not configured',
+  )
 })
