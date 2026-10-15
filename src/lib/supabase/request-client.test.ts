@@ -80,3 +80,22 @@ test('read-only clients preserve each route schema and signed bearer without ref
   }, 'midas');
   assert.deepEqual((await client.from('trades').select('id')).data, []);
 });
+
+test('isolated staging keeps the public cookie identity while using the private server endpoint', async t => {
+  const previous = process.env.SUPABASE_URL;
+  process.env.SUPABASE_URL = 'http://supabase-staging.internal:8000';
+  t.after(() => {
+    if (previous === undefined) delete process.env.SUPABASE_URL;
+    else process.env.SUPABASE_URL = previous;
+  });
+
+  const origins: string[] = [];
+  const client = createRequestClient(url, 'synthetic-anon', cookies('synthetic-access'), async (input, options) => {
+    origins.push(new URL(String(input)).origin);
+    assert.equal(new Headers(options?.headers).get('authorization'), 'Bearer synthetic-access');
+    return Response.json({ id: 'verified-user', app_metadata: {}, user_metadata: {}, aud: 'authenticated', created_at: '' });
+  });
+
+  assert.equal((await client.auth.getUser()).data.user?.id, 'verified-user');
+  assert.deepEqual(origins, ['http://supabase-staging.internal:8000']);
+});

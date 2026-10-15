@@ -33,9 +33,14 @@ export function readAccessToken(url: string, cookies: Cookie[]): string | null {
  * a possibly newer browser session. PKCE establishment has its own callback.
  */
 export function createRequestClient<Schema extends string = 'public'>(url: string, anonKey: string, cookies: Cookie[], fetcher?: typeof fetch, schema: Schema = 'public' as Schema) {
+  // The browser-facing URL also defines the Supabase cookie name. In isolated
+  // Docker staging, server requests must instead use the private network URL;
+  // keep those two concerns separate so the signed browser bearer is still
+  // selected from the correct cookie and then verified by the same Supabase.
+  const serverUrl = process.env.SUPABASE_URL?.trim() || url;
   const accessToken = readAccessToken(url, cookies);
   // Match the existing ungenerated database type; preserve each caller's schema.
-  const client = createSupabaseClient(url, anonKey, {
+  const client = createSupabaseClient(serverUrl, anonKey, {
     db: { schema },
     auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false },
     global: {
