@@ -8,7 +8,9 @@
 - [x] Vérifier le coffre dédié `0600`, recréer uniquement Auth et confirmer le provider Google actif sans lire les valeurs.
 - [x] Reproduire puis corriger le callback provider absent dans GoTrue.
 - [x] Vérifier 302 Google vers le callback staging exact.
-- [ ] Remplacer la paire OAuth rejetée `INVALID_CLIENT`, puis vérifier consentement, callback PKCE, session et accès dashboard.
+- [x] Recharger le secret renouvelé dans le seul Auth MIDAS et prouver que Google accepte le couple client/secret (erreur attendue de code volontairement invalide, plus aucun `INVALID_CLIENT`).
+- [x] Vérifier le clic UI jusqu'à l'écran de connexion Google, sans pageerror, ainsi que le callback staging exact.
+- [ ] Effectuer une connexion/consentement Google interactive avec un compte autorisé, puis vérifier callback PKCE, session et accès authentifié aux réglages.
 
 ## État courant — vérifications finales Kraken/Vantage, sans activation
 
