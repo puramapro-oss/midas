@@ -15,7 +15,7 @@ const steps = [
     icon: Link,
     title: 'Connectez votre exchange',
     description:
-      'Liez Binance, Kraken, Bybit ou tout autre exchange via des cles API en lecture seule. Vos fonds restent sur votre exchange.',
+      'Liez Kraken en lecture seule ou Vantage MT4 via MetaApi. Vos fonds restent chez votre fournisseur.',
   },
   {
     icon: Shield,

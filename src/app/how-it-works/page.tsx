@@ -17,7 +17,7 @@ const steps = [
   {
     step: 1,
     title: 'Connecte ton exchange',
-    description: 'Lie ton compte Binance en 30 secondes via API. Tes fonds restent sur TON exchange, MIDAS ne les touche jamais.',
+    description: 'Lie Kraken en lecture seule ou consulte ton compte Vantage via MetaApi. Tes fonds restent chez le fournisseur.',
     icon: Zap,
     color: 'from-blue-500 to-cyan-500',
   },

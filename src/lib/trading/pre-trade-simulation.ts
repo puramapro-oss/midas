@@ -6,7 +6,7 @@
 import type { CoordinatorDecision } from '@/lib/agents/types';
 import { createServiceClient } from '@/lib/supabase/server';
 import { RiskManager, type UserProfile, type OpenPosition, type TradeHistory } from './risk-manager';
-import { fetchKlines } from '@/lib/exchange/binance-public';
+import { fetchKlines } from '@/lib/exchange/kraken-public';
 import { validatePaperDecision, hasUsableCrashHistory } from './paper-validation';
 import { checkKillSwitch, checkDecisionLatency, checkPriceStaleness } from './execution-gates';
 

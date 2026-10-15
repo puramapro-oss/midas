@@ -77,9 +77,10 @@ try {
   server = https.createServer({ key: tls.key, cert: tls.cert }, async (request, response) => {
     if (request.headers.host !== '127.0.0.1:4612' || !request.url?.startsWith('/') || request.url.startsWith('//')) { response.writeHead(400).end(); return; }
     if (request.url === '/redis' || request.url === '/redis/pipeline') { void redis.handle(request, response); return; }
-    if (request.url.startsWith('/market-fixture/api/v3/')) {
+    if (request.url.startsWith('/market-fixture/')) {
       if (request.method !== 'GET') { response.writeHead(405).end(); return; }
-      const url = new URL(request.url.slice('/market-fixture'.length), 'https://api.binance.com');
+      const url = market.marketFixtureURL(request.url);
+      if (!url) { response.writeHead(404).end(); return; }
       if (url.pathname === '/api/v3/klines' && fixtures.btFaults.mode !== null) {
         const abort = new AbortController();
         const closed = () => { if (!response.writableEnded) abort.abort(new Error('LOCAL_TRANSPORT_CLOSED')); };
@@ -98,13 +99,14 @@ try {
         return;
       }
       let result;
-      if (fixtures.mode === 'positive') {
+      if (fixtures.mode === 'positive' && url.origin === 'https://api.binance.com') {
         try {
           const pinned = historicalFixtureResponse(url, { method: request.method }, positiveFixture);
           result = pinned ? { status: pinned.status, body: await pinned.json() } : null;
         } catch { result = { status: 400, body: { code: 'PINNED_FIXTURE_MISMATCH' } }; }
       } else result = market.marketFixture(url, Date.now(), fixtures.mode);
-      fixtures.reads.push({ path: url.pathname, query: url.search, mode: fixtures.mode, status: result?.status ?? 404 });
+      fixtures.reads.push({ ...market.marketFixtureProvenance(url), path: url.pathname, query: url.search,
+        mode: fixtures.mode, status: result?.status ?? 404 });
       response.writeHead(result?.status ?? 404, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }).end(JSON.stringify(result?.body ?? null)); return;
     }
     const isBackend = request.url.startsWith('/auth/v1/') || request.url.startsWith('/rest/v1/');

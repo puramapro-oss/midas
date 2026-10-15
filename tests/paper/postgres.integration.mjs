@@ -10,7 +10,8 @@ const connectionString = process.env.TEST_DATABASE_URL;
 assert.equal(process.env.MIDAS_TEST_DATABASE_IS_DISPOSABLE, 'true', 'Disposable database opt-in required');
 const url = new URL(connectionString);
 assert.ok(['postgres:', 'postgresql:'].includes(url.protocol) && !url.search && !url.hash && !url.password &&
-  url.port === '5643' && ['localhost', '127.0.0.1'].includes(url.hostname) && url.pathname === '/midas_ci', 'Only the local disposable CI database is allowed');
+  ['5643', '5743'].includes(url.port) && ['localhost', '127.0.0.1'].includes(url.hostname) &&
+  url.pathname === '/midas_ci', 'Only the local disposable CI database is allowed');
 const admin = new pg.Client({ connectionString });
 const decision = { action: 'buy', pair: 'BTC/USDT', entry_price: 100, stop_loss: 95, take_profit: 110,
   position_size_pct: 1, confidence: 0.8, composite_score: 0, risk_reward_ratio: 2,
@@ -31,7 +32,7 @@ async function compete(sameOperation) {
   const first = new pg.Client({ connectionString });
   const second = new pg.Client({ connectionString });
   await Promise.all([first.connect(), second.connect()]);
-  const request = { ...decision, created_at: Date.now(), observed_at: Date.now(), price_source: 'binance_aggTrades' };
+  const request = { ...decision, created_at: Date.now(), observed_at: Date.now(), price_source: 'kraken_trades' };
   let pending;
   try {
     await first.query('BEGIN');
@@ -73,7 +74,7 @@ test('two PostgreSQL closing requests charge one exit fee and preserve the first
   await admin.query('INSERT INTO auth.users(id) VALUES ($1)', [user]);
   await admin.query('INSERT INTO public.profiles(id) VALUES ($1)', [user]);
   await admin.query('INSERT INTO public.trading_settings(user_id) VALUES ($1)', [user]);
-  const request = { ...decision, created_at: Date.now(), observed_at: Date.now(), price_source: 'binance_aggTrades' };
+  const request = { ...decision, created_at: Date.now(), observed_at: Date.now(), price_source: 'kraken_trades' };
   const opened = (await admin.query(sql, [user, randomUUID(), JSON.stringify(request), 5])).rows[0].receipt;
   const first = new pg.Client({ connectionString }); const second = new pg.Client({ connectionString });
   await Promise.all([first.connect(), second.connect()]);
@@ -108,7 +109,7 @@ async function account() {
   return user;
 }
 function request(pair = 'BTC/USDT') {
-  return { ...decision, pair, created_at: Date.now(), observed_at: Date.now(), price_source: 'binance_aggTrades' };
+  return { ...decision, pair, created_at: Date.now(), observed_at: Date.now(), price_source: 'kraken_trades' };
 }
 async function open(client, user, operation = randomUUID(), quote = 100, intent = request()) {
   return (await client.query('SELECT public.midas_execute_paper_trade($1,$2,$3,$4,5,3) AS receipt',

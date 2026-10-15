@@ -5,8 +5,8 @@ const common = { label: z.string().trim().min(1).max(50) };
 
 export const brokerConnectionSchema = z.object({
     ...common,
-    provider: z.literal('binance'),
-    environment: z.enum(['testnet', 'mainnet_readonly']),
+    provider: z.literal('kraken'),
+    environment: z.literal('mainnet_readonly'),
     apiKey: z.string().trim().min(10).max(256),
     secret: z.string().trim().min(10).max(256),
   }).strict();
@@ -14,7 +14,7 @@ export const brokerConnectionSchema = z.object({
 export type BrokerConnectionInput = z.infer<typeof brokerConnectionSchema>;
 
 export type VerifiedBrokerConnection = {
-  provider: 'binance' | 'metaapi';
+  provider: 'kraken' | 'metaapi';
   environment: 'testnet' | 'mainnet_readonly' | 'demo';
   platform: 'mt4' | 'mt5' | null;
   region: string | null;
@@ -25,7 +25,7 @@ export type VerifiedBrokerConnection = {
 
 type ExchangeReader = { fetchBalance(): Promise<unknown>; close?(): Promise<void> };
 type Dependencies = {
-  createBinance?: (input: BrokerConnectionInput) => ExchangeReader;
+  createKraken?: (input: BrokerConnectionInput) => ExchangeReader;
   now?: () => Date;
   timeoutMs?: number;
 };
@@ -62,10 +62,10 @@ export async function validateBrokerConnection(raw: unknown, dependencies: Depen
   const input = brokerConnectionSchema.parse(raw);
   const verifiedAt = (dependencies.now ?? (() => new Date()))().toISOString();
 
-  const client = dependencies.createBinance?.(input) ?? createExchangeClient('binance', {
+  const client = dependencies.createKraken?.(input) ?? createExchangeClient('kraken', {
       apiKey: input.apiKey,
       secret: input.secret,
-      testnet: input.environment === 'testnet',
+      testnet: false,
     });
   try {
     const balance = await withTimeout(client.fetchBalance(), dependencies.timeoutMs ?? 10_000);
@@ -73,7 +73,7 @@ export async function validateBrokerConnection(raw: unknown, dependencies: Depen
   } finally {
     await client.close?.().catch(() => undefined);
   }
-  return { input, verified: { provider: 'binance', environment: input.environment, platform: null,
+  return { input, verified: { provider: 'kraken', environment: input.environment, platform: null,
     region: null, permissions: ['read'], ordersEnabled: false, verifiedAt } };
 }
 

@@ -9,20 +9,18 @@ export const pairOptions = [
   { value: 'BTC/USDT', label: 'BTC/USDT' },
   { value: 'ETH/USDT', label: 'ETH/USDT' },
   { value: 'SOL/USDT', label: 'SOL/USDT' },
-  { value: 'BNB/USDT', label: 'BNB/USDT' },
   { value: 'XRP/USDT', label: 'XRP/USDT' },
   { value: 'ADA/USDT', label: 'ADA/USDT' },
 ];
 
-// Doit matcher la limite 1 an max de /api/backtest/run (maxRangeMs).
+// Kraken ne fournit que ses 720 dernières bougies OHLC. À 4 h, 90 jours
+// représentent 540 bougies et restent entièrement vérifiables.
 export const periodOptions = [
   { value: '1m', label: '1 mois' },
   { value: '3m', label: '3 mois' },
-  { value: '6m', label: '6 mois' },
-  { value: '1y', label: '1 an' },
 ];
 
-const PERIOD_DAYS: Record<string, number> = { '1m': 30, '3m': 90, '6m': 180, '1y': 365 };
+const PERIOD_DAYS: Record<string, number> = { '1m': 30, '3m': 90 };
 
 export function periodToDates(period: string): { startDate: string; endDate: string } {
   const days = PERIOD_DAYS[period] ?? 90;

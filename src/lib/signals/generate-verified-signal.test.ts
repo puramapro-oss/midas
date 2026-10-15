@@ -24,7 +24,7 @@ test('generateVerifiedSignal: throws on insufficient candles', async (t) => {
     },
   });
 
-  t.mock.module('@/lib/exchange/binance-public', {
+  t.mock.module('@/lib/exchange/kraken-public', {
     namedExports: {
       fetchKlinesWithSource: async () => ({
         candles: Array.from({ length: 50 }, (_, i) => ({
@@ -35,7 +35,7 @@ test('generateVerifiedSignal: throws on insufficient candles', async (t) => {
           close: 50050,
           volume: 100,
         })),
-        source: 'binance',
+        source: 'kraken',
       }),
       MIN_CANDLES: 200,
     },
@@ -84,7 +84,7 @@ test('generateVerifiedSignal: agent() helper returns null for missing agent', as
     },
   });
 
-  t.mock.module('@/lib/exchange/binance-public', {
+  t.mock.module('@/lib/exchange/kraken-public', {
     namedExports: {
       fetchKlinesWithSource: async () => ({
         candles: Array.from({ length: 200 }, (_, i) => ({
@@ -95,7 +95,7 @@ test('generateVerifiedSignal: agent() helper returns null for missing agent', as
           close: 50050,
           volume: 100,
         })),
-        source: 'binance',
+        source: 'kraken',
       }),
       MIN_CANDLES: 200,
     },
@@ -133,7 +133,7 @@ test('generateVerifiedSignal: entry_price falls back to last candle close', asyn
 
   const LAST_CANDLE_CLOSE = 51234.56;
 
-  t.mock.module('@/lib/exchange/binance-public', {
+  t.mock.module('@/lib/exchange/kraken-public', {
     namedExports: {
       fetchKlinesWithSource: async () => ({
         candles: [
@@ -154,7 +154,7 @@ test('generateVerifiedSignal: entry_price falls back to last candle close', asyn
             volume: 200,
           },
         ],
-        source: 'binance',
+        source: 'kraken',
       }),
       MIN_CANDLES: 200,
     },
@@ -202,7 +202,7 @@ test('generateVerifiedSignal: returns correct structure', async (t) => {
     },
   });
 
-  t.mock.module('@/lib/exchange/binance-public', {
+  t.mock.module('@/lib/exchange/kraken-public', {
     namedExports: {
       fetchKlinesWithSource: async () => ({
         candles: Array.from({ length: 200 }, (_, i) => ({
@@ -266,7 +266,7 @@ test('generateVerifiedSignal: expires_at is ~4h in future', async (t) => {
     },
   });
 
-  t.mock.module('@/lib/exchange/binance-public', {
+  t.mock.module('@/lib/exchange/kraken-public', {
     namedExports: {
       fetchKlinesWithSource: async () => ({
         candles: Array.from({ length: 200 }, (_, i) => ({
@@ -277,7 +277,7 @@ test('generateVerifiedSignal: expires_at is ~4h in future', async (t) => {
           close: 50050,
           volume: 100,
         })),
-        source: 'binance',
+        source: 'kraken',
       }),
       MIN_CANDLES: 200,
     },

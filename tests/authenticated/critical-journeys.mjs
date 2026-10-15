@@ -159,13 +159,13 @@ export async function criticalJourneys({ page, backend, fixtures, redis, row, ca
   checks.push('real_valkey_set_nx_ttl_compare_delete');
   await page.goto(base + '/dashboard/backtesting');
   await expect(page.getByTestId('upgrade-prompt')).toBeHidden();
-  await page.getByRole('combobox', { name: 'Période' }).click(); await page.getByRole('option', { name: '1 an', exact: true }).click();
+  await page.getByRole('combobox', { name: 'Période' }).click(); await page.getByRole('option', { name: '3 mois', exact: true }).click();
   const historyStart = fixtures.reads.length;
   const backtestResponse = page.waitForResponse(r => r.url().endsWith('/api/backtest/run'));
   await page.getByTestId('run-backtest-button').click(); const btResponse = await backtestResponse; const backtest = await btResponse.json();
   row.critical.backtest = { status: btResponse.status(), body: backtest };
   assert.equal(btResponse.status(), 200, JSON.stringify(backtest)); assert.equal(backtest.coverage.complete, true);
-  assert.ok(backtest.coverage.candles >= 2189); assert.equal(backtest.result.summary.total_trades, 0);
+  assert.ok(backtest.coverage.candles >= 539 && backtest.coverage.candles <= 540); assert.equal(backtest.result.summary.total_trades, 0);
   assert.equal(backtest.result.summary.total_pnl, 0);
   await expect(page.getByRole('status')).toContainText('Couverture complète');
   const pages = fixtures.reads.slice(historyStart).filter(r => r.path.endsWith('/klines'));

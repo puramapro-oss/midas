@@ -18,7 +18,9 @@ test('connection registration stays unverified/inactive; unknown write has no fa
   } };
   t.mock.module('@/lib/supabase/request-client', { namedExports: { createReadOnlyServerClient: () => client } });
   const { POST } = await import('../../app/api/exchange/connect/route.ts');
-  const request = () => new Request('http://localhost/api/exchange/connect', { method: 'POST', body: JSON.stringify({ exchange: 'binance', apiKey: 'synthetic-key', apiSecret: 'synthetic-secret', isTestnet: true }) });
+  const request = () => new Request('http://localhost/api/exchange/connect', { method: 'POST', body: JSON.stringify({ exchange: 'kraken', apiKey: 'synthetic-key', apiSecret: 'synthetic-secret', isTestnet: false }) });
+  const disabled = await POST(new Request('http://localhost/api/exchange/connect', { method: 'POST', body: JSON.stringify({ exchange: 'binance', apiKey: 'synthetic-key', apiSecret: 'synthetic-secret', isTestnet: false }) }));
+  assert.equal(disabled.status, 400); assert.equal(writes.length, 0);
   const good = await POST(request()); assert.equal(good.status, 200);
   assert.equal((await good.json()).verification, 'unverified'); assert.equal(writes.length, 1);
   assert.equal(writes[0].is_active, false); assert.deepEqual(writes[0].permissions, []);

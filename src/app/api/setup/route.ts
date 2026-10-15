@@ -63,7 +63,7 @@ export async function POST(request: NextRequest) {
     `CREATE TABLE IF NOT EXISTS public.exchange_connections (
       id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
       user_id UUID REFERENCES public.profiles ON DELETE CASCADE NOT NULL,
-      exchange TEXT NOT NULL CHECK (exchange IN ('binance', 'kraken', 'bybit', 'okx', 'coinbase')),
+      exchange TEXT NOT NULL CHECK (exchange IN ('kraken')),
       api_key_encrypted TEXT NOT NULL,
       api_secret_encrypted TEXT NOT NULL,
       encryption_iv TEXT NOT NULL,

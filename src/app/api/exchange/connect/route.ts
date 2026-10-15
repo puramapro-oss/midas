@@ -7,7 +7,7 @@ import { PLAN_LIMITS } from '@/lib/utils/constants';
 import type { MidasPlan } from '@/types/stripe';
 
 const bodySchema = z.object({
-  exchange: z.enum(['binance', 'bybit', 'okx', 'coinbase', 'kraken']),
+  exchange: z.literal('kraken'),
   apiKey: z.string().min(10).max(500),
   apiSecret: z.string().min(10).max(500),
   label: z.string().min(1).max(50).optional(),
@@ -44,7 +44,7 @@ export async function POST(request: Request) {
     }
 
     const { exchange, apiKey, apiSecret, label, isTestnet } = parsed.data;
-    if (isTestnet && (exchange === 'kraken' || exchange === 'coinbase')) {
+    if (isTestnet) {
       return NextResponse.json({ error: 'Sandbox indisponible', verification: 'unavailable' }, { status: 422 });
     }
 

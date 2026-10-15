@@ -59,44 +59,16 @@ test('readiness reports missing variable names without values', async () => {
   assert.deepEqual(result.missing, ['METAAPI_TOKEN', 'METAAPI_ACCOUNT_ID', 'METAAPI_REGION']);
 });
 
-test('Binance production readiness rejects trading or withdrawal permissions', async () => {
-  const factory = () => ({
-    fetchBalance: async () => ({ info: { canTrade: true, canWithdraw: false } }),
-    close: async () => undefined,
-  }) as unknown as Pick<Exchange, 'fetchBalance' | 'close'>;
-  const result = await probeBinanceReadonly({ BINANCE_API_KEY: 'synthetic-api-key',
-    BINANCE_API_SECRET: 'synthetic-api-secret', BINANCE_TESTNET: 'false', LIVE_TRADING_ENABLED: 'false' }, factory);
-  assert.equal(result.status, 'down');
-  assert.equal(result.reason, 'unsafe_permissions');
-  assert.deepEqual(result.permissions, { trading: 'enabled', withdrawals: 'disabled' });
-});
-
-test('Binance read-only account GET can pass with minimal production permissions', async () => {
-  const factory = () => ({
-    fetchBalance: async () => ({ info: { canTrade: false, canWithdraw: false } }),
-    close: async () => undefined,
-  }) as unknown as Pick<Exchange, 'fetchBalance' | 'close'>;
-  const result = await probeBinanceReadonly({ BINANCE_API_KEY: 'synthetic-api-key',
-    BINANCE_API_SECRET: 'synthetic-api-secret', BINANCE_TESTNET: 'false', LIVE_TRADING_ENABLED: 'false' }, factory);
-  assert.equal(result.status, 'up');
-  assert.equal(result.target, 'production');
-  assert.deepEqual(result.checks, ['account']);
-});
-
-test('Binance client setup and cleanup failures are reported without throwing', async () => {
-  const environment = { BINANCE_API_KEY: 'synthetic-api-key', BINANCE_API_SECRET: 'synthetic-api-secret',
-    BINANCE_TESTNET: 'true', LIVE_TRADING_ENABLED: 'false' };
-  const setup = await probeBinanceReadonly(environment, () => { throw new Error('synthetic setup failure'); });
-  assert.equal(setup.status, 'down');
-  assert.equal(setup.reason, 'invalid_configuration');
-  assert.equal(setup.evidence, 'none');
-
-  const cleanup = await probeBinanceReadonly(environment, () => ({
-    fetchBalance: async () => ({ info: { canTrade: false, canWithdraw: false } }),
-    close: async () => { throw new Error('synthetic cleanup failure'); },
-  }) as unknown as Pick<Exchange, 'fetchBalance' | 'close'>);
-  assert.equal(cleanup.status, 'down');
-  assert.equal(cleanup.reason, 'provider_rejected');
+test('Binance is disabled without constructing a client even when legacy credentials exist', async () => {
+  let constructed = false;
+  const result = await probeBinanceReadonly({ BINANCE_API_KEY: 'legacy', BINANCE_API_SECRET: 'legacy' }, () => {
+    constructed = true;
+    throw new Error('must not construct');
+  });
+  assert.equal(constructed, false);
+  assert.equal(result.status, 'disabled');
+  assert.equal(result.reason, 'provider_disabled');
+  assert.deepEqual(result.permissions, { trading: 'disabled', withdrawals: 'disabled' });
 });
 
 test('Kraken readiness authenticates with read-only account and order-list calls only', async () => {
@@ -104,7 +76,7 @@ test('Kraken readiness authenticates with read-only account and order-list calls
   const factory = (options: { apiKey: string; secret: string; testnet: false }) => {
     assert.equal(options.testnet, false);
     return {
-      fetchBalance: async () => { calls.push('fetchBalance'); return { total: {} }; },
+      fetchBalance: async () => { calls.push('fetchBalance'); return { total: { USD: 0 } }; },
       fetchOpenOrders: async () => { calls.push('fetchOpenOrders'); return []; },
       fetchClosedOrders: async () => { calls.push('fetchClosedOrders'); return []; },
       close: async () => { calls.push('close'); },
@@ -114,9 +86,24 @@ test('Kraken readiness authenticates with read-only account and order-list calls
     KRAKEN_API_KEY: 'synthetic-api-key', KRAKEN_API_SECRET: 'synthetic-api-secret', LIVE_TRADING_ENABLED: 'false',
   }, factory);
   assert.equal(result.status, 'up');
+  assert.equal(result.evidence, 'authenticated_read_only_request');
   assert.deepEqual(result.checks, ['account', 'open_orders', 'closed_orders']);
   assert.deepEqual(result.permissions, { trading: 'unknown', withdrawals: 'unknown' });
   assert.deepEqual(calls, ['fetchBalance', 'fetchOpenOrders', 'fetchClosedOrders', 'close']);
+});
+
+test('Kraken readiness rejects empty or malformed balance shapes', async () => {
+  for (const balance of [{}, { total: {} }, { total: { USD: Number.NaN } }, []]) {
+    const factory = () => ({
+      fetchBalance: async () => balance,
+      fetchOpenOrders: async () => [], fetchClosedOrders: async () => [], close: async () => undefined,
+    }) as unknown as Pick<Exchange, 'fetchBalance' | 'fetchOpenOrders' | 'fetchClosedOrders' | 'close'>;
+    const result = await probeKrakenReadonly({
+      KRAKEN_API_KEY: 'synthetic-api-key', KRAKEN_API_SECRET: 'synthetic-api-secret', LIVE_TRADING_ENABLED: 'false',
+    }, factory);
+    assert.equal(result.status, 'down');
+    assert.equal(result.reason, 'provider_rejected');
+  }
 });
 
 test('Kraken readiness fails closed for missing configuration, live mode, and provider rejection', async () => {

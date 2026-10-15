@@ -35,7 +35,7 @@ export async function POST(request: Request) {
   const { client, user } = await authenticatedClient();
   if (!user) return reply({ error: 'Non authentifié' }, 401);
   const body = await request.json().catch(() => null);
-  const provider = body && typeof body === 'object' && 'provider' in body && body.provider === 'binance' ? 'binance' : null;
+  const provider = body && typeof body === 'object' && 'provider' in body && body.provider === 'kraken' ? 'kraken' : null;
   try {
     const { input, verified } = await validateBrokerConnection(body);
     const fields = encryptedBrokerFields(input);

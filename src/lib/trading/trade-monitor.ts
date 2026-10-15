@@ -1,6 +1,6 @@
 // Educational monitoring: fresh observations and atomic, audited state changes.
 import { createServiceClient } from '@/lib/supabase/server';
-import { fetchPaperQuote, type PaperQuote } from '@/lib/exchange/binance-public';
+import { fetchPaperQuote, type PaperQuote } from '@/lib/exchange/kraken-public';
 import { applyPaperObservation, type PaperMonitorAction } from './paper-position';
 
 interface PaperPosition { id: string; user_id: string; pair: string; is_paper_trade: boolean }

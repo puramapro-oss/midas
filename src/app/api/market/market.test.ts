@@ -11,11 +11,14 @@ const request = () => new Request('https://app.invalid/api/market/candles?pair=B
 
 test('route candles: closes, devise, provenance et no-store', async t => {
   const end = Math.floor(now / 60_000) * 60_000;
-  t.mock.method(globalThis, 'fetch', async () => Response.json(Array.from({ length: 10 }, (_, i) => {
-    const time = end - (10 - i) * 60_000; return [time, '100', '110', '90', '105', '2', time + 59_999];
-  })));
+  t.mock.method(globalThis, 'fetch', async (url: string) => {
+    assert.equal(new URL(url).hostname, 'api.kraken.com');
+    return Response.json({ error: [], result: { XXBTZUSDT: Array.from({ length: 10 }, (_, i) => {
+      const time = end - (10 - i) * 60_000; return [time / 1000, '100', '110', '90', '105', '100', '2', 1];
+    }), last: end / 1000 } });
+  });
   const response = await candles(request()); assert.equal(response.status, 200); assert.equal(response.headers.get('cache-control'), 'no-store');
-  const body = await response.json(); assert.equal(body.quote_currency, 'USDT'); assert.equal(body.source, 'binance');
+  const body = await response.json(); assert.equal(body.quote_currency, 'USDT'); assert.equal(body.source, 'kraken');
   assert.equal(body.timestamp_basis, 'open'); assert.equal(body.read.body, undefined);
 });
 test('route candles: validation et annulation sans appel', async t => {
@@ -26,7 +29,7 @@ test('route candles: validation et annulation sans appel', async t => {
 });
 for (const status of [401, 403, 429, 503]) test(`route candles: refus ${status}, pas de source de secours`, async t => {
   let calls = 0; t.mock.method(globalThis, 'fetch', async (url: string) => {
-    calls++; assert.equal(new URL(url).hostname, 'api.binance.com');
+    calls++; assert.equal(new URL(url).hostname, 'api.kraken.com');
     return Response.json({}, { status, headers: status === 429 ? { 'Retry-After': '30' } : {} });
   });
   const response = await candles(request()); const body = await response.json();

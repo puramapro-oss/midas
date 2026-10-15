@@ -9,7 +9,12 @@ import { assertFreePorts } from './backend.mjs';
 assert.equal(Number(process.versions.node.split('.')[0]), 24);
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const bin = '/opt/homebrew/opt/postgresql@18/bin';
-await assertFreePorts([5643, 55439]);
+// The authenticated browser backend owns the default 5643 reservation. The
+// SQL-only runner uses the established secondary PostgreSQL port so both
+// proofs remain isolated and neither process is stopped by the other.
+const paperPort = 5743;
+const quotaPort = 55439;
+await assertFreePorts([paperPort, quotaPort]);
 const directory = await mkdtemp('/private/tmp/midasquota-t1-final-');
 const data = path.join(directory, 'data');
 const env = { PATH: path.dirname(process.execPath) + ':/usr/bin:/bin', LC_ALL: 'C', LANG: 'C', PGUSER: 'matissdornier' };
@@ -35,22 +40,22 @@ async function stop(name) {
 }
 try {
   await run('init', path.join(bin, 'initdb'), ['-D', data, '--auth=trust', '--encoding=UTF8', '--locale=C', '-U', 'matissdornier']);
-  await start(5643);
-  await sql('create-paper', 5643, 'postgres', 'CREATE DATABASE midas_ci;');
+  await start(paperPort);
+  await sql('create-paper', paperPort, 'postgres', 'CREATE DATABASE midas_ci;');
   await run('paper', process.execPath, ['--test', 'tests/paper/postgres.integration.mjs'], {
-    TEST_DATABASE_URL: 'postgresql://matissdornier@127.0.0.1:5643/midas_ci', MIDAS_TEST_DATABASE_IS_DISPOSABLE: 'true',
+    TEST_DATABASE_URL: `postgresql://matissdornier@127.0.0.1:${paperPort}/midas_ci`, MIDAS_TEST_DATABASE_IS_DISPOSABLE: 'true',
   });
   await stop('stop-paper');
-  await start(55439);
+  await start(quotaPort);
   await run('quota', process.execPath, ['--experimental-test-module-mocks', '--test', 'tests/midasquota/atomic-quota.test.mjs'], { MIDAS_TEST_PG_SOCKET: directory });
-  await sql('create-daily', 55439, 'postgres', 'CREATE DATABASE midas_daily_t1;');
-  await sql('schema-daily', 55439, 'midas_daily_t1', `CREATE SCHEMA auth;
+  await sql('create-daily', quotaPort, 'postgres', 'CREATE DATABASE midas_daily_t1;');
+  await sql('schema-daily', quotaPort, 'midas_daily_t1', `CREATE SCHEMA auth;
 CREATE TABLE auth.users(id uuid PRIMARY KEY, raw_user_meta_data jsonb DEFAULT '{}');
 CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS
  'SELECT nullif(current_setting(''request.jwt.claim.sub'',true),'''')::uuid';
 CREATE PUBLICATION supabase_realtime;
 ` + await readFile(path.join(root, 'supabase/migrations/001_initial_schema.sql'), 'utf8') + "\nINSERT INTO auth.users(id) VALUES ('4560c612-82f2-40cd-8f5f-36c936d4a340');");
-  await run('daily', process.execPath, ['--experimental-test-module-mocks', '--import', './test/register-test-loader.mjs', '--test', 'src/app/api/cron/daily-report/route.schema.test.ts'], { PG_TEST_DSN: 'postgresql://matissdornier@127.0.0.1:55439/midas_daily_t1' });
+  await run('daily', process.execPath, ['--experimental-test-module-mocks', '--import', './test/register-test-loader.mjs', '--test', 'src/app/api/cron/daily-report/route.schema.test.ts'], { PG_TEST_DSN: `postgresql://matissdornier@127.0.0.1:${quotaPort}/midas_daily_t1` });
   report.passed = true;
 } catch (error) { report.passed = false; report.failure = error.message; process.exitCode = 1; }
 finally {

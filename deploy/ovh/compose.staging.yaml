@@ -16,6 +16,9 @@ services:
       - /opt/purama/apps/midas/runtime/.env
     environment:
       LIVE_TRADING_ENABLED: "false"
+      REDIS_URL: redis://valkey:6379
+      REDIS_USERNAME: midas
+      REDIS_PASSWORD_FILE: /run/secrets/valkey_password
       NODE_ENV: production
       PORT: "3000"
       HOSTNAME: 0.0.0.0
@@ -48,8 +51,50 @@ services:
     networks:
       - staging
       - supabase-staging
+      - valkey-private
+    secrets:
+      - valkey_password
+    depends_on:
+      valkey:
+        condition: service_healthy
     labels:
       traefik.enable: "false"
+
+  valkey:
+    image: redis:7-alpine
+    container_name: purama-midas-staging-valkey
+    command: ["redis-server", "/usr/local/etc/redis/redis.conf"]
+    restart: unless-stopped
+    stop_grace_period: 20s
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=32m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 128
+    mem_limit: 256m
+    cpus: "0.50"
+    volumes:
+      - ./redis.staging.conf:/usr/local/etc/redis/redis.conf:ro
+      - valkey-data:/data
+    secrets:
+      - valkey_acl
+      - valkey_password
+    networks:
+      - valkey-private
+    healthcheck:
+      test: ["CMD-SHELL", "REDISCLI_AUTH=$$(sed -n '1p' /run/secrets/valkey_password) redis-cli --no-auth-warning --user midas ping | grep -qx PONG"]
+      interval: 10s
+      timeout: 3s
+      start_period: 10s
+      retries: 5
+    logging:
+      driver: local
+      options:
+        max-size: "5m"
+        max-file: "2"
 
 networks:
   staging:
@@ -58,7 +103,19 @@ networks:
   supabase-staging:
     name: purama-midas-supabase-staging
     external: true
+  valkey-private:
+    name: purama-midas-staging-valkey
+    driver: bridge
+    internal: true
+
+volumes:
+  valkey-data:
+    name: purama-midas-staging-valkey-data
 
 secrets:
   midas_env:
     file: /opt/purama/apps/midas/staging/runtime/.env
+  valkey_password:
+    file: /opt/purama/apps/midas/staging/runtime/valkey.password
+  valkey_acl:
+    file: /opt/purama/apps/midas/staging/runtime/valkey.acl

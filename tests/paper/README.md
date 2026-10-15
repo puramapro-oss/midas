@@ -24,14 +24,14 @@ synthétiques. PGlite ne prouve pas les verrous entre connexions.
 ## PostgreSQL multi-session
 
 Créer un cluster NEUF dans un répertoire temporaire, loopback127.0.0.1,
-port5643 libre vérifié juste avant lancement, base `midas_ci`. Ne jamais réutiliser
+port5643 ou port secondaire5743 libre vérifié juste avant lancement, base `midas_ci`. Ne jamais réutiliser
 un serveur existant ni arrêter5432. Le compte du cluster local est explicite
 dans l'URL : aucune variable existante de production n'est réutilisée.
 
 ```sh
 env -i PATH=/chemin/node24/bin:/usr/bin:/bin \
 MIDAS_TEST_DATABASE_IS_DISPOSABLE=true \
-TEST_DATABASE_URL=postgresql://utilisateur_local@127.0.0.1:5643/midas_ci \
+TEST_DATABASE_URL=postgresql://utilisateur_local@127.0.0.1:5743/midas_ci \
 node --test tests/paper/postgres.integration.mjs
 ```
 

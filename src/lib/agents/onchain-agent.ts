@@ -1,9 +1,8 @@
 // Existing on-chain adapters and weights; availability is source evidence, not a permission.
 import type { AgentResult } from '@/lib/agents/types';
-import { getAdvancedData, analyzeFuturesSentiment, type BinanceAdvancedData } from '@/lib/exchange/binance-advanced';
+import type { BinanceAdvancedData } from '@/lib/exchange/binance-advanced';
 import { getTVL } from '@/lib/data/defillama';
 import { fetchEthPrice, fetchGasOracle } from '@/lib/data/etherscan';
-import { fetchWhaleTrades } from '@/lib/data/binance';
 import { buildSignals, observationTime, sevenDayChange } from './onchain-agent-signals';
 
 const TVL_PROTOCOL_MAP: Record<string, string> = {
@@ -19,10 +18,6 @@ const TVL_PROTOCOL_MAP: Record<string, string> = {
 function extractCoinSymbol(pair: string): string {
   const slash = pair.indexOf('/');
   return slash > 0 ? pair.substring(0, slash) : pair;
-}
-
-function pairToBinanceSymbol(pair: string): string {
-  return pair.replace('/', '').toUpperCase();
 }
 
 function classifyGas(gwei: number): 'low' | 'medium' | 'high' {
@@ -80,14 +75,14 @@ export async function analyzeOnChain(pair: string): Promise<AgentResult> {
     const symbol = extractCoinSymbol(pair);
     const protocol = TVL_PROTOCOL_MAP[symbol.toUpperCase()];
     const [futuresRes, whalesRes, tvlRes, ethPriceRes, gasRes] = await Promise.allSettled([
-      getAdvancedData(pair), fetchWhaleTrades(pairToBinanceSymbol(pair), 100_000),
+      Promise.resolve(null), Promise.resolve(null),
       protocol ? getTVL(protocol) : Promise.resolve(null), fetchEthPrice(), fetchGasOracle(),
     ]);
-    const futures = validatedFutures(futuresRes.status === 'fulfilled' ? futuresRes.value : null, pairToBinanceSymbol(pair));
+    const futures = validatedFutures(futuresRes.status === 'fulfilled' ? futuresRes.value : null, 'binance_disabled');
     const futureDates = [futures.openInterest?.time, futures.fundingRate?.fundingTime,
       futures.topLongShortRatio?.timestamp, futures.globalRatio?.timestamp].map(v => observationTime(v)).filter((v): v is number => v !== null);
     const futuresAvailable = futureDates.length > 0;
-    const futuresSentiment = futuresAvailable ? analyzeFuturesSentiment(futures) : null;
+    const futuresSentiment = null;
     const whales = validatedWhales(whalesRes.status === 'fulfilled' ? whalesRes.value : null);
     const tvlData = tvlRes.status === 'fulfilled' ? tvlRes.value : null;
     const tvl = sevenDayChange(tvlData?.history, row => row.totalLiquidityUSD);
@@ -116,19 +111,19 @@ export async function analyzeOnChain(pair: string): Promise<AgentResult> {
     const confidence = sourceCount ? Math.min(.9, .3 + sourceCount * .15 + signals.length * .03) : 0;
     const source = (url: string, available: boolean, observed: string | null) => ({ source: url, available, observed_at: observed, freshness: 'unknown' });
     const sources = [
-      { ...source('https://fapi.binance.com', futuresAvailable, futureDates.length ? new Date(Math.min(...futureDates)).toISOString() : null),
+      { ...source('binance_disabled', futuresAvailable, futureDates.length ? new Date(Math.min(...futureDates)).toISOString() : null),
         observations: [
           ['openInterest', futures.openInterest?.time], ['fundingRate', futures.fundingRate?.fundingTime],
           ['topLongShortRatio', futures.topLongShortRatio?.timestamp], ['globalRatio', futures.globalRatio?.timestamp],
         ].map(([metric, date]) => ({ metric, observed_at: observationTime(date) === null ? null : new Date(observationTime(date)!).toISOString() })) },
-      source('https://api.binance.com/api/v3/aggTrades', !!whales, whales?.observed_at ?? null),
+      source('binance_disabled', !!whales, whales?.observed_at ?? null),
       { ...source(`https://api.llama.fi/protocol/${protocol ?? 'unknown'}`, !!tvl, tvl?.observed_at ?? null), period_start: tvl?.period_start ?? null },
       source('https://api.etherscan.io/api?module=stats&action=ethprice', ethPrice !== null, ethPrice !== null ? new Date(priceTime!).toISOString() : null),
       source('https://api.etherscan.io/api?module=gastracker&action=gasoracle', gas !== null, gas !== null ? new Date(gasTime!).toISOString() : null),
     ];
     const reasons = [
       `On-chain ${pair} — ${sourceCount ? 'observations partielles, fraîcheur inconnue' : 'sources indisponibles'}`,
-      futuresSentiment ? `Futures: ${futuresSentiment.signal} (indice heuristique ${futuresSentiment.confidence}%)` : 'Futures indisponibles',
+      'Futures Binance désactivés',
       whales ? `Whales: ${whales.count} trades — net $${whales.net}` : 'Whales indisponibles (vide ou invalide)',
       tvl ? `TVL ${tvlData?.name}: ${tvl.delta_pct.toFixed(1)}% sur 7j` : 'TVL indisponible',
       ethPrice !== null ? `ETH: $${ethPrice}` : 'Prix ETH indisponible',

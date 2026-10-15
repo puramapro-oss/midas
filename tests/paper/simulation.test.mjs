@@ -38,7 +38,7 @@ const db = { from(table) {
   return query;
 } };
 mock.module(new URL('lib/supabase/server.ts', source).href, { namedExports: { createServiceClient: () => db } });
-mock.module(new URL('lib/exchange/binance-public.ts', source).href, { namedExports: { fetchKlines: async () => {
+mock.module(new URL('lib/exchange/kraken-public.ts', source).href, { namedExports: { fetchKlines: async () => {
   const now = Date.now() - (stale ? 3600000 : 0);
   return Array.from({ length: 61 }, (_, i) => ({ timestamp: now - (60 - i) * 60000, close: 100 }));
 } } });

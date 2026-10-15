@@ -1,6 +1,6 @@
 // =============================================================================
 // MIDAS — Health Check CRON
-// Verifie tous les services: Binance, Claude, Stripe, Supabase, Redis
+// Verifie tous les services: Kraken public, Claude, Stripe, Supabase, Redis
 // Utilise les circuit breakers pour chaque verification
 // =============================================================================
 
@@ -11,7 +11,7 @@ import { redis } from '@/lib/cache/upstash';
 import { getIntegrationConfiguration, getRequiredEnvironmentErrors } from '@/lib/integrations/registry';
 import { assertCronAuth } from '@/lib/cron-auth';
 
-type ServiceStatus = 'up' | 'down' | 'degraded' | 'configured' | 'not_configured' | 'not_probed';
+type ServiceStatus = 'up' | 'down' | 'degraded' | 'configured' | 'not_configured' | 'not_probed' | 'disabled';
 
 interface ServiceCheck {
   status: ServiceStatus;
@@ -30,7 +30,7 @@ interface HealthCheckResponse {
   readiness: 'not_evaluated';
 }
 
-const BINANCE_PING_URL = 'https://api.binance.com/api/v3/ping';
+const KRAKEN_STATUS_URL = 'https://api.kraken.com/0/public/SystemStatus';
 const STRIPE_BALANCE_URL = 'https://api.stripe.com/v1/balance';
 const SERVICE_TIMEOUT_MS = 10_000;
 
@@ -65,18 +65,22 @@ async function checkService(
 }
 
 /**
- * Binance: ping l'API publique
+ * Kraken: vérifie l'état public sans authentification ni ordre.
  */
-async function checkBinance(): Promise<void> {
+async function checkKrakenPublic(): Promise<void> {
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), SERVICE_TIMEOUT_MS);
   try {
-    const response = await fetch(BINANCE_PING_URL, {
+    const response = await fetch(KRAKEN_STATUS_URL, {
       signal: controller.signal,
       headers: { Accept: 'application/json' },
     });
     if (!response.ok) {
-      throw new Error(`Binance HTTP ${response.status}`);
+      throw new Error(`Kraken HTTP ${response.status}`);
+    }
+    const body = await response.json() as { error?: unknown; result?: { status?: unknown } };
+    if (!Array.isArray(body.error) || body.error.length !== 0 || body.result?.status !== 'online') {
+      throw new Error('Kraken status unavailable');
     }
   } finally {
     clearTimeout(timeoutId);
@@ -163,9 +167,9 @@ export async function GET(request: NextRequest) {
   if (unauthorized) return unauthorized;
 
   try {
-    const [configuration, binance, claude, stripe, supabase, redisCheck] = await Promise.all([
+    const [configuration, kraken, claude, stripe, supabase, redisCheck] = await Promise.all([
       checkConfiguration(),
-      checkService('binance', checkBinance),
+      checkService('kraken-public', checkKrakenPublic),
       checkClaude(),
       process.env.STRIPE_SECRET_KEY?.trim()
         ? checkService('stripe', checkStripe)
@@ -176,14 +180,15 @@ export async function GET(request: NextRequest) {
 
     const services: Record<string, ServiceCheck> = {
       configuration,
-      binance,
+      kraken,
+      binance: { status: 'disabled', latencyMs: 0, evidence: 'none' },
       claude,
       stripe,
       supabase,
       redis: redisCheck,
     };
 
-    const allStatuses = Object.values(services).map((s) => s.status);
+    const allStatuses = Object.entries(services).filter(([name]) => name !== 'binance').map(([, service]) => service.status);
     const allUp = allStatuses.every((s) => s === 'up');
     const allDown = allStatuses.every((s) => s === 'down' || s === 'not_configured');
 

@@ -231,7 +231,7 @@ export async function analyzeTechnical(
 //  si 3+ timeframes sont alignés."
 // =============================================================================
 
-import { fetchKlines } from '@/lib/exchange/binance-public';
+import { fetchKlines } from '@/lib/exchange/kraken-public';
 import type { MultiTimeframeResult } from '@/lib/agents/types';
 
 /**

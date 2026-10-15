@@ -36,18 +36,19 @@ export async function executeTrade(
   const invalid = validatePaperDecision(decision);
   if (invalid.length) return paperFailure(invalid.join('; '), operationId);
   const side = decision.action as 'buy' | 'sell';
-  let pairLockHeld = false;
-  let decisionLockHeld = false;
+  let pairLockToken: string | null = null;
+  let decisionLockToken: string | null = null;
   let persistenceStarted = false;
   try {
     // Preserve M3 SET NX EX and per-account serialization. SQL is authoritative
     // even when a Redis TTL expires while a request is still in flight.
-    if (await checkIdempotency(userId, decision.pair, side)) {
+    const pairLock = await checkIdempotency(userId, decision.pair, side);
+    if (pairLock.duplicate) {
       return paperFailure('Duplicate or concurrent submission; reconcile the same operation', operationId, true);
     }
-    pairLockHeld = true;
-    decisionLockHeld = await acquireUserDecisionLock(userId);
-    if (!decisionLockHeld) return paperFailure('Another decision is in progress; retry this operation', operationId);
+    pairLockToken = pairLock.token;
+    decisionLockToken = await acquireUserDecisionLock(userId);
+    if (!decisionLockToken) return paperFailure('Another decision is in progress; retry this operation', operationId);
     const simulation = await simulate(decision, userId, options.quoteAmount);
     if (!simulation.passed) {
       await logAudit(createServiceClient(), userId, decision, 'blocked_by_simulation', simulation.reasons);
@@ -62,8 +63,8 @@ export async function executeTrade(
   } finally {
     // Never release the pair guard after an unknown commit outcome. A retry
     // consults the durable receipt first; it does not invent a second operation.
-    if (pairLockHeld && !persistenceStarted) await clearIdempotency(userId, decision.pair, side).catch(() => undefined);
-    if (decisionLockHeld) await releaseUserDecisionLock(userId).catch(() => undefined);
+    if (pairLockToken && !persistenceStarted) await clearIdempotency(userId, decision.pair, side, pairLockToken).catch(() => undefined);
+    if (decisionLockToken) await releaseUserDecisionLock(userId, decisionLockToken).catch(() => undefined);
   }
 }
 

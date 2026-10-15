@@ -1,5 +1,16 @@
 # Plan T1 — priorité recette MIDAS, compléments OSIRIS différés
 
+## État courant — finalisation Kraken/Valkey, Binance désactivé
+
+- [x] Retirer Binance de tous les parcours runtime/readiness/UI/données actifs, garder seulement le client historique dormant et des réponses explicites `disabled`.
+- [x] Raccorder Kraken pour données publiques et GET privés balance/ordres ouverts/clos, sans mutation fournisseur ni déduction des permissions.
+- [x] Ajouter Valkey staging isolé, persistant, authentifié et fail-closed ; vérifier verrous atomiques, expiration, propriété des jetons, idempotence et reprise locale.
+- [x] Rejouer uniquement les gates affectées puis une gate finale : unit945+1SKIP, Vitest108, paper48, quota63, PostgreSQL14+14+1, NIYAMA, TypeScript, lint et build178 pages PASS.
+- [ ] Sceller le SHA, publier la passation exacte, transférer le release immuable et démarrer uniquement le nouveau staging MIDAS/Valkey sur loopback4620.
+- [ ] Refaire sur le nouveau SHA les GET Kraken et MetaApi, les parcours Auth/paper/backtest et les contrôles desktop/mobile ; aucune commande d'ordre.
+- [ ] Activation réelle : BLOQUÉE tant que D2=A/NIYAMA n'est pas remplacé par une décision explicite, que les permissions Kraken et le credential MT4 ne sont pas confirmés humainement, que la rotation des clés n'est pas attestée et qu'une autorisation de production séparée n'est pas donnée.
+
+
 ## État courant — 15 octobre 2026, Vantage MT4 prêt en lecture seule
 
 - [x] Vérifier sans valeur le coffre OVH : dossier0700/fichier0600 root:root; MetaApi présent, région London, live false.

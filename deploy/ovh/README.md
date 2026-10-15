@@ -18,10 +18,10 @@ Disposition attendue avant un futur déploiement explicitement autorisé :
 ```
 
 Variables nécessaires au contrôle courtier : `CRON_SECRET`, `METAAPI_TOKEN`, `METAAPI_ACCOUNT_ID`,
-`METAAPI_REGION`, `BINANCE_API_KEY`, `BINANCE_API_SECRET`, `BINANCE_TESTNET` et
-`LIVE_TRADING_ENABLED=false`. En production Binance (`BINANCE_TESTNET=false`), le contrôle refuse une clé
-ayant le trading ou les retraits actifs. Aucun ordre n'est envoyé : MetaApi effectue uniquement les GET compte,
-identité de provisioning et positions ; Binance effectue uniquement le GET signé du compte.
+`METAAPI_REGION`, `KRAKEN_API_KEY`, `KRAKEN_API_SECRET` et `LIVE_TRADING_ENABLED=false`.
+Binance est désactivé dans les routes, contrôles et flux de données actifs ; son code historique reste isolé.
+Aucun ordre n'est envoyé : MetaApi effectue uniquement les GET compte, identité de provisioning et positions ;
+Kraken effectue uniquement des lectures authentifiées de compte, ordres ouverts et historique.
 
 Le staging exige un projet Supabase distinct du projet PURAMA existant. `supabase.staging.yaml` réutilise les
 images locales PostgreSQL/Auth/REST/Realtime/Kong mais crée ses propres conteneurs, réseau et volumes. Il
@@ -63,7 +63,9 @@ l'état des permissions. Elle ne contient ni clé, ni identifiant de compte, ni 
 
 `compose.staging.yaml` crée uniquement `purama-midas-staging`, sur son propre réseau Docker et sur
 `127.0.0.1:4620`. Il ne rejoint pas Traefik, ne publie aucun domaine et impose
-`LIVE_TRADING_ENABLED=false`. Le chemin `MIDAS_DEPLOY_ROOT` doit désigner une release immuable contenant
+`LIVE_TRADING_ENABLED=false`. Le service Redis/Valkey isolé utilise le réseau Docker interne
+`purama-midas-staging-valkey`, une ACL dédiée et un volume persistant ; aucune panne du verrou ne permet
+une exécution. Le chemin `MIDAS_DEPLOY_ROOT` doit désigner une release immuable contenant
 `source/` et `packages/`; cela empêche un lancement accidentel depuis le dossier de production mutable.
 
 Le coffre `/opt/purama/apps/midas/staging/runtime/.env` est lu par Docker comme secret BuildKit et comme

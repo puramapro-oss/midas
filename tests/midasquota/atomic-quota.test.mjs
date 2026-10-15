@@ -146,7 +146,8 @@ test('current paper engine persists and replays its durable receipt at the last 
   // consumer test must use the complete CURRENT migration chain and real engine.
   await pool.query('ALTER TABLE auth.users ADD COLUMN email text');
   for (const file of ['011_midas_m3_risk_hardening.sql', '20261011153000_atomic_paper_execution.sql',
-    '20261011194000_atomic_paper_observation.sql', '20261012010000_paper_admission_guards.sql']) {
+    '20261011194000_atomic_paper_observation.sql', '20261012010000_paper_admission_guards.sql',
+    '20261015121000_kraken_paper_sources.sql']) {
     await pool.query(readFileSync(new URL(`../../supabase/migrations/${file}`, import.meta.url), 'utf8'));
   }
   const id=await account({used:4});
@@ -173,7 +174,7 @@ test('current paper engine persists and replays its durable receipt at the last 
   const {executePaperTrade}=await import('../../src/lib/trading/paper-trading-engine.ts');
   const decision={action:'buy',pair:'BTC/USDT',entry_price:100,stop_loss:90,take_profit:130,position_size_pct:1,
     strategy:'test',confidence:0.8,reasoning:'local',composite_score:0.75,risk_reward_ratio:3,agent_results:[],
-    created_at:Date.now(),observed_at:Date.now(),price_source:'binance_aggTrades'};
+    created_at:Date.now(),observed_at:Date.now(),price_source:'kraken_trades'};
   const options={operationId:randomUUID(),quoteAmount:100,dailyLimit:5,maxPositions:3};
   try {
     const lost=await executePaperTrade(decision,id,options);

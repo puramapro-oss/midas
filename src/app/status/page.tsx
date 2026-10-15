@@ -6,7 +6,7 @@ import { CheckCircle, XCircle, AlertCircle, RefreshCw, ArrowLeft } from 'lucide-
 
 interface ServiceStatus {
   name: string
-  status: 'operational' | 'degraded' | 'down'
+  status: 'operational' | 'degraded' | 'down' | 'disabled'
   latency?: number
 }
 
@@ -24,10 +24,11 @@ export default function StatusPage() {
       const serviceList: ServiceStatus[] = []
       if (data.services) {
         for (const [name, info] of Object.entries(data.services)) {
-          const s = info as { status: string; latency?: number }
+          const s = typeof info === 'string' ? { status: info } : info as { status: string; latency?: number }
           serviceList.push({
             name: name.charAt(0).toUpperCase() + name.slice(1),
-            status: s.status === 'ok' ? 'operational' : s.status === 'degraded' ? 'degraded' : 'down',
+            status: s.status === 'ok' || s.status === 'operational' ? 'operational'
+              : s.status === 'degraded' ? 'degraded' : s.status === 'disabled' ? 'disabled' : 'down',
             latency: s.latency,
           })
         }
@@ -37,7 +38,7 @@ export default function StatusPage() {
         serviceList.push(
           { name: 'API', status: data.status === 'ok' ? 'operational' : 'degraded' },
           { name: 'Supabase', status: 'operational' },
-          { name: 'Binance', status: 'operational' },
+          { name: 'Kraken', status: 'degraded' },
           { name: 'Stripe', status: 'operational' },
           { name: 'Anthropic', status: 'operational' },
         )
@@ -57,13 +58,14 @@ export default function StatusPage() {
     queueMicrotask(() => checkStatus());
   }, [])
 
-  const allOperational = services.every((s) => s.status === 'operational')
+  const allOperational = services.filter((s) => s.status !== 'disabled').every((s) => s.status === 'operational')
   const hasDegraded = services.some((s) => s.status === 'degraded')
 
   const statusConfig = {
     operational: { icon: CheckCircle, color: 'text-emerald-400', bg: 'bg-emerald-500/10', label: 'Operationnel' },
     degraded: { icon: AlertCircle, color: 'text-[#FFD700]', bg: 'bg-[#FFD700]/10', label: 'Degrade' },
     down: { icon: XCircle, color: 'text-red-400', bg: 'bg-red-500/10', label: 'Hors ligne' },
+    disabled: { icon: AlertCircle, color: 'text-white/40', bg: 'bg-white/5', label: 'Désactivé' },
   }
 
   return (

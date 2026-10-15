@@ -96,7 +96,7 @@ test('simulate: fetchKlines throwing is caught and fails simulation', async (t) 
   t.mock.module('./risk-manager', {
     namedExports: { RiskManager: mockRiskManager },
   });
-  t.mock.module('@/lib/exchange/binance-public', {
+  t.mock.module('@/lib/exchange/kraken-public', {
     namedExports: {
       fetchKlines: async () => {
         throw new Error('Network error: ECONNREFUSED');
@@ -216,7 +216,7 @@ test('simulate: fully valid decision passes simulation', async (t) => {
   t.mock.module('./risk-manager', {
     namedExports: { RiskManager: mockRiskManager },
   });
-  t.mock.module('@/lib/exchange/binance-public', {
+  t.mock.module('@/lib/exchange/kraken-public', {
     namedExports: {
       fetchKlines: async () => Array.from({ length: 61 }, (_, i) => ({ timestamp: Date.now()-(61-i)*60000, open: 50000, high: 50100, low: 49900, close: 50000, volume: 100 })),
     },

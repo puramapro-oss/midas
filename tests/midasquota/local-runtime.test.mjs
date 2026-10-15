@@ -71,6 +71,7 @@ test('local proof never inherits credentials or arbitrary preload settings', () 
   assert.equal(env.DATABASE_URL, undefined);
   assert.match(env.NODE_OPTIONS, /build-guard\.cjs/);
   assert.equal(new URL(env.NEXT_PUBLIC_SUPABASE_URL).hostname, '127.0.0.1');
+  assert.equal(env.MIDAS_STAGING_HTTP, '1');
 });
 
 test('only build/dev launchers grant their distinct narrowly scoped worker IPC flag', () => {

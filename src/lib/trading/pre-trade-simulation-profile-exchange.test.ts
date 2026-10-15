@@ -60,7 +60,7 @@ test('simulate: missing profile fails simulation', async (t) => {
   t.mock.module('./risk-manager', {
     namedExports: { RiskManager: class {} },
   });
-  t.mock.module('@/lib/exchange/binance-public', {
+  t.mock.module('@/lib/exchange/kraken-public', {
     namedExports: { fetchKlines: async () => [] },
   });
 
@@ -168,7 +168,7 @@ test('simulate: paper does not require an exchange connection', async (t) => {
   t.mock.module('./risk-manager', {
     namedExports: { RiskManager: mockRiskManager },
   });
-  t.mock.module('@/lib/exchange/binance-public', {
+  t.mock.module('@/lib/exchange/kraken-public', {
     namedExports: {
       fetchKlines: async () => [
         { timestamp: 1, open: 50000, high: 50100, low: 49900, close: 50050, volume: 100 },

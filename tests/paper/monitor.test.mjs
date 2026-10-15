@@ -37,12 +37,12 @@ const db = { from(table) {
     actions: replayed ? [] : [{ position_id: args.p_trade_id, action: 'close_sl', reason: 'stop_loss', new_stop_loss: null, close_price: 100 }] }, error: null };
 } }; } };
 mock.module(new URL('lib/supabase/server.ts', source).href, { namedExports: { createServiceClient: () => db } });
-mock.module(new URL('lib/exchange/binance-public.ts', source).href, { namedExports: { fetchPaperQuote: async () => { quoteReads++; return quote; } } });
+mock.module(new URL('lib/exchange/kraken-public.ts', source).href, { namedExports: { fetchPaperQuote: async () => { quoteReads++; return quote; } } });
 const { monitorPositions, monitorAllPaperPositions } = await import(new URL('lib/trading/trade-monitor.ts', source).href);
 const { applyPaperObservation } = await import(new URL('lib/trading/paper-position.ts', source).href);
 beforeEach(() => {
   positions = [{ id, user_id: 'account-a', pair: 'BTC/USDT', is_paper_trade: true, current_price: 999999 }];
-  quote = { pair: 'BTC/USDT', price: 100, observed_at: Date.now(), source: 'binance_aggTrades' };
+  quote = { pair: 'BTC/USDT', price: 100, observed_at: Date.now(), source: 'kraken_trades' };
   globalCount = 1; quoteReads = 0; writes = 0; dbError = false; loseResponse = false; saved = null; badReceipt = false;
 });
 

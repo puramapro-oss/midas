@@ -27,13 +27,11 @@ test('onchain: total failure and empty adapter payloads are unavailable, never p
     assert.doesNotMatch(r.reasoning,/private upstream/);
   }
 });
-for(const [rate,signal] of [[.0015,'bearish'],[-.001,'bullish'],[0,'neutral']] as const) {
- test(`onchain: dated funding nominal ${signal} and partial provenance`,async t=>{
-  const r=await run(t,{futures:funding(rate)});assert.equal(r.signal,signal); assert.equal(r.data.available,true);
-  assert.equal(r.data.availability,'partial'); assert.ok(r.confidence>0); assert.equal(r.data.confidence_kind,'heuristic_uncalibrated');
-  assert.equal(r.data.sources[0].observed_at,new Date(now).toISOString()); assert.equal(r.data.sources[0].freshness,'unknown');
- });
-}
+test('onchain: historical Binance futures input is ignored after runtime disablement',async t=>{
+ const r=await run(t,{futures:funding(.0015)});assert.equal(r.signal,'neutral');assert.equal(r.confidence,0);
+ assert.equal(r.data.available,false);assert.equal(r.data.sources[0].source,'binance_disabled');
+ assert.equal(r.data.sources[0].available,false);assert.match(r.reasoning,/Futures Binance désactivés/);
+});
 test('onchain: malformed funding, cross-symbol and contradictory ratios do not vote',async t=>{
  const cases=[{...funding(),fundingRate:{...funding().fundingRate,fundingRate:Infinity}},
   {...funding(),fundingRate:{...funding().fundingRate,fundingTime:Date.now()+86400000}},
@@ -43,8 +41,9 @@ test('onchain: malformed funding, cross-symbol and contradictory ratios do not v
   {...empty(),topLongShortRatio:{symbol:'BTCUSDT',longAccount:Infinity,shortAccount:0,longShortRatio:4,timestamp:now}}];
  for(const futures of cases) {const r=await run(t,{futures});assert.equal(r.data.available,false);assert.equal(r.confidence,0);}
 });
-test('onchain: validated whales have dated net flow; invalid rows/chronology are unknown',async t=>{
- const valid=await run(t,{whales:[whale()]}); assert.equal(valid.signal,'bullish');assert.equal(valid.data.whales.net_flow_usd,500000);
+test('onchain: historical Binance whale input stays disabled and invalid rows remain unknown',async t=>{
+ const valid=await run(t,{whales:[whale()]}); assert.equal(valid.signal,'neutral');assert.equal(valid.data.whales.net_flow_usd,null);
+ assert.equal(valid.data.sources[1].source,'binance_disabled');assert.equal(valid.data.sources[1].available,false);
  for(const whales of [[{...whale(),quoteQty:Infinity}],[{...whale(),qty:NaN}],[{...whale(),time:undefined}],
   [whale(Date.now()+86400000)],[whale(now),whale(now-1)],[{...whale(),isBuyerMaker:'false'}],
   [{...whale(),quoteQty:100}],[{...whale(),qty:1,quoteQty:50000}]]) {
@@ -78,8 +77,8 @@ test('source time and interval parsing rejects malformed dates and preserves tru
 });
 
 
-test('onchain: sub-sources fail independently; invalid optional source cannot erase valid funding',async t=>{
+test('onchain: disabled Binance inputs cannot manufacture availability when remaining sources fail',async t=>{
  const r=await run(t,{futures:funding(),whales:[{price:NaN}],tvl:{history:[{}]},eth:{ethusd:'Infinity'},gas:{ProposeGasPrice:'Infinity'}});
- assert.equal(r.signal,'bearish');assert.equal(r.data.availability,'partial');assert.equal(r.data.whales.count,null);
+ assert.equal(r.signal,'neutral');assert.equal(r.data.availability,'unavailable');assert.equal(r.data.whales.count,null);
  assert.equal(r.data.defi.tvl_change_7d_pct,null);assert.equal(r.data.ethereum.eth_price_usd,null);
 });

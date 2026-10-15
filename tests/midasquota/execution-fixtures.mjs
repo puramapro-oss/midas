@@ -11,8 +11,9 @@ const freshDecision = () => ({ ...decision, created_at: Date.now() });
 const receipt = () => parsePaperReceipt({ success: true, trade_id: 'paper-1', order_id: 'PAPER-' + operationId,
   operation_id: operationId, executed_price: 100, executed_quantity: 1, fees: 0.1, slippage_pct: 0,
   is_paper: true, error: null, timestamp: Date.now(), state: 'paper_executed', audit_status: 'recorded' }, operationId);
-const guards = { checkIdempotency: async () => false, clearIdempotency: async () => {},
-  acquireUserDecisionLock: async () => true, releaseUserDecisionLock: async () => {} };
+const guards = { checkIdempotency: async () => ({ duplicate: false, token: 'pair-lock-token' }),
+  clearIdempotency: async () => {}, acquireUserDecisionLock: async () => 'decision-lock-token',
+  releaseUserDecisionLock: async () => {} };
 
 function source(file, mocks = {}, env = {}) {
   return sourceLoader(mocks, env)(file);
@@ -62,7 +63,7 @@ function riskEvidence(state) {
 function simulation(respond = riskEvidence) {
   return source('src/lib/trading/pre-trade-simulation.ts', {
     '@/lib/supabase/server': { createServiceClient: () => db(respond) },
-    '@/lib/exchange/binance-public': { fetchKlines: async () => {
+    '@/lib/exchange/kraken-public': { fetchKlines: async () => {
       const now = Date.now();
       return Array.from({ length: 61 }, (_, i) => ({ timestamp: now - (60 - i) * 60000, close: 100 }));
     } },

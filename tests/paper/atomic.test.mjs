@@ -1,6 +1,6 @@
 import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { prepareSchema, migration, additive } from './schema.mjs';
+import { prepareSchema, migration, additive, krakenPaperSources } from './schema.mjs';
 import { randomUUID } from 'node:crypto';
 import { PGlite } from '@electric-sql/pglite';
 
@@ -22,7 +22,7 @@ async function account() {
 const requestTimes = new Map();
 async function execute(user, operation, request = decision, quote = 100, daily = 5, positions = 3) {
   if (!requestTimes.has(operation)) requestTimes.set(operation, Date.now());
-  request = { created_at: requestTimes.get(operation), observed_at: requestTimes.get(operation), price_source: 'binance_aggTrades', ...request };
+  request = { created_at: requestTimes.get(operation), observed_at: requestTimes.get(operation), price_source: 'kraken_trades', ...request };
   const result = await db.query('SELECT public.midas_execute_paper_trade($1, $2, $3, $4, $5, $6) AS receipt',
     [user, operation, JSON.stringify(request), quote, daily, positions]);
   return result.rows[0].receipt;
@@ -109,6 +109,7 @@ test('the migration can be reapplied without losing stored receipts', async () =
   const user = await account(); const operation = randomUUID();
   const receipt = await execute(user, operation);
   await db.exec(await migration(additive));
+  await db.exec(await migration(krakenPaperSources));
   assert.deepEqual(await execute(user, operation), receipt);
 });
 test('recorded closing fees reduce available paper capital', async () => {

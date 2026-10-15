@@ -17,8 +17,8 @@ function setup(t: TestContext, status = 'closed', receipt: unknown = { trade: cl
       return { data: receipt, error: null };
     } }),
   }) } });
-  t.mock.module('@/lib/exchange/binance-public', { namedExports: { fetchPaperQuote: async () => {
-    quotes++; return { pair: 'BTC/USDT', price: 110, observed_at: Date.now(), source: 'binance_aggTrades' };
+  t.mock.module('@/lib/exchange/kraken-public', { namedExports: { fetchPaperQuote: async () => {
+    quotes++; return { pair: 'BTC/USDT', price: 110, observed_at: Date.now(), source: 'kraken_trades' };
   } } });
   return { writes, quotes: () => quotes };
 }

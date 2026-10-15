@@ -36,7 +36,7 @@ test('signalStrength: weak signal for composite_score < 0.4', async (t) => {
     },
   });
 
-  t.mock.module('@/lib/exchange/binance-public', {
+  t.mock.module('@/lib/exchange/kraken-public', {
     namedExports: {
       fetchKlinesWithSource: async () => ({
         candles: Array.from({ length: 200 }, (_, i) => ({
@@ -47,7 +47,7 @@ test('signalStrength: weak signal for composite_score < 0.4', async (t) => {
           close: 50050,
           volume: 100,
         })),
-        source: 'binance',
+        source: 'kraken',
       }),
       MIN_CANDLES: 200,
     },
@@ -81,7 +81,7 @@ test('signalStrength: moderate signal for 0.4 <= composite_score < 0.7', async (
     },
   });
 
-  t.mock.module('@/lib/exchange/binance-public', {
+  t.mock.module('@/lib/exchange/kraken-public', {
     namedExports: {
       fetchKlinesWithSource: async () => ({
         candles: Array.from({ length: 200 }, (_, i) => ({
@@ -92,7 +92,7 @@ test('signalStrength: moderate signal for 0.4 <= composite_score < 0.7', async (
           close: 50050,
           volume: 100,
         })),
-        source: 'binance',
+        source: 'kraken',
       }),
       MIN_CANDLES: 200,
     },
@@ -126,7 +126,7 @@ test('signalStrength: strong signal for 0.7 <= composite_score < 0.85', async (t
     },
   });
 
-  t.mock.module('@/lib/exchange/binance-public', {
+  t.mock.module('@/lib/exchange/kraken-public', {
     namedExports: {
       fetchKlinesWithSource: async () => ({
         candles: Array.from({ length: 200 }, (_, i) => ({
@@ -137,7 +137,7 @@ test('signalStrength: strong signal for 0.7 <= composite_score < 0.85', async (t
           close: 50050,
           volume: 100,
         })),
-        source: 'binance',
+        source: 'kraken',
       }),
       MIN_CANDLES: 200,
     },
@@ -171,7 +171,7 @@ test('signalStrength: very_strong signal for composite_score >= 0.85', async (t)
     },
   });
 
-  t.mock.module('@/lib/exchange/binance-public', {
+  t.mock.module('@/lib/exchange/kraken-public', {
     namedExports: {
       fetchKlinesWithSource: async () => ({
         candles: Array.from({ length: 200 }, (_, i) => ({
@@ -182,7 +182,7 @@ test('signalStrength: very_strong signal for composite_score >= 0.85', async (t)
           close: 50050,
           volume: 100,
         })),
-        source: 'binance',
+        source: 'kraken',
       }),
       MIN_CANDLES: 200,
     },
@@ -216,7 +216,7 @@ test('signalStrength: uses Math.abs for negative scores', async (t) => {
     },
   });
 
-  t.mock.module('@/lib/exchange/binance-public', {
+  t.mock.module('@/lib/exchange/kraken-public', {
     namedExports: {
       fetchKlinesWithSource: async () => ({
         candles: Array.from({ length: 200 }, (_, i) => ({
@@ -227,7 +227,7 @@ test('signalStrength: uses Math.abs for negative scores', async (t) => {
           close: 50050,
           volume: 100,
         })),
-        source: 'binance',
+        source: 'kraken',
       }),
       MIN_CANDLES: 200,
     },

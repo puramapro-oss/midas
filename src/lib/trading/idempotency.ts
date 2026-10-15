@@ -4,6 +4,7 @@
 // =============================================================================
 
 import { redis } from '../cache/upstash.ts';
+import { randomUUID } from 'node:crypto';
 
 const IDEMPOTENCY_TTL_SECONDS = 300; // 5 minutes
 const KEY_PREFIX = 'midas:idempotency:';
@@ -23,17 +24,22 @@ function buildKey(userId: string, pair: string, side: 'buy' | 'sell'): string {
  * where the key exists without a TTL (a crash between INCR and EXPIRE used
  * to leave a lock that never expired).
  */
+export type LockAcquisition = Readonly<{ duplicate: boolean; token: string | null }>;
+
 export async function checkIdempotency(
   userId: string,
   pair: string,
   side: 'buy' | 'sell'
-): Promise<boolean> {
+): Promise<LockAcquisition> {
   const key = buildKey(userId, pair, side);
-  const result = await redis.set(key, 1, { nx: true, ex: IDEMPOTENCY_TTL_SECONDS });
+  const token = randomUUID();
+  const result = await redis.set(key, token, { nx: true, ex: IDEMPOTENCY_TTL_SECONDS });
 
   // Upstash SET returns "OK" when NX succeeded (first submission), null when
   // the key already existed (duplicate).
-  return result === null;
+  if (result === 'OK') return { duplicate: false, token };
+  if (result === null) return { duplicate: true, token: null };
+  throw new Error('Unexpected Redis lock response');
 }
 
 /**
@@ -57,9 +63,10 @@ export function generateIdempotencyKey(
 export async function clearIdempotency(
   userId: string,
   pair: string,
-  side: 'buy' | 'sell'
+  side: 'buy' | 'sell',
+  token: string,
 ): Promise<void> {
-  await redis.del(buildKey(userId, pair, side));
+  await compareAndDelete(buildKey(userId, pair, side), token);
 }
 
 const DECISION_LOCK_TTL_SECONDS = 20; // covers one simulate()+executePaperTrade() round-trip
@@ -76,14 +83,26 @@ const DECISION_LOCK_PREFIX = 'midas:decision-lock:';
  * Serializing the whole risk-check-then-execute window per user closes that
  * race. Returns true if the lock was acquired (caller must release it).
  */
-export async function acquireUserDecisionLock(userId: string): Promise<boolean> {
-  const result = await redis.set(`${DECISION_LOCK_PREFIX}${userId}`, 1, {
+export async function acquireUserDecisionLock(userId: string): Promise<string | null> {
+  const token = randomUUID();
+  const result = await redis.set(`${DECISION_LOCK_PREFIX}${userId}`, token, {
     nx: true,
     ex: DECISION_LOCK_TTL_SECONDS,
   });
-  return result !== null;
+  if (result === 'OK') return token;
+  if (result === null) return null;
+  throw new Error('Unexpected Redis lock response');
 }
 
-export async function releaseUserDecisionLock(userId: string): Promise<void> {
-  await redis.del(`${DECISION_LOCK_PREFIX}${userId}`);
+const COMPARE_AND_DELETE = `-- midas-lock-release-v1
+if redis.call('GET', KEYS[1]) == ARGV[1] then return redis.call('DEL', KEYS[1]) end
+return 0`;
+
+async function compareAndDelete(key: string, token: string): Promise<void> {
+  if (!token) throw new Error('Lock token is required');
+  await redis.eval<number>(COMPARE_AND_DELETE, [key], [token]);
+}
+
+export async function releaseUserDecisionLock(userId: string, token: string): Promise<void> {
+  await compareAndDelete(`${DECISION_LOCK_PREFIX}${userId}`, token);
 }

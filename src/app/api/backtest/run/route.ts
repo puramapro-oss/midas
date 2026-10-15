@@ -15,7 +15,7 @@ import { PLAN_LIMITS } from '@/lib/utils/constants';
 import type { MidasPlan } from '@/types/stripe';
 import type { Candle, BacktestConfig } from '@/types/trading';
 import type { BaseStrategy } from '@/lib/trading/strategies/base-strategy';
-import { fetchHistoricalKlines } from '@/lib/exchange/binance-public';
+import { fetchHistoricalKlines } from '@/lib/exchange/kraken-public';
 import { historicalWindow } from '@/lib/exchange/candle-contract';
 import { BACKTEST_STRATEGIES, BACKTEST_TIMEFRAMES, backtestWarmup, boundedBacktestRetryAfter } from '@/lib/trading/backtest-contract';
 import { checkRateLimit } from '@/lib/utils/rate-limiter';
@@ -137,6 +137,10 @@ export async function POST(request: Request) {
     let window;
     try { window = historicalWindow(startMs, endMs, timeframe); }
     catch { return NextResponse.json({ code: 'INVALID_QUERY', error: 'Choisis une periode plus courte ou des bougies plus longues (5000 bougies maximum).' }, { status: 400, headers: RECORDED_CACHE }); }
+    if (window.count > 720) {
+      return NextResponse.json({ code: 'KRAKEN_HISTORY_LIMIT', error: 'Kraken limite les historiques OHLC a 720 bougies. Choisis une periode plus courte.' },
+        { status: 400, headers: RECORDED_CACHE });
+    }
     request.signal.throwIfAborted();
     const marketData = await fetchHistoricalKlines(pair, timeframe, startMs, endMs, { signal: request.signal });
     request.signal.throwIfAborted();

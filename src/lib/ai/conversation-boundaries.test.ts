@@ -119,7 +119,7 @@ function dispatcherFixture(options: { heartbeat?: (value: Record<string, unknown
     '@/lib/agents/request-lifetime': { agentRequestLifetime, AgentRequestInterrupted },
     '@/lib/agents/public-observation': { publicObservation },
     '@/lib/ai/scoring': { admitObservations, calculateCompositeScore },
-    '@/lib/exchange/binance-public': { fetchKlinesWithSource: async () => ({ candles: [], source: 'unavailable' }) },
+    '@/lib/exchange/kraken-public': { fetchKlinesWithSource: async () => ({ candles: [], source: 'unavailable' }) },
   };
   for (const [name, symbol] of Object.entries({ macro: 'analyzeMacro', defi: 'analyzeDefi', memory: 'analyzeMemory', sentiment: 'analyzeSentiment', onchain: 'analyzeOnChain', calendar: 'analyzeCalendar', technical: 'analyzeTechnical', pattern: 'analyzePatterns', risk: 'analyzeRisk', execution: 'analyzeExecution' })) {
     imports[`@/lib/agents/${name}-agent`] = { [symbol]: async (_pair: string, scope?: unknown) => {

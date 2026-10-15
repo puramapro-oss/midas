@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
-import { fetchKlinesWithSource } from '@/lib/exchange/binance-public';
+import { fetchKlinesWithSource } from '@/lib/exchange/kraken-public';
 
 const querySchema = z.object({
   pair: z.string().trim().toUpperCase().regex(/^[A-Z0-9]{1,15}\/[A-Z0-9]{1,15}$/),

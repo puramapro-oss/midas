@@ -103,6 +103,17 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Connexion exchange inactive' }, { status: 400 });
     }
 
+    if (exchangeConn.exchange !== 'kraken') {
+      return NextResponse.json({ error: 'Seules les connexions Kraken sont autorisées' }, { status: 400 });
+    }
+
+    if (!isPaperTrading) {
+      return NextResponse.json({
+        error: 'Le trading réel reste désactivé. Crée un bot paper trading.',
+        state: 'live_disabled',
+      }, { status: 503 });
+    }
+
     // Insert bot
     const { data: bot, error: botError } = await supabase
       .from('bots')

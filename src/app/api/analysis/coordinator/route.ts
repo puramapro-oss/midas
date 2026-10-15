@@ -4,7 +4,7 @@ import { createReadOnlyServerClient as createServerClient } from '@/lib/supabase
 import { z } from 'zod';
 import { coordinate } from '@/lib/ai/coordinator';
 import { getPhase } from '@/lib/phase';
-import { fetchKlinesWithSource, MIN_CANDLES } from '@/lib/exchange/binance-public';
+import { fetchKlinesWithSource, MIN_CANDLES } from '@/lib/exchange/kraken-public';
 
 const bodySchema = z.object({
   pair: z.string().min(1).max(30),

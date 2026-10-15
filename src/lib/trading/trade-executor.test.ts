@@ -72,9 +72,9 @@ test('a decision blocked by simulation never reaches paper execution, and clears
   });
   t.mock.module('./idempotency', {
     namedExports: {
-      checkIdempotency: async () => false,
+      checkIdempotency: async () => ({ duplicate: false, token: 'pair-token' }),
       clearIdempotency: async () => { cleared = true; },
-      acquireUserDecisionLock: async () => true,
+      acquireUserDecisionLock: async () => 'decision-token',
       releaseUserDecisionLock: async () => {},
     },
   });
@@ -115,9 +115,9 @@ test('a passing simulation executes the paper trade and leaves the successful au
   });
   t.mock.module('./idempotency', {
     namedExports: {
-      checkIdempotency: async () => false,
+      checkIdempotency: async () => ({ duplicate: false, token: 'pair-token' }),
       clearIdempotency: async () => { throw new Error('must not be called on success'); },
-      acquireUserDecisionLock: async () => true,
+      acquireUserDecisionLock: async () => 'decision-token',
       releaseUserDecisionLock: async () => {},
     },
   });
@@ -152,9 +152,9 @@ test('a duplicate submission is rejected before simulation runs, and never doubl
   });
   t.mock.module('./idempotency', {
     namedExports: {
-      checkIdempotency: async () => true, // duplicate detected
+      checkIdempotency: async () => ({ duplicate: true, token: null }), // duplicate detected
       clearIdempotency: async () => {},
-      acquireUserDecisionLock: async () => true,
+      acquireUserDecisionLock: async () => 'decision-token',
       releaseUserDecisionLock: async () => {},
     },
   });
@@ -181,9 +181,9 @@ test('a hold decision is never subject to the idempotency gate (nothing to dedup
   t.mock.module('./paper-trading-engine', { namedExports: { findPaperExecution: async () => null, executePaperTrade: async () => { throw new Error('unused'); } } });
   t.mock.module('./idempotency', {
     namedExports: {
-      checkIdempotency: async () => { idempotencyChecked = true; return false; },
+      checkIdempotency: async () => { idempotencyChecked = true; return { duplicate: false, token: 'pair-token' }; },
       clearIdempotency: async () => {},
-      acquireUserDecisionLock: async () => true,
+      acquireUserDecisionLock: async () => 'decision-token',
       releaseUserDecisionLock: async () => {},
     },
   });
@@ -205,9 +205,9 @@ test('a thrown error from the simulation pipeline clears the lock and returns a 
   t.mock.module('./paper-trading-engine', { namedExports: { findPaperExecution: async () => null, executePaperTrade: async () => { throw new Error('unused'); } } });
   t.mock.module('./idempotency', {
     namedExports: {
-      checkIdempotency: async () => false,
+      checkIdempotency: async () => ({ duplicate: false, token: 'pair-token' }),
       clearIdempotency: async () => { cleared = true; },
-      acquireUserDecisionLock: async () => true,
+      acquireUserDecisionLock: async () => 'decision-token',
       releaseUserDecisionLock: async () => {},
     },
   });
@@ -241,9 +241,9 @@ test('an unconfirmed persistence result retains the pair guard for reconciliatio
   });
   t.mock.module('./idempotency', {
     namedExports: {
-      checkIdempotency: async () => false,
+      checkIdempotency: async () => ({ duplicate: false, token: 'pair-token' }),
       clearIdempotency: async () => { cleared = true; },
-      acquireUserDecisionLock: async () => true,
+      acquireUserDecisionLock: async () => 'decision-token',
       releaseUserDecisionLock: async () => {},
     },
   });
@@ -277,7 +277,7 @@ test('checkIdempotency throwing (store outage) fails closed — never executes a
     namedExports: {
       checkIdempotency: async () => { throw new Error('Redis unavailable'); },
       clearIdempotency: async () => {},
-      acquireUserDecisionLock: async () => true,
+      acquireUserDecisionLock: async () => 'decision-token',
       releaseUserDecisionLock: async () => {},
     },
   });
@@ -312,9 +312,9 @@ test('a concurrent decision for the SAME user (different pair) is rejected befor
   });
   t.mock.module('./idempotency', {
     namedExports: {
-      checkIdempotency: async () => false, // not a (pair, side) duplicate
+      checkIdempotency: async () => ({ duplicate: false, token: 'pair-token' }), // not a (pair, side) duplicate
       clearIdempotency: async () => { idempotencyCleared = true; },
-      acquireUserDecisionLock: async () => false, // another decision for this user is already in flight
+      acquireUserDecisionLock: async () => null, // another decision for this user is already in flight
       releaseUserDecisionLock: async () => { throw new Error('must not be called — lock was never acquired'); },
     },
   });
@@ -348,9 +348,9 @@ test('the decision lock is released exactly once after a successful execution (n
   });
   t.mock.module('./idempotency', {
     namedExports: {
-      checkIdempotency: async () => false,
+      checkIdempotency: async () => ({ duplicate: false, token: 'pair-token' }),
       clearIdempotency: async () => { throw new Error('must not be called on success'); },
-      acquireUserDecisionLock: async () => { acquireCalls++; return true; },
+      acquireUserDecisionLock: async () => { acquireCalls++; return 'decision-token'; },
       releaseUserDecisionLock: async () => { releaseCalls++; },
     },
   });

@@ -122,7 +122,7 @@ export default function AdminPage() {
             { name: 'Supabase', status: 'up' },
             { name: 'Claude API', status: 'up' },
             { name: 'Stripe', status: 'up' },
-            { name: 'Binance', status: 'up' },
+            { name: 'Kraken', status: 'unknown' },
             { name: 'Redis', status: 'up' },
             { name: 'Resend', status: 'up' },
             { name: 'Sentry', status: 'up' },

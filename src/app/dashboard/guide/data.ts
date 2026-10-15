@@ -184,7 +184,7 @@ export const GUIDE_SECTIONS: GuideSection[] = [
     content: [
       {
         heading: 'Est-ce que MIDAS trade avec mon argent ?',
-        text: 'Non. MIDAS se connecte à ton compte Binance via des clés API en lecture + trading. Ton argent reste sur Binance. MIDAS ne peut pas retirer de fonds.',
+        text: 'Non. MIDAS consulte Kraken ou Vantage via des accès restreints. Ton argent reste chez le fournisseur et les retraits ne sont jamais demandés.',
       },
       {
         heading: 'Je suis débutant, c\'est pour moi ?',
@@ -200,7 +200,7 @@ export const GUIDE_SECTIONS: GuideSection[] = [
       },
       {
         heading: 'Mes clés API sont-elles en sécurité ?',
-        text: 'Oui. Tes clés sont chiffrées avant stockage et ne sont jamais affichées en clair. Elles sont configurées sans permission de retrait sur Binance.',
+        text: 'Oui. Tes clés sont chiffrées avant stockage et ne sont jamais affichées en clair. Elles doivent être configurées sans permission de retrait.',
       },
     ],
   },

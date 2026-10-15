@@ -20,7 +20,7 @@ test('checkDataQuality: missing pair fails', async (t) => {
   t.mock.module('./risk-manager', {
     namedExports: { RiskManager: mockRiskManager },
   });
-  t.mock.module('@/lib/exchange/binance-public', {
+  t.mock.module('@/lib/exchange/kraken-public', {
     namedExports: { fetchKlines: async () => [] },
   });
 
@@ -62,7 +62,7 @@ test('checkDataQuality: zero entry_price fails', async (t) => {
   t.mock.module('./risk-manager', {
     namedExports: { RiskManager: mockRiskManager },
   });
-  t.mock.module('@/lib/exchange/binance-public', {
+  t.mock.module('@/lib/exchange/kraken-public', {
     namedExports: { fetchKlines: async () => [] },
   });
 
@@ -104,7 +104,7 @@ test('estimateSlippage: major pairs get low slippage', async (t) => {
   t.mock.module('./risk-manager', {
     namedExports: { RiskManager: mockRiskManager },
   });
-  t.mock.module('@/lib/exchange/binance-public', {
+  t.mock.module('@/lib/exchange/kraken-public', {
     namedExports: { fetchKlines: async () => [] },
   });
 

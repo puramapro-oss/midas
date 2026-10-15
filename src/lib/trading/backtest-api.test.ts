@@ -13,14 +13,14 @@ function setup(mode = 'ok') {
   const mocks: Record<string, unknown> = { 'next/server': { NextResponse: TestResponse }, 'next/headers': { cookies: async () => ({ getAll: () => [] }) },
     '@/lib/supabase/request-client': { createReadOnlyServerClient: () => db }, '@/lib/utils/constants': { PLAN_LIMITS: { pro: { limits: { backtesting: true } } } },
     '@/lib/utils/rate-limiter': { checkRateLimit: async () => ({ allowed: mode !== 'rate' }) },
-    '@/lib/exchange/binance-public': { fetchHistoricalKlines: async () => {
+    '@/lib/exchange/kraken-public': { fetchHistoricalKlines: async () => {
       if (mode === 'provider-error') throw new Error('PRIVATE_PROVIDER_ERROR');
       return { candles: mode === 'short' ? candles.slice(1) : mode === 'gap' ? candles.map((c, i) => ({ ...c, timestamp: c.timestamp + (i === 20 ? 1 : 0) })) : candles,
         first, endExclusive, complete: mode !== 'incomplete', sources: ['synthetic'] };
     } },
   };
   // The delivered T5 provider is exercised with only its HTTP boundary mocked.
-  if (mode === 'delivered-provider') delete mocks['@/lib/exchange/binance-public'];
+  if (mode === 'delivered-provider') delete mocks['@/lib/exchange/kraken-public'];
   for (const [path, name] of [['momentum', 'MomentumStrategy'], ['mean-reversion', 'MeanReversionStrategy'], ['grid', 'GridStrategy'], ['scalping', 'ScalpingStrategy'], ['swing', 'SwingStrategy'], ['dca', 'DCAStrategy'], ['smart-entry', 'SmartEntryStrategy']]) mocks['@/lib/trading/strategies/' + path] = { [name]: Strategy };
   return sourceLoader(mocks);
 }
@@ -38,19 +38,21 @@ test('delivered T5 history, route, engine and client reconcile; failed provider 
   const urls: URL[] = [];
   t.mock.method(globalThis, 'fetch', async (url: string | URL | Request) => {
     const u = new URL(String(url)); urls.push(u);
-    const first = Number(u.searchParams.get('startTime')), count = Number(u.searchParams.get('limit'));
-    return Response.json(Array.from({ length: count - (partial ? 1 : 0) }, (_, i) => {
+    const first = Number(u.searchParams.get('since')) * 1000, count = 52;
+    const rows = Array.from({ length: count - (partial ? 1 : 0) }, (_, i) => {
       const time = first + i * 3600000;
-      return [time, '100', i === 51 ? '111' : '101', '99', i === 51 ? '110' : '100', '1', time + 3600000 - 1];
-    }));
+      return [time / 1000, '100', i === 51 ? '111' : '101', '99', i === 51 ? '110' : '100', '100', '1', 1];
+    });
+    return Response.json({ error: [], result: { XXBTZUSDT: rows, last: String((first + rows.length * 3600000) / 1000) } });
   });
   const reply = await response('delivered-provider');
   assert.equal(reply.status, 200);
   const body = await reply.json();
-  assert.equal(body.market_data_source, 'binance');
+  assert.equal(body.market_data_source, 'kraken');
   assert.equal(body.coverage.candles, 52);
   assert.equal(urls.length, 1);
-  assert.equal(urls[0].searchParams.get('endTime'), String(Date.parse(request.endDate) - 1));
+  assert.equal(urls[0].origin + urls[0].pathname, 'https://api.kraken.com/0/public/OHLC');
+  assert.equal(urls[0].searchParams.get('since'), String(Date.parse(request.startDate) / 1000));
   assert(Math.abs(body.result.equity_curve.at(-1).value - request.capital - body.result.summary.total_pnl) < 1e-8);
   partial = true;
   const bad = await response('delivered-provider');

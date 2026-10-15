@@ -61,7 +61,7 @@ export async function GET(request: Request) {
 
     // Decrypt keys and fetch real balance via ccxt
     const exchangeName = connection.exchange as string;
-    if (!isSupportedExchange(exchangeName)) {
+    if (exchangeName !== 'kraken' || !isSupportedExchange(exchangeName)) {
       return NextResponse.json({ error: `Exchange non supporte: ${exchangeName}` }, { status: 400 });
     }
 

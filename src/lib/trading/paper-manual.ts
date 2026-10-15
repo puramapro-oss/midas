@@ -1,5 +1,5 @@
 import { createServiceClient } from '@/lib/supabase/server';
-import { fetchPaperQuote } from '@/lib/exchange/binance-public';
+import { fetchPaperQuote } from '@/lib/exchange/kraken-public';
 import type { CoordinatorDecision } from '@/lib/agents/types';
 import { executeTrade } from './trade-executor';
 import { paperFailure, parsePaperReceipt, type TradeResult } from './paper-outcome';
@@ -45,7 +45,7 @@ export async function executeManualPaperTrade(input: ManualPaperInput, userId: s
   } catch { return paperFailure('Paper receipt lookup unavailable; reconcile this operation', operationId, true); }
   try {
     const quote = await fetchPaperQuote(intent.pair);
-    if (!quote || (quote as typeof quote & { pair?: unknown }).pair !== intent.pair || quote.source !== 'binance_aggTrades' ||
+    if (!quote || (quote as typeof quote & { pair?: unknown }).pair !== intent.pair || quote.source !== 'kraken_trades' ||
         !Number.isFinite(quote.price) || quote.price <= 0 || !Number.isSafeInteger(quote.observed_at) ||
         quote.observed_at < Date.now() - 120000 || quote.observed_at > Date.now() + 5000) {
       return paperFailure('Fresh market observation unavailable', operationId);

@@ -27,7 +27,7 @@ export async function GET() {
     integrations,
     keyless_data_sources: KEYLESS_DATA_SOURCES,
     exchange_credentials: 'Configured per user through encrypted exchange connections; never exposed here.',
-    isolated_brokers: ['Binance', 'FundedNext', 'MetaApi / MetaTrader'],
+    isolated_brokers: ['Kraken', 'MetaApi / MetaTrader'],
     broker_live_activation: 'disabled_by_niyama',
   }, { headers: { 'Cache-Control': 'private, no-store' } });
 }

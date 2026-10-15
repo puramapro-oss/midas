@@ -45,13 +45,16 @@ function allowedAddress(host, port) {
 const originalFetch = globalThis.fetch;
 globalThis.fetch = async function(input, init) {
   const url = new URL(typeof input === 'string' || input instanceof URL ? input : input.url);
-  // Explicit test-only redirection of two read-only raw-data paths. All other
+  // Explicit test-only redirection of read-only raw-data paths. All other
   // provider traffic remains denied; no business response is intercepted.
+  const fixturePath = url.origin === 'https://api.kraken.com' && ['/0/public/OHLC', '/0/public/Trades'].includes(url.pathname)
+    ? '/market-fixture/kraken' + url.pathname + url.search
+    : url.origin === 'https://api.binance.com' && ['/api/v3/aggTrades', '/api/v3/klines'].includes(url.pathname)
+      ? '/market-fixture' + url.pathname + url.search : null;
   if (typeof process !== 'undefined' && process.env.MIDAS_LOCAL_AUTH === '1' && process.env.MIDAS_LOCAL_MARKET_FIXTURES === '1'
-      && url.origin === 'https://api.binance.com' && !url.username && !url.password
-      && ['GET', undefined].includes(init?.method ?? (typeof input === 'object' ? input.method : undefined))
-      && ['/api/v3/aggTrades', '/api/v3/klines'].includes(url.pathname)) {
-    return originalFetch('https://127.0.0.1:4612/market-fixture' + url.pathname + url.search, { ...init, redirect: 'error' });
+      && fixturePath && !url.username && !url.password
+      && ['GET', undefined].includes(init?.method ?? (typeof input === 'object' ? input.method : undefined))) {
+    return originalFetch('https://127.0.0.1:4612' + fixturePath, { ...init, redirect: 'error' });
   }
   const port = url.port || (url.protocol === 'https:' ? '443' : '80');
   if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password || !allowedAddress(url.hostname, port)) {

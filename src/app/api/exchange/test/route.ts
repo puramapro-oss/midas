@@ -5,7 +5,7 @@ import { z } from 'zod';
 import { createExchangeClient, isSupportedExchange } from '@/lib/exchange/ccxt-client';
 
 const bodySchema = z.object({
-  exchange: z.string().min(1).max(30),
+  exchange: z.literal('kraken'),
   apiKey: z.string().min(10).max(500),
   apiSecret: z.string().min(10).max(500),
   testnet: z.boolean().default(false),
@@ -42,7 +42,7 @@ export async function POST(request: Request) {
 
     const { exchange, apiKey, apiSecret, testnet } = parsed.data;
 
-    if (!isSupportedExchange(exchange)) {
+    if (exchange !== 'kraken' || !isSupportedExchange(exchange)) {
       return NextResponse.json(
         { connected: false, error: `Exchange non supporte: ${exchange}` },
         { status: 400 }

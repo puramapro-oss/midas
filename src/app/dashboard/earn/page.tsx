@@ -123,7 +123,7 @@ export default function EarnPage() {
             Revenus Passifs
           </h1>
           <p className="text-white/60 text-sm mt-1">
-            Binance Earn & DeFi — Fais travailler ton capital.
+            Opportunités DeFi indicatives — aucune souscription fournisseur depuis MIDAS.
           </p>
         </div>
         <button

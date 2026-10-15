@@ -7,7 +7,7 @@ import { VantageStatusPanel } from '@/components/brokers/VantageStatusPanel';
 
 type Connection = {
   id: string;
-  provider: 'binance' | 'metaapi';
+  provider: 'binance' | 'kraken' | 'metaapi';
   environment: 'testnet' | 'mainnet_readonly' | 'demo';
   platform: 'mt4' | 'mt5' | null;
   label: string;
@@ -18,8 +18,7 @@ type Connection = {
 
 export default function ExchangesSettingsPage() {
   const router = useRouter();
-  const [environment, setEnvironment] = useState<'testnet' | 'mainnet_readonly'>('testnet');
-  const [label, setLabel] = useState('Compte démo');
+  const [label, setLabel] = useState('Kraken lecture seule');
   const [identifier, setIdentifier] = useState('');
   const [secret, setSecret] = useState('');
   const [connections, setConnections] = useState<Connection[]>([]);
@@ -51,7 +50,7 @@ export default function ExchangesSettingsPage() {
     event.preventDefault();
     setBusy(true);
     setStatus('Validation en lecture seule en cours…');
-    const payload = { provider: 'binance', environment, label, apiKey: identifier, secret };
+    const payload = { provider: 'kraken', environment: 'mainnet_readonly', label, apiKey: identifier, secret };
     try {
       const response = await fetch('/api/broker-connections', {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload),
@@ -105,7 +104,7 @@ export default function ExchangesSettingsPage() {
       <div className="rounded-2xl border border-[#FFD700]/25 bg-[#FFD700]/[0.04] p-4 text-sm text-white/70" role="note">
         <div className="flex items-start gap-3"><ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#FFD700]" />
           <p><strong className="text-white">NIYAMA actif.</strong> MIDAS vérifie l’accès en lecture et chiffre les identifiants par compte.
-            Les ordres restent simulés. Pour Binance personnel, désactive aussi trading et retraits côté fournisseur.</p>
+            Les ordres restent simulés. Binance est désactivé ; utilise une clé Kraken restreinte, sans retrait.</p>
         </div>
       </div>
 
@@ -114,12 +113,10 @@ export default function ExchangesSettingsPage() {
       <form onSubmit={submit} className="space-y-5 rounded-2xl border border-white/10 bg-white/[0.03] p-5">
         <div className="grid gap-4 sm:grid-cols-2">
           <label className="space-y-2 text-sm text-white/70">Fournisseur
-            <input className={fieldClass} value="Binance" readOnly />
+            <input className={fieldClass} value="Kraken" readOnly />
           </label>
           <label className="space-y-2 text-sm text-white/70">Environnement
-              <select className={fieldClass} value={environment} onChange={(event) => setEnvironment(event.target.value as typeof environment)}>
-                <option value="testnet">Binance Testnet</option><option value="mainnet_readonly">Binance personnel — lecture seule</option>
-              </select>
+              <input className={fieldClass} value="Compte principal — lecture seule" readOnly />
           </label>
           <label className="space-y-2 text-sm text-white/70">Nom local
             <input className={fieldClass} value={label} maxLength={50} required onChange={(event) => setLabel(event.target.value)} />

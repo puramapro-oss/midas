@@ -163,7 +163,7 @@ export default function Hero() {
                 <div className="w-1 h-1 rounded-full bg-white/20" />
                 <div>Sans carte bancaire</div>
                 <div className="w-1 h-1 rounded-full bg-white/20" />
-                <div>Binance · Kraken · Bybit</div>
+                <div>Kraken · Vantage MT4</div>
               </motion.div>
             </motion.div>
 

@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 
 export const migration = name => readFile(new URL(`../../supabase/migrations/${name}`, import.meta.url), 'utf8');
 export const additive = '20261012010000_paper_admission_guards.sql';
+export const krakenPaperSources = '20261015121000_kraken_paper_sources.sql';
 /** Execute actual table definitions, RLS policies and migration chain in a fresh
  * database. Supabase auth.uid is the only synthetic service dependency. */
 export async function prepareSchema(exec) {
@@ -23,7 +24,7 @@ export async function prepareSchema(exec) {
   }
   for (const name of ['007_trade_execution_intents.sql', '010_paper_trade_atomic_quota.sql',
     '011_midas_m3_risk_hardening.sql', '20261011153000_atomic_paper_execution.sql',
-    '20261011194000_atomic_paper_observation.sql', additive]) await exec(await migration(name));
+    '20261011194000_atomic_paper_observation.sql', additive, krakenPaperSources]) await exec(await migration(name));
   // Supabase grants table privileges; RLS must be the effective restriction,
   // not an accidentally missing GRANT in this disposable harness.
   await exec('GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO anon, authenticated, service_role');

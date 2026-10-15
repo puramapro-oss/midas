@@ -7,8 +7,8 @@ function setup(t: TestContext, rows: Array<Record<string, unknown>>, options: { 
   const q = { select: () => q, eq: () => q, abortSignal: () => q,
     limit: async () => ({ data: rows, error: null, count: options.count ?? rows.length }) };
   t.mock.module('@/lib/supabase/server', { namedExports: { createServiceClient: () => ({ from: () => q }) } });
-  t.mock.module('@/lib/exchange/binance-public', { namedExports: { fetchPaperQuote: async () => {
-    reads++; return { pair: 'BTC/USDT', price: 89, observed_at: Date.now(), source: 'binance_aggTrades' };
+  t.mock.module('@/lib/exchange/kraken-public', { namedExports: { fetchPaperQuote: async () => {
+    reads++; return { pair: 'BTC/USDT', price: 89, observed_at: Date.now(), source: 'kraken_trades' };
   } } });
   t.mock.module('./paper-position', { namedExports: { applyPaperObservation: async (...args: unknown[]) => {
     calls.push(args); if (args[1] === options.failId) throw new Error('Unconfirmed paper observation');

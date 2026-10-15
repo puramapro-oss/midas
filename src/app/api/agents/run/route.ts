@@ -15,7 +15,7 @@ import { AGENT_NAMES, publishHeartbeat, publishSignal, type AgentName as BusAgen
 import { publicObservation } from '@/lib/agents/public-observation';
 import { agentRequestLifetime, AgentRequestInterrupted } from '@/lib/agents/request-lifetime';
 import { admitObservations, calculateCompositeScore } from '@/lib/ai/scoring';
-import { fetchKlinesWithSource } from '@/lib/exchange/binance-public';
+import { fetchKlinesWithSource } from '@/lib/exchange/kraken-public';
 import type { AgentResult, Candle, MarketRegime } from '@/lib/agents/types';
 
 const ALL_AGENTS = [

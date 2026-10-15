@@ -1,5 +1,5 @@
 import { createServiceClient } from '@/lib/supabase/server';
-import { fetchPaperQuote, type PaperQuote } from '@/lib/exchange/binance-public';
+import { fetchPaperQuote, type PaperQuote } from '@/lib/exchange/kraken-public';
 import { validateOperationId } from './paper-validation';
 
 export interface PaperMonitorAction {
@@ -27,7 +27,7 @@ function validTradeAmounts(trade: Record<string, unknown>): boolean {
 export async function applyPaperObservation(userId: string, tradeId: string, quote: PaperQuote, manualClose = false, expectedPair?: string): Promise<PaperObservationResult> {
   tradeId = validateOperationId(tradeId);
   if (!userId || !expectedPair || (quote as PaperQuote & { pair?: unknown }).pair !== expectedPair ||
-      quote.source !== 'binance_aggTrades' || !Number.isFinite(quote.price) || quote.price <= 0 ||
+      quote.source !== 'kraken_trades' || !Number.isFinite(quote.price) || quote.price <= 0 ||
       !Number.isSafeInteger(quote.observed_at) || quote.observed_at < Date.now() - 120000 || quote.observed_at > Date.now() + 5000) {
     throw new Error('Invalid or stale paper observation');
   }

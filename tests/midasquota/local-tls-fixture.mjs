@@ -1,5 +1,8 @@
 import { execFileSync } from 'node:child_process';
 import { createHash, createPublicKey, X509Certificate } from 'node:crypto';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
 // Ephemeral test material only: inherited in memory by Playwright's own child,
 // never persisted in config/report files, and excluded from the Next environment.
@@ -7,15 +10,19 @@ export function localTlsFixture(environment = process.env) {
   try {
     let value = environment.MIDAS_SYNTHETIC_TLS_FIXTURE;
     if (!value) {
-      const pem = execFileSync('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes',
-        '-keyout', '/dev/stdout', '-out', '/dev/stdout', '-days', '1', '-subj', '/CN=127.0.0.1',
-        '-config', '/dev/stdin', '-extensions', 'local_test'],
-      { encoding: 'utf8', input: '[req]\ndistinguished_name=dn\n[dn]\n[local_test]\nsubjectAltName=IP:127.0.0.1\nbasicConstraints=critical,CA:TRUE\n',
-        env: { PATH: environment.PATH ?? '/usr/bin:/bin' }, stdio: ['pipe', 'pipe', 'pipe'] });
-      value = JSON.stringify({
-        key: pem.match(/-----BEGIN (?:RSA )?PRIVATE KEY-----[\s\S]+?-----END (?:RSA )?PRIVATE KEY-----/)?.[0],
-        cert: pem.match(/-----BEGIN CERTIFICATE-----[\s\S]+?-----END CERTIFICATE-----/)?.[0],
-      });
+      const directory = mkdtempSync(join(tmpdir(), 'midas-local-tls-'));
+      const keyPath = join(directory, 'key.pem');
+      const certPath = join(directory, 'cert.pem');
+      try {
+        execFileSync('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes',
+          '-keyout', keyPath, '-out', certPath, '-days', '1', '-subj', '/CN=127.0.0.1',
+          '-config', '/dev/stdin', '-extensions', 'local_test'],
+        { encoding: 'utf8', input: '[req]\ndistinguished_name=dn\n[dn]\n[local_test]\nsubjectAltName=IP:127.0.0.1\nbasicConstraints=critical,CA:TRUE\n',
+          env: { PATH: environment.PATH ?? '/usr/bin:/bin' }, stdio: ['pipe', 'pipe', 'pipe'] });
+        value = JSON.stringify({ key: readFileSync(keyPath, 'utf8'), cert: readFileSync(certPath, 'utf8') });
+      } finally {
+        rmSync(directory, { recursive: true, force: true });
+      }
       environment.MIDAS_SYNTHETIC_TLS_FIXTURE = value;
     }
     const { key, cert } = JSON.parse(value);

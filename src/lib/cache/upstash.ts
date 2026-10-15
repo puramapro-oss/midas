@@ -1,24 +1,12 @@
-import { Redis } from '@upstash/redis';
 import { randomUUID } from 'node:crypto';
+import { getRedisClient, type RedisClient } from './redis-client';
 
 const PREFIX = 'midas:';
 
-let _redis: Redis | null = null;
-function getRedis(): Redis {
-  if (_redis) return _redis;
-  const url = process.env.UPSTASH_REDIS_REST_URL?.trim();
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN?.trim();
-  if (!url || !token || !url.startsWith('https://')) {
-    throw new Error('Upstash Redis env vars missing or invalid');
-  }
-  _redis = new Redis({ url, token });
-  return _redis;
-}
-
 // Proxy that lazy-instantiates the client only on first method call
-export const redis = new Proxy({} as Redis, {
+export const redis = new Proxy({} as RedisClient, {
   get(_target, prop: string) {
-    const client = getRedis() as unknown as Record<string, unknown>;
+    const client = getRedisClient() as unknown as Record<string, unknown>;
     const value = client[prop];
     return typeof value === 'function' ? value.bind(client) : value;
   },
@@ -59,7 +47,7 @@ function serialized(value: unknown): string {
 function validTtl(ttl: number) {
   if (!Number.isSafeInteger(ttl) || ttl <= 0) throw new Error('Invalid cache TTL');
 }
-async function cacheOperation<T>(options: CacheOptions, run: (client: Redis, signal: AbortSignal, remaining: () => number) => Promise<T>): Promise<T> {
+async function cacheOperation<T>(options: CacheOptions, run: (client: RedisClient, signal: AbortSignal, remaining: () => number) => Promise<T>): Promise<T> {
   const timeoutMs = options.timeoutMs ?? MAX_CACHE_MS;
   if (!Number.isSafeInteger(timeoutMs) || timeoutMs < 1 || timeoutMs > MAX_CACHE_MS) throw new Error('Invalid cache timeout');
   const controller = new AbortController();
@@ -71,13 +59,7 @@ async function cacheOperation<T>(options: CacheOptions, run: (client: Redis, sig
   let onAbort: () => void = () => {};
   try {
     controller.signal.throwIfAborted();
-    const url = process.env.UPSTASH_REDIS_REST_URL?.trim();
-    const token = process.env.UPSTASH_REDIS_REST_TOKEN?.trim();
-    if (!url || !token || !url.startsWith('https://')) throw new Error('Upstash Redis env vars missing or invalid');
-    // No replay of a reservation after a newer generation expires. The SDK's
-    // retry:false still makes a retry; explicit retries:0 means one attempt.
-    // A signal factory is required by the installed SDK to reject an abort.
-    const client = new Redis({ url, token, retry: { retries: 0 }, enableAutoPipelining: false, signal: () => controller.signal });
+    const client = getRedisClient({ signal: () => controller.signal });
     const remaining = () => {
       controller.signal.throwIfAborted();
       const ms = Math.floor(deadline - performance.now());
@@ -121,12 +103,12 @@ export async function cacheGetOrSet<T>(
   return cacheOperation(options, async (client, signal, remaining) => {
     const keys = [prefixKey(key), generationKey(key)];
     const token = randomUUID();
-    const reservation = await client.eval<[string, number], [number, T?]>(RESERVE, keys, [token, remaining()]);
+    const reservation = await client.eval<[number, T?]>(RESERVE, keys, [token, remaining()]);
     remaining();
     if (reservation[0] === 1) return reservation[1] as T;
     const fresh = await fetcher(signal);
     remaining();
-    const published = await client.eval<[string, string, number], number>(PUBLISH, keys, [token, serialized(fresh), ttlSeconds]);
+    const published = await client.eval<number>(PUBLISH, keys, [token, serialized(fresh), ttlSeconds]);
     remaining();
     if (published === 1) return fresh;
     const winner = await client.get<T>(keys[0]);
