@@ -34,6 +34,29 @@ Le futur conteneur applicatif rejoint explicitement ce réseau externe dédié a
 `SUPABASE_URL=http://kong:8000` reste interne à Docker ; son réseau applicatif et son port loopback restent
 séparés.
 
+### Google OAuth du staging
+
+Le provider Google de GoTrue lit ses identifiants dans le fichier serveur hors Git
+`/opt/purama/apps/midas/staging/supabase/google-oauth.secret` (propriétaire
+`root:root`, mode `0600`). Le fichier contient uniquement les variables GoTrue
+`GOTRUE_EXTERNAL_GOOGLE_ENABLED`, `GOTRUE_EXTERNAL_GOOGLE_CLIENT_ID` et
+`GOTRUE_EXTERNAL_GOOGLE_SECRET`. Son absence conserve le provider désactivé.
+
+Pour le parcours par tunnels locaux, les URL par défaut sont :
+
+- application MIDAS : `http://127.0.0.1:4623` ;
+- API Supabase : `http://127.0.0.1:4621` ;
+- callback autorisé dans Google Cloud :
+  `http://127.0.0.1:4621/auth/v1/callback` ;
+- retour applicatif autorisé par GoTrue :
+  `http://127.0.0.1:4623/api/auth/callback`.
+
+Les tunnels `4623 -> 127.0.0.1:4620` et `4621 -> 127.0.0.1:4621` doivent être
+actifs dans le navigateur qui réalise le consentement. Les variables
+`MIDAS_SUPABASE_EXTERNAL_URL`, `MIDAS_STAGING_SITE_URL` et
+`MIDAS_STAGING_AUTH_REDIRECT_ALLOW_LIST` permettent de remplacer ces URL pour
+un domaine HTTPS de staging sans modifier les identifiants OAuth.
+
 ## Production préparée, non activée
 
 `compose.yaml` est une définition hors ligne réservée à une autorisation de production ultérieure. Elle exige
