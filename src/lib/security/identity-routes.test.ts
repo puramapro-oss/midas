@@ -9,6 +9,8 @@ let storageFailure: 'resolved' | 'rejected' | null;
 let calls: { table: string; filters: [string, unknown][]; payload?: Record<string, unknown> }[];
 let serviceCalls = 0;
 let exchangeError: Error | null;
+let exchangeSupabaseUrl: unknown;
+const publicUrlVariables = ['AUTH_URL', 'NEXTAUTH_URL', 'SITE_URL', 'NEXT_PUBLIC_SITE_URL', 'NEXT_PUBLIC_APP_URL'] as const;
 function from(table: string) {
   const call = { table, filters: [] as [string, unknown][], payload: undefined as Record<string, unknown> | undefined };
   calls.push(call);
@@ -40,12 +42,15 @@ mock.module('@/lib/legal/db', { namedExports: {
   getLegalServiceClient: () => { serviceCalls++; return { from }; },
 } });
 mock.module('@supabase/ssr', { namedExports: {
-  createServerClient: (_url: unknown, _key: unknown, options: { cookies: { setAll: (values: unknown[]) => void } }) => ({
-    auth: { exchangeCodeForSession: async () => {
-      options.cookies.setAll([{ name: 'synthetic-session', value: 'synthetic-only', options: { httpOnly: true } }]);
-      return { error: exchangeError };
-    } },
-  }),
+  createServerClient: (url: unknown, _key: unknown, options: { cookies: { setAll: (values: unknown[]) => void } }) => {
+    exchangeSupabaseUrl = url;
+    return {
+      auth: { exchangeCodeForSession: async () => {
+        options.cookies.setAll([{ name: 'synthetic-session', value: 'synthetic-only', options: { httpOnly: true } }]);
+        return { error: exchangeError };
+      } },
+    };
+  },
 } });
 const callback = await import('../../app/api/auth/callback/route.ts');
 const exportRoute = await import('../../app/api/legal/my-data/route.ts');
@@ -55,7 +60,9 @@ const deletion = await import('../../app/api/account/delete/route.ts');
 
 beforeEach(() => {
   user = { id: 'synthetic-a', email: 'a@example.invalid', created_at: '2026-01-01' };
-  authError = null; authThrows = false; storageFailure = null; calls = []; serviceCalls = 0; exchangeError = null;
+  authError = null; authThrows = false; storageFailure = null; calls = []; serviceCalls = 0; exchangeError = null; exchangeSupabaseUrl = null;
+  delete process.env.SUPABASE_URL;
+  for (const name of publicUrlVariables) delete process.env[name];
 });
 function request(body?: unknown) {
   return new Request('https://midas.test/api/?user_id=synthetic-b', {
@@ -78,6 +85,33 @@ test('OAuth failure returns only a generic local error', async () => {
   const response = await callback.GET({ url: 'https://midas.test/api/auth/callback?code=synthetic', cookies: { getAll: () => [] } } as never);
   assert.equal(response.headers.get('location'), 'https://midas.test/login?error=auth_failed');
   assert.equal(response.headers.get('set-cookie'), null);
+});
+
+test('OAuth callback uses the configured public origin instead of the container listener', async () => {
+  process.env.AUTH_URL = 'http://127.0.0.1:4623';
+  process.env.SUPABASE_URL = 'http://kong:8000';
+  const success = await callback.GET({
+    url: 'http://0.0.0.0:3000/api/auth/callback?code=synthetic&next=%2Fdashboard%2Fsettings',
+    cookies: { getAll: () => [] },
+  } as never);
+  assert.equal(success.headers.get('location'), 'http://127.0.0.1:4623/dashboard/settings');
+  assert.equal(exchangeSupabaseUrl, 'http://kong:8000');
+
+  exchangeError = new Error(SENTINEL);
+  const failure = await callback.GET({
+    url: 'http://0.0.0.0:3000/api/auth/callback?code=synthetic',
+    cookies: { getAll: () => [] },
+  } as never);
+  assert.equal(failure.headers.get('location'), 'http://127.0.0.1:4623/login?error=auth_failed');
+});
+
+test('OAuth callback fails closed when only an internal listener origin is available', async () => {
+  const response = await callback.GET({
+    url: 'http://0.0.0.0:3000/api/auth/callback?code=synthetic',
+    cookies: { getAll: () => [] },
+  } as never);
+  assert.equal(response.status, 503);
+  assert.equal(response.headers.get('location'), null);
 });
 
 test('two independent export identities ignore a forged user_id and scope all 16 reads', async () => {

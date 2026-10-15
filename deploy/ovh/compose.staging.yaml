@@ -21,6 +21,12 @@ services:
       NODE_ENV: production
       PORT: "3000"
       HOSTNAME: 0.0.0.0
+      # Browser-facing origin. The listener remains internal; Auth callbacks
+      # must never derive redirects from HOSTNAME/PORT inside the container.
+      AUTH_URL: ${MIDAS_STAGING_SITE_URL:-http://127.0.0.1:4623}
+      NEXTAUTH_URL: ${MIDAS_STAGING_SITE_URL:-http://127.0.0.1:4623}
+      SITE_URL: ${MIDAS_STAGING_SITE_URL:-http://127.0.0.1:4623}
+      NEXT_PUBLIC_SITE_URL: ${MIDAS_STAGING_SITE_URL:-http://127.0.0.1:4623}
     restart: unless-stopped
     stop_grace_period: 20s
     init: true

@@ -100,7 +100,7 @@ test.describe('Login page elements', () => {
     expect(authorization.isNavigationRequest()).toBe(true);
     expect(url.origin).toBe('http://127.0.0.1:4643');
     expect(url.searchParams.get('provider')).toBe('google');
-    expect(url.searchParams.get('redirect_to')).toBe(`${appOrigin}/api/auth/callback`);
+    expect(url.searchParams.get('redirect_to')).toBe(`${appOrigin}/api/auth/callback?next=/dashboard/settings`);
   });
 });
 
