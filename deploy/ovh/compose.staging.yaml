@@ -75,6 +75,7 @@ services:
       # The official image starts as root only long enough to prepare /data,
       # then drops permanently to its unprivileged redis user.
       - CHOWN
+      - DAC_OVERRIDE
       - SETGID
       - SETUID
     security_opt:
