@@ -1,0 +1,41 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { deliverWatchdogAlert, shouldDeliverWatchdogAlert } from './watchdog-alerts.mjs';
+
+const event = { component: 'midas-watchdog', state: 'degraded', consecutiveFailures: 1,
+  results: [{ path: '/api/status', ok: false, status: 503, latencyMs: 12 }], observedAt: '2026-10-15T00:00:00.000Z' };
+
+test('watchdog retries degraded alerts and emits one recovery transition', () => {
+  assert.equal(shouldDeliverWatchdogAlert('healthy', 'initial'), false);
+  assert.equal(shouldDeliverWatchdogAlert('degraded', 'healthy'), true);
+  assert.equal(shouldDeliverWatchdogAlert('degraded', 'degraded'), true);
+  assert.equal(shouldDeliverWatchdogAlert('healthy', 'degraded'), true);
+  assert.equal(shouldDeliverWatchdogAlert('healthy', 'healthy'), false);
+});
+
+test('watchdog alert is optional and fail-closed on partial or unsafe configuration', async () => {
+  assert.equal(await deliverWatchdogAlert(event), 'not_configured');
+  assert.equal(await deliverWatchdogAlert(event, { destination: 'https://alerts.invalid' }), 'misconfigured');
+  assert.equal(await deliverWatchdogAlert(event, { destination: 'http://remote.invalid', token: 'synthetic-token' }), 'misconfigured');
+});
+
+test('watchdog alert sends only the bounded operational receipt with bearer authentication', async () => {
+  let captured;
+  const result = await deliverWatchdogAlert(event, {
+    destination: 'https://alerts.invalid/midas', token: 'synthetic-token',
+    fetchImpl: async (url, init) => { captured = { url, init }; return new Response(null, { status: 204 }); },
+  });
+  assert.equal(result, 'delivered');
+  assert.equal(captured.url, 'https://alerts.invalid/midas');
+  assert.equal(captured.init.headers.authorization, 'Bearer synthetic-token');
+  assert.deepEqual(JSON.parse(captured.init.body), event);
+  assert.doesNotMatch(captured.init.body, /synthetic-token|alerts\.invalid/);
+});
+
+test('watchdog alert reports provider refusal without exposing its response', async () => {
+  const result = await deliverWatchdogAlert(event, {
+    destination: 'http://127.0.0.1:9999/alert', token: 'synthetic-token',
+    fetchImpl: async () => new Response('private provider diagnostic', { status: 500 }),
+  });
+  assert.equal(result, 'failed');
+});

@@ -36,6 +36,7 @@ COPY --from=builder --chown=nextjs:nodejs /workspace/source/.next/standalone /ap
 COPY --from=builder --chown=nextjs:nodejs /workspace/source/.next/static /app/source/.next/static
 COPY --from=builder --chown=nextjs:nodejs /workspace/source/public /app/source/public
 COPY --from=builder --chown=nextjs:nodejs /workspace/source/deploy/ovh/watchdog.mjs /app/watchdog.mjs
+COPY --from=builder --chown=nextjs:nodejs /workspace/source/deploy/ovh/watchdog-alerts.mjs /app/watchdog-alerts.mjs
 USER nextjs
 EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \

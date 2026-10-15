@@ -88,8 +88,12 @@ une exécution. Le chemin `MIDAS_DEPLOY_ROOT` doit désigner une release immuabl
 Le service `watchdog` réutilise exactement la même image immuable, sans port publié et sans accès au réseau
 Valkey. Toutes les cinq minutes, il sonde l'état applicatif, la disponibilité des courtiers en lecture seule et
 la réconciliation. Ses journaux sont limités au chemin, statut HTTP et temps de réponse ; après trois cycles
-dégradés il échoue afin que Docker le redémarre et expose l'incident. Le raccordement à une destination
-d'alerte externe reste une action opérateur explicite et n'est pas simulé ici.
+dégradés il échoue afin que Docker le redémarre et expose l'incident. Une transition vers `degraded` et le
+retour vers `healthy` peuvent être envoyés en POST JSON vers `MIDAS_ALERT_WEBHOOK_URL`, avec authentification
+Bearer par `MIDAS_ALERT_WEBHOOK_TOKEN` et timeout borné par `MIDAS_ALERT_WEBHOOK_TIMEOUT_MS` (5 s par défaut).
+Le corps ne contient que l'état, les chemins sondés, statuts HTTP et latences ; l'URL, le token et la réponse
+du destinataire ne sont jamais journalisés. Hors loopback, HTTPS est obligatoire. Sans destination choisie,
+la détection et le redémarrage restent actifs mais la notification externe est explicitement `not_configured`.
 
 Le coffre `/opt/purama/apps/midas/staging/runtime/.env` est lu par Docker comme secret BuildKit et comme
 `env_file`; il n'est ni copié dans l'image, ni monté dans le conteneur, ni modifiable par MIDAS.
@@ -109,3 +113,23 @@ ssh -N -L 4620:127.0.0.1:4620 root@<hote-ovh>
 
 Puis ouvrir `http://127.0.0.1:4620`. Le fichier `compose.yaml` reste réservé à une éventuelle activation
 de production explicitement autorisée ; le staging ne doit jamais l'utiliser.
+
+## Préflight production et retour arrière
+
+La production reste interdite tant que D2=A et NIYAMA n'ont pas été remplacés par une décision canonique
+explicite. Avant même un déploiement avec le live désactivé, l'opérateur doit figer et faire approuver, sans
+valeur implicite : `maxOrderNotional`, `maxExposure`, `maxDailyLoss`, `maxOpenPositions`, `maxDataAgeMs`, les
+symboles autorisés, les plages horaires, le spread/slippage maximal, le délai de réconciliation et le seuil
+d'états inconnus qui arme l'arrêt d'urgence. Les limites doivent être distinctes par propriétaire et par
+fournisseur ; aucune valeur du staging ne devient une limite de production par défaut.
+
+Checklist minimale : sauvegarde Supabase et volume Valkey horodatée, image courante et image précédente
+conservées, `docker compose config --quiet`, `LIVE_TRADING_ENABLED=false`, clés sans retrait/transfert,
+restriction IP, credential MetaApi trading confirmé, alerte `degraded` puis `healthy` reçue, kill switch
+frais, ledger/idempotence/réconciliation disponibles et parcours client A/B isolé. Le premier ordre reste une
+autorisation séparée, après recette de mutation sur environnement non financier autorisé.
+
+Retour arrière : remettre le tag et `MIDAS_DEPLOY_ROOT` de la release précédente, conserver le live à
+`false`, recréer uniquement `app` et `watchdog`, puis vérifier `/api/status`, readiness GET-only et
+réconciliation. Restaurer Supabase/Valkey uniquement si une migration ou une corruption est démontrée ;
+ne jamais restaurer aveuglément un ledger plus ancien qui pourrait permettre une double exécution.

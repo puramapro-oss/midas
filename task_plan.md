@@ -1374,3 +1374,14 @@ complet, preuves et blocages exacts : `AUDIT-M6-INTEGRATION-GLOBALE.md` et
 - [ ] Rétablir côté MetaApi la connexion terminal `CONNECTED`, puis rejouer les cinq GET lecture seule sur le SHA déployé.
 - [ ] Obtenir une décision explicite remplaçant D2=A/NIYAMA et une validation démo E2E avant tout raccordement ou activation d'une mutation fournisseur réelle.
 - [ ] Construire/déployer un nouveau staging immuable seulement dans le cadre d'une autorisation de déploiement applicable; le staging actuel reste l'image historique `4ff0c71d`.
+
+## T1 — dernière étape avant production (2026-10-15)
+
+- [x] Réutiliser les preuves fraîches Kraken/Vantage et les gates inchangées, sans nouvel ordre ni audit général.
+- [x] Vérifier que l'autorité D2A/NIYAMA, le risque, le kill switch, l'idempotence durable, la réconciliation et les états inconnus ferment toujours l'exécution live.
+- [x] Ajouter au watchdog les alertes dégradé/rétablissement avec transport HTTPS, authentification, timeout et journaux sans secret; tests affectés 4/4 PASS.
+- [x] Documenter le préflight de production isolée et le retour arrière sans démarrer ni modifier la production.
+- [ ] Choisir une destination d'alerte et renseigner ses deux variables directement dans le coffre de production; tester la réception dégradé/rétablissement.
+- [ ] Faire approuver des limites chiffrées par propriétaire et fournisseur : ordre, exposition, perte journalière, positions, fraîcheur, symboles, horaires, spread/slippage, réconciliation et états inconnus.
+- [ ] Confirmer le credential MetaApi de trading et les permissions Kraken au moment de la recette, puis exécuter les mutations uniquement sur un environnement non financier autorisé.
+- [ ] Obtenir une décision canonique remplaçant D2=A/NIYAMA, une autorisation de déploiement production et une autorisation distincte du premier ordre réel.
