@@ -1,11 +1,12 @@
 import { stringFromBase64URL, type CookieOptions } from '@supabase/ssr';
 import { createClient as createSupabaseClient } from '@supabase/supabase-js';
+import { getSupabaseStorageKey } from './storage-key';
 
 type Cookie = { name: string; value: string };
 
 /** Cookie content is untrusted: extract only the bearer, never its user/claims. */
 export function readAccessToken(url: string, cookies: Cookie[]): string | null {
-  const key = `sb-${new URL(url).hostname.split('.')[0]}-auth-token`;
+  const key = getSupabaseStorageKey(url);
   const values = new Map(cookies.map(cookie => [cookie.name, cookie.value]));
   let packed = values.get(key) ?? '';
   if (!packed) {

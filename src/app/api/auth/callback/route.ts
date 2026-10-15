@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server'
 import { createServerClient } from '@supabase/ssr'
+import { getSupabaseStorageKey } from '@/lib/supabase/storage-key'
 
 const PUBLIC_URL_VARIABLES = [
   'AUTH_URL',
@@ -53,10 +54,14 @@ export async function GET(request: NextRequest) {
     const redirectTo = candidate.origin === publicOrigin ? candidate.href : `${publicOrigin}/dashboard`
     const response = NextResponse.redirect(redirectTo)
 
+    const publicSupabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!
     const supabase = createServerClient(
-      process.env.SUPABASE_URL?.trim() || process.env.NEXT_PUBLIC_SUPABASE_URL!,
+      process.env.SUPABASE_URL?.trim() || publicSupabaseUrl,
       process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
       {
+        // The verifier originates in the browser and is named from the public
+        // Supabase host. Keep that namespace while exchanging over Docker.
+        cookieOptions: { name: getSupabaseStorageKey(publicSupabaseUrl) },
         cookies: {
           getAll() {
             return request.cookies.getAll()

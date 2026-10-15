@@ -10,6 +10,7 @@ let calls: { table: string; filters: [string, unknown][]; payload?: Record<strin
 let serviceCalls = 0;
 let exchangeError: Error | null;
 let exchangeSupabaseUrl: unknown;
+let exchangeCookieName: unknown;
 const publicUrlVariables = ['AUTH_URL', 'NEXTAUTH_URL', 'SITE_URL', 'NEXT_PUBLIC_SITE_URL', 'NEXT_PUBLIC_APP_URL'] as const;
 function from(table: string) {
   const call = { table, filters: [] as [string, unknown][], payload: undefined as Record<string, unknown> | undefined };
@@ -42,8 +43,9 @@ mock.module('@/lib/legal/db', { namedExports: {
   getLegalServiceClient: () => { serviceCalls++; return { from }; },
 } });
 mock.module('@supabase/ssr', { namedExports: {
-  createServerClient: (url: unknown, _key: unknown, options: { cookies: { setAll: (values: unknown[]) => void } }) => {
+  createServerClient: (url: unknown, _key: unknown, options: { cookieOptions?: { name?: string }; cookies: { setAll: (values: unknown[]) => void } }) => {
     exchangeSupabaseUrl = url;
+    exchangeCookieName = options.cookieOptions?.name;
     return {
       auth: { exchangeCodeForSession: async () => {
         options.cookies.setAll([{ name: 'synthetic-session', value: 'synthetic-only', options: { httpOnly: true } }]);
@@ -60,8 +62,9 @@ const deletion = await import('../../app/api/account/delete/route.ts');
 
 beforeEach(() => {
   user = { id: 'synthetic-a', email: 'a@example.invalid', created_at: '2026-01-01' };
-  authError = null; authThrows = false; storageFailure = null; calls = []; serviceCalls = 0; exchangeError = null; exchangeSupabaseUrl = null;
+  authError = null; authThrows = false; storageFailure = null; calls = []; serviceCalls = 0; exchangeError = null; exchangeSupabaseUrl = null; exchangeCookieName = null;
   delete process.env.SUPABASE_URL;
+  process.env.NEXT_PUBLIC_SUPABASE_URL = 'https://midas-qa.invalid';
   for (const name of publicUrlVariables) delete process.env[name];
 });
 function request(body?: unknown) {
@@ -89,6 +92,7 @@ test('OAuth failure returns only a generic local error', async () => {
 
 test('OAuth callback uses the configured public origin instead of the container listener', async () => {
   process.env.AUTH_URL = 'http://127.0.0.1:4623';
+  process.env.NEXT_PUBLIC_SUPABASE_URL = 'http://127.0.0.1:4621';
   process.env.SUPABASE_URL = 'http://kong:8000';
   const success = await callback.GET({
     url: 'http://0.0.0.0:3000/api/auth/callback?code=synthetic&next=%2Fdashboard%2Fsettings',
@@ -96,6 +100,7 @@ test('OAuth callback uses the configured public origin instead of the container 
   } as never);
   assert.equal(success.headers.get('location'), 'http://127.0.0.1:4623/dashboard/settings');
   assert.equal(exchangeSupabaseUrl, 'http://kong:8000');
+  assert.equal(exchangeCookieName, 'sb-127-auth-token');
 
   exchangeError = new Error(SENTINEL);
   const failure = await callback.GET({
