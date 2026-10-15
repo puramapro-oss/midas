@@ -3,7 +3,12 @@ import assert from 'node:assert/strict';
 
 test('Binance stays disabled; Kraken read verification cannot attest trade permission', async t => {
   let constructed = 0; let sandbox = 0; let malformed = false;
-  class Exchange { constructor() { constructed++; } setSandboxMode(value: boolean) { assert.equal(value, true); sandbox++; } async fetchBalance() { return malformed ? { total: { BTC: NaN } } : { total: { BTC: 1 } }; } }
+  const configurations: Array<Record<string, unknown>> = [];
+  class Exchange {
+    constructor(configuration: Record<string, unknown>) { constructed++; configurations.push(configuration); }
+    setSandboxMode(value: boolean) { assert.equal(value, true); sandbox++; }
+    async fetchBalance() { return malformed ? { total: { BTC: NaN } } : { total: { BTC: 1 } }; }
+  }
   t.mock.module('ccxt', { defaultExport: { binance: Exchange, bybit: Exchange, okx: Exchange, kraken: Exchange, coinbase: Exchange } });
   const { createExchangeClient } = await import('./ccxt-client.ts');
   for (const name of ['coinbase', 'kraken'] as const) assert.throws(() => createExchangeClient(name, { apiKey: 'synthetic', secret: 'synthetic', testnet: true }), /Sandbox unavailable/);
@@ -20,6 +25,12 @@ test('Binance stays disabled; Kraken read verification cannot attest trade permi
   assert.equal(constructed, 3);
   const good = await POST(request()); assert.equal(good.status, 200); const result = await good.json();
   assert.equal(result.state, 'read_verified'); assert.equal(result.tradingPermission, 'unknown'); assert.equal(result.activated, false);
+  const krakenConfiguration = configurations.at(-1);
+  assert.equal(typeof krakenConfiguration?.nonce, 'function');
+  const krakenNonce = krakenConfiguration?.nonce as () => number;
+  const nonce1 = krakenNonce(); const nonce2 = krakenNonce();
+  assert.ok(nonce1 >= Date.now() * 1_000 - 1_000_000);
+  assert.ok(nonce2 > nonce1);
   malformed = true; const invalid = await POST(request()); assert.equal(invalid.status, 502); assert.equal((await invalid.json()).state, 'unknown');
   assert.equal(constructed, 5);
 });
