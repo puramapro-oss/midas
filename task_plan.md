@@ -1427,3 +1427,11 @@ complet, preuves et blocages exacts : `AUDIT-M6-INTEGRATION-GLOBALE.md` et
 - [x] Prouver sur Chrome et WebKit le verifier `sb-127-auth-token-code-verifier`, l'absence de `sb-kong`, le state/callback Google et zéro pageerror.
 - [x] Prouver création, persistance, renouvellement et accès protégé avec une identité staging jetable ensuite supprimée.
 - [ ] Faire une seule interaction humaine Google fraîche et confirmer l'arrivée sur `/dashboard/settings`; seul un vrai consentement peut produire le code Google final.
+
+## T1 — plafonds de risque staging Kraken/Vantage (2026-10-15)
+
+- [x] Rendre complets et obligatoires les huit plafonds serveur de chacun des deux fournisseurs dans le Compose staging, tout en gardant `LIVE_TRADING_ENABLED=false`.
+- [x] Vérifier les valeurs exactes personnalisables, la persistance propriétaire, la relecture et le rejet serveur au-dessus du plafond pour Kraken et MetaApi/Vantage.
+- [x] Vérifier l'interface protégée à 390 px, le basculement des deux fournisseurs, les huit champs, l'arrêt d'urgence et l'absence de `pageerror`/overflow.
+- [x] Déployer uniquement `purama-midas-staging` au SHA `aa779634c49fcfb47f97784f9a536fce637ddd3e`, sans modifier les autres conteneurs PURAMA.
+- [ ] Définir et approuver séparément les plafonds de production avant toute future activation; les valeurs staging ne doivent jamais être copiées implicitement en production.

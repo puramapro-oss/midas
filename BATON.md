@@ -325,3 +325,11 @@ BLOCKED_SECRET_INPUT : les deux identifiants Google n'existent pas dans le stagi
 - Navigateurs isolés Chrome et WebKit : autorisation dirigée vers `127.0.0.1:4621`, retour exact `/api/auth/callback?next=/dashboard/settings`, verifier `sb-127-auth-token-code-verifier` présent, aucun namespace `sb-kong`, zéro pageerror. Supabase répond 302 vers Google avec Client ID, state et callback staging présents.
 - Session staging synthétique jetable : création 200, login 200, `/dashboard/settings` 200, refresh 200, accès après refresh 200, suppression 200. Les journaux récents ne contiennent ni erreur PKCE/invalid_grant ni 5xx structuré.
 - `BLOCKED_HUMAN_CONSENT` seulement pour le dernier segment Google réel : l'utilisateur doit relancer « Continuer avec Google » sur `http://127.0.0.1:4623/login` et confirmer l'arrivée sur `/dashboard/settings`. Aucun identifiant ou fenêtre privée n'a été lu.
+
+## Jalon T1 — plafonds de risque Kraken/Vantage actifs en staging — 2026-10-15
+
+- Produit/configuration déployé : `aa779634c49fcfb47f97784f9a536fce637ddd3e`. Le delta ne modifie pas le binaire applicatif : l'image validée précédente a été retaguée au SHA et seul `purama-midas-staging` a été recréé. Application `healthy`, restart 0; empreinte de tous les autres conteneurs actifs inchangée.
+- Les 16 plafonds obligatoires sont présents dans le seul environnement applicatif staging : par fournisseur, ordre 100 USD, exposition 500 USD, perte journalière 25 USD, 3 positions, levier 1, données 5000 ms, spread 25 bps, slippage 20 bps. Ce sont des limites conservatrices de recette staging, pas une décision de risque production. `LIVE_TRADING_ENABLED=false` reste forcé.
+- API authentifiée jetable : Kraken et MetaApi/Vantage GET 200, sauvegarde 200, relecture 200, décimales relues à l'identique; dépassement Kraken 101 USD rejeté 422. Identités de test supprimées.
+- Navigateur Chromium 390×844 : `/dashboard/settings`, 8 contrôles, arrêt d'urgence, Kraken puis Vantage, API 200/200, aucun débordement horizontal ni `pageerror`. Tests locaux affectés : réglages/route 7/7, moteur/dashboard 49/49, fournisseurs 6/6 + 37/37, Compose 3/3, TypeScript et lint ciblé PASS.
+- GitNexus `detect-changes` n'a produit aucun résultat avant timeout : portée graphe `UNKNOWN`; aucun symbole produit n'a été modifié dans ce delta de configuration/documentation/test.
