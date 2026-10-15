@@ -172,9 +172,11 @@ export async function probeKrakenReadonly(
       ? keyInfoResponse as { error?: unknown; result?: unknown } : null;
     const apiErrors = keyInfo?.error;
     const apiKeyInfo = keyInfo?.result && typeof keyInfo.result === 'object' && !Array.isArray(keyInfo.result)
-      ? keyInfo.result as { permissions?: unknown; ipAllowlist?: unknown } : null;
+      ? keyInfo.result as { permissions?: unknown; ip_allowlist?: unknown } : null;
     const permissionNames = apiKeyInfo?.permissions;
-    const ipAllowlist = apiKeyInfo?.ipAllowlist;
+    // Kraken's authenticated GetApiKeyInfo response uses the wire field
+    // `ip_allowlist`; keeping the provider spelling makes schema drift fail closed.
+    const ipAllowlist = apiKeyInfo?.ip_allowlist;
     const validKeyInfo = Array.isArray(apiErrors) && apiErrors.length === 0
       && Array.isArray(permissionNames) && permissionNames.every((permission) => typeof permission === 'string')
       && Array.isArray(ipAllowlist) && ipAllowlist.every((entry) => typeof entry === 'string');

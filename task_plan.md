@@ -1363,3 +1363,14 @@ complet, preuves et blocages exacts : `AUDIT-M6-INTEGRATION-GLOBALE.md` et
 - [x] Valider la pile OVH 5/5, les healthchecks disponibles, le bind loopback, l'absence de port PostgreSQL et l'absence de redémarrage de la base de production.
 - [x] Rejouer la suite Auth/PostgreSQL affectée : 8/8 PASS sous Node 24.
 - [ ] Construire et démarrer le conteneur applicatif MIDAS sur `127.0.0.1:4620` seulement après une nouvelle autorisation explicite de déploiement d'application.
+
+## T1 — SSH OVH, Kraken et MetaApi frais (2026-10-15)
+
+- [x] Diagnostiquer l'échec SSH : l'adresse directe omettait l'identité dédiée; confirmer l'alias `purama-ovh`, `IdentitiesOnly`, la clé existante et ses permissions sans lire la clé.
+- [x] Prouver l'accès BatchMode à `vps-821ef013` et inventorier staging/Valkey/Supabase sans modifier ni redémarrer un service.
+- [x] Vérifier Kraken par appels authentifiés de lecture seule : compte, ordres ouverts/clos, permissions de clé, liste IP et absence de droits de retrait/transfert.
+- [x] Corriger le parsing fail-closed du champ Kraken réel `ip_allowlist`; rejouer tests affectés, TypeScript, lint et build.
+- [x] Vérifier MetaApi/Vantage sans mutation : provisioning cohérent, mais connexion courante DISCONNECTED et lectures terminal 504.
+- [ ] Rétablir côté MetaApi la connexion terminal `CONNECTED`, puis rejouer les cinq GET lecture seule sur le SHA déployé.
+- [ ] Obtenir une décision explicite remplaçant D2=A/NIYAMA et une validation démo E2E avant tout raccordement ou activation d'une mutation fournisseur réelle.
+- [ ] Construire/déployer un nouveau staging immuable seulement dans le cadre d'une autorisation de déploiement applicable; le staging actuel reste l'image historique `4ff0c71d`.

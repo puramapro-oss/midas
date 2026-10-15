@@ -88,7 +88,7 @@ test('Kraken readiness authenticates with read-only account and order-list calls
         error: [], result: {
           apiKey: 'must-never-leave-the-probe',
           permissions: ['query-funds', 'query-open-trades', 'query-closed-trades', 'modify-trades', 'close-trades'],
-          ipAllowlist: ['192.0.2.1/32'],
+          ip_allowlist: ['192.0.2.1/32'],
         },
       }; },
       fetchBalance: async () => { calls.push('fetchBalance'); return { total: { USD: 0 } }; },
@@ -113,7 +113,7 @@ test('Kraken readiness authenticates with read-only account and order-list calls
 test('Kraken readiness accepts an authenticated empty balance', async () => {
   const factory = () => ({
     privatePostGetApiKeyInfo: async () => ({ error: [], result: {
-      permissions: ['query-funds', 'query-open-trades', 'query-closed-trades'], ipAllowlist: [],
+      permissions: ['query-funds', 'query-open-trades', 'query-closed-trades'], ip_allowlist: [],
     } }),
     fetchBalance: async () => ({ total: {} }),
     fetchOpenOrders: async () => [], fetchClosedOrders: async () => [], close: async () => undefined,
@@ -130,7 +130,7 @@ test('Kraken readiness accepts an authenticated empty balance', async () => {
 test('Kraken readiness rejects missing or malformed balance shapes', async () => {
   for (const balance of [{}, { total: { USD: Number.NaN } }, []]) {
     const factory = () => ({
-      privatePostGetApiKeyInfo: async () => ({ error: [], result: { permissions: [], ipAllowlist: [] } }),
+      privatePostGetApiKeyInfo: async () => ({ error: [], result: { permissions: [], ip_allowlist: [] } }),
       fetchBalance: async () => balance,
       fetchOpenOrders: async () => [], fetchClosedOrders: async () => [], close: async () => undefined,
     }) as unknown as TestKrakenClient;
@@ -148,7 +148,7 @@ test('Kraken readiness fails closed for missing configuration, live mode, and pr
   assert.deepEqual(missing.missing, ['KRAKEN_API_KEY', 'KRAKEN_API_SECRET']);
 
   const factory = () => ({
-    privatePostGetApiKeyInfo: async () => ({ error: [], result: { permissions: [], ipAllowlist: [] } }),
+    privatePostGetApiKeyInfo: async () => ({ error: [], result: { permissions: [], ip_allowlist: [] } }),
     fetchBalance: async () => { throw new Error('synthetic rejection'); },
     fetchOpenOrders: async () => [], fetchClosedOrders: async () => [], close: async () => undefined,
   }) as unknown as TestKrakenClient;
@@ -163,7 +163,7 @@ test('Kraken readiness fails closed when the key can move funds', async () => {
   const factory = () => ({
     privatePostGetApiKeyInfo: async () => ({ error: [], result: {
       apiKey: 'must-never-leave-the-probe', permissions: ['modify-trades', 'close-trades', 'withdraw-funds'],
-      ipAllowlist: ['192.0.2.1/32'],
+      ip_allowlist: ['192.0.2.1/32'],
     } }),
     fetchBalance: async () => ({ total: {} }),
     fetchOpenOrders: async () => [], fetchClosedOrders: async () => [], close: async () => undefined,
