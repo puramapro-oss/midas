@@ -5,11 +5,15 @@ readonly MIDAS_ROOT=/opt/purama/apps/midas
 readonly BACKUP_ROOT="$MIDAS_ROOT/backups"
 readonly TIMESTAMP="$(date -u +%Y%m%dT%H%M%SZ)"
 readonly TARGET="$BACKUP_ROOT/$TIMESTAMP"
-readonly DB_CONTAINER="${MIDAS_PRODUCTION_DB_CONTAINER:-supabase-db}"
+readonly DB_CONTAINER="${MIDAS_PRODUCTION_DB_CONTAINER:-purama-midas-supabase-db-production}"
 
 umask 077
 install -d -m 700 "$BACKUP_ROOT" "$TARGET"
 
+if [[ "$DB_CONTAINER" != purama-midas-supabase-db-production ]]; then
+  printf 'BACKUP_REFUSED unexpected database container: %s\n' "$DB_CONTAINER" >&2
+  exit 1
+fi
 docker inspect "$DB_CONTAINER" >/dev/null
 docker exec "$DB_CONTAINER" pg_dump -U postgres -d postgres -Fc >"$TARGET/postgres.dump"
 chmod 600 "$TARGET/postgres.dump"

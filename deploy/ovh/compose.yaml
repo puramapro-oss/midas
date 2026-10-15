@@ -19,6 +19,7 @@ services:
       NEXTAUTH_URL: https://midas.purama.dev
       SITE_URL: https://midas.purama.dev
       NEXT_PUBLIC_SITE_URL: https://midas.purama.dev
+      SUPABASE_URL: http://midas-supabase-kong-production:8000
       MIDAS_KRAKEN_RISK_MAX_ORDER_NOTIONAL: ${MIDAS_KRAKEN_RISK_MAX_ORDER_NOTIONAL:?production Kraken max order notional is required}
       MIDAS_KRAKEN_RISK_MAX_EXPOSURE: ${MIDAS_KRAKEN_RISK_MAX_EXPOSURE:?production Kraken max exposure is required}
       MIDAS_KRAKEN_RISK_MAX_DAILY_LOSS: ${MIDAS_KRAKEN_RISK_MAX_DAILY_LOSS:?production Kraken max daily loss is required}
@@ -56,6 +57,8 @@ services:
     cpus: "2.0"
     expose:
       - "3000"
+    ports:
+      - 127.0.0.1:4624:3000
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/status').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
       interval: 30s
@@ -69,6 +72,7 @@ services:
         max-file: "3"
     networks:
       - edge
+      - supabase-production
       - valkey-private
     secrets:
       - valkey_password
@@ -76,7 +80,7 @@ services:
       valkey:
         condition: service_healthy
     labels:
-      traefik.enable: "true"
+      traefik.enable: ${MIDAS_PRODUCTION_PUBLIC_ROUTING_ENABLED:-false}
       traefik.docker.network: supabase_default
       traefik.http.routers.midas.rule: Host(`midas.purama.dev`)
       traefik.http.routers.midas.entrypoints: websecure
@@ -171,6 +175,9 @@ networks:
     name: purama-midas-valkey
     driver: bridge
     internal: true
+  supabase-production:
+    external: true
+    name: purama-midas-supabase-production
 
 volumes:
   valkey-data:

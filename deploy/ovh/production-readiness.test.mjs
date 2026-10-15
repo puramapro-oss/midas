@@ -4,6 +4,7 @@ import test from 'node:test'
 
 const compose = await readFile(new URL('./compose.yaml', import.meta.url), 'utf8')
 const staging = await readFile(new URL('./compose.staging.yaml', import.meta.url), 'utf8')
+const supabase = await readFile(new URL('./supabase.production.yaml', import.meta.url), 'utf8')
 const app = compose.slice(compose.indexOf('  app:'), compose.indexOf('\n  valkey:\n'))
 const watchdog = compose.slice(compose.indexOf('  watchdog:'), compose.indexOf('\nnetworks:'))
 
@@ -43,7 +44,9 @@ test('production public URLs and Traefik TLS route are exact', () => {
   assert.match(app, /traefik\.http\.routers\.midas\.entrypoints: websecure/)
   assert.match(app, /traefik\.http\.routers\.midas\.tls: "true"/)
   assert.match(app, /traefik\.http\.routers\.midas\.tls\.certresolver: mytlschallenge/)
-  assert.doesNotMatch(app, /ports:/)
+  assert.match(app, /traefik\.enable: \$\{MIDAS_PRODUCTION_PUBLIC_ROUTING_ENABLED:-false\}/)
+  assert.match(app, /127\.0\.0\.1:4624:3000/)
+  assert.doesNotMatch(app, /0\.0\.0\.0:4624/)
 })
 
 test('production isolation, persistence and rollback prerequisites stay distinct from staging', () => {
@@ -52,6 +55,11 @@ test('production isolation, persistence and rollback prerequisites stay distinct
   assert.match(compose, /name: purama-midas-valkey\n/)
   assert.match(compose, /internal: true/)
   assert.match(compose, /name: purama-midas-valkey-data/)
+  assert.match(compose, /name: purama-midas-supabase-production/)
+  assert.match(app, /SUPABASE_URL: http:\/\/midas-supabase-kong-production:8000/)
+  assert.match(supabase, /name: purama-midas-supabase-production/)
+  assert.match(supabase, /127\.0\.0\.1:4622:8000/)
+  assert.doesNotMatch(supabase, /0\.0\.0\.0:4622/)
   assert.match(compose, /\/opt\/purama\/apps\/midas\/runtime\/\.env/)
   assert.match(staging, /\/opt\/purama\/apps\/midas\/staging\/runtime\/\.env/)
   assert.doesNotMatch(app, /BINANCE_/)

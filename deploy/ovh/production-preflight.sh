@@ -4,6 +4,8 @@ set -euo pipefail
 readonly MIDAS_ROOT=/opt/purama/apps/midas
 readonly RUNTIME_DIR="$MIDAS_ROOT/runtime"
 readonly SECRET_FILE="$RUNTIME_DIR/.env"
+readonly SUPABASE_ROOT="$MIDAS_ROOT/production/supabase"
+readonly SUPABASE_SECRET_FILE="$SUPABASE_ROOT/runtime.conf"
 readonly RELEASE_ROOT="${MIDAS_DEPLOY_ROOT:-}"
 
 failures=0
@@ -26,10 +28,25 @@ has_variable() {
   grep -qE "^${name}=.+" "$SECRET_FILE"
 }
 
+has_supabase_variable() {
+  local name=$1
+  grep -qE "^${name}=.+" "$SUPABASE_SECRET_FILE"
+}
+
+variables_are_distinct() {
+  local name=$1 staging_file="$MIDAS_ROOT/staging/runtime/.env"
+  local production_value staging_value
+  production_value=$(sed -n "s/^${name}=//p" "$SECRET_FILE" | tail -n 1)
+  staging_value=$(sed -n "s/^${name}=//p" "$staging_file" | tail -n 1)
+  [[ -n "$production_value" && -n "$staging_value" && "$production_value" != "$staging_value" ]]
+}
+
 check_mode "$RUNTIME_DIR" 700
 check_mode "$SECRET_FILE" 600
 check_mode "$RUNTIME_DIR/valkey.password" 600
 check_mode "$RUNTIME_DIR/valkey.acl" 600
+check_mode "$SUPABASE_ROOT" 700
+check_mode "$SUPABASE_SECRET_FILE" 600
 
 required_variables=(
   NEXT_PUBLIC_SUPABASE_URL NEXT_PUBLIC_SUPABASE_ANON_KEY
@@ -47,6 +64,14 @@ for name in "${required_variables[@]}"; do
   has_variable "$name" && pass "variable:$name" || fail "variable:$name"
 done
 
+for name in POSTGRES_PASSWORD JWT_SECRET ANON_KEY SERVICE_ROLE_KEY REALTIME_DB_ENC_KEY SECRET_KEY_BASE DASHBOARD_PASSWORD; do
+  has_supabase_variable "$name" && pass "supabase-variable:$name" || fail "supabase-variable:$name"
+done
+
+for name in NEXT_PUBLIC_SUPABASE_URL NEXT_PUBLIC_SUPABASE_ANON_KEY SUPABASE_SERVICE_ROLE_KEY CRON_SECRET; do
+  variables_are_distinct "$name" && pass "staging-separated:$name" || fail "staging-separated:$name"
+done
+
 if grep -q '^LIVE_TRADING_ENABLED=false$' "$SECRET_FILE"; then
   pass 'live-trading-disabled'
 else
@@ -60,12 +85,23 @@ else
 fi
 
 docker network inspect supabase_default >/dev/null 2>&1 && pass 'network:supabase_default' || fail 'network:supabase_default'
+if docker network inspect purama-midas-supabase-production >/dev/null 2>&1; then
+  pass 'network:purama-midas-supabase-production'
+else
+  fail 'network:purama-midas-supabase-production'
+fi
 docker ps --format '{{.Names}}' | grep -qx n8n-traefik-1 && pass 'traefik-running' || fail 'traefik-running'
 
 if docker ps --format '{{.Ports}}' | grep -Eq '(^|,)0\.0\.0\.0:4620->|(^|,)\[::\]:4620->'; then
   fail 'public-port-4620-conflict'
 else
   pass 'public-port-4620-free'
+fi
+
+if docker ps --format '{{.Ports}}' | grep -Eq '(^|,)0\.0\.0\.0:4622->|(^|,)\[::\]:4622->|(^|,)0\.0\.0\.0:4624->|(^|,)\[::\]:4624->'; then
+  fail 'production-loopback-port-exposed-publicly'
+else
+  pass 'production-loopback-ports-not-public'
 fi
 
 if [[ "$failures" -ne 0 ]]; then

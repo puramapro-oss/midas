@@ -1,0 +1,47 @@
+import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
+import test from 'node:test'
+
+const compose = await readFile(new URL('./supabase.production.yaml', import.meta.url), 'utf8')
+const appCompose = await readFile(new URL('./compose.yaml', import.meta.url), 'utf8')
+
+test('production Supabase owns distinct containers, network, volumes and loopback port', () => {
+  for (const name of [
+    'purama-midas-supabase-db-production',
+    'purama-midas-supabase-auth-production',
+    'purama-midas-supabase-rest-production',
+    'realtime-dev.supabase-realtime-midas-production',
+    'purama-midas-supabase-kong-production',
+  ]) assert.ok(compose.includes(`container_name: ${name}`), name)
+  assert.match(compose, /name: purama-midas-supabase-production/)
+  assert.match(compose, /name: purama-midas-supabase-db-production/)
+  assert.match(compose, /name: purama-midas-supabase-db-config-production/)
+  assert.match(compose, /127\.0\.0\.1:4622:8000\/tcp/)
+  assert.doesNotMatch(compose, /purama-midas-supabase-db-staging/)
+  assert.doesNotMatch(compose, /\/staging\//)
+})
+
+test('production Auth accepts only the public MIDAS origin and never auto-confirms email', () => {
+  assert.match(compose, /API_EXTERNAL_URL: https:\/\/midas\.purama\.dev/)
+  assert.match(compose, /GOTRUE_SITE_URL: https:\/\/midas\.purama\.dev/)
+  assert.match(compose, /GOTRUE_URI_ALLOW_LIST: https:\/\/midas\.purama\.dev\/\*\*/)
+  assert.match(compose, /GOTRUE_EXTERNAL_GOOGLE_REDIRECT_URI: https:\/\/midas\.purama\.dev\/auth\/v1\/callback/)
+  assert.match(compose, /GOTRUE_MAILER_AUTOCONFIRM: "false"/)
+  assert.doesNotMatch(compose, /127\.0\.0\.1:4623|0\.0\.0\.0:3000/)
+})
+
+test('public routing is opt-in while internal app traffic uses the isolated network', () => {
+  assert.match(compose, /traefik\.enable: \$\{MIDAS_PRODUCTION_PUBLIC_ROUTING_ENABLED:-false\}/)
+  assert.match(compose, /PathPrefix\(`\/auth\/v1`\)/)
+  assert.match(compose, /PathPrefix\(`\/rest\/v1`\)/)
+  assert.match(compose, /traefik\.http\.routers\.midas-supabase\.priority: "100"/)
+  assert.match(appCompose, /SUPABASE_URL: http:\/\/midas-supabase-kong-production:8000/)
+  assert.match(appCompose, /name: purama-midas-supabase-production/)
+})
+
+test('database migrations are explicit, immutable and fail on first SQL error', () => {
+  assert.match(compose, /profiles: \[setup\]/)
+  assert.match(compose, /MIDAS_DEPLOY_ROOT must name an immutable production release/)
+  assert.match(compose, /source\/supabase\/migrations:\/migrations:ro/)
+  assert.match(compose, /psql -v ON_ERROR_STOP=1/)
+})

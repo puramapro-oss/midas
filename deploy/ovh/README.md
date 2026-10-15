@@ -77,6 +77,27 @@ vers `0.0.0.0`, `localhost` ou le tunnel staging n'est admise. Compose refuse au
 si l'un des seize plafonds serveur Kraken/Vantage n'est pas fourni explicitement. D2 reste `A`, NIYAMA reste
 refusé et le live reste faux : déployer l'interface en production ne constitue jamais une autorisation d'ordre.
 
+### Supabase production isolé
+
+`supabase.production.yaml` crée des conteneurs, volumes et un réseau exclusivement nommés
+`purama-midas-*-production`. Il ne réutilise ni la base partagée `supabase-db`, ni le volume staging, ni ses
+identifiants. PostgreSQL n'a aucun port hôte ; Kong écoute uniquement sur `127.0.0.1:4622`. L'application
+rejoint le réseau privé sous le nom `midas-supabase-kong-production`. Le routage Traefik des chemins
+`/auth/v1`, `/rest/v1` et `/realtime/v1` demeure désactivé tant que
+`MIDAS_PRODUCTION_PUBLIC_ROUTING_ENABLED` n'est pas explicitement fixé à `true` après la bascule DNS.
+
+Les secrets d'infrastructure appartiennent au fichier root-only
+`/opt/purama/apps/midas/production/supabase/runtime.conf` (dossier `0700`, fichier `0600`). Il doit contenir
+`POSTGRES_PASSWORD`, `JWT_SECRET`, `ANON_KEY`, `SERVICE_ROLE_KEY`, `REALTIME_DB_ENC_KEY`, `SECRET_KEY_BASE` et
+`DASHBOARD_PASSWORD`, tous nouveaux et cohérents. Les quatre valeurs Supabase utilisées par l'application et
+`CRON_SECRET` restent dans `/opt/purama/apps/midas/runtime/.env`. Le préflight compare les valeurs sensibles
+avec le staging sans les imprimer et refuse toute égalité.
+
+Une fois ces fichiers préparés par l'opérateur, la séquence non destructive est : rendre les deux Compose,
+démarrer le stack Supabase, exécuter une seule fois le profil `setup` depuis la release immuable, puis lancer
+le préflight applicatif. Les migrations s'arrêtent sur la première erreur SQL. Aucun Compose ne bascule le DNS,
+n'active le routage public ni ne modifie `LIVE_TRADING_ENABLED=false`.
+
 Avant toute activation autorisée, sauvegarder séparément la base applicative et le volume
 `purama-midas-valkey-data`, conserver l'image du SHA précédent, valider `docker compose config --quiet`, puis
 déployer le SHA immuable avec `LIVE_TRADING_ENABLED=false`. Le retour arrière consiste à restaurer l'ancien
@@ -170,7 +191,8 @@ Les scripts associés sont volontairement séparés :
 
 - `production-preflight.sh` ne modifie rien et ne révèle aucune valeur ; il vérifie modes, présence des noms,
   release immuable, Traefik, réseau et conflit de port ;
-- `backup-production.sh` produit un dump PostgreSQL cohérent et un snapshot RDB Valkey authentifié dans un
+- `backup-production.sh` refuse tout conteneur autre que `purama-midas-supabase-db-production`, produit un
+  dump PostgreSQL cohérent et un snapshot RDB Valkey authentifié dans un
   dossier root-only horodaté avec sommes SHA-256 ; il doit être exécuté avant toute migration autorisée ;
 - `rollback-production.sh` exige un SHA et une release précédente explicites, conserve le live désactivé et
   ne restaure jamais la base automatiquement.

@@ -1,0 +1,243 @@
+name: purama-midas-supabase-production
+
+services:
+  db:
+    image: supabase/postgres:15.8.1.085
+    container_name: purama-midas-supabase-db-production
+    restart: unless-stopped
+    volumes:
+      - ${MIDAS_SUPABASE_ROOT:-/opt/purama/apps/midas/production/supabase}/volumes/db/realtime.sql:/docker-entrypoint-initdb.d/migrations/99-realtime.sql:ro
+      - ${MIDAS_SUPABASE_ROOT:-/opt/purama/apps/midas/production/supabase}/volumes/db/webhooks.sql:/docker-entrypoint-initdb.d/init-scripts/98-webhooks.sql:ro
+      - ${MIDAS_SUPABASE_ROOT:-/opt/purama/apps/midas/production/supabase}/volumes/db/roles.sql:/docker-entrypoint-initdb.d/init-scripts/99-roles.sql:ro
+      - ${MIDAS_SUPABASE_ROOT:-/opt/purama/apps/midas/production/supabase}/volumes/db/jwt.sql:/docker-entrypoint-initdb.d/init-scripts/99-jwt.sql:ro
+      - ${MIDAS_SUPABASE_ROOT:-/opt/purama/apps/midas/production/supabase}/volumes/db/_supabase.sql:/docker-entrypoint-initdb.d/migrations/97-_supabase.sql:ro
+      - ${MIDAS_SUPABASE_ROOT:-/opt/purama/apps/midas/production/supabase}/volumes/db/logs.sql:/docker-entrypoint-initdb.d/migrations/99-logs.sql:ro
+      - ${MIDAS_SUPABASE_ROOT:-/opt/purama/apps/midas/production/supabase}/volumes/db/pooler.sql:/docker-entrypoint-initdb.d/migrations/99-pooler.sql:ro
+      - midas-supabase-db-data:/var/lib/postgresql/data
+      - midas-supabase-db-config:/etc/postgresql-custom
+    environment:
+      POSTGRES_HOST: /var/run/postgresql
+      PGPORT: "5432"
+      POSTGRES_PORT: "5432"
+      PGPASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+      PGDATABASE: postgres
+      POSTGRES_DB: postgres
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET is required}
+      JWT_EXP: "3600"
+    command:
+      - postgres
+      - -c
+      - config_file=/etc/postgresql/postgresql.conf
+      - -c
+      - log_min_messages=fatal
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-h", "localhost"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    mem_limit: 2g
+    cpus: "2.0"
+    logging:
+      driver: local
+      options: {max-size: "10m", max-file: "3"}
+    networks:
+      production:
+        aliases: [db]
+
+  auth:
+    image: supabase/gotrue:v2.186.0
+    container_name: purama-midas-supabase-auth-production
+    restart: unless-stopped
+    env_file:
+      - path: ${MIDAS_SUPABASE_ROOT:-/opt/purama/apps/midas/production/supabase}/google-oauth.secret
+        required: false
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      GOTRUE_API_HOST: 0.0.0.0
+      GOTRUE_API_PORT: "9999"
+      API_EXTERNAL_URL: https://midas.purama.dev
+      GOTRUE_DB_DRIVER: postgres
+      GOTRUE_DB_DATABASE_URL: postgres://supabase_auth_admin:${POSTGRES_PASSWORD}@db:5432/postgres
+      GOTRUE_SITE_URL: https://midas.purama.dev
+      GOTRUE_URI_ALLOW_LIST: https://midas.purama.dev/**
+      GOTRUE_DISABLE_SIGNUP: "false"
+      GOTRUE_JWT_ADMIN_ROLES: service_role
+      GOTRUE_JWT_AUD: authenticated
+      GOTRUE_JWT_DEFAULT_GROUP_NAME: authenticated
+      GOTRUE_JWT_EXP: "3600"
+      GOTRUE_JWT_SECRET: ${JWT_SECRET:?JWT_SECRET is required}
+      GOTRUE_EXTERNAL_EMAIL_ENABLED: "true"
+      GOTRUE_EXTERNAL_ANONYMOUS_USERS_ENABLED: "false"
+      GOTRUE_EXTERNAL_GOOGLE_REDIRECT_URI: https://midas.purama.dev/auth/v1/callback
+      GOTRUE_MAILER_AUTOCONFIRM: "false"
+      GOTRUE_EXTERNAL_PHONE_ENABLED: "false"
+      GOTRUE_SMS_AUTOCONFIRM: "false"
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://127.0.0.1:9999/health"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    mem_limit: 512m
+    cpus: "0.5"
+    logging:
+      driver: local
+      options: {max-size: "5m", max-file: "3"}
+    networks: [production]
+
+  rest:
+    image: postgrest/postgrest:v14.6
+    container_name: purama-midas-supabase-rest-production
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGRST_DB_URI: postgres://authenticator:${POSTGRES_PASSWORD}@db:5432/postgres
+      PGRST_DB_SCHEMAS: public,midas,storage,graphql_public
+      PGRST_DB_EXTRA_SEARCH_PATH: public,extensions
+      PGRST_DB_ANON_ROLE: anon
+      PGRST_JWT_SECRET: ${JWT_SECRET:?JWT_SECRET is required}
+      PGRST_DB_USE_LEGACY_GUCS: "false"
+      PGRST_APP_SETTINGS_JWT_SECRET: ${JWT_SECRET:?JWT_SECRET is required}
+      PGRST_APP_SETTINGS_JWT_EXP: "3600"
+    mem_limit: 512m
+    cpus: "0.5"
+    logging:
+      driver: local
+      options: {max-size: "5m", max-file: "3"}
+    networks: [production]
+
+  realtime:
+    image: supabase/realtime:v2.76.5
+    container_name: realtime-dev.supabase-realtime-midas-production
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PORT: "4000"
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_USER: supabase_admin
+      DB_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+      DB_NAME: postgres
+      DB_AFTER_CONNECT_QUERY: SET search_path TO _realtime
+      DB_ENC_KEY: ${REALTIME_DB_ENC_KEY:?REALTIME_DB_ENC_KEY is required}
+      API_JWT_SECRET: ${JWT_SECRET:?JWT_SECRET is required}
+      SECRET_KEY_BASE: ${SECRET_KEY_BASE:?SECRET_KEY_BASE is required}
+      METRICS_JWT_SECRET: ${JWT_SECRET:?JWT_SECRET is required}
+      ERL_AFLAGS: -proto_dist inet_tcp
+      DNS_NODES: "''"
+      RLIMIT_NOFILE: "10000"
+      APP_NAME: realtime
+      SEED_SELF_HOST: "true"
+      RUN_JANITOR: "true"
+      DISABLE_HEALTHCHECK_LOGGING: "true"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sSfL --head -o /dev/null -H 'Authorization: Bearer ${ANON_KEY}' http://127.0.0.1:4000/api/tenants/realtime-dev/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+    mem_limit: 768m
+    cpus: "0.75"
+    logging:
+      driver: local
+      options: {max-size: "5m", max-file: "3"}
+    networks:
+      production:
+        aliases: [realtime-dev.supabase-realtime]
+
+  kong:
+    image: kong/kong:3.9.1
+    container_name: purama-midas-supabase-kong-production
+    restart: unless-stopped
+    depends_on:
+      auth:
+        condition: service_healthy
+      rest:
+        condition: service_started
+      realtime:
+        condition: service_healthy
+    ports:
+      - 127.0.0.1:4622:8000/tcp
+    volumes:
+      - ${MIDAS_SUPABASE_ROOT:-/opt/purama/apps/midas/production/supabase}/volumes/api/kong.yml:/home/kong/temp.yml:ro
+      - ${MIDAS_SUPABASE_ROOT:-/opt/purama/apps/midas/production/supabase}/volumes/api/kong-entrypoint.sh:/home/kong/kong-entrypoint.sh:ro
+    environment:
+      KONG_DATABASE: "off"
+      KONG_DECLARATIVE_CONFIG: /usr/local/kong/kong.yml
+      KONG_DNS_ORDER: LAST,A,CNAME
+      KONG_DNS_NOT_FOUND_TTL: "1"
+      KONG_PLUGINS: request-transformer,cors,key-auth,acl,basic-auth,request-termination,ip-restriction,post-function
+      KONG_NGINX_PROXY_PROXY_BUFFER_SIZE: 160k
+      KONG_NGINX_PROXY_PROXY_BUFFERS: 64 160k
+      KONG_PROXY_ACCESS_LOG: /dev/stdout combined
+      SUPABASE_ANON_KEY: ${ANON_KEY:?ANON_KEY is required}
+      SUPABASE_SERVICE_KEY: ${SERVICE_ROLE_KEY:?SERVICE_ROLE_KEY is required}
+      SUPABASE_PUBLISHABLE_KEY: ""
+      SUPABASE_SECRET_KEY: ""
+      DASHBOARD_USERNAME: disabled
+      DASHBOARD_PASSWORD: ${DASHBOARD_PASSWORD:?DASHBOARD_PASSWORD is required}
+    entrypoint: /home/kong/kong-entrypoint.sh
+    healthcheck:
+      test: ["CMD", "kong", "health"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    mem_limit: 768m
+    cpus: "0.75"
+    logging:
+      driver: local
+      options: {max-size: "10m", max-file: "3"}
+    networks:
+      production:
+        aliases: [midas-supabase-kong-production]
+      edge: {}
+    labels:
+      traefik.enable: ${MIDAS_PRODUCTION_PUBLIC_ROUTING_ENABLED:-false}
+      traefik.docker.network: supabase_default
+      traefik.http.routers.midas-supabase.rule: Host(`midas.purama.dev`) && (PathPrefix(`/auth/v1`) || PathPrefix(`/rest/v1`) || PathPrefix(`/realtime/v1`))
+      traefik.http.routers.midas-supabase.priority: "100"
+      traefik.http.routers.midas-supabase.entrypoints: websecure
+      traefik.http.routers.midas-supabase.tls: "true"
+      traefik.http.routers.midas-supabase.tls.certresolver: mytlschallenge
+      traefik.http.services.midas-supabase.loadbalancer.server.port: "8000"
+
+  migrate:
+    image: supabase/postgres:15.8.1.085
+    profiles: [setup]
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGPASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+    volumes:
+      - ${MIDAS_DEPLOY_ROOT:?MIDAS_DEPLOY_ROOT must name an immutable production release}/source/supabase/migrations:/migrations:ro
+    entrypoint: ["/bin/bash", "-euc"]
+    command:
+      - |
+        shopt -s nullglob
+        files=(/migrations/*.sql)
+        (( $${#files[@]} > 0 )) || { echo 'no migrations found' >&2; exit 1; }
+        for migration in "$${files[@]}"; do
+          psql -v ON_ERROR_STOP=1 -h db -U postgres -d postgres -f "$$migration"
+        done
+    networks: [production]
+
+networks:
+  production:
+    name: purama-midas-supabase-production
+    driver: bridge
+  edge:
+    external: true
+    name: supabase_default
+
+volumes:
+  midas-supabase-db-data:
+    name: purama-midas-supabase-db-production
+  midas-supabase-db-config:
+    name: purama-midas-supabase-db-config-production
