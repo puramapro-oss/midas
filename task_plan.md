@@ -1435,3 +1435,12 @@ complet, preuves et blocages exacts : `AUDIT-M6-INTEGRATION-GLOBALE.md` et
 - [x] Vérifier l'interface protégée à 390 px, le basculement des deux fournisseurs, les huit champs, l'arrêt d'urgence et l'absence de `pageerror`/overflow.
 - [x] Déployer uniquement `purama-midas-staging` au SHA `aa779634c49fcfb47f97784f9a536fce637ddd3e`, sans modifier les autres conteneurs PURAMA.
 - [ ] Définir et approuver séparément les plafonds de production avant toute future activation; les valeurs staging ne doivent jamais être copiées implicitement en production.
+
+## T1 — persistance des plafonds de risque (2026-10-15)
+
+- [x] Reproduire le 403 provoqué par la divergence origine publique staging / origine interne Docker.
+- [x] Autoriser uniquement les origines publiques explicitement configurées, sans affaiblir la protection anti-CSRF.
+- [x] Exiger un reçu serveur complet et une version positive avant toute confirmation UI.
+- [x] Vérifier RLS/ACL, persistance propriétaire et retour de version pour Kraken et MetaApi/Vantage.
+- [x] Vérifier sur Chromium mobile la sauvegarde puis la relecture après actualisation des deux fournisseurs.
+- [x] Déployer uniquement `purama-midas-staging` au SHA `e558d628b25bfeec209055dfaea36fde04378439`; santé verte, autres conteneurs inchangés, live false.
