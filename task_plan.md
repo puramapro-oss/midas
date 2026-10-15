@@ -1458,3 +1458,14 @@ complet, preuves et blocages exacts : `AUDIT-M6-INTEGRATION-GLOBALE.md` et
 - [ ] Saisir directement les six variables Supabase/cron/GlitchTip, les seize plafonds approuvés et créer les deux secrets Valkey root-only.
 - [ ] Autoriser la création de la release production et son démarrage avec live faux, puis exécuter backup, préflight et E2E d'origine.
 - [ ] Autoriser ensuite seulement la bascule DNS vers OVH; valider TLS/OAuth/session/réglages/paper/backtest et conserver Vercel durant la fenêtre de rollback.
+
+## T1 — Supabase production isolé (2026-10-15)
+
+- [x] Vérifier capacité OVH, Traefik, réseaux et ports sans perturber les autres applications.
+- [x] Préparer le stack Supabase production avec conteneurs, volumes, réseau, port loopback et secrets distincts du staging.
+- [x] Installer la release immuable `e8a8a29413ef04909a118e739017c499ca1ba8b3` et valider son Compose sans démarrage.
+- [x] Forcer le profil de migration à armer et relire le kill switch global, avec arrêt immédiat sur toute erreur SQL.
+- [x] Créer uniquement le réseau vide isolé; confirmer zéro conteneur production et zéro changement DNS/Vercel.
+- [ ] Saisir les secrets Supabase/Valkey et les variables applicatives manquantes, approuver les seize plafonds de production et installer des credentials MetaApi/Kraken distincts du staging.
+- [ ] Rejouer le préflight jusqu'à `PREFLIGHT_OK`; ensuite seulement démarrer Supabase, appliquer les migrations/kill switch, sauvegarder l'état initial, puis démarrer l'application avec routage public désactivé.
+- [ ] Valider GET/readiness, Auth, isolation A/B, paper/backtest, alertes et sauvegarde/rollback avant toute décision DNS; `LIVE_TRADING_ENABLED=false`, D2=A et NIYAMA restent obligatoires.
