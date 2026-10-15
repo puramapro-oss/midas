@@ -1417,3 +1417,13 @@ complet, preuves et blocages exacts : `AUDIT-M6-INTEGRATION-GLOBALE.md` et
 - [x] Valider tests ciblés, lint, TypeScript, builds local/Docker puis recréer uniquement l'application staging au SHA `65038e283d9c29f4255b8c9775a857f7a5f67375`.
 - [x] Vérifier staging healthy, callbacks publics sans `0.0.0.0` et initialisation Google 302 vers le fournisseur.
 - [ ] L'utilisateur doit terminer une connexion Google réelle sur `http://127.0.0.1:4623/login`, puis confirmer la session et l'arrivée sur `/dashboard/settings`; cette étape interactive ne peut pas être automatisée sans sa session Google.
+
+## T1 — correction finale du namespace PKCE Google (2026-10-15)
+
+- [x] Prouver la divergence de namespace entre l'URL publique navigateur (`sb-127-auth-token`) et l'URL interne serveur (`sb-kong-auth-token`).
+- [x] Centraliser le namespace public sans remplacer le transport interne Kong du callback.
+- [x] Valider 33/33 tests affectés, TypeScript, lint ciblé et builds local/Docker 179 pages.
+- [x] Déployer uniquement l'application staging au SHA `a7af88bd5f4256566151707cfb9f293d9ce5a568`; santé verte, zéro redémarrage, `LIVE_TRADING_ENABLED=false`.
+- [x] Prouver sur Chrome et WebKit le verifier `sb-127-auth-token-code-verifier`, l'absence de `sb-kong`, le state/callback Google et zéro pageerror.
+- [x] Prouver création, persistance, renouvellement et accès protégé avec une identité staging jetable ensuite supprimée.
+- [ ] Faire une seule interaction humaine Google fraîche et confirmer l'arrivée sur `/dashboard/settings`; seul un vrai consentement peut produire le code Google final.
