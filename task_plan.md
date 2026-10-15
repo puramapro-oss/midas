@@ -1444,3 +1444,17 @@ complet, preuves et blocages exacts : `AUDIT-M6-INTEGRATION-GLOBALE.md` et
 - [x] Vérifier RLS/ACL, persistance propriétaire et retour de version pour Kraken et MetaApi/Vantage.
 - [x] Vérifier sur Chromium mobile la sauvegarde puis la relecture après actualisation des deux fournisseurs.
 - [x] Déployer uniquement `purama-midas-staging` au SHA `e558d628b25bfeec209055dfaea36fde04378439`; santé verte, autres conteneurs inchangés, live false.
+
+## T1 — préparation production OVH (2026-10-15)
+
+- [x] Relire dans Supabase staging les réglages Kraken/Vantage version 1 et leur audit, sans exposer identité ni montant.
+- [x] Rejouer les seules suites backtest précédemment rouges : dashboard UX 26/26, pages 6/6 et contrats Node 42/42 PASS; aucun défaut courant à corriger.
+- [x] Figer URL publiques/OAuth production, live faux, D2=A et NIYAMA refusé dans Compose.
+- [x] Rendre les seize plafonds serveur provider obligatoires avant toute résolution Compose production.
+- [x] Ajouter et tester préflight lecture seule, sauvegarde PostgreSQL/Valkey cohérente et rollback sur release immuable.
+- [x] Valider la définition par Docker Compose sur l'hôte OVH sans démarrage; tests déploiement 14/14 PASS.
+- [x] Auditer DNS, certificat, Traefik et ancien projet Vercel sans mutation; conserver Vercel pour rollback.
+- [ ] Choisir/provisionner la cible Supabase production MIDAS sans utiliser le staging ni migrer la base PURAMA partagée sans sauvegarde et autorisation.
+- [ ] Saisir directement les six variables Supabase/cron/GlitchTip, les seize plafonds approuvés et créer les deux secrets Valkey root-only.
+- [ ] Autoriser la création de la release production et son démarrage avec live faux, puis exécuter backup, préflight et E2E d'origine.
+- [ ] Autoriser ensuite seulement la bascule DNS vers OVH; valider TLS/OAuth/session/réglages/paper/backtest et conserver Vercel durant la fenêtre de rollback.
