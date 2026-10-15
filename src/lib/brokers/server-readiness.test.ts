@@ -92,8 +92,20 @@ test('Kraken readiness authenticates with read-only account and order-list calls
   assert.deepEqual(calls, ['fetchBalance', 'fetchOpenOrders', 'fetchClosedOrders', 'close']);
 });
 
-test('Kraken readiness rejects empty or malformed balance shapes', async () => {
-  for (const balance of [{}, { total: {} }, { total: { USD: Number.NaN } }, []]) {
+test('Kraken readiness accepts an authenticated empty balance', async () => {
+  const factory = () => ({
+    fetchBalance: async () => ({ total: {} }),
+    fetchOpenOrders: async () => [], fetchClosedOrders: async () => [], close: async () => undefined,
+  }) as unknown as Pick<Exchange, 'fetchBalance' | 'fetchOpenOrders' | 'fetchClosedOrders' | 'close'>;
+  const result = await probeKrakenReadonly({
+    KRAKEN_API_KEY: 'synthetic-api-key', KRAKEN_API_SECRET: 'synthetic-api-secret', LIVE_TRADING_ENABLED: 'false',
+  }, factory);
+  assert.equal(result.status, 'up');
+  assert.deepEqual(result.checks, ['account', 'open_orders', 'closed_orders']);
+});
+
+test('Kraken readiness rejects missing or malformed balance shapes', async () => {
+  for (const balance of [{}, { total: { USD: Number.NaN } }, []]) {
     const factory = () => ({
       fetchBalance: async () => balance,
       fetchOpenOrders: async () => [], fetchClosedOrders: async () => [], close: async () => undefined,

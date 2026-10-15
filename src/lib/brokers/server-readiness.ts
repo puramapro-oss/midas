@@ -161,7 +161,7 @@ export async function probeKrakenReadonly(
       ? (balance as { total?: unknown }).total : null;
     const amounts = total && typeof total === 'object' && !Array.isArray(total)
       ? Object.values(total as Record<string, unknown>) : [];
-    const validBalance = amounts.length > 0
+    const validBalance = total !== null && typeof total === 'object' && !Array.isArray(total)
       && amounts.every((amount) => amount === undefined
         || (typeof amount === 'number' && Number.isFinite(amount) && amount >= 0));
     result = !validBalance || !Array.isArray(openOrders) || !Array.isArray(closedOrders)

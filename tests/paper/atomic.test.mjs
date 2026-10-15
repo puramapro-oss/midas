@@ -3,15 +3,10 @@ import assert from 'node:assert/strict';
 import { prepareSchema, migration, additive, krakenPaperSources } from './schema.mjs';
 import { randomUUID } from 'node:crypto';
 import { PGlite } from '@electric-sql/pglite';
-
 const db = new PGlite();
-const decision = { action: 'buy', pair: 'BTC/USDT', entry_price: 100, stop_loss: 95, take_profit: 110,
-  position_size_pct: 1, confidence: 0.8, composite_score: 0, risk_reward_ratio: 2,
-  strategy: 'manual', reasoning: 'Local educational test', agent_results: [] };
-
-before(() => prepareSchema(sql => db.exec(sql)));
-after(() => db.close());
-
+const decision = { action: 'buy', pair: 'BTC/USDT', entry_price: 100, stop_loss: 95, take_profit: 110, position_size_pct: 1,
+  confidence: 0.8, composite_score: 0, risk_reward_ratio: 2, strategy: 'manual', reasoning: 'Local educational test', agent_results: [] };
+before(() => prepareSchema(sql => db.exec(sql))); after(() => db.close());
 async function account() {
   const id = randomUUID();
   await db.query('INSERT INTO auth.users(id) VALUES ($1)', [id]);
@@ -19,8 +14,7 @@ async function account() {
   await db.query('INSERT INTO public.trading_settings(user_id) VALUES ($1)', [id]);
   return id;
 }
-const requestTimes = new Map();
-async function execute(user, operation, request = decision, quote = 100, daily = 5, positions = 3) {
+const requestTimes = new Map(); async function execute(user, operation, request = decision, quote = 100, daily = 5, positions = 3) {
   if (!requestTimes.has(operation)) requestTimes.set(operation, Date.now());
   request = { created_at: requestTimes.get(operation), observed_at: requestTimes.get(operation), price_source: 'kraken_trades', ...request };
   const result = await db.query('SELECT public.midas_execute_paper_trade($1, $2, $3, $4, $5, $6) AS receipt',
@@ -34,7 +28,6 @@ async function counts(user) {
     (SELECT count(*)::int FROM public.trade_execution_intents WHERE user_id=$1) AS intents`, [user]);
   return result.rows[0];
 }
-
 test('paper operation needs no exchange account and records an atomic audited receipt', async () => {
   const user = await account();
   const receipt = await execute(user, randomUUID());
@@ -42,15 +35,13 @@ test('paper operation needs no exchange account and records an atomic audited re
   assert.equal(receipt.state, 'paper_executed');
   assert.equal(receipt.audit_status, 'recorded');
   assert.deepEqual(await counts(user), { trades: 1, audits: 1, intents: 1 });
-});
-test('retry after a lost response returns exactly the original receipt even after quota exhaustion', async () => {
+}); test('retry after a lost response returns exactly the original receipt even after quota exhaustion', async () => {
   const user = await account(); const operation = randomUUID();
   const original = await execute(user, operation, decision, 100, 1, 1);
   const replay = await execute(user, operation, decision, 100, 1, 1);
   assert.deepEqual(replay, original);
   assert.deepEqual(await counts(user), { trades: 1, audits: 1, intents: 1 });
-});
-test('a reused identifier cannot change the request or expose another account receipt', async () => {
+}); test('a reused identifier cannot change the request or expose another account receipt', async () => {
   const user = await account(); const other = await account(); const operation = randomUUID();
   await execute(user, operation);
   await assert.rejects(execute(user, operation, decision, 200), /identifier conflict/);
