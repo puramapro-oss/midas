@@ -126,6 +126,20 @@ test('MetaApi préserve séparément solde, équité et marge du compte fourniss
   assert.deepEqual(await connector.getAccountDetails(), account);
 });
 
+test('MetaApi lit et valide la taille de contrat réelle utilisée par le risque live', async () => {
+  let specification: unknown = { symbol: 'EURUSD', minVolume: 0.01, maxVolume: 100, volumeStep: 0.01,
+    contractSize: 100_000, profitCurrency: 'USD', allowedOrderTypes: ['SYMBOL_ORDER_MARKET', 'SYMBOL_ORDER_SL', 'SYMBOL_ORDER_TP'] };
+  const connector = new MetaApiConnector(credentials, { userId: 'synthetic-user', fetchImpl: async url =>
+    Response.json(String(url).endsWith('account-information') ? account : specification) });
+  await connector.connect();
+  assert.deepEqual(await connector.getLiveSymbolSpecification('EUR/USD'), specification);
+  for (const invalid of [{ ...specification as object, contractSize: 0 }, { ...specification as object, symbol: 'GBPUSD' },
+    { ...specification as object, allowedOrderTypes: ['SYMBOL_ORDER_MARKET', 3] }]) {
+    specification = invalid;
+    await assert.rejects(connector.getLiveSymbolSpecification('EUR/USD'), /specification/);
+  }
+});
+
 test('MetaApi valide identité, serveur, état de connexion et historique borné', async () => {
   const start = new Date('2026-10-01T00:00:00.000Z');
   const end = new Date('2026-10-02T00:00:00.000Z');

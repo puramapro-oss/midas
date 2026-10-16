@@ -169,6 +169,28 @@ export class MetaApiConnector implements BrokerConnector {
     return parseMtPrice(price, symbol);
   }
 
+  async getLiveSymbolSpecification(symbol: string): Promise<{
+    symbol: string; minVolume: number; maxVolume: number; volumeStep: number; contractSize: number;
+    profitCurrency: string; allowedOrderTypes: string[];
+  }> {
+    if (!this.connected) throw new BrokerConnectionError();
+    const normalized = symbol.replace('/', '');
+    const raw = await this.request(`/users/current/accounts/${encodeURIComponent(this.credentials.accountId)}/symbols/${encodeURIComponent(normalized)}/specification`);
+    if (!raw || typeof raw !== 'object') throw new BrokerValidationError('MetaApi symbol specification unavailable');
+    const value = raw as Record<string, unknown>;
+    const numbers = ['minVolume', 'maxVolume', 'volumeStep', 'contractSize'] as const;
+    for (const name of numbers) if (!Number.isFinite(value[name]) || Number(value[name]) <= 0) {
+      throw new BrokerValidationError('MetaApi symbol specification invalid');
+    }
+    if (value.symbol !== normalized || typeof value.profitCurrency !== 'string' || !Array.isArray(value.allowedOrderTypes) ||
+        !value.allowedOrderTypes.every(item => typeof item === 'string')) {
+      throw new BrokerValidationError('MetaApi symbol specification invalid');
+    }
+    return { symbol: normalized, minVolume: Number(value.minVolume), maxVolume: Number(value.maxVolume),
+      volumeStep: Number(value.volumeStep), contractSize: Number(value.contractSize), profitCurrency: value.profitCurrency,
+      allowedOrderTypes: value.allowedOrderTypes as string[] };
+  }
+
   async getProvisioningStatus(): Promise<MtProvisioningRead> {
     if (!this.connected) throw new BrokerConnectionError();
     const generation = this.generation;

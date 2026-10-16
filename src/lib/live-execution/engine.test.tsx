@@ -8,7 +8,7 @@ const intent: LiveExecutionIntent = { idempotencyKey: 'intent-00000001', ownerId
   provider: 'kraken', symbol: 'BTC/USD', side: 'buy', type: 'limit', quantity: 0.01, limitPrice: 50_000,
   stopLoss: 49_000, takeProfit: 52_000, expectedPrice: 50_000 };
 const risk: RiskContext = { now: 10_000, marketObservedAt: 9_900, killSwitch: 'clear', killSwitchObservedAt: 9_900,
-  tradingPermission: 'enabled', userEmergencyStop: false, withdrawalsEnabled: false, credentialProvider: 'kraken', currentExposure: 0,
+  tradingPermission: 'enabled', userEmergencyStop: false, withdrawalsEnabled: false, credentialProvider: 'kraken', quantityMultiplier: 1, currentExposure: 0,
   dailyLoss: 0, openPositions: 0, observedSpreadBps: 4, estimatedSlippageBps: 5,
   limits: { maxOrderNotional: 1_000, maxExposure: 2_000, maxDailyLoss: 200, maxOpenPositions: 3, maxLeverage: 1,
     maxDataAgeMs: 1_000, maxSpreadBps: 10, maxSlippageBps: 10 } };
@@ -48,6 +48,20 @@ describe('live execution fail-closed kernel', () => {
       ledger: ledger(), adapter: { submit, reconcile: vi.fn() },
       environment: { ...allowed, MIDAS_KRAKEN_RISK_MAX_ORDER_NOTIONAL: '100' } });
     expect(result.reason).toBe('MAX_ORDER_NOTIONAL_EXCEEDED'); expect(submit).not.toHaveBeenCalled();
+  });
+
+  it('converts MetaApi lots with the live contract size before enforcing notional', async () => {
+    const submit = vi.fn();
+    const metaIntent: LiveExecutionIntent = { ...intent, provider: 'metaapi', symbol: 'EUR/USD', quantity: 0.01,
+      expectedPrice: 1.12, limitPrice: 1.12, stopLoss: 1.11, takeProfit: 1.14 };
+    const metaRisk: RiskContext = { ...risk, credentialProvider: 'metaapi', quantityMultiplier: 100_000,
+      limits: { ...risk.limits, maxOrderNotional: 100 } };
+    const environment = Object.fromEntries(Object.entries(allowed).map(([name, value]) =>
+      [name.replace('MIDAS_KRAKEN_RISK_', 'MIDAS_VANTAGE_RISK_'), value]));
+    const result = await executeLiveIntent({ intent: metaIntent, risk: metaRisk, ledger: ledger(),
+      adapter: { submit, reconcile: vi.fn() }, environment });
+    expect(result.reason).toBe('MAX_ORDER_NOTIONAL_EXCEEDED');
+    expect(submit).not.toHaveBeenCalled();
   });
 
   it.each([

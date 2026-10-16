@@ -14,7 +14,7 @@ function admission(): LiveAdmission {
   return { ownerId: 'A', credentialOwnerId: 'A', provider: 'kraken', authorizationStatus: 'approved', consentVersion: 'v1',
     subscriptionActive: true, legalAccepted: true, connectionState: 'verified_live', permissions: ['read', 'trade'],
     risk: { now: 1000, marketObservedAt: 1000, killSwitch: 'clear', killSwitchObservedAt: 1000,
-      tradingPermission: 'enabled', userEmergencyStop: false, withdrawalsEnabled: false, credentialProvider: 'kraken',
+      tradingPermission: 'enabled', userEmergencyStop: false, withdrawalsEnabled: false, credentialProvider: 'kraken', quantityMultiplier: 1,
       currentExposure: 0, dailyLoss: 0, openPositions: 0, observedSpreadBps: 1, estimatedSlippageBps: 1,
       limits: { maxOrderNotional: 500, maxExposure: 1000, maxDailyLoss: 50, maxOpenPositions: 2, maxLeverage: 1,
         maxDataAgeMs: 30000, maxSpreadBps: 10, maxSlippageBps: 10 } },

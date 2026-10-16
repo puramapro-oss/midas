@@ -92,6 +92,7 @@ export async function loadServerLiveAdmission(ownerId: string, request: IntentRe
   const now = Date.now();
   let adapter: LiveAdmission['adapter']; let close: (() => Promise<void>) | undefined;
   let tradingPermission: RiskContext['tradingPermission'] = 'unknown'; let withdrawalsEnabled = true;
+  let quantityMultiplier = 1;
   let marketObservedAt = 0; let observedSpreadBps = Number.POSITIVE_INFINITY; let estimatedSlippageBps = Number.POSITIVE_INFINITY;
   if (request.provider === 'kraken') {
     const exchange = createExchangeClient('kraken', { apiKey: identifier, secret, testnet: false }) as Exchange & { privatePostGetApiKeyInfo(): Promise<unknown> };
@@ -126,13 +127,25 @@ export async function loadServerLiveAdmission(ownerId: string, request: IntentRe
     const connector = new MetaApiConnector({ token: secret, accountId: identifier, region }, { userId: ownerId,
       baseUrl: `https://mt-client-api-v1.${region}.agiliumtrade.ai`, timeoutMs: 10_000 });
     await connector.connect();
-    const quote = await connector.getMarketSnapshot(request.symbol);
+    const [quote, specification, account] = await Promise.all([
+      connector.getMarketSnapshot(request.symbol), connector.getLiveSymbolSpecification(request.symbol), connector.getAccountDetails(),
+    ]);
+    if (specification.profitCurrency !== account.currency || account.currency !== 'USD') throw new Error('METAAPI_RISK_CURRENCY_UNSUPPORTED');
+    if (request.quantity < specification.minVolume || request.quantity > specification.maxVolume ||
+        Math.abs(request.quantity / specification.volumeStep - Math.round(request.quantity / specification.volumeStep)) > 1e-8) {
+      throw new Error('METAAPI_VOLUME_INVALID');
+    }
+    quantityMultiplier = specification.contractSize;
     marketObservedAt = quote.timestamp; observedSpreadBps = ((quote.ask - quote.bid) / quote.last) * 10_000;
     estimatedSlippageBps = observedSpreadBps / 2;
     const exposures = await Promise.all(positionRows.map(async row => {
       const value = row as Record<string, unknown>;
-      const snapshot = await connector.getMarketSnapshot(String(value.symbol));
-      return Math.abs(finite(value.signed_quantity, 'POSITION_QUANTITY')) *
+      const symbol = String(value.symbol);
+      const [snapshot, positionSpecification] = await Promise.all([
+        connector.getMarketSnapshot(symbol), connector.getLiveSymbolSpecification(symbol),
+      ]);
+      if (positionSpecification.profitCurrency !== account.currency) throw new Error('METAAPI_POSITION_RISK_CURRENCY_UNSUPPORTED');
+      return Math.abs(finite(value.signed_quantity, 'POSITION_QUANTITY')) * positionSpecification.contractSize *
         Math.max(snapshot.last, finite(value.average_entry, 'POSITION_ENTRY'));
     }));
     currentExposure = exposures.reduce((sum, value) => sum + value, 0);
@@ -146,7 +159,7 @@ export async function loadServerLiveAdmission(ownerId: string, request: IntentRe
     connectionState: connection?.validation_state ?? (tradingPermission === 'enabled' && !withdrawalsEnabled ? 'verified_live' : 'unavailable'),
     permissions, risk: { now, marketObservedAt, killSwitch: killSwitch.trading_halted ? 'armed' : 'clear',
       killSwitchObservedAt: Date.parse(killSwitch.updated_at), tradingPermission, userEmergencyStop: riskSettings.emergency_stop !== false,
-      withdrawalsEnabled, credentialProvider: request.provider, currentExposure, dailyLoss,
+      withdrawalsEnabled, credentialProvider: request.provider, quantityMultiplier, currentExposure, dailyLoss,
       openPositions: positionRows.length, observedSpreadBps, estimatedSlippageBps, limits },
     ledger: new PostgresLiveExecutionLedger(midas, authorization.broker_connection_id), adapter, close };
 }

@@ -29,6 +29,7 @@ export interface RiskContext {
   userEmergencyStop: boolean;
   withdrawalsEnabled: boolean;
   credentialProvider: LiveProvider;
+  quantityMultiplier: number;
   currentExposure: number;
   dailyLoss: number;
   openPositions: number;

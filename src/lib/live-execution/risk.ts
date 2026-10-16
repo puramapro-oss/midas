@@ -11,7 +11,7 @@ export function assertLiveRisk(intent: LiveExecutionIntent, risk: RiskContext): 
   if (risk.now - risk.marketObservedAt > risk.limits.maxDataAgeMs) throw new Error('MARKET_DATA_STALE');
   const leverage = intent.leverage ?? 1;
   const numbers = [intent.quantity, leverage, intent.expectedPrice, intent.stopLoss, intent.takeProfit,
-    risk.currentExposure, risk.dailyLoss, risk.observedSpreadBps, risk.estimatedSlippageBps,
+    risk.quantityMultiplier, risk.currentExposure, risk.dailyLoss, risk.observedSpreadBps, risk.estimatedSlippageBps,
     ...Object.values(risk.limits)];
   if (numbers.some(value => !Number.isFinite(value) || value < 0) || intent.quantity <= 0 || leverage <= 0 || intent.expectedPrice <= 0) {
     throw new Error('INVALID_RISK_INPUT');
@@ -31,7 +31,7 @@ export function assertLiveRisk(intent: LiveExecutionIntent, risk: RiskContext): 
       (!intent.providerPositionId || !/^[A-Za-z0-9._:-]{1,128}$/.test(intent.providerPositionId))) {
     throw new Error('POSITION_ID_REQUIRED');
   }
-  const notional = intent.quantity * intent.expectedPrice;
+  const notional = intent.quantity * risk.quantityMultiplier * intent.expectedPrice;
   if (leverage > risk.limits.maxLeverage) throw new Error('MAX_LEVERAGE_EXCEEDED');
   if (notional > risk.limits.maxOrderNotional) throw new Error('MAX_ORDER_NOTIONAL_EXCEEDED');
   if ((intent.operation ?? 'open') === 'open' && risk.currentExposure + notional > risk.limits.maxExposure) {
