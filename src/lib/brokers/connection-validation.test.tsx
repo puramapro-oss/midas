@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { encryptedBrokerFields, validateBrokerConnection } from './connection-validation';
+import { validateKrakenLivePermissions } from './live-connection-validation';
 
 const kraken = { provider: 'kraken' as const, environment: 'mainnet_readonly' as const, label: 'Kraken lecture seule', apiKey: 'A'.repeat(20), secret: 'S'.repeat(20) };
 const binance = { provider: 'binance' as const, environment: 'mainnet_readonly' as const, label: 'Ancien Binance', apiKey: 'A'.repeat(20), secret: 'S'.repeat(20) };
@@ -55,5 +56,25 @@ describe('read-only broker connection validation', () => {
     const result = await validateBrokerConnection(kraken, { createKraken: () => ({ fetchBalance: async () => ({ total: {} }) }) });
     expect(JSON.stringify(result.verified)).not.toContain(kraken.apiKey);
     expect(encryptedBrokerFields(result.input)).toEqual({ identifier: kraken.apiKey, secret: kraken.secret });
+  });
+
+  it('accepts Kraken live capability only with trade, close and IP restriction and no money movement', async () => {
+    const close = vi.fn().mockResolvedValue(undefined);
+    await expect(validateKrakenLivePermissions(kraken, () => ({ fetchBalance: vi.fn(), close,
+      privatePostGetApiKeyInfo: vi.fn().mockResolvedValue({ error: [], result: {
+        permissions: ['query-funds', 'query-open-orders-trades', 'modify-trades', 'close-trades'], ip_allowlist: ['192.0.2.1'],
+      } }),
+    }))).resolves.toBeUndefined();
+    expect(close).toHaveBeenCalledOnce();
+  });
+
+  for (const [name, permissions, allowlist] of [
+    ['withdrawal', ['modify-trades', 'close-trades', 'withdraw-funds'], ['192.0.2.1']],
+    ['missing close', ['modify-trades'], ['192.0.2.1']],
+    ['no IP restriction', ['modify-trades', 'close-trades'], []],
+  ] as const) it(`rejects unsafe Kraken live capability: ${name}`, async () => {
+    await expect(validateKrakenLivePermissions(kraken, () => ({ fetchBalance: vi.fn(),
+      privatePostGetApiKeyInfo: vi.fn().mockResolvedValue({ error: [], result: { permissions, ip_allowlist: allowlist } }),
+    }))).rejects.toThrow('KRAKEN_LIVE_PERMISSIONS_UNSAFE');
   });
 });

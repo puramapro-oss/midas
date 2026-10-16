@@ -152,12 +152,20 @@ describe('provider-specific risk configuration', () => {
 });
 
 describe('provider execution adapters with injected transports', () => {
-  it('maps Kraken idempotency and confirms only a complete fill', async () => {
+  it('refuses an unprotected Kraken open before a provider mutation', async () => {
+    const createOrder = vi.fn();
+    const adapter = new KrakenExecutionAdapter({ createOrder, fetchOrder: vi.fn(), cancelOrder: vi.fn() });
+    await expect(adapter.submit(intent)).rejects.toThrow('KRAKEN_ATOMIC_PROTECTION_UNAVAILABLE');
+    expect(createOrder).not.toHaveBeenCalled();
+  });
+
+  it('maps a risk-reducing Kraken close with only the idempotency identifier', async () => {
     const createOrder = vi.fn().mockResolvedValue({ id: 'K-1', clientOrderId: intent.idempotencyKey, status: 'closed',
       filled: 0.01, average: 50_000, fee: { cost: 1 }, timestamp: 10_001 });
     const adapter = new KrakenExecutionAdapter({ createOrder, fetchOrder: vi.fn(), cancelOrder: vi.fn() });
-    const receipt = await adapter.submit(intent);
-    expect(createOrder).toHaveBeenCalledWith('BTC/USD', 'limit', 'buy', 0.01, 50_000, { clientOrderId: intent.idempotencyKey });
+    const receipt = await adapter.submit({ ...intent, operation: 'close', stopLoss: 0, takeProfit: 0 });
+    expect(createOrder).toHaveBeenCalledWith('BTC/USD', 'limit', 'buy', 0.01, 50_000,
+      { clientOrderId: intent.idempotencyKey });
     expect(receipt).toMatchObject({ providerOrderId: 'K-1', status: 'filled', filledQuantity: 0.01 });
   });
 
@@ -182,6 +190,16 @@ describe('provider execution adapters with injected transports', () => {
     const metaRecord = { ...record, intent: { ...intent, provider: 'metaapi' as const }, providerOrderId: 'M-1' };
     expect(await metaApi.cancel(metaRecord)).toMatchObject({ providerOrderId: 'M-1', status: 'canceled' });
     expect(trade).toHaveBeenCalledWith({ actionType: 'ORDER_CANCEL', orderId: 'M-1', comment: intent.idempotencyKey });
+  });
+
+  it('uses MetaApi native full and partial position close commands', async () => {
+    const trade = vi.fn().mockResolvedValue({ orderId: 'M-close', positionId: 'P-1', stringCode: 'TRADE_RETCODE_DONE' });
+    const adapter = new MetaApiExecutionAdapter({ trade, readOrder: vi.fn() });
+    await adapter.submit({ ...intent, provider: 'metaapi', operation: 'close', closeMode: 'full', providerPositionId: 'P-1' });
+    expect(trade).toHaveBeenLastCalledWith({ actionType: 'POSITION_CLOSE_ID', positionId: 'P-1', comment: intent.idempotencyKey });
+    await adapter.submit({ ...intent, provider: 'metaapi', operation: 'close', closeMode: 'partial', providerPositionId: 'P-1' });
+    expect(trade).toHaveBeenLastCalledWith({ actionType: 'POSITION_PARTIAL', positionId: 'P-1', volume: intent.quantity,
+      comment: intent.idempotencyKey });
   });
 
   it('refuses cancellation without a provider order id', async () => {

@@ -1,0 +1,152 @@
+import type { Exchange } from 'ccxt';
+import { decrypt } from '@/lib/exchange/encryption';
+import { createExchangeClient } from '@/lib/exchange/ccxt-client';
+import { MetaApiConnector } from '@/lib/brokers/metaapi/connector';
+import { createServiceClient } from '@/lib/supabase/server';
+import { KrakenExecutionAdapter, MetaApiExecutionAdapter } from './adapters';
+import { PostgresLiveExecutionLedger } from './postgres-ledger';
+import { createMetaApiTradeTransport } from './provider-transports';
+import type { LiveAdmission } from './service';
+import type { LiveProvider, RiskContext } from './types';
+
+type IntentRequest = { provider: LiveProvider; symbol: string; side: 'buy' | 'sell'; quantity: number; expectedPrice: number };
+type AuthorizationRow = { broker_connection_id: string | null; credential_source: 'system' | 'user'; status: LiveAdmission['authorizationStatus']; consent_version: string };
+type ConnectionRow = { id: string; user_id: string; provider: LiveProvider; environment: string; platform: 'mt4' | 'mt5' | null;
+  region: string | null; identifier_encrypted: string; identifier_iv: string; secret_encrypted: string; secret_iv: string;
+  validation_state: LiveAdmission['connectionState']; permissions: string[] };
+
+function required(value: string | undefined, name: string): string {
+  if (!value?.trim()) throw new Error(`${name}_MISSING`);
+  return value.trim();
+}
+function finite(value: unknown, name: string): number {
+  const number = Number(value);
+  if (!Number.isFinite(number) || number < 0) throw new Error(`${name}_INVALID`);
+  return number;
+}
+function signedFinite(value: unknown, name: string): number {
+  const number = Number(value);
+  if (!Number.isFinite(number)) throw new Error(`${name}_INVALID`);
+  return number;
+}
+
+async function one<T>(promise: PromiseLike<{ data: unknown; error: unknown }>, name: string): Promise<T> {
+  const { data, error } = await promise;
+  if (error || !data) throw new Error(`${name}_UNAVAILABLE`);
+  return data as T;
+}
+
+export async function loadServerLiveAdmission(ownerId: string, request: IntentRequest): Promise<LiveAdmission> {
+  const root = createServiceClient();
+  const midas = root.schema('midas');
+  const [authorization, riskSettings, killSwitch, subscriptions, legal, positions, dailyRisk] = await Promise.all([
+    one<AuthorizationRow>(midas.from('live_trading_authorizations').select(
+      'broker_connection_id,credential_source,status,consent_version').eq('user_id', ownerId).eq('provider', request.provider).maybeSingle(), 'AUTHORIZATION'),
+    one<Record<string, unknown>>(midas.from('user_risk_settings').select('*').eq('user_id', ownerId).eq('provider', request.provider).maybeSingle(), 'RISK_SETTINGS'),
+    one<{ trading_halted: boolean; updated_at: string }>(root.from('system_settings').select('trading_halted,updated_at').eq('id', 1).single(), 'KILL_SWITCH'),
+    midas.from('subscriptions').select('id').eq('user_id', ownerId).eq('app_id', 'midas').eq('status', 'active').limit(1),
+    midas.from('legal_acceptances').select('doc_type').eq('user_id', ownerId).in('doc_type', ['cgu', 'cgv', 'confidentialite']),
+    midas.from('live_positions').select('symbol,signed_quantity,average_entry').eq('user_id', ownerId).eq('provider', request.provider),
+    midas.from('live_daily_risk').select('realized_pnl,fees').eq('user_id', ownerId).eq('provider', request.provider)
+      .eq('risk_day', new Date().toISOString().slice(0, 10)).maybeSingle(),
+  ]);
+  for (const result of [subscriptions, legal, positions, dailyRisk]) if (result.error) throw new Error('ADMISSION_DATABASE_UNAVAILABLE');
+  const subscriptionActive = Array.isArray(subscriptions.data) && subscriptions.data.length === 1;
+  const legalTypes = new Set((legal.data ?? []).map(row => String((row as { doc_type: unknown }).doc_type)));
+  const legalAccepted = ['cgu', 'cgv', 'confidentialite'].every(type => legalTypes.has(type));
+  if (authorization.status !== 'approved' || !subscriptionActive || !legalAccepted || killSwitch.trading_halted ||
+      riskSettings.emergency_stop !== false) throw new Error('LIVE_ADMISSION_BLOCKED');
+  const limits: RiskContext['limits'] = {
+    maxOrderNotional: finite(riskSettings.max_order_notional, 'MAX_ORDER_NOTIONAL'),
+    maxExposure: finite(riskSettings.max_exposure, 'MAX_EXPOSURE'),
+    maxDailyLoss: finite(riskSettings.max_daily_loss, 'MAX_DAILY_LOSS'),
+    maxOpenPositions: finite(riskSettings.max_open_positions, 'MAX_OPEN_POSITIONS'),
+    maxLeverage: finite(riskSettings.max_leverage, 'MAX_LEVERAGE'),
+    maxDataAgeMs: finite(riskSettings.max_data_age_ms, 'MAX_DATA_AGE'),
+    maxSpreadBps: finite(riskSettings.max_spread_bps, 'MAX_SPREAD'),
+    maxSlippageBps: finite(riskSettings.max_slippage_bps, 'MAX_SLIPPAGE'),
+  };
+  const positionRows = positions.data ?? [];
+  let currentExposure = 0;
+  const daily = dailyRisk.data as { realized_pnl?: unknown; fees?: unknown } | null;
+  const dailyLoss = Math.max(0, -(signedFinite(daily?.realized_pnl ?? 0, 'DAILY_PNL') - finite(daily?.fees ?? 0, 'DAILY_FEES')));
+
+  let connection: ConnectionRow | null = null;
+  let identifier: string;
+  let secret: string;
+  if (authorization.credential_source === 'system') {
+    if (required(process.env.MIDAS_PERSONAL_OWNER_ID, 'MIDAS_PERSONAL_OWNER_ID') !== ownerId) throw new Error('SYSTEM_OWNER_MISMATCH');
+    if (request.provider === 'kraken') {
+      identifier = required(process.env.KRAKEN_API_KEY, 'KRAKEN_API_KEY'); secret = required(process.env.KRAKEN_API_SECRET, 'KRAKEN_API_SECRET');
+    } else {
+      identifier = required(process.env.METAAPI_ACCOUNT_ID, 'METAAPI_ACCOUNT_ID'); secret = required(process.env.METAAPI_TOKEN, 'METAAPI_TOKEN');
+    }
+  } else {
+    connection = await one<ConnectionRow>(midas.from('broker_connections').select(
+      'id,user_id,provider,environment,platform,region,identifier_encrypted,identifier_iv,secret_encrypted,secret_iv,validation_state,permissions')
+      .eq('id', authorization.broker_connection_id).eq('user_id', ownerId).eq('provider', request.provider).maybeSingle(), 'CONNECTION');
+    identifier = decrypt(connection.identifier_encrypted, connection.identifier_iv);
+    secret = decrypt(connection.secret_encrypted, connection.secret_iv);
+  }
+
+  const now = Date.now();
+  let adapter: LiveAdmission['adapter']; let close: (() => Promise<void>) | undefined;
+  let tradingPermission: RiskContext['tradingPermission'] = 'unknown'; let withdrawalsEnabled = true;
+  let marketObservedAt = 0; let observedSpreadBps = Number.POSITIVE_INFINITY; let estimatedSlippageBps = Number.POSITIVE_INFINITY;
+  if (request.provider === 'kraken') {
+    const exchange = createExchangeClient('kraken', { apiKey: identifier, secret, testnet: false }) as Exchange & { privatePostGetApiKeyInfo(): Promise<unknown> };
+    const [keyInfoRaw, ticker, book] = await Promise.all([exchange.privatePostGetApiKeyInfo(), exchange.fetchTicker(request.symbol), exchange.fetchOrderBook(request.symbol, 10)]);
+    const keyInfo = keyInfoRaw as { error?: unknown; result?: { permissions?: unknown; ip_allowlist?: unknown } };
+    if (!Array.isArray(keyInfo.error) || keyInfo.error.length || !Array.isArray(keyInfo.result?.permissions) || !Array.isArray(keyInfo.result?.ip_allowlist)) throw new Error('KRAKEN_KEY_INFO_INVALID');
+    const providerPermissions = new Set(keyInfo.result.permissions as string[]);
+    tradingPermission = providerPermissions.has('modify-trades') && providerPermissions.has('close-trades') ? 'enabled' : 'disabled';
+    withdrawalsEnabled = providerPermissions.has('withdraw-funds') || providerPermissions.has('add-funds') ||
+      providerPermissions.has('add-withdraw-address') || providerPermissions.has('update-withdraw-address');
+    if (keyInfo.result.ip_allowlist.length === 0) throw new Error('KRAKEN_IP_ALLOWLIST_REQUIRED');
+    const bid = finite(ticker.bid, 'KRAKEN_BID'), ask = finite(ticker.ask, 'KRAKEN_ASK');
+    const middle = (bid + ask) / 2; observedSpreadBps = middle > 0 ? ((ask - bid) / middle) * 10_000 : Number.POSITIVE_INFINITY;
+    marketObservedAt = ticker.timestamp ?? now;
+    let remaining = request.quantity, quote = 0;
+    for (const level of request.side === 'buy' ? (book.asks ?? []) : (book.bids ?? [])) {
+      const price = finite(level[0], 'KRAKEN_BOOK_PRICE'), amount = finite(level[1], 'KRAKEN_BOOK_AMOUNT');
+      const used = Math.min(remaining, amount); quote += used * price; remaining -= used; if (remaining <= 0) break;
+    }
+    estimatedSlippageBps = remaining > 0 ? Number.POSITIVE_INFINITY : Math.abs((quote / request.quantity - request.expectedPrice) / request.expectedPrice) * 10_000;
+    const exposures = await Promise.all(positionRows.map(async row => {
+      const value = row as Record<string, unknown>;
+      const positionTicker = await exchange.fetchTicker(String(value.symbol));
+      const last = finite(positionTicker.last, 'KRAKEN_POSITION_PRICE');
+      return Math.abs(finite(value.signed_quantity, 'POSITION_QUANTITY')) * Math.max(last, finite(value.average_entry, 'POSITION_ENTRY'));
+    }));
+    currentExposure = exposures.reduce((sum, value) => sum + value, 0);
+    adapter = new KrakenExecutionAdapter(exchange);
+    close = async () => { await exchange.close?.(); };
+  } else {
+    const region = connection?.region ?? required(process.env.METAAPI_REGION, 'METAAPI_REGION');
+    const connector = new MetaApiConnector({ token: secret, accountId: identifier, region }, { userId: ownerId,
+      baseUrl: `https://mt-client-api-v1.${region}.agiliumtrade.ai`, timeoutMs: 10_000 });
+    await connector.connect();
+    const quote = await connector.getMarketSnapshot(request.symbol);
+    marketObservedAt = quote.timestamp; observedSpreadBps = ((quote.ask - quote.bid) / quote.last) * 10_000;
+    estimatedSlippageBps = observedSpreadBps / 2;
+    const exposures = await Promise.all(positionRows.map(async row => {
+      const value = row as Record<string, unknown>;
+      const snapshot = await connector.getMarketSnapshot(String(value.symbol));
+      return Math.abs(finite(value.signed_quantity, 'POSITION_QUANTITY')) *
+        Math.max(snapshot.last, finite(value.average_entry, 'POSITION_ENTRY'));
+    }));
+    currentExposure = exposures.reduce((sum, value) => sum + value, 0);
+    tradingPermission = process.env.METAAPI_TRADING_PERMISSION_CONFIRMED === 'true' ? 'enabled' : 'unknown'; withdrawalsEnabled = false;
+    adapter = new MetaApiExecutionAdapter(createMetaApiTradeTransport({ token: secret, accountId: identifier, region }));
+    close = () => connector.disconnect();
+  }
+  const permissions = connection?.permissions ?? (tradingPermission === 'enabled' ? ['read', 'trade'] : ['read']);
+  return { ownerId, credentialOwnerId: ownerId, provider: request.provider, authorizationStatus: authorization.status,
+    consentVersion: authorization.consent_version, subscriptionActive, legalAccepted,
+    connectionState: connection?.validation_state ?? (tradingPermission === 'enabled' && !withdrawalsEnabled ? 'verified_live' : 'unavailable'),
+    permissions, risk: { now, marketObservedAt, killSwitch: killSwitch.trading_halted ? 'armed' : 'clear',
+      killSwitchObservedAt: Date.parse(killSwitch.updated_at), tradingPermission, userEmergencyStop: riskSettings.emergency_stop !== false,
+      withdrawalsEnabled, credentialProvider: request.provider, currentExposure, dailyLoss,
+      openPositions: positionRows.length, observedSpreadBps, estimatedSlippageBps, limits },
+    ledger: new PostgresLiveExecutionLedger(midas, authorization.broker_connection_id), adapter, close };
+}

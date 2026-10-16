@@ -167,6 +167,44 @@ services:
         max-size: "5m"
         max-file: "3"
 
+  live-worker:
+    image: purama-midas:${MIDAS_IMAGE_TAG:-local}
+    container_name: purama-midas-live-worker
+    command: ["node", "/app/live-worker.mjs"]
+    env_file:
+      - /opt/purama/apps/midas/runtime/.env
+    environment:
+      LIVE_TRADING_ENABLED: "false"
+      MIDAS_D2_DECISION: "A"
+      NIYAMA_LIVE_EXECUTION: "DENIED"
+      MIDAS_LIVE_WORKER_BASE_URL: http://app:3000
+      MIDAS_LIVE_WORKER_INTERVAL_MS: "15000"
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=16m
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 64
+    mem_limit: 128m
+    cpus: "0.15"
+    depends_on:
+      app:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "const c=require('node:fs').readFileSync('/proc/1/cmdline','utf8');process.exit(c.includes('/app/live-worker.mjs')?0:1)"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+    networks:
+      - edge
+    logging:
+      driver: local
+      options:
+        max-size: "5m"
+        max-file: "3"
+
 networks:
   edge:
     external: true

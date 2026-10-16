@@ -26,10 +26,22 @@ docker compose \
   --env-file /opt/purama/apps/midas/runtime/.env \
   -f "$RELEASE_ROOT/source/deploy/ovh/compose.yaml" \
   config --quiet
+services=(app watchdog)
+if docker compose \
+  --env-file /opt/purama/apps/midas/runtime/.env \
+  -f "$RELEASE_ROOT/source/deploy/ovh/compose.yaml" \
+  config --services | grep -qx live-worker; then
+  services+=(live-worker)
+else
+  docker rm -f purama-midas-live-worker >/dev/null 2>&1 || true
+fi
 docker compose \
   --env-file /opt/purama/apps/midas/runtime/.env \
   -f "$RELEASE_ROOT/source/deploy/ovh/compose.yaml" \
-  up -d --no-build --no-deps app watchdog
+  up -d --no-build --no-deps "${services[@]}"
 
 docker inspect --format '{{.State.Health.Status}}' purama-midas | grep -qx healthy
+if [[ " ${services[*]} " == *" live-worker "* ]]; then
+  docker inspect --format '{{.State.Health.Status}}' purama-midas-live-worker | grep -qx healthy
+fi
 printf 'ROLLBACK_OK sha=%s live=false\n' "$IMAGE_TAG"

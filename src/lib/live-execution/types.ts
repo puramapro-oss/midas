@@ -15,6 +15,9 @@ export interface LiveExecutionIntent {
   stopLoss: number;
   takeProfit: number;
   expectedPrice: number;
+  operation?: 'open' | 'close';
+  closeMode?: 'full' | 'partial';
+  providerPositionId?: string;
 }
 
 export interface RiskContext {

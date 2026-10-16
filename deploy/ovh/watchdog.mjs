@@ -35,7 +35,7 @@ async function probe(path, authenticated = false) {
 
 async function cycle() {
   const results = await Promise.all([probe('/api/status'), probe('/api/cron/broker-readiness', true),
-    probe('/api/cron/reconciliation', true)]);
+    probe('/api/cron/reconciliation', true), probe('/api/cron/live-reconciliation', true)]);
   const ok = results.every(result => result.ok);
   consecutiveFailures = ok ? 0 : consecutiveFailures + 1;
   const state = ok ? 'healthy' : 'degraded';

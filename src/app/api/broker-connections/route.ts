@@ -2,8 +2,10 @@ import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
 import { z } from 'zod';
 import { createReadOnlyServerClient as createServerClient } from '@/lib/supabase/request-client';
+import { createServiceClient } from '@/lib/supabase/server';
 import { encrypt } from '@/lib/exchange/encryption';
 import { encryptedBrokerFields, validateBrokerConnection } from '@/lib/brokers/connection-validation';
+import { validateKrakenLivePermissions } from '@/lib/brokers/live-connection-validation';
 
 const CACHE_HEADERS = { 'Cache-Control': 'no-store, max-age=0' };
 const revokeSchema = z.object({ id: z.string().uuid() }).strict();
@@ -38,11 +40,18 @@ export async function POST(request: Request) {
   const provider = body && typeof body === 'object' && 'provider' in body &&
     (body.provider === 'kraken' || body.provider === 'metaapi') ? body.provider : null;
   try {
-    const { input, verified } = await validateBrokerConnection(body);
+    const requestLive = body && typeof body === 'object' && 'requestLive' in body && body.requestLive === true;
+    const validationBody = body && typeof body === 'object' ? { ...body } as Record<string, unknown> : body;
+    if (validationBody && typeof validationBody === 'object') delete validationBody.requestLive;
+    const { input, verified } = await validateBrokerConnection(validationBody);
     const fields = encryptedBrokerFields(input);
     const identifier = encrypt(fields.identifier);
     const secret = encrypt(fields.secret);
-    const { data, error } = await client.rpc('store_broker_connection', {
+    if (requestLive && input.provider !== 'kraken') return reply({ error: 'Permission de trading MetaApi non attestable sans recette fournisseur.', state: 'unknown' }, 422);
+    if (requestLive && input.provider === 'kraken') await validateKrakenLivePermissions(input);
+    const target = requestLive ? createServiceClient().schema('midas') : client;
+    const { data, error } = await target.rpc(requestLive ? 'store_live_broker_connection' : 'store_broker_connection', {
+      ...(requestLive ? { p_user_id: user.id } : {}),
       p_provider: verified.provider,
       p_environment: verified.environment,
       p_platform: verified.platform,
@@ -54,7 +63,9 @@ export async function POST(request: Request) {
       p_secret_iv: secret.iv,
     });
     if (error || typeof data !== 'string') return reply({ error: 'Enregistrement non confirmé', state: 'unknown' }, 503);
-    return reply({ connection: { id: data, ...verified, label: input.label }, providerRevocationRequired: false }, 201);
+    return reply({ connection: { id: data, ...verified, label: input.label,
+      permissions: requestLive ? ['read', 'trade'] : verified.permissions,
+      validationState: requestLive ? 'verified_live' : 'verified_read_only' }, providerRevocationRequired: false }, 201);
   } catch {
     if (provider) {
       await client.rpc('record_broker_connection_failure', { p_provider: provider, p_outcome: 'not_verified' });

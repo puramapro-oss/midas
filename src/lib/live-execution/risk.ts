@@ -19,18 +19,28 @@ export function assertLiveRisk(intent: LiveExecutionIntent, risk: RiskContext): 
   if (intent.type === 'limit' && (!intent.limitPrice || !Number.isFinite(intent.limitPrice) || intent.limitPrice <= 0)) {
     throw new Error('INVALID_LIMIT_PRICE');
   }
-  if (intent.side === 'buy' && !(intent.stopLoss < intent.expectedPrice && intent.takeProfit > intent.expectedPrice)) {
+  if ((intent.operation ?? 'open') === 'open' && intent.side === 'buy' &&
+      !(intent.stopLoss < intent.expectedPrice && intent.takeProfit > intent.expectedPrice)) {
     throw new Error('INVALID_PROTECTION_LEVELS');
   }
-  if (intent.side === 'sell' && !(intent.takeProfit < intent.expectedPrice && intent.stopLoss > intent.expectedPrice)) {
+  if ((intent.operation ?? 'open') === 'open' && intent.side === 'sell' &&
+      !(intent.takeProfit < intent.expectedPrice && intent.stopLoss > intent.expectedPrice)) {
     throw new Error('INVALID_PROTECTION_LEVELS');
+  }
+  if (intent.operation === 'close' && intent.provider === 'metaapi' &&
+      (!intent.providerPositionId || !/^[A-Za-z0-9._:-]{1,128}$/.test(intent.providerPositionId))) {
+    throw new Error('POSITION_ID_REQUIRED');
   }
   const notional = intent.quantity * intent.expectedPrice;
   if (leverage > risk.limits.maxLeverage) throw new Error('MAX_LEVERAGE_EXCEEDED');
   if (notional > risk.limits.maxOrderNotional) throw new Error('MAX_ORDER_NOTIONAL_EXCEEDED');
-  if (risk.currentExposure + notional > risk.limits.maxExposure) throw new Error('MAX_EXPOSURE_EXCEEDED');
+  if ((intent.operation ?? 'open') === 'open' && risk.currentExposure + notional > risk.limits.maxExposure) {
+    throw new Error('MAX_EXPOSURE_EXCEEDED');
+  }
   if (risk.dailyLoss >= risk.limits.maxDailyLoss) throw new Error('MAX_DAILY_LOSS_REACHED');
-  if (risk.openPositions >= risk.limits.maxOpenPositions) throw new Error('MAX_OPEN_POSITIONS_REACHED');
+  if ((intent.operation ?? 'open') === 'open' && risk.openPositions >= risk.limits.maxOpenPositions) {
+    throw new Error('MAX_OPEN_POSITIONS_REACHED');
+  }
   if (risk.observedSpreadBps > risk.limits.maxSpreadBps) throw new Error('MAX_SPREAD_EXCEEDED');
   if (risk.estimatedSlippageBps > risk.limits.maxSlippageBps) throw new Error('MAX_SLIPPAGE_EXCEEDED');
 }
