@@ -426,7 +426,7 @@ export interface ReviewPrompt {
   shown_at: string;
 }
 
-export const SUPER_ADMIN_EMAIL = 'matiss.frasne@gmail.com';
+export const SUPER_ADMIN_EMAIL = 'purama.pro@gmail.com';
 
 export const PLAN_LIMITS: Record<Plan, {
   daily_questions: number;

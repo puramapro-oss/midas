@@ -3,7 +3,7 @@ import { createReadOnlyServerClient as createServerClient } from '@/lib/supabase
 import { createClient } from '@supabase/supabase-js';
 import { cookies } from 'next/headers';
 
-const SUPER_ADMIN_EMAIL = 'matiss.frasne@gmail.com';
+import { SUPER_ADMIN_EMAIL } from '@/types/database';
 
 async function getAuthClient() {
   const cookieStore = await cookies();
