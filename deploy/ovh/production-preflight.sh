@@ -23,6 +23,16 @@ check_mode() {
   [[ "$actual" == "$expected" ]] && pass "mode:$path:$expected" || fail "mode:$path:$actual(expected:$expected)"
 }
 
+check_owner() {
+  local path=$1 expected=$2 actual
+  if [[ ! -e "$path" ]]; then
+    fail "missing:$path"
+    return
+  fi
+  actual=$(stat -c '%u:%g' "$path")
+  [[ "$actual" == "$expected" ]] && pass "owner:$path:$expected" || fail "owner:$path:$actual(expected:$expected)"
+}
+
 has_variable() {
   local name=$1
   grep -qE "^${name}=.+" "$SECRET_FILE"
@@ -51,6 +61,8 @@ check_mode "$RUNTIME_DIR" 700
 check_mode "$SECRET_FILE" 600
 check_mode "$RUNTIME_DIR/valkey.password" 600
 check_mode "$RUNTIME_DIR/valkey.acl" 600
+check_owner "$RUNTIME_DIR/valkey.password" 1001:1001
+check_owner "$RUNTIME_DIR/valkey.acl" 999:1000
 check_mode "$SUPABASE_ROOT" 700
 check_mode "$SUPABASE_SECRET_FILE" 600
 

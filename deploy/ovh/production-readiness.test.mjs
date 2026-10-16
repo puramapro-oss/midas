@@ -74,4 +74,6 @@ test('production isolation, persistence and rollback prerequisites stay distinct
     'a production secret remains separated when staging is intentionally not configured',
   )
   assert.match(preflight, /supabase_variable_length_is REALTIME_DB_ENC_KEY 16/)
+  assert.match(preflight, /check_owner "\$RUNTIME_DIR\/valkey\.password" 1001:1001/)
+  assert.match(preflight, /check_owner "\$RUNTIME_DIR\/valkey\.acl" 999:1000/)
 })
