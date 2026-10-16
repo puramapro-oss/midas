@@ -63,8 +63,21 @@ test('missing server configuration fails closed without leaking configured synth
   }
 });
 
+test('signed events for another app or without attribution never reach MIDAS handlers', async () => {
+  for (const metadata of [{ app: 'other' }, {}, { app: 'midas', app_slug: 'other' }]) {
+    const body = JSON.stringify({ id: 'evt_synthetic_other', type: 'customer.subscription.created', data: { object: { metadata } } });
+    const signature = stripe.webhooks.generateTestHeaderString({ payload: body, secret: webhookSecret });
+    for (const response of [await publicWebhook.POST(request(false, body, { 'stripe-signature': signature })),
+      await internalWebhook.POST(request(true, body, { 'x-internal-secret': internalSecret, 'x-stripe-signature': signature }))]) {
+      assert.equal(response.status, 200);
+    }
+  }
+  assert.equal(businessCalls, 0);
+});
+
 test('signed events with failing business handlers remain retryable 500 without exception disclosure', async () => {
-  const failingPayload = JSON.stringify({ id: 'evt_synthetic_failure', type: 'invoice.paid', data: { object: {} } });
+  const failingPayload = JSON.stringify({ id: 'evt_synthetic_failure', type: 'invoice.paid',
+    data: { object: { metadata: { app: 'midas' } } } });
   const signature = stripe.webhooks.generateTestHeaderString({ payload: failingPayload, secret: webhookSecret });
   const logs: unknown[][] = [];
   const logger = mock.method(console, 'error', (...args: unknown[]) => { logs.push(args); });

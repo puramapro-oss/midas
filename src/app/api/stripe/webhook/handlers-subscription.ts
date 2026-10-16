@@ -2,7 +2,9 @@ import Stripe from 'stripe';
 import { PLANS, getPlanByPriceId } from '@/lib/stripe/plans';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
-type AdminSupabase = SupabaseClient;
+// Legacy tables are untyped; the factory pins the runtime schema to MIDAS.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type AdminSupabase = SupabaseClient<any, any, any>;
 
 export async function handleSubscriptionCreated(
   subscription: Stripe.Subscription,

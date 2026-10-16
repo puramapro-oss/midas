@@ -8,6 +8,7 @@ import { PostgresLiveExecutionLedger } from './postgres-ledger';
 import { createMetaApiTradeTransport } from './provider-transports';
 import type { LiveAdmission } from './service';
 import type { LiveProvider, RiskContext } from './types';
+import { hasLiveEntitlement } from './entitlement';
 
 type IntentRequest = { provider: LiveProvider; symbol: string; side: 'buy' | 'sell'; quantity: number; expectedPrice: number };
 type AuthorizationRow = { broker_connection_id: string | null; credential_source: 'system' | 'user'; status: LiveAdmission['authorizationStatus']; consent_version: string };
@@ -54,7 +55,8 @@ export async function loadServerLiveAdmission(ownerId: string, request: IntentRe
   const subscriptionActive = Array.isArray(subscriptions.data) && subscriptions.data.length === 1;
   const legalTypes = new Set((legal.data ?? []).map(row => String((row as { doc_type: unknown }).doc_type)));
   const legalAccepted = ['cgu', 'cgv', 'confidentialite'].every(type => legalTypes.has(type));
-  if (authorization.status !== 'approved' || !subscriptionActive || !legalAccepted || killSwitch.trading_halted ||
+  const entitled = hasLiveEntitlement({ ownerId, credentialSource: authorization.credential_source, subscriptionActive }, process.env);
+  if (authorization.status !== 'approved' || !entitled || !legalAccepted || killSwitch.trading_halted ||
       riskSettings.emergency_stop !== false) throw new Error('LIVE_ADMISSION_BLOCKED');
   const limits: RiskContext['limits'] = {
     maxOrderNotional: finite(riskSettings.max_order_notional, 'MAX_ORDER_NOTIONAL'),
@@ -158,7 +160,8 @@ export async function loadServerLiveAdmission(ownerId: string, request: IntentRe
     close = () => connector.disconnect();
   }
   const permissions = connection?.permissions ?? (tradingPermission === 'enabled' ? ['read', 'trade'] : ['read']);
-  return { ownerId, credentialOwnerId: ownerId, provider: request.provider, authorizationStatus: authorization.status,
+  return { ownerId, credentialOwnerId: ownerId, credentialSource: authorization.credential_source,
+    provider: request.provider, authorizationStatus: authorization.status,
     consentVersion: authorization.consent_version, subscriptionActive, legalAccepted,
     connectionState: connection?.validation_state ?? (tradingPermission === 'enabled' && !withdrawalsEnabled ? 'verified_live' : 'unavailable'),
     permissions, risk: { now, marketObservedAt, killSwitch: killSwitch.trading_halted ? 'armed' : 'clear',

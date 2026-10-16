@@ -10,6 +10,18 @@ const record: LiveExecutionRecord = {
 };
 
 describe('Kraken cancellation confirmation', () => {
+  it('reconciles even when cancel reports an error after a concurrent fill', async () => {
+    const adapter = new KrakenExecutionAdapter({ createOrder: vi.fn(),
+      fetchOrder: vi.fn().mockResolvedValue({ id: 'kraken-order', status: 'closed', filled: 0.01 }),
+      cancelOrder: vi.fn().mockRejectedValue(new Error('EOrder:Unknown order')) });
+    expect(await adapter.cancel(record)).toMatchObject({ status: 'filled', filledQuantity: 0.01 });
+  });
+  it('does not claim cancellation when a failed cancellation leaves a partial order open', async () => {
+    const adapter = new KrakenExecutionAdapter({ createOrder: vi.fn(),
+      fetchOrder: vi.fn().mockResolvedValue({ id: 'kraken-order', status: 'open', filled: 0.004 }),
+      cancelOrder: vi.fn().mockRejectedValue(new Error('request timeout')) });
+    expect(await adapter.cancel(record)).toMatchObject({ status: 'partially_filled', filledQuantity: 0.004 });
+  });
   it('retains fills completed before cancellation', async () => {
     const fetchOrder = vi.fn().mockResolvedValue({ id: 'kraken-order', status: 'canceled',
       filled: 0.004, average: 50_000, fee: { cost: 0.4 } });

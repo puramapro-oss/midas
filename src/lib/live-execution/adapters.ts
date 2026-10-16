@@ -43,7 +43,9 @@ export class KrakenExecutionAdapter implements LiveExecutionAdapter {
   async cancel(record: LiveExecutionRecord): Promise<ProviderReceipt> {
     const id = record.providerOrderId ?? record.receipt?.providerOrderId;
     if (!id) throw new Error('KRAKEN_ORDER_ID_UNKNOWN');
-    await this.transport.cancelOrder(id, record.intent.symbol);
+    // A timeout or "unknown order" can mean a fill won the cancellation race.
+    // Always reread; a still-open order remains open, never implicitly canceled.
+    await this.transport.cancelOrder(id, record.intent.symbol).catch(() => undefined);
     // The acknowledgement alone does not include fills racing the cancellation.
     return this.reconcile(record);
   }
@@ -71,8 +73,12 @@ function metaApiReceipt(raw: unknown, clientOrderId: string): ProviderReceipt {
   };
   const status = statuses[code] ?? 'unknown';
   const providerOrderId = [value?.orderId, value?.id, value?.positionId].find(id => typeof id === 'string' || typeof id === 'number');
-  const filled = typeof value?.filledVolume === 'number' ? value.filledVolume :
-    status === 'filled' && typeof value?.volume === 'number' && value.currentVolume === 0 ? value.volume : undefined;
+  const volume = value?.volume, remaining = value?.currentVolume;
+  const explicitDifference = typeof volume === 'number' && Number.isFinite(volume) && volume >= 0 &&
+    typeof remaining === 'number' && Number.isFinite(remaining) && remaining >= 0 && remaining <= volume ?
+      volume - remaining : undefined;
+  const filled = typeof value?.filledVolume === 'number' && Number.isFinite(value.filledVolume) && value.filledVolume >= 0 ?
+    value.filledVolume : explicitDifference;
   const observed = typeof value?.time === 'number' ? value.time :
     typeof value?.doneTime === 'string' && Number.isFinite(Date.parse(value.doneTime)) ? Date.parse(value.doneTime) : Date.now();
   return { providerOrderId: providerOrderId === undefined ? undefined : String(providerOrderId), clientOrderId, status,
@@ -106,7 +112,8 @@ export class MetaApiExecutionAdapter implements LiveExecutionAdapter {
   async cancel(record: LiveExecutionRecord): Promise<ProviderReceipt> {
     const id = record.providerOrderId ?? record.receipt?.providerOrderId;
     if (!id) throw new Error('METAAPI_ORDER_ID_UNKNOWN');
-    await this.transport.trade({ actionType: 'ORDER_CANCEL', orderId: id, comment: record.intent.idempotencyKey });
+    await this.transport.trade({ actionType: 'ORDER_CANCEL', orderId: id, comment: record.intent.idempotencyKey })
+      .catch(() => undefined);
     // Cancellation may race a fill. Only the subsequent order read proves its outcome.
     return this.reconcile(record);
   }

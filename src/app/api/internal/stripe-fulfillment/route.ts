@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import Stripe from 'stripe';
 import { getStripe, getAdminSupabase } from '@/lib/stripe/helpers';
+import { isMidasStripeObject } from '@/lib/stripe/event-scope';
 import {
   handleInvoicePaid,
   handleInvoicePaymentFailed,
@@ -39,7 +40,6 @@ export async function POST(request: Request) {
     }
 
     const stripe = getStripe();
-    const adminSupabase = getAdminSupabase();
     let event: Stripe.Event;
 
     try {
@@ -48,6 +48,8 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Signature invalide' }, { status: 400 });
     }
 
+    if (!isMidasStripeObject(event.data.object)) return NextResponse.json({ received: true });
+    const adminSupabase = getAdminSupabase();
     switch (event.type) {
       case 'checkout.session.completed': {
         const session = event.data.object as Stripe.Checkout.Session;

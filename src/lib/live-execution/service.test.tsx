@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { executeAuthorizedLiveIntent, type LiveAdmission } from './service';
+import { executeAuthorizedLiveIntent, liveAdmissionRejection, type LiveAdmission } from './service';
 
 const env = { LIVE_TRADING_ENABLED: 'true', MIDAS_D2_DECISION: 'LIVE_APPROVED', NIYAMA_LIVE_EXECUTION: 'APPROVED',
   LIVE_TRADING_APPROVAL_REF: 'approval:2026-10-16', MIDAS_LIVE_CONSENT_VERSION: 'v1',
@@ -26,6 +26,28 @@ function admission(): LiveAdmission {
 }
 
 describe('authorized live execution boundary', () => {
+  it('allows the explicitly configured personal owner without a SaaS subscription', () => {
+    const value = { ...admission(), credentialSource: 'system' as const, subscriptionActive: false };
+    expect(liveAdmissionRejection(value, 'A', 'kraken', { ...env, MIDAS_PERSONAL_OWNER_ID: 'A' })).toBeNull();
+  });
+  it.each([undefined, '', 'B'])('denies personal credentials without the exact configured owner (%s)', owner => {
+    const value = { ...admission(), credentialSource: 'system' as const };
+    expect(liveAdmissionRejection(value, 'A', 'kraken', { ...env, MIDAS_PERSONAL_OWNER_ID: owner }))
+      .toBe('SYSTEM_OWNER_MISMATCH');
+  });
+  it('still requires a subscription for a user connection, including the personal owner', () => {
+    const value = { ...admission(), credentialSource: 'user' as const, subscriptionActive: false };
+    expect(liveAdmissionRejection(value, 'A', 'kraken', { ...env, MIDAS_PERSONAL_OWNER_ID: 'A' }))
+      .toBe('ACTIVE_SUBSCRIPTION_REQUIRED');
+  });
+  it('keeps financial consent and legal checks for the personal owner', () => {
+    const value = { ...admission(), credentialSource: 'system' as const, subscriptionActive: false };
+    const personal = { ...env, MIDAS_PERSONAL_OWNER_ID: 'A' };
+    expect(liveAdmissionRejection({ ...value, authorizationStatus: 'pending' }, 'A', 'kraken', personal))
+      .toBe('USER_LIVE_CONSENT_NOT_APPROVED');
+    expect(liveAdmissionRejection({ ...value, legalAccepted: false }, 'A', 'kraken', personal))
+      .toBe('LEGAL_ACCEPTANCE_REQUIRED');
+  });
   it('does not load credentials or providers while global authority is disabled', async () => {
     const loadAdmission = vi.fn();
     await expect(executeAuthorizedLiveIntent({ ownerId: 'A', request, environment: { ...env, LIVE_TRADING_ENABLED: 'false' },

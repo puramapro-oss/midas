@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { resolveLiveExecutionAuthority } from './authority';
 import { executeLiveIntent } from './engine';
+import { hasLiveEntitlement } from './entitlement';
 import type { ExecutionResult, LiveExecutionAdapter, LiveExecutionIntent, LiveExecutionLedger, RiskContext } from './types';
 
 export const liveIntentSchema = z.object({
@@ -28,6 +29,7 @@ export type LiveIntentRequest = z.input<typeof liveIntentSchema>;
 export type LiveAdmission = {
   ownerId: string;
   credentialOwnerId: string;
+  credentialSource?: 'system' | 'user';
   provider: 'kraken' | 'metaapi';
   authorizationStatus: 'approved' | 'pending' | 'revoked';
   consentVersion: string;
@@ -53,7 +55,8 @@ export function liveAdmissionRejection(admission: LiveAdmission, ownerId: string
   if (admission.provider !== provider || admission.risk.credentialProvider !== provider) return 'PROVIDER_ISOLATION_FAILED';
   if (admission.authorizationStatus !== 'approved') return 'USER_LIVE_CONSENT_NOT_APPROVED';
   if (!environment.MIDAS_LIVE_CONSENT_VERSION || admission.consentVersion !== environment.MIDAS_LIVE_CONSENT_VERSION) return 'LIVE_CONSENT_VERSION_MISMATCH';
-  if (!admission.subscriptionActive) return 'ACTIVE_SUBSCRIPTION_REQUIRED';
+  if (!hasLiveEntitlement(admission, environment)) return admission.credentialSource === 'system' ?
+    'SYSTEM_OWNER_MISMATCH' : 'ACTIVE_SUBSCRIPTION_REQUIRED';
   if (!admission.legalAccepted) return 'LEGAL_ACCEPTANCE_REQUIRED';
   if (admission.connectionState !== 'verified_live') return 'LIVE_CONNECTION_NOT_VERIFIED';
   const permissions = new Set(admission.permissions);

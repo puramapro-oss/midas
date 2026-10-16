@@ -5,7 +5,9 @@ import { dispatchKarmaSplit } from '@/lib/karma/dispatch';
 import { PRIME_TRANCHE_1, PRIME_TRANCHE_2, PRIME_TRANCHE_3 } from '@/lib/constants/prime';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
-type AdminSupabase = SupabaseClient;
+// Legacy tables are untyped; the factory pins the runtime schema to MIDAS.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type AdminSupabase = SupabaseClient<any, any, any>;
 
 export async function handleCheckoutCompleted(
   session: Stripe.Checkout.Session,
