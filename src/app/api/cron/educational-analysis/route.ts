@@ -11,7 +11,7 @@ const PAIRS = ['BTC/USDT', 'ETH/USDT', 'SOL/USDT'];
 export async function GET(request: NextRequest) {
   const unauthorized = assertCronAuth(request);
   if (unauthorized) return unauthorized;
-  const supabase = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!,
+  const supabase = createClient(process.env.SUPABASE_URL?.trim() || process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!,
     { db: { schema: 'midas' } });
   const decisions: Array<{ pair: string; action: 'hold'; score: number; available: boolean }> = [];
   let failures = 0;
