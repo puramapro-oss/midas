@@ -5,7 +5,7 @@ import type { ReadOptions } from './read-transport.ts';
 // Recupere l'indice Fear & Greed depuis alternative.me API
 // =============================================================================
 
-const FEAR_GREED_BASE = 'https://api.alternative.me/fng';
+const FEAR_GREED_BASE = 'https://api.alternative.me/fng/';
 const REQUEST_TIMEOUT_MS = 10000;
 
 export interface FearGreedEntry {

@@ -180,8 +180,21 @@ export function sevenDayChange(
         typeof value !== 'number' || !Number.isFinite(value) || value < 0) return null;
     points.push({ time, value });
   }
-  const last = points[points.length - 1];
-  const first = points.find(p => p.time === last.time - 7 * 86400000);
+  const day = 86400000;
+  const now = Date.now();
+  let last = points[points.length - 1];
+  if (now - last.time > 36 * 3600000) return null;
+  let first = points.find(p => p.time === last.time - 7 * day);
+  // DeFiLlama appends a current intraday point to its daily history. If it has
+  // no exact seven-day counterpart, compare the most recent UTC daily pair.
+  // Never approximate timestamps, substitute an older window or use the tail's
+  // value with a daily baseline: the returned dates identify the actual pair.
+  if (!first && last.time % day !== 0) {
+    const daily = points.findLast(p => p.time % day === 0 && last.time - p.time < day);
+    if (!daily || now - daily.time > 36 * 3600000) return null;
+    last = daily;
+    first = points.find(p => p.time === last.time - 7 * day);
+  }
   if (!first || first.value <= 0) return null;
   const delta = ((last.value - first.value) / first.value) * 100;
   if (!Number.isFinite(delta)) return null;
