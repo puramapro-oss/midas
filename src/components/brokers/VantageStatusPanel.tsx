@@ -9,7 +9,9 @@ type VantageSnapshot = {
   positions: unknown[];
   recentDeals: unknown[];
   quote: { symbol: string; bid: number; ask: number; timestamp: number };
-  provisioning: { name: string; server: string; platform: string; state: string; connectionStatus: string };
+  accountServer?: string;
+  provisioningStatus?: 'verified' | 'scope_denied';
+  provisioning: { name: string; server: string; platform: string; state: string; connectionStatus: string } | null;
   credentialMode: 'unverified';
   observedAt: string;
 };
@@ -48,12 +50,14 @@ export function VantageStatusPanel() {
         </button>
       </div>
 
-      {state === 'forbidden' && <p role="status" className="text-sm text-white/60">Visible uniquement par le compte super-administrateur.</p>}
+      {state === 'forbidden' && <p role="status" className="text-sm text-white/60">Réservé au titulaire personnel associé ou au super-administrateur.</p>}
       {state === 'unavailable' && <p role="alert" className="text-sm text-amber-200">État inconnu : la dernière lecture fournisseur n’a pas été confirmée.</p>}
       {!snapshot && state === 'idle' && <p className="text-sm text-white/60">Actualise pour effectuer les lectures GET autorisées.</p>}
       {snapshot && (
         <div className="space-y-3" aria-live="polite">
-          <p className="text-sm text-emerald-200">Connecté · {snapshot.provisioning.name} · {snapshot.provisioning.server} · {snapshot.provisioning.platform.toUpperCase()}</p>
+          {snapshot.provisioning ? <p className="text-sm text-emerald-200">Connecté · {snapshot.provisioning.name} · {snapshot.provisioning.server} · {snapshot.provisioning.platform.toUpperCase()}</p>
+            : <p className="text-sm text-emerald-200">Lecture du compte confirmée · {snapshot.accountServer}</p>}
+          {snapshot.provisioningStatus === 'scope_denied' ? <p className="text-xs text-amber-200">Accès au provisioning refusé par MetaApi. Les lectures du compte sont confirmées ; les permissions de trading restent non vérifiées.</p> : null}
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <Metric label="Solde" value={money(snapshot.account.balance, snapshot.account.currency)} />
             <Metric label="Équité" value={money(snapshot.account.equity, snapshot.account.currency)} />

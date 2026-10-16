@@ -42,6 +42,15 @@ const confirmed = {
 };
 
 describe('VantageStatusPanel', () => {
+  it('distingue une lecture confirmée du refus de provisioning sans inventer les permissions', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => Response.json({ ...confirmed, provisioning: null,
+      accountServer: 'VantageMarkets-Live 6', provisioningStatus: 'scope_denied' })));
+    await mount(); await refresh();
+    expect(container.textContent).toContain('Lecture du compte confirmée');
+    expect(container.textContent).toContain('permissions de trading restent non vérifiées');
+    expect(container.textContent).not.toContain('DEPLOYED');
+    expect(container.textContent).toContain('Marge disponible');
+  });
   it('affiche séparément les montants et le statut fournisseur confirmés', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => Response.json(confirmed)));
     await mount();

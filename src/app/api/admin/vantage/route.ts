@@ -1,9 +1,11 @@
 import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
 import { createReadOnlyServerClient } from '@/lib/supabase/request-client';
+import { BrokerReadError } from '@/lib/data/broker-read';
 import {
   assertVantageMetaApiIdentity,
   createVantageMetaApiReadonlyConnector,
+  VANTAGE_METAAPI_IDENTITY,
 } from '@/lib/brokers/metaapi/server-config';
 
 const CACHE_HEADERS = { 'Cache-Control': 'private, no-store' };
@@ -15,7 +17,7 @@ export async function GET() {
   const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!supabaseUrl || !supabaseAnonKey) {
     return reply({ status: 'unavailable', liveTradingEnabled: false,
-      error: 'Authentification staging indisponible' }, 503);
+      error: 'Authentification indisponible' }, 503);
   }
   const cookieStore = await cookies();
   const client = createReadOnlyServerClient(
@@ -31,15 +33,26 @@ export async function GET() {
     .select('role')
     .eq('id', user.id)
     .single();
-  if (profileError || profile?.role !== 'super_admin') return reply({ error: 'Accès refusé' }, 403);
+  const personalOwner = process.env.MIDAS_PERSONAL_OWNER_ID?.trim() === user.id;
+  if (profileError || !profile || (profile.role !== 'super_admin' && !personalOwner)) {
+    return reply({ error: 'Accès refusé' }, 403);
+  }
 
   let connector: ReturnType<typeof createVantageMetaApiReadonlyConnector> | undefined;
   try {
     connector = createVantageMetaApiReadonlyConnector(user.id);
     await connector.connect();
-    const provisioning = await connector.getProvisioningStatus();
-    assertVantageMetaApiIdentity(provisioning);
     const account = await connector.getAccountDetails();
+    if (account.server !== VANTAGE_METAAPI_IDENTITY.server) throw new Error('Account server mismatch');
+    let provisioning: Awaited<ReturnType<typeof connector.getProvisioningStatus>> | null = null;
+    try {
+      provisioning = await connector.getProvisioningStatus();
+      assertVantageMetaApiIdentity(provisioning);
+    } catch (error) {
+      // The read-only account token need not have provisioning permissions.
+      // Account identity remains checked above; every other failure stays closed.
+      if (!(error instanceof BrokerReadError) || error.status !== 403) throw error;
+    }
     const positions = await connector.getPositions();
     const end = new Date();
     const start = new Date(end.getTime() - 30 * 24 * 60 * 60 * 1000);
@@ -60,13 +73,15 @@ export async function GET() {
       positions,
       recentDeals: history,
       quote,
-      provisioning: {
+      accountServer: account.server,
+      provisioningStatus: provisioning ? 'verified' : 'scope_denied',
+      provisioning: provisioning ? {
         name: provisioning.name,
         server: provisioning.server,
         platform: provisioning.platform,
         state: provisioning.state,
         connectionStatus: provisioning.connectionStatus,
-      },
+      } : null,
       credentialMode: 'unverified',
       liveTradingEnabled: false,
       observedAt: new Date().toISOString(),
