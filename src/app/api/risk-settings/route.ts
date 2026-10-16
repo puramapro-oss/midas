@@ -66,7 +66,7 @@ export async function GET(request: Request) {
   if (error) return reply({ error: 'Réglages indisponibles', state: 'unknown' }, 503);
   return reply({ provider: parsedProvider.data, configured: ceiling.configured,
     ceilings: ceiling.configured ? ceiling.ceilings : null, settings: serialize(data as Record<string, unknown> | null),
-    liveTradingEnabled: false });
+    liveTradingEnabled: process.env.LIVE_TRADING_ENABLED === 'true' });
 }
 
 export async function PATCH(request: Request) {
@@ -95,5 +95,6 @@ export async function PATCH(request: Request) {
     p_ceiling_max_spread_bps: ceiling.ceilings.maxSpreadBps, p_ceiling_max_slippage_bps: ceiling.ceilings.maxSlippageBps,
   });
   if (error || !data) return reply({ error: error?.code === '40001' ? 'Réglages modifiés ailleurs. Recharge la page.' : 'Sauvegarde non confirmée', state: 'unknown' }, error?.code === '40001' ? 409 : 503);
-  return reply({ provider, settings: serialize(data as unknown as Record<string, unknown>), liveTradingEnabled: false });
+  return reply({ provider, settings: serialize(data as unknown as Record<string, unknown>),
+    liveTradingEnabled: process.env.LIVE_TRADING_ENABLED === 'true' });
 }

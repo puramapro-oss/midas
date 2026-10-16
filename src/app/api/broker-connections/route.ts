@@ -30,7 +30,7 @@ export async function GET() {
     .select('id,provider,environment,platform,label,validation_state,permissions,last_validated_at,created_at')
     .order('created_at', { ascending: false });
   if (error) return reply({ error: 'Connexions indisponibles', state: 'unknown' }, 503);
-  return reply({ connections: data ?? [], ordersEnabled: false });
+  return reply({ connections: data ?? [], ordersEnabled: process.env.LIVE_TRADING_ENABLED === 'true' });
 }
 
 export async function POST(request: Request) {
