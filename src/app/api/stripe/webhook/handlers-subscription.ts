@@ -16,18 +16,19 @@ export async function handleSubscriptionCreated(
   const priceId = subscription.items.data[0]?.price?.id;
   const planInfo = priceId ? getPlanByPriceId(priceId) : null;
 
-  await adminSupabase.from('subscriptions').upsert(
+  const { error } = await adminSupabase.from('subscriptions').upsert(
     {
       user_id: userId,
+      app_id: 'midas',
       stripe_subscription_id: subscription.id,
       stripe_customer_id: subscription.customer as string,
       status: subscription.status,
       plan: planInfo?.plan ?? null,
-      billing_period: planInfo?.period ?? null,
       updated_at: new Date().toISOString(),
     },
     { onConflict: 'stripe_subscription_id' }
   );
+  if (error) throw new Error('SUBSCRIPTION_PERSISTENCE_FAILED');
 }
 
 export async function handleSubscriptionUpdated(
@@ -38,9 +39,7 @@ export async function handleSubscriptionUpdated(
   if (!userId) return;
 
   const priceId = subscription.items.data[0]?.price?.id;
-  if (!priceId) return;
-
-  const planInfo = getPlanByPriceId(priceId);
+  const planInfo = priceId ? getPlanByPriceId(priceId) : null;
   const isActive = subscription.status === 'active' || subscription.status === 'trialing';
 
   const updateData: Record<string, unknown> = {
@@ -56,10 +55,14 @@ export async function handleSubscriptionUpdated(
     updateData.daily_questions_limit = PLANS[planInfo.plan].limits.dailyQuestions;
   }
 
-  await adminSupabase
+  // Admission reads this durable row, not the display fields on profiles.
+  // Persist revocation even if the product price is unknown or has disappeared.
+  await handleSubscriptionCreated(subscription, adminSupabase);
+  const { error } = await adminSupabase
     .from('profiles')
     .update(updateData)
     .eq('id', userId);
+  if (error) throw new Error('SUBSCRIPTION_PERSISTENCE_FAILED');
 }
 
 export async function handleSubscriptionDeleted(
@@ -69,7 +72,9 @@ export async function handleSubscriptionDeleted(
   const userId = subscription.metadata?.user_id;
   if (!userId) return;
 
-  await adminSupabase
+  // Revoke the entitlement before updating optional display/legacy benefits.
+  await handleSubscriptionCreated({ ...subscription, status: 'canceled' }, adminSupabase);
+  const { error } = await adminSupabase
     .from('profiles')
     .update({
       plan: 'free',
@@ -80,14 +85,7 @@ export async function handleSubscriptionDeleted(
       updated_at: new Date().toISOString(),
     })
     .eq('id', userId);
-
-  await adminSupabase
-    .from('subscriptions')
-    .update({
-      status: 'cancelled',
-      cancelled_at: new Date().toISOString(),
-    })
-    .eq('stripe_subscription_id', subscription.id);
+  if (error) throw new Error('SUBSCRIPTION_PERSISTENCE_FAILED');
 
   await adminSupabase
     .from('prime_tranches')
