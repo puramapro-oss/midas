@@ -49,25 +49,50 @@ export default function ExchangesSettingsPage() {
   const [liveTradingEnabled, setLiveTradingEnabled] = useState(false);
   const [personalAccount, setPersonalAccount] = useState(false);
   const [consentVersionConfigured, setConsentVersionConfigured] = useState(false);
+  const [authorizationState, setAuthorizationState] = useState<'loading' | 'ready' | 'error'>('loading');
+  const [connectionsError, setConnectionsError] = useState<string | null>(null);
   const [requestLive, setRequestLive] = useState(false);
   const [consentChecked, setConsentChecked] = useState(false);
   const [status, setStatus] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
   const refresh = useCallback(async () => {
-    const [connectionsResponse, authorizationsResponse] = await Promise.all([
-      fetch('/api/broker-connections', { cache: 'no-store' }),
-      fetch('/api/live/authorizations', { cache: 'no-store' }),
+    setAuthorizationState('loading');
+    setConsentChecked(false);
+    await Promise.all([
+      (async () => {
+        try {
+          const response = await fetch('/api/live/authorizations', { cache: 'no-store', signal: AbortSignal.timeout(15000) });
+          const body = await response.json() as Partial<AuthorizationState>;
+          if (!response.ok || !Array.isArray(body.authorizations) || typeof body.personalAccount !== 'boolean' ||
+              typeof body.consentVersionConfigured !== 'boolean' || typeof body.liveTradingEnabled !== 'boolean') {
+            throw new Error('Authorization state unavailable');
+          }
+          setAuthorizations(body.authorizations);
+          setLiveTradingEnabled(body.liveTradingEnabled);
+          setPersonalAccount(body.personalAccount);
+          setConsentVersionConfigured(body.consentVersionConfigured);
+          setAuthorizationState('ready');
+        } catch {
+          setAuthorizations([]);
+          setPersonalAccount(false);
+          setConsentVersionConfigured(false);
+          setAuthorizationState('error');
+        }
+      })(),
+      (async () => {
+        try {
+          const response = await fetch('/api/broker-connections', { cache: 'no-store', signal: AbortSignal.timeout(15000) });
+          const body = await response.json();
+          if (!response.ok || !Array.isArray(body.connections)) throw new Error('Connections unavailable');
+          setConnections(body.connections);
+          setConnectionsError(null);
+        } catch {
+          setConnections([]);
+          setConnectionsError('Connexions supplémentaires indisponibles. Les identifiants personnels restent dans le coffre.');
+        }
+      })(),
     ]);
-    const connectionsBody = await connectionsResponse.json().catch(() => ({}));
-    const authorizationsBody = await authorizationsResponse.json().catch(() => ({})) as Partial<AuthorizationState> & { error?: string };
-    if (!connectionsResponse.ok) throw new Error(connectionsBody.error ?? 'Connexions indisponibles');
-    if (!authorizationsResponse.ok) throw new Error(authorizationsBody.error ?? 'Autorisations indisponibles');
-    setConnections(connectionsBody.connections ?? []);
-    setAuthorizations(authorizationsBody.authorizations ?? []);
-    setLiveTradingEnabled(authorizationsBody.liveTradingEnabled === true);
-    setPersonalAccount(authorizationsBody.personalAccount === true);
-    setConsentVersionConfigured(authorizationsBody.consentVersionConfigured === true);
   }, []);
 
   useEffect(() => {
@@ -108,20 +133,23 @@ export default function ExchangesSettingsPage() {
   }
 
   async function requestAuthorization(targetProvider: 'kraken' | 'metaapi', credentialSource: 'system' | 'user', connectionId: string | null) {
+    if (busy || authorizationState !== 'ready' || !consentVersionConfigured || (credentialSource === 'system' && !personalAccount)) return;
     if (!consentChecked) { setStatus('Coche le consentement explicite avant de continuer.'); return; }
     setBusy(true);
     setStatus('Enregistrement du consentement…');
     try {
-      const response = await fetch('/api/live/authorizations', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      const response = await fetch('/api/live/authorizations', { method: 'POST', signal: AbortSignal.timeout(15000), headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ provider: targetProvider, credentialSource, connectionId, consent: true,
           confirmation: 'J’autorise MIDAS à exécuter des ordres réels dans mes plafonds.' }) });
       const body = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(body.error ?? 'Consentement non enregistré');
+      if (response.status !== 202 || body.status !== 'pending') throw new Error('Réponse non confirmée. Actualise le statut avant de réessayer.');
       setConsentChecked(false);
-      setStatus('Consentement enregistré. L’exécution reste bloquée jusqu’à l’approbation serveur et la levée de toutes les protections.');
+      setStatus('Consentement enregistré. L’exécution reste bloquée : approbation serveur, vérifications fournisseur et protections financières restent obligatoires.');
       await refresh();
     } catch (error) {
-      setStatus(error instanceof Error ? error.message : 'Consentement non enregistré');
+      setStatus(error instanceof Error && !['TimeoutError', 'AbortError'].includes(error.name) ? error.message :
+        'Réponse non confirmée. Actualise le statut avant de réessayer.');
     } finally {
       setBusy(false);
     }
@@ -146,6 +174,20 @@ export default function ExchangesSettingsPage() {
   }
 
   const fieldClass = 'min-h-11 w-full rounded-xl border border-white/10 bg-black/30 px-3 text-sm text-white outline-none focus:border-[#FFD700]/70';
+  const consentDisabled = busy || authorizationState !== 'ready' || !consentChecked || !consentVersionConfigured;
+  const consentHelp = busy ? 'Une opération est en cours. Attends sa confirmation.' :
+    !consentVersionConfigured ? 'La version du consentement live doit être configurée côté serveur.' :
+    !consentChecked ? `Coche le consentement ci-dessus pour rendre les boutons disponibles.${personalAccount ? ' Les champs API peuvent rester vides pour ton compte personnel.' : ''}` :
+    'Choisis le fournisseur pour enregistrer ta demande. Aucun ordre ne sera envoyé.';
+  const consentControl = <div className="space-y-2 rounded-xl border border-amber-300/20 bg-amber-300/[0.04] p-4">
+    <label className="flex cursor-pointer items-start gap-3 text-sm text-white/80">
+      <input type="checkbox" checked={consentChecked} disabled={busy || authorizationState !== 'ready'}
+        aria-describedby="financial-consent-help" onChange={event => setConsentChecked(event.target.checked)} className="mt-1 size-4 shrink-0" />
+      <span>J’autorise MIDAS à exécuter des ordres réels dans mes plafonds. Cette demande reste révocable et ne désactive aucune protection.
+        Cocher cette case ne l’enregistre pas. Clique ensuite sur le bouton du fournisseur. La case est remise à zéro après chaque enregistrement.</span>
+    </label>
+    <p id="financial-consent-help" role="status" className="text-sm text-amber-100/80">{consentHelp}</p>
+  </div>;
 
   return (
     <div className="space-y-6" data-testid="exchanges-page">
@@ -164,27 +206,33 @@ export default function ExchangesSettingsPage() {
         <div className="flex items-start gap-3"><ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#FFD700]" />
           <p><strong className="text-white">Protections obligatoires.</strong> Les identifiants sont isolés par compte. Un consentement enregistré
             ne déclenche aucun ordre : plafonds, D2A, NIYAMA, arrêt d’urgence et approbation serveur restent exigés.
-            État global : <strong className={liveTradingEnabled ? 'text-amber-200' : 'text-emerald-300'}>{liveTradingEnabled ? 'moteur armé' : 'moteur désactivé'}</strong>.</p>
+            État global : <strong className={liveTradingEnabled ? 'text-amber-200' : 'text-emerald-300'}>{authorizationState !== 'ready'
+              ? 'vérification indisponible ou en cours' : liveTradingEnabled ? 'moteur armé' : 'moteur désactivé'}</strong>.</p>
         </div>
       </div>
 
       <section className="space-y-3 rounded-2xl border border-white/10 bg-white/[0.03] p-5" aria-labelledby="personal-live-title">
         <h2 id="personal-live-title" className="text-lg font-semibold text-white">MIDAS personnel</h2>
-        <p className="text-sm text-white/60">{personalAccount
+        <p className="text-sm text-white/60">{authorizationState === 'loading' ? 'Vérification du compte et du consentement…' :
+          authorizationState === 'error' ? 'Impossible de vérifier le compte et la version du consentement. Réessaie sans ressaisir de secret.' : personalAccount
           ? 'Ce compte est le seul autorisé à demander l’usage des identifiants système de production.'
           : 'Ce compte n’est pas associé aux identifiants personnels de production. Aucun identifiant système ne lui est accessible.'}</p>
-        {!consentVersionConfigured ? <p role="alert" className="text-sm text-amber-200">La version du consentement live doit être configurée côté serveur.</p> : null}
-        {personalAccount ? <PersonalBrokerStatusPanel /> : null}
-        {personalAccount ? <div className="flex flex-wrap gap-3">
+        {authorizationState === 'error' || (authorizationState === 'ready' && !consentVersionConfigured) ?
+          <button type="button" disabled={busy} onClick={() => void refresh()}
+            className="min-h-11 rounded-xl border border-white/20 px-4 text-sm text-white/80 disabled:opacity-40">Réessayer la vérification</button> : null}
+        {personalAccount && authorizationState === 'ready' ? <PersonalBrokerStatusPanel /> : null}
+        {personalAccount && authorizationState === 'ready' ? consentControl : null}
+        {personalAccount && authorizationState === 'ready' ? <div className="flex flex-wrap gap-3">
           {(['kraken', 'metaapi'] as const).map(item => {
             const authorization = authorizations.find(candidate => candidate.provider === item && candidate.credential_source === 'system');
-            return <button key={item} type="button" disabled={busy || !consentChecked || !consentVersionConfigured}
+            return <button key={item} type="button" disabled={consentDisabled} aria-describedby="financial-consent-help"
               onClick={() => requestAuthorization(item, 'system', null)}
               className="min-h-11 rounded-xl border border-[#FFD700]/30 px-4 text-sm text-[#FFD700] disabled:opacity-40">
               Enregistrer mon consentement {item === 'kraken' ? 'Kraken' : 'MetaApi'} · {authorization?.status ?? 'consentement requis'}
             </button>;
           })}
         </div> : null}
+        {personalAccount && status ? <p role="status" aria-live="polite" className="text-sm text-white/80">{status}</p> : null}
       </section>
 
       <LegalConsentPanel />
@@ -232,18 +280,12 @@ export default function ExchangesSettingsPage() {
         </button>
       </form>
 
-      {status && <p role="status" aria-live="polite" className="rounded-xl border border-white/10 bg-black/30 p-3 text-sm text-white/70">{status}</p>}
-
-      <label className="flex items-start gap-3 rounded-xl border border-amber-300/20 bg-amber-300/[0.04] p-4 text-sm text-white/70">
-        <input type="checkbox" checked={consentChecked} onChange={event => setConsentChecked(event.target.checked)} className="mt-1 size-4" />
-        <span>J’autorise MIDAS à exécuter des ordres réels dans mes plafonds. Cette demande reste révocable et ne désactive aucune protection.
-          Cocher cette case ne l’enregistre pas : clique ensuite sur « Enregistrer mon consentement » pour le fournisseur personnel,
-          ou « Demander l’autorisation live » pour une connexion supplémentaire.</span>
-      </label>
+      {!personalAccount && status ? <p role="status" aria-live="polite" className="rounded-xl border border-white/10 bg-black/30 p-3 text-sm text-white/70">{status}</p> : null}
+      {!personalAccount && authorizationState === 'ready' ? consentControl : null}
 
       <section aria-labelledby="connections-title" className="space-y-3">
         <h2 id="connections-title" className="text-lg font-semibold text-white">Connexions supplémentaires enregistrées</h2>
-        {connections.length === 0 ? <p className="text-sm text-white/50">{personalAccount
+        {connectionsError ? <p role="alert" className="text-sm text-amber-200">{connectionsError}</p> : connections.length === 0 ? <p className="text-sm text-white/50">{personalAccount
           ? 'Aucune connexion supplémentaire. Tes identifiants personnels restent dans le coffre de production ; vérifie-les dans MIDAS personnel.'
           : 'Aucune connexion supplémentaire validée pour ce compte.'}</p> : connections.map((connection) => (
           <article key={connection.id} className="flex flex-col gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-4 sm:flex-row sm:items-center sm:justify-between">
@@ -253,7 +295,7 @@ export default function ExchangesSettingsPage() {
               <p className="mt-1 text-xs text-white/40">Vérifiée {new Date(connection.last_validated_at).toLocaleString('fr-FR')}</p></div>
             <div className="flex flex-wrap gap-2">
               {connection.validation_state === 'verified_live' ? <button type="button"
-                disabled={busy || !consentChecked || !consentVersionConfigured}
+                disabled={consentDisabled} aria-describedby="financial-consent-help"
                 onClick={() => requestAuthorization(connection.provider === 'kraken' ? 'kraken' : 'metaapi', 'user', connection.id)}
                 className="min-h-11 rounded-xl border border-[#FFD700]/30 px-3 text-sm text-[#FFD700] disabled:opacity-40">
                 Demander l’autorisation live
