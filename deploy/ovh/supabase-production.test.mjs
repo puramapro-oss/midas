@@ -50,6 +50,8 @@ test('database migrations are explicit, immutable and fail on first SQL error', 
   assert.match(compose, /source\/migrations:\/legacy-migrations:ro/)
   assert.match(compose, /files=\(\/migrations\/0\*\.sql \/legacy-migrations\/\*\.sql \/migrations\/2\*\.sql\)/)
   assert.match(compose, /psql -v ON_ERROR_STOP=1/)
+  assert.doesNotMatch(compose.slice(compose.indexOf('  migrate:'), compose.indexOf('\nnetworks:')), /-U postgres/)
+  assert.match(compose.slice(compose.indexOf('  migrate:'), compose.indexOf('\nnetworks:')), /-U supabase_admin/)
   assert.match(compose, /CREATE TABLE IF NOT EXISTS public\.midas_schema_migrations/)
   assert.match(compose, /migration checksum mismatch/)
   assert.match(compose, /--single-transaction/)

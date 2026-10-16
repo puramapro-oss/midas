@@ -224,7 +224,7 @@ services:
         shopt -s nullglob
         files=(/migrations/0*.sql /legacy-migrations/*.sql /migrations/2*.sql)
         (( $${#files[@]} > 0 )) || { echo 'no migrations found' >&2; exit 1; }
-        psql -v ON_ERROR_STOP=1 -h db -U postgres -d postgres <<'SQL'
+        psql -v ON_ERROR_STOP=1 -h db -U supabase_admin -d postgres <<'SQL'
         CREATE TABLE IF NOT EXISTS public.midas_schema_migrations (
           filename text PRIMARY KEY,
           checksum text NOT NULL CHECK (checksum ~ '^[0-9a-f]{64}$$'),
@@ -236,17 +236,17 @@ services:
           filename="$${migration##*/}"
           [[ "$$filename" =~ ^[0-9A-Za-z._-]+$$ ]] || { echo 'unsafe migration filename' >&2; exit 1; }
           checksum="$$(sha256sum "$$migration" | cut -d' ' -f1)"
-          recorded="$$(psql -v ON_ERROR_STOP=1 -h db -U postgres -d postgres -Atc \
+          recorded="$$(psql -v ON_ERROR_STOP=1 -h db -U supabase_admin -d postgres -Atc \
             "SELECT checksum FROM public.midas_schema_migrations WHERE filename = '$$filename'")"
           if [[ -n "$$recorded" ]]; then
             [[ "$$recorded" == "$$checksum" ]] || { echo "migration checksum mismatch: $$filename" >&2; exit 1; }
             continue
           fi
-          psql -v ON_ERROR_STOP=1 --single-transaction -h db -U postgres -d postgres -f "$$migration"
-          psql -v ON_ERROR_STOP=1 -h db -U postgres -d postgres -c \
+          psql -v ON_ERROR_STOP=1 --single-transaction -h db -U supabase_admin -d postgres -f "$$migration"
+          psql -v ON_ERROR_STOP=1 -h db -U supabase_admin -d postgres -c \
             "INSERT INTO public.midas_schema_migrations(filename,checksum) VALUES ('$$filename','$$checksum')"
         done
-        psql -v ON_ERROR_STOP=1 -h db -U postgres -d postgres <<'SQL'
+        psql -v ON_ERROR_STOP=1 -h db -U supabase_admin -d postgres <<'SQL'
         UPDATE public.system_settings
         SET trading_halted = true,
             halted_reason = 'Production initial safety lock',
