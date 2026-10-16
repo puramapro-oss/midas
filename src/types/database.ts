@@ -26,6 +26,8 @@ export interface Profile {
   notification_email: boolean;
   notification_push: boolean;
   notification_sms: boolean;
+  notifications_email_daily?: boolean;
+  notifications_push?: boolean;
   login_count: number;
   total_messages_sent: number;
   total_tokens_used: number;

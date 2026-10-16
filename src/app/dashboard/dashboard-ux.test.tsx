@@ -67,6 +67,23 @@ describe('chat — confirmation et saisie',()=>{
 });
 
 describe('paramètres — sauvegarde réelle et identité',()=>{
+  it('hydrate et sauvegarde les colonnes de notification réellement présentes en production', async () => {
+    mocks.auth.profile = Object.assign({}, mocks.auth.profile, { notifications_email_daily: true, notifications_push: false });
+    mocks.single.mockResolvedValue({ data: { id: 'alice' }, error: null });
+    await mount(<SettingsPage />);
+    await act(async () => {
+      const tab = [...container.querySelectorAll<HTMLButtonElement>('[role="tab"]')].find(item => item.textContent === 'Notifications');
+      tab!.click();
+    });
+    const switches = [...container.querySelectorAll('[role="switch"]')];
+    expect(switches).toHaveLength(2);
+    expect(switches[0].getAttribute('aria-checked')).toBe('true');
+    expect(switches[1].getAttribute('aria-checked')).toBe('false');
+    expect(text()).toContain('SMS indisponibles');
+    await click('[data-testid="settings-save-button"]');
+    expect(mocks.update).toHaveBeenCalledWith({ notifications_email_daily: true, notifications_push: false });
+    expect(mocks.success).toHaveBeenCalledTimes(1);
+  });
   it('une erreur ou une absence de ligne confirmée préserve le nom sans toast succès',async()=>{
     mocks.single.mockResolvedValue({data:null,error:null});await mount(<SettingsPage/>);await input('[data-testid="settings-name-input"]','Nom très long '.repeat(12));await click('[data-testid="settings-save-button"]');expect(text()).toContain('non confirmé');expect((container.querySelector('[data-testid="settings-name-input"]') as HTMLInputElement).value).toContain('Nom très long');expect(mocks.success).not.toHaveBeenCalled();expect(mocks.update).toHaveBeenCalledWith({full_name:'Nom très long '.repeat(12).trim()});
   });

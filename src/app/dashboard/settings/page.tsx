@@ -89,7 +89,6 @@ function SettingsSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
   // Notifications state (seuls les canaux ont une colonne DB réelle)
   const [notifEmail, setNotifEmail] = useState(true);
   const [notifPush, setNotifPush] = useState(true);
-  const [notifSms, setNotifSms] = useState(false);
 
   // Interface state (local uniquement)
   const [timezone, setTimezone] = useState(DEFAULT_LOCAL_PREFS.timezone);
@@ -106,9 +105,8 @@ function SettingsSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
       hydrated.current = true;
       if (profile) {
         setFullName(profile.full_name ?? '');
-        setNotifEmail(Boolean(profile.notification_email));
-        setNotifPush(Boolean(profile.notification_push));
-        setNotifSms(Boolean(profile.notification_sms));
+        setNotifEmail(profile.notifications_email_daily === true);
+        setNotifPush(profile.notifications_push === true);
       }
       const local = readLocalPrefs(user.id);
       setDefaultSl(local.defaultSl);
@@ -134,7 +132,7 @@ function SettingsSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
     try {
       if (activeTab !== 'interface') {
         const changes = activeTab === 'profil' ? { full_name: fullName.trim() } : {
-          notification_email: notifEmail, notification_push: notifPush, notification_sms: notifSms,
+          notifications_email_daily: notifEmail, notifications_push: notifPush,
         };
         const { data, error } = await createClient().from('profiles').update(changes).eq('id', user.id).select('id').single();
         if (!mounted.current) return;
@@ -179,8 +177,6 @@ function SettingsSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
             setNotifEmail={setNotifEmail}
             notifPush={notifPush}
             setNotifPush={setNotifPush}
-            notifSms={notifSms}
-            setNotifSms={setNotifSms}
           />
         );
       case 'interface':
