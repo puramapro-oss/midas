@@ -30,6 +30,10 @@ export interface RiskContext {
   withdrawalsEnabled: boolean;
   credentialProvider: LiveProvider;
   quantityMultiplier: number;
+  /** Signed local position for the requested provider/symbol. Zero means no position. */
+  positionSignedQuantity: number;
+  /** Provider position id when the provider distinguishes positions from orders. */
+  providerPositionId?: string;
   currentExposure: number;
   dailyLoss: number;
   openPositions: number;
@@ -41,6 +45,7 @@ export interface RiskContext {
 
 export interface ProviderReceipt {
   providerOrderId?: string;
+  providerPositionId?: string;
   clientOrderId: string;
   status: 'submitted' | 'open' | 'partially_filled' | 'filled' | 'rejected' | 'canceled' | 'unknown';
   filledQuantity?: number;

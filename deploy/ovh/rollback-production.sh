@@ -35,6 +35,14 @@ if docker compose \
 else
   docker rm -f purama-midas-live-worker >/dev/null 2>&1 || true
 fi
+if docker compose \
+  --env-file /opt/purama/apps/midas/runtime/.env \
+  -f "$RELEASE_ROOT/source/deploy/ovh/compose.yaml" \
+  config --services | grep -qx analysis-worker; then
+  services+=(analysis-worker)
+else
+  docker rm -f purama-midas-analysis-worker >/dev/null 2>&1 || true
+fi
 docker compose \
   --env-file /opt/purama/apps/midas/runtime/.env \
   -f "$RELEASE_ROOT/source/deploy/ovh/compose.yaml" \
@@ -43,5 +51,8 @@ docker compose \
 docker inspect --format '{{.State.Health.Status}}' purama-midas | grep -qx healthy
 if [[ " ${services[*]} " == *" live-worker "* ]]; then
   docker inspect --format '{{.State.Health.Status}}' purama-midas-live-worker | grep -qx healthy
+fi
+if [[ " ${services[*]} " == *" analysis-worker "* ]]; then
+  docker inspect --format '{{.State.Health.Status}}' purama-midas-analysis-worker | grep -qx healthy
 fi
 printf 'ROLLBACK_OK sha=%s live=false\n' "$IMAGE_TAG"

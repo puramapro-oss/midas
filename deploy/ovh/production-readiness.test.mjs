@@ -7,7 +7,8 @@ const staging = await readFile(new URL('./compose.staging.yaml', import.meta.url
 const supabase = await readFile(new URL('./supabase.production.yaml', import.meta.url), 'utf8')
 const app = compose.slice(compose.indexOf('  app:'), compose.indexOf('\n  valkey:\n'))
 const watchdog = compose.slice(compose.indexOf('  watchdog:'), compose.indexOf('\n  live-worker:\n'))
-const liveWorker = compose.slice(compose.indexOf('  live-worker:'), compose.indexOf('\nnetworks:'))
+const liveWorker = compose.slice(compose.indexOf('  live-worker:'), compose.indexOf('\n  analysis-worker:'))
+const analysisWorker = compose.slice(compose.indexOf('  analysis-worker:'), compose.indexOf('\nnetworks:'))
 const preflight = await readFile(new URL('./production-preflight.sh', import.meta.url), 'utf8')
 const rollback = await readFile(new URL('./rollback-production.sh', import.meta.url), 'utf8')
 
@@ -30,6 +31,10 @@ test('production remains fail-closed and requires provider-specific server ceili
   assert.match(liveWorker, /LIVE_TRADING_ENABLED: "false"/)
   assert.match(liveWorker, /MIDAS_D2_DECISION: "A"/)
   assert.match(liveWorker, /NIYAMA_LIVE_EXECUTION: "DENIED"/)
+  assert.match(analysisWorker, /LIVE_TRADING_ENABLED: "false"/)
+  assert.match(analysisWorker, /MIDAS_D2_DECISION: "A"/)
+  assert.match(analysisWorker, /NIYAMA_LIVE_EXECUTION: "DENIED"/)
+  assert.match(analysisWorker, /\/api\/cron\/deep-analysis|analysis-worker\.mjs/)
 
   for (const provider of ['KRAKEN', 'VANTAGE']) {
     for (const suffix of riskSuffixes) {

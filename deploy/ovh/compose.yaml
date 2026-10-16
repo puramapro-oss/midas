@@ -205,6 +205,45 @@ services:
         max-size: "5m"
         max-file: "3"
 
+  analysis-worker:
+    image: purama-midas:${MIDAS_IMAGE_TAG:-local}
+    container_name: purama-midas-analysis-worker
+    command: ["node", "/app/analysis-worker.mjs"]
+    env_file:
+      - /opt/purama/apps/midas/runtime/.env
+    environment:
+      LIVE_TRADING_ENABLED: "false"
+      MIDAS_D2_DECISION: "A"
+      NIYAMA_LIVE_EXECUTION: "DENIED"
+      MIDAS_ANALYSIS_WORKER_BASE_URL: http://app:3000
+      MIDAS_ANALYSIS_WORKER_INTERVAL_MS: "900000"
+      MIDAS_ANALYSIS_WORKER_TIMEOUT_MS: "120000"
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=16m
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 64
+    mem_limit: 256m
+    cpus: "0.50"
+    depends_on:
+      app:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "const f=require('node:fs');try{const age=Date.now()-Date.parse(f.readFileSync('/tmp/midas-analysis-worker.heartbeat','utf8'));process.exit(Number.isFinite(age)&&age<1800000?0:1)}catch{process.exit(1)}"]
+      interval: 60s
+      timeout: 5s
+      start_period: 180s
+      retries: 3
+    networks:
+      - edge
+    logging:
+      driver: local
+      options:
+        max-size: "5m"
+        max-file: "3"
+
 networks:
   edge:
     external: true

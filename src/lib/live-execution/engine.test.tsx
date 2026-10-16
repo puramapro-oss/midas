@@ -8,7 +8,8 @@ const intent: LiveExecutionIntent = { idempotencyKey: 'intent-00000001', ownerId
   provider: 'kraken', symbol: 'BTC/USD', side: 'buy', type: 'limit', quantity: 0.01, limitPrice: 50_000,
   stopLoss: 49_000, takeProfit: 52_000, expectedPrice: 50_000 };
 const risk: RiskContext = { now: 10_000, marketObservedAt: 9_900, killSwitch: 'clear', killSwitchObservedAt: 9_900,
-  tradingPermission: 'enabled', userEmergencyStop: false, withdrawalsEnabled: false, credentialProvider: 'kraken', quantityMultiplier: 1, currentExposure: 0,
+  tradingPermission: 'enabled', userEmergencyStop: false, withdrawalsEnabled: false, credentialProvider: 'kraken', quantityMultiplier: 1,
+  positionSignedQuantity: 0, currentExposure: 0,
   dailyLoss: 0, openPositions: 0, observedSpreadBps: 4, estimatedSlippageBps: 5,
   limits: { maxOrderNotional: 1_000, maxExposure: 2_000, maxDailyLoss: 200, maxOpenPositions: 3, maxLeverage: 1,
     maxDataAgeMs: 1_000, maxSpreadBps: 10, maxSlippageBps: 10 } };
@@ -85,6 +86,28 @@ describe('live execution fail-closed kernel', () => {
     const result = await executeLiveIntent({ intent: { ...intent, leverage: 2 }, risk, ledger: ledger(),
       adapter: { submit, reconcile: vi.fn() }, environment: allowed });
     expect(result.reason).toBe('MAX_LEVERAGE_EXCEEDED'); expect(submit).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    [{ positionSignedQuantity: 0 }, 'POSITION_NOT_FOUND'],
+    [{ positionSignedQuantity: 0.01 }, 'CLOSE_SIDE_NOT_REDUCING'],
+    [{ positionSignedQuantity: -0.005 }, 'CLOSE_QUANTITY_EXCEEDS_POSITION'],
+  ])('rejects a non-reducing close before provider access', async (change, reason) => {
+    const closeIntent = { ...intent, operation: 'close' as const, stopLoss: 0, takeProfit: 0 };
+    const submit = vi.fn();
+    const result = await executeLiveIntent({ intent: closeIntent, risk: { ...risk, ...change },
+      ledger: ledger(), adapter: { submit, reconcile: vi.fn() }, environment: allowed });
+    expect(result.reason).toBe(reason); expect(submit).not.toHaveBeenCalled();
+  });
+
+  it('permits a verified risk-reducing close even when opening exposure and loss ceilings are reached', async () => {
+    const closeIntent = { ...intent, operation: 'close' as const, stopLoss: 0, takeProfit: 0 };
+    const submit = vi.fn().mockResolvedValue({ providerOrderId: 'K-close', clientOrderId: intent.idempotencyKey,
+      status: 'filled', filledQuantity: 0.01, averagePrice: 50_000, fees: 1, observedAt: 10_001 });
+    const result = await executeLiveIntent({ intent: closeIntent,
+      risk: { ...risk, positionSignedQuantity: -0.01, currentExposure: 9_999, dailyLoss: 9_999, openPositions: 9 },
+      ledger: ledger(), adapter: { submit, reconcile: vi.fn() }, environment: allowed });
+    expect(result.state).toBe('confirmed'); expect(submit).toHaveBeenCalledOnce();
   });
 
   it('never resubmits a duplicate uncertain intent and reconciles it instead', async () => {
@@ -212,6 +235,17 @@ describe('provider execution adapters with injected transports', () => {
     expect(trade).toHaveBeenCalledWith(expect.objectContaining({ actionType: 'ORDER_TYPE_BUY_LIMIT', symbol: 'EURUSD',
       stopLoss: 49_000, takeProfit: 52_000, comment: intent.idempotencyKey }));
     expect(receipt).toMatchObject({ providerOrderId: 'M-1', status: 'open' });
+  });
+
+  it('keeps MetaApi order and position identifiers distinct', async () => {
+    const adapter = new MetaApiExecutionAdapter({ trade: vi.fn(), readOrder: vi.fn().mockResolvedValue({
+      orderId: 'M-order', positionId: 'M-position', stringCode: 'TRADE_RETCODE_DONE', filledVolume: 0.01,
+      openPrice: 1.12, commission: -0.2,
+    }) });
+    await expect(adapter.reconcile({ intent: { ...intent, provider: 'metaapi' }, state: 'submitted',
+      providerOrderId: 'M-order', updatedAt: 10_000 })).resolves.toMatchObject({
+      providerOrderId: 'M-order', providerPositionId: 'M-position', status: 'filled',
+    });
   });
 
   it('cancels Kraken and MetaApi orders only by their reconciled provider id', async () => {

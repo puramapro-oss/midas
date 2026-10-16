@@ -11,7 +11,8 @@ export function assertLiveRisk(intent: LiveExecutionIntent, risk: RiskContext): 
   if (risk.now - risk.marketObservedAt > risk.limits.maxDataAgeMs) throw new Error('MARKET_DATA_STALE');
   const leverage = intent.leverage ?? 1;
   const numbers = [intent.quantity, leverage, intent.expectedPrice, intent.stopLoss, intent.takeProfit,
-    risk.quantityMultiplier, risk.currentExposure, risk.dailyLoss, risk.observedSpreadBps, risk.estimatedSlippageBps,
+    risk.quantityMultiplier, Math.abs(risk.positionSignedQuantity), risk.currentExposure, risk.dailyLoss,
+    risk.observedSpreadBps, risk.estimatedSlippageBps,
     ...Object.values(risk.limits)];
   if (numbers.some(value => !Number.isFinite(value) || value < 0) || intent.quantity <= 0 || leverage <= 0 || intent.expectedPrice <= 0) {
     throw new Error('INVALID_RISK_INPUT');
@@ -30,6 +31,19 @@ export function assertLiveRisk(intent: LiveExecutionIntent, risk: RiskContext): 
   if (intent.operation === 'close' && intent.provider === 'metaapi' &&
       (!intent.providerPositionId || !/^[A-Za-z0-9._:-]{1,128}$/.test(intent.providerPositionId))) {
     throw new Error('POSITION_ID_REQUIRED');
+  }
+  if (intent.operation === 'close') {
+    if (risk.positionSignedQuantity === 0) throw new Error('POSITION_NOT_FOUND');
+    const reducingSide = risk.positionSignedQuantity > 0 ? 'sell' : 'buy';
+    if (intent.side !== reducingSide) throw new Error('CLOSE_SIDE_NOT_REDUCING');
+    const positionQuantity = Math.abs(risk.positionSignedQuantity);
+    if (intent.quantity > positionQuantity) throw new Error('CLOSE_QUANTITY_EXCEEDS_POSITION');
+    if (intent.provider === 'metaapi' && risk.providerPositionId !== intent.providerPositionId) {
+      throw new Error('POSITION_ID_MISMATCH');
+    }
+    if (intent.closeMode === 'full' && intent.quantity !== positionQuantity) throw new Error('FULL_CLOSE_QUANTITY_MISMATCH');
+    if (intent.closeMode === 'partial' && intent.quantity >= positionQuantity) throw new Error('PARTIAL_CLOSE_QUANTITY_INVALID');
+    return;
   }
   const notional = intent.quantity * risk.quantityMultiplier * intent.expectedPrice;
   if (leverage > risk.limits.maxLeverage) throw new Error('MAX_LEVERAGE_EXCEEDED');

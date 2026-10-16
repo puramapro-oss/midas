@@ -65,6 +65,7 @@ function metaApiReceipt(raw: unknown, clientOrderId: string): ProviderReceipt {
   const observed = typeof value?.time === 'number' ? value.time :
     typeof value?.doneTime === 'string' && Number.isFinite(Date.parse(value.doneTime)) ? Date.parse(value.doneTime) : Date.now();
   return { providerOrderId: providerOrderId === undefined ? undefined : String(providerOrderId), clientOrderId, status,
+    providerPositionId: value?.positionId === undefined ? undefined : String(value.positionId),
     filledQuantity: filled,
     averagePrice: typeof value?.openPrice === 'number' ? value.openPrice : undefined,
     fees: typeof value?.commission === 'number' ? Math.abs(value.commission) : undefined,

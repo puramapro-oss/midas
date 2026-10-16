@@ -46,7 +46,7 @@ export async function loadServerLiveAdmission(ownerId: string, request: IntentRe
     one<{ trading_halted: boolean; updated_at: string }>(root.from('system_settings').select('trading_halted,updated_at').eq('id', 1).single(), 'KILL_SWITCH'),
     midas.from('subscriptions').select('id').eq('user_id', ownerId).eq('app_id', 'midas').eq('status', 'active').limit(1),
     midas.from('legal_acceptances').select('doc_type').eq('user_id', ownerId).in('doc_type', ['cgu', 'cgv', 'confidentialite']),
-    midas.from('live_positions').select('symbol,signed_quantity,average_entry').eq('user_id', ownerId).eq('provider', request.provider),
+    midas.from('live_positions').select('symbol,signed_quantity,average_entry,provider_position_id').eq('user_id', ownerId).eq('provider', request.provider),
     midas.from('live_daily_risk').select('realized_pnl,fees').eq('user_id', ownerId).eq('provider', request.provider)
       .eq('risk_day', new Date().toISOString().slice(0, 10)).maybeSingle(),
   ]);
@@ -67,6 +67,10 @@ export async function loadServerLiveAdmission(ownerId: string, request: IntentRe
     maxSlippageBps: finite(riskSettings.max_slippage_bps, 'MAX_SLIPPAGE'),
   };
   const positionRows = positions.data ?? [];
+  const requestedPosition = positionRows.find(row => String((row as Record<string, unknown>).symbol) === request.symbol) as
+    Record<string, unknown> | undefined;
+  const positionSignedQuantity = requestedPosition ? signedFinite(requestedPosition.signed_quantity, 'POSITION_QUANTITY') : 0;
+  const providerPositionId = typeof requestedPosition?.provider_position_id === 'string' ? requestedPosition.provider_position_id : undefined;
   let currentExposure = 0;
   const daily = dailyRisk.data as { realized_pnl?: unknown; fees?: unknown } | null;
   const dailyLoss = Math.max(0, -(signedFinite(daily?.realized_pnl ?? 0, 'DAILY_PNL') - finite(daily?.fees ?? 0, 'DAILY_FEES')));
@@ -117,7 +121,7 @@ export async function loadServerLiveAdmission(ownerId: string, request: IntentRe
       const value = row as Record<string, unknown>;
       const positionTicker = await exchange.fetchTicker(String(value.symbol));
       const last = finite(positionTicker.last, 'KRAKEN_POSITION_PRICE');
-      return Math.abs(finite(value.signed_quantity, 'POSITION_QUANTITY')) * Math.max(last, finite(value.average_entry, 'POSITION_ENTRY'));
+      return Math.abs(signedFinite(value.signed_quantity, 'POSITION_QUANTITY')) * Math.max(last, finite(value.average_entry, 'POSITION_ENTRY'));
     }));
     currentExposure = exposures.reduce((sum, value) => sum + value, 0);
     adapter = new KrakenExecutionAdapter(exchange);
@@ -145,7 +149,7 @@ export async function loadServerLiveAdmission(ownerId: string, request: IntentRe
         connector.getMarketSnapshot(symbol), connector.getLiveSymbolSpecification(symbol),
       ]);
       if (positionSpecification.profitCurrency !== account.currency) throw new Error('METAAPI_POSITION_RISK_CURRENCY_UNSUPPORTED');
-      return Math.abs(finite(value.signed_quantity, 'POSITION_QUANTITY')) * positionSpecification.contractSize *
+      return Math.abs(signedFinite(value.signed_quantity, 'POSITION_QUANTITY')) * positionSpecification.contractSize *
         Math.max(snapshot.last, finite(value.average_entry, 'POSITION_ENTRY'));
     }));
     currentExposure = exposures.reduce((sum, value) => sum + value, 0);
@@ -160,6 +164,7 @@ export async function loadServerLiveAdmission(ownerId: string, request: IntentRe
     permissions, risk: { now, marketObservedAt, killSwitch: killSwitch.trading_halted ? 'armed' : 'clear',
       killSwitchObservedAt: Date.parse(killSwitch.updated_at), tradingPermission, userEmergencyStop: riskSettings.emergency_stop !== false,
       withdrawalsEnabled, credentialProvider: request.provider, quantityMultiplier, currentExposure, dailyLoss,
+      positionSignedQuantity, providerPositionId,
       openPositions: positionRows.length, observedSpreadBps, estimatedSlippageBps, limits },
     ledger: new PostgresLiveExecutionLedger(midas, authorization.broker_connection_id), adapter, close };
 }
