@@ -8,15 +8,29 @@ function ledgerKey(intent: LiveExecutionIntent): string {
   return [intent.ownerId, intent.provider, intent.idempotencyKey].map(encodeURIComponent).join(':');
 }
 
-function completeFinalReceipt(receipt: ProviderReceipt): boolean {
+function completeFinalReceipt(receipt: ProviderReceipt, requestedQuantity: number): boolean {
   if (!receipt.providerOrderId || receipt.clientOrderId.length < 8 || !Number.isFinite(receipt.observedAt)) return false;
-  if (receipt.status === 'filled') return Number.isFinite(receipt.filledQuantity) && (receipt.filledQuantity ?? 0) > 0 &&
+  if (receipt.status === 'filled') return Number.isFinite(receipt.filledQuantity) &&
+    Math.abs((receipt.filledQuantity ?? 0) - requestedQuantity) <= Math.max(requestedQuantity * 1e-9, 1e-12) &&
     Number.isFinite(receipt.averagePrice) && (receipt.averagePrice ?? 0) > 0 && Number.isFinite(receipt.fees) && (receipt.fees ?? -1) >= 0;
   return receipt.status === 'rejected' || receipt.status === 'canceled';
 }
 
-async function persistObservation(ledger: LiveExecutionLedger, key: string, receipt: ProviderReceipt): Promise<ExecutionResult> {
-  if (completeFinalReceipt(receipt)) {
+function validObservedFill(receipt: ProviderReceipt, requestedQuantity: number): boolean {
+  if (receipt.filledQuantity === undefined || receipt.filledQuantity === 0) return true;
+  const quantityMatches = Math.abs(receipt.filledQuantity - requestedQuantity) <= Math.max(requestedQuantity * 1e-9, 1e-12);
+  return (receipt.status !== 'filled' || quantityMatches) && Number.isFinite(receipt.filledQuantity) && receipt.filledQuantity > 0 &&
+    receipt.filledQuantity <= requestedQuantity && Number.isFinite(receipt.averagePrice) &&
+    (receipt.averagePrice ?? 0) > 0 && (receipt.fees === undefined || (Number.isFinite(receipt.fees) && receipt.fees >= 0));
+}
+
+async function persistObservation(ledger: LiveExecutionLedger, key: string, receipt: ProviderReceipt,
+  requestedQuantity: number): Promise<ExecutionResult> {
+  if (!validObservedFill(receipt, requestedQuantity)) {
+    await ledger.mark(key, 'unknown', receipt);
+    return { state: 'unknown', receipt, replayed: false, reason: 'INVALID_PROVIDER_FILL' };
+  }
+  if (completeFinalReceipt(receipt, requestedQuantity)) {
     const state = receipt.status === 'filled' ? 'confirmed' : receipt.status === 'rejected' ? 'rejected' : 'canceled';
     await ledger.mark(key, state, receipt);
     return { state, receipt, replayed: false };
@@ -30,7 +44,7 @@ async function persistObservation(ledger: LiveExecutionLedger, key: string, rece
 async function reconcileOnly(record: LiveExecutionRecord, durableKey: string, ledger: LiveExecutionLedger,
   adapter: LiveExecutionAdapter): Promise<ExecutionResult> {
   try {
-    const result = await persistObservation(ledger, durableKey, await adapter.reconcile(record));
+    const result = await persistObservation(ledger, durableKey, await adapter.reconcile(record), record.intent.quantity);
     return { ...result, replayed: true };
   } catch {
     await ledger.mark(durableKey, 'unknown');
@@ -76,7 +90,7 @@ export async function executeLiveIntent(input: {
 
   try {
     const receipt = await input.adapter.submit(input.intent);
-    const submitted = await persistObservation(input.ledger, durableKey, receipt);
+    const submitted = await persistObservation(input.ledger, durableKey, receipt, input.intent.quantity);
     if (submitted.state === 'confirmed' || submitted.state === 'rejected' || submitted.state === 'canceled') return submitted;
     return reconcileOnly({ ...prepared.record, state: submitted.state, receipt, providerOrderId: receipt.providerOrderId },
       durableKey, input.ledger, input.adapter);

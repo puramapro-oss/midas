@@ -183,6 +183,28 @@ describe('provider execution adapters with injected transports', () => {
     expect(receipt).toMatchObject({ providerOrderId: 'K-1', status: 'filled', filledQuantity: 0.01 });
   });
 
+  it('maps an open Kraken order with a cumulative fill as partially filled', async () => {
+    const adapter = new KrakenExecutionAdapter({ createOrder: vi.fn(),
+      fetchOrder: vi.fn().mockResolvedValue({ id: 'K-1', clientOrderId: intent.idempotencyKey, status: 'open',
+        filled: 0.004, average: 50_000, fee: { cost: 0.4 }, timestamp: 10_001 }), cancelOrder: vi.fn() });
+    const receipt = await adapter.reconcile({ intent, state: 'submitted', providerOrderId: 'K-1', updatedAt: 10_000 });
+    expect(receipt).toMatchObject({ status: 'partially_filled', filledQuantity: 0.004 });
+  });
+
+  it('does not confirm a provider filled status with a short cumulative quantity', async () => {
+    const store = ledger();
+    const result = await executeLiveIntent({ intent, risk, ledger: store, adapter: {
+      submit: vi.fn().mockResolvedValue({ providerOrderId: 'K-1', clientOrderId: intent.idempotencyKey,
+        status: 'filled', filledQuantity: 0.004, averagePrice: 50_000, fees: 0.4, observedAt: 10_001 }),
+      reconcile: vi.fn().mockResolvedValue({ providerOrderId: 'K-1', clientOrderId: intent.idempotencyKey,
+        status: 'filled', filledQuantity: 0.004, averagePrice: 50_000, fees: 0.4, observedAt: 10_002 }),
+    }, environment: allowed });
+    expect(result.state).toBe('unknown');
+    expect(result.reason).toBe('INVALID_PROVIDER_FILL');
+    expect(store.mark).not.toHaveBeenCalledWith(expect.any(String), 'confirmed', expect.any(Object));
+    expect(store.mark).toHaveBeenCalledWith('owner-a:kraken:intent-00000001', 'unknown', expect.any(Object));
+  });
+
   it('maps MetaApi protections and preserves unknown incomplete results', async () => {
     const trade = vi.fn().mockResolvedValue({ stringCode: 'TRADE_RETCODE_PLACED', orderId: 'M-1' });
     const adapter = new MetaApiExecutionAdapter({ trade, readOrder: vi.fn() });

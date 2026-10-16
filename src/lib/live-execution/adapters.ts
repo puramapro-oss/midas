@@ -14,10 +14,12 @@ function krakenReceipt(raw: unknown, fallbackClientId: string): ProviderReceipt 
   const order = raw as RawOrder;
   const statusMap: Record<string, ProviderReceipt['status']> = { open: 'open', closed: 'filled', canceled: 'canceled',
     cancelled: 'canceled', rejected: 'rejected', expired: 'canceled' };
+  const filledQuantity = typeof order?.filled === 'number' ? order.filled : undefined;
+  const mappedStatus = statusMap[String(order?.status)] ?? 'unknown';
   return { providerOrderId: typeof order?.id === 'string' ? order.id : undefined,
     clientOrderId: typeof order?.clientOrderId === 'string' ? order.clientOrderId : fallbackClientId,
-    status: statusMap[String(order?.status)] ?? 'unknown',
-    filledQuantity: typeof order?.filled === 'number' ? order.filled : undefined,
+    status: mappedStatus === 'open' && (filledQuantity ?? 0) > 0 ? 'partially_filled' : mappedStatus,
+    filledQuantity,
     averagePrice: typeof order?.average === 'number' ? order.average : typeof order?.price === 'number' ? order.price : undefined,
     fees: typeof order?.fee?.cost === 'number' ? order.fee.cost : undefined,
     observedAt: typeof order?.timestamp === 'number' ? order.timestamp : Date.now() };
