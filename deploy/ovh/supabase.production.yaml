@@ -248,8 +248,8 @@ services:
 
 networks:
   production:
+    external: true
     name: purama-midas-supabase-production
-    driver: bridge
   edge:
     external: true
     name: supabase_default

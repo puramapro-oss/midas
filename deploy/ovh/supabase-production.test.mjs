@@ -13,6 +13,7 @@ test('production Supabase owns distinct containers, network, volumes and loopbac
     'realtime-dev.supabase-realtime-midas-production',
     'purama-midas-supabase-kong-production',
   ]) assert.ok(compose.includes(`container_name: ${name}`), name)
+  assert.match(compose, /production:\n\s+external: true\n\s+name: purama-midas-supabase-production/)
   assert.match(compose, /name: purama-midas-supabase-production/)
   assert.match(compose, /name: purama-midas-supabase-db-production/)
   assert.match(compose, /name: purama-midas-supabase-db-config-production/)
