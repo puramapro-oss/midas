@@ -17,6 +17,24 @@ const bodySchema = z.object({
   docType: z.enum(['mentions', 'cgu', 'cgv', 'confidentialite']),
 });
 
+export async function GET() {
+  const headers = { 'Cache-Control': 'private, no-store' };
+  try {
+    const supabase = await createClient();
+    const { data: { user }, error: authError } = await supabase.auth.getUser();
+    if (authError || !user) return NextResponse.json({ error: 'Connexion requise.' }, { status: 401, headers });
+    const { data, error } = await getLegalServiceClient().from('legal_acceptances')
+      .select('doc_type,version').eq('user_id', user.id);
+    if (error) return NextResponse.json({ error: 'Acceptations indisponibles.' }, { status: 503, headers });
+    const required = ['cgu', 'cgv', 'confidentialite'] as const;
+    const pendingDocs = required.filter(doc => !(data ?? []).some(row =>
+      row.doc_type === doc && row.version === CURRENT_LEGAL_VERSIONS[doc]));
+    return NextResponse.json({ pendingDocs }, { headers });
+  } catch {
+    return NextResponse.json({ error: 'Acceptations indisponibles.' }, { status: 503, headers });
+  }
+}
+
 export async function POST(req: NextRequest) {
   try {
     const supabase = await createClient();

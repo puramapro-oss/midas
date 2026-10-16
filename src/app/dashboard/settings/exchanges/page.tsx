@@ -4,6 +4,7 @@ import { FormEvent, useCallback, useEffect, useState } from 'react';
 import { ArrowLeft, KeyRound, RefreshCw, ShieldCheck, Trash2 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { VantageStatusPanel } from '@/components/brokers/VantageStatusPanel';
+import { LegalConsentPanel } from '@/components/brokers/LegalConsentPanel';
 
 type Connection = {
   id: string;
@@ -184,6 +185,7 @@ export default function ExchangesSettingsPage() {
         </div> : null}
       </section>
 
+      <LegalConsentPanel />
       <VantageStatusPanel />
 
       <form onSubmit={submit} className="space-y-5 rounded-2xl border border-white/10 bg-white/[0.03] p-5">
