@@ -122,7 +122,12 @@ export async function analyzeSentiment(pair: string): Promise<AgentResult> {
   }
 
   // cryptocurrency.cv — headlines brutes (pas de score natif, voir constants)
-  const fcnItems = fcnResult.status === 'fulfilled' && Array.isArray(fcnResult.value) ? fcnResult.value.filter(item => typeof item?.title === 'string' && item.title.trim()) : [];
+  const observedAt = Date.now();
+  const fcnItems = fcnResult.status === 'fulfilled' && Array.isArray(fcnResult.value) ? fcnResult.value.filter(item => {
+    const publishedAt = Date.parse(item?.publishedAt);
+    return typeof item?.title === 'string' && item.title.trim() && Number.isFinite(publishedAt) &&
+      publishedAt <= observedAt && observedAt - publishedAt <= 7 * 86400_000;
+  }) : [];
   const collectedAt = new Date().toISOString();
   const observations = fcnItems.slice(0, 15).map(i => ({ title: i.title.slice(0, 2000), source: i.source ?? null, url: i.link ?? null, publishedAt: i.publishedAt ?? null }));
   const headlines = observations.map(i => i.title);
@@ -136,12 +141,14 @@ export async function analyzeSentiment(pair: string): Promise<AgentResult> {
   // Reddit
   const redditPosts = redditResult.status === 'fulfilled' && Array.isArray(redditResult.value) ? redditResult.value : [];
   const redditSent = analyzeRedditSentiment(redditPosts);
-  const redditScore = typeof redditSent.score === 'number' && Number.isFinite(redditSent.score) ? Math.max(-1, Math.min(1, redditSent.score)) : 0;
+  const redditAvailable = redditPosts.length > 0 && Number.isFinite(redditSent.score) && Math.abs(redditSent.score) <= 1;
+  const redditScore = redditAvailable ? redditSent.score : 0;
 
   // YouTube
   const ytVideos = youtubeResult.status === 'fulfilled' && Array.isArray(youtubeResult.value) ? youtubeResult.value : [];
   const ytSent = analyzeYouTubeSentiment(ytVideos);
-  const ytScore = typeof ytSent.score === 'number' && Number.isFinite(ytSent.score) ? Math.max(-1, Math.min(1, ytSent.score)) : 0;
+  const ytAvailable = ytVideos.length > 0 && Number.isFinite(ytSent.score) && Math.abs(ytSent.score) <= 1;
+  const ytScore = ytAvailable ? ytSent.score : 0;
 
   // Google Trends FOMO
   const trends = trendsResult.status === 'fulfilled' && trendsResult.value && typeof trendsResult.value.fomoIndex === 'number' &&
@@ -178,7 +185,7 @@ export async function analyzeSentiment(pair: string): Promise<AgentResult> {
   const claudeActualWeight = claudeAnalysis ? W_CLAUDE : 0;
 
   const weights = { fearGreed: fearGreedAvailable ? W_FEAR_GREED : 0, news: newsApi ? W_NEWSAPI : 0,
-    reddit: redditPosts.length ? W_REDDIT : 0, youtube: ytVideos.length ? W_YOUTUBE : 0, trends: trends ? W_TRENDS : 0 };
+    reddit: redditAvailable ? W_REDDIT : 0, youtube: ytAvailable ? W_YOUTUBE : 0, trends: trends ? W_TRENDS : 0 };
   const totalWeight = Object.values(weights).reduce((sum, weight) => sum + weight, 0) + claudeActualWeight;
 
   const compositeScore =
@@ -195,7 +202,8 @@ export async function analyzeSentiment(pair: string): Promise<AgentResult> {
   // Confidence
   const baseConfidence = claudeAnalysis?.confidence ?? 0.4;
   const dataQuality = headlines.length > 5 ? 1.0 : headlines.length > 0 ? 0.7 : 0.3;
-  const anySourceAvailable = fearGreedAvailable || Boolean(newsApi) || redditPosts.length > 0 || ytVideos.length > 0 || Boolean(trends) || headlines.length > 0;
+  // Raw headlines without a scored source or successful interpretation are not a neutral vote.
+  const anySourceAvailable = totalWeight > 0;
   const confidence = anySourceAvailable ? Math.min(0.9, baseConfidence * dataQuality) : 0;
 
   // Signal
@@ -249,15 +257,18 @@ export async function analyzeSentiment(pair: string): Promise<AgentResult> {
     confidence,
     reasoning: reasoningParts.join('\n'),
     data: { ...sentimentData, kind: 'interpretation', observations, collectedAt,
-      availability: anySourceAvailable ? 'available' : 'unavailable',
+      available: anySourceAvailable,
+      availability: anySourceAvailable ? 'partial' : 'unavailable',
+      unavailable_reason: anySourceAvailable ? null : 'no_scored_observations',
+      confidence_kind: 'heuristic_uncalibrated', completion_verified: false,
       model_status: claudeAnalysis ? 'schema_validated_completion_unverified' : 'unavailable_or_not_requested',
       fear_greed_value: fearGreedAvailable ? fearGreedValue : null,
       fear_greed_classification: fearGreedAvailable ? fearGreedClassification : null,
       fear_greed_source_timestamp: fearGreedResult.status === 'fulfilled' ? fearGreedResult.value?.timestamp || null : null,
       source_status: { fear_greed: fearGreedAvailable ? 'available' : 'unavailable',
         newsapi: newsApi ? 'available_bounded_sample' : 'unavailable_or_empty',
-        reddit: redditPosts.length ? 'available_bounded_sample' : 'unavailable_or_empty',
-        youtube: ytVideos.length ? 'available_bounded_sample' : 'unavailable_or_empty',
+        reddit: redditAvailable ? 'available_bounded_sample' : 'unavailable_or_empty',
+        youtube: ytAvailable ? 'available_bounded_sample' : 'unavailable_or_empty',
         trends: trends ? 'available_daily_sample' : 'unavailable', news: headlines.length ? 'available_bounded_sample' : 'unavailable_or_empty' },
       source_failures: Object.fromEntries(Object.entries({ fear_greed: fearGreedResult, newsapi: newsApiResult, reddit: redditResult, youtube: youtubeResult, trends: trendsResult, news: fcnResult })
         .filter(([, result]) => result.status === 'rejected').map(([name, result]) => {

@@ -7,6 +7,7 @@
 import { EMA, ATR } from 'technicalindicators';
 
 import type { AgentResult, Candle, MarketRegime } from '@/lib/agents/types';
+import { candleObservation } from './candle-observation';
 import {
   ATR_PERIOD,
   INDICATOR_WEIGHTS,
@@ -97,7 +98,7 @@ export async function analyzeTechnical(
       score: 0,
       confidence: 0,
       reasoning: `Donnees insuffisantes: ${candles.length} candles fournies, minimum 200 requises`,
-      data: { error: 'insufficient_data', candle_count: candles.length },
+      data: { ...candleObservation(candles, 200), error: 'insufficient_data' },
       timestamp: new Date(),
     };
   }
@@ -207,7 +208,7 @@ export async function analyzeTechnical(
     score: compositeScore,
     confidence,
     reasoning,
-    data: technicalData as unknown as Record<string, unknown>,
+    data: { ...technicalData, ...candleObservation(candles, 200) },
     timestamp: new Date(),
   };
   } catch (error) {
@@ -219,7 +220,7 @@ export async function analyzeTechnical(
       score: 0,
       confidence: 0,
       reasoning: `Erreur interne analyse technique ${pair}: ${errorMsg}`,
-      data: { error: 'internal_error', message: errorMsg },
+      data: { available: false, availability: 'unavailable', unavailable_reason: 'internal_error', error: 'internal_error', message: errorMsg },
       timestamp: new Date(),
     };
   }

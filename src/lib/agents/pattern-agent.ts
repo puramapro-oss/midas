@@ -5,6 +5,7 @@
 // =============================================================================
 
 import type { AgentResult, Candle } from '@/lib/agents/types';
+import { candleObservation } from './candle-observation';
 import { detectAdvancedPatterns, type AdvancedPattern } from '@/lib/analysis/patterns-advanced';
 import type { DetectedPattern, SwingPoint, SupportResistance, PatternData } from '@/lib/types/patterns';
 import { SWING_LOOKBACK, PRICE_TOLERANCE_PCT, MIN_PATTERN_STRENGTH, LEVEL_CLUSTER_PCT } from '@/lib/constants/patterns';
@@ -274,7 +275,7 @@ export async function analyzePatterns(
       score: 0,
       confidence: 0,
       reasoning: `Donnees insuffisantes: ${candles.length} candles fournies, minimum 50 requises`,
-      data: { error: 'insufficient_data', candle_count: candles.length },
+      data: { ...candleObservation(candles, 50), error: 'insufficient_data' },
       timestamp: new Date(),
     };
   }
@@ -296,11 +297,12 @@ export async function analyzePatterns(
 
   // Patterns avancés (brief : H&S, triangles, flags, wedges, cup&handle)
   let advancedPatterns: AdvancedPattern[] = [];
+  let advancedAvailable = true;
   try {
     advancedPatterns = detectAdvancedPatterns(candles);
-  } catch (err) {
+  } catch {
     // If advanced pattern detection fails, continue with basic patterns only
-    console.error('Pattern detection error:', err);
+    advancedAvailable = false;
   }
 
   // Market structure
@@ -376,11 +378,9 @@ export async function analyzePatterns(
 
   return {
     agent_name: 'pattern',
-    signal,
-    score: compositeScore,
-    confidence,
+    signal, score: compositeScore, confidence,
     reasoning: reasoningParts.join('\n'),
-    data: patternData as unknown as Record<string, unknown>,
+    data: { ...patternData, ...candleObservation(candles, 50), advanced_patterns_status: advancedAvailable ? 'available' : 'unavailable' },
     timestamp: new Date(),
   };
 }

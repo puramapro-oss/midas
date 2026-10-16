@@ -162,8 +162,8 @@ test('sentiment-agent: Claude analysis enhances signal', async (t) => {
   t.mock.module('@/lib/data/free-crypto-news', {
     namedExports: {
       fetchFreeCryptoNews: async () => [
-        { title: 'Bitcoin ETF approval imminent', url: 'http://example.com', published_at: new Date().toISOString() },
-        { title: 'Major institution buys BTC', url: 'http://example.com', published_at: new Date().toISOString() },
+        { title: 'Bitcoin ETF approval imminent', url: 'http://example.com', publishedAt: new Date().toISOString() },
+        { title: 'Major institution buys BTC', url: 'http://example.com', publishedAt: new Date().toISOString() },
       ],
       coinToNewsCategory: () => 'bitcoin',
     },
@@ -225,7 +225,7 @@ test('sentiment-agent: Claude unavailable still produces result from other sourc
   t.mock.module('@/lib/data/free-crypto-news', {
     namedExports: {
       fetchFreeCryptoNews: async () => [
-        { title: 'Market concerns grow', url: 'http://example.com', published_at: new Date().toISOString() },
+        { title: 'Market concerns grow', url: 'http://example.com', publishedAt: new Date().toISOString() },
       ],
       coinToNewsCategory: () => 'general',
     },

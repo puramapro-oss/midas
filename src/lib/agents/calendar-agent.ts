@@ -165,7 +165,7 @@ export async function analyzeCalendar(pair: string): Promise<AgentResult> {
       score: 0,
       confidence: 0,
       reasoning: `Source calendrier indisponible pour ${pair}; absence d'événements non démontrée.`,
-      data: { availability: 'unavailable', source: 'coinmarketcal', state, error: 'source_unavailable' },
+      data: { available: false, availability: 'unavailable', unavailable_reason: 'source_unavailable', source: 'coinmarketcal', state, error: 'source_unavailable' },
       timestamp: new Date(),
     };
   }

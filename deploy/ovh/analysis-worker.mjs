@@ -1,4 +1,5 @@
 import { writeFile } from 'node:fs/promises';
+import { summarizeAnalysisCycle } from './analysis-cycle-evidence.mjs';
 
 const baseUrl = process.env.MIDAS_ANALYSIS_WORKER_BASE_URL || 'http://app:3000';
 const intervalMs = Number(process.env.MIDAS_ANALYSIS_WORKER_INTERVAL_MS || 900000);
@@ -28,15 +29,11 @@ async function request(path) {
 async function cycle() {
   const market = await request('/api/cron/analyze-markets');
   const analysis = await request('/api/cron/educational-analysis');
-  if (market.success !== true || !Array.isArray(analysis.decisions) || analysis.decisions.length === 0 ||
-      analysis.decisions.some(decision => !decision || decision.action !== 'hold')) {
-    throw new Error('analysis evidence invalid');
-  }
+  const evidence = summarizeAnalysisCycle(market, analysis);
   const observedAt = new Date().toISOString();
   await writeFile(heartbeatPath, observedAt, { mode: 0o600 });
-  process.stdout.write(`${JSON.stringify({ component: 'midas-analysis-worker', state: 'healthy',
-    marketsAnalyzed: market.analyzed, decisions: analysis.decisions.length,
-    errors: Array.isArray(analysis.errors) ? analysis.errors.length : null, observedAt })}\n`);
+  process.stdout.write(`${JSON.stringify({ component: 'midas-analysis-worker', ...evidence,
+    marketsAnalyzed: market.analyzed, observedAt })}\n`);
 }
 
 while (true) {
