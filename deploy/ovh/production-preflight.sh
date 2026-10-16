@@ -33,6 +33,12 @@ has_supabase_variable() {
   grep -qE "^${name}=.+" "$SUPABASE_SECRET_FILE" 2>/dev/null
 }
 
+supabase_variable_length_is() {
+  local name=$1 expected=$2 value
+  value=$(sed -n "s/^${name}=//p" "$SUPABASE_SECRET_FILE" | tail -n 1)
+  [[ ${#value} -eq $expected ]]
+}
+
 variables_are_distinct() {
   local name=$1 staging_file="$MIDAS_ROOT/staging/runtime/.env"
   local production_value staging_value
@@ -67,6 +73,12 @@ done
 for name in POSTGRES_PASSWORD JWT_SECRET ANON_KEY SERVICE_ROLE_KEY REALTIME_DB_ENC_KEY SECRET_KEY_BASE DASHBOARD_PASSWORD; do
   has_supabase_variable "$name" && pass "supabase-variable:$name" || fail "supabase-variable:$name"
 done
+
+if supabase_variable_length_is REALTIME_DB_ENC_KEY 16; then
+  pass 'supabase-variable-shape:REALTIME_DB_ENC_KEY:16-bytes'
+else
+  fail 'supabase-variable-shape:REALTIME_DB_ENC_KEY:must-be-16-bytes'
+fi
 
 for name in NEXT_PUBLIC_SUPABASE_URL NEXT_PUBLIC_SUPABASE_ANON_KEY SUPABASE_SERVICE_ROLE_KEY CRON_SECRET \
   METAAPI_TOKEN KRAKEN_API_KEY KRAKEN_API_SECRET; do

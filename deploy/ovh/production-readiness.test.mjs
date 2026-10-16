@@ -73,4 +73,5 @@ test('production isolation, persistence and rollback prerequisites stay distinct
     /-n "\$production_value" && \( -z "\$staging_value" \|\| "\$production_value" != "\$staging_value" \)/,
     'a production secret remains separated when staging is intentionally not configured',
   )
+  assert.match(preflight, /supabase_variable_length_is REALTIME_DB_ENC_KEY 16/)
 })
