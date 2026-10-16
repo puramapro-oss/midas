@@ -5,6 +5,7 @@ import test from 'node:test'
 const compose = await readFile(new URL('./supabase.production.yaml', import.meta.url), 'utf8')
 const appCompose = await readFile(new URL('./compose.yaml', import.meta.url), 'utf8')
 const antifraudIdentity = await readFile(new URL('../../supabase/migrations/005_antifraud_identity.sql', import.meta.url), 'utf8')
+const poolFoundation = await readFile(new URL('../../migrations/v4.0-pool-system.sql', import.meta.url), 'utf8')
 
 test('production Supabase owns distinct containers, network, volumes and loopback port', () => {
   for (const name of [
@@ -59,4 +60,11 @@ test('database migrations are explicit, immutable and fail on first SQL error', 
 test('fresh production migration scopes fingerprint administration to service_role without auth.jwt dependency', () => {
   assert.match(antifraudIdentity, /CREATE POLICY "Service role full access"[\s\S]*FOR ALL TO service_role[\s\S]*USING \(true\)[\s\S]*WITH CHECK \(true\)/)
   assert.doesNotMatch(antifraudIdentity, /auth\.jwt\(\)/)
+})
+
+test('Karma migration has an idempotent pool ledger foundation', () => {
+  assert.match(poolFoundation, /BEGIN;[\s\S]*CREATE TABLE IF NOT EXISTS midas\.pool_balances/)
+  assert.match(poolFoundation, /CREATE TABLE IF NOT EXISTS midas\.pool_transactions/)
+  assert.match(poolFoundation, /REFERENCES midas\.pool_balances\(pool_type\)/)
+  assert.match(poolFoundation, /ON CONFLICT \(pool_type\) DO NOTHING;[\s\S]*COMMIT;/)
 })
