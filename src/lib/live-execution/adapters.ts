@@ -43,7 +43,9 @@ export class KrakenExecutionAdapter implements LiveExecutionAdapter {
   async cancel(record: LiveExecutionRecord): Promise<ProviderReceipt> {
     const id = record.providerOrderId ?? record.receipt?.providerOrderId;
     if (!id) throw new Error('KRAKEN_ORDER_ID_UNKNOWN');
-    return krakenReceipt(await this.transport.cancelOrder(id, record.intent.symbol), record.intent.idempotencyKey);
+    await this.transport.cancelOrder(id, record.intent.symbol);
+    // The acknowledgement alone does not include fills racing the cancellation.
+    return this.reconcile(record);
   }
 }
 
@@ -56,12 +58,21 @@ function metaApiReceipt(raw: unknown, clientOrderId: string): ProviderReceipt {
   const value = raw as { id?: unknown; orderId?: unknown; positionId?: unknown; stringCode?: unknown; status?: unknown;
     state?: unknown; filledVolume?: unknown; volume?: unknown; currentVolume?: unknown; openPrice?: unknown;
     commission?: unknown; time?: unknown; doneTime?: unknown };
-  const code = String(value?.stringCode ?? value?.status ?? value?.state ?? '');
-  const status: ProviderReceipt['status'] = /DONE|FILLED/i.test(code) ? 'filled' : /REJECT/i.test(code) ? 'rejected' :
-    /CANCEL/i.test(code) ? 'canceled' : /PLACED|OPEN/i.test(code) ? 'open' : 'unknown';
+  const code = String(value?.stringCode ?? value?.status ?? value?.state ?? '').toUpperCase();
+  // Request acknowledgements and transitional states are not terminal order states.
+  const statuses: Record<string, ProviderReceipt['status']> = {
+    TRADE_RETCODE_DONE_PARTIAL: 'partially_filled', ORDER_STATE_PARTIAL: 'partially_filled',
+    TRADE_RETCODE_DONE: 'filled', ORDER_STATE_FILLED: 'filled',
+    TRADE_RETCODE_REJECT: 'rejected', ORDER_STATE_REJECTED: 'rejected',
+    ORDER_STATE_CANCELED: 'canceled', ORDER_STATE_EXPIRED: 'canceled',
+    TRADE_RETCODE_PLACED: 'open', ORDER_STATE_PLACED: 'open',
+    ERR_NO_ERROR: 'submitted', TRADE_RETCODE_NO_CHANGES: 'submitted', ORDER_STATE_STARTED: 'submitted',
+    ORDER_STATE_REQUEST_ADD: 'submitted', ORDER_STATE_REQUEST_MODIFY: 'submitted', ORDER_STATE_REQUEST_CANCEL: 'submitted',
+  };
+  const status = statuses[code] ?? 'unknown';
   const providerOrderId = [value?.orderId, value?.id, value?.positionId].find(id => typeof id === 'string' || typeof id === 'number');
   const filled = typeof value?.filledVolume === 'number' ? value.filledVolume :
-    /FILLED|DONE/i.test(code) && typeof value?.volume === 'number' && Number(value.currentVolume ?? 0) === 0 ? value.volume : undefined;
+    status === 'filled' && typeof value?.volume === 'number' && value.currentVolume === 0 ? value.volume : undefined;
   const observed = typeof value?.time === 'number' ? value.time :
     typeof value?.doneTime === 'string' && Number.isFinite(Date.parse(value.doneTime)) ? Date.parse(value.doneTime) : Date.now();
   return { providerOrderId: providerOrderId === undefined ? undefined : String(providerOrderId), clientOrderId, status,
@@ -95,8 +106,8 @@ export class MetaApiExecutionAdapter implements LiveExecutionAdapter {
   async cancel(record: LiveExecutionRecord): Promise<ProviderReceipt> {
     const id = record.providerOrderId ?? record.receipt?.providerOrderId;
     if (!id) throw new Error('METAAPI_ORDER_ID_UNKNOWN');
-    const receipt = metaApiReceipt(await this.transport.trade({ actionType: 'ORDER_CANCEL', orderId: id,
-      comment: record.intent.idempotencyKey }), record.intent.idempotencyKey);
-    return receipt.status === 'filled' ? { ...receipt, status: 'canceled' } : receipt;
+    await this.transport.trade({ actionType: 'ORDER_CANCEL', orderId: id, comment: record.intent.idempotencyKey });
+    // Cancellation may race a fill. Only the subsequent order read proves its outcome.
+    return this.reconcile(record);
   }
 }

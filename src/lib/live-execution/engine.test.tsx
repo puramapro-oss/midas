@@ -251,12 +251,15 @@ describe('provider execution adapters with injected transports', () => {
   it('cancels Kraken and MetaApi orders only by their reconciled provider id', async () => {
     const record: LiveExecutionRecord = { intent, state: 'submitted', providerOrderId: 'K-1', updatedAt: 10_001 };
     const cancelOrder = vi.fn().mockResolvedValue({ id: 'K-1', status: 'canceled', timestamp: 10_002 });
-    const kraken = new KrakenExecutionAdapter({ createOrder: vi.fn(), fetchOrder: vi.fn(), cancelOrder });
+    const kraken = new KrakenExecutionAdapter({ createOrder: vi.fn(),
+      fetchOrder: vi.fn().mockResolvedValue({ id: 'K-1', status: 'canceled', filled: 0, timestamp: 10_002 }), cancelOrder });
     expect(await kraken.cancel(record)).toMatchObject({ providerOrderId: 'K-1', status: 'canceled' });
     expect(cancelOrder).toHaveBeenCalledWith('K-1', 'BTC/USD');
 
     const trade = vi.fn().mockResolvedValue({ orderId: 'M-1', stringCode: 'TRADE_RETCODE_DONE' });
-    const metaApi = new MetaApiExecutionAdapter({ trade, readOrder: vi.fn() });
+    const metaApi = new MetaApiExecutionAdapter({ trade, readOrder: vi.fn().mockResolvedValue({
+      id: 'M-1', state: 'ORDER_STATE_CANCELED', filledVolume: 0,
+    }) });
     const metaRecord = { ...record, intent: { ...intent, provider: 'metaapi' as const }, providerOrderId: 'M-1' };
     expect(await metaApi.cancel(metaRecord)).toMatchObject({ providerOrderId: 'M-1', status: 'canceled' });
     expect(trade).toHaveBeenCalledWith({ actionType: 'ORDER_CANCEL', orderId: 'M-1', comment: intent.idempotencyKey });
