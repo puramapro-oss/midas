@@ -29,7 +29,7 @@ docker compose \
 docker compose \
   --env-file /opt/purama/apps/midas/runtime/.env \
   -f "$RELEASE_ROOT/source/deploy/ovh/compose.yaml" \
-  up -d --no-build app watchdog
+  up -d --no-build --no-deps app watchdog
 
 docker inspect --format '{{.State.Health.Status}}' purama-midas | grep -qx healthy
 printf 'ROLLBACK_OK sha=%s live=false\n' "$IMAGE_TAG"

@@ -8,6 +8,7 @@ const supabase = await readFile(new URL('./supabase.production.yaml', import.met
 const app = compose.slice(compose.indexOf('  app:'), compose.indexOf('\n  valkey:\n'))
 const watchdog = compose.slice(compose.indexOf('  watchdog:'), compose.indexOf('\nnetworks:'))
 const preflight = await readFile(new URL('./production-preflight.sh', import.meta.url), 'utf8')
+const rollback = await readFile(new URL('./rollback-production.sh', import.meta.url), 'utf8')
 
 const riskSuffixes = [
   'MAX_ORDER_NOTIONAL',
@@ -76,4 +77,5 @@ test('production isolation, persistence and rollback prerequisites stay distinct
   assert.match(preflight, /supabase_variable_length_is REALTIME_DB_ENC_KEY 16/)
   assert.match(preflight, /check_owner "\$RUNTIME_DIR\/valkey\.password" 1001:1001/)
   assert.match(preflight, /check_owner "\$RUNTIME_DIR\/valkey\.acl" 999:1000/)
+  assert.match(rollback, /up -d --no-build --no-deps app watchdog/)
 })
