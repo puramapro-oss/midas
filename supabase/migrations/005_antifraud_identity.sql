@@ -73,8 +73,9 @@ CREATE POLICY "Users can read own fingerprints" ON public.identity_fingerprints
 -- Admin/service_role peuvent tout voir (anti-fraude backend)
 DROP POLICY IF EXISTS "Service role full access" ON public.identity_fingerprints;
 CREATE POLICY "Service role full access" ON public.identity_fingerprints
-  FOR ALL
-  USING (auth.jwt()->>'role' = 'service_role');
+  FOR ALL TO service_role
+  USING (true)
+  WITH CHECK (true);
 
 -- Colonne stockage liveness face embedding (pour layer 4, si provider intégré ultérieurement)
 -- JSONB car format vecteur dépend du provider (Onfido, Veriff, etc)
