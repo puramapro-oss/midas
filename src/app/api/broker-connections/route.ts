@@ -6,6 +6,7 @@ import { createServiceClient } from '@/lib/supabase/server';
 import { encrypt } from '@/lib/exchange/encryption';
 import { encryptedBrokerFields, validateBrokerConnection } from '@/lib/brokers/connection-validation';
 import { validateKrakenLivePermissions } from '@/lib/brokers/live-connection-validation';
+import { brokerConnectionFailure } from '@/lib/brokers/connection-failure';
 
 const CACHE_HEADERS = { 'Cache-Control': 'no-store, max-age=0' };
 const revokeSchema = z.object({ id: z.string().uuid() }).strict();
@@ -66,11 +67,12 @@ export async function POST(request: Request) {
     return reply({ connection: { id: data, ...verified, label: input.label,
       permissions: requestLive ? ['read', 'trade'] : verified.permissions,
       validationState: requestLive ? 'verified_live' : 'verified_read_only' }, providerRevocationRequired: false }, 201);
-  } catch {
+  } catch (error) {
+    const failure = brokerConnectionFailure(error);
     if (provider) {
       await client.rpc('record_broker_connection_failure', { p_provider: provider, p_outcome: 'not_verified' });
     }
-    return reply({ error: 'Connexion non vérifiée. Vérifie le compte, les permissions et le réseau.', state: 'unknown' }, 422);
+    return reply({ error: failure.message, code: failure.code, state: 'unknown' }, failure.status);
   }
 }
 

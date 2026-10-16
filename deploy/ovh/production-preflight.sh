@@ -57,6 +57,11 @@ variables_are_distinct() {
   [[ -n "$production_value" && ( -z "$staging_value" || "$production_value" != "$staging_value" ) ]]
 }
 
+encryption_key_is_valid() {
+  local file=$1
+  [[ $(grep -c '^ENCRYPTION_KEY=' "$file") -eq 1 ]] && grep -qE '^ENCRYPTION_KEY=[[:xdigit:]]{64}$' "$file"
+}
+
 check_mode "$RUNTIME_DIR" 700
 check_mode "$SECRET_FILE" 600
 check_mode "$RUNTIME_DIR/valkey.password" 600
@@ -70,7 +75,7 @@ required_variables=(
   NEXT_PUBLIC_SUPABASE_URL NEXT_PUBLIC_SUPABASE_ANON_KEY
   SUPABASE_URL SUPABASE_SERVICE_ROLE_KEY CRON_SECRET MIDAS_ALERT_SENTRY_DSN
   LIVE_TRADING_ENABLED METAAPI_TOKEN METAAPI_ACCOUNT_ID METAAPI_REGION
-  KRAKEN_API_KEY KRAKEN_API_SECRET
+  KRAKEN_API_KEY KRAKEN_API_SECRET ENCRYPTION_KEY
 )
 for provider in KRAKEN VANTAGE; do
   for suffix in MAX_ORDER_NOTIONAL MAX_EXPOSURE MAX_DAILY_LOSS MAX_OPEN_POSITIONS MAX_LEVERAGE MAX_DATA_AGE_MS MAX_SPREAD_BPS MAX_SLIPPAGE_BPS; do
@@ -81,6 +86,8 @@ done
 for name in "${required_variables[@]}"; do
   has_variable "$name" && pass "variable:$name" || fail "variable:$name"
 done
+
+encryption_key_is_valid "$SECRET_FILE" && pass 'encryption-key-shape:32-byte-hex' || fail 'encryption-key-shape:32-byte-hex'
 
 for name in POSTGRES_PASSWORD JWT_SECRET ANON_KEY SERVICE_ROLE_KEY REALTIME_DB_ENC_KEY SECRET_KEY_BASE DASHBOARD_PASSWORD; do
   has_supabase_variable "$name" && pass "supabase-variable:$name" || fail "supabase-variable:$name"
@@ -93,7 +100,7 @@ else
 fi
 
 for name in NEXT_PUBLIC_SUPABASE_URL NEXT_PUBLIC_SUPABASE_ANON_KEY SUPABASE_SERVICE_ROLE_KEY CRON_SECRET \
-  METAAPI_TOKEN KRAKEN_API_KEY KRAKEN_API_SECRET; do
+  METAAPI_TOKEN KRAKEN_API_KEY KRAKEN_API_SECRET ENCRYPTION_KEY; do
   variables_are_distinct "$name" && pass "staging-separated:$name" || fail "staging-separated:$name"
 done
 

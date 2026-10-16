@@ -5,6 +5,7 @@ import { ArrowLeft, KeyRound, RefreshCw, ShieldCheck, Trash2 } from 'lucide-reac
 import { useRouter } from 'next/navigation';
 import { VantageStatusPanel } from '@/components/brokers/VantageStatusPanel';
 import { LegalConsentPanel } from '@/components/brokers/LegalConsentPanel';
+import { PersonalBrokerStatusPanel } from '@/components/brokers/PersonalBrokerStatusPanel';
 
 type Connection = {
   id: string;
@@ -173,13 +174,14 @@ export default function ExchangesSettingsPage() {
           ? 'Ce compte est le seul autorisé à demander l’usage des identifiants système de production.'
           : 'Ce compte n’est pas associé aux identifiants personnels de production. Aucun identifiant système ne lui est accessible.'}</p>
         {!consentVersionConfigured ? <p role="alert" className="text-sm text-amber-200">La version du consentement live doit être configurée côté serveur.</p> : null}
+        {personalAccount ? <PersonalBrokerStatusPanel /> : null}
         {personalAccount ? <div className="flex flex-wrap gap-3">
           {(['kraken', 'metaapi'] as const).map(item => {
             const authorization = authorizations.find(candidate => candidate.provider === item && candidate.credential_source === 'system');
             return <button key={item} type="button" disabled={busy || !consentChecked || !consentVersionConfigured}
               onClick={() => requestAuthorization(item, 'system', null)}
               className="min-h-11 rounded-xl border border-[#FFD700]/30 px-4 text-sm text-[#FFD700] disabled:opacity-40">
-              {item === 'kraken' ? 'Kraken' : 'MetaApi'} · {authorization?.status ?? 'consentement requis'}
+              Enregistrer mon consentement {item === 'kraken' ? 'Kraken' : 'MetaApi'} · {authorization?.status ?? 'consentement requis'}
             </button>;
           })}
         </div> : null}
@@ -197,8 +199,8 @@ export default function ExchangesSettingsPage() {
               setIdentifier(''); setSecret('');
             }}><option value="kraken">Kraken</option><option value="metaapi">MetaApi / MT4-MT5</option></select>
           </label>
-          <label className="space-y-2 text-sm text-white/70">Environnement
-              <input className={fieldClass} value="Compte principal — lecture seule" readOnly />
+          <label className="space-y-2 text-sm text-white/70">Vérification
+              <input className={fieldClass} value="Compte principal — aucun ordre envoyé" readOnly />
           </label>
           <label className="space-y-2 text-sm text-white/70">Nom local
             <input className={fieldClass} value={label} maxLength={50} required onChange={(event) => setLabel(event.target.value)} />
@@ -234,12 +236,16 @@ export default function ExchangesSettingsPage() {
 
       <label className="flex items-start gap-3 rounded-xl border border-amber-300/20 bg-amber-300/[0.04] p-4 text-sm text-white/70">
         <input type="checkbox" checked={consentChecked} onChange={event => setConsentChecked(event.target.checked)} className="mt-1 size-4" />
-        <span>J’autorise MIDAS à exécuter des ordres réels dans mes plafonds. Cette demande reste révocable et ne désactive aucune protection.</span>
+        <span>J’autorise MIDAS à exécuter des ordres réels dans mes plafonds. Cette demande reste révocable et ne désactive aucune protection.
+          Cocher cette case ne l’enregistre pas : clique ensuite sur « Enregistrer mon consentement » pour le fournisseur personnel,
+          ou « Demander l’autorisation live » pour une connexion supplémentaire.</span>
       </label>
 
       <section aria-labelledby="connections-title" className="space-y-3">
-        <h2 id="connections-title" className="text-lg font-semibold text-white">Connexions enregistrées</h2>
-        {connections.length === 0 ? <p className="text-sm text-white/50">Aucune connexion validée pour ce compte.</p> : connections.map((connection) => (
+        <h2 id="connections-title" className="text-lg font-semibold text-white">Connexions supplémentaires enregistrées</h2>
+        {connections.length === 0 ? <p className="text-sm text-white/50">{personalAccount
+          ? 'Aucune connexion supplémentaire. Tes identifiants personnels restent dans le coffre de production ; vérifie-les dans MIDAS personnel.'
+          : 'Aucune connexion supplémentaire validée pour ce compte.'}</p> : connections.map((connection) => (
           <article key={connection.id} className="flex flex-col gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-4 sm:flex-row sm:items-center sm:justify-between">
             <div><p className="font-medium text-white">{connection.label}</p>
               <p className="text-xs text-white/50">{connection.provider} · {connection.environment}{connection.platform ? ` · ${connection.platform}` : ''} ·
