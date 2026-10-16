@@ -7,6 +7,7 @@ const appCompose = await readFile(new URL('./compose.yaml', import.meta.url), 'u
 const antifraudIdentity = await readFile(new URL('../../supabase/migrations/005_antifraud_identity.sql', import.meta.url), 'utf8')
 const poolFoundation = await readFile(new URL('../../migrations/v4.0-pool-system.sql', import.meta.url), 'utf8')
 const authProfileTriggers = await readFile(new URL('../../supabase/migrations/20261016010000_restore_auth_profile_triggers.sql', import.meta.url), 'utf8')
+const subscriptionPermissions = await readFile(new URL('../../supabase/migrations/20261016011000_subscription_read_permissions.sql', import.meta.url), 'utf8')
 
 test('production Supabase owns distinct containers, network, volumes and loopback port', () => {
   for (const name of [
@@ -75,4 +76,10 @@ test('Karma migration has an idempotent pool ledger foundation', () => {
 test('fresh production restores both profile triggers owned by auth.users', () => {
   assert.match(authProfileTriggers, /DROP TRIGGER IF EXISTS on_auth_user_created ON auth\.users;[\s\S]*EXECUTE FUNCTION public\.handle_new_user\(\)/)
   assert.match(authProfileTriggers, /DROP TRIGGER IF EXISTS on_auth_user_created_midas ON auth\.users;[\s\S]*EXECUTE FUNCTION midas\.handle_new_user\(\)/)
+})
+
+test('subscription RLS has read-only SQL privileges for authenticated users', () => {
+  assert.match(subscriptionPermissions, /GRANT SELECT ON TABLE[\s\S]*midas\.subscriptions[\s\S]*TO authenticated;/)
+  assert.match(subscriptionPermissions, /REVOKE INSERT, UPDATE, DELETE ON TABLE[\s\S]*midas\.subscriptions[\s\S]*FROM authenticated;/)
+  assert.match(subscriptionPermissions, /GRANT ALL ON TABLE[\s\S]*midas\.subscriptions[\s\S]*TO service_role;/)
 })
