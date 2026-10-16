@@ -45,6 +45,8 @@ test('database migrations are explicit, immutable and fail on first SQL error', 
   assert.match(compose, /profiles: \[setup\]/)
   assert.match(compose, /MIDAS_DEPLOY_ROOT must name an immutable production release/)
   assert.match(compose, /source\/supabase\/migrations:\/migrations:ro/)
+  assert.match(compose, /source\/migrations:\/legacy-migrations:ro/)
+  assert.match(compose, /files=\(\/migrations\/0\*\.sql \/legacy-migrations\/\*\.sql \/migrations\/2\*\.sql\)/)
   assert.match(compose, /psql -v ON_ERROR_STOP=1/)
   assert.match(compose, /CREATE TABLE IF NOT EXISTS public\.midas_schema_migrations/)
   assert.match(compose, /migration checksum mismatch/)

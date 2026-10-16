@@ -217,11 +217,12 @@ services:
       PGPASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
     volumes:
       - ${MIDAS_DEPLOY_ROOT:?MIDAS_DEPLOY_ROOT must name an immutable production release}/source/supabase/migrations:/migrations:ro
+      - ${MIDAS_DEPLOY_ROOT:?MIDAS_DEPLOY_ROOT must name an immutable production release}/source/migrations:/legacy-migrations:ro
     entrypoint: ["/bin/bash", "-euc"]
     command:
       - |
         shopt -s nullglob
-        files=(/migrations/*.sql)
+        files=(/migrations/0*.sql /legacy-migrations/*.sql /migrations/2*.sql)
         (( $${#files[@]} > 0 )) || { echo 'no migrations found' >&2; exit 1; }
         psql -v ON_ERROR_STOP=1 -h db -U postgres -d postgres <<'SQL'
         CREATE TABLE IF NOT EXISTS public.midas_schema_migrations (
