@@ -17,6 +17,11 @@ export default function DashboardPage() {
           <div><h1 className="text-2xl font-bold text-white">Espace d’éducation MIDAS</h1><p className="mt-2 max-w-3xl text-white/70">Information générale et simulations uniquement. Aucun conseil personnalisé, aucune clé d’exchange, aucun ordre réel et aucune promotion de service crypto en France.</p></div>
         </div>
       </section>
+      <section className="rounded-2xl border border-white/10 bg-white/[0.03] p-6" aria-labelledby="account-access-title">
+        <h2 id="account-access-title" className="text-lg font-semibold text-white">Compte personnel et connexions</h2>
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-white/65">Consulte l’association de ton compte personnel, tes connexions courtier et tes consentements. L’accès à cet écran n’active pas le trading : les autorisations serveur et toutes les protections restent obligatoires.</p>
+        <Link href="/dashboard/settings/exchanges" prefetch={false} className="mt-4 inline-flex min-h-11 items-center rounded-xl border border-[#FFD700]/35 px-4 py-2 font-semibold text-[#FFD700]">Connexions et consentements</Link>
+      </section>
       <section className="grid gap-5 md:grid-cols-2" aria-label="Ressources éducatives">
         {resources.map(({ href, label, description, icon: Icon }) => (
           <Link key={href} href={href} className="min-h-44 rounded-2xl border border-white/10 bg-white/[0.03] p-6 transition-colors hover:border-[#FFD700]/35">

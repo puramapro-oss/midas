@@ -11,9 +11,11 @@ export default function Home() {
         <div className="mt-9 flex flex-wrap gap-4">
           {/* Load these optional destinations on intent, not on viewport entry.
               Rapid document navigation can cancel WebKit's speculative RSC fetch. */}
-          <Link href="/register" prefetch={false} className="min-h-11 rounded-xl bg-[#FFD700] px-6 py-3 font-semibold text-black">Accéder à l’espace éducatif</Link>
+          <Link href="/login" prefetch={false} className="min-h-11 rounded-xl bg-[#FFD700] px-6 py-3 font-semibold text-black">Se connecter</Link>
+          <Link href="/register" prefetch={false} className="min-h-11 rounded-xl border border-white/20 px-6 py-3 font-semibold">Créer un compte éducatif</Link>
           <Link href="/legal/disclaimer" prefetch={false} className="min-h-11 rounded-xl border border-white/20 px-6 py-3 font-semibold">Lire l’avertissement</Link>
         </div>
+        <p className="mt-5 max-w-3xl text-sm leading-relaxed text-white/65">Connexion Google disponible sur l’écran de connexion. Retrouve ensuite ton compte, tes connexions et tes consentements dans les paramètres. Se connecter n’active aucun ordre réel.</p>
       </section>
       <section className="mx-auto grid max-w-5xl gap-5 px-6 pb-20 md:grid-cols-2">
         <article className="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
