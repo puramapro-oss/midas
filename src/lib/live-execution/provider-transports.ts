@@ -49,7 +49,9 @@ export function createMetaApiTradeTransport(options: MetaApiTransportOptions): M
         Object.assign(error, { status: response.status });
         throw error;
       }
-      return response.json();
+      // Reading headers is not completion: keep the timeout active while a
+      // provider is sending a slow or interrupted JSON response body.
+      return await response.json();
     } finally { clearTimeout(timer); }
   }
 

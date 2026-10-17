@@ -32,3 +32,27 @@ describe('MetaApi live transport', () => {
     expect(String(fetchMock.mock.calls[2][0])).toContain('/history-deals/position/p42');
   });
 });
+
+
+describe('MetaApi response-body deadline', () => {
+  it('keeps cancellation active after headers until JSON has been consumed', async () => {
+    vi.useFakeTimers();
+    try {
+      let signal: AbortSignal | undefined;
+      const json = vi.fn(() => new Promise((_resolve, reject) => {
+        signal!.addEventListener('abort', () => reject(new Error('body-aborted')), { once: true });
+      }));
+      const fetchImpl = vi.fn(async (_url: unknown, init?: RequestInit) => {
+        signal = init?.signal as AbortSignal;
+        return { ok: true, json } as unknown as Response;
+      });
+      const transport = createMetaApiTradeTransport({ token: 'synthetic', accountId: 'account', region: 'new-york',
+        fetchImpl: fetchImpl as typeof fetch, timeoutMs: 1000 });
+      const pending = transport.readOrder('42').catch(error => error);
+      await vi.advanceTimersByTimeAsync(1001);
+      expect(signal?.aborted).toBe(true);
+      expect(await pending).toMatchObject({ message: 'body-aborted' });
+      expect(fetchImpl).toHaveBeenCalledOnce();
+    } finally { vi.useRealTimers(); }
+  });
+});

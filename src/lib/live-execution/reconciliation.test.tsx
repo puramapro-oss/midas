@@ -51,3 +51,33 @@ describe('read-only reconciliation independent of order permission', () => {
     database([], { code: 'unavailable' }); await expect(reconcilePendingLiveIntents({})).rejects.toThrow('LEDGER_UNAVAILABLE');
   });
 });
+
+
+describe('reconciliation scheduling on the single application instance', () => {
+  it('does not start another provider read while the previous HTTP request is still processing', async () => {
+    database([row]);
+    const finishes: Array<(value: typeof receipt) => void> = [];
+    const reconcile = vi.fn(() => new Promise<typeof receipt>(resolve => { finishes.push(resolve); }));
+    mocks.load.mockResolvedValue({ reconcile });
+    const first = reconcilePendingLiveIntents({});
+    await vi.waitFor(() => expect(reconcile).toHaveBeenCalledOnce());
+    const second = reconcilePendingLiveIntents({});
+    await Promise.resolve(); await Promise.resolve();
+    // Settle the existing request before assertions, including on an unfixed implementation.
+    finishes.forEach(finish => finish(receipt));
+    const secondResult = await Promise.race([second, Promise.resolve({ busy: false })]);
+    expect(secondResult).toMatchObject({ busy: true, processed: 0 });
+    expect(await first).toMatchObject({ processed: 1 });
+    expect(mocks.load).toHaveBeenCalledOnce();
+  });
+  it('yields remaining rows after the observation time budget without changing their state', async () => {
+    database([row, { ...row, durable_key: 'owner-b:kraken:intent-0001', user_id: 'owner-b',
+      intent: { ...intent, ownerId: 'owner-b', credentialOwnerId: 'owner-b' } }]);
+    const now = vi.spyOn(performance, 'now').mockReturnValue(0);
+    mocks.load.mockResolvedValue({ reconcile: vi.fn(async () => { now.mockReturnValue(9000); return receipt; }) });
+    try {
+      expect(await reconcilePendingLiveIntents({})).toMatchObject({ processed: 1, deferred: 1, unknown: 0 });
+      expect(mocks.load).toHaveBeenCalledOnce(); expect(mocks.mark).toHaveBeenCalledTimes(1);
+    } finally { now.mockRestore(); }
+  });
+});

@@ -6,7 +6,22 @@ import { PostgresLiveExecutionLedger } from './postgres-ledger';
 import type { LiveExecutionRecord } from './types';
 import { createServiceClient } from '@/lib/supabase/server';
 
+// OVH runs one application process. Keep its read-only jobs serialized even if
+// the polling worker disconnects. This is not a distributed execution lock.
+let observing = false;
+const OBSERVATION_BATCH_BUDGET_MS = 8000;
+
 export async function reconcilePendingLiveIntents(environment: Readonly<Record<string, string | undefined>> = process.env) {
+  const authority = resolveLiveExecutionAuthority(environment);
+  if (observing) return { enabled: authority.allowed, mode: 'observation_only',
+    reason: authority.allowed ? null : authority.reason, busy: true, processed: 0, deferred: 0, unknown: 0 };
+  observing = true;
+  try { return await observePendingLiveIntents(environment); }
+  finally { observing = false; }
+}
+
+async function observePendingLiveIntents(environment: Readonly<Record<string, string | undefined>>) {
+  const started = performance.now();
   const authority = resolveLiveExecutionAuthority(environment);
   const midas = createServiceClient().schema('midas');
   const { data, error } = await midas.from('live_execution_intents').select(
@@ -14,7 +29,12 @@ export async function reconcilePendingLiveIntents(environment: Readonly<Record<s
     .in('state', ['prepared', 'submitted', 'unknown']).order('updated_at', { ascending: true }).limit(25);
   if (error) throw new Error('LIVE_RECONCILIATION_LEDGER_UNAVAILABLE');
   let unknown = 0;
+  let processed = 0;
   for (const row of data ?? []) {
+    // Finish an observation already started; leave untouched rows durable for
+    // the next cycle instead of repeatedly launching overlapping long batches.
+    if (processed > 0 && performance.now() - started >= OBSERVATION_BATCH_BUDGET_MS) break;
+    processed++;
     const intent = row.intent as Record<string, unknown> | null;
     const { ownerId, credentialOwnerId, ...request } = intent ?? {};
     const parsed = liveIntentSchema.safeParse(request);
@@ -41,5 +61,6 @@ export async function reconcilePendingLiveIntents(environment: Readonly<Record<s
     } finally { await observer?.close?.().catch(() => undefined); }
   }
   return { enabled: authority.allowed, mode: 'observation_only',
-    reason: authority.allowed ? null : authority.reason, processed: data?.length ?? 0, unknown };
+    reason: authority.allowed ? null : authority.reason, busy: false,
+    processed, deferred: (data?.length ?? 0) - processed, unknown };
 }

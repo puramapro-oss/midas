@@ -57,7 +57,24 @@ export async function deliverWatchdogAlert(event, options = {}) {
         tags: { component: event.component, state: event.state },
         extra: { consecutiveFailures: event.consecutiveFailures, results: event.results } } : event),
     });
-    return response.ok ? 'delivered' : 'failed';
+    if (!response.ok) return 'failed';
+    if (!sentry) return 'delivered';
+    // A proxy login page or unrelated receipt must not suppress retries.
+    const reader = response.body?.getReader();
+    if (!reader) return 'failed';
+    const chunks = [];
+    let bytes = 0;
+    try {
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        bytes += value.byteLength;
+        if (bytes > 4096) { await reader.cancel(); return 'failed'; }
+        chunks.push(value);
+      }
+    } finally { reader.releaseLock(); }
+    const receipt = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+    return receipt?.id === eventId ? 'delivered' : 'failed';
   } catch {
     return 'failed';
   } finally {

@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createServer } from 'node:http';
 import { deliverWatchdogAlert, shouldDeliverWatchdogAlert } from './watchdog-alerts.mjs';
 
 const event = { component: 'midas-watchdog', state: 'degraded', consecutiveFailures: 1,
@@ -50,7 +51,7 @@ test('watchdog can reuse a Sentry-compatible PURAMA collector without an added s
   let captured;
   const result = await deliverWatchdogAlert(event, {
     sentryDsn: 'https://public-project-key@errors.example.test/42',
-    fetchImpl: async (url, init) => { captured = { url, init }; return new Response(null, { status: 200 }); },
+    fetchImpl: async (url, init) => { captured = { url, init }; return Response.json({ id: JSON.parse(init.body).event_id }); },
   });
   assert.equal(result, 'delivered');
   assert.equal(captured.url, 'https://errors.example.test/api/42/store/');
@@ -66,4 +67,34 @@ test('watchdog refuses ambiguous or unsafe Sentry-compatible alert configuration
   assert.equal(await deliverWatchdogAlert(event, { sentryDsn: 'https://errors.example.test/not-a-project' }), 'misconfigured');
   assert.equal(await deliverWatchdogAlert(event, { sentryDsn: 'https://key@errors.example.test/42',
     destination: 'https://alerts.example.test', token: 'synthetic-token' }), 'misconfigured');
+});
+
+
+test('watchdog requires the exact collector receipt instead of trusting a successful HTTP status', async () => {
+  for (const body of ['<html>login</html>', '{}', JSON.stringify({ id: 'another-event' })]) {
+    assert.equal(await deliverWatchdogAlert(event, {
+      sentryDsn: 'https://synthetic@errors.example.test/42',
+      fetchImpl: async () => new Response(body, { status: 200 }),
+    }), 'failed');
+  }
+});
+
+
+test('watchdog bounds collector receipt size and interrupted response bodies', async () => {
+  assert.equal(await deliverWatchdogAlert(event, {
+    sentryDsn: 'https://synthetic@errors.example.test/42',
+    fetchImpl: async () => new Response('x'.repeat(4097), { status: 200 }),
+  }), 'failed');
+  const server = createServer((_request, response) => {
+    response.writeHead(200, { 'content-type': 'application/json' });
+    response.write('{"id":"');
+  });
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  try {
+    const endpoint = `http://127.0.0.1:${server.address().port}/store`;
+    assert.equal(await deliverWatchdogAlert(event, {
+      sentryDsn: 'https://synthetic@errors.example.test/42', timeoutMs: 1000,
+      fetchImpl: (_url, init) => fetch(endpoint, init),
+    }), 'failed');
+  } finally { server.closeAllConnections(); await new Promise(resolve => server.close(resolve)); }
 });
