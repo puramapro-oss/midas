@@ -1,6 +1,8 @@
 import { z } from 'zod';
 import { createExchangeClient } from '@/lib/exchange/ccxt-client';
 import { MetaApiConnector } from '@/lib/brokers/metaapi/connector';
+import { BrokerReadError } from '@/lib/data/broker-read';
+import { metaApiCredentialsSchema } from './credentials';
 
 const common = { label: z.string().trim().min(1).max(50) };
 
@@ -9,7 +11,7 @@ export const brokerConnectionSchema = z.discriminatedUnion('provider', [
     apiKey: z.string().trim().min(10).max(256), secret: z.string().trim().min(10).max(256) }).strict(),
   z.object({ ...common, provider: z.literal('metaapi'), environment: z.enum(['demo', 'mainnet_readonly']),
     platform: z.enum(['mt4', 'mt5']), accountId: z.string().trim().min(3).max(128),
-    token: z.string().trim().min(10).max(2048), region: z.string().trim().regex(/^[a-z0-9-]{2,32}$/) }).strict(),
+    token: metaApiCredentialsSchema.shape.token, region: z.string().trim().regex(/^[a-z0-9-]{2,32}$/) }).strict(),
 ]);
 
 export type BrokerConnectionInput = z.infer<typeof brokerConnectionSchema>;
@@ -28,7 +30,7 @@ type ExchangeReader = { fetchBalance(): Promise<unknown>; close?(): Promise<void
 type MetaApiReader = {
   connect(): Promise<void>;
   disconnect(): Promise<void>;
-  getAccountDetails(): Promise<{ equity: number; balance: number; currency: string }>;
+  getAccountDetails(): Promise<{ equity: number; balance: number; currency: string; platform?: string; type?: string }>;
   getProvisioningStatus(): Promise<{ id: string; platform: 'mt4' | 'mt5'; state: string; connectionStatus: string }>;
 };
 type Dependencies = {
@@ -85,12 +87,22 @@ export async function validateBrokerConnection(raw: unknown, dependencies: Depen
     );
     try {
       await withTimeout(client.connect(), dependencies.timeoutMs ?? 10_000);
-      const [account, status] = await withTimeout(Promise.all([
-        client.getAccountDetails(), client.getProvisioningStatus(),
-      ]), dependencies.timeoutMs ?? 10_000);
+      const account = await withTimeout(client.getAccountDetails(), dependencies.timeoutMs ?? 10_000);
       assertMetaApiAccount(account);
-      if (status.id !== input.accountId || status.platform !== input.platform || status.state !== 'DEPLOYED' ||
-          status.connectionStatus !== 'CONNECTED') throw new Error('METAAPI_ACCOUNT_NOT_CONNECTED');
+      try {
+        const status = await withTimeout(client.getProvisioningStatus(), dependencies.timeoutMs ?? 10_000);
+        if (status.id !== input.accountId || status.platform !== input.platform || status.state !== 'DEPLOYED' ||
+            status.connectionStatus !== 'CONNECTED') throw new Error('METAAPI_ACCOUNT_NOT_CONNECTED');
+      } catch (error) {
+        // Management permissions are independent of terminal read access.
+        // Only a typed management 403 permits this read-only proof; account
+        // reads, platform and real/demo identity must still be confirmed.
+        if (!(error instanceof BrokerReadError) || error.status !== 403) throw error;
+        const expectedType = input.environment === 'demo' ? 'ACCOUNT_TRADE_MODE_DEMO' : 'ACCOUNT_TRADE_MODE_REAL';
+        if (account.platform !== input.platform || account.type !== expectedType) {
+          throw new Error('METAAPI_ACCOUNT_IDENTITY_UNCONFIRMED');
+        }
+      }
     } finally {
       await client.disconnect().catch(() => undefined);
     }
