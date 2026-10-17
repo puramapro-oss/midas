@@ -7,6 +7,19 @@ import { assertSubscriptionOwner, stripeObjectId } from '@/lib/stripe/subscripti
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type AdminSupabase = SupabaseClient<any, any, any>;
 
+/** Stripe does not guarantee event order. Never grant rights from an old snapshot. */
+export async function handleSubscriptionEvent(subscription: Stripe.Subscription, stripe: Stripe, adminSupabase: AdminSupabase) {
+  await assertSubscriptionOwner(subscription, adminSupabase);
+  const current = await stripe.subscriptions.retrieve(subscription.id);
+  if (current.id !== subscription.id || current.metadata?.user_id !== subscription.metadata?.user_id ||
+      stripeObjectId(current.customer) !== stripeObjectId(subscription.customer)) {
+    throw new Error('SUBSCRIPTION_OWNER_MISMATCH');
+  }
+  // A provider error propagates to the receiver (500/retry); the old event is not a fallback.
+  if (current.status === 'canceled') await handleSubscriptionDeleted(current, adminSupabase);
+  else await handleSubscriptionUpdated(current, adminSupabase);
+}
+
 export async function handleSubscriptionCreated(
   subscription: Stripe.Subscription,
   adminSupabase: AdminSupabase
@@ -91,10 +104,11 @@ export async function handleSubscriptionDeleted(
     .eq('id', userId);
   if (error) throw new Error('SUBSCRIPTION_PERSISTENCE_FAILED');
 
-  await adminSupabase
+  const { error: trancheError } = await adminSupabase
     .from('prime_tranches')
     .update({ status: 'cancelled', cancelled_at: new Date().toISOString() })
     .eq('user_id', userId)
     .eq('app_id', 'midas')
     .eq('status', 'scheduled');
+  if (trancheError) throw new Error('SUBSCRIPTION_PERSISTENCE_FAILED');
 }

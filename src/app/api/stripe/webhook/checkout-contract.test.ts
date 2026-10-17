@@ -30,6 +30,17 @@ function fixtures(sub = subscription) {
   } } as unknown as Parameters<typeof handleCheckoutCompleted>[2];
   return { stripe, db, writes };
 }
+
+for (const handler of [handleCheckoutCompleted, handleCheckoutCompletedFulfillment]) {
+  test(`${handler.name}: missing billing storage cannot acknowledge a paid checkout or credit a wallet`, async () => {
+    const { stripe, db, writes } = fixtures({ ...subscription, status: 'active' });
+    Object.assign(db, { rpc: async (name: string) => {
+      assert.equal(name, 'billing_storage_available'); return { data: false, error: null };
+    } });
+    await assert.rejects(handler({ ...session, payment_status: 'paid' }, stripe, db), /BILLING_STORAGE_UNAVAILABLE/);
+    assert.deepEqual(writes, []);
+  });
+}
 for (const [name, handler] of [['public', handleCheckoutCompleted], ['forwarded', handleCheckoutCompletedFulfillment]] as const) {
   test(`${name} checkout preserves incomplete status without granting paid access or credit`, async () => {
     const { stripe, db, writes } = fixtures(); await handler(session, stripe, db);

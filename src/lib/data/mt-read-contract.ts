@@ -43,6 +43,16 @@ export function assertMtAccount(value: unknown): asserts value is MtAccountRead 
   }
 }
 
+export class BrokerStaleQuoteError extends BrokerValidationError {
+  readonly observedAt: number;
+  readonly maxAgeMs = 120_000;
+  constructor(observedAt: number) {
+    super('Market quote is stale');
+    this.name = 'BrokerStaleQuoteError';
+    this.observedAt = observedAt;
+  }
+}
+
 export function parseMtPrice(value: unknown, symbol: string, now = Date.now()) {
   if (!value || typeof value !== 'object') throw new BrokerValidationError('Invalid price response');
   const row = value as Record<string, unknown>;
@@ -50,9 +60,10 @@ export function parseMtPrice(value: unknown, symbol: string, now = Date.now()) {
   const timestamp = typeof row.time === 'string' && /^\d{4}-\d{2}-\d{2}T.*(?:Z|[+-]\d{2}:\d{2})$/.test(row.time) ? Date.parse(row.time) : NaN;
   if (row.symbol !== providerSymbol || typeof row.bid !== 'number' || typeof row.ask !== 'number' ||
       !Number.isFinite(row.bid) || !Number.isFinite(row.ask) || row.bid <= 0 || row.ask < row.bid ||
-      !Number.isSafeInteger(timestamp) || timestamp > now + 5000 || timestamp < now - 120_000) {
-    throw new BrokerValidationError('Invalid, mismatched or stale price response');
+      !Number.isFinite(now) || !Number.isSafeInteger(timestamp) || timestamp > now + 5000) {
+    throw new BrokerValidationError('Invalid or mismatched price response');
   }
+  if (timestamp < now - 120_000) throw new BrokerStaleQuoteError(timestamp);
   return { symbol, bid: row.bid, ask: row.ask, last: row.bid / 2 + row.ask / 2, timestamp,
     provider_symbol: providerSymbol, timestamp_basis: 'provider' as const, last_basis: 'midpoint' as const };
 }

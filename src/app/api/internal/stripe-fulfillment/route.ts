@@ -8,9 +8,7 @@ import {
   handleChargeRefunded,
 } from '../../stripe/webhook/handlers-payment';
 import {
-  handleSubscriptionCreated,
-  handleSubscriptionUpdated,
-  handleSubscriptionDeleted,
+  handleSubscriptionEvent,
 } from '../../stripe/webhook/handlers-subscription';
 import {
   handleAccountUpdated,
@@ -69,21 +67,11 @@ export async function POST(request: Request) {
         break;
       }
 
-      case 'customer.subscription.created': {
-        const subscription = event.data.object as Stripe.Subscription;
-        await handleSubscriptionCreated(subscription, adminSupabase);
-        break;
-      }
-
-      case 'customer.subscription.updated': {
-        const subscription = event.data.object as Stripe.Subscription;
-        await handleSubscriptionUpdated(subscription, adminSupabase);
-        break;
-      }
-
+      case 'customer.subscription.created':
+      case 'customer.subscription.updated':
       case 'customer.subscription.deleted': {
         const subscription = event.data.object as Stripe.Subscription;
-        await handleSubscriptionDeleted(subscription, adminSupabase);
+        await handleSubscriptionEvent(subscription, stripe, adminSupabase);
         break;
       }
 

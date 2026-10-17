@@ -175,3 +175,26 @@ test('MetaApi se reconnecte avec une nouvelle génération après coupure', asyn
   assert.equal(connector.isConnected(), true);
   assert.equal(calls, 2);
 });
+
+test('MetaApi rejects contradictory contract volume bounds before risk sizing', async () => {
+  let limits = { minVolume: 1, maxVolume: 0.1, volumeStep: 0.01 };
+  const connector = new MetaApiConnector(credentials, { userId: 'synthetic-user', fetchImpl: async url =>
+    Response.json(String(url).endsWith('account-information') ? account : { symbol: 'EURUSD', ...limits,
+      contractSize: 100_000, profitCurrency: 'USD', allowedOrderTypes: ['SYMBOL_ORDER_MARKET'] }) });
+  await connector.connect();
+  await assert.rejects(connector.getLiveSymbolSpecification('EUR/USD'), /specification invalid/);
+  limits = { minVolume: 0.01, maxVolume: 0.1, volumeStep: 1 };
+  await assert.rejects(connector.getLiveSymbolSpecification('EUR/USD'), /specification invalid/);
+});
+
+test('MetaApi cannot reuse a specification returned after disconnect', async () => {
+  let release!: (response: Response) => void;
+  const connector = new MetaApiConnector(credentials, { userId: 'synthetic-user', fetchImpl: async url =>
+    String(url).endsWith('account-information') ? Response.json(account) : new Promise(resolve => { release = resolve; }) });
+  await connector.connect();
+  const rejected = assert.rejects(connector.getLiveSymbolSpecification('EUR/USD'));
+  await new Promise(resolve => setImmediate(resolve)); await connector.disconnect();
+  release(Response.json({ symbol: 'EURUSD', minVolume: 0.01, maxVolume: 100, volumeStep: 0.01,
+    contractSize: 100_000, profitCurrency: 'USD', allowedOrderTypes: ['SYMBOL_ORDER_MARKET'] }));
+  await rejected; assert.equal(connector.isConnected(), false);
+});

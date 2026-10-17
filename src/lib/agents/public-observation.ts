@@ -28,7 +28,8 @@ export function publicObservation(result: AgentResult, symbol: string, now = Dat
     } catch { continue; }
     // Producer has not established a TTL: unknown freshness is NOT current.
     const until = raw.valid_until ?? null;
-    if (until !== null && (typeof until !== 'string' || !Number.isFinite(Date.parse(until)) || Date.parse(until) < observed)) continue;
+    if (until !== null && (typeof until !== 'string' || !Number.isFinite(Date.parse(until)) ||
+        Date.parse(until) < observed || Date.parse(until) <= now)) continue;
     sources.push({ source: raw.source, observed_at: raw.observed_at, valid_until: until });
   }
   if (!sources.length || sources.length > 32) return null;

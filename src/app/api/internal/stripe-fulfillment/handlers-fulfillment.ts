@@ -5,6 +5,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { assertCheckoutSubscription, isPaidActiveCheckout } from '@/lib/stripe/checkout-contract';
 import { assertSubscriptionOwner, stripeObjectId } from '@/lib/stripe/subscription-owner';
 import { handleSubscriptionUpdated } from '../../stripe/webhook/handlers-subscription';
+import { assertBillingStorageAvailable } from '@/lib/stripe/billing-storage';
 
 // Legacy tables are untyped; the factory pins the runtime schema to MIDAS.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -26,6 +27,7 @@ export async function handleCheckoutCompletedFulfillment(
       await handleSubscriptionUpdated(subscription, adminSupabase);
       return;
     }
+    await assertBillingStorageAvailable(adminSupabase);
     const priceId = subscription.items.data[0]?.price?.id;
 
     if (priceId) {
@@ -83,6 +85,7 @@ export async function handleCheckoutCompletedFulfillment(
   }
 
   if (session.amount_total) {
+    await assertBillingStorageAvailable(adminSupabase);
     await adminSupabase.from('payments').insert({
       user_id: userId,
       stripe_payment_id: session.payment_intent as string,

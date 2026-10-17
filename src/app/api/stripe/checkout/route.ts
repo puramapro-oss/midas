@@ -5,6 +5,8 @@ import { z } from 'zod';
 import Stripe from 'stripe';
 import { PLANS } from '@/lib/stripe/plans';
 import type { MidasPlan, BillingPeriod } from '@/types/stripe';
+import { getAdminSupabase } from '@/lib/stripe/helpers';
+import { assertBillingStorageAvailable } from '@/lib/stripe/billing-storage';
 
 function getStripe() {
   return new Stripe(process.env.STRIPE_SECRET_KEY!, { typescript: true });
@@ -64,7 +66,6 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Non autorise' }, { status: 401 });
     }
 
-    const stripe = getStripe();
     const body = await request.json();
     const parsed = bodySchema.safeParse(body);
     if (!parsed.success) {
@@ -78,6 +79,13 @@ export async function POST(request: Request) {
     if (!priceId) {
       return NextResponse.json({ error: `Aucun price ID configure pour ${plan} ${period}` }, { status: 400 });
     }
+
+    // Do not collect payment when this deployment cannot persist fulfillment.
+    // This read-only prerequisite cannot provision a wallet or grant access.
+    try { await assertBillingStorageAvailable(getAdminSupabase()); }
+    catch { return NextResponse.json({ error: 'Abonnements temporairement indisponibles',
+      code: 'BILLING_STORAGE_UNAVAILABLE' }, { status: 503 }); }
+    const stripe = getStripe();
 
     // Fetch profile to get or create Stripe customer
     const { data: profile } = await supabase
@@ -105,10 +113,11 @@ export async function POST(request: Request) {
       customerId = customer.id;
 
       // Save customer ID to profile
-      await supabase
+      const { error: customerError } = await supabase
         .from('profiles')
         .update({ stripe_customer_id: customerId })
         .eq('id', user.id);
+      if (customerError) throw new Error('CUSTOMER_ASSOCIATION_FAILED');
     }
 
     const cookieStore = await cookies();
@@ -178,8 +187,7 @@ export async function POST(request: Request) {
     }
 
     return NextResponse.json({ url: session.url, coupon: promo?.coupon ?? null });
-  } catch (error) {
-    const message = error instanceof Error ? error.message : 'Erreur interne';
-    return NextResponse.json({ error: message }, { status: 500 });
+  } catch {
+    return NextResponse.json({ error: 'Erreur interne' }, { status: 500 });
   }
 }

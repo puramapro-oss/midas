@@ -19,16 +19,19 @@ function recordFrom(value: unknown): LiveExecutionRecord {
 }
 
 export class PostgresLiveExecutionLedger implements LiveExecutionLedger {
-  constructor(private readonly client: RpcClient, private readonly connectionId: string | null) {}
+  constructor(private readonly client: RpcClient, private readonly connectionId: string | null,
+    private readonly riskRevision: string | null = null) {}
 
   async prepare(key: string, intent: LiveExecutionIntent) {
-    const { data, error } = await this.client.rpc('prepare_live_execution_intent', {
+    if (this.riskRevision === null || !/^\d+$/.test(this.riskRevision)) throw new Error('RISK_SNAPSHOT_REQUIRED');
+    const { data, error } = await this.client.rpc('prepare_live_execution_intent_guarded', {
       p_durable_key: key,
       p_user_id: intent.ownerId,
       p_provider: intent.provider,
       p_connection_id: this.connectionId,
       p_idempotency_key: intent.idempotencyKey,
       p_intent: intent,
+      p_expected_revision: this.riskRevision,
     });
     if (error || !data || typeof data !== 'object') throw new Error(error?.code ?? 'LEDGER_PREPARE_FAILED');
     const result = data as { inserted?: unknown; record?: unknown };

@@ -174,15 +174,18 @@ export class MetaApiConnector implements BrokerConnector {
     profitCurrency: string; allowedOrderTypes: string[];
   }> {
     if (!this.connected) throw new BrokerConnectionError();
+    const generation = this.generation;
     const normalized = symbol.replace('/', '');
     const raw = await this.request(`/users/current/accounts/${encodeURIComponent(this.credentials.accountId)}/symbols/${encodeURIComponent(normalized)}/specification`);
+    if (!this.connected || generation !== this.generation) throw new BrokerConnectionError('Specification read superseded');
     if (!raw || typeof raw !== 'object') throw new BrokerValidationError('MetaApi symbol specification unavailable');
     const value = raw as Record<string, unknown>;
     const numbers = ['minVolume', 'maxVolume', 'volumeStep', 'contractSize'] as const;
     for (const name of numbers) if (!Number.isFinite(value[name]) || Number(value[name]) <= 0) {
       throw new BrokerValidationError('MetaApi symbol specification invalid');
     }
-    if (value.symbol !== normalized || typeof value.profitCurrency !== 'string' || !Array.isArray(value.allowedOrderTypes) ||
+    if (Number(value.minVolume) > Number(value.maxVolume) || Number(value.volumeStep) > Number(value.maxVolume) ||
+        value.symbol !== normalized || typeof value.profitCurrency !== 'string' || !Array.isArray(value.allowedOrderTypes) ||
         !value.allowedOrderTypes.every(item => typeof item === 'string')) {
       throw new BrokerValidationError('MetaApi symbol specification invalid');
     }

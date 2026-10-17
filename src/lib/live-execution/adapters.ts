@@ -9,23 +9,32 @@ export interface KrakenTradeTransport {
 }
 
 type RawOrder = { id?: unknown; clientOrderId?: unknown; status?: unknown; filled?: unknown; average?: unknown;
-  price?: unknown; fee?: { cost?: unknown; currency?: unknown }; timestamp?: unknown };
+  symbol?: unknown; price?: unknown; fee?: { cost?: unknown; currency?: unknown }; timestamp?: unknown };
 
-function krakenReceipt(raw: unknown, fallbackClientId: string, symbol: string): ProviderReceipt {
+function krakenClientOrderId(intent: LiveExecutionIntent): string {
+  return createHash('sha256').update(JSON.stringify([intent.ownerId, intent.provider, intent.idempotencyKey]))
+    .digest('hex').slice(0, 32);
+}
+
+function krakenReceipt(raw: unknown, intent: LiveExecutionIntent): ProviderReceipt {
   const order = raw as RawOrder;
+  if ((order?.clientOrderId != null && order.clientOrderId !== krakenClientOrderId(intent)) ||
+      (order?.symbol != null && order.symbol !== intent.symbol)) {
+    throw new Error('KRAKEN_RECEIPT_IDENTITY_MISMATCH');
+  }
   const statusMap: Record<string, ProviderReceipt['status']> = { open: 'open', closed: 'filled', canceled: 'canceled',
     cancelled: 'canceled', rejected: 'rejected', expired: 'canceled' };
   const filledQuantity = typeof order?.filled === 'number' ? order.filled : undefined;
   const mappedStatus = statusMap[String(order?.status)] ?? 'unknown';
   return { providerOrderId: typeof order?.id === 'string' ? order.id : undefined,
-    clientOrderId: typeof order?.clientOrderId === 'string' ? order.clientOrderId : fallbackClientId,
+    clientOrderId: intent.idempotencyKey,
     status: mappedStatus === 'open' && (filledQuantity ?? 0) > 0 ? 'partially_filled' : mappedStatus,
     filledQuantity,
     // CCXT price is the requested limit. Only average proves the fill price.
     averagePrice: typeof order?.average === 'number' ? order.average : undefined,
     // The ledger accounts in quote currency. A base-currency fee also changes
     // asset inventory and cannot be silently treated as a quote-currency cost.
-    fees: typeof order?.fee?.cost === 'number' && order.fee.currency === symbol.split('/')[1] ? order.fee.cost : undefined,
+    fees: typeof order?.fee?.cost === 'number' && order.fee.currency === intent.symbol.split('/')[1] ? order.fee.cost : undefined,
     observedAt: typeof order?.timestamp === 'number' ? order.timestamp : Date.now() };
 }
 
@@ -37,16 +46,15 @@ export class KrakenExecutionAdapter implements LiveExecutionAdapter {
     }
     // Kraken accepts 32 hex characters, but MIDAS durable keys may be 128 characters.
     // Keep retries stable and namespace equal user-supplied keys by credential owner.
-    const clientOrderId = createHash('sha256')
-      .update(JSON.stringify([intent.ownerId, intent.provider, intent.idempotencyKey])).digest('hex').slice(0, 32);
+    const clientOrderId = krakenClientOrderId(intent);
     const params: Record<string, unknown> = { clientOrderId, oflags: 'fciq' };
     return krakenReceipt(await this.transport.createOrder(intent.symbol, intent.type, intent.side, intent.quantity,
-      intent.limitPrice, params), intent.idempotencyKey, intent.symbol);
+      intent.limitPrice, params), intent);
   }
   async reconcile(record: LiveExecutionRecord): Promise<ProviderReceipt> {
     if (!record.providerOrderId && !record.receipt?.providerOrderId) throw new Error('KRAKEN_ORDER_ID_UNKNOWN');
     return krakenReceipt(await this.transport.fetchOrder((record.providerOrderId ?? record.receipt?.providerOrderId)!,
-      record.intent.symbol), record.intent.idempotencyKey, record.intent.symbol);
+      record.intent.symbol), record.intent);
   }
   async cancel(record: LiveExecutionRecord): Promise<ProviderReceipt> {
     const id = record.providerOrderId ?? record.receipt?.providerOrderId;

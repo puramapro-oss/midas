@@ -1,6 +1,11 @@
 import type { LiveExecutionIntent, RiskContext } from './types';
 
 export function assertLiveRisk(intent: LiveExecutionIntent, risk: RiskContext): void {
+  if (![risk.now, risk.marketObservedAt, risk.killSwitchObservedAt].every(value => Number.isFinite(value) && value >= 0) ||
+      risk.marketObservedAt > risk.now + 5000 || risk.killSwitchObservedAt > risk.now + 5000 ||
+      !Number.isInteger(risk.openPositions) || risk.openPositions < 0 || !(risk.quantityMultiplier > 0)) {
+    throw new Error('INVALID_RISK_INPUT');
+  }
   if (intent.ownerId !== intent.credentialOwnerId) throw new Error('CREDENTIAL_OWNER_MISMATCH');
   if (intent.provider !== risk.credentialProvider) throw new Error('CREDENTIAL_PROVIDER_MISMATCH');
   if (risk.killSwitch !== 'clear') throw new Error('KILL_SWITCH_NOT_CLEAR');
@@ -45,7 +50,10 @@ export function assertLiveRisk(intent: LiveExecutionIntent, risk: RiskContext): 
     if (intent.closeMode === 'partial' && intent.quantity >= positionQuantity) throw new Error('PARTIAL_CLOSE_QUANTITY_INVALID');
     return;
   }
-  const notional = intent.quantity * risk.quantityMultiplier * intent.expectedPrice;
+  // A limit order may execute above the expected snapshot. Never understate its
+  // exposure by accepting the client's lower expected price as the upper bound.
+  const riskPrice = Math.max(intent.expectedPrice, intent.type === 'limit' ? intent.limitPrice! : intent.expectedPrice);
+  const notional = intent.quantity * risk.quantityMultiplier * riskPrice;
   if (leverage > risk.limits.maxLeverage) throw new Error('MAX_LEVERAGE_EXCEEDED');
   if (notional > risk.limits.maxOrderNotional) throw new Error('MAX_ORDER_NOTIONAL_EXCEEDED');
   if ((intent.operation ?? 'open') === 'open' && risk.currentExposure + notional > risk.limits.maxExposure) {

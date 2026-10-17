@@ -38,8 +38,13 @@ async function one<T>(promise: PromiseLike<{ data: unknown; error: unknown }>, n
 }
 
 export async function loadServerLiveAdmission(ownerId: string, request: IntentRequest): Promise<LiveAdmission> {
+  const admissionStartedAt = Date.now();
   const root = createServiceClient();
   const midas = root.schema('midas');
+  // Capture before reading positions/daily risk. The durable reservation checks
+  // that no other execution changed this account while those reads were in flight.
+  const revision = await midas.rpc('live_execution_revision', { p_user_id: ownerId, p_provider: request.provider });
+  if (revision.error || typeof revision.data !== 'string' || !/^\d+$/.test(revision.data)) throw new Error('RISK_SNAPSHOT_UNAVAILABLE');
   const [authorization, riskSettings, killSwitch, subscriptions, legal, positions, dailyRisk] = await Promise.all([
     one<AuthorizationRow>(midas.from('live_trading_authorizations').select(
       'broker_connection_id,credential_source,status,consent_version').eq('user_id', ownerId).eq('provider', request.provider).maybeSingle(), 'AUTHORIZATION'),
@@ -165,10 +170,12 @@ export async function loadServerLiveAdmission(ownerId: string, request: IntentRe
     provider: request.provider, authorizationStatus: authorization.status,
     consentVersion: authorization.consent_version, subscriptionActive, legalAccepted,
     connectionState: connection?.validation_state ?? (tradingPermission === 'enabled' && !withdrawalsEnabled ? 'verified_live' : 'unavailable'),
-    permissions, risk: { now, marketObservedAt, killSwitch: killSwitch.trading_halted ? 'armed' : 'clear',
-      killSwitchObservedAt: Date.parse(killSwitch.updated_at), tradingPermission, userEmergencyStop: riskSettings.emergency_stop !== false,
+    permissions, risk: { now: Date.now(), marketObservedAt, killSwitch: killSwitch.trading_halted ? 'armed' : 'clear',
+      // Freshness measures this database read, not the date the switch was last changed.
+      // Use the start of admission conservatively, including provider/network latency.
+      killSwitchObservedAt: admissionStartedAt, tradingPermission, userEmergencyStop: riskSettings.emergency_stop !== false,
       withdrawalsEnabled, credentialProvider: request.provider, quantityMultiplier, currentExposure, dailyLoss,
       positionSignedQuantity, providerPositionId,
       openPositions: positionRows.length, observedSpreadBps, estimatedSlippageBps, limits },
-    ledger: new PostgresLiveExecutionLedger(midas, authorization.broker_connection_id), adapter, close };
+    ledger: new PostgresLiveExecutionLedger(midas, authorization.broker_connection_id, revision.data), adapter, close };
 }

@@ -4,6 +4,7 @@ import type { Exchange } from 'ccxt';
 import { createExchangeClient } from '@/lib/exchange/ccxt-client';
 import { BrokerReadError } from '@/lib/data/broker-read.ts';
 import { BrokerValidationError } from './errors.ts';
+import { BrokerStaleQuoteError } from '../data/mt-read-contract.ts';
 import { assertVantageMetaApiIdentity, createVantageMetaApiReadonlyConnector,
   VANTAGE_METAAPI_IDENTITY } from './metaapi/server-config.ts';
 
@@ -15,7 +16,9 @@ export type ProviderProbe = Readonly<{
   latencyMs: number;
   checks: readonly string[];
   missing?: readonly string[];
-  reason?: 'configuration_missing' | 'invalid_configuration' | 'provider_rejected' | 'unsafe_permissions' | 'provider_disabled' | 'market_quote_unavailable';
+  reason?: 'configuration_missing' | 'invalid_configuration' | 'provider_rejected' | 'unsafe_permissions' | 'provider_disabled' | 'market_quote_unavailable' | 'market_quote_stale';
+  quoteObservedAt?: string;
+  quoteMaxAgeMs?: number;
   failedCheck?: string;
   httpStatus?: number;
   target?: 'testnet' | 'production';
@@ -145,8 +148,11 @@ export async function probeMetaApiReadonly(
       permissions: { trading: 'unknown', funding: 'unknown', withdrawals: 'unknown' },
     };
   } catch (error) {
-    result = failed(startedAt, failedCheck === 'eurusd_quote' && error instanceof BrokerValidationError ?
+    result = failed(startedAt, failedCheck === 'eurusd_quote' && error instanceof BrokerStaleQuoteError ?
+      'market_quote_stale' : failedCheck === 'eurusd_quote' && error instanceof BrokerValidationError ?
       'market_quote_unavailable' : 'provider_rejected', { checks, failedCheck,
+      ...(error instanceof BrokerStaleQuoteError ? { quoteObservedAt: new Date(error.observedAt).toISOString(),
+        quoteMaxAgeMs: error.maxAgeMs } : {}),
       ...(error instanceof BrokerReadError ? { httpStatus: error.status } : {}) });
   }
   try {
