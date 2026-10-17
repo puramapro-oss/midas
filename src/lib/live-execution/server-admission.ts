@@ -10,7 +10,8 @@ import type { LiveAdmission } from './service';
 import type { LiveProvider, RiskContext } from './types';
 import { hasLiveEntitlement } from './entitlement';
 
-type IntentRequest = { provider: LiveProvider; symbol: string; side: 'buy' | 'sell'; quantity: number; expectedPrice: number };
+type IntentRequest = { provider: LiveProvider; symbol: string; side: 'buy' | 'sell'; quantity: number; expectedPrice: number;
+  operation?: 'open' | 'close'; limitPrice?: number };
 type AuthorizationRow = { broker_connection_id: string | null; credential_source: 'system' | 'user'; status: LiveAdmission['authorizationStatus']; consent_version: string };
 type ConnectionRow = { id: string; user_id: string; provider: LiveProvider; environment: string; platform: 'mt4' | 'mt5' | null;
   region: string | null; identifier_encrypted: string; identifier_iv: string; secret_encrypted: string; secret_iv: string;
@@ -37,7 +38,8 @@ async function one<T>(promise: PromiseLike<{ data: unknown; error: unknown }>, n
   return data as T;
 }
 
-export async function loadServerLiveAdmission(ownerId: string, request: IntentRequest): Promise<LiveAdmission> {
+export async function loadServerLiveAdmission(ownerId: string, request: IntentRequest,
+  purpose: 'submit' | 'cancel' = 'submit'): Promise<LiveAdmission> {
   const admissionStartedAt = Date.now();
   const root = createServiceClient();
   const midas = root.schema('midas');
@@ -142,6 +144,7 @@ export async function loadServerLiveAdmission(ownerId: string, request: IntentRe
     const [quote, specification, account] = await Promise.all([
       connector.getMarketSnapshot(request.symbol), connector.getLiveSymbolSpecification(request.symbol), connector.getAccountDetails(),
     ]);
+    if (account.tradeAllowed !== true || account.investorMode !== false) throw new Error('METAAPI_ACCOUNT_TRADING_DISABLED');
     if (specification.profitCurrency !== account.currency || account.currency !== 'USD') throw new Error('METAAPI_RISK_CURRENCY_UNSUPPORTED');
     if (request.quantity < specification.minVolume || request.quantity > specification.maxVolume ||
         Math.abs(request.quantity / specification.volumeStep - Math.round(request.quantity / specification.volumeStep)) > 1e-8) {
@@ -150,6 +153,16 @@ export async function loadServerLiveAdmission(ownerId: string, request: IntentRe
     quantityMultiplier = specification.contractSize;
     marketObservedAt = quote.timestamp; observedSpreadBps = ((quote.ask - quote.bid) / quote.last) * 10_000;
     estimatedSlippageBps = observedSpreadBps / 2;
+    const transport = createMetaApiTradeTransport({ token: secret, accountId: identifier, region });
+    // Provider margin is an additional admission check, never a substitute for
+    // notional caps, explicit permission confirmation or financial approval.
+    // Canceling an opening order and closing a position do not open new exposure.
+    if (purpose === 'submit' && (request.operation ?? 'open') === 'open') {
+      const margin = await transport.calculateMargin({ symbol: request.symbol.replace('/', ''),
+        type: request.side === 'buy' ? 'ORDER_TYPE_BUY' : 'ORDER_TYPE_SELL', volume: request.quantity,
+        openPrice: Math.max(request.expectedPrice, request.limitPrice ?? 0, quote.ask) });
+      if (!Number.isFinite(account.freeMargin) || account.freeMargin <= margin) throw new Error('METAAPI_INSUFFICIENT_FREE_MARGIN');
+    }
     const exposures = await Promise.all(positionRows.map(async row => {
       const value = row as Record<string, unknown>;
       const symbol = String(value.symbol);
@@ -162,7 +175,7 @@ export async function loadServerLiveAdmission(ownerId: string, request: IntentRe
     }));
     currentExposure = exposures.reduce((sum, value) => sum + value, 0);
     tradingPermission = process.env.METAAPI_TRADING_PERMISSION_CONFIRMED === 'true' ? 'enabled' : 'unknown'; withdrawalsEnabled = false;
-    adapter = new MetaApiExecutionAdapter(createMetaApiTradeTransport({ token: secret, accountId: identifier, region }));
+    adapter = new MetaApiExecutionAdapter(transport);
     close = () => connector.disconnect();
   }
   const permissions = connection?.permissions ?? (tradingPermission === 'enabled' ? ['read', 'trade'] : ['read']);

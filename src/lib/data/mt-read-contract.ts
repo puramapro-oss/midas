@@ -10,6 +10,8 @@ export interface MtAccountRead {
   freeMargin: number;
   /** Present on MetaApi account-information responses; checked by server readiness. */
   server?: string;
+  tradeAllowed?: boolean;
+  investorMode?: boolean;
 }
 
 export interface MtProvisioningRead {

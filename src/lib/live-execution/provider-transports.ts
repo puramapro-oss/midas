@@ -21,12 +21,18 @@ type MetaApiTransportOptions = {
   timeoutMs?: number;
 };
 
+export type MetaApiMarginOrder = {
+  symbol: string; type: 'ORDER_TYPE_BUY' | 'ORDER_TYPE_SELL'; volume: number; openPrice: number;
+};
+
 function shortClientId(value: unknown): string | undefined {
   if (typeof value !== 'string' || value.length < 8) return undefined;
   return `MD_${createHash('sha256').update(value).digest('hex').slice(0, 16)}`;
 }
 
-export function createMetaApiTradeTransport(options: MetaApiTransportOptions): MetaApiTradeTransport {
+export function createMetaApiTradeTransport(options: MetaApiTransportOptions): MetaApiTradeTransport & {
+  calculateMargin(order: MetaApiMarginOrder): Promise<number>;
+} {
   if (!options.token.trim() || !options.accountId.trim() || !/^[a-z0-9-]{2,32}$/.test(options.region)) {
     throw new Error('INVALID_METAAPI_CONFIGURATION');
   }
@@ -40,6 +46,8 @@ export function createMetaApiTradeTransport(options: MetaApiTransportOptions): M
     try {
       const response = await fetchImpl(`${base}${path}`, {
         ...init,
+        // Never forward the account token to a redirect target.
+        redirect: 'error',
         signal: controller.signal,
         headers: { Accept: 'application/json', 'auth-token': options.token,
           ...(init?.body ? { 'Content-Type': 'application/json' } : {}) },
@@ -56,6 +64,17 @@ export function createMetaApiTradeTransport(options: MetaApiTransportOptions): M
   }
 
   return {
+    async calculateMargin(order) {
+      if (!/^[A-Z0-9._:-]{1,32}$/.test(order.symbol) ||
+          !['ORDER_TYPE_BUY', 'ORDER_TYPE_SELL'].includes(order.type) ||
+          !Number.isFinite(order.volume) || order.volume <= 0 || !Number.isFinite(order.openPrice) || order.openPrice <= 0) {
+        throw new Error('METAAPI_MARGIN_INPUT_INVALID');
+      }
+      const result = await request('/calculate-margin', { method: 'POST', body: JSON.stringify(order) });
+      const margin = (result as { margin?: unknown } | null)?.margin;
+      if (typeof margin !== 'number' || !Number.isFinite(margin) || margin < 0) throw new Error('METAAPI_MARGIN_RESPONSE_INVALID');
+      return margin;
+    },
     async trade(input) {
       const requestBody = { ...input };
       const clientId = shortClientId(requestBody.comment);
