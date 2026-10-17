@@ -98,3 +98,18 @@ test('watchdog bounds collector receipt size and interrupted response bodies', a
     }), 'failed');
   } finally { server.closeAllConnections(); await new Promise(resolve => server.close(resolve)); }
 });
+
+
+test('watchdog accepts the production GlitchTip event_id receipt and rejects conflicting ids', async () => {
+  for (const variant of ['event_id', 'both', 'conflict']) {
+    const result = await deliverWatchdogAlert(event, {
+      sentryDsn: 'https://synthetic@errors.example.test/42',
+      fetchImpl: async (_url, init) => {
+        const eventId = JSON.parse(init.body).event_id;
+        return Response.json(variant === 'event_id' ? { event_id: eventId } :
+          { event_id: eventId, id: variant === 'both' ? eventId : 'another-event' });
+      },
+    });
+    assert.equal(result, variant === 'conflict' ? 'failed' : 'delivered');
+  }
+});

@@ -74,7 +74,10 @@ export async function deliverWatchdogAlert(event, options = {}) {
       }
     } finally { reader.releaseLock(); }
     const receipt = JSON.parse(Buffer.concat(chunks).toString('utf8'));
-    return receipt?.id === eventId ? 'delivered' : 'failed';
+    // Sentry uses id; the existing production GlitchTip collector uses event_id.
+    // If both are supplied they must agree, never hide a conflicting receipt.
+    const ids = [receipt?.id, receipt?.event_id].filter(id => id !== undefined);
+    return ids.length > 0 && ids.every(id => id === eventId) ? 'delivered' : 'failed';
   } catch {
     return 'failed';
   } finally {
