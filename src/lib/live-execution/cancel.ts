@@ -2,13 +2,8 @@ import { resolveLiveExecutionAuthority } from './authority';
 import { createServiceClient } from '@/lib/supabase/server';
 import { liveAdmissionRejection, liveIntentSchema } from './service';
 import { loadServerLiveAdmission } from './server-admission';
+import { persistObservation } from './engine';
 import type { ExecutionResult, LiveExecutionRecord, ProviderReceipt } from './types';
-
-function stateFor(receipt: ProviderReceipt): LiveExecutionRecord['state'] {
-  if (receipt.status === 'canceled') return 'canceled';
-  if (receipt.status === 'rejected') return 'rejected';
-  return receipt.status === 'unknown' ? 'unknown' : 'submitted';
-}
 
 export async function cancelAuthorizedLiveIntent(ownerId: string, durableKey: string,
   environment: Readonly<Record<string, string | undefined>> = process.env): Promise<ExecutionResult> {
@@ -32,9 +27,10 @@ export async function cancelAuthorizedLiveIntent(ownerId: string, durableKey: st
       receipt: data.receipt as ProviderReceipt | undefined, updatedAt: Date.parse(data.updated_at) };
     if (['confirmed', 'rejected', 'canceled'].includes(record.state)) return { state: record.state, receipt: record.receipt, replayed: true };
     const receipt = await admission.adapter.cancel(record);
-    const state = stateFor(receipt);
-    await admission.ledger.mark(durableKey, state, receipt);
-    return { state, receipt, replayed: false };
-  } catch { return { state: 'unknown', replayed: false, reason: 'CANCELLATION_OUTCOME_UNKNOWN' }; }
+    return await persistObservation(admission.ledger, durableKey, receipt, record.intent.quantity);
+  } catch {
+    await admission.ledger.mark(durableKey, 'unknown').catch(() => undefined);
+    return { state: 'unknown', replayed: false, reason: 'CANCELLATION_OUTCOME_UNKNOWN' };
+  }
   finally { await admission.close?.().catch(() => undefined); }
 }

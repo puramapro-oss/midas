@@ -202,7 +202,7 @@ describe('provider execution adapters with injected transports', () => {
     const adapter = new KrakenExecutionAdapter({ createOrder, fetchOrder: vi.fn(), cancelOrder: vi.fn() });
     const receipt = await adapter.submit({ ...intent, operation: 'close', stopLoss: 0, takeProfit: 0 });
     expect(createOrder).toHaveBeenCalledWith('BTC/USD', 'limit', 'buy', 0.01, 50_000,
-      { clientOrderId: intent.idempotencyKey });
+      { clientOrderId: expect.stringMatching(/^[a-f0-9]{32}$/) });
     expect(receipt).toMatchObject({ providerOrderId: 'K-1', status: 'filled', filledQuantity: 0.01 });
   });
 

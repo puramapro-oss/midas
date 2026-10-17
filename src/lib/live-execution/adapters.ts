@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import type { LiveExecutionAdapter, LiveExecutionIntent, LiveExecutionRecord, ProviderReceipt } from './types';
 
 export interface KrakenTradeTransport {
@@ -31,7 +32,11 @@ export class KrakenExecutionAdapter implements LiveExecutionAdapter {
     if ((intent.operation ?? 'open') === 'open') {
       throw new Error('KRAKEN_ATOMIC_PROTECTION_UNAVAILABLE');
     }
-    const params: Record<string, unknown> = { clientOrderId: intent.idempotencyKey };
+    // Kraken accepts 32 hex characters, but MIDAS durable keys may be 128 characters.
+    // Keep retries stable and namespace equal user-supplied keys by credential owner.
+    const clientOrderId = createHash('sha256')
+      .update(JSON.stringify([intent.ownerId, intent.provider, intent.idempotencyKey])).digest('hex').slice(0, 32);
+    const params: Record<string, unknown> = { clientOrderId };
     return krakenReceipt(await this.transport.createOrder(intent.symbol, intent.type, intent.side, intent.quantity,
       intent.limitPrice, params), intent.idempotencyKey);
   }

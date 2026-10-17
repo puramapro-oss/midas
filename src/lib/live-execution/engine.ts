@@ -13,7 +13,13 @@ function completeFinalReceipt(receipt: ProviderReceipt, requestedQuantity: numbe
   if (receipt.status === 'filled') return Number.isFinite(receipt.filledQuantity) &&
     Math.abs((receipt.filledQuantity ?? 0) - requestedQuantity) <= Math.max(requestedQuantity * 1e-9, 1e-12) &&
     Number.isFinite(receipt.averagePrice) && (receipt.averagePrice ?? 0) > 0 && Number.isFinite(receipt.fees) && (receipt.fees ?? -1) >= 0;
-  return receipt.status === 'rejected' || receipt.status === 'canceled';
+  if (receipt.status !== 'rejected' && receipt.status !== 'canceled') return false;
+  // A terminal status alone cannot establish the exposure left by a racing fill.
+  const filled = receipt.filledQuantity;
+  return typeof filled === 'number' && Number.isFinite(filled) && filled >= 0 && filled <= requestedQuantity &&
+    (receipt.fees === undefined || (Number.isFinite(receipt.fees) && receipt.fees >= 0)) &&
+    (filled === 0 || (Number.isFinite(receipt.averagePrice) && (receipt.averagePrice ?? 0) > 0 &&
+      Number.isFinite(receipt.fees) && (receipt.fees ?? -1) >= 0));
 }
 
 function validObservedFill(receipt: ProviderReceipt, requestedQuantity: number): boolean {
@@ -24,7 +30,7 @@ function validObservedFill(receipt: ProviderReceipt, requestedQuantity: number):
     (receipt.averagePrice ?? 0) > 0 && (receipt.fees === undefined || (Number.isFinite(receipt.fees) && receipt.fees >= 0));
 }
 
-async function persistObservation(ledger: LiveExecutionLedger, key: string, receipt: ProviderReceipt,
+export async function persistObservation(ledger: LiveExecutionLedger, key: string, receipt: ProviderReceipt,
   requestedQuantity: number): Promise<ExecutionResult> {
   if (!validObservedFill(receipt, requestedQuantity)) {
     await ledger.mark(key, 'unknown', receipt);
