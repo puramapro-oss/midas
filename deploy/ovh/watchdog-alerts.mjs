@@ -23,8 +23,11 @@ function sentryDestination(dsn) {
   }
 }
 
-export function shouldDeliverWatchdogAlert(state, previousState) {
-  return state === 'degraded' || (state === 'healthy' && previousState === 'degraded');
+export function shouldDeliverWatchdogAlert(state, previousState, now = Date.now(), lastDeliveredAt = null) {
+  if (state === 'healthy') return previousState === 'degraded';
+  if (state !== 'degraded') return false;
+  return previousState !== 'degraded' || lastDeliveredAt === null ||
+    (Number.isFinite(now) && Number.isFinite(lastDeliveredAt) && now - lastDeliveredAt >= 3600000);
 }
 
 export async function deliverWatchdogAlert(event, options = {}) {

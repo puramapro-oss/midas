@@ -89,6 +89,16 @@ test('MetaApi readiness fails closed when live trading is enabled', async () => 
   assert.equal(result.evidence, 'none');
 });
 
+test('MetaApi stale quote remains down but retains successful authentication evidence', async () => {
+  const result = await probeMetaApiReadonly(metaEnvironment, ((input: string | URL | Request) =>
+    String(input).endsWith('/current-price') ? Promise.resolve(Response.json({ symbol: 'EURUSD', bid: 1.08,
+      ask: 1.0802, time: new Date(Date.now() - 600000).toISOString() })) : metaFetch(input)) as typeof fetch);
+  assert.equal(result.status, 'down'); assert.equal(result.reason, 'market_quote_unavailable');
+  assert.equal(result.failedCheck, 'eurusd_quote');
+  assert.deepEqual(result.checks, ['account_server', 'provisioning_identity', 'positions', 'history']);
+  assert.equal(JSON.stringify(result).includes('synthetic-token'), false);
+});
+
 test('MetaApi readiness reports invalid server configuration without throwing', async () => {
   const result = await probeMetaApiReadonly({ ...metaEnvironment, METAAPI_REGION: '../unsafe' }, metaFetch as typeof fetch);
   assert.equal(result.status, 'down');

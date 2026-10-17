@@ -5,12 +5,18 @@ import { deliverWatchdogAlert, shouldDeliverWatchdogAlert } from './watchdog-ale
 const event = { component: 'midas-watchdog', state: 'degraded', consecutiveFailures: 1,
   results: [{ path: '/api/status', ok: false, status: 503, latencyMs: 12 }], observedAt: '2026-10-15T00:00:00.000Z' };
 
-test('watchdog retries degraded alerts and emits one recovery transition', () => {
+test('watchdog retries failed delivery, limits delivered reminders to hourly and emits recovery', () => {
   assert.equal(shouldDeliverWatchdogAlert('healthy', 'initial'), false);
   assert.equal(shouldDeliverWatchdogAlert('degraded', 'healthy'), true);
   assert.equal(shouldDeliverWatchdogAlert('degraded', 'degraded'), true);
   assert.equal(shouldDeliverWatchdogAlert('healthy', 'degraded'), true);
   assert.equal(shouldDeliverWatchdogAlert('healthy', 'healthy'), false);
+  assert.equal(shouldDeliverWatchdogAlert('degraded', 'degraded', 300000, 0), false);
+  assert.equal(shouldDeliverWatchdogAlert('degraded', 'degraded', 3599999, 0), false);
+  assert.equal(shouldDeliverWatchdogAlert('degraded', 'degraded', 3600000, 0), true);
+  assert.equal(shouldDeliverWatchdogAlert('degraded', 'degraded', 300000, null), true);
+  assert.equal(shouldDeliverWatchdogAlert('degraded', 'healthy', 300000, 299000), true);
+  assert.equal(shouldDeliverWatchdogAlert('degraded', 'degraded', -1, 0), false);
 });
 
 test('watchdog alert is optional and fail-closed on partial or unsafe configuration', async () => {

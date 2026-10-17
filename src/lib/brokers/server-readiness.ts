@@ -15,7 +15,9 @@ export type ProviderProbe = Readonly<{
   latencyMs: number;
   checks: readonly string[];
   missing?: readonly string[];
-  reason?: 'configuration_missing' | 'invalid_configuration' | 'provider_rejected' | 'unsafe_permissions' | 'provider_disabled';
+  reason?: 'configuration_missing' | 'invalid_configuration' | 'provider_rejected' | 'unsafe_permissions' | 'provider_disabled' | 'market_quote_unavailable';
+  failedCheck?: string;
+  httpStatus?: number;
   target?: 'testnet' | 'production';
   permissions?: Readonly<{
     trading: 'disabled' | 'enabled' | 'unknown';
@@ -107,12 +109,16 @@ export async function probeMetaApiReadonly(
     return failed(startedAt, 'invalid_configuration');
   }
   let result: ProviderProbe;
+  const checks: string[] = [];
+  let failedCheck = 'account_server';
   try {
     await connector.connect();
     const account = await connector.getAccountDetails();
     if (account.server !== VANTAGE_METAAPI_IDENTITY.server) {
       throw new BrokerValidationError('MetaApi account server mismatch');
     }
+    checks.push('account_server');
+    failedCheck = 'provisioning_identity';
     let provisioningCheck = 'provisioning_identity';
     try {
       const status = await connector.getProvisioningStatus();
@@ -121,18 +127,27 @@ export async function probeMetaApiReadonly(
       if (!(error instanceof BrokerReadError) || error.status !== 403) throw error;
       provisioningCheck = 'provisioning_scope_denied';
     }
+    checks.push(provisioningCheck);
+    failedCheck = 'positions';
     await connector.getPositions();
+    checks.push('positions');
+    failedCheck = 'history';
     const historyEnd = new Date();
     const historyStart = new Date(historyEnd.getTime() - 30 * 24 * 60 * 60 * 1000);
     await connector.getHistory(historyStart, historyEnd, 50);
+    checks.push('history');
+    failedCheck = 'eurusd_quote';
     await connector.getMarketSnapshot('EUR/USD');
+    checks.push('eurusd_quote');
     result = {
       status: 'up', evidence: 'authenticated_read_only_get', latencyMs: Date.now() - startedAt,
-      checks: ['account_server', provisioningCheck, 'positions', 'history', 'eurusd_quote'],
+      checks,
       permissions: { trading: 'unknown', funding: 'unknown', withdrawals: 'unknown' },
     };
-  } catch {
-    result = failed(startedAt, 'provider_rejected');
+  } catch (error) {
+    result = failed(startedAt, failedCheck === 'eurusd_quote' && error instanceof BrokerValidationError ?
+      'market_quote_unavailable' : 'provider_rejected', { checks, failedCheck,
+      ...(error instanceof BrokerReadError ? { httpStatus: error.status } : {}) });
   }
   try {
     await connector.disconnect();

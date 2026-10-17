@@ -29,4 +29,5 @@ fi
 
 sha256sum "$TARGET"/* >"$TARGET/SHA256SUMS"
 chmod 600 "$TARGET/SHA256SUMS"
+bash "$(dirname "$0")/encrypt-production-backup.sh" "$TARGET"
 printf 'BACKUP_OK %s\n' "$TARGET"

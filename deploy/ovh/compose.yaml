@@ -154,10 +154,10 @@ services:
       app:
         condition: service_healthy
     healthcheck:
-      test: ["CMD", "node", "-e", "const c=require('node:fs').readFileSync('/proc/1/cmdline','utf8');process.exit(c.includes('/app/watchdog.mjs')?0:1)"]
+      test: ["CMD", "node", "-e", "try{const age=Date.now()-Date.parse(require('node:fs').readFileSync('/tmp/midas-watchdog.heartbeat','utf8'));process.exit(Number.isFinite(age)&&age>=0&&age<600000?0:1)}catch{process.exit(1)}"]
       interval: 30s
       timeout: 5s
-      start_period: 10s
+      start_period: 60s
       retries: 3
     networks:
       - edge
