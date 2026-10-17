@@ -17,6 +17,13 @@ fi
 docker inspect "$DB_CONTAINER" >/dev/null
 docker exec "$DB_CONTAINER" pg_dump -U postgres -d postgres -Fc >"$TARGET/postgres.dump"
 chmod 600 "$TARGET/postgres.dump"
+# PostgreSQL dumps do not include cluster roles or this extension-owned wrapper.
+docker exec "$DB_CONTAINER" pg_dumpall -U supabase_admin --roles-only --no-role-passwords >"$TARGET/roles.sql"
+docker exec "$DB_CONTAINER" psql -U supabase_admin -d postgres -At -v ON_ERROR_STOP=1 \
+  -c "SELECT pg_get_functiondef('graphql_public.graphql(text,text,jsonb,jsonb)'::regprocedure);" >"$TARGET/graphql-bootstrap.sql"
+tar -C "$MIDAS_ROOT" -cf "$TARGET/configuration.tar" runtime/.env runtime/valkey.password runtime/valkey.acl \
+  production/supabase/runtime.conf production/supabase/google-oauth.secret
+chmod 600 "$TARGET/roles.sql" "$TARGET/graphql-bootstrap.sql" "$TARGET/configuration.tar"
 
 if docker inspect purama-midas-valkey >/dev/null 2>&1; then
   docker run --rm \
