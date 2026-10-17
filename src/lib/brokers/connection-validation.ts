@@ -78,7 +78,7 @@ export async function validateBrokerConnection(raw: unknown, dependencies: Depen
   const verifiedAt = (dependencies.now ?? (() => new Date()))().toISOString();
 
   if (input.provider === 'metaapi') {
-    const client = dependencies.createMetaApi?.(input) ?? new MetaApiConnector(
+    const client: MetaApiReader = dependencies.createMetaApi?.(input) ?? new MetaApiConnector(
       { token: input.token, accountId: input.accountId, region: input.region },
       { userId: 'broker-connection-validation',
         baseUrl: `https://mt-client-api-v1.${input.region}.agiliumtrade.ai`,
