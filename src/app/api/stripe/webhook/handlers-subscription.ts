@@ -1,6 +1,7 @@
 import Stripe from 'stripe';
 import { PLANS, getPlanByPriceId } from '@/lib/stripe/plans';
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { assertSubscriptionOwner, stripeObjectId } from '@/lib/stripe/subscription-owner';
 
 // Legacy tables are untyped; the factory pins the runtime schema to MIDAS.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -10,8 +11,7 @@ export async function handleSubscriptionCreated(
   subscription: Stripe.Subscription,
   adminSupabase: AdminSupabase
 ) {
-  const userId = subscription.metadata?.user_id;
-  if (!userId) return;
+  const { userId, customerId } = await assertSubscriptionOwner(subscription, adminSupabase);
 
   const priceId = subscription.items.data[0]?.price?.id;
   const planInfo = priceId ? getPlanByPriceId(priceId) : null;
@@ -21,9 +21,9 @@ export async function handleSubscriptionCreated(
       user_id: userId,
       app_id: 'midas',
       stripe_subscription_id: subscription.id,
-      stripe_customer_id: subscription.customer as string,
+      stripe_customer_id: customerId,
       status: subscription.status,
-      plan: planInfo?.plan ?? null,
+      plan: planInfo?.plan ?? 'free',
       updated_at: new Date().toISOString(),
     },
     { onConflict: 'stripe_subscription_id' }
@@ -44,7 +44,7 @@ export async function handleSubscriptionUpdated(
 
   const updateData: Record<string, unknown> = {
     stripe_subscription_id: subscription.id,
-    stripe_customer_id: subscription.customer as string,
+    stripe_customer_id: stripeObjectId(subscription.customer),
     subscription_status: subscription.status,
     updated_at: new Date().toISOString(),
   };
@@ -53,6 +53,10 @@ export async function handleSubscriptionUpdated(
     updateData.plan = planInfo.plan;
     updateData.billing_period = planInfo.period;
     updateData.daily_questions_limit = PLANS[planInfo.plan].limits.dailyQuestions;
+  } else {
+    updateData.plan = 'free';
+    updateData.billing_period = null;
+    updateData.daily_questions_limit = PLANS.free.limits.dailyQuestions;
   }
 
   // Admission reads this durable row, not the display fields on profiles.
@@ -91,5 +95,6 @@ export async function handleSubscriptionDeleted(
     .from('prime_tranches')
     .update({ status: 'cancelled', cancelled_at: new Date().toISOString() })
     .eq('user_id', userId)
+    .eq('app_id', 'midas')
     .eq('status', 'scheduled');
 }

@@ -198,18 +198,18 @@ describe('provider execution adapters with injected transports', () => {
 
   it('maps a risk-reducing Kraken close with only the idempotency identifier', async () => {
     const createOrder = vi.fn().mockResolvedValue({ id: 'K-1', clientOrderId: intent.idempotencyKey, status: 'closed',
-      filled: 0.01, average: 50_000, fee: { cost: 1 }, timestamp: 10_001 });
+      filled: 0.01, average: 50_000, fee: { cost: 1, currency: 'USD' }, timestamp: 10_001 });
     const adapter = new KrakenExecutionAdapter({ createOrder, fetchOrder: vi.fn(), cancelOrder: vi.fn() });
     const receipt = await adapter.submit({ ...intent, operation: 'close', stopLoss: 0, takeProfit: 0 });
     expect(createOrder).toHaveBeenCalledWith('BTC/USD', 'limit', 'buy', 0.01, 50_000,
-      { clientOrderId: expect.stringMatching(/^[a-f0-9]{32}$/) });
+      { clientOrderId: expect.stringMatching(/^[a-f0-9]{32}$/), oflags: 'fciq' });
     expect(receipt).toMatchObject({ providerOrderId: 'K-1', status: 'filled', filledQuantity: 0.01 });
   });
 
   it('maps an open Kraken order with a cumulative fill as partially filled', async () => {
     const adapter = new KrakenExecutionAdapter({ createOrder: vi.fn(),
       fetchOrder: vi.fn().mockResolvedValue({ id: 'K-1', clientOrderId: intent.idempotencyKey, status: 'open',
-        filled: 0.004, average: 50_000, fee: { cost: 0.4 }, timestamp: 10_001 }), cancelOrder: vi.fn() });
+        filled: 0.004, average: 50_000, fee: { cost: 0.4, currency: 'USD' }, timestamp: 10_001 }), cancelOrder: vi.fn() });
     const receipt = await adapter.reconcile({ intent, state: 'submitted', providerOrderId: 'K-1', updatedAt: 10_000 });
     expect(receipt).toMatchObject({ status: 'partially_filled', filledQuantity: 0.004 });
   });

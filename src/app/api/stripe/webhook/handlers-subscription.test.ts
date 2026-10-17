@@ -7,12 +7,16 @@ mock.module('@/lib/stripe/plans', { namedExports: {
   getPlanByPriceId: (id: string) => id === 'price_known' ? { plan: 'pro', period: 'monthly' } : null,
 } });
 const { handleSubscriptionCreated, handleSubscriptionUpdated, handleSubscriptionDeleted } = await import('./handlers-subscription.ts');
-const subscription = { id: 'sub_test', customer: 'cus_test', status: 'active', metadata: { user_id: 'user-a' },
+const subscription = { id: 'sub_test', customer: 'cus_test', status: 'active', metadata: { app: 'midas', user_id: 'user-a' },
   items: { data: [{ price: { id: 'price_known' } }] } } as unknown as Stripe.Subscription;
 
 function database(fail = false) {
   const writes: Array<{ table: string; data: Record<string, unknown> }> = [];
   const db = { from: (table: string) => ({
+    select: () => ({ eq: () => ({ maybeSingle: async () => ({
+      data: table === 'profiles' ? { id: 'user-a', stripe_customer_id: 'cus_test' } : null,
+      error: fail ? { code: 'DATABASE_ERROR' } : null,
+    }) }) }),
     upsert: async (data: Record<string, unknown>) => {
       writes.push({ table, data });
       return { error: fail || (table === 'subscriptions' && 'billing_period' in data) ? { code: 'SCHEMA_ERROR' } : null };
@@ -34,6 +38,7 @@ test('suspension synchronizes the entitlement row even with an unknown price', a
   const { db, writes } = database();
   await handleSubscriptionUpdated({ ...subscription, status: 'past_due', items: { data: [] } } as unknown as Stripe.Subscription, db);
   assert.equal(writes.find(x => x.table === 'subscriptions')?.data.status, 'past_due');
+  assert.equal(writes.find(x => x.table === 'subscriptions')?.data.plan, 'free');
 });
 
 test('database failures propagate so Stripe can retry instead of losing the update', async () => {
@@ -44,7 +49,10 @@ test('database failures propagate so Stripe can retry instead of losing the upda
 
 test('deletion revokes the entitlement before a subsequent profile failure', async () => {
   let status: unknown;
-  const db = { from: () => ({
+  const db = { from: (table: string) => ({
+    select: () => ({ eq: () => ({ maybeSingle: async () => ({
+      data: table === 'profiles' ? { id: 'user-a', stripe_customer_id: 'cus_test' } : null, error: null,
+    }) }) }),
     upsert: async (data: Record<string, unknown>) => { status = data.status; return { error: null }; },
     update: () => ({ eq: async () => ({ error: { code: 'PROFILE_FAILURE' } }) }),
   }) } as unknown as Parameters<typeof handleSubscriptionDeleted>[1];

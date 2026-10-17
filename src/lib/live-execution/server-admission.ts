@@ -45,7 +45,8 @@ export async function loadServerLiveAdmission(ownerId: string, request: IntentRe
       'broker_connection_id,credential_source,status,consent_version').eq('user_id', ownerId).eq('provider', request.provider).maybeSingle(), 'AUTHORIZATION'),
     one<Record<string, unknown>>(midas.from('user_risk_settings').select('*').eq('user_id', ownerId).eq('provider', request.provider).maybeSingle(), 'RISK_SETTINGS'),
     one<{ trading_halted: boolean; updated_at: string }>(root.from('system_settings').select('trading_halted,updated_at').eq('id', 1).single(), 'KILL_SWITCH'),
-    midas.from('subscriptions').select('id').eq('user_id', ownerId).eq('app_id', 'midas').eq('status', 'active').limit(1),
+    midas.from('subscriptions').select('id').eq('user_id', ownerId).eq('app_id', 'midas')
+      .eq('status', 'active').in('plan', ['pro', 'ultra']).limit(1),
     midas.from('legal_acceptances').select('doc_type').eq('user_id', ownerId).in('doc_type', ['cgu', 'cgv', 'confidentialite']),
     midas.from('live_positions').select('symbol,signed_quantity,average_entry,provider_position_id').eq('user_id', ownerId).eq('provider', request.provider),
     midas.from('live_daily_risk').select('realized_pnl,fees').eq('user_id', ownerId).eq('provider', request.provider)

@@ -53,7 +53,7 @@ async function observePendingLiveIntents(environment: Readonly<Record<string, st
       // A receipt for another order must never alter this account's positions.
       const expectedId = record.providerOrderId ?? record.receipt?.providerOrderId;
       if (!expectedId || receipt.providerOrderId !== expectedId) throw new Error('RECONCILIATION_ORDER_MISMATCH');
-      const result = await persistObservation(ledger, row.durable_key, receipt, record.intent.quantity);
+      const result = await persistObservation(ledger, row.durable_key, receipt, record.intent.quantity, record);
       if (result.state === 'unknown') unknown++;
     } catch {
       unknown++;

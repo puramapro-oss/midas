@@ -27,7 +27,7 @@ export async function cancelAuthorizedLiveIntent(ownerId: string, durableKey: st
       receipt: data.receipt as ProviderReceipt | undefined, updatedAt: Date.parse(data.updated_at) };
     if (['confirmed', 'rejected', 'canceled'].includes(record.state)) return { state: record.state, receipt: record.receipt, replayed: true };
     const receipt = await admission.adapter.cancel(record);
-    return await persistObservation(admission.ledger, durableKey, receipt, record.intent.quantity);
+    return await persistObservation(admission.ledger, durableKey, receipt, record.intent.quantity, record);
   } catch {
     await admission.ledger.mark(durableKey, 'unknown').catch(() => undefined);
     return { state: 'unknown', replayed: false, reason: 'CANCELLATION_OUTCOME_UNKNOWN' };

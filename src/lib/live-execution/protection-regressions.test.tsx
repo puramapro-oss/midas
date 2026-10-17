@@ -78,6 +78,21 @@ describe('cancellation receipts share durable execution validation', () => {
   const base: ProviderReceipt = { providerOrderId: 'K1', clientOrderId: intent.idempotencyKey,
     status: 'canceled', observedAt: 1001 };
 
+  it('neither cancellation nor replay applies an unrelated order receipt', async () => {
+    const foreign: ProviderReceipt = { ...base, providerOrderId: 'another-order', filledQuantity: 0.001,
+      averagePrice: 50_000, fees: 0.1, status: 'filled' };
+    const admission = setup(foreign);
+    expect(await cancelAuthorizedLiveIntent(intent.ownerId, 'durable-key', environment))
+      .toMatchObject({ state: 'unknown', reason: 'PROVIDER_ORDER_MISMATCH' });
+    expect(admission.ledger.mark).toHaveBeenCalledWith('durable-key', 'unknown');
+    vi.mocked(admission.ledger.prepare).mockResolvedValue({ inserted: false, record });
+    expect(await executeLiveIntent({ intent, risk: admission.risk, ledger: admission.ledger,
+      adapter: admission.adapter, environment }))
+      .toMatchObject({ state: 'unknown', reason: 'PROVIDER_ORDER_MISMATCH', replayed: true });
+    expect(admission.adapter.submit).not.toHaveBeenCalled();
+    expect(vi.mocked(admission.ledger.mark).mock.calls.every(args => args[2] === undefined)).toBe(true);
+  });
+
   it.each([
     ['missing fill quantity', {}],
     ['non-finite fill', { filledQuantity: NaN }],

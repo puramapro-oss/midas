@@ -24,7 +24,7 @@ describe('Kraken cancellation confirmation', () => {
   });
   it('retains fills completed before cancellation', async () => {
     const fetchOrder = vi.fn().mockResolvedValue({ id: 'kraken-order', status: 'canceled',
-      filled: 0.004, average: 50_000, fee: { cost: 0.4 } });
+      filled: 0.004, average: 50_000, fee: { cost: 0.4, currency: 'USD' } });
     const adapter = new KrakenExecutionAdapter({ createOrder: vi.fn(), fetchOrder,
       cancelOrder: vi.fn().mockResolvedValue({ id: 'kraken-order', status: 'canceled' }) });
     expect(await adapter.cancel(record)).toMatchObject({ status: 'canceled', filledQuantity: 0.004, fees: 0.4 });
@@ -34,7 +34,7 @@ describe('Kraken cancellation confirmation', () => {
   it('preserves a fill which won the cancellation race', async () => {
     const adapter = new KrakenExecutionAdapter({ createOrder: vi.fn(),
       fetchOrder: vi.fn().mockResolvedValue({ id: 'kraken-order', status: 'closed',
-        filled: 0.01, average: 50_000, fee: { cost: 1 } }),
+        filled: 0.01, average: 50_000, fee: { cost: 1, currency: 'USD' } }),
       cancelOrder: vi.fn().mockResolvedValue({ id: 'kraken-order', status: 'canceled' }) });
     expect(await adapter.cancel(record)).toMatchObject({ status: 'filled', filledQuantity: 0.01 });
   });

@@ -27,14 +27,38 @@ function validObservedFill(receipt: ProviderReceipt, requestedQuantity: number):
   const quantityMatches = Math.abs(receipt.filledQuantity - requestedQuantity) <= Math.max(requestedQuantity * 1e-9, 1e-12);
   return (receipt.status !== 'filled' || quantityMatches) && Number.isFinite(receipt.filledQuantity) && receipt.filledQuantity > 0 &&
     receipt.filledQuantity <= requestedQuantity && Number.isFinite(receipt.averagePrice) &&
-    (receipt.averagePrice ?? 0) > 0 && (receipt.fees === undefined || (Number.isFinite(receipt.fees) && receipt.fees >= 0));
+    (receipt.averagePrice ?? 0) > 0 && Number.isFinite(receipt.fees) && (receipt.fees ?? -1) >= 0;
 }
 
 export async function persistObservation(ledger: LiveExecutionLedger, key: string, receipt: ProviderReceipt,
-  requestedQuantity: number): Promise<ExecutionResult> {
+  requestedQuantity: number, previous?: LiveExecutionRecord): Promise<ExecutionResult> {
+  // Untrusted observations must never replace the last known order identity or
+  // cumulative fill: subsequent recovery must still query the original order.
+  const expectedId = previous?.providerOrderId ?? previous?.receipt?.providerOrderId;
+  let integrityFailure: string | undefined;
+  if (previous && (!expectedId || receipt.providerOrderId !== expectedId)) {
+    integrityFailure = 'PROVIDER_ORDER_MISMATCH';
+  } else if (!receipt.providerOrderId || typeof receipt.clientOrderId !== 'string' ||
+      receipt.clientOrderId.length < 8 || !Number.isFinite(receipt.observedAt)) {
+    integrityFailure = 'INVALID_PROVIDER_RECEIPT';
+  } else if (previous?.receipt && (['filledQuantity', 'fees'] as const).some(field => {
+    const known = previous.receipt?.[field];
+    const observed = receipt[field];
+    return typeof known === 'number' && Number.isFinite(known) && known > 0 &&
+      (typeof observed !== 'number' || !Number.isFinite(observed) || observed < known);
+  })) integrityFailure = 'PROVIDER_FILL_REGRESSED';
+  if (integrityFailure) {
+    await ledger.mark(key, 'unknown');
+    return { state: 'unknown', replayed: false, reason: integrityFailure };
+  }
   if (!validObservedFill(receipt, requestedQuantity)) {
-    await ledger.mark(key, 'unknown', receipt);
-    return { state: 'unknown', receipt, replayed: false, reason: 'INVALID_PROVIDER_FILL' };
+    // On first acknowledgement retain only the identity needed for recovery.
+    // Never install an invalid cumulative quantity as the next trusted baseline.
+    const identity: ProviderReceipt = { providerOrderId: receipt.providerOrderId, clientOrderId: receipt.clientOrderId,
+      status: 'unknown', observedAt: receipt.observedAt };
+    if (previous) await ledger.mark(key, 'unknown');
+    else await ledger.mark(key, 'unknown', identity);
+    return { state: 'unknown', receipt: previous?.receipt ?? identity, replayed: false, reason: 'INVALID_PROVIDER_FILL' };
   }
   if (completeFinalReceipt(receipt, requestedQuantity)) {
     const state = receipt.status === 'filled' ? 'confirmed' : receipt.status === 'rejected' ? 'rejected' : 'canceled';
@@ -50,7 +74,7 @@ export async function persistObservation(ledger: LiveExecutionLedger, key: strin
 async function reconcileOnly(record: LiveExecutionRecord, durableKey: string, ledger: LiveExecutionLedger,
   adapter: LiveExecutionAdapter): Promise<ExecutionResult> {
   try {
-    const result = await persistObservation(ledger, durableKey, await adapter.reconcile(record), record.intent.quantity);
+    const result = await persistObservation(ledger, durableKey, await adapter.reconcile(record), record.intent.quantity, record);
     return { ...result, replayed: true };
   } catch {
     await ledger.mark(durableKey, 'unknown');
@@ -98,7 +122,8 @@ export async function executeLiveIntent(input: {
     const receipt = await input.adapter.submit(input.intent);
     const submitted = await persistObservation(input.ledger, durableKey, receipt, input.intent.quantity);
     if (submitted.state === 'confirmed' || submitted.state === 'rejected' || submitted.state === 'canceled') return submitted;
-    return reconcileOnly({ ...prepared.record, state: submitted.state, receipt, providerOrderId: receipt.providerOrderId },
+    const observed = submitted.receipt ?? receipt;
+    return reconcileOnly({ ...prepared.record, state: submitted.state, receipt: observed, providerOrderId: observed.providerOrderId },
       durableKey, input.ledger, input.adapter);
   } catch {
     await input.ledger.mark(durableKey, 'unknown').catch(() => undefined);

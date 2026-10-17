@@ -4,6 +4,9 @@ import { dispatchCommissionsFromStripeInvoice } from '@/lib/commission-engine';
 import { dispatchKarmaSplit } from '@/lib/karma/dispatch';
 import { PRIME_TRANCHE_1, PRIME_TRANCHE_2, PRIME_TRANCHE_3 } from '@/lib/constants/prime';
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { assertCheckoutSubscription, isPaidActiveCheckout } from '@/lib/stripe/checkout-contract';
+import { assertSubscriptionOwner, stripeObjectId } from '@/lib/stripe/subscription-owner';
+import { handleSubscriptionUpdated } from './handlers-subscription';
 
 // Legacy tables are untyped; the factory pins the runtime schema to MIDAS.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -18,7 +21,13 @@ export async function handleCheckoutCompleted(
   if (!userId) return;
 
   if (session.subscription) {
-    const subscription = await stripe.subscriptions.retrieve(session.subscription as string);
+    const subscription = await stripe.subscriptions.retrieve(stripeObjectId(session.subscription)!);
+    assertCheckoutSubscription(session, subscription);
+    await assertSubscriptionOwner(subscription, adminSupabase);
+    if (!isPaidActiveCheckout(session, subscription)) {
+      await handleSubscriptionUpdated(subscription, adminSupabase);
+      return;
+    }
     const priceId = subscription.items.data[0]?.price?.id;
 
     if (priceId) {
@@ -31,7 +40,7 @@ export async function handleCheckoutCompleted(
           .update({
             plan: planInfo.plan,
             billing_period: planInfo.period,
-            stripe_customer_id: session.customer as string,
+            stripe_customer_id: stripeObjectId(session.customer),
             stripe_subscription_id: subscription.id,
             subscription_status: 'active',
             subscription_started_at: now.toISOString(),
@@ -44,7 +53,7 @@ export async function handleCheckoutCompleted(
           user_id: userId,
           app_id: 'midas',
           stripe_subscription_id: subscription.id,
-          stripe_customer_id: session.customer as string,
+          stripe_customer_id: stripeObjectId(session.customer),
           status: 'active',
           plan: planInfo.plan,
           started_at: now.toISOString(),
