@@ -1,0 +1,10 @@
+{
+  "at": "2026-10-20T18:01:26.445899+00:00",
+  "owner_documents_rechecked": 6,
+  "changes": [],
+  "existing_ack_candidate": "f630067fcbf7a4e51aa8a111da992094e26216e5",
+  "existing_ack_expired": true,
+  "existing_ack_sha256": "d4255d3e701c02551a1f1a5e0a73ad8ce7c0d57b71e77ee81a457e14502aed5a",
+  "new_candidate_authorized": false,
+  "deployed": false
+}

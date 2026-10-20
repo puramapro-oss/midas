@@ -1,0 +1,81 @@
+{
+  "mode": "synthetic_provider_and_file_rpc_with_actual_child_process_death",
+  "postgres_validated": false,
+  "production_environment_modified": false,
+  "provider_network_requests": 0,
+  "runs": [
+    {
+      "scenario": "partial_receipt_then_process_death",
+      "folder": "/private/tmp/midas-t1-process-fixture-partial-FwTNEn",
+      "at_crash": {
+        "intent": {
+          "idempotencyKey": "process-fixture-open-0001",
+          "ownerId": "fixture-owner",
+          "credentialOwnerId": "fixture-owner",
+          "provider": "metaapi",
+          "symbol": "ETHUSD",
+          "side": "buy",
+          "type": "market",
+          "quantity": 0.01,
+          "expectedPrice": 2400,
+          "stopLoss": 2390,
+          "takeProfit": 2420,
+          "operation": "open"
+        },
+        "state": "submitted",
+        "updatedAt": 10000,
+        "receipt": {
+          "providerOrderId": "fictitious-order",
+          "clientOrderId": "process-fixture-open-0001",
+          "status": "partially_filled",
+          "providerPositionId": "fictitious-position",
+          "filledQuantity": 0.005,
+          "averagePrice": 2400,
+          "fees": 0.01,
+          "observedAt": 10000
+        },
+        "providerOrderId": "fictitious-order"
+      },
+      "recovered": {
+        "state": "confirmed",
+        "receipt": {
+          "providerOrderId": "fictitious-order",
+          "clientOrderId": "process-fixture-open-0001",
+          "status": "filled",
+          "providerPositionId": "fictitious-position",
+          "filledQuantity": 0.01,
+          "averagePrice": 2400,
+          "fees": 0.02,
+          "observedAt": 10000
+        },
+        "replayed": true
+      },
+      "provider": {
+        "submissions": 1,
+        "reads": 1
+      },
+      "halted": {
+        "state": "rejected",
+        "replayed": false,
+        "reason": "KILL_SWITCH_NOT_CLEAR"
+      },
+      "replay_samples": 250,
+      "replay_median_ms": 0.018082999999997185,
+      "replay_p95_ms": 0.03816699999999784
+    },
+    {
+      "scenario": "acceptance_without_acknowledgement_then_process_death",
+      "folder": "/private/tmp/midas-t1-process-fixture-unacknowledged-Nohywg",
+      "result": {
+        "state": "unknown",
+        "replayed": true,
+        "reason": "RECONCILIATION_UNAVAILABLE"
+      },
+      "provider": {
+        "submissions": 1,
+        "reads": 0
+      },
+      "limitation": "No provider identity persisted; uncertainty retained, no resubmission and no false recovery claim."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "timestamp_utc": "2026-10-20T17:26:54.875932+00:00",
+  "mode": "synthetic_isolated_postgresql",
+  "provider_requests": 0,
+  "financial_orders": 0,
+  "production_environment_changed": false,
+  "cluster_directory": "/private/tmp/midas-t1-isolated-pg-curu06k0",
+  "cluster_stopped": true,
+  "source_migrations": [],
+  "tests": [],
+  "passed": 0,
+  "failed": 0
+}
+Traceback (most recent call last):
+  File "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t1-global-finalization-20261020/execution/postgres-recovery.py", line 174, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t1-global-finalization-20261020/execution/postgres-recovery.py", line 94, in main
+    command([str(binary / 'initdb'), '-D', str(data), '-U', 'midas_fixture', '-A', 'trust', '--no-instructions'])
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t1-global-finalization-20261020/execution/postgres-recovery.py", line 51, in command
+    raise RuntimeError(result.stderr.strip()[-3000:])
+RuntimeError: 2026-10-20 19:26:54.871 CEST [73582] FATAL:  could not create shared memory segment: No space left on device
+2026-10-20 19:26:54.871 CEST [73582] DETAIL:  Failed system call was shmget(key=268815062, size=56, 03600).
+2026-10-20 19:26:54.871 CEST [73582] HINT:  This error does *not* mean that you have run out of disk space.  It occurs either if all available shared memory IDs have been taken, in which case you need to raise the SHMMNI parameter in your kernel, or because the system's overall limit for shared memory has been reached.
+	The PostgreSQL documentation contains more information about shared memory configuration.
+child process exited with exit code 1
+initdb: removing data directory "/private/tmp/midas-t1-isolated-pg-curu06k0/data"

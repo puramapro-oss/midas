@@ -1,0 +1,57 @@
+{
+  "at": "2026-10-20T17:47:16.621791+00:00",
+  "candidate": "9ec02610c264480c052abce7704cbc5e1138bbc2",
+  "messages": [
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-TO-T06-SUPERVISION-DEFECTS-20261020.md",
+      "before_sha256": "d65dcc0d5b5d8fb0970d5de2c7c2a8f5c96eb757b7a4980df364e227dcd01c22",
+      "appended_sha256": "963b7d94a2caaab115172adc9f8be2d4e4222b9599aec8cd54bff759fd5b652c",
+      "after_sha256": "e660d4782ed3f4ee42a3f94fb01a9047c308ad79dda490703671e8e152ae8484",
+      "ack_received": false
+    },
+    {
+      "path": ".coord/handoffs/FINAL16-20261012/T01/MIDAS-DEPLOYMENT-WINDOW-20261020/FROM-T1-POSTDEPLOY-DEPENDENCIES.md",
+      "before_sha256": "d431fee82e8d9adccd7a2b723f2a7b14c79d7e5a307891325296a2033c77228f",
+      "appended_sha256": "c553cce9f283bdc32b7f1556dafd23174c301b54d361364e519a17179c3a2c5a",
+      "after_sha256": "b3c67d27cafac03eaca6a73f9b444fc6d7abd8ac90ed6b5f45038c5a8bd83f24",
+      "ack_received": false
+    },
+    {
+      "path": ".coord/handoffs/FINAL16-20261012/T03/FROM-MIDAS-T1-POST-HTTPS-20261017.md",
+      "before_sha256": "53781e93346453752b71d311049a709bf24e4bb48c6c24bbc479173dc047264d",
+      "appended_sha256": "c1048081aec366524ce721517961df9f34e256a90af896f909de38ebe661191f",
+      "after_sha256": "77794212af88d0f9e289d06cbc56f624db7542c4a6b3f6a40fe3d7ffd024e875",
+      "ack_received": false
+    },
+    {
+      "path": ".coord/handoffs/FINAL16-20261012/T04/FROM-MIDAS-T1-POST-HTTPS-20261017.md",
+      "before_sha256": "53781e93346453752b71d311049a709bf24e4bb48c6c24bbc479173dc047264d",
+      "appended_sha256": "792cf6d656ad9919c9659c87ce244ad559fe070c1980bd694546d53811710b11",
+      "after_sha256": "699d2ad76145b016ff685a7e38f6292bbd7ed13513273b6d099e5c745cceb6d6",
+      "ack_received": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-INTEGRATION-DEPENDENCIES-20261020.md",
+      "before_sha256": "dcf92f7688f4512eb1b4978a71b7690a809c49c5b89139ab9ca57bad5eb38f7c",
+      "appended_sha256": "55dcd405992c8c97d48637f84a80621c32b0c924f81a14ab3400fc0e2b395513",
+      "after_sha256": "968b9fc795f745fe02da1b8b5eac38270d1651f11623641224e6f044776a48c2",
+      "ack_received": false
+    },
+    {
+      "path": ".coord/handoffs/FINAL16-20261012/T01/FROM-MIDAS-T1-DEPLOYMENT-20261020.md",
+      "before_sha256": "24cc898b22852a9adc515f245faf926efce732878df1d9fff515461ed76217e4",
+      "appended_sha256": "15d6999b7684ff51f3d24da7859edd1b5582584208da409b07bbda61dd0ce4ff",
+      "after_sha256": "cfac826dd88e6649cdea1477a90b78e2880f5839252987dc302dc3602e38e2ee",
+      "ack_received": false
+    },
+    {
+      "path": ".coord/handoffs/FINAL16-20261012/T08/FROM-MIDAS-T1-POST-HTTPS-20261017.md",
+      "before_sha256": "1038a639e62a87981c10aa2ee7a5891b73a0855e9bcce1133b1fd8bfa475f3c2",
+      "appended_sha256": "15d6999b7684ff51f3d24da7859edd1b5582584208da409b07bbda61dd0ce4ff",
+      "after_sha256": "7cf2addc7945ae658725ff029464447b45726e2b610f33d796f6f27b734b0b29",
+      "ack_received": false
+    }
+  ],
+  "delivery": "append-only existing coordination channels",
+  "ack_received": false
+}

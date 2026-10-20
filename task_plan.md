@@ -1512,6 +1512,7 @@ de secrets, DNS et rotation dans les sections historiques ci-dessus.
 - [x] Corriger les identités ordre/position MetaApi, les reçus de fermeture étrangers et le risque de fusion de tickets MT4 ; conserver les limites financières.
 - [x] Corriger uniquement l'horloge de fixture du test sentiment ; données périmées toujours refusées.
 - [x] 277 tests T1 distincts PASS, dont deux reprises après SIGKILL avec transports fictifs ; TypeScript, lint ciblé et build local PASS.
+- [x] Complément découverte pure de ticket :85tests PASS, aucune E/S/adoption/confirmation/resoumission. Total362testsT1 distincts ; TypeScript/lint/build final17:57UTC PASS. Normaliseurs fournisseur et liaison SQL restent à qualifier.
 - [x] Proposition isolée T06 : deux tests PASS ; fichiers du propriétaire inchangés, réception/intégration non présumées.
 - [x] Quatre services OVH sains, LIVE=false/D2=A/NIYAMA=DENIED/global halt=true ; deux consentements pending, zéro intention/position.
 - [x] Sauvegarde fraîche 20261020T174322Z : cinq archives chiffrées et inventaire validés ; conteneurs/coffre/état financier inchangés.

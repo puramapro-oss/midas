@@ -1,0 +1,41 @@
+{
+  "timestamp_utc": "2026-10-20T17:36:17.183175+00:00",
+  "files": [
+    {
+      "path": "src/lib/live-execution/adapters.ts",
+      "sha256": "f275666c43d1e03b991135aa6270abd74e838eaf12331bb11dd48691e3f262d5"
+    },
+    {
+      "path": "src/lib/live-execution/engine.ts",
+      "sha256": "d91c0d3bf2644dfc1828f7d8386caea31d02fe9d1ba392557a39c7872d8e76c4"
+    },
+    {
+      "path": "src/lib/live-execution/risk.ts",
+      "sha256": "926b0938b6f723467e2d0014eb4b5090d797f28cd3984979e006f462c43ec0bf"
+    },
+    {
+      "path": "src/lib/live-execution/postgres-ledger.ts",
+      "sha256": "b06e73720c67594c5b503db2b5aa4f597de123471f25f879e4fe94f01dfd76f1"
+    },
+    {
+      "path": "src/lib/live-execution/service.ts",
+      "sha256": "9decce4df4df16e50d6a24d8a709ccb1a1e2de517fe3ec1ad4b46ba0cc47c2ae"
+    },
+    {
+      "path": "src/lib/live-execution/server-admission.ts",
+      "sha256": "cca457767901b7ab9dc280795fd44f9a783cbc8ed8aa2018b5b121a7437b1eb1"
+    },
+    {
+      "path": "src/lib/live-execution/metaapi-receipts.test.tsx",
+      "sha256": "376e19a159a29167e2db8123623adf4b380e548ab963bb5ac4690c53caf0275d"
+    },
+    {
+      "path": "supabase/migrations/20261016050000_live_provider_position_ids.sql",
+      "sha256": "ddfdcf11804b8a21eba5e5261828ebe6c6a70bb5efeaeb9b84408b883ac4e6a3"
+    },
+    {
+      "path": "supabase/migrations/20261017101500_live_account_admission.sql",
+      "sha256": "8da2cf66cfdc025da0e61de3f13aa44fffba8bf823e9d161e7e4aa4a341fd713"
+    }
+  ]
+}

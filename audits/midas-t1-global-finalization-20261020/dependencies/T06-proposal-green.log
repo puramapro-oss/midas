@@ -1,0 +1,10 @@
+✔ proposed freshness patch rejects future receipts and preserves genuine fresh/stale boundaries (13.794292ms)
+✔ proposed recovery patch requires explicit false and keeps financial or unknown tasks out (1.58125ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 63.097375

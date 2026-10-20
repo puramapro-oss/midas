@@ -1,0 +1,33 @@
+{
+  "status": "PASS_MANUAL_SCOPE_REVIEW_NOT_GRAPH_CERTIFICATION",
+  "gitnexus_risk_preserved": "critical",
+  "affected_flows": 166,
+  "all_changed_steps_are_test_getter": true,
+  "lexical_scope_evidence": {
+    "file": "src/lib/live-execution/order-discovery.test.tsx",
+    "sha256": "ff7f820e056729c4cfef32c27ef861eae3f2db43eb337a22f7208075a3a42446",
+    "lines_60_75": [
+      "    expect(buildOrderDiscoveryPlan({ ...request, createdAt: 1 }, 4_000_000)).toMatchObject({",
+      "      status: 'unknown', reason: 'DISCOVERY_WINDOW_EXCEEDED', ...noAuthority,",
+      "    });",
+      "  });",
+      "  it('rejects accessors without evaluating source instructions', () => {",
+      "    const getter = vi.fn(() => { throw new Error('must not execute'); });",
+      "    const input = Object.defineProperty({ ...request }, 'accountId', { enumerable: true, get: getter });",
+      "    expect(buildOrderDiscoveryPlan(input, clock.plannedAt)).toMatchObject({ status: 'unknown', ...noAuthority });",
+      "    expect(getter).not.toHaveBeenCalled();",
+      "  });",
+      "});",
+      "",
+      "describe('observation-only candidate validation', () => {",
+      "  it('returns an exact MetaApi candidate without adopting, confirming, or permitting a new submission', () => {",
+      "    expect(validateOrderDiscoveryPages(request, pages(), clock)).toEqual({ ...noAuthority, status: 'candidate',",
+      "      candidate: order(), evidence: { pages: 2, rows: 1, completedAt: clock.now } });"
+    ]
+  },
+  "external_production_imports_found": 0,
+  "reference_scan_lines": 17,
+  "reason": "getter is a const function inside one test callback and is not exported. Recorded cross-file incoming edges cannot access that lexical binding; production sources have no import of either new module or test.",
+  "limitation": "Manual lexical/import review resolves this reported link; no claim of exhaustive whole-branch graph coverage.",
+  "product_calls_added": 0
+}

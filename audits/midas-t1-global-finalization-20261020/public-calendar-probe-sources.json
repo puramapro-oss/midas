@@ -1,0 +1,20 @@
+{
+  "sources": {
+    "src/lib/agents/calendar-agent.ts": "43373422b8640f523cc0edb5b32965dfcd33bd8a595413106b72ed86f81e6ba5",
+    "src/lib/data/coinmarketcal.ts": "81e640c992884f5e8ab88b0e5b6b73e06292a89c40ecca22f0b92ef22338fd74",
+    "src/lib/data/provider-validation.ts": "7fd8f9f4eadcd83a9f678fe0b8f046435ccf05e2189917db5ff5f231efac87ec",
+    "src/lib/data/read-transport.ts": "84ac305910221b52cf0f9314e56424b4d9f002865c547c62ad930d0c3f7d698a",
+    "src/lib/agents/economic-calendar-agent.ts": "d3e1190bd89ecf895e90631f3602dc2d9c65ad5a4f068aa0b499ff070e642860",
+    "src/lib/data/bea-calendar.ts": "d56af7ccea7c641058e6d6294272fdd10bf7e4e6dcb32e0884731cb5e2dfe08c"
+  },
+  "probe_sha256": "04dcf36769b45fca663929646daf7efb732ee1aa767e696a95a06ef1aaeb7d24",
+  "source_count": 6,
+  "import_allowlist": [
+    "src/lib/agents/calendar-agent.ts",
+    "src/lib/agents/economic-calendar-agent.ts",
+    "src/lib/data/bea-calendar.ts",
+    "src/lib/data/coinmarketcal.ts",
+    "src/lib/data/provider-validation.ts",
+    "src/lib/data/read-transport.ts"
+  ]
+}

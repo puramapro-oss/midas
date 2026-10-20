@@ -1,0 +1,227 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.11 /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012
+
+ ❯ src/lib/live-execution/order-discovery.test.tsx (85 tests | 85 failed) 19ms
+     × reuses the supplied client identity and freezes copied plan values without any mutation 3ms
+     × refuses foreign credential owner 0ms
+     × refuses missing account 0ms
+     × refuses invalid provider 0ms
+     × refuses original time absent 0ms
+     × refuses original time future 0ms
+     × refuses original time unsafe integer 0ms
+     × refuses original time fraction 0ms
+     × refuses invalid client id 0ms
+     × refuses zero quantity 0ms
+     × refuses NaN quantity 0ms
+     × refuses infinite quantity 0ms
+     × refuses unrepresentable quantity 0ms
+     × refuses wrong side 0ms
+     × refuses wrong type 0ms
+     × refuses malformed symbol 0ms
+     × rejects invalid resource bounds {"maxPages":1} 0ms
+     × rejects invalid resource bounds {"maxPages":21} 0ms
+     × rejects invalid resource bounds {"maxRows":1001} 0ms
+     × rejects invalid resource bounds {"pageSize":0} 0ms
+     × rejects invalid resource bounds {"maxWindowMs":null} 0ms
+     × rejects invalid resource bounds {"maxObservationAgeMs":5001} 0ms
+     × rejects invalid resource bounds {"maxDurationMs":10001} 0ms
+     × rejects invalid resource bounds {"clockSkewMs":-1} 0ms
+     × rejects invalid resource bounds {"maxRows":2.5} 0ms
+     × rejects invalid resource bounds {"unknownBudget":1} 0ms
+     × rejects invalid resource bounds {"toString":"injected"} 0ms
+     × does not silently scan an unbounded or shifted historical interval 0ms
+     × rejects accessors without evaluating source instructions 0ms
+     × returns an exact MetaApi candidate without adopting, confirming, or permitting a new submission 0ms
+     × accepts the existing Kraken client-id format without recalculating it 0ms
+     × coalesces the same immutable ticket appearing in both complete segments 0ms
+     × does not surface instructions or unrelated fields from external source data 0ms
+     × leaves an absent candidate unknown, including empty complete responses 0ms
+     × ignores a valid different client id without treating absence as permission 0ms
+     × refuses two distinct matching tickets 0ms
+     × rejects conflicting duplicates rather than selecting the last one 0ms
+     × requires exact immutable matching fields {"symbol":"BTCUSD"} 0ms
+     × requires exact immutable matching fields {"side":"sell"} 0ms
+     × requires exact immutable matching fields {"type":"limit"} 0ms
+     × requires exact immutable matching fields {"quantity":0.02} 0ms
+     × requires exact immutable matching fields {"createdAt":97999} 0ms
+     × requires exact immutable matching fields {"createdAt":100001} 0ms
+     × rejects foreign row scope {"accountId":"another-account"} 0ms
+     × rejects foreign row scope {"ownerId":"another-owner"} 0ms
+     × rejects foreign row scope {"provider":"kraken"} 0ms
+     × rejects foreign page accountId 0ms
+     × rejects foreign page ownerId 0ms
+     × rejects foreign page credentialOwnerId 0ms
+     × rejects foreign page provider 0ms
+     × refuses malformed or incomplete order null 0ms
+     × refuses malformed or incomplete order undefined 0ms
+     × refuses malformed or incomplete order {"bad":true} 0ms
+     × refuses malformed or incomplete order {"providerOrderId":"order-42","provider":"metaapi","ownerId":"fixture-owner","accountId":"fixture-account","clientOrderId":"MD_1234567890abcdef","symbol":"ETHUSD","side":"buy","type":"market","quantity":null,"createdAt":99100} 0ms
+     × refuses malformed or incomplete order {"providerOrderId":"order-42","provider":"metaapi","ownerId":"fixture-owner","accountId":"fixture-account","clientOrderId":"MD_1234567890abcdef","symbol":"ETHUSD","side":"buy","type":"market","quantity":0.01,"createdAt":1.7976931348623157e+308} 0ms
+     × refuses malformed or incomplete order {"providerOrderId":"","provider":"metaapi","ownerId":"fixture-owner","accountId":"fixture-account","clientOrderId":"MD_1234567890abcdef","symbol":"ETHUSD","side":"buy","type":"market","quantity":0.01,"createdAt":99100} 0ms
+     × refuses malformed or incomplete order {"providerOrderId":"order-42","provider":"metaapi","ownerId":"fixture-owner","accountId":"fixture-account","symbol":"ETHUSD","side":"buy","type":"market","quantity":0.01,"createdAt":99100} 0ms
+     × refuses malformed or incomplete order {"providerOrderId":"order-42","provider":"metaapi","ownerId":"fixture-owner","accountId":"fixture-account","clientOrderId":"MD_1234567890abcdef","symbol":"ETHUSD","side":"buy","type":"market","quantity":"0.01","createdAt":99100} 0ms
+     × accepts complete cursor coverage with an empty intermediate page 0ms
+     × requires both complete segments 0ms
+     × requires both complete segments 0ms
+     × requires both complete segments 0ms
+     × rejects contradictory or looping pagination 2ms
+     × rejects contradictory or looping pagination 0ms
+     × rejects contradictory or looping pagination 0ms
+     × rejects contradictory or looping pagination 0ms
+     × rejects contradictory or looping pagination 0ms
+     × rejects missing or malformed pages 0ms
+     × rejects missing or malformed pages 0ms
+     × rejects missing or malformed pages 0ms
+     × rejects missing or malformed pages 0ms
+     × rejects missing or malformed pages 0ms
+     × rejects changed coverage window {"from":98001} 0ms
+     × rejects changed coverage window {"to":99999} 0ms
+     × does not mistake observedAt=99999 for fresh data 0ms
+     × does not mistake observedAt=100201 for fresh data 0ms
+     × does not mistake observedAt=NaN for fresh data 0ms
+     × does not mistake observedAt=Infinity for fresh data 0ms
+     × does not mistake observedAt=2026-10-20T00:00:00Z for fresh data 0ms
+     × rejects stale pages even when the overall deadline is not exhausted 0ms
+     × rejects a discovery that exceeded its deadline or a reversed clock 0ms
+     × does not enter the page scan beyond its configured page budget 0ms
+     × rejects too many rows per page 0ms
+     × rejects too many total rows even across valid pages 0ms
+     × validates the maximum 1000-row bounded scan without mutating injected data 2ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 85 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > discovery plan bounded by the original durable intent > reuses the supplied client identity and freezes copied plan values without any mutation
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > discovery plan bounded by the original durable intent > refuses foreign credential owner
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > discovery plan bounded by the original durable intent > refuses missing account
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > discovery plan bounded by the original durable intent > refuses invalid provider
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > discovery plan bounded by the original durable intent > refuses original time absent
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > discovery plan bounded by the original durable intent > refuses original time future
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > discovery plan bounded by the original durable intent > refuses original time unsafe integer
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > discovery plan bounded by the original durable intent > refuses original time fraction
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > discovery plan bounded by the original durable intent > refuses invalid client id
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > discovery plan bounded by the original durable intent > refuses zero quantity
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > discovery plan bounded by the original durable intent > refuses NaN quantity
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > discovery plan bounded by the original durable intent > refuses infinite quantity
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > discovery plan bounded by the original durable intent > refuses unrepresentable quantity
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > discovery plan bounded by the original durable intent > refuses wrong side
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > discovery plan bounded by the original durable intent > refuses wrong type
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > discovery plan bounded by the original durable intent > refuses malformed symbol
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > discovery plan bounded by the original durable intent > rejects invalid resource bounds {"maxPages":1}
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > discovery plan bounded by the original durable intent > rejects invalid resource bounds {"maxPages":21}
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > discovery plan bounded by the original durable intent > rejects invalid resource bounds {"maxRows":1001}
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > discovery plan bounded by the original durable intent > rejects invalid resource bounds {"pageSize":0}
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > discovery plan bounded by the original durable intent > rejects invalid resource bounds {"maxWindowMs":null}
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > discovery plan bounded by the original durable intent > rejects invalid resource bounds {"maxObservationAgeMs":5001}
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > discovery plan bounded by the original durable intent > rejects invalid resource bounds {"maxDurationMs":10001}
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > discovery plan bounded by the original durable intent > rejects invalid resource bounds {"clockSkewMs":-1}
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > discovery plan bounded by the original durable intent > rejects invalid resource bounds {"maxRows":2.5}
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > discovery plan bounded by the original durable intent > rejects invalid resource bounds {"unknownBudget":1}
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > discovery plan bounded by the original durable intent > rejects invalid resource bounds {"toString":"injected"}
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > discovery plan bounded by the original durable intent > does not silently scan an unbounded or shifted historical interval
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > discovery plan bounded by the original durable intent > rejects accessors without evaluating source instructions
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > observation-only candidate validation > returns an exact MetaApi candidate without adopting, confirming, or permitting a new submission
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > observation-only candidate validation > accepts the existing Kraken client-id format without recalculating it
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > observation-only candidate validation > coalesces the same immutable ticket appearing in both complete segments
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > observation-only candidate validation > does not surface instructions or unrelated fields from external source data
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > observation-only candidate validation > leaves an absent candidate unknown, including empty complete responses
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > observation-only candidate validation > ignores a valid different client id without treating absence as permission
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > observation-only candidate validation > refuses two distinct matching tickets
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > observation-only candidate validation > rejects conflicting duplicates rather than selecting the last one
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > observation-only candidate validation > requires exact immutable matching fields {"symbol":"BTCUSD"}
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > observation-only candidate validation > requires exact immutable matching fields {"side":"sell"}
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > observation-only candidate validation > requires exact immutable matching fields {"type":"limit"}
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > observation-only candidate validation > requires exact immutable matching fields {"quantity":0.02}
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > observation-only candidate validation > requires exact immutable matching fields {"createdAt":97999}
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > observation-only candidate validation > requires exact immutable matching fields {"createdAt":100001}
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > observation-only candidate validation > rejects foreign row scope {"accountId":"another-account"}
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > observation-only candidate validation > rejects foreign row scope {"ownerId":"another-owner"}
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > observation-only candidate validation > rejects foreign row scope {"provider":"kraken"}
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > observation-only candidate validation > rejects foreign page accountId
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > observation-only candidate validation > rejects foreign page ownerId
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > observation-only candidate validation > rejects foreign page credentialOwnerId
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > observation-only candidate validation > rejects foreign page provider
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > observation-only candidate validation > refuses malformed or incomplete order null
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > observation-only candidate validation > refuses malformed or incomplete order undefined
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > observation-only candidate validation > refuses malformed or incomplete order {"bad":true}
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > observation-only candidate validation > refuses malformed or incomplete order {"providerOrderId":"order-42","provider":"metaapi","ownerId":"fixture-owner","accountId":"fixture-account","clientOrderId":"MD_1234567890abcdef","symbol":"ETHUSD","side":"buy","type":"market","quantity":null,"createdAt":99100}
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > observation-only candidate validation > refuses malformed or incomplete order {"providerOrderId":"order-42","provider":"metaapi","ownerId":"fixture-owner","accountId":"fixture-account","clientOrderId":"MD_1234567890abcdef","symbol":"ETHUSD","side":"buy","type":"market","quantity":0.01,"createdAt":1.7976931348623157e+308}
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > observation-only candidate validation > refuses malformed or incomplete order {"providerOrderId":"","provider":"metaapi","ownerId":"fixture-owner","accountId":"fixture-account","clientOrderId":"MD_1234567890abcdef","symbol":"ETHUSD","side":"buy","type":"market","quantity":0.01,"createdAt":99100}
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > observation-only candidate validation > refuses malformed or incomplete order {"providerOrderId":"order-42","provider":"metaapi","ownerId":"fixture-owner","accountId":"fixture-account","symbol":"ETHUSD","side":"buy","type":"market","quantity":0.01,"createdAt":99100}
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > observation-only candidate validation > refuses malformed or incomplete order {"providerOrderId":"order-42","provider":"metaapi","ownerId":"fixture-owner","accountId":"fixture-account","clientOrderId":"MD_1234567890abcdef","symbol":"ETHUSD","side":"buy","type":"market","quantity":"0.01","createdAt":99100}
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > coverage, pagination, freshness and resource limits > accepts complete cursor coverage with an empty intermediate page
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > coverage, pagination, freshness and resource limits > requires both complete segments
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > coverage, pagination, freshness and resource limits > requires both complete segments
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > coverage, pagination, freshness and resource limits > requires both complete segments
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > coverage, pagination, freshness and resource limits > rejects contradictory or looping pagination
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > coverage, pagination, freshness and resource limits > rejects contradictory or looping pagination
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > coverage, pagination, freshness and resource limits > rejects contradictory or looping pagination
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > coverage, pagination, freshness and resource limits > rejects contradictory or looping pagination
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > coverage, pagination, freshness and resource limits > rejects contradictory or looping pagination
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > coverage, pagination, freshness and resource limits > rejects missing or malformed pages
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > coverage, pagination, freshness and resource limits > rejects missing or malformed pages
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > coverage, pagination, freshness and resource limits > rejects missing or malformed pages
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > coverage, pagination, freshness and resource limits > rejects missing or malformed pages
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > coverage, pagination, freshness and resource limits > rejects missing or malformed pages
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > coverage, pagination, freshness and resource limits > rejects changed coverage window {"from":98001}
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > coverage, pagination, freshness and resource limits > rejects changed coverage window {"to":99999}
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > coverage, pagination, freshness and resource limits > does not mistake observedAt=99999 for fresh data
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > coverage, pagination, freshness and resource limits > does not mistake observedAt=100201 for fresh data
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > coverage, pagination, freshness and resource limits > does not mistake observedAt=NaN for fresh data
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > coverage, pagination, freshness and resource limits > does not mistake observedAt=Infinity for fresh data
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > coverage, pagination, freshness and resource limits > does not mistake observedAt=2026-10-20T00:00:00Z for fresh data
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > coverage, pagination, freshness and resource limits > rejects stale pages even when the overall deadline is not exhausted
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > coverage, pagination, freshness and resource limits > rejects a discovery that exceeded its deadline or a reversed clock
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > coverage, pagination, freshness and resource limits > does not enter the page scan beyond its configured page budget
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > coverage, pagination, freshness and resource limits > rejects too many rows per page
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > coverage, pagination, freshness and resource limits > rejects too many total rows even across valid pages
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > coverage, pagination, freshness and resource limits > validates the maximum 1000-row bounded scan without mutating injected data
+Error: NETWORK_FORBIDDEN
+ ❯ src/lib/live-execution/order-discovery.test.tsx:17:66
+     15| const pages = (rows: unknown[] = [order()]) => [page('open', rows), pa…
+     16| const noAuthority = { canAdopt: false, canConfirm: false, canResubmit:…
+     17| beforeEach(() => vi.spyOn(globalThis, 'fetch').mockRejectedValue(new E…
+       |                                                                  ^
+     18| afterEach(() => { expect(fetch).not.toHaveBeenCalled(); vi.restoreAllM…
+     19|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/90]⎯
+
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > coverage, pagination, freshness and resource limits > rejects contradictory or looping pagination
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > coverage, pagination, freshness and resource limits > rejects contradictory or looping pagination
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > coverage, pagination, freshness and resource limits > rejects contradictory or looping pagination
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > coverage, pagination, freshness and resource limits > rejects contradictory or looping pagination
+ FAIL  src/lib/live-execution/order-discovery.test.tsx > coverage, pagination, freshness and resource limits > rejects contradictory or looping pagination
+AssertionError: expected { canAdopt: false, …(4) } to match object { canAdopt: false, …(4) }
+
+- Expected
++ Received
+
+  {
+    "canAdopt": false,
+    "canConfirm": false,
+    "canResubmit": false,
+-   "reason": "DISCOVERY_PAGINATION_INVALID",
++   "reason": "DISCOVERY_INCOMPLETE",
+    "status": "unknown",
+  }
+
+ ❯ refuses src/lib/live-execution/order-discovery.test.tsx:21:68
+     19|
+     20| function refuses(rows: unknown, reason: string, input: unknown = reque…
+     21|   expect(validateOrderDiscoveryPages(input, rows, timing, limits)).toM…
+       |                                                                    ^
+     22| }
+     23|
+ ❯ src/lib/live-execution/order-discovery.test.tsx:135:65
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/90]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  85 failed (85)
+   Start at  19:53:10
+   Duration  730ms (transform 20ms, setup 0ms, import 27ms, tests 19ms, environment 521ms)
+

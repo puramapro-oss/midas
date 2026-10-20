@@ -1,0 +1,13 @@
+{
+  "timestamp_utc": "2026-10-20T17:26:54.875932+00:00",
+  "mode": "synthetic_isolated_postgresql",
+  "provider_requests": 0,
+  "financial_orders": 0,
+  "production_environment_changed": false,
+  "cluster_directory": "/private/tmp/midas-t1-isolated-pg-curu06k0",
+  "cluster_stopped": true,
+  "source_migrations": [],
+  "tests": [],
+  "passed": 0,
+  "failed": 0
+}

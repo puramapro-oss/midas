@@ -1,0 +1,147 @@
+import Anthropic from '@anthropic-ai/sdk';
+import { embedText, hashKey, lookupExact, lookupSemantic, writeCache } from './cache.js';
+import { enqueueMemoryUpdate, formatMemoryBlock, getMemory, trimRecentMessages } from './memory.js';
+import { resolveModel } from './models.js';
+import { pickTier } from './router.js';
+import { logUsage, shouldDegrade } from './usage.js';
+let _anthropic = null;
+function getAnthropic() {
+    if (!_anthropic)
+        _anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+    return _anthropic;
+}
+function freeResult(text, tier, source, startedAt) {
+    return {
+        text,
+        tier: tier ?? 'fast',
+        model: resolveModel(tier ?? 'fast'),
+        source,
+        tokensIn: 0,
+        tokensOut: 0,
+        cacheCreationTokens: 0,
+        cacheReadTokens: 0,
+        degraded: false,
+        latencyMs: Date.now() - startedAt,
+    };
+}
+/**
+ * Point d'entrée unique (Loi 1 : "aucune app n'appelle l'API directement"). Ordre de
+ * résolution §6 brief, du gratuit vers le payant :
+ * règle locale → cache exact → cache sémantique → appel réel (fast par défaut, escalade
+ * si complexe, dégradé vers fast si plafond atteint — jamais un refus visible, Loi 3).
+ */
+export async function ask(options) {
+    const startedAt = Date.now();
+    const scope = options.memoryScope ?? 'global';
+    const local = options.localRule?.();
+    if (local) {
+        const result = freeResult(local, options.tier, 'local_rule', startedAt);
+        await logUsage({ userId: options.userId, appSlug: options.appSlug, tier: result.tier, model: result.model, source: 'local_rule', tokensIn: 0, tokensOut: 0, latencyMs: result.latencyMs, degraded: false });
+        return result;
+    }
+    let cacheKey = null;
+    if (options.shareable) {
+        cacheKey = hashKey(options.appSlug, options.message);
+        const exact = await lookupExact(options.appSlug, cacheKey);
+        if (exact) {
+            const result = freeResult(exact, options.tier, 'cache_exact', startedAt);
+            await logUsage({ userId: options.userId, appSlug: options.appSlug, tier: result.tier, model: result.model, source: 'cache_exact', tokensIn: 0, tokensOut: 0, latencyMs: result.latencyMs, degraded: false });
+            return result;
+        }
+        const embedding = await embedText(options.message);
+        if (embedding) {
+            const semantic = await lookupSemantic(options.appSlug, embedding);
+            if (semantic) {
+                const result = freeResult(semantic, options.tier, 'cache_semantic', startedAt);
+                await logUsage({ userId: options.userId, appSlug: options.appSlug, tier: result.tier, model: result.model, source: 'cache_semantic', tokensIn: 0, tokensOut: 0, latencyMs: result.latencyMs, degraded: false });
+                return result;
+            }
+        }
+    }
+    const degraded = shouldDegrade(options.budget);
+    const tier = degraded ? 'fast' : pickTier(options.tier, options.message);
+    const model = resolveModel(tier);
+    const memory = options.userId ? await getMemory(options.userId, scope) : { profile: {}, summary: '', tokensEstimate: 0, compressionCount: 0 };
+    const memoryBlock = formatMemoryBlock(memory);
+    const recent = trimRecentMessages(options.recentMessages);
+    const response = await getAnthropic().messages.create({
+        model,
+        max_tokens: options.maxTokens ?? 500,
+        // Système 100% stable + cache_control ephemeral (Couche 3) : la mémoire variable est un
+        // bloc SÉPARÉ après, jamais mélangée au texte stable (sinon le cache Anthropic casse
+        // à chaque utilisateur différent).
+        system: memoryBlock
+            ? [
+                { type: 'text', text: options.system, cache_control: { type: 'ephemeral' } },
+                { type: 'text', text: memoryBlock },
+            ]
+            : [{ type: 'text', text: options.system, cache_control: { type: 'ephemeral' } }],
+        // `image` optionnel (vision) : si fourni, le contenu du dernier message devient un tableau
+        // de content blocks Anthropic (image + texte) ; sinon `content` reste une string comme
+        // avant ce champ — 100% rétrocompatible pour tout appelant qui ignore `options.image`.
+        messages: [
+            ...recent,
+            {
+                role: 'user',
+                content: options.image
+                    ? [
+                        {
+                            type: 'image',
+                            source: {
+                                type: 'base64',
+                                media_type: options.image.mediaType,
+                                data: options.image.data,
+                            },
+                        },
+                        { type: 'text', text: options.message },
+                    ]
+                    : options.message,
+            },
+        ],
+    });
+    const block = response.content[0];
+    const text = block && block.type === 'text' ? block.text : '';
+    const tokensIn = response.usage?.input_tokens ?? 0;
+    const tokensOut = response.usage?.output_tokens ?? 0;
+    const cacheCreationTokens = response.usage?.cache_creation_input_tokens ?? 0;
+    const cacheReadTokens = response.usage?.cache_read_input_tokens ?? 0;
+    const latencyMs = Date.now() - startedAt;
+    await logUsage({
+        userId: options.userId,
+        appSlug: options.appSlug,
+        tier,
+        model,
+        source: 'api',
+        tokensIn,
+        tokensOut,
+        cacheCreationTokens,
+        cacheReadTokens,
+        latencyMs,
+        degraded,
+    });
+    if (options.userId) {
+        await enqueueMemoryUpdate({
+            userId: options.userId,
+            scope,
+            appSlug: options.appSlug,
+            userMessage: options.message,
+            assistantText: text,
+        }).catch(() => {
+            /* la mémoire est un plus, jamais une raison de faire échouer la réponse utilisateur */
+        });
+    }
+    if (options.shareable && cacheKey && options.contentType && options.ttlSeconds) {
+        const embedding = await embedText(text);
+        await writeCache({
+            appSlug: options.appSlug,
+            keyHash: cacheKey,
+            contentType: options.contentType,
+            content: text,
+            ttlSeconds: options.ttlSeconds,
+            embedding: embedding ?? undefined,
+        }).catch(() => {
+            /* idem : le cache est une optimisation, pas un chemin critique */
+        });
+    }
+    return { text, tier, model, source: 'api', tokensIn, tokensOut, cacheCreationTokens, cacheReadTokens, degraded, latencyMs };
+}

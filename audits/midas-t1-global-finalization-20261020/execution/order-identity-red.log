@@ -1,0 +1,46 @@
+
+ RUN  v4.1.11 /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012
+
+ ❯ audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts (6 tests | 2 failed) 5ms
+   × never substitutes a position identifier for an absent order identifier 2ms
+   × does not finalize a close receipt for a different MetaApi position 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts > never substitutes a position identifier for an absent order identifier
+AssertionError: expected 'confirmed' to be 'unknown' // Object.is equality
+
+Expected: "unknown"
+Received: "confirmed"
+
+ ❯ audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:55:24
+     53|   const result = await executeLiveIntent({ intent, risk, environment, …
+     54|     ledger: { prepare: vi.fn().mockResolvedValue({ inserted: true, rec…
+     55|   expect(result.state).toBe('unknown');
+       |                        ^
+     56|   expect(readOrder).not.toHaveBeenCalled();
+     57|   expect(mark).not.toHaveBeenCalledWith(expect.anything(), 'confirmed'…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts > does not finalize a close receipt for a different MetaApi position
+AssertionError: expected 'confirmed' to be 'unknown' // Object.is equality
+
+Expected: "unknown"
+Received: "confirmed"
+
+ ❯ audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:71:24
+     69|   const result = await executeLiveIntent({ intent: closeIntent, risk: …
+     70|     ledger: { prepare: vi.fn().mockResolvedValue({ inserted: true, rec…
+     71|   expect(result.state).toBe('unknown');
+       |                        ^
+     72|   expect(mark).not.toHaveBeenCalledWith(expect.anything(), 'confirmed'…
+     73| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 7 passed (9)
+   Start at  19:31:04
+   Duration  229ms (transform 26ms, setup 0ms, import 45ms, tests 10ms, environment 0ms)

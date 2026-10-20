@@ -1,0 +1,422 @@
+{
+  "checked_at": "2026-10-20T17:24:20.157390+00:00",
+  "repositories": [
+    {
+      "owner": "MIDAS_T06",
+      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t06-supervision-20261020",
+      "head": "00d6c827f5de94a3dd3cc85afb37fb963296b055",
+      "branch": "codex/midas-t06-supervision-20261020",
+      "uncommitted_path_count": 0,
+      "last_commit": "2026-10-20T17:36:26+02:00 [CODEX] Record T06 supervision evidence",
+      "handoff_candidates": [
+        {
+          "path": "BATON.md",
+          "mtime": "2026-10-20T15:36:17.273888+00:00",
+          "sha256": "a52be208cf7aeb8d06485e5d19609ed04034e93064d79a5f78b33b3bfc82d1ee"
+        },
+        {
+          "path": "HANDOFF-M2-METAAPI-FUNDEDNEXT.local-preserved-pre-merge-20261009.md",
+          "mtime": "2026-10-20T15:25:23.447205+00:00",
+          "sha256": "f89acd40cdac722ddfb4d85500bb1f71f007194d9cd3584bf7b12e6dceed1fec"
+        },
+        {
+          "path": "HANDOFF-M1-BINANCE.md",
+          "mtime": "2026-10-20T15:25:23.447128+00:00",
+          "sha256": "06adc6fc63ff22401bc1026090ddb9aefaa341bcea4cbaf8fdcf26cc23d23c6b"
+        },
+        {
+          "path": "HANDOFF-M2-METAAPI-FUNDEDNEXT.md",
+          "mtime": "2026-10-20T15:25:23.447407+00:00",
+          "sha256": "d7e2e8a379fe5ef82cf8de81d8a510ac46f101ecc7e36f7cafb8a3af6ad8a530"
+        },
+        {
+          "path": "README.md",
+          "mtime": "2026-10-20T15:25:23.447702+00:00",
+          "sha256": "60b55ff7df79af72590f9524208e46642bc32bdc175cdad41349681c0e2f958f"
+        },
+        {
+          "path": "src/lib/brokers/README.md",
+          "mtime": "2026-10-20T15:25:23.984896+00:00",
+          "sha256": "92b53330539b3b3e2158cf4e3b0d1af43b1925e506c531ae47a08072434e94bf"
+        },
+        {
+          "path": "tests/paper/README.md",
+          "mtime": "2026-10-20T15:25:24.023563+00:00",
+          "sha256": "d22cb28237fa98673684a79d28cd3424fc45362c01d566ed8c58dcbf491c36e0"
+        },
+        {
+          "path": "tests/authenticated/README.md",
+          "mtime": "2026-10-20T15:25:24.020723+00:00",
+          "sha256": "3130963b3c7892c1be22e5c75ee698e9a1bab053ac017e796ee2d563ba225cb2"
+        },
+        {
+          "path": "deploy/ovh/README.md",
+          "mtime": "2026-10-20T15:25:23.902188+00:00",
+          "sha256": "3ea92c775145205b4c3fc22d6ab606fd8775eec000e602638671d8a792aa3d7c"
+        },
+        {
+          "path": "audits/midas-t1-metaapi-catalog-20261020/README.md",
+          "mtime": "2026-10-20T15:25:23.678620+00:00",
+          "sha256": "6f974fbb506e77f9010c41bf3d1ce5b8a216c77e3130b4a5cbb7dbb66d159297"
+        },
+        {
+          "path": "audits/midas-t1-blockers-20261020/README.md",
+          "mtime": "2026-10-20T15:25:23.674263+00:00",
+          "sha256": "00d172c392d0b7f339a7aedee98cfde47fa6db2c502fc07874745ea8187c6698"
+        },
+        {
+          "path": "audits/midas-t1-metaapi-validator-20261020/README.md",
+          "mtime": "2026-10-20T15:25:23.687765+00:00",
+          "sha256": "fd872055b239c996a8360c357dc34c5a8f867dc1218f6ea798918c5ee15b9865"
+        },
+        {
+          "path": "audits/midas-t1-ovh-space-20261020/README.md",
+          "mtime": "2026-10-20T15:25:23.693320+00:00",
+          "sha256": "c40e07e6097056d1cafa3c39254df0ca5cf224420c2ad8e6e9916416f521757b"
+        },
+        {
+          "path": "audits/midas-t1-metaapi-rotation-20261020/README.md",
+          "mtime": "2026-10-20T15:25:23.686383+00:00",
+          "sha256": "271f74f661f2ba39828c14e2566717d522d2a153de1183785aacb35d6c896c62"
+        },
+        {
+          "path": "audits/midas-t1-metaapi-candidate-20261020/README.md",
+          "mtime": "2026-10-20T15:25:23.677848+00:00",
+          "sha256": "1b5d442158760cb785c93437b23aaedabd5d3df2eb611496b7bae70d38ad9ae8"
+        },
+        {
+          "path": "audits/midas-t3-20261012/fixtures-c6d1764/README.md",
+          "mtime": "2026-10-20T15:25:23.715281+00:00",
+          "sha256": "ada5dfe4c043008182b408784602d9330ee18ed1fe1706318f240e45f03e8d5c"
+        },
+        {
+          "path": "audits/midas-t3-20261012/pm-faults-626a02c/README.md",
+          "mtime": "2026-10-20T15:25:23.717400+00:00",
+          "sha256": "a251b45f4eb61a4b9c5ac741234b6c505cdd8e613c5363d84ffe1fbfac21bdfd"
+        },
+        {
+          "path": "audits/midas-t8-20261012/reconciliation-c6d1764/README.md",
+          "mtime": "2026-10-20T15:25:23.898309+00:00",
+          "sha256": "a303d6b01989dfabf95d5ec3f0183e415163e20214f03dfcabd79b1d0c58344c"
+        },
+        {
+          "path": "audits/midas-t4-20261012/bt-faults-626a02c/README.md",
+          "mtime": "2026-10-20T15:25:23.721824+00:00",
+          "sha256": "ee0fba6b275dbc46a41357571e24fb336f6213b9f0fe9afd13d30925b1173432"
+        },
+        {
+          "path": "audits/midas-t4-20261012/positive-backtest-c6d1764/README.md",
+          "mtime": "2026-10-20T15:25:23.724700+00:00",
+          "sha256": "e8668b3e69c38e386ba049b9270c5f6ead8ff94cab577e912da4d68502e2f06c"
+        },
+        {
+          "path": "audits/midas-t5-20261012/whale-guard-998299f/README.md",
+          "mtime": "2026-10-20T15:25:23.744371+00:00",
+          "sha256": "7ac4f942a4954e4eebf90d6f1a37ca0804fee027a986c50185d1292a13cf04df"
+        }
+      ]
+    },
+    {
+      "owner": "MIDAS_T07",
+      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t7-ui-20261012",
+      "head": "c257d3d31cf6a42bca4c5208cb037b3f7517a8d4",
+      "branch": "codex/midas-t07-personal-ui-20261020",
+      "uncommitted_path_count": 0,
+      "last_commit": "2026-10-20T17:16:37+02:00 [CODEX] Complete T07 signal observations interface",
+      "handoff_candidates": [
+        {
+          "path": "BATON.md",
+          "mtime": "2026-10-20T15:16:07.247919+00:00",
+          "sha256": "547ef381f2ca53615ee3ec4c0aa7b03765f9c472a02daa01f7a25e31bb7c8eef"
+        },
+        {
+          "path": "HANDOFF-M2-METAAPI-FUNDEDNEXT.local-preserved-pre-merge-20261009.md",
+          "mtime": "2026-10-11T23:36:12.421684+00:00",
+          "sha256": "f89acd40cdac722ddfb4d85500bb1f71f007194d9cd3584bf7b12e6dceed1fec"
+        },
+        {
+          "path": "HANDOFF-M1-BINANCE.md",
+          "mtime": "2026-10-11T23:36:12.421514+00:00",
+          "sha256": "06adc6fc63ff22401bc1026090ddb9aefaa341bcea4cbaf8fdcf26cc23d23c6b"
+        },
+        {
+          "path": "HANDOFF-M2-METAAPI-FUNDEDNEXT.md",
+          "mtime": "2026-10-11T23:36:12.421810+00:00",
+          "sha256": "d7e2e8a379fe5ef82cf8de81d8a510ac46f101ecc7e36f7cafb8a3af6ad8a530"
+        },
+        {
+          "path": "README.md",
+          "mtime": "2026-10-11T23:36:12.422079+00:00",
+          "sha256": "60b55ff7df79af72590f9524208e46642bc32bdc175cdad41349681c0e2f958f"
+        },
+        {
+          "path": "src/lib/brokers/README.md",
+          "mtime": "2026-10-20T15:02:51.676455+00:00",
+          "sha256": "92b53330539b3b3e2158cf4e3b0d1af43b1925e506c531ae47a08072434e94bf"
+        },
+        {
+          "path": "tests/paper/README.md",
+          "mtime": "2026-10-20T15:02:51.703268+00:00",
+          "sha256": "d22cb28237fa98673684a79d28cd3424fc45362c01d566ed8c58dcbf491c36e0"
+        },
+        {
+          "path": "tests/authenticated/README.md",
+          "mtime": "2026-10-20T15:02:51.700222+00:00",
+          "sha256": "3130963b3c7892c1be22e5c75ee698e9a1bab053ac017e796ee2d563ba225cb2"
+        },
+        {
+          "path": "deploy/ovh/README.md",
+          "mtime": "2026-10-20T15:02:51.603666+00:00",
+          "sha256": "3ea92c775145205b4c3fc22d6ab606fd8775eec000e602638671d8a792aa3d7c"
+        },
+        {
+          "path": "audits/midas-t1-metaapi-catalog-20261020/README.md",
+          "mtime": "2026-10-20T15:02:51.361383+00:00",
+          "sha256": "6f974fbb506e77f9010c41bf3d1ce5b8a216c77e3130b4a5cbb7dbb66d159297"
+        },
+        {
+          "path": "audits/midas-t1-blockers-20261020/README.md",
+          "mtime": "2026-10-20T15:02:51.354271+00:00",
+          "sha256": "00d172c392d0b7f339a7aedee98cfde47fa6db2c502fc07874745ea8187c6698"
+        },
+        {
+          "path": "audits/midas-t1-metaapi-validator-20261020/README.md",
+          "mtime": "2026-10-20T15:02:51.370931+00:00",
+          "sha256": "fd872055b239c996a8360c357dc34c5a8f867dc1218f6ea798918c5ee15b9865"
+        },
+        {
+          "path": "audits/midas-t07-personal-ui-20261020/README.md",
+          "mtime": "2026-10-20T15:16:33.728074+00:00",
+          "sha256": "b1a82f1d730a4c0d7771166795d146ab203a7ad2f96da7cc301b09d0662ec4a0"
+        },
+        {
+          "path": "audits/midas-t1-metaapi-rotation-20261020/README.md",
+          "mtime": "2026-10-20T15:02:51.369475+00:00",
+          "sha256": "271f74f661f2ba39828c14e2566717d522d2a153de1183785aacb35d6c896c62"
+        },
+        {
+          "path": "audits/midas-t1-metaapi-candidate-20261020/README.md",
+          "mtime": "2026-10-20T15:02:51.360619+00:00",
+          "sha256": "1b5d442158760cb785c93437b23aaedabd5d3df2eb611496b7bae70d38ad9ae8"
+        },
+        {
+          "path": "audits/midas-t3-20261012/fixtures-c6d1764/README.md",
+          "mtime": "2026-10-20T15:02:51.380383+00:00",
+          "sha256": "ada5dfe4c043008182b408784602d9330ee18ed1fe1706318f240e45f03e8d5c"
+        },
+        {
+          "path": "audits/midas-t3-20261012/pm-faults-626a02c/README.md",
+          "mtime": "2026-10-20T15:02:51.382082+00:00",
+          "sha256": "a251b45f4eb61a4b9c5ac741234b6c505cdd8e613c5363d84ffe1fbfac21bdfd"
+        },
+        {
+          "path": "audits/midas-t8-20261012/reconciliation-c6d1764/README.md",
+          "mtime": "2026-10-20T15:02:51.594046+00:00",
+          "sha256": "a303d6b01989dfabf95d5ec3f0183e415163e20214f03dfcabd79b1d0c58344c"
+        },
+        {
+          "path": "audits/midas-t4-20261012/bt-faults-626a02c/README.md",
+          "mtime": "2026-10-20T15:02:51.386326+00:00",
+          "sha256": "ee0fba6b275dbc46a41357571e24fb336f6213b9f0fe9afd13d30925b1173432"
+        },
+        {
+          "path": "audits/midas-t4-20261012/positive-backtest-c6d1764/README.md",
+          "mtime": "2026-10-20T15:02:51.388804+00:00",
+          "sha256": "e8668b3e69c38e386ba049b9270c5f6ead8ff94cab577e912da4d68502e2f06c"
+        },
+        {
+          "path": "audits/midas-t5-20261012/whale-guard-998299f/README.md",
+          "mtime": "2026-10-20T15:02:51.408464+00:00",
+          "sha256": "7ac4f942a4954e4eebf90d6f1a37ca0804fee027a986c50185d1292a13cf04df"
+        }
+      ]
+    },
+    {
+      "owner": "MIDAS_T08",
+      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t08-clients-api-cloud-20261020",
+      "head": "02db0c108d078a4483a9814e8f9bb3fb21e99c82",
+      "branch": "codex/midas-t08-clients-api-cloud-20261020",
+      "uncommitted_path_count": 0,
+      "last_commit": "2026-10-20T17:21:31+02:00 [CODEX] Record T08 client API evidence",
+      "handoff_candidates": [
+        {
+          "path": "BATON.md",
+          "mtime": "2026-10-20T15:21:10.367996+00:00",
+          "sha256": "5931d779566208b24eb01c0386df168f327c6196effd4b625c3722598cffc225"
+        },
+        {
+          "path": "HANDOFF-M2-METAAPI-FUNDEDNEXT.local-preserved-pre-merge-20261009.md",
+          "mtime": "2026-10-20T15:01:39.424858+00:00",
+          "sha256": "f89acd40cdac722ddfb4d85500bb1f71f007194d9cd3584bf7b12e6dceed1fec"
+        },
+        {
+          "path": "HANDOFF-M1-BINANCE.md",
+          "mtime": "2026-10-20T15:01:39.424765+00:00",
+          "sha256": "06adc6fc63ff22401bc1026090ddb9aefaa341bcea4cbaf8fdcf26cc23d23c6b"
+        },
+        {
+          "path": "HANDOFF-M2-METAAPI-FUNDEDNEXT.md",
+          "mtime": "2026-10-20T15:01:39.424949+00:00",
+          "sha256": "d7e2e8a379fe5ef82cf8de81d8a510ac46f101ecc7e36f7cafb8a3af6ad8a530"
+        },
+        {
+          "path": "README.md",
+          "mtime": "2026-10-20T15:01:39.425305+00:00",
+          "sha256": "60b55ff7df79af72590f9524208e46642bc32bdc175cdad41349681c0e2f958f"
+        },
+        {
+          "path": "src/lib/brokers/README.md",
+          "mtime": "2026-10-20T15:01:40.010706+00:00",
+          "sha256": "92b53330539b3b3e2158cf4e3b0d1af43b1925e506c531ae47a08072434e94bf"
+        },
+        {
+          "path": "tests/paper/README.md",
+          "mtime": "2026-10-20T15:01:40.046204+00:00",
+          "sha256": "d22cb28237fa98673684a79d28cd3424fc45362c01d566ed8c58dcbf491c36e0"
+        },
+        {
+          "path": "tests/authenticated/README.md",
+          "mtime": "2026-10-20T15:01:40.043313+00:00",
+          "sha256": "3130963b3c7892c1be22e5c75ee698e9a1bab053ac017e796ee2d563ba225cb2"
+        },
+        {
+          "path": "deploy/ovh/README.md",
+          "mtime": "2026-10-20T15:01:39.933077+00:00",
+          "sha256": "3ea92c775145205b4c3fc22d6ab606fd8775eec000e602638671d8a792aa3d7c"
+        },
+        {
+          "path": "audits/midas-t1-metaapi-catalog-20261020/README.md",
+          "mtime": "2026-10-20T15:01:39.704091+00:00",
+          "sha256": "6f974fbb506e77f9010c41bf3d1ce5b8a216c77e3130b4a5cbb7dbb66d159297"
+        },
+        {
+          "path": "audits/midas-t1-blockers-20261020/README.md",
+          "mtime": "2026-10-20T15:01:39.700505+00:00",
+          "sha256": "00d172c392d0b7f339a7aedee98cfde47fa6db2c502fc07874745ea8187c6698"
+        },
+        {
+          "path": "audits/midas-t1-metaapi-validator-20261020/README.md",
+          "mtime": "2026-10-20T15:01:39.712460+00:00",
+          "sha256": "fd872055b239c996a8360c357dc34c5a8f867dc1218f6ea798918c5ee15b9865"
+        },
+        {
+          "path": "audits/midas-t1-metaapi-rotation-20261020/README.md",
+          "mtime": "2026-10-20T15:01:39.710889+00:00",
+          "sha256": "271f74f661f2ba39828c14e2566717d522d2a153de1183785aacb35d6c896c62"
+        },
+        {
+          "path": "audits/midas-t1-metaapi-candidate-20261020/README.md",
+          "mtime": "2026-10-20T15:01:39.703074+00:00",
+          "sha256": "1b5d442158760cb785c93437b23aaedabd5d3df2eb611496b7bae70d38ad9ae8"
+        },
+        {
+          "path": "audits/midas-t3-20261012/fixtures-c6d1764/README.md",
+          "mtime": "2026-10-20T15:01:39.720914+00:00",
+          "sha256": "ada5dfe4c043008182b408784602d9330ee18ed1fe1706318f240e45f03e8d5c"
+        },
+        {
+          "path": "audits/midas-t3-20261012/pm-faults-626a02c/README.md",
+          "mtime": "2026-10-20T15:01:39.722527+00:00",
+          "sha256": "a251b45f4eb61a4b9c5ac741234b6c505cdd8e613c5363d84ffe1fbfac21bdfd"
+        },
+        {
+          "path": "audits/midas-t8-20261012/reconciliation-c6d1764/README.md",
+          "mtime": "2026-10-20T15:01:39.928962+00:00",
+          "sha256": "a303d6b01989dfabf95d5ec3f0183e415163e20214f03dfcabd79b1d0c58344c"
+        },
+        {
+          "path": "audits/midas-t4-20261012/bt-faults-626a02c/README.md",
+          "mtime": "2026-10-20T15:01:39.726280+00:00",
+          "sha256": "ee0fba6b275dbc46a41357571e24fb336f6213b9f0fe9afd13d30925b1173432"
+        },
+        {
+          "path": "audits/midas-t4-20261012/positive-backtest-c6d1764/README.md",
+          "mtime": "2026-10-20T15:01:39.728618+00:00",
+          "sha256": "e8668b3e69c38e386ba049b9270c5f6ead8ff94cab577e912da4d68502e2f06c"
+        },
+        {
+          "path": "audits/midas-t5-20261012/whale-guard-998299f/README.md",
+          "mtime": "2026-10-20T15:01:39.745424+00:00",
+          "sha256": "7ac4f942a4954e4eebf90d6f1a37ca0804fee027a986c50185d1292a13cf04df"
+        }
+      ]
+    },
+    {
+      "owner": "FINAL16_T03",
+      "path": "/Users/matissdornier/purama-worktrees/claude7-karta-integration-20261005",
+      "head": "3941b7ef984d7f016034df68ade46d1e8130c6b2",
+      "branch": "claude/karta-integration-20261005",
+      "uncommitted_path_count": 0,
+      "last_commit": "2026-10-13T03:32:41+02:00 fix(iao): forward completion signal to smarana.ask() now that SMARANA supports it",
+      "handoff_candidates": [
+        {
+          "path": "README.md",
+          "mtime": "2026-10-05T13:58:13.939808+00:00",
+          "sha256": "743c494de6d32a288a82c68b125a8dc3bd4693f5986fc278c495c82a32025aa4"
+        }
+      ]
+    },
+    {
+      "owner": "FINAL16_T04",
+      "path": "/Users/matissdornier/purama-worktrees/final16-t04-smarana",
+      "head": "3e495cdc112e1e22b7867add74dba2bd94e41ea0",
+      "branch": "final16/t04-e11-e13",
+      "uncommitted_path_count": 0,
+      "last_commit": "2026-10-13T00:37:36+02:00 feat(gateway,client): port additif PR#1 \u2014 validation runtime (E11), AbortSignal/timeouts (E12/E13), co\u00fbt embeddings (E08), bar\u00e8mes dat\u00e9s (E09)",
+      "handoff_candidates": [
+        {
+          "path": "README.md",
+          "mtime": "2026-10-11T23:57:53.493347+00:00",
+          "sha256": "cac2da60f1902f61d4575cdd18d1eca9f7935f7091087f5b05ea42908095c240"
+        }
+      ]
+    },
+    {
+      "owner": "IAO_CANONICAL",
+      "path": "/Users/matissdornier/purama/purama-ai",
+      "head": "108291708a3d6858d26519704eb793d29b67cee6",
+      "branch": "main",
+      "uncommitted_path_count": 17,
+      "last_commit": "2026-10-12T02:22:30+02:00 merge(final16/t16): int\u00e8gre KARTA Option B (claude/karta-integration-20261005@2a5d9b9) sur main@e921819",
+      "handoff_candidates": [
+        {
+          "path": "README.md",
+          "mtime": "2026-04-06T15:41:02+00:00",
+          "sha256": "743c494de6d32a288a82c68b125a8dc3bd4693f5986fc278c495c82a32025aa4"
+        },
+        {
+          "path": ".codex-worktrees/purama-ai-antifraud/README.md",
+          "mtime": "2026-09-04T19:46:39.396895+00:00",
+          "sha256": "743c494de6d32a288a82c68b125a8dc3bd4693f5986fc278c495c82a32025aa4"
+        },
+        {
+          "path": ".codex-worktrees/mobile-r3-purama-ai/README.md",
+          "mtime": "2026-09-20T13:08:15.048830+00:00",
+          "sha256": "743c494de6d32a288a82c68b125a8dc3bd4693f5986fc278c495c82a32025aa4"
+        },
+        {
+          "path": ".codex-worktrees/soins-institutions/README.md",
+          "mtime": "2026-09-04T21:57:39.328953+00:00",
+          "sha256": "743c494de6d32a288a82c68b125a8dc3bd4693f5986fc278c495c82a32025aa4"
+        }
+      ]
+    },
+    {
+      "owner": "SMARANA_CANONICAL",
+      "path": "/Users/matissdornier/purama/packages/smarana",
+      "head": "ee62f1b67c54aa1e72a1ded618b42c4423ffddec",
+      "branch": "main",
+      "uncommitted_path_count": 7,
+      "last_commit": "2026-10-10T18:13:26+02:00 merge(smarana): int\u00e8gre le correctif RGPD consent-gate (r\u00e9vocation + export art.20)",
+      "handoff_candidates": [
+        {
+          "path": "README.md",
+          "mtime": "2026-08-22T22:24:14.821736+00:00",
+          "sha256": "cac2da60f1902f61d4575cdd18d1eca9f7935f7091087f5b05ea42908095c240"
+        }
+      ]
+    }
+  ],
+  "writes_to_owners": false,
+  "merges": false
+}

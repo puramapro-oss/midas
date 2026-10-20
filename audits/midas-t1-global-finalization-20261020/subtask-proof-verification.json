@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "checks": 60,
+  "distinct_paths": 54,
+  "original_manifests_unchanged": true
+}

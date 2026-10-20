@@ -1,0 +1,877 @@
+{
+  "target": {
+    "id": "Function:src/lib/agents/calendar-agent.ts:analyzeCalendar",
+    "name": "analyzeCalendar",
+    "type": "Function",
+    "filePath": "src/lib/agents/calendar-agent.ts"
+  },
+  "direction": "upstream",
+  "impactedCount": 8,
+  "risk": "CRITICAL",
+  "riskSharedAxes": "LOW",
+  "riskScale": {
+    "comparableAcrossKinds": true,
+    "unusedAxes": []
+  },
+  "epistemic": "lower-bound",
+  "boundaries": [
+    "2 call sites invoking `analyzeCalendar` were dropped at index time because the receiver's type could not be established (e.g. an unresolved constructor, factory or chained expression). Those callers are absent from this result — actual impact may be higher."
+  ],
+  "causes": {
+    "scopeExtractionFiles": 0,
+    "receiverTyping": 2,
+    "dispatchBoundary": 0,
+    "externalBoundary": 0,
+    "undecidedSatisfaction": 0,
+    "callableValueReferences": 0
+  },
+  "summary": {
+    "direct": 3,
+    "processes_affected": 7,
+    "modules_affected": 4
+  },
+  "byDepthCounts": {
+    "1": 3,
+    "2": 4,
+    "3": 1
+  },
+  "affected_processes": [
+    {
+      "name": "GET",
+      "type": "Function",
+      "filePath": "src/app/api/cron/generate-signals/route.ts",
+      "affected_process_count": 9,
+      "total_hits": 22,
+      "earliest_broken_step": 2
+    },
+    {
+      "name": "POST",
+      "type": "Function",
+      "filePath": "src/app/api/signals/generate/route.ts",
+      "affected_process_count": 9,
+      "total_hits": 22,
+      "earliest_broken_step": 2
+    },
+    {
+      "name": "POST",
+      "type": "Function",
+      "filePath": "src/app/api/analysis/coordinator/route.ts",
+      "affected_process_count": 11,
+      "total_hits": 16,
+      "earliest_broken_step": 1
+    },
+    {
+      "name": "GET",
+      "type": "Function",
+      "filePath": "src/app/api/cron/deep-analysis/route.ts",
+      "affected_process_count": 10,
+      "total_hits": 14,
+      "earliest_broken_step": 1
+    },
+    {
+      "name": "GET",
+      "type": "Function",
+      "filePath": "src/app/api/cron/educational-analysis/route.ts",
+      "affected_process_count": 10,
+      "total_hits": 14,
+      "earliest_broken_step": 1
+    },
+    {
+      "name": "POST",
+      "type": "Function",
+      "filePath": "src/app/api/agents/run/route.ts",
+      "affected_process_count": 12,
+      "total_hits": 12,
+      "earliest_broken_step": 1
+    },
+    {
+      "name": "POST",
+      "type": "Function",
+      "filePath": "audits/midas-t6-20261012/consumer-c01-c02-verification-20261014/snapshot/src/app/api/agents/run/route.ts",
+      "affected_process_count": 11,
+      "total_hits": 11,
+      "earliest_broken_step": 1
+    }
+  ],
+  "affected_modules": [
+    {
+      "name": "Agents",
+      "hits": 2,
+      "impact": "direct"
+    },
+    {
+      "name": "Ai",
+      "hits": 2,
+      "impact": "direct"
+    },
+    {
+      "name": "Coordinator",
+      "hits": 2,
+      "impact": "indirect"
+    },
+    {
+      "name": "Hooks",
+      "hits": 2,
+      "impact": "indirect"
+    }
+  ],
+  "byDepth": {
+    "1": [
+      {
+        "depth": 1,
+        "id": "Function:audits/midas-t6-20261012/consumer-c01-c02-verification-20261014/snapshot/src/app/api/agents/run/route.ts:POST",
+        "name": "POST",
+        "filePath": "audits/midas-t6-20261012/consumer-c01-c02-verification-20261014/snapshot/src/app/api/agents/run/route.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": [
+          {
+            "id": "proc_34_post",
+            "label": "POST → IsAgent",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_39_post",
+            "label": "POST → ValidCandle",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_72_post",
+            "label": "POST → HB_KEY",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_35_post",
+            "label": "POST → IsRecord",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_37_post",
+            "label": "POST → KeysOnly",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_21_post",
+            "label": "POST → AgentRequestInterrupted",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_75_post",
+            "label": "POST → PairToSymbol",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_36_post",
+            "label": "POST → IsTimestamp",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_38_post",
+            "label": "POST → Numeric",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_74_post",
+            "label": "POST → Empty",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_73_post",
+            "label": "POST → PublicHeartbeat",
+            "processType": "cross_community",
+            "step": 1
+          }
+        ]
+      },
+      {
+        "depth": 1,
+        "id": "Function:src/app/api/agents/run/route.ts:POST",
+        "name": "POST",
+        "filePath": "src/app/api/agents/run/route.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": [
+          {
+            "id": "proc_116_post",
+            "label": "POST → AgentRequestInterrupted",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_147_post",
+            "label": "POST → HB_KEY",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_148_post",
+            "label": "POST → PublicHeartbeat",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_240_post",
+            "label": "POST → PairToKrakenSymbol",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_128_post",
+            "label": "POST → IsAgent",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_241_post",
+            "label": "POST → UnwrapResult",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_130_post",
+            "label": "POST → IsTimestamp",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_131_post",
+            "label": "POST → KeysOnly",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_218_post",
+            "label": "POST → Numeric",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_239_post",
+            "label": "POST → MarketRows",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_129_post",
+            "label": "POST → IsRecord",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_219_post",
+            "label": "POST → ValidCandle",
+            "processType": "cross_community",
+            "step": 1
+          }
+        ]
+      },
+      {
+        "depth": 1,
+        "id": "Function:src/lib/ai/coordinator.ts:coordinate",
+        "name": "coordinate",
+        "filePath": "src/lib/ai/coordinator.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": [
+          {
+            "id": "proc_7_get",
+            "label": "GET → LastValue",
+            "processType": "cross_community",
+            "step": 4
+          },
+          {
+            "id": "proc_40_post",
+            "label": "POST → ExtractCoinSymbol",
+            "processType": "cross_community",
+            "step": 2
+          },
+          {
+            "id": "proc_105_post",
+            "label": "POST → LastValue",
+            "processType": "cross_community",
+            "step": 4
+          },
+          {
+            "id": "proc_193_get",
+            "label": "GET → ExtractPrices",
+            "processType": "cross_community",
+            "step": 2
+          },
+          {
+            "id": "proc_213_get",
+            "label": "GET → SecondToLast",
+            "processType": "cross_community",
+            "step": 2
+          },
+          {
+            "id": "proc_106_post",
+            "label": "POST → SecondToLast",
+            "processType": "cross_community",
+            "step": 4
+          },
+          {
+            "id": "proc_217_get",
+            "label": "GET → ExtractPrices",
+            "processType": "cross_community",
+            "step": 2
+          },
+          {
+            "id": "proc_192_get",
+            "label": "GET → CandleObservation",
+            "processType": "cross_community",
+            "step": 2
+          },
+          {
+            "id": "proc_157_post",
+            "label": "POST → CandleObservation",
+            "processType": "cross_community",
+            "step": 2
+          },
+          {
+            "id": "proc_212_get",
+            "label": "GET → LastValue",
+            "processType": "cross_community",
+            "step": 2
+          },
+          {
+            "id": "proc_8_get",
+            "label": "GET → SecondToLast",
+            "processType": "cross_community",
+            "step": 4
+          },
+          {
+            "id": "proc_154_post",
+            "label": "POST → SecondToLast",
+            "processType": "cross_community",
+            "step": 2
+          },
+          {
+            "id": "proc_110_post",
+            "label": "POST → ExtractPrices",
+            "processType": "cross_community",
+            "step": 4
+          },
+          {
+            "id": "proc_109_post",
+            "label": "POST → CandleObservation",
+            "processType": "cross_community",
+            "step": 4
+          },
+          {
+            "id": "proc_153_post",
+            "label": "POST → LastValue",
+            "processType": "cross_community",
+            "step": 2
+          },
+          {
+            "id": "proc_158_post",
+            "label": "POST → ExtractPrices",
+            "processType": "cross_community",
+            "step": 2
+          },
+          {
+            "id": "proc_189_get",
+            "label": "GET → SecondToLast",
+            "processType": "cross_community",
+            "step": 2
+          },
+          {
+            "id": "proc_12_get",
+            "label": "GET → CandleObservation",
+            "processType": "cross_community",
+            "step": 4
+          },
+          {
+            "id": "proc_13_get",
+            "label": "GET → ExtractPrices",
+            "processType": "cross_community",
+            "step": 4
+          },
+          {
+            "id": "proc_216_get",
+            "label": "GET → CandleObservation",
+            "processType": "cross_community",
+            "step": 2
+          },
+          {
+            "id": "proc_188_get",
+            "label": "GET → LastValue",
+            "processType": "cross_community",
+            "step": 2
+          }
+        ]
+      }
+    ],
+    "2": [
+      {
+        "depth": 2,
+        "id": "Function:src/app/api/analysis/coordinator/route.ts:POST",
+        "name": "POST",
+        "filePath": "src/app/api/analysis/coordinator/route.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": [
+          {
+            "id": "proc_154_post",
+            "label": "POST → SecondToLast",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_288_post",
+            "label": "POST → GetSupabaseStorageKey",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_157_post",
+            "label": "POST → CandleObservation",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_153_post",
+            "label": "POST → LastValue",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_158_post",
+            "label": "POST → ExtractPrices",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_236_post",
+            "label": "POST → Numeric",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_237_post",
+            "label": "POST → ValidCandle",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_251_post",
+            "label": "POST → PairToKrakenSymbol",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_250_post",
+            "label": "POST → MarketRows",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_252_post",
+            "label": "POST → UnwrapResult",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_40_post",
+            "label": "POST → ExtractCoinSymbol",
+            "processType": "cross_community",
+            "step": 1
+          }
+        ]
+      },
+      {
+        "depth": 2,
+        "id": "Function:src/app/api/cron/deep-analysis/route.ts:GET",
+        "name": "GET",
+        "filePath": "src/app/api/cron/deep-analysis/route.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": [
+          {
+            "id": "proc_160_get",
+            "label": "GET → ValidCandle",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_169_get",
+            "label": "GET → MarketRows",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_188_get",
+            "label": "GET → LastValue",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_159_get",
+            "label": "GET → Numeric",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_189_get",
+            "label": "GET → SecondToLast",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_170_get",
+            "label": "GET → PairToKrakenSymbol",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_193_get",
+            "label": "GET → ExtractPrices",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_192_get",
+            "label": "GET → CandleObservation",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_171_get",
+            "label": "GET → UnwrapResult",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_273_get",
+            "label": "GET → Json",
+            "processType": "cross_community",
+            "step": 1
+          }
+        ]
+      },
+      {
+        "depth": 2,
+        "id": "Function:src/app/api/cron/educational-analysis/route.ts:GET",
+        "name": "GET",
+        "filePath": "src/app/api/cron/educational-analysis/route.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": [
+          {
+            "id": "proc_204_get",
+            "label": "GET → UnwrapResult",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_217_get",
+            "label": "GET → ExtractPrices",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_194_get",
+            "label": "GET → Numeric",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_213_get",
+            "label": "GET → SecondToLast",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_277_get",
+            "label": "GET → Json",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_216_get",
+            "label": "GET → CandleObservation",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_195_get",
+            "label": "GET → ValidCandle",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_203_get",
+            "label": "GET → PairToKrakenSymbol",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_212_get",
+            "label": "GET → LastValue",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_202_get",
+            "label": "GET → MarketRows",
+            "processType": "cross_community",
+            "step": 1
+          }
+        ]
+      },
+      {
+        "depth": 2,
+        "id": "Function:src/lib/signals/generate-verified-signal.ts:generateVerifiedSignal",
+        "name": "generateVerifiedSignal",
+        "filePath": "src/lib/signals/generate-verified-signal.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": [
+          {
+            "id": "proc_111_post",
+            "label": "POST → Numeric",
+            "processType": "cross_community",
+            "step": 3
+          },
+          {
+            "id": "proc_12_get",
+            "label": "GET → CandleObservation",
+            "processType": "cross_community",
+            "step": 3
+          },
+          {
+            "id": "proc_123_post",
+            "label": "POST → PairToKrakenSymbol",
+            "processType": "cross_community",
+            "step": 3
+          },
+          {
+            "id": "proc_122_post",
+            "label": "POST → MarketRows",
+            "processType": "cross_community",
+            "step": 3
+          },
+          {
+            "id": "proc_106_post",
+            "label": "POST → SecondToLast",
+            "processType": "cross_community",
+            "step": 3
+          },
+          {
+            "id": "proc_124_post",
+            "label": "POST → UnwrapResult",
+            "processType": "cross_community",
+            "step": 3
+          },
+          {
+            "id": "proc_7_get",
+            "label": "GET → LastValue",
+            "processType": "cross_community",
+            "step": 3
+          },
+          {
+            "id": "proc_29_get",
+            "label": "GET → PairToKrakenSymbol",
+            "processType": "cross_community",
+            "step": 3
+          },
+          {
+            "id": "proc_112_post",
+            "label": "POST → ValidCandle",
+            "processType": "cross_community",
+            "step": 3
+          },
+          {
+            "id": "proc_109_post",
+            "label": "POST → CandleObservation",
+            "processType": "cross_community",
+            "step": 3
+          },
+          {
+            "id": "proc_13_get",
+            "label": "GET → ExtractPrices",
+            "processType": "cross_community",
+            "step": 3
+          },
+          {
+            "id": "proc_28_get",
+            "label": "GET → MarketRows",
+            "processType": "cross_community",
+            "step": 3
+          },
+          {
+            "id": "proc_30_get",
+            "label": "GET → UnwrapResult",
+            "processType": "cross_community",
+            "step": 3
+          },
+          {
+            "id": "proc_15_get",
+            "label": "GET → ValidCandle",
+            "processType": "cross_community",
+            "step": 3
+          },
+          {
+            "id": "proc_110_post",
+            "label": "POST → ExtractPrices",
+            "processType": "cross_community",
+            "step": 3
+          },
+          {
+            "id": "proc_14_get",
+            "label": "GET → Numeric",
+            "processType": "cross_community",
+            "step": 3
+          },
+          {
+            "id": "proc_105_post",
+            "label": "POST → LastValue",
+            "processType": "cross_community",
+            "step": 3
+          },
+          {
+            "id": "proc_8_get",
+            "label": "GET → SecondToLast",
+            "processType": "cross_community",
+            "step": 3
+          }
+        ]
+      }
+    ],
+    "3": [
+      {
+        "depth": 3,
+        "id": "Function:src/lib/signals/generate-and-persist.ts:generateAndPersistSignals",
+        "name": "generateAndPersistSignals",
+        "filePath": "src/lib/signals/generate-and-persist.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": [
+          {
+            "id": "proc_111_post",
+            "label": "POST → Numeric",
+            "processType": "cross_community",
+            "step": 2
+          },
+          {
+            "id": "proc_110_post",
+            "label": "POST → ExtractPrices",
+            "processType": "cross_community",
+            "step": 2
+          },
+          {
+            "id": "proc_30_get",
+            "label": "GET → UnwrapResult",
+            "processType": "cross_community",
+            "step": 2
+          },
+          {
+            "id": "proc_112_post",
+            "label": "POST → ValidCandle",
+            "processType": "cross_community",
+            "step": 2
+          },
+          {
+            "id": "proc_7_get",
+            "label": "GET → LastValue",
+            "processType": "cross_community",
+            "step": 2
+          },
+          {
+            "id": "proc_29_get",
+            "label": "GET → PairToKrakenSymbol",
+            "processType": "cross_community",
+            "step": 2
+          },
+          {
+            "id": "proc_8_get",
+            "label": "GET → SecondToLast",
+            "processType": "cross_community",
+            "step": 2
+          },
+          {
+            "id": "proc_122_post",
+            "label": "POST → MarketRows",
+            "processType": "cross_community",
+            "step": 2
+          },
+          {
+            "id": "proc_15_get",
+            "label": "GET → ValidCandle",
+            "processType": "cross_community",
+            "step": 2
+          },
+          {
+            "id": "proc_14_get",
+            "label": "GET → Numeric",
+            "processType": "cross_community",
+            "step": 2
+          },
+          {
+            "id": "proc_105_post",
+            "label": "POST → LastValue",
+            "processType": "cross_community",
+            "step": 2
+          },
+          {
+            "id": "proc_12_get",
+            "label": "GET → CandleObservation",
+            "processType": "cross_community",
+            "step": 2
+          },
+          {
+            "id": "proc_123_post",
+            "label": "POST → PairToKrakenSymbol",
+            "processType": "cross_community",
+            "step": 2
+          },
+          {
+            "id": "proc_109_post",
+            "label": "POST → CandleObservation",
+            "processType": "cross_community",
+            "step": 2
+          },
+          {
+            "id": "proc_13_get",
+            "label": "GET → ExtractPrices",
+            "processType": "cross_community",
+            "step": 2
+          },
+          {
+            "id": "proc_28_get",
+            "label": "GET → MarketRows",
+            "processType": "cross_community",
+            "step": 2
+          },
+          {
+            "id": "proc_106_post",
+            "label": "POST → SecondToLast",
+            "processType": "cross_community",
+            "step": 2
+          },
+          {
+            "id": "proc_124_post",
+            "label": "POST → UnwrapResult",
+            "processType": "cross_community",
+            "step": 2
+          }
+        ]
+      }
+    ]
+  },
+  "staleness": {
+    "status": "behind",
+    "commitsBehind": 2,
+    "hint": "⚠️ Index is 2 commits behind HEAD. Run analyze tool to update."
+  }
+}

@@ -1,0 +1,233 @@
+{
+  "at": "2026-10-20T17:53:18.836625+00:00",
+  "free_bytes": 7240208384,
+  "release_cache_paths": [
+    {
+      "path": "/opt/purama/apps/midas/releases/f630067fcbf7a4e51aa8a111da992094e26216e5/source/node_modules",
+      "exists": false,
+      "symlink": false,
+      "du_bytes": 0
+    },
+    {
+      "path": "/opt/purama/apps/midas/releases/f630067fcbf7a4e51aa8a111da992094e26216e5/source/.next",
+      "exists": false,
+      "symlink": false,
+      "du_bytes": 0
+    },
+    {
+      "path": "/opt/purama/apps/midas/releases/f630067fcbf7a4e51aa8a111da992094e26216e5/source/.turbo",
+      "exists": false,
+      "symlink": false,
+      "du_bytes": 0
+    }
+  ],
+  "recent_buildkit_metadata": [
+    {
+      "ID": "3u1lmfh8ys3cc5b7bi7452s03",
+      "Size": "12.29kB",
+      "CreatedAt": "2026-10-20 14:59:20.748142838 +0000 UTC",
+      "LastUsedAt": "3 hours ago",
+      "Shared": false,
+      "Reclaimable": true,
+      "Parents": null,
+      "midas_label": false,
+      "midas_build_command": false,
+      "kind": "other",
+      "deletion_authorized": false
+    },
+    {
+      "ID": "yq7efrtzre6xs07g1njvr60ci",
+      "Size": "13.09kB",
+      "CreatedAt": "2026-10-20 15:01:00.372904243 +0000 UTC",
+      "LastUsedAt": "3 hours ago",
+      "Shared": true,
+      "Reclaimable": true,
+      "Parents": [
+        "w502pht6m2a0fguv55u6sx6cv"
+      ],
+      "midas_label": false,
+      "midas_build_command": false,
+      "kind": "other",
+      "deletion_authorized": false
+    },
+    {
+      "ID": "0abu40t6jab5iz6eck8q3f1rk",
+      "Size": "13.19kB",
+      "CreatedAt": "2026-10-20 15:01:00.4311937 +0000 UTC",
+      "LastUsedAt": "3 hours ago",
+      "Shared": true,
+      "Reclaimable": true,
+      "Parents": [
+        "7i9yy0eq8acrg4llsmf0c17im"
+      ],
+      "midas_label": false,
+      "midas_build_command": false,
+      "kind": "other",
+      "deletion_authorized": false
+    },
+    {
+      "ID": "7i9yy0eq8acrg4llsmf0c17im",
+      "Size": "13.3kB",
+      "CreatedAt": "2026-10-20 15:01:00.399123341 +0000 UTC",
+      "LastUsedAt": "3 hours ago",
+      "Shared": true,
+      "Reclaimable": true,
+      "Parents": [
+        "yq7efrtzre6xs07g1njvr60ci"
+      ],
+      "midas_label": false,
+      "midas_build_command": false,
+      "kind": "other",
+      "deletion_authorized": false
+    },
+    {
+      "ID": "4q15s1885rm4wf5ksp2266561",
+      "Size": "13.65kB",
+      "CreatedAt": "2026-10-20 15:01:00.317934122 +0000 UTC",
+      "LastUsedAt": "3 hours ago",
+      "Shared": true,
+      "Reclaimable": true,
+      "Parents": [
+        "nyi0fkb4j38qkzyt045p25kvq"
+      ],
+      "midas_label": false,
+      "midas_build_command": false,
+      "kind": "other",
+      "deletion_authorized": false
+    },
+    {
+      "ID": "w502pht6m2a0fguv55u6sx6cv",
+      "Size": "14.04kB",
+      "CreatedAt": "2026-10-20 15:01:00.347828664 +0000 UTC",
+      "LastUsedAt": "3 hours ago",
+      "Shared": true,
+      "Reclaimable": true,
+      "Parents": [
+        "4q15s1885rm4wf5ksp2266561"
+      ],
+      "midas_label": false,
+      "midas_build_command": false,
+      "kind": "other",
+      "deletion_authorized": false
+    },
+    {
+      "ID": "nyi0fkb4j38qkzyt045p25kvq",
+      "Size": "71.08kB",
+      "CreatedAt": "2026-10-20 15:01:00.289662587 +0000 UTC",
+      "LastUsedAt": "3 hours ago",
+      "Shared": true,
+      "Reclaimable": true,
+      "Parents": [
+        "1snir942k7acg5b9dc4m16dtk"
+      ],
+      "midas_label": false,
+      "midas_build_command": false,
+      "kind": "other",
+      "deletion_authorized": false
+    },
+    {
+      "ID": "1snir942k7acg5b9dc4m16dtk",
+      "Size": "4.202MB",
+      "CreatedAt": "2026-10-20 15:01:00.258688298 +0000 UTC",
+      "LastUsedAt": "3 hours ago",
+      "Shared": true,
+      "Reclaimable": true,
+      "Parents": [
+        "kjzw2k7ubk9p47whai06xzllh"
+      ],
+      "midas_label": false,
+      "midas_build_command": false,
+      "kind": "other",
+      "deletion_authorized": false
+    },
+    {
+      "ID": "j2jryluplttqw1811g7x4mn25",
+      "Size": "37.66MB",
+      "CreatedAt": "2026-10-20 14:59:23.456689133 +0000 UTC",
+      "LastUsedAt": "3 hours ago",
+      "Shared": false,
+      "Reclaimable": true,
+      "Parents": [
+        "m1dpg3bah90jh3vo2vcp1rhne"
+      ],
+      "midas_label": false,
+      "midas_build_command": false,
+      "kind": "other",
+      "deletion_authorized": false
+    },
+    {
+      "ID": "kjzw2k7ubk9p47whai06xzllh",
+      "Size": "107.3MB",
+      "CreatedAt": "2026-10-20 15:01:00.127846868 +0000 UTC",
+      "LastUsedAt": "3 hours ago",
+      "Shared": true,
+      "Reclaimable": true,
+      "Parents": [
+        "wn5pqbd4hxi1aqyclqqltu4y0"
+      ],
+      "midas_label": false,
+      "midas_build_command": false,
+      "kind": "other",
+      "deletion_authorized": false
+    },
+    {
+      "ID": "vrzwo4ye782hngy4gy58y8de4",
+      "Size": "134.9MB",
+      "CreatedAt": "2026-10-20 15:00:01.6999448 +0000 UTC",
+      "LastUsedAt": "3 hours ago",
+      "Shared": false,
+      "Reclaimable": true,
+      "Parents": [
+        "mwuexwmbs1tozayp9eu64qja1"
+      ],
+      "midas_label": false,
+      "midas_build_command": false,
+      "kind": "other",
+      "deletion_authorized": false
+    },
+    {
+      "ID": "o3wzxa0g7jki38ernqafwypct",
+      "Size": "172.5MB",
+      "CreatedAt": "2026-10-20 14:59:21.519732168 +0000 UTC",
+      "LastUsedAt": "3 hours ago",
+      "Shared": false,
+      "Reclaimable": true,
+      "Parents": null,
+      "midas_label": false,
+      "midas_build_command": false,
+      "kind": "other",
+      "deletion_authorized": false
+    },
+    {
+      "ID": "slvnm7zj8gapet5t7l5khf43j",
+      "Size": "390.7MB",
+      "CreatedAt": "2026-10-20 15:00:01.754728377 +0000 UTC",
+      "LastUsedAt": "3 hours ago",
+      "Shared": false,
+      "Reclaimable": true,
+      "Parents": [
+        "vrzwo4ye782hngy4gy58y8de4"
+      ],
+      "midas_label": true,
+      "midas_build_command": true,
+      "kind": "midas_build",
+      "deletion_authorized": false
+    },
+    {
+      "ID": "zl44g2y2eeg5a54s77e2o0mfu",
+      "Size": "1.174GB",
+      "CreatedAt": "2026-10-20 14:59:23.47680696 +0000 UTC",
+      "LastUsedAt": "3 hours ago",
+      "Shared": false,
+      "Reclaimable": true,
+      "Parents": [
+        "j2jryluplttqw1811g7x4mn25"
+      ],
+      "midas_label": false,
+      "midas_build_command": false,
+      "kind": "other",
+      "deletion_authorized": false
+    }
+  ],
+  "writes": 0
+}

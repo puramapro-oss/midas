@@ -1,0 +1,3201 @@
+{
+  "checked_at": "2026-10-20T17:25:19.583525+00:00",
+  "previous_proof_commit": "5a90f12cdb4f2af516866181d1965a2f7b6fd791",
+  "scope": [
+    ".coord/handoffs/FINAL16-20261012/T03",
+    ".coord/handoffs/FINAL16-20261012/T04",
+    ".coord/handoffs/FINAL16-20261012/T06",
+    ".coord/handoffs/FINAL16-20261012/T07",
+    ".coord/handoffs/FINAL16-20261012/T08",
+    ".coord/handoffs/MIDAS-T1-20261012",
+    ".coord/handoffs/FINAL16-20261012/T01/MIDAS-DEPLOYMENT-WINDOW-20261020"
+  ],
+  "files": [
+    {
+      "path": ".coord/handoffs/FINAL16-20261012/T03/BILAN_FINAL.txt",
+      "mtime_utc": "2026-10-13T01:34:03.428606+00:00",
+      "sha256": "afd73090a15693ee627d8519cd33c854ee0305fd407e908bb41e5c52296c2372",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/FINAL16-20261012/T03/ETAT.json",
+      "mtime_utc": "2026-10-13T01:33:30.125020+00:00",
+      "sha256": "514492f43f9ad58427c2ab346b26eacdd2d66ad20ea0370b4a34c5407ccf7074",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/FINAL16-20261012/T03/FROM-MIDAS-T1-POST-HTTPS-20261017.md",
+      "mtime_utc": "2026-10-20T16:38:09.105469+00:00",
+      "sha256": "53781e93346453752b71d311049a709bf24e4bb48c6c24bbc479173dc047264d",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/FINAL16-20261012/T03/PREUVES.txt",
+      "mtime_utc": "2026-10-13T18:02:35.772283+00:00",
+      "sha256": "3c4a7bb30244914ee8b98a0b3b27e25d8f0954b3b2bc6ddc4f84d4ac1e389b77",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/FINAL16-20261012/T03/REPRISE.txt",
+      "mtime_utc": "2026-10-13T01:33:43.588758+00:00",
+      "sha256": "ec5466b09b76e91b768f71595c4f5a91c76d818ea92053fb9497d0f38e56944f",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/FINAL16-20261012/T04/BILAN_FINAL.txt",
+      "mtime_utc": "2026-10-13T18:18:20.193821+00:00",
+      "sha256": "7d15c1e2e2ca794da29b98e8fb271c3960c12fe62dc870771b88d4ab47aa0c3a",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/FINAL16-20261012/T04/CONFLIT_CLIENT_TS_ORIGIN_MAIN.md",
+      "mtime_utc": "2026-10-13T18:09:46.041268+00:00",
+      "sha256": "433e9415339e5be1aeb1ec2be0938e82124b78ab07f793f6401d2842ee0ad687",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/FINAL16-20261012/T04/CONSENT_GATE_DECISION.md",
+      "mtime_utc": "2026-10-12T01:10:43.227200+00:00",
+      "sha256": "6fa0ee40adfd7ffeceaa2c1e458e696d5bdd68cff1b7d74aaf23aaa86dd1972e",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/FINAL16-20261012/T04/CONSENT_GATE_RECONCILIATION.md",
+      "mtime_utc": "2026-10-12T00:46:36.464248+00:00",
+      "sha256": "989058ee2a5e814c03379f1cbcdd510e247e7c77db18fc62c1dce85bc55967ff",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/FINAL16-20261012/T04/CONTRAT_COMPAT.md",
+      "mtime_utc": "2026-10-13T18:17:29.261631+00:00",
+      "sha256": "a28a29d2e952aad68ab46283775824bcec7f02009355ed3550c8a65b4da56785",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/FINAL16-20261012/T04/E01_E16_MATRICE.md",
+      "mtime_utc": "2026-10-13T18:17:36.993583+00:00",
+      "sha256": "d34ffe48c2bc569e6bd588a9de1755a34822bbb36db58fda8d3a94c0bf295214",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/FINAL16-20261012/T04/ETAT.json",
+      "mtime_utc": "2026-10-13T18:17:02.152799+00:00",
+      "sha256": "3b04c095d92ab3cb88380f9daf966af7d8d652c62e78cba3b3837170d3389a0c",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/FINAL16-20261012/T04/FROM-MIDAS-T1-POST-HTTPS-20261017.md",
+      "mtime_utc": "2026-10-20T16:38:09.105509+00:00",
+      "sha256": "53781e93346453752b71d311049a709bf24e4bb48c6c24bbc479173dc047264d",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/FINAL16-20261012/T04/PREUVES.txt",
+      "mtime_utc": "2026-10-13T18:18:05.627658+00:00",
+      "sha256": "8be0c63e6a46ec59a292f08c543b76fe50fdbf8bc32309fbec1c184ddfe227c7",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/FINAL16-20261012/T04/REPRISE.txt",
+      "mtime_utc": "2026-10-13T18:18:39.067572+00:00",
+      "sha256": "034b1ec194b8b8ffdb504104f57930650fb77867f6d915a36cfe8f4eac13d873",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/FINAL16-20261012/T04/VALIDATION_INDEPENDANTE.md",
+      "mtime_utc": "2026-10-13T01:34:46.679110+00:00",
+      "sha256": "a297c780ac0cee3fe1d82374e54a157af387d73bfeee2fd4b57eb2be6ccecfc2",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/FINAL16-20261012/T06/BILAN_FINAL.txt",
+      "mtime_utc": "2026-10-13T18:06:45.752743+00:00",
+      "sha256": "1504bee008583ab80e66243f9080c2aee205084c289ce8d37bfada57bb24eccc",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/FINAL16-20261012/T06/ETAT.json",
+      "mtime_utc": "2026-10-13T18:05:35.116362+00:00",
+      "sha256": "169d2abedc60f76d021268e3b78bfc8d24a10cacd9cb5735bebc8884d555c73c",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/FINAL16-20261012/T06/FROM-MIDAS-T1-POST-HTTPS-20261017.md",
+      "mtime_utc": "2026-10-20T16:08:59.268402+00:00",
+      "sha256": "f5a7a23ea1785f8b7dc727f5f87b08862e79ac97454abdb67b4e6fba63bea54e",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/FINAL16-20261012/T06/PREUVES.txt",
+      "mtime_utc": "2026-10-13T18:05:58.317002+00:00",
+      "sha256": "039d52f921abde518a180fe59cb028a96a3d097237bea0a4dff9cb1f917b46de",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/FINAL16-20261012/T06/REPRISE.txt",
+      "mtime_utc": "2026-10-13T18:06:24.106865+00:00",
+      "sha256": "454b5a9317dd9eb80159ca82654b0ed2427eaf0e73f20baf5aff1ed02f56fcca",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/FINAL16-20261012/T06/TICKETS_METIER.md",
+      "mtime_utc": "2026-10-12T20:04:30.346117+00:00",
+      "sha256": "febfad7bc941b024c0c521043d39c0c68ecb569066ede9d245fe87c082a0c441",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/FINAL16-20261012/T06/VALIDATION_INDEPENDANTE_20261013.md",
+      "mtime_utc": "2026-10-13T01:32:51.780619+00:00",
+      "sha256": "b02bb73597b4aa3f39003c7051380cf29f125c4fc24e7fbe54152337edc24dc9",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/FINAL16-20261012/T07/BILAN_FINAL.txt",
+      "mtime_utc": "2026-10-13T20:50:33.132489+00:00",
+      "sha256": "0193966ea884da1d1e871200b397411f61f590fb5573b1b774cbfc0e8c090844",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/FINAL16-20261012/T07/DECISION_COMMISSION.md",
+      "mtime_utc": "2026-10-12T00:45:33.949019+00:00",
+      "sha256": "54a78ac9630e267eb6540c769f123e4561c66530f3a64e1ea35cdfa114f10166",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/FINAL16-20261012/T07/DISPOSITION_IMPACT_OS.md",
+      "mtime_utc": "2026-10-12T02:43:27.754825+00:00",
+      "sha256": "b247f06eea2c346aade5c8c48fa0d56037d2ad56e44fa0447980faac27fa2a10",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/FINAL16-20261012/T07/ETAT.json",
+      "mtime_utc": "2026-10-13T20:50:56.310397+00:00",
+      "sha256": "d52c07ed097e731a5f6eb590539e92800db899bccc093f2f6daf389d7656ea4e",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/FINAL16-20261012/T07/FK_DIVERGENCE.md",
+      "mtime_utc": "2026-10-12T00:45:33.843055+00:00",
+      "sha256": "36bc932b4d676c228222ef20c5ee050f35d6058ee72df14d498ed872be6f58dc",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/FINAL16-20261012/T07/NOTE_T01_DIAGNOSTIC_PGRST116.md",
+      "mtime_utc": "2026-10-13T18:02:15.994799+00:00",
+      "sha256": "ced7da2aa791f3f0c60fb554e6466f8d24c592a4461a92464ff0d410f396130f",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/FINAL16-20261012/T07/PREUVES.txt",
+      "mtime_utc": "2026-10-13T20:50:45.150536+00:00",
+      "sha256": "627db6e6c7dcfcdd54935da67badf622686056a3ba8730770dbd96d5b68952f0",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/FINAL16-20261012/T07/REPRISE.txt",
+      "mtime_utc": "2026-10-13T20:51:03.727039+00:00",
+      "sha256": "71bace164075497afbff755815cda9d6fe5aadd8799a38fb36f30b12d297817f",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/FINAL16-20261012/T08/ALERTE-P0-OVH-20261012.md",
+      "mtime_utc": "2026-10-13T01:08:12.049830+00:00",
+      "sha256": "4a658e127ce36955f399da8ed76be4238464569143a31a45d7a8ad23ee0b1ca4",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/FINAL16-20261012/T08/BACKUP_ETAT.md",
+      "mtime_utc": "2026-10-12T00:04:22.365172+00:00",
+      "sha256": "bed712c560981eb3594521ba94d5a169f6a97458e07b0daae00ea21eeb97c113",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/FINAL16-20261012/T08/BILAN_FINAL.txt",
+      "mtime_utc": "2026-10-13T18:05:58.680366+00:00",
+      "sha256": "11733533ea9bcd23484cdb9bb2da4b84156d8093ecc7d04e50b8b5388e9da987",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/FINAL16-20261012/T08/CANDIDATS_LIBERATION_LISTES.txt",
+      "mtime_utc": "2026-10-12T00:19:11.786507+00:00",
+      "sha256": "1a76b7e8be905b4474553cc90f99ab130dd4734fa404251b33e90017669e4df3",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/FINAL16-20261012/T08/DISK_WATCH.txt",
+      "mtime_utc": "2026-10-13T21:07:30.284584+00:00",
+      "sha256": "1870f7e4af805747f5ee35c8350341f03120ecf438dcf7630381311c4686030f",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/FINAL16-20261012/T08/DNS_TLS_PROBE.md",
+      "mtime_utc": "2026-10-12T00:38:58.970659+00:00",
+      "sha256": "cfd5921fd9d80327f7c2e8ce6d2d7ff6f7203ab4996b844e1340a2de2add29b6",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/FINAL16-20261012/T08/ENV_NAMES_OVH.md",
+      "mtime_utc": "2026-10-12T00:38:38.133742+00:00",
+      "sha256": "6c0039fe870bc14b5e89c700ae432a42d0662e0924d3eaf270d201da5f39cfa1",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/FINAL16-20261012/T08/ENV_NAMES_VERCEL.md",
+      "mtime_utc": "2026-10-13T01:06:29.680449+00:00",
+      "sha256": "41abf1f786b4de743deb49a515bb33d2c62b574c187d7a3c74e07502ba7f5486",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/FINAL16-20261012/T08/ETAT.json",
+      "mtime_utc": "2026-10-13T18:05:58.675127+00:00",
+      "sha256": "be94e4e98873591c0d407c1a295250f97a95d92491ba04c403ea8a5d200467ca",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/FINAL16-20261012/T08/FROM-MIDAS-T1-POST-HTTPS-20261017.md",
+      "mtime_utc": "2026-10-20T16:38:09.105420+00:00",
+      "sha256": "1038a639e62a87981c10aa2ee7a5891b73a0855e9bcce1133b1fd8bfa475f3c2",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/FINAL16-20261012/T08/HANDOFF-FINAL-T08.md",
+      "mtime_utc": "2026-10-13T18:05:30.475986+00:00",
+      "sha256": "c17c98af9fe4c75f6fb4b1414cf758c604bdffd28ddf19a9d40c5ff721d6e2f9",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/FINAL16-20261012/T08/LOT2-DRAFTS/README-LOT2.md",
+      "mtime_utc": "2026-10-12T00:37:52.186647+00:00",
+      "sha256": "a1c44d4de1c8926124068977a1044e35c6e3cecd9e2680b9bbcfaae562ee7d29",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/FINAL16-20261012/T08/LOT2-DRAFTS/docker-daemon-log-rotation.json",
+      "mtime_utc": "2026-10-12T00:37:52.160940+00:00",
+      "sha256": "c2e30cfdf1b87e72a69def44b9075fbeddf169ce00dafa4cdf210dede41f64bf",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/FINAL16-20261012/T08/MIGRATION_TABLE.md",
+      "mtime_utc": "2026-10-12T00:04:22.361997+00:00",
+      "sha256": "928523414fbf6c40d4dbd2c08b63fe490f804c70c1da7cd5d220449699855dbb",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/FINAL16-20261012/T08/PREUVES.txt",
+      "mtime_utc": "2026-10-13T01:07:45.148195+00:00",
+      "sha256": "648fda590c0d2191ad37c090a7a543508bcb5ddf13c018fba641f2a8d11033ee",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/FINAL16-20261012/T08/REPRISE.txt",
+      "mtime_utc": "2026-10-12T00:40:10.912556+00:00",
+      "sha256": "d2e76b14784d35776062a366d27652ec0da6533d44f009869f9428ee44267f91",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/ACK-FINAL16-MIDAS-20261020.json",
+      "mtime_utc": "2026-10-20T15:35:59.397960+00:00",
+      "sha256": "d4255d3e701c02551a1f1a5e0a73ad8ce7c0d57b71e77ee81a457e14502aed5a",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/FROM-FINAL16-DEPLOYMENT-ACK-20261020.md",
+      "mtime_utc": "2026-10-20T15:35:59.398285+00:00",
+      "sha256": "275edbb88c7615cf535e6ae415c2e3b0cff547f402456b7e2568c28f1c145c90",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/FROM-FINAL16-DEPLOYMENT-HOLD-20261020.md",
+      "mtime_utc": "2026-10-20T15:40:03.388882+00:00",
+      "sha256": "fea24aede9575a8d649d078f61a651ddf6fdc030e6bf062516ad61b05bd766bf",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/FROM-FINAL16-DEPLOYMENT-HOLD-LIFTED-20261020.md",
+      "mtime_utc": "2026-10-20T15:40:46.936478+00:00",
+      "sha256": "ac28fd7516a5703eb0531868bda02989659121bc60e5a0f3809339b4d1bc668b",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/FROM-FINAL16-DEPLOYMENT-PASS-20261020.md",
+      "mtime_utc": "2026-10-20T15:44:57.294802+00:00",
+      "sha256": "0916d37b2bdd6126aaacb712ec2ce0e5eba25f21add276ff09279ccda71e7ed3",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/PRODUCTION-RISK-CEILINGS-PROPOSAL.md",
+      "mtime_utc": "2026-10-15T22:34:29.405290+00:00",
+      "sha256": "2ec9015edc9d9ff831065e70b1c3832d88cb9924649497958d5cef0484e9619c",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/REQUEST-FINAL16-DEPLOYMENT-20261020.md",
+      "mtime_utc": "2026-10-20T15:16:20.077715+00:00",
+      "sha256": "89d2c9d3c7d61af17b18cc9dad89171a834b33793ff211408f5b9268d9aae27f",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/REQUEST-OVH-SPACE-20261020.md",
+      "mtime_utc": "2026-10-20T15:07:52.180598+00:00",
+      "sha256": "4b9cda2e85c589f454c911f7033b1e5d1f549fd37fafc7004294326b5a6e27d9",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-0c68f2a-gitnexus-final.json",
+      "mtime_utc": "2026-10-12T22:19:41.775374+00:00",
+      "sha256": "30c322dd730b38f5875b47aa96902a3d05b2b0d51a8a5955f05e18a4f549d5f8",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-0c68f2a-postcommit.json",
+      "mtime_utc": "2026-10-12T22:19:33.141859+00:00",
+      "sha256": "c379eb5ab386316d3dfba76fdd16f5c375893f393e6b9676dd917d3a27537033",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-10f0b6f-postcommit.json",
+      "mtime_utc": "2026-10-12T23:55:03.119121+00:00",
+      "sha256": "9e346374ca9dd4cbb36d9cce1707d8ef9db2ac5726083aef83fa7b56d85f676b",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-10f0b6f-qa19.json",
+      "mtime_utc": "2026-10-12T23:55:03.157544+00:00",
+      "sha256": "4bed5a70fa2c6912f947c57d00991b569e4d1c8c88706a50d4be400f705cde12",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-27b9e5a-canonical-resume.json",
+      "mtime_utc": "2026-10-12T15:11:36.762712+00:00",
+      "sha256": "3d521617f5ee395f23259315ec1bacc49f179d1569c2e5a6045a9c0c717ca56c",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-27b9e5a-postcommit.json",
+      "mtime_utc": "2026-10-12T15:04:56.541672+00:00",
+      "sha256": "e7304113eb0c04e833134ad8365c78f37c5fa056e5c0963f83ec83ea5ef2dfd5",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-27b9e5a-t8-regressions.json",
+      "mtime_utc": "2026-10-12T15:04:59.057106+00:00",
+      "sha256": "c601bbfc25fc8a80ae54dfa794c49c4ea26de244d3bd4ccc73220fa2eb002cf5",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-626a02c-postcommit.json",
+      "mtime_utc": "2026-10-13T02:40:48.830983+00:00",
+      "sha256": "f68d8d0cc2262aee4f77dc5e4c5ba72b04bdcb37e5c589f1d3c2b84dc7d33847",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-7cd76ee-postcommit.json",
+      "mtime_utc": "2026-10-12T19:35:41.167879+00:00",
+      "sha256": "6d6ef2012551a85a9690f62e4038b9d13061a82867d5dd625760e128e61fff1c",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-7cd76ee-t8-regressions.json",
+      "mtime_utc": "2026-10-12T19:35:41.206746+00:00",
+      "sha256": "91fbf8785303372248c8f6df25dfa237161da8f2c8fa41a8dc556a4c579336ea",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-8870071-postcommit.json",
+      "mtime_utc": "2026-10-12T03:29:34.827869+00:00",
+      "sha256": "da8fd1f48d85652bbd39c4db25675a9d775d7126d50aefbc2f67aaef1b82b2f6",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-8870071-t8-regressions.json",
+      "mtime_utc": "2026-10-12T03:29:34.899658+00:00",
+      "sha256": "5451c14ceb9189d39d1874b57efa6ac7b2bc92f5edc2fe20f9187113e74d9f8f",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-955363a-postcommit.json",
+      "mtime_utc": "2026-10-14T00:56:01.308736+00:00",
+      "sha256": "520b55b52dc8f734fbd24e307b4b02b0a5386e15d080d18db67c4cb7b64ff02a",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-998299f-coordination-20261013T201010Z.json",
+      "mtime_utc": "2026-10-13T20:13:24.396568+00:00",
+      "sha256": "0a271e6feb5ddc34b7aeb8a801a6b2ee82d0b5bedf724eb401e7f3ee30007229",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-998299f-postcommit.json",
+      "mtime_utc": "2026-10-13T17:58:47.842947+00:00",
+      "sha256": "5b926f20fc2f0df0783ddcda4878912de4c054cee130c151311a03beceba7074",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-AGENTS-SOURCES-20261016-f2a9449.md",
+      "mtime_utc": "2026-10-16T19:18:21.501356+00:00",
+      "sha256": "67c6c579cd79c4c0d00d9cae8313fee23012718b633af27904f57a70cac7cada",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-APPROVALS-PROTECTIONS-20261017-3ffccfa.md",
+      "mtime_utc": "2026-10-17T07:33:54.890396+00:00",
+      "sha256": "bc42ed47c928c13836f480eecb67280cbdb644c53cd310a3cc87b8a116a9ef8b",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-ASSOCIATION-20261016-7ef15cd.md",
+      "mtime_utc": "2026-10-16T17:46:18.426266+00:00",
+      "sha256": "b962243d51eba0688d5c5293f775e554314f0cde14b9f1935e89afd7560c6cfd",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-AUTH-gitnexus-precommit.json",
+      "mtime_utc": "2026-10-12T23:53:43.953635+00:00",
+      "sha256": "15cc42ea749f7ecc9e1595b0fe0a4a9c3a7cf0d303094b28a2b67f7dfa631bdb",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-AUTH-handoff-gitnexus-precommit.json",
+      "mtime_utc": "2026-10-12T23:55:57.112328+00:00",
+      "sha256": "1711941f14530fc34c5f7005c0ca2b6447f0eb343177940827aaccfe018d3dcb",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-BLOCKERS-20261020-FINAL-DETECT.json",
+      "mtime_utc": "2026-10-20T14:12:18.559009+00:00",
+      "sha256": "5be8a1df728426372ab621b0ed35b0881150e6fccfb501032739ead04c4f4766",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-BLOCKERS-20261020-FORMAT-DETECT.json",
+      "mtime_utc": "2026-10-20T14:12:45.795797+00:00",
+      "sha256": "46f90c03bdb8f8b396f6b4b62be62653756ecfe9405288fc3b6a90fcca177900",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-BLOCKERS-20261020.md",
+      "mtime_utc": "2026-10-20T14:13:50.214777+00:00",
+      "sha256": "41f062df7ead50c11ab749f2c8e1fb0de18628610f4b2ec2997db391a4f70f09",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-BUILDINGS3D-gitnexus-precommit.json",
+      "mtime_utc": "2026-10-12T22:18:49.474784+00:00",
+      "sha256": "c699230da2416238c8706e9820e69eb2f984d3a6538ad6534e9ff3254f0ec994",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-BUILDINGS3D-precommit-identity.json",
+      "mtime_utc": "2026-10-12T22:17:52.973355+00:00",
+      "sha256": "a069afec037edb7b710b0ac268141b3ac578d33a93004855460d4bf428cae60a",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-BUILDINGS3D-source-search.json",
+      "mtime_utc": "2026-10-12T22:20:41.819092+00:00",
+      "sha256": "966ab67063f31ae9134656bf906ee78288f2845e3bfdbd99be77ebfa126754fa",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-CLOTURE-PREPAREE-c6d1764.md",
+      "mtime_utc": "2026-10-13T00:29:16.056789+00:00",
+      "sha256": "8221a3541c9e8a75176f386a3f970cd7e249ef70a08c4feba9e54e73c546f157",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-CONSENT-BUTTONS-20261016-9a4a4d1.md",
+      "mtime_utc": "2026-10-16T18:13:34.538707+00:00",
+      "sha256": "0e8c6030f5b487ad79bb08dcf3015cda29f99358aac949dc7e269a3b280b78b5",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-COORDINATED-DEPLOY-20261020.md",
+      "mtime_utc": "2026-10-20T16:08:59.266559+00:00",
+      "sha256": "c47ad4bc84cde5d6bcfddfb8399bd24a30641ee7a9beecad13a2ea181485937c",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-COORDINATION-POST-HTTPS-20261017.md",
+      "mtime_utc": "2026-10-20T16:08:59.268844+00:00",
+      "sha256": "e5ad66125786151f714a212f770b345cdbda21ca5c872518fa9304ebf0c00073",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-DEPLOYMENT-GATE-20261020.md",
+      "mtime_utc": "2026-10-20T15:28:16.602000+00:00",
+      "sha256": "f9036420df51a9898a4424dd76470bd3d8f16ca5ce2a53168529b033b35a36ad",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-HTTPS-RESTORED-20261017.md",
+      "mtime_utc": "2026-10-17T08:32:00.681525+00:00",
+      "sha256": "80c5cc743afa2ec649ade60fce0f136188f76ad2e4bc4bf01b11524bcec5ab26",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-INTEGRATION-DEPENDENCIES-20261020.md",
+      "mtime_utc": "2026-10-20T16:06:52.224263+00:00",
+      "sha256": "dcf92f7688f4512eb1b4978a71b7690a809c49c5b89139ab9ca57bad5eb38f7c",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-IPC-ca0afd4.md",
+      "mtime_utc": "2026-10-14T03:39:01.089676+00:00",
+      "sha256": "f8c11bc3722d798902e0e150430e75b1d0db328428f0a428ff33d536fe3fd121",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-LOTS-626a02c-check-initial.json",
+      "mtime_utc": "2026-10-13T12:41:15.858824+00:00",
+      "sha256": "039cff493cb9a87a7c8c65697751efbffd6d25f54dd1bfaf9e14349402992a5d",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-LOTS-626a02c-check.json",
+      "mtime_utc": "2026-10-13T12:42:35.343492+00:00",
+      "sha256": "6dc988205e12739b2cca7e21cac16988e9b9c9410bf0ebbc1e5ad5511230d752",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-LOTS-626a02c.json",
+      "mtime_utc": "2026-10-13T12:41:16.018321+00:00",
+      "sha256": "682c70fce432fde186491c774d2dbdce76e65968db6d7520d8b6c78be37f834b",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-LOTS-626a02c.md",
+      "mtime_utc": "2026-10-13T20:11:39.097461+00:00",
+      "sha256": "cc7e9d53de3cd907c96f7cb366c8fa57664e876e5753f4522157f87c895b5cbe",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-LOTS-955363a.md",
+      "mtime_utc": "2026-10-14T00:59:54.174391+00:00",
+      "sha256": "7f8dcf96c52e32513155ecbdc2751e1eda9b49722283f21a990dd1e0fd79b9a0",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-METAAPI-ALTERNATIVES-20261017-8135803.md",
+      "mtime_utc": "2026-10-17T15:41:08.653184+00:00",
+      "sha256": "6036102d3ba81882378a627e9d9f0ad2d572adff1b6b38e1b09aa92f407cb402",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-METAAPI-CANDIDATE-20261020.md",
+      "mtime_utc": "2026-10-20T12:37:50.511288+00:00",
+      "sha256": "c868ebf270a02a5985156ba20a32a80238213c36de02b8b3c0570419e86106d1",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-METAAPI-CATALOG-20261020.md",
+      "mtime_utc": "2026-10-20T13:39:01.391964+00:00",
+      "sha256": "a96627c42a08d1488377b8487456014c3108ed700f198a6bed06f9550a2fac18",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-METAAPI-ROTATION-20261020.md",
+      "mtime_utc": "2026-10-20T11:49:19.737045+00:00",
+      "sha256": "21cb4268971850826ef994c1002700bf12bcd20f705fa1628faaa0e30a0ecc7c",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-METAAPI-TOKEN-20261017-6dd338d.md",
+      "mtime_utc": "2026-10-17T11:44:22.701535+00:00",
+      "sha256": "b4d43e309a67b2884c2403c3f9e03037a53f8e1abc07755067ef8a856bbcec8a",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-METAAPI-VALIDATOR-20261020.md",
+      "mtime_utc": "2026-10-20T12:13:33.554424+00:00",
+      "sha256": "71979af0d5ce0710ed8a3f64a8e5152202c8268f77e78a8cc01f60eced4a983c",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-OBSERVATION-gitnexus-precommit.json",
+      "mtime_utc": "2026-10-12T21:16:40.507754+00:00",
+      "sha256": "2b1a0f585ff9cb5d0d577084aa44c9296bd94e5ef40d871fd07333741dd99dca",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-OBSERVATION-precommit-identity.json",
+      "mtime_utc": "2026-10-12T21:16:10.431047+00:00",
+      "sha256": "225d1bec0712c7ddad7a10405e123c097d6e255dd34c447dc1e845aa17006ec2",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-OMEGA-20261017-337da7a.md",
+      "mtime_utc": "2026-10-17T08:22:50.179587+00:00",
+      "sha256": "2e602babb709bbf9275843e4c7d47fd7b4c8fdc91c08c64e40c006ecbbeb2a57",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-OVH-SPACE-20261020.md",
+      "mtime_utc": "2026-10-20T15:07:52.178590+00:00",
+      "sha256": "4fd0bc47041efec50c1389722aaa6cd441184c891b831d96a778a20e456c412c",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-OWNER-CONNECTION-20261016-cbd82b7.md",
+      "mtime_utc": "2026-10-16T15:13:20.859927+00:00",
+      "sha256": "0fa969acc8e52d6a862e6d4d13fd3918339d2a9a936075884f537484db886b20",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-PASSATION-T3-IPC-ca0afd4.md",
+      "mtime_utc": "2026-10-14T13:08:59.164488+00:00",
+      "sha256": "b3920028e6fd699fed21a0ecd04a81c33a971b4df3e2eac75046927d8e35dab6",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-PASSATION-T7-626a02c.md",
+      "mtime_utc": "2026-10-13T02:42:35.105322+00:00",
+      "sha256": "4ec6053290040997f31617a4709fac79a33c189d5dc7e101d57f816739a15a55",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-PASSATION-T7-955363a.md",
+      "mtime_utc": "2026-10-14T00:58:29.094622+00:00",
+      "sha256": "adf524c28542a4bb082b82ee27af6210336ac3edc3b6d18042ecbb0330335c41",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-PASSATION-T7-998299f.md",
+      "mtime_utc": "2026-10-13T18:00:25.505886+00:00",
+      "sha256": "146709e8386e45277f331ef6692b72712557e5f2c55da04b402f16d4f7c9dfd8",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-PASSATION-T7-FINAL-POST626a02c.md",
+      "mtime_utc": "2026-10-13T12:41:15.988793+00:00",
+      "sha256": "76ff063141e9221b95bcc0ef21657a1edc11feff805508d1dc913c1530760ee4",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-PASSATION-T7-VISUEL-c6d1764.md",
+      "mtime_utc": "2026-10-13T00:29:39.747913+00:00",
+      "sha256": "6449a8bdf88a50f0131d1edef3a56296f80d9902cf49c85867fcc1930a62b0d0",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-PASSATION-T7-a62c493.md",
+      "mtime_utc": "2026-10-14T15:30:31.049343+00:00",
+      "sha256": "4fc8c77e26c93b58244fa8fad7c5165fc3e50e27ce3a2a485d0179be410b8b90",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-PASSATION-T7-ca0afd4.md",
+      "mtime_utc": "2026-10-14T13:19:07.832565+00:00",
+      "sha256": "8be12bd81bdc47d6e66f822ae0494c7c2483734a41de22a85fea40490c72acc3",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-PASSATION-T7-d9627b3.md",
+      "mtime_utc": "2026-10-14T14:11:33.670294+00:00",
+      "sha256": "fba50892496e17fb07fdb7cf9f4586aaf382dbfaa76b2875e7ac55cf55910ac3",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-PASSATION-T8-626a02c.md",
+      "mtime_utc": "2026-10-13T02:40:48.878325+00:00",
+      "sha256": "f130461209035005e22cf141ac8244417ea2d4e34dce0dfcc1b5396cb72f8341",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-PASSATION-T8-955363a.md",
+      "mtime_utc": "2026-10-14T01:25:41.500794+00:00",
+      "sha256": "a6d074520bf561a475b7c24a7fb8273577ae33fd1b9a9851acf13be250c96ddc",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-PASSATION-T8-998299f.md",
+      "mtime_utc": "2026-10-13T20:11:39.127138+00:00",
+      "sha256": "65fa32aade76d090f4066d73b4ee4d6e2a364d187d9da2d77ae2d329dd1001de",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-PASSATION-T8-a62c493.md",
+      "mtime_utc": "2026-10-14T15:30:31.016575+00:00",
+      "sha256": "eff5206da5fa45ca798fb20b01cb18aa4d76bee19f54458ffd8a6cbcf031329a",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-PASSATION-T8-ca0afd4.md",
+      "mtime_utc": "2026-10-14T13:19:07.799225+00:00",
+      "sha256": "7be1bbde0426a8dc63fe985a2ae3ad28072b5c4a3c9ce2c2ac3dbb954a251859",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-PASSATION-T8-d9627b3.md",
+      "mtime_utc": "2026-10-14T14:11:33.638173+00:00",
+      "sha256": "82eb1f31976d068c1200589ce96a1b44239cefdb9fd0e8c7a63f2c7f4767c818",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-PENDING-CONSENTS-20261017-f2a9449.md",
+      "mtime_utc": "2026-10-17T07:12:33.059645+00:00",
+      "sha256": "1bdbd7cf6e788d462441b613f0369b1bcf6a441b674cae4df9473712833709d6",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-POST-HTTPS-20261017-e0d0811.md",
+      "mtime_utc": "2026-10-17T09:06:09.770998+00:00",
+      "sha256": "f529bd568a1c43a2c017a561c507fc369dd572633be3b7966d3b723d44750fb1",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-POSTDEPLOY-BLOCKERS-20261020.md",
+      "mtime_utc": "2026-10-20T16:41:33.831052+00:00",
+      "sha256": "fcc2fee6a90fcdf69d4a87e3ae9ffdfd5835d9d54c5ddea3e115a781a1895f46",
+      "modified_since_previous_commit": true,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-PUBLIC-PERSONNEL-20261016-54a0cd1.md",
+      "mtime_utc": "2026-10-16T13:33:14.732865+00:00",
+      "sha256": "cb4b673b23b4cd2bf2df76182c4465ddaf8588b6069c3d4db98c5411efaac157",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-QA512c198-gitnexus-precommit.json",
+      "mtime_utc": "2026-10-12T18:09:34.337448+00:00",
+      "sha256": "2abdc56c1370960ee78218ee817dbd3a3b9134fdb958e80d123070d925dfe6d5",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-QUALIFICATION-20261017-6beaf82.md",
+      "mtime_utc": "2026-10-17T09:37:09.113109+00:00",
+      "sha256": "53a4d82a61db8b5105cfb9d8789517991c45c37d1e138b26ca11a8f4ee6f3d47",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-RECEPTION-T5-API-c6d1764.json",
+      "mtime_utc": "2026-10-13T00:22:26.436212+00:00",
+      "sha256": "4b47470e2b3922010fd2d862314e4f90f7020f46b8d26f4db9e103ce3d6ea5a5",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-SEVEN-BLOCKERS-20261016-a93ff37.md",
+      "mtime_utc": "2026-10-16T14:24:12.734639+00:00",
+      "sha256": "98b27bb30a8d30ad91b2b3a11afb9d288ec8260f8f52dd1a593f2252ae0da0e1",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-SPIDERFOOT-gitnexus-precommit.json",
+      "mtime_utc": "2026-10-12T19:57:12.742384+00:00",
+      "sha256": "3c808d4fb041355b93c0b397fbf0e7b0b56312860f5dd4b25c4a86dc5fa3f552",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-SPIDERFOOT-precommit-identity.json",
+      "mtime_utc": "2026-10-12T19:56:36.546046+00:00",
+      "sha256": "d835934f64fee0fed2b7f11359b38558c73af60c98bb77820fab23a380d27585",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-T7-8773973-gitnexus-precommit.json",
+      "mtime_utc": "2026-10-12T19:34:41.791462+00:00",
+      "sha256": "0abd5761e0329efb6ab1458fc4f1fd7a003300299e65f5855c835aeae397ec9f",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-T8-AUTH-01-diagnostic.json",
+      "mtime_utc": "2026-10-13T00:20:29.581956+00:00",
+      "sha256": "a2129eddc04af1083e02576d7acdbfb347ac6517af49ae16a339ea85be070068",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-T8-AUTH-02-diagnostic.json",
+      "mtime_utc": "2026-10-13T00:29:15.965225+00:00",
+      "sha256": "37fc466e2aa1b5da8824e5f3d8bcc76dd09327a333d575cf94223b735c178538",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-TECHNICAL-FINAL-20261017-23cc702.md",
+      "mtime_utc": "2026-10-17T10:13:50.252493+00:00",
+      "sha256": "aa37cea51ad59035db5f220b9ac0bf890c0693e119aac6ad85915f8e2efeb6af",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-TO-T06-SUPERVISION-DEFECTS-20261020.md",
+      "mtime_utc": "2026-10-20T16:41:33.832494+00:00",
+      "sha256": "d65dcc0d5b5d8fb0970d5de2c7c2a8f5c96eb757b7a4980df364e227dcd01c22",
+      "modified_since_previous_commit": true,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-c6d1764-coordination-check-20261013.json",
+      "mtime_utc": "2026-10-13T00:27:07.635407+00:00",
+      "sha256": "9d34504c4cb71a1b5fd9af499ebdc7d47f811e16ffcb1983cbc6c31cde28dff4",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-c6d1764-gitnexus-final.json",
+      "mtime_utc": "2026-10-12T23:59:03.119070+00:00",
+      "sha256": "0d607891eca3cbcc60f9e2de1e127f8668a1c1924c1ab911513c6395137229ed",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-c6d1764-owners-20261013.json",
+      "mtime_utc": "2026-10-13T00:14:30.427809+00:00",
+      "sha256": "4f56de3ff6ae4049105f547e82234b9ffd058fe92b01410bf73c6920b1a279f0",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-c6d1764-postcommit.json",
+      "mtime_utc": "2026-10-12T23:58:43.845836+00:00",
+      "sha256": "ca8601eb8e7965a2a9302b4a361f92cf5b7edd3034324eb8a2b8d0bb802bbebd",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-ca0afd4-postcommit.json",
+      "mtime_utc": "2026-10-14T02:26:30.120102+00:00",
+      "sha256": "1b0a09fec3a6088997b6588af9ce992023cf03a83f551797dc91f6735172410c",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-corrections-precommit.json",
+      "mtime_utc": "2026-10-13T02:22:36.021760+00:00",
+      "sha256": "82d1439e031129594b6bb98fcedf1a7b433dfb15f2adfc2d7a2966f0acd79071",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-d2d81db-osiris-tracking.json",
+      "mtime_utc": "2026-10-12T10:30:35.898223+00:00",
+      "sha256": "c68f71ab839a9398f15474771387666f767c3a1a2e7a3203dc3cc1516428a0bf",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-demo-a62c493.md",
+      "mtime_utc": "2026-10-14T14:21:01.240377+00:00",
+      "sha256": "38f2f9cb833435c814ef477e7469e6ceeb7b88a555c02c339e96c38c8866cee0",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-demo-ca0afd4-result.json",
+      "mtime_utc": "2026-10-14T03:36:17.989112+00:00",
+      "sha256": "ec0d1d4b8642dd894a06cc6e0bf44dfa347516508cbc7cb59a8c1e1f1fe9e528",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-demo-ca0afd4.md",
+      "mtime_utc": "2026-10-14T03:36:18.015407+00:00",
+      "sha256": "61b16766810adc97f88a56174c02cfae0aa0d33d71dfbb9bae566a6b0242c3d3",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-e509bdb-gitnexus-final.json",
+      "mtime_utc": "2026-10-12T21:19:05.833080+00:00",
+      "sha256": "07cb9203fd9a388cafe475c92638d7227cb5074b1e420b0ba8b6a8ee592815f4",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-e509bdb-postcommit.json",
+      "mtime_utc": "2026-10-12T21:19:05.766343+00:00",
+      "sha256": "9f78e8e4bc43d1692337fde9b7fe1e1ad79c75df008d029ef80bd539f62ec9e3",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-f6da3a2-postcommit.json",
+      "mtime_utc": "2026-10-12T18:15:00.727467+00:00",
+      "sha256": "39f1691605469553150946f1acbc3b311070638a192aa03562837bd7ec4bd4a6",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-f6da3a2-t8-regressions.json",
+      "mtime_utc": "2026-10-12T18:15:00.689214+00:00",
+      "sha256": "6657080931dbbce876eb07a8a56c127ffe50b9d2b9a5a4530838f3c8b1d7a8b9",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-f7ce1d6-gitnexus-final.json",
+      "mtime_utc": "2026-10-12T19:59:17.113919+00:00",
+      "sha256": "0d9a6d59bfdf808dcb307e4bccb4de3ac27990e5e211f588c9d1f26489c70f61",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-f7ce1d6-postcommit.json",
+      "mtime_utc": "2026-10-12T19:58:22.087106+00:00",
+      "sha256": "4603fbe24371c8ae7fa55a7aa643fb0cc5e16e565944fa4a4040ba4db1fca502",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-finalization-detect-20261014.json",
+      "mtime_utc": "2026-10-14T00:50:55.747730+00:00",
+      "sha256": "9aea53345e1002593fd814e7a6ff056bff59c42147cab52dac17c4983bb7928f",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-legacy-skips-c6d1764.json",
+      "mtime_utc": "2026-10-13T00:20:53.507075+00:00",
+      "sha256": "2955d5db0a9888c1c7ffd9a12a6224de952e68b174da90700f24c7673d93b097",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-reception-T7-ca0afd4.json",
+      "mtime_utc": "2026-10-14T03:36:18.036692+00:00",
+      "sha256": "c19d9a5352e25016bc08c58e2bd88098b0493b1eb723b2a0770f98f670c5f57b",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-reception-T8-ca0afd4.json",
+      "mtime_utc": "2026-10-14T03:39:01.056628+00:00",
+      "sha256": "ac32cf69746908e674e6385b140ec77fb1a4003730347c014e33021cdfcb6e61",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1.md",
+      "mtime_utc": "2026-10-20T16:41:33.831960+00:00",
+      "sha256": "ca0ae66e3a5f53478c68736e8f169653f5502289b42b33c5c170af35b8869fc4",
+      "modified_since_previous_commit": true,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T2.md",
+      "mtime_utc": "2026-10-14T01:30:02.724565+00:00",
+      "sha256": "257043db572a9b6146232bf6ea144c233e3d51dd71bdf79738da2676a4d1ecc9",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T3.md",
+      "mtime_utc": "2026-10-14T13:13:30.268443+00:00",
+      "sha256": "147a54506a85063fc6d889f18c17be31b8fd285dc99bb3b9c6ef9425d1926c7c",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T4.md",
+      "mtime_utc": "2026-10-14T13:08:29.505735+00:00",
+      "sha256": "00d1f02a062eb6f47794e96ee8328fcb64a35dfbec839539fc75595af65c71a9",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T5.md",
+      "mtime_utc": "2026-10-14T13:10:09.594307+00:00",
+      "sha256": "2a1b9a5a34ef282bd8a680ed1cf4d359b561a3847f8ee15d4894485162dc141a",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T6.md",
+      "mtime_utc": "2026-10-14T13:08:34.513108+00:00",
+      "sha256": "7e3c86c95227300b9cbb922ffbe306b67ce071bc0f05112bd8df6f7ceedb6cdd",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T7.md",
+      "mtime_utc": "2026-10-14T15:47:44.889743+00:00",
+      "sha256": "c17a4f5cdfa32f0b6d1216af6fcf494e78c3b664587357eb054ba2d1a8ced751",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T8-512c198-postcommit.json",
+      "mtime_utc": "2026-10-12T17:03:17.908588+00:00",
+      "sha256": "d203e0b9037c93e25dc70015878661e897d7a46d686e3b1eaee24b598bc8ad12",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T8-8696478-bytecode.json",
+      "mtime_utc": "2026-10-13T13:06:30.704095+00:00",
+      "sha256": "4f347b25036753962992f4d582bb740f3069ac9d2ae8539dcc3b6baf57cb3e0e",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T8-8696478-postcommit.json",
+      "mtime_utc": "2026-10-13T13:07:54.601572+00:00",
+      "sha256": "8f618500234261c7274a11083e5300c7214e153830c0d1a28521cd482fd98ea7",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T8-998299f-seal-cd589d8.json",
+      "mtime_utc": "2026-10-13T20:30:48.254998+00:00",
+      "sha256": "dae7161e236dd67592fc464ef418c8a9446dd4d4add540881329d7884df16bee",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T8-e2decd8-postcommit.json",
+      "mtime_utc": "2026-10-13T01:09:23.891047+00:00",
+      "sha256": "9a7ca1a545d48fd7d791b115bad818591558ef8686ed5229ba0a57e5c234c621",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T8-e3cae31-postcommit.json",
+      "mtime_utc": "2026-10-13T00:40:02.879112+00:00",
+      "sha256": "a804513074a5757e6dbf326d22f13b4f7d95db04561e4a5dc59d6a16778639a8",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T8-preparation-auth01-20261014-postcommit.json",
+      "mtime_utc": "2026-10-13T23:27:30.429114+00:00",
+      "sha256": "9ddd997df9e0d1685f0a5607d230affcaf25849ed75364b636f451ae5c92cf5a",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T8-preparation-cloture-20261013T235142Z.json",
+      "mtime_utc": "2026-10-13T23:51:42.954624+00:00",
+      "sha256": "1928efd0598a2f2b90867f1f9558c90aee02d8b0a07ff79b3ccdae27ab4c791b",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T8-preparation-reception-20261013T235026Z.json",
+      "mtime_utc": "2026-10-13T23:50:26.823967+00:00",
+      "sha256": "c9d22517628cf8ed2ae73524897cafa1d3e832d315bf7c8dfda3a69f0ba0d34b",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T8.md",
+      "mtime_utc": "2026-10-14T15:41:54.759853+00:00",
+      "sha256": "a368a800a32996ef1d77aaf8bd5e63a16d5683396ec34b3bf4f18bcc5104ea43",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/agents-20261016/agents-analysis-proof.json",
+      "mtime_utc": "2026-10-16T19:12:54.376434+00:00",
+      "sha256": "9b26be89647040aad0436c74f40845fcfd2b51f669e5d431c27691f683129fde",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/agents-20261016/agents-deploy.json",
+      "mtime_utc": "2026-10-16T19:12:50.876027+00:00",
+      "sha256": "e9326f16eb26cd6aa632ff2d3813f37c5cdce28f0a5314e5b4c8cde95e837bf4",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/agents-20261016/agents-final.json",
+      "mtime_utc": "2026-10-16T19:12:52.637248+00:00",
+      "sha256": "f54d562344b1e00b4f09f1a78655807648e2b0ccb1c28cf85f42c5a56d558dde",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/agents-20261016/agents-source-probes.json",
+      "mtime_utc": "2026-10-16T19:12:56.148618+00:00",
+      "sha256": "717031ec812e1480fd697be8eaa9aaed518bea393a61757dc79d6302aafb735b",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/agents-20261016/agents-source-shape.json",
+      "mtime_utc": "2026-10-16T19:12:57.927775+00:00",
+      "sha256": "a950cbb348f1d0497a5e46b66952ddc707d41f84527e7ebdc0ea2ce56b223fd0",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/agents-20261016/coinmarketcal-existing-key.json",
+      "mtime_utc": "2026-10-16T19:14:08.884074+00:00",
+      "sha256": "f9857aeaa2546224e00e4e8ed9f9ba72a5399752463a7925ca254910c1e283ec",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/agents-20261016/midas-agents-detect-staged.txt",
+      "mtime_utc": "2026-10-16T19:08:48.788025+00:00",
+      "sha256": "3650484488f94b916a6e2fbadd40093c7a8c386532fee2371863a6e30e902261",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/agents-20261016/midas-agents-detect.json",
+      "mtime_utc": "2026-10-16T19:08:48.787944+00:00",
+      "sha256": "820cb26c6b6a27a455b11059dd063f6b4749b03f7ecd8b4b43855409f3f21665",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/agents-20261016/midas-agents-impact-GET.json",
+      "mtime_utc": "2026-10-16T19:08:48.786732+00:00",
+      "sha256": "3ecc24bacad6a5db10c1432cb0824b13cabcc2c5bf919842d40fd989881ce728",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/agents-20261016/midas-agents-impact-analyzeCalendar.json",
+      "mtime_utc": "2026-10-16T19:08:48.786968+00:00",
+      "sha256": "dc3816b25dc0975b896fb635c15b7995282b3ac018e252dcd17af766851fc51b",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/agents-20261016/midas-agents-impact-analyzePatterns.json",
+      "mtime_utc": "2026-10-16T19:08:48.787553+00:00",
+      "sha256": "0ff155410c425cc803bf439dfca2e8f48aa7cdd7c0e9e82bb608b025fb109e9d",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/agents-20261016/midas-agents-impact-analyzeSentiment.json",
+      "mtime_utc": "2026-10-16T19:08:48.785040+00:00",
+      "sha256": "033458c5245ef32a242c50745248699ef07ef82a43bb2e2b6975a5c28c28d0fe",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/agents-20261016/midas-agents-impact-analyzeTechnical.json",
+      "mtime_utc": "2026-10-16T19:08:48.787723+00:00",
+      "sha256": "5e3b65779d099013dd0789389974b6217c1e200807ff07233600225970e7e685",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/agents-20261016/midas-agents-impact-cycle.json",
+      "mtime_utc": "2026-10-16T19:08:48.785917+00:00",
+      "sha256": "e0c300050fb654c0393783156bd9ce1c152ee7ff7eb226cd9e049eca83048875",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/agents-20261016/midas-agents-impact-unqualified-GET.json",
+      "mtime_utc": "2026-10-16T19:08:48.785294+00:00",
+      "sha256": "b119167eced434ee280b7b345e1eb7e8301d7612434f0e91d183bf08b0871c0b",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/agents-20261016/midas-agents-impact-unqualified-analyzeCalendar.json",
+      "mtime_utc": "2026-10-16T19:08:48.785670+00:00",
+      "sha256": "5f59c45bbc4365f2dc4859ed7afe2036fba1822262d07fd098b88db961ccf58a",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/agents-20261016/midas-agents-impact-unqualified-analyzePatterns.json",
+      "mtime_utc": "2026-10-16T19:08:48.785474+00:00",
+      "sha256": "f89a276982ba9100b8682d3a308429976e4d0ce2bd2125fb0ff9f1bbba6fa247",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/agents-20261016/midas-agents-impact-unqualified-analyzeSentiment.json",
+      "mtime_utc": "2026-10-16T19:08:48.786275+00:00",
+      "sha256": "6168436e9b62245c7b8e5145946ad65155937db91c9bb16747642b02f77f4d6a",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/agents-20261016/midas-agents-impact-unqualified-cycle.json",
+      "mtime_utc": "2026-10-16T19:08:48.784816+00:00",
+      "sha256": "ecf0d4bf9123d0d342f229575631ab61fe51268c584752d203f9be15858c288a",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/agents-20261016/midas-agents-impact-unqualified.json",
+      "mtime_utc": "2026-10-16T19:08:48.786521+00:00",
+      "sha256": "75e739e1586fbe45cef6f08c0f073f43ca79735b36aecb8a16fce399eb66696c",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/agents-20261016/midas-agents-public.json",
+      "mtime_utc": "2026-10-16T19:12:57.932369+00:00",
+      "sha256": "654d733337a469307d6b2ce5d90c4ceb207e877cca93c5a633bf5e73dd185f75",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/agents-20261016/midas-sources-detect.txt",
+      "mtime_utc": "2026-10-16T19:16:58.778358+00:00",
+      "sha256": "81c31cbc67b4685da7bafdd5b1f39155bfb8489aed82f247abff2a5ec2469848",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/agents-20261016/midas-sources-impact-fear-greed.json",
+      "mtime_utc": "2026-10-16T19:16:58.777745+00:00",
+      "sha256": "db9bf186e416beff67361a6ff3e9dce4e00260d59968a9e4a872738f2c818fff",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/agents-20261016/midas-sources-impact-getTVL.json",
+      "mtime_utc": "2026-10-16T19:16:58.778527+00:00",
+      "sha256": "d01d6fa006562ff414c61f12cef2114f34f690dc683500844b7b7b7719a8ccaf",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/agents-20261016/midas-sources-impact-sevenDayChange.json",
+      "mtime_utc": "2026-10-16T19:16:58.778199+00:00",
+      "sha256": "8609ca18190f734b68adc6b529fe3fba0439dc1e8a373d8c5c53bff8c25487c8",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/agents-20261016/midas-sources-public.json",
+      "mtime_utc": "2026-10-16T19:16:58.779038+00:00",
+      "sha256": "654d733337a469307d6b2ce5d90c4ceb207e877cca93c5a633bf5e73dd185f75",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/agents-20261016/sources-analysis-proof.json",
+      "mtime_utc": "2026-10-16T19:16:58.773649+00:00",
+      "sha256": "a8f5955b278206cba2df5b964c7b8c1262ca226149743fba0abcf05ee12f9efb",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/agents-20261016/sources-backup.json",
+      "mtime_utc": "2026-10-16T19:16:51.664492+00:00",
+      "sha256": "2c9abf958e53419eaa3776a4294717d1715ff8c646800b9512d64f2e7bd57bbe",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/agents-20261016/sources-build.json",
+      "mtime_utc": "2026-10-16T19:16:53.390280+00:00",
+      "sha256": "57166368bd04d7efc518c6404ae6ba47fba935231774f5c127179ef35a856abc",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/agents-20261016/sources-deploy.json",
+      "mtime_utc": "2026-10-16T19:16:55.191351+00:00",
+      "sha256": "c030c8d9262831929f0954d44403c903f7f27e4322354dad62774e98dd73278a",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/agents-20261016/sources-final.json",
+      "mtime_utc": "2026-10-16T19:16:57.024353+00:00",
+      "sha256": "d3b3d49b2a9515552ba252e3aaa7b8a0515b768b9081792999162bb9c00c9f0a",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/approvals-protections-20261017/approval-protections-cache-cleanup-20261017.json",
+      "mtime_utc": "2026-10-17T07:30:14.934117+00:00",
+      "sha256": "681d1298c1a1ec2d61dc46ecfe60504e8d1942d32cab556e52cfe31857158fbe",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/approvals-protections-20261017/approval-protections-cache-cleanup2-20261017.json",
+      "mtime_utc": "2026-10-17T07:30:20.749015+00:00",
+      "sha256": "753dc7035a2e1acce7f7225950afb497c4408e8ba323eabff66b28603c783d3e",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/approvals-protections-20261017/approval-protections-incident-20261017.json",
+      "mtime_utc": "2026-10-17T07:33:58.834194+00:00",
+      "sha256": "75a3af6bab769125394b8606a99cdd034a230f90458c3d15aff10a69d9a7a274",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/approvals-protections-20261017/approval-protections-kraken-20261017.json",
+      "mtime_utc": "2026-10-17T07:30:09.223645+00:00",
+      "sha256": "f2da69c6665847bc04d7725ddfce5976e8057e54c0c0b651a3729dd4dee9a25b",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/approvals-protections-20261017/approval-protections-metaapi-20261017.json",
+      "mtime_utc": "2026-10-17T07:30:02.548439+00:00",
+      "sha256": "7483bfca4d42e40cad5ff31f9f7bbd95d629e1c4c9e8a93d8e845c603694d618",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/approvals-protections-20261017/build-local.txt",
+      "mtime_utc": "2026-10-17T07:21:44.481842+00:00",
+      "sha256": "3f63dde8106335bba0cc496b7a473baf288d92e8aa99c0b3201a2f968c3fbb2c",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/approvals-protections-20261017/detect-changes.txt",
+      "mtime_utc": "2026-10-17T07:22:32.772019+00:00",
+      "sha256": "d2f2af74ec44e11ec2f6ffae7ee4e60844622d833ea67f6ac66ac9c7bf776412",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/approvals-protections-20261017/detect-staged.txt",
+      "mtime_utc": "2026-10-17T07:25:23.792114+00:00",
+      "sha256": "c3c90b0fe30800cbf0f97a01fb49000977d41d7a78d0bb826bfc34760caca837",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/approvals-protections-20261017/eslint.txt",
+      "mtime_utc": "2026-10-17T07:19:01.327509+00:00",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/approvals-protections-20261017/existing-metaapi-configurations.json",
+      "mtime_utc": "2026-10-17T07:24:37.795084+00:00",
+      "sha256": "de71064825ca221130bd9a45b43cd220872ca3b1fa2d4557ba7a05f0de3c6089",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/approvals-protections-20261017/green-live-tests.txt",
+      "mtime_utc": "2026-10-17T07:18:49.148901+00:00",
+      "sha256": "4b89b7f030124ddd9becb96dc7e36300d3ed9f114f984fcdd811e309b642dca5",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/approvals-protections-20261017/green-vitest.txt",
+      "mtime_utc": "2026-10-17T07:19:48.999989+00:00",
+      "sha256": "58b5bac719ef89f29193d624cfb26f5b0dbd37f90cc9e91a4b3226339199b54b",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/approvals-protections-20261017/impact-KrakenExecutionAdapter.txt",
+      "mtime_utc": "2026-10-17T07:17:07.003100+00:00",
+      "sha256": "2e4c5bd041d732850bd0ca23dc438974d57f84c5399f27adaf26c28a7de912ff",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/approvals-protections-20261017/impact-Method_src_lib_live-execution_adapters.ts_KrakenExecutionAdapter.submit_1.txt",
+      "mtime_utc": "2026-10-17T07:17:14.182091+00:00",
+      "sha256": "229291a06938be021e2d35d52031da7b97b755a86354df54770f457d611e8a56",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/approvals-protections-20261017/impact-cancelAuthorizedLiveIntent.txt",
+      "mtime_utc": "2026-10-17T07:17:11.408083+00:00",
+      "sha256": "beda5a626c1f12be7781e956ae0de1928f07959e6a7cc7f1743548d4e40afd98",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/approvals-protections-20261017/impact-completeFinalReceipt.txt",
+      "mtime_utc": "2026-10-17T07:17:08.504278+00:00",
+      "sha256": "3039fc2ca09a7b01d4234bcbdd700ac53bc4c898f1e8c8bac8bf03770188ce4e",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/approvals-protections-20261017/impact-engine-test.txt",
+      "mtime_utc": "2026-10-17T07:19:32.285356+00:00",
+      "sha256": "d349118ce5e921a31bca9a0f90172f7a689d103a97038264f42849d60d33444e",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/approvals-protections-20261017/impact-persistObservation.txt",
+      "mtime_utc": "2026-10-17T07:17:09.927468+00:00",
+      "sha256": "3ed088ac1318ade7d82a9e0926a87a119ab353998cc2bd259b2a517bda4fd354",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/approvals-protections-20261017/impact-stateFor.txt",
+      "mtime_utc": "2026-10-17T07:17:12.807896+00:00",
+      "sha256": "c0ff3d7de98413705e4ef7c839ca494edfba9317a6ec60677acee6cd006a3201",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/approvals-protections-20261017/live-api-unit.txt",
+      "mtime_utc": "2026-10-17T07:25:52.438869+00:00",
+      "sha256": "205d6104599475826b6db905e958148f8f6b014dff3a03f193d1717ad517a1ea",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/approvals-protections-20261017/public-final.json",
+      "mtime_utc": "2026-10-17T07:31:25.680256+00:00",
+      "sha256": "fe48623008d2e75998bceecc6ae3aa26ee89d8cb8b58a3bbaca275cac48f7115",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/approvals-protections-20261017/red-tests.txt",
+      "mtime_utc": "2026-10-17T07:18:07.906578+00:00",
+      "sha256": "48614ef944be5f3013e2df6b4391a1b897752532660aac845224be263fc13297",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/approvals-protections-20261017/typecheck.txt",
+      "mtime_utc": "2026-10-17T07:18:57.209300+00:00",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/approvals-protections-20261017/verification-summary.json",
+      "mtime_utc": "2026-10-17T07:33:59.368309+00:00",
+      "sha256": "80b162d3313f9e69ce97269bc78eab4d21c66f15705af39efc63dd046e7bce95",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/association-20261016/browser.json",
+      "mtime_utc": "2026-10-16T17:44:30.731574+00:00",
+      "sha256": "219130caa2cde25ad2911dbef347ea6fa31d25eebfd5c163b6dff0b0adc76732",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/association-20261016/detect.txt",
+      "mtime_utc": "2026-10-16T17:44:30.732082+00:00",
+      "sha256": "daf99cc8c8827252054c99e8a70e25980741fc6a9af27e298ebf16bfa5954413",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/association-20261016/impact-0.json",
+      "mtime_utc": "2026-10-16T17:44:30.733922+00:00",
+      "sha256": "70d6a5ce079df4d65655e8e46c4a3fd00871442d42984986df796b7dfa336fd5",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/association-20261016/impact-1.json",
+      "mtime_utc": "2026-10-16T17:44:30.734358+00:00",
+      "sha256": "92f3f2ec8bf6cf8d85b4c13f14b67278ec663ffd63759c9839c727519cab86c1",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/association-20261016/impact-2.json",
+      "mtime_utc": "2026-10-16T17:44:30.734777+00:00",
+      "sha256": "7a0a4063bb978cf4dfb69b6088199fcf0ec4d6c59c6e31f650e4b533c3805b50",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/association-20261016/impact-3.json",
+      "mtime_utc": "2026-10-16T17:44:30.735028+00:00",
+      "sha256": "403c8814f3b6860fd75d93b9036165a00beb51619ee6aa43ef1873c12ac27868",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/association-20261016/impact-email.json",
+      "mtime_utc": "2026-10-16T17:44:30.733654+00:00",
+      "sha256": "e2311494095f9b4c717e72e1a4cd9d32d1c0aa98a00bdb00d097b833ba5e8081",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/association-20261016/ovh-evidence.json",
+      "mtime_utc": "2026-10-16T17:44:30.728011+00:00",
+      "sha256": "cd0996d47f4bce77afdbfc6f76b472bfe89a89581fab6205b6967cb1a21a1900",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/association-20261016/preflight-rollback.json",
+      "mtime_utc": "2026-10-16T17:45:11.621765+00:00",
+      "sha256": "0416a840fcc2bfdb01d387b7223183c9a79ec2a3a1b34ae2acdf4a5bfc25d8c8",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/association-20261016/query.txt",
+      "mtime_utc": "2026-10-16T17:44:30.733284+00:00",
+      "sha256": "42d5297aaf4e8851e36c0358620d3a5e2f7c3776dd5c856f8f7686bb7cdd99c8",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/consent-20261016/before.json",
+      "mtime_utc": "2026-10-16T18:11:16.173385+00:00",
+      "sha256": "a49aa56adf078812d5bdfe04ef1683d83fc46f4493951913a0e1219d42741952",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/consent-20261016/browser.json",
+      "mtime_utc": "2026-10-16T18:12:00.601670+00:00",
+      "sha256": "21b9266e8138c8c92381a8f4a7c81b37636b6ce3380bf750263ee7302ddbc92a",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/consent-20261016/detect-committed.txt",
+      "mtime_utc": "2026-10-16T18:11:16.177087+00:00",
+      "sha256": "acd1468a5f069919edaa3801e4dffbb50a2b975f34f1fa00f843591b6d6af178",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/consent-20261016/detect.txt",
+      "mtime_utc": "2026-10-16T18:11:16.176986+00:00",
+      "sha256": "acd1468a5f069919edaa3801e4dffbb50a2b975f34f1fa00f843591b6d6af178",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/consent-20261016/impact-page-unqualified.json",
+      "mtime_utc": "2026-10-16T18:11:16.174390+00:00",
+      "sha256": "9cfb1470735b993b8ccf687cef4ad72d124892ebe08657a5c430a9099ff8c85a",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/consent-20261016/impact-page.json",
+      "mtime_utc": "2026-10-16T18:11:16.174012+00:00",
+      "sha256": "3b0709753207f5fb38ca7c190080a588f46c1b76d7e26407949cd82ad88b5d2a",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/consent-20261016/impact-refresh.json",
+      "mtime_utc": "2026-10-16T18:11:16.174760+00:00",
+      "sha256": "22d2cf80ba703b95f2b99875ef4d56211910d0c063874c310b2c007ac5c8dbcb",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/consent-20261016/impact-requestAuthorization.json",
+      "mtime_utc": "2026-10-16T18:11:16.175105+00:00",
+      "sha256": "35bcf5a43f12dd7ef894b321cfe472cc1c17e23249683afe38a2b33451851ddb",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/consent-20261016/ovh-evidence.json",
+      "mtime_utc": "2026-10-16T18:13:36.489772+00:00",
+      "sha256": "b5f2554d556115eb3ea5d91ce90e33c1705bd75ddc06867a86cf40a11c000648",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/consent-20261016/public.json",
+      "mtime_utc": "2026-10-16T18:13:36.490580+00:00",
+      "sha256": "654d733337a469307d6b2ce5d90c4ceb207e877cca93c5a633bf5e73dd185f75",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/consent-20261016/query.txt",
+      "mtime_utc": "2026-10-16T18:11:16.173720+00:00",
+      "sha256": "177f767d8d0274af3b37a4af4cbcea040ae478e26dc6d28ee072aa99baa6d15c",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/https-restore-20261017/SHA256SUMS.json",
+      "mtime_utc": "2026-10-17T08:30:46.935414+00:00",
+      "sha256": "25e1fac7d22ddf169351b0267ddd3f9456e2bb03bea80ba511f22328ba96f428",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/https-restore-20261017/browser-session-limit.json",
+      "mtime_utc": "2026-10-17T08:30:46.931291+00:00",
+      "sha256": "c8b1de512396244e722322b99afd86a85a4c7612190b132cb966f43aa4253feb",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/https-restore-20261017/coordination-check.json",
+      "mtime_utc": "2026-10-17T08:30:46.931048+00:00",
+      "sha256": "5585cf70e4e462ca7d186d8add1a5a7ffb25863101b3d733064536d129cccbdc",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/https-restore-20261017/https-api.json",
+      "mtime_utc": "2026-10-17T08:27:08.829489+00:00",
+      "sha256": "d59c074d8c0bcc6cf3613c1eb6722b1647cb6f6e904bb5d6cfd1f2b333e94942",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/https-restore-20261017/https-final-snapshot.json",
+      "mtime_utc": "2026-10-17T08:29:02.623462+00:00",
+      "sha256": "d911b834b9e1d4cf4e2d342d616902bf2e3347cda9cc44a7e027f63319b36867",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/https-restore-20261017/https-probe.json",
+      "mtime_utc": "2026-10-17T08:26:31.019776+00:00",
+      "sha256": "a089bc1e8376dce51c519c9119907f5813069ceeed04aef9a9b4ad8be2390539",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/https-restore-20261017/https-restore-before-20261017.json",
+      "mtime_utc": "2026-10-17T08:30:46.927464+00:00",
+      "sha256": "d3ad37c3b8259fd61caece7b89460621f0c78c9b92b9b83d91e1e55f86e284c3",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/https-restore-20261017/https-restore-config-20261017.json",
+      "mtime_utc": "2026-10-17T08:30:46.927765+00:00",
+      "sha256": "800a040e6cde2a7c3f93f011f0e0dbec0ae38e1014a8e6dda88b627838f3ba53",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/https-restore-20261017/midas-t1-https-google-button.json",
+      "mtime_utc": "2026-10-17T08:30:46.930953+00:00",
+      "sha256": "4a548203c986295b377cf67b1cd8637938bff53c1d91f358b3509f6ef839ea05",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/https-restore-20261017/midas-t1-https-webkit.json",
+      "mtime_utc": "2026-10-17T08:30:46.929619+00:00",
+      "sha256": "f86e3d5e075fee8b5ce3086f7807c2d9a3cb03aebbc4942d92cc0ee837622629",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/https-restore-20261017/shared-dependencies.json",
+      "mtime_utc": "2026-10-17T08:27:44.710114+00:00",
+      "sha256": "93d9da187b42b8633e0a09284d0ee32c1fa5c76d208bc0d8aa1012678708ba59",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/https-restore-20261017/shared-recovery-inventory.json",
+      "mtime_utc": "2026-10-17T08:29:02.946672+00:00",
+      "sha256": "69b51fc738ca6b4f1a406438ce9c90518961a5a8db8ce3b99787ab8fe5528d77",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/metaapi-alternatives-20261017/SHA256SUMS.json",
+      "mtime_utc": "2026-10-17T15:41:08.786292+00:00",
+      "sha256": "aef151288a326a1e16db158ef1d0d5d48bfc131bf81efdbccb7d76b3a833e822",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/metaapi-alternatives-20261017/backup.json",
+      "mtime_utc": "2026-10-17T15:34:41.919682+00:00",
+      "sha256": "44f094fdb6aac58bca6fd7ad05f045c761a0c4983e690c79b6d911ecf8de22f7",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/metaapi-alternatives-20261017/cache-candidates.json",
+      "mtime_utc": "2026-10-17T15:31:38.381516+00:00",
+      "sha256": "027fd3e367e70eaf348db29e1a9b7d0702a2995942630f4e90897867fd5c5ad9",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/metaapi-alternatives-20261017/cache-clean.json",
+      "mtime_utc": "2026-10-17T15:35:08.334930+00:00",
+      "sha256": "30bc0fbc3cc8b016ca16e9cd01e294e0e4ac79b85bc9a70b8cccab37642af23d",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/metaapi-alternatives-20261017/dwx-upstream-source.json",
+      "mtime_utc": "2026-10-17T15:28:19.848399+00:00",
+      "sha256": "5bf23d3dccd556569599ef15033b14b1662276b6dd2d44f8d70c863c455f1415",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/metaapi-alternatives-20261017/offsite.json",
+      "mtime_utc": "2026-10-17T15:35:00.012382+00:00",
+      "sha256": "c7a5601503530f3fed0544d4bb7b7cb85fd4a88e6c75277c4136ba0e9cd4fbaa",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/metaapi-alternatives-20261017/ovh-baseline.json",
+      "mtime_utc": "2026-10-17T15:29:02.427672+00:00",
+      "sha256": "cf41e877e38df9af68542b3f3f9cda94673c7361cbfe7534d61929e16d6562a0",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/metaapi-alternatives-20261017/production-after.json",
+      "mtime_utc": "2026-10-17T15:39:24.576053+00:00",
+      "sha256": "ae3f735cd32de8ebf5f90d53c66a3828c6ceb0df3e6fe8ca6314c44f4880c733",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/metaapi-alternatives-20261017/public-metaapi-ui-evidence.json",
+      "mtime_utc": "2026-10-17T15:31:15.295668+00:00",
+      "sha256": "c1114a5f00158588adada7b7a995a444a7b7956dc643dbc73044635d6bd188fb",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/metaapi-alternatives-20261017/secure-input-tests.json",
+      "mtime_utc": "2026-10-17T15:38:08.251393+00:00",
+      "sha256": "44ba3118c1ace327acb4142dd41dc12624b48f1457b127702c74fc34cecb6163",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/metaapi-token-diagnostic-20261017/SHA256SUMS.json",
+      "mtime_utc": "2026-10-17T11:44:22.706854+00:00",
+      "sha256": "e4cf49ea511293c532c8fb1a271f6d287a42c76f45692b5aa9d40710b1ceb51c",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/metaapi-token-diagnostic-20261017/backup.json",
+      "mtime_utc": "2026-10-17T11:34:21.453580+00:00",
+      "sha256": "9af7c317923451dc956a0ea68cc867d751f7e97ffd3f7e35b05d41eff4a0b474",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/metaapi-token-diagnostic-20261017/build-cache-metadata.json",
+      "mtime_utc": "2026-10-17T11:31:28.798385+00:00",
+      "sha256": "b0510803c7bb6bab63ac7370178fb11aa8fbc13f62c59f8b9225044e18294b1d",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/metaapi-token-diagnostic-20261017/build-initial-failure.json",
+      "mtime_utc": "2026-10-17T11:36:38.000414+00:00",
+      "sha256": "c62747e37c52f769cb9a743714ae9d2f1f3b0d91bc2779ef9d23a3087f38c12a",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/metaapi-token-diagnostic-20261017/cache-attribution.json",
+      "mtime_utc": "2026-10-17T11:32:07.679971+00:00",
+      "sha256": "4b44139718b74ca92a6cc081c3d7671e89f48a1af5ad90cdd94b162088356f08",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/metaapi-token-diagnostic-20261017/cache-clean.json",
+      "mtime_utc": "2026-10-17T11:33:32.984055+00:00",
+      "sha256": "091a4369b831e6ea7b60ec6eb000e35740c40444e7fa6e3589845b31cbe4be96",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/metaapi-token-diagnostic-20261017/detect-changes-type-fix.txt",
+      "mtime_utc": "2026-10-17T11:38:05.950984+00:00",
+      "sha256": "4df2abad20aac2ff0d3463bfba5eff72e45d2cbcc0487811d2579e1bd9e0edfa",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/metaapi-token-diagnostic-20261017/detect-changes.txt",
+      "mtime_utc": "2026-10-17T11:34:29.454655+00:00",
+      "sha256": "54624d5b8aace1783229f93136fadac13fad513c2911bbfe88de77ccd3b3fcf2",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/metaapi-token-diagnostic-20261017/form-and-disk.json",
+      "mtime_utc": "2026-10-17T11:28:57.377323+00:00",
+      "sha256": "6cfb3b1302f061488ffe48096aafbc78a04a7f75bd3005aa8236e9f0b3b6e3a4",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/metaapi-token-diagnostic-20261017/harness-notes.json",
+      "mtime_utc": "2026-10-17T11:41:16.411652+00:00",
+      "sha256": "57d53e545978fce1b3ba94f8536dd0ed8f87cfd6136ea47c59f3cde00a4f8ac0",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/metaapi-token-diagnostic-20261017/inventory.json",
+      "mtime_utc": "2026-10-17T11:25:33.286524+00:00",
+      "sha256": "5e3b4eba1f476d657be9f67c6bbaeab9d2e984a5ddf21548e7f63ecf7ed76df9",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/metaapi-token-diagnostic-20261017/live-validation-probe-initial-harness-error.json",
+      "mtime_utc": "2026-10-17T11:39:11.366955+00:00",
+      "sha256": "d25e3de21d77f346ee8296f638182cc1c7b3557bab0400663748dcc5ce9edbee",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/metaapi-token-diagnostic-20261017/live-validation-probe.json",
+      "mtime_utc": "2026-10-17T11:40:01.548289+00:00",
+      "sha256": "bbb096819dbfbf0439a8995a1db5bac825d11bd5628eb250f9be0cdc761ca5e2",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/metaapi-token-diagnostic-20261017/offsite.json",
+      "mtime_utc": "2026-10-17T11:35:07.690985+00:00",
+      "sha256": "f13357bd3980a5cfea055da13c4e72b8a39e32c306e3a6c1da9d2ba66b77a8e4",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/metaapi-token-diagnostic-20261017/ovh-master-sources.json",
+      "mtime_utc": "2026-10-17T11:43:01.346938+00:00",
+      "sha256": "71857d7a69caede76eb4bf9674fa5fe80404ed950468a1f703dc3419ae019375",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/metaapi-token-diagnostic-20261017/production-after.json",
+      "mtime_utc": "2026-10-17T11:41:49.954057+00:00",
+      "sha256": "773c8430ace7629bcf6c021c50628c75f274efac68aa2a349d08449e3a30c0ae",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/metaapi-token-diagnostic-20261017/provider-diagnostic.json",
+      "mtime_utc": "2026-10-17T11:26:23.233887+00:00",
+      "sha256": "d47540db0c93b960336864bd996c2dfea6364d427305ef2d0d0e936745986eda",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/metaapi-token-diagnostic-20261017/retained-configuration-inventory.json",
+      "mtime_utc": "2026-10-17T11:27:03.189598+00:00",
+      "sha256": "8aef0390265616eab576aefd67f48f7430bc092dabb1adf32e80637da56e4248",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/omega-20261017/SHA256SUMS.json",
+      "mtime_utc": "2026-10-17T08:22:21.979707+00:00",
+      "sha256": "69e27baeb2bcb782eda9a52a0f2f5c473edf37f7be03b5a69e10f53f2f9719c3",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/omega-20261017/analysis-cycles.json",
+      "mtime_utc": "2026-10-17T08:18:38.635416+00:00",
+      "sha256": "d1451adef1359e07ec3b5c7de35ca3ad01165f7ab4264e1197206397c5f5ffcf",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/omega-20261017/browser-limits.json",
+      "mtime_utc": "2026-10-17T08:18:38.635703+00:00",
+      "sha256": "98c44ef5d2661a62997ad25ae6272843c010f2d091a4ce7fad79060562a76ff9",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/omega-20261017/docker-panic.txt",
+      "mtime_utc": "2026-10-17T08:18:38.634952+00:00",
+      "sha256": "edb2d0706b0def924852153d10c504aef589ab08810b758605f347f6dd8831d7",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/omega-20261017/glitchtip-ingestion.json",
+      "mtime_utc": "2026-10-17T08:22:21.974471+00:00",
+      "sha256": "2f1d51a4cca3905845039a5a985e27b25ea9da9de36d35d70e5287251362894d",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/omega-20261017/midas-omega-backup-detect.txt",
+      "mtime_utc": "2026-10-17T08:17:45.980455+00:00",
+      "sha256": "1eef21d218de994bfd23b803e09cc29837ef87420441a6fc13ae7ba9f20239c5",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/omega-20261017/midas-omega-central-stripe-query.txt",
+      "mtime_utc": "2026-10-17T08:17:45.980913+00:00",
+      "sha256": "798f3b49689e22b59ff8b1846fec9a0e96f8db8fef2f4c8d1370857ab937c7b6",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/omega-20261017/midas-omega-detect-staged.txt",
+      "mtime_utc": "2026-10-17T08:17:45.977946+00:00",
+      "sha256": "913047b27883cdaff16638e07d61b5a1fb0d61fe68aee79ab863357800949dd9",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/omega-20261017/midas-omega-impact-alert.txt",
+      "mtime_utc": "2026-10-17T08:17:45.984260+00:00",
+      "sha256": "4ddfdae50766de763125dd0272116d3c5ecffa98e38ac0f3d74829d286d4a1c9",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/omega-20261017/midas-omega-impact-backup.txt",
+      "mtime_utc": "2026-10-17T08:17:45.982849+00:00",
+      "sha256": "4a5298c2e2dc95492dc65fdf6786be8503534305c41dd0d79aaf6a48a83bc80d",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/omega-20261017/midas-omega-impact-cycle.txt",
+      "mtime_utc": "2026-10-17T08:17:45.979827+00:00",
+      "sha256": "2b98152761e535684e78badf4aebe6ab0942b83ac2187e2d948b0a7e8ebae57a",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/omega-20261017/midas-omega-impact-observer.txt",
+      "mtime_utc": "2026-10-17T08:17:45.978369+00:00",
+      "sha256": "419711916c6ae78c9898c76a7d4ace9d077bc44bbbccf0fc40737dbca3b1d69a",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/omega-20261017/midas-omega-impact-readiness.txt",
+      "mtime_utc": "2026-10-17T08:17:45.984957+00:00",
+      "sha256": "54a55389f9af7887637443cdf3a3eab0a09dfd6751c3e44335000f4bbc236c66",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/omega-20261017/midas-omega-impact-tradingtab.txt",
+      "mtime_utc": "2026-10-17T08:17:45.976935+00:00",
+      "sha256": "b0ccfd05d78cbdc0289ceea60a4c9f20cd11d3f37bfa991ad8cf01769990ec8f",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/omega-20261017/midas-omega-impact-watchdog.txt",
+      "mtime_utc": "2026-10-17T08:17:45.976438+00:00",
+      "sha256": "b3303ad3e1f20ea48eb3731a7ec515cf31c8bc073c1d660b86049bce738b42a8",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/omega-20261017/midas-omega-offsite.json",
+      "mtime_utc": "2026-10-17T08:17:45.982414+00:00",
+      "sha256": "086d7944620d95af5d7c2c9344e68a05bfc72192b7b6c0b31138c59058b6f624",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/omega-20261017/omega-backup-schedule.json",
+      "mtime_utc": "2026-10-17T08:18:38.634783+00:00",
+      "sha256": "a2deeb0a037a4752e8664a9fbd5ae67a354b5d37119371f508324fdd773020f1",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/omega-20261017/omega-backup.json",
+      "mtime_utc": "2026-10-17T08:16:51.277879+00:00",
+      "sha256": "5bd51579d2f0482368ca693e1af8457f877fac53be42f7b0fe1d4b2ace960e7e",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/omega-20261017/omega-build.json",
+      "mtime_utc": "2026-10-17T08:16:51.277698+00:00",
+      "sha256": "99d39d30ce4010ec716f9bb6418bbf3ec42b390363518f415207a568fef28e40",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/omega-20261017/omega-database-restored.json",
+      "mtime_utc": "2026-10-17T08:16:51.277594+00:00",
+      "sha256": "191afdecf9273173f97fbb4e47c9fed67594ed92ec62047a1f1b3d6721dcb206",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/omega-20261017/omega-deploy.json",
+      "mtime_utc": "2026-10-17T08:16:51.277797+00:00",
+      "sha256": "b609a17609cdef07144ce3b127da5471fa59a9129c584938389fb93b166865bb",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/omega-20261017/omega-encrypted-backup.json",
+      "mtime_utc": "2026-10-17T08:16:51.277975+00:00",
+      "sha256": "d545e0d9f8cf429ef8cc133119a1f5151c69f8ee84270876d3975d4294460c9e",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/omega-20261017/omega-final-routes.json",
+      "mtime_utc": "2026-10-17T08:16:51.278234+00:00",
+      "sha256": "2f133e39013d712ee57f722d56032e13f85f6f62b47c8b8c82ec3aa7590c58b3",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/omega-20261017/omega-final-snapshot.json",
+      "mtime_utc": "2026-10-17T08:17:33.646546+00:00",
+      "sha256": "210faba929881df989ce2127536acf991c44c24b451d6079d752a8ae840ddaaa",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/omega-20261017/omega-light-load.json",
+      "mtime_utc": "2026-10-17T08:17:45.971644+00:00",
+      "sha256": "400ee65f9fbcd3a2e9cc52ac4980d55766351d13c6f6641060149d68acd11300",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/omega-20261017/omega-metaapi-read.json",
+      "mtime_utc": "2026-10-17T08:17:45.971456+00:00",
+      "sha256": "edb07bedc993cff54f88bd6113ae1caf64d0506ef915e1f583cb6ec34ad82dcf",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/omega-20261017/omega-oauth-redirect.json",
+      "mtime_utc": "2026-10-17T08:21:21.305674+00:00",
+      "sha256": "3ff878c27eaab1688b5a1c6ce2b0f48792f4f447bd8e6bc79504b94e7065e99a",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/omega-20261017/omega-readiness.json",
+      "mtime_utc": "2026-10-17T08:16:51.278383+00:00",
+      "sha256": "8dd64f185c29edea5a5498fe7f91e0d8ec2fa4270cc9a908a5ee4d69953f2955",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/omega-20261017/omega-restore-test.json",
+      "mtime_utc": "2026-10-17T08:16:51.278054+00:00",
+      "sha256": "e931f9df0e78ee71217fd4aee33fd8203357bdc0990c5b1a70d91417117b2fe1",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/omega-20261017/omega-restore.json",
+      "mtime_utc": "2026-10-17T08:16:51.277416+00:00",
+      "sha256": "4432f4278a5dc6920cd2a26e5aca5e14236d61421f5629fe81ad14ad5dc73047",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/omega-20261017/omega-valkey-restore.json",
+      "mtime_utc": "2026-10-17T08:17:45.971740+00:00",
+      "sha256": "9ce49e94e1d3b4a66908c12d859c0dc42d1e324a9a19741b76e1c7e9eab26c88",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/omega-20261017/watchdog-cycles.json",
+      "mtime_utc": "2026-10-17T08:18:38.635303+00:00",
+      "sha256": "6ae1452432493dbdd8e47095d7b6aa3904e96f314064b4f9210feb566e4c41bb",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/owner-connection-20261016/midas-owner-browser-final.json",
+      "mtime_utc": "2026-10-16T15:10:53.900488+00:00",
+      "sha256": "42c197e58f158481e7498d8a8940a49e8190bd700b7d2a3fa7d14b30626eb83d",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/owner-connection-20261016/midas-owner-detect-all.json",
+      "mtime_utc": "2026-10-16T15:04:55.590438+00:00",
+      "sha256": "ca4d4edb8a8acc61633cbdbf0b060ec034fa82e992c7414a6187fe3ca9859409",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/owner-connection-20261016/midas-owner-detect-retry.txt",
+      "mtime_utc": "2026-10-16T15:05:21.675426+00:00",
+      "sha256": "f4a0b9c1fdb604d307cc0371de910c7fd85ee4c25bd20dfe8d055313a9f92cad",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/owner-connection-20261016/midas-owner-detect-staged.txt",
+      "mtime_utc": "2026-10-16T15:06:33.390670+00:00",
+      "sha256": "3d94e3db122aabf7c1b4468ecce89cd0e2958b70f2b96e13d42a25877b5b0e08",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/owner-connection-20261016/midas-owner-impact-audit.json",
+      "mtime_utc": "2026-10-16T14:57:48.989106+00:00",
+      "sha256": "409b77b534be1900db353f6df4ee91bdedb614691222a4f5ca3406631122dc0e",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/owner-connection-20261016/midas-owner-impact-errors.json",
+      "mtime_utc": "2026-10-16T14:57:50.102683+00:00",
+      "sha256": "2a878b0f5f831d299058115e437ea6a1467bae3e590d52c083af1af17c90edab",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/owner-connection-20261016/midas-owner-impact-get.json",
+      "mtime_utc": "2026-10-16T14:57:51.372630+00:00",
+      "sha256": "2fd5b6e40afefc1bdc52fc0f2e3bce62329af24d6b3b768bf0abc08ebcb480dd",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/owner-connection-20261016/midas-owner-impact-page-unqualified.json",
+      "mtime_utc": "2026-10-16T14:56:38.563259+00:00",
+      "sha256": "05f6750b5efb9add912ffa8ad76bae2685c28123d5b0fe3de167d3defb57fb2d",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/owner-connection-20261016/midas-owner-impact-page.json",
+      "mtime_utc": "2026-10-16T14:56:12.107513+00:00",
+      "sha256": "3b0709753207f5fb38ca7c190080a588f46c1b76d7e26407949cd82ad88b5d2a",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/owner-connection-20261016/midas-owner-impact-post-unqualified.json",
+      "mtime_utc": "2026-10-16T14:56:37.358203+00:00",
+      "sha256": "d71f4d7fa688356ac086f8989515c387f447524ee2db1bae7eaa130372a2a360",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/owner-connection-20261016/midas-owner-impact-post.json",
+      "mtime_utc": "2026-10-16T14:56:10.975931+00:00",
+      "sha256": "790b1ddb36d8bc3e502e8f459b0888d7c1508e04fe6e5844ae02c41f027aaf4f",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/owner-connection-20261016/ovh-evidence.json",
+      "mtime_utc": "2026-10-16T15:11:23.715228+00:00",
+      "sha256": "2f17046a9500d1f82b3a8d792dc0136c1e59744cbe6f394c5c5d721755f46af4",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/pending-consents-20261017/pending-consents-20261017-api-rls.json",
+      "mtime_utc": "2026-10-17T07:11:02.726173+00:00",
+      "sha256": "fe7a21020080924986ef6d0f32e1e36c2a379dc4cf72ae71e89f0ec9757fc300",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/pending-consents-20261017/pending-consents-20261017-readonly.json",
+      "mtime_utc": "2026-10-17T07:10:59.449109+00:00",
+      "sha256": "b6ea524a3bd33680f93f87cd028068fbfd951171dab7cc528a0334f6336030b2",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/post-https-20261017/SHA256SUMS.json",
+      "mtime_utc": "2026-10-17T09:05:20.934996+00:00",
+      "sha256": "d7f122973584a977fa8cc04315812f562c111208a8561ffc81089e9be0d873a2",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/post-https-20261017/alert-compat-detect.txt",
+      "mtime_utc": "2026-10-17T08:57:42.169597+00:00",
+      "sha256": "30364d4ed311c5dc1e51bb6209cce0b1c83cb5e887ddec7b61fdb5bf72a55fef",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/post-https-20261017/alert-compat-impact.json",
+      "mtime_utc": "2026-10-17T08:57:42.170331+00:00",
+      "sha256": "20b7d349516f505061d303b2b8302ebbec4b99ad4ded73be3b83666cffb2ccc1",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/post-https-20261017/alert-diagnostic.json",
+      "mtime_utc": "2026-10-17T08:59:39.195194+00:00",
+      "sha256": "0465d373040ddbe7f7bfdd083a56cb4adbf6a4b499dde54b6ccccb765e197b68",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/post-https-20261017/backup.json",
+      "mtime_utc": "2026-10-17T08:47:32.869701+00:00",
+      "sha256": "8c0d7a2828c9cfa3ddab2169516e784644d0be2122ccf6de32b73f87f2f0e3aa",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/post-https-20261017/browser-dc0ec61.json",
+      "mtime_utc": "2026-10-17T08:57:42.171183+00:00",
+      "sha256": "1fc0d72e57e89b77415f8704a6e01b723aa6a34ca67de276919ffe584a316f7e",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/post-https-20261017/cache-clean.json",
+      "mtime_utc": "2026-10-17T08:46:49.037297+00:00",
+      "sha256": "94b5c00e8b6a8e85cbdfcb9837d2ff13edea861e7de767d7f857a3d51bc8c211",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/post-https-20261017/canonical-ai-boundary.json",
+      "mtime_utc": "2026-10-17T08:57:42.175159+00:00",
+      "sha256": "3a9c8d4dbf8053db731161236d65ef19a9ce61ca9e91e96e73d9c9f57a6a83a9",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/post-https-20261017/certified-cache-clean.json",
+      "mtime_utc": "2026-10-17T09:00:54.082450+00:00",
+      "sha256": "33739e1b7ca73aeb650b9be40067931407784e685b8a9c2f624a1229eebb310b",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/post-https-20261017/context-cache-clean.json",
+      "mtime_utc": "2026-10-17T08:56:00.167344+00:00",
+      "sha256": "fc5a32dbcb0bee9fc82643afc6a5b76d1d07867ae4e05261c8c3711b5c0a1a65",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/post-https-20261017/coordination.json",
+      "mtime_utc": "2026-10-17T09:02:08.243355+00:00",
+      "sha256": "63565609f1200ecbcfb36c294d4b39772b364fa409cb068a9e17f558bff70114",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/post-https-20261017/dc0ec61-post-https-build.json",
+      "mtime_utc": "2026-10-17T08:56:51.234549+00:00",
+      "sha256": "88a5b88588475ff04f999656c874b27342e94b3c197c459a6257ff1e3df86516",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/post-https-20261017/dc0ec61-post-https-deploy.json",
+      "mtime_utc": "2026-10-17T08:56:51.234659+00:00",
+      "sha256": "784a7fb3f76624bf6e25ef62616c8147d6923cc724abd957b5f76a5b6c4a8d50",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/post-https-20261017/detect-changes.txt",
+      "mtime_utc": "2026-10-17T08:51:41.473681+00:00",
+      "sha256": "820cb26c6b6a27a455b11059dd063f6b4749b03f7ecd8b4b43855409f3f21665",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/post-https-20261017/midas-post-impact-alert.txt",
+      "mtime_utc": "2026-10-17T08:45:57.986108+00:00",
+      "sha256": "2189757097a3de72fbc385d4a0ba594b6eb8f0ee7c54f183d3fd7f8790363182",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/post-https-20261017/midas-post-impact-get.txt",
+      "mtime_utc": "2026-10-17T08:45:57.988082+00:00",
+      "sha256": "afc5f405347b23c7678a60437bb910b8693b098aa945be5817554305c1dff137",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/post-https-20261017/midas-post-impact-meta-trade.txt",
+      "mtime_utc": "2026-10-17T08:45:57.983990+00:00",
+      "sha256": "a26f3382aec9fe7eca38ecf559d857e36c5d58d69db8bc530eb355a5e0c97513",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/post-https-20261017/midas-post-impact-meta.txt",
+      "mtime_utc": "2026-10-17T08:45:57.986648+00:00",
+      "sha256": "4a2e1a8732b3c9f733d10b289b67eedd55c19c67ff82a5a48736b8ddf4821bea",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/post-https-20261017/midas-post-impact-reconcile.txt",
+      "mtime_utc": "2026-10-17T08:45:57.987516+00:00",
+      "sha256": "d252f8332f5fa3a5af0d66c58f28f34bd78909bd9ba62cc64718c76f24ee7343",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/post-https-20261017/midas-post-impact-request.txt",
+      "mtime_utc": "2026-10-17T08:45:57.984804+00:00",
+      "sha256": "6801aeccc71f8888510ec3087d1b3e680b234ffd57c52418a641d2ccba76291a",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/post-https-20261017/midas-post-impact-route.txt",
+      "mtime_utc": "2026-10-17T08:45:57.985458+00:00",
+      "sha256": "3ecc24bacad6a5db10c1432cb0824b13cabcc2c5bf919842d40fd989881ce728",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/post-https-20261017/oauth-dc0ec61.json",
+      "mtime_utc": "2026-10-17T08:57:42.171842+00:00",
+      "sha256": "4a548203c986295b377cf67b1cd8637938bff53c1d91f358b3509f6ef839ea05",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/post-https-20261017/offsite.json",
+      "mtime_utc": "2026-10-17T08:49:23.436028+00:00",
+      "sha256": "767516dc16359520f57c3443fb557c216d6e06f0f78fedb33cf9117966b5c164",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/post-https-20261017/post-https-build.json",
+      "mtime_utc": "2026-10-17T08:59:38.120790+00:00",
+      "sha256": "81038a9808c5a8792072cd192abe755d2026140264831249a07e862e954ce2e4",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/post-https-20261017/post-https-deploy.json",
+      "mtime_utc": "2026-10-17T08:59:38.120891+00:00",
+      "sha256": "05024a3d8ee8ed6e8ea71fa54435bba4159b9cb75685a2be4455449fb40805b5",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/post-https-20261017/post-https-health.json",
+      "mtime_utc": "2026-10-17T09:02:11.139863+00:00",
+      "sha256": "a69f7db464fb9b1f01fb245c44b2b32a76f2a23eba830702e84f03c01b76f9b5",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/post-https-20261017/resources.json",
+      "mtime_utc": "2026-10-17T09:03:00.301157+00:00",
+      "sha256": "a7022a5849e954a5405e000484b98b7798596d0340c58970e32343018778b6c8",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/post-https-20261017/runtime-dc0ec61.json",
+      "mtime_utc": "2026-10-17T08:58:27.188770+00:00",
+      "sha256": "d1c3a144f4e7394794b8b677f36520a87a7c97fdeeec6f1b10d5ee0062484aee",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/post-https-20261017/runtime.json",
+      "mtime_utc": "2026-10-17T08:59:51.167401+00:00",
+      "sha256": "364ba4d183eed5eaa27a630773f360826fa62762dfe0d52c123c64bbe7b0d96f",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/post-https-20261017/worker-chronology.json",
+      "mtime_utc": "2026-10-17T09:00:47.688207+00:00",
+      "sha256": "15ac7f181f4eeb969fb79c3f47d7ab98019b365795a07605f7587fe0718d2978",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/public-personnel-20261016-54a0cd1/navigation-graph-limitation.txt",
+      "mtime_utc": "2026-10-16T13:33:14.705290+00:00",
+      "sha256": "30364d4ed311c5dc1e51bb6209cce0b1c83cb5e887ddec7b61fdb5bf72a55fef",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/public-personnel-20261016-54a0cd1/notifications-detect.txt",
+      "mtime_utc": "2026-10-16T13:33:14.705575+00:00",
+      "sha256": "3f3f7310c3eb1b66beb315bd74b384758ef16f9d046f977546eb3b320b86d289",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/public-personnel-20261016-54a0cd1/vantage-detect.txt",
+      "mtime_utc": "2026-10-16T13:33:14.705861+00:00",
+      "sha256": "81e20fdb93b6aeff7b9c548a7f47a09d8dc2efed2083de98e07a17d47d3b2bc5",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/qualification-20261017/SHA256SUMS.json",
+      "mtime_utc": "2026-10-17T09:37:09.164185+00:00",
+      "sha256": "946d9f1bac4273ede8bc2fb4ffe31222bcbb395ca38cc315d17f32853e7762d6",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/qualification-20261017/backup.json",
+      "mtime_utc": "2026-10-17T09:27:04.627326+00:00",
+      "sha256": "58b72f5b9da651d1399b1500a9cb52abec12a154943fef7c367710e715bdcd2d",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/qualification-20261017/browser-retry-note.json",
+      "mtime_utc": "2026-10-17T09:35:20.567857+00:00",
+      "sha256": "54caa06cf01580d2f61103c502c9a5de954850b65aac974851962a42a6034aea",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/qualification-20261017/browser.json",
+      "mtime_utc": "2026-10-17T09:33:21.244234+00:00",
+      "sha256": "1fc0d72e57e89b77415f8704a6e01b723aa6a34ca67de276919ffe584a316f7e",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/qualification-20261017/build.json",
+      "mtime_utc": "2026-10-17T09:32:12.334594+00:00",
+      "sha256": "9a0044cc07b96dda7070ad50fdadfca4fa68d99a316945df36a00fb9085195c8",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/qualification-20261017/coordination-current.json",
+      "mtime_utc": "2026-10-17T09:30:24.820667+00:00",
+      "sha256": "5029d5f0c25f3a247756fe5f0572f274b27ec1bb2dfccd1c2bc6d1051b7bd680",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/qualification-20261017/deploy.json",
+      "mtime_utc": "2026-10-17T09:33:34.434975+00:00",
+      "sha256": "a09b2d9d4a3060b437ce5c51571ceea7841eb5e692cf3d55e4904f88cf8e6885",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/qualification-20261017/detect-changes.json",
+      "mtime_utc": "2026-10-17T09:29:10.364809+00:00",
+      "sha256": "1fdd83ed53cd25ffea6ec5087d6b71e59eed68acb259efe35e8d0107fd68a32a",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/qualification-20261017/google-button.json",
+      "mtime_utc": "2026-10-17T09:34:50.848579+00:00",
+      "sha256": "34919815868bd811669b218d512d765bbe48ae1b171111ae32f77dfcb4f2fe06",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/qualification-20261017/impact-adapter-reconcile.json",
+      "mtime_utc": "2026-10-17T09:29:40.577446+00:00",
+      "sha256": "23c717811c8e462a7a55701142cc2e43bbb7fd49d76550c825c87a71625bbe98",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/qualification-20261017/impact-admission.json",
+      "mtime_utc": "2026-10-17T09:25:38.225850+00:00",
+      "sha256": "adc67a206e3679a611209706e4f95ff9f116a3bd40579a6744f9fc3da7845b36",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/qualification-20261017/impact-cancelAuthorizedLiveIntent.json",
+      "mtime_utc": "2026-10-17T09:18:21.233649+00:00",
+      "sha256": "8db8f31cc861d88204aec6cefbb774d25c4528b0e76f9e09acbfafa3c82bf073",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/qualification-20261017/impact-checkout.json",
+      "mtime_utc": "2026-10-17T09:18:23.033432+00:00",
+      "sha256": "b0e489721d67de389c890ccaa8e96a5ef7a6bc91238a6292f680035aad473a77",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/qualification-20261017/impact-database.json",
+      "mtime_utc": "2026-10-17T09:21:43.921302+00:00",
+      "sha256": "d346d8d905b92640fd836507b164111b31f86b48c3bb100d3749a84c890c7ed7",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/qualification-20261017/impact-executeLiveIntent.json",
+      "mtime_utc": "2026-10-17T09:24:46.767228+00:00",
+      "sha256": "6e5d8f97dedeb410d2e1640f3e81b815a9081d35ce029d7aea62488095dd93df",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/qualification-20261017/impact-handleCheckoutCompletedFulfillment.json",
+      "mtime_utc": "2026-10-17T09:21:43.373966+00:00",
+      "sha256": "30fc2d50afaba6446a2336cea2f04350919f14addac68d09b2820969d8f0d61a",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/qualification-20261017/impact-handleSubscriptionCreated.json",
+      "mtime_utc": "2026-10-17T09:18:22.130564+00:00",
+      "sha256": "f0f30749e89e7d3bca35508926b50b8b5094186d12d29c0086eadf3a059d5d9c",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/qualification-20261017/impact-handleSubscriptionDeleted.json",
+      "mtime_utc": "2026-10-17T09:18:23.032451+00:00",
+      "sha256": "9f525049e57fc133e27013ec3418702c70687f1e7833abff0c74661dcb909929",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/qualification-20261017/impact-handleSubscriptionUpdated.json",
+      "mtime_utc": "2026-10-17T09:18:22.563672+00:00",
+      "sha256": "abea35077cc8596b4a34abe0f8a7d61f100dd8435584d29656e6d683a5cdb0fe",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/qualification-20261017/impact-kraken-adapter.json",
+      "mtime_utc": "2026-10-17T09:29:39.987124+00:00",
+      "sha256": "ae1204fbf06b7eb72ec2ee6604d055fc6328afa8fdc4ba45e54397efe71cb97f",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/qualification-20261017/impact-krakenReceipt.json",
+      "mtime_utc": "2026-10-17T09:18:20.179421+00:00",
+      "sha256": "818a8dc258b4e70bf8f8d03b7d48df5bfbe20328734f36638b1e7c2718890540",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/qualification-20261017/impact-observePendingLiveIntents.json",
+      "mtime_utc": "2026-10-17T09:18:21.622505+00:00",
+      "sha256": "b600cc4841be74dc89364ee60241db330c26f5ed68df4678d4d143d73242c95e",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/qualification-20261017/impact-receipt.json",
+      "mtime_utc": "2026-10-17T09:18:23.033003+00:00",
+      "sha256": "7c37c4f5d5a2eadece141014ae29bf8e706cd614d7a1691adb8f66e915f51c8e",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/qualification-20261017/impact-reconcileOnly.json",
+      "mtime_utc": "2026-10-17T09:18:20.711494+00:00",
+      "sha256": "1af011491139b1514281281a7bac2b495e157dc898593ef2b4e1dd42dae364f7",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/qualification-20261017/impact-submit.json",
+      "mtime_utc": "2026-10-17T09:24:47.541977+00:00",
+      "sha256": "642873d36e8fc10f37d1e5b16055d14350bcd586cec95092b1c3bb5a7f21cac4",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/qualification-20261017/impact-validObservedFill.json",
+      "mtime_utc": "2026-10-17T09:24:47.183243+00:00",
+      "sha256": "54543305442dd5c33bca6c8fccc562ccc9cfd34c1a533060105bae3ff8ae7004",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/qualification-20261017/metaapi-permission-plan.json",
+      "mtime_utc": "2026-10-17T09:26:55.724830+00:00",
+      "sha256": "f81656543b7e568e7c8c9d4e3f5785d5150e4d682b23eeac59ff68ee48684ce0",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/qualification-20261017/migration.json",
+      "mtime_utc": "2026-10-17T09:30:59.244049+00:00",
+      "sha256": "ba0762578e44c97c5e0ec0694e6f73d0f9f7312b28b3bc27c9ee95623ad7dd3e",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/qualification-20261017/offsite.json",
+      "mtime_utc": "2026-10-17T09:29:27.850323+00:00",
+      "sha256": "ed3bbdd8abd66cd454ba5dd48abd78746457669e6dbe0929c4dd3b7250f8c1de",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/qualification-20261017/qualification-health-before.json",
+      "mtime_utc": "2026-10-17T09:19:59.953922+00:00",
+      "sha256": "1c322815225f86d13a97e52db73e7791a4d32495ab27e7b9c75c4db44b83a09e",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/qualification-20261017/qualification-health-final.json",
+      "mtime_utc": "2026-10-17T09:32:59.774312+00:00",
+      "sha256": "b6f0304313e12277174233988607cc6634af006fc65c147dcc4460bb10fc89a4",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/qualification-20261017/runtime.json",
+      "mtime_utc": "2026-10-17T09:33:12.633432+00:00",
+      "sha256": "840682fbcf23e23266c44a2a5e7998db4255984ac20922f74650a351151ed99c",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/qualification-20261017/stripe-schema-real.json",
+      "mtime_utc": "2026-10-17T09:25:12.804520+00:00",
+      "sha256": "3c16f830a598fa647c065600c7100f379ad2dd19563791dfc4916523ed83c76a",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/seven-blockers-20261016/midas-impact-fulfillment-seven.txt",
+      "mtime_utc": "2026-10-16T13:47:40.637149+00:00",
+      "sha256": "790b1ddb36d8bc3e502e8f459b0888d7c1508e04fe6e5844ae02c41f027aaf4f",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/seven-blockers-20261016/midas-impact-receipt-seven.json",
+      "mtime_utc": "2026-10-16T13:44:30.428056+00:00",
+      "sha256": "359c257fb9d38c48d2806aa1f2d1627279a89ca6127e5b106b72da5016cbf0ae",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/seven-blockers-20261016/midas-impact-stripe-db.txt",
+      "mtime_utc": "2026-10-16T13:48:31.000042+00:00",
+      "sha256": "472242c5f96a9ec140a78b52d2c2a15c91b2c86574fe78016bbb13d873e78c45",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/seven-blockers-20261016/midas-impact-stripe-seven.txt",
+      "mtime_utc": "2026-10-16T13:47:39.454421+00:00",
+      "sha256": "790b1ddb36d8bc3e502e8f459b0888d7c1508e04fe6e5844ae02c41f027aaf4f",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/seven-blockers-20261016/midas-impact-stripe-types.txt",
+      "mtime_utc": "2026-10-16T13:51:37.572203+00:00",
+      "sha256": "f3d91e5e84827cdab5596f4b5bc4419443b26ba623b1a8d79f0761f1159fc48c",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/seven-blockers-20261016/midas-seven-detect-final.txt",
+      "mtime_utc": "2026-10-16T13:52:31.399589+00:00",
+      "sha256": "c40a92c8158cb1bb8c97f2d99a6282b967b87810cadb3b80b0c0c123f0d60e50",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/seven-blockers-20261016/midas-seven-detect-legal.txt",
+      "mtime_utc": "2026-10-16T14:06:50.957459+00:00",
+      "sha256": "30364d4ed311c5dc1e51bb6209cce0b1c83cb5e887ddec7b61fdb5bf72a55fef",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/seven-blockers-20261016/midas-seven-detect-subscription.txt",
+      "mtime_utc": "2026-10-16T13:59:23.666596+00:00",
+      "sha256": "6fd8bb7b767d10fb631db44a942680ad3a0affa0eac669e04614db438ef4fcf1",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/seven-blockers-20261016/ovh-final-evidence.json",
+      "mtime_utc": "2026-10-16T14:16:30.333620+00:00",
+      "sha256": "50f7cdb7d2d1824a59f956dc34be5bf69f20c72325c70d58ceb85f9271e76472",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/seven-blockers-20261016/public-browser-final.json",
+      "mtime_utc": "2026-10-16T14:13:39.018917+00:00",
+      "sha256": "6d64cebb8280e380a346539a3089cad5dba267d99a895fba3e675736b4e298b9",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/technical-final-20261017/SHA256SUMS.json",
+      "mtime_utc": "2026-10-17T10:12:15.488908+00:00",
+      "sha256": "ee2e5c0e68175c03db041b8446614261bf450db5d9ea9899ffe7e02a64aea278",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/technical-final-20261017/backup.json",
+      "mtime_utc": "2026-10-17T10:06:04.022528+00:00",
+      "sha256": "81238e8c55bdfb644efc0028730090c87f1e877850c2bac04d12088322d70d74",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/technical-final-20261017/build.json",
+      "mtime_utc": "2026-10-17T10:10:38.668095+00:00",
+      "sha256": "82b80dabd16ca6f3ee5113694f1e7d50efeacbc6a8435f376be1a147c73fd55c",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/technical-final-20261017/cache-clean.json",
+      "mtime_utc": "2026-10-17T10:00:39.016944+00:00",
+      "sha256": "5d37dba46bb74d2ff49500010001ab1aac379b0e5c993dc3b43fa526570bce0d",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/technical-final-20261017/cache-inventory.json",
+      "mtime_utc": "2026-10-17T09:58:18.855056+00:00",
+      "sha256": "4b16b9c19555e9e490096e7ef57c32b3b8db0b804bc74d5516081fd75906fec8",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/technical-final-20261017/coordination-check.json",
+      "mtime_utc": "2026-10-17T10:08:30.088583+00:00",
+      "sha256": "98b3acfe08bb0dabe1c7c43d7d137718afb148b6ac20aba2617b8ab95865b867",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/technical-final-20261017/deploy.json",
+      "mtime_utc": "2026-10-17T10:10:38.668322+00:00",
+      "sha256": "5b696ba744aa7e911746d5903f3efff00760de680d79dde3871b847af53341c8",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/technical-final-20261017/gitnexus-context-risk.json",
+      "mtime_utc": "2026-10-17T09:54:33.076499+00:00",
+      "sha256": "8d8b81cc390a22258af0d8335630a6952e41b84e177ba7ec48162bc67dfb5894",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/technical-final-20261017/gitnexus-detect-changes.json",
+      "mtime_utc": "2026-10-17T10:07:27.033466+00:00",
+      "sha256": "23178b3570e2db1a36beba7452bd3f020330132e0a21eb855f04ec5016c2eaf7",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/technical-final-20261017/gitnexus-impact-adapter.json",
+      "mtime_utc": "2026-10-17T09:54:32.647210+00:00",
+      "sha256": "74bea9f13a13cbf944e726bf3ca51eaa301cc346890bbed96d9fac362ce5cf49",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/technical-final-20261017/gitnexus-impact-admission.json",
+      "mtime_utc": "2026-10-17T10:01:59.794332+00:00",
+      "sha256": "fb2de418ba23dc1fe2aed6ca1a4f18e174c9d3d0a63d4c6028f6e5e187471c90",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/technical-final-20261017/gitnexus-impact-checkout.json",
+      "mtime_utc": "2026-10-17T09:58:18.757792+00:00",
+      "sha256": "790b1ddb36d8bc3e502e8f459b0888d7c1508e04fe6e5844ae02c41f027aaf4f",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/technical-final-20261017/gitnexus-impact-fulfillment.json",
+      "mtime_utc": "2026-10-17T09:54:13.091559+00:00",
+      "sha256": "790b1ddb36d8bc3e502e8f459b0888d7c1508e04fe6e5844ae02c41f027aaf4f",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/technical-final-20261017/gitnexus-impact-kraken.json",
+      "mtime_utc": "2026-10-17T09:53:54.929636+00:00",
+      "sha256": "d62f4e32de7bb04325c6c3cfbe3b32e91cd331aedcd10f079734f9bc682ff574",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/technical-final-20261017/gitnexus-impact-ledger.json",
+      "mtime_utc": "2026-10-17T10:02:00.368825+00:00",
+      "sha256": "cb25c0c374a03a4169c65f6a9c79ad9c93ff08eec388a53dd44307c6812604e6",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/technical-final-20261017/gitnexus-impact-mark-sql.json",
+      "mtime_utc": "2026-10-17T10:02:00.691050+00:00",
+      "sha256": "007fef914651e4ab97175ffc9573cb8d98eb6facbe33d864437520555d418ac6",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/technical-final-20261017/gitnexus-impact-paid-forward.json",
+      "mtime_utc": "2026-10-17T09:58:18.442275+00:00",
+      "sha256": "42a315f2d73919bbcaac066fc029fdd4c84b5ec404b44d7534f7cb05d449c249",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/technical-final-20261017/gitnexus-impact-paid.json",
+      "mtime_utc": "2026-10-17T09:58:18.053029+00:00",
+      "sha256": "4a2eb5cc824b08ad271ca9b7f6fefab29e2b9bcc44ed9453f46503892125069d",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/technical-final-20261017/gitnexus-impact-prepare-sql.json",
+      "mtime_utc": "2026-10-17T10:02:01.006431+00:00",
+      "sha256": "deeabfa7e66346e3f4d560384d9d287beb15478bcc37dcf6b92ac166c6bf0271",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/technical-final-20261017/gitnexus-impact-price.json",
+      "mtime_utc": "2026-10-17T09:53:53.947095+00:00",
+      "sha256": "5d49b01b5f2929fcaeec6ffc947044c31a073777da214a6ebfc66130a0bd59bc",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/technical-final-20261017/gitnexus-impact-public-file.json",
+      "mtime_utc": "2026-10-17T09:54:31.642041+00:00",
+      "sha256": "6c6d15cfa69efe4614b36a057ca23a5a47dff68969c7cb542aecd08df97ba961",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/technical-final-20261017/gitnexus-impact-public.json",
+      "mtime_utc": "2026-10-17T09:53:53.550034+00:00",
+      "sha256": "d7277648a4eb8b3d21ae7dbc0d8ca36445ac04b82007aafe53fb5ff174308d07",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/technical-final-20261017/gitnexus-impact-readiness.json",
+      "mtime_utc": "2026-10-17T09:54:12.059525+00:00",
+      "sha256": "f36c1ce3d4c62880997524860aa53abedef88fec3722ef69bd40032354b0604e",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/technical-final-20261017/gitnexus-impact-risk.json",
+      "mtime_utc": "2026-10-17T09:54:32.072321+00:00",
+      "sha256": "749300bacac5c01484a79fa3564cd25ae9c57ff1928429455ffa52d5df208fa7",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/technical-final-20261017/gitnexus-impact-spec.json",
+      "mtime_utc": "2026-10-17T09:53:54.532019+00:00",
+      "sha256": "94b5589f0a16d11d5e6ed14e74c70e1f5e78f516015ea28ed27470d1eab000cb",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/technical-final-20261017/gitnexus-impact-subdeleted.json",
+      "mtime_utc": "2026-10-17T09:58:19.152084+00:00",
+      "sha256": "704d62bd0f817ea224ad6735f70217707f4ab5cf25529c36040bb68c5624ad2c",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/technical-final-20261017/gitnexus-impact-subscription.json",
+      "mtime_utc": "2026-10-17T09:54:12.459498+00:00",
+      "sha256": "7e3fc48dccb23467cab8e3727a29debc5f5346f4fe8ef4ecd588516cf8f77a21",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/technical-final-20261017/gitnexus-impact-webhook.json",
+      "mtime_utc": "2026-10-17T09:54:12.773297+00:00",
+      "sha256": "790b1ddb36d8bc3e502e8f459b0888d7c1508e04fe6e5844ae02c41f027aaf4f",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/technical-final-20261017/harness-notes.json",
+      "mtime_utc": "2026-10-17T10:12:15.484489+00:00",
+      "sha256": "b442146997a578ad4d17131e3047ad0d38c4dc45326dd26ce633859c47dabfe7",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/technical-final-20261017/metaapi-candidates-initial-clock-error.json",
+      "mtime_utc": "2026-10-17T10:09:35.619158+00:00",
+      "sha256": "f17aae7e9e2c909eeba8adae4d685c25b7d761a1e8e5320371938c8de31ea4f3",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/technical-final-20261017/metaapi-candidates-spread-config-error.json",
+      "mtime_utc": "2026-10-17T10:10:23.453674+00:00",
+      "sha256": "163eea9fdd0bb3d1a362ca77949b45d4e69edfadf1095edea8ba8ed2c04d2b84",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/technical-final-20261017/metaapi-candidates.json",
+      "mtime_utc": "2026-10-17T10:11:16.774347+00:00",
+      "sha256": "0ec4c040ae2958bb43d1770d647424b77286dcc94e275a2bff56cba4b502ff2e",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/technical-final-20261017/migration.json",
+      "mtime_utc": "2026-10-17T10:08:00.442121+00:00",
+      "sha256": "1e54c81ea507ffe1979b73c36defc15ebcbd69916955b7380dbdf702f3d7a846",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/technical-final-20261017/offsite.json",
+      "mtime_utc": "2026-10-17T10:07:09.888125+00:00",
+      "sha256": "c8da958a4b91903eb52f2c58efe8c86c6dd822c65981786752b56c26c81d9a4a",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/technical-final-20261017/rpc-production.json",
+      "mtime_utc": "2026-10-17T10:10:57.439423+00:00",
+      "sha256": "548fe61a6efa38980d1390dee403ad4c7a5e497d641a9f718d719a592fd3adf5",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/technical-final-20261017/runtime.json",
+      "mtime_utc": "2026-10-17T10:10:51.285879+00:00",
+      "sha256": "d3a640b170a280fb3a221d1194fcb004b1f30edc4b01e4dcedcf2cf15ac8d985",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/technical-final-20261017/sql-concurrency.json",
+      "mtime_utc": "2026-10-17T10:04:37.757827+00:00",
+      "sha256": "715fe42d556460435b4b4dc600a237676032e7c87c2595ad47a23276c3f5be40",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/technical-final-20261017/technical-final-health-after.json",
+      "mtime_utc": "2026-10-17T10:10:38.599319+00:00",
+      "sha256": "d2fef77579f32083bad3fc7ac661430623903f89acd77cc650465a170f620e03",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/technical-final-20261017/technical-final-health-before.json",
+      "mtime_utc": "2026-10-17T09:57:28.377662+00:00",
+      "sha256": "ed75aa5c1447a74d8641db24726936d91d6871531dbf6825505e11c520c51045",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/FINAL16-20261012/T01/MIDAS-DEPLOYMENT-WINDOW-20261020/ACK.json",
+      "mtime_utc": "2026-10-20T15:35:59.397446+00:00",
+      "sha256": "d4255d3e701c02551a1f1a5e0a73ad8ce7c0d57b71e77ee81a457e14502aed5a",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/FINAL16-20261012/T01/MIDAS-DEPLOYMENT-WINDOW-20261020/ACK.md",
+      "mtime_utc": "2026-10-20T15:35:59.398045+00:00",
+      "sha256": "275edbb88c7615cf535e6ae415c2e3b0cff547f402456b7e2568c28f1c145c90",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/FINAL16-20261012/T01/MIDAS-DEPLOYMENT-WINDOW-20261020/CLOSURE.md",
+      "mtime_utc": "2026-10-20T15:44:57.280077+00:00",
+      "sha256": "5fd542150bb64f3b48d59d96c44e9ac67d739a5690b74760d656826663b32e7b",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    },
+    {
+      "path": ".coord/handoffs/FINAL16-20261012/T01/MIDAS-DEPLOYMENT-WINDOW-20261020/FROM-T1-EVIDENCE-COMMITTED.json",
+      "mtime_utc": "2026-10-20T16:08:59.267827+00:00",
+      "sha256": "3fb8c78968069e68bfe1cf45e5c593ba262cf842485cbe917a1138c13337480f",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/FINAL16-20261012/T01/MIDAS-DEPLOYMENT-WINDOW-20261020/FROM-T1-POSTDEPLOY-DEPENDENCIES.md",
+      "mtime_utc": "2026-10-20T16:41:33.832134+00:00",
+      "sha256": "d431fee82e8d9adccd7a2b723f2a7b14c79d7e5a307891325296a2033c77228f",
+      "modified_since_previous_commit": true,
+      "outgoing_t1": true
+    },
+    {
+      "path": ".coord/handoffs/FINAL16-20261012/T01/MIDAS-DEPLOYMENT-WINDOW-20261020/ovh-verification.json",
+      "mtime_utc": "2026-10-20T15:34:19.133486+00:00",
+      "sha256": "7e33f64796144ae07bf2820cf7f49292f5c28e97560c663446375ae5a5ad4e69",
+      "modified_since_previous_commit": false,
+      "outgoing_t1": false
+    }
+  ],
+  "new_possible_owner_receipts": []
+}

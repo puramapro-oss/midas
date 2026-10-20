@@ -1,0 +1,54 @@
+{
+  "observed_at": "2026-10-20T17:25:05.516638+00:00",
+  "request_url": "https://apps.bea.gov/API/signup/release_dates.json",
+  "method": "GET",
+  "authentication": "none",
+  "tls_verification": true,
+  "redirects_allowed": false,
+  "http_status": 200,
+  "content_type": "application/json",
+  "last_modified": "Thu, 08 Oct 2026 12:28:14 GMT",
+  "date": "Tue, 20 Oct 2026 17:25:05 GMT",
+  "cache_control": null,
+  "etag": "\"67a357d2057dd1:0\"",
+  "latency_ms": 447,
+  "payload_bytes": 11898,
+  "payload_sha256": "d74fb21124160d09e650387a802111b0876bb9ec6267ef60a0bfa52e5be0b4cd",
+  "series_count": 32,
+  "file_last_updated_opaque": "2026-10-01T14:53:19.724329",
+  "event_count": 204,
+  "unique_event_count": 194,
+  "duplicate_count": 10,
+  "upcoming_count": 73,
+  "range_start": "2025-01-07T13:30:00+00:00",
+  "range_end": "2027-12-22T13:30:00+00:00",
+  "first_upcoming": [
+    {
+      "title": "Gross Domestic Product",
+      "release_at": "2026-10-29T12:30:00+00:00"
+    },
+    {
+      "title": "Personal Income and Outlays",
+      "release_at": "2026-10-29T12:30:00+00:00"
+    },
+    {
+      "title": "U.S. International Trade in Goods and Services",
+      "release_at": "2026-11-04T13:30:00+00:00"
+    },
+    {
+      "title": "Activities of U.S. Multinational Enterprises",
+      "release_at": "2026-11-20T13:30:00+00:00"
+    },
+    {
+      "title": "Corporate Profits",
+      "release_at": "2026-11-25T13:30:00+00:00"
+    },
+    {
+      "title": "Gross Domestic Product",
+      "release_at": "2026-11-25T13:30:00+00:00"
+    }
+  ],
+  "coverage": "BEA US releases only; not a complete global or crypto calendar",
+  "license_url": "https://www.bea.gov/help/faq/147",
+  "discovery_url": "https://www.bea.gov/news/schedule/icalendar"
+}

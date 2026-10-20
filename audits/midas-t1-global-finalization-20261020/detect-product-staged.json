@@ -1,0 +1,808 @@
+{
+  "summary": {
+    "changed_count": 112,
+    "affected_count": 1,
+    "changed_files": 12,
+    "risk_level": "medium"
+  },
+  "changed_symbols": [
+    {
+      "id": "Section:ERRORS.md:L1:MIDAS — ERRORS.md",
+      "name": "MIDAS — ERRORS.md",
+      "type": "Section",
+      "filePath": "ERRORS.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:ERRORS.md:L39:2026-08-24 — Refactor fichiers >300L (extraction structure types+constants)",
+      "name": "2026-08-24 — Refactor fichiers >300L (extraction structure types+constants)",
+      "type": "Section",
+      "filePath": "ERRORS.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/agents/calendar-agent.ts:analyzeCalendar",
+      "name": "analyzeCalendar",
+      "type": "Function",
+      "filePath": "src/lib/agents/calendar-agent.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/lib/agents/economic-calendar-agent.test.tsx:now",
+      "name": "now",
+      "type": "Const",
+      "filePath": "src/lib/agents/economic-calendar-agent.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/agents/economic-calendar-agent.test.tsx:schedule",
+      "name": "schedule",
+      "type": "Function",
+      "filePath": "src/lib/agents/economic-calendar-agent.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/agents/economic-calendar-agent.ts:analyzeEconomicCalendar",
+      "name": "analyzeEconomicCalendar",
+      "type": "Function",
+      "filePath": "src/lib/agents/economic-calendar-agent.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/agents/economic-calendar-agent.ts:analyzeEconomicCalendar.agent_name@10:15",
+      "name": "agent_name",
+      "type": "Property",
+      "filePath": "src/lib/agents/economic-calendar-agent.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/agents/economic-calendar-agent.ts:analyzeEconomicCalendar.confidence@10:68",
+      "name": "confidence",
+      "type": "Property",
+      "filePath": "src/lib/agents/economic-calendar-agent.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/agents/economic-calendar-agent.ts:analyzeEconomicCalendar.score@10:58",
+      "name": "score",
+      "type": "Property",
+      "filePath": "src/lib/agents/economic-calendar-agent.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/agents/economic-calendar-agent.ts:analyzeEconomicCalendar.signal@10:39",
+      "name": "signal",
+      "type": "Property",
+      "filePath": "src/lib/agents/economic-calendar-agent.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/agents/economic-calendar-agent.ts:analyzeEconomicCalendar.timestamp@10:83",
+      "name": "timestamp",
+      "type": "Property",
+      "filePath": "src/lib/agents/economic-calendar-agent.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/agents/economic-calendar-agent.ts:analyzeEconomicCalendar.reasoning@11:8",
+      "name": "reasoning",
+      "type": "Property",
+      "filePath": "src/lib/agents/economic-calendar-agent.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/agents/economic-calendar-agent.ts:analyzeEconomicCalendar.data@12:8",
+      "name": "data",
+      "type": "Property",
+      "filePath": "src/lib/agents/economic-calendar-agent.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/agents/economic-calendar-agent.ts:analyzeEconomicCalendar.agent_name@24:13",
+      "name": "agent_name",
+      "type": "Property",
+      "filePath": "src/lib/agents/economic-calendar-agent.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/agents/economic-calendar-agent.ts:analyzeEconomicCalendar.confidence@24:66",
+      "name": "confidence",
+      "type": "Property",
+      "filePath": "src/lib/agents/economic-calendar-agent.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/agents/economic-calendar-agent.ts:analyzeEconomicCalendar.score@24:56",
+      "name": "score",
+      "type": "Property",
+      "filePath": "src/lib/agents/economic-calendar-agent.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/agents/economic-calendar-agent.ts:analyzeEconomicCalendar.signal@24:37",
+      "name": "signal",
+      "type": "Property",
+      "filePath": "src/lib/agents/economic-calendar-agent.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/agents/economic-calendar-agent.ts:analyzeEconomicCalendar.timestamp@24:81",
+      "name": "timestamp",
+      "type": "Property",
+      "filePath": "src/lib/agents/economic-calendar-agent.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/agents/economic-calendar-agent.ts:analyzeEconomicCalendar.reasoning@25:6",
+      "name": "reasoning",
+      "type": "Property",
+      "filePath": "src/lib/agents/economic-calendar-agent.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/agents/economic-calendar-agent.ts:analyzeEconomicCalendar.data@28:6",
+      "name": "data",
+      "type": "Property",
+      "filePath": "src/lib/agents/economic-calendar-agent.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/agents/economic-calendar-agent.ts:analyzeEconomicCalendar.agent_name@48:13",
+      "name": "agent_name",
+      "type": "Property",
+      "filePath": "src/lib/agents/economic-calendar-agent.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/agents/economic-calendar-agent.ts:analyzeEconomicCalendar.confidence@48:66",
+      "name": "confidence",
+      "type": "Property",
+      "filePath": "src/lib/agents/economic-calendar-agent.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/agents/economic-calendar-agent.ts:analyzeEconomicCalendar.score@48:56",
+      "name": "score",
+      "type": "Property",
+      "filePath": "src/lib/agents/economic-calendar-agent.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/agents/economic-calendar-agent.ts:analyzeEconomicCalendar.signal@48:37",
+      "name": "signal",
+      "type": "Property",
+      "filePath": "src/lib/agents/economic-calendar-agent.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/agents/economic-calendar-agent.ts:analyzeEconomicCalendar.timestamp@48:81",
+      "name": "timestamp",
+      "type": "Property",
+      "filePath": "src/lib/agents/economic-calendar-agent.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/agents/economic-calendar-agent.ts:analyzeEconomicCalendar.reasoning@49:6",
+      "name": "reasoning",
+      "type": "Property",
+      "filePath": "src/lib/agents/economic-calendar-agent.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/agents/economic-calendar-agent.ts:analyzeEconomicCalendar.data@50:6",
+      "name": "data",
+      "type": "Property",
+      "filePath": "src/lib/agents/economic-calendar-agent.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/lib/data/bea-calendar.test.tsx:NOW",
+      "name": "NOW",
+      "type": "Const",
+      "filePath": "src/lib/data/bea-calendar.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/lib/data/bea-calendar.test.tsx:FUTURE",
+      "name": "FUTURE",
+      "type": "Const",
+      "filePath": "src/lib/data/bea-calendar.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/data/bea-calendar.test.tsx:payload",
+      "name": "payload",
+      "type": "Function",
+      "filePath": "src/lib/data/bea-calendar.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/data/bea-calendar.test.tsx:response",
+      "name": "response",
+      "type": "Function",
+      "filePath": "src/lib/data/bea-calendar.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/data/bea-calendar.test.tsx:fetchMock",
+      "name": "fetchMock",
+      "type": "Function",
+      "filePath": "src/lib/data/bea-calendar.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/data/bea-calendar.test.tsx:fn@95:38.fn@96:77.fetcher@97:4",
+      "name": "fetcher",
+      "type": "Function",
+      "filePath": "src/lib/data/bea-calendar.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/data/bea-calendar.test.tsx:fn@95:38.fn@106:82.fetcher@107:4",
+      "name": "fetcher",
+      "type": "Function",
+      "filePath": "src/lib/data/bea-calendar.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/data/bea-calendar.test.tsx:fn@95:38.fn@106:82.read@108:4",
+      "name": "read",
+      "type": "Function",
+      "filePath": "src/lib/data/bea-calendar.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/data/bea-calendar.test.tsx:fn@95:38.fn@116:70.fetcher@117:4",
+      "name": "fetcher",
+      "type": "Function",
+      "filePath": "src/lib/data/bea-calendar.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/data/bea-calendar.test.tsx:fn@95:38.fn@123:88.fetcher@124:4",
+      "name": "fetcher",
+      "type": "Function",
+      "filePath": "src/lib/data/bea-calendar.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/data/bea-calendar.test.tsx:fn@95:38.fn@123:88.read@125:4",
+      "name": "read",
+      "type": "Function",
+      "filePath": "src/lib/data/bea-calendar.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/data/bea-calendar.test.tsx:fn@95:38.fn@131:63.declared@132:4",
+      "name": "declared",
+      "type": "Function",
+      "filePath": "src/lib/data/bea-calendar.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:src/lib/data/bea-calendar.test.tsx:fn@95:38.fn@131:63.fn@137:55.start@138:6#1",
+      "name": "start",
+      "type": "Method",
+      "filePath": "src/lib/data/bea-calendar.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/data/bea-calendar.test.tsx:fn@95:38.fn@131:63.streamed@137:4",
+      "name": "streamed",
+      "type": "Function",
+      "filePath": "src/lib/data/bea-calendar.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/data/bea-calendar.test.tsx:fn@95:38.fn@145:79.read@148:4",
+      "name": "read",
+      "type": "Function",
+      "filePath": "src/lib/data/bea-calendar.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/data/bea-calendar.test.tsx:fn@95:38.fn@157:71.fetcher@158:4",
+      "name": "fetcher",
+      "type": "Function",
+      "filePath": "src/lib/data/bea-calendar.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/data/bea-calendar.test.tsx:fn@95:38.fn@166:79.failed@167:4",
+      "name": "failed",
+      "type": "Function",
+      "filePath": "src/lib/data/bea-calendar.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/data/bea-calendar.test.tsx:fn@95:38.fn@166:79.html@171:4",
+      "name": "html",
+      "type": "Function",
+      "filePath": "src/lib/data/bea-calendar.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/data/bea-calendar.test.tsx:fn@95:38.fn@177:89.malformed@178:4",
+      "name": "malformed",
+      "type": "Function",
+      "filePath": "src/lib/data/bea-calendar.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/data/bea-calendar.test.tsx:fn@95:38.fn@177:89.stale@182:4",
+      "name": "stale",
+      "type": "Function",
+      "filePath": "src/lib/data/bea-calendar.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/lib/data/bea-calendar.ts:BEA_CALENDAR_URL",
+      "name": "BEA_CALENDAR_URL",
+      "type": "Const",
+      "filePath": "src/lib/data/bea-calendar.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/lib/data/bea-calendar.ts:BEA_LICENSE_URL",
+      "name": "BEA_LICENSE_URL",
+      "type": "Const",
+      "filePath": "src/lib/data/bea-calendar.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/lib/data/bea-calendar.ts:BEA_MAX_OBSERVATION_AGE_MS",
+      "name": "BEA_MAX_OBSERVATION_AGE_MS",
+      "type": "Const",
+      "filePath": "src/lib/data/bea-calendar.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/lib/data/bea-calendar.ts:MAX_BODY_BYTES",
+      "name": "MAX_BODY_BYTES",
+      "type": "Const",
+      "filePath": "src/lib/data/bea-calendar.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/lib/data/bea-calendar.ts:MAX_SERIES",
+      "name": "MAX_SERIES",
+      "type": "Const",
+      "filePath": "src/lib/data/bea-calendar.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/lib/data/bea-calendar.ts:MAX_DATES",
+      "name": "MAX_DATES",
+      "type": "Const",
+      "filePath": "src/lib/data/bea-calendar.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Interface:src/lib/data/bea-calendar.ts:BEARelease",
+      "name": "BEARelease",
+      "type": "Interface",
+      "filePath": "src/lib/data/bea-calendar.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/data/bea-calendar.ts:BEARelease.id",
+      "name": "id",
+      "type": "Property",
+      "filePath": "src/lib/data/bea-calendar.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/data/bea-calendar.ts:BEARelease.title",
+      "name": "title",
+      "type": "Property",
+      "filePath": "src/lib/data/bea-calendar.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/data/bea-calendar.ts:BEARelease.releaseAt",
+      "name": "releaseAt",
+      "type": "Property",
+      "filePath": "src/lib/data/bea-calendar.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Interface:src/lib/data/bea-calendar.ts:BEASchedule",
+      "name": "BEASchedule",
+      "type": "Interface",
+      "filePath": "src/lib/data/bea-calendar.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/data/bea-calendar.ts:BEASchedule.source",
+      "name": "source",
+      "type": "Property",
+      "filePath": "src/lib/data/bea-calendar.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/data/bea-calendar.ts:BEASchedule.sourceUrl",
+      "name": "sourceUrl",
+      "type": "Property",
+      "filePath": "src/lib/data/bea-calendar.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/data/bea-calendar.ts:BEASchedule.attribution",
+      "name": "attribution",
+      "type": "Property",
+      "filePath": "src/lib/data/bea-calendar.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/data/bea-calendar.ts:BEASchedule.licenseUrl",
+      "name": "licenseUrl",
+      "type": "Property",
+      "filePath": "src/lib/data/bea-calendar.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/data/bea-calendar.ts:BEASchedule.coverage",
+      "name": "coverage",
+      "type": "Property",
+      "filePath": "src/lib/data/bea-calendar.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/data/bea-calendar.ts:BEASchedule.coverageComplete",
+      "name": "coverageComplete",
+      "type": "Property",
+      "filePath": "src/lib/data/bea-calendar.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/data/bea-calendar.ts:BEASchedule.sourceContent",
+      "name": "sourceContent",
+      "type": "Property",
+      "filePath": "src/lib/data/bea-calendar.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/data/bea-calendar.ts:BEASchedule.fetchedAt",
+      "name": "fetchedAt",
+      "type": "Property",
+      "filePath": "src/lib/data/bea-calendar.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/data/bea-calendar.ts:BEASchedule.fileLastUpdatedOpaque",
+      "name": "fileLastUpdatedOpaque",
+      "type": "Property",
+      "filePath": "src/lib/data/bea-calendar.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/data/bea-calendar.ts:BEASchedule.events",
+      "name": "events",
+      "type": "Property",
+      "filePath": "src/lib/data/bea-calendar.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "TypeAlias:src/lib/data/bea-calendar.ts:BEAReadResult",
+      "name": "BEAReadResult",
+      "type": "TypeAlias",
+      "filePath": "src/lib/data/bea-calendar.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/data/bea-calendar.ts:calendarError",
+      "name": "calendarError",
+      "type": "Function",
+      "filePath": "src/lib/data/bea-calendar.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/data/bea-calendar.ts:parseReleaseTime",
+      "name": "parseReleaseTime",
+      "type": "Function",
+      "filePath": "src/lib/data/bea-calendar.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/data/bea-calendar.ts:parseBEASchedule",
+      "name": "parseBEASchedule",
+      "type": "Function",
+      "filePath": "src/lib/data/bea-calendar.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/data/bea-calendar.ts:parseBEASchedule.source@99:4",
+      "name": "source",
+      "type": "Property",
+      "filePath": "src/lib/data/bea-calendar.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/data/bea-calendar.ts:parseBEASchedule.sourceUrl@100:4",
+      "name": "sourceUrl",
+      "type": "Property",
+      "filePath": "src/lib/data/bea-calendar.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/data/bea-calendar.ts:parseBEASchedule.attribution@101:4",
+      "name": "attribution",
+      "type": "Property",
+      "filePath": "src/lib/data/bea-calendar.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/data/bea-calendar.ts:parseBEASchedule.licenseUrl@102:4",
+      "name": "licenseUrl",
+      "type": "Property",
+      "filePath": "src/lib/data/bea-calendar.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/data/bea-calendar.ts:parseBEASchedule.coverage@103:4",
+      "name": "coverage",
+      "type": "Property",
+      "filePath": "src/lib/data/bea-calendar.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/data/bea-calendar.ts:parseBEASchedule.coverageComplete@104:4",
+      "name": "coverageComplete",
+      "type": "Property",
+      "filePath": "src/lib/data/bea-calendar.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/data/bea-calendar.ts:parseBEASchedule.sourceContent@105:4",
+      "name": "sourceContent",
+      "type": "Property",
+      "filePath": "src/lib/data/bea-calendar.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/data/bea-calendar.ts:parseBEASchedule.fetchedAt@106:4",
+      "name": "fetchedAt",
+      "type": "Property",
+      "filePath": "src/lib/data/bea-calendar.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/data/bea-calendar.ts:parseBEASchedule.fileLastUpdatedOpaque@107:4",
+      "name": "fileLastUpdatedOpaque",
+      "type": "Property",
+      "filePath": "src/lib/data/bea-calendar.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/data/bea-calendar.ts:parseBEASchedule.events@108:4",
+      "name": "events",
+      "type": "Property",
+      "filePath": "src/lib/data/bea-calendar.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/data/bea-calendar.ts:boundedResponse",
+      "name": "boundedResponse",
+      "type": "Function",
+      "filePath": "src/lib/data/bea-calendar.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/data/bea-calendar.ts:boundedResponse.cancel@128:2",
+      "name": "cancel",
+      "type": "Function",
+      "filePath": "src/lib/data/bea-calendar.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/data/bea-calendar.ts:createBEAScheduleReader",
+      "name": "createBEAScheduleReader",
+      "type": "Function",
+      "filePath": "src/lib/data/bea-calendar.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/data/bea-calendar.ts:createBEAScheduleReader.readJSON@158:2",
+      "name": "readJSON",
+      "type": "Function",
+      "filePath": "src/lib/data/bea-calendar.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/data/bea-calendar.ts:createBEAScheduleReader.readBEASchedule@165:9.available@171:8",
+      "name": "available",
+      "type": "Property",
+      "filePath": "src/lib/data/bea-calendar.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/data/bea-calendar.ts:createBEAScheduleReader.readBEASchedule@165:9.reason@171:26",
+      "name": "reason",
+      "type": "Property",
+      "filePath": "src/lib/data/bea-calendar.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/data/bea-calendar.ts:createBEAScheduleReader.readBEASchedule@165:9.retryAfterMs@172:33",
+      "name": "retryAfterMs",
+      "type": "Property",
+      "filePath": "src/lib/data/bea-calendar.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/data/bea-calendar.ts:createBEAScheduleReader.readBEASchedule@165:9.status@172:8",
+      "name": "status",
+      "type": "Property",
+      "filePath": "src/lib/data/bea-calendar.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/data/bea-calendar.ts:createBEAScheduleReader.readBEASchedule@165:9.available@177:15",
+      "name": "available",
+      "type": "Property",
+      "filePath": "src/lib/data/bea-calendar.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/data/bea-calendar.ts:createBEAScheduleReader.readBEASchedule@165:9.schedule@177:32",
+      "name": "schedule",
+      "type": "Property",
+      "filePath": "src/lib/data/bea-calendar.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/data/bea-calendar.ts:createBEAScheduleReader.readBEASchedule@165:9.status@177:97",
+      "name": "status",
+      "type": "Property",
+      "filePath": "src/lib/data/bea-calendar.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/data/bea-calendar.ts:createBEAScheduleReader.readBEASchedule@165:9.available@181:15",
+      "name": "available",
+      "type": "Property",
+      "filePath": "src/lib/data/bea-calendar.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/data/bea-calendar.ts:createBEAScheduleReader.readBEASchedule@165:9.reason@181:33",
+      "name": "reason",
+      "type": "Property",
+      "filePath": "src/lib/data/bea-calendar.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/data/bea-calendar.ts:createBEAScheduleReader.readBEASchedule@165:9.status@181:41",
+      "name": "status",
+      "type": "Property",
+      "filePath": "src/lib/data/bea-calendar.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/lib/data/bea-calendar.ts:readBEASchedule",
+      "name": "readBEASchedule",
+      "type": "Const",
+      "filePath": "src/lib/data/bea-calendar.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/live-execution/adapters.ts:metaApiReceipt",
+      "name": "metaApiReceipt",
+      "type": "Function",
+      "filePath": "src/lib/live-execution/adapters.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/live-execution/adapters.ts:metaApiReceipt.clientOrderId@105:97",
+      "name": "clientOrderId",
+      "type": "Property",
+      "filePath": "src/lib/live-execution/adapters.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/live-execution/adapters.ts:metaApiReceipt.providerOrderId@105:11",
+      "name": "providerOrderId",
+      "type": "Property",
+      "filePath": "src/lib/live-execution/adapters.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/live-execution/adapters.ts:metaApiReceipt.status@106:4",
+      "name": "status",
+      "type": "Property",
+      "filePath": "src/lib/live-execution/adapters.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/live-execution/adapters.ts:metaApiReceipt.providerPositionId@107:4",
+      "name": "providerPositionId",
+      "type": "Property",
+      "filePath": "src/lib/live-execution/adapters.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/live-execution/adapters.ts:metaApiReceipt.filledQuantity@110:4",
+      "name": "filledQuantity",
+      "type": "Property",
+      "filePath": "src/lib/live-execution/adapters.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/live-execution/adapters.ts:metaApiReceipt.averagePrice@111:4",
+      "name": "averagePrice",
+      "type": "Property",
+      "filePath": "src/lib/live-execution/adapters.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/live-execution/adapters.ts:metaApiReceipt.fees@112:4",
+      "name": "fees",
+      "type": "Property",
+      "filePath": "src/lib/live-execution/adapters.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Class:src/lib/live-execution/adapters.ts:MetaApiExecutionAdapter",
+      "name": "MetaApiExecutionAdapter",
+      "type": "Class",
+      "filePath": "src/lib/live-execution/adapters.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:src/lib/live-execution/adapters.ts:MetaApiExecutionAdapter.submit#1",
+      "name": "submit",
+      "type": "Method",
+      "filePath": "src/lib/live-execution/adapters.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:src/lib/live-execution/adapters.ts:MetaApiExecutionAdapter.reconcile#1",
+      "name": "reconcile",
+      "type": "Method",
+      "filePath": "src/lib/live-execution/adapters.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/live-execution/engine.ts:persistObservation",
+      "name": "persistObservation",
+      "type": "Function",
+      "filePath": "src/lib/live-execution/engine.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/live-execution/risk.ts:assertLiveRisk",
+      "name": "assertLiveRisk",
+      "type": "Function",
+      "filePath": "src/lib/live-execution/risk.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:task_plan.md:L280:MIDAS — Task Plan",
+      "name": "MIDAS — Task Plan",
+      "type": "Section",
+      "filePath": "task_plan.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:task_plan.md:L1491:T1 — contrôles après déploiement f630067, 20 octobre 2026",
+      "name": "T1 — contrôles après déploiement f630067, 20 octobre 2026",
+      "type": "Section",
+      "filePath": "task_plan.md",
+      "change_type": "touched"
+    }
+  ],
+  "affected_processes": [
+    {
+      "id": "proc_65_post",
+      "name": "POST → AssertLiveRisk",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "assertLiveRisk",
+          "step": 4
+        }
+      ]
+    }
+  ]
+}

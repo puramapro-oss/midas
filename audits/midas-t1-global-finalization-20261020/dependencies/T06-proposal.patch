@@ -1,0 +1,20 @@
+--- a/deploy/ovh/supervision-core.mjs
++++ b/deploy/ovh/supervision-core.mjs
+@@ -34,7 +34,7 @@
+ 
+ function ageMs(nowMs, value) {
+   const parsed = Date.parse(value);
+-  return Number.isFinite(parsed) ? Math.max(0, nowMs - parsed) : null;
++  return Number.isFinite(parsed) && parsed <= nowMs ? nowMs - parsed : null;
+ }
+ 
+ function ratio(used, limit) {
+@@ -209,7 +209,7 @@
+ }
+ 
+ function retryPlan(tasks) {
+-  return (Array.isArray(tasks) ? tasks : []).filter(task => task?.financial !== true && task?.state === 'failed' &&
++  return (Array.isArray(tasks) ? tasks : []).filter(task => task?.financial === false && task?.state === 'failed' &&
+     typeof task.id === 'string' && typeof task.idempotencyKey === 'string' && task.idempotencyKey &&
+     Number.isInteger(task.attempts) && Number.isInteger(task.maxAttempts) && task.attempts < task.maxAttempts)
+     .map(task => ({ taskId: task.id, idempotencyKey: task.idempotencyKey, nextAttempt: task.attempts + 1,

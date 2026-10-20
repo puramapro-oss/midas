@@ -1,0 +1,22 @@
+{
+  "status": "PROPOSED_ONLY_NOT_ADOPTED",
+  "owner": "MIDAS T06",
+  "base_commit": "fea032ca649b403aa8ccc255fbdbfd2c5c143558",
+  "base_blob_sha256": "df563cd1a02c41be55123da189a4bc0d41ec802a194270571ab5f47c934351e5",
+  "proposal_sha256": "de17ae1d155efe55531d18ae0ef2365abad1a12a5b62ba122cf88e845d84e7b7",
+  "patch_sha256": "12e18f75bc32c9dea395d2e2991642901cc079b7b09edfc140d1f06485d4b56f",
+  "production_imports": false,
+  "owner_worktree_modified": false,
+  "risk_graph": "UNKNOWN",
+  "direct_review": {
+    "ageMs": [
+      "evaluateAgents",
+      "evaluateProviders",
+      "evaluateBackups"
+    ],
+    "retryPlan": [
+      "buildSupervisionSnapshot"
+    ],
+    "effect": "No command execution; stricter snapshot and non-financial plan admission only"
+  }
+}

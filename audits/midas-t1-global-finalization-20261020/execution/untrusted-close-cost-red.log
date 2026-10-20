@@ -1,0 +1,42 @@
+
+ RUN  v4.1.11 /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012
+
+ ❯ audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts (7 tests | 1 failed) 7ms
+   × recovers an ambiguous close receipt using the exact intended position without retaining untrusted costs 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts > recovers an ambiguous close receipt using the exact intended position without retaining untrusted costs
+AssertionError: expected { state: 'unknown', …(2) } to match object { state: 'confirmed', …(1) }
+(2 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "receipt": {
+-     "averagePrice": 2400,
+-     "fees": 0.02,
+-     "filledQuantity": 0.01,
+-     "providerOrderId": "close-order",
+-     "providerPositionId": "owned-position",
+-   },
+-   "state": "confirmed",
++   "state": "unknown",
+  }
+
+ ❯ audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:88:18
+     86|     adapter: new MetaApiExecutionAdapter({ trade, readOrder }),
+     87|     ledger: { prepare: vi.fn().mockResolvedValue({ inserted: true, rec…
+     88|   expect(result).toMatchObject({ state: 'confirmed', receipt: { provid…
+       |                  ^
+     89|     providerPositionId: 'owned-position', filledQuantity: 0.01, averag…
+     90|   expect(trade).toHaveBeenCalledOnce();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 9 passed (10)
+   Start at  19:33:36
+   Duration  176ms (transform 26ms, setup 0ms, import 44ms, tests 10ms, environment 0ms)
