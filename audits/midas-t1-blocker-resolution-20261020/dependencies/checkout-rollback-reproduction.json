@@ -1,0 +1,16 @@
+{
+  "simulation": true,
+  "request_uuid": "0fca7502-bb33-4a30-a29f-c75148dbad1b",
+  "next_key": "midas-checkout-0e6584e6632cad527db03f15f7cdc97cadddf5abe16f18a8785c7c3e8f27ab2f",
+  "previous_key": "0fca7502-bb33-4a30-a29f-c75148dbad1b",
+  "next_response": {
+    "url": "https://stripe-fixture.invalid/session-1",
+    "coupon": null
+  },
+  "previous_response": {
+    "url": "https://stripe-fixture.invalid/session-2",
+    "coupon": null
+  },
+  "rollback_same_intent": "FAIL",
+  "external_network_calls": 0
+}

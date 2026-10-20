@@ -1,0 +1,19 @@
+{
+  "status": "FAIL_REPRODUCED",
+  "checks": [
+    {
+      "path": "/api/status",
+      "http": 200,
+      "bodyIndicatesFailure": true,
+      "reportedHealthy": true
+    },
+    {
+      "path": "/api/cron/reconciliation",
+      "http": 200,
+      "bodyIndicatesFailure": true,
+      "reportedHealthy": true
+    }
+  ],
+  "networkRequests": 0,
+  "orders": 0
+}

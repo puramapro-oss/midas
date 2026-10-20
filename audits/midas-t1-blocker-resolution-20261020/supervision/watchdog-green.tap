@@ -1,0 +1,29 @@
+✔ watchdog retries failed delivery, limits delivered reminders to hourly and emits recovery (0.670375ms)
+✔ watchdog alert is optional and fail-closed on partial or unsafe configuration (0.187709ms)
+✔ watchdog alert sends only the bounded operational receipt with bearer authentication (0.911167ms)
+✔ watchdog alert reports provider refusal without exposing its response (1.237208ms)
+✔ watchdog can reuse a Sentry-compatible PURAMA collector without an added service (1.519875ms)
+✔ watchdog refuses ambiguous or unsafe Sentry-compatible alert configuration (0.074875ms)
+✔ watchdog requires the exact collector receipt instead of trusting a successful HTTP status (0.343125ms)
+✔ watchdog bounds collector receipt size and interrupted response bodies (1008.160375ms)
+✔ watchdog accepts the production GlitchTip event_id receipt and rejects conflicting ids (0.554708ms)
+✔ accepts only the expected operational receipt for /api/status (2.419833ms)
+✔ accepts only the expected operational receipt for /api/cron/broker-readiness (0.196416ms)
+✔ accepts only the expected operational receipt for /api/cron/reconciliation (0.153917ms)
+✔ accepts only the expected operational receipt for /api/cron/live-reconciliation (0.140375ms)
+✔ HTTP 200 with failed market data or reconciliation anomalies is degraded (0.5965ms)
+✔ timestamps missing, malformed, future or beyond TTL cannot become healthy (0.089791ms)
+✔ incomplete, wrong-mode or unconfigured broker evidence fails closed (0.067791ms)
+✔ live observation tolerates the disabled engine but not unknown intents, backlog or unexpected activation (0.059958ms)
+✔ unrecognized paths never cause a request (0.052583ms)
+✔ missing bodies, HTML, malformed JSON and oversized receipts fail without exposing contents (1.212375ms)
+✔ provider errors and thrown secrets never reach the operational receipt (0.2485ms)
+✔ the timeout bounds an interrupted body, not just response headers (1006.315ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1072.321042

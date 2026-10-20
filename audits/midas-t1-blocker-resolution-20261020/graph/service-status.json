@@ -1,0 +1,220 @@
+{
+  "processes": [
+    {
+      "id": "proc_245_get",
+      "summary": "GET → Getter",
+      "priority": 0.088,
+      "symbol_count": 1,
+      "process_type": "cross_community",
+      "step_count": 6
+    },
+    {
+      "id": "proc_246_get",
+      "summary": "GET → GetSupabaseStorageKey",
+      "priority": 0.088,
+      "symbol_count": 1,
+      "process_type": "cross_community",
+      "step_count": 6
+    },
+    {
+      "id": "proc_93_post",
+      "summary": "POST → PaperFailure",
+      "priority": 0.083,
+      "symbol_count": 1,
+      "process_type": "intra_community",
+      "step_count": 3
+    },
+    {
+      "id": "proc_15_get",
+      "summary": "GET → OnStateChange",
+      "priority": 0.073,
+      "symbol_count": 1,
+      "process_type": "cross_community",
+      "step_count": 6
+    },
+    {
+      "id": "proc_30_get",
+      "summary": "GET → HasValue",
+      "priority": 0.073,
+      "symbol_count": 1,
+      "process_type": "cross_community",
+      "step_count": 5
+    }
+  ],
+  "process_symbols": [
+    {
+      "id": "Function:src/app/api/admin/monitoring/route.ts:GET",
+      "name": "GET",
+      "filePath": "src/app/api/admin/monitoring/route.ts",
+      "startLine": 31,
+      "endLine": 96,
+      "module": "Hooks",
+      "process_id": "proc_245_get",
+      "step_index": 1
+    },
+    {
+      "id": "Function:src/lib/trading/paper-outcome.ts:paperFailure",
+      "name": "paperFailure",
+      "filePath": "src/lib/trading/paper-outcome.ts",
+      "startLine": 21,
+      "endLine": 29,
+      "module": "Trading",
+      "process_id": "proc_93_post",
+      "step_index": 3
+    },
+    {
+      "id": "Function:src/app/api/cron/health-check/route.ts:GET",
+      "name": "GET",
+      "filePath": "src/app/api/cron/health-check/route.ts",
+      "startLine": 165,
+      "endLine": 240,
+      "module": "Health-check",
+      "process_id": "proc_15_get",
+      "step_index": 1
+    }
+  ],
+  "definitions": [
+    {
+      "id": "Function:src/app/api/cron/reconciliation/route.ts:GET",
+      "name": "GET",
+      "filePath": "src/app/api/cron/reconciliation/route.ts",
+      "startLine": 5,
+      "endLine": 21,
+      "module": "Hooks"
+    },
+    {
+      "id": "File:src/app/api/cron/reconciliation/route.ts",
+      "name": "route.ts",
+      "filePath": "src/app/api/cron/reconciliation/route.ts"
+    },
+    {
+      "id": "Function:src/lib/trading/reconciliation.ts:runReconciliation",
+      "name": "runReconciliation",
+      "filePath": "src/lib/trading/reconciliation.ts",
+      "startLine": 22,
+      "endLine": 115,
+      "module": "Hooks"
+    },
+    {
+      "id": "File:src/lib/trading/reconciliation.ts",
+      "name": "reconciliation.ts",
+      "filePath": "src/lib/trading/reconciliation.ts"
+    },
+    {
+      "id": "Function:src/app/api/cron/broker-readiness/route.test.ts:getBrokerReadiness",
+      "name": "getBrokerReadiness",
+      "filePath": "src/app/api/cron/broker-readiness/route.test.ts",
+      "startLine": 10,
+      "endLine": 11
+    },
+    {
+      "id": "File:src/app/api/cron/broker-readiness/route.test.ts",
+      "name": "route.test.ts",
+      "filePath": "src/app/api/cron/broker-readiness/route.test.ts"
+    },
+    {
+      "id": "Property:src/lib/analysis/social-dominance.ts:SocialDominanceAnalysis.social_volume_anomaly",
+      "name": "social_volume_anomaly",
+      "filePath": "src/lib/analysis/social-dominance.ts",
+      "startLine": 31,
+      "endLine": 31
+    },
+    {
+      "id": "Function:src/lib/analysis/social-dominance.ts:analyzeSocialDominance",
+      "name": "analyzeSocialDominance",
+      "filePath": "src/lib/analysis/social-dominance.ts",
+      "startLine": 146,
+      "endLine": 219,
+      "module": "Analysis"
+    },
+    {
+      "id": "File:src/lib/analysis/social-dominance.ts",
+      "name": "social-dominance.ts",
+      "filePath": "src/lib/analysis/social-dominance.ts"
+    },
+    {
+      "id": "Interface:src/app/admin/monitoring/page.tsx:MonitoringData",
+      "name": "MonitoringData",
+      "filePath": "src/app/admin/monitoring/page.tsx",
+      "startLine": 42,
+      "endLine": 46
+    },
+    {
+      "id": "Property:src/app/admin/monitoring/page.tsx:MonitoringData.health_checks",
+      "name": "health_checks",
+      "filePath": "src/app/admin/monitoring/page.tsx",
+      "startLine": 43,
+      "endLine": 43
+    },
+    {
+      "id": "File:src/app/admin/monitoring/page.tsx",
+      "name": "page.tsx",
+      "filePath": "src/app/admin/monitoring/page.tsx"
+    },
+    {
+      "id": "Function:src/app/api/cron/broker-readiness/route.ts:GET",
+      "name": "GET",
+      "filePath": "src/app/api/cron/broker-readiness/route.ts",
+      "startLine": 7,
+      "endLine": 16,
+      "module": "Brokers"
+    },
+    {
+      "id": "File:src/app/api/cron/broker-readiness/route.ts",
+      "name": "route.ts",
+      "filePath": "src/app/api/cron/broker-readiness/route.ts"
+    },
+    {
+      "id": "Function:src/app/api/broker-connections/personal/route.test.ts:getBrokerReadiness",
+      "name": "getBrokerReadiness",
+      "filePath": "src/app/api/broker-connections/personal/route.test.ts",
+      "startLine": 11,
+      "endLine": 16
+    },
+    {
+      "id": "File:src/app/api/broker-connections/personal/route.test.ts",
+      "name": "route.test.ts",
+      "filePath": "src/app/api/broker-connections/personal/route.test.ts"
+    },
+    {
+      "id": "TypeAlias:src/lib/brokers/server-readiness.ts:ProviderProbe",
+      "name": "ProviderProbe",
+      "filePath": "src/lib/brokers/server-readiness.ts",
+      "startLine": 13,
+      "endLine": 31
+    },
+    {
+      "id": "File:src/lib/brokers/server-readiness.ts",
+      "name": "server-readiness.ts",
+      "filePath": "src/lib/brokers/server-readiness.ts"
+    },
+    {
+      "id": "TypeAlias:src/lib/awakening.ts:AffirmationCategory",
+      "name": "AffirmationCategory",
+      "filePath": "src/lib/awakening.ts",
+      "startLine": 9,
+      "endLine": 15
+    },
+    {
+      "id": "Property:src/lib/awakening.ts:FALLBACK.health",
+      "name": "health",
+      "filePath": "src/lib/awakening.ts",
+      "startLine": 30,
+      "endLine": 30
+    }
+  ],
+  "timing": {
+    "vector": 0.8,
+    "bm25": 160.2,
+    "merge": 0.1,
+    "symbol_lookup": 11.5,
+    "ranking": 0.1,
+    "formatting": 0,
+    "wall": 172.5
+  },
+  "staleness": {
+    "status": "behind",
+    "commitsBehind": 2,
+    "hint": "⚠️ Index is 2 commits behind HEAD. Run analyze tool to update."
+  }
+}

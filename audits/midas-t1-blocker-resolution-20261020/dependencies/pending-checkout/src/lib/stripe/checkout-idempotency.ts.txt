@@ -1,0 +1,13 @@
+import { createHash } from 'node:crypto';
+
+export function checkoutIdempotencyKey(
+  userId: string,
+  plan: 'pro' | 'ultra',
+  period: 'monthly' | 'yearly',
+  requestId: string,
+): string {
+  const digest = createHash('sha256')
+    .update(['midas-checkout-v1', userId, plan, period, requestId].join(':'))
+    .digest('hex');
+  return `midas-checkout-${digest}`;
+}

@@ -1,0 +1,43 @@
+{
+  "checked_at": "2026-10-20T18:51:46.914915+00:00",
+  "files": [
+    {
+      "name": "ACK.json",
+      "modified_at": "2026-10-20T15:35:59.397446+00:00",
+      "sha256": "d4255d3e701c02551a1f1a5e0a73ad8ce7c0d57b71e77ee81a457e14502aed5a"
+    },
+    {
+      "name": "ACK.md",
+      "modified_at": "2026-10-20T15:35:59.398045+00:00",
+      "sha256": "275edbb88c7615cf535e6ae415c2e3b0cff547f402456b7e2568c28f1c145c90"
+    },
+    {
+      "name": "CLOSURE.md",
+      "modified_at": "2026-10-20T15:44:57.280077+00:00",
+      "sha256": "5fd542150bb64f3b48d59d96c44e9ac67d739a5690b74760d656826663b32e7b"
+    },
+    {
+      "name": "FROM-T1-EVIDENCE-COMMITTED.json",
+      "modified_at": "2026-10-20T16:08:59.267827+00:00",
+      "sha256": "3fb8c78968069e68bfe1cf45e5c593ba262cf842485cbe917a1138c13337480f"
+    },
+    {
+      "name": "FROM-T1-POSTDEPLOY-DEPENDENCIES.md",
+      "modified_at": "2026-10-20T18:50:45.679341+00:00",
+      "sha256": "0b06c5ddc5e62d563b7b24e530a3f30ef973fed3be9c5063628dcf55e404679f"
+    },
+    {
+      "name": "check-ovh.py",
+      "modified_at": "2026-10-20T15:34:01.909287+00:00",
+      "sha256": "37bb072cb0cba0531e11c1ab5cf1b4eeb4f113816a4331d44bd7ffc5c4597812"
+    },
+    {
+      "name": "ovh-verification.json",
+      "modified_at": "2026-10-20T15:34:19.133486+00:00",
+      "sha256": "7e33f64796144ae07bf2820cf7f49292f5c28e97560c663446375ae5a5ad4e69"
+    }
+  ],
+  "new_candidate_ACK": false,
+  "reason": "Only original ACK for f630067 with UTC end 17:06; no ACK for 95347ef or migration 20261020190000",
+  "own_request_is_not_ACK": true
+}

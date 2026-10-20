@@ -1,0 +1,634 @@
+{
+  "summary": {
+    "changed_count": 89,
+    "affected_count": 0,
+    "changed_files": 3,
+    "risk_level": "low"
+  },
+  "changed_symbols": [
+    {
+      "id": "TypeAlias:src/app/dashboard/signals/page.tsx:FilterFreshness",
+      "name": "FilterFreshness",
+      "type": "TypeAlias",
+      "filePath": "src/app/dashboard/signals/page.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Interface:src/app/dashboard/signals/page.tsx:SignalsSnapshot",
+      "name": "SignalsSnapshot",
+      "type": "Interface",
+      "filePath": "src/app/dashboard/signals/page.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/dashboard/signals/page.tsx:SignalsSnapshot.receivedAt",
+      "name": "receivedAt",
+      "type": "Property",
+      "filePath": "src/app/dashboard/signals/page.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/dashboard/signals/page.tsx:SignalsSnapshot.rejected",
+      "name": "rejected",
+      "type": "Property",
+      "filePath": "src/app/dashboard/signals/page.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/dashboard/signals/page.tsx:SignalsSnapshot.signals",
+      "name": "signals",
+      "type": "Property",
+      "filePath": "src/app/dashboard/signals/page.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/app/dashboard/signals/page.tsx:directionConfig",
+      "name": "directionConfig",
+      "type": "Const",
+      "filePath": "src/app/dashboard/signals/page.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/app/dashboard/signals/page.tsx:freshnessConfig",
+      "name": "freshnessConfig",
+      "type": "Const",
+      "filePath": "src/app/dashboard/signals/page.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/app/dashboard/signals/page.tsx:agentLabels",
+      "name": "agentLabels",
+      "type": "Const",
+      "filePath": "src/app/dashboard/signals/page.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/dashboard/signals/page.tsx:agentLabels.defi",
+      "name": "defi",
+      "type": "Property",
+      "filePath": "src/app/dashboard/signals/page.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/dashboard/signals/page.tsx:agentLabels.macro",
+      "name": "macro",
+      "type": "Property",
+      "filePath": "src/app/dashboard/signals/page.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/dashboard/signals/page.tsx:agentLabels.market_data",
+      "name": "market_data",
+      "type": "Property",
+      "filePath": "src/app/dashboard/signals/page.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/dashboard/signals/page.tsx:agentLabels.onchain",
+      "name": "onchain",
+      "type": "Property",
+      "filePath": "src/app/dashboard/signals/page.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/dashboard/signals/page.tsx:agentLabels.sentiment",
+      "name": "sentiment",
+      "type": "Property",
+      "filePath": "src/app/dashboard/signals/page.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/dashboard/signals/page.tsx:agentLabels.technical",
+      "name": "technical",
+      "type": "Property",
+      "filePath": "src/app/dashboard/signals/page.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/dashboard/signals/page.tsx:readError",
+      "name": "readError",
+      "type": "Function",
+      "filePath": "src/app/dashboard/signals/page.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/dashboard/signals/page.tsx:formatNumber",
+      "name": "formatNumber",
+      "type": "Function",
+      "filePath": "src/app/dashboard/signals/page.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/dashboard/signals/page.tsx:formatDate",
+      "name": "formatDate",
+      "type": "Function",
+      "filePath": "src/app/dashboard/signals/page.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/dashboard/signals/page.tsx:SignalsPage",
+      "name": "SignalsPage",
+      "type": "Function",
+      "filePath": "src/app/dashboard/signals/page.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/dashboard/signals/page.tsx:SignalsPage.loadSignals@51:2",
+      "name": "loadSignals",
+      "type": "Function",
+      "filePath": "src/app/dashboard/signals/page.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/dashboard/signals/page.tsx:SignalsPage.filtered@79:2",
+      "name": "filtered",
+      "type": "Function",
+      "filePath": "src/app/dashboard/signals/page.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/app/dashboard/signals/signal-contract.ts:PUBLIC_AGENT_NAMES",
+      "name": "PUBLIC_AGENT_NAMES",
+      "type": "Const",
+      "filePath": "src/app/dashboard/signals/signal-contract.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "TypeAlias:src/app/dashboard/signals/signal-contract.ts:PublicAgentName",
+      "name": "PublicAgentName",
+      "type": "TypeAlias",
+      "filePath": "src/app/dashboard/signals/signal-contract.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "TypeAlias:src/app/dashboard/signals/signal-contract.ts:SignalDirection",
+      "name": "SignalDirection",
+      "type": "TypeAlias",
+      "filePath": "src/app/dashboard/signals/signal-contract.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "TypeAlias:src/app/dashboard/signals/signal-contract.ts:SignalFreshness",
+      "name": "SignalFreshness",
+      "type": "TypeAlias",
+      "filePath": "src/app/dashboard/signals/signal-contract.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Interface:src/app/dashboard/signals/signal-contract.ts:DisplayAgentObservation",
+      "name": "DisplayAgentObservation",
+      "type": "Interface",
+      "filePath": "src/app/dashboard/signals/signal-contract.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/dashboard/signals/signal-contract.ts:DisplayAgentObservation.agent",
+      "name": "agent",
+      "type": "Property",
+      "filePath": "src/app/dashboard/signals/signal-contract.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/dashboard/signals/signal-contract.ts:DisplayAgentObservation.direction",
+      "name": "direction",
+      "type": "Property",
+      "filePath": "src/app/dashboard/signals/signal-contract.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/dashboard/signals/signal-contract.ts:DisplayAgentObservation.confidence",
+      "name": "confidence",
+      "type": "Property",
+      "filePath": "src/app/dashboard/signals/signal-contract.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/dashboard/signals/signal-contract.ts:DisplayAgentObservation.reasoning",
+      "name": "reasoning",
+      "type": "Property",
+      "filePath": "src/app/dashboard/signals/signal-contract.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Interface:src/app/dashboard/signals/signal-contract.ts:DisplaySignal",
+      "name": "DisplaySignal",
+      "type": "Interface",
+      "filePath": "src/app/dashboard/signals/signal-contract.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/dashboard/signals/signal-contract.ts:DisplaySignal.id",
+      "name": "id",
+      "type": "Property",
+      "filePath": "src/app/dashboard/signals/signal-contract.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/dashboard/signals/signal-contract.ts:DisplaySignal.pair",
+      "name": "pair",
+      "type": "Property",
+      "filePath": "src/app/dashboard/signals/signal-contract.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/dashboard/signals/signal-contract.ts:DisplaySignal.exchange",
+      "name": "exchange",
+      "type": "Property",
+      "filePath": "src/app/dashboard/signals/signal-contract.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/dashboard/signals/signal-contract.ts:DisplaySignal.direction",
+      "name": "direction",
+      "type": "Property",
+      "filePath": "src/app/dashboard/signals/signal-contract.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/dashboard/signals/signal-contract.ts:DisplaySignal.strength",
+      "name": "strength",
+      "type": "Property",
+      "filePath": "src/app/dashboard/signals/signal-contract.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/dashboard/signals/signal-contract.ts:DisplaySignal.compositeScore",
+      "name": "compositeScore",
+      "type": "Property",
+      "filePath": "src/app/dashboard/signals/signal-contract.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/dashboard/signals/signal-contract.ts:DisplaySignal.entryPrice",
+      "name": "entryPrice",
+      "type": "Property",
+      "filePath": "src/app/dashboard/signals/signal-contract.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/dashboard/signals/signal-contract.ts:DisplaySignal.stopLoss",
+      "name": "stopLoss",
+      "type": "Property",
+      "filePath": "src/app/dashboard/signals/signal-contract.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/dashboard/signals/signal-contract.ts:DisplaySignal.takeProfit",
+      "name": "takeProfit",
+      "type": "Property",
+      "filePath": "src/app/dashboard/signals/signal-contract.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/dashboard/signals/signal-contract.ts:DisplaySignal.riskRewardRatio",
+      "name": "riskRewardRatio",
+      "type": "Property",
+      "filePath": "src/app/dashboard/signals/signal-contract.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/dashboard/signals/signal-contract.ts:DisplaySignal.confidence",
+      "name": "confidence",
+      "type": "Property",
+      "filePath": "src/app/dashboard/signals/signal-contract.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/dashboard/signals/signal-contract.ts:DisplaySignal.timeframe",
+      "name": "timeframe",
+      "type": "Property",
+      "filePath": "src/app/dashboard/signals/signal-contract.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/dashboard/signals/signal-contract.ts:DisplaySignal.strategy",
+      "name": "strategy",
+      "type": "Property",
+      "filePath": "src/app/dashboard/signals/signal-contract.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/dashboard/signals/signal-contract.ts:DisplaySignal.reasoning",
+      "name": "reasoning",
+      "type": "Property",
+      "filePath": "src/app/dashboard/signals/signal-contract.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/dashboard/signals/signal-contract.ts:DisplaySignal.freshness",
+      "name": "freshness",
+      "type": "Property",
+      "filePath": "src/app/dashboard/signals/signal-contract.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/dashboard/signals/signal-contract.ts:DisplaySignal.agents",
+      "name": "agents",
+      "type": "Property",
+      "filePath": "src/app/dashboard/signals/signal-contract.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/dashboard/signals/signal-contract.ts:DisplaySignal.createdAt",
+      "name": "createdAt",
+      "type": "Property",
+      "filePath": "src/app/dashboard/signals/signal-contract.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/dashboard/signals/signal-contract.ts:DisplaySignal.expiresAt",
+      "name": "expiresAt",
+      "type": "Property",
+      "filePath": "src/app/dashboard/signals/signal-contract.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Interface:src/app/dashboard/signals/signal-contract.ts:ParsedSignalsPayload",
+      "name": "ParsedSignalsPayload",
+      "type": "Interface",
+      "filePath": "src/app/dashboard/signals/signal-contract.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/dashboard/signals/signal-contract.ts:ParsedSignalsPayload.signals",
+      "name": "signals",
+      "type": "Property",
+      "filePath": "src/app/dashboard/signals/signal-contract.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/dashboard/signals/signal-contract.ts:ParsedSignalsPayload.rejected",
+      "name": "rejected",
+      "type": "Property",
+      "filePath": "src/app/dashboard/signals/signal-contract.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "TypeAlias:src/app/dashboard/signals/signal-contract.ts:UnknownRecord",
+      "name": "UnknownRecord",
+      "type": "TypeAlias",
+      "filePath": "src/app/dashboard/signals/signal-contract.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/dashboard/signals/signal-contract.ts:isRecord",
+      "name": "isRecord",
+      "type": "Function",
+      "filePath": "src/app/dashboard/signals/signal-contract.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/dashboard/signals/signal-contract.ts:finiteNumber",
+      "name": "finiteNumber",
+      "type": "Function",
+      "filePath": "src/app/dashboard/signals/signal-contract.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/dashboard/signals/signal-contract.ts:boundedText",
+      "name": "boundedText",
+      "type": "Function",
+      "filePath": "src/app/dashboard/signals/signal-contract.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/dashboard/signals/signal-contract.ts:isoDate",
+      "name": "isoDate",
+      "type": "Function",
+      "filePath": "src/app/dashboard/signals/signal-contract.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/dashboard/signals/signal-contract.ts:direction",
+      "name": "direction",
+      "type": "Function",
+      "filePath": "src/app/dashboard/signals/signal-contract.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/dashboard/signals/signal-contract.ts:percentage",
+      "name": "percentage",
+      "type": "Function",
+      "filePath": "src/app/dashboard/signals/signal-contract.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/dashboard/signals/signal-contract.ts:parseAgents",
+      "name": "parseAgents",
+      "type": "Function",
+      "filePath": "src/app/dashboard/signals/signal-contract.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/dashboard/signals/signal-contract.ts:parseSignal",
+      "name": "parseSignal",
+      "type": "Function",
+      "filePath": "src/app/dashboard/signals/signal-contract.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/dashboard/signals/signal-contract.ts:parseSignal.id@132:4",
+      "name": "id",
+      "type": "Property",
+      "filePath": "src/app/dashboard/signals/signal-contract.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/dashboard/signals/signal-contract.ts:parseSignal.pair@133:4",
+      "name": "pair",
+      "type": "Property",
+      "filePath": "src/app/dashboard/signals/signal-contract.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/dashboard/signals/signal-contract.ts:parseSignal.exchange@134:4",
+      "name": "exchange",
+      "type": "Property",
+      "filePath": "src/app/dashboard/signals/signal-contract.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/dashboard/signals/signal-contract.ts:parseSignal.direction@135:4",
+      "name": "direction",
+      "type": "Property",
+      "filePath": "src/app/dashboard/signals/signal-contract.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/dashboard/signals/signal-contract.ts:parseSignal.strength@136:4",
+      "name": "strength",
+      "type": "Property",
+      "filePath": "src/app/dashboard/signals/signal-contract.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/dashboard/signals/signal-contract.ts:parseSignal.compositeScore@137:4",
+      "name": "compositeScore",
+      "type": "Property",
+      "filePath": "src/app/dashboard/signals/signal-contract.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/dashboard/signals/signal-contract.ts:parseSignal.entryPrice@138:4",
+      "name": "entryPrice",
+      "type": "Property",
+      "filePath": "src/app/dashboard/signals/signal-contract.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/dashboard/signals/signal-contract.ts:parseSignal.stopLoss@139:4",
+      "name": "stopLoss",
+      "type": "Property",
+      "filePath": "src/app/dashboard/signals/signal-contract.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/dashboard/signals/signal-contract.ts:parseSignal.takeProfit@140:4",
+      "name": "takeProfit",
+      "type": "Property",
+      "filePath": "src/app/dashboard/signals/signal-contract.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/dashboard/signals/signal-contract.ts:parseSignal.riskRewardRatio@141:4",
+      "name": "riskRewardRatio",
+      "type": "Property",
+      "filePath": "src/app/dashboard/signals/signal-contract.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/dashboard/signals/signal-contract.ts:parseSignal.confidence@142:4",
+      "name": "confidence",
+      "type": "Property",
+      "filePath": "src/app/dashboard/signals/signal-contract.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/dashboard/signals/signal-contract.ts:parseSignal.timeframe@143:4",
+      "name": "timeframe",
+      "type": "Property",
+      "filePath": "src/app/dashboard/signals/signal-contract.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/dashboard/signals/signal-contract.ts:parseSignal.strategy@144:4",
+      "name": "strategy",
+      "type": "Property",
+      "filePath": "src/app/dashboard/signals/signal-contract.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/dashboard/signals/signal-contract.ts:parseSignal.reasoning@145:4",
+      "name": "reasoning",
+      "type": "Property",
+      "filePath": "src/app/dashboard/signals/signal-contract.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/dashboard/signals/signal-contract.ts:parseSignal.freshness@146:4",
+      "name": "freshness",
+      "type": "Property",
+      "filePath": "src/app/dashboard/signals/signal-contract.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/dashboard/signals/signal-contract.ts:parseSignal.agents@147:4",
+      "name": "agents",
+      "type": "Property",
+      "filePath": "src/app/dashboard/signals/signal-contract.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/dashboard/signals/signal-contract.ts:parseSignal.createdAt@148:4",
+      "name": "createdAt",
+      "type": "Property",
+      "filePath": "src/app/dashboard/signals/signal-contract.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/dashboard/signals/signal-contract.ts:parseSignal.expiresAt@149:4",
+      "name": "expiresAt",
+      "type": "Property",
+      "filePath": "src/app/dashboard/signals/signal-contract.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/dashboard/signals/signal-contract.ts:parseSignalsPayload",
+      "name": "parseSignalsPayload",
+      "type": "Function",
+      "filePath": "src/app/dashboard/signals/signal-contract.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/dashboard/signals/signal-contract.ts:parseSignalsPayload.rejected@165:20",
+      "name": "rejected",
+      "type": "Property",
+      "filePath": "src/app/dashboard/signals/signal-contract.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/dashboard/signals/signal-contract.ts:parseSignalsPayload.signals@165:11",
+      "name": "signals",
+      "type": "Property",
+      "filePath": "src/app/dashboard/signals/signal-contract.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/app/dashboard/signals/signals-ui.test.tsx:root",
+      "name": "root",
+      "type": "Const",
+      "filePath": "src/app/dashboard/signals/signals-ui.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/app/dashboard/signals/signals-ui.test.tsx:container",
+      "name": "container",
+      "type": "Const",
+      "filePath": "src/app/dashboard/signals/signals-ui.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/app/dashboard/signals/signals-ui.test.tsx:network",
+      "name": "network",
+      "type": "Const",
+      "filePath": "src/app/dashboard/signals/signals-ui.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/dashboard/signals/signals-ui.test.tsx:reply",
+      "name": "reply",
+      "type": "Function",
+      "filePath": "src/app/dashboard/signals/signals-ui.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/dashboard/signals/signals-ui.test.tsx:reply.json@9:93",
+      "name": "json",
+      "type": "Function",
+      "filePath": "src/app/dashboard/signals/signals-ui.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/dashboard/signals/signals-ui.test.tsx:signal",
+      "name": "signal",
+      "type": "Function",
+      "filePath": "src/app/dashboard/signals/signals-ui.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/dashboard/signals/signals-ui.test.tsx:mount",
+      "name": "mount",
+      "type": "Function",
+      "filePath": "src/app/dashboard/signals/signals-ui.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/dashboard/signals/signals-ui.test.tsx:click",
+      "name": "click",
+      "type": "Function",
+      "filePath": "src/app/dashboard/signals/signals-ui.test.tsx",
+      "change_type": "touched"
+    }
+  ],
+  "affected_processes": []
+}

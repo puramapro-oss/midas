@@ -1,0 +1,236 @@
+{
+  "checked_at": "2026-10-20T18:22:04.636029+00:00",
+  "target_head": "877371a4058aa26de3dcfba7595ebf5ddbebc97a",
+  "owners": [
+    {
+      "owner": "MIDAS_T07",
+      "worktree": "/Users/matissdornier/purama/midas/.worktrees/midas-t7-ui-20261012",
+      "head": "cdb87c2301f2acfae87fb51dfaf8744274cfed6d",
+      "uncommitted_paths": 0,
+      "base": "316a07070bafbc55a72fcd2745862595d73cbbb5",
+      "source_files": [
+        {
+          "path": "src/app/dashboard/alerts/CreateAlertModal.tsx",
+          "kind": "product",
+          "owner_git_blob": "65d0da0ea401a597706b66f0b5370e3e941ffc1c",
+          "owner_sha256": "c801d0131b249d2834e1bce587b73b384fd6a89c6ceb4c3a8b20c11dcbe92e25",
+          "target_matches_base": true,
+          "target_already_contains_owner": false,
+          "target_sha256": "5f77dac5fac37b900436624ca94f184b524465a02646e8451ed6864b5c1979a8",
+          "owner_file_matches_commit": true
+        },
+        {
+          "path": "src/app/dashboard/alerts/alerts-ui.test.tsx",
+          "kind": "test",
+          "owner_git_blob": "946d5a6fa4890ceb38cc4bcd1b17a267e8f91625",
+          "owner_sha256": "454d68a2fe871b4bebe44d767c802615658d5d86638a4e19de03a2e48d9d0022",
+          "target_matches_base": true,
+          "target_already_contains_owner": false,
+          "target_sha256": null,
+          "owner_file_matches_commit": true
+        },
+        {
+          "path": "src/app/dashboard/alerts/page.tsx",
+          "kind": "product",
+          "owner_git_blob": "3ff82377af04362c81d7f4ea29b88911df41994a",
+          "owner_sha256": "69025257f5bde839b7e6cb9610f37aef873ae9076e6e505925fe4fe7aaa5427d",
+          "target_matches_base": true,
+          "target_already_contains_owner": false,
+          "target_sha256": "905711fbc584c906a55e7f01d3438de97b5f869baf9e63f6960512157c99ac5c",
+          "owner_file_matches_commit": true
+        },
+        {
+          "path": "src/app/dashboard/signals/page.tsx",
+          "kind": "product",
+          "owner_git_blob": "aefd488d05ecfe6bf27bbb9639148ae4a1faa6af",
+          "owner_sha256": "31ee108f0e881dae7c8ac5240b5d0a2a1c3d3e618576fefb3e85ae1614575222",
+          "target_matches_base": true,
+          "target_already_contains_owner": false,
+          "target_sha256": "c1efd407094e11360bb5f6dce8a101906d5120eb2f3b322e6226c479d06c3a99",
+          "owner_file_matches_commit": true
+        },
+        {
+          "path": "src/app/dashboard/signals/signal-contract.ts",
+          "kind": "product",
+          "owner_git_blob": "8d5739d57dcd7f827e6bf5910290cd26dff75d2e",
+          "owner_sha256": "4a8780f681fa48a065d52b024d7c4c4ec77c2c87e45675e67ad959cb92a93750",
+          "target_matches_base": true,
+          "target_already_contains_owner": false,
+          "target_sha256": null,
+          "owner_file_matches_commit": true
+        },
+        {
+          "path": "src/app/dashboard/signals/signals-ui.test.tsx",
+          "kind": "test",
+          "owner_git_blob": "2261a42b6e6ce16fefbb78afc740324cb7a17ca1",
+          "owner_sha256": "fbfa3dd225d70d778cd690ef93892a3c0bdec3664691f422262b98e0052920a6",
+          "target_matches_base": true,
+          "target_already_contains_owner": false,
+          "target_sha256": null,
+          "owner_file_matches_commit": true
+        }
+      ],
+      "excluded_bookkeeping": [
+        "BATON.md",
+        "audits/midas-t07-interface-final-20261020/README.md",
+        "audits/midas-t07-personal-ui-20261020/README.md",
+        "task_plan.md"
+      ]
+    },
+    {
+      "owner": "MIDAS_T08",
+      "worktree": "/Users/matissdornier/purama/midas/.worktrees/midas-t08-clients-api-cloud-20261020",
+      "head": "02db0c108d078a4483a9814e8f9bb3fb21e99c82",
+      "uncommitted_paths": 0,
+      "base": "316a07070bafbc55a72fcd2745862595d73cbbb5",
+      "source_files": [
+        {
+          "path": "docs/CLIENTS-API.md",
+          "kind": "doc",
+          "owner_git_blob": "23795840cdfa1c995a7730c49732c174860a43be",
+          "owner_sha256": "77b43c6ed5fa812a3ff0b71acea2fca677009c350e9d2086df69f6ae64ab4d59",
+          "target_matches_base": true,
+          "target_already_contains_owner": false,
+          "target_sha256": null,
+          "owner_file_matches_commit": true
+        },
+        {
+          "path": "src/app/api/internal/stripe-fulfillment/route.ts",
+          "kind": "product",
+          "owner_git_blob": "e272782922c9993c77b8c811917ca371474ceea4",
+          "owner_sha256": "fa7d4ad9a27979113ffd173945edc1719e5782b342fc9b436feb513cdafdd0a9",
+          "target_matches_base": true,
+          "target_already_contains_owner": false,
+          "target_sha256": "c5b5a0c6953fb564f1f6a268782d9410c5b0e363654c7beee408b111271bc450",
+          "owner_file_matches_commit": true
+        },
+        {
+          "path": "src/app/api/stripe/checkout/availability.test.tsx",
+          "kind": "test",
+          "owner_git_blob": "c5fe43f2dc03943b78bf5177117cf1d9b62f7bb2",
+          "owner_sha256": "ecaa08c98e572302a5574b27bd9bf48647f7fd6ad14c8f20b2b0ac97e2c18f64",
+          "target_matches_base": true,
+          "target_already_contains_owner": false,
+          "target_sha256": "4f6bbceb5157089ea1eb1fc230279e9833ac910a819244eff1d6ffdf00bd5b60",
+          "owner_file_matches_commit": true
+        },
+        {
+          "path": "src/app/api/stripe/checkout/route.ts",
+          "kind": "product",
+          "owner_git_blob": "e379b23d0a4ece94b9f9a0131cb09537e0e0ad1b",
+          "owner_sha256": "a08cad7c441796b1cd53c6d337b690fe1f7a226eba4a200962bfae72de193cfe",
+          "target_matches_base": true,
+          "target_already_contains_owner": false,
+          "target_sha256": "5469ed11fb3099e962ede9ef5f7298ff674d26d1f9855f3a2ac29f5c7b1f0444",
+          "owner_file_matches_commit": true
+        },
+        {
+          "path": "src/app/api/stripe/webhook/route.ts",
+          "kind": "product",
+          "owner_git_blob": "369ae4f720382717c8f1d0e141be9273563643b9",
+          "owner_sha256": "95a0ce2cd4e7ad6182a6d32d51dfcba3e3f62d311e6b78661a4b6964fa73d4a5",
+          "target_matches_base": true,
+          "target_already_contains_owner": false,
+          "target_sha256": "a7d1d2594a9b72a309ead3319075f9150ea69d0f65d9aa140c73c1cb1311b917",
+          "owner_file_matches_commit": true
+        },
+        {
+          "path": "src/app/subscribe/SubscribeClient.tsx",
+          "kind": "product",
+          "owner_git_blob": "2cd87d475f56c9593c17cc996d9a2faaf9d038e2",
+          "owner_sha256": "bfa33cd35c24ae9aa5d28862f5e203498ba24e1cdaeae22b185f4d2db93fae8c",
+          "target_matches_base": true,
+          "target_already_contains_owner": false,
+          "target_sha256": "f36d7c67aa34cb6faa0e69867772a5d34b457c1e80d31f7d9f7366dbafb9d0e8",
+          "owner_file_matches_commit": true
+        },
+        {
+          "path": "src/components/landing/Pricing.tsx",
+          "kind": "product",
+          "owner_git_blob": "7181c49bc86a2da8de9689e03b78727d4d42048b",
+          "owner_sha256": "41efb999877e54907c22e9b33a8373b5f656a54e5b119c2b09914c836508b6c0",
+          "target_matches_base": true,
+          "target_already_contains_owner": false,
+          "target_sha256": "7788b265a4defc9baa0ab46a6c3c4a2cfc931d9ef4cdbab1b02d81191735adc6",
+          "owner_file_matches_commit": true
+        },
+        {
+          "path": "src/components/shared/UpgradePrompt.tsx",
+          "kind": "product",
+          "owner_git_blob": "b784494a49a856ee80e6b085df4cc7b808b7db74",
+          "owner_sha256": "d7af602a432545c48a0e17e2c1d91286f43bdf8c17415bc22107c20c2ddc2c6f",
+          "target_matches_base": true,
+          "target_already_contains_owner": false,
+          "target_sha256": "7c3a87c40f7b474d4931d4ba7b4c37ceebd0ee2234ee2edafd2195d1ed1c34a4",
+          "owner_file_matches_commit": true
+        },
+        {
+          "path": "src/lib/security/webhook-boundaries.test.ts",
+          "kind": "test",
+          "owner_git_blob": "ad1b9eb08930a10a71b8cb515fab3d2399ca54d4",
+          "owner_sha256": "564cf734fda26d0c69ee038aa9922b383c23dd7ad4aee9b4311823599892489b",
+          "target_matches_base": true,
+          "target_already_contains_owner": false,
+          "target_sha256": "24b27cb5ed77ec7e4bc36a6d1e8799fc2aa6e34b24deec74bd9d49980f2156a0",
+          "owner_file_matches_commit": true
+        },
+        {
+          "path": "src/lib/stripe/checkout-idempotency.test.ts",
+          "kind": "test",
+          "owner_git_blob": "7d52b8a21fe6520024d1f49026d7765dd63e1370",
+          "owner_sha256": "f9fe9f4111fabbaff67d2ae90098f5c15b78142c640d8c257429c53ab34b2351",
+          "target_matches_base": true,
+          "target_already_contains_owner": false,
+          "target_sha256": null,
+          "owner_file_matches_commit": true
+        },
+        {
+          "path": "src/lib/stripe/checkout-idempotency.ts",
+          "kind": "product",
+          "owner_git_blob": "27de3e5f12cb51865c53bea9a21148f6ea74fb11",
+          "owner_sha256": "0dce3f618fd89ae8d64638645da40f0e3bf3d8ea2c0de0e1ca495ac0a909b487",
+          "target_matches_base": true,
+          "target_already_contains_owner": false,
+          "target_sha256": null,
+          "owner_file_matches_commit": true
+        },
+        {
+          "path": "src/lib/stripe/webhook-ledger.test.ts",
+          "kind": "test",
+          "owner_git_blob": "91a889def4339f74f3c545ace5a991a29b944e11",
+          "owner_sha256": "b6390952d04af823e1314cd3fac69e40e7ecfe3978356d2867afff3956c0dca6",
+          "target_matches_base": true,
+          "target_already_contains_owner": false,
+          "target_sha256": null,
+          "owner_file_matches_commit": true
+        },
+        {
+          "path": "src/lib/stripe/webhook-ledger.ts",
+          "kind": "product",
+          "owner_git_blob": "b34c888cf2ea6c162d33a23b381af86f4a4e908e",
+          "owner_sha256": "e5d877033a0c87fda1355df54e281ac3b6d2d8fc5280faf6231e1c734b1c282f",
+          "target_matches_base": true,
+          "target_already_contains_owner": false,
+          "target_sha256": null,
+          "owner_file_matches_commit": true
+        },
+        {
+          "path": "supabase/migrations/20261020170000_stripe_webhook_ledger.sql",
+          "kind": "migration",
+          "owner_git_blob": "a2da2f49c2e264cfc172c1f7fa8d29dc6d710f71",
+          "owner_sha256": "a069c872885098168f24ea78fd6e582819062393126451eee41f78e2b602d09f",
+          "target_matches_base": true,
+          "target_already_contains_owner": false,
+          "target_sha256": null,
+          "owner_file_matches_commit": true
+        }
+      ],
+      "excluded_bookkeeping": [
+        "BATON.md",
+        "audits/midas-t08-clients-api-cloud-20261020/REPORT.md",
+        "task_plan.md"
+      ]
+    }
+  ],
+  "integration_executed": false
+}

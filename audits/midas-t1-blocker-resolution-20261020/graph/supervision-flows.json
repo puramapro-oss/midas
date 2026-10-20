@@ -1,0 +1,162 @@
+{
+  "processes": [],
+  "process_symbols": [],
+  "definitions": [
+    {
+      "id": "Const:audits/midas-t1-postdeploy-blockers-20261020/supervision-contract.test.mjs:receipt",
+      "name": "receipt",
+      "filePath": "audits/midas-t1-postdeploy-blockers-20261020/supervision-contract.test.mjs",
+      "startLine": 16,
+      "endLine": 24
+    },
+    {
+      "id": "Property:audits/midas-t1-postdeploy-blockers-20261020/supervision-contract.test.mjs:receipt.services",
+      "name": "services",
+      "filePath": "audits/midas-t1-postdeploy-blockers-20261020/supervision-contract.test.mjs",
+      "startLine": 18,
+      "endLine": 18
+    },
+    {
+      "id": "File:audits/midas-t1-postdeploy-blockers-20261020/supervision-contract.test.mjs",
+      "name": "supervision-contract.test.mjs",
+      "filePath": "audits/midas-t1-postdeploy-blockers-20261020/supervision-contract.test.mjs"
+    },
+    {
+      "id": "Variable:audits/midas-t1-coordinated-deploy-20261020/deploy.py:TARGETS",
+      "name": "TARGETS",
+      "filePath": "audits/midas-t1-coordinated-deploy-20261020/deploy.py",
+      "startLine": 21,
+      "endLine": 21
+    },
+    {
+      "id": "Function:audits/midas-t1-coordinated-deploy-20261020/deploy.py:check_runtime",
+      "name": "check_runtime",
+      "filePath": "audits/midas-t1-coordinated-deploy-20261020/deploy.py",
+      "startLine": 104,
+      "endLine": 122,
+      "module": "Midas-t1-coordinated-deploy-20261020"
+    },
+    {
+      "id": "File:audits/midas-t1-coordinated-deploy-20261020/deploy.py",
+      "name": "deploy.py",
+      "filePath": "audits/midas-t1-coordinated-deploy-20261020/deploy.py"
+    },
+    {
+      "id": "Property:src/stores/alert-store.ts:AlertState.alerts",
+      "name": "alerts",
+      "filePath": "src/stores/alert-store.ts",
+      "startLine": 18,
+      "endLine": 18
+    },
+    {
+      "id": "Property:src/stores/alert-store.ts:AlertState.setAlerts",
+      "name": "setAlerts",
+      "filePath": "src/stores/alert-store.ts",
+      "startLine": 20,
+      "endLine": 20
+    },
+    {
+      "id": "Property:src/stores/alert-store.ts:AlertState.addAlert",
+      "name": "addAlert",
+      "filePath": "src/stores/alert-store.ts",
+      "startLine": 21,
+      "endLine": 21
+    },
+    {
+      "id": "Function:audits/midas-t1-metaapi-catalog-20261020/reload-runtime.py:healthy",
+      "name": "healthy",
+      "filePath": "audits/midas-t1-metaapi-catalog-20261020/reload-runtime.py",
+      "startLine": 34,
+      "endLine": 42,
+      "module": "Midas-t1-metaapi-catalog-20261020"
+    },
+    {
+      "id": "Variable:audits/midas-t1-metaapi-catalog-20261020/reload-runtime.py:runtime",
+      "name": "runtime",
+      "filePath": "audits/midas-t1-metaapi-catalog-20261020/reload-runtime.py",
+      "startLine": 46,
+      "endLine": 46
+    },
+    {
+      "id": "File:audits/midas-t1-metaapi-catalog-20261020/reload-runtime.py",
+      "name": "reload-runtime.py",
+      "filePath": "audits/midas-t1-metaapi-catalog-20261020/reload-runtime.py"
+    },
+    {
+      "id": "Property:audits/midas-t6-20261012/consumer-c01-c02-verification-20261014/snapshot/src/lib/agents/agent-bus.ts:AgentSignal.agent",
+      "name": "agent",
+      "filePath": "audits/midas-t6-20261012/consumer-c01-c02-verification-20261014/snapshot/src/lib/agents/agent-bus.ts",
+      "startLine": 33,
+      "endLine": 33
+    },
+    {
+      "id": "Function:audits/midas-t6-20261012/consumer-c01-c02-verification-20261014/snapshot/src/lib/agents/agent-bus.ts:publicSignal",
+      "name": "publicSignal",
+      "filePath": "audits/midas-t6-20261012/consumer-c01-c02-verification-20261014/snapshot/src/lib/agents/agent-bus.ts",
+      "startLine": 83,
+      "endLine": 113,
+      "module": "Agents"
+    },
+    {
+      "id": "Function:audits/midas-t6-20261012/consumer-c01-c02-verification-20261014/snapshot/src/lib/agents/agent-bus.ts:readRecentSignals",
+      "name": "readRecentSignals",
+      "filePath": "audits/midas-t6-20261012/consumer-c01-c02-verification-20261014/snapshot/src/lib/agents/agent-bus.ts",
+      "startLine": 147,
+      "endLine": 160,
+      "module": "Agents"
+    },
+    {
+      "id": "Property:src/lib/agents/agent-bus.ts:AgentSignal.agent",
+      "name": "agent",
+      "filePath": "src/lib/agents/agent-bus.ts",
+      "startLine": 33,
+      "endLine": 33
+    },
+    {
+      "id": "Function:src/lib/agents/agent-bus.ts:publicSignal",
+      "name": "publicSignal",
+      "filePath": "src/lib/agents/agent-bus.ts",
+      "startLine": 83,
+      "endLine": 113,
+      "module": "Agents"
+    },
+    {
+      "id": "Function:src/lib/agents/agent-bus.ts:readRecentSignals",
+      "name": "readRecentSignals",
+      "filePath": "src/lib/agents/agent-bus.ts",
+      "startLine": 147,
+      "endLine": 160,
+      "module": "Agents"
+    },
+    {
+      "id": "Function:deploy/ovh/metaapi-token-maintenance.py:install_candidate",
+      "name": "install_candidate",
+      "filePath": "deploy/ovh/metaapi-token-maintenance.py",
+      "startLine": 313,
+      "endLine": 337,
+      "module": "Ovh"
+    },
+    {
+      "id": "Function:deploy/ovh/metaapi-token-maintenance.py:rollback_token",
+      "name": "rollback_token",
+      "filePath": "deploy/ovh/metaapi-token-maintenance.py",
+      "startLine": 340,
+      "endLine": 350,
+      "module": "Ovh"
+    }
+  ],
+  "timing": {
+    "vector": 2.6,
+    "bm25": 168.3,
+    "merge": 0.1,
+    "symbol_lookup": 12.8,
+    "ranking": 0,
+    "formatting": 0,
+    "wall": 181.8
+  },
+  "staleness": {
+    "status": "behind",
+    "commitsBehind": 2,
+    "hint": "⚠️ Index is 2 commits behind HEAD. Run analyze tool to update."
+  }
+}

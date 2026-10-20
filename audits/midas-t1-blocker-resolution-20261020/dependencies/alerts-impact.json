@@ -1,0 +1,107 @@
+{
+  "AlertsPage": {
+    "target": {
+      "id": "Function:src/app/dashboard/alerts/page.tsx:AlertsPage",
+      "name": "AlertsPage",
+      "type": "Function",
+      "filePath": "src/app/dashboard/alerts/page.tsx"
+    },
+    "direction": "upstream",
+    "impactedCount": 0,
+    "risk": "UNKNOWN",
+    "riskSharedAxes": "UNKNOWN",
+    "riskScale": {
+      "comparableAcrossKinds": true,
+      "unusedAxes": []
+    },
+    "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe.",
+    "epistemic": "exact",
+    "summary": {
+      "direct": 0,
+      "processes_affected": 0,
+      "modules_affected": 0
+    },
+    "byDepthCounts": {},
+    "affected_processes": [],
+    "affected_modules": [],
+    "byDepth": {},
+    "staleness": {
+      "status": "behind",
+      "commitsBehind": 2,
+      "hint": "⚠️ Index is 2 commits behind HEAD. Run analyze tool to update."
+    }
+  },
+  "CreateAlertModal": {
+    "target": {
+      "id": "Function:src/app/dashboard/alerts/CreateAlertModal.tsx:CreateAlertModal",
+      "name": "CreateAlertModal",
+      "type": "Function",
+      "filePath": "src/app/dashboard/alerts/CreateAlertModal.tsx"
+    },
+    "direction": "upstream",
+    "impactedCount": 1,
+    "risk": "LOW",
+    "riskSharedAxes": "LOW",
+    "riskScale": {
+      "comparableAcrossKinds": true,
+      "unusedAxes": []
+    },
+    "epistemic": "exact",
+    "summary": {
+      "direct": 1,
+      "processes_affected": 1,
+      "modules_affected": 1
+    },
+    "byDepthCounts": {
+      "1": 1
+    },
+    "affected_processes": [
+      {
+        "name": "AlertsPage",
+        "type": "Function",
+        "filePath": "src/app/dashboard/alerts/page.tsx",
+        "affected_process_count": 2,
+        "total_hits": 2,
+        "earliest_broken_step": 1
+      }
+    ],
+    "affected_modules": [
+      {
+        "name": "Alerts",
+        "hits": 1,
+        "impact": "direct"
+      }
+    ],
+    "byDepth": {
+      "1": [
+        {
+          "depth": 1,
+          "id": "Function:src/app/dashboard/alerts/page.tsx:AlertsPage",
+          "name": "AlertsPage",
+          "filePath": "src/app/dashboard/alerts/page.tsx",
+          "relationType": "CALLS",
+          "confidence": 0.85,
+          "processes": [
+            {
+              "id": "proc_184_alertspage",
+              "label": "AlertsPage → Cn",
+              "processType": "cross_community",
+              "step": 1
+            },
+            {
+              "id": "proc_103_alertspage",
+              "label": "AlertsPage → UseModalA11y",
+              "processType": "cross_community",
+              "step": 1
+            }
+          ]
+        }
+      ]
+    },
+    "staleness": {
+      "status": "behind",
+      "commitsBehind": 2,
+      "hint": "⚠️ Index is 2 commits behind HEAD. Run analyze tool to update."
+    }
+  }
+}

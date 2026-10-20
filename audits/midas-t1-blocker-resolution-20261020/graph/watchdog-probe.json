@@ -1,0 +1,36 @@
+{
+  "status": "found",
+  "symbol": {
+    "uid": "Function:deploy/ovh/watchdog.mjs:probe",
+    "name": "probe",
+    "kind": "Function",
+    "filePath": "deploy/ovh/watchdog.mjs",
+    "startLine": 23,
+    "endLine": 36
+  },
+  "epistemic": "exact",
+  "incoming": {
+    "calls": [
+      {
+        "uid": "Function:deploy/ovh/watchdog.mjs:cycle",
+        "name": "cycle",
+        "filePath": "deploy/ovh/watchdog.mjs"
+      }
+    ]
+  },
+  "outgoing": {
+    "accesses": [
+      {
+        "uid": "Const:deploy/ovh/watchdog.mjs:timeoutMs",
+        "name": "timeoutMs",
+        "filePath": "deploy/ovh/watchdog.mjs"
+      }
+    ]
+  },
+  "processes": [],
+  "staleness": {
+    "status": "behind",
+    "commitsBehind": 2,
+    "hint": "⚠️ Index is 2 commits behind HEAD. Run analyze tool to update."
+  }
+}

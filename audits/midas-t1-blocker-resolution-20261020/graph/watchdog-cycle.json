@@ -1,0 +1,73 @@
+{
+  "status": "found",
+  "symbol": {
+    "uid": "Function:deploy/ovh/watchdog.mjs:cycle",
+    "name": "cycle",
+    "kind": "Function",
+    "filePath": "deploy/ovh/watchdog.mjs",
+    "startLine": 38,
+    "endLine": 54
+  },
+  "epistemic": "exact",
+  "incoming": {
+    "calls": [
+      {
+        "uid": "File:deploy/ovh/watchdog.mjs",
+        "name": "watchdog.mjs",
+        "filePath": "deploy/ovh/watchdog.mjs"
+      }
+    ]
+  },
+  "outgoing": {
+    "accesses": [
+      {
+        "uid": "Const:deploy/ovh/watchdog.mjs:alertOptions",
+        "name": "alertOptions",
+        "filePath": "deploy/ovh/watchdog.mjs"
+      },
+      {
+        "uid": "Const:deploy/ovh/watchdog.mjs:consecutiveFailures",
+        "name": "consecutiveFailures",
+        "filePath": "deploy/ovh/watchdog.mjs"
+      },
+      {
+        "uid": "Const:deploy/ovh/watchdog.mjs:lastDeliveredAt",
+        "name": "lastDeliveredAt",
+        "filePath": "deploy/ovh/watchdog.mjs"
+      },
+      {
+        "uid": "Const:deploy/ovh/watchdog.mjs:previousState",
+        "name": "previousState",
+        "filePath": "deploy/ovh/watchdog.mjs"
+      },
+      {
+        "uid": "Const:deploy/ovh/watchdog.mjs:previousState",
+        "name": "previousState",
+        "filePath": "deploy/ovh/watchdog.mjs"
+      }
+    ],
+    "calls": [
+      {
+        "uid": "Function:deploy/ovh/watchdog-alerts.mjs:deliverWatchdogAlert",
+        "name": "deliverWatchdogAlert",
+        "filePath": "deploy/ovh/watchdog-alerts.mjs"
+      },
+      {
+        "uid": "Function:deploy/ovh/watchdog-alerts.mjs:shouldDeliverWatchdogAlert",
+        "name": "shouldDeliverWatchdogAlert",
+        "filePath": "deploy/ovh/watchdog-alerts.mjs"
+      },
+      {
+        "uid": "Function:deploy/ovh/watchdog.mjs:probe",
+        "name": "probe",
+        "filePath": "deploy/ovh/watchdog.mjs"
+      }
+    ]
+  },
+  "processes": [],
+  "staleness": {
+    "status": "behind",
+    "commitsBehind": 2,
+    "hint": "⚠️ Index is 2 commits behind HEAD. Run analyze tool to update."
+  }
+}

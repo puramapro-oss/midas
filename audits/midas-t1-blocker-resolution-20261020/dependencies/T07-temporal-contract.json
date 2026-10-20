@@ -1,0 +1,87 @@
+{
+  "checked_at": "2026-10-20T18:21:21.324Z",
+  "owner": "MIDAS T07",
+  "head": "cdb87c2301f2acfae87fb51dfaf8744274cfed6d",
+  "source_sha256": "4a8780f681fa48a065d52b024d7c4c4ec77c2c87e45675e67ad959cb92a93750",
+  "now": "2026-10-20T18:30:00.000Z",
+  "results": [
+    {
+      "name": "future_creation",
+      "input": {
+        "id": "fixture",
+        "pair": "ETH/USD",
+        "direction": "hold",
+        "confidence": 0.5,
+        "is_active": true,
+        "created_at": "2026-10-20T18:31:00.000Z",
+        "expires_at": "2026-10-20T18:32:00.000Z"
+      },
+      "result": {
+        "signals": [
+          {
+            "id": "fixture",
+            "pair": "ETH/USD",
+            "exchange": null,
+            "direction": "HOLD",
+            "strength": null,
+            "compositeScore": null,
+            "entryPrice": null,
+            "stopLoss": null,
+            "takeProfit": null,
+            "riskRewardRatio": null,
+            "confidence": 50,
+            "timeframe": "Non précisé",
+            "strategy": null,
+            "reasoning": null,
+            "freshness": "active",
+            "agents": [],
+            "createdAt": "2026-10-20T18:31:00.000Z",
+            "expiresAt": "2026-10-20T18:32:00.000Z"
+          }
+        ],
+        "rejected": 0
+      }
+    },
+    {
+      "name": "reversed_validity_interval",
+      "input": {
+        "id": "fixture",
+        "pair": "ETH/USD",
+        "direction": "hold",
+        "confidence": 0.5,
+        "is_active": true,
+        "created_at": "2026-10-20T18:32:00.000Z",
+        "expires_at": "2026-10-20T18:31:00.000Z"
+      },
+      "result": {
+        "signals": [
+          {
+            "id": "fixture",
+            "pair": "ETH/USD",
+            "exchange": null,
+            "direction": "HOLD",
+            "strength": null,
+            "compositeScore": null,
+            "entryPrice": null,
+            "stopLoss": null,
+            "takeProfit": null,
+            "riskRewardRatio": null,
+            "confidence": 50,
+            "timeframe": "Non précisé",
+            "strategy": null,
+            "reasoning": null,
+            "freshness": "active",
+            "agents": [],
+            "createdAt": "2026-10-20T18:32:00.000Z",
+            "expiresAt": "2026-10-20T18:31:00.000Z"
+          }
+        ],
+        "rejected": 0
+      }
+    }
+  ],
+  "expected": "future creation or reversed validity interval must not be classified active",
+  "verdict": "FAIL_REPRODUCED_IN_ISOLATION",
+  "network_calls": 0,
+  "owner_files_modified": false
+}

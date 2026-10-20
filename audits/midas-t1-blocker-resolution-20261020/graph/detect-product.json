@@ -1,0 +1,1503 @@
+{
+  "summary": {
+    "changed_count": 209,
+    "affected_count": 2,
+    "changed_files": 13,
+    "risk_level": "medium"
+  },
+  "changed_symbols": [
+    {
+      "id": "Const:deploy/ovh/supervision-core.mjs:AGENT_NAMES",
+      "name": "AGENT_NAMES",
+      "type": "Const",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:deploy/ovh/supervision-core.mjs:DEFAULT_THRESHOLDS",
+      "name": "DEFAULT_THRESHOLDS",
+      "type": "Const",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:DEFAULT_THRESHOLDS.serviceLatencyWarningMs",
+      "name": "serviceLatencyWarningMs",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:DEFAULT_THRESHOLDS.providerLatencyWarningMs",
+      "name": "providerLatencyWarningMs",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:DEFAULT_THRESHOLDS.quoteFreshnessMs",
+      "name": "quoteFreshnessMs",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:DEFAULT_THRESHOLDS.agentFreshnessMs",
+      "name": "agentFreshnessMs",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:DEFAULT_THRESHOLDS.backupFreshnessMs",
+      "name": "backupFreshnessMs",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:DEFAULT_THRESHOLDS.restoreTestFreshnessMs",
+      "name": "restoreTestFreshnessMs",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:DEFAULT_THRESHOLDS.cpuWarningPercent",
+      "name": "cpuWarningPercent",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:DEFAULT_THRESHOLDS.memoryWarningPercent",
+      "name": "memoryWarningPercent",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:DEFAULT_THRESHOLDS.diskWarningPercent",
+      "name": "diskWarningPercent",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:DEFAULT_THRESHOLDS.diskCriticalPercent",
+      "name": "diskCriticalPercent",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:DEFAULT_THRESHOLDS.quotaWarningRatio",
+      "name": "quotaWarningRatio",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:DEFAULT_THRESHOLDS.costWarningRatio",
+      "name": "costWarningRatio",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:DEFAULT_THRESHOLDS.consecutiveFailureAlert",
+      "name": "consecutiveFailureAlert",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:deploy/ovh/supervision-core.mjs:VALID_STATES",
+      "name": "VALID_STATES",
+      "type": "Const",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:deploy/ovh/supervision-core.mjs:STATE_RANK",
+      "name": "STATE_RANK",
+      "type": "Const",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:STATE_RANK.degraded",
+      "name": "degraded",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:STATE_RANK.down",
+      "name": "down",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:STATE_RANK.healthy",
+      "name": "healthy",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:STATE_RANK.unknown",
+      "name": "unknown",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:deploy/ovh/supervision-core.mjs:finite",
+      "name": "finite",
+      "type": "Function",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:deploy/ovh/supervision-core.mjs:iso",
+      "name": "iso",
+      "type": "Function",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:deploy/ovh/supervision-core.mjs:ageMs",
+      "name": "ageMs",
+      "type": "Function",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:deploy/ovh/supervision-core.mjs:ratio",
+      "name": "ratio",
+      "type": "Function",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:deploy/ovh/supervision-core.mjs:state",
+      "name": "state",
+      "type": "Function",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:deploy/ovh/supervision-core.mjs:worstState",
+      "name": "worstState",
+      "type": "Function",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:deploy/ovh/supervision-core.mjs:issue",
+      "name": "issue",
+      "type": "Function",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:issue.component@52:25",
+      "name": "component",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:issue.id@52:11",
+      "name": "id",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:issue.reason@52:36",
+      "name": "reason",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:issue.severity@52:15",
+      "name": "severity",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:deploy/ovh/supervision-core.mjs:evaluateServices",
+      "name": "evaluateServices",
+      "type": "Function",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:evaluateServices.fn@56:55.critical@71:36",
+      "name": "critical",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:evaluateServices.fn@56:55.latencyMs@71:71",
+      "name": "latencyMs",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:evaluateServices.fn@56:55.name@71:13",
+      "name": "name",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:evaluateServices.fn@56:55.status@71:19",
+      "name": "status",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:evaluateServices.fn@56:55.checkedAt@72:27",
+      "name": "checkedAt",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:evaluateServices.fn@56:55.consecutiveFailures@72:6",
+      "name": "consecutiveFailures",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:evaluateServices.fn@56:55.reasons@72:59",
+      "name": "reasons",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:deploy/ovh/supervision-core.mjs:evaluateAgents",
+      "name": "evaluateAgents",
+      "type": "Function",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:evaluateAgents.fn@81:25.name@95:13",
+      "name": "name",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:evaluateAgents.fn@81:25.role@95:19",
+      "name": "role",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:evaluateAgents.fn@81:25.status@95:75",
+      "name": "status",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:evaluateAgents.fn@81:25.ageMs@96:40",
+      "name": "ageMs",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:evaluateAgents.fn@81:25.latencyMs@96:62",
+      "name": "latencyMs",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:evaluateAgents.fn@81:25.observedAt@96:6",
+      "name": "observedAt",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:evaluateAgents.fn@81:25.reasons@96:97",
+      "name": "reasons",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:deploy/ovh/supervision-core.mjs:evaluateProviders",
+      "name": "evaluateProviders",
+      "type": "Function",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:evaluateProviders.fn@101:57.authenticated@132:59",
+      "name": "authenticated",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:evaluateProviders.fn@101:57.configured@132:36",
+      "name": "configured",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:evaluateProviders.fn@101:57.latencyMs@132:74",
+      "name": "latencyMs",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:evaluateProviders.fn@101:57.name@132:13",
+      "name": "name",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:evaluateProviders.fn@101:57.reachable@132:48",
+      "name": "reachable",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:evaluateProviders.fn@101:57.status@132:19",
+      "name": "status",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:evaluateProviders.fn@101:57.costRatio@133:74",
+      "name": "costRatio",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:evaluateProviders.fn@101:57.quotaRatio@133:62",
+      "name": "quotaRatio",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:evaluateProviders.fn@101:57.quoteAgeMs@133:50",
+      "name": "quoteAgeMs",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:evaluateProviders.fn@101:57.quoteObservedAt@133:6",
+      "name": "quoteObservedAt",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:evaluateProviders.fn@101:57.reasons@133:85",
+      "name": "reasons",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:deploy/ovh/supervision-core.mjs:evaluateHost",
+      "name": "evaluateHost",
+      "type": "Function",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:evaluateHost.rxBytes@142:4",
+      "name": "rxBytes",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:evaluateHost.txBytes@142:45",
+      "name": "txBytes",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:evaluateHost.errors@143:4",
+      "name": "errors",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:evaluateHost.cpuPercent@156:28",
+      "name": "cpuPercent",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:evaluateHost.diskPercent@156:55",
+      "name": "diskPercent",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:evaluateHost.memoryPercent@156:40",
+      "name": "memoryPercent",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:evaluateHost.network@156:68",
+      "name": "network",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:evaluateHost.reasons@156:77",
+      "name": "reasons",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:evaluateHost.status@156:11",
+      "name": "status",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:deploy/ovh/supervision-core.mjs:evaluateBackups",
+      "name": "evaluateBackups",
+      "type": "Function",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:evaluateBackups.fn@160:59.name@169:13",
+      "name": "name",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:evaluateBackups.fn@160:59.status@169:81",
+      "name": "status",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:evaluateBackups.fn@160:59.checksumVerified@170:52",
+      "name": "checksumVerified",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:evaluateBackups.fn@160:59.createdAgeMs@170:38",
+      "name": "createdAgeMs",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:evaluateBackups.fn@160:59.createdAt@170:6",
+      "name": "createdAt",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:evaluateBackups.fn@160:59.reasons@171:64",
+      "name": "reasons",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:evaluateBackups.fn@160:59.restoreAgeMs@171:50",
+      "name": "restoreAgeMs",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:evaluateBackups.fn@160:59.restoreTestedAt@171:6",
+      "name": "restoreTestedAt",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:deploy/ovh/supervision-core.mjs:evaluateDependencies",
+      "name": "evaluateDependencies",
+      "type": "Function",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:deploy/ovh/supervision-core.mjs:buildIssues",
+      "name": "buildIssues",
+      "type": "Function",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:deploy/ovh/supervision-core.mjs:retryPlan",
+      "name": "retryPlan",
+      "type": "Function",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:deploy/ovh/supervision-core.mjs:buildSupervisionSnapshot",
+      "name": "buildSupervisionSnapshot",
+      "type": "Function",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:buildSupervisionSnapshot.services@224:4",
+      "name": "services",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:buildSupervisionSnapshot.agents@225:4",
+      "name": "agents",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:buildSupervisionSnapshot.providers@226:4",
+      "name": "providers",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:buildSupervisionSnapshot.host@227:4",
+      "name": "host",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:buildSupervisionSnapshot.backups@228:4",
+      "name": "backups",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:buildSupervisionSnapshot.dependencies@229:4",
+      "name": "dependencies",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:buildSupervisionSnapshot.degradedMode@239:65",
+      "name": "degradedMode",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:buildSupervisionSnapshot.observedAt@239:36",
+      "name": "observedAt",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:buildSupervisionSnapshot.schema@239:4",
+      "name": "schema",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:buildSupervisionSnapshot.status@239:48",
+      "name": "status",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:buildSupervisionSnapshot.automaticRestarts@240:35",
+      "name": "automaticRestarts",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:buildSupervisionSnapshot.financialActions@240:4",
+      "name": "financialActions",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:buildSupervisionSnapshot.issueFingerprint@241:22",
+      "name": "issueFingerprint",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:buildSupervisionSnapshot.issues@241:14",
+      "name": "issues",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:buildSupervisionSnapshot.nonFinancialRecovery@241:53",
+      "name": "nonFinancialRecovery",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:deploy/ovh/supervision-core.mjs:transitionAlerts",
+      "name": "transitionAlerts",
+      "type": "Function",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:deploy/ovh/supervision-core.mjs:notifyAlerts",
+      "name": "notifyAlerts",
+      "type": "Function",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:notifyAlerts.attempted@264:73",
+      "name": "attempted",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:notifyAlerts.delivered@264:87",
+      "name": "delivered",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:notifyAlerts.status@264:47",
+      "name": "status",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:notifyAlerts.attempted@268:64",
+      "name": "attempted",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:notifyAlerts.delivered@268:90",
+      "name": "delivered",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:notifyAlerts.status@268:46",
+      "name": "status",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:notifyAlerts.attempted@271:32",
+      "name": "attempted",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:notifyAlerts.delivered@271:58",
+      "name": "delivered",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:notifyAlerts.status@271:11",
+      "name": "status",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:deploy/ovh/supervision-core.mjs:executeNonFinancialRecovery",
+      "name": "executeNonFinancialRecovery",
+      "type": "Function",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:executeNonFinancialRecovery.attempted@275:73",
+      "name": "attempted",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:executeNonFinancialRecovery.completed@275:87",
+      "name": "completed",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:executeNonFinancialRecovery.receipts@275:101",
+      "name": "receipts",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:executeNonFinancialRecovery.status@275:47",
+      "name": "status",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:executeNonFinancialRecovery.attempted@284:83",
+      "name": "attempted",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:executeNonFinancialRecovery.status@284:11",
+      "name": "status",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:executeNonFinancialRecovery.completed@285:4",
+      "name": "completed",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:executeNonFinancialRecovery.receipts@285:61",
+      "name": "receipts",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:deploy/ovh/supervision-core.mjs:availabilityReport",
+      "name": "availabilityReport",
+      "type": "Function",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:availabilityReport.samples@301:37",
+      "name": "samples",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:availabilityReport.schema@301:4",
+      "name": "schema",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:availabilityReport.availabilityPercent@302:4",
+      "name": "availabilityPercent",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:availabilityReport.observabilityPercent@303:4",
+      "name": "observabilityPercent",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:availabilityReport.services@304:4",
+      "name": "services",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:deploy/ovh/supervision-core.mjs:structuredLog",
+      "name": "structuredLog",
+      "type": "Function",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:deploy/ovh/supervision-core.test.mjs:NOW",
+      "name": "NOW",
+      "type": "Const",
+      "filePath": "deploy/ovh/supervision-core.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:deploy/ovh/supervision-core.test.mjs:healthyInput",
+      "name": "healthyInput",
+      "type": "Function",
+      "filePath": "deploy/ovh/supervision-core.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.test.mjs:healthyInput.observedAt@8:4",
+      "name": "observedAt",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.test.mjs:healthyInput.services@9:4",
+      "name": "services",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.test.mjs:healthyInput.agents@10:4",
+      "name": "agents",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.test.mjs:healthyInput.providers@11:4",
+      "name": "providers",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.test.mjs:healthyInput.host@13:4",
+      "name": "host",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.test.mjs:healthyInput.backups@14:4",
+      "name": "backups",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.test.mjs:healthyInput.dependencies@15:4",
+      "name": "dependencies",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.test.mjs:healthyInput.tasks@16:4",
+      "name": "tasks",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.test.mjs:fn@89:88.fn@97:5.completed@97:48",
+      "name": "completed",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:deploy/ovh/watchdog-probe.mjs:PATHS",
+      "name": "PATHS",
+      "type": "Const",
+      "filePath": "deploy/ovh/watchdog-probe.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:deploy/ovh/watchdog-probe.mjs:MAX_BODY_BYTES",
+      "name": "MAX_BODY_BYTES",
+      "type": "Const",
+      "filePath": "deploy/ovh/watchdog-probe.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:deploy/ovh/watchdog-probe.mjs:MAX_AGE_MS",
+      "name": "MAX_AGE_MS",
+      "type": "Const",
+      "filePath": "deploy/ovh/watchdog-probe.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:deploy/ovh/watchdog-probe.mjs:count",
+      "name": "count",
+      "type": "Function",
+      "filePath": "deploy/ovh/watchdog-probe.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:deploy/ovh/watchdog-probe.mjs:fresh",
+      "name": "fresh",
+      "type": "Function",
+      "filePath": "deploy/ovh/watchdog-probe.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:deploy/ovh/watchdog-probe.mjs:validateWatchdogEvidence",
+      "name": "validateWatchdogEvidence",
+      "type": "Function",
+      "filePath": "deploy/ovh/watchdog-probe.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:deploy/ovh/watchdog-probe.mjs:boundedJson",
+      "name": "boundedJson",
+      "type": "Function",
+      "filePath": "deploy/ovh/watchdog-probe.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:deploy/ovh/watchdog-probe.mjs:probeWatchdogEndpoint",
+      "name": "probeWatchdogEndpoint",
+      "type": "Function",
+      "filePath": "deploy/ovh/watchdog-probe.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:deploy/ovh/watchdog-probe.mjs:probeWatchdogEndpoint.receipt@55:2",
+      "name": "receipt",
+      "type": "Function",
+      "filePath": "deploy/ovh/watchdog-probe.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:deploy/ovh/watchdog-probe.mjs:probeWatchdogEndpoint.timer@61:2",
+      "name": "timer",
+      "type": "Function",
+      "filePath": "deploy/ovh/watchdog-probe.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:deploy/ovh/watchdog-probe.test.mjs:now",
+      "name": "now",
+      "type": "Const",
+      "filePath": "deploy/ovh/watchdog-probe.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:deploy/ovh/watchdog-probe.test.mjs:status",
+      "name": "status",
+      "type": "Const",
+      "filePath": "deploy/ovh/watchdog-probe.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/watchdog-probe.test.mjs:status.app",
+      "name": "app",
+      "type": "Property",
+      "filePath": "deploy/ovh/watchdog-probe.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/watchdog-probe.test.mjs:status.services",
+      "name": "services",
+      "type": "Property",
+      "filePath": "deploy/ovh/watchdog-probe.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/watchdog-probe.test.mjs:status.status",
+      "name": "status",
+      "type": "Property",
+      "filePath": "deploy/ovh/watchdog-probe.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/watchdog-probe.test.mjs:status.timestamp",
+      "name": "timestamp",
+      "type": "Property",
+      "filePath": "deploy/ovh/watchdog-probe.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:deploy/ovh/watchdog-probe.test.mjs:readiness",
+      "name": "readiness",
+      "type": "Const",
+      "filePath": "deploy/ovh/watchdog-probe.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/watchdog-probe.test.mjs:readiness.liveTradingEnabled",
+      "name": "liveTradingEnabled",
+      "type": "Property",
+      "filePath": "deploy/ovh/watchdog-probe.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/watchdog-probe.test.mjs:readiness.mode",
+      "name": "mode",
+      "type": "Property",
+      "filePath": "deploy/ovh/watchdog-probe.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/watchdog-probe.test.mjs:readiness.success",
+      "name": "success",
+      "type": "Property",
+      "filePath": "deploy/ovh/watchdog-probe.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/watchdog-probe.test.mjs:readiness.providers",
+      "name": "providers",
+      "type": "Property",
+      "filePath": "deploy/ovh/watchdog-probe.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:deploy/ovh/watchdog-probe.test.mjs:reconciliation",
+      "name": "reconciliation",
+      "type": "Const",
+      "filePath": "deploy/ovh/watchdog-probe.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/watchdog-probe.test.mjs:reconciliation.anomalies",
+      "name": "anomalies",
+      "type": "Property",
+      "filePath": "deploy/ovh/watchdog-probe.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/watchdog-probe.test.mjs:reconciliation.anomalies_found",
+      "name": "anomalies_found",
+      "type": "Property",
+      "filePath": "deploy/ovh/watchdog-probe.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/watchdog-probe.test.mjs:reconciliation.success",
+      "name": "success",
+      "type": "Property",
+      "filePath": "deploy/ovh/watchdog-probe.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/watchdog-probe.test.mjs:reconciliation.timestamp",
+      "name": "timestamp",
+      "type": "Property",
+      "filePath": "deploy/ovh/watchdog-probe.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:deploy/ovh/watchdog-probe.test.mjs:live",
+      "name": "live",
+      "type": "Const",
+      "filePath": "deploy/ovh/watchdog-probe.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/watchdog-probe.test.mjs:live.busy",
+      "name": "busy",
+      "type": "Property",
+      "filePath": "deploy/ovh/watchdog-probe.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/watchdog-probe.test.mjs:live.deferred",
+      "name": "deferred",
+      "type": "Property",
+      "filePath": "deploy/ovh/watchdog-probe.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/watchdog-probe.test.mjs:live.enabled",
+      "name": "enabled",
+      "type": "Property",
+      "filePath": "deploy/ovh/watchdog-probe.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/watchdog-probe.test.mjs:live.mode",
+      "name": "mode",
+      "type": "Property",
+      "filePath": "deploy/ovh/watchdog-probe.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/watchdog-probe.test.mjs:live.processed",
+      "name": "processed",
+      "type": "Property",
+      "filePath": "deploy/ovh/watchdog-probe.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/watchdog-probe.test.mjs:live.unknown",
+      "name": "unknown",
+      "type": "Property",
+      "filePath": "deploy/ovh/watchdog-probe.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:deploy/ovh/watchdog-probe.test.mjs:examples",
+      "name": "examples",
+      "type": "Const",
+      "filePath": "deploy/ovh/watchdog-probe.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:deploy/ovh/watchdog-probe.test.mjs:options",
+      "name": "options",
+      "type": "Const",
+      "filePath": "deploy/ovh/watchdog-probe.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:deploy/ovh/watchdog-probe.test.mjs:options.now",
+      "name": "now",
+      "type": "Function",
+      "filePath": "deploy/ovh/watchdog-probe.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/watchdog-probe.test.mjs:options.baseUrl",
+      "name": "baseUrl",
+      "type": "Property",
+      "filePath": "deploy/ovh/watchdog-probe.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/watchdog-probe.test.mjs:options.timeoutMs",
+      "name": "timeoutMs",
+      "type": "Property",
+      "filePath": "deploy/ovh/watchdog-probe.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:deploy/ovh/watchdog-probe.test.mjs:fn@21:68.fetchImpl@24:6",
+      "name": "fetchImpl",
+      "type": "Function",
+      "filePath": "deploy/ovh/watchdog-probe.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:deploy/ovh/watchdog-probe.test.mjs:fn@35:81.fetchImpl@42:67",
+      "name": "fetchImpl",
+      "type": "Function",
+      "filePath": "deploy/ovh/watchdog-probe.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:deploy/ovh/watchdog-probe.test.mjs:fn@74:49.fetchImpl@75:73",
+      "name": "fetchImpl",
+      "type": "Function",
+      "filePath": "deploy/ovh/watchdog-probe.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:deploy/ovh/watchdog-probe.test.mjs:fn@80:99.fetchImpl@88:76",
+      "name": "fetchImpl",
+      "type": "Function",
+      "filePath": "deploy/ovh/watchdog-probe.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:deploy/ovh/watchdog-probe.test.mjs:fn@103:74.server@104:2",
+      "name": "server",
+      "type": "Function",
+      "filePath": "deploy/ovh/watchdog-probe.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:deploy/ovh/watchdog-supervision.mjs:PATHS",
+      "name": "PATHS",
+      "type": "Const",
+      "filePath": "deploy/ovh/watchdog-supervision.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:deploy/ovh/watchdog-supervision.mjs:summarizeWatchdogChecks",
+      "name": "summarizeWatchdogChecks",
+      "type": "Function",
+      "filePath": "deploy/ovh/watchdog-supervision.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/watchdog-supervision.mjs:summarizeWatchdogChecks.fn@8:29.name@12:6",
+      "name": "name",
+      "type": "Property",
+      "filePath": "deploy/ovh/watchdog-supervision.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/watchdog-supervision.mjs:summarizeWatchdogChecks.fn@8:29.status@13:6",
+      "name": "status",
+      "type": "Property",
+      "filePath": "deploy/ovh/watchdog-supervision.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/watchdog-supervision.mjs:summarizeWatchdogChecks.fn@8:29.checkedAt@14:6",
+      "name": "checkedAt",
+      "type": "Property",
+      "filePath": "deploy/ovh/watchdog-supervision.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/watchdog-supervision.mjs:summarizeWatchdogChecks.fn@8:29.latencyMs@15:6",
+      "name": "latencyMs",
+      "type": "Property",
+      "filePath": "deploy/ovh/watchdog-supervision.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/watchdog-supervision.mjs:summarizeWatchdogChecks.fn@8:29.critical@16:6",
+      "name": "critical",
+      "type": "Property",
+      "filePath": "deploy/ovh/watchdog-supervision.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/watchdog-supervision.mjs:summarizeWatchdogChecks.schema@22:4",
+      "name": "schema",
+      "type": "Property",
+      "filePath": "deploy/ovh/watchdog-supervision.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/watchdog-supervision.mjs:summarizeWatchdogChecks.scope@23:4",
+      "name": "scope",
+      "type": "Property",
+      "filePath": "deploy/ovh/watchdog-supervision.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/watchdog-supervision.mjs:summarizeWatchdogChecks.state@24:4",
+      "name": "state",
+      "type": "Property",
+      "filePath": "deploy/ovh/watchdog-supervision.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/watchdog-supervision.mjs:summarizeWatchdogChecks.services@25:4",
+      "name": "services",
+      "type": "Property",
+      "filePath": "deploy/ovh/watchdog-supervision.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/watchdog-supervision.mjs:summarizeWatchdogChecks.financialActions@26:4",
+      "name": "financialActions",
+      "type": "Property",
+      "filePath": "deploy/ovh/watchdog-supervision.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/watchdog-supervision.mjs:summarizeWatchdogChecks.automaticRestarts@27:4",
+      "name": "automaticRestarts",
+      "type": "Property",
+      "filePath": "deploy/ovh/watchdog-supervision.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/watchdog-supervision.mjs:summarizeWatchdogChecks.fullQualification@29:4",
+      "name": "fullQualification",
+      "type": "Property",
+      "filePath": "deploy/ovh/watchdog-supervision.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:deploy/ovh/watchdog-supervision.test.mjs:at",
+      "name": "at",
+      "type": "Const",
+      "filePath": "deploy/ovh/watchdog-supervision.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:deploy/ovh/watchdog-supervision.test.mjs:paths",
+      "name": "paths",
+      "type": "Const",
+      "filePath": "deploy/ovh/watchdog-supervision.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:deploy/ovh/watchdog-supervision.test.mjs:results",
+      "name": "results",
+      "type": "Function",
+      "filePath": "deploy/ovh/watchdog-supervision.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:deploy/ovh/watchdog.mjs:probe",
+      "name": "probe",
+      "type": "Function",
+      "filePath": "deploy/ovh/watchdog.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:deploy/ovh/watchdog.mjs:cycle",
+      "name": "cycle",
+      "type": "Function",
+      "filePath": "deploy/ovh/watchdog.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/watchdog.mjs:cycle.observedAt@38:4",
+      "name": "observedAt",
+      "type": "Property",
+      "filePath": "deploy/ovh/watchdog.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/watchdog.mjs:cycle.supervision@38:16",
+      "name": "supervision",
+      "type": "Property",
+      "filePath": "deploy/ovh/watchdog.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/dashboard/alerts/CreateAlertModal.tsx:CreateAlertModal",
+      "name": "CreateAlertModal",
+      "type": "Function",
+      "filePath": "src/app/dashboard/alerts/CreateAlertModal.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/app/dashboard/alerts/alerts-ui.test.tsx:root",
+      "name": "root",
+      "type": "Const",
+      "filePath": "src/app/dashboard/alerts/alerts-ui.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/app/dashboard/alerts/alerts-ui.test.tsx:container",
+      "name": "container",
+      "type": "Const",
+      "filePath": "src/app/dashboard/alerts/alerts-ui.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/dashboard/alerts/alerts-ui.test.tsx:mount",
+      "name": "mount",
+      "type": "Function",
+      "filePath": "src/app/dashboard/alerts/alerts-ui.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/dashboard/alerts/alerts-ui.test.tsx:click",
+      "name": "click",
+      "type": "Function",
+      "filePath": "src/app/dashboard/alerts/alerts-ui.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/dashboard/alerts/alerts-ui.test.tsx:inputValue",
+      "name": "inputValue",
+      "type": "Function",
+      "filePath": "src/app/dashboard/alerts/alerts-ui.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/dashboard/alerts/page.tsx:AlertsPage",
+      "name": "AlertsPage",
+      "type": "Function",
+      "filePath": "src/app/dashboard/alerts/page.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/dashboard/alerts/page.tsx:AlertsPage.handleCreate@30:2",
+      "name": "handleCreate",
+      "type": "Function",
+      "filePath": "src/app/dashboard/alerts/page.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/dashboard/alerts/page.tsx:AlertsPage.handleCreate@30:23.value@38:6",
+      "name": "value",
+      "type": "Property",
+      "filePath": "src/app/dashboard/alerts/page.tsx",
+      "change_type": "touched"
+    }
+  ],
+  "affected_processes": [
+    {
+      "id": "proc_103_alertspage",
+      "name": "AlertsPage → UseModalA11y",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "AlertsPage",
+          "step": 1
+        },
+        {
+          "symbol": "CreateAlertModal",
+          "step": 2
+        }
+      ]
+    },
+    {
+      "id": "proc_185_alertspage",
+      "name": "AlertsPage → Cn",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "AlertsPage",
+          "step": 1
+        }
+      ]
+    }
+  ]
+}

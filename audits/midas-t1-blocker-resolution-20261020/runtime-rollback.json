@@ -1,0 +1,67 @@
+{
+  "checked_at": "2026-10-20T18:20:12.139164+00:00",
+  "status": "PASS_PREPARATION_ONLY",
+  "configurations": [
+    {
+      "sha": "f630067fcbf7a4e51aa8a111da992094e26216e5",
+      "image": "sha256:a348a758059fd5825c6bc58ca87981372a515cd29b74afb04ceb710f0c1ca91f",
+      "four_target_services": [
+        "app",
+        "watchdog",
+        "live-worker",
+        "analysis-worker"
+      ],
+      "compose": "PASS",
+      "effective_guards": "PASS",
+      "rollback_shell_syntax": "PASS"
+    }
+  ],
+  "services": [
+    {
+      "name": "/purama-midas",
+      "healthy": true,
+      "restart_count": 0,
+      "started_at": "2026-10-20T15:41:28.365516229Z",
+      "image": "purama-midas:f630067fcbf7a4e51aa8a111da992094e26216e5"
+    },
+    {
+      "name": "/purama-midas-watchdog",
+      "healthy": true,
+      "restart_count": 0,
+      "started_at": "2026-10-20T15:41:34.705185829Z",
+      "image": "purama-midas:f630067fcbf7a4e51aa8a111da992094e26216e5"
+    },
+    {
+      "name": "/purama-midas-live-worker",
+      "healthy": true,
+      "restart_count": 0,
+      "started_at": "2026-10-20T15:41:34.704111239Z",
+      "image": "purama-midas:f630067fcbf7a4e51aa8a111da992094e26216e5"
+    },
+    {
+      "name": "/purama-midas-analysis-worker",
+      "healthy": true,
+      "restart_count": 0,
+      "started_at": "2026-10-20T15:41:34.703605694Z",
+      "image": "purama-midas:f630067fcbf7a4e51aa8a111da992094e26216e5"
+    }
+  ],
+  "public": [
+    {
+      "path": "/login",
+      "http_status": 200,
+      "tls_verified": true
+    },
+    {
+      "path": "/api/status",
+      "http_status": 200,
+      "tls_verified": true
+    }
+  ],
+  "free_bytes": 7239766016,
+  "rollback_executed": false,
+  "services_recreated": 0,
+  "migrations_applied": 0,
+  "orders_sent": 0,
+  "writes": 0
+}

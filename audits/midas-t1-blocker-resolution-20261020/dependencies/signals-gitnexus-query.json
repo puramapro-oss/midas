@@ -1,0 +1,204 @@
+{
+  "args": {
+    "repo": "midas-t1-metaapi-20261020",
+    "search_query": "signals dashboard parseSignalsPayload freshness created_at expires_at"
+  },
+  "result": {
+    "processes": [
+      {
+        "id": "proc_348_get",
+        "summary": "GET → Json",
+        "priority": 0.087,
+        "symbol_count": 1,
+        "process_type": "cross_community",
+        "step_count": 3
+      },
+      {
+        "id": "proc_609_get",
+        "summary": "GET → Getter",
+        "priority": 0.087,
+        "symbol_count": 1,
+        "process_type": "cross_community",
+        "step_count": 3
+      },
+      {
+        "id": "proc_247_post",
+        "summary": "POST → Result",
+        "priority": 0.087,
+        "symbol_count": 1,
+        "process_type": "intra_community",
+        "step_count": 3
+      }
+    ],
+    "process_symbols": [
+      {
+        "id": "Function:src/app/api/cron/weekly-backtest/route.ts:GET",
+        "name": "GET",
+        "filePath": "src/app/api/cron/weekly-backtest/route.ts",
+        "startLine": 7,
+        "endLine": 25,
+        "module": "Hooks",
+        "process_id": "proc_348_get",
+        "step_index": 1
+      },
+      {
+        "id": "Function:src/lib/entraide.ts:getLastDeclineOrExpiry",
+        "name": "getLastDeclineOrExpiry",
+        "filePath": "src/lib/entraide.ts",
+        "startLine": 153,
+        "endLine": 168,
+        "module": "Hooks",
+        "process_id": "proc_247_post",
+        "step_index": 2
+      }
+    ],
+    "definitions": [
+      {
+        "id": "Function:audits/midas-t6-20261012/consumer-c01-c02-verification-20261014/snapshot/src/lib/agents/agent-bus.ts:publicSignal",
+        "name": "publicSignal",
+        "filePath": "audits/midas-t6-20261012/consumer-c01-c02-verification-20261014/snapshot/src/lib/agents/agent-bus.ts",
+        "startLine": 83,
+        "endLine": 113,
+        "module": "Agents"
+      },
+      {
+        "id": "Function:audits/midas-t6-20261012/consumer-c01-c02-verification-20261014/snapshot/src/lib/agents/agent-bus.ts:readRecentSignals",
+        "name": "readRecentSignals",
+        "filePath": "audits/midas-t6-20261012/consumer-c01-c02-verification-20261014/snapshot/src/lib/agents/agent-bus.ts",
+        "startLine": 147,
+        "endLine": 160,
+        "module": "Agents"
+      },
+      {
+        "id": "File:audits/midas-t6-20261012/consumer-c01-c02-verification-20261014/snapshot/src/lib/agents/agent-bus.ts",
+        "name": "agent-bus.ts",
+        "filePath": "audits/midas-t6-20261012/consumer-c01-c02-verification-20261014/snapshot/src/lib/agents/agent-bus.ts"
+      },
+      {
+        "id": "Function:src/lib/agents/agent-bus.ts:publicSignal",
+        "name": "publicSignal",
+        "filePath": "src/lib/agents/agent-bus.ts",
+        "startLine": 83,
+        "endLine": 113,
+        "module": "Agents"
+      },
+      {
+        "id": "Function:src/lib/agents/agent-bus.ts:readRecentSignals",
+        "name": "readRecentSignals",
+        "filePath": "src/lib/agents/agent-bus.ts",
+        "startLine": 147,
+        "endLine": 160,
+        "module": "Agents"
+      },
+      {
+        "id": "File:src/lib/agents/agent-bus.ts",
+        "name": "agent-bus.ts",
+        "filePath": "src/lib/agents/agent-bus.ts"
+      },
+      {
+        "id": "Interface:src/hooks/useSignals.ts:Signal",
+        "name": "Signal",
+        "filePath": "src/hooks/useSignals.ts",
+        "startLine": 5,
+        "endLine": 18
+      },
+      {
+        "id": "Property:src/hooks/useSignals.ts:Signal.expires_at",
+        "name": "expires_at",
+        "filePath": "src/hooks/useSignals.ts",
+        "startLine": 17,
+        "endLine": 17
+      },
+      {
+        "id": "File:src/hooks/useSignals.ts",
+        "name": "useSignals.ts",
+        "filePath": "src/hooks/useSignals.ts"
+      },
+      {
+        "id": "Property:src/types/database.ts:Profile.plan_expires_at",
+        "name": "plan_expires_at",
+        "filePath": "src/types/database.ts",
+        "startLine": 47,
+        "endLine": 47
+      },
+      {
+        "id": "Property:src/types/database.ts:EarnPosition.expires_at",
+        "name": "expires_at",
+        "filePath": "src/types/database.ts",
+        "startLine": 336,
+        "endLine": 336
+      },
+      {
+        "id": "File:src/types/database.ts",
+        "name": "database.ts",
+        "filePath": "src/types/database.ts"
+      },
+      {
+        "id": "Property:src/app/dashboard/signals/page.tsx:DisplaySignal.created_at",
+        "name": "created_at",
+        "filePath": "src/app/dashboard/signals/page.tsx",
+        "startLine": 37,
+        "endLine": 37
+      },
+      {
+        "id": "Property:src/app/dashboard/signals/page.tsx:statusConfig.expired",
+        "name": "expired",
+        "filePath": "src/app/dashboard/signals/page.tsx",
+        "startLine": 56,
+        "endLine": 56
+      },
+      {
+        "id": "File:src/app/dashboard/signals/page.tsx",
+        "name": "page.tsx",
+        "filePath": "src/app/dashboard/signals/page.tsx"
+      },
+      {
+        "id": "Interface:src/stores/signal-store.ts:SignalState",
+        "name": "SignalState",
+        "filePath": "src/stores/signal-store.ts",
+        "startLine": 23,
+        "endLine": 31
+      },
+      {
+        "id": "Function:src/stores/signal-store.ts:useSignalStore",
+        "name": "useSignalStore",
+        "filePath": "src/stores/signal-store.ts",
+        "startLine": 33,
+        "endLine": 63
+      },
+      {
+        "id": "File:src/stores/signal-store.ts",
+        "name": "signal-store.ts",
+        "filePath": "src/stores/signal-store.ts"
+      },
+      {
+        "id": "Interface:mobile/lib/types.ts:Signal",
+        "name": "Signal",
+        "filePath": "mobile/lib/types.ts",
+        "startLine": 27,
+        "endLine": 38
+      },
+      {
+        "id": "Property:mobile/lib/types.ts:Bot.created_at",
+        "name": "created_at",
+        "filePath": "mobile/lib/types.ts",
+        "startLine": 65,
+        "endLine": 65
+      }
+    ],
+    "timing": {
+      "vector": 2.5,
+      "bm25": 208.2,
+      "merge": 0.1,
+      "symbol_lookup": 14.6,
+      "ranking": 0,
+      "formatting": 0,
+      "wall": 223.8
+    },
+    "staleness": {
+      "status": "behind",
+      "commitsBehind": 1,
+      "hint": "⚠️ Index is 1 commit behind HEAD. Run analyze tool to update."
+    }
+  }
+}

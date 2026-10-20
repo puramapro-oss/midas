@@ -1,0 +1,122 @@
+{
+  "status": "found",
+  "symbol": {
+    "uid": "Class:src/lib/live-execution/postgres-ledger.ts:PostgresLiveExecutionLedger",
+    "name": "PostgresLiveExecutionLedger",
+    "kind": "Class",
+    "filePath": "src/lib/live-execution/postgres-ledger.ts",
+    "startLine": 21,
+    "endLine": 52
+  },
+  "epistemic": "exact",
+  "incoming": {
+    "calls": [
+      {
+        "uid": "File:audits/midas-t1-coordinated-deploy-20261020/recorded-cycle.test.ts",
+        "name": "recorded-cycle.test.ts",
+        "filePath": "audits/midas-t1-coordinated-deploy-20261020/recorded-cycle.test.ts"
+      },
+      {
+        "uid": "File:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+        "name": "process-worker.ts",
+        "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts"
+      },
+      {
+        "uid": "File:src/lib/live-execution/postgres-ledger.test.tsx",
+        "name": "postgres-ledger.test.tsx",
+        "filePath": "src/lib/live-execution/postgres-ledger.test.tsx"
+      },
+      {
+        "uid": "Function:audits/midas-t1-coordinated-deploy-20261020/recorded-cycle.test.ts:setup",
+        "name": "setup",
+        "filePath": "audits/midas-t1-coordinated-deploy-20261020/recorded-cycle.test.ts"
+      },
+      {
+        "uid": "Function:src/lib/live-execution/reconciliation.ts:observePendingLiveIntents",
+        "name": "observePendingLiveIntents",
+        "filePath": "src/lib/live-execution/reconciliation.ts"
+      },
+      {
+        "uid": "Function:src/lib/live-execution/server-admission.ts:loadServerLiveAdmission",
+        "name": "loadServerLiveAdmission",
+        "filePath": "src/lib/live-execution/server-admission.ts"
+      }
+    ],
+    "imports": [
+      {
+        "uid": "File:audits/midas-t1-coordinated-deploy-20261020/recorded-cycle.test.ts",
+        "name": "recorded-cycle.test.ts",
+        "filePath": "audits/midas-t1-coordinated-deploy-20261020/recorded-cycle.test.ts"
+      },
+      {
+        "uid": "File:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+        "name": "process-worker.ts",
+        "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts"
+      },
+      {
+        "uid": "File:src/lib/live-execution/postgres-ledger.test.tsx",
+        "name": "postgres-ledger.test.tsx",
+        "filePath": "src/lib/live-execution/postgres-ledger.test.tsx"
+      },
+      {
+        "uid": "File:src/lib/live-execution/reconciliation.ts",
+        "name": "reconciliation.ts",
+        "filePath": "src/lib/live-execution/reconciliation.ts"
+      },
+      {
+        "uid": "File:src/lib/live-execution/server-admission.ts",
+        "name": "server-admission.ts",
+        "filePath": "src/lib/live-execution/server-admission.ts"
+      }
+    ]
+  },
+  "outgoing": {
+    "implements": [
+      {
+        "uid": "Interface:src/lib/live-execution/types.ts:LiveExecutionLedger",
+        "name": "LiveExecutionLedger",
+        "filePath": "src/lib/live-execution/types.ts"
+      }
+    ],
+    "has_method": [
+      {
+        "uid": "Method:src/lib/live-execution/postgres-ledger.ts:PostgresLiveExecutionLedger.constructor#3",
+        "name": "constructor",
+        "filePath": "src/lib/live-execution/postgres-ledger.ts"
+      },
+      {
+        "uid": "Method:src/lib/live-execution/postgres-ledger.ts:PostgresLiveExecutionLedger.mark#3",
+        "name": "mark",
+        "filePath": "src/lib/live-execution/postgres-ledger.ts"
+      },
+      {
+        "uid": "Method:src/lib/live-execution/postgres-ledger.ts:PostgresLiveExecutionLedger.prepare#2",
+        "name": "prepare",
+        "filePath": "src/lib/live-execution/postgres-ledger.ts"
+      }
+    ],
+    "has_property": [
+      {
+        "uid": "Property:src/lib/live-execution/postgres-ledger.ts:PostgresLiveExecutionLedger.client",
+        "name": "client",
+        "filePath": "src/lib/live-execution/postgres-ledger.ts"
+      },
+      {
+        "uid": "Property:src/lib/live-execution/postgres-ledger.ts:PostgresLiveExecutionLedger.connectionId",
+        "name": "connectionId",
+        "filePath": "src/lib/live-execution/postgres-ledger.ts"
+      },
+      {
+        "uid": "Property:src/lib/live-execution/postgres-ledger.ts:PostgresLiveExecutionLedger.riskRevision",
+        "name": "riskRevision",
+        "filePath": "src/lib/live-execution/postgres-ledger.ts"
+      }
+    ]
+  },
+  "processes": [],
+  "staleness": {
+    "status": "behind",
+    "commitsBehind": 2,
+    "hint": "⚠️ Index is 2 commits behind HEAD. Run analyze tool to update."
+  }
+}

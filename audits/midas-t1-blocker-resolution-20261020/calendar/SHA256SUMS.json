@@ -1,0 +1,12 @@
+{
+  "recorded_at": "2026-10-20T18:24:32.267919+00:00",
+  "files": {
+    "OWNER-REQUEST.md": "376df45816554218cf55a001c619d3026a22f3a0c3628d6fd163c364d7f410d1",
+    "README.md": "0357c26b5541f260d1893921f8105198bf986cf569e28311bdc882168a36b608",
+    "check-type-compatibility.mjs": "92cbe08d59a60e0861e07811abc85199b58e77cfc8131648fec721be15794b4a",
+    "source-pins.json": "6bf8e668d75014563bac9931146166abe7d55da54a0ab031d8490596d2aef80b",
+    "t04-differential.tap": "33671a71c99b4969e14c703eb72bd88177ee9c6139c29a6fcdff6b504c393cb8",
+    "t04-differential.test.mjs": "1c912f1f5b5b3840ae5f69d89e96f9c5f0ed49d111f99c66ce314063b35f9389",
+    "type-compatibility.json": "1ead91bec0f0046d1e413505bdeb795f9fbf46afb8dc7d7725461c4dbabb011c"
+  }
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "path": "deploy/ovh/supervision-core.mjs",
+    "owner_commit": "30abb26a0514a468de24a7c7605b3c75abbdc246",
+    "sha256": "de17ae1d155efe55531d18ae0ef2365abad1a12a5b62ba122cf88e845d84e7b7",
+    "unmodified_owner_blob": true
+  },
+  {
+    "path": "deploy/ovh/supervision-core.test.mjs",
+    "owner_commit": "30abb26a0514a468de24a7c7605b3c75abbdc246",
+    "sha256": "a7d85c1b29e25ee77a84ac11f89987efa4ed0a9dbac67eb906c0ae7605052f0d",
+    "unmodified_owner_blob": true
+  }
+]

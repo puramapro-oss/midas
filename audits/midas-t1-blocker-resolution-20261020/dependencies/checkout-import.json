@@ -1,0 +1,68 @@
+{
+  "source_commit": "a73dbb056fc66b10fc1f6ee0643aceef913e04d2",
+  "files": [
+    {
+      "path": "src/app/api/stripe/checkout/route.ts",
+      "base_matches": true,
+      "new_file": false,
+      "old_sha256": "5469ed11fb3099e962ede9ef5f7298ff674d26d1f9855f3a2ac29f5c7b1f0444",
+      "sha256": "a08cad7c441796b1cd53c6d337b690fe1f7a226eba4a200962bfae72de193cfe",
+      "git_blob": "e379b23d0a4ece94b9f9a0131cb09537e0e0ad1b",
+      "copied_exact": true
+    },
+    {
+      "path": "src/lib/stripe/checkout-idempotency.ts",
+      "base_matches": true,
+      "new_file": true,
+      "old_sha256": null,
+      "sha256": "0dce3f618fd89ae8d64638645da40f0e3bf3d8ea2c0de0e1ca495ac0a909b487",
+      "git_blob": "27de3e5f12cb51865c53bea9a21148f6ea74fb11",
+      "copied_exact": true
+    },
+    {
+      "path": "src/app/subscribe/SubscribeClient.tsx",
+      "base_matches": true,
+      "new_file": false,
+      "old_sha256": "f36d7c67aa34cb6faa0e69867772a5d34b457c1e80d31f7d9f7366dbafb9d0e8",
+      "sha256": "bfa33cd35c24ae9aa5d28862f5e203498ba24e1cdaeae22b185f4d2db93fae8c",
+      "git_blob": "2cd87d475f56c9593c17cc996d9a2faaf9d038e2",
+      "copied_exact": true
+    },
+    {
+      "path": "src/components/landing/Pricing.tsx",
+      "base_matches": true,
+      "new_file": false,
+      "old_sha256": "7788b265a4defc9baa0ab46a6c3c4a2cfc931d9ef4cdbab1b02d81191735adc6",
+      "sha256": "41efb999877e54907c22e9b33a8373b5f656a54e5b119c2b09914c836508b6c0",
+      "git_blob": "7181c49bc86a2da8de9689e03b78727d4d42048b",
+      "copied_exact": true
+    },
+    {
+      "path": "src/components/shared/UpgradePrompt.tsx",
+      "base_matches": true,
+      "new_file": false,
+      "old_sha256": "7c3a87c40f7b474d4931d4ba7b4c37ceebd0ee2234ee2edafd2195d1ed1c34a4",
+      "sha256": "d7af602a432545c48a0e17e2c1d91286f43bdf8c17415bc22107c20c2ddc2c6f",
+      "git_blob": "b784494a49a856ee80e6b085df4cc7b808b7db74",
+      "copied_exact": true
+    },
+    {
+      "path": "src/app/api/stripe/checkout/availability.test.tsx",
+      "base_matches": true,
+      "new_file": false,
+      "old_sha256": "4f6bbceb5157089ea1eb1fc230279e9833ac910a819244eff1d6ffdf00bd5b60",
+      "sha256": "ecaa08c98e572302a5574b27bd9bf48647f7fd6ad14c8f20b2b0ac97e2c18f64",
+      "git_blob": "c5fe43f2dc03943b78bf5177117cf1d9b62f7bb2",
+      "copied_exact": true
+    },
+    {
+      "path": "src/lib/stripe/checkout-idempotency.test.ts",
+      "base_matches": true,
+      "new_file": true,
+      "old_sha256": null,
+      "sha256": "f9fe9f4111fabbaff67d2ae90098f5c15b78142c640d8c257429c53ab34b2351",
+      "git_blob": "7d52b8a21fe6520024d1f49026d7765dd63e1370",
+      "copied_exact": true
+    }
+  ]
+}

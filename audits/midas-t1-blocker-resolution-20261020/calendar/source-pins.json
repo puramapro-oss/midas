@@ -1,0 +1,22 @@
+{
+  "owner": "/Users/matissdornier/purama/midas/.worktrees/midas-t04-world-intelligence-20261020",
+  "sha": "17c26e9cf1c96ee8128e3d91515c5dfc6448375d",
+  "files": [
+    {
+      "path": "src/lib/intelligence/world/contracts.ts",
+      "sha256": "a6a6d6de868f8b80015970f810ef55b43ea3e227dadaf48174a29b78e85c08cb"
+    },
+    {
+      "path": "src/lib/intelligence/world/world-intelligence.ts",
+      "sha256": "eba4695ca479b1ae0e7acf34ad61585f2298452ae353c64bcaeed3f82da13421"
+    },
+    {
+      "path": "src/lib/intelligence/world/world-contradictions.ts",
+      "sha256": "29f3794d08a91588bd02438f56bdf45954d7be2b28e780c7277e3ec1915ef065"
+    },
+    {
+      "path": "src/lib/intelligence/world/osiris-boundary.ts",
+      "sha256": "b53bf0328e5147eb093a42400f21a560c1ff974fab022b5f7100716f09a5cf50"
+    }
+  ]
+}

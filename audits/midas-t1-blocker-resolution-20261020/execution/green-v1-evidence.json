@@ -1,0 +1,22 @@
+{
+  "passed": 36,
+  "failed": 0,
+  "files": [
+    {
+      "path": "audits/midas-t1-blocker-resolution-20261020/execution/sql-qualification-green-v1.json",
+      "sha256": "22b208edfbc2d7b4a3a5f53bdf630caa6ccdb03a2f7fb03d5499983201d6e666"
+    },
+    {
+      "path": "audits/midas-t1-blocker-resolution-20261020/execution/sql-qualification-green-v1.log",
+      "sha256": "22b208edfbc2d7b4a3a5f53bdf630caa6ccdb03a2f7fb03d5499983201d6e666"
+    },
+    {
+      "path": "audits/midas-t1-blocker-resolution-20261020/execution/sql-qualification-green-v1.mjs",
+      "sha256": "0ffa84269f58ee4bede28e6ff07fde9704914af28a5597135fe592a343a06ff5"
+    },
+    {
+      "path": "audits/midas-t1-blocker-resolution-20261020/execution/migration-green-v1.sql",
+      "sha256": "caaf52e323d85070c0d47bec038a49ea5079b8d96b9f59a147cc06f6178056cf"
+    }
+  ]
+}
