@@ -1,0 +1,191 @@
+{
+  "processes": [
+    {
+      "id": "proc_32_post",
+      "summary": "POST → BrokerConnectionError",
+      "priority": 0.067,
+      "symbol_count": 1,
+      "process_type": "cross_community",
+      "step_count": 5
+    },
+    {
+      "id": "proc_4_post",
+      "summary": "POST → BrokerReadError",
+      "priority": 0.067,
+      "symbol_count": 1,
+      "process_type": "cross_community",
+      "step_count": 9
+    },
+    {
+      "id": "proc_5_post",
+      "summary": "POST → BrokerValidationError",
+      "priority": 0.067,
+      "symbol_count": 1,
+      "process_type": "cross_community",
+      "step_count": 8
+    }
+  ],
+  "process_symbols": [
+    {
+      "id": "Function:src/lib/live-execution/server-admission.ts:loadServerLiveAdmission",
+      "name": "loadServerLiveAdmission",
+      "filePath": "src/lib/live-execution/server-admission.ts",
+      "startLine": 42,
+      "endLine": 196,
+      "module": "Live-execution",
+      "process_id": "proc_32_post",
+      "step_index": 3
+    }
+  ],
+  "definitions": [
+    {
+      "id": "Class:src/lib/live-execution/adapters.ts:KrakenExecutionAdapter",
+      "name": "KrakenExecutionAdapter",
+      "filePath": "src/lib/live-execution/adapters.ts",
+      "startLine": 41,
+      "endLine": 68,
+      "module": "Live-execution"
+    },
+    {
+      "id": "Method:src/lib/live-execution/adapters.ts:KrakenExecutionAdapter.cancel#1",
+      "name": "cancel",
+      "filePath": "src/lib/live-execution/adapters.ts",
+      "startLine": 59,
+      "endLine": 67,
+      "module": "Live-execution"
+    },
+    {
+      "id": "File:src/lib/live-execution/adapters.ts",
+      "name": "adapters.ts",
+      "filePath": "src/lib/live-execution/adapters.ts"
+    },
+    {
+      "id": "Function:src/lib/live-execution/service.ts:liveIntentSchema",
+      "name": "liveIntentSchema",
+      "filePath": "src/lib/live-execution/service.ts",
+      "startLine": 18,
+      "endLine": 29,
+      "module": "Live-execution"
+    },
+    {
+      "id": "Property:src/lib/live-execution/service.ts:LiveAdmission.provider",
+      "name": "provider",
+      "filePath": "src/lib/live-execution/service.ts",
+      "startLine": 37,
+      "endLine": 37
+    },
+    {
+      "id": "File:src/lib/live-execution/service.ts",
+      "name": "service.ts",
+      "filePath": "src/lib/live-execution/service.ts"
+    },
+    {
+      "id": "Function:src/lib/live-execution/read-only-reconciliation.ts:loadReadOnlyReconciliation",
+      "name": "loadReadOnlyReconciliation",
+      "filePath": "src/lib/live-execution/read-only-reconciliation.ts",
+      "startLine": 18,
+      "endLine": 45,
+      "module": "Hooks"
+    },
+    {
+      "id": "Function:src/lib/live-execution/read-only-reconciliation.ts:loadReadOnlyReconciliation.reconcile@43:11",
+      "name": "reconcile",
+      "filePath": "src/lib/live-execution/read-only-reconciliation.ts",
+      "startLine": 44,
+      "endLine": 44,
+      "module": "Live-execution"
+    },
+    {
+      "id": "File:src/lib/live-execution/read-only-reconciliation.ts",
+      "name": "read-only-reconciliation.ts",
+      "filePath": "src/lib/live-execution/read-only-reconciliation.ts"
+    },
+    {
+      "id": "Const:src/lib/live-execution/engine.test.tsx:allowed",
+      "name": "allowed",
+      "filePath": "src/lib/live-execution/engine.test.tsx",
+      "startLine": 16,
+      "endLine": 20
+    },
+    {
+      "id": "Property:src/lib/live-execution/engine.test.tsx:allowed.MIDAS_KRAKEN_RISK_MAX_OPEN_POSITIONS",
+      "name": "MIDAS_KRAKEN_RISK_MAX_OPEN_POSITIONS",
+      "filePath": "src/lib/live-execution/engine.test.tsx",
+      "startLine": 19,
+      "endLine": 19
+    },
+    {
+      "id": "File:src/lib/live-execution/engine.test.tsx",
+      "name": "engine.test.tsx",
+      "filePath": "src/lib/live-execution/engine.test.tsx"
+    },
+    {
+      "id": "Property:src/lib/live-execution/protection-regressions.test.tsx:environment.MIDAS_KRAKEN_RISK_MAX_OPEN_POSITIONS",
+      "name": "MIDAS_KRAKEN_RISK_MAX_OPEN_POSITIONS",
+      "filePath": "src/lib/live-execution/protection-regressions.test.tsx",
+      "startLine": 20,
+      "endLine": 20
+    },
+    {
+      "id": "Function:src/lib/live-execution/protection-regressions.test.tsx:setup",
+      "name": "setup",
+      "filePath": "src/lib/live-execution/protection-regressions.test.tsx",
+      "startLine": 24,
+      "endLine": 43
+    },
+    {
+      "id": "File:src/lib/live-execution/protection-regressions.test.tsx",
+      "name": "protection-regressions.test.tsx",
+      "filePath": "src/lib/live-execution/protection-regressions.test.tsx"
+    },
+    {
+      "id": "Interface:src/lib/live-execution/types.ts:LiveExecutionAdapter",
+      "name": "LiveExecutionAdapter",
+      "filePath": "src/lib/live-execution/types.ts",
+      "startLine": 70,
+      "endLine": 74,
+      "module": "Live-execution"
+    },
+    {
+      "id": "Method:src/lib/live-execution/types.ts:LiveExecutionAdapter.reconcile#1",
+      "name": "reconcile",
+      "filePath": "src/lib/live-execution/types.ts",
+      "startLine": 72,
+      "endLine": 72,
+      "module": "Live-execution"
+    },
+    {
+      "id": "File:src/lib/live-execution/types.ts",
+      "name": "types.ts",
+      "filePath": "src/lib/live-execution/types.ts"
+    },
+    {
+      "id": "Property:src/app/dashboard/settings/exchanges/page.tsx:Connection.provider",
+      "name": "provider",
+      "filePath": "src/app/dashboard/settings/exchanges/page.tsx",
+      "startLine": 12,
+      "endLine": 12
+    },
+    {
+      "id": "Property:src/app/dashboard/settings/exchanges/page.tsx:Authorization.provider",
+      "name": "provider",
+      "filePath": "src/app/dashboard/settings/exchanges/page.tsx",
+      "startLine": 23,
+      "endLine": 23
+    }
+  ],
+  "timing": {
+    "vector": 0.5,
+    "bm25": 127.1,
+    "merge": 0.1,
+    "symbol_lookup": 11.2,
+    "ranking": 0,
+    "formatting": 0,
+    "wall": 138.5
+  },
+  "staleness": {
+    "status": "behind",
+    "commitsBehind": 5,
+    "hint": "⚠️ Index is 5 commits behind HEAD. Run analyze tool to update."
+  }
+}

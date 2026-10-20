@@ -58,19 +58,27 @@ L'opérateur n'extrait les paramètres qu'au moment d'une décision valable :
 | `p_consented_at` | Horodatage exact enregistré, encore valable |
 | `p_approval_ref` | Référence réelle de la décision mandatée |
 
-Limite du RPC encore déployé : il peut insérer/remplacer une ligne et remettre
-`revoked_at` àNULL. Il ne fournit pas une opération compare-and-set sur une
+Limite de l'ancien RPC, constatée avant le déploiement du 20 octobre : il pouvait insérer/remplacer une ligne et remettre
+`revoked_at` àNULL. Il ne fournissait pas une opération compare-and-set sur une
 demande non révoquée, ni une vérification du mandat humain. **Aucune utilisation
 automatique en production dans cet état** ; une relecture seule ne supprime pas
-la course avec une révocation. La migration préparée
+la course avec une révocation. La migration corrective
 `20261020140000_live_approval_existing_consent.sql` corrige ce défaut : verrou
 sur la demande existante, comparaison exacte de ses champs, refus d'une
 révocation, d'une approbation antérieure ou d'une identité modifiée, aucune
 insertion et aucune remise àNULL de `revoked_at`. Elle exige également
 `auth.role() = service_role`.
 
-Déployer cette correction après coordination et contrôles, puis relire la
-demande avant toute future écriture. Le contrôle atomique ne vérifie pas le
+**Mise à jour vérifiée à 16:19:38 UTC le 20 octobre 2026 :** cette migration a
+été appliquée lors du déploiement coordonné de `f630067`. La définition du RPC
+en production correspond au candidat ; seul `service_role` peut l'appeler.
+Les deux demandes restent `pending`, sans référence ni date d'approbation.
+Aucune approbation n'a été exécutée. Les correctifs SL/TP de cette release sont
+déployés ; leur qualification fournisseur effective reste à réaliser sur un
+compte démo distinct. Ne pas redéployer cette migration pour la préparation
+financière. Preuve : `audits/midas-t1-postdeploy-blockers-20261020/runtime-current.json`.
+
+Relire la demande avant toute future écriture. Le contrôle atomique ne vérifie pas le
 mandat humain : la décision documentée reste indispensable. Ne pas utiliser le
 privilège superutilisateur comme substitut au contrôle service_role.
 

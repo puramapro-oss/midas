@@ -1,0 +1,317 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.11 /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012
+
+ ❯ src/lib/data/calendar-time-integrity.test.tsx (5 tests | 5 failed) 4ms
+   × does not turn a past event (-1ms) into an imminent event 3ms
+   × does not turn a past event (-86400000ms) into an imminent event 0ms
+   × does not turn a past event (-2592000000ms) into an imminent event 0ms
+   × does not admit an event beyond the 2-day window by flooring 0ms
+   × does not admit an event beyond the 7-day window by flooring 0ms
+ ❯ src/lib/live-execution/metaapi-history-integrity.test.tsx (15 tests | 14 failed) 12ms
+     × refuses missing commission rather than certifying an execution 6ms
+     × refuses missing swap rather than certifying an execution 1ms
+     × refuses null commission rather than certifying an execution 1ms
+     × refuses empty commission rather than certifying an execution 0ms
+     × refuses string volume rather than certifying an execution 0ms
+     × refuses negative volume rather than certifying an execution 0ms
+     × refuses zero price rather than certifying an execution 0ms
+     × refuses missing deal id rather than certifying an execution 0ms
+     × refuses wrong position rather than certifying an execution 0ms
+     × coalesces repeated identical deal ids without doubling cumulative quantity or costs 1ms
+     × rejects contradictory observations for one deal id 0ms
+     × rejects a history ticket mismatch before reading another position 0ms
+     × does not invent the position id from the order ticket 0ms
+     × rejects overflowing aggregated values 0ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 19 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/data/calendar-time-integrity.test.tsx > does not turn a past event (-1ms) into an imminent event
+ FAIL  src/lib/data/calendar-time-integrity.test.tsx > does not turn a past event (-86400000ms) into an imminent event
+ FAIL  src/lib/data/calendar-time-integrity.test.tsx > does not turn a past event (-2592000000ms) into an imminent event
+AssertionError: expected 0 to be less than 0
+ ❯ src/lib/data/calendar-time-integrity.test.tsx:15:54
+     13| it.each([-1, -day, -30 * day])('does not turn a past event (%sms) into…
+     14|   vi.spyOn(Date, 'now').mockReturnValue(now);
+     15|   expect(assessEventImpact(event(offset)).daysUntil).toBeLessThan(0);
+       |                                                      ^
+     16| });
+     17| it.each([2, 7])('does not admit an event beyond the %s-day window by f…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/19]⎯
+
+ FAIL  src/lib/data/calendar-time-integrity.test.tsx > does not admit an event beyond the 2-day window by flooring
+AssertionError: expected 2 to be greater than 2
+ ❯ src/lib/data/calendar-time-integrity.test.tsx:19:62
+     17| it.each([2, 7])('does not admit an event beyond the %s-day window by f…
+     18|   vi.spyOn(Date, 'now').mockReturnValue(now);
+     19|   expect(assessEventImpact(event(days * day + 1)).daysUntil).toBeGreat…
+       |                                                              ^
+     20|   expect(assessEventImpact(event(days * day)).daysUntil).toBe(days);
+     21| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/19]⎯
+
+ FAIL  src/lib/data/calendar-time-integrity.test.tsx > does not admit an event beyond the 7-day window by flooring
+AssertionError: expected 7 to be greater than 7
+ ❯ src/lib/data/calendar-time-integrity.test.tsx:19:62
+     17| it.each([2, 7])('does not admit an event beyond the %s-day window by f…
+     18|   vi.spyOn(Date, 'now').mockReturnValue(now);
+     19|   expect(assessEventImpact(event(days * day + 1)).daysUntil).toBeGreat…
+       |                                                              ^
+     20|   expect(assessEventImpact(event(days * day)).daysUntil).toBe(days);
+     21| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/19]⎯
+
+ FAIL  src/lib/live-execution/metaapi-history-integrity.test.tsx > historical MetaApi evidence must not invent fills or zero fees > refuses missing commission rather than certifying an execution
+ FAIL  src/lib/live-execution/metaapi-history-integrity.test.tsx > historical MetaApi evidence must not invent fills or zero fees > refuses null commission rather than certifying an execution
+ FAIL  src/lib/live-execution/metaapi-history-integrity.test.tsx > historical MetaApi evidence must not invent fills or zero fees > refuses empty commission rather than certifying an execution
+AssertionError: promise resolved "{ id: '42', positionId: 'p42', …(4) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "commission": 0,
++   "filledVolume": 0.01,
++   "id": "42",
++   "openPrice": 2400,
++   "positionId": "p42",
++   "state": "ORDER_STATE_FILLED",
+  }
+
+ ❯ src/lib/live-execution/metaapi-history-integrity.test.tsx:28:44
+     26|   ])('refuses %s rather than certifying an execution', async (_label, …
+     27|     const { transport, fetchImpl } = fixture([invalid]);
+     28|     await expect(transport.readOrder('42')).rejects.toThrow('METAAPI_D…
+       |                                            ^
+     29|     expect(fetchImpl.mock.calls.every(([, init]) => init.method === un…
+     30|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/19]⎯
+
+ FAIL  src/lib/live-execution/metaapi-history-integrity.test.tsx > historical MetaApi evidence must not invent fills or zero fees > refuses missing swap rather than certifying an execution
+ FAIL  src/lib/live-execution/metaapi-history-integrity.test.tsx > historical MetaApi evidence must not invent fills or zero fees > refuses string volume rather than certifying an execution
+ FAIL  src/lib/live-execution/metaapi-history-integrity.test.tsx > historical MetaApi evidence must not invent fills or zero fees > refuses missing deal id rather than certifying an execution
+ FAIL  src/lib/live-execution/metaapi-history-integrity.test.tsx > historical MetaApi evidence must not invent fills or zero fees > refuses wrong position rather than certifying an execution
+AssertionError: promise resolved "{ id: '42', positionId: 'p42', …(4) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "commission": 0.02,
++   "filledVolume": 0.01,
++   "id": "42",
++   "openPrice": 2400,
++   "positionId": "p42",
++   "state": "ORDER_STATE_FILLED",
+  }
+
+ ❯ src/lib/live-execution/metaapi-history-integrity.test.tsx:28:44
+     26|   ])('refuses %s rather than certifying an execution', async (_label, …
+     27|     const { transport, fetchImpl } = fixture([invalid]);
+     28|     await expect(transport.readOrder('42')).rejects.toThrow('METAAPI_D…
+       |                                            ^
+     29|     expect(fetchImpl.mock.calls.every(([, init]) => init.method === un…
+     30|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/19]⎯
+
+ FAIL  src/lib/live-execution/metaapi-history-integrity.test.tsx > historical MetaApi evidence must not invent fills or zero fees > refuses negative volume rather than certifying an execution
+AssertionError: promise resolved "{ id: '42', positionId: 'p42', …(4) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "commission": 0.02,
++   "filledVolume": -0.01,
++   "id": "42",
++   "openPrice": undefined,
++   "positionId": "p42",
++   "state": "ORDER_STATE_FILLED",
+  }
+
+ ❯ src/lib/live-execution/metaapi-history-integrity.test.tsx:28:44
+     26|   ])('refuses %s rather than certifying an execution', async (_label, …
+     27|     const { transport, fetchImpl } = fixture([invalid]);
+     28|     await expect(transport.readOrder('42')).rejects.toThrow('METAAPI_D…
+       |                                            ^
+     29|     expect(fetchImpl.mock.calls.every(([, init]) => init.method === un…
+     30|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/19]⎯
+
+ FAIL  src/lib/live-execution/metaapi-history-integrity.test.tsx > historical MetaApi evidence must not invent fills or zero fees > refuses zero price rather than certifying an execution
+AssertionError: promise resolved "{ id: '42', positionId: 'p42', …(4) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "commission": 0.02,
++   "filledVolume": 0.01,
++   "id": "42",
++   "openPrice": 0,
++   "positionId": "p42",
++   "state": "ORDER_STATE_FILLED",
+  }
+
+ ❯ src/lib/live-execution/metaapi-history-integrity.test.tsx:28:44
+     26|   ])('refuses %s rather than certifying an execution', async (_label, …
+     27|     const { transport, fetchImpl } = fixture([invalid]);
+     28|     await expect(transport.readOrder('42')).rejects.toThrow('METAAPI_D…
+       |                                            ^
+     29|     expect(fetchImpl.mock.calls.every(([, init]) => init.method === un…
+     30|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/19]⎯
+
+ FAIL  src/lib/live-execution/metaapi-history-integrity.test.tsx > historical MetaApi evidence must not invent fills or zero fees > coalesces repeated identical deal ids without doubling cumulative quantity or costs
+AssertionError: expected { id: '42', positionId: 'p42', …(4) } to match object { filledVolume: 0.01, …(2) }
+(3 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "commission": 0.02,
+-   "filledVolume": 0.01,
++   "commission": 0.04,
++   "filledVolume": 0.02,
+    "openPrice": 2400,
+  }
+
+ ❯ src/lib/live-execution/metaapi-history-integrity.test.tsx:34:44
+     32|   it('coalesces repeated identical deal ids without doubling cumulativ…
+     33|     const { transport } = fixture([deal, { ...deal }]);
+     34|     await expect(transport.readOrder('42')).resolves.toMatchObject({
+       |                                            ^
+     35|       filledVolume: 0.01, openPrice: 2400, commission: 0.02,
+     36|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/19]⎯
+
+ FAIL  src/lib/live-execution/metaapi-history-integrity.test.tsx > historical MetaApi evidence must not invent fills or zero fees > rejects contradictory observations for one deal id
+AssertionError: promise resolved "{ id: '42', positionId: 'p42', …(4) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "commission": 0.05,
++   "filledVolume": 0.02,
++   "id": "42",
++   "openPrice": 2400,
++   "positionId": "p42",
++   "state": "ORDER_STATE_FILLED",
+  }
+
+ ❯ src/lib/live-execution/metaapi-history-integrity.test.tsx:40:44
+     38|   it('rejects contradictory observations for one deal id', async () =>…
+     39|     const { transport } = fixture([deal, { ...deal, commission: -0.03 …
+     40|     await expect(transport.readOrder('42')).rejects.toThrow('METAAPI_D…
+       |                                            ^
+     41|   });
+     42|   it('rejects a history ticket mismatch before reading another positio…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/19]⎯
+
+ FAIL  src/lib/live-execution/metaapi-history-integrity.test.tsx > historical MetaApi evidence must not invent fills or zero fees > rejects a history ticket mismatch before reading another position
+AssertionError: promise resolved "{ id: 'wrong-order', …(4) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "commission": 0.02,
++   "filledVolume": 0.01,
++   "id": "wrong-order",
++   "openPrice": 2400,
++   "positionId": "p42",
+  }
+
+ ❯ src/lib/live-execution/metaapi-history-integrity.test.tsx:44:44
+     42|   it('rejects a history ticket mismatch before reading another positio…
+     43|     const { transport, fetchImpl } = fixture([deal], [{ id: 'wrong-ord…
+     44|     await expect(transport.readOrder('42')).rejects.toThrow('METAAPI_H…
+       |                                            ^
+     45|     expect(fetchImpl).toHaveBeenCalledTimes(2);
+     46|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/19]⎯
+
+ FAIL  src/lib/live-execution/metaapi-history-integrity.test.tsx > historical MetaApi evidence must not invent fills or zero fees > does not invent the position id from the order ticket
+AssertionError: promise resolved "{ id: '42', …(4) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "commission": 0.02,
++   "filledVolume": 0.01,
++   "id": "42",
++   "openPrice": 2400,
++   "state": "ORDER_STATE_FILLED",
+  }
+
+ ❯ src/lib/live-execution/metaapi-history-integrity.test.tsx:49:44
+     47|   it('does not invent the position id from the order ticket', async ()…
+     48|     const { transport, fetchImpl } = fixture([deal], [{ id: '42', stat…
+     49|     await expect(transport.readOrder('42')).rejects.toThrow('METAAPI_P…
+       |                                            ^
+     50|     expect(fetchImpl).toHaveBeenCalledTimes(2);
+     51|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/19]⎯
+
+ FAIL  src/lib/live-execution/metaapi-history-integrity.test.tsx > historical MetaApi evidence must not invent fills or zero fees > rejects overflowing aggregated values
+AssertionError: promise resolved "{ id: '42', positionId: 'p42', …(4) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "commission": 0.02,
++   "filledVolume": 1e+308,
++   "id": "42",
++   "openPrice": Infinity,
++   "positionId": "p42",
++   "state": "ORDER_STATE_FILLED",
+  }
+
+ ❯ src/lib/live-execution/metaapi-history-integrity.test.tsx:54:44
+     52|   it('rejects overflowing aggregated values', async () => {
+     53|     const { transport } = fixture([{ ...deal, volume: 1e308, price: 1e…
+     54|     await expect(transport.readOrder('42')).rejects.toThrow('METAAPI_D…
+       |                                            ^
+     55|   });
+     56|   it('sums distinct valid fills and excludes deals for another order',…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/19]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  19 failed | 1 passed (20)
+   Start at  18:19:12
+   Duration  1.08s (transform 47ms, setup 0ms, import 360ms, tests 16ms, environment 1.16s)

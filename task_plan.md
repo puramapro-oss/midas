@@ -1494,6 +1494,8 @@ de secrets, DNS et rotation dans les sections historiques ci-dessus.
 - [x] CoinMarketCal : 403 ForbiddenException identifié, en-tête correctement formé ; variable absente du coffre OVH, connecteur V1 arrêté. Aucun secret copié ou recréé.
 - [x] Deux familles de défauts reproduites et corrigées localement : temporalité calendrier ; identité/dédoublonnage/coûts MetaApi.
 - [x] 91Vitest+5Node PASS sousNode24, TypeScript/lint etbuildlocal PASS sanscléfournisseur. Artefact public de test, non déployable.
+- [x] Une nouvelle intégration isolée transport/adaptateur/moteur PASS : historique incomplet puis reprise sans seconde soumission ; total 97 tests T1 PASS. Aucun appel réseau.
+- [x] Documentation d'approbation mise à jour : RPC restrictif déjà déployé, pas de nouvelle migration ni approbation à exécuter automatiquement.
 - [x] Nouveau relevé OVH :4healthy/restart0,3cycles HOLD, arrêts/consentements inchangés, aucun ordre.
 - [x] Contrat supervisionT06 testé sans fusion :2PASS/2FAIL ; demande propriétaire publiée, aucun fichierT06 modifié.
 - [ ] CoinMarketCal V2 : confirmer accès existant/permissions fournisseur puis contrat réel ; pas de nouvelle clé automatique.

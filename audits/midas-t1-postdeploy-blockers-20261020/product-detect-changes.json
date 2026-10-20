@@ -1,0 +1,290 @@
+{
+  "summary": {
+    "changed_count": 38,
+    "affected_count": 1,
+    "changed_files": 6,
+    "risk_level": "medium"
+  },
+  "changed_symbols": [
+    {
+      "id": "Section:ERRORS.md:L1:MIDAS — ERRORS.md",
+      "name": "MIDAS — ERRORS.md",
+      "type": "Section",
+      "filePath": "ERRORS.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:ERRORS.md:L39:2026-08-24 — Refactor fichiers >300L (extraction structure types+constants)",
+      "name": "2026-08-24 — Refactor fichiers >300L (extraction structure types+constants)",
+      "type": "Section",
+      "filePath": "ERRORS.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/lib/data/calendar-time-integrity.test.tsx:now",
+      "name": "now",
+      "type": "Const",
+      "filePath": "src/lib/data/calendar-time-integrity.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/lib/data/calendar-time-integrity.test.tsx:day",
+      "name": "day",
+      "type": "Const",
+      "filePath": "src/lib/data/calendar-time-integrity.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/data/calendar-time-integrity.test.tsx:event",
+      "name": "event",
+      "type": "Function",
+      "filePath": "src/lib/data/calendar-time-integrity.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/data/calendar-time-integrity.test.tsx:event.coins@6:52",
+      "name": "coins",
+      "type": "Property",
+      "filePath": "src/lib/data/calendar-time-integrity.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/data/calendar-time-integrity.test.tsx:event.date_event@6:63",
+      "name": "date_event",
+      "type": "Property",
+      "filePath": "src/lib/data/calendar-time-integrity.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/data/calendar-time-integrity.test.tsx:event.id@6:11",
+      "name": "id",
+      "type": "Property",
+      "filePath": "src/lib/data/calendar-time-integrity.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/data/calendar-time-integrity.test.tsx:event.title@6:26",
+      "name": "title",
+      "type": "Property",
+      "filePath": "src/lib/data/calendar-time-integrity.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/data/calendar-time-integrity.test.tsx:event.categories@7:4",
+      "name": "categories",
+      "type": "Property",
+      "filePath": "src/lib/data/calendar-time-integrity.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/data/calendar-time-integrity.test.tsx:event.is_hot@7:39",
+      "name": "is_hot",
+      "type": "Property",
+      "filePath": "src/lib/data/calendar-time-integrity.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/data/calendar-time-integrity.test.tsx:event.positive_vote_count@7:70",
+      "name": "positive_vote_count",
+      "type": "Property",
+      "filePath": "src/lib/data/calendar-time-integrity.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/data/calendar-time-integrity.test.tsx:event.source@7:20",
+      "name": "source",
+      "type": "Property",
+      "filePath": "src/lib/data/calendar-time-integrity.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/data/calendar-time-integrity.test.tsx:event.vote_count@7:54",
+      "name": "vote_count",
+      "type": "Property",
+      "filePath": "src/lib/data/calendar-time-integrity.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/data/calendar-time-integrity.test.tsx:event.confidence_pct@8:4",
+      "name": "confidence_pct",
+      "type": "Property",
+      "filePath": "src/lib/data/calendar-time-integrity.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/data/calendar-time-integrity.test.tsx:event.description@8:24",
+      "name": "description",
+      "type": "Property",
+      "filePath": "src/lib/data/calendar-time-integrity.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/data/coinmarketcal.ts:assessEventImpact",
+      "name": "assessEventImpact",
+      "type": "Function",
+      "filePath": "src/lib/data/coinmarketcal.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/lib/live-execution/metaapi-history-integrity.test.tsx:deal",
+      "name": "deal",
+      "type": "Const",
+      "filePath": "src/lib/live-execution/metaapi-history-integrity.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/live-execution/metaapi-history-integrity.test.tsx:deal.id",
+      "name": "id",
+      "type": "Property",
+      "filePath": "src/lib/live-execution/metaapi-history-integrity.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/live-execution/metaapi-history-integrity.test.tsx:deal.orderId",
+      "name": "orderId",
+      "type": "Property",
+      "filePath": "src/lib/live-execution/metaapi-history-integrity.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/live-execution/metaapi-history-integrity.test.tsx:deal.positionId",
+      "name": "positionId",
+      "type": "Property",
+      "filePath": "src/lib/live-execution/metaapi-history-integrity.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/live-execution/metaapi-history-integrity.test.tsx:deal.commission",
+      "name": "commission",
+      "type": "Property",
+      "filePath": "src/lib/live-execution/metaapi-history-integrity.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/live-execution/metaapi-history-integrity.test.tsx:deal.price",
+      "name": "price",
+      "type": "Property",
+      "filePath": "src/lib/live-execution/metaapi-history-integrity.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/live-execution/metaapi-history-integrity.test.tsx:deal.swap",
+      "name": "swap",
+      "type": "Property",
+      "filePath": "src/lib/live-execution/metaapi-history-integrity.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/live-execution/metaapi-history-integrity.test.tsx:deal.volume",
+      "name": "volume",
+      "type": "Property",
+      "filePath": "src/lib/live-execution/metaapi-history-integrity.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/live-execution/metaapi-history-integrity.test.tsx:fixture",
+      "name": "fixture",
+      "type": "Function",
+      "filePath": "src/lib/live-execution/metaapi-history-integrity.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/live-execution/metaapi-history-integrity.test.tsx:fixture.fetchImpl@10:11",
+      "name": "fetchImpl",
+      "type": "Property",
+      "filePath": "src/lib/live-execution/metaapi-history-integrity.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/live-execution/metaapi-history-integrity.test.tsx:fixture.transport@10:22",
+      "name": "transport",
+      "type": "Property",
+      "filePath": "src/lib/live-execution/metaapi-history-integrity.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/live-execution/provider-transports.ts:createMetaApiTradeTransport",
+      "name": "createMetaApiTradeTransport",
+      "type": "Function",
+      "filePath": "src/lib/live-execution/provider-transports.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:src/lib/live-execution/provider-transports.ts:createMetaApiTradeTransport.readOrder@85:4#1",
+      "name": "readOrder",
+      "type": "Method",
+      "filePath": "src/lib/live-execution/provider-transports.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/live-execution/provider-transports.ts:createMetaApiTradeTransport.readOrder@85:4.commission@101:46",
+      "name": "commission",
+      "type": "Property",
+      "filePath": "src/lib/live-execution/provider-transports.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/live-execution/provider-transports.ts:createMetaApiTradeTransport.readOrder@85:4.filledVolume@101:29",
+      "name": "filledVolume",
+      "type": "Property",
+      "filePath": "src/lib/live-execution/provider-transports.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/live-execution/provider-transports.ts:createMetaApiTradeTransport.readOrder@85:4.commission@107:64",
+      "name": "commission",
+      "type": "Property",
+      "filePath": "src/lib/live-execution/provider-transports.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/live-execution/provider-transports.ts:createMetaApiTradeTransport.readOrder@85:4.filledVolume@107:39",
+      "name": "filledVolume",
+      "type": "Property",
+      "filePath": "src/lib/live-execution/provider-transports.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/lib/live-execution/provider-transports.ts:createMetaApiTradeTransport.readOrder@85:4.commission@113:8",
+      "name": "commission",
+      "type": "Const",
+      "filePath": "src/lib/live-execution/provider-transports.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/lib/live-execution/provider-transports.ts:createMetaApiTradeTransport.readOrder@85:4.notional@113:8",
+      "name": "notional",
+      "type": "Const",
+      "filePath": "src/lib/live-execution/provider-transports.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:task_plan.md:L280:MIDAS — Task Plan",
+      "name": "MIDAS — Task Plan",
+      "type": "Section",
+      "filePath": "task_plan.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:task_plan.md:L1474:T1 — finalisation des bloqueurs, 20 octobre 2026",
+      "name": "T1 — finalisation des bloqueurs, 20 octobre 2026",
+      "type": "Section",
+      "filePath": "task_plan.md",
+      "change_type": "touched"
+    }
+  ],
+  "affected_processes": [
+    {
+      "id": "proc_164_get",
+      "name": "GET → AssertFinite",
+      "process_type": "intra_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "assessEventImpact",
+          "step": 2
+        }
+      ]
+    }
+  ]
+}

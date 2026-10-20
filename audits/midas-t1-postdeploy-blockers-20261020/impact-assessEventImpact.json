@@ -1,0 +1,176 @@
+{
+  "status": "ambiguous",
+  "message": "Found 6 symbols matching 'assessEventImpact'. Blast radius differs per candidate (max 9 impacted at risk UNKNOWN; LOW among the candidates that resolved, and at least one could not be walked). Disambiguate with target_uid (or file_path/kind) for a single authoritative result.",
+  "target": {
+    "name": "assessEventImpact"
+  },
+  "direction": "upstream",
+  "totalCandidates": 6,
+  "impactedCount": null,
+  "risk": "UNKNOWN",
+  "maxImpactedCount": 9,
+  "maxRisk": "UNKNOWN",
+  "knownMaxRisk": "LOW",
+  "candidates": [
+    {
+      "uid": "Function:src/lib/data/coinmarketcal.ts:assessEventImpact",
+      "name": "assessEventImpact",
+      "kind": "Function",
+      "filePath": "src/lib/data/coinmarketcal.ts",
+      "line": 28,
+      "score": 0.56,
+      "impactedCount": 9,
+      "risk": "LOW",
+      "riskSharedAxes": "LOW",
+      "riskScale": {
+        "comparableAcrossKinds": false,
+        "unusedAxes": [
+          {
+            "axis": "processes",
+            "reason": "enrichment-skipped"
+          },
+          {
+            "axis": "modules",
+            "reason": "enrichment-skipped"
+          }
+        ]
+      },
+      "direct": 2
+    },
+    {
+      "uid": "Function:src/lib/agents/calendar-agent.test.ts:fn@103:68.assessEventImpact@123:6",
+      "name": "assessEventImpact",
+      "kind": "Function",
+      "filePath": "src/lib/agents/calendar-agent.test.ts",
+      "line": 124,
+      "score": 0.56,
+      "impactedCount": 0,
+      "risk": "UNKNOWN",
+      "riskSharedAxes": "UNKNOWN",
+      "riskScale": {
+        "comparableAcrossKinds": false,
+        "unusedAxes": [
+          {
+            "axis": "processes",
+            "reason": "enrichment-skipped"
+          },
+          {
+            "axis": "modules",
+            "reason": "enrichment-skipped"
+          }
+        ]
+      },
+      "direct": 0,
+      "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe."
+    },
+    {
+      "uid": "Function:src/lib/agents/calendar-agent.test.ts:fn@29:77.assessEventImpact@33:6",
+      "name": "assessEventImpact",
+      "kind": "Function",
+      "filePath": "src/lib/agents/calendar-agent.test.ts",
+      "line": 34,
+      "score": 0.56,
+      "impactedCount": 0,
+      "risk": "UNKNOWN",
+      "riskSharedAxes": "UNKNOWN",
+      "riskScale": {
+        "comparableAcrossKinds": false,
+        "unusedAxes": [
+          {
+            "axis": "processes",
+            "reason": "enrichment-skipped"
+          },
+          {
+            "axis": "modules",
+            "reason": "enrichment-skipped"
+          }
+        ]
+      },
+      "direct": 0,
+      "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe."
+    },
+    {
+      "uid": "Function:src/lib/agents/calendar-agent.test.ts:fn@46:72.assessEventImpact@59:6",
+      "name": "assessEventImpact",
+      "kind": "Function",
+      "filePath": "src/lib/agents/calendar-agent.test.ts",
+      "line": 60,
+      "score": 0.56,
+      "impactedCount": 0,
+      "risk": "UNKNOWN",
+      "riskSharedAxes": "UNKNOWN",
+      "riskScale": {
+        "comparableAcrossKinds": false,
+        "unusedAxes": [
+          {
+            "axis": "processes",
+            "reason": "enrichment-skipped"
+          },
+          {
+            "axis": "modules",
+            "reason": "enrichment-skipped"
+          }
+        ]
+      },
+      "direct": 0,
+      "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe."
+    },
+    {
+      "uid": "Function:src/lib/agents/calendar-agent.test.ts:fn@71:83.assessEventImpact@91:6",
+      "name": "assessEventImpact",
+      "kind": "Function",
+      "filePath": "src/lib/agents/calendar-agent.test.ts",
+      "line": 92,
+      "score": 0.56,
+      "impactedCount": 0,
+      "risk": "UNKNOWN",
+      "riskSharedAxes": "UNKNOWN",
+      "riskScale": {
+        "comparableAcrossKinds": false,
+        "unusedAxes": [
+          {
+            "axis": "processes",
+            "reason": "enrichment-skipped"
+          },
+          {
+            "axis": "modules",
+            "reason": "enrichment-skipped"
+          }
+        ]
+      },
+      "direct": 0,
+      "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe."
+    },
+    {
+      "uid": "Function:src/lib/agents/calendar-agent.test.ts:fn@8:92.assessEventImpact@14:6",
+      "name": "assessEventImpact",
+      "kind": "Function",
+      "filePath": "src/lib/agents/calendar-agent.test.ts",
+      "line": 15,
+      "score": 0.56,
+      "impactedCount": 0,
+      "risk": "UNKNOWN",
+      "riskSharedAxes": "UNKNOWN",
+      "riskScale": {
+        "comparableAcrossKinds": false,
+        "unusedAxes": [
+          {
+            "axis": "processes",
+            "reason": "enrichment-skipped"
+          },
+          {
+            "axis": "modules",
+            "reason": "enrichment-skipped"
+          }
+        ]
+      },
+      "direct": 0,
+      "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe."
+    }
+  ],
+  "staleness": {
+    "status": "behind",
+    "commitsBehind": 5,
+    "hint": "⚠️ Index is 5 commits behind HEAD. Run analyze tool to update."
+  }
+}

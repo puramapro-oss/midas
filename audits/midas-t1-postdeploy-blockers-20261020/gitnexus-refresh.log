@@ -1,0 +1,40 @@
+
+  GitNexus Analyzer (1.6.12)
+
+  GitNexus Analyzer (1.6.12)
+Warning: npm 11.x can crash while installing gitnexus via npx (npm/arborist "node.target is null"). Prefer: pnpm --allow-build=@ladybugdb/core --allow-build=gitnexus --allow-build=tree-sitter dlx gitnexus@latest analyze or npm install -g gitnexus@latest. See https://github.com/abhigyanpatwari/GitNexus/issues/1939
+[2K
+  Skipped 28 large files (>512KB, likely generated/vendored)
+[2K
+  - audits/midas-t1-20261012/authenticated-final/public-e2e.json
+[2K
+  - audits/midas-t1-20261012/closure/e2e-closure.json
+[2K
+  - audits/midas-t1-20261012/closure/e2e-final.json
+[2K
+  - audits/midas-t1-20261012/corrections-20261013/crosswalk-344-overlay.json
+[2K
+  - audits/midas-t1-20261012/corrections-20261013/midas-auth-local-5H7MKu/report.json
+[2K
+  ...and 23 more (set GITNEXUS_VERBOSE=1 to list them all)
+[2K
+  Set GITNEXUS_MAX_FILE_SIZE=<KB> to include files above the default cap.
+{"level":40,"time":1792513093863,"name":"gitnexus","language":"typescript","context":"binding:e2e/karma-split-dispatch.spec.ts\u0000scope:e2e/karma-split-dispatch.spec.ts#47:6-65:7:Function\u0000select","candidateCount":33,"cap":32,"msg":"callable-value-flow: candidate set exceeded the cap; no partial CALLS emitted"}
+{"level":40,"time":1792513094343,"name":"gitnexus","msg":"[scope-resolution] 1495 property read/write site(s) name a field that IS defined in this workspace, but only in another language, so per-language inference declined to link them. Queries for these fields return an empty result that does NOT mean \"unused\" — it means the definition anchor is in a different language. Affected: account (typescript), body (javascript/typescript), calls (javascript/typescript), config (typescript), credits (typescript), env (typescript), new (typescript), orders (typescript), original (javascript), positions (javascript/typescript), …"}
+{"level":40,"time":1792513094581,"name":"gitnexus","truncation":{"truncated":true,"entryPointCandidatesDropped":1361,"entryPointsUnexplored":0,"walksCutByBudget":18,"tracesDepthCapped":0,"calleesDropped":2362,"processesDropped":0},"msg":"[processes] 449 flows reported, but whole flows are MISSING: 1361 of 1561 candidate entry point(s) never ranked in, 0 ranked entry point(s) never traced, 0 deduplicated flow(s) dropped at maxProcesses, 0 trace(s) cut at maxTraceDepth, 2362 callee(s) skipped at maxBranching, 18 walk(s) cut by the per-entry trace budget. An absent flow does NOT mean the code path does not exist."}
+[2K
+Incremental: changed=6, added=89, deleted=0 (skipping wipe + 2749 unchanged file rows preserved)
+[2K
+FTS index build failed (FTS index build failed for 1 of 22 tables: Property.property_fts (Runtime exception: Failed calling LOWER: Invalid UTF-8.)) — keyword search degraded this run. Graph and embeddings analysis completed successfully. Run `gitnexus analyze --repair-fts` to retry.
+{"level":30,"time":1792513099920,"name":"gitnexus","msg":"name-fallback resolution: 105 call sites (47 distinct caller-file/name pairs), 53 refused as impossible (guessed/refused by language: javascript 105/53)"}
+[2K
+Parse cache: pruned 10 stale chunk entries
+
+  Repository indexed successfully (10.4s)
+
+  27,315 nodes | 54,517 edges | 679 clusters | 449 flows
+  /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012
+
+  Warning: full-text/BM25 search is disabled — the search index build failed this run.
+  The FTS extension is available; rerun `gitnexus analyze --repair-fts`. If it persists,
+  check the disk for space or corruption. Run `gitnexus doctor` for details.

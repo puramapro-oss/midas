@@ -1,0 +1,10 @@
+{
+  "source": "master_vault_names_only",
+  "keys": [
+    {
+      "name": "COINMARKETCAL_API_KEY",
+      "present_nonempty": true
+    }
+  ],
+  "values_displayed": false
+}
