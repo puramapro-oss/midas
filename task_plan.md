@@ -1572,3 +1572,13 @@ de secrets, DNS et rotation dans les sections historiques ci-dessus.
 - [ ] Recevoir l'accord/qualification T09 pour les contrats T02 et les correctifs T08 avant intégration.
 - [ ] Obtenir capacité OVH >=8Gio+marge, PostgreSQL natif crash/WAL/multi-session, backup frais, image/digest et ACK FINAL16 UTC.
 - [ ] Déployer uniquement après toutes ces preuves; aucun déploiement ou ordre n'est autorisé par la clôture locale.
+
+## T1 — clôture capacité OVH, 20 octobre 2026
+
+- [x] Chiffrer en octets le pic pipeline, la sauvegarde, les couches de rollback, les plafonds de logs et la réserve d'exploitation de 8 Gio.
+- [x] Confirmer `11,702,865,920` octets libres et une marge calculée de `732,167,255` octets au-dessus de la réserve au pic.
+- [x] Confirmer les quatre services MIDAS healthy/restart0 et protéger les images production et rollback.
+- [x] Inventorier les catégories images/cache sans confondre `reclaimable` et autorisé; ne rien supprimer sans libération propriétaire par ID exact.
+- [ ] Figer le candidat et son digest; accepter l'enveloppe build mesurée ou la remplacer par une mesure du candidat exact.
+- [ ] Décider au niveau FINAL16 si la marge formelle suffit ou si une contingence additionnelle de 2 Gio est exigée; dans ce cas libérer exactement `1,415,316,393` octets ou étendre le stockage, de préférence d'au moins 4 Gio.
+- [ ] Obtenir les allowlists exactes MIDAS, SUTRA et autres propriétaires avant toute suppression ciblée de cache ou d'image.

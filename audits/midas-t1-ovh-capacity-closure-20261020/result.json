@@ -1,0 +1,62 @@
+{
+  "status": "PASS_CAPACITY_ENVELOPE_BLOCKED_FINAL_CANDIDATE",
+  "measured_at_utc": "2026-10-20T20:25:43Z",
+  "current_free_bytes": 11702865920,
+  "minimum_operating_reserve_bytes": 8589934592,
+  "peak_components_bytes": {
+    "measured_release_staging_build_and_final_image": 2300588032,
+    "fresh_backup_allowance": 1495977,
+    "rollback_writable_layers_allowance": 36864,
+    "bounded_runtime_log_allowance": 78643200
+  },
+  "total_peak_increment_bytes": 2380764073,
+  "total_required_free_before_build_bytes": 10970698665,
+  "projected_free_at_peak_bytes": 9322101847,
+  "headroom_above_operating_reserve_bytes": 732167255,
+  "additional_bytes_required_for_formal_gate": 0,
+  "additional_bytes_required_for_two_gib_contingency": 1415316393,
+  "candidate": null,
+  "candidate_digest": null,
+  "capacity_condition": "The exact final candidate must use no more than 2300588032 bytes for release staging, build cache growth and final image. Otherwise its monitored peak replaces this envelope.",
+  "protected_images": {
+    "current_production_and_next_deployment_rollback": "sha256:a348a758059fd5825c6bc58ca87981372a515cd29b74afb04ceb710f0c1ca91f",
+    "older_official_rollback": "sha256:e1a3692d273bf3c9e71f6c27ed872e37ac217c612453d62f3eb39b8d2fa0f5c2"
+  },
+  "candidates_pending_owner_release": {
+    "midas_t1_and_final16": [
+      "sha256:15392b25b8289d4bdd66856073c5256fe9398b3e73a29ec1c4f89c0b6cf99f38",
+      "sha256:f1782e70dc94932962894933ee46908e9ace487b6500ea7c3d9863ef1305cac7",
+      "sha256:03368d10983a2d8170ea22dda66ac82247b375d144327f6daf8bb52708380a13",
+      "sha256:25c328a3d38954d2c5b3d4abb4b0921a8e843d40c103f7054ec69f32b90a2068",
+      "sha256:0ce0c4d8e1ea9c9caa66b3a7891d6f2b0314b133d8d80a5e7ee8c3f4c338b2f0",
+      "sha256:63ba9141dbbb84a7849108050fb6abd45bd3c3836f906e3a16fd5947ef326055",
+      "sha256:6907aee9edd93598d2291e37f8b9bc6f6ccc91e049d1a60a5c18b7fa11717204",
+      "sha256:3a63b0ba380b5cfcf8bdce9370511ab8d1d655e4eb7ef97a608f26cafbfbadb0",
+      "sha256:81cbfced777deed6b03d7bfa272ad36bf86615461161f7527d3bda211341beb0",
+      "sha256:21aa93567b54b9b59a1b671522dbe3d420415ac7f373c390e4bff850fdbc505b",
+      "sha256:2ff8b7df1ceebcbf2f39b6702da720503a7b8eb418a70f082eefc86587b6539e",
+      "sha256:c1c6b41f57d68324f3ada21490be18d7a69c7efca724fe0d452184f4327580f5",
+      "sha256:41d10c4f908ccbc93eff44de9534b3838c2a94fd3c4b94446691183cc2da762f"
+    ],
+    "sutra_t01": [
+      "sha256:f108e59b03d0ab32f36c931bc5dd9d6e68f2eb97e1fe6f58037c065d1af63ede",
+      "sha256:7a932ecfc82fbea00f2b379ff57d092748ead5324ec389d873f1254e5afc7cca"
+    ]
+  },
+  "services": {
+    "purama-midas": "running_healthy_restart_0",
+    "purama-midas-watchdog": "running_healthy_restart_0",
+    "purama-midas-live-worker": "running_healthy_restart_0",
+    "purama-midas-analysis-worker": "running_healthy_restart_0"
+  },
+  "docker_system_df": {
+    "images_total": "45.88GB",
+    "images_reclaimable": "40.19GB",
+    "build_cache_total": "18.57GB",
+    "build_cache_reclaimable": "12.92GB"
+  },
+  "deletion": {
+    "performed": false,
+    "reason": "No image or cache record has both exact ownership attribution and a fresh owner release proving it unnecessary to pending build, backup and rollback paths."
+  }
+}
