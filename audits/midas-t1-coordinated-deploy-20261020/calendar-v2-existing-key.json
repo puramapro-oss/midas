@@ -1,0 +1,12 @@
+{
+  "checked_at": "2026-10-20T15:55:54.861357+00:00",
+  "endpoint": "https://api.coinmarketcal.com/v2/usage",
+  "credential_source": "existing_master_vault",
+  "variable": "COINMARKETCAL_API_KEY",
+  "keys_created": 0,
+  "configuration_writes": 0,
+  "http_status": 403,
+  "tls_verified": true,
+  "latency_ms": 319,
+  "authenticated": false
+}

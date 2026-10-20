@@ -1,0 +1,27 @@
+{
+  "current": {
+    "global_halt": true,
+    "personal": [
+      {
+        "provider": "kraken",
+        "emergency_stop": false
+      },
+      {
+        "provider": "metaapi",
+        "emergency_stop": true
+      }
+    ]
+  },
+  "backup_personal": [
+    {
+      "provider": "kraken",
+      "emergency_stop": false
+    },
+    {
+      "provider": "metaapi",
+      "emergency_stop": true
+    }
+  ],
+  "personal_flags_unchanged": true,
+  "writes": 0
+}

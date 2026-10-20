@@ -1,0 +1,12 @@
+{
+  "checked_at": "2026-10-20T15:55:20.477577+00:00",
+  "source": "master_vault_names_only",
+  "configurations": [
+    {
+      "name": "COINMARKETCAL_API_KEY",
+      "present_nonempty": true
+    }
+  ],
+  "values_displayed": false,
+  "writes": 0
+}

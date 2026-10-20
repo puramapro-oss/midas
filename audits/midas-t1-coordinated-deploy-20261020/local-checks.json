@@ -1,0 +1,36 @@
+{
+  "checked_at": "2026-10-20T16:05:43.328938+00:00",
+  "scope": "T1 audit additions only; product candidate f630067 unchanged",
+  "new_tests": {
+    "metadata": 5,
+    "recorded_isolated_cycle": 6,
+    "total": 11,
+    "status": "PASS"
+  },
+  "typecheck": {
+    "command": "tsc --noEmit --incremental false",
+    "exit_code": 0,
+    "log": "typecheck.log"
+  },
+  "lint": {
+    "command": "eslint runtime-probe.mjs recorded-cycle.test.ts vitest.config.ts",
+    "exit_code": 0,
+    "warnings": 0,
+    "log": "lint.log"
+  },
+  "syntax": {
+    "node_check": "PASS",
+    "python_ast": "PASS"
+  },
+  "secret_pattern_scan": "PASS_NO_LITERAL_CREDENTIAL_DETECTED",
+  "coordinator_receipt_sha256_matches": true,
+  "deploy_receipt_sha256_matches": true,
+  "product_build_repeated": false,
+  "orders_sent": 0,
+  "simulation_is_live_proof": false,
+  "rollback_executed": false,
+  "notes": [
+    "No existing application function modified in this audit lot",
+    "Only runtime-probe output method changed after provider run; provider logic unchanged"
+  ]
+}
