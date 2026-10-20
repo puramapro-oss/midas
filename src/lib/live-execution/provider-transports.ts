@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import type { Exchange } from 'ccxt';
 import { createExchangeClient } from '@/lib/exchange/ccxt-client';
 import type { KrakenTradeTransport, MetaApiTradeTransport } from './adapters';
+import { isMetaApiBrokerSymbol } from './metaapi-symbol';
 
 export function createKrakenTradeTransport(apiKey: string, secret: string): KrakenTradeTransport & { close(): Promise<void> } {
   const exchange: Exchange = createExchangeClient('kraken', { apiKey, secret, testnet: false });
@@ -65,7 +66,7 @@ export function createMetaApiTradeTransport(options: MetaApiTransportOptions): M
 
   return {
     async calculateMargin(order) {
-      if (!/^[A-Z0-9._:-]{1,32}$/.test(order.symbol) ||
+      if (!isMetaApiBrokerSymbol(order.symbol) ||
           !['ORDER_TYPE_BUY', 'ORDER_TYPE_SELL'].includes(order.type) ||
           !Number.isFinite(order.volume) || order.volume <= 0 || !Number.isFinite(order.openPrice) || order.openPrice <= 0) {
         throw new Error('METAAPI_MARGIN_INPUT_INVALID');

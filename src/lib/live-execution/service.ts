@@ -2,12 +2,13 @@ import { z } from 'zod';
 import { resolveLiveExecutionAuthority } from './authority';
 import { executeLiveIntent } from './engine';
 import { hasLiveEntitlement } from './entitlement';
+import { isMetaApiIntentSymbol } from './metaapi-symbol';
 import type { ExecutionResult, LiveExecutionAdapter, LiveExecutionIntent, LiveExecutionLedger, RiskContext } from './types';
 
 export const liveIntentSchema = z.object({
   idempotencyKey: z.string().trim().min(8).max(128).regex(/^[A-Za-z0-9._:-]+$/),
   provider: z.enum(['kraken', 'metaapi']),
-  symbol: z.string().trim().min(3).max(32).regex(/^[A-Z0-9._:/-]+$/),
+  symbol: z.string().trim().min(1).max(32),
   side: z.enum(['buy', 'sell']), type: z.enum(['market', 'limit']),
   quantity: z.number().finite().positive(), leverage: z.number().finite().positive().optional(),
   limitPrice: z.number().finite().positive().optional(), stopLoss: z.number().finite().nonnegative(),
@@ -15,6 +16,9 @@ export const liveIntentSchema = z.object({
   operation: z.enum(['open', 'close']).default('open'), closeMode: z.enum(['full', 'partial']).optional(),
   providerPositionId: z.string().trim().min(1).max(128).regex(/^[A-Za-z0-9._:-]+$/).optional(),
 }).strict().superRefine((value, context) => {
+  const symbolValid = value.provider === 'metaapi' ? isMetaApiIntentSymbol(value.symbol) :
+    value.symbol.length >= 3 && /^[A-Z0-9._:/-]+$/.test(value.symbol);
+  if (!symbolValid) context.addIssue({ code: 'custom', path: ['symbol'], message: 'invalid provider symbol' });
   if (value.type === 'limit' && value.limitPrice === undefined) context.addIssue({ code: 'custom', path: ['limitPrice'], message: 'required' });
   if (value.operation === 'open' && (value.stopLoss <= 0 || value.takeProfit <= 0)) {
     context.addIssue({ code: 'custom', path: ['stopLoss'], message: 'protections required' });
