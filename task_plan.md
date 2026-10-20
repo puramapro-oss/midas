@@ -1,3 +1,16 @@
+## T05 — stratégies, backtests et validation
+
+- [x] Retrouver l'ancien handoff/worktree T05 et préserver son WIP ; partir du HEAD T1 courant dans un worktree isolé.
+- [x] Vérifier `LOCKS.md`, la politique, l'espace disque et l'impact GitNexus avant toute édition.
+- [x] Ajouter comparaison multi-marchés, IS/OOS, walk-forward, références, drawdown, exposition et corrélations.
+- [x] Modéliser frais, commission, spread, slippage et liquidité sur des backtests bruts sans double comptage.
+- [x] Ajouter stress/extrêmes, sensibilité des paramètres, détection du surapprentissage et dérive.
+- [x] Ajouter journal SHA-256 et sérialisation reproductible avec limites et avertissement de rendement futur.
+- [x] Rendre la fréquence des opportunités configurable et fail-closed sans créer ni dupliquer de trades.
+- [x] Garantir la séparation recherche/simulation/validation versus exécution réelle ; ne toucher à aucune autorité T1.
+- [x] Valider le delta : T05 4/4, Vitest 351/351, paper 49/49, lint, TypeScript et build 184 pages PASS.
+- [ ] Suite Node globale : 2 échecs hérités reproduits sur le parent T1 inchangé (`sentiment-source-boundary`, `webhook-boundaries`) ; hors périmètre T05, à traiter par leur propriétaire.
+
 # Plan T1 — priorité recette MIDAS, compléments OSIRIS différés
 
 ## État courant — Google OAuth staging
