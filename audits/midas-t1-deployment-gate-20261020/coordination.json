@@ -1,0 +1,15 @@
+{
+  "checked_at": "2026-10-20T15:22:51.496334+00:00",
+  "coordinator": "FINAL16-20261012:T01-chef",
+  "coordinator_role": "CHEF",
+  "registry": "FINAL16_20261012_INDEX.json",
+  "registry_updated_at": "2026-10-12T21:15:00+02:00",
+  "request": ".coord/handoffs/MIDAS-T1-20261012/REQUEST-FINAL16-DEPLOYMENT-20261020.md",
+  "coordinator_message": ".coord/handoffs/FINAL16-20261012/T01/FROM-MIDAS-T1-DEPLOYMENT-20261020.md",
+  "request_sha256": "89d2c9d3c7d61af17b18cc9dad89171a834b33793ff211408f5b9268d9aae27f",
+  "other_recent_responses": [],
+  "explicit_ack_found": false,
+  "deployment_authorized": false,
+  "T08_infra_role_is_read_only": true,
+  "new_MIDAS_T07_T08_work_not_integrated": true
+}
