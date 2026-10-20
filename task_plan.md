@@ -1469,3 +1469,20 @@ complet, preuves et blocages exacts : `AUDIT-M6-INTEGRATION-GLOBALE.md` et
 - [ ] Saisir les secrets Supabase/Valkey et les variables applicatives manquantes, approuver les seize plafonds de production et installer des credentials MetaApi/Kraken distincts du staging.
 - [ ] Rejouer le préflight jusqu'à `PREFLIGHT_OK`; ensuite seulement démarrer Supabase, appliquer les migrations/kill switch, sauvegarder l'état initial, puis démarrer l'application avec routage public désactivé.
 - [ ] Valider GET/readiness, Auth, isolation A/B, paper/backtest, alertes et sauvegarde/rollback avant toute décision DNS; `LIVE_TRADING_ENABLED=false`, D2=A et NIYAMA restent obligatoires.
+
+
+## T1 — finalisation des bloqueurs, 20 octobre 2026
+
+Ce relevé et les handoffs du 20 octobre remplacent les anciens états d'attente
+de secrets, DNS et rotation dans les sections historiques ci-dessus.
+
+- [x] Reprise exacte 7b6404c ; 63 empreintes et 249 tests précédents réutilisés.
+- [x] Nouveau relevé OVH en lecture seule ; quatre services sains, protections actives, deux consentements pending.
+- [x] Qualification isolée différentielle SL/TP, sans réseau : 8 PASS.
+- [x] Précontrôle démo séparé, sans endpoint trade : 12 PASS avec données fictives.
+- [x] Reproduire le défaut de révocation du RPC ; migration plus stricte préparée, 22 tests SQL et 2 courses concurrentes PASS.
+- [x] Documenter démo, décision financière légitime et déploiement/rollback coordonnés.
+- [ ] ACK infrastructure et espace >=8 Gio pour déployer ; aucune nouvelle suppression ou opération sur les autres agents.
+- [ ] Désignation d'un compte MT4 démo accessible et distinct ; qualification des ordres et SL/TP effectifs.
+- [ ] Mandat et décision financière traçable ; consentements existants non recréés/non approuvés.
+- [ ] Qualification puis autorisation distincte du premier ordre/politique avant toute activation réelle.

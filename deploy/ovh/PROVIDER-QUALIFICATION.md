@@ -36,6 +36,20 @@ résiduels. Cette alternative n'est ni implémentée comme garantie ni approuvé
 
 ## MetaApi / Vantage
 
+**Actualisation du 20 octobre 2026 :** le diagnostic reader/403 ci-dessous est
+historique et résolu. Nouveau token installé dans le coffre et chargé par les
+quatre services ; reader/writer, portée du compte et méthodes margin/trade
+contrôlés ; authentification et calculateMargin HTTP200 depuis le conteneur.
+Aucune nouvelle clé à créer et aucun ordre transmis. Les contraintes broker
+SL/TP ont été corrigées localement ; déploiement encore bloqué par le disque.
+
+ETHUSD a passé les lectures ponctuelles du 20 octobre ; ne pas réutiliser leur
+prix comme cotation actuelle. La validation effective des ordres et SL/TP attend
+un compte MT4 démo distinct. Voir [parcours démo](METAAPI-DEMO-QUALIFICATION.md)
+et [plan de déploiement](PROTECTION-DEPLOYMENT-PLAN.md).
+
+### Diagnostic historique du 17 octobre, conservé pour traçabilité
+
 Compte existant : référence METAAPI_ACCOUNT_ID du coffre OVH. Aucun identifiant
 supplémentaire n'est demandé. Le manifeste authentifié indique :
 

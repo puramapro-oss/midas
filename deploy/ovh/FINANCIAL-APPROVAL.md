@@ -26,10 +26,52 @@ Relire immédiatement les valeurs `status`, `approved_at`, `approval_ref` et la 
 
 L'approbation d'un compte ne modifie ni D2, ni NIYAMA, ni le flag live, ni l'arrêt d'urgence. L'activation éventuelle exige sa propre décision canonique. Le premier ordre exige ensuite une confirmation spécifique du compte, du marché et du montant. Cette procédure ne fournit aucune commande d'activation ni référence fictive.
 
-## Blocages qualifiés le 17 octobre 2026
+## État vérifié le 20 octobre 2026 à 13:49 UTC
 
 - Kraken Spot : `validate=true` accepte séparément une entrée avec stop-loss ou une entrée avec take-profit sans créer d'ordre. Le fournisseur refuse `cl_ord_id` avec Conditional Close (`EOrder:cl_ord_id is not supported on conditional close`). Ces validations ne prouvent ni une double protection atomique, ni une exécution, ni un stop déclenché. Le blocage `KRAKEN_ATOMIC_PROTECTION_UNAVAILABLE` doit rester actif.
-- MetaApi : le token de production cible le compte existant avec `reader` uniquement. Le manifeste authentifié indique les rôles `reader,writer` pour la lecture/écriture et le groupe `trade` avec les méthodes `trade` et `calculateMargin`. Lectures compte/spécification HTTP200, calcul de marge HTTP403 `ForbiddenError`. Ne pas appeler `/trade` avec ce token lecteur. L'absence d'accès provisioning n'est pas, à elle seule, la preuve d'une absence de droit de trading ; les deux permissions sont distinctes.
-- Le contrat EURUSD comporte 100000 unités par lot et un minimum de 0,01 lot. Qualifier un instrument et un minimum compatibles avec les plafonds en vigueur ; ne pas transformer la marge requise en montant notionnel.
+- MetaApi : le nouveau token a été installé et chargé le 20 octobre. Portée du compte, rôles reader/writer et méthodes calculateMargin/trade contrôlés ; authentification et calculs de marge HTTP200 depuis le processus de production. L'ancien diagnostic reader/403 est résolu et ne justifie aucune nouvelle clé. Aucun appel `/trade` : les droits déclarés ne prouvent pas une exécution.
+- ETHUSD a passé les contrôles ponctuels de taille, spread, fraîcheur et marge ; cette observation historique ne vaut ni cotation actuelle ni qualification des SL/TP effectifs. Le contrat EURUSD reste trop grand pour le plafond au prix examiné. Ne pas transformer la marge requise en notionnel.
+- Deux consentements `system` présents : Kraken le 17 octobre à07:04:21.042544Z, MetaApi à07:04:31.702552Z ; `pending`, version courante, non révoqués, moins de30jours, `approved_at=null`, aucune référence. Trois acceptations légales présentes. Aucun défaut de synchronisation démontré.
+- La qualification sur un compte MT4 démo distinct et le déploiement des correctifs SL/TP restent bloqués. Aucun mandat financier nominatif supplémentaire n'a été trouvé. Le rôle Google propriétaire et le droit SQL service_role ne doivent pas être assimilés à ce mandat.
+
+Preuves : [rapport catalogue et rotation](../../audits/midas-t1-metaapi-catalog-20261020/README.md),
+lecture actuelle `audits/midas-t1-blockers-20261020/runtime-current.json`.
+
+## Dossier de décision à obtenir, sans référence fictive
+
+Le responsable mandaté doit fournir une décision identifiable précisant son identité
+et son mandat, le titulaire et le compte concernés, le fournisseur, la source des
+identifiants, les limites inchangées, le périmètre et la durée autorisés, les preuves
+de qualification examinées et la référence du document effectivement approuvé.
+Les décisions Kraken et MetaApi restent distinctes. La demande de finalisation
+technique ne remplit pas ce dossier.
+
+L'opérateur n'extrait les paramètres qu'au moment d'une décision valable :
+
+| Paramètre RPC | Source obligatoire |
+| --- | --- |
+| `p_user_id` | UUID du titulaire vérifié et ligne existante |
+| `p_provider` | Fournisseur explicitement approuvé |
+| `p_connection_id` | NULL pour le consentement personnel `system` |
+| `p_credential_source` | Valeur de la demande existante |
+| `p_consent_version` | Version enregistrée, encore courante |
+| `p_consented_at` | Horodatage exact enregistré, encore valable |
+| `p_approval_ref` | Référence réelle de la décision mandatée |
+
+Limite du RPC encore déployé : il peut insérer/remplacer une ligne et remettre
+`revoked_at` àNULL. Il ne fournit pas une opération compare-and-set sur une
+demande non révoquée, ni une vérification du mandat humain. **Aucune utilisation
+automatique en production dans cet état** ; une relecture seule ne supprime pas
+la course avec une révocation. La migration préparée
+`20261020140000_live_approval_existing_consent.sql` corrige ce défaut : verrou
+sur la demande existante, comparaison exacte de ses champs, refus d'une
+révocation, d'une approbation antérieure ou d'une identité modifiée, aucune
+insertion et aucune remise àNULL de `revoked_at`. Elle exige également
+`auth.role() = service_role`.
+
+Déployer cette correction après coordination et contrôles, puis relire la
+demande avant toute future écriture. Le contrôle atomique ne vérifie pas le
+mandat humain : la décision documentée reste indispensable. Ne pas utiliser le
+privilège superutilisateur comme substitut au contrôle service_role.
 
 Sources fournisseur : [Kraken Add Order](https://docs.kraken.com/api-reference/trading/add-order), [Kraken WebSocket OTO](https://docs.kraken.com/exchange/api-reference/spot-websocket-v2/add_order), [MetaApi gestion des permissions](https://github.com/metaapi/metaapi-javascript-sdk/blob/main/docs/tokenManagementApi.md), [MetaApi calcul de marge](https://metaapi.cloud/docs/client/restApi/api/calculateMargin/).
