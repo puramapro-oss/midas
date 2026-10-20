@@ -1,0 +1,140 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+
+import { buildStrategyValidationReport } from './strategy-validation.ts';
+import {
+  arbitrateSignals,
+  buildChronologicalResearchStudy,
+  calculateResearchPositionSize,
+  computeResearchIndicators,
+  evaluateMarketFilter,
+  selectDiversifiedSignals,
+  type ChronologicalResearchConfig,
+  type MarketResearchSeries,
+  type StrategyParameterSet,
+} from './strategy-research.ts';
+
+const HOUR = 3_600_000;
+const START = Date.parse('2025-01-01T00:00:00Z');
+
+const conservative: StrategyParameterSet = { id: 'balanced-12-30', fast_period: 12, slow_period: 30,
+  rsi_period: 14, atr_period: 14, zscore_period: 20, zscore_entry: 1.1, trend_weight: 0.65, reversion_weight: 0.35 };
+const responsive: StrategyParameterSet = { ...conservative, id: 'responsive-8-24', fast_period: 8, slow_period: 24,
+  zscore_period: 16, zscore_entry: 0.9, trend_weight: 0.55, reversion_weight: 0.45 };
+
+function market(name: string, phase: number, direction = 1): MarketResearchSeries {
+  const candles = Array.from({ length: 270 }, (_, index) => {
+    const trend = direction * index * 0.045;
+    const cycle = Math.sin(index / 5 + phase) * 3.8 + Math.sin(index / 17 + phase) * 2;
+    const close = 100 + trend + cycle;
+    const previous = index === 0 ? close : 100 + direction * (index - 1) * 0.045 + Math.sin((index - 1) / 5 + phase) * 3.8 + Math.sin((index - 1) / 17 + phase) * 2;
+    const open = previous + Math.sin(index * 1.7 + phase) * 0.25;
+    return { timestamp: START + index * HOUR, open, close, high: Math.max(open, close) + 0.8,
+      low: Math.min(open, close) - 0.8, volume: 20_000 + index * 10 };
+  });
+  return { market: name, assumed_spread_bps: name.startsWith('BTC') ? 3 : 5, candles };
+}
+
+function config(): ChronologicalResearchConfig {
+  return { schema_version: 1, created_at: '2026-10-20T18:30:00.000Z', phase: 'validation', timeframe: '1h',
+    initial_capital: 10_000, in_sample_fraction: 0.6, embargo_bars: 2, walk_forward_train_bars: 100,
+    walk_forward_test_bars: 30, max_walk_forward_windows: 4, parameters: [conservative, responsive],
+    market_filter: { volume_lookback: 20, min_average_quote_volume: 500_000, max_spread_bps: 12, max_volatility_pct: 5 },
+    sizing: { risk_per_trade_pct: 0.5, atr_stop_multiple: 2, max_market_allocation_pct: 20,
+      max_gross_exposure_pct: 30, min_notional: 25 },
+    diversification: { correlation_lookback: 30, max_absolute_correlation: 0.85, max_simultaneous_markets: 2, minimum_consensus: 0.2 },
+    opportunity_frequency: { min_bars_between_entries: 3, max_entries_per_1000_bars: 400 },
+    costs: { fee_rate: 0.001, commission_per_trade: 0.1, spread_bps: 4, slippage_bps: 3, liquidity_impact_bps: 2 },
+    stress_scenarios: [{ id: 'flash-crash', cost_multiplier: 4, pnl_shock_pct: 55, liquidity_impact_multiplier: 10 }],
+    max_runs: 40 };
+}
+
+test('indicators, filters, arbitration and sizing are finite and bounded', () => {
+  const candles = market('BTC/USDT', 0).candles.slice(0, 80);
+  const indicators = computeResearchIndicators(candles, conservative, 20);
+  assert.ok(Object.values(indicators).every(Number.isFinite));
+  assert.equal(evaluateMarketFilter(indicators, 3, config().market_filter).accepted, true);
+  assert.deepEqual(evaluateMarketFilter(indicators, 99, config().market_filter).reasons, ['spread_too_wide']);
+
+  const buy = arbitrateSignals([
+    { source: 'trend', direction: 'buy', confidence: 0.8, weight: 0.7 },
+    { source: 'mean_reversion', direction: 'sell', confidence: 0.2, weight: 0.3 },
+  ], 0.2);
+  assert.equal(buy.direction, 'buy');
+  assert.ok(buy.confidence >= 0.2 && buy.confidence <= 1);
+  assert.equal(arbitrateSignals([
+    { source: 'trend', direction: 'buy', confidence: 0.5, weight: 1 },
+    { source: 'mean_reversion', direction: 'sell', confidence: 0.5, weight: 1 },
+  ], 0.2).direction, 'hold');
+
+  const quantity = calculateResearchPositionSize(10_000, 100, 2, config().sizing, 2);
+  assert.ok(quantity > 0);
+  assert.ok(quantity * 100 <= 1_500 + 1e-8, 'portfolio gross exposure is divided across simultaneous markets');
+});
+
+test('diversification keeps the strongest correlated signal and admits a decorrelated market', () => {
+  const signal = { direction: 'buy' as const, confidence: 0.9, score: 0.9, sources: ['trend' as const], reason: 'test' };
+  const decision = selectDiversifiedSignals([
+    { market: 'BTC', signal, returns: [1, 2, 3, 4].map(value => value / 100) },
+    { market: 'ETH', signal: { ...signal, confidence: 0.8 }, returns: [1, 2, 3, 4].map(value => value / 200) },
+    { market: 'GOLD', signal: { ...signal, confidence: 0.7 }, returns: [-1, 1, -1, 1].map(value => value / 100) },
+  ], { correlation_lookback: 4, max_absolute_correlation: 0.8, max_simultaneous_markets: 2, minimum_consensus: 0.2 });
+  assert.deepEqual(decision.accepted.map(item => item.market), ['BTC', 'GOLD']);
+  assert.deepEqual(decision.rejected, [{ market: 'ETH', reason: 'correlation_cap' }]);
+});
+
+test('chronological multi-market study produces embargoed OOS, walk-forward, baselines, costs and stress evidence', () => {
+  const study = buildChronologicalResearchStudy([market('BTC/USDT', 0), market('ETH/USDT', 1.1), market('XAU/USD', 2.4, -1)], config());
+  assert.ok(study.chronology.length > 0);
+  assert.ok(study.chronology.every(item => item.future_observations_used === false &&
+    item.source_max_timestamp < item.executed_at && item.signal_at <= item.executed_at && item.executed_at < item.exited_at));
+  assert.equal(study.walk_forward_selections.length, 4);
+  assert.ok(study.walk_forward_selections.every(window => window.training_end <= window.embargo_start &&
+    window.embargo_end <= window.test_start && window.test_start < window.test_end));
+  assert.ok(study.validation_input.runs.some(run => run.split === 'in_sample'));
+  assert.ok(study.validation_input.runs.some(run => run.split === 'out_of_sample'));
+  assert.ok(study.validation_input.runs.some(run => run.split === 'walk_forward'));
+  assert.ok(study.validation_input.runs.every(run => Number.isFinite(run.benchmark_return_pct)));
+  assert.ok(study.baselines.every(row => row.cash_return_pct === 0 && Number.isFinite(row.buy_and_hold_return_pct)));
+  assert.deepEqual(study.robustness, {
+    markets: 3,
+    parameter_variants: 2,
+    walk_forward_windows: 4,
+    suspected_overfit_strategy_ids: study.robustness.suspected_overfit_strategy_ids,
+    unstable_strategy_families: study.robustness.unstable_strategy_families,
+    oos_strategies_beating_buy_and_hold: study.robustness.oos_strategies_beating_buy_and_hold,
+    verdict: study.robustness.suspected_overfit_strategy_ids.length || study.robustness.unstable_strategy_families.length ? 'caution' : 'pass',
+  });
+
+  const report = buildStrategyValidationReport(study.validation_input);
+  assert.equal(report.comparison.length, 2);
+  assert.ok(report.comparison.every(row => row.markets === 3));
+  assert.ok(report.walk_forward.some(row => row.windows > 0));
+  assert.equal(report.stress_tests.length, 2);
+  assert.ok(report.runs.every(run => run.adjusted_trades.every(trade => trade.net_pnl < trade.gross_pnl)));
+  assert.equal(report.overfitting.length, 2);
+  assert.equal(report.correlations['BTC/USDT']?.['BTC/USDT'], 1);
+});
+
+test('future candle changes cannot alter completed earlier trades', () => {
+  const markets = [market('BTC/USDT', 0), market('ETH/USDT', 1.1)];
+  const original = buildChronologicalResearchStudy(markets, config());
+  const changed = markets.map(item => ({ ...item, candles: item.candles.map(candle => ({ ...candle })) }));
+  const final = changed[0]!.candles.at(-1)!;
+  final.close *= 1.4; final.high = Math.max(final.high, final.close + 1);
+  const rerun = buildChronologicalResearchStudy(changed, config());
+  const cutoff = final.timestamp;
+  const stable = (study: typeof original) => study.validation_input.runs.map(run => ({ id: run.run_id,
+    trades: run.result.trades.filter(trade => Date.parse(trade.exit_date) <= cutoff) }));
+  assert.deepEqual(stable(rerun), stable(original));
+});
+
+test('malformed alignment, missing walk-forward coverage and run overflow fail closed', () => {
+  const misaligned = [market('BTC/USDT', 0), market('ETH/USDT', 1)];
+  misaligned[1]!.candles[50]!.timestamp += 1;
+  assert.throws(() => buildChronologicalResearchStudy(misaligned, config()), /share timestamps|continuous/);
+  assert.throws(() => buildChronologicalResearchStudy([market('BTC/USDT', 0), market('ETH/USDT', 1)],
+    { ...config(), walk_forward_train_bars: 260 }), /No complete walk-forward/);
+  assert.throws(() => buildChronologicalResearchStudy([market('BTC/USDT', 0), market('ETH/USDT', 1)],
+    { ...config(), max_runs: 2 }), /run cap exceeded/);
+});

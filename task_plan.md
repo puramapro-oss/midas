@@ -8,6 +8,10 @@
 - [x] Ajouter journal SHA-256 et sérialisation reproductible avec limites et avertissement de rendement futur.
 - [x] Rendre la fréquence des opportunités configurable et fail-closed sans créer ni dupliquer de trades.
 - [x] Garantir la séparation recherche/simulation/validation versus exécution réelle ; ne toucher à aucune autorité T1.
+- [x] Ajouter le runner chronologique sans fuite : indicateurs, filtres, arbitrage, sizing de recherche borné et diversification corrélée.
+- [x] Ajouter séparation avec embargo, sélection walk-forward uniquement sur le passé, baselines cash/buy-and-hold et preuve de chronologie par trade.
+- [x] Vérifier sur trois marchés et deux variantes ; tester mutation future, désalignement, fenêtre incomplète et plafond de runs fail-closed.
+- [x] Finaliser les gates : T05 9/9, Vitest 351/351, paper 49/49, lint, TypeScript et build 184 pages PASS.
 - [x] Valider le delta : T05 4/4, Vitest 351/351, paper 49/49, lint, TypeScript et build 184 pages PASS.
 - [ ] Suite Node globale : 2 échecs hérités reproduits sur le parent T1 inchangé (`sentiment-source-boundary`, `webhook-boundaries`) ; hors périmètre T05, à traiter par leur propriétaire.
 

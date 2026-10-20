@@ -26,6 +26,17 @@ Le module reçoit uniquement des `BacktestResult` bruts, sans frais préappliqu�
 - journal d'expériences SHA-256 et rapport JSON reproductible ;
 - limites de runs et fréquence d'opportunités configurables, contrôlées sans créer de trade.
 
+La finalisation ajoute le producteur chronologique de ces runs :
+
+- SMA, EMA, RSI, ATR, z-score, volatilité et volume notionnel ;
+- filtres de liquidité, spread, volatilité et ATR ;
+- signaux tendance/retour à la moyenne avec arbitrage pondéré ;
+- sizing de recherche borné par le risque ATR, l'allocation par marché et l'exposition brute configurée ;
+- diversification avec plafond de corrélation et de marchés simultanés ;
+- split IS/embargo/OOS, sélection walk-forward sur données antérieures seulement, puis test futur ;
+- baselines cash et buy-and-hold sur fenêtres identiques ;
+- preuves temporelles source/signal/exécution/sortie et refus des historiques désalignés ou discontinus.
+
 La phase d'exécution réelle est refusée au runtime. Le contrat n'accepte ni ordre, ni clé, ni permission financière et ne contacte aucun fournisseur. Le rapport porte systématiquement l'avertissement `historical_simulation_does_not_guarantee_future_returns`.
 
 ## Impact GitNexus avant édition
@@ -67,3 +78,28 @@ Le premier build direct a échoué dans le harnais Turbopack sur la résolution 
 - Gate Node globale : FAIL hérité, propriétaire hors T05 requis.
 - Exécution réelle, fournisseur, profit futur : NON TESTÉS et hors périmètre par conception.
 - Pression disque : 13 GiB libres au moment de la gate ; aucune dépendance, preuve ou donnée unique supprimée.
+
+## Finalisation chronologique
+
+Les tests supplémentaires utilisent trois marchés synthétiques aux comportements distincts et deux variantes paramétriques. Ils vérifient les filtres, le consensus, les bornes de sizing, le rejet de signaux corrélés, les splits IS/OOS/walk-forward avec embargo, les coûts et stress, ainsi qu'une mutation de la dernière observation future qui ne peut pas modifier les trades déjà terminés. Ils vérifient aussi les refus fail-closed sur désalignement temporel, couverture walk-forward insuffisante et dépassement de `max_runs`.
+
+Le verdict `robustness.pass` n'est pas une preuve universelle d'absence de surapprentissage. Il signifie seulement que les diagnostics configurés n'ont détecté ni dégradation IS/OOS suspecte ni instabilité de paramètres sur le jeu fourni. Aucune performance future, donnée fournisseur ou exécution réelle n'est revendiquée.
+
+### Gates fraîches du lot final
+
+| Gate | Résultat |
+|---|---|
+| tests T05 Node 24 | PASS — 9/9 en 236 ms |
+| Vitest | PASS — 38 fichiers, 351/351 |
+| paper/PGlite Node 24 | PASS — 49/49 |
+| lint global `--quiet` | PASS |
+| TypeScript | PASS |
+| build canonique | PASS — Next 16.3.5, TypeScript et 184 pages |
+| suite Node globale | FAIL hérité — 1046 PASS, 2 FAIL, 1 SKIP |
+| GitNexus `detect-changes` | UNKNOWN — index 43, moteur local 42 |
+
+Les deux échecs Node restent `sentiment-source-boundary` (fixture sans URL) et `webhook-boundaries` (export nommé historique). Aucun fichier de ces périmètres n'est modifié par T05. Le premier essai paper sous Node 26 a échoué faute de dépendance PGlite dans ce worktree incomplet ; la gate canonique Node 24 a ensuite passé 49/49 après restauration temporaire de la version verrouillée. Le premier build a de même exposé l'absence locale de `redis`, puis la gate a passé après restauration temporaire exacte depuis le lockfile, sans modification versionnée.
+
+GitNexus a été relancé avec un cache npm temporaire ; il refuse toujours l'index partagé avant analyse du delta (`database file version: 43`, moteur `42`). Aucun `analyze --force` n'a été lancé sur l'index partagé. Le contrôle de portée est donc une revue Git directe, et la certification graphe reste honnêtement bloquée.
+
+Le SHA immuable du lot final est fourni par `git log` et dans la passation, sans auto-référence impossible dans le commit lui-même.

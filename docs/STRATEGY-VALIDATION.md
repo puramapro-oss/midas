@@ -13,6 +13,21 @@ Cette couche est exclusivement locale et analytique. Elle n'accepte ni ordre, ni
 
 Le rapport regroupe les marchés et candidats, mais conserve chaque résultat par marché, séparation et fenêtre. Les séparations reconnues sont `in_sample`, `out_of_sample` et `walk_forward`. Une phase autre que `research`, `simulation` ou `validation` est refusée.
 
+## Runner chronologique T05
+
+`buildChronologicalResearchStudy()` transforme des historiques OHLCV multi-marchés alignés en runs bruts destinés au validateur. Il est volontairement distinct des moteurs d'ordre et n'importe aucun connecteur courtier.
+
+- indicateurs : SMA, EMA, RSI, ATR, z-score, volatilité et volume notionnel moyen ;
+- filtres : liquidité minimale, spread maximal, volatilité maximale et ATR non nul ;
+- signaux : tendance et retour à la moyenne, arbitrés par consensus pondéré ;
+- sizing de recherche : budget de risque borné par ATR, allocation par marché et exposition brute fournies dans la configuration ;
+- diversification : classement par confiance, nombre maximal de marchés et plafond de corrélation des rendements historiques ;
+- références : cash à 0 % et buy-and-hold calculé sur la même fenêtre.
+
+Chaque décision ne voit que le préfixe d'historique terminé à l'instant `t`. Le signal est daté après la clôture de cette bougie, l'entrée utilise l'ouverture de la bougie suivante et la sortie sa clôture. Une preuve structurée enregistre `source_max_timestamp < executed_at < exited_at`; le runner s'arrête si cette chronologie n'est pas respectée.
+
+La séparation principale utilise un échantillon d'apprentissage, un embargo puis un hors-échantillon. Chaque fenêtre walk-forward sélectionne les paramètres uniquement sur sa fenêtre d'apprentissage antérieure, applique un embargo, puis évalue le paramètre choisi sur la fenêtre suivante. Les historiques incomplets, désalignés ou discontinus sont refusés.
+
 ## Fréquence des opportunités
 
 `min_bars_between_entries` et `max_entries_per_1000_bars` sont des contraintes de validation. Le validateur ne crée, ne duplique et ne rapproche aucun trade pour atteindre un volume cible. Si un runner ne respecte pas la fréquence déclarée, le rapport est rejeté. Le runner doit appliquer la politique avant de simuler ; ce module en contrôle le résultat.
@@ -34,12 +49,14 @@ Le rapport regroupe les marchés et candidats, mais conserve chaque résultat pa
 
 Les stress tests repricent les trades enregistrés ; ils ne prétendent pas reproduire un carnet d'ordres. La corrélation utilise le P&L réalisé quotidien, pas des rendements mark-to-market. La commission fixe et l'impact de liquidité sont des hypothèses de recherche. Toute conclusion doit conserver ces limites ainsi que l'avertissement `historical_simulation_does_not_guarantee_future_returns`.
 
+Un verdict de robustesse `pass` signifie uniquement qu'aucun signal de surapprentissage ou d'instabilité défini par ces diagnostics n'a été détecté sur les données fournies. Il ne démontre ni absence générale de surapprentissage, ni profitabilité future, ni qualité de données externes. Un résultat doit être interprété avec les marchés, périodes, hypothèses de coûts et baselines exacts du rapport.
+
 ## Validation locale
 
 ```bash
-node --experimental-strip-types --import ./test/register-test-loader.mjs --test src/lib/trading/strategy-validation.test.ts
+node --experimental-strip-types --import ./test/register-test-loader.mjs --test src/lib/trading/strategy-research.test.ts src/lib/trading/strategy-validation.test.ts
 npm run typecheck
-npm run lint -- --quiet src/lib/trading/strategy-validation.ts src/lib/trading/strategy-validation.test.ts
+npm run lint -- --quiet src/lib/trading/strategy-research.ts src/lib/trading/strategy-research-types.ts src/lib/trading/strategy-research-validation.ts src/lib/trading/strategy-research-results.ts src/lib/trading/strategy-research.test.ts src/lib/trading/strategy-validation.ts src/lib/trading/strategy-validation.test.ts
 ```
 
 Le build complet et les suites globales sont des gates de finalisation. Ils ne nécessitent aucun secret ni appel fournisseur.
