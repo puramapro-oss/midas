@@ -21,10 +21,13 @@ Le rapport regroupe les marchés et candidats, mais conserve chaque résultat pa
 - filtres : liquidité minimale, spread maximal, volatilité maximale et ATR non nul ;
 - signaux : tendance et retour à la moyenne, arbitrés par consensus pondéré ;
 - sizing de recherche : budget de risque borné par ATR, allocation par marché et exposition brute fournies dans la configuration ;
+- sorties de recherche : stop et prise de bénéfices configurables en multiples d'ATR, sans modifier les protections de l'exécution réelle ;
 - diversification : classement par confiance, nombre maximal de marchés et plafond de corrélation des rendements historiques ;
 - références : cash à 0 % et buy-and-hold calculé sur la même fenêtre.
 
-Chaque décision ne voit que le préfixe d'historique terminé à l'instant `t`. Le signal est daté après la clôture de cette bougie, l'entrée utilise l'ouverture de la bougie suivante et la sortie sa clôture. Une preuve structurée enregistre `source_max_timestamp < executed_at < exited_at`; le runner s'arrête si cette chronologie n'est pas respectée.
+Chaque décision ne voit que le préfixe d'historique terminé à l'instant `t`. Le signal est daté après la clôture de cette bougie et l'entrée utilise l'ouverture de la bougie suivante. Sur cette bougie d'évaluation, le runner applique les niveaux `atr_stop_multiple` et `atr_take_profit_multiple`; si aucun niveau n'est touché, il clôture à la fermeture avec le motif `timeout`. Une preuve structurée enregistre `source_max_timestamp < executed_at < exited_at`; le runner s'arrête si cette chronologie n'est pas respectée.
+
+OHLC ne révèle pas l'ordre des mouvements intrabougie. Si le stop et la cible sont tous deux touchés, le runner exécute donc le stop en premier. Cette convention volontairement défavorable empêche une sélection optimiste non prouvée par les données. Les niveaux utilisent uniquement l'ATR calculé avant l'entrée ; aucune bougie future n'intervient dans le signal, le sizing ou les seuils.
 
 La séparation principale utilise un échantillon d'apprentissage, un embargo puis un hors-échantillon. Chaque fenêtre walk-forward sélectionne les paramètres uniquement sur sa fenêtre d'apprentissage antérieure, applique un embargo, puis évalue le paramètre choisi sur la fenêtre suivante. Les historiques incomplets, désalignés ou discontinus sont refusés.
 
@@ -47,7 +50,7 @@ La séparation principale utilise un échantillon d'apprentissage, un embargo pu
 
 ## Limites explicites
 
-Les stress tests repricent les trades enregistrés ; ils ne prétendent pas reproduire un carnet d'ordres. La corrélation utilise le P&L réalisé quotidien, pas des rendements mark-to-market. La commission fixe et l'impact de liquidité sont des hypothèses de recherche. Toute conclusion doit conserver ces limites ainsi que l'avertissement `historical_simulation_does_not_guarantee_future_returns`.
+Les stress tests repricent les trades enregistrés ; ils ne prétendent pas reproduire un carnet d'ordres. Les stops et cibles sur OHLC sont des simulations de niveaux, pas une preuve de liquidité ou d'exécution au prix affiché. La corrélation utilise le P&L réalisé quotidien, pas des rendements mark-to-market. La commission fixe et l'impact de liquidité sont des hypothèses de recherche. Toute conclusion doit conserver ces limites ainsi que l'avertissement `historical_simulation_does_not_guarantee_future_returns`.
 
 Un verdict de robustesse `pass` signifie uniquement qu'aucun signal de surapprentissage ou d'instabilité défini par ces diagnostics n'a été détecté sur les données fournies. Il ne démontre ni absence générale de surapprentissage, ni profitabilité future, ni qualité de données externes. Un résultat doit être interprété avec les marchés, périodes, hypothèses de coûts et baselines exacts du rapport.
 

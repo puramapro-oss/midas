@@ -1504,7 +1504,6 @@ de secrets, DNS et rotation dans les sections historiques ci-dessus.
 - [ ] Mandat et décision financière traçable ; consentements existants non recréés/non approuvés.
 - [ ] Qualification puis autorisation distincte du premier ordre/politique avant toute activation réelle.
 
-
 ## T1 — contrôles après déploiement f630067, 20 octobre 2026
 
 - [x] Déploiement FINAL16 f630067 et33empreintes acquis ; aucun rejeu du préflight/build antérieur.
@@ -1540,3 +1539,12 @@ de secrets, DNS et rotation dans les sections historiques ci-dessus.
 - [ ] Résolution sûre d'une soumission inconnue sans identifiant fournisseur ; conserver unknown sans resoumission jusqu'à preuve.
 - [ ] Compte MT4 démo distinct et qualification fournisseur des protections ; architecture Kraken double protection encore bloquante.
 - [ ] Inférence réelle et endurance 24 h, puis mandat financier traçable et autorisation distincte ; aucune activation automatique.
+
+## T05 — audit final stratégies, 20 octobre 2026
+
+- [x] Relire REPORT, STRATEGY-VALIDATION, BATON, LOCKS, commits et preuves fraîches.
+- [x] Confirmer la couverture signaux/indicateurs/sizing/coûts/spread/slippage/volatilité/exposition/diversification/validation/robustesse.
+- [x] Corriger la lacune prouvée des stops et prises de bénéfices dans le runner chronologique local.
+- [x] Couvrir l'ordre intrabougie inconnu par une convention stop-first conservatrice et tester la causalité.
+- [x] Exécuter une fois les gates finales affectées et documenter les preuves; analyse GitNexus `UNKNOWN` pour incompatibilité d'index, revue Git directe bornée effectuée.
+- [x] Préparer le commit local et la libération de réservation; SHA immuable et libération consignés dans la passation externe.

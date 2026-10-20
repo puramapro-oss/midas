@@ -38,6 +38,7 @@ export interface MarketFilterConfig {
 export interface ResearchSizingConfig {
   risk_per_trade_pct: number;
   atr_stop_multiple: number;
+  atr_take_profit_multiple: number;
   max_market_allocation_pct: number;
   max_gross_exposure_pct: number;
   min_notional: number;

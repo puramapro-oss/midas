@@ -8,6 +8,7 @@ import {
   calculateResearchPositionSize,
   computeResearchIndicators,
   evaluateMarketFilter,
+  resolveResearchExit,
   selectDiversifiedSignals,
   type ChronologicalResearchConfig,
   type MarketResearchSeries,
@@ -40,7 +41,7 @@ function config(): ChronologicalResearchConfig {
     initial_capital: 10_000, in_sample_fraction: 0.6, embargo_bars: 2, walk_forward_train_bars: 100,
     walk_forward_test_bars: 30, max_walk_forward_windows: 4, parameters: [conservative, responsive],
     market_filter: { volume_lookback: 20, min_average_quote_volume: 500_000, max_spread_bps: 12, max_volatility_pct: 5 },
-    sizing: { risk_per_trade_pct: 0.5, atr_stop_multiple: 2, max_market_allocation_pct: 20,
+    sizing: { risk_per_trade_pct: 0.5, atr_stop_multiple: 2, atr_take_profit_multiple: 3, max_market_allocation_pct: 20,
       max_gross_exposure_pct: 30, min_notional: 25 },
     diversification: { correlation_lookback: 30, max_absolute_correlation: 0.85, max_simultaneous_markets: 2, minimum_consensus: 0.2 },
     opportunity_frequency: { min_bars_between_entries: 3, max_entries_per_1000_bars: 400 },
@@ -83,6 +84,20 @@ test('diversification keeps the strongest correlated signal and admits a decorre
   assert.deepEqual(decision.rejected, [{ market: 'ETH', reason: 'correlation_cap' }]);
 });
 
+test('ATR stops and profit targets resolve conservatively without future candles', () => {
+  const sizing = config().sizing;
+  const bothTouched = { timestamp: START, open: 100, high: 107, low: 95, close: 104, volume: 1_000 };
+  assert.deepEqual(resolveResearchExit(bothTouched, 'buy', 2, sizing), { exit_price: 96, exit_reason: 'stop_loss' });
+  assert.deepEqual(resolveResearchExit({ ...bothTouched, low: 97 }, 'buy', 2, sizing),
+    { exit_price: 106, exit_reason: 'take_profit' });
+  assert.deepEqual(resolveResearchExit({ ...bothTouched, high: 103, low: 99, close: 101 }, 'buy', 2, sizing),
+    { exit_price: 101, exit_reason: 'timeout' });
+  assert.deepEqual(resolveResearchExit({ ...bothTouched, high: 105, low: 93 }, 'sell', 2, sizing),
+    { exit_price: 104, exit_reason: 'stop_loss' });
+  assert.deepEqual(resolveResearchExit({ ...bothTouched, high: 103, low: 93 }, 'sell', 2, sizing),
+    { exit_price: 94, exit_reason: 'take_profit' });
+});
+
 test('chronological multi-market study produces embargoed OOS, walk-forward, baselines, costs and stress evidence', () => {
   const study = buildChronologicalResearchStudy([market('BTC/USDT', 0), market('ETH/USDT', 1.1), market('XAU/USD', 2.4, -1)], config());
   assert.ok(study.chronology.length > 0);
@@ -95,6 +110,8 @@ test('chronological multi-market study produces embargoed OOS, walk-forward, bas
   assert.ok(study.validation_input.runs.some(run => run.split === 'out_of_sample'));
   assert.ok(study.validation_input.runs.some(run => run.split === 'walk_forward'));
   assert.ok(study.validation_input.runs.every(run => Number.isFinite(run.benchmark_return_pct)));
+  assert.ok(study.validation_input.runs.flatMap(run => run.result.trades)
+    .every(trade => ['stop_loss', 'take_profit', 'timeout'].includes(trade.exit_reason)));
   assert.ok(study.baselines.every(row => row.cash_return_pct === 0 && Number.isFinite(row.buy_and_hold_return_pct)));
   assert.deepEqual(study.robustness, {
     markets: 3,
@@ -137,4 +154,6 @@ test('malformed alignment, missing walk-forward coverage and run overflow fail c
     { ...config(), walk_forward_train_bars: 260 }), /No complete walk-forward/);
   assert.throws(() => buildChronologicalResearchStudy([market('BTC/USDT', 0), market('ETH/USDT', 1)],
     { ...config(), max_runs: 2 }), /run cap exceeded/);
+  assert.throws(() => buildChronologicalResearchStudy([market('BTC/USDT', 0), market('ETH/USDT', 1)],
+    { ...config(), sizing: { ...config().sizing, atr_take_profit_multiple: 0 } }), /Invalid research sizing/);
 });

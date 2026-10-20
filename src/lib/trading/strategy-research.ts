@@ -14,6 +14,7 @@ import type {
   MarketFilterConfig,
   MarketFilterResult,
   MarketResearchSeries,
+  ResearchDirection,
   ResearchIndicators,
   ResearchRunResult,
   ResearchSizingConfig,
@@ -129,6 +130,24 @@ export function calculateResearchPositionSize(capital: number, entryPrice: numbe
   return quantity * entryPrice >= config.min_notional ? round(quantity) : 0;
 }
 
+export function resolveResearchExit(candle: Candle, direction: Exclude<ResearchDirection, 'hold'>, atrValue: number,
+  config: ResearchSizingConfig): { exit_price: number; exit_reason: BacktestTrade['exit_reason'] } {
+  if (![candle.open, candle.high, candle.low, candle.close, atrValue, config.atr_stop_multiple, config.atr_take_profit_multiple]
+    .every(value => Number.isFinite(value) && value > 0)) throw new Error('Invalid research exit inputs');
+  const long = direction === 'buy';
+  const stop = candle.open + (long ? -1 : 1) * atrValue * config.atr_stop_multiple;
+  const target = candle.open + (long ? 1 : -1) * atrValue * config.atr_take_profit_multiple;
+  const stopHit = long ? candle.low <= stop : candle.high >= stop;
+  const targetHit = target > 0 && (long ? candle.high >= target : candle.low <= target);
+
+  // The intrabar path is unknowable from OHLC alone. When both levels are
+  // touched, resolve the adverse stop first so the research cannot benefit
+  // from optimistic ordering that was not present in the source data.
+  if (stopHit) return { exit_price: round(stop), exit_reason: 'stop_loss' };
+  if (targetHit) return { exit_price: round(target), exit_reason: 'take_profit' };
+  return { exit_price: candle.close, exit_reason: 'timeout' };
+}
+
 function correlation(left: number[], right: number[]): number | null {
   const length = Math.min(left.length, right.length);
   if (length < 3) return null;
@@ -193,15 +212,17 @@ function runRange(markets: MarketResearchSeries[], config: ChronologicalResearch
       const market = markets.find(item => item.market === selected.market)!;
       const direction = selected.signal.direction;
       if (direction === 'hold') continue;
-      const entry = market.candles[index + 1]!; const exit = market.candles[index + 1]!;
+      const entry = market.candles[index + 1]!;
       const indicators = computeResearchIndicators(market.candles.slice(0, index + 1), parameters, config.market_filter.volume_lookback);
       const quantity = calculateResearchPositionSize(config.initial_capital, entry.open, indicators.atr, config.sizing, diversified.accepted.length);
       if (quantity <= 0) { increment(filterRejections, 'below_minimum_notional'); continue; }
-      const pnl = (direction === 'buy' ? exit.close - entry.open : entry.open - exit.close) * quantity;
+      const exit = resolveResearchExit(entry, direction, indicators.atr, config.sizing);
+      const pnl = (direction === 'buy' ? exit.exit_price - entry.open : entry.open - exit.exit_price) * quantity;
       const runId = `${parameters.id}-${split}-${windowId}-${market.market}`;
       trades.get(market.market)!.push({ entry_date: new Date(entry.timestamp).toISOString(), exit_date: new Date(entry.timestamp + period).toISOString(),
-        side: direction, entry_price: entry.open, exit_price: exit.close, quantity, pnl: round(pnl),
-        pnl_pct: round(pnl / (entry.open * quantity) * 100), fees: 0, signal_confidence: selected.signal.confidence, exit_reason: 'signal_reversal' });
+        side: direction, entry_price: entry.open, exit_price: exit.exit_price, quantity, pnl: round(pnl),
+        pnl_pct: round(pnl / (entry.open * quantity) * 100), fees: 0, signal_confidence: selected.signal.confidence,
+        exit_reason: exit.exit_reason });
       chronology.push({ run_id: runId, market: market.market, source_max_timestamp: market.candles[index]!.timestamp,
         signal_at: market.candles[index]!.timestamp + period, executed_at: entry.timestamp, exited_at: entry.timestamp + period,
         future_observations_used: false });

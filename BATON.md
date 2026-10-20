@@ -369,3 +369,12 @@ BLOCKED_SECRET_INPUT : les deux identifiants Google n'existent pas dans le stagi
 - Capacité observée : 8 CPU, 22 Gio RAM dont 11 Gio disponibles, 17 Gio disque disponibles; aucun nettoyage ni service tiers modifié. Réseau isolé `purama-midas-supabase-production` créé, zéro conteneur attaché; ports loopback 4622/4624 non exposés. Aucun conteneur production démarré.
 - Préflight réel fail-closed : permissions coffre 0700/0600, release immuable, Traefik/réseaux, live faux et ports PASS; 39 prérequis restent FAIL (coffres Supabase/Valkey absents, six variables applicatives, seize plafonds, sept secrets infra et séparation des credentials fournisseur). Les credentials fournisseur existants sont identiques au staging et sont donc refusés pour la production.
 - Aucun dump de base production n'est possible ni requis avant création : la base et le volume Valkey MIDAS production n'existent pas. Le script de sauvegarde refuse explicitement la base Supabase partagée des autres applications. DNS Cloudflare et Vercel sont inchangés; HTTPS public reste préparé mais non activable avant bascule DNS distincte.
+
+## Jalon T05 — audit final stratégies, 20 octobre 2026
+
+- Reprise propre de `71d5ac3900ee0d37b5be5c7266bf43544fe82ee1`; rapports, validation, LOCKS et commits relus sans rejouer les gates inchangées.
+- Lacune prouvée et corrigée dans le seul runner analytique T05 : stop et prise de bénéfices ATR réellement simulés, collision intrabougie résolue défavorablement par le stop, clôture sinon en `timeout`.
+- Aucune modification des moteurs partagés, ordres, plafonds, protections, permissions, secrets ou environnements réels.
+- GitNexus impact `UNKNOWN` (index 43 / moteur 42); appels directs corroborés dans le module et tests T05.
+- Gates fraîches : tests affectés 10/10, Vitest 351/351, TypeScript, lint `--quiet`, build canonique Node 24 (184 pages) et `git diff --check` PASS.
+- Gates inchangées non rejouées : paper/PGlite 49/49 PASS; Node global 1046 PASS, 2 FAIL hérités, 1 SKIP.

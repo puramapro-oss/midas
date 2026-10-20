@@ -103,3 +103,25 @@ Les deux échecs Node restent `sentiment-source-boundary` (fixture sans URL) et 
 GitNexus a été relancé avec un cache npm temporaire ; il refuse toujours l'index partagé avant analyse du delta (`database file version: 43`, moteur `42`). Aucun `analyze --force` n'a été lancé sur l'index partagé. Le contrôle de portée est donc une revue Git directe, et la certification graphe reste honnêtement bloquée.
 
 Le SHA immuable du lot final est fourni par `git log` et dans la passation, sans auto-référence impossible dans le commit lui-même.
+
+## Audit final complémentaire — stops et prises de bénéfices
+
+La reprise du commit `71d5ac3900ee0d37b5be5c7266bf43544fe82ee1` a confirmé que `atr_stop_multiple` bornait le sizing, mais que le runner clôturait encore systématiquement à la fin de la bougie d'entrée avec le motif inexact `signal_reversal`. Aucun stop ni objectif de profit n'était effectivement simulé. C'était la seule lacune fonctionnelle prouvée dans la liste demandée ; les autres capacités restent couvertes par le lot précédent sans rejeu artificiel avant modification.
+
+Le correctif ajoute `atr_take_profit_multiple`, valide strictement les deux multiples, puis résout stop, cible ou `timeout` sur la seule bougie suivant le signal. Si stop et cible sont tous deux présents dans la plage OHLC, le stop gagne systématiquement : l'ordre intrabougie étant inconnu, cette convention empêche un biais optimiste. Les seuils et le sizing utilisent l'ATR calculé sur le préfixe achevé avant l'entrée. Les tests couvrent achats, ventes, collision stop/cible, absence de seuil touché, refus d'une cible invalide et invariance des trades clos après mutation d'une observation future.
+
+Cette simulation locale n'appelle aucun courtier et ne change aucun plafond ou mécanisme de protection. Elle ne garantit ni exécution réelle au niveau simulé, ni liquidité, ni rendement futur.
+
+### Preuves fraîches du complément
+
+| Gate | Résultat |
+|---|---|
+| tests recherche/validation affectés | PASS — 10/10 |
+| Vitest complet | PASS — 38 fichiers, 351/351 |
+| TypeScript | PASS |
+| lint global `--quiet` | PASS |
+| build canonique Node 24 | PASS — Next 16.3.5, TypeScript, 184 pages |
+| `git diff --check` | PASS |
+| GitNexus impact + `detect-changes` | UNKNOWN — index partagé 43, moteur local 42; appels et portée corroborés par revue Git statique |
+
+Les gates paper/PGlite 49/49 et Node globale 1046 PASS, 2 FAIL hérités, 1 SKIP n'ont pas été rejouées : aucun fichier, dépendance ou contrat de ces périmètres n'a changé. Le premier lancement du build avec Node 26 a été correctement refusé par la garde de version du dépôt; la commande canonique isolée sous Node 24 a ensuite passé sans modification du produit.

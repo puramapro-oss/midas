@@ -26,7 +26,8 @@ export function validateConfiguration(config: ChronologicalResearchConfig): void
   if (![config.market_filter.min_average_quote_volume, config.market_filter.max_spread_bps, config.market_filter.max_volatility_pct]
     .every(value => Number.isFinite(value) && value >= 0)) throw new Error('Invalid market filter');
   const sizing = config.sizing;
-  if (![sizing.risk_per_trade_pct, sizing.atr_stop_multiple, sizing.max_market_allocation_pct, sizing.max_gross_exposure_pct, sizing.min_notional]
+  if (![sizing.risk_per_trade_pct, sizing.atr_stop_multiple, sizing.atr_take_profit_multiple, sizing.max_market_allocation_pct,
+    sizing.max_gross_exposure_pct, sizing.min_notional]
     .every(value => Number.isFinite(value) && value > 0) || sizing.risk_per_trade_pct > 100 ||
     sizing.max_market_allocation_pct > 100 || sizing.max_gross_exposure_pct > 100) throw new Error('Invalid research sizing');
   positiveInteger(config.diversification.correlation_lookback, 'correlation_lookback');
