@@ -1,0 +1,19 @@
+{
+  "observed_at": "2026-10-20T22:27:42.101358+00:00",
+  "proofs": [
+    {
+      "path": "../native-tests.json",
+      "sha256": "21b39c6e6b0ef98e0a6379a691316631def22d8c7c635f7ad088d4df4d0c15f7",
+      "status": "PASS",
+      "count": 26,
+      "owned_by": "T1 parent; not rerun by transport subtask"
+    },
+    {
+      "path": "../native-restore.json",
+      "sha256": "8d2a75ce4b342a29fcde53c8a34b582c29c9deddffe3e4554ce197d2305cebe4",
+      "status": "PASS",
+      "count": 6,
+      "owned_by": "T1 parent; not rerun by transport subtask"
+    }
+  ]
+}

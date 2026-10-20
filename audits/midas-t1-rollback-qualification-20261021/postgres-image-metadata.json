@@ -1,0 +1,22 @@
+[
+  {
+    "id": "sha256:724292da1f2e50bdccfc3302ce75bbba7f4a6076701b588cc795fcac65683550",
+    "user": null,
+    "volumes": {
+      "/var/lib/postgresql/data": {}
+    },
+    "architecture": "amd64",
+    "entrypoint": [
+      "docker-entrypoint.sh"
+    ]
+  },
+  {
+    "id": "sha256:af083ef64d0408c8f098ee6f5c364a59b26f36fbc0f3a334a62c5c1d57362e9b",
+    "user": null,
+    "volumes": null,
+    "architecture": "amd64",
+    "entrypoint": [
+      "docker-entrypoint.sh"
+    ]
+  }
+]

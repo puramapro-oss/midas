@@ -1,0 +1,434 @@
+{
+  "status": "PASS",
+  "time": "2026-10-20T22:24:05.243717+00:00",
+  "count": 6,
+  "tests": [
+    {
+      "name": "pg_dump_pg_restore_native_ledger",
+      "pass": true
+    },
+    {
+      "name": "pg_dump_pg_restore_native_transport_effects",
+      "pass": true
+    },
+    {
+      "name": "pg_dump_pg_restore_native_native_effects",
+      "pass": true
+    },
+    {
+      "name": "pg_dump_pg_restore_native_acl",
+      "pass": true
+    },
+    {
+      "name": "pg_dump_pg_restore_native_functions",
+      "pass": true
+    },
+    {
+      "name": "all_durable_states_preserved",
+      "pass": true,
+      "counts": {
+        "manual_review": 4,
+        "completed": 13,
+        "processing": 3
+      }
+    }
+  ],
+  "dump_sha256": "e38313e660199df986f3d67109a88e00c1b9eaaa3cd16f69cc6323d0e2b7c4ef",
+  "dump_bytes": 13568,
+  "source_snapshot": {
+    "ledger": [
+      {
+        "event_id": "evt_native_concurrent",
+        "event_type": "fixture.test",
+        "object_id": "object_fixture",
+        "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "status": "completed",
+        "claim_token": "887b963e-96b7-4f07-8af0-656232e88036",
+        "claimed_at": "2026-10-20T22:18:36.841399+00:00",
+        "completed_at": "2026-10-20T22:18:37.671348+00:00",
+        "error_code": null,
+        "updated_at": "2026-10-20T22:18:37.671348+00:00"
+      },
+      {
+        "event_id": "evt_native_crash_after",
+        "event_type": "fixture.test",
+        "object_id": "object_fixture",
+        "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "status": "manual_review",
+        "claim_token": "db429ec4-8cc9-4b7c-9c22-9fb63f2cd25f",
+        "claimed_at": "2026-10-20T22:02:40.4776+00:00",
+        "completed_at": null,
+        "error_code": "STALE_PROCESSING",
+        "updated_at": "2026-10-20T22:18:40.563291+00:00"
+      },
+      {
+        "event_id": "evt_native_crash_before",
+        "event_type": "fixture.test",
+        "object_id": "object_fixture",
+        "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "status": "manual_review",
+        "claim_token": "5ccc0233-fbf6-47d5-9de1-66b9ef23a946",
+        "claimed_at": "2026-10-20T22:02:39.52631+00:00",
+        "completed_at": null,
+        "error_code": "STALE_PROCESSING",
+        "updated_at": "2026-10-20T22:18:39.611059+00:00"
+      },
+      {
+        "event_id": "evt_native_uncommitted",
+        "event_type": "fixture.test",
+        "object_id": "object_fixture",
+        "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "status": "processing",
+        "claim_token": "e9b349e6-e88c-4f02-8af4-93830c3092d0",
+        "claimed_at": "2026-10-20T22:18:41.233191+00:00",
+        "completed_at": null,
+        "error_code": null,
+        "updated_at": "2026-10-20T22:18:41.233191+00:00"
+      },
+      {
+        "event_id": "evt_t1_transport_20261021_completed_0",
+        "event_type": "checkout.session.completed",
+        "object_id": "obj_t1_fixture_completed_0",
+        "payload_sha256": "14e49759a1abc93f110c999a4e7aa10fcb54ff0992015ac4d19d9dc47d2fb0ee",
+        "status": "completed",
+        "claim_token": "2078c21b-86cf-4280-8d0a-dd2e02378e73",
+        "claimed_at": "2026-10-20T22:20:11.55969+00:00",
+        "completed_at": "2026-10-20T22:20:14.533615+00:00",
+        "error_code": null,
+        "updated_at": "2026-10-20T22:20:14.533615+00:00"
+      },
+      {
+        "event_id": "evt_t1_transport_20261021_completed_1",
+        "event_type": "invoice.paid",
+        "object_id": "obj_t1_fixture_completed_1",
+        "payload_sha256": "c8248793712da4e995633658560319663eb7a06d6c0843f5810cd79f5ca2b30d",
+        "status": "completed",
+        "claim_token": "fbdde763-37b3-4e4a-91e0-5f5a28183fb6",
+        "claimed_at": "2026-10-20T22:20:25.081225+00:00",
+        "completed_at": "2026-10-20T22:20:28.035467+00:00",
+        "error_code": null,
+        "updated_at": "2026-10-20T22:20:28.035467+00:00"
+      },
+      {
+        "event_id": "evt_t1_transport_20261021_completed_10",
+        "event_type": "payout.paid",
+        "object_id": "obj_t1_fixture_completed_10",
+        "payload_sha256": "4d42c65c9cc45112b05898041053340113927215c2a0587207f68fd468e95e70",
+        "status": "completed",
+        "claim_token": "004def4e-8602-4f92-8491-3b395f3f8352",
+        "claimed_at": "2026-10-20T22:22:27.230892+00:00",
+        "completed_at": "2026-10-20T22:22:30.165385+00:00",
+        "error_code": null,
+        "updated_at": "2026-10-20T22:22:30.165385+00:00"
+      },
+      {
+        "event_id": "evt_t1_transport_20261021_completed_11",
+        "event_type": "payout.failed",
+        "object_id": "obj_t1_fixture_completed_11",
+        "payload_sha256": "d7a824497a4194b9560de58e6b97e088a107b02807dc1f0ec11381eb964ec7b9",
+        "status": "completed",
+        "claim_token": "92708fad-b0cb-4e0f-884f-76e9c5cb406e",
+        "claimed_at": "2026-10-20T22:22:40.54474+00:00",
+        "completed_at": "2026-10-20T22:22:43.540029+00:00",
+        "error_code": null,
+        "updated_at": "2026-10-20T22:22:43.540029+00:00"
+      },
+      {
+        "event_id": "evt_t1_transport_20261021_completed_2",
+        "event_type": "invoice.payment_failed",
+        "object_id": "obj_t1_fixture_completed_2",
+        "payload_sha256": "91529f0b48399dbf3d74b6b36c17b45a2342631c3e7ed1a56bb39910e4559e7c",
+        "status": "completed",
+        "claim_token": "e2185c2b-83af-4e0b-980f-4348f7c786fe",
+        "claimed_at": "2026-10-20T22:20:38.54978+00:00",
+        "completed_at": "2026-10-20T22:20:41.523309+00:00",
+        "error_code": null,
+        "updated_at": "2026-10-20T22:20:41.523309+00:00"
+      },
+      {
+        "event_id": "evt_t1_transport_20261021_completed_3",
+        "event_type": "customer.subscription.created",
+        "object_id": "obj_t1_fixture_completed_3",
+        "payload_sha256": "44a7300b42978294083196c643d85de57c3ec05fb47600c2a792256f1862d729",
+        "status": "completed",
+        "claim_token": "aa9780da-123f-41bb-b5f8-7d9f9b4afd30",
+        "claimed_at": "2026-10-20T22:20:52.032548+00:00",
+        "completed_at": "2026-10-20T22:20:55.058914+00:00",
+        "error_code": null,
+        "updated_at": "2026-10-20T22:20:55.058914+00:00"
+      },
+      {
+        "event_id": "evt_t1_transport_20261021_completed_4",
+        "event_type": "customer.subscription.updated",
+        "object_id": "obj_t1_fixture_completed_4",
+        "payload_sha256": "5752dc7729c7c4cb7946db570cae41c5de00c7e04910a7743b73a24efc4aea2e",
+        "status": "completed",
+        "claim_token": "70e4b63b-c8e6-4ee0-9f53-6b974ee7353c",
+        "claimed_at": "2026-10-20T22:21:05.805178+00:00",
+        "completed_at": "2026-10-20T22:21:08.788522+00:00",
+        "error_code": null,
+        "updated_at": "2026-10-20T22:21:08.788522+00:00"
+      },
+      {
+        "event_id": "evt_t1_transport_20261021_completed_5",
+        "event_type": "customer.subscription.deleted",
+        "object_id": "obj_t1_fixture_completed_5",
+        "payload_sha256": "96df076c53afdbb2d18f95cfad4b4b1c65378aab7ca2b0bbb0ad8c3466165299",
+        "status": "completed",
+        "claim_token": "0c88f8cb-52ad-4b19-a5d0-14897682716d",
+        "claimed_at": "2026-10-20T22:21:19.247161+00:00",
+        "completed_at": "2026-10-20T22:21:22.197945+00:00",
+        "error_code": null,
+        "updated_at": "2026-10-20T22:21:22.197945+00:00"
+      },
+      {
+        "event_id": "evt_t1_transport_20261021_completed_6",
+        "event_type": "charge.refunded",
+        "object_id": "obj_t1_fixture_completed_6",
+        "payload_sha256": "eaa0289c703b8a726f71c629ed2a93f5ecd3bd772b2b1dc71f1ab24d6fef1db3",
+        "status": "completed",
+        "claim_token": "036f19ab-da68-4c31-8260-c14f16158731",
+        "claimed_at": "2026-10-20T22:21:32.627258+00:00",
+        "completed_at": "2026-10-20T22:21:35.572965+00:00",
+        "error_code": null,
+        "updated_at": "2026-10-20T22:21:35.572965+00:00"
+      },
+      {
+        "event_id": "evt_t1_transport_20261021_completed_7",
+        "event_type": "account.updated",
+        "object_id": "obj_t1_fixture_completed_7",
+        "payload_sha256": "7256b39d9443431307b5d051ab6fea6f2716a945ff58a70e6a5f3afc61a9b660",
+        "status": "completed",
+        "claim_token": "44fa5211-079a-4730-8f8d-ef4b192b8087",
+        "claimed_at": "2026-10-20T22:21:46.062493+00:00",
+        "completed_at": "2026-10-20T22:21:49.074739+00:00",
+        "error_code": null,
+        "updated_at": "2026-10-20T22:21:49.074739+00:00"
+      },
+      {
+        "event_id": "evt_t1_transport_20261021_completed_8",
+        "event_type": "transfer.created",
+        "object_id": "obj_t1_fixture_completed_8",
+        "payload_sha256": "b440c4bc179260df66e5a90ba66e73d0a2c3242f3032c5e2cd84afa3d53f9989",
+        "status": "completed",
+        "claim_token": "180fcb75-8930-40d4-b634-586a24828dbd",
+        "claimed_at": "2026-10-20T22:21:59.425899+00:00",
+        "completed_at": "2026-10-20T22:22:02.94585+00:00",
+        "error_code": null,
+        "updated_at": "2026-10-20T22:22:02.94585+00:00"
+      },
+      {
+        "event_id": "evt_t1_transport_20261021_completed_9",
+        "event_type": "transfer.reversed",
+        "object_id": "obj_t1_fixture_completed_9",
+        "payload_sha256": "f513b74c6f1bb011799a8bd2fbde0b7350116a63ab3db7e449f844faea6f0538",
+        "status": "completed",
+        "claim_token": "d377ee75-eff6-4f33-a63a-9a3ed473cfd9",
+        "claimed_at": "2026-10-20T22:22:13.762453+00:00",
+        "completed_at": "2026-10-20T22:22:16.729478+00:00",
+        "error_code": null,
+        "updated_at": "2026-10-20T22:22:16.729478+00:00"
+      },
+      {
+        "event_id": "evt_t1_transport_20261021_conflict",
+        "event_type": "invoice.paid",
+        "object_id": "obj_t1_fixture_conflict",
+        "payload_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "status": "processing",
+        "claim_token": "11111111-1111-4111-8111-111111111111",
+        "claimed_at": "2026-10-20T22:23:16.453668+00:00",
+        "completed_at": null,
+        "error_code": null,
+        "updated_at": "2026-10-20T22:23:16.453668+00:00"
+      },
+      {
+        "event_id": "evt_t1_transport_20261021_manual_review",
+        "event_type": "invoice.paid",
+        "object_id": "obj_t1_fixture_manual_review",
+        "payload_sha256": "361bee87f2dc6052b190c3997b3ff1d0962e894228841d8b0e16dbe008b75049",
+        "status": "manual_review",
+        "claim_token": "11111111-1111-4111-8111-111111111111",
+        "claimed_at": "2026-10-20T22:23:04.240773+00:00",
+        "completed_at": null,
+        "error_code": "SYNTHETIC_MANUAL_REVIEW",
+        "updated_at": "2026-10-20T22:23:05.688516+00:00"
+      },
+      {
+        "event_id": "evt_t1_transport_20261021_processing",
+        "event_type": "invoice.paid",
+        "object_id": "obj_t1_fixture_processing",
+        "payload_sha256": "f67762f728d58defdefe7f835cd5a35321dcb84ecce61c45c64863c895916afc",
+        "status": "processing",
+        "claim_token": "11111111-1111-4111-8111-111111111111",
+        "claimed_at": "2026-10-20T22:22:53.87246+00:00",
+        "completed_at": null,
+        "error_code": null,
+        "updated_at": "2026-10-20T22:22:53.87246+00:00"
+      },
+      {
+        "event_id": "evt_t1_transport_20261021_uncertain_effect",
+        "event_type": "invoice.paid",
+        "object_id": "obj_t1_fixture_uncertain_effect",
+        "payload_sha256": "eff33e7e4f45d38c1dff02eaa90ea9d9fe1ec4f96568b8f5ac1c3830817ab21c",
+        "status": "manual_review",
+        "claim_token": "2932f0d1-38a8-4bc2-9e77-e2809eb0a4b2",
+        "claimed_at": "2026-10-20T22:23:26.933672+00:00",
+        "completed_at": null,
+        "error_code": "HANDLER_FAILED",
+        "updated_at": "2026-10-20T22:23:29.856442+00:00"
+      }
+    ],
+    "transport_effects": [
+      {
+        "id": 1,
+        "event_id": "evt_t1_transport_20261021_completed_0",
+        "event_type": "checkout.session.completed",
+        "transport": "public",
+        "release": "candidate",
+        "recorded_at": "2026-10-20T22:20:13.082422+00:00"
+      },
+      {
+        "id": 2,
+        "event_id": "evt_t1_transport_20261021_completed_1",
+        "event_type": "invoice.paid",
+        "transport": "internal",
+        "release": "candidate",
+        "recorded_at": "2026-10-20T22:20:26.527492+00:00"
+      },
+      {
+        "id": 3,
+        "event_id": "evt_t1_transport_20261021_completed_2",
+        "event_type": "invoice.payment_failed",
+        "transport": "public",
+        "release": "fallback",
+        "recorded_at": "2026-10-20T22:20:40.042553+00:00"
+      },
+      {
+        "id": 4,
+        "event_id": "evt_t1_transport_20261021_completed_3",
+        "event_type": "customer.subscription.created",
+        "transport": "internal",
+        "release": "fallback",
+        "recorded_at": "2026-10-20T22:20:53.542365+00:00"
+      },
+      {
+        "id": 5,
+        "event_id": "evt_t1_transport_20261021_completed_4",
+        "event_type": "customer.subscription.updated",
+        "transport": "public",
+        "release": "candidate",
+        "recorded_at": "2026-10-20T22:21:07.293546+00:00"
+      },
+      {
+        "id": 6,
+        "event_id": "evt_t1_transport_20261021_completed_5",
+        "event_type": "customer.subscription.deleted",
+        "transport": "internal",
+        "release": "candidate",
+        "recorded_at": "2026-10-20T22:21:20.768538+00:00"
+      },
+      {
+        "id": 7,
+        "event_id": "evt_t1_transport_20261021_completed_6",
+        "event_type": "charge.refunded",
+        "transport": "public",
+        "release": "fallback",
+        "recorded_at": "2026-10-20T22:21:34.076932+00:00"
+      },
+      {
+        "id": 8,
+        "event_id": "evt_t1_transport_20261021_completed_7",
+        "event_type": "account.updated",
+        "transport": "internal",
+        "release": "fallback",
+        "recorded_at": "2026-10-20T22:21:47.56122+00:00"
+      },
+      {
+        "id": 9,
+        "event_id": "evt_t1_transport_20261021_completed_8",
+        "event_type": "transfer.created",
+        "transport": "public",
+        "release": "candidate",
+        "recorded_at": "2026-10-20T22:22:01.05938+00:00"
+      },
+      {
+        "id": 10,
+        "event_id": "evt_t1_transport_20261021_completed_9",
+        "event_type": "transfer.reversed",
+        "transport": "internal",
+        "release": "candidate",
+        "recorded_at": "2026-10-20T22:22:15.264547+00:00"
+      },
+      {
+        "id": 11,
+        "event_id": "evt_t1_transport_20261021_completed_10",
+        "event_type": "payout.paid",
+        "transport": "public",
+        "release": "fallback",
+        "recorded_at": "2026-10-20T22:22:28.685352+00:00"
+      },
+      {
+        "id": 12,
+        "event_id": "evt_t1_transport_20261021_completed_11",
+        "event_type": "payout.failed",
+        "transport": "internal",
+        "release": "fallback",
+        "recorded_at": "2026-10-20T22:22:42.035641+00:00"
+      },
+      {
+        "id": 13,
+        "event_id": "evt_t1_transport_20261021_uncertain_effect",
+        "event_type": "invoice.paid",
+        "transport": "public",
+        "release": "candidate",
+        "recorded_at": "2026-10-20T22:23:28.402411+00:00"
+      }
+    ],
+    "native_effects": [
+      {
+        "id": 1,
+        "event_id": "evt_native_concurrent"
+      },
+      {
+        "id": 34,
+        "event_id": "evt_native_crash_after"
+      }
+    ],
+    "acl": {
+      "rls": true,
+      "acl": "{postgres=arwdDxt/postgres,service_role=arwdDxt/postgres}"
+    },
+    "functions": [
+      {
+        "name": "claim_stripe_webhook_event",
+        "acl": "{postgres=X/postgres,service_role=X/postgres}",
+        "config": [
+          "search_path=pg_catalog"
+        ],
+        "security_definer": true,
+        "definition": "CREATE OR REPLACE FUNCTION midas.claim_stripe_webhook_event(p_event_id text, p_event_type text, p_object_id text, p_payload_sha256 text, p_claim_token uuid)\n RETURNS text\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog'\nAS $function$\nDECLARE v_event midas.stripe_webhook_events%ROWTYPE;\nBEGIN\n  IF p_event_id IS NULL OR p_event_id = '' OR p_event_type IS NULL OR p_event_type = ''\n     OR p_object_id IS NULL OR p_object_id = ''\n     OR p_payload_sha256 !~ '^[0-9a-f]{64}$' OR p_claim_token IS NULL THEN\n    RETURN 'conflict';\n  END IF;\n\n  INSERT INTO midas.stripe_webhook_events\n    (event_id,event_type,object_id,payload_sha256,status,claim_token)\n  VALUES (p_event_id,p_event_type,p_object_id,p_payload_sha256,'processing',p_claim_token)\n  ON CONFLICT (event_id) DO NOTHING;\n  IF FOUND THEN RETURN 'claimed'; END IF;\n\n  SELECT * INTO v_event FROM midas.stripe_webhook_events\n    WHERE event_id=p_event_id FOR UPDATE;\n  IF v_event.event_type <> p_event_type OR v_event.object_id <> p_object_id\n     OR v_event.payload_sha256 <> p_payload_sha256 THEN\n    RETURN 'conflict';\n  END IF;\n  IF v_event.status = 'completed' THEN RETURN 'completed'; END IF;\n  IF v_event.status = 'manual_review' THEN RETURN 'manual_review'; END IF;\n  IF v_event.claimed_at < now() - interval '15 minutes' THEN\n    UPDATE midas.stripe_webhook_events SET status='manual_review',\n      error_code='STALE_PROCESSING', updated_at=now() WHERE event_id=p_event_id;\n    RETURN 'manual_review';\n  END IF;\n  RETURN 'processing';\nEND;\n$function$\n"
+      },
+      {
+        "name": "complete_stripe_webhook_event",
+        "acl": "{postgres=X/postgres,service_role=X/postgres}",
+        "config": [
+          "search_path=pg_catalog"
+        ],
+        "security_definer": true,
+        "definition": "CREATE OR REPLACE FUNCTION midas.complete_stripe_webhook_event(p_event_id text, p_claim_token uuid)\n RETURNS boolean\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog'\nAS $function$\nBEGIN\n  UPDATE midas.stripe_webhook_events SET status='completed', completed_at=now(),\n    error_code=NULL, updated_at=now()\n  WHERE event_id=p_event_id AND claim_token=p_claim_token AND status='processing';\n  RETURN FOUND;\nEND;\n$function$\n"
+      },
+      {
+        "name": "quarantine_stripe_webhook_event",
+        "acl": "{postgres=X/postgres,service_role=X/postgres}",
+        "config": [
+          "search_path=pg_catalog"
+        ],
+        "security_definer": true,
+        "definition": "CREATE OR REPLACE FUNCTION midas.quarantine_stripe_webhook_event(p_event_id text, p_claim_token uuid, p_error_code text)\n RETURNS boolean\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog'\nAS $function$\nBEGIN\n  UPDATE midas.stripe_webhook_events SET status='manual_review',\n    error_code=left(coalesce(nullif(p_error_code,''),'HANDLER_FAILED'),80), updated_at=now()\n  WHERE event_id=p_event_id AND claim_token=p_claim_token AND status='processing';\n  RETURN FOUND;\nEND;\n$function$\n"
+      }
+    ]
+  },
+  "restored_snapshot_equal": true,
+  "database": "restored",
+  "scope": "synthetic data and schema only; same isolated native PostgreSQL major/build; no production backup restored"
+}

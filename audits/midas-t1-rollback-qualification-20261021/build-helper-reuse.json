@@ -1,0 +1,20 @@
+[
+  {
+    "file": "stage-release.py",
+    "reused_from": "audits/midas-t1-final-integration-20261020/stage-release.py",
+    "sha256": "c67a0b85adb880708552b50140a272089ed0f9aa472c4aec3b9f5cd142423863",
+    "byte_identical": true
+  },
+  {
+    "file": "build-image.py",
+    "reused_from": "audits/midas-t1-final-integration-20261020/build-image.py",
+    "sha256": "759c48c15e313c9d93e9dc7a496283afa539b6b287fbf7c0cd49c581a04e5c7f",
+    "byte_identical": true
+  },
+  {
+    "file": "run-build.py",
+    "reused_from": "audits/midas-t1-final-integration-20261020/run-build.py",
+    "sha256": "6964114e3a453eefd08040457193dd4d60031b2c8344274a0f5310c2c5ad20f1",
+    "byte_identical": true
+  }
+]

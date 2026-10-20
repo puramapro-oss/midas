@@ -1,0 +1,9 @@
+{
+  "error": "Target 'crash' not found",
+  "target": {
+    "name": "crash"
+  },
+  "direction": "upstream",
+  "impactedCount": null,
+  "risk": "UNKNOWN"
+}

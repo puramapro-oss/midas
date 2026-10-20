@@ -1,0 +1,942 @@
+{
+  "at": "2026-10-20T22:11:40.953751+00:00",
+  "free_bytes": 10598100992,
+  "required_build_bytes": 10970698665,
+  "deficit": 372597673,
+  "memory": {
+    "MemAvailable": "20297188 kB",
+    "MemTotal": "24026868 kB"
+  },
+  "load": [
+    0.3515625,
+    0.2138671875,
+    0.18505859375
+  ],
+  "postgres_images": [
+    {
+      "Repository": "postgres",
+      "Tag": "15",
+      "ID": "sha256:724292da1f2e50bdccfc3302ce75bbba7f4a6076701b588cc795fcac65683550",
+      "Size": "633MB"
+    },
+    {
+      "Repository": "supabase/postgres-meta",
+      "Tag": "v0.95.2",
+      "ID": "sha256:fd819ee65489a69e71f8811f447aeb9a796234f435c86173cbcce5e4c32b036e",
+      "Size": "503MB"
+    },
+    {
+      "Repository": "postgrest/postgrest",
+      "Tag": "v14.6",
+      "ID": "sha256:7afcb0447b7849f6875bba4a0c603d79b1e2e44aec97af123bf9a0a2ccfeae52",
+      "Size": "27.3MB"
+    },
+    {
+      "Repository": "supabase/postgres",
+      "Tag": "15.8.1.085",
+      "ID": "sha256:af083ef64d0408c8f098ee6f5c364a59b26f36fbc0f3a334a62c5c1d57362e9b",
+      "Size": "3GB"
+    }
+  ],
+  "containers": [
+    {
+      "Names": "purama-midas-watchdog",
+      "Image": "purama-midas:f630067fcbf7a4e51aa8a111da992094e26216e5",
+      "State": "running",
+      "Status": "Up 7 hours (healthy)",
+      "ID": "f7d27549175bb1346f1bd0bb21e5be8245eaa0c989720764e68ac5e022206ef9"
+    },
+    {
+      "Names": "purama-midas-analysis-worker",
+      "Image": "purama-midas:f630067fcbf7a4e51aa8a111da992094e26216e5",
+      "State": "running",
+      "Status": "Up 7 hours (healthy)",
+      "ID": "f23fb784aab8badf8124f302c2da1e30b72eba2804a3fc5e4e9b456bd01d2650"
+    },
+    {
+      "Names": "purama-midas-live-worker",
+      "Image": "purama-midas:f630067fcbf7a4e51aa8a111da992094e26216e5",
+      "State": "running",
+      "Status": "Up 7 hours (healthy)",
+      "ID": "895628b32676a79c3eb19b19feb9fd8cc10be34149f19817ab371db5f4dd7e27"
+    },
+    {
+      "Names": "purama-midas",
+      "Image": "purama-midas:f630067fcbf7a4e51aa8a111da992094e26216e5",
+      "State": "running",
+      "Status": "Up 7 hours (healthy)",
+      "ID": "d56503effe9825189c15a67974cf16435a9daaec3cf7dae1be8bbfba1bc40cdb"
+    },
+    {
+      "Names": "purama-midas-supabase-kong-production",
+      "Image": "kong/kong:3.9.1",
+      "State": "running",
+      "Status": "Up 3 days (healthy)",
+      "ID": "5b4c360fdf1579ed4f2e11dcedde17d210f31f4017a9bd51801d9001af865f6c"
+    },
+    {
+      "Names": "purama-midas-supabase-auth-production",
+      "Image": "supabase/gotrue:v2.186.0",
+      "State": "running",
+      "Status": "Up 3 days (healthy)",
+      "ID": "cad227d43796485fccfa198fa9bd292611376e0c5d741f5d4c3c1c8fef362345"
+    },
+    {
+      "Names": "purama-midas-valkey",
+      "Image": "redis:7-alpine",
+      "State": "running",
+      "Status": "Up 3 days (healthy)",
+      "ID": "fb984089e6e01d1da6ada391821a22c723574975b05590f16d57db843daae55f"
+    },
+    {
+      "Names": "purama-sutra",
+      "Image": "purama/sutra-candidate:ab935e59ca4e39776630f05b2ba6c0422c74ec62-1792109010822846000",
+      "State": "exited",
+      "Status": "Exited (143) 3 days ago",
+      "ID": "835e9300db1cd34b6b18eebeb6cd6f740e892b6695ea0c1610103f6ba41da89f"
+    },
+    {
+      "Names": "sutra-rollback-salad-ab935e59ca4e",
+      "Image": "sha256:d1c8e9ee93fd7c647a92461acb192f934e6ddac6e9976459457e0fef693541fc",
+      "State": "exited",
+      "Status": "Exited (143) 4 days ago",
+      "ID": "940e613cabe6c18256bf58bd5b6c38c3050fd0d788158e795e916d079cbd83b4"
+    },
+    {
+      "Names": "realtime-dev.supabase-realtime-midas-production",
+      "Image": "supabase/realtime:v2.76.5",
+      "State": "running",
+      "Status": "Up 3 days (healthy)",
+      "ID": "623fc753dc988171085280468d70118fb1c0197f37c2893dc0af1bd1a9ca6556"
+    },
+    {
+      "Names": "purama-midas-supabase-rest-production",
+      "Image": "postgrest/postgrest:v14.6",
+      "State": "running",
+      "Status": "Up 3 days",
+      "ID": "6fe8d5a54f74b9fadae1fb29af8eeae7176a1bf7396de4c0fc88c9a71492baa9"
+    },
+    {
+      "Names": "purama-midas-supabase-db-production",
+      "Image": "supabase/postgres:15.8.1.085",
+      "State": "running",
+      "Status": "Up 3 days (healthy)",
+      "ID": "c9043fa71d2d1cf8962e0f52a2370d093e0e9112a5358948000234f725579653"
+    },
+    {
+      "Names": "sutra-candidate-ab935e59ca4e39776630f05b2ba6c0422c74ec62-1792109010822846000",
+      "Image": "purama/sutra-candidate:ab935e59ca4e39776630f05b2ba6c0422c74ec62-1792109010822846000",
+      "State": "exited",
+      "Status": "Exited (143) 4 days ago",
+      "ID": "2ebb05f4c7f37a7d3fe89a37e6cc5e7696f04ca56ebd355e93453d3d7db477c7"
+    },
+    {
+      "Names": "sutra-candidate-7d96b38092c56497045c6d7905060c6f130ffe8f-1792108219783515000",
+      "Image": "purama/sutra-candidate:7d96b38092c56497045c6d7905060c6f130ffe8f-1792108219783515000",
+      "State": "exited",
+      "Status": "Exited (143) 4 days ago",
+      "ID": "84dc2c20d1713da2fa72bf7515f7bdc655493d63fe928c3745d884b615891587"
+    },
+    {
+      "Names": "purama-midas-staging-watchdog",
+      "Image": "purama-midas-staging:3e3d4c72-watchdog-glitchtip",
+      "State": "exited",
+      "Status": "Exited (137) 3 days ago",
+      "ID": "2c1851568a1f785ba13472767fbfecf1f9b0b2e06e9c741f489ef7789cc46228"
+    },
+    {
+      "Names": "purama-midas-staging",
+      "Image": "purama-midas-staging:e558d628b25bfeec209055dfaea36fde04378439",
+      "State": "exited",
+      "Status": "Exited (143) 3 days ago",
+      "ID": "24a432d2b8ddfcc4f4adc6e7f0baff3d633d3f8b7bbcf66be0bb41b5a0c745b5"
+    },
+    {
+      "Names": "sutra-candidate-4ce8f5c2308a252545b119af96b9b780dbc48b2a-1792105091995971000",
+      "Image": "purama/sutra-candidate:4ce8f5c2308a252545b119af96b9b780dbc48b2a-1792105091995971000",
+      "State": "exited",
+      "Status": "Exited (143) 4 days ago",
+      "ID": "a80ede8fbb375bb01711de807e6cded394ddd90c2dd85ebbc19f8d0e15bc045b"
+    },
+    {
+      "Names": "sutra-candidate-99dd4c16b7b15bb7f38cd4f73529d5dea4497005-1792104359577359000",
+      "Image": "purama/sutra-candidate:99dd4c16b7b15bb7f38cd4f73529d5dea4497005-1792104359577359000",
+      "State": "exited",
+      "Status": "Exited (143) 4 days ago",
+      "ID": "6e43ea8fe9dfbc5aeb0d66895f6865dfa4241a18313fa951e2714282791047af"
+    },
+    {
+      "Names": "sutra-candidate-f36013ae8b3bd7d9a702f7aebfdff1ac430c05f5-1792099536040248000",
+      "Image": "purama/sutra-candidate:f36013ae8b3bd7d9a702f7aebfdff1ac430c05f5-1792099536040248000",
+      "State": "exited",
+      "Status": "Exited (143) 5 days ago",
+      "ID": "ea66231eedfe840dd05f6de31f38528a841444b781de97f06d37287c027268d7"
+    },
+    {
+      "Names": "sutra-candidate-e67998be01fe119f070af7071cadc63f8ff326e2-1792098356561538000",
+      "Image": "purama/sutra-candidate:e67998be01fe119f070af7071cadc63f8ff326e2-1792098356561538000",
+      "State": "exited",
+      "Status": "Exited (143) 5 days ago",
+      "ID": "40281110206dcd6e57cb05b84eaf92e2a07f70a02e4b9939b65b5d5c457406a9"
+    },
+    {
+      "Names": "sutra-candidate-f1849c04e662096449cfe86da56c1db2c4e71ef7-1792097969562002000",
+      "Image": "purama/sutra-candidate:f1849c04e662096449cfe86da56c1db2c4e71ef7-1792097969562002000",
+      "State": "exited",
+      "Status": "Exited (143) 5 days ago",
+      "ID": "265a59cf785ec4aec1a27382a94cb0274b0f6daa37becc3bd11a56d7ab96920b"
+    },
+    {
+      "Names": "sutra-candidate-cb3f893c35599a6c9c50a4d23c82013c10c5f3ae-1792094189801021000",
+      "Image": "purama/sutra-candidate:cb3f893c35599a6c9c50a4d23c82013c10c5f3ae-1792094189801021000",
+      "State": "exited",
+      "Status": "Exited (143) 5 days ago",
+      "ID": "af326d69ccb7fae7f3c5f74fbd7caf5318994f0f3d5318db21495b9eb7287216"
+    },
+    {
+      "Names": "sutra-candidate-479801794ab2924ed41414886440daad5d3d045e-1792091817354904000",
+      "Image": "purama/sutra-candidate:479801794ab2924ed41414886440daad5d3d045e-1792091817354904000",
+      "State": "exited",
+      "Status": "Exited (143) 5 days ago",
+      "ID": "1ffbe32b8840d48f69cc255fab80dec7ed1446e1b15229fb39b4facb190cb1cb"
+    },
+    {
+      "Names": "sutra-candidate-f29bce581e5e98253210c044590f9fd0c7bfe9e4-1792090217129074000",
+      "Image": "purama/sutra-candidate:f29bce581e5e98253210c044590f9fd0c7bfe9e4-1792090217129074000",
+      "State": "exited",
+      "Status": "Exited (143) 5 days ago",
+      "ID": "f318301af09bab5188afeade40f8a9702ca37f0e09fa3941bcd822017e6bfda1"
+    },
+    {
+      "Names": "purama-midas-supabase-auth-staging",
+      "Image": "supabase/gotrue:v2.186.0",
+      "State": "exited",
+      "Status": "Exited (0) 3 days ago",
+      "ID": "f0faabd66cc5e4b60a68424b189555621646d5e5b3f81f796f3e47c970ff935d"
+    },
+    {
+      "Names": "purama-midas-staging-valkey",
+      "Image": "redis:7-alpine",
+      "State": "exited",
+      "Status": "Exited (0) 3 days ago",
+      "ID": "9fb4f269077ac88640cbba94467d602992487335489c1d666b3b3fc879a6e7fd"
+    },
+    {
+      "Names": "sutra-candidate-c7a7ebd876d36c521b1c30f6d487b7bb07f000a8-1792074239892622000",
+      "Image": "purama/sutra-candidate:c7a7ebd876d36c521b1c30f6d487b7bb07f000a8-1792074239892622000",
+      "State": "exited",
+      "Status": "Exited (143) 5 days ago",
+      "ID": "8b1e7097d5d994d11d88ff30705ed7a671f1c9af94e8bea7f66521bc6dcef263"
+    },
+    {
+      "Names": "sutra-candidate-72f406b940b7e3cdfb27873751a4059375646f25-1792071899854852000",
+      "Image": "purama/sutra-candidate:72f406b940b7e3cdfb27873751a4059375646f25-1792071899854852000",
+      "State": "exited",
+      "Status": "Exited (143) 5 days ago",
+      "ID": "a0bf965b77c666d3335e855b8638ba4abdd190edb71b08acf54d9d4489f7f3d5"
+    },
+    {
+      "Names": "sutra-candidate-d21b7b4cdaf4d0a7699560af78cdd38cfb20d2b2-1792035356601650000",
+      "Image": "purama/sutra-candidate:d21b7b4cdaf4d0a7699560af78cdd38cfb20d2b2-1792035356601650000",
+      "State": "exited",
+      "Status": "Exited (143) 5 days ago",
+      "ID": "d7520ca9d2e06c8a58cd94134ece112faeef32ea608498f7b751b0ebcdd8fe13"
+    },
+    {
+      "Names": "sutra-candidate-a5201148c99ce1d7383a0162f32e75a346ae90f9-1792033471938746000",
+      "Image": "purama/sutra-candidate:a5201148c99ce1d7383a0162f32e75a346ae90f9-1792033471938746000",
+      "State": "exited",
+      "Status": "Exited (143) 5 days ago",
+      "ID": "f77975787b106dd0714d868d0a077bf2373a1d0c4ba1f893ac6b37b3a7446614"
+    },
+    {
+      "Names": "sutra-candidate-ed12d9c4cfd012cf9c8b99e7aa74245f3fdc1719-1792031683068738000",
+      "Image": "purama/sutra-candidate:ed12d9c4cfd012cf9c8b99e7aa74245f3fdc1719-1792031683068738000",
+      "State": "exited",
+      "Status": "Exited (143) 5 days ago",
+      "ID": "60f7261e2d4fc3cbcda0394f0b87717cad1ee63123da38e239601f0c690e05f4"
+    },
+    {
+      "Names": "sutra-candidate-62d9c3ff46f8980981264274ac9d634209c6f3e8-1792030555032121000",
+      "Image": "purama/sutra-candidate:62d9c3ff46f8980981264274ac9d634209c6f3e8-1792030555032121000",
+      "State": "exited",
+      "Status": "Exited (143) 5 days ago",
+      "ID": "714cb29629077051e49d2e1926a0e2316e7354433cb13980b07958ab4ad31430"
+    },
+    {
+      "Names": "purama-midas-supabase-kong-staging",
+      "Image": "kong/kong:3.9.1",
+      "State": "exited",
+      "Status": "Exited (0) 3 days ago",
+      "ID": "7e27a205bc51182d343c2bec1435fdc403ed0cc8116bebad66c17585f60a600e"
+    },
+    {
+      "Names": "realtime-dev.supabase-realtime-midas-staging",
+      "Image": "supabase/realtime:v2.76.5",
+      "State": "exited",
+      "Status": "Exited (0) 3 days ago",
+      "ID": "7b981e7530ec9d60ea33a7ee3f28e05faba868cfcf6244fd1201541989a60f29"
+    },
+    {
+      "Names": "purama-midas-supabase-rest-staging",
+      "Image": "postgrest/postgrest:v14.6",
+      "State": "exited",
+      "Status": "Exited (255) 3 days ago",
+      "ID": "5eef77718fc6e4fca61417c97d68d432974a799d860a501a442c7184b6d79106"
+    },
+    {
+      "Names": "purama-midas-supabase-db-staging",
+      "Image": "supabase/postgres:15.8.1.085",
+      "State": "exited",
+      "Status": "Exited (0) 3 days ago",
+      "ID": "12d880e03312402ba33ccf7c97b68d76732276215c613ebf8f8343c7987b12b1"
+    },
+    {
+      "Names": "sutra-candidate-3855665fa79e3cc2171124d864a834214d6ac617-1791995387901345000",
+      "Image": "purama/sutra-candidate:3855665fa79e3cc2171124d864a834214d6ac617-1791995387901345000",
+      "State": "exited",
+      "Status": "Exited (143) 6 days ago",
+      "ID": "19ec34aab946c674566ebb61a449e6dc0940dceeb9016f71778a962f4f915269"
+    },
+    {
+      "Names": "sutra-candidate-a10cbdabfeef2474e371b0af2f4ec5c2d2688f98-1791993844599212000",
+      "Image": "purama/sutra-candidate:a10cbdabfeef2474e371b0af2f4ec5c2d2688f98-1791993844599212000",
+      "State": "exited",
+      "Status": "Exited (143) 6 days ago",
+      "ID": "dfa6376cd8d71cd81ac84df92c590824a12d35beaa99728793d9d8cf293457c3"
+    },
+    {
+      "Names": "sutra-candidate-7be5789def5a1e3b0e3a51dc157b6cf494b424af-1791990323756100000",
+      "Image": "purama/sutra-candidate:7be5789def5a1e3b0e3a51dc157b6cf494b424af-1791990323756100000",
+      "State": "exited",
+      "Status": "Exited (143) 6 days ago",
+      "ID": "55d257b7be1e03adcb49ae1a9b1d4e548d005ba14f46d7d2e801d88e488c38d0"
+    },
+    {
+      "Names": "sutra-rollback-salad-86d04c85bdb1",
+      "Image": "sha256:e3af7bb4083450d3c8f0ecd723d9ef824721f3df9470df1be7c26f9e9d43f13c",
+      "State": "exited",
+      "Status": "Exited (143) 6 days ago",
+      "ID": "e85df7a8be0f5b779405d65e569d58cd7c6d0924317b480fcfb2e3232697228f"
+    },
+    {
+      "Names": "sutra-candidate-86d04c85bdb19cbe7f59fbd1d9c29fe4c536f164-1791949892578760000",
+      "Image": "purama/sutra-candidate:86d04c85bdb19cbe7f59fbd1d9c29fe4c536f164-1791949892578760000",
+      "State": "exited",
+      "Status": "Exited (143) 6 days ago",
+      "ID": "add82f6c1654319d712f06aa475880eed965ebf78e13ed103128f415e5e649c6"
+    },
+    {
+      "Names": "sutra-candidate-7aab3e2977a9035a79ae231c70585f9407c00952-1791948965999507000",
+      "Image": "purama/sutra-candidate:7aab3e2977a9035a79ae231c70585f9407c00952-1791948965999507000",
+      "State": "exited",
+      "Status": "Exited (143) 6 days ago",
+      "ID": "c68393d96efdca2f1c295d0a0f3e7400ad32c573455c149121bccd5682cf1210"
+    },
+    {
+      "Names": "sutra-candidate-dd1eec5fd6a0afd5a2fd742642b7587d3ecf1477-1791947628677216000",
+      "Image": "purama/sutra-candidate:dd1eec5fd6a0afd5a2fd742642b7587d3ecf1477-1791947628677216000",
+      "State": "exited",
+      "Status": "Exited (143) 6 days ago",
+      "ID": "faa2b9f0767e3636532ab21af06fc3c6b05b686a883425160a420dac5bf6bed4"
+    },
+    {
+      "Names": "sutra-rollback-salad-d8691d8ac6cf",
+      "Image": "sha256:b0750d6f7552940017a0fcd06422304cafdde0d49aead7bc6e11af98b7d65a16",
+      "State": "exited",
+      "Status": "Exited (143) 6 days ago",
+      "ID": "015d89913c7563b20244f34c5245b6c080d141537fc9ad2ef17fb80011841d4f"
+    },
+    {
+      "Names": "sutra-candidate-d8691d8ac6cf885f8e5522f361f45ebe229ec20d-1791940267557012000",
+      "Image": "purama/sutra-candidate:d8691d8ac6cf885f8e5522f361f45ebe229ec20d-1791940267557012000",
+      "State": "exited",
+      "Status": "Exited (143) 6 days ago",
+      "ID": "843677db89cb45533b405b20eca55c6ce0294dbf2e2d6019e4490a74c7bb10e9"
+    },
+    {
+      "Names": "sutra-media-ci-diagnostic-111c134",
+      "Image": "purama/sutra-candidate:111c1345ad5909c4619f6c7bd0718e50741e3cd9-1791939342075913000",
+      "State": "exited",
+      "Status": "Exited (0) 6 days ago",
+      "ID": "09eb8b9a17ba2feaf167461d64c7b89d9f7a0848b82ba5ec51f7e03ba4460334"
+    },
+    {
+      "Names": "sutra-candidate-111c1345ad5909c4619f6c7bd0718e50741e3cd9-1791939342075913000",
+      "Image": "purama/sutra-candidate:111c1345ad5909c4619f6c7bd0718e50741e3cd9-1791939342075913000",
+      "State": "exited",
+      "Status": "Exited (143) 6 days ago",
+      "ID": "8f98f49119106bb1bb1b28365b6c43242257a526c0a4031d900319e33bc95fb9"
+    },
+    {
+      "Names": "sutra-rollback-runtime-e3b171172562",
+      "Image": "sha256:956b477deb4b7049914db5f51d934cf15fb0c3ea5fe289d6029c23b4c599e417",
+      "State": "exited",
+      "Status": "Exited (143) 7 days ago",
+      "ID": "26a0afd334bf57512f048aac9b07ef6da6b3dd94ef753dc58c3f0347552c0789"
+    },
+    {
+      "Names": "sutra-candidate-runtime-e3b171172562",
+      "Image": "purama/sutra-candidate:e3b17117256269e281304cd4ab83bc722a6f7894-1791928971340914000",
+      "State": "exited",
+      "Status": "Exited (143) 7 days ago",
+      "ID": "f624f942e42ea34a8e0c5f2bf8c92dd129a3d3ca303eaacd62506bd44b7a349f"
+    },
+    {
+      "Names": "sutra-candidate-e3b17117256269e281304cd4ab83bc722a6f7894-1791928971340914000",
+      "Image": "purama/sutra-candidate:e3b17117256269e281304cd4ab83bc722a6f7894-1791928971340914000",
+      "State": "exited",
+      "Status": "Exited (143) 7 days ago",
+      "ID": "d52943fdb56408138b83e20f909096ea2ddf171bf410ea6568475c66c90f51f2"
+    },
+    {
+      "Names": "sutra-candidate-f770e272d2d8e3bb3dde5b523fe7aa37f122399d-1791853843381843000",
+      "Image": "purama/sutra-candidate:f770e272d2d8e3bb3dde5b523fe7aa37f122399d-1791853843381843000",
+      "State": "exited",
+      "Status": "Exited (143) 7 days ago",
+      "ID": "e7d373333df2203aad4ff6ccf3bfeffb496cec137405218316eef982f3dbfb2a"
+    },
+    {
+      "Names": "sutra-candidate-3e5596ea287f36427f687d3f3882d35c3f7c407b-1791848117681544000",
+      "Image": "purama/sutra-candidate:3e5596ea287f36427f687d3f3882d35c3f7c407b-1791848117681544000",
+      "State": "exited",
+      "Status": "Exited (143) 7 days ago",
+      "ID": "b74e2f10afa4dba7a81a6739328ac9b50572bb3d8ebff82a81d255357deef56d"
+    },
+    {
+      "Names": "sutra-candidate-aaa94f2e3409c060d24d301d1eff065ef7b1be20-1791847930652327000",
+      "Image": "purama/sutra-candidate:aaa94f2e3409c060d24d301d1eff065ef7b1be20-1791847930652327000",
+      "State": "exited",
+      "Status": "Exited (143) 7 days ago",
+      "ID": "0bdcf4a10b4ff84d0c347689bb48a6db468f8ce376e54565118da31f579f79a2"
+    },
+    {
+      "Names": "sutra-permission-test-1791848035845102000",
+      "Image": "postgres:15",
+      "State": "exited",
+      "Status": "Exited (0) 7 days ago",
+      "ID": "a4764a298accde54b7747d534587bff7b3bcb835d479b203ea67ce636ed9abf4"
+    },
+    {
+      "Names": "sutra-permission-test-1791847854207379000",
+      "Image": "postgres:15",
+      "State": "exited",
+      "Status": "Exited (0) 7 days ago",
+      "ID": "b551a24b0008e672f29e20bc45e661746d64e3e6023e205df252ac1c59737195"
+    },
+    {
+      "Names": "sutra-candidate-3591818d336316715285bccee8fa6022d03e9df0-1791846237855291000",
+      "Image": "purama/sutra-candidate:3591818d336316715285bccee8fa6022d03e9df0-1791846237855291000",
+      "State": "exited",
+      "Status": "Exited (143) 7 days ago",
+      "ID": "de57a57009d215e169e857a38869aea9fbadb7ac81cfc7cf1efc42bde40b07a1"
+    },
+    {
+      "Names": "sutra-candidate-44cdcd53e52633a149cef98f73aa1980ff1a8c25-1791841529830979000",
+      "Image": "purama/sutra-candidate:44cdcd53e52633a149cef98f73aa1980ff1a8c25-1791841529830979000",
+      "State": "exited",
+      "Status": "Exited (143) 8 days ago",
+      "ID": "569cb908693e8192c768e75c0adecc646ba5839c00a86ee1dbfd60feda40cd91"
+    },
+    {
+      "Names": "purama-ratelimit-redis",
+      "Image": "redis:7-alpine",
+      "State": "exited",
+      "Status": "Exited (0) 3 days ago",
+      "ID": "e8b4941a02b069b986670e2046d48e4e9790dd39df8a11683077d96bc6fb9250"
+    },
+    {
+      "Names": "purama-compta-app",
+      "Image": "purama/purama-compta:newapp-v1",
+      "State": "exited",
+      "Status": "Exited (143) 3 days ago",
+      "ID": "1382148f664bd5df739537d47b024d442183b6a5a790b720bcf1a11c1316f02f"
+    },
+    {
+      "Names": "exodus-app",
+      "Image": "purama/exodus:newapp-v4",
+      "State": "exited",
+      "Status": "Exited (143) 3 days ago",
+      "ID": "c6fa737fd39aa489ba713556bf0edcf4ce79dd791b851812a48766005e5cc5b6"
+    },
+    {
+      "Names": "entreprise-pilot-app",
+      "Image": "purama/entreprise-pilot:newapp-v2",
+      "State": "exited",
+      "Status": "Exited (143) 3 days ago",
+      "ID": "371e73c22aa34fd6e7b2f47917c4c80d611dece5be9c6c366105413eef5917f9"
+    },
+    {
+      "Names": "aether-app",
+      "Image": "purama/aether:newapp-v2",
+      "State": "exited",
+      "Status": "Exited (143) 3 days ago",
+      "ID": "e048015a8cb67e39de079e608ab7d25bfd3ab4c29ec73e3f43c31c792c616c72"
+    },
+    {
+      "Names": "voya-app",
+      "Image": "purama/voya:newapp-v2",
+      "State": "exited",
+      "Status": "Exited (143) 3 days ago",
+      "ID": "c832f9e266ba12a17f9425441a3b656a91ef42fb42e7abeda34808978e261397"
+    },
+    {
+      "Names": "dona-app",
+      "Image": "purama/dona:newapp-v2",
+      "State": "exited",
+      "Status": "Exited (143) 3 days ago",
+      "ID": "a4275a47af2716d5b0361da55a5d351a1c0313d8ee46f7a4c81a6d629b475221"
+    },
+    {
+      "Names": "kash-app",
+      "Image": "purama/kash:newapp-v1",
+      "State": "exited",
+      "Status": "Exited (0) 3 days ago",
+      "ID": "9d2db0840aaae1c83b877904d5e762d368c3085ccf8980a5bbe5031a51b119c6"
+    },
+    {
+      "Names": "purama-raksha",
+      "Image": "purama/raksha:20a256952f35-a40c4047-envn1",
+      "State": "exited",
+      "Status": "Exited (143) 3 days ago",
+      "ID": "279c72baf39f8d38c8ff20e6163f13eda1455f350451e5d5d593cb84501ef424"
+    },
+    {
+      "Names": "purama-akasha-ai",
+      "Image": "purama/akasha-ai:2c1614be8c89-701d2e66-envn1",
+      "State": "exited",
+      "Status": "Exited (143) 3 days ago",
+      "ID": "299e69bbbb62a1257c515ea38a6029b5567ef9dd29250057fe8de840d0c49327"
+    },
+    {
+      "Names": "purama-seva",
+      "Image": "purama/seva:e547f709126c-eacadb76-envn1",
+      "State": "exited",
+      "Status": "Exited (143) 3 days ago",
+      "ID": "523b8e0f44a600763fa7e7dc9208a945f91a1fa3b33c270906f3527404c0409a"
+    },
+    {
+      "Names": "purama-prakriti",
+      "Image": "purama/prakriti:d8f5fdabe318-f4a37cac-envn1",
+      "State": "exited",
+      "Status": "Exited (143) 3 days ago",
+      "ID": "d9cca7e1ab38928d16cb5a1635345e600a0db5f408fb79f01ff0b6f55410d804"
+    },
+    {
+      "Names": "purama-rakshak",
+      "Image": "purama/rakshak:01b60d6866f1-9aa55378-envn1",
+      "State": "exited",
+      "Status": "Exited (143) 3 days ago",
+      "ID": "4c9cc8d0a9d0f06ff7fddf1ee72f1c8cf5fe40de3a10512e84ebafc90c7f29e8"
+    },
+    {
+      "Names": "purama-satya",
+      "Image": "purama/satya:efb259a928aa-951df92d-envn1",
+      "State": "exited",
+      "Status": "Exited (143) 3 days ago",
+      "ID": "a25c8c39cb5bcad0cfe4b72463759f8c9302e30a26e33b187df689d259f46db1"
+    },
+    {
+      "Names": "purama-sanchita",
+      "Image": "purama/sanchita:d131ff5c0557-a6037a19-envn1",
+      "State": "exited",
+      "Status": "Exited (143) 3 days ago",
+      "ID": "50a8ffdfe1877593c796447556087b6f3889b3ad22e79047ff876252f7185a04"
+    },
+    {
+      "Names": "purama-adya",
+      "Image": "purama/adya:00f458510fdd-4b352e1b",
+      "State": "exited",
+      "Status": "Exited (143) 3 days ago",
+      "ID": "92b3a56ed963544b8afbbc68cf16d442b414088515049ba94cd3587c13b804f8"
+    },
+    {
+      "Names": "purama-ratelimit-http",
+      "Image": "hiett/serverless-redis-http@sha256:01d66211581ebd552e07292e3b73f1f475e52c48aa725049809aa09a7ba23238",
+      "State": "exited",
+      "Status": "Exited (0) 3 days ago",
+      "ID": "2bde41a15196454fa2b7aed18fc279f0d9c0e1977dcebef93d66e1008edb4070"
+    },
+    {
+      "Names": "purama-karma",
+      "Image": "purama/karma:be8ca7c1ddcd-r2",
+      "State": "exited",
+      "Status": "Exited (143) 3 days ago",
+      "ID": "889a9c24febd51e27f4579acdc7b41995f8fda955162a1e10a41af5cdb4bc7b7"
+    },
+    {
+      "Names": "purama-ritu",
+      "Image": "purama/ritu:dpl6xMuTjjLK-f29e0a1f-envn1",
+      "State": "exited",
+      "Status": "Exited (143) 3 days ago",
+      "ID": "165200a8b88a09783dba5f2314c9e004b82b2fc896640a1fcb43bdc89b1a6019"
+    },
+    {
+      "Names": "purama-purama-pay",
+      "Image": "purama/purama-pay:8795271d538f-0b1bef85-envn1",
+      "State": "exited",
+      "Status": "Exited (143) 3 days ago",
+      "ID": "9ce8f245ade8a967f0614c5c8a3660ca3c012bbe50fa4b3bac2315b618496903"
+    },
+    {
+      "Names": "purama-purama-origin",
+      "Image": "purama/purama-origin:bb905ffaf6cc-972ecf55-envn1-static1",
+      "State": "exited",
+      "Status": "Exited (0) 3 days ago",
+      "ID": "367f9393d1929f02e28e89b682e9ef4d3a2d48a663b5459fe0643544a4dbe308"
+    },
+    {
+      "Names": "purama-purama-ai",
+      "Image": "purama/purama-ai:38391945873e-be9132d7-envn1-static1",
+      "State": "exited",
+      "Status": "Exited (0) 3 days ago",
+      "ID": "d34fce3beb1be0cf1c05cbd5583c8aa9b04c8bc0f99dd859e31c73233b0aeb4c"
+    },
+    {
+      "Names": "purama-vida-grow-origine",
+      "Image": "purama/vida-grow-origine:7fca86707a64-a0bf163c-envn1",
+      "State": "exited",
+      "Status": "Exited (143) 3 days ago",
+      "ID": "45819fa092cc500fed896b910db066c2097b653330603a26e72a1e6c699c57a4"
+    },
+    {
+      "Names": "purama-tejas",
+      "Image": "purama/tejas:a53765bdc7a0-6ba9a241-envn1",
+      "State": "exited",
+      "Status": "Exited (0) 3 days ago",
+      "ID": "6f9ae224f0412ddf64e7bc6cb96561ab51ce049b8d6dbcbb00a043409165f4a4"
+    },
+    {
+      "Names": "purama-purusha",
+      "Image": "purama/purusha:aabb40ea7452-ce2121c3-envn1",
+      "State": "exited",
+      "Status": "Exited (143) 3 days ago",
+      "ID": "7303180c3cff5ee0ab7fcff70607789f99c8275fdadcf86036779c1c81129f90"
+    },
+    {
+      "Names": "purama-nidra",
+      "Image": "purama/nidra:f7363e4574ef-64f31cfa-envn1",
+      "State": "exited",
+      "Status": "Exited (143) 3 days ago",
+      "ID": "56ea6ad31b2ede82c049abfa06d69002b546aca5c6cd93ea11e34aefb8bf59d5"
+    },
+    {
+      "Names": "purama-moksha",
+      "Image": "purama/moksha:a042d22c8a5e-17a41aec-envn1",
+      "State": "exited",
+      "Status": "Exited (143) 3 days ago",
+      "ID": "8c83d130d1f99ac5ccf9728ac00573394401fce19bbce3bc2ebe875d58ad6828"
+    },
+    {
+      "Names": "purama-vida-langue",
+      "Image": "purama/vida-langue:654d01065316-5d22f6ec-envn1",
+      "State": "exited",
+      "Status": "Exited (143) 3 days ago",
+      "ID": "f797ddc43ff25cb9d119af41b8b728e80734e075bcd93357ab244547e60ee7e7"
+    },
+    {
+      "Names": "purama-srishti",
+      "Image": "purama/srishti:12a090fc54b6-43364962",
+      "State": "exited",
+      "Status": "Exited (143) 3 days ago",
+      "ID": "54d15daad82b8a695bc0c29bdb9d5d5b418f2423aecd20133f81f13685bbe491"
+    },
+    {
+      "Names": "purama-sangha",
+      "Image": "purama/sangha:9331375bde16-38d8d133",
+      "State": "exited",
+      "Status": "Exited (143) 3 days ago",
+      "ID": "e087c5d68d82856ab99b4a9c3118fb3077fa83675f22c7530a8470c95ecce538"
+    },
+    {
+      "Names": "purama-sanchaya",
+      "Image": "purama/sanchaya:aa6584e48853-5a1bc529",
+      "State": "exited",
+      "Status": "Exited (143) 3 days ago",
+      "ID": "bb927bf3f74cb19a9097a10558fe2c8ba6369300e4bc3a0664e3fe2ab9b46d4b"
+    },
+    {
+      "Names": "purama-samaya",
+      "Image": "purama/samaya:2ca813b109fa-3430fa5f",
+      "State": "exited",
+      "Status": "Exited (143) 3 days ago",
+      "ID": "0cad037ea39a8d0a8a76a524efdf6c2f2d52d2aa151f29b31970ef300634629d"
+    },
+    {
+      "Names": "purama-rishi",
+      "Image": "purama/rishi:563ca647379e-4e8432eb",
+      "State": "exited",
+      "Status": "Exited (143) 3 days ago",
+      "ID": "b80e63a16a4fd482aec4e1c300de015d0a87f5dfb4fe60760aba981e43c30b63"
+    },
+    {
+      "Names": "purama-remix",
+      "Image": "purama/remix:5d8c6b2fd9df-80aaf488",
+      "State": "exited",
+      "Status": "Exited (0) 3 days ago",
+      "ID": "c7df1553c664831eac92c2fcf689d8fb610dabaf5528ca172676dcc4eb87dac9"
+    },
+    {
+      "Names": "purama-prema",
+      "Image": "purama/prema:a14c5039edf4-6f097eb4",
+      "State": "exited",
+      "Status": "Exited (143) 3 days ago",
+      "ID": "48898175d8650bd96bfbc94b022b7b5668b3a5ad3d8cba1861490853a343774f"
+    },
+    {
+      "Names": "purama-mana",
+      "Image": "purama/mana:e56bf3f7775c-f6917dfc",
+      "State": "exited",
+      "Status": "Exited (143) 3 days ago",
+      "ID": "141551be7934b304f6b5f5e2ab729ec5d402358da76751f211e2055905a09b9e"
+    },
+    {
+      "Names": "purama-lakshmi",
+      "Image": "purama/lakshmi:60a0d7827ece-78d92307",
+      "State": "exited",
+      "Status": "Exited (143) 3 days ago",
+      "ID": "a43fa27e317d80357156149d0f1f63d1a7ab129514b72d95d4c94167586e3fea"
+    },
+    {
+      "Names": "purama-mukti",
+      "Image": "purama/mukti:1ead78251bf4-7a4f2301",
+      "State": "exited",
+      "Status": "Exited (143) 3 days ago",
+      "ID": "4dc89ad331534fa1ad2c7628b09a0c8fd215e99aa697a78dee093859cf01863c"
+    },
+    {
+      "Names": "purama-nada",
+      "Image": "purama/nada:0dbf6ca69be5-9863a700",
+      "State": "exited",
+      "Status": "Exited (143) 3 days ago",
+      "ID": "b4cc69a23fbdd80b7a7ae897f71c67394af6adaf406aa6d6d5be99c5190ded9e"
+    },
+    {
+      "Names": "purama-dharma",
+      "Image": "purama/dharma:bae8fd9f49ae-f22b9304",
+      "State": "exited",
+      "Status": "Exited (143) 3 days ago",
+      "ID": "a5eff4e2fba7d3aa8177841547335651695553c54df2bef276024f8e7de80862"
+    },
+    {
+      "Names": "purama-arogya",
+      "Image": "purama/arogya:73a2461f51f6-e031fe30",
+      "State": "exited",
+      "Status": "Exited (143) 3 days ago",
+      "ID": "75cb7aa25fd2bfb8b87132610ff62e2f250021344950c16e67473d8d865a7356"
+    },
+    {
+      "Names": "purama-kala",
+      "Image": "purama/kala:d31351330427-bb78031e",
+      "State": "exited",
+      "Status": "Exited (143) 3 days ago",
+      "ID": "fc2c77f8dd5146aa75573c31877146fa5eb22dfefda00b2a12909d9bb39cb33f"
+    },
+    {
+      "Names": "purama-tyaga",
+      "Image": "purama/tyaga:dplAVP5ckiSU-bdab6116",
+      "State": "exited",
+      "Status": "Exited (0) 3 days ago",
+      "ID": "8ba67021708ccc7ca3a1577e19fd50b0c38a6d632b04d795e15fd8b5082ad448"
+    },
+    {
+      "Names": "purama-yana",
+      "Image": "purama/yana:221a9f32d3b1-516e1fcd",
+      "State": "exited",
+      "Status": "Exited (143) 3 days ago",
+      "ID": "01ddb667af029ac4afa4c13c87a662501e3769031a6c34fbc1550499ffec4aee"
+    },
+    {
+      "Names": "purama-dhara",
+      "Image": "purama/dhara:0088e61a903d-b19c7a2e",
+      "State": "exited",
+      "Status": "Exited (143) 3 days ago",
+      "ID": "2098ce1c59625c4ee01aa12a69dfa02855346de47c36f89222dc67645adb199e"
+    },
+    {
+      "Names": "purama-rita",
+      "Image": "purama/rita:dplCtGCqVhrK-c1dc4edb",
+      "State": "exited",
+      "Status": "Exited (143) 3 days ago",
+      "ID": "e8e5e9e6c4d66d06b85dd07e2f5c6c0eaf8a956959241fa1b1c59f1af299fc11"
+    },
+    {
+      "Names": "purama-soma",
+      "Image": "purama/soma:ff59e51c",
+      "State": "exited",
+      "Status": "Exited (0) 3 days ago",
+      "ID": "09003d10165c3465c51e1037a3db43c25e9249340e38b00df003a49ab9b05825"
+    },
+    {
+      "Names": "n8n-traefik-1",
+      "Image": "traefik",
+      "State": "running",
+      "Status": "Up 3 days",
+      "ID": "7c1949752bca7c35e49ed55996d24ff03e5796756b67ecf1f3e9da0c4be5146a"
+    },
+    {
+      "Names": "supabase-edge-functions",
+      "Image": "supabase/edge-runtime:v1.71.2",
+      "State": "exited",
+      "Status": "Exited (15) 3 days ago",
+      "ID": "17484a8099673e4dc95e472ec10efdb362ce6c11667cbcba0b252d104127f9d4"
+    },
+    {
+      "Names": "livekit",
+      "Image": "livekit/livekit-server:latest",
+      "State": "exited",
+      "Status": "Exited (0) 3 days ago",
+      "ID": "8f4b4bef1b9dbf03438295e46f3e68fafbff0efab79126b76e7dfdea279b6e96"
+    },
+    {
+      "Names": "pashu-redis",
+      "Image": "pashu-redis-migre:20261003",
+      "State": "exited",
+      "Status": "Exited (0) 3 days ago",
+      "ID": "cadfe8be4afa2e8c845d80018f13163a1ffd7921682ff56e49c6516db1a530d1"
+    },
+    {
+      "Names": "docuseal",
+      "Image": "docuseal/docuseal:latest",
+      "State": "exited",
+      "Status": "Exited (1) 3 days ago",
+      "ID": "27df3da42d50df319bc35bb73eb1cd72b01e9304b4c2eaa02c6c047c7498de02"
+    },
+    {
+      "Names": "purama-redis",
+      "Image": "redis:7-alpine",
+      "State": "exited",
+      "Status": "Exited (0) 3 days ago",
+      "ID": "4633854a19b68c953d4ac1eab5e9e66386953ceef4d78ba59fd0fa51c90f0a44"
+    },
+    {
+      "Names": "karta-engine",
+      "Image": "karta-karta-engine",
+      "State": "exited",
+      "Status": "Exited (137) 3 days ago",
+      "ID": "23d986216298195a2112346706fbafb24023044b057fadba066254aa4c81e423"
+    },
+    {
+      "Names": "karta-redis",
+      "Image": "redis:7-alpine",
+      "State": "exited",
+      "Status": "Exited (0) 3 days ago",
+      "ID": "01080731ab4aa08cf69bc176751e2f88a93d65fdb5a1d45e3a7e323d355dcb50"
+    },
+    {
+      "Names": "glitchtip-worker",
+      "Image": "glitchtip/glitchtip:latest",
+      "State": "exited",
+      "Status": "Exited (0) 3 days ago",
+      "ID": "39debf3b56729820dd2d19e5a1dc5c542870ea63cce013e5cce7b555ffa003f9"
+    },
+    {
+      "Names": "glitchtip-web",
+      "Image": "glitchtip/glitchtip:latest",
+      "State": "exited",
+      "Status": "Exited (0) 3 days ago",
+      "ID": "76f8dc6076ca3493f6b3c03d26509ae4e04222afb53311140aabf6fdd897a05c"
+    },
+    {
+      "Names": "glitchtip-postgres",
+      "Image": "postgres:15",
+      "State": "exited",
+      "Status": "Exited (0) 3 days ago",
+      "ID": "ffdf5471e6b48c062807cc156920b9da1bbf6e20ed566de530c399252a117a13"
+    },
+    {
+      "Names": "glitchtip-redis",
+      "Image": "redis:7-alpine",
+      "State": "exited",
+      "Status": "Exited (0) 3 days ago",
+      "ID": "f9c042c46a7fb3fc1e5f832b1a4655831a59c62cdf585c40daf72eabbbef5d77"
+    },
+    {
+      "Names": "supabase-db",
+      "Image": "supabase/postgres:15.8.1.085",
+      "State": "exited",
+      "Status": "Exited (0) 3 days ago",
+      "ID": "2fae6f9d7f8949ffc3d4137f9077af6ce70f60d85648a1b569c775cd76830105"
+    },
+    {
+      "Names": "supabase-kong",
+      "Image": "kong/kong:3.9.1",
+      "State": "exited",
+      "Status": "Exited (0) 3 days ago",
+      "ID": "a23e199e43f8046726bca3dd5b1a866ab0b74e71294e0472dd0c43dee1431704"
+    },
+    {
+      "Names": "supabase-studio",
+      "Image": "supabase/studio:2026.03.16-sha-5528817",
+      "State": "exited",
+      "Status": "Exited (0) 3 days ago",
+      "ID": "8d964960db5f8dbe290518f66a1f58750fd41c066b21b6f2ebdfdc8f826da220"
+    },
+    {
+      "Names": "supabase-storage",
+      "Image": "supabase/storage-api:v1.44.2",
+      "State": "exited",
+      "Status": "Exited (137) 3 days ago",
+      "ID": "d3de828528edbc1138e2eac4c8a7e79f029978cd8034ee64516ce4d29a479fe0"
+    },
+    {
+      "Names": "supabase-analytics",
+      "Image": "supabase/logflare:1.31.2",
+      "State": "exited",
+      "Status": "Exited (137) 3 days ago",
+      "ID": "a8192f1d22f41904915131bb074759c81e59d218a79bcfef0e4b98ba4d4d973b"
+    },
+    {
+      "Names": "supabase-meta",
+      "Image": "supabase/postgres-meta:v0.95.2",
+      "State": "exited",
+      "Status": "Exited (1) 3 days ago",
+      "ID": "f131629b99bef04c73aca874b93e3cfe6fe8ac2c64356b674349907e8136c085"
+    },
+    {
+      "Names": "supabase-pooler",
+      "Image": "supabase/supavisor:2.7.4",
+      "State": "exited",
+      "Status": "Exited (143) 3 days ago",
+      "ID": "c84c52f39850e8ab1d482ab9aac404cc0c11514f0ad55e3cc7f72af5679a9e1e"
+    },
+    {
+      "Names": "supabase-auth",
+      "Image": "supabase/gotrue:v2.186.0",
+      "State": "exited",
+      "Status": "Exited (0) 3 days ago",
+      "ID": "a0829b0c20ee2db9bb86098eedd4907d935ab5166aa583c32d3b14a60280bfb7"
+    },
+    {
+      "Names": "realtime-dev.supabase-realtime",
+      "Image": "supabase/realtime:v2.76.5",
+      "State": "exited",
+      "Status": "Exited (0) 3 days ago",
+      "ID": "52ccdac18fa43684f01f5b42cdc885f122051707c04355c68abe2be9e267397c"
+    },
+    {
+      "Names": "supabase-rest",
+      "Image": "postgrest/postgrest:v14.6",
+      "State": "exited",
+      "Status": "Exited (255) 3 days ago",
+      "ID": "b4371ddc4606e26c55f44a7e69b27325e1733576adbbc56de05af34da59ee97a"
+    },
+    {
+      "Names": "supabase-vector",
+      "Image": "timberio/vector:0.53.0-alpine",
+      "State": "exited",
+      "Status": "Exited (137) 3 days ago",
+      "ID": "87aea7261b7c260f5f9785b1fee53869ff3132798f5f559484157b262cce6959"
+    },
+    {
+      "Names": "supabase-imgproxy",
+      "Image": "darthsim/imgproxy:v3.30.1",
+      "State": "exited",
+      "Status": "Exited (0) 3 days ago",
+      "ID": "c133573749ccc7ed42bd71d5c72cc4d174e1b3ff7a14bb0498f5e13c0aa2f002"
+    }
+  ],
+  "fallback_image_present": false,
+  "fallback_release_present": false,
+  "writes": 0
+}

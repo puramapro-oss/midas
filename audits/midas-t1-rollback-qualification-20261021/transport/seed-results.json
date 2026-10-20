@@ -1,0 +1,664 @@
+{
+  "phase": "seed",
+  "status": "PASS",
+  "releases": {
+    "candidate": "ec8f1526d9c0a4673dc6836bd8135b24aa3348c3",
+    "fallback": "5cad23907f92c1321b2aedb5781a5c4fb79f830f"
+  },
+  "container": "midas-t1-ledger-native-20261021",
+  "database": "qualification",
+  "checks": [
+    {
+      "name": "native_cross_release_transport_checkout.session.completed",
+      "status": "PASS",
+      "evidence": {
+        "first_release": "candidate",
+        "first_transport": "public",
+        "durable_effects": 1,
+        "replays": 4
+      }
+    },
+    {
+      "name": "native_cross_release_transport_invoice.paid",
+      "status": "PASS",
+      "evidence": {
+        "first_release": "candidate",
+        "first_transport": "internal",
+        "durable_effects": 1,
+        "replays": 4
+      }
+    },
+    {
+      "name": "native_cross_release_transport_invoice.payment_failed",
+      "status": "PASS",
+      "evidence": {
+        "first_release": "fallback",
+        "first_transport": "public",
+        "durable_effects": 1,
+        "replays": 4
+      }
+    },
+    {
+      "name": "native_cross_release_transport_customer.subscription.created",
+      "status": "PASS",
+      "evidence": {
+        "first_release": "fallback",
+        "first_transport": "internal",
+        "durable_effects": 1,
+        "replays": 4
+      }
+    },
+    {
+      "name": "native_cross_release_transport_customer.subscription.updated",
+      "status": "PASS",
+      "evidence": {
+        "first_release": "candidate",
+        "first_transport": "public",
+        "durable_effects": 1,
+        "replays": 4
+      }
+    },
+    {
+      "name": "native_cross_release_transport_customer.subscription.deleted",
+      "status": "PASS",
+      "evidence": {
+        "first_release": "candidate",
+        "first_transport": "internal",
+        "durable_effects": 1,
+        "replays": 4
+      }
+    },
+    {
+      "name": "native_cross_release_transport_charge.refunded",
+      "status": "PASS",
+      "evidence": {
+        "first_release": "fallback",
+        "first_transport": "public",
+        "durable_effects": 1,
+        "replays": 4
+      }
+    },
+    {
+      "name": "native_cross_release_transport_account.updated",
+      "status": "PASS",
+      "evidence": {
+        "first_release": "fallback",
+        "first_transport": "internal",
+        "durable_effects": 1,
+        "replays": 4
+      }
+    },
+    {
+      "name": "native_cross_release_transport_transfer.created",
+      "status": "PASS",
+      "evidence": {
+        "first_release": "candidate",
+        "first_transport": "public",
+        "durable_effects": 1,
+        "replays": 4
+      }
+    },
+    {
+      "name": "native_cross_release_transport_transfer.reversed",
+      "status": "PASS",
+      "evidence": {
+        "first_release": "candidate",
+        "first_transport": "internal",
+        "durable_effects": 1,
+        "replays": 4
+      }
+    },
+    {
+      "name": "native_cross_release_transport_payout.paid",
+      "status": "PASS",
+      "evidence": {
+        "first_release": "fallback",
+        "first_transport": "public",
+        "durable_effects": 1,
+        "replays": 4
+      }
+    },
+    {
+      "name": "native_cross_release_transport_payout.failed",
+      "status": "PASS",
+      "evidence": {
+        "first_release": "fallback",
+        "first_transport": "internal",
+        "durable_effects": 1,
+        "replays": 4
+      }
+    },
+    {
+      "name": "native_processing_refuses_both_releases_and_transports",
+      "status": "PASS",
+      "evidence": {
+        "durable_effects": 0,
+        "state": "processing"
+      }
+    },
+    {
+      "name": "native_manual_review_refuses_both_releases_and_transports",
+      "status": "PASS",
+      "evidence": {
+        "durable_effects": 0,
+        "state": "manual_review"
+      }
+    },
+    {
+      "name": "native_conflict_refuses_both_releases_and_transports",
+      "status": "PASS",
+      "evidence": {
+        "durable_effects": 0,
+        "state": "processing"
+      }
+    },
+    {
+      "name": "native_uncertain_effect_quarantines_once_and_never_replays",
+      "status": "PASS",
+      "evidence": {
+        "durable_effects": 1,
+        "quarantined": true
+      }
+    },
+    {
+      "name": "native_real_local_hmac_and_internal_auth_refuse_before_claim",
+      "status": "PASS",
+      "evidence": {}
+    }
+  ],
+  "fatal": null,
+  "sourceHashes": {
+    "candidate:src/app/api/stripe/webhook/route.ts": "95a0ce2cd4e7ad6182a6d32d51dfcba3e3f62d311e6b78661a4b6964fa73d4a5",
+    "candidate:src/lib/stripe/event-scope.ts": "6634fce5dd52df1fae86c56763eab8e8ac8894084796682edb13c36ff6e581d3",
+    "candidate:src/lib/stripe/webhook-ledger.ts": "e5d877033a0c87fda1355df54e281ac3b6d2d8fc5280faf6231e1c734b1c282f",
+    "candidate:src/app/api/internal/stripe-fulfillment/route.ts": "fa7d4ad9a27979113ffd173945edc1719e5782b342fc9b436feb513cdafdd0a9",
+    "fallback:src/app/api/stripe/webhook/route.ts": "95a0ce2cd4e7ad6182a6d32d51dfcba3e3f62d311e6b78661a4b6964fa73d4a5",
+    "fallback:src/lib/stripe/event-scope.ts": "6634fce5dd52df1fae86c56763eab8e8ac8894084796682edb13c36ff6e581d3",
+    "fallback:src/lib/stripe/webhook-ledger.ts": "e5d877033a0c87fda1355df54e281ac3b6d2d8fc5280faf6231e1c734b1c282f",
+    "fallback:src/app/api/internal/stripe-fulfillment/route.ts": "fa7d4ad9a27979113ffd173945edc1719e5782b342fc9b436feb513cdafdd0a9",
+    "candidate:supabase/migrations/20261020170000_stripe_webhook_ledger.sql": "a069c872885098168f24ea78fd6e582819062393126451eee41f78e2b602d09f",
+    "fallback:supabase/migrations/20261020170000_stripe_webhook_ledger.sql": "a069c872885098168f24ea78fd6e582819062393126451eee41f78e2b602d09f"
+  },
+  "ssh_calls": 147,
+  "rpcObservations": [
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_0",
+      "result": "claimed"
+    },
+    {
+      "name": "complete_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_0",
+      "result": true
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_0",
+      "result": "completed"
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_0",
+      "result": "completed"
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_0",
+      "result": "completed"
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_0",
+      "result": "completed"
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_1",
+      "result": "claimed"
+    },
+    {
+      "name": "complete_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_1",
+      "result": true
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_1",
+      "result": "completed"
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_1",
+      "result": "completed"
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_1",
+      "result": "completed"
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_1",
+      "result": "completed"
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_2",
+      "result": "claimed"
+    },
+    {
+      "name": "complete_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_2",
+      "result": true
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_2",
+      "result": "completed"
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_2",
+      "result": "completed"
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_2",
+      "result": "completed"
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_2",
+      "result": "completed"
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_3",
+      "result": "claimed"
+    },
+    {
+      "name": "complete_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_3",
+      "result": true
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_3",
+      "result": "completed"
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_3",
+      "result": "completed"
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_3",
+      "result": "completed"
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_3",
+      "result": "completed"
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_4",
+      "result": "claimed"
+    },
+    {
+      "name": "complete_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_4",
+      "result": true
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_4",
+      "result": "completed"
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_4",
+      "result": "completed"
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_4",
+      "result": "completed"
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_4",
+      "result": "completed"
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_5",
+      "result": "claimed"
+    },
+    {
+      "name": "complete_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_5",
+      "result": true
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_5",
+      "result": "completed"
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_5",
+      "result": "completed"
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_5",
+      "result": "completed"
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_5",
+      "result": "completed"
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_6",
+      "result": "claimed"
+    },
+    {
+      "name": "complete_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_6",
+      "result": true
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_6",
+      "result": "completed"
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_6",
+      "result": "completed"
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_6",
+      "result": "completed"
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_6",
+      "result": "completed"
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_7",
+      "result": "claimed"
+    },
+    {
+      "name": "complete_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_7",
+      "result": true
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_7",
+      "result": "completed"
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_7",
+      "result": "completed"
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_7",
+      "result": "completed"
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_7",
+      "result": "completed"
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_8",
+      "result": "claimed"
+    },
+    {
+      "name": "complete_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_8",
+      "result": true
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_8",
+      "result": "completed"
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_8",
+      "result": "completed"
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_8",
+      "result": "completed"
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_8",
+      "result": "completed"
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_9",
+      "result": "claimed"
+    },
+    {
+      "name": "complete_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_9",
+      "result": true
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_9",
+      "result": "completed"
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_9",
+      "result": "completed"
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_9",
+      "result": "completed"
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_9",
+      "result": "completed"
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_10",
+      "result": "claimed"
+    },
+    {
+      "name": "complete_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_10",
+      "result": true
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_10",
+      "result": "completed"
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_10",
+      "result": "completed"
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_10",
+      "result": "completed"
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_10",
+      "result": "completed"
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_11",
+      "result": "claimed"
+    },
+    {
+      "name": "complete_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_11",
+      "result": true
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_11",
+      "result": "completed"
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_11",
+      "result": "completed"
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_11",
+      "result": "completed"
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_completed_11",
+      "result": "completed"
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_processing",
+      "result": "claimed"
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_processing",
+      "result": "processing"
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_processing",
+      "result": "processing"
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_processing",
+      "result": "processing"
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_processing",
+      "result": "processing"
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_manual_review",
+      "result": "claimed"
+    },
+    {
+      "name": "quarantine_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_manual_review",
+      "result": true
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_manual_review",
+      "result": "manual_review"
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_manual_review",
+      "result": "manual_review"
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_manual_review",
+      "result": "manual_review"
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_manual_review",
+      "result": "manual_review"
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_conflict",
+      "result": "claimed"
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_conflict",
+      "result": "conflict"
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_conflict",
+      "result": "conflict"
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_conflict",
+      "result": "conflict"
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_conflict",
+      "result": "conflict"
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_uncertain_effect",
+      "result": "claimed"
+    },
+    {
+      "name": "quarantine_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_uncertain_effect",
+      "result": true
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_uncertain_effect",
+      "result": "manual_review"
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_uncertain_effect",
+      "result": "manual_review"
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_uncertain_effect",
+      "result": "manual_review"
+    },
+    {
+      "name": "claim_stripe_webhook_event",
+      "event_id": "evt_t1_transport_20261021_uncertain_effect",
+      "result": "manual_review"
+    }
+  ],
+  "provider_network_calls": 0,
+  "real_financial_orders": 0,
+  "real_payments": 0,
+  "limits": [
+    "Pinned source VM with real HMAC and native PostgreSQL RPC",
+    "Business effects are synthetic durable rows",
+    "No Next server or fallback Docker image qualification",
+    "Restore transport replay is separate from parent dump/crash/concurrency evidence"
+  ]
+}

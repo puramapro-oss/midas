@@ -1,0 +1,16 @@
+{
+  "args": {
+    "repo": "midas-t1-metaapi-20261020",
+    "target": "t1RollbackNativeExecute",
+    "direction": "upstream"
+  },
+  "result": {
+    "error": "Target 't1RollbackNativeExecute' not found",
+    "target": {
+      "name": "t1RollbackNativeExecute"
+    },
+    "direction": "upstream",
+    "impactedCount": null,
+    "risk": "UNKNOWN"
+  }
+}
