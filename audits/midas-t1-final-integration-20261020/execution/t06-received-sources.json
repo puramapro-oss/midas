@@ -1,0 +1,38 @@
+{
+  "ownerRelease": "6a344f7975d45bba593c211232b2918d21f44c0f",
+  "files": [
+    {
+      "path": "deploy/ovh/supervision-core.mjs",
+      "source": "6a344f7975d45bba593c211232b2918d21f44c0f",
+      "sha256": "3479344258b1f039f8b69d2e6b0b44423d4c14e9dcff3b324e57c2854217d6bc",
+      "exactOwnerBytes": true
+    },
+    {
+      "path": "deploy/ovh/supervision-evaluators.mjs",
+      "source": "6a344f7975d45bba593c211232b2918d21f44c0f",
+      "sha256": "0d31160c964f482effa42ab8e089dbe16d3ce14f2623983b537f2d25a81b7baf",
+      "exactOwnerBytes": true
+    },
+    {
+      "path": "deploy/ovh/supervision-core.test.mjs",
+      "source": "6a344f7975d45bba593c211232b2918d21f44c0f",
+      "sha256": "a2dbf4c4bc281346db6507a1d572b6d9e7291925f5e681343b99dc77c2b8177a",
+      "exactOwnerBytes": true
+    },
+    {
+      "path": "deploy/ovh/supervision-state.schema.json",
+      "source": "6a344f7975d45bba593c211232b2918d21f44c0f",
+      "sha256": "d37531dfdb2680a975527ee9f80b22a54805c73343ee4ed305b93ccab444c3d0",
+      "exactOwnerBytes": true
+    },
+    {
+      "path": "deploy/ovh/supervision-state.example.json",
+      "source": "6a344f7975d45bba593c211232b2918d21f44c0f",
+      "sha256": "162d7fee9684ab41f672bb5ce2da769c6a78ba2af005d90056ca4ee17692ff28",
+      "exactOwnerBytes": true
+    }
+  ],
+  "consumerAdapterChanged": false,
+  "runtimeAdded": false,
+  "dockerOneLineAddition": true
+}

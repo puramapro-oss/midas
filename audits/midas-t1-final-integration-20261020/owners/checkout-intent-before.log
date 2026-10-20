@@ -1,0 +1,28 @@
+
+ RUN  v4.1.11 /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012
+
+ ❯ audits/midas-t1-final-integration-20261020/owners/checkout-intent.test.tsx (2 tests | 2 failed) 27ms
+   × uses a new intent UUID when the mounted subscription changes to ultra/monthly 22ms
+   × uses a new intent UUID when the mounted subscription changes to pro/yearly 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  audits/midas-t1-final-integration-20261020/owners/checkout-intent.test.tsx > uses a new intent UUID when the mounted subscription changes to ultra/monthly
+ FAIL  audits/midas-t1-final-integration-20261020/owners/checkout-intent.test.tsx > uses a new intent UUID when the mounted subscription changes to pro/yearly
+AssertionError: expected '00000000-0000-4000-8000-000000000001' not to be '00000000-0000-4000-8000-000000000001' // Object.is equality
+ ❯ audits/midas-t1-final-integration-20261020/owners/checkout-intent.test.tsx:35:39
+     33|     const second = JSON.parse(mocks.network.mock.calls[1][1].body);
+     34|     expect(second).toMatchObject(next);
+     35|     expect(second.idempotencyKey).not.toBe(first.idempotencyKey);
+       |                                       ^
+     36|   });
+     37| }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  22:45:22
+   Duration  374ms (transform 22ms, setup 0ms, import 75ms, tests 27ms, environment 212ms)
+

@@ -1,0 +1,15 @@
+{
+  "status": "PASS_INTEGRITY_ONLY",
+  "counts": {
+    "owner_evidence": 36,
+    "immutable_product_files": 39
+  },
+  "product_after_commit_unchanged": true,
+  "bounded_secret_pattern_scan": "PASS",
+  "production_ready": false,
+  "diff_check": {
+    "product_commit": "PASS",
+    "evidence_source_and_docs": "PASS",
+    "raw_transcripts_and_unified_patches": "Whitespace warnings preserved verbatim; no source whitespace error; patch context intentionally unchanged"
+  }
+}

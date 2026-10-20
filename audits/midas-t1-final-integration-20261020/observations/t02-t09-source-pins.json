@@ -1,0 +1,32 @@
+[
+  {
+    "repo": "/Users/matissdornier/purama/midas/.worktrees/midas-t02-osiris-global-20261020",
+    "sha": "3b48348cca8daf0137448fe46415851cce89661f",
+    "path": "src/lib/osiris/global-observation.ts",
+    "sha256": "6597357db20859dc6337f088695dc1c76834fee486f1d39dda140eb0074de1e9"
+  },
+  {
+    "repo": "/Users/matissdornier/purama/midas/.worktrees/midas-t02-osiris-global-20261020",
+    "sha": "3b48348cca8daf0137448fe46415851cce89661f",
+    "path": "src/lib/osiris/global-observation-contract.ts",
+    "sha256": "226ebc105980b5c5c17e35996409d1f2acd0c6d637d674a42038379520b431e5"
+  },
+  {
+    "repo": "/Users/matissdornier/purama/midas/.worktrees/midas-t02-osiris-global-20261020",
+    "sha": "3b48348cca8daf0137448fe46415851cce89661f",
+    "path": "src/lib/osiris/observation-revisions.ts",
+    "sha256": "5c3512ec0e6821bd9faee9d39b5e40266967ea17f24a68dc571bb07eb1d45d35"
+  },
+  {
+    "repo": "/Users/matissdornier/purama/midas/.worktrees/midas-t02-osiris-global-20261020",
+    "sha": "3b48348cca8daf0137448fe46415851cce89661f",
+    "path": "src/lib/data/read-transport.ts",
+    "sha256": "84ac305910221b52cf0f9314e56424b4d9f002865c547c62ad930d0c3f7d698a"
+  },
+  {
+    "repo": "/Users/matissdornier/purama-worktrees/t09-osiris-midas-20261020",
+    "sha": "9438a7e1443edd67528f57497136778516793493",
+    "path": "audits/t09-osiris-midas-20261020/continuation-20261020/global-source.schema.json",
+    "sha256": "184b707c55f5e87ea6946e617441268c7a237d1f1a15159de106170bbd08372a"
+  }
+]

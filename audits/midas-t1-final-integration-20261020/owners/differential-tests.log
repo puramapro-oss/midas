@@ -1,0 +1,13 @@
+✔ current owner quarantines resolved_42501 rather than completing the event (163.253334ms)
+✔ current owner quarantines missing_result rather than completing the event (119.191209ms)
+✔ current Checkout and previous binary preserve the same provider key and response (107.816375ms)
+✔ another user cannot receive the first user session under the simulated Stripe parameter conflict contract (50.144708ms)
+✔ ledger rollback remains unsafe: previous route dispatches an event recorded completed by the new ledger (86.61775ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 663.510541

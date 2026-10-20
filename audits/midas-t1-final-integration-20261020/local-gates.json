@@ -1,0 +1,36 @@
+{
+  "started_at": "2026-10-20T20:53:36.743515+00:00",
+  "provider_credentials_loaded": false,
+  "orders_sent": 0,
+  "gates": {
+    "typescript": {
+      "exit_code": 0,
+      "status": "PASS",
+      "seconds": 5.18,
+      "log": "typescript.log"
+    },
+    "lint": {
+      "exit_code": 0,
+      "status": "PASS",
+      "seconds": 10.68,
+      "log": "lint.log"
+    },
+    "unit": {
+      "exit_code": 0,
+      "status": "PASS",
+      "seconds": 12.51,
+      "log": "unit.log",
+      "files": 179,
+      "tests": 1092,
+      "pass": 1091,
+      "fail": 0,
+      "skipped": 1
+    },
+    "vitest": {
+      "exit_code": 0,
+      "status": "PASS",
+      "seconds": 11.14,
+      "log": "vitest.log"
+    }
+  }
+}

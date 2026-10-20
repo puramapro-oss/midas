@@ -1,0 +1,8 @@
+{
+  "python": "PASS_COMPILE_ONLY",
+  "javascript": "PASS_NODE24_CHECK_ONLY",
+  "dockerCommands": 0,
+  "sshCommands": 0,
+  "providerRequests": 0,
+  "runtimeStarted": false
+}

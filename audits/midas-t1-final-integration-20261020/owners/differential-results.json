@@ -1,0 +1,89 @@
+{
+  "owner": "b2e623e3c1591b8d12a82a793ef91e1c2d35bbac",
+  "previous": "2f604d31cf6039a602da022ebc089adb30e04082",
+  "cases": [
+    {
+      "case": "resolved_42501",
+      "outcome": "PASS_CORRECTED",
+      "rpcCalls": [
+        "claim_stripe_webhook_event",
+        "quarantine_stripe_webhook_event"
+      ]
+    },
+    {
+      "case": "missing_result",
+      "outcome": "PASS_CORRECTED",
+      "rpcCalls": [
+        "claim_stripe_webhook_event",
+        "quarantine_stripe_webhook_event"
+      ]
+    },
+    {
+      "case": "checkout_rollback",
+      "outcome": "PASS_CORRECTED",
+      "calls": [
+        {
+          "user": "user-a",
+          "key": "0fca7502-bb33-4a30-a29f-c75148dbad1b"
+        },
+        {
+          "user": "user-a",
+          "key": "0fca7502-bb33-4a30-a29f-c75148dbad1b"
+        }
+      ],
+      "current_response": {
+        "url": "https://fixture.invalid/session-1",
+        "coupon": null
+      },
+      "previous_response": {
+        "url": "https://fixture.invalid/session-1",
+        "coupon": null
+      },
+      "simulated_sessions": 1
+    },
+    {
+      "case": "same_uuid_other_user",
+      "outcome": "PASS_SIMULATED_PROVIDER_CONTRACT",
+      "response": {
+        "error": "Erreur interne"
+      },
+      "assumption": "Stripe rejects same idempotency key when server-authored payload parameters differ; no live provider verification"
+    },
+    {
+      "case": "webhook_ledger_rollback",
+      "outcome": "FAIL_REPRODUCED_IN_ISOLATION",
+      "current_response": {
+        "received": true,
+        "duplicate": true
+      },
+      "previous_response": {
+        "received": true
+      },
+      "current_handler_calls": 0,
+      "previous_handler_calls": 1,
+      "rpcCalls": [
+        "claim_stripe_webhook_event"
+      ],
+      "caveat": "Signature verification and financial handler mocked; proves dispatcher invocation, not actual duplicate payment"
+    }
+  ],
+  "fingerprints": {
+    "b2e623e3c1591b8d12a82a793ef91e1c2d35bbac:src/app/api/stripe/webhook/handlers-payment.ts": "cec12635df30ef4f40424d6f2fe3ce8cf6d1fd83f5aa7db04e8b42fc943f1099",
+    "b2e623e3c1591b8d12a82a793ef91e1c2d35bbac:src/lib/stripe/checkout-contract.ts": "735f014d881af97392ca9d07be0a86a3b1d7ead5978c4e53dbf50fff9ae27cd7",
+    "b2e623e3c1591b8d12a82a793ef91e1c2d35bbac:src/lib/stripe/event-scope.ts": "6634fce5dd52df1fae86c56763eab8e8ac8894084796682edb13c36ff6e581d3",
+    "b2e623e3c1591b8d12a82a793ef91e1c2d35bbac:src/lib/stripe/subscription-owner.ts": "45a54c2edd04fba8163644bc45ac598e72248ad913656c8b6ee9a9d66f10ec04",
+    "b2e623e3c1591b8d12a82a793ef91e1c2d35bbac:src/lib/stripe/billing-storage.ts": "d0c192548b425e33e1958937d8c1f8acca0f3e768ebe39316ecd764f48aa5c37",
+    "b2e623e3c1591b8d12a82a793ef91e1c2d35bbac:src/lib/stripe/persistence-result.ts": "5392e71c7cca7cdc2bfa77f1353e7f40959710d0d808c7a702226979c83ef307",
+    "b2e623e3c1591b8d12a82a793ef91e1c2d35bbac:src/lib/stripe/webhook-ledger.ts": "e5d877033a0c87fda1355df54e281ac3b6d2d8fc5280faf6231e1c734b1c282f",
+    "b2e623e3c1591b8d12a82a793ef91e1c2d35bbac:src/app/api/stripe/checkout/route.ts": "a08cad7c441796b1cd53c6d337b690fe1f7a226eba4a200962bfae72de193cfe",
+    "b2e623e3c1591b8d12a82a793ef91e1c2d35bbac:src/lib/stripe/checkout-idempotency.ts": "750da93c7c1a54a1bd9b0afd45879d163466cfd7e9b398165ea053f28133666e",
+    "2f604d31cf6039a602da022ebc089adb30e04082:src/app/api/stripe/checkout/route.ts": "5469ed11fb3099e962ede9ef5f7298ff674d26d1f9855f3a2ac29f5c7b1f0444",
+    "2f604d31cf6039a602da022ebc089adb30e04082:src/lib/stripe/billing-storage.ts": "d0c192548b425e33e1958937d8c1f8acca0f3e768ebe39316ecd764f48aa5c37",
+    "b2e623e3c1591b8d12a82a793ef91e1c2d35bbac:src/app/api/stripe/webhook/route.ts": "95a0ce2cd4e7ad6182a6d32d51dfcba3e3f62d311e6b78661a4b6964fa73d4a5",
+    "2f604d31cf6039a602da022ebc089adb30e04082:src/app/api/stripe/webhook/route.ts": "a7d1d2594a9b72a309ead3319075f9150ea69d0f65d9aa140c73c1cb1311b917",
+    "2f604d31cf6039a602da022ebc089adb30e04082:src/lib/stripe/event-scope.ts": "6634fce5dd52df1fae86c56763eab8e8ac8894084796682edb13c36ff6e581d3"
+  },
+  "external_network_calls": 0,
+  "database_calls": 0,
+  "financial_orders": 0
+}

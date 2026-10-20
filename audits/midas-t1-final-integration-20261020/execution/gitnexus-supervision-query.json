@@ -1,0 +1,151 @@
+{
+  "processes": [],
+  "process_symbols": [],
+  "definitions": [
+    {
+      "id": "Function:deploy/ovh/watchdog.mjs:cycle",
+      "name": "cycle",
+      "filePath": "deploy/ovh/watchdog.mjs",
+      "startLine": 30,
+      "endLine": 48,
+      "module": "Ovh"
+    },
+    {
+      "id": "Property:deploy/ovh/watchdog.mjs:cycle.supervision@38:16",
+      "name": "supervision",
+      "filePath": "deploy/ovh/watchdog.mjs",
+      "startLine": 39,
+      "endLine": 39
+    },
+    {
+      "id": "File:deploy/ovh/watchdog.mjs",
+      "name": "watchdog.mjs",
+      "filePath": "deploy/ovh/watchdog.mjs"
+    },
+    {
+      "id": "Function:deploy/ovh/watchdog-supervision.mjs:summarizeWatchdogChecks",
+      "name": "summarizeWatchdogChecks",
+      "filePath": "deploy/ovh/watchdog-supervision.mjs",
+      "startLine": 7,
+      "endLine": 32,
+      "module": "Ovh"
+    },
+    {
+      "id": "File:deploy/ovh/watchdog-supervision.mjs",
+      "name": "watchdog-supervision.mjs",
+      "filePath": "deploy/ovh/watchdog-supervision.mjs"
+    },
+    {
+      "id": "File:audits/midas-t1-blocker-resolution-20261020/graph/detect-product.json",
+      "name": "detect-product.json",
+      "filePath": "audits/midas-t1-blocker-resolution-20261020/graph/detect-product.json"
+    },
+    {
+      "id": "File:deploy/ovh/watchdog-supervision.test.mjs",
+      "name": "watchdog-supervision.test.mjs",
+      "filePath": "deploy/ovh/watchdog-supervision.test.mjs"
+    },
+    {
+      "id": "Function:audits/midas-t1-global-finalization-20261020/dependencies/T06-proposal.test.mjs:fn@9:102.snapshot@10:2",
+      "name": "snapshot",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/T06-proposal.test.mjs",
+      "startLine": 11,
+      "endLine": 16,
+      "module": "Dependencies"
+    },
+    {
+      "id": "Function:audits/midas-t1-global-finalization-20261020/dependencies/T06-proposal.test.mjs:fn@37:97.result@39:2",
+      "name": "result",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/T06-proposal.test.mjs",
+      "startLine": 40,
+      "endLine": 40,
+      "module": "Dependencies"
+    },
+    {
+      "id": "File:audits/midas-t1-global-finalization-20261020/dependencies/T06-proposal.test.mjs",
+      "name": "T06-proposal.test.mjs",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/T06-proposal.test.mjs"
+    },
+    {
+      "id": "Const:audits/midas-t1-postdeploy-blockers-20261020/supervision-contract.test.mjs:ownerTree",
+      "name": "ownerTree",
+      "filePath": "audits/midas-t1-postdeploy-blockers-20261020/supervision-contract.test.mjs",
+      "startLine": 8,
+      "endLine": 8
+    },
+    {
+      "id": "Const:audits/midas-t1-postdeploy-blockers-20261020/supervision-contract.test.mjs:ownerFile",
+      "name": "ownerFile",
+      "filePath": "audits/midas-t1-postdeploy-blockers-20261020/supervision-contract.test.mjs",
+      "startLine": 10,
+      "endLine": 10
+    },
+    {
+      "id": "File:audits/midas-t1-postdeploy-blockers-20261020/supervision-contract.test.mjs",
+      "name": "supervision-contract.test.mjs",
+      "filePath": "audits/midas-t1-postdeploy-blockers-20261020/supervision-contract.test.mjs"
+    },
+    {
+      "id": "Function:deploy/ovh/supervision-core.mjs:buildSupervisionSnapshot",
+      "name": "buildSupervisionSnapshot",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "startLine": 220,
+      "endLine": 244,
+      "module": "Ovh"
+    },
+    {
+      "id": "Function:deploy/ovh/supervision-core.mjs:structuredLog",
+      "name": "structuredLog",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "startLine": 312,
+      "endLine": 314
+    },
+    {
+      "id": "File:deploy/ovh/supervision-core.mjs",
+      "name": "supervision-core.mjs",
+      "filePath": "deploy/ovh/supervision-core.mjs"
+    },
+    {
+      "id": "Function:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:buildSupervisionSnapshot",
+      "name": "buildSupervisionSnapshot",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "startLine": 220,
+      "endLine": 244,
+      "module": "Dependencies"
+    },
+    {
+      "id": "Function:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:structuredLog",
+      "name": "structuredLog",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "startLine": 312,
+      "endLine": 314
+    },
+    {
+      "id": "File:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "name": "supervision-core.proposed.mjs",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs"
+    },
+    {
+      "id": "Function:audits/midas-t1-20261012/finalization-20261014/reuse-evidence.mjs:common",
+      "name": "common",
+      "filePath": "audits/midas-t1-20261012/finalization-20261014/reuse-evidence.mjs",
+      "startLine": 12,
+      "endLine": 12,
+      "module": "Finalization-20261014"
+    }
+  ],
+  "timing": {
+    "vector": 3,
+    "bm25": 190.2,
+    "merge": 0.1,
+    "symbol_lookup": 15.7,
+    "ranking": 0,
+    "formatting": 0,
+    "wall": 206.8
+  },
+  "staleness": {
+    "status": "behind",
+    "commitsBehind": 11,
+    "hint": "⚠️ Index is 11 commits behind HEAD. Run analyze tool to update."
+  }
+}

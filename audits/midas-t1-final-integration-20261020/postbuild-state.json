@@ -1,0 +1,89 @@
+{
+  "checked_at": "2026-10-20T21:00:47.530712+00:00",
+  "df_h": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda1       193G  183G  9.9G  95% /\n",
+  "free_bytes": 10599284736,
+  "cpu_count": 8,
+  "load_average": [
+    0.29638671875,
+    0.53466796875,
+    0.35302734375
+  ],
+  "memory": {
+    "MemTotal": "24026868 kB",
+    "MemAvailable": "20111124 kB",
+    "SwapTotal": "0 kB",
+    "SwapFree": "0 kB"
+  },
+  "services": [
+    {
+      "name": "/purama-midas",
+      "image_tag": "purama-midas:f630067fcbf7a4e51aa8a111da992094e26216e5",
+      "image_id": "sha256:a348a758059fd5825c6bc58ca87981372a515cd29b74afb04ceb710f0c1ca91f",
+      "status": "running",
+      "health": "healthy",
+      "restart_count": 0,
+      "writable_bytes": 24576,
+      "guards": {
+        "LIVE_TRADING_ENABLED": "false",
+        "MIDAS_D2_DECISION": "A",
+        "NIYAMA_LIVE_EXECUTION": "DENIED"
+      }
+    },
+    {
+      "name": "/purama-midas-watchdog",
+      "image_tag": "purama-midas:f630067fcbf7a4e51aa8a111da992094e26216e5",
+      "image_id": "sha256:a348a758059fd5825c6bc58ca87981372a515cd29b74afb04ceb710f0c1ca91f",
+      "status": "running",
+      "health": "healthy",
+      "restart_count": 0,
+      "writable_bytes": 4096,
+      "guards": {
+        "LIVE_TRADING_ENABLED": "false",
+        "MIDAS_D2_DECISION": "A",
+        "NIYAMA_LIVE_EXECUTION": "DENIED"
+      }
+    },
+    {
+      "name": "/purama-midas-live-worker",
+      "image_tag": "purama-midas:f630067fcbf7a4e51aa8a111da992094e26216e5",
+      "image_id": "sha256:a348a758059fd5825c6bc58ca87981372a515cd29b74afb04ceb710f0c1ca91f",
+      "status": "running",
+      "health": "healthy",
+      "restart_count": 0,
+      "writable_bytes": 4096,
+      "guards": {
+        "LIVE_TRADING_ENABLED": "false",
+        "MIDAS_D2_DECISION": "A",
+        "NIYAMA_LIVE_EXECUTION": "DENIED"
+      }
+    },
+    {
+      "name": "/purama-midas-analysis-worker",
+      "image_tag": "purama-midas:f630067fcbf7a4e51aa8a111da992094e26216e5",
+      "image_id": "sha256:a348a758059fd5825c6bc58ca87981372a515cd29b74afb04ceb710f0c1ca91f",
+      "status": "running",
+      "health": "healthy",
+      "restart_count": 0,
+      "writable_bytes": 4096,
+      "guards": {
+        "LIVE_TRADING_ENABLED": "false",
+        "MIDAS_D2_DECISION": "A",
+        "NIYAMA_LIVE_EXECUTION": "DENIED"
+      }
+    }
+  ],
+  "capacity": {
+    "historical_pipeline_envelope_bytes": 2300588032,
+    "backup_allowance_bytes": 1495977,
+    "rollback_layers_bytes": 36864,
+    "logs_bytes": 78643200,
+    "peak_increment_bytes": 2380764073,
+    "minimum_operating_reserve_bytes": 8589934592,
+    "required_free_bytes": 10970698665,
+    "headroom_bytes": -371413929,
+    "formal_envelope_pass": false,
+    "exact_candidate_peak_verified": false
+  },
+  "writes": 0,
+  "orders": 0
+}

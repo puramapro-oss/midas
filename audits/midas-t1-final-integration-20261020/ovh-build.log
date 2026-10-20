@@ -1,0 +1,5 @@
+{"stage": "directory_prepared", "candidate": "ec8f1526d9c0a4673dc6836bd8135b24aa3348c3", "services_changed": false}
+{"status": "PASS_IMMUTABLE_SOURCE", "candidate": "ec8f1526d9c0a4673dc6836bd8135b24aa3348c3", "source_files": 3402, "package_files": 277, "services_changed": false}
+{"stage": "BUILD_RUNNING", "elapsed_seconds": 30, "free_bytes": 10908798976}
+{"stage": "BUILD_RUNNING", "elapsed_seconds": 60, "free_bytes": 10904735744}
+{"checked_at": "2026-10-20T20:58:46.407839+00:00", "status": "PASS_BUILD_ONLY", "candidate": "ec8f1526d9c0a4673dc6836bd8135b24aa3348c3", "image": "sha256:8a67b8de49baab1887cb7d0b58ca2bf14f1f7d7e98e577e982a61bf6e67c524c", "baseline": "f630067fcbf7a4e51aa8a111da992094e26216e5", "rollback_image": "sha256:a348a758059fd5825c6bc58ca87981372a515cd29b74afb04ceb710f0c1ca91f", "source_files_verified": 3402, "package_files_verified": 277, "minimum_free_bytes": 10633654272, "operating_reserve_bytes": 8589934592, "stop_threshold_bytes": 8858370048, "digest_kind": "docker_image_config_id", "free_bytes": 10599219200, "elapsed_seconds": 73, "containers_volumes_vault_unchanged": true, "deployed": false, "orders_sent": 0}

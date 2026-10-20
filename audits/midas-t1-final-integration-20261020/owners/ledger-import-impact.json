@@ -1,0 +1,82 @@
+[
+  {
+    "args": {
+      "repo": "midas-t1-metaapi-20261020",
+      "target": "withStripeWebhookClaim",
+      "direction": "upstream"
+    },
+    "result": {
+      "error": "Target 'withStripeWebhookClaim' not found",
+      "target": {
+        "name": "withStripeWebhookClaim"
+      },
+      "direction": "upstream",
+      "impactedCount": null,
+      "risk": "UNKNOWN"
+    }
+  },
+  {
+    "args": {
+      "repo": "midas-t1-metaapi-20261020",
+      "target": "assertPersistenceResult",
+      "direction": "upstream"
+    },
+    "result": {
+      "error": "Target 'assertPersistenceResult' not found",
+      "target": {
+        "name": "assertPersistenceResult"
+      },
+      "direction": "upstream",
+      "impactedCount": null,
+      "risk": "UNKNOWN"
+    }
+  },
+  {
+    "args": {
+      "repo": "midas-t1-metaapi-20261020",
+      "target": "claim_stripe_webhook_event",
+      "direction": "upstream"
+    },
+    "result": {
+      "error": "Target 'claim_stripe_webhook_event' not found",
+      "target": {
+        "name": "claim_stripe_webhook_event"
+      },
+      "direction": "upstream",
+      "impactedCount": null,
+      "risk": "UNKNOWN"
+    }
+  },
+  {
+    "args": {
+      "repo": "midas-t1-metaapi-20261020",
+      "target": "complete_stripe_webhook_event",
+      "direction": "upstream"
+    },
+    "result": {
+      "error": "Target 'complete_stripe_webhook_event' not found",
+      "target": {
+        "name": "complete_stripe_webhook_event"
+      },
+      "direction": "upstream",
+      "impactedCount": null,
+      "risk": "UNKNOWN"
+    }
+  },
+  {
+    "args": {
+      "repo": "midas-t1-metaapi-20261020",
+      "target": "quarantine_stripe_webhook_event",
+      "direction": "upstream"
+    },
+    "result": {
+      "error": "Target 'quarantine_stripe_webhook_event' not found",
+      "target": {
+        "name": "quarantine_stripe_webhook_event"
+      },
+      "direction": "upstream",
+      "impactedCount": null,
+      "risk": "UNKNOWN"
+    }
+  }
+]

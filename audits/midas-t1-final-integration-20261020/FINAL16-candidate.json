@@ -1,0 +1,11 @@
+{
+  "sent_at": "2026-10-20T20:59:59.949426+00:00",
+  "candidate": "ec8f1526d9c0a4673dc6836bd8135b24aa3348c3",
+  "image": "sha256:8a67b8de49baab1887cb7d0b58ca2bf14f1f7d7e98e577e982a61bf6e67c524c",
+  "digest_kind": "docker_image_config_id",
+  "build": "PASS",
+  "offline_image": "PASS",
+  "production_ready": false,
+  "deployment_authorized": false,
+  "plan": "POST-BUILD-ROLLBACK-PLAN.md"
+}

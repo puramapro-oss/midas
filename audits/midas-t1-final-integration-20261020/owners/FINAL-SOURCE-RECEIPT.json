@@ -1,0 +1,116 @@
+{
+  "at": "2026-10-20T20:59:53.194336+00:00",
+  "product_commit": "ec8f1526d9c0a4673dc6836bd8135b24aa3348c3",
+  "status": "SOURCE_FROZEN",
+  "files": [
+    {
+      "path": "src/app/api/internal/stripe-fulfillment/route.ts",
+      "sha256": "fa7d4ad9a27979113ffd173945edc1719e5782b342fc9b436feb513cdafdd0a9",
+      "source": "T08_EXACT"
+    },
+    {
+      "path": "src/app/api/stripe/webhook/connect-persistence.test.ts",
+      "sha256": "1154b060c3c4a7274daf1ddeb5d2eb01bef1a820538e210322549b05ffd405d7",
+      "source": "T08_EXACT"
+    },
+    {
+      "path": "src/app/api/stripe/webhook/handlers-connect.ts",
+      "sha256": "6b212af8729582f65560f390fff8bd6d0a0cab330c607fdc82871a3986e3240b",
+      "source": "T08_EXACT"
+    },
+    {
+      "path": "src/app/api/stripe/webhook/handlers-payment.ts",
+      "sha256": "cec12635df30ef4f40424d6f2fe3ce8cf6d1fd83f5aa7db04e8b42fc943f1099",
+      "source": "T08_EXACT"
+    },
+    {
+      "path": "src/app/api/stripe/webhook/payment-persistence.test.ts",
+      "sha256": "d1d35f37ff96e1f608798d459fded01015e9f4c37c6876902542cc91be0e0d22",
+      "source": "T08_EXACT"
+    },
+    {
+      "path": "src/app/api/stripe/webhook/route.ts",
+      "sha256": "95a0ce2cd4e7ad6182a6d32d51dfcba3e3f62d311e6b78661a4b6964fa73d4a5",
+      "source": "T08_EXACT"
+    },
+    {
+      "path": "src/lib/security/webhook-boundaries.test.ts",
+      "sha256": "564cf734fda26d0c69ee038aa9922b383c23dd7ad4aee9b4311823599892489b",
+      "source": "T08_EXACT"
+    },
+    {
+      "path": "src/lib/stripe/persistence-result.test.ts",
+      "sha256": "4e789537fedd3801bc6ab50ac34c983d9a0bcfe71d918b0fba80a8970640f7e7",
+      "source": "T08_EXACT"
+    },
+    {
+      "path": "src/lib/stripe/persistence-result.ts",
+      "sha256": "5392e71c7cca7cdc2bfa77f1353e7f40959710d0d808c7a702226979c83ef307",
+      "source": "T08_EXACT"
+    },
+    {
+      "path": "src/lib/stripe/webhook-ledger.test.ts",
+      "sha256": "b6390952d04af823e1314cd3fac69e40e7ecfe3978356d2867afff3956c0dca6",
+      "source": "T08_EXACT"
+    },
+    {
+      "path": "src/lib/stripe/webhook-ledger.ts",
+      "sha256": "e5d877033a0c87fda1355df54e281ac3b6d2d8fc5280faf6231e1c734b1c282f",
+      "source": "T08_EXACT"
+    },
+    {
+      "path": "supabase/migrations/20261020170000_stripe_webhook_ledger.sql",
+      "sha256": "a069c872885098168f24ea78fd6e582819062393126451eee41f78e2b602d09f",
+      "source": "T08_EXACT"
+    },
+    {
+      "path": "src/app/api/stripe/checkout/availability.test.tsx",
+      "sha256": "ecaa08c98e572302a5574b27bd9bf48647f7fd6ad14c8f20b2b0ac97e2c18f64",
+      "source": "T08_EXACT"
+    },
+    {
+      "path": "src/app/api/stripe/checkout/route.ts",
+      "sha256": "a08cad7c441796b1cd53c6d337b690fe1f7a226eba4a200962bfae72de193cfe",
+      "source": "T08_EXACT"
+    },
+    {
+      "path": "src/app/subscribe/SubscribeClient.test.tsx",
+      "sha256": "e6fa0916e3ddfbb39e14f78d0c100b7b20904d72e33f5fe80325ec846f2bdb98",
+      "source": "T1_SCOPED_INTENT_CORRECTION"
+    },
+    {
+      "path": "src/app/subscribe/SubscribeClient.tsx",
+      "sha256": "985dbdb0432d4282144870badc8e0d8337e1d1b58dfc11762cbe1a98a27d9604",
+      "source": "T1_SCOPED_INTENT_CORRECTION"
+    },
+    {
+      "path": "src/app/subscribe/page.tsx",
+      "sha256": "6cf8fe405bdc34607b60d2e480d4f35b41dffd6e1ab1fc17cf5a88e7ca8aad9d",
+      "source": "T08_EXACT"
+    },
+    {
+      "path": "src/components/landing/Pricing.tsx",
+      "sha256": "16e505382e512d781f728e86b0883ab78fbcf43a8faf8b64d6dcca26a8e7ab34",
+      "source": "T1_SCOPED_INTENT_CORRECTION"
+    },
+    {
+      "path": "src/components/shared/UpgradePrompt.tsx",
+      "sha256": "c71fafc2b5a4d218dd4f23f8be311dd3f6cedc7ddb09f1a2e1ea2bbf727c2aaa",
+      "source": "T1_SCOPED_INTENT_CORRECTION"
+    },
+    {
+      "path": "src/lib/stripe/checkout-idempotency.test.ts",
+      "sha256": "20d2c6683f628317471f5a06fed29065a90f10857254878c527d9b39b739d3b4",
+      "source": "T08_EXACT"
+    },
+    {
+      "path": "src/lib/stripe/checkout-idempotency.ts",
+      "sha256": "750da93c7c1a54a1bd9b0afd45879d163466cfd7e9b398165ea053f28133666e",
+      "source": "T08_EXACT"
+    }
+  ],
+  "node_vitest_cases_pass": 42,
+  "sql_integration_checks_pass": 18,
+  "ledger_promotion": "BLOCKED_UNQUALIFIED_FALLBACK_IMAGE_AND_NATIVE_DB_TARGET_GATES",
+  "no_external_provider_calls": true
+}

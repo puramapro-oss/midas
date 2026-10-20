@@ -1,0 +1,5 @@
+deploy/ovh/supervision-core.mjs:246:export function transitionAlerts(previous, current) {
+deploy/ovh/supervision-core.mjs:264:export async function notifyAlerts(events, notifier) {
+deploy/ovh/supervision-core.mjs:275:export async function executeNonFinancialRecovery(plans, executor) {
+deploy/ovh/supervision-core.mjs:289:export function availabilityReport(snapshots) {
+deploy/ovh/supervision-core.mjs:312:export function structuredLog(event, payload = {}) {

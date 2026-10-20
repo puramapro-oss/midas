@@ -1,0 +1,2090 @@
+{
+  "summary": {
+    "changed_count": 297,
+    "affected_count": 0,
+    "changed_files": 128,
+    "risk_level": "low"
+  },
+  "changed_symbols": [
+    {
+      "id": "Section:audits/midas-t1-final-integration-20261020/FINAL16-request.md:L3:T1 — reprise intégration finale, 2026-10-20T20:39:38.673277+00:00",
+      "name": "T1 — reprise intégration finale, 2026-10-20T20:39:38.673277+00:00",
+      "type": "Section",
+      "filePath": "audits/midas-t1-final-integration-20261020/FINAL16-request.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-final-integration-20261020/README.md:L1:FINAL16 MIDAS deployment gate — 2026-10-20",
+      "name": "FINAL16 MIDAS deployment gate — 2026-10-20",
+      "type": "Section",
+      "filePath": "audits/midas-t1-final-integration-20261020/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-final-integration-20261020/README.md:L3:Verdict",
+      "name": "Verdict",
+      "type": "Section",
+      "filePath": "audits/midas-t1-final-integration-20261020/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-final-integration-20261020/README.md:L14:Gate matrix",
+      "name": "Gate matrix",
+      "type": "Section",
+      "filePath": "audits/midas-t1-final-integration-20261020/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-final-integration-20261020/README.md:L38:Capacity calculation",
+      "name": "Capacity calculation",
+      "type": "Section",
+      "filePath": "audits/midas-t1-final-integration-20261020/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-final-integration-20261020/README.md:L59:Candidate and owner coordination",
+      "name": "Candidate and owner coordination",
+      "type": "Section",
+      "filePath": "audits/midas-t1-final-integration-20261020/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-final-integration-20261020/backup.py:root",
+      "name": "root",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-final-integration-20261020/backup.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-final-integration-20261020/backup.py:ops",
+      "name": "ops",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-final-integration-20261020/backup.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-final-integration-20261020/backup.py:baseline",
+      "name": "baseline",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-final-integration-20261020/backup.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-final-integration-20261020/build-image.py:root",
+      "name": "root",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-final-integration-20261020/build-image.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-final-integration-20261020/build-image.py:sha",
+      "name": "sha",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-final-integration-20261020/build-image.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-final-integration-20261020/build-image.py:baseline",
+      "name": "baseline",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-final-integration-20261020/build-image.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-final-integration-20261020/build-image.py:target",
+      "name": "target",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-final-integration-20261020/build-image.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-final-integration-20261020/copy-and-verify-backup.py:base",
+      "name": "base",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-final-integration-20261020/copy-and-verify-backup.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-final-integration-20261020/execution/README.md:L1:T1 — exécution et réception T06 v2, 20 octobre 2026",
+      "name": "T1 — exécution et réception T06 v2, 20 octobre 2026",
+      "type": "Section",
+      "filePath": "audits/midas-t1-final-integration-20261020/execution/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-final-integration-20261020/execution/README.md:L3:Résultats bornés",
+      "name": "Résultats bornés",
+      "type": "Section",
+      "filePath": "audits/midas-t1-final-integration-20261020/execution/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-final-integration-20261020/execution/README.md:L19:Réception autorisée, sans second runtime",
+      "name": "Réception autorisée, sans second runtime",
+      "type": "Section",
+      "filePath": "audits/midas-t1-final-integration-20261020/execution/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-final-integration-20261020/execution/README.md:L35:Périmètre et limites des tests",
+      "name": "Périmètre et limites des tests",
+      "type": "Section",
+      "filePath": "audits/midas-t1-final-integration-20261020/execution/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-final-integration-20261020/execution/README.md:L45:SQL et reprise native",
+      "name": "SQL et reprise native",
+      "type": "Section",
+      "filePath": "audits/midas-t1-final-integration-20261020/execution/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-final-integration-20261020/execution/README.md:L51:Deux lacunes d'exécution toujours explicites",
+      "name": "Deux lacunes d'exécution toujours explicites",
+      "type": "Section",
+      "filePath": "audits/midas-t1-final-integration-20261020/execution/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-final-integration-20261020/execution/README.md:L58:Prochaine intégration autorisée",
+      "name": "Prochaine intégration autorisée",
+      "type": "Section",
+      "filePath": "audits/midas-t1-final-integration-20261020/execution/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-final-integration-20261020/execution/inspect-t06-impact.mjs:root",
+      "name": "root",
+      "type": "Const",
+      "filePath": "audits/midas-t1-final-integration-20261020/execution/inspect-t06-impact.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-final-integration-20261020/execution/inspect-t06-impact.mjs:old",
+      "name": "old",
+      "type": "Const",
+      "filePath": "audits/midas-t1-final-integration-20261020/execution/inspect-t06-impact.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-final-integration-20261020/execution/inspect-t06-impact.mjs:targets",
+      "name": "targets",
+      "type": "Const",
+      "filePath": "audits/midas-t1-final-integration-20261020/execution/inspect-t06-impact.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-final-integration-20261020/execution/inspect-t06-impact.mjs:backend",
+      "name": "backend",
+      "type": "Const",
+      "filePath": "audits/midas-t1-final-integration-20261020/execution/inspect-t06-impact.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-final-integration-20261020/execution/inspect-t06-impact.mjs:results",
+      "name": "results",
+      "type": "Const",
+      "filePath": "audits/midas-t1-final-integration-20261020/execution/inspect-t06-impact.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-final-integration-20261020/execution/inspect-t06-impact.mjs:impact",
+      "name": "impact",
+      "type": "Const",
+      "filePath": "audits/midas-t1-final-integration-20261020/execution/inspect-t06-impact.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-final-integration-20261020/execution/t06-cross-contract.test.mjs:T1",
+      "name": "T1",
+      "type": "Const",
+      "filePath": "audits/midas-t1-final-integration-20261020/execution/t06-cross-contract.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-final-integration-20261020/execution/t06-cross-contract.test.mjs:T06",
+      "name": "T06",
+      "type": "Const",
+      "filePath": "audits/midas-t1-final-integration-20261020/execution/t06-cross-contract.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-final-integration-20261020/execution/t06-cross-contract.test.mjs:PRODUCT",
+      "name": "PRODUCT",
+      "type": "Const",
+      "filePath": "audits/midas-t1-final-integration-20261020/execution/t06-cross-contract.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-final-integration-20261020/execution/t06-cross-contract.test.mjs:source",
+      "name": "source",
+      "type": "Function",
+      "filePath": "audits/midas-t1-final-integration-20261020/execution/t06-cross-contract.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-final-integration-20261020/execution/t06-cross-contract.test.mjs:url",
+      "name": "url",
+      "type": "Function",
+      "filePath": "audits/midas-t1-final-integration-20261020/execution/t06-cross-contract.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-final-integration-20261020/execution/t06-cross-contract.test.mjs:evaluatorPath",
+      "name": "evaluatorPath",
+      "type": "Const",
+      "filePath": "audits/midas-t1-final-integration-20261020/execution/t06-cross-contract.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-final-integration-20261020/execution/t06-cross-contract.test.mjs:corePath",
+      "name": "corePath",
+      "type": "Const",
+      "filePath": "audits/midas-t1-final-integration-20261020/execution/t06-cross-contract.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-final-integration-20261020/execution/t06-cross-contract.test.mjs:evaluator",
+      "name": "evaluator",
+      "type": "Const",
+      "filePath": "audits/midas-t1-final-integration-20261020/execution/t06-cross-contract.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-final-integration-20261020/execution/t06-cross-contract.test.mjs:originalCore",
+      "name": "originalCore",
+      "type": "Const",
+      "filePath": "audits/midas-t1-final-integration-20261020/execution/t06-cross-contract.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-final-integration-20261020/execution/t06-cross-contract.test.mjs:coreUrl",
+      "name": "coreUrl",
+      "type": "Const",
+      "filePath": "audits/midas-t1-final-integration-20261020/execution/t06-cross-contract.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-final-integration-20261020/execution/t06-cross-contract.test.mjs:originalAdapter",
+      "name": "originalAdapter",
+      "type": "Const",
+      "filePath": "audits/midas-t1-final-integration-20261020/execution/t06-cross-contract.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-final-integration-20261020/execution/t06-cross-contract.test.mjs:adapterUrl",
+      "name": "adapterUrl",
+      "type": "Const",
+      "filePath": "audits/midas-t1-final-integration-20261020/execution/t06-cross-contract.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-final-integration-20261020/execution/t06-cross-contract.test.mjs:originalFetch",
+      "name": "originalFetch",
+      "type": "Const",
+      "filePath": "audits/midas-t1-final-integration-20261020/execution/t06-cross-contract.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-final-integration-20261020/execution/t06-cross-contract.test.mjs:fetchCalls",
+      "name": "fetchCalls",
+      "type": "Const",
+      "filePath": "audits/midas-t1-final-integration-20261020/execution/t06-cross-contract.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-final-integration-20261020/execution/t06-cross-contract.test.mjs:core",
+      "name": "core",
+      "type": "Const",
+      "filePath": "audits/midas-t1-final-integration-20261020/execution/t06-cross-contract.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-final-integration-20261020/execution/t06-cross-contract.test.mjs:adapter",
+      "name": "adapter",
+      "type": "Const",
+      "filePath": "audits/midas-t1-final-integration-20261020/execution/t06-cross-contract.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-final-integration-20261020/execution/t06-cross-contract.test.mjs:observedAt",
+      "name": "observedAt",
+      "type": "Const",
+      "filePath": "audits/midas-t1-final-integration-20261020/execution/t06-cross-contract.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-final-integration-20261020/execution/t06-cross-contract.test.mjs:paths",
+      "name": "paths",
+      "type": "Const",
+      "filePath": "audits/midas-t1-final-integration-20261020/execution/t06-cross-contract.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-final-integration-20261020/execution/t06-cross-contract.test.mjs:probes",
+      "name": "probes",
+      "type": "Function",
+      "filePath": "audits/midas-t1-final-integration-20261020/execution/t06-cross-contract.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-final-integration-20261020/execution/t06-cross-contract.test.mjs:input",
+      "name": "input",
+      "type": "Function",
+      "filePath": "audits/midas-t1-final-integration-20261020/execution/t06-cross-contract.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-final-integration-20261020/execution/t06-cross-contract.test.mjs:guard",
+      "name": "guard",
+      "type": "Function",
+      "filePath": "audits/midas-t1-final-integration-20261020/execution/t06-cross-contract.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-final-integration-20261020/local-build.py:base",
+      "name": "base",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-final-integration-20261020/local-build.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-final-integration-20261020/local-build.py:worktree",
+      "name": "worktree",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-final-integration-20261020/local-build.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-final-integration-20261020/local-build.py:node",
+      "name": "node",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-final-integration-20261020/local-build.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-final-integration-20261020/local-build.py:gate",
+      "name": "gate",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-final-integration-20261020/local-build.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-final-integration-20261020/local-build.py:task",
+      "name": "task",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-final-integration-20261020/local-build.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-final-integration-20261020/local-build.py:holder",
+      "name": "holder",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-final-integration-20261020/local-build.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-final-integration-20261020/observations/COORDINATION-REQUEST.md:L1:T1 → T04 and T09: narrow final observation request",
+      "name": "T1 → T04 and T09: narrow final observation request",
+      "type": "Section",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/COORDINATION-REQUEST.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-final-integration-20261020/observations/COORDINATION-REQUEST.md:L6:T04",
+      "name": "T04",
+      "type": "Section",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/COORDINATION-REQUEST.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-final-integration-20261020/observations/COORDINATION-REQUEST.md:L25:T09",
+      "name": "T09",
+      "type": "Section",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/COORDINATION-REQUEST.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-final-integration-20261020/observations/LOCAL-INTEGRATION.md:L1:T1 local reception: T04 and T05",
+      "name": "T1 local reception: T04 and T05",
+      "type": "Section",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/LOCAL-INTEGRATION.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-final-integration-20261020/observations/LOCAL-INTEGRATION.md:L6:Authority and exact scope",
+      "name": "Authority and exact scope",
+      "type": "Section",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/LOCAL-INTEGRATION.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-final-integration-20261020/observations/LOCAL-INTEGRATION.md:L23:Demonstrated corrections",
+      "name": "Demonstrated corrections",
+      "type": "Section",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/LOCAL-INTEGRATION.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-final-integration-20261020/observations/LOCAL-INTEGRATION.md:L46:Impact and limits",
+      "name": "Impact and limits",
+      "type": "Section",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/LOCAL-INTEGRATION.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-final-integration-20261020/observations/LOCAL-INTEGRATION.md:L60:Coordination still required",
+      "name": "Coordination still required",
+      "type": "Section",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/LOCAL-INTEGRATION.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-final-integration-20261020/observations/README.md:L1:Observation integration: differential owner review",
+      "name": "Observation integration: differential owner review",
+      "type": "Section",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-final-integration-20261020/observations/README.md:L16:Exact deliveries and ownership",
+      "name": "Exact deliveries and ownership",
+      "type": "Section",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-final-integration-20261020/observations/README.md:L31:Tests actually executed",
+      "name": "Tests actually executed",
+      "type": "Section",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-final-integration-20261020/observations/README.md:L48:Resolved defects",
+      "name": "Resolved defects",
+      "type": "Section",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-final-integration-20261020/observations/README.md:L59:Remaining demonstrated issues",
+      "name": "Remaining demonstrated issues",
+      "type": "Section",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-final-integration-20261020/observations/README.md:L87:Exact potential adoption set",
+      "name": "Exact potential adoption set",
+      "type": "Section",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-final-integration-20261020/observations/README.md:L118:Remaining coordination",
+      "name": "Remaining coordination",
+      "type": "Section",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-final-integration-20261020/observations/README.md:L127:Independent T03 World History delivery",
+      "name": "Independent T03 World History delivery",
+      "type": "Section",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-final-integration-20261020/observations/check-type-compatibility.mjs:directory",
+      "name": "directory",
+      "type": "Const",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/check-type-compatibility.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-final-integration-20261020/observations/check-type-compatibility.mjs:sourcePath",
+      "name": "sourcePath",
+      "type": "Const",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/check-type-compatibility.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-final-integration-20261020/observations/check-type-compatibility.mjs:t04",
+      "name": "t04",
+      "type": "Const",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/check-type-compatibility.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-final-integration-20261020/observations/check-type-compatibility.mjs:t02",
+      "name": "t02",
+      "type": "Const",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/check-type-compatibility.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-final-integration-20261020/observations/check-type-compatibility.mjs:source",
+      "name": "source",
+      "type": "Const",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/check-type-compatibility.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-final-integration-20261020/observations/check-type-compatibility.mjs:options",
+      "name": "options",
+      "type": "Const",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/check-type-compatibility.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-final-integration-20261020/observations/check-type-compatibility.mjs:options.noEmit",
+      "name": "noEmit",
+      "type": "Property",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/check-type-compatibility.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-final-integration-20261020/observations/check-type-compatibility.mjs:options.skipLibCheck",
+      "name": "skipLibCheck",
+      "type": "Property",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/check-type-compatibility.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-final-integration-20261020/observations/check-type-compatibility.mjs:options.strict",
+      "name": "strict",
+      "type": "Property",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/check-type-compatibility.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-final-integration-20261020/observations/check-type-compatibility.mjs:options.types",
+      "name": "types",
+      "type": "Property",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/check-type-compatibility.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-final-integration-20261020/observations/check-type-compatibility.mjs:options.module",
+      "name": "module",
+      "type": "Property",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/check-type-compatibility.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-final-integration-20261020/observations/check-type-compatibility.mjs:options.target",
+      "name": "target",
+      "type": "Property",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/check-type-compatibility.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-final-integration-20261020/observations/check-type-compatibility.mjs:options.allowImportingTsExtensions",
+      "name": "allowImportingTsExtensions",
+      "type": "Property",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/check-type-compatibility.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-final-integration-20261020/observations/check-type-compatibility.mjs:options.moduleResolution",
+      "name": "moduleResolution",
+      "type": "Property",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/check-type-compatibility.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-final-integration-20261020/observations/check-type-compatibility.mjs:host",
+      "name": "host",
+      "type": "Const",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/check-type-compatibility.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-final-integration-20261020/observations/check-type-compatibility.mjs:original",
+      "name": "original",
+      "type": "Const",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/check-type-compatibility.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-final-integration-20261020/observations/check-type-compatibility.mjs:program",
+      "name": "program",
+      "type": "Const",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/check-type-compatibility.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-final-integration-20261020/observations/check-type-compatibility.mjs:diagnostics",
+      "name": "diagnostics",
+      "type": "Const",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/check-type-compatibility.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-final-integration-20261020/observations/check-type-compatibility.mjs:result",
+      "name": "result",
+      "type": "Const",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/check-type-compatibility.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-final-integration-20261020/observations/check-type-compatibility.mjs:result.status",
+      "name": "status",
+      "type": "Property",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/check-type-compatibility.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-final-integration-20261020/observations/check-type-compatibility.mjs:result.t04_commit",
+      "name": "t04_commit",
+      "type": "Property",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/check-type-compatibility.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-final-integration-20261020/observations/check-type-compatibility.mjs:result.t02_commit",
+      "name": "t02_commit",
+      "type": "Property",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/check-type-compatibility.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-final-integration-20261020/observations/check-type-compatibility.mjs:result.explanation",
+      "name": "explanation",
+      "type": "Property",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/check-type-compatibility.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-final-integration-20261020/observations/check-type-compatibility.mjs:result.diagnostics",
+      "name": "diagnostics",
+      "type": "Property",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/check-type-compatibility.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-final-integration-20261020/observations/t02-t09-contract.test.mjs:output",
+      "name": "output",
+      "type": "Const",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/t02-t09-contract.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-final-integration-20261020/observations/t02-t09-contract.test.mjs:t02",
+      "name": "t02",
+      "type": "Const",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/t02-t09-contract.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-final-integration-20261020/observations/t02-t09-contract.test.mjs:t09",
+      "name": "t09",
+      "type": "Const",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/t02-t09-contract.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-final-integration-20261020/observations/t02-t09-contract.test.mjs:t02Sha",
+      "name": "t02Sha",
+      "type": "Const",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/t02-t09-contract.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-final-integration-20261020/observations/t02-t09-contract.test.mjs:t09Sha",
+      "name": "t09Sha",
+      "type": "Const",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/t02-t09-contract.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-final-integration-20261020/observations/t02-t09-contract.test.mjs:schemaPath",
+      "name": "schemaPath",
+      "type": "Const",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/t02-t09-contract.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-final-integration-20261020/observations/t02-t09-contract.test.mjs:pins",
+      "name": "pins",
+      "type": "Const",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/t02-t09-contract.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-final-integration-20261020/observations/t02-t09-contract.test.mjs:expected",
+      "name": "expected",
+      "type": "Const",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/t02-t09-contract.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-final-integration-20261020/observations/t02-t09-contract.test.mjs:require",
+      "name": "require",
+      "type": "Const",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/t02-t09-contract.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-final-integration-20261020/observations/t02-t09-contract.test.mjs:Ajv",
+      "name": "Ajv",
+      "type": "Const",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/t02-t09-contract.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-final-integration-20261020/observations/t02-t09-contract.test.mjs:ajv",
+      "name": "ajv",
+      "type": "Const",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/t02-t09-contract.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-final-integration-20261020/observations/t02-t09-contract.test.mjs:schema",
+      "name": "schema",
+      "type": "Const",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/t02-t09-contract.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-final-integration-20261020/observations/t02-t09-contract.test.mjs:validate",
+      "name": "validate",
+      "type": "Const",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/t02-t09-contract.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-final-integration-20261020/observations/t02-t09-contract.test.mjs:now",
+      "name": "now",
+      "type": "Const",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/t02-t09-contract.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-final-integration-20261020/observations/t02-t09-contract.test.mjs:cases",
+      "name": "cases",
+      "type": "Const",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/t02-t09-contract.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-final-integration-20261020/observations/t02-t09-contract.test.mjs:fn@46:108.now@47:51",
+      "name": "now",
+      "type": "Function",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/t02-t09-contract.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-final-integration-20261020/observations/t02-t09-contract.test.mjs:fn@46:108.reader@47:67",
+      "name": "reader",
+      "type": "Function",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/t02-t09-contract.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-final-integration-20261020/observations/t02-t09-contract.test.mjs:fn@46:108.source@55:19",
+      "name": "source",
+      "type": "Property",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/t02-t09-contract.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-final-integration-20261020/observations/t02-t09-contract.test.mjs:fn@46:108.status@55:27",
+      "name": "status",
+      "type": "Property",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/t02-t09-contract.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-final-integration-20261020/observations/t02-t09-contract.test.mjs:fn@46:108.providerUsed@56:4",
+      "name": "providerUsed",
+      "type": "Property",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/t02-t09-contract.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-final-integration-20261020/observations/t02-t09-contract.test.mjs:fn@46:108.t02@56:25",
+      "name": "t02",
+      "type": "Property",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/t02-t09-contract.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-final-integration-20261020/observations/t02-t09-contract.test.mjs:fn@46:108.t09@56:38",
+      "name": "t09",
+      "type": "Property",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/t02-t09-contract.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-final-integration-20261020/observations/t02-t09-contract.test.mjs:fn@46:108.diagnostics@57:4",
+      "name": "diagnostics",
+      "type": "Property",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/t02-t09-contract.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs:directory",
+      "name": "directory",
+      "type": "Const",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs:owner",
+      "name": "owner",
+      "type": "Const",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs:sha",
+      "name": "sha",
+      "type": "Const",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs:paths",
+      "name": "paths",
+      "type": "Const",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs:pins",
+      "name": "pins",
+      "type": "Const",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs:fn@12:23.path@16:11",
+      "name": "path",
+      "type": "Property",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs:fn@12:23.sha256@16:17",
+      "name": "sha256",
+      "type": "Property",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs:NOW",
+      "name": "NOW",
+      "type": "Const",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs:complete",
+      "name": "complete",
+      "type": "Function",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs:osiris",
+      "name": "osiris",
+      "type": "Function",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs:options",
+      "name": "options",
+      "type": "Const",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs:options.digest",
+      "name": "digest",
+      "type": "Property",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs:options.rights",
+      "name": "rights",
+      "type": "Property",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs:options.verification",
+      "name": "verification",
+      "type": "Property",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs:options.blocking",
+      "name": "blocking",
+      "type": "Property",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs:options.eventStatus",
+      "name": "eventStatus",
+      "type": "Property",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs:options.riskSeverity",
+      "name": "riskSeverity",
+      "type": "Property",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs:options.scheduledAt",
+      "name": "scheduledAt",
+      "type": "Property",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs:options.riskBasis",
+      "name": "riskBasis",
+      "type": "Property",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs:reportFor",
+      "name": "reportFor",
+      "type": "Function",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs:fn@63:97.domain@68:63",
+      "name": "domain",
+      "type": "Property",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs:fn@63:97.id@68:48",
+      "name": "id",
+      "type": "Property",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs:fn@63:97.metric@69:31",
+      "name": "metric",
+      "type": "Property",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs:fn@63:97.subject@69:4",
+      "name": "subject",
+      "type": "Property",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs:fn@63:97.window@69:60",
+      "name": "window",
+      "type": "Property",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs:fn@63:97.source@70:4",
+      "name": "source",
+      "type": "Property",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs:fn@63:97.review@71:4",
+      "name": "review",
+      "type": "Property",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs:fn@63:97.event@72:4",
+      "name": "event",
+      "type": "Property",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs:fn@104:94.synthetic@105:37",
+      "name": "synthetic",
+      "type": "Property",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs:fn@137:95.expires_at@138:37",
+      "name": "expires_at",
+      "type": "Property",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs:fn@137:95.modified_at@139:4",
+      "name": "modified_at",
+      "type": "Property",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs:fn@147:68.expires_at@148:37",
+      "name": "expires_at",
+      "type": "Property",
+      "filePath": "audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-final-integration-20261020/ovh-capacity-probe.py:names",
+      "name": "names",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-final-integration-20261020/ovh-capacity-probe.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-final-integration-20261020/ovh-capacity-probe.py:rows",
+      "name": "rows",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-final-integration-20261020/ovh-capacity-probe.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-final-integration-20261020/ovh-capacity-probe.py:services",
+      "name": "services",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-final-integration-20261020/ovh-capacity-probe.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-final-integration-20261020/ovh-capacity-probe.py:df",
+      "name": "df",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-final-integration-20261020/ovh-capacity-probe.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-final-integration-20261020/ovh-capacity-probe.py:free",
+      "name": "free",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-final-integration-20261020/ovh-capacity-probe.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-final-integration-20261020/ovh-capacity-probe.py:mem",
+      "name": "mem",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-final-integration-20261020/ovh-capacity-probe.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-final-integration-20261020/ovh-capacity-probe.py:backup",
+      "name": "backup",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-final-integration-20261020/ovh-capacity-probe.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-final-integration-20261020/ovh-capacity-probe.py:layers",
+      "name": "layers",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-final-integration-20261020/ovh-capacity-probe.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-final-integration-20261020/ovh-capacity-probe.py:logs",
+      "name": "logs",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-final-integration-20261020/ovh-capacity-probe.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-final-integration-20261020/ovh-capacity-probe.py:pipeline",
+      "name": "pipeline",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-final-integration-20261020/ovh-capacity-probe.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-final-integration-20261020/ovh-capacity-probe.py:reserve",
+      "name": "reserve",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-final-integration-20261020/ovh-capacity-probe.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-final-integration-20261020/ovh-capacity-probe.py:peak",
+      "name": "peak",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-final-integration-20261020/ovh-capacity-probe.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-final-integration-20261020/owners/OWNER-REQUESTS.md:L1:Demandes de coordination préparées — aucun ACK présumé",
+      "name": "Demandes de coordination préparées — aucun ACK présumé",
+      "type": "Section",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/OWNER-REQUESTS.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-final-integration-20261020/owners/OWNER-REQUESTS.md:L3:T08 / propriétaire base / FINAL16",
+      "name": "T08 / propriétaire base / FINAL16",
+      "type": "Section",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/OWNER-REQUESTS.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-final-integration-20261020/owners/OWNER-REQUESTS.md:L28:T07 / FINAL16",
+      "name": "T07 / FINAL16",
+      "type": "Section",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/OWNER-REQUESTS.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-final-integration-20261020/owners/OWNER-REQUESTS.md:L34:FINAL16 T03/T04/T16 — IAO et SMARANA",
+      "name": "FINAL16 T03/T04/T16 — IAO et SMARANA",
+      "type": "Section",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/OWNER-REQUESTS.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-final-integration-20261020/owners/README.md:L1:Revue différentielle des propriétaires — T1, 20 octobre 2026",
+      "name": "Revue différentielle des propriétaires — T1, 20 octobre 2026",
+      "type": "Section",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-final-integration-20261020/owners/README.md:L7:Résultat effectif",
+      "name": "Résultat effectif",
+      "type": "Section",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-final-integration-20261020/owners/README.md:L22:Livraison exacte T08",
+      "name": "Livraison exacte T08",
+      "type": "Section",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-final-integration-20261020/owners/README.md:L54:Défaut T1 nouvellement démontré et corrigé",
+      "name": "Défaut T1 nouvellement démontré et corrigé",
+      "type": "Section",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-final-integration-20261020/owners/README.md:L79:Tests exécutés dans cette reprise",
+      "name": "Tests exécutés dans cette reprise",
+      "type": "Section",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-final-integration-20261020/owners/README.md:L106:Graphe et portée",
+      "name": "Graphe et portée",
+      "type": "Section",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-final-integration-20261020/owners/README.md:L120:Migration, rollback et frontière atomique",
+      "name": "Migration, rollback et frontière atomique",
+      "type": "Section",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-final-integration-20261020/owners/README.md:L152:Autres propriétaires",
+      "name": "Autres propriétaires",
+      "type": "Section",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-final-integration-20261020/owners/checkout-intent.test.tsx:mocks",
+      "name": "mocks",
+      "type": "Function",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/checkout-intent.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-final-integration-20261020/owners/checkout-intent.test.tsx:fn@4:27.useRouter@4:36",
+      "name": "useRouter",
+      "type": "Function",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/checkout-intent.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-final-integration-20261020/owners/checkout-intent.test.tsx:fn@5:27.useAuth@5:36",
+      "name": "useAuth",
+      "type": "Function",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/checkout-intent.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-final-integration-20261020/owners/checkout-intent.test.tsx:fn@9:25.useInView@9:54",
+      "name": "useInView",
+      "type": "Function",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/checkout-intent.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-final-integration-20261020/owners/checkout-intent.test.tsx:fn@10:47.PricingHeader@10:56",
+      "name": "PricingHeader",
+      "type": "Function",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/checkout-intent.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-final-integration-20261020/owners/checkout-intent.test.tsx:fn@11:45.PricingCard@11:54",
+      "name": "PricingCard",
+      "type": "Function",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/checkout-intent.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-final-integration-20261020/owners/checkout-intent.test.tsx:container",
+      "name": "container",
+      "type": "Const",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/checkout-intent.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-final-integration-20261020/owners/checkout-intent.test.tsx:root",
+      "name": "root",
+      "type": "Const",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/checkout-intent.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-final-integration-20261020/owners/checkout-intent.test.tsx:click",
+      "name": "click",
+      "type": "Function",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/checkout-intent.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs:owner",
+      "name": "owner",
+      "type": "Const",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs:previous",
+      "name": "previous",
+      "type": "Const",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs:root",
+      "name": "root",
+      "type": "Const",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs:requireInstalled",
+      "name": "requireInstalled",
+      "type": "Const",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs:fingerprints",
+      "name": "fingerprints",
+      "type": "Const",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs:evidence",
+      "name": "evidence",
+      "type": "Const",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs:requestId",
+      "name": "requestId",
+      "type": "Const",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs:readSource",
+      "name": "readSource",
+      "type": "Function",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs:loader",
+      "name": "loader",
+      "type": "Function",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs:loader.load@26:2",
+      "name": "load",
+      "type": "Function",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs:loader.load@26:2.update@35:6",
+      "name": "update",
+      "type": "Function",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs:loader.load@26:2.select@36:6",
+      "name": "select",
+      "type": "Function",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs:loader.load@26:2.eq@37:6",
+      "name": "eq",
+      "type": "Function",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs:loader.load@26:2.single@38:6",
+      "name": "single",
+      "type": "Function",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs:loader.load@26:2.then@39:6",
+      "name": "then",
+      "type": "Function",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs:loader.load@26:2.from@42:6",
+      "name": "from",
+      "type": "Function",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs:loader.load@26:2.rpc@43:6",
+      "name": "rpc",
+      "type": "Function",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs:loader.load@26:2.rpc@43:11.data@45:17",
+      "name": "data",
+      "type": "Property",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs:loader.load@26:2.rpc@43:11.error@45:85",
+      "name": "error",
+      "type": "Property",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs:loader.load@26:2.retrieve@49:23",
+      "name": "retrieve",
+      "type": "Function",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs:loader.load@26:2.subscriptions@49:6",
+      "name": "subscriptions",
+      "type": "Property",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs:loader.load@26:2.constructEvent@50:18",
+      "name": "constructEvent",
+      "type": "Function",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs:loader.load@26:2.webhooks@50:6",
+      "name": "webhooks",
+      "type": "Property",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs:loader.load@26:2.dependency@57:4",
+      "name": "dependency",
+      "type": "Function",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs:loader.load@26:2.dependency@57:4.json@59:64",
+      "name": "json",
+      "type": "Function",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs:loader.load@26:2.dependency@57:4.NextResponse@59:48",
+      "name": "NextResponse",
+      "type": "Property",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs:loader.load@26:2.dependency@57:4.cookies@60:49",
+      "name": "cookies",
+      "type": "Function",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs:loader.load@26:2.dependency@57:4.cookies@60:58.get@60:91",
+      "name": "get",
+      "type": "Function",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs:loader.load@26:2.dependency@57:4.cookies@60:58.getAll@60:73",
+      "name": "getAll",
+      "type": "Function",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs:loader.load@26:2.dependency@57:4.createReadOnlyServerClient@62:36.getUser@62:60",
+      "name": "getUser",
+      "type": "Function",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs:loader.load@26:2.dependency@57:4.createReadOnlyServerClient@62:8",
+      "name": "createReadOnlyServerClient",
+      "type": "Function",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs:loader.load@26:2.dependency@57:4.getAdminSupabase@64:84",
+      "name": "getAdminSupabase",
+      "type": "Function",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs:loader.load@26:2.dependency@57:4.getStripe@64:57",
+      "name": "getStripe",
+      "type": "Function",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs:loader.load@26:2.dependency@57:4.PLANS@65:55",
+      "name": "PLANS",
+      "type": "Property",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs:StripeFixture.create",
+      "name": "create",
+      "type": "Function",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs:StripeFixture.customers",
+      "name": "customers",
+      "type": "Property",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs:StripeFixture.checkout",
+      "name": "checkout",
+      "type": "Property",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs:StripeFixture.create.url@79:19",
+      "name": "url",
+      "type": "Property",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs:runtime",
+      "name": "runtime",
+      "type": "Function",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs:runtime.claim@97:74",
+      "name": "claim",
+      "type": "Property",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs:runtime.mutationResult@97:29",
+      "name": "mutationResult",
+      "type": "Property",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs:runtime.rpcCalls@97:92",
+      "name": "rpcCalls",
+      "type": "Property",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs:runtime.userId@97:11",
+      "name": "userId",
+      "type": "Property",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs:runtime.businessCalls@98:44",
+      "name": "businessCalls",
+      "type": "Property",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs:runtime.checkoutCalls@98:4",
+      "name": "checkoutCalls",
+      "type": "Property",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs:runtime.sessions@98:23",
+      "name": "sessions",
+      "type": "Property",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs:runtime.event@99:4",
+      "name": "event",
+      "type": "Property",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs:fn@106:78.rpc@111:17",
+      "name": "rpc",
+      "type": "Function",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs:fn@106:78.rpc@111:22.data@111:72",
+      "name": "data",
+      "type": "Property",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs:fn@106:78.rpc@111:22.error@111:136",
+      "name": "error",
+      "type": "Property",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs:fn@106:78.from@112:12.eq@112:49",
+      "name": "eq",
+      "type": "Function",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs:fn@106:78.from@112:12.then@112:62",
+      "name": "then",
+      "type": "Function",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs:fn@106:78.from@112:12.update@112:32",
+      "name": "update",
+      "type": "Function",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs:fn@106:78.from@112:6",
+      "name": "from",
+      "type": "Function",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs:fn@106:78.fn@113:74.retrieve@114:46",
+      "name": "retrieve",
+      "type": "Function",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs:checkoutRequest",
+      "name": "checkoutRequest",
+      "type": "Function",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs:fn@155:112.makeRequest@159:2",
+      "name": "makeRequest",
+      "type": "Function",
+      "filePath": "audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-final-integration-20261020/prebuild.py:root",
+      "name": "root",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-final-integration-20261020/prebuild.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-final-integration-20261020/prebuild.py:sha",
+      "name": "sha",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-final-integration-20261020/prebuild.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-final-integration-20261020/prebuild.py:candidate",
+      "name": "candidate",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-final-integration-20261020/prebuild.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-final-integration-20261020/react-review.md:L1:Revue React des composants reçus",
+      "name": "Revue React des composants reçus",
+      "type": "Section",
+      "filePath": "audits/midas-t1-final-integration-20261020/react-review.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-final-integration-20261020/run-backup.py:base",
+      "name": "base",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-final-integration-20261020/run-backup.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-final-integration-20261020/run-backup.py:hashes",
+      "name": "hashes",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-final-integration-20261020/run-backup.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-final-integration-20261020/run-backup.py:result",
+      "name": "result",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-final-integration-20261020/run-backup.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-final-integration-20261020/run-build.py:base",
+      "name": "base",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-final-integration-20261020/run-build.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-final-integration-20261020/run-build.py:manifest",
+      "name": "manifest",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-final-integration-20261020/run-build.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-final-integration-20261020/run-build.py:result",
+      "name": "result",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-final-integration-20261020/run-build.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-final-integration-20261020/run-local-gates.py:base",
+      "name": "base",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-final-integration-20261020/run-local-gates.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-final-integration-20261020/run-local-gates.py:worktree",
+      "name": "worktree",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-final-integration-20261020/run-local-gates.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-final-integration-20261020/run-local-gates.py:node",
+      "name": "node",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-final-integration-20261020/run-local-gates.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-final-integration-20261020/run-local-gates.py:env",
+      "name": "env",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-final-integration-20261020/run-local-gates.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-final-integration-20261020/run-local-gates.py:tests",
+      "name": "tests",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-final-integration-20261020/run-local-gates.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-final-integration-20261020/run-local-gates.py:commands",
+      "name": "commands",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-final-integration-20261020/run-local-gates.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-final-integration-20261020/run-local-gates.py:results",
+      "name": "results",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-final-integration-20261020/run-local-gates.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-final-integration-20261020/scope-extension.md:L2:MIDAS-T1-FINAL-INTEGRATION-20261020 — EXTENSION / 2026-10-20T20:50:20.025112+00:00",
+      "name": "MIDAS-T1-FINAL-INTEGRATION-20261020 — EXTENSION / 2026-10-20T20:50:20.025112+00:00",
+      "type": "Section",
+      "filePath": "audits/midas-t1-final-integration-20261020/scope-extension.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-final-integration-20261020/stage-release.py:base",
+      "name": "base",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-final-integration-20261020/stage-release.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-final-integration-20261020/stage-release.py:worktree",
+      "name": "worktree",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-final-integration-20261020/stage-release.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-final-integration-20261020/stage-release.py:sha",
+      "name": "sha",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-final-integration-20261020/stage-release.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-final-integration-20261020/stage-release.py:baseline",
+      "name": "baseline",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-final-integration-20261020/stage-release.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-final-integration-20261020/stage-release.py:ssh",
+      "name": "ssh",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-final-integration-20261020/stage-release.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-final-integration-20261020/stage-release.py:manifest",
+      "name": "manifest",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-final-integration-20261020/stage-release.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-final-integration-20261020/stage-release.py:archive",
+      "name": "archive",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-final-integration-20261020/stage-release.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-final-integration-20261020/stage-release.py:packages",
+      "name": "packages",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-final-integration-20261020/stage-release.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-final-integration-20261020/stage-release.py:prepare",
+      "name": "prepare",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-final-integration-20261020/stage-release.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-final-integration-20261020/stage-release.py:constants",
+      "name": "constants",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-final-integration-20261020/stage-release.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-final-integration-20261020/stage-release.py:extract",
+      "name": "extract",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-final-integration-20261020/stage-release.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-final-integration-20261020/stage-release.py:remote",
+      "name": "remote",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-final-integration-20261020/stage-release.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-final-integration-20261020/stage-release.py:verify",
+      "name": "verify",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-final-integration-20261020/stage-release.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-final-integration-20261020/startup.md:L3:MIDAS-T1-FINAL-INTEGRATION-20261020 — 2026-10-20T20:37:19.745756+00:00",
+      "name": "MIDAS-T1-FINAL-INTEGRATION-20261020 — 2026-10-20T20:37:19.745756+00:00",
+      "type": "Section",
+      "filePath": "audits/midas-t1-final-integration-20261020/startup.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-final-integration-20261020/verify-candidate-offline.py:ROOT",
+      "name": "ROOT",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-final-integration-20261020/verify-candidate-offline.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-final-integration-20261020/verify-candidate-offline.py:SERVICES",
+      "name": "SERVICES",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-final-integration-20261020/verify-candidate-offline.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-final-integration-20261020/verify-candidate-offline.py:MODULES",
+      "name": "MODULES",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-final-integration-20261020/verify-candidate-offline.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Class:audits/midas-t1-final-integration-20261020/verify-candidate-offline.py:GateError",
+      "name": "GateError",
+      "type": "Class",
+      "filePath": "audits/midas-t1-final-integration-20261020/verify-candidate-offline.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-final-integration-20261020/verify-candidate-offline.py:require",
+      "name": "require",
+      "type": "Function",
+      "filePath": "audits/midas-t1-final-integration-20261020/verify-candidate-offline.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-final-integration-20261020/verify-candidate-offline.py:preamble_values",
+      "name": "preamble_values",
+      "type": "Function",
+      "filePath": "audits/midas-t1-final-integration-20261020/verify-candidate-offline.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-final-integration-20261020/verify-candidate-offline.py:verify_receipt",
+      "name": "verify_receipt",
+      "type": "Function",
+      "filePath": "audits/midas-t1-final-integration-20261020/verify-candidate-offline.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-final-integration-20261020/verify-candidate-offline.py:verify_image",
+      "name": "verify_image",
+      "type": "Function",
+      "filePath": "audits/midas-t1-final-integration-20261020/verify-candidate-offline.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-final-integration-20261020/verify-candidate-offline.py:smoke_program",
+      "name": "smoke_program",
+      "type": "Function",
+      "filePath": "audits/midas-t1-final-integration-20261020/verify-candidate-offline.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-final-integration-20261020/verify-candidate-offline.py:run_command",
+      "name": "run_command",
+      "type": "Function",
+      "filePath": "audits/midas-t1-final-integration-20261020/verify-candidate-offline.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-final-integration-20261020/verify-candidate-offline.py:container_snapshot",
+      "name": "container_snapshot",
+      "type": "Function",
+      "filePath": "audits/midas-t1-final-integration-20261020/verify-candidate-offline.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-final-integration-20261020/verify-candidate-offline.py:verify",
+      "name": "verify",
+      "type": "Function",
+      "filePath": "audits/midas-t1-final-integration-20261020/verify-candidate-offline.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-final-integration-20261020/verify-candidate-offline.test.py:path",
+      "name": "path",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-final-integration-20261020/verify-candidate-offline.test.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-final-integration-20261020/verify-candidate-offline.test.py:spec",
+      "name": "spec",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-final-integration-20261020/verify-candidate-offline.test.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-final-integration-20261020/verify-candidate-offline.test.py:module",
+      "name": "module",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-final-integration-20261020/verify-candidate-offline.test.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-final-integration-20261020/verify-candidate-offline.test.py:DIGEST",
+      "name": "DIGEST",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-final-integration-20261020/verify-candidate-offline.test.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Class:audits/midas-t1-final-integration-20261020/verify-candidate-offline.test.py:OfflineVerifierTests",
+      "name": "OfflineVerifierTests",
+      "type": "Class",
+      "filePath": "audits/midas-t1-final-integration-20261020/verify-candidate-offline.test.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:audits/midas-t1-final-integration-20261020/verify-candidate-offline.test.py:OfflineVerifierTests.setUp#0",
+      "name": "setUp",
+      "type": "Method",
+      "filePath": "audits/midas-t1-final-integration-20261020/verify-candidate-offline.test.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:audits/midas-t1-final-integration-20261020/verify-candidate-offline.test.py:OfflineVerifierTests.test_valid_preamble_has_no_implicit_candidate#0",
+      "name": "test_valid_preamble_has_no_implicit_candidate",
+      "type": "Method",
+      "filePath": "audits/midas-t1-final-integration-20261020/verify-candidate-offline.test.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:audits/midas-t1-final-integration-20261020/verify-candidate-offline.test.py:OfflineVerifierTests.test_missing_invalid_or_equal_pins_rejected#0",
+      "name": "test_missing_invalid_or_equal_pins_rejected",
+      "type": "Method",
+      "filePath": "audits/midas-t1-final-integration-20261020/verify-candidate-offline.test.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:audits/midas-t1-final-integration-20261020/verify-candidate-offline.test.py:OfflineVerifierTests.test_receipt_path_must_remain_inside_midas_runtime#0",
+      "name": "test_receipt_path_must_remain_inside_midas_runtime",
+      "type": "Method",
+      "filePath": "audits/midas-t1-final-integration-20261020/verify-candidate-offline.test.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:audits/midas-t1-final-integration-20261020/verify-candidate-offline.test.py:OfflineVerifierTests.test_receipt_requires_exact_build_pins_and_digests#0",
+      "name": "test_receipt_requires_exact_build_pins_and_digests",
+      "type": "Method",
+      "filePath": "audits/midas-t1-final-integration-20261020/verify-candidate-offline.test.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:audits/midas-t1-final-integration-20261020/verify-candidate-offline.test.py:OfflineVerifierTests.test_image_is_digest_pinned_and_nonroot_with_live_disabled#0",
+      "name": "test_image_is_digest_pinned_and_nonroot_with_live_disabled",
+      "type": "Method",
+      "filePath": "audits/midas-t1-final-integration-20261020/verify-candidate-offline.test.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:audits/midas-t1-final-integration-20261020/verify-candidate-offline.test.py:OfflineVerifierTests.test_smoke_starts_no_worker_and_keeps_missing_evidence_unknown#0",
+      "name": "test_smoke_starts_no_worker_and_keeps_missing_evidence_unknown",
+      "type": "Method",
+      "filePath": "audits/midas-t1-final-integration-20261020/verify-candidate-offline.test.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:audits/midas-t1-final-integration-20261020/verify-candidate-offline.test.py:OfflineVerifierTests.test_source_preserves_required_container_sandbox_and_no_deployment#0",
+      "name": "test_source_preserves_required_container_sandbox_and_no_deployment",
+      "type": "Method",
+      "filePath": "audits/midas-t1-final-integration-20261020/verify-candidate-offline.test.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:audits/midas-t1-final-integration-20261020/verify-candidate-offline.test.py:OfflineVerifierTests.test_cleanup_targets_only_label_and_image_verified_smoke#0",
+      "name": "test_cleanup_targets_only_label_and_image_verified_smoke",
+      "type": "Method",
+      "filePath": "audits/midas-t1-final-integration-20261020/verify-candidate-offline.test.py",
+      "change_type": "touched"
+    }
+  ],
+  "affected_processes": []
+}

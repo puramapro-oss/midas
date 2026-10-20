@@ -1,0 +1,17 @@
+{
+  "args": {
+    "repo": "midas-t1-metaapi-20261020",
+    "target": "loader",
+    "file_path": "audits/midas-t1-final-integration-20261020/owners/differential-contracts.test.mjs",
+    "direction": "upstream"
+  },
+  "result": {
+    "error": "Target 'loader' not found",
+    "target": {
+      "name": "loader"
+    },
+    "direction": "upstream",
+    "impactedCount": null,
+    "risk": "UNKNOWN"
+  }
+}

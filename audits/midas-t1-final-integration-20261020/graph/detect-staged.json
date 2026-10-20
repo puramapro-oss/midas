@@ -1,0 +1,3697 @@
+{
+  "summary": {
+    "changed_count": 511,
+    "affected_count": 9,
+    "changed_files": 39,
+    "risk_level": "high"
+  },
+  "changed_symbols": [
+    {
+      "id": "Const:deploy/ovh/supervision-core.mjs:DEFAULT_THRESHOLDS",
+      "name": "DEFAULT_THRESHOLDS",
+      "type": "Const",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:DEFAULT_THRESHOLDS.serviceFreshnessMs",
+      "name": "serviceFreshnessMs",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:DEFAULT_THRESHOLDS.agentLatencyWarningMs",
+      "name": "agentLatencyWarningMs",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:DEFAULT_THRESHOLDS.positionFreshnessMs",
+      "name": "positionFreshnessMs",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:DEFAULT_THRESHOLDS.orderFreshnessMs",
+      "name": "orderFreshnessMs",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:DEFAULT_THRESHOLDS.reconciliationFreshnessMs",
+      "name": "reconciliationFreshnessMs",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:DEFAULT_THRESHOLDS.queueFreshnessMs",
+      "name": "queueFreshnessMs",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:DEFAULT_THRESHOLDS.queueDepthWarning",
+      "name": "queueDepthWarning",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:DEFAULT_THRESHOLDS.queueOldestWarningMs",
+      "name": "queueOldestWarningMs",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:DEFAULT_THRESHOLDS.circuitBreakerFreshnessMs",
+      "name": "circuitBreakerFreshnessMs",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:deploy/ovh/supervision-core.mjs:buildIssues",
+      "name": "buildIssues",
+      "type": "Function",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:deploy/ovh/supervision-core.mjs:retryPlan",
+      "name": "retryPlan",
+      "type": "Function",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:deploy/ovh/supervision-core.mjs:buildSupervisionSnapshot",
+      "name": "buildSupervisionSnapshot",
+      "type": "Function",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:buildSupervisionSnapshot.services@97:4",
+      "name": "services",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:buildSupervisionSnapshot.agents@98:4",
+      "name": "agents",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:buildSupervisionSnapshot.positions@100:4",
+      "name": "positions",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:buildSupervisionSnapshot.orders@101:4",
+      "name": "orders",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:buildSupervisionSnapshot.reconciliation@102:4",
+      "name": "reconciliation",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:buildSupervisionSnapshot.queues@103:4",
+      "name": "queues",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:buildSupervisionSnapshot.circuitBreakers@104:4",
+      "name": "circuitBreakers",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:buildSupervisionSnapshot.state@131:22",
+      "name": "state",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:buildSupervisionSnapshot.ready@132:4",
+      "name": "ready",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:buildSupervisionSnapshot.reasons@132:42",
+      "name": "reasons",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:buildSupervisionSnapshot.degradedMode@134:65",
+      "name": "degradedMode",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:buildSupervisionSnapshot.observedAt@134:36",
+      "name": "observedAt",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:buildSupervisionSnapshot.schema@134:4",
+      "name": "schema",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:buildSupervisionSnapshot.status@134:48",
+      "name": "status",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:buildSupervisionSnapshot.issueFingerprint@136:33",
+      "name": "issueFingerprint",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:buildSupervisionSnapshot.issues@136:25",
+      "name": "issues",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:buildSupervisionSnapshot.nonFinancialRecovery@136:64",
+      "name": "nonFinancialRecovery",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.mjs:buildSupervisionSnapshot.readiness@136:14",
+      "name": "readiness",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:deploy/ovh/supervision-core.mjs:executeNonFinancialRecovery",
+      "name": "executeNonFinancialRecovery",
+      "type": "Function",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:deploy/ovh/supervision-core.mjs:availabilityReport",
+      "name": "availabilityReport",
+      "type": "Function",
+      "filePath": "deploy/ovh/supervision-core.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:deploy/ovh/supervision-core.test.mjs:healthyInput",
+      "name": "healthyInput",
+      "type": "Function",
+      "filePath": "deploy/ovh/supervision-core.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.test.mjs:healthyInput.services@9:4",
+      "name": "services",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.test.mjs:healthyInput.positions@14:4",
+      "name": "positions",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.test.mjs:healthyInput.orders@15:4",
+      "name": "orders",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.test.mjs:healthyInput.reconciliation@16:4",
+      "name": "reconciliation",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.test.mjs:healthyInput.queues@18:4",
+      "name": "queues",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-core.test.mjs:healthyInput.circuitBreakers@19:4",
+      "name": "circuitBreakers",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-core.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:deploy/ovh/supervision-evaluators.mjs:VALID_STATES",
+      "name": "VALID_STATES",
+      "type": "Const",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:deploy/ovh/supervision-evaluators.mjs:finite",
+      "name": "finite",
+      "type": "Function",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:deploy/ovh/supervision-evaluators.mjs:iso",
+      "name": "iso",
+      "type": "Function",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:deploy/ovh/supervision-evaluators.mjs:ageMs",
+      "name": "ageMs",
+      "type": "Function",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:deploy/ovh/supervision-evaluators.mjs:ratio",
+      "name": "ratio",
+      "type": "Function",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:deploy/ovh/supervision-evaluators.mjs:state",
+      "name": "state",
+      "type": "Function",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:deploy/ovh/supervision-evaluators.mjs:evaluateServices",
+      "name": "evaluateServices",
+      "type": "Function",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateServices.fn@9:55.consecutiveFailures@28:82",
+      "name": "consecutiveFailures",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateServices.fn@9:55.critical@28:36",
+      "name": "critical",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateServices.fn@9:55.latencyMs@28:71",
+      "name": "latencyMs",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateServices.fn@9:55.name@28:13",
+      "name": "name",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateServices.fn@9:55.status@28:19",
+      "name": "status",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateServices.fn@9:55.checkedAgeMs@29:38",
+      "name": "checkedAgeMs",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateServices.fn@9:55.checkedAt@29:6",
+      "name": "checkedAt",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateServices.fn@9:55.reasons@29:52",
+      "name": "reasons",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:deploy/ovh/supervision-evaluators.mjs:evaluateAgents",
+      "name": "evaluateAgents",
+      "type": "Function",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateAgents.fn@38:24.name@54:13",
+      "name": "name",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateAgents.fn@38:24.role@54:19",
+      "name": "role",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateAgents.fn@38:24.status@54:75",
+      "name": "status",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateAgents.fn@38:24.ageMs@55:40",
+      "name": "ageMs",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateAgents.fn@38:24.latencyMs@55:62",
+      "name": "latencyMs",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateAgents.fn@38:24.observedAt@55:6",
+      "name": "observedAt",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateAgents.fn@38:24.reasons@55:73",
+      "name": "reasons",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:deploy/ovh/supervision-evaluators.mjs:evaluatePositions",
+      "name": "evaluatePositions",
+      "type": "Function",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluatePositions.ageMs@71:70",
+      "name": "ageMs",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluatePositions.count@71:92",
+      "name": "count",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluatePositions.observedAt@71:28",
+      "name": "observedAt",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluatePositions.reasons@71:107",
+      "name": "reasons",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluatePositions.source@71:99",
+      "name": "source",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluatePositions.status@71:11",
+      "name": "status",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:deploy/ovh/supervision-evaluators.mjs:evaluateOrders",
+      "name": "evaluateOrders",
+      "type": "Function",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateOrders.ageMs@86:70",
+      "name": "ageMs",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateOrders.count@86:92",
+      "name": "count",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateOrders.observedAt@86:28",
+      "name": "observedAt",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateOrders.reasons@86:107",
+      "name": "reasons",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateOrders.source@86:99",
+      "name": "source",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateOrders.status@86:11",
+      "name": "status",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:deploy/ovh/supervision-evaluators.mjs:evaluateReconciliation",
+      "name": "evaluateReconciliation",
+      "type": "Function",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateReconciliation.ageMs@109:70",
+      "name": "ageMs",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateReconciliation.observedAt@109:28",
+      "name": "observedAt",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateReconciliation.status@109:11",
+      "name": "status",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateReconciliation.completedAgeMs@110:56",
+      "name": "completedAgeMs",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateReconciliation.failedCount@110:86",
+      "name": "failedCount",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateReconciliation.lastCompletedAt@110:4",
+      "name": "lastCompletedAt",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateReconciliation.pendingCount@110:72",
+      "name": "pendingCount",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateReconciliation.reasons@110:107",
+      "name": "reasons",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateReconciliation.source@110:99",
+      "name": "source",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:deploy/ovh/supervision-evaluators.mjs:evaluateQueues",
+      "name": "evaluateQueues",
+      "type": "Function",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateQueues.fn@114:57.ageMs@136:70",
+      "name": "ageMs",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateQueues.fn@114:57.depth@136:92",
+      "name": "depth",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateQueues.fn@114:57.name@136:13",
+      "name": "name",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateQueues.fn@114:57.observedAt@136:36",
+      "name": "observedAt",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateQueues.fn@114:57.status@136:19",
+      "name": "status",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateQueues.fn@114:57.consumerCount@137:43",
+      "name": "consumerCount",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateQueues.fn@114:57.deadLetterDepth@137:26",
+      "name": "deadLetterDepth",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateQueues.fn@114:57.oldestMessageAgeMs@137:6",
+      "name": "oldestMessageAgeMs",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateQueues.fn@114:57.reasons@137:58",
+      "name": "reasons",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:deploy/ovh/supervision-evaluators.mjs:evaluateCircuitBreakers",
+      "name": "evaluateCircuitBreakers",
+      "type": "Function",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateCircuitBreakers.fn@146:75.ageMs@160:91",
+      "name": "ageMs",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateCircuitBreakers.fn@146:75.name@160:13",
+      "name": "name",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateCircuitBreakers.fn@146:75.observedAt@160:57",
+      "name": "observedAt",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateCircuitBreakers.fn@146:75.state@160:36",
+      "name": "state",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateCircuitBreakers.fn@146:75.status@160:19",
+      "name": "status",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateCircuitBreakers.fn@146:75.failureCount@161:6",
+      "name": "failureCount",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateCircuitBreakers.fn@146:75.reasons@161:20",
+      "name": "reasons",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:deploy/ovh/supervision-evaluators.mjs:evaluateProviders",
+      "name": "evaluateProviders",
+      "type": "Function",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateProviders.fn@169:57.authenticated@197:59",
+      "name": "authenticated",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateProviders.fn@169:57.configured@197:36",
+      "name": "configured",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateProviders.fn@169:57.latencyMs@197:74",
+      "name": "latencyMs",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateProviders.fn@169:57.name@197:13",
+      "name": "name",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateProviders.fn@169:57.reachable@197:48",
+      "name": "reachable",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateProviders.fn@169:57.status@197:19",
+      "name": "status",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateProviders.fn@169:57.costRatio@198:74",
+      "name": "costRatio",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateProviders.fn@169:57.quotaRatio@198:62",
+      "name": "quotaRatio",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateProviders.fn@169:57.quoteAgeMs@198:50",
+      "name": "quoteAgeMs",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateProviders.fn@169:57.quoteObservedAt@198:6",
+      "name": "quoteObservedAt",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateProviders.fn@169:57.reasons@198:85",
+      "name": "reasons",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:deploy/ovh/supervision-evaluators.mjs:evaluateHost",
+      "name": "evaluateHost",
+      "type": "Function",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateHost.rxBytes@206:20",
+      "name": "rxBytes",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateHost.txBytes@206:61",
+      "name": "txBytes",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateHost.errors@207:4",
+      "name": "errors",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateHost.cpuPercent@219:28",
+      "name": "cpuPercent",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateHost.diskPercent@219:55",
+      "name": "diskPercent",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateHost.memoryPercent@219:40",
+      "name": "memoryPercent",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateHost.network@219:68",
+      "name": "network",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateHost.reasons@219:77",
+      "name": "reasons",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateHost.status@219:11",
+      "name": "status",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:deploy/ovh/supervision-evaluators.mjs:evaluateBackups",
+      "name": "evaluateBackups",
+      "type": "Function",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateBackups.fn@223:59.name@230:13",
+      "name": "name",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateBackups.fn@223:59.createdAgeMs@231:87",
+      "name": "createdAgeMs",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateBackups.fn@223:59.createdAt@231:55",
+      "name": "createdAt",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateBackups.fn@223:59.status@231:6",
+      "name": "status",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateBackups.fn@223:59.checksumVerified@232:6",
+      "name": "checksumVerified",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateBackups.fn@223:59.reasons@232:114",
+      "name": "reasons",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateBackups.fn@223:59.restoreAgeMs@232:100",
+      "name": "restoreAgeMs",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:deploy/ovh/supervision-evaluators.mjs:evaluateBackups.fn@223:59.restoreTestedAt@232:56",
+      "name": "restoreTestedAt",
+      "type": "Property",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:deploy/ovh/supervision-evaluators.mjs:evaluateDependencies",
+      "name": "evaluateDependencies",
+      "type": "Function",
+      "filePath": "deploy/ovh/supervision-evaluators.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/api/internal/stripe-fulfillment/route.ts:POST",
+      "name": "POST",
+      "type": "Function",
+      "filePath": "src/app/api/internal/stripe-fulfillment/route.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/app/api/stripe/checkout/route.ts:bodySchema",
+      "name": "bodySchema",
+      "type": "Const",
+      "filePath": "src/app/api/stripe/checkout/route.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/api/stripe/checkout/route.ts:POST",
+      "name": "POST",
+      "type": "Function",
+      "filePath": "src/app/api/stripe/checkout/route.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/app/api/stripe/webhook/connect-persistence.test.ts:event",
+      "name": "event",
+      "type": "Const",
+      "filePath": "src/app/api/stripe/webhook/connect-persistence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:src/app/api/stripe/webhook/connect-persistence.test.ts:fn@18:77.rpc@24:4#1",
+      "name": "rpc",
+      "type": "Method",
+      "filePath": "src/app/api/stripe/webhook/connect-persistence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/api/stripe/webhook/connect-persistence.test.ts:fn@18:77.rpc@24:4.data@26:58",
+      "name": "data",
+      "type": "Property",
+      "filePath": "src/app/api/stripe/webhook/connect-persistence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/api/stripe/webhook/connect-persistence.test.ts:fn@18:77.rpc@24:4.error@26:75",
+      "name": "error",
+      "type": "Property",
+      "filePath": "src/app/api/stripe/webhook/connect-persistence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/api/stripe/webhook/connect-persistence.test.ts:fn@18:77.rpc@24:4.data@28:17",
+      "name": "data",
+      "type": "Property",
+      "filePath": "src/app/api/stripe/webhook/connect-persistence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/api/stripe/webhook/connect-persistence.test.ts:fn@18:77.rpc@24:4.error@28:29",
+      "name": "error",
+      "type": "Property",
+      "filePath": "src/app/api/stripe/webhook/connect-persistence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/api/stripe/webhook/connect-persistence.test.ts:fn@18:77.rpc@24:4.data@30:15",
+      "name": "data",
+      "type": "Property",
+      "filePath": "src/app/api/stripe/webhook/connect-persistence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/api/stripe/webhook/connect-persistence.test.ts:fn@18:77.rpc@24:4.error@30:27",
+      "name": "error",
+      "type": "Property",
+      "filePath": "src/app/api/stripe/webhook/connect-persistence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:src/app/api/stripe/webhook/connect-persistence.test.ts:fn@18:77.from@32:4#1",
+      "name": "from",
+      "type": "Method",
+      "filePath": "src/app/api/stripe/webhook/connect-persistence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/api/stripe/webhook/connect-persistence.test.ts:fn@18:77.from@32:4.select@35:10",
+      "name": "select",
+      "type": "Function",
+      "filePath": "src/app/api/stripe/webhook/connect-persistence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/api/stripe/webhook/connect-persistence.test.ts:fn@18:77.from@32:4.update@36:10",
+      "name": "update",
+      "type": "Function",
+      "filePath": "src/app/api/stripe/webhook/connect-persistence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/api/stripe/webhook/connect-persistence.test.ts:fn@18:77.from@32:4.eq@40:10",
+      "name": "eq",
+      "type": "Function",
+      "filePath": "src/app/api/stripe/webhook/connect-persistence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/api/stripe/webhook/connect-persistence.test.ts:fn@18:77.from@32:4.maybeSingle@41:10",
+      "name": "maybeSingle",
+      "type": "Function",
+      "filePath": "src/app/api/stripe/webhook/connect-persistence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/api/stripe/webhook/connect-persistence.test.ts:fn@18:77.from@32:4.then@45:10",
+      "name": "then",
+      "type": "Function",
+      "filePath": "src/app/api/stripe/webhook/connect-persistence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:src/app/api/stripe/webhook/connect-persistence.test.ts:fn@18:77.from@32:4.insert@51:10#0",
+      "name": "insert",
+      "type": "Method",
+      "filePath": "src/app/api/stripe/webhook/connect-persistence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/api/stripe/webhook/connect-persistence.test.ts:fn@18:77.from@32:4.insert@51:10.data@53:21",
+      "name": "data",
+      "type": "Property",
+      "filePath": "src/app/api/stripe/webhook/connect-persistence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/api/stripe/webhook/connect-persistence.test.ts:fn@18:77.from@32:4.insert@51:10.error@53:33",
+      "name": "error",
+      "type": "Property",
+      "filePath": "src/app/api/stripe/webhook/connect-persistence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/api/stripe/webhook/handlers-connect.ts:handleAccountUpdated",
+      "name": "handleAccountUpdated",
+      "type": "Function",
+      "filePath": "src/app/api/stripe/webhook/handlers-connect.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/api/stripe/webhook/handlers-connect.ts:handleTransferCreated",
+      "name": "handleTransferCreated",
+      "type": "Function",
+      "filePath": "src/app/api/stripe/webhook/handlers-connect.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/api/stripe/webhook/handlers-connect.ts:handleTransferReversed",
+      "name": "handleTransferReversed",
+      "type": "Function",
+      "filePath": "src/app/api/stripe/webhook/handlers-connect.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/api/stripe/webhook/handlers-connect.ts:handlePayoutEvent",
+      "name": "handlePayoutEvent",
+      "type": "Function",
+      "filePath": "src/app/api/stripe/webhook/handlers-connect.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/api/stripe/webhook/handlers-payment.ts:handleCheckoutCompleted",
+      "name": "handleCheckoutCompleted",
+      "type": "Function",
+      "filePath": "src/app/api/stripe/webhook/handlers-payment.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/api/stripe/webhook/handlers-payment.ts:handleInvoicePaid",
+      "name": "handleInvoicePaid",
+      "type": "Function",
+      "filePath": "src/app/api/stripe/webhook/handlers-payment.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/api/stripe/webhook/handlers-payment.ts:handleInvoicePaymentFailed",
+      "name": "handleInvoicePaymentFailed",
+      "type": "Function",
+      "filePath": "src/app/api/stripe/webhook/handlers-payment.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/api/stripe/webhook/handlers-payment.ts:handleChargeRefunded",
+      "name": "handleChargeRefunded",
+      "type": "Function",
+      "filePath": "src/app/api/stripe/webhook/handlers-payment.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/api/stripe/webhook/payment-persistence.test.ts:getPlanByPriceId",
+      "name": "getPlanByPriceId",
+      "type": "Function",
+      "filePath": "src/app/api/stripe/webhook/payment-persistence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/api/stripe/webhook/payment-persistence.test.ts:dispatchCommissionsFromStripeInvoice",
+      "name": "dispatchCommissionsFromStripeInvoice",
+      "type": "Function",
+      "filePath": "src/app/api/stripe/webhook/payment-persistence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/api/stripe/webhook/payment-persistence.test.ts:dispatchKarmaSplit",
+      "name": "dispatchKarmaSplit",
+      "type": "Function",
+      "filePath": "src/app/api/stripe/webhook/payment-persistence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/app/api/stripe/webhook/payment-persistence.test.ts:event",
+      "name": "event",
+      "type": "Const",
+      "filePath": "src/app/api/stripe/webhook/payment-persistence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/api/stripe/webhook/payment-persistence.test.ts:fixture",
+      "name": "fixture",
+      "type": "Function",
+      "filePath": "src/app/api/stripe/webhook/payment-persistence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:src/app/api/stripe/webhook/payment-persistence.test.ts:fixture.rpc@23:4#1",
+      "name": "rpc",
+      "type": "Method",
+      "filePath": "src/app/api/stripe/webhook/payment-persistence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/api/stripe/webhook/payment-persistence.test.ts:fixture.rpc@23:4.data@25:58",
+      "name": "data",
+      "type": "Property",
+      "filePath": "src/app/api/stripe/webhook/payment-persistence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/api/stripe/webhook/payment-persistence.test.ts:fixture.rpc@23:4.error@25:75",
+      "name": "error",
+      "type": "Property",
+      "filePath": "src/app/api/stripe/webhook/payment-persistence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/api/stripe/webhook/payment-persistence.test.ts:fixture.rpc@23:4.data@26:15",
+      "name": "data",
+      "type": "Property",
+      "filePath": "src/app/api/stripe/webhook/payment-persistence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/api/stripe/webhook/payment-persistence.test.ts:fixture.rpc@23:4.error@26:27",
+      "name": "error",
+      "type": "Property",
+      "filePath": "src/app/api/stripe/webhook/payment-persistence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:src/app/api/stripe/webhook/payment-persistence.test.ts:fixture.from@28:4#1",
+      "name": "from",
+      "type": "Method",
+      "filePath": "src/app/api/stripe/webhook/payment-persistence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/api/stripe/webhook/payment-persistence.test.ts:fixture.from@28:4.update@31:8",
+      "name": "update",
+      "type": "Function",
+      "filePath": "src/app/api/stripe/webhook/payment-persistence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/api/stripe/webhook/payment-persistence.test.ts:fixture.from@28:4.eq@32:8",
+      "name": "eq",
+      "type": "Function",
+      "filePath": "src/app/api/stripe/webhook/payment-persistence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/api/stripe/webhook/payment-persistence.test.ts:fixture.from@28:4.then@33:8",
+      "name": "then",
+      "type": "Function",
+      "filePath": "src/app/api/stripe/webhook/payment-persistence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/api/stripe/webhook/payment-persistence.test.ts:fixture.retrieve@38:36",
+      "name": "retrieve",
+      "type": "Function",
+      "filePath": "src/app/api/stripe/webhook/payment-persistence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/api/stripe/webhook/payment-persistence.test.ts:fixture.client@39:11",
+      "name": "client",
+      "type": "Property",
+      "filePath": "src/app/api/stripe/webhook/payment-persistence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/api/stripe/webhook/payment-persistence.test.ts:fixture.rpcCalls@39:19",
+      "name": "rpcCalls",
+      "type": "Property",
+      "filePath": "src/app/api/stripe/webhook/payment-persistence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/api/stripe/webhook/payment-persistence.test.ts:fixture.stripe@39:29",
+      "name": "stripe",
+      "type": "Property",
+      "filePath": "src/app/api/stripe/webhook/payment-persistence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/api/stripe/webhook/route.ts:POST",
+      "name": "POST",
+      "type": "Function",
+      "filePath": "src/app/api/stripe/webhook/route.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/subscribe/SubscribeClient.test.tsx:mocks",
+      "name": "mocks",
+      "type": "Function",
+      "filePath": "src/app/subscribe/SubscribeClient.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/subscribe/SubscribeClient.test.tsx:fn@6:27.useRouter@6:36",
+      "name": "useRouter",
+      "type": "Function",
+      "filePath": "src/app/subscribe/SubscribeClient.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/subscribe/SubscribeClient.test.tsx:fn@7:27.useAuth@7:36",
+      "name": "useAuth",
+      "type": "Function",
+      "filePath": "src/app/subscribe/SubscribeClient.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/app/subscribe/SubscribeClient.test.tsx:container",
+      "name": "container",
+      "type": "Const",
+      "filePath": "src/app/subscribe/SubscribeClient.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/app/subscribe/SubscribeClient.test.tsx:root",
+      "name": "root",
+      "type": "Const",
+      "filePath": "src/app/subscribe/SubscribeClient.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/subscribe/SubscribeClient.test.tsx:clickStart",
+      "name": "clickStart",
+      "type": "Function",
+      "filePath": "src/app/subscribe/SubscribeClient.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/subscribe/SubscribeClient.tsx:SubscribeClient",
+      "name": "SubscribeClient",
+      "type": "Function",
+      "filePath": "src/app/subscribe/SubscribeClient.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/subscribe/SubscribeClient.tsx:SubscribeClient.handleStart@23:2",
+      "name": "handleStart",
+      "type": "Function",
+      "filePath": "src/app/subscribe/SubscribeClient.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/subscribe/page.tsx:SubscribePage",
+      "name": "SubscribePage",
+      "type": "Function",
+      "filePath": "src/app/subscribe/page.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/landing/Pricing.tsx:Pricing",
+      "name": "Pricing",
+      "type": "Function",
+      "filePath": "src/components/landing/Pricing.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/landing/Pricing.tsx:Pricing.handleCheckout@22:2",
+      "name": "handleCheckout",
+      "type": "Function",
+      "filePath": "src/components/landing/Pricing.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/shared/UpgradePrompt.tsx:UpgradePrompt",
+      "name": "UpgradePrompt",
+      "type": "Function",
+      "filePath": "src/components/shared/UpgradePrompt.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/shared/UpgradePrompt.tsx:UpgradePrompt.handleCheckout@42:2",
+      "name": "handleCheckout",
+      "type": "Function",
+      "filePath": "src/components/shared/UpgradePrompt.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:src/lib/intelligence/world/README.md:L1:MIDAS world intelligence contract",
+      "name": "MIDAS world intelligence contract",
+      "type": "Section",
+      "filePath": "src/lib/intelligence/world/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:src/lib/intelligence/world/README.md:L5:Inputs",
+      "name": "Inputs",
+      "type": "Section",
+      "filePath": "src/lib/intelligence/world/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:src/lib/intelligence/world/README.md:L15:Output and safety",
+      "name": "Output and safety",
+      "type": "Section",
+      "filePath": "src/lib/intelligence/world/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:src/lib/intelligence/world/README.md:L23:Calendar provider outage policy",
+      "name": "Calendar provider outage policy",
+      "type": "Section",
+      "filePath": "src/lib/intelligence/world/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/lib/intelligence/world/contracts.ts:WORLD_DOMAINS",
+      "name": "WORLD_DOMAINS",
+      "type": "Const",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "TypeAlias:src/lib/intelligence/world/contracts.ts:WorldDomain",
+      "name": "WorldDomain",
+      "type": "TypeAlias",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "TypeAlias:src/lib/intelligence/world/contracts.ts:EvidencePolarity",
+      "name": "EvidencePolarity",
+      "type": "TypeAlias",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/lib/intelligence/world/contracts.ts:EXISTING_MIDAS_AGENTS",
+      "name": "EXISTING_MIDAS_AGENTS",
+      "type": "Const",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "TypeAlias:src/lib/intelligence/world/contracts.ts:ExistingMidasAgent",
+      "name": "ExistingMidasAgent",
+      "type": "TypeAlias",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Interface:src/lib/intelligence/world/contracts.ts:WorldEventContext",
+      "name": "WorldEventContext",
+      "type": "Interface",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:WorldEventContext.scheduledAt",
+      "name": "scheduledAt",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:WorldEventContext.status",
+      "name": "status",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:WorldEventContext.category",
+      "name": "category",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:WorldEventContext.riskSeverity",
+      "name": "riskSeverity",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:WorldEventContext.blocking",
+      "name": "blocking",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:WorldEventContext.basis",
+      "name": "basis",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Interface:src/lib/intelligence/world/contracts.ts:ReviewedWorldEvidence",
+      "name": "ReviewedWorldEvidence",
+      "type": "Interface",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:ReviewedWorldEvidence.id",
+      "name": "id",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:ReviewedWorldEvidence.domain",
+      "name": "domain",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:ReviewedWorldEvidence.subject",
+      "name": "subject",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:ReviewedWorldEvidence.metric",
+      "name": "metric",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:ReviewedWorldEvidence.window",
+      "name": "window",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:ReviewedWorldEvidence.polarity",
+      "name": "polarity",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:ReviewedWorldEvidence.summary",
+      "name": "summary",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:ReviewedWorldEvidence.source",
+      "name": "source",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:ReviewedWorldEvidence.review",
+      "name": "review",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:ReviewedWorldEvidence.event",
+      "name": "event",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Interface:src/lib/intelligence/world/contracts.ts:OsirisObservationMetadata",
+      "name": "OsirisObservationMetadata",
+      "type": "Interface",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:OsirisObservationMetadata.effectiveAt",
+      "name": "effectiveAt",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:OsirisObservationMetadata.expiresAt",
+      "name": "expiresAt",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:OsirisObservationMetadata.modifiedAt",
+      "name": "modifiedAt",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:OsirisObservationMetadata.version",
+      "name": "version",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:OsirisObservationMetadata.sourceUrl",
+      "name": "sourceUrl",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:OsirisObservationMetadata.recordUrl",
+      "name": "recordUrl",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:OsirisObservationMetadata.license",
+      "name": "license",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:OsirisObservationMetadata.recordLicense",
+      "name": "recordLicense",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:OsirisObservationMetadata.redistribution",
+      "name": "redistribution",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:OsirisObservationMetadata.confidenceBasis",
+      "name": "confidenceBasis",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:OsirisObservationMetadata.missingFields",
+      "name": "missingFields",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:OsirisObservationMetadata.synthetic",
+      "name": "synthetic",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Interface:src/lib/intelligence/world/contracts.ts:ExistingAgentSnapshot",
+      "name": "ExistingAgentSnapshot",
+      "type": "Interface",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:ExistingAgentSnapshot.agent",
+      "name": "agent",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:ExistingAgentSnapshot.capturedAt",
+      "name": "capturedAt",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:ExistingAgentSnapshot.availability",
+      "name": "availability",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:ExistingAgentSnapshot.confidenceKind",
+      "name": "confidenceKind",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:ExistingAgentSnapshot.evidenceIds",
+      "name": "evidenceIds",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:ExistingAgentSnapshot.explanation",
+      "name": "explanation",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Interface:src/lib/intelligence/world/contracts.ts:EventAssetHypothesis",
+      "name": "EventAssetHypothesis",
+      "type": "Interface",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:EventAssetHypothesis.id",
+      "name": "id",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:EventAssetHypothesis.eventEvidenceId",
+      "name": "eventEvidenceId",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:EventAssetHypothesis.asset",
+      "name": "asset",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:EventAssetHypothesis.relation",
+      "name": "relation",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:EventAssetHypothesis.rationale",
+      "name": "rationale",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:EventAssetHypothesis.supportingEvidenceIds",
+      "name": "supportingEvidenceIds",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:EventAssetHypothesis.causal",
+      "name": "causal",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:EventAssetHypothesis.executable",
+      "name": "executable",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Interface:src/lib/intelligence/world/contracts.ts:SignalUtilitySample",
+      "name": "SignalUtilitySample",
+      "type": "Interface",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:SignalUtilitySample.id",
+      "name": "id",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:SignalUtilitySample.emittedAt",
+      "name": "emittedAt",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:SignalUtilitySample.evaluatedAt",
+      "name": "evaluatedAt",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:SignalUtilitySample.expected",
+      "name": "expected",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:SignalUtilitySample.observed",
+      "name": "observed",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Interface:src/lib/intelligence/world/contracts.ts:WorldIntelligencePolicy",
+      "name": "WorldIntelligencePolicy",
+      "type": "Interface",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:WorldIntelligencePolicy.now",
+      "name": "now",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:WorldIntelligencePolicy.maxEvidence",
+      "name": "maxEvidence",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:WorldIntelligencePolicy.maxFutureSkewMs",
+      "name": "maxFutureSkewMs",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:WorldIntelligencePolicy.minimumDistinctSources",
+      "name": "minimumDistinctSources",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:WorldIntelligencePolicy.minimumUtilitySamples",
+      "name": "minimumUtilitySamples",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:WorldIntelligencePolicy.maxAgentSnapshotAgeMs",
+      "name": "maxAgentSnapshotAgeMs",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:WorldIntelligencePolicy.maxAgeMsByDomain",
+      "name": "maxAgeMsByDomain",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Interface:src/lib/intelligence/world/contracts.ts:WorldIntelligenceInput",
+      "name": "WorldIntelligenceInput",
+      "type": "Interface",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:WorldIntelligenceInput.evidence",
+      "name": "evidence",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:WorldIntelligenceInput.agentSnapshots",
+      "name": "agentSnapshots",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:WorldIntelligenceInput.relationships",
+      "name": "relationships",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:WorldIntelligenceInput.utilitySamples",
+      "name": "utilitySamples",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:WorldIntelligenceInput.policy",
+      "name": "policy",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Interface:src/lib/intelligence/world/contracts.ts:WorldContradiction",
+      "name": "WorldContradiction",
+      "type": "Interface",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:WorldContradiction.key",
+      "name": "key",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:WorldContradiction.evidenceIds",
+      "name": "evidenceIds",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:WorldContradiction.reason",
+      "name": "reason",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Interface:src/lib/intelligence/world/contracts.ts:DomainAssessment",
+      "name": "DomainAssessment",
+      "type": "Interface",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:DomainAssessment.domain",
+      "name": "domain",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:DomainAssessment.state",
+      "name": "state",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:DomainAssessment.evidenceCount",
+      "name": "evidenceCount",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:DomainAssessment.freshEvidenceCount",
+      "name": "freshEvidenceCount",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:DomainAssessment.usableEvidenceCount",
+      "name": "usableEvidenceCount",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:DomainAssessment.distinctSourceCount",
+      "name": "distinctSourceCount",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:DomainAssessment.totalDistinctSourceCount",
+      "name": "totalDistinctSourceCount",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:DomainAssessment.reasons",
+      "name": "reasons",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Interface:src/lib/intelligence/world/contracts.ts:OsirisObservationInput",
+      "name": "OsirisObservationInput",
+      "type": "Interface",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:OsirisObservationInput.id",
+      "name": "id",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:OsirisObservationInput.family",
+      "name": "family",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:OsirisObservationInput.kind",
+      "name": "kind",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:OsirisObservationInput.title",
+      "name": "title",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:OsirisObservationInput.summary",
+      "name": "summary",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:OsirisObservationInput.coordinates",
+      "name": "coordinates",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:OsirisObservationInput.observed_at",
+      "name": "observed_at",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:OsirisObservationInput.published_at",
+      "name": "published_at",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:OsirisObservationInput.effective_at",
+      "name": "effective_at",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:OsirisObservationInput.expires_at",
+      "name": "expires_at",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:OsirisObservationInput.modified_at",
+      "name": "modified_at",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:OsirisObservationInput.received_at",
+      "name": "received_at",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:OsirisObservationInput.version",
+      "name": "version",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:OsirisObservationInput.provenance",
+      "name": "provenance",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:OsirisObservationInput.confidence",
+      "name": "confidence",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:OsirisObservationInput.missing_fields",
+      "name": "missing_fields",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:OsirisObservationInput.synthetic",
+      "name": "synthetic",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Interface:src/lib/intelligence/world/contracts.ts:OsirisToMidasOptions",
+      "name": "OsirisToMidasOptions",
+      "type": "Interface",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:OsirisToMidasOptions.digest",
+      "name": "digest",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:OsirisToMidasOptions.rights",
+      "name": "rights",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:OsirisToMidasOptions.verification",
+      "name": "verification",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:OsirisToMidasOptions.eventStatus",
+      "name": "eventStatus",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:OsirisToMidasOptions.scheduledAt",
+      "name": "scheduledAt",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:OsirisToMidasOptions.riskSeverity",
+      "name": "riskSeverity",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:OsirisToMidasOptions.blocking",
+      "name": "blocking",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:OsirisToMidasOptions.riskBasis",
+      "name": "riskBasis",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Interface:src/lib/intelligence/world/contracts.ts:SignalUtilityAssessment",
+      "name": "SignalUtilityAssessment",
+      "type": "Interface",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:SignalUtilityAssessment.state",
+      "name": "state",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:SignalUtilityAssessment.sampleCount",
+      "name": "sampleCount",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:SignalUtilityAssessment.directionalHitRate",
+      "name": "directionalHitRate",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:SignalUtilityAssessment.abstentionRate",
+      "name": "abstentionRate",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:SignalUtilityAssessment.explanation",
+      "name": "explanation",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Interface:src/lib/intelligence/world/contracts.ts:WorldIntelligenceReport",
+      "name": "WorldIntelligenceReport",
+      "type": "Interface",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:WorldIntelligenceReport.contract",
+      "name": "contract",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:WorldIntelligenceReport.generatedAt",
+      "name": "generatedAt",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:WorldIntelligenceReport.status",
+      "name": "status",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:WorldIntelligenceReport.authority",
+      "name": "authority",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:WorldIntelligenceReport.domains",
+      "name": "domains",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:WorldIntelligenceReport.contradictions",
+      "name": "contradictions",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:WorldIntelligenceReport.relationships",
+      "name": "relationships",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:WorldIntelligenceReport.sources",
+      "name": "sources",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:WorldIntelligenceReport.agents",
+      "name": "agents",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:WorldIntelligenceReport.deduplication",
+      "name": "deduplication",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:WorldIntelligenceReport.risk",
+      "name": "risk",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:WorldIntelligenceReport.decision",
+      "name": "decision",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:WorldIntelligenceReport.utility",
+      "name": "utility",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/contracts.ts:WorldIntelligenceReport.explanation",
+      "name": "explanation",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/contracts.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/lib/intelligence/world/osiris-boundary.test.ts:NOW",
+      "name": "NOW",
+      "type": "Const",
+      "filePath": "src/lib/intelligence/world/osiris-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/intelligence/world/osiris-boundary.test.ts:observation",
+      "name": "observation",
+      "type": "Function",
+      "filePath": "src/lib/intelligence/world/osiris-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/osiris-boundary.test.ts:observation.family@9:20",
+      "name": "family",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/osiris-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/osiris-boundary.test.ts:observation.id@9:4",
+      "name": "id",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/osiris-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/osiris-boundary.test.ts:observation.kind@9:46",
+      "name": "kind",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/osiris-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/osiris-boundary.test.ts:observation.summary@9:86",
+      "name": "summary",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/osiris-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/osiris-boundary.test.ts:observation.title@9:64",
+      "name": "title",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/osiris-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/osiris-boundary.test.ts:observation.coordinates@10:4",
+      "name": "coordinates",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/osiris-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/osiris-boundary.test.ts:observation.observed_at@10:53",
+      "name": "observed_at",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/osiris-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/osiris-boundary.test.ts:observation.effective_at@11:42",
+      "name": "effective_at",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/osiris-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/osiris-boundary.test.ts:observation.published_at@11:4",
+      "name": "published_at",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/osiris-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/osiris-boundary.test.ts:observation.expires_at@12:4",
+      "name": "expires_at",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/osiris-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/osiris-boundary.test.ts:observation.modified_at@12:22",
+      "name": "modified_at",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/osiris-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/osiris-boundary.test.ts:observation.received_at@12:59",
+      "name": "received_at",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/osiris-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/osiris-boundary.test.ts:observation.version@12:96",
+      "name": "version",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/osiris-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/osiris-boundary.test.ts:observation.provenance@13:4",
+      "name": "provenance",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/osiris-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/osiris-boundary.test.ts:observation.confidence@17:4",
+      "name": "confidence",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/osiris-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/osiris-boundary.test.ts:observation.missing_fields@17:71",
+      "name": "missing_fields",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/osiris-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/osiris-boundary.test.ts:observation.synthetic@17:91",
+      "name": "synthetic",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/osiris-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/lib/intelligence/world/osiris-boundary.test.ts:options",
+      "name": "options",
+      "type": "Const",
+      "filePath": "src/lib/intelligence/world/osiris-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/osiris-boundary.test.ts:options.digest",
+      "name": "digest",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/osiris-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/osiris-boundary.test.ts:options.rights",
+      "name": "rights",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/osiris-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/osiris-boundary.test.ts:options.verification",
+      "name": "verification",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/osiris-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/osiris-boundary.test.ts:options.blocking",
+      "name": "blocking",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/osiris-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/osiris-boundary.test.ts:options.eventStatus",
+      "name": "eventStatus",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/osiris-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/osiris-boundary.test.ts:options.riskSeverity",
+      "name": "riskSeverity",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/osiris-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/osiris-boundary.test.ts:options.scheduledAt",
+      "name": "scheduledAt",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/osiris-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/osiris-boundary.test.ts:options.riskBasis",
+      "name": "riskBasis",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/osiris-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/intelligence/world/osiris-boundary.test.ts:reportFor",
+      "name": "reportFor",
+      "type": "Function",
+      "filePath": "src/lib/intelligence/world/osiris-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/osiris-boundary.test.ts:reportFor.agentSnapshots@30:22",
+      "name": "agentSnapshots",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/osiris-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/osiris-boundary.test.ts:reportFor.evidence@30:4",
+      "name": "evidence",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/osiris-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/osiris-boundary.test.ts:reportFor.relationships@30:42",
+      "name": "relationships",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/osiris-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/osiris-boundary.test.ts:reportFor.utilitySamples@30:61",
+      "name": "utilitySamples",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/osiris-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/osiris-boundary.test.ts:reportFor.policy@31:4",
+      "name": "policy",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/osiris-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/osiris-boundary.test.ts:fn@70:77.event@81:4",
+      "name": "event",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/osiris-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/intelligence/world/osiris-boundary.ts:assertUnitInterval",
+      "name": "assertUnitInterval",
+      "type": "Function",
+      "filePath": "src/lib/intelligence/world/osiris-boundary.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/intelligence/world/osiris-boundary.ts:adaptOsirisObservation",
+      "name": "adaptOsirisObservation",
+      "type": "Function",
+      "filePath": "src/lib/intelligence/world/osiris-boundary.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/osiris-boundary.ts:adaptOsirisObservation.id@36:4",
+      "name": "id",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/osiris-boundary.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/osiris-boundary.ts:adaptOsirisObservation.domain@37:4",
+      "name": "domain",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/osiris-boundary.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/osiris-boundary.ts:adaptOsirisObservation.metric@37:54",
+      "name": "metric",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/osiris-boundary.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/osiris-boundary.ts:adaptOsirisObservation.subject@37:29",
+      "name": "subject",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/osiris-boundary.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/osiris-boundary.ts:adaptOsirisObservation.polarity@38:60",
+      "name": "polarity",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/osiris-boundary.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/osiris-boundary.ts:adaptOsirisObservation.window@38:4",
+      "name": "window",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/osiris-boundary.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/osiris-boundary.ts:adaptOsirisObservation.summary@39:4",
+      "name": "summary",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/osiris-boundary.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/osiris-boundary.ts:adaptOsirisObservation.source@40:4",
+      "name": "source",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/osiris-boundary.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/osiris-boundary.ts:adaptOsirisObservation.review@59:4",
+      "name": "review",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/osiris-boundary.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/osiris-boundary.ts:adaptOsirisObservation.event@60:4",
+      "name": "event",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/osiris-boundary.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "TypeAlias:src/lib/intelligence/world/osiris-safety.ts:TimestampParser",
+      "name": "TimestampParser",
+      "type": "TypeAlias",
+      "filePath": "src/lib/intelligence/world/osiris-safety.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/intelligence/world/osiris-safety.ts:assertExactKeys",
+      "name": "assertExactKeys",
+      "type": "Function",
+      "filePath": "src/lib/intelligence/world/osiris-safety.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/intelligence/world/osiris-safety.ts:validateOsirisObservation",
+      "name": "validateOsirisObservation",
+      "type": "Function",
+      "filePath": "src/lib/intelligence/world/osiris-safety.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/intelligence/world/osiris-safety.ts:observationUsabilityReasons",
+      "name": "observationUsabilityReasons",
+      "type": "Function",
+      "filePath": "src/lib/intelligence/world/osiris-safety.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/lib/intelligence/world/world-contradictions.ts:OPPOSITE_POLARITIES",
+      "name": "OPPOSITE_POLARITIES",
+      "type": "Const",
+      "filePath": "src/lib/intelligence/world/world-contradictions.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/intelligence/world/world-contradictions.ts:detectWorldContradictions",
+      "name": "detectWorldContradictions",
+      "type": "Function",
+      "filePath": "src/lib/intelligence/world/world-contradictions.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/lib/intelligence/world/world-intelligence.test.ts:NOW",
+      "name": "NOW",
+      "type": "Const",
+      "filePath": "src/lib/intelligence/world/world-intelligence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/intelligence/world/world-intelligence.test.ts:evidence",
+      "name": "evidence",
+      "type": "Function",
+      "filePath": "src/lib/intelligence/world/world-intelligence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/world-intelligence.test.ts:evidence.id@18:4",
+      "name": "id",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/world-intelligence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/world-intelligence.test.ts:evidence.domain@19:4",
+      "name": "domain",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/world-intelligence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/world-intelligence.test.ts:evidence.subject@20:4",
+      "name": "subject",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/world-intelligence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/world-intelligence.test.ts:evidence.metric@21:4",
+      "name": "metric",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/world-intelligence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/world-intelligence.test.ts:evidence.window@22:4",
+      "name": "window",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/world-intelligence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/world-intelligence.test.ts:evidence.polarity@23:4",
+      "name": "polarity",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/world-intelligence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/world-intelligence.test.ts:evidence.summary@24:4",
+      "name": "summary",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/world-intelligence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/world-intelligence.test.ts:evidence.source@25:4",
+      "name": "source",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/world-intelligence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/world-intelligence.test.ts:evidence.review@35:4",
+      "name": "review",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/world-intelligence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/intelligence/world/world-intelligence.test.ts:agents",
+      "name": "agents",
+      "type": "Function",
+      "filePath": "src/lib/intelligence/world/world-intelligence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/intelligence/world/world-intelligence.test.ts:completeInput",
+      "name": "completeInput",
+      "type": "Function",
+      "filePath": "src/lib/intelligence/world/world-intelligence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/world-intelligence.test.ts:completeInput.evidence@53:4",
+      "name": "evidence",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/world-intelligence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/world-intelligence.test.ts:completeInput.agentSnapshots@54:4",
+      "name": "agentSnapshots",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/world-intelligence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/world-intelligence.test.ts:completeInput.relationships@55:4",
+      "name": "relationships",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/world-intelligence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/world-intelligence.test.ts:completeInput.utilitySamples@65:4",
+      "name": "utilitySamples",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/world-intelligence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/world-intelligence.test.ts:completeInput.policy@69:4",
+      "name": "policy",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/world-intelligence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/world-intelligence.test.ts:fn@100:79.id@102:60",
+      "name": "id",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/world-intelligence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/world-intelligence.test.ts:fn@100:79.source@102:80",
+      "name": "source",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/world-intelligence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/world-intelligence.test.ts:fn@100:79.id@105:61",
+      "name": "id",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/world-intelligence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/world-intelligence.test.ts:fn@100:79.source@105:83",
+      "name": "source",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/world-intelligence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/world-intelligence.test.ts:fn@115:78.source@119:4",
+      "name": "source",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/world-intelligence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/world-intelligence.test.ts:fn@115:78.review@120:4",
+      "name": "review",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/world-intelligence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/world-intelligence.test.ts:fn@233:84.id@235:44",
+      "name": "id",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/world-intelligence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/world-intelligence.test.ts:fn@246:91.id@249:34",
+      "name": "id",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/world-intelligence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/world-intelligence.test.ts:fn@246:91.polarity@249:60",
+      "name": "polarity",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/world-intelligence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/world-intelligence.test.ts:fn@246:91.id@252:4",
+      "name": "id",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/world-intelligence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/world-intelligence.test.ts:fn@246:91.event@253:4",
+      "name": "event",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/world-intelligence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/world-intelligence.test.ts:fn@268:92.event@272:4",
+      "name": "event",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/world-intelligence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/intelligence/world/world-intelligence.test.ts:fn@291:76.largeEvidence@293:2",
+      "name": "largeEvidence",
+      "type": "Function",
+      "filePath": "src/lib/intelligence/world/world-intelligence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/world-intelligence.test.ts:fn@291:76.agentSnapshots@294:54",
+      "name": "agentSnapshots",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/world-intelligence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/world-intelligence.test.ts:fn@291:76.evidence@294:29",
+      "name": "evidence",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/world-intelligence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/world-intelligence.test.ts:fn@291:76.relationships@294:116",
+      "name": "relationships",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/world-intelligence.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/lib/intelligence/world/world-intelligence.ts:VALID_POLARITIES",
+      "name": "VALID_POLARITIES",
+      "type": "Const",
+      "filePath": "src/lib/intelligence/world/world-intelligence.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/lib/intelligence/world/world-intelligence.ts:DIRECTIONAL_POLARITIES",
+      "name": "DIRECTIONAL_POLARITIES",
+      "type": "Const",
+      "filePath": "src/lib/intelligence/world/world-intelligence.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/lib/intelligence/world/world-intelligence.ts:EXISTING_AGENT_SET",
+      "name": "EXISTING_AGENT_SET",
+      "type": "Const",
+      "filePath": "src/lib/intelligence/world/world-intelligence.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/lib/intelligence/world/world-intelligence.ts:SOURCE_SYSTEMS",
+      "name": "SOURCE_SYSTEMS",
+      "type": "Const",
+      "filePath": "src/lib/intelligence/world/world-intelligence.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/lib/intelligence/world/world-intelligence.ts:SOURCE_RIGHTS",
+      "name": "SOURCE_RIGHTS",
+      "type": "Const",
+      "filePath": "src/lib/intelligence/world/world-intelligence.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/lib/intelligence/world/world-intelligence.ts:VERIFICATIONS",
+      "name": "VERIFICATIONS",
+      "type": "Const",
+      "filePath": "src/lib/intelligence/world/world-intelligence.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/lib/intelligence/world/world-intelligence.ts:EVENT_STATUSES",
+      "name": "EVENT_STATUSES",
+      "type": "Const",
+      "filePath": "src/lib/intelligence/world/world-intelligence.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/lib/intelligence/world/world-intelligence.ts:EVENT_CATEGORIES",
+      "name": "EVENT_CATEGORIES",
+      "type": "Const",
+      "filePath": "src/lib/intelligence/world/world-intelligence.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/lib/intelligence/world/world-intelligence.ts:ISO_UTC",
+      "name": "ISO_UTC",
+      "type": "Const",
+      "filePath": "src/lib/intelligence/world/world-intelligence.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/intelligence/world/world-intelligence.ts:parseTimestamp",
+      "name": "parseTimestamp",
+      "type": "Function",
+      "filePath": "src/lib/intelligence/world/world-intelligence.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/intelligence/world/world-intelligence.ts:assertExactKeys",
+      "name": "assertExactKeys",
+      "type": "Function",
+      "filePath": "src/lib/intelligence/world/world-intelligence.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/intelligence/world/world-intelligence.ts:assertUnitInterval",
+      "name": "assertUnitInterval",
+      "type": "Function",
+      "filePath": "src/lib/intelligence/world/world-intelligence.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/intelligence/world/world-intelligence.ts:deepFreeze",
+      "name": "deepFreeze",
+      "type": "Function",
+      "filePath": "src/lib/intelligence/world/world-intelligence.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/intelligence/world/world-intelligence.ts:semanticEvidenceKey",
+      "name": "semanticEvidenceKey",
+      "type": "Function",
+      "filePath": "src/lib/intelligence/world/world-intelligence.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/intelligence/world/world-intelligence.ts:validateEvidence",
+      "name": "validateEvidence",
+      "type": "Function",
+      "filePath": "src/lib/intelligence/world/world-intelligence.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/intelligence/world/world-intelligence.ts:assessWorldSignalUtility",
+      "name": "assessWorldSignalUtility",
+      "type": "Function",
+      "filePath": "src/lib/intelligence/world/world-intelligence.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/world-intelligence.ts:assessWorldSignalUtility.sampleCount@138:55",
+      "name": "sampleCount",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/world-intelligence.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/world-intelligence.ts:assessWorldSignalUtility.state@138:4",
+      "name": "state",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/world-intelligence.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/world-intelligence.ts:assessWorldSignalUtility.directionalHitRate@139:4",
+      "name": "directionalHitRate",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/world-intelligence.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/world-intelligence.ts:assessWorldSignalUtility.abstentionRate@140:4",
+      "name": "abstentionRate",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/world-intelligence.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/world-intelligence.ts:assessWorldSignalUtility.explanation@141:4",
+      "name": "explanation",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/world-intelligence.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/intelligence/world/world-intelligence.ts:projectRelationship",
+      "name": "projectRelationship",
+      "type": "Function",
+      "filePath": "src/lib/intelligence/world/world-intelligence.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/world-intelligence.ts:projectRelationship.asset@149:72",
+      "name": "asset",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/world-intelligence.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/world-intelligence.ts:projectRelationship.eventEvidenceId@149:25",
+      "name": "eventEvidenceId",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/world-intelligence.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/world-intelligence.ts:projectRelationship.id@149:4",
+      "name": "id",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/world-intelligence.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/world-intelligence.ts:projectRelationship.rationale@150:37",
+      "name": "rationale",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/world-intelligence.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/world-intelligence.ts:projectRelationship.relation@150:4",
+      "name": "relation",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/world-intelligence.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/world-intelligence.ts:projectRelationship.causal@151:68",
+      "name": "causal",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/world-intelligence.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/world-intelligence.ts:projectRelationship.executable@151:83",
+      "name": "executable",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/world-intelligence.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/world-intelligence.ts:projectRelationship.supportingEvidenceIds@151:4",
+      "name": "supportingEvidenceIds",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/world-intelligence.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/intelligence/world/world-intelligence.ts:compileWorldIntelligence",
+      "name": "compileWorldIntelligence",
+      "type": "Function",
+      "filePath": "src/lib/intelligence/world/world-intelligence.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/world-intelligence.ts:compileWorldIntelligence.fn@186:80.digest@195:61",
+      "name": "digest",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/world-intelligence.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/world-intelligence.ts:compileWorldIntelligence.fn@186:80.evidenceId@195:6",
+      "name": "evidenceId",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/world-intelligence.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/world-intelligence.ts:compileWorldIntelligence.fn@186:80.sourceId@195:31",
+      "name": "sourceId",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/world-intelligence.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/world-intelligence.ts:compileWorldIntelligence.fn@186:80.observedAt@196:6",
+      "name": "observedAt",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/world-intelligence.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/world-intelligence.ts:compileWorldIntelligence.fn@186:80.publishedAt@196:46",
+      "name": "publishedAt",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/world-intelligence.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/world-intelligence.ts:compileWorldIntelligence.fn@186:80.receivedAt@197:6",
+      "name": "receivedAt",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/world-intelligence.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/world-intelligence.ts:compileWorldIntelligence.fn@186:80.scheduledAt@197:46",
+      "name": "scheduledAt",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/world-intelligence.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/world-intelligence.ts:compileWorldIntelligence.fn@186:80.ageMs@198:6",
+      "name": "ageMs",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/world-intelligence.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/world-intelligence.ts:compileWorldIntelligence.fn@186:80.fresh@198:13",
+      "name": "fresh",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/world-intelligence.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/world-intelligence.ts:compileWorldIntelligence.fn@186:80.usable@198:20",
+      "name": "usable",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/world-intelligence.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/world-intelligence.ts:compileWorldIntelligence.fn@186:80.quality@199:6",
+      "name": "quality",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/world-intelligence.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/world-intelligence.ts:compileWorldIntelligence.fn@186:80.rights@199:40",
+      "name": "rights",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/world-intelligence.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/world-intelligence.ts:compileWorldIntelligence.fn@186:80.verification@199:72",
+      "name": "verification",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/world-intelligence.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/world-intelligence.ts:compileWorldIntelligence.fn@186:80.observation@200:6",
+      "name": "observation",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/world-intelligence.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/world-intelligence.ts:compileWorldIntelligence.fn@186:80.usabilityReasons@200:19",
+      "name": "usabilityReasons",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/world-intelligence.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/world-intelligence.ts:compileWorldIntelligence.fn@223:56.domain@239:6",
+      "name": "domain",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/world-intelligence.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/world-intelligence.ts:compileWorldIntelligence.fn@223:56.state@239:14",
+      "name": "state",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/world-intelligence.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/world-intelligence.ts:compileWorldIntelligence.fn@223:56.evidenceCount@240:6",
+      "name": "evidenceCount",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/world-intelligence.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/world-intelligence.ts:compileWorldIntelligence.fn@223:56.freshEvidenceCount@240:44",
+      "name": "freshEvidenceCount",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/world-intelligence.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/world-intelligence.ts:compileWorldIntelligence.fn@223:56.distinctSourceCount@241:46",
+      "name": "distinctSourceCount",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/world-intelligence.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/world-intelligence.ts:compileWorldIntelligence.fn@223:56.usableEvidenceCount@241:6",
+      "name": "usableEvidenceCount",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/world-intelligence.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/world-intelligence.ts:compileWorldIntelligence.fn@223:56.reasons@242:79",
+      "name": "reasons",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/world-intelligence.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/intelligence/world/world-intelligence.ts:compileWorldIntelligence.fn@223:56.totalDistinctSourceCount@242:6",
+      "name": "totalDistinctSourceCount",
+      "type": "Property",
+      "filePath": "src/lib/intelligence/world/world-intelligence.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/lib/security/webhook-boundaries.test.ts:supportedEvents",
+      "name": "supportedEvents",
+      "type": "Const",
+      "filePath": "src/lib/security/webhook-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/security/webhook-boundaries.test.ts:isSupportedStripeEvent",
+      "name": "isSupportedStripeEvent",
+      "type": "Function",
+      "filePath": "src/lib/security/webhook-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/security/webhook-boundaries.test.ts:withStripeWebhookClaim",
+      "name": "withStripeWebhookClaim",
+      "type": "Function",
+      "filePath": "src/lib/security/webhook-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/lib/stripe/checkout-idempotency.test.ts:requestId",
+      "name": "requestId",
+      "type": "Const",
+      "filePath": "src/lib/stripe/checkout-idempotency.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/stripe/checkout-idempotency.ts:checkoutIdempotencyKey",
+      "name": "checkoutIdempotencyKey",
+      "type": "Function",
+      "filePath": "src/lib/stripe/checkout-idempotency.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "TypeAlias:src/lib/stripe/persistence-result.ts:PersistenceResult",
+      "name": "PersistenceResult",
+      "type": "TypeAlias",
+      "filePath": "src/lib/stripe/persistence-result.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/stripe/persistence-result.ts:PersistenceResult.data",
+      "name": "data",
+      "type": "Property",
+      "filePath": "src/lib/stripe/persistence-result.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/stripe/persistence-result.ts:PersistenceResult.error",
+      "name": "error",
+      "type": "Property",
+      "filePath": "src/lib/stripe/persistence-result.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/stripe/persistence-result.ts:assertPersistenceResult",
+      "name": "assertPersistenceResult",
+      "type": "Function",
+      "filePath": "src/lib/stripe/persistence-result.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/lib/stripe/webhook-ledger.test.ts:event",
+      "name": "event",
+      "type": "Const",
+      "filePath": "src/lib/stripe/webhook-ledger.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/stripe/webhook-ledger.test.ts:clientWith",
+      "name": "clientWith",
+      "type": "Function",
+      "filePath": "src/lib/stripe/webhook-ledger.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/stripe/webhook-ledger.test.ts:clientWith.calls@14:4",
+      "name": "calls",
+      "type": "Property",
+      "filePath": "src/lib/stripe/webhook-ledger.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:src/lib/stripe/webhook-ledger.test.ts:clientWith.rpc@15:4#2",
+      "name": "rpc",
+      "type": "Method",
+      "filePath": "src/lib/stripe/webhook-ledger.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "TypeAlias:src/lib/stripe/webhook-ledger.ts:RpcResult",
+      "name": "RpcResult",
+      "type": "TypeAlias",
+      "filePath": "src/lib/stripe/webhook-ledger.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:src/lib/stripe/webhook-ledger.ts:LedgerClient.rpc#2",
+      "name": "rpc",
+      "type": "Method",
+      "filePath": "src/lib/stripe/webhook-ledger.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "TypeAlias:src/lib/stripe/webhook-ledger.ts:LedgerClient",
+      "name": "LedgerClient",
+      "type": "TypeAlias",
+      "filePath": "src/lib/stripe/webhook-ledger.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "TypeAlias:src/lib/stripe/webhook-ledger.ts:ClaimState",
+      "name": "ClaimState",
+      "type": "TypeAlias",
+      "filePath": "src/lib/stripe/webhook-ledger.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/lib/stripe/webhook-ledger.ts:SUPPORTED_EVENT_TYPES",
+      "name": "SUPPORTED_EVENT_TYPES",
+      "type": "Const",
+      "filePath": "src/lib/stripe/webhook-ledger.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/stripe/webhook-ledger.ts:isSupportedStripeEvent",
+      "name": "isSupportedStripeEvent",
+      "type": "Function",
+      "filePath": "src/lib/stripe/webhook-ledger.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Class:src/lib/stripe/webhook-ledger.ts:StripeWebhookClaimError",
+      "name": "StripeWebhookClaimError",
+      "type": "Class",
+      "filePath": "src/lib/stripe/webhook-ledger.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/stripe/webhook-ledger.ts:StripeWebhookClaimError.state",
+      "name": "state",
+      "type": "Property",
+      "filePath": "src/lib/stripe/webhook-ledger.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:src/lib/stripe/webhook-ledger.ts:StripeWebhookClaimError.constructor#1",
+      "name": "constructor",
+      "type": "Method",
+      "filePath": "src/lib/stripe/webhook-ledger.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/stripe/webhook-ledger.ts:objectId",
+      "name": "objectId",
+      "type": "Function",
+      "filePath": "src/lib/stripe/webhook-ledger.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/stripe/webhook-ledger.ts:withStripeWebhookClaim",
+      "name": "withStripeWebhookClaim",
+      "type": "Function",
+      "filePath": "src/lib/stripe/webhook-ledger.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/trading/strategy-research.test.ts:fn@87:73.confidence@88:46",
+      "name": "confidence",
+      "type": "Property",
+      "filePath": "src/lib/trading/strategy-research.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/trading/strategy-research.test.ts:fn@87:73.direction@88:19",
+      "name": "direction",
+      "type": "Property",
+      "filePath": "src/lib/trading/strategy-research.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/trading/strategy-research.test.ts:fn@87:73.reason@88:104",
+      "name": "reason",
+      "type": "Property",
+      "filePath": "src/lib/trading/strategy-research.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/trading/strategy-research.test.ts:fn@87:73.score@88:63",
+      "name": "score",
+      "type": "Property",
+      "filePath": "src/lib/trading/strategy-research.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/trading/strategy-research.test.ts:fn@87:73.sources@88:75",
+      "name": "sources",
+      "type": "Property",
+      "filePath": "src/lib/trading/strategy-research.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/trading/strategy-research.test.ts:fn@87:73.correlation_lookback@89:28",
+      "name": "correlation_lookback",
+      "type": "Property",
+      "filePath": "src/lib/trading/strategy-research.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/trading/strategy-research.test.ts:fn@87:73.max_absolute_correlation@89:53",
+      "name": "max_absolute_correlation",
+      "type": "Property",
+      "filePath": "src/lib/trading/strategy-research.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/trading/strategy-research.test.ts:fn@87:73.max_simultaneous_markets@90:4",
+      "name": "max_simultaneous_markets",
+      "type": "Property",
+      "filePath": "src/lib/trading/strategy-research.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/trading/strategy-research.test.ts:fn@87:73.minimum_consensus@90:33",
+      "name": "minimum_consensus",
+      "type": "Property",
+      "filePath": "src/lib/trading/strategy-research.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/trading/strategy-research.ts:diversificationRejection",
+      "name": "diversificationRejection",
+      "type": "Function",
+      "filePath": "src/lib/trading/strategy-research.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/trading/strategy-research.ts:selectDiversifiedSignals",
+      "name": "selectDiversifiedSignals",
+      "type": "Function",
+      "filePath": "src/lib/trading/strategy-research.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/trading/strategy-validation.ts:adjustedTrades",
+      "name": "adjustedTrades",
+      "type": "Function",
+      "filePath": "src/lib/trading/strategy-validation.ts",
+      "change_type": "touched"
+    }
+  ],
+  "affected_processes": [
+    {
+      "id": "proc_95_post",
+      "name": "POST → Rpc",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "POST",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_149_handlecheckoutcomple",
+      "name": "HandleCheckoutCompleted → IsMidasStripeObject",
+      "process_type": "intra_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "handleCheckoutCompleted",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_150_handlecheckoutcomple",
+      "name": "HandleCheckoutCompleted → StripeObjectId",
+      "process_type": "intra_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "handleCheckoutCompleted",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_178_post",
+      "name": "POST → ServiceRpc",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "POST",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_179_post",
+      "name": "POST → UserRpc",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "POST",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_322_handlecheckoutcomple",
+      "name": "HandleCheckoutCompleted → From",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "handleCheckoutCompleted",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_326_handlecheckoutcomple",
+      "name": "HandleCheckoutCompleted → From",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "handleCheckoutCompleted",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_422_post",
+      "name": "POST → Getter",
+      "process_type": "cross_community",
+      "step_count": 6,
+      "changed_steps": [
+        {
+          "symbol": "POST",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_423_post",
+      "name": "POST → GetSupabaseStorageKey",
+      "process_type": "cross_community",
+      "step_count": 6,
+      "changed_steps": [
+        {
+          "symbol": "POST",
+          "step": 1
+        }
+      ]
+    }
+  ]
+}

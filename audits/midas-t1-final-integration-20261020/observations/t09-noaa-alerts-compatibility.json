@@ -1,0 +1,48 @@
+{
+  "source": "noaa-alerts",
+  "status": "BLOCKED_SCHEMA_MISMATCH",
+  "providerUsed": false,
+  "t02": "3b48348cca8daf0137448fe46415851cce89661f",
+  "t09": "9438a7e1443edd67528f57497136778516793493",
+  "diagnostics": [
+    {
+      "keyword": "additionalProperties",
+      "dataPath": "/events/0",
+      "schemaPath": "#/properties/events/items/additionalProperties",
+      "params": {
+        "additionalProperty": "effective_at"
+      },
+      "message": "should NOT have additional properties"
+    },
+    {
+      "keyword": "additionalProperties",
+      "dataPath": "/events/0",
+      "schemaPath": "#/properties/events/items/additionalProperties",
+      "params": {
+        "additionalProperty": "expires_at"
+      },
+      "message": "should NOT have additional properties"
+    },
+    {
+      "keyword": "additionalProperties",
+      "dataPath": "/events/0",
+      "schemaPath": "#/properties/events/items/additionalProperties",
+      "params": {
+        "additionalProperty": "modified_at"
+      },
+      "message": "should NOT have additional properties"
+    },
+    {
+      "keyword": "enum",
+      "dataPath": "/events/0/confidence/basis",
+      "schemaPath": "#/properties/events/items/properties/confidence/properties/basis/enum",
+      "params": {
+        "allowedValues": [
+          "source_asserted",
+          "uncalibrated"
+        ]
+      },
+      "message": "should be equal to one of the allowed values"
+    }
+  ]
+}

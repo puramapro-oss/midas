@@ -1,0 +1,242 @@
+{
+  "recordedAt": "2026-10-20T20:46:36.530Z",
+  "indexNotRebuilt": true,
+  "results": [
+    {
+      "target": "selectDiversifiedSignals",
+      "file_path": "src/lib/trading/strategy-research.ts",
+      "impact": {
+        "error": "Target 'selectDiversifiedSignals' not found",
+        "target": {
+          "name": "selectDiversifiedSignals"
+        },
+        "direction": "upstream",
+        "impactedCount": null,
+        "risk": "UNKNOWN"
+      }
+    },
+    {
+      "target": "adjustedTrades",
+      "file_path": "src/lib/trading/strategy-validation.ts",
+      "impact": {
+        "error": "Target 'adjustedTrades' not found",
+        "target": {
+          "name": "adjustedTrades"
+        },
+        "direction": "upstream",
+        "impactedCount": null,
+        "risk": "UNKNOWN"
+      }
+    },
+    {
+      "target": "observationUsabilityReasons",
+      "file_path": "src/lib/intelligence/world/osiris-safety.ts",
+      "impact": {
+        "error": "Target 'observationUsabilityReasons' not found",
+        "target": {
+          "name": "observationUsabilityReasons"
+        },
+        "direction": "upstream",
+        "impactedCount": null,
+        "risk": "UNKNOWN"
+      }
+    },
+    {
+      "target": "compileWorldIntelligence",
+      "file_path": "src/lib/intelligence/world/world-intelligence.ts",
+      "impact": {
+        "error": "Target 'compileWorldIntelligence' not found",
+        "target": {
+          "name": "compileWorldIntelligence"
+        },
+        "direction": "upstream",
+        "impactedCount": null,
+        "risk": "UNKNOWN"
+      }
+    }
+  ],
+  "query": {
+    "processes": [
+      {
+        "id": "proc_229_post",
+        "summary": "POST → CreateServiceClient",
+        "priority": 0.08,
+        "symbol_count": 1,
+        "process_type": "cross_community",
+        "step_count": 3
+      },
+      {
+        "id": "proc_67_post",
+        "summary": "POST → ValidateOperationId",
+        "priority": 0.08,
+        "symbol_count": 1,
+        "process_type": "intra_community",
+        "step_count": 4
+      },
+      {
+        "id": "proc_93_post",
+        "summary": "POST → PaperFailure",
+        "priority": 0.08,
+        "symbol_count": 1,
+        "process_type": "intra_community",
+        "step_count": 3
+      }
+    ],
+    "process_symbols": [
+      {
+        "id": "Function:src/lib/trading/paper-manual.ts:executeManualPaperTrade",
+        "name": "executeManualPaperTrade",
+        "filePath": "src/lib/trading/paper-manual.ts",
+        "startLine": 19,
+        "endLine": 66,
+        "module": "Trading",
+        "process_id": "proc_229_post",
+        "step_index": 2
+      }
+    ],
+    "definitions": [
+      {
+        "id": "Const:audits/midas-t1-blocker-resolution-20261020/calendar/t04-differential.test.mjs:owner",
+        "name": "owner",
+        "filePath": "audits/midas-t1-blocker-resolution-20261020/calendar/t04-differential.test.mjs",
+        "startLine": 10,
+        "endLine": 10
+      },
+      {
+        "id": "Const:audits/midas-t1-blocker-resolution-20261020/calendar/t04-differential.test.mjs:paths",
+        "name": "paths",
+        "filePath": "audits/midas-t1-blocker-resolution-20261020/calendar/t04-differential.test.mjs",
+        "startLine": 12,
+        "endLine": 12
+      },
+      {
+        "id": "File:audits/midas-t1-blocker-resolution-20261020/calendar/t04-differential.test.mjs",
+        "name": "t04-differential.test.mjs",
+        "filePath": "audits/midas-t1-blocker-resolution-20261020/calendar/t04-differential.test.mjs"
+      },
+      {
+        "id": "Const:audits/midas-t1-blocker-resolution-20261020/calendar/check-type-compatibility.mjs:t04",
+        "name": "t04",
+        "filePath": "audits/midas-t1-blocker-resolution-20261020/calendar/check-type-compatibility.mjs",
+        "startLine": 7,
+        "endLine": 7
+      },
+      {
+        "id": "Const:audits/midas-t1-blocker-resolution-20261020/calendar/check-type-compatibility.mjs:source",
+        "name": "source",
+        "filePath": "audits/midas-t1-blocker-resolution-20261020/calendar/check-type-compatibility.mjs",
+        "startLine": 9,
+        "endLine": 19
+      },
+      {
+        "id": "File:audits/midas-t1-blocker-resolution-20261020/calendar/check-type-compatibility.mjs",
+        "name": "check-type-compatibility.mjs",
+        "filePath": "audits/midas-t1-blocker-resolution-20261020/calendar/check-type-compatibility.mjs"
+      },
+      {
+        "id": "File:audits/midas-t1-blocker-resolution-20261020/calendar/README.md",
+        "name": "README.md",
+        "filePath": "audits/midas-t1-blocker-resolution-20261020/calendar/README.md"
+      },
+      {
+        "id": "Interface:src/types/trading.ts:PortfolioImpact",
+        "name": "PortfolioImpact",
+        "filePath": "src/types/trading.ts",
+        "startLine": 180,
+        "endLine": 186
+      },
+      {
+        "id": "Property:src/types/trading.ts:PortfolioImpact.diversification_score",
+        "name": "diversification_score",
+        "filePath": "src/types/trading.ts",
+        "startLine": 184,
+        "endLine": 184
+      },
+      {
+        "id": "Property:src/types/trading.ts:PaperTradingConfig.strategies",
+        "name": "strategies",
+        "filePath": "src/types/trading.ts",
+        "startLine": 264,
+        "endLine": 264
+      },
+      {
+        "id": "Function:audits/midas-t4-20261012/positive-backtest-c6d1764/blob-probe.mjs:observed",
+        "name": "observed",
+        "filePath": "audits/midas-t4-20261012/positive-backtest-c6d1764/blob-probe.mjs",
+        "startLine": 129,
+        "endLine": 140
+      },
+      {
+        "id": "Const:audits/midas-t4-20261012/positive-backtest-c6d1764/blob-probe.mjs:future",
+        "name": "future",
+        "filePath": "audits/midas-t4-20261012/positive-backtest-c6d1764/blob-probe.mjs",
+        "startLine": 143,
+        "endLine": 143
+      },
+      {
+        "id": "File:audits/midas-t4-20261012/positive-backtest-c6d1764/blob-probe.mjs",
+        "name": "blob-probe.mjs",
+        "filePath": "audits/midas-t4-20261012/positive-backtest-c6d1764/blob-probe.mjs"
+      },
+      {
+        "id": "File:audits/midas-t1-blocker-resolution-20261020/calendar/t04-differential.tap",
+        "name": "t04-differential.tap",
+        "filePath": "audits/midas-t1-blocker-resolution-20261020/calendar/t04-differential.tap"
+      },
+      {
+        "id": "File:audits/midas-t1-blocker-resolution-20261020/calendar/source-pins.json",
+        "name": "source-pins.json",
+        "filePath": "audits/midas-t1-blocker-resolution-20261020/calendar/source-pins.json"
+      },
+      {
+        "id": "Const:src/lib/live-execution/reconciliation.ts:observing",
+        "name": "observing",
+        "filePath": "src/lib/live-execution/reconciliation.ts",
+        "startLine": 11,
+        "endLine": 11
+      },
+      {
+        "id": "Const:src/lib/live-execution/reconciliation.ts:OBSERVATION_BATCH_BUDGET_MS",
+        "name": "OBSERVATION_BATCH_BUDGET_MS",
+        "filePath": "src/lib/live-execution/reconciliation.ts",
+        "startLine": 12,
+        "endLine": 12
+      },
+      {
+        "id": "Function:src/lib/live-execution/reconciliation.ts:reconcilePendingLiveIntents",
+        "name": "reconcilePendingLiveIntents",
+        "filePath": "src/lib/live-execution/reconciliation.ts",
+        "startLine": 14,
+        "endLine": 21,
+        "module": "Live-execution"
+      },
+      {
+        "id": "File:audits/midas-t1-global-finalization-20261020/execution/remaining-contracts-evidence.json",
+        "name": "remaining-contracts-evidence.json",
+        "filePath": "audits/midas-t1-global-finalization-20261020/execution/remaining-contracts-evidence.json"
+      },
+      {
+        "id": "Function:audits/midas-t3-20261012/pm-faults-626a02c/cases.mjs:recoveryCase",
+        "name": "recoveryCase",
+        "filePath": "audits/midas-t3-20261012/pm-faults-626a02c/cases.mjs",
+        "startLine": 153,
+        "endLine": 219,
+        "module": "Pm-faults-626a02c"
+      }
+    ],
+    "timing": {
+      "vector": 1.6,
+      "bm25": 183.7,
+      "merge": 0.1,
+      "symbol_lookup": 12.7,
+      "ranking": 0,
+      "formatting": 0,
+      "wall": 197.3
+    },
+    "staleness": {
+      "status": "behind",
+      "commitsBehind": 11,
+      "hint": "⚠️ Index is 11 commits behind HEAD. Run analyze tool to update."
+    }
+  }
+}

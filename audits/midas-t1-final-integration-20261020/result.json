@@ -1,0 +1,91 @@
+{
+  "checked_at": "2026-10-20T21:03:15.062419+00:00",
+  "overall": "BLOCKED",
+  "production_ready": false,
+  "candidate": "ec8f1526d9c0a4673dc6836bd8135b24aa3348c3",
+  "image": "sha256:8a67b8de49baab1887cb7d0b58ca2bf14f1f7d7e98e577e982a61bf6e67c524c",
+  "digest_kind": "docker_image_config_id",
+  "production": "f630067fcbf7a4e51aa8a111da992094e26216e5",
+  "image_built": true,
+  "deployed": false,
+  "migrations_applied_ovh": false,
+  "gates": {
+    "owner_receptions": "PASS_LOCAL",
+    "typescript": "PASS",
+    "lint": "PASS",
+    "unit": {
+      "pass": 1091,
+      "fail": 0,
+      "skip": 1,
+      "skip_reason": "PG_TEST_DSN absent"
+    },
+    "vitest": {
+      "pass": 510,
+      "fail": 0
+    },
+    "sql_stripe_isolated": {
+      "pass": 18,
+      "engine": "PGlite",
+      "native_crash_concurrency": false
+    },
+    "local_build": "PASS_184_PAGES_SYNTHETIC_CONFIGURATION",
+    "ovh_build": "PASS",
+    "image_offline": "PASS",
+    "backup_encryption_offsite": "PASS",
+    "production_https": "PASS",
+    "production_services": "PASS_4_HEALTHY_ZERO_RESTARTS",
+    "rollback_pre_ledger": "FAIL_REDISPATCH_COMPLETED_EVENT",
+    "rollback_ledger_aware": "BLOCKED_IMAGE_NATIVE_QUALIFICATION",
+    "deployment_ack": "BLOCKED_NO_ACK_FOR_THIS_SHA_AND_DIGEST",
+    "gitnexus_delta": "HIGH_39_FILES_9_PROCESSES",
+    "gitnexus_main": "CRITICAL_HISTORICAL"
+  },
+  "owners": {
+    "T04": "4b2cede4d7922a48d2068f28720a0e3db1aad37e",
+    "T05": "4adf7c5a793b8beabf133c75a3af14aca3222d5e",
+    "T06": "6a344f7975d45bba593c211232b2918d21f44c0f",
+    "T08": "efef067c8f1108f06c198e444b340c4411a41d7a",
+    "T07": "NO_PRODUCT_DELTA_REUSED"
+  },
+  "disk": {
+    "before_build": 11700731904,
+    "after_build": 10599219200,
+    "after_checks": 10599284736,
+    "reserve": 8589934592,
+    "second_full_build_required_free": 10970698665,
+    "second_full_build_deficit": 371413929,
+    "deletions_this_mission": 0
+  },
+  "guards": {
+    "LIVE_TRADING_ENABLED": false,
+    "D2": "A",
+    "NIYAMA": "DENIED",
+    "global_halt": true,
+    "personal_halts_unchanged": true,
+    "limits_unchanged": true,
+    "consents": {
+      "kraken": "pending",
+      "metaapi": "pending"
+    }
+  },
+  "external_orders": 0,
+  "external_payments": 0,
+  "new_keys": 0,
+  "shared_app_changes": 0,
+  "read_only_metaapi": {
+    "authentication": "PASS",
+    "calculateMargin": "PASS",
+    "quote": "PASS_AT_MEASUREMENT_ONLY",
+    "live_order_protection": "NOT_QUALIFIED"
+  },
+  "remaining": [
+    "Qualified ledger-aware fallback image and native database concurrency/crash tests",
+    "FINAL16 exact UTC migration/deployment approval",
+    "T09 strict T02 contract adaptation",
+    "IAO/SMARANA governed artifact and verified inference",
+    "Complete orders/reconciliation observability inputs",
+    "Distinct MT4 demo qualification and Kraken protection policy",
+    "Legitimate financial approval and explicit first real order authorization"
+  ],
+  "evidence": "README.md"
+}

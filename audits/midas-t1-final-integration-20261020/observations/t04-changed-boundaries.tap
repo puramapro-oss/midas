@@ -1,0 +1,94 @@
+TAP version 13
+# (node:95594) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t04-world-intelligence-20261020/src/lib/intelligence/world/contracts.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t04-world-intelligence-20261020/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: RESOLVED T04-D1: semantically identical conflicting polarity must be retained or rejected
+ok 1 - RESOLVED T04-D1: semantically identical conflicting polarity must be retained or rejected
+  ---
+  duration_ms: 14.4765
+  type: 'test'
+  ...
+# Subtest: RESOLVED T04-D2: semantic deduplication must not discard a changed blocking event
+ok 2 - RESOLVED T04-D2: semantic deduplication must not discard a changed blocking event
+  ---
+  duration_ms: 0.679666
+  type: 'test'
+  ...
+# Subtest: RESOLVED T04-D3: synthetic source must not project into usable reviewed real evidence
+ok 3 - RESOLVED T04-D3: synthetic source must not project into usable reviewed real evidence
+  ---
+  duration_ms: 0.512291
+  type: 'test'
+  ...
+# Subtest: RESOLVED T04-D4: expired source alert must not project into currently usable observation
+ok 4 - RESOLVED T04-D4: expired source alert must not project into currently usable observation
+  ---
+  duration_ms: 0.142292
+  type: 'test'
+  ...
+# Subtest: RESOLVED T04-D5: event blocking marker must be a mandatory strict boolean at runtime boundary
+ok 5 - RESOLVED T04-D5: event blocking marker must be a mandatory strict boolean at runtime boundary
+  ---
+  duration_ms: 0.22675
+  type: 'test'
+  ...
+# Subtest: DELTA T04-D6: future modification metadata cannot qualify as current reviewed evidence
+not ok 6 - DELTA T04-D6: future modification metadata cannot qualify as current reviewed evidence
+  ---
+  duration_ms: 0.364833
+  type: 'test'
+  location: '/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs:138:1'
+  failureType: 'testCodeFailure'
+  error: 'Future modified_at beyond both reception and policy.now was admitted usable=true'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs:144:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    node:internal/test_runner/test:1305:31
+    node:internal/process/task_queues:151:7
+    AsyncResource.runInAsyncScope (node:async_hooks:227:14)
+    AsyncResource.runMicrotask (node:internal/process/task_queues:148:8)
+  ...
+# Subtest: DELTA T04-D7: new metadata must not freeze the caller input
+not ok 7 - DELTA T04-D7: new metadata must not freeze the caller input
+  ---
+  duration_ms: 0.262792
+  type: 'test'
+  location: '/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs:148:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Returned report recursively freezes shared source.observation from caller input
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t1-final-integration-20261020/observations/t04-changed-boundaries.test.mjs:153:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 5
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 220.571375

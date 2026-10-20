@@ -1,0 +1,45 @@
+{
+  "status": "PASS_LOCAL_SOURCE_PATCH_ONLY",
+  "at": "2026-10-20T20:59:19.102937+00:00",
+  "candidate": "ec8f1526d9c0a4673dc6836bd8135b24aa3348c3",
+  "base": "2f604d31cf6039a602da022ebc089adb30e04082",
+  "private_index": "/var/folders/92/_vfyprhx7b9dk6tbbv83yhnc0000gn/T/midas-t1-ledger-private-index-mrz5jxnf/index",
+  "fallback_source_tree": "d7f78a5c79d415a764471bb22f1794a4382d8fe4",
+  "patch_sha256": "247315f213a85184c146fddb27430f82061de3053ea9b4b7cb6ba074f26f606e",
+  "exact_ledger_paths": 12,
+  "dependencies": [
+    {
+      "path": "src/lib/stripe/helpers.ts",
+      "sha256": "f367f272d4b28687212205a6a058422b7d1745e40dbdd539c43ad7e4c5e8adea",
+      "identical_base_candidate": true
+    },
+    {
+      "path": "src/lib/stripe/event-scope.ts",
+      "sha256": "6634fce5dd52df1fae86c56763eab8e8ac8894084796682edb13c36ff6e581d3",
+      "identical_base_candidate": true
+    },
+    {
+      "path": "src/lib/stripe/plans.ts",
+      "sha256": "10a7ee358804343976d9744dfd0463860cec3510e102d3cd7e55270967457eb1",
+      "identical_base_candidate": true
+    },
+    {
+      "path": "src/lib/stripe/subscription-owner.ts",
+      "sha256": "45a54c2edd04fba8163644bc45ac598e72248ad913656c8b6ee9a9d66f10ec04",
+      "identical_base_candidate": true
+    },
+    {
+      "path": "src/app/api/stripe/webhook/handlers-subscription.ts",
+      "sha256": "6e2cb7ab8885e8b5eb8670d5e7237730385df260632146752659b14f9892e7a5",
+      "identical_base_candidate": true
+    },
+    {
+      "path": "src/lib/stripe/connect.ts",
+      "sha256": "c3018d2276738ffff4573f06ab7428581e9261dc0074846ee00959e7648a1c12",
+      "identical_base_candidate": true
+    }
+  ],
+  "image_built": false,
+  "native_concurrency_qualified": false,
+  "operational_rollback_qualified": false
+}

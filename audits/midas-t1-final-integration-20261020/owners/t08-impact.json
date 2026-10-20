@@ -1,0 +1,1582 @@
+[
+  {
+    "args": {
+      "repo": "midas-t1-metaapi-20261020",
+      "target": "POST",
+      "file_path": "src/app/api/stripe/checkout/route.ts",
+      "direction": "upstream"
+    },
+    "result": {
+      "target": {
+        "id": "Function:src/app/api/stripe/checkout/route.ts:POST",
+        "name": "POST",
+        "type": "Function",
+        "filePath": "src/app/api/stripe/checkout/route.ts"
+      },
+      "direction": "upstream",
+      "impactedCount": 0,
+      "risk": "UNKNOWN",
+      "riskSharedAxes": "UNKNOWN",
+      "riskScale": {
+        "comparableAcrossKinds": true,
+        "unusedAxes": []
+      },
+      "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe.",
+      "epistemic": "lower-bound",
+      "boundaries": [
+        "4 call sites invoking `POST` were dropped at index time because the receiver's type could not be established (e.g. an unresolved constructor, factory or chained expression). Those callers are absent from this result — actual impact may be higher."
+      ],
+      "causes": {
+        "scopeExtractionFiles": 0,
+        "receiverTyping": 4,
+        "dispatchBoundary": 0,
+        "externalBoundary": 0,
+        "undecidedSatisfaction": 0,
+        "callableValueReferences": 0
+      },
+      "summary": {
+        "direct": 0,
+        "processes_affected": 0,
+        "modules_affected": 0
+      },
+      "byDepthCounts": {},
+      "affected_processes": [],
+      "affected_modules": [],
+      "byDepth": {},
+      "staleness": {
+        "status": "behind",
+        "commitsBehind": 11,
+        "hint": "⚠️ Index is 11 commits behind HEAD. Run analyze tool to update."
+      }
+    }
+  },
+  {
+    "args": {
+      "repo": "midas-t1-metaapi-20261020",
+      "target": "POST",
+      "file_path": "src/app/api/stripe/webhook/route.ts",
+      "direction": "upstream"
+    },
+    "result": {
+      "target": {
+        "id": "Function:src/app/api/stripe/webhook/route.ts:POST",
+        "name": "POST",
+        "type": "Function",
+        "filePath": "src/app/api/stripe/webhook/route.ts"
+      },
+      "direction": "upstream",
+      "impactedCount": 0,
+      "risk": "UNKNOWN",
+      "riskSharedAxes": "UNKNOWN",
+      "riskScale": {
+        "comparableAcrossKinds": true,
+        "unusedAxes": []
+      },
+      "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe.",
+      "epistemic": "lower-bound",
+      "boundaries": [
+        "4 call sites invoking `POST` were dropped at index time because the receiver's type could not be established (e.g. an unresolved constructor, factory or chained expression). Those callers are absent from this result — actual impact may be higher."
+      ],
+      "causes": {
+        "scopeExtractionFiles": 0,
+        "receiverTyping": 4,
+        "dispatchBoundary": 0,
+        "externalBoundary": 0,
+        "undecidedSatisfaction": 0,
+        "callableValueReferences": 0
+      },
+      "summary": {
+        "direct": 0,
+        "processes_affected": 0,
+        "modules_affected": 0
+      },
+      "byDepthCounts": {},
+      "affected_processes": [],
+      "affected_modules": [],
+      "byDepth": {},
+      "staleness": {
+        "status": "behind",
+        "commitsBehind": 11,
+        "hint": "⚠️ Index is 11 commits behind HEAD. Run analyze tool to update."
+      }
+    }
+  },
+  {
+    "args": {
+      "repo": "midas-t1-metaapi-20261020",
+      "target": "POST",
+      "file_path": "src/app/api/internal/stripe-fulfillment/route.ts",
+      "direction": "upstream"
+    },
+    "result": {
+      "target": {
+        "id": "Function:src/app/api/internal/stripe-fulfillment/route.ts:POST",
+        "name": "POST",
+        "type": "Function",
+        "filePath": "src/app/api/internal/stripe-fulfillment/route.ts"
+      },
+      "direction": "upstream",
+      "impactedCount": 0,
+      "risk": "UNKNOWN",
+      "riskSharedAxes": "UNKNOWN",
+      "riskScale": {
+        "comparableAcrossKinds": true,
+        "unusedAxes": []
+      },
+      "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe.",
+      "epistemic": "lower-bound",
+      "boundaries": [
+        "4 call sites invoking `POST` were dropped at index time because the receiver's type could not be established (e.g. an unresolved constructor, factory or chained expression). Those callers are absent from this result — actual impact may be higher."
+      ],
+      "causes": {
+        "scopeExtractionFiles": 0,
+        "receiverTyping": 4,
+        "dispatchBoundary": 0,
+        "externalBoundary": 0,
+        "undecidedSatisfaction": 0,
+        "callableValueReferences": 0
+      },
+      "summary": {
+        "direct": 0,
+        "processes_affected": 0,
+        "modules_affected": 0
+      },
+      "byDepthCounts": {},
+      "affected_processes": [],
+      "affected_modules": [],
+      "byDepth": {},
+      "staleness": {
+        "status": "behind",
+        "commitsBehind": 11,
+        "hint": "⚠️ Index is 11 commits behind HEAD. Run analyze tool to update."
+      }
+    }
+  },
+  {
+    "args": {
+      "repo": "midas-t1-metaapi-20261020",
+      "target": "handleCheckoutCompleted",
+      "file_path": "src/app/api/stripe/webhook/handlers-payment.ts",
+      "direction": "upstream"
+    },
+    "result": {
+      "target": {
+        "id": "Function:src/app/api/stripe/webhook/handlers-payment.ts:handleCheckoutCompleted",
+        "name": "handleCheckoutCompleted",
+        "type": "Function",
+        "filePath": "src/app/api/stripe/webhook/handlers-payment.ts"
+      },
+      "direction": "upstream",
+      "impactedCount": 1,
+      "risk": "LOW",
+      "riskSharedAxes": "LOW",
+      "riskScale": {
+        "comparableAcrossKinds": true,
+        "unusedAxes": []
+      },
+      "epistemic": "exact",
+      "summary": {
+        "direct": 1,
+        "processes_affected": 1,
+        "modules_affected": 1
+      },
+      "byDepthCounts": {
+        "1": 1
+      },
+      "affected_processes": [
+        {
+          "name": "POST",
+          "type": "Function",
+          "filePath": "src/app/api/stripe/webhook/route.ts",
+          "affected_process_count": 5,
+          "total_hits": 5,
+          "earliest_broken_step": 1
+        }
+      ],
+      "affected_modules": [
+        {
+          "name": "Webhook",
+          "hits": 1,
+          "impact": "direct"
+        }
+      ],
+      "byDepth": {
+        "1": [
+          {
+            "depth": 1,
+            "id": "Function:src/app/api/stripe/webhook/route.ts:POST",
+            "name": "POST",
+            "filePath": "src/app/api/stripe/webhook/route.ts",
+            "relationType": "CALLS",
+            "confidence": 0.85,
+            "processes": [
+              {
+                "id": "proc_152_post",
+                "label": "POST → IsPaidActiveCheckout",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_141_post",
+                "label": "POST → IsMidasStripeObject",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_142_post",
+                "label": "POST → StripeObjectId",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_278_post",
+                "label": "POST → From",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_274_post",
+                "label": "POST → From",
+                "processType": "cross_community",
+                "step": 1
+              }
+            ]
+          }
+        ]
+      },
+      "staleness": {
+        "status": "behind",
+        "commitsBehind": 11,
+        "hint": "⚠️ Index is 11 commits behind HEAD. Run analyze tool to update."
+      }
+    }
+  },
+  {
+    "args": {
+      "repo": "midas-t1-metaapi-20261020",
+      "target": "handleInvoicePaid",
+      "file_path": "src/app/api/stripe/webhook/handlers-payment.ts",
+      "direction": "upstream"
+    },
+    "result": {
+      "target": {
+        "id": "Function:src/app/api/stripe/webhook/handlers-payment.ts:handleInvoicePaid",
+        "name": "handleInvoicePaid",
+        "type": "Function",
+        "filePath": "src/app/api/stripe/webhook/handlers-payment.ts"
+      },
+      "direction": "upstream",
+      "impactedCount": 2,
+      "risk": "LOW",
+      "riskSharedAxes": "LOW",
+      "riskScale": {
+        "comparableAcrossKinds": true,
+        "unusedAxes": []
+      },
+      "epistemic": "exact",
+      "summary": {
+        "direct": 2,
+        "processes_affected": 2,
+        "modules_affected": 1
+      },
+      "byDepthCounts": {
+        "1": 2
+      },
+      "affected_processes": [
+        {
+          "name": "POST",
+          "type": "Function",
+          "filePath": "src/app/api/internal/stripe-fulfillment/route.ts",
+          "affected_process_count": 5,
+          "total_hits": 5,
+          "earliest_broken_step": 1
+        },
+        {
+          "name": "POST",
+          "type": "Function",
+          "filePath": "src/app/api/stripe/webhook/route.ts",
+          "affected_process_count": 5,
+          "total_hits": 5,
+          "earliest_broken_step": 1
+        }
+      ],
+      "affected_modules": [
+        {
+          "name": "Webhook",
+          "hits": 2,
+          "impact": "direct"
+        }
+      ],
+      "byDepth": {
+        "1": [
+          {
+            "depth": 1,
+            "id": "Function:src/app/api/internal/stripe-fulfillment/route.ts:POST",
+            "name": "POST",
+            "filePath": "src/app/api/internal/stripe-fulfillment/route.ts",
+            "relationType": "CALLS",
+            "confidence": 0.85,
+            "processes": [
+              {
+                "id": "proc_60_post",
+                "label": "POST → IsMidasStripeObject",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_255_post",
+                "label": "POST → From",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_61_post",
+                "label": "POST → StripeObjectId",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_90_post",
+                "label": "POST → IsPaidActiveCheckout",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_264_post",
+                "label": "POST → From",
+                "processType": "cross_community",
+                "step": 1
+              }
+            ]
+          },
+          {
+            "depth": 1,
+            "id": "Function:src/app/api/stripe/webhook/route.ts:POST",
+            "name": "POST",
+            "filePath": "src/app/api/stripe/webhook/route.ts",
+            "relationType": "CALLS",
+            "confidence": 0.85,
+            "processes": [
+              {
+                "id": "proc_142_post",
+                "label": "POST → StripeObjectId",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_278_post",
+                "label": "POST → From",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_152_post",
+                "label": "POST → IsPaidActiveCheckout",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_274_post",
+                "label": "POST → From",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_141_post",
+                "label": "POST → IsMidasStripeObject",
+                "processType": "cross_community",
+                "step": 1
+              }
+            ]
+          }
+        ]
+      },
+      "staleness": {
+        "status": "behind",
+        "commitsBehind": 11,
+        "hint": "⚠️ Index is 11 commits behind HEAD. Run analyze tool to update."
+      }
+    }
+  },
+  {
+    "args": {
+      "repo": "midas-t1-metaapi-20261020",
+      "target": "handleInvoicePaymentFailed",
+      "file_path": "src/app/api/stripe/webhook/handlers-payment.ts",
+      "direction": "upstream"
+    },
+    "result": {
+      "target": {
+        "id": "Function:src/app/api/stripe/webhook/handlers-payment.ts:handleInvoicePaymentFailed",
+        "name": "handleInvoicePaymentFailed",
+        "type": "Function",
+        "filePath": "src/app/api/stripe/webhook/handlers-payment.ts"
+      },
+      "direction": "upstream",
+      "impactedCount": 2,
+      "risk": "LOW",
+      "riskSharedAxes": "LOW",
+      "riskScale": {
+        "comparableAcrossKinds": true,
+        "unusedAxes": []
+      },
+      "epistemic": "exact",
+      "summary": {
+        "direct": 2,
+        "processes_affected": 2,
+        "modules_affected": 1
+      },
+      "byDepthCounts": {
+        "1": 2
+      },
+      "affected_processes": [
+        {
+          "name": "POST",
+          "type": "Function",
+          "filePath": "src/app/api/internal/stripe-fulfillment/route.ts",
+          "affected_process_count": 5,
+          "total_hits": 5,
+          "earliest_broken_step": 1
+        },
+        {
+          "name": "POST",
+          "type": "Function",
+          "filePath": "src/app/api/stripe/webhook/route.ts",
+          "affected_process_count": 5,
+          "total_hits": 5,
+          "earliest_broken_step": 1
+        }
+      ],
+      "affected_modules": [
+        {
+          "name": "Webhook",
+          "hits": 2,
+          "impact": "direct"
+        }
+      ],
+      "byDepth": {
+        "1": [
+          {
+            "depth": 1,
+            "id": "Function:src/app/api/internal/stripe-fulfillment/route.ts:POST",
+            "name": "POST",
+            "filePath": "src/app/api/internal/stripe-fulfillment/route.ts",
+            "relationType": "CALLS",
+            "confidence": 0.85,
+            "processes": [
+              {
+                "id": "proc_60_post",
+                "label": "POST → IsMidasStripeObject",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_255_post",
+                "label": "POST → From",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_61_post",
+                "label": "POST → StripeObjectId",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_90_post",
+                "label": "POST → IsPaidActiveCheckout",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_264_post",
+                "label": "POST → From",
+                "processType": "cross_community",
+                "step": 1
+              }
+            ]
+          },
+          {
+            "depth": 1,
+            "id": "Function:src/app/api/stripe/webhook/route.ts:POST",
+            "name": "POST",
+            "filePath": "src/app/api/stripe/webhook/route.ts",
+            "relationType": "CALLS",
+            "confidence": 0.85,
+            "processes": [
+              {
+                "id": "proc_152_post",
+                "label": "POST → IsPaidActiveCheckout",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_141_post",
+                "label": "POST → IsMidasStripeObject",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_142_post",
+                "label": "POST → StripeObjectId",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_278_post",
+                "label": "POST → From",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_274_post",
+                "label": "POST → From",
+                "processType": "cross_community",
+                "step": 1
+              }
+            ]
+          }
+        ]
+      },
+      "staleness": {
+        "status": "behind",
+        "commitsBehind": 11,
+        "hint": "⚠️ Index is 11 commits behind HEAD. Run analyze tool to update."
+      }
+    }
+  },
+  {
+    "args": {
+      "repo": "midas-t1-metaapi-20261020",
+      "target": "handleChargeRefunded",
+      "file_path": "src/app/api/stripe/webhook/handlers-payment.ts",
+      "direction": "upstream"
+    },
+    "result": {
+      "target": {
+        "id": "Function:src/app/api/stripe/webhook/handlers-payment.ts:handleChargeRefunded",
+        "name": "handleChargeRefunded",
+        "type": "Function",
+        "filePath": "src/app/api/stripe/webhook/handlers-payment.ts"
+      },
+      "direction": "upstream",
+      "impactedCount": 2,
+      "risk": "LOW",
+      "riskSharedAxes": "LOW",
+      "riskScale": {
+        "comparableAcrossKinds": true,
+        "unusedAxes": []
+      },
+      "epistemic": "exact",
+      "summary": {
+        "direct": 2,
+        "processes_affected": 2,
+        "modules_affected": 1
+      },
+      "byDepthCounts": {
+        "1": 2
+      },
+      "affected_processes": [
+        {
+          "name": "POST",
+          "type": "Function",
+          "filePath": "src/app/api/internal/stripe-fulfillment/route.ts",
+          "affected_process_count": 5,
+          "total_hits": 5,
+          "earliest_broken_step": 1
+        },
+        {
+          "name": "POST",
+          "type": "Function",
+          "filePath": "src/app/api/stripe/webhook/route.ts",
+          "affected_process_count": 5,
+          "total_hits": 5,
+          "earliest_broken_step": 1
+        }
+      ],
+      "affected_modules": [
+        {
+          "name": "Webhook",
+          "hits": 2,
+          "impact": "direct"
+        }
+      ],
+      "byDepth": {
+        "1": [
+          {
+            "depth": 1,
+            "id": "Function:src/app/api/internal/stripe-fulfillment/route.ts:POST",
+            "name": "POST",
+            "filePath": "src/app/api/internal/stripe-fulfillment/route.ts",
+            "relationType": "CALLS",
+            "confidence": 0.85,
+            "processes": [
+              {
+                "id": "proc_264_post",
+                "label": "POST → From",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_60_post",
+                "label": "POST → IsMidasStripeObject",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_255_post",
+                "label": "POST → From",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_61_post",
+                "label": "POST → StripeObjectId",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_90_post",
+                "label": "POST → IsPaidActiveCheckout",
+                "processType": "cross_community",
+                "step": 1
+              }
+            ]
+          },
+          {
+            "depth": 1,
+            "id": "Function:src/app/api/stripe/webhook/route.ts:POST",
+            "name": "POST",
+            "filePath": "src/app/api/stripe/webhook/route.ts",
+            "relationType": "CALLS",
+            "confidence": 0.85,
+            "processes": [
+              {
+                "id": "proc_152_post",
+                "label": "POST → IsPaidActiveCheckout",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_141_post",
+                "label": "POST → IsMidasStripeObject",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_142_post",
+                "label": "POST → StripeObjectId",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_278_post",
+                "label": "POST → From",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_274_post",
+                "label": "POST → From",
+                "processType": "cross_community",
+                "step": 1
+              }
+            ]
+          }
+        ]
+      },
+      "staleness": {
+        "status": "behind",
+        "commitsBehind": 11,
+        "hint": "⚠️ Index is 11 commits behind HEAD. Run analyze tool to update."
+      }
+    }
+  },
+  {
+    "args": {
+      "repo": "midas-t1-metaapi-20261020",
+      "target": "handleAccountUpdated",
+      "file_path": "src/app/api/stripe/webhook/handlers-connect.ts",
+      "direction": "upstream"
+    },
+    "result": {
+      "target": {
+        "id": "Function:src/app/api/stripe/webhook/handlers-connect.ts:handleAccountUpdated",
+        "name": "handleAccountUpdated",
+        "type": "Function",
+        "filePath": "src/app/api/stripe/webhook/handlers-connect.ts"
+      },
+      "direction": "upstream",
+      "impactedCount": 2,
+      "risk": "LOW",
+      "riskSharedAxes": "LOW",
+      "riskScale": {
+        "comparableAcrossKinds": true,
+        "unusedAxes": []
+      },
+      "epistemic": "exact",
+      "summary": {
+        "direct": 2,
+        "processes_affected": 2,
+        "modules_affected": 1
+      },
+      "byDepthCounts": {
+        "1": 2
+      },
+      "affected_processes": [
+        {
+          "name": "POST",
+          "type": "Function",
+          "filePath": "src/app/api/internal/stripe-fulfillment/route.ts",
+          "affected_process_count": 5,
+          "total_hits": 5,
+          "earliest_broken_step": 1
+        },
+        {
+          "name": "POST",
+          "type": "Function",
+          "filePath": "src/app/api/stripe/webhook/route.ts",
+          "affected_process_count": 5,
+          "total_hits": 5,
+          "earliest_broken_step": 1
+        }
+      ],
+      "affected_modules": [
+        {
+          "name": "Webhook",
+          "hits": 2,
+          "impact": "direct"
+        }
+      ],
+      "byDepth": {
+        "1": [
+          {
+            "depth": 1,
+            "id": "Function:src/app/api/internal/stripe-fulfillment/route.ts:POST",
+            "name": "POST",
+            "filePath": "src/app/api/internal/stripe-fulfillment/route.ts",
+            "relationType": "CALLS",
+            "confidence": 0.85,
+            "processes": [
+              {
+                "id": "proc_60_post",
+                "label": "POST → IsMidasStripeObject",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_255_post",
+                "label": "POST → From",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_61_post",
+                "label": "POST → StripeObjectId",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_90_post",
+                "label": "POST → IsPaidActiveCheckout",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_264_post",
+                "label": "POST → From",
+                "processType": "cross_community",
+                "step": 1
+              }
+            ]
+          },
+          {
+            "depth": 1,
+            "id": "Function:src/app/api/stripe/webhook/route.ts:POST",
+            "name": "POST",
+            "filePath": "src/app/api/stripe/webhook/route.ts",
+            "relationType": "CALLS",
+            "confidence": 0.85,
+            "processes": [
+              {
+                "id": "proc_152_post",
+                "label": "POST → IsPaidActiveCheckout",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_141_post",
+                "label": "POST → IsMidasStripeObject",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_142_post",
+                "label": "POST → StripeObjectId",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_278_post",
+                "label": "POST → From",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_274_post",
+                "label": "POST → From",
+                "processType": "cross_community",
+                "step": 1
+              }
+            ]
+          }
+        ]
+      },
+      "staleness": {
+        "status": "behind",
+        "commitsBehind": 11,
+        "hint": "⚠️ Index is 11 commits behind HEAD. Run analyze tool to update."
+      }
+    }
+  },
+  {
+    "args": {
+      "repo": "midas-t1-metaapi-20261020",
+      "target": "handleTransferCreated",
+      "file_path": "src/app/api/stripe/webhook/handlers-connect.ts",
+      "direction": "upstream"
+    },
+    "result": {
+      "target": {
+        "id": "Function:src/app/api/stripe/webhook/handlers-connect.ts:handleTransferCreated",
+        "name": "handleTransferCreated",
+        "type": "Function",
+        "filePath": "src/app/api/stripe/webhook/handlers-connect.ts"
+      },
+      "direction": "upstream",
+      "impactedCount": 2,
+      "risk": "LOW",
+      "riskSharedAxes": "LOW",
+      "riskScale": {
+        "comparableAcrossKinds": true,
+        "unusedAxes": []
+      },
+      "epistemic": "exact",
+      "summary": {
+        "direct": 2,
+        "processes_affected": 2,
+        "modules_affected": 1
+      },
+      "byDepthCounts": {
+        "1": 2
+      },
+      "affected_processes": [
+        {
+          "name": "POST",
+          "type": "Function",
+          "filePath": "src/app/api/internal/stripe-fulfillment/route.ts",
+          "affected_process_count": 5,
+          "total_hits": 5,
+          "earliest_broken_step": 1
+        },
+        {
+          "name": "POST",
+          "type": "Function",
+          "filePath": "src/app/api/stripe/webhook/route.ts",
+          "affected_process_count": 5,
+          "total_hits": 5,
+          "earliest_broken_step": 1
+        }
+      ],
+      "affected_modules": [
+        {
+          "name": "Webhook",
+          "hits": 2,
+          "impact": "direct"
+        }
+      ],
+      "byDepth": {
+        "1": [
+          {
+            "depth": 1,
+            "id": "Function:src/app/api/internal/stripe-fulfillment/route.ts:POST",
+            "name": "POST",
+            "filePath": "src/app/api/internal/stripe-fulfillment/route.ts",
+            "relationType": "CALLS",
+            "confidence": 0.85,
+            "processes": [
+              {
+                "id": "proc_61_post",
+                "label": "POST → StripeObjectId",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_90_post",
+                "label": "POST → IsPaidActiveCheckout",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_60_post",
+                "label": "POST → IsMidasStripeObject",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_255_post",
+                "label": "POST → From",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_264_post",
+                "label": "POST → From",
+                "processType": "cross_community",
+                "step": 1
+              }
+            ]
+          },
+          {
+            "depth": 1,
+            "id": "Function:src/app/api/stripe/webhook/route.ts:POST",
+            "name": "POST",
+            "filePath": "src/app/api/stripe/webhook/route.ts",
+            "relationType": "CALLS",
+            "confidence": 0.85,
+            "processes": [
+              {
+                "id": "proc_274_post",
+                "label": "POST → From",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_152_post",
+                "label": "POST → IsPaidActiveCheckout",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_141_post",
+                "label": "POST → IsMidasStripeObject",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_142_post",
+                "label": "POST → StripeObjectId",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_278_post",
+                "label": "POST → From",
+                "processType": "cross_community",
+                "step": 1
+              }
+            ]
+          }
+        ]
+      },
+      "staleness": {
+        "status": "behind",
+        "commitsBehind": 11,
+        "hint": "⚠️ Index is 11 commits behind HEAD. Run analyze tool to update."
+      }
+    }
+  },
+  {
+    "args": {
+      "repo": "midas-t1-metaapi-20261020",
+      "target": "handleTransferReversed",
+      "file_path": "src/app/api/stripe/webhook/handlers-connect.ts",
+      "direction": "upstream"
+    },
+    "result": {
+      "target": {
+        "id": "Function:src/app/api/stripe/webhook/handlers-connect.ts:handleTransferReversed",
+        "name": "handleTransferReversed",
+        "type": "Function",
+        "filePath": "src/app/api/stripe/webhook/handlers-connect.ts"
+      },
+      "direction": "upstream",
+      "impactedCount": 2,
+      "risk": "LOW",
+      "riskSharedAxes": "LOW",
+      "riskScale": {
+        "comparableAcrossKinds": true,
+        "unusedAxes": []
+      },
+      "epistemic": "exact",
+      "summary": {
+        "direct": 2,
+        "processes_affected": 2,
+        "modules_affected": 1
+      },
+      "byDepthCounts": {
+        "1": 2
+      },
+      "affected_processes": [
+        {
+          "name": "POST",
+          "type": "Function",
+          "filePath": "src/app/api/internal/stripe-fulfillment/route.ts",
+          "affected_process_count": 5,
+          "total_hits": 5,
+          "earliest_broken_step": 1
+        },
+        {
+          "name": "POST",
+          "type": "Function",
+          "filePath": "src/app/api/stripe/webhook/route.ts",
+          "affected_process_count": 5,
+          "total_hits": 5,
+          "earliest_broken_step": 1
+        }
+      ],
+      "affected_modules": [
+        {
+          "name": "Webhook",
+          "hits": 2,
+          "impact": "direct"
+        }
+      ],
+      "byDepth": {
+        "1": [
+          {
+            "depth": 1,
+            "id": "Function:src/app/api/internal/stripe-fulfillment/route.ts:POST",
+            "name": "POST",
+            "filePath": "src/app/api/internal/stripe-fulfillment/route.ts",
+            "relationType": "CALLS",
+            "confidence": 0.85,
+            "processes": [
+              {
+                "id": "proc_60_post",
+                "label": "POST → IsMidasStripeObject",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_255_post",
+                "label": "POST → From",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_61_post",
+                "label": "POST → StripeObjectId",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_90_post",
+                "label": "POST → IsPaidActiveCheckout",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_264_post",
+                "label": "POST → From",
+                "processType": "cross_community",
+                "step": 1
+              }
+            ]
+          },
+          {
+            "depth": 1,
+            "id": "Function:src/app/api/stripe/webhook/route.ts:POST",
+            "name": "POST",
+            "filePath": "src/app/api/stripe/webhook/route.ts",
+            "relationType": "CALLS",
+            "confidence": 0.85,
+            "processes": [
+              {
+                "id": "proc_152_post",
+                "label": "POST → IsPaidActiveCheckout",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_141_post",
+                "label": "POST → IsMidasStripeObject",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_142_post",
+                "label": "POST → StripeObjectId",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_278_post",
+                "label": "POST → From",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_274_post",
+                "label": "POST → From",
+                "processType": "cross_community",
+                "step": 1
+              }
+            ]
+          }
+        ]
+      },
+      "staleness": {
+        "status": "behind",
+        "commitsBehind": 11,
+        "hint": "⚠️ Index is 11 commits behind HEAD. Run analyze tool to update."
+      }
+    }
+  },
+  {
+    "args": {
+      "repo": "midas-t1-metaapi-20261020",
+      "target": "handlePayoutEvent",
+      "file_path": "src/app/api/stripe/webhook/handlers-connect.ts",
+      "direction": "upstream"
+    },
+    "result": {
+      "target": {
+        "id": "Function:src/app/api/stripe/webhook/handlers-connect.ts:handlePayoutEvent",
+        "name": "handlePayoutEvent",
+        "type": "Function",
+        "filePath": "src/app/api/stripe/webhook/handlers-connect.ts"
+      },
+      "direction": "upstream",
+      "impactedCount": 2,
+      "risk": "LOW",
+      "riskSharedAxes": "LOW",
+      "riskScale": {
+        "comparableAcrossKinds": true,
+        "unusedAxes": []
+      },
+      "epistemic": "exact",
+      "summary": {
+        "direct": 2,
+        "processes_affected": 2,
+        "modules_affected": 1
+      },
+      "byDepthCounts": {
+        "1": 2
+      },
+      "affected_processes": [
+        {
+          "name": "POST",
+          "type": "Function",
+          "filePath": "src/app/api/internal/stripe-fulfillment/route.ts",
+          "affected_process_count": 5,
+          "total_hits": 5,
+          "earliest_broken_step": 1
+        },
+        {
+          "name": "POST",
+          "type": "Function",
+          "filePath": "src/app/api/stripe/webhook/route.ts",
+          "affected_process_count": 5,
+          "total_hits": 5,
+          "earliest_broken_step": 1
+        }
+      ],
+      "affected_modules": [
+        {
+          "name": "Webhook",
+          "hits": 2,
+          "impact": "direct"
+        }
+      ],
+      "byDepth": {
+        "1": [
+          {
+            "depth": 1,
+            "id": "Function:src/app/api/internal/stripe-fulfillment/route.ts:POST",
+            "name": "POST",
+            "filePath": "src/app/api/internal/stripe-fulfillment/route.ts",
+            "relationType": "CALLS",
+            "confidence": 0.85,
+            "processes": [
+              {
+                "id": "proc_264_post",
+                "label": "POST → From",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_60_post",
+                "label": "POST → IsMidasStripeObject",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_255_post",
+                "label": "POST → From",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_61_post",
+                "label": "POST → StripeObjectId",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_90_post",
+                "label": "POST → IsPaidActiveCheckout",
+                "processType": "cross_community",
+                "step": 1
+              }
+            ]
+          },
+          {
+            "depth": 1,
+            "id": "Function:src/app/api/stripe/webhook/route.ts:POST",
+            "name": "POST",
+            "filePath": "src/app/api/stripe/webhook/route.ts",
+            "relationType": "CALLS",
+            "confidence": 0.85,
+            "processes": [
+              {
+                "id": "proc_152_post",
+                "label": "POST → IsPaidActiveCheckout",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_141_post",
+                "label": "POST → IsMidasStripeObject",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_142_post",
+                "label": "POST → StripeObjectId",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_278_post",
+                "label": "POST → From",
+                "processType": "cross_community",
+                "step": 1
+              },
+              {
+                "id": "proc_274_post",
+                "label": "POST → From",
+                "processType": "cross_community",
+                "step": 1
+              }
+            ]
+          }
+        ]
+      },
+      "staleness": {
+        "status": "behind",
+        "commitsBehind": 11,
+        "hint": "⚠️ Index is 11 commits behind HEAD. Run analyze tool to update."
+      }
+    }
+  },
+  {
+    "args": {
+      "repo": "midas-t1-metaapi-20261020",
+      "target": "SubscribeClient",
+      "file_path": "src/app/subscribe/SubscribeClient.tsx",
+      "direction": "upstream"
+    },
+    "result": {
+      "target": {
+        "id": "Function:src/app/subscribe/SubscribeClient.tsx:SubscribeClient",
+        "name": "SubscribeClient",
+        "type": "Function",
+        "filePath": "src/app/subscribe/SubscribeClient.tsx"
+      },
+      "direction": "upstream",
+      "impactedCount": 0,
+      "risk": "UNKNOWN",
+      "riskSharedAxes": "UNKNOWN",
+      "riskScale": {
+        "comparableAcrossKinds": true,
+        "unusedAxes": []
+      },
+      "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe.",
+      "epistemic": "exact",
+      "summary": {
+        "direct": 0,
+        "processes_affected": 0,
+        "modules_affected": 0
+      },
+      "byDepthCounts": {},
+      "affected_processes": [],
+      "affected_modules": [],
+      "byDepth": {},
+      "staleness": {
+        "status": "behind",
+        "commitsBehind": 11,
+        "hint": "⚠️ Index is 11 commits behind HEAD. Run analyze tool to update."
+      }
+    }
+  },
+  {
+    "args": {
+      "repo": "midas-t1-metaapi-20261020",
+      "target": "handleStart",
+      "file_path": "src/app/subscribe/SubscribeClient.tsx",
+      "direction": "upstream"
+    },
+    "result": {
+      "target": {
+        "id": "Function:src/app/subscribe/SubscribeClient.tsx:SubscribeClient.handleStart@20:2",
+        "name": "handleStart",
+        "type": "Function",
+        "filePath": "src/app/subscribe/SubscribeClient.tsx"
+      },
+      "direction": "upstream",
+      "impactedCount": 0,
+      "risk": "UNKNOWN",
+      "riskSharedAxes": "UNKNOWN",
+      "riskScale": {
+        "comparableAcrossKinds": true,
+        "unusedAxes": []
+      },
+      "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe.",
+      "epistemic": "exact",
+      "summary": {
+        "direct": 0,
+        "processes_affected": 0,
+        "modules_affected": 0
+      },
+      "byDepthCounts": {},
+      "affected_processes": [],
+      "affected_modules": [],
+      "byDepth": {},
+      "staleness": {
+        "status": "behind",
+        "commitsBehind": 11,
+        "hint": "⚠️ Index is 11 commits behind HEAD. Run analyze tool to update."
+      }
+    }
+  },
+  {
+    "args": {
+      "repo": "midas-t1-metaapi-20261020",
+      "target": "SubscribePage",
+      "file_path": "src/app/subscribe/page.tsx",
+      "direction": "upstream"
+    },
+    "result": {
+      "target": {
+        "id": "Function:src/app/subscribe/page.tsx:SubscribePage",
+        "name": "SubscribePage",
+        "type": "Function",
+        "filePath": "src/app/subscribe/page.tsx"
+      },
+      "direction": "upstream",
+      "impactedCount": 0,
+      "risk": "UNKNOWN",
+      "riskSharedAxes": "UNKNOWN",
+      "riskScale": {
+        "comparableAcrossKinds": true,
+        "unusedAxes": []
+      },
+      "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe.",
+      "epistemic": "exact",
+      "summary": {
+        "direct": 0,
+        "processes_affected": 0,
+        "modules_affected": 0
+      },
+      "byDepthCounts": {},
+      "affected_processes": [],
+      "affected_modules": [],
+      "byDepth": {},
+      "staleness": {
+        "status": "behind",
+        "commitsBehind": 11,
+        "hint": "⚠️ Index is 11 commits behind HEAD. Run analyze tool to update."
+      }
+    }
+  },
+  {
+    "args": {
+      "repo": "midas-t1-metaapi-20261020",
+      "target": "Pricing",
+      "file_path": "src/components/landing/Pricing.tsx",
+      "direction": "upstream"
+    },
+    "result": {
+      "target": {
+        "id": "Function:src/components/landing/Pricing.tsx:Pricing",
+        "name": "Pricing",
+        "type": "Function",
+        "filePath": "src/components/landing/Pricing.tsx"
+      },
+      "direction": "upstream",
+      "impactedCount": 0,
+      "risk": "UNKNOWN",
+      "riskSharedAxes": "UNKNOWN",
+      "riskScale": {
+        "comparableAcrossKinds": true,
+        "unusedAxes": []
+      },
+      "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe.",
+      "epistemic": "exact",
+      "summary": {
+        "direct": 0,
+        "processes_affected": 0,
+        "modules_affected": 0
+      },
+      "byDepthCounts": {},
+      "affected_processes": [],
+      "affected_modules": [],
+      "byDepth": {},
+      "staleness": {
+        "status": "behind",
+        "commitsBehind": 11,
+        "hint": "⚠️ Index is 11 commits behind HEAD. Run analyze tool to update."
+      }
+    }
+  },
+  {
+    "args": {
+      "repo": "midas-t1-metaapi-20261020",
+      "target": "handleCheckout",
+      "file_path": "src/components/landing/Pricing.tsx",
+      "direction": "upstream"
+    },
+    "result": {
+      "target": {
+        "id": "Function:src/components/landing/Pricing.tsx:Pricing.handleCheckout@20:2",
+        "name": "handleCheckout",
+        "type": "Function",
+        "filePath": "src/components/landing/Pricing.tsx"
+      },
+      "direction": "upstream",
+      "impactedCount": 1,
+      "risk": "LOW",
+      "riskSharedAxes": "LOW",
+      "riskScale": {
+        "comparableAcrossKinds": true,
+        "unusedAxes": []
+      },
+      "epistemic": "exact",
+      "summary": {
+        "direct": 1,
+        "processes_affected": 0,
+        "modules_affected": 1
+      },
+      "byDepthCounts": {
+        "1": 1
+      },
+      "affected_processes": [],
+      "affected_modules": [
+        {
+          "name": "Metaapi",
+          "hits": 1,
+          "impact": "direct"
+        }
+      ],
+      "byDepth": {
+        "1": [
+          {
+            "depth": 1,
+            "id": "Function:src/components/landing/Pricing.tsx:Pricing.getCtaProps@55:22.onClick@75:6",
+            "name": "onClick",
+            "filePath": "src/components/landing/Pricing.tsx",
+            "relationType": "CALLS",
+            "confidence": 0.85,
+            "processes": []
+          }
+        ]
+      },
+      "staleness": {
+        "status": "behind",
+        "commitsBehind": 11,
+        "hint": "⚠️ Index is 11 commits behind HEAD. Run analyze tool to update."
+      }
+    }
+  },
+  {
+    "args": {
+      "repo": "midas-t1-metaapi-20261020",
+      "target": "UpgradePrompt",
+      "file_path": "src/components/shared/UpgradePrompt.tsx",
+      "direction": "upstream"
+    },
+    "result": {
+      "target": {
+        "id": "Function:src/components/shared/UpgradePrompt.tsx:UpgradePrompt",
+        "name": "UpgradePrompt",
+        "type": "Function",
+        "filePath": "src/components/shared/UpgradePrompt.tsx"
+      },
+      "direction": "upstream",
+      "impactedCount": 0,
+      "risk": "UNKNOWN",
+      "riskSharedAxes": "UNKNOWN",
+      "riskScale": {
+        "comparableAcrossKinds": true,
+        "unusedAxes": []
+      },
+      "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe.",
+      "epistemic": "exact",
+      "summary": {
+        "direct": 0,
+        "processes_affected": 0,
+        "modules_affected": 0
+      },
+      "byDepthCounts": {},
+      "affected_processes": [],
+      "affected_modules": [],
+      "byDepth": {},
+      "staleness": {
+        "status": "behind",
+        "commitsBehind": 11,
+        "hint": "⚠️ Index is 11 commits behind HEAD. Run analyze tool to update."
+      }
+    }
+  },
+  {
+    "args": {
+      "repo": "midas-t1-metaapi-20261020",
+      "target": "handleCheckout",
+      "file_path": "src/components/shared/UpgradePrompt.tsx",
+      "direction": "upstream"
+    },
+    "result": {
+      "target": {
+        "id": "Function:src/components/shared/UpgradePrompt.tsx:UpgradePrompt.handleCheckout@40:2",
+        "name": "handleCheckout",
+        "type": "Function",
+        "filePath": "src/components/shared/UpgradePrompt.tsx"
+      },
+      "direction": "upstream",
+      "impactedCount": 0,
+      "risk": "UNKNOWN",
+      "riskSharedAxes": "UNKNOWN",
+      "riskScale": {
+        "comparableAcrossKinds": true,
+        "unusedAxes": []
+      },
+      "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe.",
+      "epistemic": "exact",
+      "summary": {
+        "direct": 0,
+        "processes_affected": 0,
+        "modules_affected": 0
+      },
+      "byDepthCounts": {},
+      "affected_processes": [],
+      "affected_modules": [],
+      "byDepth": {},
+      "staleness": {
+        "status": "behind",
+        "commitsBehind": 11,
+        "hint": "⚠️ Index is 11 commits behind HEAD. Run analyze tool to update."
+      }
+    }
+  }
+]

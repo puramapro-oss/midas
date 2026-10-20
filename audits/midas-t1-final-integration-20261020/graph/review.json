@@ -1,0 +1,159 @@
+{
+  "summary": {
+    "changed_count": 511,
+    "affected_count": 9,
+    "changed_files": 39,
+    "risk_level": "high"
+  },
+  "changed_symbol_paths": [
+    "deploy/ovh/supervision-core.mjs",
+    "deploy/ovh/supervision-core.test.mjs",
+    "deploy/ovh/supervision-evaluators.mjs",
+    "src/app/api/internal/stripe-fulfillment/route.ts",
+    "src/app/api/stripe/checkout/route.ts",
+    "src/app/api/stripe/webhook/connect-persistence.test.ts",
+    "src/app/api/stripe/webhook/handlers-connect.ts",
+    "src/app/api/stripe/webhook/handlers-payment.ts",
+    "src/app/api/stripe/webhook/payment-persistence.test.ts",
+    "src/app/api/stripe/webhook/route.ts",
+    "src/app/subscribe/SubscribeClient.test.tsx",
+    "src/app/subscribe/SubscribeClient.tsx",
+    "src/app/subscribe/page.tsx",
+    "src/components/landing/Pricing.tsx",
+    "src/components/shared/UpgradePrompt.tsx",
+    "src/lib/intelligence/world/README.md",
+    "src/lib/intelligence/world/contracts.ts",
+    "src/lib/intelligence/world/osiris-boundary.test.ts",
+    "src/lib/intelligence/world/osiris-boundary.ts",
+    "src/lib/intelligence/world/osiris-safety.ts",
+    "src/lib/intelligence/world/world-contradictions.ts",
+    "src/lib/intelligence/world/world-intelligence.test.ts",
+    "src/lib/intelligence/world/world-intelligence.ts",
+    "src/lib/security/webhook-boundaries.test.ts",
+    "src/lib/stripe/checkout-idempotency.test.ts",
+    "src/lib/stripe/checkout-idempotency.ts",
+    "src/lib/stripe/persistence-result.ts",
+    "src/lib/stripe/webhook-ledger.test.ts",
+    "src/lib/stripe/webhook-ledger.ts",
+    "src/lib/trading/strategy-research.test.ts",
+    "src/lib/trading/strategy-research.ts",
+    "src/lib/trading/strategy-validation.ts"
+  ],
+  "outside_expected_paths": [],
+  "affected_processes": [
+    {
+      "id": "proc_95_post",
+      "name": "POST \u2192 Rpc",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "POST",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_149_handlecheckoutcomple",
+      "name": "HandleCheckoutCompleted \u2192 IsMidasStripeObject",
+      "process_type": "intra_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "handleCheckoutCompleted",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_150_handlecheckoutcomple",
+      "name": "HandleCheckoutCompleted \u2192 StripeObjectId",
+      "process_type": "intra_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "handleCheckoutCompleted",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_178_post",
+      "name": "POST \u2192 ServiceRpc",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "POST",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_179_post",
+      "name": "POST \u2192 UserRpc",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "POST",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_322_handlecheckoutcomple",
+      "name": "HandleCheckoutCompleted \u2192 From",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "handleCheckoutCompleted",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_326_handlecheckoutcomple",
+      "name": "HandleCheckoutCompleted \u2192 From",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "handleCheckoutCompleted",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_422_post",
+      "name": "POST \u2192 Getter",
+      "process_type": "cross_community",
+      "step_count": 6,
+      "changed_steps": [
+        {
+          "symbol": "POST",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_423_post",
+      "name": "POST \u2192 GetSupabaseStorageKey",
+      "process_type": "cross_community",
+      "step_count": 6,
+      "changed_steps": [
+        {
+          "symbol": "POST",
+          "step": 1
+        }
+      ]
+    }
+  ],
+  "review": "Changed paths exclusively declared39; POST/RPC and Stripe checkout handler paths expected. Supervision stays observation-only; model/financialexecution adapters not changed. Full extraction truncated, manual ownership review and tests complement graph. HIGH retained; main CRITICAL historical not waived.",
+  "typecheck": "PASS",
+  "unit": "1091 PASS,1 SKIP no PG_TEST_DSN",
+  "vitest": "510 PASS",
+  "sql_native_qualification": "BLOCKED",
+  "production_deploy_authorized": false
+}
