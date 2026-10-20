@@ -1,0 +1,70 @@
+{
+  "status": "AUTHORIZED_COORDINATED_WINDOW",
+  "issued_at": "2026-10-20T15:35:59.397053+00:00",
+  "window_start_utc": "2026-10-20T15:36:00+00:00",
+  "window_end_utc": "2026-10-20T17:06:00+00:00",
+  "issuer_role": "FINAL16 T01 CHEF",
+  "issuer_agent": "Codex /root, explicit user delegation in this conversation; no claim of independent Claude terminal approval",
+  "authorization_basis": "User instruction FINAL16 T01 CHEF PRIORITÉ DÉPLOIEMENT MIDAS, followed by instruction to T1 to deploy after verified FINAL16 agreement",
+  "recipient": "MIDAS T1",
+  "request": ".coord/handoffs/MIDAS-T1-20261012/T1-DEPLOYMENT-GATE-20261020.md",
+  "candidate": "f630067fcbf7a4e51aa8a111da992094e26216e5",
+  "candidate_image": "sha256:a348a758059fd5825c6bc58ca87981372a515cd29b74afb04ceb710f0c1ca91f",
+  "rollback": "813580358398ad2aea348d655d3ad9e9401e8010",
+  "rollback_image": "sha256:e1a3692d273bf3c9e71f6c27ed872e37ac217c612453d62f3eb39b8d2fa0f5c2",
+  "compose_project": "purama-midas",
+  "services": [
+    "app",
+    "watchdog",
+    "live-worker",
+    "analysis-worker"
+  ],
+  "containers": [
+    "purama-midas",
+    "purama-midas-watchdog",
+    "purama-midas-live-worker",
+    "purama-midas-analysis-worker"
+  ],
+  "compose_flags": [
+    "--no-build",
+    "--no-deps"
+  ],
+  "compatible_migration": "20261020140000_live_approval_existing_consent.sql",
+  "migration_scope": "Only replace restrictive approval function and existing grants in dedicated MIDAS database; no approval call or financial row changes",
+  "deployment_metadata_scope": [
+    "MIDAS_DEPLOY_ROOT",
+    "MIDAS_IMAGE_TAG"
+  ],
+  "backup": "/opt/purama/apps/midas/backups/20261020T151812Z",
+  "offsite_ciphertext_rechecked": true,
+  "guards": {
+    "LIVE_TRADING_ENABLED": "false",
+    "MIDAS_D2_DECISION": "A",
+    "NIYAMA_LIVE_EXECUTION": "DENIED",
+    "emergency_stop": "active",
+    "consents": "unchanged pending"
+  },
+  "mandatory_pre_start": [
+    "Recheck LOCKS and concurrent maintenance",
+    "Verify exact images and backup freshness/integrity",
+    "At least 5 GiB free and 1 GiB available memory",
+    "Financial rows and secret values invariant",
+    "Do not start a new rollout during last 15 minutes of window"
+  ],
+  "excluded": [
+    "other applications and terminals",
+    "shared infrastructure restart/configuration",
+    "staging",
+    "T06/T07/T08 unintegrated code",
+    "secret rotation",
+    "consent approval",
+    "risk changes",
+    "emergency stop changes",
+    "DNS",
+    "Vercel",
+    "real or demo orders"
+  ],
+  "on_failure": "Rollback only four MIDAS services to pinned baseline; preserve current secrets, financial data and stricter RPC definition. Stop on conflicting maintenance.",
+  "verification_receipt_sha256": "7e33f64796144ae07bf2820cf7f49292f5c28e97560c663446375ae5a5ad4e69",
+  "deployed_by_coordinator": false
+}
