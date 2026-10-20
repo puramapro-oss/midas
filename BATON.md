@@ -379,8 +379,18 @@ BLOCKED_SECRET_INPUT : les deux identifiants Google n'existent pas dans le stagi
 - Gates fraîches : tests affectés 10/10, Vitest 351/351, TypeScript, lint `--quiet`, build canonique Node 24 (184 pages) et `git diff --check` PASS.
 - Gates inchangées non rejouées : paper/PGlite 49/49 PASS; Node global 1046 PASS, 2 FAIL hérités, 1 SKIP.
 
+## Jalon T05 — sélection walk-forward nette, 20 octobre 2026
+
+- Défaut prouvé : la sélection des paramètres walk-forward classait les candidats sur le P&L brut d'entraînement, alors que le rapport final applique frais, commission, spread, slippage et impact de liquidité. Une variante à fort turnover pouvait donc gagner en brut tout en perdant après coûts.
+- Correction bornée : chaque candidat est désormais évalué avec le modèle de coûts canonique; la sélection utilise le P&L net et conserve les P&L brut et net dans la preuve de fenêtre. Les scores vides, dupliqués ou non finis sont refusés et les égalités sont déterministes.
+- Séparation inchangée : recherche et simulation historiques uniquement; aucun import réseau, fournisseur, credential ou ordre, aucune permission, protection ou limite financière modifiée.
+- Gates fraîches : tests recherche/validation 11/11, Vitest 38 fichiers et 351/351, TypeScript, lint global `--quiet`, build canonique Node 24 / Next 16.3.5 avec 184 pages et `git diff --check` PASS.
+- Gates inchangées non rejouées : paper/PGlite 49/49 PASS; Node global 1046 PASS, 2 FAIL hérités, 1 SKIP. Le delta ne touche ni leurs sources ni leurs dépendances.
+- GitNexus `impact` et `detect-changes` : `UNKNOWN`, car l'index partagé est au format 43 et le moteur disponible au format 42. Aucun `analyze --force` transversal n'a été lancé; la revue directe borne les appelants au module et aux tests T05.
+- L'intégration reste à effectuer par T1/FINAL16 sur le futur SHA de ce jalon; les trois commits T05 antérieurs sont déjà présents dans T1 et ne doivent pas être rejoués.
+
 ## MIDAS-T1-FINAL-PRODUCTION-CLOSURE-20261020 — 2026-10-20
 
-Reprise de `b7d1a71`, intégration exacte des trois commits T05 alors libérés : `494406d`→`09a3bb9`, `71d5ac3`→`849cbed`, `80c5ae5`→`08ec572`. Gates fraîches : tests affectés10/10, Vitest505/505, TypeScript PASS, lint produit PASS, build Node24/Next Webpack184/184 PASS, vérificateur scellé126preuves+64sources PASS, diff-check PASS. Le lint incluant les preuves échoue uniquement sur trois harnais `.mjs` scellés `max-lines`; Turbopack natif est refusé par le sandbox; GitNexus reste UNKNOWN stockage43/runtime42.
+Reprise de `b7d1a71`, intégration exacte des commits T05 libérés : `494406d`→`09a3bb9`, `71d5ac3`→`849cbed`, `80c5ae5`→`08ec572`, puis `98a308a` après extension de claim. Avant le dernier delta : tests affectés10/10, Vitest505/505, TypeScript PASS, lint produit PASS, build Node24/Next Webpack184/184 PASS, vérificateur scellé126preuves+64sources PASS. GitNexus reste UNKNOWN stockage43/runtime42; gates finales à rafraîchir après intégration.
 
-Clôture globale **BLOCKED** : T05 a ouvert après intégration un correctif net-cost walk-forward encore actif ; T04 a un SHA local `4b2cede` ultérieur au SHA officiellement libéré `17c26e9`; T02 attend T09 et les droits de sources; T08 conserve deux défauts bloquants. Pas d'image/digest final, pas d'ACK FINAL16, capacité OVH antérieure sous8Gio, PostgreSQL natif crash/WAL/multi-session non qualifié, backup à rafraîchir. Aucun ordre, secret, consentement, plafond, protection, migration distante, push ou déploiement. Rapport : `audits/midas-t1-final-production-closure-20261020/README.md`. | BLOCKED — CANDIDAT NON FIGÉ |
+Clôture globale **BLOCKED** : T04 a un SHA local `4b2cede` ultérieur au SHA officiellement libéré `17c26e9`; T02 attend T09 et les droits de sources; T08 conserve deux défauts bloquants. Pas d'image/digest final, pas d'ACK FINAL16, capacité OVH antérieure sous8Gio, PostgreSQL natif crash/WAL/multi-session non qualifié, backup à rafraîchir. Aucun ordre, secret, consentement, plafond, protection, migration distante, push ou déploiement. Rapport : `audits/midas-t1-final-production-closure-20261020/README.md`. | BLOCKED — CANDIDAT NON FIGÉ |

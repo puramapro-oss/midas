@@ -135,6 +135,7 @@ export interface WalkForwardSelection {
   test_end: number;
   selected_parameter_id: string;
   training_gross_pnl: number;
+  training_net_pnl: number;
 }
 
 export interface ChronologicalResearchStudy {

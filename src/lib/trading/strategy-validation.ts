@@ -71,6 +71,10 @@ function adjustedTrades(run: ValidationRun, costs: CostModel): AdjustedTrade[] {
   });
 }
 
+export function calculateCostAdjustedPnl(run: ValidationRun, costs: CostModel): number {
+  return round(adjustedTrades(run, costs).reduce((sum, trade) => sum + trade.net_pnl, 0));
+}
+
 function enforceOpportunityFrequency(run: ValidationRun, frequency: OpportunityFrequency): void {
   const period = run.result.summary.metric_basis.period_ms;
   const entries = [...run.result.trades].map(trade => Date.parse(trade.entry_date)).sort((a, b) => a - b);

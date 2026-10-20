@@ -29,7 +29,7 @@ Chaque décision ne voit que le préfixe d'historique terminé à l'instant `t`.
 
 OHLC ne révèle pas l'ordre des mouvements intrabougie. Si le stop et la cible sont tous deux touchés, le runner exécute donc le stop en premier. Cette convention volontairement défavorable empêche une sélection optimiste non prouvée par les données. Les niveaux utilisent uniquement l'ATR calculé avant l'entrée ; aucune bougie future n'intervient dans le signal, le sizing ou les seuils.
 
-La séparation principale utilise un échantillon d'apprentissage, un embargo puis un hors-échantillon. Chaque fenêtre walk-forward sélectionne les paramètres uniquement sur sa fenêtre d'apprentissage antérieure, applique un embargo, puis évalue le paramètre choisi sur la fenêtre suivante. Les historiques incomplets, désalignés ou discontinus sont refusés.
+La séparation principale utilise un échantillon d'apprentissage, un embargo puis un hors-échantillon. Chaque fenêtre walk-forward sélectionne les paramètres uniquement sur sa fenêtre d'apprentissage antérieure et sur le P&L **net** du modèle de coûts configuré, applique un embargo, puis évalue le paramètre choisi sur la fenêtre suivante. Le journal de sélection conserve les P&L brut et net d'entraînement. Les historiques incomplets, désalignés ou discontinus sont refusés.
 
 ## Fréquence des opportunités
 

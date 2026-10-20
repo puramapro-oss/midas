@@ -14,6 +14,7 @@ import {
   type MarketResearchSeries,
   type StrategyParameterSet,
 } from './strategy-research.ts';
+import { selectWalkForwardParameter } from './strategy-research-validation.ts';
 
 const HOUR = 3_600_000;
 const START = Date.parse('2025-01-01T00:00:00Z');
@@ -105,7 +106,9 @@ test('chronological multi-market study produces embargoed OOS, walk-forward, bas
     item.source_max_timestamp < item.executed_at && item.signal_at <= item.executed_at && item.executed_at < item.exited_at));
   assert.equal(study.walk_forward_selections.length, 4);
   assert.ok(study.walk_forward_selections.every(window => window.training_end <= window.embargo_start &&
-    window.embargo_end <= window.test_start && window.test_start < window.test_end));
+    window.embargo_end <= window.test_start && window.test_start < window.test_end &&
+    Number.isFinite(window.training_gross_pnl) && Number.isFinite(window.training_net_pnl) &&
+    window.training_net_pnl <= window.training_gross_pnl));
   assert.ok(study.validation_input.runs.some(run => run.split === 'in_sample'));
   assert.ok(study.validation_input.runs.some(run => run.split === 'out_of_sample'));
   assert.ok(study.validation_input.runs.some(run => run.split === 'walk_forward'));
@@ -131,6 +134,28 @@ test('chronological multi-market study produces embargoed OOS, walk-forward, bas
   assert.ok(report.runs.every(run => run.adjusted_trades.every(trade => trade.net_pnl < trade.gross_pnl)));
   assert.equal(report.overfitting.length, 2);
   assert.equal(report.correlations['BTC/USDT']?.['BTC/USDT'], 1);
+});
+
+test('walk-forward ranks training candidates after configured execution costs', () => {
+  assert.equal(selectWalkForwardParameter([
+    { parameter_id: 'gross-winner', gross_pnl: 120, net_pnl: -30 },
+    { parameter_id: 'net-winner', gross_pnl: 90, net_pnl: 60 },
+  ]), 'net-winner');
+  assert.throws(() => selectWalkForwardParameter([]), /Invalid walk-forward training scores/);
+
+  const markets = [market('BTC/USDT', 0), market('ETH/USDT', 1.1)];
+  const expensive = { ...config(), costs: { ...config().costs, commission_per_trade: 40 } };
+  const combined = buildChronologicalResearchStudy(markets, expensive);
+  const isolated = expensive.parameters.map(parameters => buildChronologicalResearchStudy(markets,
+    { ...expensive, parameters: [parameters] }));
+  for (const selected of combined.walk_forward_selections) {
+    const candidates = isolated.map(study => study.walk_forward_selections
+      .find(window => window.window_id === selected.window_id)!);
+    const expected = [...candidates].sort((left, right) => right.training_net_pnl - left.training_net_pnl ||
+      left.selected_parameter_id.localeCompare(right.selected_parameter_id))[0]!;
+    assert.equal(selected.selected_parameter_id, expected.selected_parameter_id);
+    assert.equal(selected.training_net_pnl, expected.training_net_pnl);
+  }
 });
 
 test('future candle changes cannot alter completed earlier trades', () => {

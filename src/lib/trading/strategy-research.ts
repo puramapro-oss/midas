@@ -1,9 +1,9 @@
 import type { Candle } from '@/types/trading';
 import type { BacktestTrade } from '@/types/trading-backtest';
-import { buildStrategyValidationReport } from './strategy-validation.ts';
+import { buildStrategyValidationReport, calculateCostAdjustedPnl } from './strategy-validation.ts';
 import type { ValidationRun } from './strategy-validation-types.ts';
 import { resultFor } from './strategy-research-results.ts';
-import { validateConfiguration, validateMarkets } from './strategy-research-validation.ts';
+import { selectWalkForwardParameter, validateConfiguration, validateMarkets } from './strategy-research-validation.ts';
 import type {
   ArbitratedSignal,
   ChronologicalResearchConfig,
@@ -274,15 +274,16 @@ export function buildChronologicalResearchStudy(markets: MarketResearchSeries[],
     const testStart = trainEnd + config.embargo_bars;
     const testEnd = testStart + config.walk_forward_test_bars;
     if (testEnd > length) break;
-    const training = config.parameters.map(parameters => ({ parameters,
-      run: runRange(markets, config, parameters, 'in_sample', `wf-${windowNumber}-training`, trainStart, trainEnd, period) }));
-    training.sort((left, right) => {
-      const lp = [...left.run.results.values()].reduce((sum, result) => sum + result.summary.total_pnl, 0);
-      const rp = [...right.run.results.values()].reduce((sum, result) => sum + result.summary.total_pnl, 0);
-      return rp - lp || left.parameters.id.localeCompare(right.parameters.id);
+    const training = config.parameters.map(parameters => {
+      const run = runRange(markets, config, parameters, 'in_sample', `wf-${windowNumber}-training`, trainStart, trainEnd, period);
+      const validation = validationRuns(run, markets, parameters, trainStart, trainEnd);
+      return { parameters, run,
+        gross_pnl: [...run.results.values()].reduce((sum, result) => sum + result.summary.total_pnl, 0),
+        net_pnl: validation.reduce((sum, candidate) => sum + calculateCostAdjustedPnl(candidate, config.costs), 0) };
     });
-    const selected = training[0]!;
-    const trainingPnl = [...selected.run.results.values()].reduce((sum, result) => sum + result.summary.total_pnl, 0);
+    const selectedId = selectWalkForwardParameter(training.map(candidate => ({ parameter_id: candidate.parameters.id,
+      gross_pnl: candidate.gross_pnl, net_pnl: candidate.net_pnl })));
+    const selected = training.find(candidate => candidate.parameters.id === selectedId)!;
     const windowId = `wf-${windowNumber}`;
     const testRun = runRange(markets, config, selected.parameters, 'walk_forward', windowId, testStart, testEnd, period);
     collect(testRun, selected.parameters, testStart, testEnd);
@@ -290,7 +291,7 @@ export function buildChronologicalResearchStudy(markets: MarketResearchSeries[],
       training_end: markets[0]!.candles[trainEnd - 1]!.timestamp + period, embargo_start: markets[0]!.candles[trainEnd]!.timestamp,
       embargo_end: markets[0]!.candles[testStart - 1]!.timestamp + period, test_start: markets[0]!.candles[testStart]!.timestamp,
       test_end: markets[0]!.candles[testEnd - 1]!.timestamp + period, selected_parameter_id: selected.parameters.id,
-      training_gross_pnl: round(trainingPnl) });
+      training_gross_pnl: round(selected.gross_pnl), training_net_pnl: round(selected.net_pnl) });
     trainStart += config.walk_forward_test_bars;
     windowNumber += 1;
   }

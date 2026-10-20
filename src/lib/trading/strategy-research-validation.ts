@@ -1,5 +1,18 @@
 import type { ChronologicalResearchConfig, MarketResearchSeries } from './strategy-research-types.ts';
 
+export function selectWalkForwardParameter(scores: ReadonlyArray<{
+  parameter_id: string;
+  gross_pnl: number;
+  net_pnl: number;
+}>): string {
+  if (!scores.length || new Set(scores.map(score => score.parameter_id)).size !== scores.length ||
+      scores.some(score => !score.parameter_id || !Number.isFinite(score.gross_pnl) || !Number.isFinite(score.net_pnl))) {
+    throw new Error('Invalid walk-forward training scores');
+  }
+  return [...scores].sort((left, right) => right.net_pnl - left.net_pnl ||
+    left.parameter_id.localeCompare(right.parameter_id))[0]!.parameter_id;
+}
+
 function positiveInteger(value: number, label: string): void {
   if (!Number.isSafeInteger(value) || value < 1) throw new Error(`${label} must be a positive integer`);
 }

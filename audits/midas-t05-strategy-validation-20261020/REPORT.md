@@ -125,3 +125,35 @@ Cette simulation locale n'appelle aucun courtier et ne change aucun plafond ou m
 | GitNexus impact + `detect-changes` | UNKNOWN — index partagé 43, moteur local 42; appels et portée corroborés par revue Git statique |
 
 Les gates paper/PGlite 49/49 et Node globale 1046 PASS, 2 FAIL hérités, 1 SKIP n'ont pas été rejouées : aucun fichier, dépendance ou contrat de ces périmètres n'a changé. Le premier lancement du build avec Node 26 a été correctement refusé par la garde de version du dépôt; la commande canonique isolée sous Node 24 a ensuite passé sans modification du produit.
+
+## Complément production — sélection walk-forward après coûts
+
+### Défaut et correction
+
+Le runner chronologique sélectionnait auparavant la variante de chaque fenêtre walk-forward sur le P&L brut de l'échantillon d'entraînement. Le rapport de validation appliquait ensuite seulement les frais, commissions, spread, slippage et pénalité de liquidité. Ce décalage pouvait favoriser une variante à turnover élevé qui paraissait meilleure en brut mais devenait inférieure, voire déficitaire, en net.
+
+La sélection appelle maintenant le même calcul de coûts que le rapport, classe les candidats sur `training_net_pnl`, conserve aussi `training_gross_pnl` et tranche une égalité par identifiant stable. Une fonction pure testée prouve explicitement l'inversion brut/net; l'intégration vérifie pour chaque fenêtre que le choix multi-marchés correspond au meilleur score net des candidats isolés.
+
+### Causalité et limites honnêtes
+
+Le producteur chronologique conserve les preuves source/signal/exécution/sortie et n'utilise que la fenêtre d'entraînement antérieure, suivie de l'embargo puis de la fenêtre de test. La mutation d'une observation future ne change pas les trades antérieurs clos. Pour des `BacktestResult` externes, le validateur peut mesurer et comparer ce qui lui est fourni, mais ne peut pas reconstruire la provenance causale de signaux calculés ailleurs : cette preuve demeure à la charge du producteur appelant.
+
+Le diagnostic de robustesse détecte uniquement les formes configurées d'instabilité et de dégradation IS/OOS; il ne prouve pas l'absence universelle de surapprentissage. Un backtest historique, même net de coûts et hors échantillon, ne garantit aucun gain futur.
+
+### Preuves fraîches
+
+| Gate | Résultat |
+|---|---|
+| tests recherche/validation affectés | PASS — 11/11 |
+| Vitest complet | PASS — 38 fichiers, 351/351 |
+| TypeScript | PASS |
+| lint global `--quiet` | PASS |
+| build canonique Node 24 | PASS — Next 16.3.5, TypeScript, 184 pages |
+| `git diff --check` | PASS |
+| GitNexus impact + `detect-changes` | UNKNOWN — index partagé 43, moteur disponible 42 |
+
+Les preuves paper/PGlite 49/49 et Node globale 1046 PASS, 2 FAIL hérités, 1 SKIP restent fraîches pour leurs périmètres inchangés et n'ont pas été rejouées artificiellement. Le delta n'introduit aucun accès réseau, fournisseur, secret, ordre ou permission financière, et ne modifie aucun plafond ou mécanisme de protection.
+
+### Verdict
+
+Le composant T05 est `PRODUCTION_READY_LOCAL` pour intégration coordonnée. La version globale MIDAS reste `BLOCKED` jusqu'au cherry-pick explicite de ce nouveau commit par T1/FINAL16, aux gates d'intégration du candidat partagé et aux autorisations de déploiement déjà documentées. Aucun déploiement ni essai réel n'a été effectué.

@@ -1549,15 +1549,25 @@ de secrets, DNS et rotation dans les sections historiques ci-dessus.
 - [x] Exécuter une fois les gates finales affectées et documenter les preuves; analyse GitNexus `UNKNOWN` pour incompatibilité d'index, revue Git directe bornée effectuée.
 - [x] Préparer le commit local et la libération de réservation; SHA immuable et libération consignés dans la passation externe.
 
+## T05 — sélection walk-forward après coûts, 20 octobre 2026
+
+- [x] Comparer la sélection walk-forward au modèle de coûts réellement utilisé par la validation.
+- [x] Reproduire le risque de classement inversé entre résultat brut et résultat net.
+- [x] Sélectionner les paramètres sur le P&L net sans supprimer la preuve du P&L brut.
+- [x] Refuser les scores vides, dupliqués ou non finis et rendre les égalités déterministes.
+- [x] Vérifier l'intégration multi-marchés, les tests affectés, Vitest, TypeScript, lint, build et diff-check.
+- [x] Vérifier statiquement l'absence de réseau, credential, ordre ou exécution réelle dans le delta.
+- [x] Documenter la portée GitNexus `UNKNOWN` due à l'incompatibilité d'index sans reconstruire l'index partagé.
+- [x] Intégrer le nouveau commit dans le candidat coordonné — reçu exactement par T1 après libération propriétaire.
+
 ## T1 — clôture production finale, 20 octobre 2026
 
 - [x] Réutiliser les preuves scellées `b7d1a71` sans rejouer les gates inchangées.
-- [x] Intégrer exactement les trois commits T05 libérés `494406d`, `71d5ac3`, `80c5ae5` sans réécriture du code propriétaire.
-- [x] Vérifier les fichiers reçus par identité de blobs et résoudre uniquement le conflit documentaire `task_plan.md`.
-- [x] Exécuter les tests affectés10/10, Vitest505/505, TypeScript, lint produit et build Node24/Next184/184.
+- [x] Intégrer exactement les quatre commits T05 libérés `494406d`, `71d5ac3`, `80c5ae5`, `98a308a` sans réécriture du code propriétaire.
+- [x] Vérifier les fichiers reçus par identité de blobs et résoudre uniquement les conflits documentaires `BATON.md`/`task_plan.md`.
+- [ ] Rafraîchir les tests affectés, Vitest, TypeScript, lint produit et build Node24/Next après `98a308a`.
 - [x] Construire la matrice T02–T08, le plan borné quatre services, le rollback et les dépendances propriétaires.
 - [x] Préserver les preuves scellées dont les trois harnais dépassent `max-lines`; ne pas maquiller leur lint en PASS.
-- [ ] Recevoir le correctif T05 de sélection walk-forward nette de coûts avec SHA et libération explicite, puis regater le candidat.
 - [ ] Recevoir la libération explicite du SHA final T04 (`4b2cede`) avant toute adoption.
 - [ ] Recevoir l'accord/qualification T09 pour les contrats T02 et les correctifs T08 avant intégration.
 - [ ] Obtenir capacité OVH >=8Gio+marge, PostgreSQL natif crash/WAL/multi-session, backup frais, image/digest et ACK FINAL16 UTC.
