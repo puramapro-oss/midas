@@ -9,9 +9,10 @@ import { createMetaApiTradeTransport } from './provider-transports';
 import type { LiveAdmission } from './service';
 import type { LiveProvider, RiskContext } from './types';
 import { hasLiveEntitlement } from './entitlement';
+import { assertMetaApiOpeningProtection } from './metaapi-protection';
 
 type IntentRequest = { provider: LiveProvider; symbol: string; side: 'buy' | 'sell'; quantity: number; expectedPrice: number;
-  operation?: 'open' | 'close'; limitPrice?: number };
+  operation?: 'open' | 'close'; limitPrice?: number; type?: 'market' | 'limit'; stopLoss?: number; takeProfit?: number };
 type AuthorizationRow = { broker_connection_id: string | null; credential_source: 'system' | 'user'; status: LiveAdmission['authorizationStatus']; consent_version: string };
 type ConnectionRow = { id: string; user_id: string; provider: LiveProvider; environment: string; platform: 'mt4' | 'mt5' | null;
   region: string | null; identifier_encrypted: string; identifier_iv: string; secret_encrypted: string; secret_iv: string;
@@ -158,6 +159,7 @@ export async function loadServerLiveAdmission(ownerId: string, request: IntentRe
     // notional caps, explicit permission confirmation or financial approval.
     // Canceling an opening order and closing a position do not open new exposure.
     if (purpose === 'submit' && (request.operation ?? 'open') === 'open') {
+      assertMetaApiOpeningProtection(request, specification, quote);
       const margin = await transport.calculateMargin({ symbol: request.symbol.replace('/', ''),
         type: request.side === 'buy' ? 'ORDER_TYPE_BUY' : 'ORDER_TYPE_SELL', volume: request.quantity,
         openPrice: Math.max(request.expectedPrice, request.limitPrice ?? 0, quote.ask) });

@@ -172,6 +172,8 @@ export class MetaApiConnector implements BrokerConnector {
   async getLiveSymbolSpecification(symbol: string): Promise<{
     symbol: string; minVolume: number; maxVolume: number; volumeStep: number; contractSize: number;
     profitCurrency: string; allowedOrderTypes: string[];
+    tradeMode?: string; priceCalculationMode?: string;
+    tickSize?: number; point?: number; stopsLevel?: number; freezeLevel?: number;
   }> {
     if (!this.connected) throw new BrokerConnectionError();
     const generation = this.generation;
@@ -191,7 +193,14 @@ export class MetaApiConnector implements BrokerConnector {
     }
     return { symbol: normalized, minVolume: Number(value.minVolume), maxVolume: Number(value.maxVolume),
       volumeStep: Number(value.volumeStep), contractSize: Number(value.contractSize), profitCurrency: value.profitCurrency,
-      allowedOrderTypes: value.allowedOrderTypes as string[] };
+      allowedOrderTypes: value.allowedOrderTypes as string[],
+      ...(typeof value.tradeMode === 'string' ? { tradeMode: value.tradeMode } : {}),
+      ...(typeof value.priceCalculationMode === 'string' ? { priceCalculationMode: value.priceCalculationMode } : {}),
+      ...(typeof value.tickSize === 'number' ? { tickSize: value.tickSize } : {}),
+      ...(typeof value.point === 'number' ? { point: value.point } : {}),
+      ...(typeof value.stopsLevel === 'number' ? { stopsLevel: value.stopsLevel } : {}),
+      ...(typeof value.freezeLevel === 'number' ? { freezeLevel: value.freezeLevel } : {}),
+    };
   }
 
   async getProvisioningStatus(): Promise<MtProvisioningRead> {

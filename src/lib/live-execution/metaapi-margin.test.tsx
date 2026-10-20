@@ -13,7 +13,7 @@ import { createMetaApiTradeTransport } from './provider-transports';
 import { assertLiveRisk } from './risk';
 
 const request = { provider: 'metaapi' as const, symbol: 'LTCUSD', side: 'buy' as const,
-  quantity: 0.01, expectedPrice: 60 };
+  quantity: 0.01, expectedPrice: 60, stopLoss: 59, takeProfit: 62 };
 const fetchMock = vi.fn<typeof fetch>();
 const fixtureAccount = { balance: 200, equity: 200, currency: 'USD', margin: 0, freeMargin: 200,
   tradeAllowed: true, investorMode: false };
@@ -26,7 +26,10 @@ beforeEach(() => {
   mocks.account.mockReset().mockResolvedValue(fixtureAccount);
   mocks.quote.mockReset().mockImplementation(async () => ({ bid: 59.99, ask: 60.01, last: 60, timestamp: Date.now() }));
   mocks.specification.mockReset().mockResolvedValue({ profitCurrency: 'USD', contractSize: 100,
-    minVolume: 0.01, maxVolume: 10, volumeStep: 0.01 });
+    minVolume: 0.01, maxVolume: 10, volumeStep: 0.01,
+    tradeMode: 'SYMBOL_TRADE_MODE_FULL', priceCalculationMode: 'SYMBOL_CALC_MODE_CFD',
+    allowedOrderTypes: ['SYMBOL_ORDER_MARKET', 'SYMBOL_ORDER_LIMIT', 'SYMBOL_ORDER_SL', 'SYMBOL_ORDER_TP'],
+    tickSize: .01, point: .01, stopsLevel: 0, freezeLevel: 0 });
   const data: Record<string, unknown> = {
     live_trading_authorizations: { credential_source: 'system', status: 'approved', consent_version: 'fixture', broker_connection_id: null },
     user_risk_settings: { emergency_stop: false, max_order_notional: 100, max_exposure: 200, max_daily_loss: 20,
@@ -44,7 +47,8 @@ beforeEach(() => {
 afterEach(() => { vi.unstubAllGlobals(); vi.unstubAllEnvs(); vi.useRealTimers(); });
 
 it('calculates provider margin before admission using account-scoped TLS headers and conservative price', async () => {
-  const admission = await loadServerLiveAdmission('owner', { ...request, limitPrice: 61 });
+  // This test verifies conservative margin pricing, not a pending limit order.
+  const admission = await loadServerLiveAdmission('owner', { ...request, type: 'market', limitPrice: 61 });
   expect(admission.risk.tradingPermission).toBe('enabled');
   expect(fetchMock).toHaveBeenCalledOnce();
   const [url, init] = fetchMock.mock.calls[0];
@@ -80,6 +84,8 @@ it.each([{ tradeAllowed: false }, { investorMode: true }, { tradeAllowed: undefi
 
 it('does not require opening margin for a close or cancellation', async () => {
   mocks.account.mockResolvedValue({ ...fixtureAccount, freeMargin: -1 });
+  mocks.specification.mockResolvedValue({ profitCurrency: 'USD', contractSize: 100,
+    minVolume: .01, maxVolume: 10, volumeStep: .01, tradeMode: 'SYMBOL_TRADE_MODE_CLOSEONLY', allowedOrderTypes: [] });
   await loadServerLiveAdmission('owner', { ...request, operation: 'close' });
   await loadServerLiveAdmission('owner', { ...request, operation: 'open' }, 'cancel');
   expect(fetchMock).not.toHaveBeenCalled();
@@ -123,4 +129,19 @@ it('bounds a stalled margin request without retries or trading fallback', async 
   await vi.advanceTimersByTimeAsync(1001);
   expect(await result).toMatchObject({ message: 'simulation-timeout' });
   expect(fetchMock).toHaveBeenCalledOnce();
+});
+
+it.each([
+  { allowedOrderTypes: ['SYMBOL_ORDER_MARKET', 'SYMBOL_ORDER_TP'] },
+  { tradeMode: 'SYMBOL_TRADE_MODE_CLOSEONLY' },
+  { stopsLevel: 500 },
+])('rejects unsafe opening broker constraints before margin: %j', async invalid => {
+  mocks.specification.mockResolvedValue({ profitCurrency: 'USD', contractSize: 100,
+    minVolume: .01, maxVolume: 10, volumeStep: .01,
+    tradeMode: 'SYMBOL_TRADE_MODE_FULL', priceCalculationMode: 'SYMBOL_CALC_MODE_CFD',
+    allowedOrderTypes: ['SYMBOL_ORDER_MARKET', 'SYMBOL_ORDER_SL', 'SYMBOL_ORDER_TP'],
+    tickSize: .01, point: .01, stopsLevel: 0, freezeLevel: 0, ...invalid });
+  const protectedRequest = { ...request, stopLoss: 59, takeProfit: 62 };
+  await expect(loadServerLiveAdmission('owner', protectedRequest)).rejects.toThrow(/METAAPI_.*PROTECTION/);
+  expect(fetchMock).not.toHaveBeenCalled();
 });

@@ -7,6 +7,20 @@ const account = { balance: 1000, equity: 1100, margin: 200, freeMargin: 900, cur
 const credentials = { token: 'synthetic-token-00000000', accountId: 'synthetic-account' };
 const funded = { login: '10001', password: 'synthetic-password', server: 'Synthetic-Demo', programPhase: 'evaluation' };
 
+test('MetaApi retains broker stop, tick, trading and valuation constraints without inventing missing ones', async () => {
+  let specification = { symbol: 'EURUSD', minVolume: .01, maxVolume: 100, volumeStep: .01,
+    contractSize: 100_000, profitCurrency: 'USD', allowedOrderTypes: ['SYMBOL_ORDER_MARKET', 'SYMBOL_ORDER_SL', 'SYMBOL_ORDER_TP'],
+    tradeMode: 'SYMBOL_TRADE_MODE_FULL', priceCalculationMode: 'SYMBOL_CALC_MODE_FOREX',
+    tickSize: .00001, point: .00001, stopsLevel: 20, freezeLevel: 10 };
+  const connector = new MetaApiConnector(credentials, { userId: 'synthetic-user', fetchImpl: async url =>
+    Response.json(String(url).endsWith('account-information') ? account : specification) });
+  await connector.connect();
+  assert.deepEqual(await connector.getLiveSymbolSpecification('EUR/USD'), specification);
+  specification = { ...specification, stopsLevel: undefined as unknown as number };
+  assert.equal((await connector.getLiveSymbolSpecification('EUR/USD')).stopsLevel, undefined);
+  await connector.disconnect();
+});
+
 for (const kind of ['metaapi', 'fundednext'] as const) {
   const build = (fetchImpl: typeof fetch, timeoutMs = 50) => kind === 'metaapi'
     ? new MetaApiConnector(credentials, { userId: 'synthetic-user', fetchImpl, timeoutMs })
