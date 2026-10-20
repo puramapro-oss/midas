@@ -1,0 +1,35 @@
+{
+  "target": {
+    "id": "Function:deploy/ovh/metaapi-token-maintenance.py:quote_review",
+    "name": "quote_review",
+    "type": "Function",
+    "filePath": "deploy/ovh/metaapi-token-maintenance.py"
+  },
+  "direction": "upstream",
+  "impactedCount": 3,
+  "risk": "LOW",
+  "riskSharedAxes": "LOW",
+  "riskScale": {
+    "comparableAcrossKinds": true,
+    "unusedAxes": []
+  },
+  "epistemic": "exact",
+  "summary": {
+    "direct": 1,
+    "processes_affected": 0,
+    "modules_affected": 1
+  },
+  "byDepthCounts": {
+    "1": 1,
+    "2": 1,
+    "3": 1
+  },
+  "affected_processes": [],
+  "affected_modules": [
+    {
+      "name": "Ovh",
+      "hits": 2,
+      "impact": "direct"
+    }
+  ]
+}

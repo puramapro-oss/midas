@@ -1,0 +1,172 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.11 /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012
+
+ ✓ src/lib/live-execution/kraken-cancel.test.tsx > Kraken cancellation confirmation > reconciles even when cancel reports an error after a concurrent fill 1ms
+ ✓ src/lib/live-execution/kraken-cancel.test.tsx > Kraken cancellation confirmation > does not claim cancellation when a failed cancellation leaves a partial order open 0ms
+ ✓ src/lib/live-execution/kraken-cancel.test.tsx > Kraken cancellation confirmation > retains fills completed before cancellation 0ms
+ ✓ src/lib/live-execution/kraken-cancel.test.tsx > Kraken cancellation confirmation > preserves a fill which won the cancellation race 0ms
+ ✓ src/lib/live-execution/kraken-cancel.test.tsx > Kraken cancellation confirmation > keeps cancellation unconfirmed after a failed provider reread 1ms
+ ✓ src/lib/live-execution/metaapi-receipts.test.tsx > MetaApi order lifecycle receipts > computes the explicit volume difference for ORDER_STATE_PARTIAL 1ms
+ ✓ src/lib/live-execution/metaapi-receipts.test.tsx > MetaApi order lifecycle receipts > computes the explicit volume difference for ORDER_STATE_CANCELED 0ms
+ ✓ src/lib/live-execution/metaapi-receipts.test.tsx > MetaApi order lifecycle receipts > never derives a fill from invalid remaining volume -1 0ms
+ ✓ src/lib/live-execution/metaapi-receipts.test.tsx > MetaApi order lifecycle receipts > never derives a fill from invalid remaining volume 0.02 0ms
+ ✓ src/lib/live-execution/metaapi-receipts.test.tsx > MetaApi order lifecycle receipts > never derives a fill from invalid remaining volume NaN 0ms
+ ✓ src/lib/live-execution/metaapi-receipts.test.tsx > MetaApi order lifecycle receipts > rereads after a cancellation timeout rather than losing a concurrent fill 0ms
+ ✓ src/lib/live-execution/metaapi-receipts.test.tsx > MetaApi order lifecycle receipts > preserves partial execution for TRADE_RETCODE_DONE_PARTIAL 0ms
+ ✓ src/lib/live-execution/metaapi-receipts.test.tsx > MetaApi order lifecycle receipts > preserves partial execution for ORDER_STATE_PARTIAL 0ms
+ ✓ src/lib/live-execution/metaapi-receipts.test.tsx > MetaApi order lifecycle receipts > keeps an in-flight request nonterminal for ORDER_STATE_REQUEST_CANCEL 0ms
+ ✓ src/lib/live-execution/metaapi-receipts.test.tsx > MetaApi order lifecycle receipts > keeps an in-flight request nonterminal for ORDER_STATE_REQUEST_MODIFY 0ms
+ ✓ src/lib/live-execution/metaapi-receipts.test.tsx > MetaApi order lifecycle receipts > keeps an in-flight request nonterminal for ORDER_STATE_REQUEST_ADD 0ms
+ ✓ src/lib/live-execution/metaapi-receipts.test.tsx > MetaApi order lifecycle receipts > does not infer a full fill when remaining volume is absent 0ms
+ ✓ src/lib/live-execution/metaapi-receipts.test.tsx > MetaApi order lifecycle receipts > rereads an acknowledged cancellation and retains its cumulative partial fill 0ms
+ ✓ src/lib/live-execution/metaapi-receipts.test.tsx > MetaApi order lifecycle receipts > does not claim cancellation when the order filled during the race 0ms
+ ✓ src/lib/live-execution/metaapi-receipts.test.tsx > MetaApi order lifecycle receipts > keeps cancellation unconfirmed when its subsequent read fails 1ms
+ ✓ src/lib/live-execution/postgres-ledger.test.tsx > Postgres live ledger > maps prepare and mark RPCs without weakening owner scope 1ms
+ ✓ src/lib/live-execution/postgres-ledger.test.tsx > Postgres live ledger > fails closed on malformed or failed RPC results 0ms
+ ✓ src/lib/live-execution/postgres-ledger.test.tsx > Postgres live ledger > cannot prepare an order without the admission risk revision 0ms
+ ✓ src/lib/live-execution/read-only-reconciliation.test.tsx > original account read-only observer > refuses another user before personal credential access 1ms
+ ✓ src/lib/live-execution/read-only-reconciliation.test.tsx > original account read-only observer > exposes only reconciliation and cleanup for Kraken 1ms
+ ✓ src/lib/live-execution/read-only-reconciliation.test.tsx > original account read-only observer > exposes only an order read for MetaApi even with a read-only token 0ms
+ ✓ src/lib/live-execution/read-only-reconciliation.test.tsx > original account read-only observer > refuses a mismatching client connection: missing 0ms
+ ✓ src/lib/live-execution/read-only-reconciliation.test.tsx > original account read-only observer > refuses a mismatching client connection: other-user 0ms
+ ✓ src/lib/live-execution/read-only-reconciliation.test.tsx > original account read-only observer > refuses a mismatching client connection: other-provider 0ms
+ ✓ src/lib/live-execution/read-only-reconciliation.test.tsx > original account read-only observer > refuses a mismatching client connection: demo 0ms
+ ✓ src/lib/live-execution/read-only-reconciliation.test.tsx > original account read-only observer > uses only the original client connection, with no personal fallback 0ms
+ ✓ src/lib/live-execution/final-boundaries.test.tsx > risk inputs cannot bypass freshness or position limits > rejects non-finite now 1ms
+ ✓ src/lib/live-execution/final-boundaries.test.tsx > risk inputs cannot bypass freshness or position limits > rejects non-finite marketObservedAt 0ms
+ ✓ src/lib/live-execution/final-boundaries.test.tsx > risk inputs cannot bypass freshness or position limits > rejects non-finite killSwitchObservedAt 0ms
+ ✓ src/lib/live-execution/final-boundaries.test.tsx > risk inputs cannot bypass freshness or position limits > rejects non-finite openPositions 0ms
+ ✓ src/lib/live-execution/final-boundaries.test.tsx > risk inputs cannot bypass freshness or position limits > rejects inconsistent snapshot {"marketObservedAt":20000} 0ms
+ ✓ src/lib/live-execution/final-boundaries.test.tsx > risk inputs cannot bypass freshness or position limits > rejects inconsistent snapshot {"killSwitchObservedAt":20000} 0ms
+ ✓ src/lib/live-execution/final-boundaries.test.tsx > risk inputs cannot bypass freshness or position limits > rejects inconsistent snapshot {"openPositions":-1} 0ms
+ ✓ src/lib/live-execution/final-boundaries.test.tsx > risk inputs cannot bypass freshness or position limits > rejects inconsistent snapshot {"openPositions":0.5} 0ms
+ ✓ src/lib/live-execution/final-boundaries.test.tsx > risk inputs cannot bypass freshness or position limits > rejects inconsistent snapshot {"quantityMultiplier":0} 0ms
+ ✓ src/lib/live-execution/final-boundaries.test.tsx > risk inputs cannot bypass freshness or position limits > bounds a limit opening by its possible execution price, not a lower expected price 0ms
+ ✓ src/lib/live-execution/final-boundaries.test.tsx > risk inputs cannot bypass freshness or position limits > continues to accept an ordinary reducing close under valid controls 0ms
+ ✓ src/lib/live-execution/final-boundaries.test.tsx > Kraken receipt identity on submit, reconcile and cancel > rejects contradictory receipt {"clientOrderId":"foreign-client-0001"} 2ms
+ ✓ src/lib/live-execution/final-boundaries.test.tsx > Kraken receipt identity on submit, reconcile and cancel > rejects contradictory receipt {"symbol":"ETH/USD"} 0ms
+ ✓ src/lib/live-execution/final-boundaries.test.tsx > Kraken receipt identity on submit, reconcile and cancel > checks the provider client id while retaining the durable application id in the receipt 1ms
+ ✓ src/lib/live-execution/receipt-integrity.test.tsx > durable provider receipt integrity > does not account a fee in an incompatible or unknown currency (BTC) 2ms
+ ✓ src/lib/live-execution/receipt-integrity.test.tsx > durable provider receipt integrity > does not account a fee in an incompatible or unknown currency (undefined) 0ms
+ ✓ src/lib/live-execution/receipt-integrity.test.tsx > durable provider receipt integrity > requests quote-currency fees on closing orders but still verifies the receipt 0ms
+ ✓ src/lib/live-execution/receipt-integrity.test.tsx > durable provider receipt integrity > preserves trusted evidence after another order 0ms
+ ✓ src/lib/live-execution/receipt-integrity.test.tsx > durable provider receipt integrity > preserves trusted evidence after missing order identity 0ms
+ ✓ src/lib/live-execution/receipt-integrity.test.tsx > durable provider receipt integrity > preserves trusted evidence after regressing fill 0ms
+ ✓ src/lib/live-execution/receipt-integrity.test.tsx > durable provider receipt integrity > preserves trusted evidence after lost cumulative fill 0ms
+ ✓ src/lib/live-execution/receipt-integrity.test.tsx > durable provider receipt integrity > preserves trusted evidence after regressing fees 0ms
+ ✓ src/lib/live-execution/receipt-integrity.test.tsx > durable provider receipt integrity > accepts a canceled remainder while retaining a racing cumulative fill 0ms
+ ✓ src/lib/live-execution/receipt-integrity.test.tsx > durable provider receipt integrity > never substitutes a limit price for an unknown execution price 0ms
+ ✓ src/lib/live-execution/receipt-integrity.test.tsx > durable provider receipt integrity > rejects invalid observation time NaN before applying a partial fill 0ms
+ ✓ src/lib/live-execution/receipt-integrity.test.tsx > durable provider receipt integrity > rejects invalid observation time Infinity before applying a partial fill 0ms
+ ✓ src/lib/live-execution/engine.test.tsx > live execution fail-closed kernel > blocks before ledger and provider while live execution is disabled 1ms
+ ✓ src/lib/live-execution/engine.test.tsx > live execution fail-closed kernel > blocks before ledger when provider risk ceilings are not configured 0ms
+ ✓ src/lib/live-execution/engine.test.tsx > live execution fail-closed kernel > applies the stricter provider ceiling over an account limit 0ms
+ ✓ src/lib/live-execution/engine.test.tsx > live execution fail-closed kernel > converts MetaApi lots with the live contract size before enforcing notional 0ms
+ ✓ src/lib/live-execution/engine.test.tsx > live execution fail-closed kernel > rejects unsafe risk state without provider call 0ms
+ ✓ src/lib/live-execution/engine.test.tsx > live execution fail-closed kernel > rejects unsafe risk state without provider call 0ms
+ ✓ src/lib/live-execution/engine.test.tsx > live execution fail-closed kernel > rejects unsafe risk state without provider call 0ms
+ ✓ src/lib/live-execution/engine.test.tsx > live execution fail-closed kernel > rejects unsafe risk state without provider call 0ms
+ ✓ src/lib/live-execution/engine.test.tsx > live execution fail-closed kernel > rejects unsafe risk state without provider call 0ms
+ ✓ src/lib/live-execution/engine.test.tsx > live execution fail-closed kernel > rejects unsafe risk state without provider call 0ms
+ ✓ src/lib/live-execution/engine.test.tsx > live execution fail-closed kernel > rejects unsafe risk state without provider call 0ms
+ ✓ src/lib/live-execution/engine.test.tsx > live execution fail-closed kernel > rejects unsafe risk state without provider call 0ms
+ ✓ src/lib/live-execution/engine.test.tsx > live execution fail-closed kernel > rejects unsafe risk state without provider call 0ms
+ ✓ src/lib/live-execution/engine.test.tsx > live execution fail-closed kernel > rejects leverage above the account and provider ceiling before provider access 0ms
+ ✓ src/lib/live-execution/engine.test.tsx > live execution fail-closed kernel > rejects a non-reducing close before provider access 0ms
+ ✓ src/lib/live-execution/engine.test.tsx > live execution fail-closed kernel > rejects a non-reducing close before provider access 0ms
+ ✓ src/lib/live-execution/engine.test.tsx > live execution fail-closed kernel > rejects a non-reducing close before provider access 0ms
+ ✓ src/lib/live-execution/engine.test.tsx > live execution fail-closed kernel > permits a verified risk-reducing close even when opening exposure and loss ceilings are reached 0ms
+ ✓ src/lib/live-execution/engine.test.tsx > live execution fail-closed kernel > never resubmits a duplicate uncertain intent and reconciles it instead 0ms
+ ✓ src/lib/live-execution/engine.test.tsx > live execution fail-closed kernel > namespaces durable idempotency by owner and provider 0ms
+ ✓ src/lib/live-execution/engine.test.tsx > live execution fail-closed kernel > recovers an uncertain submission on a later call without resubmitting 0ms
+ ✓ src/lib/live-execution/engine.test.tsx > live execution fail-closed kernel > keeps an incomplete HTTP-success receipt unknown after failed reread 0ms
+ ✓ src/lib/live-execution/engine.test.tsx > live execution fail-closed kernel > fails closed when the durable ledger is unavailable 0ms
+ ✓ src/lib/live-execution/engine.test.tsx > provider-specific risk configuration > keeps Kraken and Vantage limits separate without implicit defaults 0ms
+ ✓ src/lib/live-execution/engine.test.tsx > provider-specific risk configuration > fails closed when any provider limit is absent or invalid 0ms
+ ✓ src/lib/live-execution/engine.test.tsx > provider execution adapters with injected transports > refuses an unprotected Kraken open before a provider mutation 1ms
+ ✓ src/lib/live-execution/engine.test.tsx > provider execution adapters with injected transports > maps a risk-reducing Kraken close with only the idempotency identifier 0ms
+ ✓ src/lib/live-execution/engine.test.tsx > provider execution adapters with injected transports > maps an open Kraken order with a cumulative fill as partially filled 0ms
+ ✓ src/lib/live-execution/engine.test.tsx > provider execution adapters with injected transports > does not confirm a provider filled status with a short cumulative quantity 0ms
+ ✓ src/lib/live-execution/engine.test.tsx > provider execution adapters with injected transports > maps MetaApi protections and preserves unknown incomplete results 0ms
+ ✓ src/lib/live-execution/engine.test.tsx > provider execution adapters with injected transports > keeps MetaApi order and position identifiers distinct 0ms
+ ✓ src/lib/live-execution/engine.test.tsx > provider execution adapters with injected transports > cancels Kraken and MetaApi orders only by their reconciled provider id 0ms
+ ✓ src/lib/live-execution/engine.test.tsx > provider execution adapters with injected transports > uses MetaApi native full and partial position close commands 0ms
+ ✓ src/lib/live-execution/engine.test.tsx > provider execution adapters with injected transports > refuses cancellation without a provider order id 0ms
+ ✓ src/lib/live-execution/service.test.tsx > authorized live execution boundary > allows the explicitly configured personal owner without a SaaS subscription 1ms
+ ✓ src/lib/live-execution/service.test.tsx > authorized live execution boundary > denies personal credentials without the exact configured owner (undefined) 0ms
+ ✓ src/lib/live-execution/service.test.tsx > authorized live execution boundary > denies personal credentials without the exact configured owner () 0ms
+ ✓ src/lib/live-execution/service.test.tsx > authorized live execution boundary > denies personal credentials without the exact configured owner (B) 0ms
+ ✓ src/lib/live-execution/service.test.tsx > authorized live execution boundary > still requires a subscription for a user connection, including the personal owner 0ms
+ ✓ src/lib/live-execution/service.test.tsx > authorized live execution boundary > keeps financial consent and legal checks for the personal owner 0ms
+ ✓ src/lib/live-execution/service.test.tsx > authorized live execution boundary > does not load credentials or providers while global authority is disabled 1ms
+ ✓ src/lib/live-execution/service.test.tsx > authorized live execution boundary > rejects Kraken opens before credentials, ledger, or provider access when atomic protection is unavailable 1ms
+ ✓ src/lib/live-execution/service.test.tsx > authorized live execution boundary > executes only after owner, consent, subscription, legal, connection and permission checks 1ms
+ ✓ src/lib/live-execution/service.test.tsx > authorized live execution boundary > rejects owner before provider submission 0ms
+ ✓ src/lib/live-execution/service.test.tsx > authorized live execution boundary > rejects consent before provider submission 0ms
+ ✓ src/lib/live-execution/service.test.tsx > authorized live execution boundary > rejects subscription before provider submission 0ms
+ ✓ src/lib/live-execution/service.test.tsx > authorized live execution boundary > rejects legal before provider submission 0ms
+ ✓ src/lib/live-execution/service.test.tsx > authorized live execution boundary > rejects connection before provider submission 0ms
+ ✓ src/lib/live-execution/service.test.tsx > authorized live execution boundary > rejects withdraw before provider submission 0ms
+ ✓ src/lib/live-execution/protection-regressions.test.tsx > Kraken protective boundary without provider orders > never submits an opening order without qualified atomic protection (SL=49000 TP=52000) 1ms
+ ✓ src/lib/live-execution/protection-regressions.test.tsx > Kraken protective boundary without provider orders > never submits an opening order without qualified atomic protection (SL=49000 TP=0) 0ms
+ ✓ src/lib/live-execution/protection-regressions.test.tsx > Kraken protective boundary without provider orders > never submits an opening order without qualified atomic protection (SL=0 TP=52000) 0ms
+ ✓ src/lib/live-execution/protection-regressions.test.tsx > Kraken protective boundary without provider orders > never submits an opening order without qualified atomic protection (SL=0 TP=0) 0ms
+ ✓ src/lib/live-execution/protection-regressions.test.tsx > Kraken protective boundary without provider orders > uses a Kraken-compatible client id on a market close 1ms
+ ✓ src/lib/live-execution/protection-regressions.test.tsx > Kraken protective boundary without provider orders > uses a Kraken-compatible client id on a limit close 0ms
+ ✓ src/lib/live-execution/protection-regressions.test.tsx > Kraken protective boundary without provider orders > keeps the provider id deterministic and separates owners with the same durable input 0ms
+ ✓ src/lib/live-execution/protection-regressions.test.tsx > cancellation receipts share durable execution validation > neither cancellation nor replay applies an unrelated order receipt 2ms
+ ✓ src/lib/live-execution/protection-regressions.test.tsx > cancellation receipts share durable execution validation > keeps missing fill quantity uncertain in cancellation and submission 1ms
+ ✓ src/lib/live-execution/protection-regressions.test.tsx > cancellation receipts share durable execution validation > keeps non-finite fill uncertain in cancellation and submission 0ms
+ ✓ src/lib/live-execution/protection-regressions.test.tsx > cancellation receipts share durable execution validation > keeps overfill uncertain in cancellation and submission 0ms
+ ✓ src/lib/live-execution/protection-regressions.test.tsx > cancellation receipts share durable execution validation > keeps partial fill without fees uncertain in cancellation and submission 0ms
+ ✓ src/lib/live-execution/protection-regressions.test.tsx > cancellation receipts share durable execution validation > keeps partial fill without price uncertain in cancellation and submission 0ms
+ ✓ src/lib/live-execution/protection-regressions.test.tsx > cancellation receipts share durable execution validation > confirms a complete fill which won the cancellation race 0ms
+ ✓ src/lib/live-execution/protection-regressions.test.tsx > cancellation receipts share durable execution validation > retains explicit fills on a confirmed cancellation (0) 0ms
+ ✓ src/lib/live-execution/protection-regressions.test.tsx > cancellation receipts share durable execution validation > retains explicit fills on a confirmed cancellation (0.0004) 0ms
+ ✓ src/lib/live-execution/protection-regressions.test.tsx > cancellation receipts share durable execution validation > journals an unknown outcome when the provider reread fails 0ms
+ ✓ src/lib/live-execution/admission-freshness.test.tsx > uses the actual observation window, including provider latency, for emergency-stop freshness 2ms
+ ✓ src/lib/live-execution/reconciliation.test.tsx > read-only reconciliation independent of order permission > observes and journals an existing order while trading is disabled 3ms
+ ✓ src/lib/live-execution/reconciliation.test.tsx > read-only reconciliation independent of order permission > does not access credentials when the journal is empty 0ms
+ ✓ src/lib/live-execution/reconciliation.test.tsx > read-only reconciliation independent of order permission > isolates a failed provider and continues processing other accounts 0ms
+ ✓ src/lib/live-execution/reconciliation.test.tsx > read-only reconciliation independent of order permission > rejects inconsistent durable identity before reading credentials 0ms
+ ✓ src/lib/live-execution/reconciliation.test.tsx > read-only reconciliation independent of order permission > rejects inconsistent durable identity before reading credentials 0ms
+ ✓ src/lib/live-execution/reconciliation.test.tsx > read-only reconciliation independent of order permission > rejects inconsistent durable identity before reading credentials 0ms
+ ✓ src/lib/live-execution/reconciliation.test.tsx > read-only reconciliation independent of order permission > rejects inconsistent durable identity before reading credentials 0ms
+ ✓ src/lib/live-execution/reconciliation.test.tsx > read-only reconciliation independent of order permission > rejects inconsistent durable identity before reading credentials 0ms
+ ✓ src/lib/live-execution/reconciliation.test.tsx > read-only reconciliation independent of order permission > reports a database failure rather than a healthy empty cycle 1ms
+ ✓ src/lib/live-execution/reconciliation.test.tsx > reconciliation scheduling on the single application instance > does not start another provider read while the previous HTTP request is still processing 52ms
+ ✓ src/lib/live-execution/reconciliation.test.tsx > reconciliation scheduling on the single application instance > yields remaining rows after the observation time budget without changing their state 0ms
+ ✓ src/lib/live-execution/provider-transports.test.tsx > MetaApi live transport > uses the documented trade endpoint and a bounded opaque client id 3ms
+ ✓ src/lib/live-execution/provider-transports.test.tsx > MetaApi live transport > falls back from an absent open order to exact history ticket lookup 1ms
+ ✓ src/lib/live-execution/provider-transports.test.tsx > MetaApi response-body deadline > keeps cancellation active after headers until JSON has been consumed 1ms
+ ✓ src/lib/live-execution/cancel.test.tsx > live cancellation boundary > never reads the ledger or provider while live authority is disabled 1ms
+ ✓ src/lib/live-execution/metaapi-margin.test.tsx > calculates provider margin before admission using account-scoped TLS headers and conservative price 3ms
+ ✓ src/lib/live-execution/metaapi-margin.test.tsx > fails closed on provider HTTP 401 without /trade or credential fallback 1ms
+ ✓ src/lib/live-execution/metaapi-margin.test.tsx > fails closed on provider HTTP 403 without /trade or credential fallback 0ms
+ ✓ src/lib/live-execution/metaapi-margin.test.tsx > fails closed on provider HTTP 429 without /trade or credential fallback 0ms
+ ✓ src/lib/live-execution/metaapi-margin.test.tsx > fails closed on provider HTTP 503 without /trade or credential fallback 0ms
+ ✓ src/lib/live-execution/metaapi-margin.test.tsx > rejects malformed provider margin {} 0ms
+ ✓ src/lib/live-execution/metaapi-margin.test.tsx > rejects malformed provider margin {"margin":null} 0ms
+ ✓ src/lib/live-execution/metaapi-margin.test.tsx > rejects malformed provider margin {"margin":"3"} 0ms
+ ✓ src/lib/live-execution/metaapi-margin.test.tsx > rejects malformed provider margin {"margin":-1} 0ms
+ ✓ src/lib/live-execution/metaapi-margin.test.tsx > denies opening with free margin 0 against required margin 3 0ms
+ ✓ src/lib/live-execution/metaapi-margin.test.tsx > denies opening with free margin 2 against required margin 3 0ms
+ ✓ src/lib/live-execution/metaapi-margin.test.tsx > denies opening with free margin 3 against required margin 3 0ms
+ ✓ src/lib/live-execution/metaapi-margin.test.tsx > denies opening with free margin -1 against required margin 3 0ms
+ ✓ src/lib/live-execution/metaapi-margin.test.tsx > checks broker account permission independently: {"tradeAllowed":false} 0ms
+ ✓ src/lib/live-execution/metaapi-margin.test.tsx > checks broker account permission independently: {"investorMode":true} 0ms
+ ✓ src/lib/live-execution/metaapi-margin.test.tsx > checks broker account permission independently: {} 0ms
+ ✓ src/lib/live-execution/metaapi-margin.test.tsx > does not require opening margin for a close or cancellation 0ms
+ ✓ src/lib/live-execution/metaapi-margin.test.tsx > does not elevate an unconfirmed trading permission after a successful margin calculation 0ms
+ ✓ src/lib/live-execution/metaapi-margin.test.tsx > does not replace the notional ceiling with a cheaper margin requirement 0ms
+ ✓ src/lib/live-execution/metaapi-margin.test.tsx > retains the account observation deadline across slow margin calculations 1ms
+ ✓ src/lib/live-execution/metaapi-margin.test.tsx > rejects invalid margin input before making any network request 0ms
+ ✓ src/lib/live-execution/metaapi-margin.test.tsx > bounds a stalled margin request without retries or trading fallback 1ms
+
+ Test Files  14 passed (14)
+      Tests  161 passed (161)
+   Start at  13:37:08
+   Duration  1.33s (transform 847ms, setup 0ms, import 2.17s, tests 124ms, environment 11.44s)

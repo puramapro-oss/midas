@@ -1,0 +1,29 @@
+{
+  "observed_at": "2026-10-20T11:45:53.909763+00:00",
+  "secure_input": {
+    "script": "/Users/matissdornier/purama/.coord/handoffs/MIDAS-T1-20261012/configure-production-secrets-macos.sh",
+    "source_sha256": "9b90664ff8039ab8d56847d9c0f13131798ae3aa0f6d3e1c512abe4dc36490c8",
+    "mode_tested": "--self-test-metaapi",
+    "exit_code": 0,
+    "network": false,
+    "fixtures_only": true
+  },
+  "candidate_presence_recheck": {
+    "command": "ssh -o BatchMode=yes -o ConnectTimeout=10 purama-ovh test -f /opt/purama/apps/midas/runtime/metaapi-token.secret",
+    "exit_code": 1,
+    "exists": false,
+    "value_read": false
+  },
+  "current_prod_image": "813580358398ad2aea348d655d3ad9e9401e8010",
+  "new_candidate_probed": false,
+  "vault_modified": false,
+  "provider_calls_this_lot": 0,
+  "orders_sent": 0,
+  "service_restarts": 0,
+  "tests": {
+    "engine_simulation": 161,
+    "rotation_fixtures": 19,
+    "total_distinct": 180
+  },
+  "human_action_pending": "Run existing --stage-metaapi command and paste only into masked macOS dialog; no secret in chat"
+}
