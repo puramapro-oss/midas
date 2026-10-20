@@ -1,0 +1,2178 @@
+{
+  "status": "PASS_OWNER_APPROVAL_NO_DELETION",
+  "owner": "MIDAS T1",
+  "measured_at": "2026-10-20T23:09:20.591414+00:00",
+  "scope": "Two completed-candidate BuildKit records only; no images or source directories",
+  "approved": [
+    {
+      "id": "mpx8npiizo4su8nn52y2t3g0e",
+      "size_bytes": 391286784,
+      "owner": "MIDAS T1",
+      "owner_approval": true,
+      "source_release": "ec8f1526d9c0a4673dc6836bd8135b24aa3348c3",
+      "build_ref": "5vu7x1npl7vj0xavrp72unrnj",
+      "kind": "midas_build",
+      "shared": false,
+      "in_use": false,
+      "reclaimable": true,
+      "mutable": true,
+      "parents": [
+        "ryht6aldobynew1x4x4yvhfy7"
+      ],
+      "last_used_at": "2026-10-20T20:58:45.446580388Z",
+      "created_at": "2026-10-20T20:57:37.823781669Z",
+      "usage_count": 1,
+      "description_sha256": "46ae2e25205f8af6f591f483c666a115b560c9034d416a891e2ada668e94fe74",
+      "dependent_cache_ids": [],
+      "not_needed_by_fallback": true,
+      "runtime_and_rollback_images_preserved": true,
+      "source_preservation": "3402 source + 277 package file hashes match the certified manifest",
+      "deletion_order": 1,
+      "execution_performed": false
+    },
+    {
+      "id": "ryht6aldobynew1x4x4yvhfy7",
+      "size_bytes": 141385728,
+      "owner": "MIDAS T1",
+      "owner_approval": true,
+      "source_release": "ec8f1526d9c0a4673dc6836bd8135b24aa3348c3",
+      "build_ref": "5vu7x1npl7vj0xavrp72unrnj",
+      "kind": "source_copy",
+      "shared": false,
+      "in_use": false,
+      "reclaimable": true,
+      "mutable": false,
+      "parents": [
+        "mwuexwmbs1tozayp9eu64qja1"
+      ],
+      "last_used_at": "2026-10-20T20:58:45.459349746Z",
+      "created_at": "2026-10-20T20:57:37.783181983Z",
+      "usage_count": 1,
+      "description_sha256": "15e363465db80b95dc684840d3e5c9f9de7959063ebe166b2bb14f2b61a466cb",
+      "dependent_cache_ids": [
+        "mpx8npiizo4su8nn52y2t3g0e"
+      ],
+      "not_needed_by_fallback": true,
+      "runtime_and_rollback_images_preserved": true,
+      "source_preservation": "3402 source + 277 package file hashes match the certified manifest",
+      "deletion_order": 2,
+      "execution_performed": false
+    }
+  ],
+  "counts": {
+    "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN": 144,
+    "DENIED_SHARED": 190,
+    "DENIED_RESERVED_FALLBACK": 5,
+    "DENIED_COMMON_BUILD_ANCESTOR": 3,
+    "APPROVED_MIDAS_T1_ONLY": 2
+  },
+  "classification": [
+    {
+      "id": "01obe5rdi8zxdcn8l9lldi29n",
+      "size_bytes": 13461,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "051t23b7fg1v0nzblye459vl6",
+      "size_bytes": 4191555,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "0abg7sly6rveiz1iweg7k2h52",
+      "size_bytes": 37666816,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "0abu40t6jab5iz6eck8q3f1rk",
+      "size_bytes": 13185,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "0exgr0a0s1j5zt7xfyrg7evqd",
+      "size_bytes": 157482445,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "0k6lmikzj8zly4enqbkzf15w7",
+      "size_bytes": 13305,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "0sqpcwzsuxoosjdpewiklewt3",
+      "size_bytes": 471040,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "0w5twvtuhtxeauoigu1wi0yji",
+      "size_bytes": 881209344,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "0yp5drr3x7muzyt5x2dhppahq",
+      "size_bytes": 14043,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "11s6dl9jwiqvjaphqam68bplq",
+      "size_bytes": 13466,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "13sb6aod6x3mjlevbbf7gzhpi",
+      "size_bytes": 13579,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "1c7tus83f7i4s7oa7enpiifng",
+      "size_bytes": 12288,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "1i2k4zgi0fa2cagaed12dlycm",
+      "size_bytes": 13580,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "1lvulagfb1cen7zyw64s5ophp",
+      "size_bytes": 106937881,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "1nzi7799ew1pncckj8r5ziyvp",
+      "size_bytes": 13097,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "1q84btfar1bymyc0np1jyhwld",
+      "size_bytes": 14044,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "1qdlvki7mcw8s8uiloemlyuqg",
+      "size_bytes": 8192,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "1snir942k7acg5b9dc4m16dtk",
+      "size_bytes": 4201715,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "1tgrtohkv8oc6si2s6raeulwr",
+      "size_bytes": 13095,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "1zbnplpy0qew59v9fql4tb0um",
+      "size_bytes": 13911,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "206wgupb4zykq9rgo6f2xc286",
+      "size_bytes": 71080,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "273hyr0rgjlnkdee0cvpzymu5",
+      "size_bytes": 12288,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "27m7t3epdyb2vaqe7hhm4w6eu",
+      "size_bytes": 13385,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "27p0fo34dkngb8cx3qrkqvn39",
+      "size_bytes": 4201426,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "28y0yisdkbjjhrt8zf4skk9i5",
+      "size_bytes": 12288,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "2d3tw0dpmnf78chj5fv3q1z4u",
+      "size_bytes": 4201647,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "2dioq2gyhu7m5ss3r40cbpa5t",
+      "size_bytes": 13383,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "2htlvakb7a8ykmj9kpy4kcgax",
+      "size_bytes": 13579,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "2l11sp0taxyy20oiyh5oqfutt",
+      "size_bytes": 7507460,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "2ocwkjbdd8s1p4chdw2tcieft",
+      "size_bytes": 46189,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "2t342y40m2xhl3fw9ucoiv2f5",
+      "size_bytes": 13305,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "31xo5x7pyfshmaz2ioinx18i8",
+      "size_bytes": 13383,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "38p5zb9e7m81pe8uko7a8ktiy",
+      "size_bytes": 133427200,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "3aaozasruu91706nel4xcagss",
+      "size_bytes": 37662720,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "3owxlbf88rbqvnijcznyvhu84",
+      "size_bytes": 71080,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "3u1lmfh8ys3cc5b7bi7452s03",
+      "size_bytes": 12288,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "49pandqfaolrkck2rrs4m7e9i",
+      "size_bytes": 117962,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "49tymq1ncjv2j0zviym80cpbt",
+      "size_bytes": 12288,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "4e3268x4eoiv4aoogx4jg1kd4",
+      "size_bytes": 12401,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "4lffw5fgsyrw995n9qt390rth",
+      "size_bytes": 50591,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "4ni2w4yalmvmuzazj672pxt1o",
+      "size_bytes": 565248,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "4ot6k74jstfegv4gjfp5wr335",
+      "size_bytes": 13651,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "4ous1v58ntbib1nbao9ifbp9c",
+      "size_bytes": 7454378,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "4q15s1885rm4wf5ksp2266561",
+      "size_bytes": 13649,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "4sgziqq2uv38xzq643vfnvns7",
+      "size_bytes": 13305,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "4wk7slr075bflo46w1kgiyssd",
+      "size_bytes": 12288,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "503og57eqjiuuojq7hpn7hv8r",
+      "size_bytes": 157787341,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "53sl42keg7vt6tn2tjqb12ecj",
+      "size_bytes": 12288,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "54tpvo3v4d5dk1j3llbx0dsad",
+      "size_bytes": 4201631,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "565ax8t93ia4rqqv8v71hrdhn",
+      "size_bytes": 71081,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "58cgrgcktls2omf2xzlzdr381",
+      "size_bytes": 107195030,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "5a9lmrskv83ein96yv06mshki",
+      "size_bytes": 13190,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "5g0t1qkjfmxvrznlnp8wstsd2",
+      "size_bytes": 4191498,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "5lr951zndcnpkei32ahulom7h",
+      "size_bytes": 7507575,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "5nioasbxwvxzbvhmuf5zyjyvq",
+      "size_bytes": 68718558,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "67h7leb1r1i4jzgo6m56wdecj",
+      "size_bytes": 23887,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "69vvg331yli9s33xhh1qiyfcf",
+      "size_bytes": 13303,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "6jt7kvnck47jygxtthosn3s67",
+      "size_bytes": 13579,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "6qmxks0wylc6p81ak19a9innu",
+      "size_bytes": 13465,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "6sk7fbro7zffck9tfe4fbgbbi",
+      "size_bytes": 13187,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "6t0pnmz80kdglzi8bbjy3tu78",
+      "size_bytes": 13095,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "6wqlzk79xp204ugg5r39m9bx4",
+      "size_bytes": 71081,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "7i9yy0eq8acrg4llsmf0c17im",
+      "size_bytes": 13300,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "7mspq2uumaa5jqsdwtgcyphvc",
+      "size_bytes": 64237,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "7ybmqm3xd67a6awh2umzenw26",
+      "size_bytes": 7497956,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "836slapisxi406qha0l5bgq1u",
+      "size_bytes": 13305,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "8huc5t2l0vhgiefnwjeegrht2",
+      "size_bytes": 13654,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "8lcxo7x4kanopv66tvgmzun6p",
+      "size_bytes": 565248,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "8ni0y4xuxxhm6oesdkzfupkvz",
+      "size_bytes": 170622976,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "8o72jfztjisgawpwcjkw9f81f",
+      "size_bytes": 13097,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "8srxa86rzn2freoucmwel5las",
+      "size_bytes": 13381,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "8t0ap1ls5e8k9npjzxrvhekny",
+      "size_bytes": 71082,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "8wxumbtqmdvnd6xjw9c00v7dk",
+      "size_bytes": 37662720,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "8xznrzil785ue0352q503poox",
+      "size_bytes": 1564008448,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "92o7o0xr7wg4qo17jxxyxwt9m",
+      "size_bytes": 117949,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "9g11fqbu3wseyck95f0qacz1d",
+      "size_bytes": 13098,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "9ozafoez5xzgfo7yzb9z462x2",
+      "size_bytes": 13097,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "9scrgdimbk28a615uxui9ka0f",
+      "size_bytes": 110592,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "a1hotwpmvrwxkq6aton6781ym",
+      "size_bytes": 157791732,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "a1osvhcaq52hh4d3lm82vy0tp",
+      "size_bytes": 28238443,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "aupeckfoks8ifazi2moppjpc9",
+      "size_bytes": 2255780,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "awzuffh4ztq4fdz9a27ut8t48",
+      "size_bytes": 4201447,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "b4f3c5sc1zlvzajb3fycpzn64",
+      "size_bytes": 117961,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "bh8z1bxmj4mgb1a5hjbc694c5",
+      "size_bytes": 170586112,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "bkdkbpp90xg46y4loaz133ns5",
+      "size_bytes": 157788007,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "bnyzf1ubinsa0f22ec8tt77cb",
+      "size_bytes": 157710422,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "btusd7uj9s5kh4atyax5pbqk9",
+      "size_bytes": 71082,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "cnohv76kga51yecpws7dlkadj",
+      "size_bytes": 13577,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "cpjdm9pc3k76cl5ru8zqwpzu5",
+      "size_bytes": 157791822,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "cuc0r6fhtzy19a1n3n6snj86l",
+      "size_bytes": 4201456,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "cy7avrwwlc366ravfec8vi8qd",
+      "size_bytes": 107034598,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "dc5h0d4m4mha8ijlfbeli8x7t",
+      "size_bytes": 13384,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "dg6x8xw78slk61kojk4e9qrba",
+      "size_bytes": 13190,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "dq6d488sjtsnm90mi7arnan78",
+      "size_bytes": 3309,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "e671job1qhn86qyatxsnin1h8",
+      "size_bytes": 20926,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "ef4wswcrciy5w4zty3nsiromn",
+      "size_bytes": 203412448,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "emjxtltaspir3m1nqc4lvsv11",
+      "size_bytes": 13580,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "epjbunm2f1zv7hwshcemn2kkq",
+      "size_bytes": 13457,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "ertkgo14mpx2z2nx5zxi4g7ge",
+      "size_bytes": 107307283,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "f36e3x6o3rzdxfwvsmcrf3kgg",
+      "size_bytes": 13098,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "f9oy8h3w5o9taqioczgc3ow3f",
+      "size_bytes": 7507580,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "fhqvb7vnq2y1gpbqo5kxth2jj",
+      "size_bytes": 107338293,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "fiuy54i324553weoq4c7v0hkj",
+      "size_bytes": 650088896,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "frir8gxh1jc5zca8wul8f8c5w",
+      "size_bytes": 13465,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "frpd8j7b4pfelc14g8g700jkt",
+      "size_bytes": 12288,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "fs2wpjejzn1rg451ug2cgzwoo",
+      "size_bytes": 117959,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "fwgb5m8ufxfaxepgeo1ekxv5i",
+      "size_bytes": 71081,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "fy6xklsiztzfaizrxeq5261yg",
+      "size_bytes": 46189,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "g0dsx11act8o9fh3jrtt96jvh",
+      "size_bytes": 107338360,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "g9xybj6vlg0gajxuci0n68gp7",
+      "size_bytes": 12288,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "ghz6x3nb7yrrrjr64gdekr5d9",
+      "size_bytes": 71077,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "gi4cif7gztsjbs6oleskpk6ym",
+      "size_bytes": 738578432,
+      "status": "DENIED_RESERVED_FALLBACK",
+      "deletion_approved": false
+    },
+    {
+      "id": "gtefm7z1w1yykzzadk0kjdye4",
+      "size_bytes": 117957,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "guj5131z65u6ljsloupgy40cn",
+      "size_bytes": 106931991,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "h7l4sv5d2z042ug47aui4pci4",
+      "size_bytes": 8285,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "h91p8e9wtn1ou5n37oli2310t",
+      "size_bytes": 13465,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "habnflzs2rtcrzri7yfted8bc",
+      "size_bytes": 13578,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "haoapdz1v6r4eekv33e2k33sa",
+      "size_bytes": 37666816,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "hflad7yj9drpvsfxf8uzv5rhv",
+      "size_bytes": 4201450,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "hh6qjip5wc4u6jwg58go705ve",
+      "size_bytes": 565248,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "hnr16k4591lm8or0pajhdahup",
+      "size_bytes": 117962,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "i15g6jrb0i1pxto2ykdfm0vb0",
+      "size_bytes": 107304186,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "i2t6ecds8kc9n21tcmlnlpddc",
+      "size_bytes": 170635264,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "i3d7nl14bdphtluwm9kldvtmp",
+      "size_bytes": 13579,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "i423c0m5snzgl0gs5guyacgp7",
+      "size_bytes": 4201448,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "i4iy4p2t7kmlm4ol9w5t5zqht",
+      "size_bytes": 8285,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "i5cbpg9ryeubujqka5nun58wa",
+      "size_bytes": 471040,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "i7ud7m9oy5tjjgjnwoxz0a6f3",
+      "size_bytes": 12288,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "ia9tezy20kgr1zk8h09ht8krm",
+      "size_bytes": 107043320,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "ih8awmg9upow8dix28z5ynqnp",
+      "size_bytes": 12288,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "ihgvd7tcrexuyd4n61iebbbzp",
+      "size_bytes": 7497947,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "ikge1ixpud75gumtl2q83674p",
+      "size_bytes": 13462,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "iymi3p4h7ynhc20q40h0nnpx4",
+      "size_bytes": 115654656,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "j2jryluplttqw1811g7x4mn25",
+      "size_bytes": 37662720,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "j6flo8mtude1w32ymzsqoyscr",
+      "size_bytes": 13385,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "jc999zr8qw3uuxxc9rvpkek2c",
+      "size_bytes": 106937271,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "jcxku19a8ftb8efpvf30h0bcs",
+      "size_bytes": 14043,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "jfia3uty5n58oyxezjbkqv9h4",
+      "size_bytes": 157788468,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "jl960gehynsla7bs1pedarx7e",
+      "size_bytes": 8285,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "jmp2i4vdy4yr6f1qkxfqp9df5",
+      "size_bytes": 117962,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "jr52ozl8mci0dym5nwe7397jw",
+      "size_bytes": 157478148,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "jrwlsvkm594y251k7tsmvh20d",
+      "size_bytes": 8192,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "jwvld4zxdnibtne3iyiq6t0hl",
+      "size_bytes": 71082,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "k654xf1v70jrlswvcdwj044n5",
+      "size_bytes": 13651,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "kczj6xic1eyd4rkt62iy8it6d",
+      "size_bytes": 565248,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "kde0ug8ef90ve7boxq9gy0go5",
+      "size_bytes": 8224,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "khn6r828e8gskve5xrwx67try",
+      "size_bytes": 13190,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "ki0m09z987ditwd0a99hgflta",
+      "size_bytes": 117955,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "kjzw2k7ubk9p47whai06xzllh",
+      "size_bytes": 107343388,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "klro3s4s299wy5bzmxghcompx",
+      "size_bytes": 4201446,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "kufo2kjukl1nu0a8ar35lt0yk",
+      "size_bytes": 13465,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "kuqk7vh8pgr8ny2ax5zmdgp1e",
+      "size_bytes": 157709708,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "kuvjr5r7hg2t5hztlytvlf7d0",
+      "size_bytes": 72228448,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "kwkhufm4k43al8mq7hjwljrt8",
+      "size_bytes": 207569654,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "kxfqdva9piei63my6pv9srxlq",
+      "size_bytes": 13094,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "l0v409rw8khsho4yhuyc8oeyl",
+      "size_bytes": 133459968,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "l33qbif7a5r28ficlhgz6too0",
+      "size_bytes": 12288,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "l58thpx2cmpgnj1fasdkdx8m8",
+      "size_bytes": 13096,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "l6abkxqi43xlar4gi3dtbtox8",
+      "size_bytes": 14044,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "laa395w4q8zpna428zayang4e",
+      "size_bytes": 106926280,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "laldlqxu9pyny99avmfud5ajg",
+      "size_bytes": 12288,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "lcrg7udec8y8lc48j4g30xyfr",
+      "size_bytes": 72946,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "leqimo0x456je4v2eedlqrpq6",
+      "size_bytes": 4200978,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "lgkddtgx4l7bvwdkihs2irocx",
+      "size_bytes": 13190,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "lgvmde67kk0gxx8s7ofzrcguk",
+      "size_bytes": 445,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "lh2dp95oo5z6cot71xaep3ygr",
+      "size_bytes": 13651,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "lh5u102ygfhfypuf0p16xleod",
+      "size_bytes": 13097,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "lj6lqzmo1vr5ja92l3ht794kk",
+      "size_bytes": 565248,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "lmwumkgr6v6jz8dfkk0oegjui",
+      "size_bytes": 107178338,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "lnl6hzvfpcp1jb9cqmnfkxeyf",
+      "size_bytes": 4196190,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "lp8h6v2g3t5foeiuh4ltgs890",
+      "size_bytes": 12288,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "lt39bj99l5jcctj6ckhmvsu77",
+      "size_bytes": 13190,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "ltqgdlitevuy0ydwt5qaj9f0w",
+      "size_bytes": 20927,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "lu0j7dmamglj0g36hpxgy7pp2",
+      "size_bytes": 13190,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "lvi76o91c96r4isf3ey0fp67y",
+      "size_bytes": 13531,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "lxdo7niuk3rs7ao9xnfc0ahfj",
+      "size_bytes": 71083,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "lyg6zkji0bs0pchdzjburq6ph",
+      "size_bytes": 12406,
+      "status": "DENIED_COMMON_BUILD_ANCESTOR",
+      "deletion_approved": false
+    },
+    {
+      "id": "m1dpg3bah90jh3vo2vcp1rhne",
+      "size_bytes": 110592,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "m2bvryox69dfp01eyd8eyrkrc",
+      "size_bytes": 7562552,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "m8j33klt9gls7c3zewye1gmui",
+      "size_bytes": 12145543,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "mj0v81w0u7xxsgeke4xydqbnn",
+      "size_bytes": 71080,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "mpx8npiizo4su8nn52y2t3g0e",
+      "size_bytes": 391286784,
+      "status": "APPROVED_MIDAS_T1_ONLY",
+      "deletion_approved": true
+    },
+    {
+      "id": "mwhny6hjixhi7v1rnl9hjhgw5",
+      "size_bytes": 107303871,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "mwuexwmbs1tozayp9eu64qja1",
+      "size_bytes": 37662720,
+      "status": "DENIED_COMMON_BUILD_ANCESTOR",
+      "deletion_approved": false
+    },
+    {
+      "id": "n9js6z0xsdsvk3nol4tj6oelk",
+      "size_bytes": 13651,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "nbdxcb854hxuae4jfj32ph96n",
+      "size_bytes": 13096,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "nh0ycrwpeiyyynxt4iazc0s3n",
+      "size_bytes": 12288,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "nh6qo7c1dhvsowv639js5lymb",
+      "size_bytes": 13385,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "njaczkzivjovclhqrj19792iq",
+      "size_bytes": 13385,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "nqgdbmisdg5k6dpfin66lxjcs",
+      "size_bytes": 71081,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "nw0eeh6qi2hcd2o0w1a7mmjan",
+      "size_bytes": 14045,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "nyi0fkb4j38qkzyt045p25kvq",
+      "size_bytes": 71078,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "o1rbx19zstrlj249pm8g9xriz",
+      "size_bytes": 12288,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "o2e65mic3v92ygsmxcky1neau",
+      "size_bytes": 13579,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "o2wmjeca4ukk43wqss7gnq7n2",
+      "size_bytes": 46190,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "o3wzxa0g7jki38ernqafwypct",
+      "size_bytes": 172548096,
+      "status": "DENIED_RESERVED_FALLBACK",
+      "deletion_approved": false
+    },
+    {
+      "id": "o56rcdvjqcy4vsp3hilkc3we4",
+      "size_bytes": 13244,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "o7gk0nob7xcqtyx19j2c24agu",
+      "size_bytes": 7498100,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "od15617gdyslv4v94y1lmut34",
+      "size_bytes": 13097,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "odbmj3rkcldhx2nf00yvaniqq",
+      "size_bytes": 13095,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "odr80irwjiq1yrsxcuxlwu6a9",
+      "size_bytes": 9040788,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "ojdlduu79apgnq5ah1wlcuopt",
+      "size_bytes": 107034507,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "olnp63dvvaxezuqp7v67apml8",
+      "size_bytes": 8819,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "omwhii6bunxpn44zf2xvzws0z",
+      "size_bytes": 13465,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "ooxiqoitumn4o8z4myyar3ekx",
+      "size_bytes": 4191493,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "or4hj3erlzkew0uv0yil9cf1x",
+      "size_bytes": 4233023,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "orks11i7cpmjsi0qdwrw42e87",
+      "size_bytes": 12288,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "osgw4z6rwge690jd9qme4fdsg",
+      "size_bytes": 12288,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "ovlgk7lfap59icxiuufu404p0",
+      "size_bytes": 13303,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "oyq642u2420pltsqojffeetm3",
+      "size_bytes": 13579,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "ozhu61gcfp4bz20bo672do7hy",
+      "size_bytes": 117962,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "p3p6rij35zciqkj0rpphsxbbg",
+      "size_bytes": 13098,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "p4nmrofajlgswtqxyvvqk17zy",
+      "size_bytes": 71081,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "p58i6tjp0t13lt4tzd4l98epn",
+      "size_bytes": 13097,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "p6cdspn3tojdn070wf2e3m1vm",
+      "size_bytes": 72943,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "p7ks6j34xj8eostfaj6x305b7",
+      "size_bytes": 13463,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "p9oixmuohfem84lxtkrh2lqh1",
+      "size_bytes": 27603,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "p9xo531ige5mgdtra9ojo8csd",
+      "size_bytes": 13576,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "pcltms5ehkcjnci7q67k42jek",
+      "size_bytes": 13465,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "pley48fbrjni6aywlljagei3k",
+      "size_bytes": 13579,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "pryga4maed1ugu2dko84pczy7",
+      "size_bytes": 20926,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "pugh7t56twiyefaj4kblxs3c4",
+      "size_bytes": 13652,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "pydbt9u0w1h38h5rph3vh4dxt",
+      "size_bytes": 1159008256,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "q0gfnjirx2jbredqob50v9x8t",
+      "size_bytes": 117965,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "q1xnc59jlp47es2h7wkp58i5v",
+      "size_bytes": 107375267,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "q24ovtqotptv9xp8qbkufkykd",
+      "size_bytes": 13577,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "q6lbiipxnr66rtgxqtfkndtld",
+      "size_bytes": 110592,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "qbdsjr24wbsvhc2yikmdv66u6",
+      "size_bytes": 13188,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "qe9wy1ugkwdso9662jrox7ny2",
+      "size_bytes": 207065565,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "qnls5cxzao8oaj6xiirni3l4p",
+      "size_bytes": 13578,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "qo4tihp47dojcack8n5kv7lk3",
+      "size_bytes": 107199813,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "qpempcsh3mdkrb97t4fjpmpkc",
+      "size_bytes": 13305,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "qpq08ov0r4zpay3mrhvczcbr1",
+      "size_bytes": 71082,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "qsz1ea6yztlxxlwgz1mpxamdk",
+      "size_bytes": 13465,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "qtixyrnrv6twkdma90eig3bwh",
+      "size_bytes": 12288,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "qx7r4q93jf5xs16imsiefzmqc",
+      "size_bytes": 4191536,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "qxgfvhm1dxqs2bn7iymaou3ve",
+      "size_bytes": 115658752,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "qxx859epkm03113hzi81208wi",
+      "size_bytes": 12288,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "qy5sss2dtjio1qcdngldlr6gr",
+      "size_bytes": 9040799,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "qy69jydnplx50gi67t8rc3rwm",
+      "size_bytes": 46186,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "r1idwmg5vwprbdh53am5zlmex",
+      "size_bytes": 71079,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "ralkcxve510m2xg3jgytlfcrs",
+      "size_bytes": 179032064,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "rg258q0ruycfjftz4wvvducfs",
+      "size_bytes": 13385,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "rh5lf0mcza10s3kamgl4hxlb5",
+      "size_bytes": 170598400,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "rk3ldgznhpledc8ijs15he9ah",
+      "size_bytes": 7498161,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "rmetby644jystnu60qof5e9kl",
+      "size_bytes": 12288,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "rsafb435c2crterh4szny7nn6",
+      "size_bytes": 1564004352,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "rtdr70r71td55813cc8zc3c16",
+      "size_bytes": 117959,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "rthtmwxode6af9elzk0aclx4d",
+      "size_bytes": 13305,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "ryht6aldobynew1x4x4yvhfy7",
+      "size_bytes": 141385728,
+      "status": "APPROVED_MIDAS_T1_ONLY",
+      "deletion_approved": true
+    },
+    {
+      "id": "s9f71wu7mquyvjgissazatnc1",
+      "size_bytes": 170586112,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "scxo86j5mn2k9yos8gzbj5qqk",
+      "size_bytes": 13097,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "se3tajzvbaej8qpke5lnydeqq",
+      "size_bytes": 132689920,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "se5mfnn6vzt7p3vpclcfobex3",
+      "size_bytes": 71082,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "slvnm7zj8gapet5t7l5khf43j",
+      "size_bytes": 390729728,
+      "status": "DENIED_RESERVED_FALLBACK",
+      "deletion_approved": false
+    },
+    {
+      "id": "snpjdoh9k95cbyn1q208asblz",
+      "size_bytes": 13097,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "sqzmvqlxgyjxvtesmt40s9ovn",
+      "size_bytes": 13097,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "stgeaq6exr7qcmxvb3ba8i43i",
+      "size_bytes": 13305,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "sykoqhmk9rw4h0sve88yaw876",
+      "size_bytes": 17783,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "t5t4qdwhzdkfie68vvu7d0rye",
+      "size_bytes": 13304,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "t8xfjj0wpr5j49pgtlz8y96ex",
+      "size_bytes": 72945,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "t9lomhzz1syjuzoh2pbyrmilx",
+      "size_bytes": 13465,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "te4qnqoxchetihdltbyvp7ru7",
+      "size_bytes": 1171197952,
+      "status": "DENIED_COMMON_BUILD_ANCESTOR",
+      "deletion_approved": false
+    },
+    {
+      "id": "tfv6a1jqn2egi0kucuvf6ufhj",
+      "size_bytes": 13578,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "ti54epzsidy6c7zziya5nq8nv",
+      "size_bytes": 71080,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "tk5jsmhswh5c2z3td7z8deu5j",
+      "size_bytes": 71081,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "tnyns4i54oo44pzbgolikcrhk",
+      "size_bytes": 13098,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "tnyy5rmi1kcmz2rp7e84d88l9",
+      "size_bytes": 13651,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "togpbo4jxeiauh5zrznl851tj",
+      "size_bytes": 4191286,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "tt4noiflsf5ok3j0s7wkqb509",
+      "size_bytes": 7454319,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "tvh40zwo9oyzicpeia3cs7awx",
+      "size_bytes": 13104,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "twynbbfwq0khqpuk9c0vn4dkn",
+      "size_bytes": 71082,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "u20mayib3blkg7mpp6e8w14fb",
+      "size_bytes": 8224,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "u2r8vmirisyq0fa6on62l625f",
+      "size_bytes": 107034738,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "u62k88xtuxzug8wkao9bv80rv",
+      "size_bytes": 12691,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "u6rqnk5abyhrm2yiawf5zjpbv",
+      "size_bytes": 71080,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "u99772fxtjm8vj8hxjryp458j",
+      "size_bytes": 107190582,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "uahuarfr5v1nzfbf74kyj8c8q",
+      "size_bytes": 13655,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "uou5khhpmlohp2ek8bqtvfd2h",
+      "size_bytes": 12288,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "uvy83i2oruvb7xoqw7g9o1vw3",
+      "size_bytes": 133292032,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "uxqbyhwwa12kfka8rhap3fqr3",
+      "size_bytes": 4201452,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "uyldd6b2rtw4595dqn1p6drpg",
+      "size_bytes": 113548523,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "uyw4o2llctbnojbg13hbcay9n",
+      "size_bytes": 4191251,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "uzcq7ucymqrfrlf0y3d4jh8ze",
+      "size_bytes": 133431296,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "v1gg04yqn4k3bk0a90r09vfyl",
+      "size_bytes": 13462,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "v2bmvfir1rx46l58nd3uvxz8i",
+      "size_bytes": 4201440,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "v343m7g9ec02uvb74azm5q5ig",
+      "size_bytes": 107030671,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "v3gnwnbw7mq1ohb4yn0cb6ht2",
+      "size_bytes": 12288,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "v51g4mg75vjvezh6vvxv4x5dw",
+      "size_bytes": 1713025,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "vc4kvlihjsk0rf84u0lc3nrgf",
+      "size_bytes": 7466837,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "veonz5o50p523gii2qlh4mdd0",
+      "size_bytes": 4185923,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "vj2p78lp879si3rek21d1az8w",
+      "size_bytes": 107034665,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "vlf5f8mulucoiqxyi74rk4dtw",
+      "size_bytes": 13492,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "vnkziiic2f4gfix6rg19q9l2j",
+      "size_bytes": 12288,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "vo8xsbr7387x9bspppegisbns",
+      "size_bytes": 13096,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "vrzwo4ye782hngy4gy58y8de4",
+      "size_bytes": 134901760,
+      "status": "DENIED_RESERVED_FALLBACK",
+      "deletion_approved": false
+    },
+    {
+      "id": "vuqsb1mbknr3vpsf52pw1i8a3",
+      "size_bytes": 157857593,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "vuqslnfl04ytkv3zgaq4n0er2",
+      "size_bytes": 7498092,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "vxwcxkkepl2zyqpifcbc0dcjv",
+      "size_bytes": 35762906,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "w12yq6lmoh0o78czpql8d6s5r",
+      "size_bytes": 12288,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "w502pht6m2a0fguv55u6sx6cv",
+      "size_bytes": 14040,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "wfs8cpsr9ac57ce0og0j3ls14",
+      "size_bytes": 565248,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "whdkvvusminqju3oy23yheki0",
+      "size_bytes": 133185536,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "wjhluscpb7xs26le2782m7thn",
+      "size_bytes": 4191250,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "wk8mizbje84pvdjgsxrbln0jg",
+      "size_bytes": 71079,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "wmll55cq6mp1rvsvl57ct7z5e",
+      "size_bytes": 4201445,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "wmuoakghev11sw3aspqi3gbbv",
+      "size_bytes": 170622976,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "wn5pqbd4hxi1aqyclqqltu4y0",
+      "size_bytes": 46186,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "wnp7zvs8eo8dteqb1yh2qs204",
+      "size_bytes": 13463,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "wof0l34ta7gnfz8vitr6w05mx",
+      "size_bytes": 14041,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "wok1yw7554vvy7j2tdybn7kbd",
+      "size_bytes": 4191486,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "wvr51ca5ylqq6653p0j453kjb",
+      "size_bytes": 13097,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "wyxqyfi1b2otlmsky5owroyxk",
+      "size_bytes": 13465,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "x04riko2g4j7ing2hf965fj94",
+      "size_bytes": 14054,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "x549w8q6a3d3bypzf22tjwyg3",
+      "size_bytes": 54196631,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "x5blx9ex88el9jsnk777a4dro",
+      "size_bytes": 71080,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "x614iee0oay347myr6w3eedw8",
+      "size_bytes": 157617085,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "x7bbyn9p2vjnyy45z3ixcznm0",
+      "size_bytes": 13188,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "x984u0xduj4esyjsnvr53u98w",
+      "size_bytes": 106120080,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "xchfftt0gi8jjnemp25xv355e",
+      "size_bytes": 471040,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "xl21lrga0ok2rgcyuptq9ntdq",
+      "size_bytes": 71080,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "xlfiftdi7s05thw4xl3v8b9sw",
+      "size_bytes": 12288,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "xr2y4svx1m9229l9n90ct4n7f",
+      "size_bytes": 71081,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "xu420rsq4qfpadpafd6lvl0mp",
+      "size_bytes": 13096,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "y29hknu47nt6d6n0oetap8rn6",
+      "size_bytes": 7153104,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "y4lystmarpki0wye57kt6rya9",
+      "size_bytes": 13190,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "y95axl251d7w2pvvkjqqgdbtj",
+      "size_bytes": 133410816,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "yar3sqabrbnjy7xlbn828cfdu",
+      "size_bytes": 4185901,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "ycvyfwmmjxk8yexcg9sa3kh6d",
+      "size_bytes": 107304027,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "ykweg2i9tihq3fmttb3k3o6bt",
+      "size_bytes": 12288,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "yllearlsexhjhbkeia9za6fob",
+      "size_bytes": 9040761,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "ynwessdd5s1l4uhxi5bvpmnmj",
+      "size_bytes": 565248,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "yop8dsqz9cgxib1fbv5vaf78u",
+      "size_bytes": 117955,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "yq7efrtzre6xs07g1njvr60ci",
+      "size_bytes": 13094,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "yud12lif90c8m20m7qdsgxkhe",
+      "size_bytes": 13096,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "yv27arj4ao0u4f5x5uw8y2re4",
+      "size_bytes": 650085324,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "z0c71lra1svypwrb9jq1vzktc",
+      "size_bytes": 107200018,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "z8fpcm4p4qatr3b4uex4mpv5i",
+      "size_bytes": 157791599,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "zgasoo4llntiotixy4v19bg9n",
+      "size_bytes": 151232512,
+      "status": "DENIED_OWNER_OR_DISPOSABILITY_UNPROVEN",
+      "deletion_approved": false
+    },
+    {
+      "id": "zl44g2y2eeg5a54s77e2o0mfu",
+      "size_bytes": 1173917696,
+      "status": "DENIED_RESERVED_FALLBACK",
+      "deletion_approved": false
+    },
+    {
+      "id": "zlmiip4rh4jyan3ncj6szafyc",
+      "size_bytes": 8285,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "zlsbmnqhc6hz1kcrog07s20r2",
+      "size_bytes": 13580,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "zq4tw90gzmewgk22hqngv826d",
+      "size_bytes": 107304647,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    },
+    {
+      "id": "zw09nik9niqdho83zuiwa8nfu",
+      "size_bytes": 50860465,
+      "status": "DENIED_SHARED",
+      "deletion_approved": false
+    }
+  ],
+  "protected_reserved_ids": [
+    "slvnm7zj8gapet5t7l5khf43j",
+    "gi4cif7gztsjbs6oleskpk6ym",
+    "zl44g2y2eeg5a54s77e2o0mfu",
+    "kjzw2k7ubk9p47whai06xzllh",
+    "vrzwo4ye782hngy4gy58y8de4",
+    "o3wzxa0g7jki38ernqafwypct",
+    "1snir942k7acg5b9dc4m16dtk"
+  ],
+  "protected_common_ancestor_ids": [
+    "e671job1qhn86qyatxsnin1h8",
+    "kwkhufm4k43al8mq7hjwljrt8",
+    "lcrg7udec8y8lc48j4g30xyfr",
+    "lyg6zkji0bs0pchdzjburq6ph",
+    "mwuexwmbs1tozayp9eu64qja1",
+    "qy5sss2dtjio1qcdngldlr6gr",
+    "te4qnqoxchetihdltbyvp7ru7",
+    "uyldd6b2rtw4595dqn1p6drpg"
+  ],
+  "inventory_records": 344,
+  "capacity": {
+    "free_bytes": 10601918464,
+    "required_free_bytes": 10970698665,
+    "current_missing_bytes": 368780201,
+    "approved_record_bytes": 532672512,
+    "projected_free_bytes": 11134590976,
+    "projected_margin_bytes": 163892311,
+    "projected_remaining_missing_bytes": 0,
+    "actual_reclaimed_bytes": 0,
+    "status": "PROJECTED_SUFFICIENT_NOT_YET_RECLAIMED",
+    "extension_required_if_projection_realized": false
+  },
+  "conditions": [
+    "FINAL16 must authorize and coordinate execution separately",
+    "Recheck all exact IDs, sizes, parents, descriptions, usage timestamps, not-shared/not-in-use and no concurrent build",
+    "Delete only the leaf first, then its source-copy parent; preserve every ancestor and every other cache",
+    "No broad prune, no filter by age/description, no image/container/volume/source/backup/secret removal",
+    "Abort on any drift; fresh df after actual deletion determines capacity PASS",
+    "No build or deployment is authorized by this assessment"
+  ],
+  "writes_on_ovh": 0,
+  "deletions": 0,
+  "service_changes": 0
+}

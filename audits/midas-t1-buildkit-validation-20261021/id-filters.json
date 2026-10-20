@@ -1,0 +1,51 @@
+{
+  "time": "2026-10-20T23:08:43.513707+00:00",
+  "status": "PASS_READ_ONLY_EXACT_ID_FILTERS",
+  "filters": [
+    {
+      "command": [
+        "docker",
+        "buildx",
+        "du",
+        "--filter",
+        "id=mpx8npiizo4su8nn52y2t3g0e",
+        "--format",
+        "{{json .}}"
+      ],
+      "selected_ids": [
+        "mpx8npiizo4su8nn52y2t3g0e"
+      ],
+      "shared": false,
+      "reclaimable": true,
+      "parents": [
+        "ryht6aldobynew1x4x4yvhfy7"
+      ],
+      "size_formatted": "391.3MB"
+    },
+    {
+      "command": [
+        "docker",
+        "buildx",
+        "du",
+        "--filter",
+        "id=ryht6aldobynew1x4x4yvhfy7",
+        "--format",
+        "{{json .}}"
+      ],
+      "selected_ids": [
+        "ryht6aldobynew1x4x4yvhfy7"
+      ],
+      "shared": false,
+      "reclaimable": true,
+      "parents": [
+        "mwuexwmbs1tozayp9eu64qja1"
+      ],
+      "size_formatted": "141.4MB"
+    }
+  ],
+  "free_bytes": 10601947136,
+  "required_bytes": 10970698665,
+  "deficit_bytes": 368751529,
+  "deletions": 0,
+  "writes": 0
+}

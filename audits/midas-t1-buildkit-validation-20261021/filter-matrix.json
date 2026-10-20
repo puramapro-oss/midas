@@ -1,0 +1,48 @@
+{
+  "operation": "du only; no prune",
+  "results": [
+    {
+      "filters": [
+        "id=mpx8npiizo4su8nn52y2t3g0e"
+      ],
+      "exit_code": 0,
+      "selected_ids": [
+        "mpx8npiizo4su8nn52y2t3g0e"
+      ],
+      "records": [
+        {
+          "id": "mpx8npiizo4su8nn52y2t3g0e",
+          "shared": false,
+          "reclaimable": true
+        }
+      ]
+    },
+    {
+      "filters": [
+        "id=mpx8npiizo4su8nn52y2t3g0e",
+        "private"
+      ],
+      "exit_code": 125,
+      "selected_ids": [],
+      "records": []
+    },
+    {
+      "filters": [
+        "id=mpx8npiizo4su8nn52y2t3g0e",
+        "shared=false"
+      ],
+      "exit_code": 0,
+      "selected_ids": [],
+      "records": []
+    },
+    {
+      "filters": [
+        "id=mpx8npiizo4su8nn52y2t3g0e",
+        "inuse=false"
+      ],
+      "exit_code": 0,
+      "selected_ids": [],
+      "records": []
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "count": 11,
+  "checks": [
+    {
+      "name": "exact_two_ids_only_342_denied",
+      "pass": true
+    },
+    {
+      "name": "reject_shared",
+      "pass": true
+    },
+    {
+      "name": "reject_in_use",
+      "pass": true
+    },
+    {
+      "name": "reject_size_drift",
+      "pass": true
+    },
+    {
+      "name": "reject_usage_drift",
+      "pass": true
+    },
+    {
+      "name": "reject_missing_record",
+      "pass": true
+    },
+    {
+      "name": "reject_new_child",
+      "pass": true
+    },
+    {
+      "name": "reject_protected_image_drift",
+      "pass": true
+    },
+    {
+      "name": "reject_active_service_drift",
+      "pass": true
+    },
+    {
+      "name": "reject_concurrent_build",
+      "pass": true
+    },
+    {
+      "name": "reject_description_drift",
+      "pass": true
+    }
+  ],
+  "remote_calls": 0,
+  "deletions": 0
+}
