@@ -4,9 +4,9 @@
 
 **BLOCKED — le produit global ne peut pas être déclaré `PRODUCTION_READY`.**
 
-Le candidat T1 courant `08ec572b7dc7d618649ff9ee1979200f5ed7adad` intègre exactement les trois livraisons T05 libérées `494406d`, `71d5ac3` et `80c5ae5` au-dessus du dossier de preuve scellé `b7d1a71`. Les tests locaux, TypeScript, le lint produit et le build de production synthétique passent. Aucun déploiement, ordre, approbation de consentement, modification de plafond/protection, secret ou migration distante n'a été effectué.
+Le candidat T1 local courant `5c81aebb7a9fdc9bb17a75989dbc41d0cc8cd757` intègre exactement les quatre livraisons T05 libérées `494406d`, `71d5ac3`, `80c5ae5` et `98a308a` au-dessus du dossier de preuve scellé `b7d1a71`. Les tests locaux, TypeScript, le lint produit et le build de production synthétique passent. Aucun déploiement, ordre, approbation de consentement, modification de plafond/protection, secret ou migration distante n'a été effectué.
 
-Ce SHA n'est toutefois pas un candidat final : T05 a ensuite réservé un correctif de sélection walk-forward nette de coûts, encore non libéré. T04 possède également un commit local plus récent que son dernier SHA officiellement libéré. Ces fichiers restent propriété de leurs terminaux ; T1 ne les recopie pas et ne les intègre pas sans libération explicite.
+Ce SHA n'est toutefois pas un candidat de déploiement : T04 possède un commit local plus récent que son dernier SHA officiellement libéré, T02/T08 ont encore des contrats externes non qualifiés et les prérequis d'infrastructure ne sont pas réunis. Ces fichiers restent propriété de leurs terminaux ; T1 ne les recopie pas et ne les intègre pas sans libération explicite.
 
 ## Reprise et intégration réellement effectuée
 
@@ -15,9 +15,10 @@ Ce SHA n'est toutefois pas un candidat final : T05 a ensuite réservé un correc
 - T05 intégré sans réécriture :
   - `494406d` → `09a3bb9` : validation reproductible des stratégies ;
   - `71d5ac3` → `849cbed` : recherche chronologique, hors échantillon, walk-forward, coûts et robustesse ;
-  - `80c5ae5` → `08ec572` : stop/take-profit ATR, résolution OHLC conservatrice et causalité.
-- Les dix fichiers produit/documentaires T05 sont byte-identiques au dernier commit propriétaire libéré `80c5ae5`.
-- Les seuls conflits de cherry-pick étaient documentaires dans `task_plan.md` ; les historiques T1 et T05 ont tous deux été conservés.
+  - `80c5ae5` → `08ec572` : stop/take-profit ATR, résolution OHLC conservatrice et causalité ;
+  - `98a308a` → `5c81aeb` : sélection walk-forward sur P&L net après frais, commission, spread, slippage et liquidité.
+- Les sept fichiers produit/documentaires du dernier delta T05 sont byte-identiques au commit propriétaire libéré `98a308a`.
+- Les seuls conflits de cherry-pick étaient documentaires dans `BATON.md` et `task_plan.md` ; les historiques T1 et T05 ont tous deux été conservés.
 
 ## Matrice FINAL16 T02 à T08
 
@@ -26,7 +27,7 @@ Ce SHA n'est toutefois pas un candidat final : T05 a ensuite réservé un correc
 | T02 — sources mondiales OSIRIS | `99b5be8f` + `3b48348c`, 15/15, TypeScript/lint/build 184/184, six connecteurs publics bornés | Non intégrée | Le consommateur strict T09 doit accepter et tester le schéma étendu ; canon, allowlists, licences et droits des sources restantes absents | T09 + FINAL16 + produit/données/juridique/achats |
 | T03 — historique/simulation OSIRIS | `4f0c206` + `7bc49a95`, 44/44, build Vite, contrats TS publics | Hors dépôt MIDAS ; prêt séparément | Fournisseurs/archives, autorité des sources, IAO/SMARANA/AKASHA et preuve navigateur/runtime absents | OSIRIS T01/T02, propriétaires IAO/SMARANA/AKASHA, FINAL16 |
 | T04 — intelligence économique mondiale | SHA libéré `17c26e9`; SHA local ultérieur `4b2cede` avec barrières HOLD et correctifs C9-C11 | Non intégrée | `4b2cede` n'est pas consigné comme libéré dans les LOCKS ; CoinMarketCal/alternative crypto sans entitlement et droits de redistribution | T04 pour libération immuable ; T1/FINAL16 ensuite ; fournisseur/compliance pour droits |
-| T05 — stratégies | Trois SHA libérés intégrés jusqu'à `80c5ae5` | Intégrée et retestée, mais supersédée | Claim actif `MIDAS-T05-NET-WALK-FORWARD-20261020` : sélection sur P&L brut au lieu du net frais/spread/slippage/liquidité | T05, puis T1/FINAL16 pour réception exacte |
+| T05 — stratégies | Quatre SHA libérés intégrés jusqu'à `98a308a` | Intégrée et retestée | Aucun défaut ouvert dans le périmètre T05 ; réception T1 exacte et gates fraîches | T1/FINAL16 pour conserver le SHA exact |
 | T06 — supervision/noyau agents | Correction propriétaire `30abb26` déjà reçue dans la base T1 | Intégrée | Pas de qualification 24 h, reprise SQL native ni couverture complète des six agents | T06 + infrastructure/FINAL16 |
 | T07 — Alertes/Signaux | Alertes `b8135a7`, Signaux `cfa43dd7`/`69a04381` déjà reçus | Intégrée | Parcours navigateur authentifié et isolation réelle bloqués par la gate PostgreSQL native | T07 + infrastructure/FINAL16 |
 | T08 — checkout/ledger | Livraison diagnostiquée, non qualifiée | Exclue | Erreur SQL ignorée avant `completed` et risque de deux sessions checkout pour une intention après rollback | T08 ; aucune intégration tant que contrat corrigé/libéré |
@@ -35,7 +36,7 @@ Ce SHA n'est toutefois pas un candidat final : T05 a ensuite réservé un correc
 
 | Gate | Résultat | Preuve / portée |
 | --- | --- | --- |
-| Tests T05 affectés | PASS 10/10 | `node --experimental-strip-types --import ./test/register-test-loader.mjs --test ...` |
+| Tests T05 affectés | PASS 11/11 | `node --experimental-strip-types --import ./test/register-test-loader.mjs --test ...` |
 | Régression Vitest dépôt | PASS 45 fichiers / 505 tests | `npm test` |
 | TypeScript | PASS | `npm run typecheck` |
 | ESLint produit | PASS | `npm exec eslint src next.config.ts vitest.config.ts -- --quiet` |
@@ -44,7 +45,8 @@ Ce SHA n'est toutefois pas un candidat final : T05 a ensuite réservé un correc
 | `git diff --check` | PASS | Delta T1 courant |
 | ESLint dépôt incluant preuves | FAIL non produit | Trois harnais `.mjs` scellés dépassent `max-lines`; ils ne sont ni code livré ni modifiables sans invalider les preuves |
 | Next Turbopack natif | BLOCKED environnement | Le bac à sable refuse création de processus/liaison de port ; la gate Webpack canonique Node 24 passe |
-| GitNexus `detect_changes` | UNKNOWN | Stockage partagé v43, runtime local v42 ; aucune reconstruction partagée sous pression disque. Portée corroborée par diff Git et identité de blobs |
+| GitNexus `detect_changes` du delta de clôture | PASS BORNÉ | 8 fichiers préparés, aucun symbole indexé chevauché ; `gitnexus-detect-changes.txt` |
+| GitNexus comparaison branche / `main` | CRITICAL | 2 732 fichiers, 14 145 symboles et 580 flux dans tout l'historique candidat ; revue d'intégration FINAL16 obligatoire, aucun nouveau code ajouté après ce signal |
 
 Le build emploie une URL publique `.invalid`, `LIVE_TRADING_ENABLED=false`, D2=A et NIYAMA refusé, sans credential fournisseur. L'artefact produit n'est pas déployable et aucune image OCI n'a été construite.
 
@@ -64,7 +66,7 @@ Le rollback reste l'image `f630067` au digest `sha256:a348a758059fd5825c6bc58ca8
 
 Une fenêtre UTC ne peut être confirmée que lorsque toutes les conditions suivantes sont simultanément prouvées :
 
-1. les commits propriétaires T04/T05 choisis sont libérés et le SHA intégré final est regaté ;
+1. le commit propriétaire T04 choisi est libéré, reçu sans réécriture et le SHA intégré final est regaté ;
 2. une image de ce SHA est construite et son digest figé ;
 3. OVH dispose d'au moins 8 Gio plus la marge runtime convenue (dernière preuve : 7 239 663 616 octets, déficit 1 350 270 976 octets avant marge) ;
 4. la qualification PostgreSQL native crash/WAL/multi-session passe ;
@@ -74,7 +76,6 @@ Une fenêtre UTC ne peut être confirmée que lorsque toutes les conditions suiv
 
 ## Blocages externes finaux
 
-- **T05** : publier le correctif net-cost avec SHA, preuves et libération de claim.
 - **T04** : publier une libération officielle du SHA final `4b2cede` ou désigner le SHA à adopter.
 - **T09** : adapter et qualifier le consommateur strict des contrats T02/OSIRIS.
 - **T08** : corriger les deux défauts checkout/ledger avant toute nouvelle proposition d'intégration.

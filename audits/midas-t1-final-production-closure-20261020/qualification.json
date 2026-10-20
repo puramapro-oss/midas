@@ -1,17 +1,18 @@
 {
   "status": "BLOCKED",
   "production_ready": false,
-  "current_t1_head": "08ec572b7dc7d618649ff9ee1979200f5ed7adad",
+  "current_t1_head": "5c81aebb7a9fdc9bb17a75989dbc41d0cc8cd757",
   "sealed_evidence_commit": "b7d1a71c0a5369b9622365380ddb73f4912d1204",
   "integrated_owner_commits": {
     "T05": [
       "494406d",
       "71d5ac3",
-      "80c5ae563115a55aa1d288698d84d3401449c967"
+      "80c5ae563115a55aa1d288698d84d3401449c967",
+      "98a308a0c835889b87f0fea4fc301e13811be9e6"
     ]
   },
   "fresh_gates": {
-    "affected_node_tests": "PASS_10_OF_10",
+    "affected_node_tests": "PASS_11_OF_11",
     "repository_vitest": "PASS_45_FILES_505_TESTS",
     "typescript": "PASS",
     "product_eslint": "PASS",
@@ -20,16 +21,13 @@
     "diff_check": "PASS",
     "whole_repository_eslint": "FAIL_SEALED_AUDIT_HARNESS_MAX_LINES_ONLY",
     "native_turbopack_build": "BLOCKED_SANDBOX_PROCESS_PORT_PERMISSION",
-    "gitnexus": "UNKNOWN_STORAGE_43_RUNTIME_42"
+    "gitnexus_closure_delta": "PASS_8_STAGED_FILES_NO_INDEXED_SYMBOL_OVERLAP",
+    "gitnexus_branch_vs_main": "CRITICAL_2732_FILES_14145_SYMBOLS_580_PROCESSES"
   },
   "unreleased_owner_work": {
     "T04": {
       "commit": "4b2cede4d7922a48d2068f28720a0e3db1aad37e",
       "reason": "newer than the last explicit lock release 17c26e9"
-    },
-    "T05": {
-      "claim": "MIDAS-T05-NET-WALK-FORWARD-20261020",
-      "reason": "cost-adjusted training selection fix is active and uncommitted"
     }
   },
   "runtime": {

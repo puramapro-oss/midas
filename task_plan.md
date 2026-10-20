@@ -1565,7 +1565,7 @@ de secrets, DNS et rotation dans les sections historiques ci-dessus.
 - [x] Réutiliser les preuves scellées `b7d1a71` sans rejouer les gates inchangées.
 - [x] Intégrer exactement les quatre commits T05 libérés `494406d`, `71d5ac3`, `80c5ae5`, `98a308a` sans réécriture du code propriétaire.
 - [x] Vérifier les fichiers reçus par identité de blobs et résoudre uniquement les conflits documentaires `BATON.md`/`task_plan.md`.
-- [ ] Rafraîchir les tests affectés, Vitest, TypeScript, lint produit et build Node24/Next après `98a308a`.
+- [x] Rafraîchir les tests affectés (11/11), Vitest (505/505), TypeScript, lint produit et build Node24/Next (184/184) après `98a308a`.
 - [x] Construire la matrice T02–T08, le plan borné quatre services, le rollback et les dépendances propriétaires.
 - [x] Préserver les preuves scellées dont les trois harnais dépassent `max-lines`; ne pas maquiller leur lint en PASS.
 - [ ] Recevoir la libération explicite du SHA final T04 (`4b2cede`) avant toute adoption.

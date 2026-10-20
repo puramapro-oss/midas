@@ -1,7 +1,7 @@
 {
   "status": "BLOCKED_NOT_EXECUTED",
   "candidate": null,
-  "reason_candidate_unset": "T05 net-cost fix and T04 final release are not both available for owner-safe integration",
+  "reason_candidate_unset": "T04 final release, T02/T09 and T08 contracts, and infrastructure preconditions are not all available for owner-safe integration",
   "image_digest": null,
   "window_utc": null,
   "services": [
