@@ -11,30 +11,39 @@ import { PricingCard } from './pricing-card'
 export function Pricing() {
   const [isYearly, setIsYearly] = useState(false)
   const [loadingPlan, setLoadingPlan] = useState<string | null>(null)
+  const [checkoutError, setCheckoutError] = useState<string | null>(null)
   const ref = useRef<HTMLElement>(null)
+  const checkoutAttemptRef = useRef<{ scope: string; key: string } | null>(null)
   const isInView = useInView(ref, { once: true, margin: '-80px' })
   const router = useRouter()
-  const { isAuthenticated, isSuperAdmin, plan: userPlan } = useAuth()
+  const { user, isAuthenticated, isSuperAdmin, plan: userPlan } = useAuth()
 
   const isMaxPlan = isSuperAdmin || userPlan === 'ultra'
 
   const handleCheckout = useCallback(async (planSlug: 'pro' | 'ultra') => {
-    if (!isAuthenticated) {
+    if (!isAuthenticated || !user) {
       router.push(`/register?plan=${planSlug}`)
       return
     }
 
     if (isMaxPlan) return
 
+    const period = isYearly ? 'yearly' : 'monthly'
+    const scope = `${user.id}:${planSlug}:${period}`
+    if (checkoutAttemptRef.current?.scope !== scope) {
+      checkoutAttemptRef.current = { scope, key: crypto.randomUUID() }
+    }
+
     setLoadingPlan(planSlug)
+    setCheckoutError(null)
     try {
       const res = await fetch('/api/stripe/checkout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           plan: planSlug,
-          period: isYearly ? 'yearly' : 'monthly',
-          idempotencyKey: crypto.randomUUID(),
+          period,
+          idempotencyKey: checkoutAttemptRef.current.key,
         }),
       })
 
@@ -43,15 +52,14 @@ export function Pricing() {
       if (data.url) {
         window.location.href = data.url
       } else {
-        console.error('Checkout error:', data.error)
-        router.push(`/register?plan=${planSlug}`)
+        setCheckoutError(data.error ?? 'Impossible de démarrer la souscription.')
       }
     } catch {
-      router.push(`/register?plan=${planSlug}`)
+      setCheckoutError('Le paiement est temporairement indisponible. Réessaie avec ce même choix.')
     } finally {
       setLoadingPlan(null)
     }
-  }, [isAuthenticated, isMaxPlan, isYearly, router])
+  }, [isAuthenticated, isMaxPlan, isYearly, router, user])
 
   const getCtaProps = (plan: Plan) => {
     if (plan.slug === 'free') {
@@ -96,6 +104,12 @@ export function Pricing() {
           isYearly={isYearly}
           onToggleYearly={() => setIsYearly((prev) => !prev)}
         />
+
+        {checkoutError && (
+          <p role="alert" className="mb-6 text-center text-sm text-red-300">
+            {checkoutError}
+          </p>
+        )}
 
         {/* Plans */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">

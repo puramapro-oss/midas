@@ -58,7 +58,11 @@ function adjustedTrades(run: ValidationRun, costs: CostModel): AdjustedTrade[] {
   }
   return run.result.trades.map(trade => {
     const notional = (trade.entry_price + trade.exit_price) * trade.quantity;
-    if (![trade.entry_price, trade.exit_price, trade.quantity, trade.pnl, notional].every(Number.isFinite) || trade.quantity <= 0 || notional <= 0) {
+    const entryTime = Date.parse(trade.entry_date);
+    const exitTime = Date.parse(trade.exit_date);
+    if (![trade.entry_price, trade.exit_price, trade.quantity, trade.pnl, trade.pnl_pct, trade.fees,
+      trade.signal_confidence, notional, entryTime, exitTime].every(Number.isFinite) || trade.quantity <= 0 || notional <= 0 ||
+      trade.fees !== 0 || exitTime < entryTime) {
       throw new Error(`Run ${run.run_id} contains an invalid trade`);
     }
     const feeCost = notional * costs.fee_rate;

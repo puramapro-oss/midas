@@ -2,7 +2,9 @@ import { NextResponse } from 'next/server';
 import Stripe from 'stripe';
 import { getStripe, getAdminSupabase } from '@/lib/stripe/helpers';
 import { isMidasStripeObject } from '@/lib/stripe/event-scope';
+import { isSupportedStripeEvent, withStripeWebhookClaim } from '@/lib/stripe/webhook-ledger';
 import {
+  handleCheckoutCompleted,
   handleInvoicePaid,
   handleInvoicePaymentFailed,
   handleChargeRefunded,
@@ -16,7 +18,6 @@ import {
   handleTransferReversed,
   handlePayoutEvent,
 } from '../../stripe/webhook/handlers-connect';
-import { handleCheckoutCompletedFulfillment } from './handlers-fulfillment';
 
 export async function POST(request: Request) {
   try {
@@ -47,11 +48,13 @@ export async function POST(request: Request) {
     }
 
     if (!isMidasStripeObject(event.data.object)) return NextResponse.json({ received: true });
+    if (!isSupportedStripeEvent(event.type)) return NextResponse.json({ received: true });
     const adminSupabase = getAdminSupabase();
-    switch (event.type) {
+    const outcome = await withStripeWebhookClaim(event, rawBody, adminSupabase, async () => {
+      switch (event.type) {
       case 'checkout.session.completed': {
         const session = event.data.object as Stripe.Checkout.Session;
-        await handleCheckoutCompletedFulfillment(session, stripe, adminSupabase);
+        await handleCheckoutCompleted(session, stripe, adminSupabase);
         break;
       }
 
@@ -104,9 +107,10 @@ export async function POST(request: Request) {
         await handlePayoutEvent(event, adminSupabase);
         break;
       }
-    }
+      }
+    });
 
-    return NextResponse.json({ received: true });
+    return NextResponse.json({ received: true, ...(outcome === 'duplicate' ? { duplicate: true } : {}) });
   } catch {
     return NextResponse.json({ error: 'Erreur interne' }, { status: 500 });
   }

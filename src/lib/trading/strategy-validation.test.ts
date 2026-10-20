@@ -112,6 +112,18 @@ test('validation fails closed on execution phases, pre-costed runs and artificia
   const close = input();
   close.runs[0]!.result.trades[1]!.entry_date = new Date(START + HOUR).toISOString();
   assert.throws(() => buildStrategyValidationReport(close), /violates opportunity frequency/);
+
+  const preCostedTrade = input();
+  preCostedTrade.runs[0]!.result.trades[0]!.fees = 1;
+  assert.throws(() => buildStrategyValidationReport(preCostedTrade), /contains an invalid trade/);
+
+  const invalidExit = input();
+  invalidExit.runs[0]!.result.trades[0]!.exit_date = 'not-a-date';
+  assert.throws(() => buildStrategyValidationReport(invalidExit), /contains an invalid trade/);
+
+  const reversedHoldingPeriod = input();
+  reversedHoldingPeriod.runs[0]!.result.trades[0]!.exit_date = new Date(START - HOUR).toISOString();
+  assert.throws(() => buildStrategyValidationReport(reversedHoldingPeriod), /contains an invalid trade/);
 });
 
 test('run caps and malformed extreme scenarios fail closed', () => {

@@ -85,6 +85,28 @@ test('diversification keeps the strongest correlated signal and admits a decorre
   assert.deepEqual(decision.rejected, [{ market: 'ETH', reason: 'correlation_cap' }]);
 });
 
+test('diversification fails closed without usable correlation evidence', () => {
+  const signal = { direction: 'buy' as const, confidence: 0.9, score: 0.9, sources: ['trend' as const], reason: 'test' };
+  const diversification = { correlation_lookback: 4, max_absolute_correlation: 0.8,
+    max_simultaneous_markets: 3, minimum_consensus: 0.2 };
+  const decision = selectDiversifiedSignals([
+    { market: 'SHORT', signal, returns: [0.01, 0.02] },
+    { market: 'INVALID', signal: { ...signal, confidence: 0.8 }, returns: [0.01, Number.NaN, 0.03, 0.04] },
+  ], diversification);
+  assert.deepEqual(decision.accepted, []);
+  assert.deepEqual(decision.rejected, [
+    { market: 'SHORT', reason: 'insufficient_correlation_history' },
+    { market: 'INVALID', reason: 'invalid_correlation_history' },
+  ]);
+
+  const constant = selectDiversifiedSignals([
+    { market: 'FIRST', signal, returns: [0.01, 0.01, 0.01, 0.01] },
+    { market: 'SECOND', signal: { ...signal, confidence: 0.8 }, returns: [0.02, 0.02, 0.02, 0.02] },
+  ], diversification);
+  assert.deepEqual(constant.accepted.map(item => item.market), ['FIRST']);
+  assert.deepEqual(constant.rejected, [{ market: 'SECOND', reason: 'indeterminate_correlation' }]);
+});
+
 test('ATR stops and profit targets resolve conservatively without future candles', () => {
   const sizing = config().sizing;
   const bothTouched = { timestamp: START, open: 100, high: 107, low: 95, close: 104, volume: 1_000 };

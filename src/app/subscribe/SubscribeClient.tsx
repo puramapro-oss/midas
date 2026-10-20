@@ -1,9 +1,10 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Sparkles, Shield, Zap, ArrowRight } from 'lucide-react';
 import { PLANS } from '@/lib/stripe/plans';
+import { useAuth } from '@/hooks/useAuth';
 
 interface Props {
   plan: 'pro' | 'ultra';
@@ -14,18 +15,29 @@ export default function SubscribeClient({ plan, period }: Props) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const checkoutAttemptRef = useRef<{ scope: string; key: string } | null>(null);
+  const { user, loading: authLoading } = useAuth();
 
   const cfg = PLANS[plan];
   const price = cfg.price[period];
 
   async function handleStart() {
+    if (authLoading) return;
+    if (!user) {
+      router.push(`/login?next=/subscribe?plan=${plan}&period=${period}`);
+      return;
+    }
+    const scope = `${user.id}:${plan}:${period}`;
+    if (checkoutAttemptRef.current?.scope !== scope) {
+      checkoutAttemptRef.current = { scope, key: crypto.randomUUID() };
+    }
     setLoading(true);
     setError(null);
     try {
       const res = await fetch('/api/stripe/checkout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ plan, period, idempotencyKey: crypto.randomUUID() }),
+        body: JSON.stringify({ plan, period, idempotencyKey: checkoutAttemptRef.current.key }),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -35,9 +47,13 @@ export default function SubscribeClient({ plan, period }: Props) {
         }
         throw new Error(data.error ?? 'Impossible de démarrer la souscription.');
       }
-      if (data.url) window.location.href = data.url;
+      if (!data.url) {
+        throw new Error('Réponse de paiement incomplète.');
+      }
+      window.location.href = data.url;
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Erreur inattendue.');
+    } finally {
       setLoading(false);
     }
   }
@@ -86,7 +102,7 @@ export default function SubscribeClient({ plan, period }: Props) {
           </div>
 
           {error && (
-            <div className="mb-4 rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-2 text-sm text-red-300">
+            <div role="alert" className="mb-4 rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-2 text-sm text-red-300">
               {error}
             </div>
           )}
@@ -94,7 +110,7 @@ export default function SubscribeClient({ plan, period }: Props) {
           <button
             type="button"
             onClick={handleStart}
-            disabled={loading}
+            disabled={loading || authLoading}
             className="w-full group rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 px-6 py-4 font-semibold text-[#0A0A0F] transition-all disabled:opacity-60 disabled:cursor-not-allowed shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2"
           >
             {loading ? (

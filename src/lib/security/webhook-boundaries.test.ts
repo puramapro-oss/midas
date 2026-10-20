@@ -11,9 +11,18 @@ const stripe = new Stripe('sk_test_SYNTHETIC_T2_ONLY');
 let businessCalls = 0;
 const forbiddenHandler = () => { businessCalls++; throw new Error('unexpected business action'); };
 mock.module('@/lib/stripe/helpers', { namedExports: { getStripe: () => stripe, getAdminSupabase: () => ({}) } });
+const supportedEvents = new Set(['checkout.session.completed', 'invoice.paid', 'invoice.payment_failed',
+  'customer.subscription.created', 'customer.subscription.updated', 'customer.subscription.deleted',
+  'charge.refunded', 'account.updated', 'transfer.created', 'transfer.reversed', 'payout.paid', 'payout.failed']);
+mock.module('@/lib/stripe/webhook-ledger', { namedExports: {
+  isSupportedStripeEvent: (type: string) => supportedEvents.has(type),
+  withStripeWebhookClaim: async (_event: unknown, _body: string, _client: unknown, handler: () => Promise<void>) => {
+    await handler(); return 'processed' as const;
+  },
+} });
 for (const [path, names] of [
   ['../../app/api/stripe/webhook/handlers-payment.ts', ['handleCheckoutCompleted', 'handleInvoicePaid', 'handleInvoicePaymentFailed', 'handleChargeRefunded']],
-  ['../../app/api/stripe/webhook/handlers-subscription.ts', ['handleSubscriptionCreated', 'handleSubscriptionUpdated', 'handleSubscriptionDeleted']],
+  ['../../app/api/stripe/webhook/handlers-subscription.ts', ['handleSubscriptionEvent', 'handleSubscriptionCreated', 'handleSubscriptionUpdated', 'handleSubscriptionDeleted']],
   ['../../app/api/stripe/webhook/handlers-connect.ts', ['handleAccountUpdated', 'handleTransferCreated', 'handleTransferReversed', 'handlePayoutEvent']],
   ['../../app/api/internal/stripe-fulfillment/handlers-fulfillment.ts', ['handleCheckoutCompletedFulfillment']],
 ] as const) {
@@ -75,7 +84,7 @@ test('signed events for another app or without attribution never reach MIDAS han
   assert.equal(businessCalls, 0);
 });
 
-test('signed events with failing business handlers remain retryable 500 without exception disclosure', async () => {
+test('signed events with failing business handlers fail closed with 500 and no exception disclosure', async () => {
   const failingPayload = JSON.stringify({ id: 'evt_synthetic_failure', type: 'invoice.paid',
     data: { object: { metadata: { app: 'midas' } } } });
   const signature = stripe.webhooks.generateTestHeaderString({ payload: failingPayload, secret: webhookSecret });

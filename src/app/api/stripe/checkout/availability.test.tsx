@@ -10,7 +10,7 @@ beforeEach(() => { vi.clearAllMocks(); mocks.getUser.mockResolvedValue({ data: {
 it('returns 503 before creating a customer or a payment when billing storage is missing', async () => {
   mocks.rpc.mockResolvedValue({ data: false, error: null });
   const response = await POST(new Request('https://midas.example/api/stripe/checkout', { method: 'POST',
-    body: JSON.stringify({ plan: 'pro', period: 'monthly' }) }));
+    body: JSON.stringify({ plan: 'pro', period: 'monthly', idempotencyKey: '0fca7502-bb33-4a30-a29f-c75148dbad1b' }) }));
   expect(response.status).toBe(503); expect(await response.json()).toMatchObject({ code: 'BILLING_STORAGE_UNAVAILABLE' });
   expect(mocks.create).not.toHaveBeenCalled(); expect(mocks.from).not.toHaveBeenCalled();
 });

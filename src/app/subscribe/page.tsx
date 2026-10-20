@@ -18,10 +18,8 @@ export default async function SubscribePage({
   searchParams?: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const params = await searchParams;
-  const plan = (typeof params?.plan === 'string' ? params.plan : 'pro') as 'pro' | 'ultra';
-  const period = (typeof params?.period === 'string' ? params.period : 'monthly') as
-    | 'monthly'
-    | 'yearly';
+  const plan = params?.plan === 'ultra' ? 'ultra' : 'pro';
+  const period = params?.period === 'yearly' ? 'yearly' : 'monthly';
 
   return <SubscribeClient plan={plan} period={period} />;
 }

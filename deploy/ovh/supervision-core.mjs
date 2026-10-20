@@ -1,4 +1,7 @@
 import { createHash } from 'node:crypto';
+import { evaluateAgents, evaluateBackups, evaluateCircuitBreakers, evaluateDependencies, evaluateHost,
+  evaluateOrders, evaluatePositions, evaluateProviders, evaluateQueues, evaluateReconciliation,
+  evaluateServices } from './supervision-evaluators.mjs';
 
 export const AGENT_NAMES = Object.freeze([
   'technical', 'sentiment', 'onchain', 'pattern', 'calendar', 'risk',
@@ -6,9 +9,18 @@ export const AGENT_NAMES = Object.freeze([
 
 export const DEFAULT_THRESHOLDS = Object.freeze({
   serviceLatencyWarningMs: 1_500,
+  serviceFreshnessMs: 3 * 60_000,
+  agentLatencyWarningMs: 2_000,
   providerLatencyWarningMs: 2_000,
   quoteFreshnessMs: 60_000,
+  positionFreshnessMs: 60_000,
+  orderFreshnessMs: 60_000,
+  reconciliationFreshnessMs: 5 * 60_000,
   agentFreshnessMs: 30 * 60_000,
+  queueFreshnessMs: 3 * 60_000,
+  queueDepthWarning: 100,
+  queueOldestWarningMs: 5 * 60_000,
+  circuitBreakerFreshnessMs: 3 * 60_000,
   backupFreshnessMs: 26 * 60 * 60_000,
   restoreTestFreshnessMs: 31 * 24 * 60 * 60_000,
   cpuWarningPercent: 85,
@@ -20,29 +32,11 @@ export const DEFAULT_THRESHOLDS = Object.freeze({
   consecutiveFailureAlert: 3,
 });
 
-const VALID_STATES = new Set(['healthy', 'degraded', 'down', 'unknown']);
 const STATE_RANK = Object.freeze({ healthy: 0, degraded: 1, unknown: 2, down: 3 });
-
-function finite(value) {
-  return Number.isFinite(value) ? value : null;
-}
 
 function iso(value, fallback = null) {
   const parsed = Date.parse(value);
   return Number.isFinite(parsed) ? new Date(parsed).toISOString() : fallback;
-}
-
-function ageMs(nowMs, value) {
-  const parsed = Date.parse(value);
-  return Number.isFinite(parsed) && parsed <= nowMs ? nowMs - parsed : null;
-}
-
-function ratio(used, limit) {
-  return Number.isFinite(used) && Number.isFinite(limit) && limit > 0 ? used / limit : null;
-}
-
-function state(value) {
-  return VALID_STATES.has(value) ? value : 'unknown';
 }
 
 function worstState(states) {
@@ -51,140 +45,6 @@ function worstState(states) {
 
 function issue(id, severity, component, reason, details = {}) {
   return { id, severity, component, reason, ...details };
-}
-
-function evaluateServices(services, thresholds) {
-  return (Array.isArray(services) ? services : []).map((row, index) => {
-    const name = typeof row?.name === 'string' && row.name ? row.name : `service-${index}`;
-    const latencyMs = finite(row?.latencyMs);
-    const consecutiveFailures = Math.max(0, Math.trunc(finite(row?.consecutiveFailures) ?? 0));
-    let current = state(row?.status);
-    const reasons = [];
-    if (latencyMs !== null && latencyMs > thresholds.serviceLatencyWarningMs && current === 'healthy') {
-      current = 'degraded';
-      reasons.push('latency_high');
-    }
-    if (consecutiveFailures >= thresholds.consecutiveFailureAlert) {
-      current = row?.critical === false ? 'degraded' : 'down';
-      reasons.push('repeated_failure');
-    }
-    if (current !== 'healthy' && reasons.length === 0) reasons.push(`reported_${current}`);
-    return { name, status: current, critical: row?.critical !== false, latencyMs,
-      consecutiveFailures, checkedAt: iso(row?.checkedAt), reasons };
-  });
-}
-
-function evaluateAgents(agents, nowMs, thresholds) {
-  const byName = new Map();
-  for (const row of Array.isArray(agents) ? agents : []) {
-    if (row && AGENT_NAMES.includes(row.name) && !byName.has(row.name)) byName.set(row.name, row);
-  }
-  return AGENT_NAMES.map(name => {
-    const row = byName.get(name);
-    const observedAgeMs = ageMs(nowMs, row?.observedAt);
-    let current = row ? state(row.status) : 'unknown';
-    const reasons = [];
-    if (!row) reasons.push('missing_agent_receipt');
-    if (observedAgeMs === null) {
-      current = 'unknown';
-      reasons.push('missing_observation_time');
-    } else if (observedAgeMs > thresholds.agentFreshnessMs && current !== 'down') {
-      current = 'degraded';
-      reasons.push('agent_receipt_stale');
-    }
-    if (current !== 'healthy' && reasons.length === 0) reasons.push(`reported_${current}`);
-    return { name, role: name === 'risk' ? 'risk_control' : 'observation', status: current,
-      observedAt: iso(row?.observedAt), ageMs: observedAgeMs, latencyMs: finite(row?.latencyMs), reasons };
-  });
-}
-
-function evaluateProviders(providers, nowMs, thresholds) {
-  return (Array.isArray(providers) ? providers : []).map((row, index) => {
-    const name = typeof row?.name === 'string' && row.name ? row.name : `provider-${index}`;
-    const configured = row?.configured === true;
-    const reachable = row?.reachable === true;
-    const authenticated = row?.authenticated === true;
-    const latencyMs = finite(row?.latencyMs);
-    const quoteAgeMs = ageMs(nowMs, row?.quoteObservedAt);
-    const quotaRatio = ratio(row?.quota?.used, row?.quota?.limit);
-    const costRatio = ratio(row?.cost?.spentMicros, row?.cost?.budgetMicros);
-    const reasons = [];
-    let current = 'healthy';
-    if (!configured) { current = 'unknown'; reasons.push('not_configured'); }
-    else if (!reachable) { current = 'down'; reasons.push('unreachable'); }
-    else if (!authenticated) { current = 'down'; reasons.push('authentication_failed'); }
-    if (latencyMs !== null && latencyMs > thresholds.providerLatencyWarningMs && current === 'healthy') {
-      current = 'degraded'; reasons.push('latency_high');
-    }
-    if (quoteAgeMs === null) {
-      if (current === 'healthy') current = 'unknown';
-      reasons.push('quote_freshness_unknown');
-    } else if (quoteAgeMs > thresholds.quoteFreshnessMs && current !== 'down') {
-      current = 'degraded'; reasons.push('quote_stale');
-    }
-    if (quotaRatio !== null && quotaRatio >= thresholds.quotaWarningRatio) {
-      if (current === 'healthy') current = 'degraded';
-      reasons.push('quota_near_limit');
-    }
-    if (costRatio !== null && costRatio >= thresholds.costWarningRatio) {
-      if (current === 'healthy') current = 'degraded';
-      reasons.push('cost_near_budget');
-    }
-    return { name, status: current, configured, reachable, authenticated, latencyMs,
-      quoteObservedAt: iso(row?.quoteObservedAt), quoteAgeMs, quotaRatio, costRatio, reasons };
-  });
-}
-
-function evaluateHost(host, thresholds) {
-  const cpuPercent = finite(host?.cpuPercent);
-  const memoryPercent = finite(host?.memoryPercent);
-  const diskPercent = finite(host?.diskPercent);
-  const network = {
-    rxBytes: finite(host?.network?.rxBytes), txBytes: finite(host?.network?.txBytes),
-    errors: finite(host?.network?.errors),
-  };
-  const reasons = [];
-  let current = 'healthy';
-  if ([cpuPercent, memoryPercent, diskPercent, network.rxBytes, network.txBytes, network.errors].some(value => value === null)) {
-    current = 'unknown'; reasons.push('resource_metric_missing');
-  }
-  if (cpuPercent !== null && cpuPercent >= thresholds.cpuWarningPercent) reasons.push('cpu_high');
-  if (memoryPercent !== null && memoryPercent >= thresholds.memoryWarningPercent) reasons.push('memory_high');
-  if (diskPercent !== null && diskPercent >= thresholds.diskWarningPercent) reasons.push('disk_high');
-  if (network.errors !== null && network.errors > 0) reasons.push('network_errors');
-  if (reasons.some(reason => reason !== 'resource_metric_missing') && current === 'healthy') current = 'degraded';
-  if (diskPercent !== null && diskPercent >= thresholds.diskCriticalPercent) current = 'down';
-  return { status: current, cpuPercent, memoryPercent, diskPercent, network, reasons };
-}
-
-function evaluateBackups(backups, nowMs, thresholds) {
-  const rows = (Array.isArray(backups) ? backups : []).map((row, index) => {
-    const createdAgeMs = ageMs(nowMs, row?.createdAt);
-    const restoreAgeMs = ageMs(nowMs, row?.restoreTestedAt);
-    const reasons = [];
-    let current = 'healthy';
-    if (createdAgeMs === null || createdAgeMs > thresholds.backupFreshnessMs) reasons.push('backup_stale_or_unknown');
-    if (row?.checksumVerified !== true) reasons.push('checksum_unverified');
-    if (restoreAgeMs === null || restoreAgeMs > thresholds.restoreTestFreshnessMs) reasons.push('restore_test_stale_or_unknown');
-    if (reasons.length) current = 'degraded';
-    return { name: typeof row?.name === 'string' ? row.name : `backup-${index}`, status: current,
-      createdAt: iso(row?.createdAt), createdAgeMs, checksumVerified: row?.checksumVerified === true,
-      restoreTestedAt: iso(row?.restoreTestedAt), restoreAgeMs, reasons };
-  });
-  if (rows.length === 0) rows.push({ name: 'production-backup', status: 'unknown', createdAt: null,
-    createdAgeMs: null, checksumVerified: false, restoreTestedAt: null, restoreAgeMs: null,
-    reasons: ['backup_evidence_missing'] });
-  return rows;
-}
-
-function evaluateDependencies(dependencies) {
-  return (Array.isArray(dependencies) ? dependencies : []).map((row, index) => ({
-    name: typeof row?.name === 'string' ? row.name : `dependency-${index}`,
-    status: row?.ok === true ? 'healthy' : row?.ok === false ? 'down' : 'unknown',
-    expected: typeof row?.expected === 'string' ? row.expected : null,
-    actual: typeof row?.actual === 'string' ? row.actual : null,
-    reason: row?.ok === true ? null : row?.ok === false ? 'dependency_mismatch' : 'dependency_unverified',
-  }));
 }
 
 function buildIssues(parts) {
@@ -198,6 +58,15 @@ function buildIssues(parts) {
   for (const provider of parts.providers) {
     if (provider.status !== 'healthy') issues.push(issue(`provider:${provider.name}`, provider.status === 'down' ? 'critical' : 'warning', provider.name, provider.reasons.join(',')));
   }
+  if (parts.positions.status !== 'healthy') issues.push(issue('positions:freshness', parts.positions.status === 'down' ? 'critical' : 'warning', 'positions', parts.positions.reasons.join(',')));
+  if (parts.orders.status !== 'healthy') issues.push(issue('orders:freshness', parts.orders.status === 'down' ? 'critical' : 'warning', 'orders', parts.orders.reasons.join(',')));
+  if (parts.reconciliation.status !== 'healthy') issues.push(issue('reconciliation:health', parts.reconciliation.status === 'down' ? 'critical' : 'warning', 'reconciliation', parts.reconciliation.reasons.join(',')));
+  for (const queue of parts.queues) {
+    if (queue.status !== 'healthy') issues.push(issue(`queue:${queue.name}`, queue.status === 'down' ? 'critical' : 'warning', queue.name, queue.reasons.join(',')));
+  }
+  for (const circuit of parts.circuitBreakers) {
+    if (circuit.status !== 'healthy') issues.push(issue(`circuit:${circuit.name}`, circuit.status === 'down' ? 'critical' : 'warning', circuit.name, circuit.reasons.join(',')));
+  }
   if (parts.host.status !== 'healthy') issues.push(issue('host:resources', parts.host.status === 'down' ? 'critical' : 'warning', 'host', parts.host.reasons.join(',')));
   for (const backup of parts.backups) {
     if (backup.status !== 'healthy') issues.push(issue(`backup:${backup.name}`, 'warning', backup.name, backup.reasons.join(',')));
@@ -209,12 +78,16 @@ function buildIssues(parts) {
 }
 
 function retryPlan(tasks) {
-  return (Array.isArray(tasks) ? tasks : []).filter(task => task?.financial === false && task?.state === 'failed' &&
-    typeof task.id === 'string' && typeof task.idempotencyKey === 'string' && task.idempotencyKey &&
-    Number.isInteger(task.attempts) && Number.isInteger(task.maxAttempts) && task.attempts < task.maxAttempts)
-    .map(task => ({ taskId: task.id, idempotencyKey: task.idempotencyKey, nextAttempt: task.attempts + 1,
-      financial: false,
-      action: 'retry_non_financial', automaticExecution: false }));
+  const seen = new Set();
+  return (Array.isArray(tasks) ? tasks : []).filter(task => {
+    const safe = task?.financial === false && task?.state === 'failed' && typeof task.id === 'string' && task.id &&
+      typeof task.idempotencyKey === 'string' && task.idempotencyKey && Number.isInteger(task.attempts) &&
+      task.attempts >= 0 && Number.isInteger(task.maxAttempts) && task.maxAttempts >= 0 && task.attempts < task.maxAttempts;
+    if (!safe || seen.has(task.idempotencyKey)) return false;
+    seen.add(task.idempotencyKey);
+    return true;
+  }).map(task => ({ taskId: task.id, idempotencyKey: task.idempotencyKey, nextAttempt: task.attempts + 1,
+    financial: false, action: 'retry_non_financial', automaticExecution: false }));
 }
 
 export function buildSupervisionSnapshot(input, options = {}) {
@@ -222,24 +95,46 @@ export function buildSupervisionSnapshot(input, options = {}) {
   const nowMs = Date.parse(observedAt);
   const thresholds = { ...DEFAULT_THRESHOLDS, ...(options.thresholds ?? {}) };
   const parts = {
-    services: evaluateServices(input?.services, thresholds),
-    agents: evaluateAgents(input?.agents, nowMs, thresholds),
+    services: evaluateServices(input?.services, nowMs, thresholds),
+    agents: evaluateAgents(input?.agents, nowMs, thresholds, AGENT_NAMES),
     providers: evaluateProviders(input?.providers, nowMs, thresholds),
+    positions: evaluatePositions(input?.positions, nowMs, thresholds),
+    orders: evaluateOrders(input?.orders, nowMs, thresholds),
+    reconciliation: evaluateReconciliation(input?.reconciliation, nowMs, thresholds),
+    queues: evaluateQueues(input?.queues, nowMs, thresholds),
+    circuitBreakers: evaluateCircuitBreakers(input?.circuitBreakers, nowMs, thresholds),
     host: evaluateHost(input?.host, thresholds),
     backups: evaluateBackups(input?.backups, nowMs, thresholds),
     dependencies: evaluateDependencies(input?.dependencies),
   };
   const issues = buildIssues(parts);
-  const componentStates = [parts.host.status, ...parts.services.map(x => x.status), ...parts.agents.map(x => x.status),
+  const componentStates = [parts.host.status, parts.positions.status, parts.orders.status, parts.reconciliation.status,
+    ...parts.services.map(x => x.status), ...parts.agents.map(x => x.status),
     ...parts.providers.map(x => x.status), ...parts.backups.map(x => x.status), ...parts.dependencies.map(x => x.status)];
+  componentStates.push(...parts.queues.map(x => x.status), ...parts.circuitBreakers.map(x => x.status));
   const overall = worstState(componentStates);
   const degradedMode = overall === 'healthy' ? 'normal_observation' :
     overall === 'down' ? 'hold_observation' : 'degraded_observation';
   const fingerprint = createHash('sha256').update(JSON.stringify(issues.map(({ id, severity, reason }) => ({ id, severity, reason })))).digest('hex');
+  const requiredServices = ['app', 'watchdog', 'live-worker', 'analysis-worker'];
+  const readinessReasons = [];
+  for (const name of requiredServices) {
+    if (!parts.services.some(row => row.name === name && row.status === 'healthy')) readinessReasons.push(`service_not_ready:${name}`);
+  }
+  if (!parts.agents.every(row => row.status === 'healthy')) readinessReasons.push('agents_not_ready');
+  if (!parts.providers.some(row => row.status === 'healthy')) readinessReasons.push('provider_not_ready');
+  if (parts.positions.status !== 'healthy') readinessReasons.push('positions_not_ready');
+  if (parts.orders.status !== 'healthy') readinessReasons.push('orders_not_ready');
+  if (parts.reconciliation.status !== 'healthy') readinessReasons.push('reconciliation_not_ready');
+  if (!parts.queues.length || !parts.queues.every(row => row.status === 'healthy')) readinessReasons.push('queues_not_ready');
+  if (!parts.circuitBreakers.length || !parts.circuitBreakers.every(row => row.status === 'healthy')) readinessReasons.push('circuits_not_ready');
+  if (overall !== 'healthy') readinessReasons.push('overall_not_healthy');
+  const readiness = { state: readinessReasons.length === 0 ? 'READY' : 'NOT_READY',
+    ready: readinessReasons.length === 0, reasons: readinessReasons };
   return {
-    schema: 'midas.supervision.v1', observedAt, status: overall, degradedMode,
+    schema: 'midas.supervision.v2', observedAt, status: overall, degradedMode,
     financialActions: 'forbidden', automaticRestarts: 'forbidden',
-    ...parts, issues, issueFingerprint: fingerprint, nonFinancialRecovery: retryPlan(input?.tasks),
+    ...parts, readiness, issues, issueFingerprint: fingerprint, nonFinancialRecovery: retryPlan(input?.tasks),
   };
 }
 
@@ -274,9 +169,11 @@ export async function notifyAlerts(events, notifier) {
 
 export async function executeNonFinancialRecovery(plans, executor) {
   if (typeof executor !== 'function') return { status: 'not_configured', attempted: 0, completed: 0, receipts: [] };
+  const seen = new Set();
   const safePlans = (Array.isArray(plans) ? plans : []).filter(plan => plan?.action === 'retry_non_financial' &&
-    plan.financial === false && plan.automaticExecution === false && typeof plan.taskId === 'string' &&
-    typeof plan.idempotencyKey === 'string');
+    plan.financial === false && plan.automaticExecution === false && typeof plan.taskId === 'string' && plan.taskId &&
+    typeof plan.idempotencyKey === 'string' && plan.idempotencyKey && Number.isInteger(plan.nextAttempt) &&
+    plan.nextAttempt > 0 && !seen.has(plan.idempotencyKey) && seen.add(plan.idempotencyKey));
   const receipts = [];
   for (const plan of safePlans) {
     const receipt = await executor({ taskId: plan.taskId, idempotencyKey: plan.idempotencyKey, attempt: plan.nextAttempt });
@@ -287,7 +184,7 @@ export async function executeNonFinancialRecovery(plans, executor) {
 }
 
 export function availabilityReport(snapshots) {
-  const rows = Array.isArray(snapshots) ? snapshots.filter(row => row?.schema === 'midas.supervision.v1') : [];
+  const rows = Array.isArray(snapshots) ? snapshots.filter(row => row?.schema === 'midas.supervision.v2') : [];
   const total = rows.length;
   const healthy = rows.filter(row => row.status === 'healthy').length;
   const observable = rows.filter(row => row.status !== 'unknown').length;

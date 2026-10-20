@@ -7,6 +7,7 @@ import { PLANS } from '@/lib/stripe/plans';
 import type { MidasPlan, BillingPeriod } from '@/types/stripe';
 import { getAdminSupabase } from '@/lib/stripe/helpers';
 import { assertBillingStorageAvailable } from '@/lib/stripe/billing-storage';
+import { checkoutIdempotencyKey } from '@/lib/stripe/checkout-idempotency';
 
 function getStripe() {
   return new Stripe(process.env.STRIPE_SECRET_KEY!, { typescript: true });
@@ -15,7 +16,7 @@ function getStripe() {
 const bodySchema = z.object({
   plan: z.enum(['pro', 'ultra']),
   period: z.enum(['monthly', 'yearly']),
-  idempotencyKey: z.string().uuid().optional(),
+  idempotencyKey: z.string().uuid(),
 });
 
 const PROMO_COOKIE = 'purama_promo';
@@ -158,7 +159,7 @@ export async function POST(request: Request) {
     }
 
     const session = await stripe.checkout.sessions.create(sessionParams, {
-      idempotencyKey: idempotencyKey ?? crypto.randomUUID(),
+      idempotencyKey: checkoutIdempotencyKey(user.id, plan, period, idempotencyKey),
     });
 
     if (promo) {

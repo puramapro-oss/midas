@@ -161,19 +161,29 @@ function correlation(left: number[], right: number[]): number | null {
   return ld > 0 && rd > 0 ? numerator / Math.sqrt(ld * rd) : null;
 }
 
+function diversificationRejection(candidate: DiversificationCandidate, accepted: DiversificationCandidate[],
+  config: DiversificationConfig): string | null {
+  const history = candidate.returns.slice(-config.correlation_lookback);
+  if (history.length < config.correlation_lookback) return 'insufficient_correlation_history';
+  if (history.some(value => !Number.isFinite(value))) return 'invalid_correlation_history';
+  if (accepted.length >= config.max_simultaneous_markets) return 'max_simultaneous_markets';
+  for (const other of accepted) {
+    if (other.signal.direction !== candidate.signal.direction) continue;
+    const coefficient = correlation(history, other.returns.slice(-config.correlation_lookback));
+    if (coefficient === null || !Number.isFinite(coefficient)) return 'indeterminate_correlation';
+    if (Math.abs(coefficient) > config.max_absolute_correlation) return 'correlation_cap';
+  }
+  return null;
+}
+
 export function selectDiversifiedSignals(candidates: DiversificationCandidate[], config: DiversificationConfig): DiversificationDecision {
   const accepted: DiversificationCandidate[] = [];
   const rejected: DiversificationDecision['rejected'] = [];
   const ranked = [...candidates].filter(item => item.signal.direction !== 'hold')
     .sort((left, right) => right.signal.confidence - left.signal.confidence || left.market.localeCompare(right.market));
   for (const candidate of ranked) {
-    if (accepted.length >= config.max_simultaneous_markets) {
-      rejected.push({ market: candidate.market, reason: 'max_simultaneous_markets' });
-      continue;
-    }
-    const correlated = accepted.some(other => other.signal.direction === candidate.signal.direction &&
-      Math.abs(correlation(candidate.returns.slice(-config.correlation_lookback), other.returns.slice(-config.correlation_lookback)) ?? 0) > config.max_absolute_correlation);
-    if (correlated) rejected.push({ market: candidate.market, reason: 'correlation_cap' });
+    const rejection = diversificationRejection(candidate, accepted, config);
+    if (rejection) rejected.push({ market: candidate.market, reason: rejection });
     else accepted.push(candidate);
   }
   return { accepted, rejected };
