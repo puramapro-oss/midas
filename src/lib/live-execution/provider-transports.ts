@@ -91,21 +91,50 @@ export function createMetaApiTradeTransport(options: MetaApiTransportOptions): M
         const history = await request(`/history-orders/ticket/${id}`);
         if (!Array.isArray(history) || history.length !== 1) throw new Error('METAAPI_ORDER_NOT_FOUND');
         const order = history[0] as Record<string, unknown>;
-        const positionId = typeof order.positionId === 'string' ? order.positionId : providerOrderId;
+        if (!order || typeof order !== 'object' || order.id !== providerOrderId) {
+          throw new Error('METAAPI_HISTORY_IDENTITY_MISMATCH');
+        }
+        // A never-filled canceled order need not have a position. The explicit
+        // requested/remaining quantities, not missing deals, establish zero fill.
+        if (['ORDER_STATE_CANCELED', 'ORDER_STATE_REJECTED', 'ORDER_STATE_EXPIRED'].includes(String(order.state)) &&
+            typeof order.volume === 'number' && Number.isFinite(order.volume) && order.volume > 0 &&
+            order.currentVolume === order.volume) {
+          return { ...order, filledVolume: 0, commission: undefined };
+        }
+        const positionId = order.positionId;
+        if (typeof positionId !== 'string' || !positionId.trim()) throw new Error('METAAPI_POSITION_ID_UNAVAILABLE');
         const deals = await request(`/history-deals/position/${encodeURIComponent(positionId)}`);
-        if (!Array.isArray(deals) || deals.length === 0) return order;
+        if (!Array.isArray(deals)) throw new Error('METAAPI_DEAL_EVIDENCE_INVALID');
+        const incomplete = { ...order, filledVolume: undefined, commission: undefined };
+        if (deals.length === 0) return incomplete;
         const related = deals.filter(value => value && typeof value === 'object' &&
           String((value as Record<string, unknown>).orderId ?? '') === providerOrderId);
-        if (!related.length) return order;
-        const volume = related.reduce((sum, value) => sum + Number((value as Record<string, unknown>).volume ?? 0), 0);
-        const notional = related.reduce((sum, value) => {
+        if (!related.length) return incomplete;
+        const unique = new Map<string, string>();
+        let volume = 0, notional = 0, commission = 0;
+        for (const value of related) {
           const deal = value as Record<string, unknown>;
-          return sum + Number(deal.volume ?? 0) * Number(deal.price ?? 0);
-        }, 0);
-        const commission = related.reduce((sum, value) => {
-          const deal = value as Record<string, unknown>;
-          return sum + Math.abs(Number(deal.commission ?? 0)) + Math.abs(Number(deal.swap ?? 0));
-        }, 0);
+          if (typeof deal.id !== 'string' || !deal.id.trim() || deal.positionId !== positionId ||
+              !['volume', 'price', 'commission', 'swap'].every(field =>
+                typeof deal[field] === 'number' && Number.isFinite(deal[field])) ||
+              (deal.volume as number) <= 0 || (deal.price as number) <= 0) {
+            // Optional provider costs are unknown when absent, never zero.
+            throw new Error('METAAPI_DEAL_EVIDENCE_INVALID');
+          }
+          const evidence = JSON.stringify([deal.orderId, deal.positionId, deal.volume, deal.price, deal.commission, deal.swap]);
+          const previous = unique.get(deal.id);
+          if (previous !== undefined) {
+            if (previous !== evidence) throw new Error('METAAPI_DEAL_EVIDENCE_CONFLICT');
+            continue;
+          }
+          unique.set(deal.id, evidence);
+          volume += deal.volume as number;
+          notional += (deal.volume as number) * (deal.price as number);
+          commission += Math.abs(deal.commission as number) + Math.abs(deal.swap as number);
+        }
+        if (![volume, notional, commission].every(Number.isFinite) || volume <= 0 || notional <= 0) {
+          throw new Error('METAAPI_DEAL_AGGREGATE_INVALID');
+        }
         return { ...order, filledVolume: volume, openPrice: volume > 0 ? notional / volume : undefined, commission };
       }
     },

@@ -33,12 +33,10 @@ export function assessEventImpact(event: CryptoEvent): {
   assertFinite(Date.parse(event.date_event));
   assertFinite(event.vote_count, 0); assertFinite(event.positive_vote_count, 0); assertFinite(event.confidence_pct, 0);
   if (event.positive_vote_count > event.vote_count || event.confidence_pct > 100) unavailableRead('invalid_payload');
-  const daysUntil = Math.max(
-    0,
-    Math.floor(
-      (new Date(event.date_event).getTime() - Date.now()) / (1000 * 60 * 60 * 24)
-    )
-  );
+  // Preserve past events as negative. Round future days upward so an event just
+  // beyond a 2/7-day boundary cannot enter that risk window by rounding down.
+  const remainingDays = (Date.parse(event.date_event) - Date.now()) / 86_400_000;
+  const daysUntil = remainingDays < 0 ? Math.floor(remainingDays) : Math.ceil(remainingDays);
 
   const highImpactCategories = ['Halving', 'Hard Fork', 'Upgrade', 'Regulation', 'Macro'];
   const bearishCategories = ['Token Burn', 'Delisting', 'Regulation'];

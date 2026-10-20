@@ -1486,3 +1486,19 @@ de secrets, DNS et rotation dans les sections historiques ci-dessus.
 - [ ] Désignation d'un compte MT4 démo accessible et distinct ; qualification des ordres et SL/TP effectifs.
 - [ ] Mandat et décision financière traçable ; consentements existants non recréés/non approuvés.
 - [ ] Qualification puis autorisation distincte du premier ordre/politique avant toute activation réelle.
+
+
+## T1 — contrôles après déploiement f630067, 20 octobre 2026
+
+- [x] Déploiement FINAL16 f630067 et33empreintes acquis ; aucun rejeu du préflight/build antérieur.
+- [x] CoinMarketCal : 403 ForbiddenException identifié, en-tête correctement formé ; variable absente du coffre OVH, connecteur V1 arrêté. Aucun secret copié ou recréé.
+- [x] Deux familles de défauts reproduites et corrigées localement : temporalité calendrier ; identité/dédoublonnage/coûts MetaApi.
+- [x] 91Vitest+5Node PASS sousNode24, TypeScript/lint etbuildlocal PASS sanscléfournisseur. Artefact public de test, non déployable.
+- [x] Nouveau relevé OVH :4healthy/restart0,3cycles HOLD, arrêts/consentements inchangés, aucun ordre.
+- [x] Contrat supervisionT06 testé sans fusion :2PASS/2FAIL ; demande propriétaire publiée, aucun fichierT06 modifié.
+- [ ] CoinMarketCal V2 : confirmer accès existant/permissions fournisseur puis contrat réel ; pas de nouvelle clé automatique.
+- [ ] IAO/SMARANA : artefact intégré et runtime autorisé avec consentement/annulation/fin d'inférence.
+- [ ] Compte MT4 démo distinct, SL/TP effectifs et scénarios réseau/fermeture sans compte réel.
+- [ ] Kraken : architecture de protection qualifiée et politique de risque explicite.
+- [ ] Nouvelle fenêtre coordonnée et image OVH pour le correctif local ; f630067 reste en production.
+- [ ] Approbations financières légitimes après qualification ; aucun pending converti automatiquement.
