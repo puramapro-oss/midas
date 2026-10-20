@@ -1,0 +1,73 @@
+{
+  "audit": "MIDAS-T1-POSTSTAGE-CAPACITY-ALLOWLIST-20261021",
+  "verified_at_utc": "2026-10-20T23:51:16Z",
+  "status": "PASS_OWNER_ALLOWLIST_NO_DELETION",
+  "execution_performed": false,
+  "order": [
+    {
+      "id": "a7af88bd5f4256566151707cfb9f293d9ce5a568",
+      "path": "/opt/purama/apps/midas/staging/releases/a7af88bd5f4256566151707cfb9f293d9ce5a568",
+      "logical_bytes": 125820631,
+      "allocated_bytes": 134291456
+    },
+    {
+      "id": "65038e283d9c29f4255b8c9775a857f7a5f67375",
+      "path": "/opt/purama/apps/midas/staging/releases/65038e283d9c29f4255b8c9775a857f7a5f67375",
+      "logical_bytes": 125816985,
+      "allocated_bytes": 134287360
+    },
+    {
+      "id": "e8b3eff60d3c78a35d69f9e3367cc83039a68d23",
+      "path": "/opt/purama/apps/midas/staging/releases/e8b3eff60d3c78a35d69f9e3367cc83039a68d23",
+      "logical_bytes": 125753862,
+      "allocated_bytes": 134197248
+    },
+    {
+      "id": "b6b63229c5fbad0bff1224dc5200f80c03494e52",
+      "path": "/opt/purama/apps/midas/staging/releases/b6b63229c5fbad0bff1224dc5200f80c03494e52",
+      "logical_bytes": 125753364,
+      "allocated_bytes": 134189056
+    }
+  ],
+  "totals": {
+    "logical_bytes": 503144842,
+    "allocated_bytes": 536965120
+  },
+  "reference_checks_per_target": {
+    "container_mount_refs": 0,
+    "container_image_refs": 0,
+    "image_tag_refs": 0,
+    "image_revision_refs": 0,
+    "symlink_refs": 0,
+    "process_refs": 0
+  },
+  "reproducibility": {
+    "git_objects_present": true,
+    "rsync_checksum_dry_run_differences_per_target": 0
+  },
+  "protected": {
+    "staged_release": "5cad23907f92c1321b2aedb5781a5c4fb79f830f",
+    "staged_source_files": 3388,
+    "staged_package_files": 277,
+    "production_image": "sha256:a348a758",
+    "candidate_image": "sha256:8a67b8de",
+    "fallback_buildkit_records": 8,
+    "backups": "untouched"
+  },
+  "denied": {
+    "e558d628b25bfeec209055dfaea36fde04378439": "stopped staging container and image reference",
+    "4979d36c507f5c4e774b92b1c50eb2a699023e77": "container mount reference",
+    "buildkit": "no additional record safely attributable"
+  },
+  "execution_conditions": [
+    "explicit parent GO",
+    "fresh path, reference and size revalidation",
+    "individual deletion in declared order",
+    "stop on any drift"
+  ],
+  "safety": {
+    "live_trading_enabled": false,
+    "d2": "A",
+    "niyama": "DENIED"
+  }
+}
