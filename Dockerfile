@@ -37,6 +37,9 @@ COPY --from=builder --chown=nextjs:nodejs /workspace/source/.next/static /app/so
 COPY --from=builder --chown=nextjs:nodejs /workspace/source/public /app/source/public
 COPY --from=builder --chown=nextjs:nodejs /workspace/source/deploy/ovh/watchdog.mjs /app/watchdog.mjs
 COPY --from=builder --chown=nextjs:nodejs /workspace/source/deploy/ovh/watchdog-alerts.mjs /app/watchdog-alerts.mjs
+COPY --from=builder --chown=nextjs:nodejs /workspace/source/deploy/ovh/watchdog-probe.mjs /app/watchdog-probe.mjs
+COPY --from=builder --chown=nextjs:nodejs /workspace/source/deploy/ovh/watchdog-supervision.mjs /app/watchdog-supervision.mjs
+COPY --from=builder --chown=nextjs:nodejs /workspace/source/deploy/ovh/supervision-core.mjs /app/supervision-core.mjs
 COPY --from=builder --chown=nextjs:nodejs /workspace/source/deploy/ovh/live-worker.mjs /app/live-worker.mjs
 COPY --from=builder --chown=nextjs:nodejs /workspace/source/deploy/ovh/analysis-worker.mjs /app/analysis-worker.mjs
 COPY --from=builder --chown=nextjs:nodejs /workspace/source/deploy/ovh/analysis-cycle-evidence.mjs /app/analysis-cycle-evidence.mjs
