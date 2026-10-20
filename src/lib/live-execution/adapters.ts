@@ -72,7 +72,7 @@ export interface MetaApiTradeTransport {
   readOrder(providerOrderId: string): Promise<unknown>;
 }
 
-function metaApiReceipt(raw: unknown, clientOrderId: string): ProviderReceipt {
+function metaApiReceipt(raw: unknown, clientOrderId: string, expectedPositionId?: string): ProviderReceipt {
   const value = raw as { id?: unknown; orderId?: unknown; positionId?: unknown; stringCode?: unknown; status?: unknown;
     state?: unknown; filledVolume?: unknown; volume?: unknown; currentVolume?: unknown; openPrice?: unknown;
     commission?: unknown; time?: unknown; doneTime?: unknown };
@@ -88,20 +88,29 @@ function metaApiReceipt(raw: unknown, clientOrderId: string): ProviderReceipt {
     ORDER_STATE_REQUEST_ADD: 'submitted', ORDER_STATE_REQUEST_MODIFY: 'submitted', ORDER_STATE_REQUEST_CANCEL: 'submitted',
   };
   const status = statuses[code] ?? 'unknown';
-  const providerOrderId = [value?.orderId, value?.id, value?.positionId].find(id => typeof id === 'string' || typeof id === 'number');
+  // An MT4 position id is not an order ticket and cannot be used to query order history.
+  const providerOrderId = [value?.orderId, value?.id].find(id => typeof id === 'string' || typeof id === 'number');
   const volume = value?.volume, remaining = value?.currentVolume;
   const explicitDifference = typeof volume === 'number' && Number.isFinite(volume) && volume >= 0 &&
     typeof remaining === 'number' && Number.isFinite(remaining) && remaining >= 0 && remaining <= volume ?
       volume - remaining : undefined;
   const filled = typeof value?.filledVolume === 'number' && Number.isFinite(value.filledVolume) && value.filledVolume >= 0 ?
     value.filledVolume : explicitDifference;
+  const positionId = typeof value?.positionId === 'string' &&
+    /^[A-Za-z0-9._:-]{1,128}$/.test(value.positionId) ? value.positionId : undefined;
+  const positionMissing = typeof filled === 'number' && filled > 0 && !positionId;
+  const positionMismatch = expectedPositionId !== undefined && positionId !== expectedPositionId;
+  const positionUntrusted = positionMissing || positionMismatch;
   const observed = typeof value?.time === 'number' ? value.time :
     typeof value?.doneTime === 'string' && Number.isFinite(Date.parse(value.doneTime)) ? Date.parse(value.doneTime) : Date.now();
-  return { providerOrderId: providerOrderId === undefined ? undefined : String(providerOrderId), clientOrderId, status,
-    providerPositionId: value?.positionId === undefined ? undefined : String(value.positionId),
-    filledQuantity: filled,
-    averagePrice: typeof value?.openPrice === 'number' ? value.openPrice : undefined,
-    fees: typeof value?.commission === 'number' ? Math.abs(value.commission) : undefined,
+  return { providerOrderId: providerOrderId === undefined ? undefined : String(providerOrderId), clientOrderId,
+    status: positionUntrusted ? 'unknown' : status,
+    providerPositionId: positionUntrusted ? undefined : positionId,
+    // A filled order does not prove which MT4 position may subsequently be
+    // closed. Keep its order identity for reread, never substitute it for a position.
+    filledQuantity: positionUntrusted ? undefined : filled,
+    averagePrice: !positionUntrusted && typeof value?.openPrice === 'number' ? value.openPrice : undefined,
+    fees: !positionUntrusted && typeof value?.commission === 'number' ? Math.abs(value.commission) : undefined,
     observedAt: observed };
 }
 
@@ -112,7 +121,7 @@ export class MetaApiExecutionAdapter implements LiveExecutionAdapter {
       const actionType = intent.closeMode === 'partial' ? 'POSITION_PARTIAL' : 'POSITION_CLOSE_ID';
       return metaApiReceipt(await this.transport.trade({ actionType, positionId: intent.providerPositionId,
         ...(intent.closeMode === 'partial' ? { volume: intent.quantity } : {}), comment: intent.idempotencyKey }),
-      intent.idempotencyKey);
+      intent.idempotencyKey, intent.providerPositionId);
     }
     const actionType = intent.type === 'market' ? `ORDER_TYPE_${intent.side.toUpperCase()}` :
       `ORDER_TYPE_${intent.side.toUpperCase()}_LIMIT`;
@@ -123,7 +132,8 @@ export class MetaApiExecutionAdapter implements LiveExecutionAdapter {
   async reconcile(record: LiveExecutionRecord): Promise<ProviderReceipt> {
     const id = record.providerOrderId ?? record.receipt?.providerOrderId;
     if (!id) throw new Error('METAAPI_ORDER_ID_UNKNOWN');
-    return metaApiReceipt(await this.transport.readOrder(id), record.intent.idempotencyKey);
+    return metaApiReceipt(await this.transport.readOrder(id), record.intent.idempotencyKey,
+      record.intent.operation === 'close' ? record.intent.providerPositionId : undefined);
   }
   async cancel(record: LiveExecutionRecord): Promise<ProviderReceipt> {
     const id = record.providerOrderId ?? record.receipt?.providerOrderId;

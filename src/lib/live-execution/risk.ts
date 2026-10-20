@@ -50,6 +50,12 @@ export function assertLiveRisk(intent: LiveExecutionIntent, risk: RiskContext): 
     if (intent.closeMode === 'partial' && intent.quantity >= positionQuantity) throw new Error('PARTIAL_CLOSE_QUANTITY_INVALID');
     return;
   }
+  // The current durable journal has one position per owner/provider/symbol.
+  // MT4 can open another ticket instead of increasing that same position.
+  // Refuse another opening until this representation can reconcile all tickets.
+  if (intent.provider === 'metaapi' && risk.positionSignedQuantity !== 0) {
+    throw new Error('METAAPI_POSITION_ALREADY_EXISTS');
+  }
   // A limit order may execute above the expected snapshot. Never understate its
   // exposure by accepting the client's lower expected price as the upper bound.
   const riskPrice = Math.max(intent.expectedPrice, intent.type === 'limit' ? intent.limitPrice! : intent.expectedPrice);

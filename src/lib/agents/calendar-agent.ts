@@ -6,6 +6,8 @@
 
 import type { AgentResult } from '@/lib/agents/types';
 import { getUpcomingEvents, assessEventImpact, type CryptoEvent } from '@/lib/data/coinmarketcal';
+import { ProviderReadError } from '@/lib/data/provider-validation';
+import { analyzeEconomicCalendar } from './economic-calendar-agent';
 
 interface UpcomingEventOut {
   id: string;
@@ -157,6 +159,11 @@ export async function analyzeCalendar(pair: string): Promise<AgentResult> {
     timestamp: new Date(),
   };
   } catch (error) {
+    // This is a separately authorized public macro source, not a retry of
+    // a refused credential. Preserve the missing crypto coverage explicitly.
+    if (error instanceof ProviderReadError && error.message === 'Provider read failed: retired_endpoint') {
+      return analyzeEconomicCalendar(pair);
+    }
     // Fail-closed sur erreur interne (donnee malformee, throw inattendu, etc.)
     const state = error && typeof error === 'object' && 'state' in error ? error.state : 'unknown';
     return {

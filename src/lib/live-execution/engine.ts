@@ -35,9 +35,15 @@ export async function persistObservation(ledger: LiveExecutionLedger, key: strin
   // Untrusted observations must never replace the last known order identity or
   // cumulative fill: subsequent recovery must still query the original order.
   const expectedId = previous?.providerOrderId ?? previous?.receipt?.providerOrderId;
+  const expectedPositionId = previous?.receipt?.providerPositionId;
   let integrityFailure: string | undefined;
   if (previous && (!expectedId || receipt.providerOrderId !== expectedId)) {
     integrityFailure = 'PROVIDER_ORDER_MISMATCH';
+  } else if (previous?.intent.provider === 'metaapi' && expectedPositionId &&
+      receipt.providerPositionId !== expectedPositionId) {
+    // An order's identity does not authorize replacing its known position.
+    // Retain the last trusted receipt for subsequent reconciliation/closure.
+    integrityFailure = 'PROVIDER_POSITION_MISMATCH';
   } else if (!receipt.providerOrderId || typeof receipt.clientOrderId !== 'string' ||
       receipt.clientOrderId.length < 8 || !Number.isFinite(receipt.observedAt)) {
     integrityFailure = 'INVALID_PROVIDER_RECEIPT';

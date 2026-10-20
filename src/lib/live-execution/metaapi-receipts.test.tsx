@@ -12,7 +12,7 @@ const record: LiveExecutionRecord = {
 describe('MetaApi order lifecycle receipts', () => {
   it.each(['ORDER_STATE_PARTIAL', 'ORDER_STATE_CANCELED'])('computes the explicit volume difference for %s', async state => {
     const adapter = new MetaApiExecutionAdapter({ trade: vi.fn(), readOrder: vi.fn().mockResolvedValue({
-      id: 'order-42', state, volume: 0.01, currentVolume: 0.006, openPrice: 1.12,
+      id: 'order-42', positionId: 'position-42', state, volume: 0.01, currentVolume: 0.006, openPrice: 1.12,
     }) });
     expect((await adapter.reconcile(record)).filledQuantity).toBeCloseTo(0.004);
   });
@@ -24,13 +24,13 @@ describe('MetaApi order lifecycle receipts', () => {
   });
   it('rereads after a cancellation timeout rather than losing a concurrent fill', async () => {
     const adapter = new MetaApiExecutionAdapter({ trade: vi.fn().mockRejectedValue(new Error('timeout')),
-      readOrder: vi.fn().mockResolvedValue({ id: 'order-42', state: 'ORDER_STATE_FILLED',
+      readOrder: vi.fn().mockResolvedValue({ id: 'order-42', positionId: 'position-42', state: 'ORDER_STATE_FILLED',
         volume: 0.01, currentVolume: 0, openPrice: 1.12 }) });
     expect(await adapter.cancel(record)).toMatchObject({ status: 'filled', filledQuantity: 0.01 });
   });
   it.each(['TRADE_RETCODE_DONE_PARTIAL', 'ORDER_STATE_PARTIAL'])('preserves partial execution for %s', async code => {
     const adapter = new MetaApiExecutionAdapter({ trade: vi.fn(), readOrder: vi.fn().mockResolvedValue({
-      id: 'order-42', state: code, filledVolume: 0.004, openPrice: 1.12, commission: -0.1,
+      id: 'order-42', positionId: 'position-42', state: code, filledVolume: 0.004, openPrice: 1.12, commission: -0.1,
     }) });
     expect(await adapter.reconcile(record)).toMatchObject({ status: 'partially_filled', filledQuantity: 0.004 });
   });
@@ -52,7 +52,7 @@ describe('MetaApi order lifecycle receipts', () => {
 
   it('rereads an acknowledged cancellation and retains its cumulative partial fill', async () => {
     const trade = vi.fn().mockResolvedValue({ orderId: 'order-42', stringCode: 'TRADE_RETCODE_DONE' });
-    const readOrder = vi.fn().mockResolvedValue({ id: 'order-42', state: 'ORDER_STATE_CANCELED',
+    const readOrder = vi.fn().mockResolvedValue({ id: 'order-42', positionId: 'position-42', state: 'ORDER_STATE_CANCELED',
       filledVolume: 0.004, openPrice: 1.12, commission: -0.1 });
     const adapter = new MetaApiExecutionAdapter({ trade, readOrder });
     expect(await adapter.cancel(record)).toMatchObject({ status: 'canceled', filledQuantity: 0.004, fees: 0.1 });
@@ -62,7 +62,7 @@ describe('MetaApi order lifecycle receipts', () => {
   it('does not claim cancellation when the order filled during the race', async () => {
     const adapter = new MetaApiExecutionAdapter({
       trade: vi.fn().mockResolvedValue({ orderId: 'order-42', stringCode: 'TRADE_RETCODE_DONE' }),
-      readOrder: vi.fn().mockResolvedValue({ id: 'order-42', state: 'ORDER_STATE_FILLED',
+      readOrder: vi.fn().mockResolvedValue({ id: 'order-42', positionId: 'position-42', state: 'ORDER_STATE_FILLED',
         filledVolume: 0.01, openPrice: 1.12, commission: -0.2 }),
     });
     expect(await adapter.cancel(record)).toMatchObject({ status: 'filled', filledQuantity: 0.01 });

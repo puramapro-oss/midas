@@ -1504,3 +1504,21 @@ de secrets, DNS et rotation dans les sections historiques ci-dessus.
 - [ ] Kraken : architecture de protection qualifiée et politique de risque explicite.
 - [ ] Nouvelle fenêtre coordonnée et image OVH pour le correctif local ; f630067 reste en production.
 - [ ] Approbations financières légitimes après qualification ; aucun pending converti automatiquement.
+
+## T1 — lot global du 20 octobre 2026
+
+- [x] Reprendre 5a90f12 et vérifier 56 empreintes sans rejouer les audits acquis.
+- [x] Source économique BEA sans clé, droits et contrat vérifiés ; lecture réelle Mac/OVH. Couverture limitée explicitement aux publications économiques américaines, sans vote directionnel ni certification crypto.
+- [x] Corriger les identités ordre/position MetaApi, les reçus de fermeture étrangers et le risque de fusion de tickets MT4 ; conserver les limites financières.
+- [x] Corriger uniquement l'horloge de fixture du test sentiment ; données périmées toujours refusées.
+- [x] 277 tests T1 distincts PASS, dont deux reprises après SIGKILL avec transports fictifs ; TypeScript, lint ciblé et build local PASS.
+- [x] Proposition isolée T06 : deux tests PASS ; fichiers du propriétaire inchangés, réception/intégration non présumées.
+- [x] Quatre services OVH sains, LIVE=false/D2=A/NIYAMA=DENIED/global halt=true ; deux consentements pending, zéro intention/position.
+- [x] Sauvegarde fraîche 20261020T174322Z : cinq archives chiffrées et inventaire validés ; conteneurs/coffre/état financier inchangés.
+- [ ] Image candidate OVH et fenêtre FINAL16 nouvelles : espace actuel inférieur au seuil pré-build de 8 Gio, ancien ACK expiré.
+- [ ] Artefacts et endpoints IAO/SMARANA autorisés ; intégrations T06/T07/T08 reçues et qualifiées.
+- [ ] Cluster PostgreSQL privé disponible pour la nouvelle épreuve crash/WAL/RLS ; ne pas reprendre les segments des autres agents.
+- [ ] Contrat de modification SL/TP sans remplissage, journal et réconciliation dédiés : le contrat actuel open/close ne suffit pas.
+- [ ] Résolution sûre d'une soumission inconnue sans identifiant fournisseur ; conserver unknown sans resoumission jusqu'à preuve.
+- [ ] Compte MT4 démo distinct et qualification fournisseur des protections ; architecture Kraken double protection encore bloquante.
+- [ ] Inférence réelle et endurance 24 h, puis mandat financier traçable et autorisation distincte ; aucune activation automatique.
