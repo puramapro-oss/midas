@@ -1,0 +1,13 @@
+src/lib/live-execution/service.ts:8:export const liveIntentSchema = z.object({
+src/lib/live-execution/service.ts:31:export type LiveIntentRequest = z.input<typeof liveIntentSchema>;
+src/lib/live-execution/service.ts:51:  loadAdmission(ownerId: string, request: z.output<typeof liveIntentSchema>): Promise<LiveAdmission>;
+src/lib/live-execution/service.ts:81:  const parsed = liveIntentSchema.safeParse(input.request);
+src/lib/live-execution/server-admission.ts:8:import { createMetaApiTradeTransport } from './provider-transports';
+src/lib/live-execution/server-admission.ts:157:    const transport = createMetaApiTradeTransport({ token: secret, accountId: identifier, region });
+src/lib/live-execution/provider-transports.ts:34:export function createMetaApiTradeTransport(options: MetaApiTransportOptions): MetaApiTradeTransport & {
+src/lib/live-execution/cancel.ts:3:import { liveAdmissionRejection, liveIntentSchema } from './service';
+src/lib/live-execution/cancel.ts:18:  const parsed = liveIntentSchema.safeParse(request);
+src/lib/live-execution/reconciliation.ts:2:import { liveIntentSchema } from './service';
+src/lib/live-execution/reconciliation.ts:40:    const parsed = liveIntentSchema.safeParse(request);
+src/lib/live-execution/read-only-reconciliation.ts:5:import { createMetaApiTradeTransport } from './provider-transports';
+src/lib/live-execution/read-only-reconciliation.ts:42:  const transport = createMetaApiTradeTransport({ token: secret, accountId: identifier, region: required(region) });

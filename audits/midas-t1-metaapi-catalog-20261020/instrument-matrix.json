@@ -1,0 +1,6028 @@
+[
+  {
+    "symbol": "AALG",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh",
+      "spread_within_limit",
+      "estimated_slippage_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 1.171,
+    "spread_bps": 59.95717344753771,
+    "quote_age_ms": 61325004.898,
+    "observed_at": "2026-10-20T13:01:55.004898+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "AAPL",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 34.308,
+    "spread_bps": 8.456413022874994,
+    "quote_age_ms": 61316626.385000005,
+    "observed_at": "2026-10-20T13:01:55.626385+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "ABBVIE",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 28.299000000000003,
+    "spread_bps": 15.914275104768576,
+    "quote_age_ms": 61317181.485,
+    "observed_at": "2026-10-20T13:01:56.181485+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "ABNB",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 17.558000000000003,
+    "spread_bps": 10.827136222470646,
+    "quote_age_ms": 61319824.563,
+    "observed_at": "2026-10-20T13:01:58.824563+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "ADAJPY",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "JPY",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "ADAUSD",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh",
+      "spread_within_limit",
+      "estimated_slippage_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.01,
+    "min_notional_usd": 21.959999999999997,
+    "spread_bps": 295.7486136783729,
+    "quote_age_ms": 8979.228000000001,
+    "observed_at": "2026-10-20T13:02:09.979228+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "ALGUSD",
+    "status": "BLOCKED",
+    "blockers": [
+      "spread_within_limit",
+      "estimated_slippage_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.01,
+    "min_notional_usd": 11.16,
+    "spread_bps": 263.27734906945074,
+    "quote_age_ms": 761.025,
+    "observed_at": "2026-10-20T12:55:01.761025+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "ALIBABA",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 10.864,
+    "spread_bps": 15.660264382110608,
+    "quote_age_ms": 61332403.191,
+    "observed_at": "2026-10-20T13:02:11.403191+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "AMAT",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 41.34,
+    "spread_bps": 10.406960562458705,
+    "quote_age_ms": 61333292.45,
+    "observed_at": "2026-10-20T13:02:12.292450+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "AMAZON",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 26.248000000000005,
+    "spread_bps": 3.048315805519011,
+    "quote_age_ms": 61333625.838,
+    "observed_at": "2026-10-20T13:02:12.625838+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "ARKB",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 1,
+    "min_notional_usd": 27.14,
+    "spread_bps": 14.749262536872841,
+    "quote_age_ms": 61334336.144,
+    "observed_at": "2026-10-20T13:02:13.336144+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "AT&T",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh",
+      "spread_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 2.325,
+    "spread_bps": 30.15291837174253,
+    "quote_age_ms": 61782612.2,
+    "observed_at": "2026-10-20T13:09:41.612200+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "ATMUSD",
+    "status": "BLOCKED",
+    "blockers": [
+      "spread_within_limit",
+      "estimated_slippage_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.01,
+    "min_notional_usd": 17.65,
+    "spread_bps": 440.069484655471,
+    "quote_age_ms": 527.751,
+    "observed_at": "2026-10-20T12:56:04.527751+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "AUDCAD",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "CAD",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "AUDCAD+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "CAD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "AUDCHF",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "CHF",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "AUDCHF+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "CHF",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "AUDCNH",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "CNH",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "AUDCNH+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "CNH",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "AUDJPY",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "JPY",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "AUDJPY+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "JPY",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "AUDNZD",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "NZD",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "AUDNZD+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "NZD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "AUDSGD",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "SGD",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "AUDSGD+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "SGD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "AUDUSD",
+    "status": "BLOCKED",
+    "blockers": [
+      "notional_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.01,
+    "min_notional_usd": 699.47,
+    "spread_bps": 2.144710785750305,
+    "quote_age_ms": 860.8919999999999,
+    "observed_at": "2026-10-20T12:56:06.860892+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "AUDUSD+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "AVAUSD",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh",
+      "spread_within_limit",
+      "estimated_slippage_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.01,
+    "min_notional_usd": 9.68,
+    "spread_bps": 475.9386567953456,
+    "quote_age_ms": 9900.449999999999,
+    "observed_at": "2026-10-20T13:02:13.900450+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "AVGO",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 33.464,
+    "spread_bps": 8.370702541105313,
+    "quote_age_ms": 61335643.541999996,
+    "observed_at": "2026-10-20T13:02:14.643542+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "AXP",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 31.660000000000004,
+    "spread_bps": 9.164020160844998,
+    "quote_age_ms": 60999656.079,
+    "observed_at": "2026-10-20T12:56:38.656079+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "BAC",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 5.043,
+    "spread_bps": 13.89026689155676,
+    "quote_age_ms": 61003162.368,
+    "observed_at": "2026-10-20T12:56:41.162368+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "BAIDU",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh",
+      "spread_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 7.9830000000000005,
+    "spread_bps": 25.084660729963986,
+    "quote_age_ms": 61003503.68799999,
+    "observed_at": "2026-10-20T12:56:41.503688+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "BATUSD",
+    "status": "BLOCKED",
+    "blockers": [
+      "spread_within_limit",
+      "estimated_slippage_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.01,
+    "min_notional_usd": 20.26,
+    "spread_bps": 219.5608782435137,
+    "quote_age_ms": 2121.4629999999997,
+    "observed_at": "2026-10-20T12:56:44.121463+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "BCHJPY",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "JPY",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "BCHUSD",
+    "status": "BLOCKED",
+    "blockers": [
+      "spread_within_limit",
+      "estimated_slippage_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.01,
+    "min_notional_usd": 27.547000000000004,
+    "spread_bps": 120.51712804031887,
+    "quote_age_ms": 498.61499999999995,
+    "observed_at": "2026-10-20T12:56:44.498615+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "BITB",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 1,
+    "min_notional_usd": 44.36,
+    "spread_bps": 4.509582863584221,
+    "quote_age_ms": 61010084.535000004,
+    "observed_at": "2026-10-20T12:56:47.084535+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "BITO",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 1,
+    "min_notional_usd": 10.93,
+    "spread_bps": 18.315018315017923,
+    "quote_age_ms": 61306508.029999994,
+    "observed_at": "2026-10-20T12:56:47.508030+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "BNBUSD",
+    "status": "BLOCKED",
+    "blockers": [
+      "spread_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.01,
+    "min_notional_usd": 73.325,
+    "spread_bps": 37.437831338470914,
+    "quote_age_ms": 4160.051,
+    "observed_at": "2026-10-20T12:56:50.160051+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "BNTX",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh",
+      "spread_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 8.931000000000001,
+    "spread_bps": 28.03161966698436,
+    "quote_age_ms": 61012495.74,
+    "observed_at": "2026-10-20T12:56:50.495740+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "BOEING",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 19.156000000000002,
+    "spread_bps": 6.266318537859245,
+    "quote_age_ms": 61015532.696,
+    "observed_at": "2026-10-20T12:56:54.532696+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "BTCBCH",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "BCH",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "BTCETH",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "ETH",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "BTCEUR",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "EUR",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "BTCGLD",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "GLD",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "BTCJPY",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "JPY",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "BTCLTC",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "LTC",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "BTCO",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 1,
+    "min_notional_usd": 81.44,
+    "spread_bps": 14.745637748833197,
+    "quote_age_ms": 61015884.732999995,
+    "observed_at": "2026-10-20T12:56:54.884733+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "BTCUSD",
+    "status": "BLOCKED",
+    "blockers": [
+      "notional_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.01,
+    "min_notional_usd": 816.5827,
+    "spread_bps": 2.093087270044211,
+    "quote_age_ms": 687.5989999999999,
+    "observed_at": "2026-10-20T12:56:57.687599+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "BUD",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 8.295,
+    "spread_bps": 20.515295963314028,
+    "quote_age_ms": 61019056.179,
+    "observed_at": "2026-10-20T12:56:58.056179+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "BVSPX",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "BRL",
+    "min_volume": 0.1,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "BVSPX.r",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "BRL",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "BVSPX.v",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "BRL",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "CADCHF",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "CHF",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "CADCHF+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "CHF",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "CADJPY",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "JPY",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "CADJPY+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "JPY",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "CAT",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 72.58300000000001,
+    "spread_bps": 6.891038893023512,
+    "quote_age_ms": 61021572.962,
+    "observed_at": "2026-10-20T12:57:00.572962+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "CHFJPY",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "JPY",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "CHFJPY+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "JPY",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "CHFSGD",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "SGD",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "CHFSGD+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "SGD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "CHINA50",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh",
+      "notional_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 1323.3000000000002,
+    "spread_bps": 4.535147392290249,
+    "quote_age_ms": 12016.118,
+    "observed_at": "2026-10-20T12:57:01.016118+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "CHINA50.r",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "CHINA50.v",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "CHINA50ft",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh",
+      "notional_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 1327.19,
+    "spread_bps": 5.124919923125653,
+    "quote_age_ms": 16614.743000000002,
+    "observed_at": "2026-10-20T13:10:33.614743+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "CHINAH",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "HKD",
+    "min_volume": 0.1,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "CHINAH.r",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "HKD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "CHINAH.v",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "HKD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "CISCO",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 10.655000000000001,
+    "spread_bps": 6.571844341171964,
+    "quote_age_ms": 61023944.145,
+    "observed_at": "2026-10-20T12:57:02.944145+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "CITI",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 12.177,
+    "spread_bps": 8.215576733486223,
+    "quote_age_ms": 61024491.197000004,
+    "observed_at": "2026-10-20T12:57:03.491197+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "CL-OIL",
+    "status": "BLOCKED",
+    "blockers": [
+      "notional_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.01,
+    "min_notional_usd": 996.4,
+    "spread_bps": 7.931687089923596,
+    "quote_age_ms": 2998.6459999999997,
+    "observed_at": "2026-10-20T12:57:03.998646+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "CMCSA",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh",
+      "spread_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 2.193,
+    "spread_bps": 31.970769582096498,
+    "quote_age_ms": 61028435.38200001,
+    "observed_at": "2026-10-20T12:57:05.435382+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "COIN",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 16.864,
+    "spread_bps": 19.587475886629118,
+    "quote_age_ms": 61027160.515,
+    "observed_at": "2026-10-20T12:57:06.160515+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "COPPER-C",
+    "status": "BLOCKED",
+    "blockers": [
+      "notional_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 16268.0,
+    "spread_bps": 4.611340824200491,
+    "quote_age_ms": 2989.998,
+    "observed_at": "2026-10-20T12:57:06.989998+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "COPPER-Cr",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "CRM",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 24.255000000000003,
+    "spread_bps": 10.312467773538208,
+    "quote_age_ms": 61029804.083000004,
+    "observed_at": "2026-10-20T12:57:08.804083+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "CRVUSD",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh",
+      "spread_within_limit",
+      "estimated_slippage_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.01,
+    "min_notional_usd": 3.7800000000000002,
+    "spread_bps": 404.8582995951421,
+    "quote_age_ms": 5199.626,
+    "observed_at": "2026-10-20T12:57:09.199626+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "CVX",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 22.462000000000003,
+    "spread_bps": 9.353495312117586,
+    "quote_age_ms": 61031296.209,
+    "observed_at": "2026-10-20T12:57:10.296209+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "Cocoa-C",
+    "status": "BLOCKED",
+    "blockers": [
+      "notional_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 5804.8,
+    "spread_bps": 17.241973861167626,
+    "quote_age_ms": 3180.986,
+    "observed_at": "2026-10-20T13:10:40.180986+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "Cocoa-Cr",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "Coffee-C",
+    "status": "BLOCKED",
+    "blockers": [
+      "notional_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 12190.5,
+    "spread_bps": 11.080332409972447,
+    "quote_age_ms": 3462.386,
+    "observed_at": "2026-10-20T13:10:45.462386+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "Coffee-Cr",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "Cotton-C",
+    "status": "BLOCKED",
+    "blockers": [
+      "notional_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 3964.35,
+    "spread_bps": 23.992322456813984,
+    "quote_age_ms": 1399.5720000000001,
+    "observed_at": "2026-10-20T13:10:49.399572+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "Cotton-Cr",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "DISNEY",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 10.963000000000001,
+    "spread_bps": 9.125752874611637,
+    "quote_age_ms": 61032730.855000004,
+    "observed_at": "2026-10-20T12:57:11.730855+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "DJ30",
+    "status": "BLOCKED",
+    "blockers": [
+      "notional_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 5202.461,
+    "spread_bps": 0.238351575878352,
+    "quote_age_ms": 1151.9250000000002,
+    "observed_at": "2026-10-20T12:57:12.151925+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "DJ30.r",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "DJ30.v",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "DJ30ft",
+    "status": "BLOCKED",
+    "blockers": [
+      "notional_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 5219.055,
+    "spread_bps": 0.9580737352708139,
+    "quote_age_ms": 1357.697,
+    "observed_at": "2026-10-20T13:10:58.357697+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "DOGUSD",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh",
+      "spread_within_limit",
+      "estimated_slippage_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.01,
+    "min_notional_usd": 8.02,
+    "spread_bps": 188.79798615481278,
+    "quote_age_ms": 12967.934,
+    "observed_at": "2026-10-20T12:57:12.967934+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "DOTUSD",
+    "status": "BLOCKED",
+    "blockers": [
+      "spread_within_limit",
+      "estimated_slippage_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.01,
+    "min_notional_usd": 1.191,
+    "spread_bps": 758.1699346405226,
+    "quote_age_ms": 3385.928,
+    "observed_at": "2026-10-20T12:57:16.385928+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "ES35",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "EUR",
+    "min_volume": 0.1,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "ES35.r",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "EUR",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "ES35.v",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "EUR",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "ETCUSD",
+    "status": "BLOCKED",
+    "blockers": [
+      "spread_within_limit",
+      "estimated_slippage_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.01,
+    "min_notional_usd": 7.845,
+    "spread_bps": 263.4637737311116,
+    "quote_age_ms": 1801.106,
+    "observed_at": "2026-10-20T12:57:16.801106+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "ETHBCH",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "BCH",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "ETHEUR",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "EUR",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "ETHGLD",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "GLD",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "ETHJPY",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "JPY",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "ETHLTC",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "LTC",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "ETHUSD",
+    "status": "PASS_SAMPLE",
+    "blockers": [],
+    "profit_currency": "USD",
+    "min_volume": 0.01,
+    "min_notional_usd": 23.942800000000002,
+    "spread_bps": 10.405196748063595,
+    "quote_age_ms": 1545.156,
+    "observed_at": "2026-10-20T13:16:05.545156+00:00",
+    "margin": {
+      "BUY": {
+        "required_usd": 0.05,
+        "free_margin_sufficient": true
+      },
+      "SELL": {
+        "required_usd": 0.05,
+        "free_margin_sufficient": true
+      }
+    },
+    "execution_verified": false
+  },
+  {
+    "symbol": "EU50",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "EUR",
+    "min_volume": 0.1,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "EU50.r",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "EUR",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "EU50.v",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "EUR",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "EUB10Y",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "EUR",
+    "min_volume": 1,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "EUB2Y",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "EUR",
+    "min_volume": 1,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "EUB30Y",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "EUR",
+    "min_volume": 1,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "EUB5Y",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "EUR",
+    "min_volume": 1,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "EURAUD",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "AUD",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "EURAUD+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "AUD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "EURCAD",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "CAD",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "EURCAD+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "CAD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "EURCHF",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "CHF",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "EURCHF+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "CHF",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "EURCZK",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "EUR",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "EURCZK+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "EUR",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "EURDKK",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "EUR",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "EURDKK+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "EUR",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "EURGBP",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "GBP",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "EURGBP+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "GBP",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "EURHUF",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "EUR",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "EURHUF+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "EUR",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "EURIBOR3M",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "EUR",
+    "min_volume": 1,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "EURJPY",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "JPY",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "EURJPY+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "JPY",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "EURNOK",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "EUR",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "EURNOK+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "EUR",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "EURNZD",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "NZD",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "EURNZD+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "NZD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "EURPLN",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "EUR",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "EURPLN+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "EUR",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "EURSEK",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "EUR",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "EURSEK+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "EUR",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "EURSGD",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "SGD",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "EURSGD+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "SGD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "EURTRY",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "EUR",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "EURTRY+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "EUR",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "EURUSD",
+    "status": "BLOCKED",
+    "blockers": [
+      "notional_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.01,
+    "min_notional_usd": 1122.53,
+    "spread_bps": 1.247260481442804,
+    "quote_age_ms": 1155.275,
+    "observed_at": "2026-10-20T12:57:21.155275+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "EURUSD+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "EXXON",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 17.843,
+    "spread_bps": 11.215162900242083,
+    "quote_age_ms": 61042761.78,
+    "observed_at": "2026-10-20T12:57:21.761780+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "FILUSD",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh",
+      "spread_within_limit",
+      "estimated_slippage_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.01,
+    "min_notional_usd": 1.09,
+    "spread_bps": 1268.2926829268306,
+    "quote_age_ms": 557390.196,
+    "observed_at": "2026-10-20T12:57:24.390196+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "FRA40",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "EUR",
+    "min_volume": 0.1,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "FRA40.r",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "EUR",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "FRA40.v",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "EUR",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "FRA40ft",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "EUR",
+    "min_volume": 0.1,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "GAS-C",
+    "status": "BLOCKED",
+    "blockers": [
+      "notional_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 13812.960000000001,
+    "spread_bps": 9.430374933456003,
+    "quote_age_ms": 2869.372,
+    "observed_at": "2026-10-20T12:57:24.869372+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "GAS-Cr",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "GASOIL-C",
+    "status": "BLOCKED",
+    "blockers": [
+      "notional_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 15304.0,
+    "spread_bps": 4.836506473729332,
+    "quote_age_ms": 2463.159,
+    "observed_at": "2026-10-20T12:57:27.463159+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "GASOIL-Cr",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "GBPAUD",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "AUD",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "GBPAUD+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "AUD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "GBPCAD",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "CAD",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "GBPCAD+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "CAD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "GBPCHF",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "CHF",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "GBPCHF+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "CHF",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "GBPJPY",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "JPY",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "GBPJPY+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "JPY",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "GBPNZD",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "NZD",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "GBPNZD+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "NZD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "GBPSGD",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "SGD",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "GBPSGD+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "SGD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "GBPUSD",
+    "status": "BLOCKED",
+    "blockers": [
+      "notional_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.01,
+    "min_notional_usd": 1337.03,
+    "spread_bps": 1.1219524965303427,
+    "quote_age_ms": 2414.625,
+    "observed_at": "2026-10-20T12:57:29.414625+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "GBPUSD+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "GBTC",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 1,
+    "min_notional_usd": 63.15,
+    "spread_bps": 4.751722499406215,
+    "quote_age_ms": 61051494.415,
+    "observed_at": "2026-10-20T12:57:30.494415+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "GER40",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "EUR",
+    "min_volume": 0.1,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "GER40.r",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "EUR",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "GER40.v",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "EUR",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "GER40ft",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "EUR",
+    "min_volume": 0.1,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "GLDUSD",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "GLD",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "GOOG",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 34.024,
+    "spread_bps": 6.46811513245016,
+    "quote_age_ms": 61052407.301,
+    "observed_at": "2026-10-20T12:57:31.407301+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "GRTUSD",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh",
+      "spread_within_limit",
+      "estimated_slippage_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.01,
+    "min_notional_usd": 2.44,
+    "spread_bps": 721.8683651804671,
+    "quote_age_ms": 25614.97,
+    "observed_at": "2026-10-20T12:57:33.614970+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "GS",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 87.659,
+    "spread_bps": 12.784950287090677,
+    "quote_age_ms": 61055031.052,
+    "observed_at": "2026-10-20T12:57:34.031052+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "HD",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 31.022000000000006,
+    "spread_bps": 20.32881044191131,
+    "quote_age_ms": 61057555.9,
+    "observed_at": "2026-10-20T12:57:36.555900+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "HK50",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "HKD",
+    "min_volume": 0.1,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "HK50.r",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "HKD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "HK50.v",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "HKD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "HK50ft",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "HKD",
+    "min_volume": 0.1,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "HKTECH",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "HKD",
+    "min_volume": 0.1,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "HKTECH.r",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "HKD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "HKTECH.v",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "HKD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "HON",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 21.016000000000002,
+    "spread_bps": 12.37918392610536,
+    "quote_age_ms": 61058446.08400001,
+    "observed_at": "2026-10-20T12:57:37.446084+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "HOOD",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 9.659,
+    "spread_bps": 7.249754026203448,
+    "quote_age_ms": 61339977.643,
+    "observed_at": "2026-10-20T13:02:18.977643+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "HSBCn",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 9.305,
+    "spread_bps": 15.057001505700214,
+    "quote_age_ms": 61898804.36,
+    "observed_at": "2026-10-20T13:11:36.804360+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "IBIT",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 1,
+    "min_notional_usd": 46.31,
+    "spread_bps": 6.480181445080707,
+    "quote_age_ms": 61063500.956999995,
+    "observed_at": "2026-10-20T12:57:41.500957+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "IBM",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 23.666,
+    "spread_bps": 16.06969171565084,
+    "quote_age_ms": 61063193.862,
+    "observed_at": "2026-10-20T12:57:42.193862+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "INCUSD",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh",
+      "spread_within_limit",
+      "estimated_slippage_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.01,
+    "min_notional_usd": 9.379999999999999,
+    "spread_bps": 424.60533478497564,
+    "quote_age_ms": 17522.648,
+    "observed_at": "2026-10-20T12:57:44.522648+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "INTEL",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 9.202,
+    "spread_bps": 7.609936402673608,
+    "quote_age_ms": 61066314.591000006,
+    "observed_at": "2026-10-20T12:57:45.314591+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "IOTUSD",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh",
+      "spread_within_limit",
+      "estimated_slippage_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.01,
+    "min_notional_usd": 4.75,
+    "spread_bps": 856.2019758507137,
+    "quote_age_ms": 188283.614,
+    "observed_at": "2026-10-20T12:57:47.283614+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "JD",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh",
+      "spread_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 2.6820000000000004,
+    "spread_bps": 33.61344537815121,
+    "quote_age_ms": 61090718.928,
+    "observed_at": "2026-10-20T12:57:47.718928+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "JNJ",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 25.416,
+    "spread_bps": 9.053514141195054,
+    "quote_age_ms": 61073296.052999996,
+    "observed_at": "2026-10-20T12:57:51.296053+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "JPM",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 33.364,
+    "spread_bps": 4.496874672102207,
+    "quote_age_ms": 61072674.467999995,
+    "observed_at": "2026-10-20T12:57:51.674468+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "JPN225ft",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "JPY",
+    "min_volume": 1,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "KO",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 9.348,
+    "spread_bps": 7.4910375086957455,
+    "quote_age_ms": 61342414.31,
+    "observed_at": "2026-10-20T13:02:21.414310+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "LI",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh",
+      "spread_within_limit",
+      "estimated_slippage_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 1.136,
+    "spread_bps": 79.54043305346873,
+    "quote_age_ms": 61075338.786,
+    "observed_at": "2026-10-20T12:57:54.338786+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "LMT",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 54.85900000000001,
+    "spread_bps": 9.6658003921048,
+    "quote_age_ms": 61076800.957,
+    "observed_at": "2026-10-20T12:57:54.800957+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "LNKUSD",
+    "status": "BLOCKED",
+    "blockers": [
+      "spread_within_limit",
+      "estimated_slippage_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.01,
+    "min_notional_usd": 12.031,
+    "spread_bps": 71.73840507173865,
+    "quote_age_ms": 3406.363,
+    "observed_at": "2026-10-20T12:57:57.406363+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "LRCUSD",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh",
+      "spread_within_limit",
+      "estimated_slippage_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.01,
+    "min_notional_usd": 0.9400000000000001,
+    "spread_bps": 1860.4651162790706,
+    "quote_age_ms": 50889.817,
+    "observed_at": "2026-10-20T12:57:57.889817+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "LTCJPY",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "JPY",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "LTCUSD",
+    "status": "BLOCKED",
+    "blockers": [
+      "spread_within_limit",
+      "estimated_slippage_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.01,
+    "min_notional_usd": 59.38,
+    "spread_bps": 176.69045191980956,
+    "quote_age_ms": 435.683,
+    "observed_at": "2026-10-20T12:58:00.435683+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "LULU",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 9.781,
+    "spread_bps": 21.493270559337596,
+    "quote_age_ms": 61081837.932000004,
+    "observed_at": "2026-10-20T12:58:00.837932+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "LongGilt",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "GBP",
+    "min_volume": 1,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "MA",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh",
+      "spread_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 61.753,
+    "spread_bps": 34.06436542953579,
+    "quote_age_ms": 61088461.046,
+    "observed_at": "2026-10-20T12:58:03.461046+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "MCD",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 24.290000000000003,
+    "spread_bps": 18.130871930113635,
+    "quote_age_ms": 61084943.569000006,
+    "observed_at": "2026-10-20T12:58:03.943569+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "META",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 70.591,
+    "spread_bps": 15.027361138676252,
+    "quote_age_ms": 61087769.852,
+    "observed_at": "2026-10-20T12:58:06.769852+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "MMM",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 16.229,
+    "spread_bps": 21.589612312247127,
+    "quote_age_ms": 61088535.602000006,
+    "observed_at": "2026-10-20T12:58:07.535602+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "MRNA",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 22.693,
+    "spread_bps": 11.905024361207708,
+    "quote_age_ms": 61090833.682,
+    "observed_at": "2026-10-20T12:58:09.833682+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "MSFT",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 53.399,
+    "spread_bps": 14.805236180998016,
+    "quote_age_ms": 61091302.346999995,
+    "observed_at": "2026-10-20T12:58:10.302347+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "NAS100",
+    "status": "BLOCKED",
+    "blockers": [
+      "notional_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 2943.054,
+    "spread_bps": 0.2718301713818801,
+    "quote_age_ms": 960.7059999999999,
+    "observed_at": "2026-10-20T12:58:12.960706+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "NAS100.r",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "NAS100.v",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "NAS100ft",
+    "status": "BLOCKED",
+    "blockers": [
+      "notional_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 2962.1730000000002,
+    "spread_bps": 0.5739194784222237,
+    "quote_age_ms": 590.57,
+    "observed_at": "2026-10-20T13:11:44.590570+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "NEOUSD",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh",
+      "spread_within_limit",
+      "estimated_slippage_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.01,
+    "min_notional_usd": 2.29,
+    "spread_bps": 677.2009029345369,
+    "quote_age_ms": 523405.614,
+    "observed_at": "2026-10-20T12:58:13.405614+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "NERUSD",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh",
+      "spread_within_limit",
+      "estimated_slippage_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.01,
+    "min_notional_usd": 47.15,
+    "spread_bps": 95.89770911028222,
+    "quote_age_ms": 7491.7699999999995,
+    "observed_at": "2026-10-20T12:58:17.491770+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "NETH25",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "EUR",
+    "min_volume": 0.1,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "NETH25.r",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "EUR",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "NETH25.v",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "EUR",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "NFLX",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 6.987000000000001,
+    "spread_bps": 10.023627121072153,
+    "quote_age_ms": 61099968.801,
+    "observed_at": "2026-10-20T12:58:17.968801+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "NG-C",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh",
+      "notional_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 2959.0,
+    "spread_bps": 16.911889058007418,
+    "quote_age_ms": 10732.411,
+    "observed_at": "2026-10-20T12:58:20.732411+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "NG-Cr",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "NIO",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh",
+      "spread_within_limit",
+      "estimated_slippage_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 0.343,
+    "spread_bps": 206.1855670103101,
+    "quote_age_ms": 61256361.574,
+    "observed_at": "2026-10-20T12:58:21.361574+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "NKE",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 3.7270000000000003,
+    "spread_bps": 18.799516583859347,
+    "quote_age_ms": 61104682.702,
+    "observed_at": "2026-10-20T12:58:23.682702+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "NTES",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 12.534,
+    "spread_bps": 11.9746138187048,
+    "quote_age_ms": 61105096.39,
+    "observed_at": "2026-10-20T12:58:24.096390+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "NVIDIA",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 21.730000000000004,
+    "spread_bps": 10.59004995741042,
+    "quote_age_ms": 61109146.271,
+    "observed_at": "2026-10-20T12:58:28.146271+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "NVS",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 15.029,
+    "spread_bps": 7.987752113426383,
+    "quote_age_ms": 61110168.063,
+    "observed_at": "2026-10-20T12:58:29.168063+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "NZDCAD",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "CAD",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "NZDCAD+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "CAD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "NZDCHF",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "CHF",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "NZDCHF+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "CHF",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "NZDJPY",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "JPY",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "NZDJPY+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "JPY",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "NZDSGD",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "SGD",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "NZDSGD+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "SGD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "NZDUSD",
+    "status": "BLOCKED",
+    "blockers": [
+      "notional_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.01,
+    "min_notional_usd": 568.26,
+    "spread_bps": 2.6399852160824993,
+    "quote_age_ms": 951.3829999999999,
+    "observed_at": "2026-10-20T13:02:22.951383+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "NZDUSD+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "Nikkei225",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "JPY",
+    "min_volume": 1,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "OJ-C",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh",
+      "notional_within_limit",
+      "spread_within_limit",
+      "estimated_slippage_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 2142.75,
+    "spread_bps": 65.31586894687,
+    "quote_age_ms": 7393.155,
+    "observed_at": "2026-10-20T13:02:25.393155+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "OJ-Cr",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "ORCL",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 12.969999999999999,
+    "spread_bps": 10.799969142944255,
+    "quote_age_ms": 61347665.365,
+    "observed_at": "2026-10-20T13:02:26.665365+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "PEP",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 13.366,
+    "spread_bps": 9.730903102660687,
+    "quote_age_ms": 61350405.614,
+    "observed_at": "2026-10-20T13:02:29.405614+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "PFIZER",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 2.946,
+    "spread_bps": 23.789294817332298,
+    "quote_age_ms": 61353016.217999995,
+    "observed_at": "2026-10-20T13:02:32.016218+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "PG",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 15.773,
+    "spread_bps": 5.7075815708535,
+    "quote_age_ms": 61358903.998,
+    "observed_at": "2026-10-20T13:02:36.903998+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "PM",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 20.125,
+    "spread_bps": 16.908693057489728,
+    "quote_age_ms": 61360525.565000005,
+    "observed_at": "2026-10-20T13:02:39.525565+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "PYPL",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 5.6530000000000005,
+    "spread_bps": 12.390477033365833,
+    "quote_age_ms": 61363788.664,
+    "observed_at": "2026-10-20T13:02:41.788664+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "SA40",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "ZAR",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "SA40.r",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "ZAR",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "SA40.v",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "ZAR",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "SANUSD",
+    "status": "BLOCKED",
+    "blockers": [
+      "spread_within_limit",
+      "estimated_slippage_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.01,
+    "min_notional_usd": 0.6279999999999999,
+    "spread_bps": 2015.7756354075366,
+    "quote_age_ms": 577.354,
+    "observed_at": "2026-10-20T13:02:44.577354+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "SBUX",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 9.793000000000001,
+    "spread_bps": 14.306151645207496,
+    "quote_age_ms": 61369874.191,
+    "observed_at": "2026-10-20T13:02:48.874191+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "SE",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh",
+      "spread_within_limit",
+      "estimated_slippage_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 8.881,
+    "spread_bps": 58.72388481084087,
+    "quote_age_ms": 61373979.489,
+    "observed_at": "2026-10-20T13:02:50.979489+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "SGDJPY",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "JPY",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "SGDJPY+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "JPY",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "SGP20",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "SGD",
+    "min_volume": 0.1,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "SGP20.r",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "SGD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "SGP20.v",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "SGD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "SHBUSD",
+    "status": "BLOCKED",
+    "blockers": [
+      "spread_within_limit",
+      "estimated_slippage_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.01,
+    "min_notional_usd": 5.2299999999999995,
+    "spread_bps": 1025.1256281407036,
+    "quote_age_ms": 778.293,
+    "observed_at": "2026-10-20T13:02:51.778293+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "SHOP",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh",
+      "spread_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 17.144000000000002,
+    "spread_bps": 39.15724262879445,
+    "quote_age_ms": 61376004.498,
+    "observed_at": "2026-10-20T13:02:54.004498+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "SNOW",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 31.544,
+    "spread_bps": 9.515049636842633,
+    "quote_age_ms": 61376528.398,
+    "observed_at": "2026-10-20T13:02:54.528398+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "SOLJPY",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "JPY",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "SOLUSD",
+    "status": "BLOCKED",
+    "blockers": [
+      "spread_within_limit",
+      "estimated_slippage_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.01,
+    "min_notional_usd": 10.456000000000001,
+    "spread_bps": 50.81739297185877,
+    "quote_age_ms": 3916.0460000000003,
+    "observed_at": "2026-10-20T13:02:58.916046+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "SP500",
+    "status": "BLOCKED",
+    "blockers": [
+      "notional_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 768.826,
+    "spread_bps": 0.46825735424264847,
+    "quote_age_ms": 1703.77,
+    "observed_at": "2026-10-20T13:03:01.703770+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "SP500.r",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "SP500.v",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "SP500ft",
+    "status": "BLOCKED",
+    "blockers": [
+      "notional_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 772.707,
+    "spread_bps": 1.4754416618124868,
+    "quote_age_ms": 925.9300000000001,
+    "observed_at": "2026-10-20T13:12:09.925930+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "SPCE",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh",
+      "spread_within_limit",
+      "estimated_slippage_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 0.238,
+    "spread_bps": 298.5074626865665,
+    "quote_age_ms": 61680485.987,
+    "observed_at": "2026-10-20T13:03:04.485987+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "SPI200",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "AUD",
+    "min_volume": 0.1,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "SPI200.r",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "AUD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "SPI200.v",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "AUD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "SPOT",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 51.88300000000001,
+    "spread_bps": 6.362488311338551,
+    "quote_age_ms": 61388167.184999995,
+    "observed_at": "2026-10-20T13:03:07.167185+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "SUSUSD",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh",
+      "spread_within_limit",
+      "estimated_slippage_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.01,
+    "min_notional_usd": 2.2,
+    "spread_bps": 370.3703703703707,
+    "quote_age_ms": 94648.407,
+    "observed_at": "2026-10-20T13:03:07.648407+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "SWI20",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "CHF",
+    "min_volume": 0.1,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "SWI20.r",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "CHF",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "SWI20.v",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "CHF",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "Soybean-C",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh",
+      "notional_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 627.7,
+    "spread_bps": 15.146079955359024,
+    "quote_age_ms": 1639345.365,
+    "observed_at": "2026-10-20T13:12:18.345365+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "Soybean-Cr",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "Sugar-C",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh",
+      "notional_within_limit",
+      "spread_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 2211.664,
+    "spread_bps": 27.891173711300738,
+    "quote_age_ms": 7473.681,
+    "observed_at": "2026-10-20T13:12:23.473681+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "Sugar-Cr",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "TCOM",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 3.9630000000000005,
+    "spread_bps": 22.73588480485118,
+    "quote_age_ms": 61391089.296,
+    "observed_at": "2026-10-20T13:03:10.089296+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "TOYOTA",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 19.413,
+    "spread_bps": 14.949609505889219,
+    "quote_age_ms": 61393954.825,
+    "observed_at": "2026-10-20T13:03:12.954825+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "TRMB",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 5.996,
+    "spread_bps": 16.691704223001405,
+    "quote_age_ms": 61396202.936000004,
+    "observed_at": "2026-10-20T13:03:15.202936+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "TRUMPUSD",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh",
+      "spread_within_limit",
+      "estimated_slippage_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.01,
+    "min_notional_usd": 1.72,
+    "spread_bps": 235.29411764705904,
+    "quote_age_ms": 318338.188,
+    "observed_at": "2026-10-20T13:03:17.338188+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "TRXUSD",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh",
+      "notional_within_limit",
+      "spread_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.01,
+    "min_notional_usd": 331.96,
+    "spread_bps": 30.471708075001295,
+    "quote_age_ms": 490877.232,
+    "observed_at": "2026-10-20T13:03:17.877232+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "TSLA",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 36.821,
+    "spread_bps": 16.852405544985174,
+    "quote_age_ms": 61401402.331999995,
+    "observed_at": "2026-10-20T13:03:20.402332+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "TSM",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 42.1,
+    "spread_bps": 18.544494900263253,
+    "quote_age_ms": 61404600.872,
+    "observed_at": "2026-10-20T13:03:23.600872+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "TWINDEX",
+    "status": "BLOCKED",
+    "blockers": [
+      "notional_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 404.53200000000004,
+    "spread_bps": 2.966830831306673,
+    "quote_age_ms": 455.57599999999996,
+    "observed_at": "2026-10-20T13:03:27.455576+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "TWINDEX.r",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "TWINDEX.v",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "U",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 4.061,
+    "spread_bps": 17.25200246457185,
+    "quote_age_ms": 61412207.14,
+    "observed_at": "2026-10-20T13:03:30.207140+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "UBER",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 7.002,
+    "spread_bps": 10.002143316423973,
+    "quote_age_ms": 61415095.848,
+    "observed_at": "2026-10-20T13:03:34.095848+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "UK100",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "GBP",
+    "min_volume": 0.1,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "UK100.r",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "GBP",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "UK100.v",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "GBP",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "UK100ft",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "GBP",
+    "min_volume": 0.1,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "UKOUSD",
+    "status": "BLOCKED",
+    "blockers": [
+      "notional_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.01,
+    "min_notional_usd": 1122.49,
+    "spread_bps": 3.6532609809448418,
+    "quote_age_ms": 805.827,
+    "observed_at": "2026-10-20T13:03:35.805827+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "UKOUSDft",
+    "status": "BLOCKED",
+    "blockers": [
+      "notional_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.01,
+    "min_notional_usd": 1104.03,
+    "spread_bps": 7.6113844564658875,
+    "quote_age_ms": 731.433,
+    "observed_at": "2026-10-20T13:12:36.731433+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "UL",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 6.527,
+    "spread_bps": 24.5436416628312,
+    "quote_age_ms": 61418954.069,
+    "observed_at": "2026-10-20T13:03:37.954069+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "UNH",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 40.705000000000005,
+    "spread_bps": 8.848034998894331,
+    "quote_age_ms": 61421067.749,
+    "observed_at": "2026-10-20T13:03:39.067749+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "UNIUSD",
+    "status": "BLOCKED",
+    "blockers": [
+      "spread_within_limit",
+      "estimated_slippage_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.01,
+    "min_notional_usd": 7.158,
+    "spread_bps": 108.15366247629743,
+    "quote_age_ms": 1011.353,
+    "observed_at": "2026-10-20T13:03:42.011353+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "US2000",
+    "status": "BLOCKED",
+    "blockers": [
+      "notional_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 273.016,
+    "spread_bps": 1.1721611721601062,
+    "quote_age_ms": 1451.025,
+    "observed_at": "2026-10-20T13:03:42.451025+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "US2000.r",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "US2000.v",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "USDBRL",
+    "status": "BLOCKED",
+    "blockers": [
+      "notional_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.01,
+    "min_notional_usd": 5050.06,
+    "spread_bps": 3.287629995068985,
+    "quote_age_ms": 1031.849,
+    "observed_at": "2026-10-20T13:03:45.031849+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "USDBRL+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "USDCAD",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "CAD",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "USDCAD+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "CAD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "USDCHF",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "CHF",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "USDCHF+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "CHF",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "USDCLP",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh",
+      "notional_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.01,
+    "min_notional_usd": 982260.0,
+    "spread_bps": 8.351581198756799,
+    "quote_age_ms": 7646.238,
+    "observed_at": "2026-10-20T13:03:48.646238+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "USDCLP+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "USDCNH",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "CNH",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "USDCNH+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "CNH",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "USDCOP",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh",
+      "notional_within_limit",
+      "spread_within_limit",
+      "estimated_slippage_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.01,
+    "min_notional_usd": 3181870.0,
+    "spread_bps": 51.2013410025065,
+    "quote_age_ms": 69251878.333,
+    "observed_at": "2026-10-20T13:03:51.878333+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "USDCOP+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "USDCZK",
+    "status": "BLOCKED",
+    "blockers": [
+      "notional_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.01,
+    "min_notional_usd": 21669.5,
+    "spread_bps": 6.416603770100741,
+    "quote_age_ms": 565.899,
+    "observed_at": "2026-10-20T13:03:52.565899+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "USDCZK+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "USDDKK",
+    "status": "BLOCKED",
+    "blockers": [
+      "notional_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.01,
+    "min_notional_usd": 6661.400000000001,
+    "spread_bps": 5.060276603428701,
+    "quote_age_ms": 856.5120000000001,
+    "observed_at": "2026-10-20T13:03:54.856512+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "USDDKK+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "USDHKD",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "HKD",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "USDHKD+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "HKD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "USDHUF",
+    "status": "BLOCKED",
+    "blockers": [
+      "notional_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.01,
+    "min_notional_usd": 324960.0,
+    "spread_bps": 14.01153256911409,
+    "quote_age_ms": 364.86800000000005,
+    "observed_at": "2026-10-20T13:03:55.364868+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "USDHUF+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "USDIDR",
+    "status": "BLOCKED",
+    "blockers": [
+      "notional_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.01,
+    "min_notional_usd": 18027100.0,
+    "spread_bps": 4.549741996336397,
+    "quote_age_ms": 2089.452,
+    "observed_at": "2026-10-20T13:04:00.089452+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "USDIDR+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "USDILS",
+    "status": "BLOCKED",
+    "blockers": [
+      "notional_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.01,
+    "min_notional_usd": 3103.2799999999997,
+    "spread_bps": 11.155712466347532,
+    "quote_age_ms": 728.1189999999999,
+    "observed_at": "2026-10-20T13:04:02.728119+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "USDILS+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "USDINR",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh",
+      "notional_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.01,
+    "min_notional_usd": 95465.0,
+    "spread_bps": 2.7238821606682375,
+    "quote_age_ms": 61446676.951000005,
+    "observed_at": "2026-10-20T13:04:04.676951+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "USDINR+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "USDJPY",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "JPY",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "USDJPY+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "JPY",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "USDKRW",
+    "status": "BLOCKED",
+    "blockers": [
+      "notional_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.01,
+    "min_notional_usd": 1326090.0,
+    "spread_bps": 3.846632499519102,
+    "quote_age_ms": 4596.343,
+    "observed_at": "2026-10-20T13:04:08.596343+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "USDKRW+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "USDMXN",
+    "status": "BLOCKED",
+    "blockers": [
+      "notional_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.01,
+    "min_notional_usd": 18498.87,
+    "spread_bps": 2.1030522640916773,
+    "quote_age_ms": 369.93399999999997,
+    "observed_at": "2026-10-20T13:04:09.369934+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "USDMXN+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "USDNOK",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "NOK",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "USDNOK+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "NOK",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "USDPLN",
+    "status": "BLOCKED",
+    "blockers": [
+      "notional_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.01,
+    "min_notional_usd": 3896.25,
+    "spread_bps": 4.800638715996679,
+    "quote_age_ms": 2447.565,
+    "observed_at": "2026-10-20T13:04:13.447565+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "USDPLN+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "USDSEK",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "SEK",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "USDSEK+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "SEK",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "USDSGD",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "SGD",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "USDSGD+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "SGD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "USDTHB",
+    "status": "BLOCKED",
+    "blockers": [
+      "notional_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.01,
+    "min_notional_usd": 33639.0,
+    "spread_bps": 2.6758239307854557,
+    "quote_age_ms": 4246.162,
+    "observed_at": "2026-10-20T13:04:14.246162+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "USDTHB+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "USDTJPY",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "JPY",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "USDTRY",
+    "status": "BLOCKED",
+    "blockers": [
+      "notional_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.01,
+    "min_notional_usd": 49585.549999999996,
+    "spread_bps": 3.388657879687794,
+    "quote_age_ms": 3531.902,
+    "observed_at": "2026-10-20T13:04:16.531902+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "USDTRY+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "USDTWD",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh",
+      "notional_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.01,
+    "min_notional_usd": 32708.0,
+    "spread_bps": 4.89296636085573,
+    "quote_age_ms": 8327.643,
+    "observed_at": "2026-10-20T13:04:19.327643+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "USDTWD+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "USDUSC",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "USC",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "USDX",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh",
+      "notional_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 1015.86,
+    "spread_bps": 3.4459502700144817,
+    "quote_age_ms": 7199.35,
+    "observed_at": "2026-10-20T13:04:23.199350+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "USDZAR",
+    "status": "BLOCKED",
+    "blockers": [
+      "notional_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.01,
+    "min_notional_usd": 16446.59,
+    "spread_bps": 4.025960757222174,
+    "quote_age_ms": 1264.0130000000001,
+    "observed_at": "2026-10-20T13:04:26.264013+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "USDZAR+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "USNote10Y",
+    "status": "BLOCKED",
+    "blockers": [
+      "notional_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 1,
+    "min_notional_usd": 105.39,
+    "spread_bps": 4.745408816969312,
+    "quote_age_ms": 762.886,
+    "observed_at": "2026-10-20T13:13:34.762886+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "USOUSD",
+    "status": "BLOCKED",
+    "blockers": [
+      "notional_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.01,
+    "min_notional_usd": 1009.1500000000001,
+    "spread_bps": 4.162784704739785,
+    "quote_age_ms": 769.355,
+    "observed_at": "2026-10-20T13:04:26.769355+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "VISA",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 40.32,
+    "spread_bps": 5.4578381999049945,
+    "quote_age_ms": 61469458.411,
+    "observed_at": "2026-10-20T13:04:28.458411+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "VIX",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh",
+      "notional_within_limit",
+      "spread_within_limit",
+      "estimated_slippage_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 1901.6,
+    "spread_bps": 42.68662222339308,
+    "quote_age_ms": 86151.826,
+    "observed_at": "2026-10-20T13:04:31.151826+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "VZ",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 4.418,
+    "spread_bps": 15.856835428700938,
+    "quote_age_ms": 61478816.152,
+    "observed_at": "2026-10-20T13:04:32.816152+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "WFC",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 8.183,
+    "spread_bps": 8.557980316644437,
+    "quote_age_ms": 61477917.147,
+    "observed_at": "2026-10-20T13:04:34.917147+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "WMT",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 11.874,
+    "spread_bps": 5.896971483930178,
+    "quote_age_ms": 61479970.671000004,
+    "observed_at": "2026-10-20T13:04:37.970671+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "Wheat-C",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh",
+      "notional_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 649.8000000000001,
+    "spread_bps": 18.484288354899036,
+    "quote_age_ms": 1723506.784,
+    "observed_at": "2026-10-20T13:13:37.506784+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "Wheat-Cr",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "XAGAUD",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "XAG",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "XAGUSD",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "XAG",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "XAUAUD",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "XAU",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "XAUAUD+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "XAU",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "XAUEUR",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "XAU",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "XAUEUR+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "XAU",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "XAUJPY",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "XAU",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "XAUJPY+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "XAU",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "XAUUSD",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "XAU",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "XAUUSD+",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION",
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "XAU",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "XLMJPY",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "JPY",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "XLMUSD",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh",
+      "spread_within_limit",
+      "estimated_slippage_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.01,
+    "min_notional_usd": 17.740000000000002,
+    "spread_bps": 147.6433844406582,
+    "quote_age_ms": 29580.014,
+    "observed_at": "2026-10-20T13:04:41.580014+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "XPDUSD",
+    "status": "BLOCKED",
+    "blockers": [
+      "notional_within_limit",
+      "spread_within_limit",
+      "estimated_slippage_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 1107.92,
+    "spread_bps": 67.19736282047865,
+    "quote_age_ms": 1037.7099999999998,
+    "observed_at": "2026-10-20T13:04:44.037710+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "XPDUSD.r",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "XPEV",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh",
+      "spread_within_limit",
+      "estimated_slippage_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 0.925,
+    "spread_bps": 75.96310363537741,
+    "quote_age_ms": 61502756.195,
+    "observed_at": "2026-10-20T13:04:46.756195+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "XPTUSD",
+    "status": "BLOCKED",
+    "blockers": [
+      "notional_within_limit",
+      "spread_within_limit",
+      "estimated_slippage_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 1640.49,
+    "spread_bps": 49.43643079969029,
+    "quote_age_ms": 560.871,
+    "observed_at": "2026-10-20T13:04:49.560871+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "XPTUSD.r",
+    "status": "BLOCKED",
+    "blockers": [
+      "BROKER_NOT_FULL_TRADING",
+      "INVALID_VOLUME_SPECIFICATION"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "XRPJPY",
+    "status": "BLOCKED",
+    "blockers": [
+      "MIDAS_RISK_CURRENCY_UNSUPPORTED"
+    ],
+    "profit_currency": "JPY",
+    "min_volume": 0.01,
+    "min_notional_usd": null,
+    "spread_bps": null,
+    "quote_age_ms": null,
+    "observed_at": null,
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "XRPUSD",
+    "status": "BLOCKED",
+    "blockers": [
+      "notional_within_limit",
+      "spread_within_limit",
+      "estimated_slippage_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.01,
+    "min_notional_usd": 130.27,
+    "spread_bps": 63.91744638250336,
+    "quote_age_ms": 317.286,
+    "observed_at": "2026-10-20T13:04:52.317286+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "XTZUSD",
+    "status": "BLOCKED",
+    "blockers": [
+      "spread_within_limit",
+      "estimated_slippage_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.01,
+    "min_notional_usd": 3.0940000000000003,
+    "spread_bps": 345.2243958573075,
+    "quote_age_ms": 2387.916,
+    "observed_at": "2026-10-20T13:04:54.387916+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "ZECUSD",
+    "status": "BLOCKED",
+    "blockers": [
+      "notional_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.01,
+    "min_notional_usd": 1144.86,
+    "spread_bps": 5.242189138183312,
+    "quote_age_ms": 3487.5769999999998,
+    "observed_at": "2026-10-20T13:04:55.487577+00:00",
+    "margin": null,
+    "execution_verified": false
+  },
+  {
+    "symbol": "ZM",
+    "status": "BLOCKED",
+    "blockers": [
+      "fresh",
+      "spread_within_limit"
+    ],
+    "profit_currency": "USD",
+    "min_volume": 0.1,
+    "min_notional_usd": 9.782,
+    "spread_bps": 39.94878361075404,
+    "quote_age_ms": 61499193.594,
+    "observed_at": "2026-10-20T13:04:58.193594+00:00",
+    "margin": null,
+    "execution_verified": false
+  }
+]

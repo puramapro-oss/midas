@@ -1,0 +1,21 @@
+Changes: 63 files, 93 symbols
+Affected processes: 0
+Risk level: low
+
+Changed symbols:
+  Section MIDAS T1 — catalogue Vantage, protections et rotation MetaApi → audits/midas-t1-metaapi-catalog-20261020/README.md
+  Section État des livraisons → audits/midas-t1-metaapi-catalog-20261020/README.md
+  Section Catalogue complet et admissibilité observée → audits/midas-t1-metaapi-catalog-20261020/README.md
+  Section ETHUSD : candidat technique, pas autorisation d'ordre → audits/midas-t1-metaapi-catalog-20261020/README.md
+  Section Plafonds effectifs conservés → audits/midas-t1-metaapi-catalog-20261020/README.md
+  Section Défauts reproduits et corrigés localement → audits/midas-t1-metaapi-catalog-20261020/README.md
+  Section Tests et limites → audits/midas-t1-metaapi-catalog-20261020/README.md
+  Section Rotation effective et retour arrière → audits/midas-t1-metaapi-catalog-20261020/README.md
+  Section Blocages et interventions indispensables → audits/midas-t1-metaapi-catalog-20261020/README.md
+  Section Stockage / déploiement — BLOCKED → audits/midas-t1-metaapi-catalog-20261020/README.md
+  Section Qualification démo / SL/TP effectifs — BLOCKED → audits/midas-t1-metaapi-catalog-20261020/README.md
+  Section Approbations et activation — BLOCKED → audits/midas-t1-metaapi-catalog-20261020/README.md
+  Section Preuves et reprise → audits/midas-t1-metaapi-catalog-20261020/README.md
+  Const env → audits/midas-t1-metaapi-catalog-20261020/active-token-probe.mjs
+  Function safe → audits/midas-t1-metaapi-catalog-20261020/active-token-probe.mjs
+... and 78 more

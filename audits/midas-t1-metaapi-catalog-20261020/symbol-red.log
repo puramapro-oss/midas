@@ -1,0 +1,62 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.11 /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012
+
+ ❯ src/lib/live-execution/metaapi-symbol.test.tsx (14 tests | 7 failed) 8ms
+   × preserves real broker symbol AT&T through schema and margin JSON 4ms
+   × preserves real broker symbol EURUSD+ through schema and margin JSON 0ms
+   × preserves real broker symbol NAS100.r through schema and margin JSON 0ms
+   × preserves real broker symbol USNote10Y through schema and margin JSON 0ms
+   × preserves real broker symbol U through schema and margin JSON 0ms
+   × rejects path/control syntax ".." before network access 1ms
+   × rejects path/control syntax "." before network access 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/live-execution/metaapi-symbol.test.tsx > preserves real broker symbol AT&T through schema and margin JSON
+ FAIL  src/lib/live-execution/metaapi-symbol.test.tsx > preserves real broker symbol EURUSD+ through schema and margin JSON
+ FAIL  src/lib/live-execution/metaapi-symbol.test.tsx > preserves real broker symbol NAS100.r through schema and margin JSON
+ FAIL  src/lib/live-execution/metaapi-symbol.test.tsx > preserves real broker symbol USNote10Y through schema and margin JSON
+ FAIL  src/lib/live-execution/metaapi-symbol.test.tsx > preserves real broker symbol U through schema and margin JSON
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/lib/live-execution/metaapi-symbol.test.tsx:10:26
+      8| it.each(['AT&T', 'EURUSD+', 'NAS100.r', 'USNote10Y', 'U'])('preserves …
+      9|   const parsed = liveIntentSchema.safeParse({ ...request, symbol });
+     10|   expect(parsed.success).toBe(true);
+       |                          ^
+     11|   const fetchImpl = vi.fn<typeof fetch>(async () => Response.json({ ma…
+     12|   const transport = createMetaApiTradeTransport({ token: 'synthetic', …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  src/lib/live-execution/metaapi-symbol.test.tsx > rejects path/control syntax ".." before network access
+ FAIL  src/lib/live-execution/metaapi-symbol.test.tsx > rejects path/control syntax "." before network access
+AssertionError: expected [Function] to throw error including 'METAAPI_MARGIN_INPUT_INVALID' but got 'Cannot read properties of undefined (…'
+
+Expected: "METAAPI_MARGIN_INPUT_INVALID"
+Received: "Cannot read properties of undefined (reading 'ok')"
+
+ ❯ src/lib/live-execution/metaapi-symbol.test.tsx:23:108
+     21|     const fetchImpl = vi.fn<typeof fetch>();
+     22|     const transport = createMetaApiTradeTransport({ token: 'synthetic'…
+     23|     await expect(transport.calculateMargin({ symbol, volume: .01, type…
+       |                                                                                                            ^
+     24|       .rejects.toThrow('METAAPI_MARGIN_INPUT_INVALID');
+     25|     expect(fetchImpl).not.toHaveBeenCalled();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 7 passed (14)
+   Start at  15:06:14
+   Duration  741ms (transform 28ms, setup 0ms, import 210ms, tests 8ms, environment 364ms)

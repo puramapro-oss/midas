@@ -1,0 +1,27 @@
+{
+  "catalog_count": 382,
+  "specifications_obtained": 382,
+  "unique_market_reviews": 167,
+  "sample_pass": [
+    "ETHUSD"
+  ],
+  "exclusive_first_blocker_counts": {
+    "fresh": 111,
+    "MIDAS_RISK_CURRENCY_UNSUPPORTED": 91,
+    "spread_within_limit": 14,
+    "BROKER_NOT_FULL_TRADING": 125,
+    "notional_within_limit": 40
+  },
+  "overlapping_blocker_counts": {
+    "fresh": 111,
+    "spread_within_limit": 50,
+    "estimated_slippage_within_limit": 39,
+    "MIDAS_RISK_CURRENCY_UNSUPPORTED": 170,
+    "BROKER_NOT_FULL_TRADING": 125,
+    "INVALID_VOLUME_SPECIFICATION": 121,
+    "notional_within_limit": 54
+  },
+  "unexamined_active_usd": 0,
+  "provider_execution_verified": false,
+  "trade_calls": 0
+}

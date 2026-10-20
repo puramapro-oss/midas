@@ -1,0 +1,28 @@
+Changes: 6 files, 63 symbols
+Affected processes: 5
+Risk level: medium
+
+Changed symbols:
+  Property maxVolume → src/lib/brokers/metaapi/connector.test.ts
+  Property minVolume → src/lib/brokers/metaapi/connector.test.ts
+  Property symbol → src/lib/brokers/metaapi/connector.test.ts
+  Property volumeStep → src/lib/brokers/metaapi/connector.test.ts
+  Property allowedOrderTypes → src/lib/brokers/metaapi/connector.test.ts
+  Property contractSize → src/lib/brokers/metaapi/connector.test.ts
+  Property profitCurrency → src/lib/brokers/metaapi/connector.test.ts
+  Property priceCalculationMode → src/lib/brokers/metaapi/connector.test.ts
+  Property tradeMode → src/lib/brokers/metaapi/connector.test.ts
+  Property freezeLevel → src/lib/brokers/metaapi/connector.test.ts
+  Property point → src/lib/brokers/metaapi/connector.test.ts
+  Property stopsLevel → src/lib/brokers/metaapi/connector.test.ts
+  Property tickSize → src/lib/brokers/metaapi/connector.test.ts
+  Function fetchImpl → src/lib/brokers/metaapi/connector.test.ts
+  Class MetaApiConnector → src/lib/brokers/metaapi/connector.ts
+... and 48 more
+
+Affected execution flows:
+  • POST → BrokerReadError (9 steps) — changed: loadServerLiveAdmission
+  • POST → BrokerValidationError (8 steps) — changed: loadServerLiveAdmission
+  • POST → ReadJSON (8 steps) — changed: loadServerLiveAdmission
+  • POST → BrokerConnectionError (5 steps) — changed: loadServerLiveAdmission
+  • POST → MetaApiConnector (3 steps) — changed: MetaApiConnector

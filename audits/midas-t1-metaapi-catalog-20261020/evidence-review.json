@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "catalog_complete": true,
+  "active_usd_unexamined": 0,
+  "distinct_local_tests": 249,
+  "live_tests": 204,
+  "connector_tests": 33,
+  "catalog_tests": 12,
+  "build_local_webpack": "PASS",
+  "build_ovh": "BLOCKED_DISK",
+  "token_rotation": "PASS",
+  "active_container_metaapi_requests_http_200": 5,
+  "preflight_pass": 61,
+  "consents_pending": 2,
+  "real_orders_sent": 0,
+  "demo_orders_sent": 0,
+  "secret_pattern_scan": "PASS",
+  "product_local_commits": [
+    "de9b29d756d4f35de4dc6c52f6b4268c3cf0b21e",
+    "7fa79e6ddbc3f6bac8bd9b33be7142df33bacfed"
+  ],
+  "product_deployed": "813580358398ad2aea348d655d3ad9e9401e8010"
+}

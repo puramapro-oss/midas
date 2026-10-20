@@ -1,0 +1,9 @@
+{
+  "error": "Target 'fn' not found",
+  "target": {
+    "name": "fn"
+  },
+  "direction": "upstream",
+  "impactedCount": null,
+  "risk": "UNKNOWN"
+}
