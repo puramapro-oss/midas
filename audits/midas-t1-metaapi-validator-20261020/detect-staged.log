@@ -1,0 +1,29 @@
+Changes: 29 files, 70 symbols
+Affected processes: 6
+Risk level: high
+
+Changed symbols:
+  Section T1 — refus du dépôt MetaApi : diagnostic et correction bornée → audits/midas-t1-metaapi-validator-20261020/README.md
+  Section Résultat et limites → audits/midas-t1-metaapi-validator-20261020/README.md
+  Section Pourquoi ce message apparaissait → audits/midas-t1-metaapi-validator-20261020/README.md
+  Section Correctif appliqué → audits/midas-t1-metaapi-validator-20261020/README.md
+  Section Procédure exacte de nouveau test → audits/midas-t1-metaapi-validator-20261020/README.md
+  Section Portée, tests et reprise → audits/midas-t1-metaapi-validator-20261020/README.md
+  Section Contrôle final du lot → audits/midas-t1-metaapi-validator-20261020/README.md
+  Variable root → audits/midas-t1-metaapi-validator-20261020/bootstrap-test.py
+  Variable shell → audits/midas-t1-metaapi-validator-20261020/bootstrap-test.py
+  Variable builder → audits/midas-t1-metaapi-validator-20261020/bootstrap-test.py
+  Variable encoded → audits/midas-t1-metaapi-validator-20261020/bootstrap-test.py
+  Variable namespace → audits/midas-t1-metaapi-validator-20261020/bootstrap-test.py
+  Variable path → audits/midas-t1-metaapi-validator-20261020/inspect-diagnostic.py
+  Variable fd → audits/midas-t1-metaapi-validator-20261020/inspect-diagnostic.py
+  Variable allowed_codes → audits/midas-t1-metaapi-validator-20261020/inspect-diagnostic.py
+... and 55 more
+
+Affected execution flows:
+  • GET → BrokerReadError (7 steps) — changed: token_claims
+  • GET → BrokerValidationError (6 steps) — changed: token_claims
+  • GET → ReadJSON (6 steps) — changed: token_claims
+  • GET → BrokerConnectionError (3 steps) — changed: token_claims
+  • GET → GetSupabaseStorageKey (6 steps) — changed: stage_candidate, token
+  • GET → GetSupabaseStorageKey (6 steps) — changed: private_stage_lock, stage_input

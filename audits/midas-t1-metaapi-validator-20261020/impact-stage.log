@@ -1,0 +1,9 @@
+{
+  "error": "Target 'validate_candidate' not found",
+  "target": {
+    "name": "validate_candidate"
+  },
+  "direction": "upstream",
+  "impactedCount": null,
+  "risk": "UNKNOWN"
+}

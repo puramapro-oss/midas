@@ -1,0 +1,1 @@
+{"status": "PASS_OVH_FIXTURE", "scope": "isolated_temporary_directory", "production_files_opened": 0, "provider_calls": 0, "trade_calls": 0, "secret_used": "fictitious_only", "private_deposit": true, "vault_unchanged": true, "idempotence": true, "no_overwrite": true}

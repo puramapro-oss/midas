@@ -58,35 +58,112 @@ def parse_vault(raw):
     return result
 
 
+def unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        require(key not in result, "TOKEN_DUPLICATE_FIELD")
+        result[key] = value
+    return result
+
+
+def method_covers(pattern, required):
+    """Whole-segment wildcards only, confined to the MetaApi REST application."""
+    parts = pattern.split(":")
+    expected = required.split(":")
+    return (len(parts) == 5 and parts[:2] == ["metaapi-api", "rest"]
+            and all(part == wanted or part == "*" for part, wanted in zip(parts[2:], expected[2:])))
+
+
+def candidate_diagnostic(token, account, now):
+    # Only fixed names, booleans and fixed error codes may leave this function.
+    checks = dict.fromkeys(("jwt_format", "algorithm_rs512", "validity_window", "account_scope_exact",
+                           "rest_rule_found", "reader_role", "writer_role",
+                           "calculate_margin_method", "trade_method",
+                           "calculate_margin", "trade", "method_wildcard_used"), False)
+    errors = []
+    report = {"schema": "midas.metaapi-candidate-diagnostic.v1", "checks": checks,
+              "blockers": errors, "signature_verified_locally": False,
+              "provider_authentication": "NOT_TESTED", "trade_endpoint_calls": 0}
+    try:
+        require(isinstance(token, str) and 10 <= len(token) <= 4096
+                and re.fullmatch(r"[\w-]+\.[\w-]+\.[\w-]+", token, re.ASCII), "TOKEN_FORMAT")
+        checks["jwt_format"] = True
+        parts = token.split(".")
+        try:
+            header, claims = [json.loads(base64.urlsafe_b64decode(part + "=" * (-len(part) % 4)),
+                                        object_pairs_hook=unique_object) for part in parts[:2]]
+        except (ValueError, UnicodeError):
+            raise ValueError("TOKEN_JSON_INVALID") from None
+        require(isinstance(header, dict) and isinstance(claims, dict), "TOKEN_JSON_INVALID")
+        require(header.get("alg") == "RS512", "TOKEN_ALGORITHM")
+        checks["algorithm_rs512"] = True
+        require(all(type(claims[name]) in (int, float) and math.isfinite(claims[name])
+                    for name in ("exp", "nbf") if name in claims), "TOKEN_TIME_INVALID")
+        require(claims.get("exp", now + 1) > now and claims.get("nbf", now) <= now, "TOKEN_TIME_INVALID")
+        checks["validity_window"] = True
+        rules = claims.get("accessRules")
+        require(isinstance(rules, list) and rules, "ACCESS_RULES_MISSING_OR_INVALID")
+        scope_ok = True
+        for rule in rules:
+            require(isinstance(rule, dict), "ACCESS_RULE_SCHEMA_INVALID")
+            resources = rule.get("resources")
+            require(isinstance(resources, list) and resources, "ACCOUNT_RESOURCES_MISSING_OR_INVALID")
+            for item in resources:
+                fields = item.split(":") if isinstance(item, str) else []
+                if len(fields) != 3 or not fields[1]:
+                    errors.append("ACCOUNT_RESOURCE_SCHEMA_INVALID")
+                    scope_ok = False
+                elif fields[0] != "account":
+                    errors.append("ACCOUNT_ENTITY_NOT_EXCLUSIVE")
+                    scope_ok = False
+                elif "*" in fields[2]:
+                    errors.append("ACCOUNT_SCOPE_WILDCARD_FORBIDDEN")
+                    scope_ok = False
+                elif fields[2] != account:
+                    errors.append("ACCOUNT_SCOPE_MISMATCH")
+                    scope_ok = False
+            identified = rule.get("id") == "metaapi-rest-api"
+            named = rule.get("application") == "metaapi-api" and rule.get("service") == "rest"
+            if not (identified or named):
+                continue
+            require(not identified or (rule.get("application", "metaapi-api") == "metaapi-api"
+                    and rule.get("service", "rest") == "rest"), "REST_RULE_IDENTITY_CONFLICT")
+            checks["rest_rule_found"] = True
+            roles, methods = rule.get("roles", []), rule.get("methods", [])
+            require(isinstance(roles, list) and all(isinstance(r, str) for r in roles), "REST_ROLES_SCHEMA_INVALID")
+            require(isinstance(methods, list) and all(isinstance(m, str) for m in methods), "REST_METHODS_SCHEMA_INVALID")
+            checks["reader_role"] |= "reader" in roles
+            checks["writer_role"] |= "writer" in roles
+            # A writer role from another rule must not promote a reader-only grant.
+            for label, required in (("calculate_margin", "metaapi-api:rest:public:trade:calculateMargin"),
+                                    ("trade", "metaapi-api:rest:public:trade:trade")):
+                matches = [m for m in methods if method_covers(m, required)]
+                checks[label + "_method"] |= bool(matches)
+                if matches and "writer" in roles:
+                    checks[label] = True
+                    checks["method_wildcard_used"] |= any("*" in m for m in matches)
+        checks["account_scope_exact"] = scope_ok
+        for label, code in (("rest_rule_found", "REST_RULE_MISSING"),
+                            ("reader_role", "REST_READER_ROLE_MISSING"),
+                            ("writer_role", "REST_WRITER_ROLE_MISSING"),
+                            ("calculate_margin", "CALCULATE_MARGIN_WRITER_GRANT_MISSING"),
+                            ("trade", "TRADE_WRITER_GRANT_MISSING")):
+            if not checks[label]:
+                errors.append(code)
+    except ValueError as error:
+        # All errors raised above are constants, never arbitrary claim content.
+        errors.append(str(error))
+    report["blockers"] = list(dict.fromkeys(errors))
+    report["status"] = "PASS_CLAIMS" if not errors else "BLOCKED_CLAIMS"
+    return report
+
+
 def token_claims(token, account, now):
-    require(10 <= len(token) <= 4096 and re.fullmatch(r"[\w-]+\.[\w-]+\.[\w-]+", token, re.ASCII), "TOKEN_FORMAT")
-    parts = token.split(".")
-    header = json.loads(base64.urlsafe_b64decode(parts[0] + "=" * (-len(parts[0]) % 4)))
-    claims = json.loads(base64.urlsafe_b64decode(parts[1] + "=" * (-len(parts[1]) % 4)))
-    require(header.get("alg") == "RS512", "TOKEN_ALGORITHM")
-    for name in ("exp", "nbf"):
-        if name in claims:
-            require(type(claims[name]) in (int, float) and math.isfinite(claims[name]), "TOKEN_TIME_INVALID")
-    require(claims.get("exp", now + 1) > now and claims.get("nbf", now) <= now, "TOKEN_TIME_INVALID")
-    rules = claims.get("accessRules")
-    require(isinstance(rules, list) and rules, "TOKEN_SCOPE")
-    roles, methods = set(), set()
-    for rule in rules:
-        resources = rule.get("resources")
-        require(isinstance(resources, list) and resources, "TOKEN_SCOPE")
-        for resource in resources:
-            fields = resource.split(":") if isinstance(resource, str) else []
-            require(len(fields) == 3 and fields[0] == "account" and fields[1]
-                    and fields[2] == account and "*" not in fields[2], "TOKEN_SCOPE")
-        if rule.get("id") == "metaapi-rest-api" or (
-            rule.get("application") == "metaapi-api" and rule.get("service") == "rest"
-        ):
-            roles.update(rule.get("roles", []))
-            methods.update(rule.get("methods", []))
-    require({"reader", "writer"} <= roles and METHODS <= methods, "TOKEN_REST_PERMISSIONS")
+    report = candidate_diagnostic(token, account, now)
+    require(not report["blockers"], report["blockers"][0] if report["blockers"] else "TOKEN_CLAIMS")
     return {"account_scope_exact": True, "reader_writer_claims": True,
             "margin_trade_method_claims": True, "signature_verified_locally": False,
-            "expires_at": dt.datetime.fromtimestamp(claims["exp"], dt.timezone.utc).isoformat() if "exp" in claims else None}
+            "method_wildcard_used": report["checks"]["method_wildcard_used"]}
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):

@@ -1,0 +1,30 @@
+test_candidate_staged_privately_with_no_network_or_vault_change (__main__.CandidateTests.test_candidate_staged_privately_with_no_network_or_vault_change) ... ok
+test_detailed_issuance_objects_not_mistaken_for_signed_claims (__main__.CandidateTests.test_detailed_issuance_objects_not_mistaken_for_signed_claims) ... ok
+test_documented_whole_method_wildcards_pass (__main__.CandidateTests.test_documented_whole_method_wildcards_pass) ... ok
+test_duplicate_json_field_refused (__main__.CandidateTests.test_duplicate_json_field_refused) ... ok
+test_exact_permissions_pass_both_validators (__main__.CandidateTests.test_exact_permissions_pass_both_validators) ... ok
+test_extra_foreign_or_global_rule_refused (__main__.CandidateTests.test_extra_foreign_or_global_rule_refused) ... ok
+test_format_algorithm_time_controls (__main__.CandidateTests.test_format_algorithm_time_controls) ... ok
+test_idempotence_and_no_different_candidate_overwrite (__main__.CandidateTests.test_idempotence_and_no_different_candidate_overwrite) ... ok
+test_input_size_and_encoding_refused (__main__.CandidateTests.test_input_size_and_encoding_refused) ... ok
+test_missing_margin_is_precise (__main__.CandidateTests.test_missing_margin_is_precise) ... ok
+test_missing_trade_is_precise (__main__.CandidateTests.test_missing_trade_is_precise) ... ok
+test_partial_globs_and_ambiguous_methods_are_not_permissions (__main__.CandidateTests.test_partial_globs_and_ambiguous_methods_are_not_permissions) ... ok
+test_reader_absent_is_precise (__main__.CandidateTests.test_reader_absent_is_precise) ... ok
+test_rejected_token_is_not_written_but_safe_report_is (__main__.CandidateTests.test_rejected_token_is_not_written_but_safe_report_is) ... ok
+test_report_has_no_token_account_or_arbitrary_claim (__main__.CandidateTests.test_report_has_no_token_account_or_arbitrary_claim) ... ok
+test_role_method_schema_rejected_without_exception_content (__main__.CandidateTests.test_role_method_schema_rejected_without_exception_content) ... ok
+test_same_policy_in_masked_shell_and_rotation (__main__.CandidateTests.test_same_policy_in_masked_shell_and_rotation) ... ok
+test_stage_serialized_with_rotation (__main__.CandidateTests.test_stage_serialized_with_rotation) ... ok
+test_symlink_and_hardlink_and_loose_mode_refused (__main__.CandidateTests.test_symlink_and_hardlink_and_loose_mode_refused) ... ok
+test_websocket_is_not_rest (__main__.CandidateTests.test_websocket_is_not_rest) ... ok
+test_wildcard_account_still_refused (__main__.CandidateTests.test_wildcard_account_still_refused) ... ok
+test_writer_from_another_rule_cannot_promote_reader_methods (__main__.CandidateTests.test_writer_from_another_rule_cannot_promote_reader_methods) ... ok
+test_writer_role_absent_not_confused_with_method_absent (__main__.CandidateTests.test_writer_role_absent_not_confused_with_method_absent) ... ok
+test_wrong_account_has_distinct_reason (__main__.CandidateTests.test_wrong_account_has_distinct_reason) ... ok
+test_wrong_rest_identity_refused (__main__.CandidateTests.test_wrong_rest_identity_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.011s
+
+OK

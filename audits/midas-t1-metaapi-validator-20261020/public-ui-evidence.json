@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://app.metaapi.cloud/assets/micro-frontends-d6b88ed1.js",
+    "sha256": "db959bfbd4b8a0ce18e7e8d3a374de1c1fb34a34f1551c8aa3b09664ab9385e2",
+    "snippets": [
+      "ormat:\"YYYY-MM-DD\"})]}),s.jsxs(\"div\",{className:bi.controls,children:[s.jsx(k,{onClick:e.submit,disabled:t.noAppsSelected,children:t.fm({id:\"R_AUTH.PAGE.GENERATE_TOKEN.GENERATE_TOKEN\"})}),e.presetEnabled&&s.jsx(dK,{validate:e.validate})]})]})}),YK=\"_token_q1a7c_1\",qK={token:YK},WK=async e=>Te.get(\"/access-rule-manifest\").then(({data:t})=>t.reduce((n,o)=>((!o.userRoles||e.some(a=>o.userRoles?.includes(a)))&&(n[o.id]=o),n),{})),zK=async e=>Te.post(\"/token-settings-templates/trading-account/render\",{request:{accountId:e}}).then(({data:t})=>t),XK=async(e,t)=>Te.post(\"/users/current/generate-auth-token\",{accessRules:e},{params:{\"validity-hours\":t}}).then(({data:n})=>n.token),ld={getManifest:WK,generateToken:XK,renderAccountTemplate:zK},QK=e=>{const{formatMessage:t}=N(),n=r.useMemo(()=>e.reduce((a,i)=>(a[`apps.${i.id}.resources.[N].id`]=[y.conditional({conditionalField:`apps.${i.id}.isAppCheck",
+      "_}}),LI=(e,t)=>Object.values(e.apps).filter(o=>o.isAppChecked).map(o=>({id:o.id,application:t[o.id].application,resources:Object.values(o.resources),service:t[o.id].services[0].service??\"\",roles:o.role.split(\",\"),methodGroups:o.allMethodGroupsSelected?[{group:\"*\",methods:[{method:\"*\",scopes:t[o.id].methodGroups[0].methods[0].scopes}]}]:Object.entries(o.methodsGroups).map(([a,i],c)=>({group:a,methods:i.allMethodsSelected?[{method:\"*\",scopes:t[o.id].methodGroups[c+1].methods[0].scopes}]:i.methods?.map((l,d)=>({method:l,scopes:t[o.id].methodGroups[c+1].methods[d+1].scopes}))})).filter(a=>a.methods?.length)})),PI=e=>{const{tokenValidity:{option:t,date:n}}=e;return typeof t==\"number\"?t*24:Xe(n).diff(Xe(),\"hours\")},JK=(e=g_*24)=>{const t=e/24;return Object.values(gr).find(o=>o===t)?{option:t}:{option:gr[js.CustomDate],date:Xe().add(t,\"days\").format(\"YYYY-MM-DD\")}},DI=(e,{accessRules:t,tokenVal"
+    ]
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "path": "/Users/matissdornier/purama/.coord/handoffs/MIDAS-T1-20261012/configure-production-secrets-macos.sh",
+  "before_sha256": "9b90664ff8039ab8d56847d9c0f13131798ae3aa0f6d3e1c512abe4dc36490c8",
+  "after_sha256": "ad67f9edc8696686e4141fbb5248846d21eaf63e3e1523e184ccf8aaf077ad4f",
+  "archived_installer_unchanged": true,
+  "new_entrypoint": "if [[ ${1:-} == '--stage-metaapi' || ${1:-} == '--self-test-metaapi' ]]; then\n  exec bash /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/deploy/ovh/metaapi-stage-macos.sh \"$1\"\nfi\n"
+}
