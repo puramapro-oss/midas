@@ -378,3 +378,9 @@ BLOCKED_SECRET_INPUT : les deux identifiants Google n'existent pas dans le stagi
 - GitNexus impact `UNKNOWN` (index 43 / moteur 42); appels directs corroborés dans le module et tests T05.
 - Gates fraîches : tests affectés 10/10, Vitest 351/351, TypeScript, lint `--quiet`, build canonique Node 24 (184 pages) et `git diff --check` PASS.
 - Gates inchangées non rejouées : paper/PGlite 49/49 PASS; Node global 1046 PASS, 2 FAIL hérités, 1 SKIP.
+
+## MIDAS-T1-FINAL-PRODUCTION-CLOSURE-20261020 — 2026-10-20
+
+Reprise de `b7d1a71`, intégration exacte des trois commits T05 alors libérés : `494406d`→`09a3bb9`, `71d5ac3`→`849cbed`, `80c5ae5`→`08ec572`. Gates fraîches : tests affectés10/10, Vitest505/505, TypeScript PASS, lint produit PASS, build Node24/Next Webpack184/184 PASS, vérificateur scellé126preuves+64sources PASS, diff-check PASS. Le lint incluant les preuves échoue uniquement sur trois harnais `.mjs` scellés `max-lines`; Turbopack natif est refusé par le sandbox; GitNexus reste UNKNOWN stockage43/runtime42.
+
+Clôture globale **BLOCKED** : T05 a ouvert après intégration un correctif net-cost walk-forward encore actif ; T04 a un SHA local `4b2cede` ultérieur au SHA officiellement libéré `17c26e9`; T02 attend T09 et les droits de sources; T08 conserve deux défauts bloquants. Pas d'image/digest final, pas d'ACK FINAL16, capacité OVH antérieure sous8Gio, PostgreSQL natif crash/WAL/multi-session non qualifié, backup à rafraîchir. Aucun ordre, secret, consentement, plafond, protection, migration distante, push ou déploiement. Rapport : `audits/midas-t1-final-production-closure-20261020/README.md`. | BLOCKED — CANDIDAT NON FIGÉ |

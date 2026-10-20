@@ -1,0 +1,61 @@
+{
+  "status": "BLOCKED",
+  "production_ready": false,
+  "current_t1_head": "08ec572b7dc7d618649ff9ee1979200f5ed7adad",
+  "sealed_evidence_commit": "b7d1a71c0a5369b9622365380ddb73f4912d1204",
+  "integrated_owner_commits": {
+    "T05": [
+      "494406d",
+      "71d5ac3",
+      "80c5ae563115a55aa1d288698d84d3401449c967"
+    ]
+  },
+  "fresh_gates": {
+    "affected_node_tests": "PASS_10_OF_10",
+    "repository_vitest": "PASS_45_FILES_505_TESTS",
+    "typescript": "PASS",
+    "product_eslint": "PASS",
+    "next_webpack_build": "PASS_184_OF_184_PAGES",
+    "sealed_evidence_verifier": "PASS_126_PROOF_FILES_64_GIT_SOURCES",
+    "diff_check": "PASS",
+    "whole_repository_eslint": "FAIL_SEALED_AUDIT_HARNESS_MAX_LINES_ONLY",
+    "native_turbopack_build": "BLOCKED_SANDBOX_PROCESS_PORT_PERMISSION",
+    "gitnexus": "UNKNOWN_STORAGE_43_RUNTIME_42"
+  },
+  "unreleased_owner_work": {
+    "T04": {
+      "commit": "4b2cede4d7922a48d2068f28720a0e3db1aad37e",
+      "reason": "newer than the last explicit lock release 17c26e9"
+    },
+    "T05": {
+      "claim": "MIDAS-T05-NET-WALK-FORWARD-20261020",
+      "reason": "cost-adjusted training selection fix is active and uncommitted"
+    }
+  },
+  "runtime": {
+    "observed_live_in_this_closure": false,
+    "orders_sent": 0,
+    "deployment_performed": false,
+    "migration_performed": false,
+    "secrets_accessed": false,
+    "consents_changed": false,
+    "financial_limits_changed": false,
+    "protections_changed": false
+  },
+  "deployment": {
+    "candidate_image_built": false,
+    "candidate_image_digest": null,
+    "fresh_final16_ack": false,
+    "last_verified_ovh_free_bytes": 7239663616,
+    "minimum_prebuild_bytes": 8589934592,
+    "minimum_deficit_bytes": 1350270976,
+    "fresh_backup_required": true,
+    "native_postgresql_gate": "BLOCKED_SYSV_32_OF_32",
+    "services": [
+      "app",
+      "watchdog",
+      "live-worker",
+      "analysis-worker"
+    ]
+  }
+}

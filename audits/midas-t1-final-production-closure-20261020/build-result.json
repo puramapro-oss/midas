@@ -1,0 +1,12 @@
+{
+  "status": "PASS_LOCAL_BUILD",
+  "exit_code": 0,
+  "node": "v24.21.0",
+  "checked_at": "2026-10-20T19:25:39.381109+00:00",
+  "semaphore_used": true,
+  "performance_wrapper_home": "/private/tmp/midas-t1-final-build-home",
+  "provider_credentials_loaded": false,
+  "deployed": false,
+  "public_configuration": "synthetic .invalid hostname; artifact not deployable",
+  "orders_sent": 0
+}
