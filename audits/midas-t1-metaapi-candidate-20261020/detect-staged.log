@@ -1,0 +1,21 @@
+Changes: 9 files, 31 symbols
+Affected processes: 0
+Risk level: low
+
+Changed symbols:
+  Section T1 — nouveau token MetaApi : qualification réelle sans ordre → audits/midas-t1-metaapi-candidate-20261020/README.md
+  Section PASS vérifiés → audits/midas-t1-metaapi-candidate-20261020/README.md
+  Section FAIL / incident observé → audits/midas-t1-metaapi-candidate-20261020/README.md
+  Section BLOCKED — admission financière → audits/midas-t1-metaapi-candidate-20261020/README.md
+  Section Limites des preuves SL/TP et trading → audits/midas-t1-metaapi-candidate-20261020/README.md
+  Section Rotation conditionnelle et retour arrière → audits/midas-t1-metaapi-candidate-20261020/README.md
+  Section Actions restantes → audits/midas-t1-metaapi-candidate-20261020/README.md
+  Section Preuves → audits/midas-t1-metaapi-candidate-20261020/README.md
+  Variable runtime → audits/midas-t1-metaapi-candidate-20261020/qualify-traced.py
+  Variable fd → audits/midas-t1-metaapi-candidate-20261020/qualify-traced.py
+  Variable info → audits/midas-t1-metaapi-candidate-20261020/qualify-traced.py
+  Variable original → audits/midas-t1-metaapi-candidate-20261020/qualify-traced.py
+  Variable env → audits/midas-t1-metaapi-candidate-20261020/qualify-traced.py
+  Variable risk → audits/midas-t1-metaapi-candidate-20261020/qualify-traced.py
+  Variable candidate_raw → audits/midas-t1-metaapi-candidate-20261020/qualify-traced.py
+... and 16 more

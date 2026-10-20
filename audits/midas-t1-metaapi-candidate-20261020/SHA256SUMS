@@ -1,0 +1,10 @@
+1b5d442158760cb785c93437b23aaedabd5d3df2eb611496b7bae70d38ad9ae8  audits/midas-t1-metaapi-candidate-20261020/README.md
+2be9a042b09e806ed742c800da5f3ddef4142b3417f4493fe9e580d51ce24233  audits/midas-t1-metaapi-candidate-20261020/detect-staged.log
+f1594b03fd16e3d0fdf139a6978ab822e1bafb499b9fc08d94163ec01eeacdad  audits/midas-t1-metaapi-candidate-20261020/evidence-review.json
+7bf05b5c7bd4e9c5b15039a8c353c2cc7acb77624ef46a8911be036cf59ad1aa  audits/midas-t1-metaapi-candidate-20261020/impact-probe.json
+457fed3540226222c5dadd59e4eba8f4f0bef7cdb22508c4db35486cabb18d68  audits/midas-t1-metaapi-candidate-20261020/ovh-after.json
+09e25b0b88f0ea61e0c456c2000fa0b1c3f92eee979d61332c28a1531819ea0d  audits/midas-t1-metaapi-candidate-20261020/ovh-before.json
+dc0f2016c07dc3e54a8b12ec31fa47d284d1dbb2701501a430c2beae1a60fbf4  audits/midas-t1-metaapi-candidate-20261020/provider-qualification.json
+0457f9266abda530e0b32fcf1e22de0ba31ef6d4adc10518e5413aea4f566adf  audits/midas-t1-metaapi-candidate-20261020/provider-trace.jsonl
+e8d53d096a4ebf430ede0c37c4a8fa344f552ef9b3a1a903ff73a39439ee2b83  audits/midas-t1-metaapi-candidate-20261020/qualify-traced.py
+fc82474149862729b791303193e851ce0bbc99a487a1a6030ed911d4aedf2ffa  audits/midas-t1-metaapi-candidate-20261020/stage-diagnostic.json

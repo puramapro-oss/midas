@@ -1,0 +1,16 @@
+{
+  "trace_consistent": true,
+  "successful_http_probes": 15,
+  "real_orders": 0,
+  "runtime_or_product_diff": false,
+  "prior_tests": {
+    "audits/midas-t1-metaapi-rotation-20261020/live-simulation.log": {
+      "sha256": "9b7c5368d34a860bad0c2007a18c60392cbd4eec93631c313a965a4e3bb59e58",
+      "reused_not_rerun": true
+    },
+    "audits/midas-t1-metaapi-rotation-20261020/rotation-tests.log": {
+      "sha256": "5ef69f0fd29c1cfae03c8f71210a54532e09eb7799c083d99087263e7b76b62c",
+      "reused_not_rerun": true
+    }
+  }
+}
