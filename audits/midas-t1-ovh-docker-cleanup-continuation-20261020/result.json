@@ -1,0 +1,54 @@
+{
+  "observed_at_utc": "2026-10-20T20:12:58Z",
+  "status": "BLOCKED_NO_ADDITIONAL_DELETE",
+  "filesystem": {
+    "total_bytes": 206900281344,
+    "used_bytes": 195180363776,
+    "available_bytes": 11703140352,
+    "use_percent": 95
+  },
+  "deployment_capacity": {
+    "documented_floor_bytes": 8589934592,
+    "surplus_over_floor_bytes": 3113205760,
+    "bare_floor_pass": true,
+    "agreed_runtime_margin_bytes": null,
+    "candidate_image_built": false,
+    "candidate_image_digest": null,
+    "complete_capacity_certified": false
+  },
+  "docker": {
+    "images_total": 134,
+    "images_container_referenced": 100,
+    "images_unreferenced": 34,
+    "unreferenced_by_scope": {
+      "midas": 14,
+      "sutra": 2,
+      "other": 18
+    },
+    "sutra_candidates_total": 30,
+    "sutra_candidates_container_referenced": 30,
+    "build_cache_records": 328,
+    "build_cache_total": "18.57GB",
+    "build_cache_private_reclaimable": "12.92GB",
+    "build_cache_shared": "5.656GB"
+  },
+  "deletion": {
+    "performed": false,
+    "bytes_freed": 0,
+    "reason": "No exact cache or image ID had both owner approval and proof that it was unnecessary for pending builds, backups and rollbacks."
+  },
+  "backup": {
+    "path": "/opt/purama/apps/midas/backups/20261020T174322Z",
+    "plaintext_hashes_ok": 5,
+    "encrypted_hashes_ok": 5
+  },
+  "production_image_id": "sha256:a348a758059fd5825c6bc58ca87981372a515cd29b74afb04ceb710f0c1ca91f",
+  "rollback_image_id": "sha256:e1a3692d273bf3c9e71f6c27ed872e37ac217c612453d62f3eb39b8d2fa0f5c2",
+  "midas_services": {
+    "expected": 4,
+    "running": 4,
+    "healthy": 4,
+    "restart_count_total": 0
+  },
+  "forbidden_resources_touched": false
+}
