@@ -1,0 +1,326 @@
+{
+  "summary": {
+    "changed_count": 45,
+    "affected_count": 0,
+    "changed_files": 9,
+    "risk_level": "low"
+  },
+  "changed_symbols": [
+    {
+      "id": "Section:ERRORS.md:L1:MIDAS — ERRORS.md",
+      "name": "MIDAS — ERRORS.md",
+      "type": "Section",
+      "filePath": "ERRORS.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:ERRORS.md:L39:2026-08-24 — Refactor fichiers >300L (extraction structure types+constants)",
+      "name": "2026-08-24 — Refactor fichiers >300L (extraction structure types+constants)",
+      "type": "Section",
+      "filePath": "ERRORS.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:deploy/ovh/FINANCIAL-APPROVAL.md:L1:Approbation financière personnelle MIDAS",
+      "name": "Approbation financière personnelle MIDAS",
+      "type": "Section",
+      "filePath": "deploy/ovh/FINANCIAL-APPROVAL.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:deploy/ovh/FINANCIAL-APPROVAL.md:L29:État vérifié le 20 octobre 2026 à 13:49 UTC",
+      "name": "État vérifié le 20 octobre 2026 à 13:49 UTC",
+      "type": "Section",
+      "filePath": "deploy/ovh/FINANCIAL-APPROVAL.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:deploy/ovh/FINANCIAL-APPROVAL.md:L40:Dossier de décision à obtenir, sans référence fictive",
+      "name": "Dossier de décision à obtenir, sans référence fictive",
+      "type": "Section",
+      "filePath": "deploy/ovh/FINANCIAL-APPROVAL.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:deploy/ovh/METAAPI-DEMO-QUALIFICATION.md:L1:Parcours MT4 démo distinct — préparation T1, 20 octobre 2026",
+      "name": "Parcours MT4 démo distinct — préparation T1, 20 octobre 2026",
+      "type": "Section",
+      "filePath": "deploy/ovh/METAAPI-DEMO-QUALIFICATION.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:deploy/ovh/METAAPI-DEMO-QUALIFICATION.md:L7:Accès préalable",
+      "name": "Accès préalable",
+      "type": "Section",
+      "filePath": "deploy/ovh/METAAPI-DEMO-QUALIFICATION.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:deploy/ovh/METAAPI-DEMO-QUALIFICATION.md:L36:Contrôle d'identité sans ordres",
+      "name": "Contrôle d'identité sans ordres",
+      "type": "Section",
+      "filePath": "deploy/ovh/METAAPI-DEMO-QUALIFICATION.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:deploy/ovh/METAAPI-DEMO-QUALIFICATION.md:L53:Qualification progressive, après accès démo vérifié",
+      "name": "Qualification progressive, après accès démo vérifié",
+      "type": "Section",
+      "filePath": "deploy/ovh/METAAPI-DEMO-QUALIFICATION.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:deploy/ovh/METAAPI-DEMO-QUALIFICATION.md:L89:État de ce lot",
+      "name": "État de ce lot",
+      "type": "Section",
+      "filePath": "deploy/ovh/METAAPI-DEMO-QUALIFICATION.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:deploy/ovh/PROTECTION-DEPLOYMENT-PLAN.md:L1:Préparation du déploiement coordonné — T1 MIDAS",
+      "name": "Préparation du déploiement coordonné — T1 MIDAS",
+      "type": "Section",
+      "filePath": "deploy/ovh/PROTECTION-DEPLOYMENT-PLAN.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:deploy/ovh/PROTECTION-DEPLOYMENT-PLAN.md:L7:Contenu et preuves",
+      "name": "Contenu et preuves",
+      "type": "Section",
+      "filePath": "deploy/ovh/PROTECTION-DEPLOYMENT-PLAN.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:deploy/ovh/PROTECTION-DEPLOYMENT-PLAN.md:L22:Coordination stockage et fenêtre",
+      "name": "Coordination stockage et fenêtre",
+      "type": "Section",
+      "filePath": "deploy/ovh/PROTECTION-DEPLOYMENT-PLAN.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:deploy/ovh/PROTECTION-DEPLOYMENT-PLAN.md:L41:Séquence proposée à l'opérateur T1",
+      "name": "Séquence proposée à l'opérateur T1",
+      "type": "Section",
+      "filePath": "deploy/ovh/PROTECTION-DEPLOYMENT-PLAN.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:deploy/ovh/PROTECTION-DEPLOYMENT-PLAN.md:L68:Retour arrière",
+      "name": "Retour arrière",
+      "type": "Section",
+      "filePath": "deploy/ovh/PROTECTION-DEPLOYMENT-PLAN.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:deploy/ovh/PROTECTION-DEPLOYMENT-PLAN.md:L85:Conditions qui restent distinctes",
+      "name": "Conditions qui restent distinctes",
+      "type": "Section",
+      "filePath": "deploy/ovh/PROTECTION-DEPLOYMENT-PLAN.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:deploy/ovh/PROVIDER-QUALIFICATION.md:L1:Qualification fournisseur — 17 octobre 2026",
+      "name": "Qualification fournisseur — 17 octobre 2026",
+      "type": "Section",
+      "filePath": "deploy/ovh/PROVIDER-QUALIFICATION.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:deploy/ovh/PROVIDER-QUALIFICATION.md:L37:MetaApi / Vantage",
+      "name": "MetaApi / Vantage",
+      "type": "Section",
+      "filePath": "deploy/ovh/PROVIDER-QUALIFICATION.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:deploy/ovh/PROVIDER-QUALIFICATION.md:L51:Diagnostic historique du 17 octobre, conservé pour traçabilité",
+      "name": "Diagnostic historique du 17 octobre, conservé pour traçabilité",
+      "type": "Section",
+      "filePath": "deploy/ovh/PROVIDER-QUALIFICATION.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:deploy/ovh/metaapi-demo-preflight.py:module_spec",
+      "name": "module_spec",
+      "type": "Variable",
+      "filePath": "deploy/ovh/metaapi-demo-preflight.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:deploy/ovh/metaapi-demo-preflight.py:maintenance",
+      "name": "maintenance",
+      "type": "Variable",
+      "filePath": "deploy/ovh/metaapi-demo-preflight.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:deploy/ovh/metaapi-demo-preflight.py:DEMO_KEYS",
+      "name": "DEMO_KEYS",
+      "type": "Variable",
+      "filePath": "deploy/ovh/metaapi-demo-preflight.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:deploy/ovh/metaapi-demo-preflight.py:parse_demo",
+      "name": "parse_demo",
+      "type": "Function",
+      "filePath": "deploy/ovh/metaapi-demo-preflight.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:deploy/ovh/metaapi-demo-preflight.py:inspect_demo",
+      "name": "inspect_demo",
+      "type": "Function",
+      "filePath": "deploy/ovh/metaapi-demo-preflight.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:deploy/ovh/metaapi-demo-preflight.py:main",
+      "name": "main",
+      "type": "Function",
+      "filePath": "deploy/ovh/metaapi-demo-preflight.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:deploy/ovh/metaapi-demo-preflight.test.py:spec",
+      "name": "spec",
+      "type": "Variable",
+      "filePath": "deploy/ovh/metaapi-demo-preflight.test.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:deploy/ovh/metaapi-demo-preflight.test.py:demo",
+      "name": "demo",
+      "type": "Variable",
+      "filePath": "deploy/ovh/metaapi-demo-preflight.test.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:deploy/ovh/metaapi-demo-preflight.test.py:synthetic_token",
+      "name": "synthetic_token",
+      "type": "Function",
+      "filePath": "deploy/ovh/metaapi-demo-preflight.test.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Class:deploy/ovh/metaapi-demo-preflight.test.py:DemoIsolationTests",
+      "name": "DemoIsolationTests",
+      "type": "Class",
+      "filePath": "deploy/ovh/metaapi-demo-preflight.test.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:deploy/ovh/metaapi-demo-preflight.test.py:DemoIsolationTests.setUp#0",
+      "name": "setUp",
+      "type": "Method",
+      "filePath": "deploy/ovh/metaapi-demo-preflight.test.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:deploy/ovh/metaapi-demo-preflight.test.py:DemoIsolationTests.read#3",
+      "name": "read",
+      "type": "Method",
+      "filePath": "deploy/ovh/metaapi-demo-preflight.test.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:deploy/ovh/metaapi-demo-preflight.test.py:DemoIsolationTests.test_only_distinct_demo_read_and_no_secret_in_report#0",
+      "name": "test_only_distinct_demo_read_and_no_secret_in_report",
+      "type": "Method",
+      "filePath": "deploy/ovh/metaapi-demo-preflight.test.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:deploy/ovh/metaapi-demo-preflight.test.py:DemoIsolationTests.test_real_account_refused_before_request#0",
+      "name": "test_real_account_refused_before_request",
+      "type": "Method",
+      "filePath": "deploy/ovh/metaapi-demo-preflight.test.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:deploy/ovh/metaapi-demo-preflight.test.py:DemoIsolationTests.test_shared_token_refused_before_request#0",
+      "name": "test_shared_token_refused_before_request",
+      "type": "Method",
+      "filePath": "deploy/ovh/metaapi-demo-preflight.test.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:deploy/ovh/metaapi-demo-preflight.test.py:DemoIsolationTests.test_scope_mismatch_refused_before_request#0",
+      "name": "test_scope_mismatch_refused_before_request",
+      "type": "Method",
+      "filePath": "deploy/ovh/metaapi-demo-preflight.test.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:deploy/ovh/metaapi-demo-preflight.test.py:DemoIsolationTests.test_reader_token_refused_before_request#0",
+      "name": "test_reader_token_refused_before_request",
+      "type": "Method",
+      "filePath": "deploy/ovh/metaapi-demo-preflight.test.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:deploy/ovh/metaapi-demo-preflight.test.py:DemoIsolationTests.test_active_production_refused_before_request#0",
+      "name": "test_active_production_refused_before_request",
+      "type": "Method",
+      "filePath": "deploy/ovh/metaapi-demo-preflight.test.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:deploy/ovh/metaapi-demo-preflight.test.py:DemoIsolationTests.test_real_contest_or_missing_type_never_reaches_order_reads#0",
+      "name": "test_real_contest_or_missing_type_never_reaches_order_reads",
+      "type": "Method",
+      "filePath": "deploy/ovh/metaapi-demo-preflight.test.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:deploy/ovh/metaapi-demo-preflight.test.py:DemoIsolationTests.test_terminal_identity_must_match#0",
+      "name": "test_terminal_identity_must_match",
+      "type": "Method",
+      "filePath": "deploy/ovh/metaapi-demo-preflight.test.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:deploy/ovh/metaapi-demo-preflight.test.py:DemoIsolationTests.test_readonly_or_unknown_investor_access_fails#0",
+      "name": "test_readonly_or_unknown_investor_access_fails",
+      "type": "Method",
+      "filePath": "deploy/ovh/metaapi-demo-preflight.test.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:deploy/ovh/metaapi-demo-preflight.test.py:DemoIsolationTests.test_existing_positions_or_orders_are_not_closed_or_deleted#0",
+      "name": "test_existing_positions_or_orders_are_not_closed_or_deleted",
+      "type": "Method",
+      "filePath": "deploy/ovh/metaapi-demo-preflight.test.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:deploy/ovh/metaapi-demo-preflight.test.py:DemoIsolationTests.test_malformed_state_fails#0",
+      "name": "test_malformed_state_fails",
+      "type": "Method",
+      "filePath": "deploy/ovh/metaapi-demo-preflight.test.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:deploy/ovh/metaapi-demo-preflight.test.py:DemoIsolationTests.test_strict_config_and_no_production_fallback#0",
+      "name": "test_strict_config_and_no_production_fallback",
+      "type": "Method",
+      "filePath": "deploy/ovh/metaapi-demo-preflight.test.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:task_plan.md:L280:MIDAS — Task Plan",
+      "name": "MIDAS — Task Plan",
+      "type": "Section",
+      "filePath": "task_plan.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:task_plan.md:L1462:T1 — Supabase production isolé (2026-10-15)",
+      "name": "T1 — Supabase production isolé (2026-10-15)",
+      "type": "Section",
+      "filePath": "task_plan.md",
+      "change_type": "touched"
+    }
+  ],
+  "affected_processes": []
+}

@@ -1,0 +1,52 @@
+{"deployed_rpc_matches_foundation" : true}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+authenticated
+
+anon
+
+
+
+
+
+
+
+50d68ffb-eb70-4f1c-a013-57263a964606
+
+eab38638-36f3-416a-943f-f0e8d5c4341d
+{"status" : "PASS_ISOLATED_SQL", "tests" : 22, "results" : [{"label":"absent-consent","status":"PASS"},
+ {"label":"already-approved-not-replaced","status":"PASS"},
+ {"label":"anon-forbidden","status":"PASS"},
+ {"label":"authenticated-forbidden","status":"PASS"},
+ {"label":"exact-existing-consent","status":"PASS"},
+ {"label":"expired-consent","status":"PASS"},
+ {"label":"foreign-user-connection","status":"PASS"},
+ {"label":"future-consent","status":"PASS"},
+ {"label":"invalid-reference","status":"PASS"},
+ {"label":"kraken-existing-consent","status":"PASS"},
+ {"label":"null-provider","status":"PASS"},
+ {"label":"null-source","status":"PASS"},
+ {"label":"null-version","status":"PASS"},
+ {"label":"pending-with-revocation","status":"PASS"},
+ {"label":"reader-connection","status":"PASS"},
+ {"label":"reviewed-connection-changed","status":"PASS"},
+ {"label":"reviewed-source-changed","status":"PASS"},
+ {"label":"reviewed-timestamp-changed","status":"PASS"},
+ {"label":"reviewed-version-changed","status":"PASS"},
+ {"label":"revocation-preserved","status":"PASS"},
+ {"label":"unknown-connection-permissions","status":"PASS"},
+ {"label":"verified-client-connection","status":"PASS"}], "real_consent_writes" : 0, "committed_schema_changes" : 0}

@@ -1,0 +1,11 @@
+M	src/lib/brokers/metaapi/connector.test.ts
+M	src/lib/brokers/metaapi/connector.ts
+M	src/lib/live-execution/metaapi-margin.test.tsx
+A	src/lib/live-execution/metaapi-protection.test.tsx
+A	src/lib/live-execution/metaapi-protection.ts
+A	src/lib/live-execution/metaapi-symbol.test.tsx
+A	src/lib/live-execution/metaapi-symbol.ts
+M	src/lib/live-execution/provider-transports.ts
+M	src/lib/live-execution/server-admission.ts
+M	src/lib/live-execution/service.ts
+A	supabase/migrations/20261020140000_live_approval_existing_consent.sql

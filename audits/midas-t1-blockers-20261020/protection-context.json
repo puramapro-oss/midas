@@ -1,0 +1,53 @@
+{
+  "status": "found",
+  "symbol": {
+    "uid": "Function:src/lib/live-execution/metaapi-protection.ts:assertMetaApiOpeningProtection",
+    "name": "assertMetaApiOpeningProtection",
+    "kind": "Function",
+    "filePath": "src/lib/live-execution/metaapi-protection.ts",
+    "startLine": 12,
+    "endLine": 63
+  },
+  "epistemic": "exact",
+  "incoming": {
+    "calls": [
+      {
+        "uid": "File:src/lib/live-execution/metaapi-protection.test.tsx",
+        "name": "metaapi-protection.test.tsx",
+        "filePath": "src/lib/live-execution/metaapi-protection.test.tsx"
+      },
+      {
+        "uid": "Function:src/lib/live-execution/server-admission.ts:loadServerLiveAdmission",
+        "name": "loadServerLiveAdmission",
+        "filePath": "src/lib/live-execution/server-admission.ts"
+      }
+    ]
+  },
+  "outgoing": {
+    "accesses": [
+      {
+        "uid": "Property:src/lib/live-execution/metaapi-protection.ts:MetaApiProtectionSpecification.allowedOrderTypes",
+        "name": "allowedOrderTypes",
+        "filePath": "src/lib/live-execution/metaapi-protection.ts"
+      },
+      {
+        "uid": "Property:src/lib/live-execution/metaapi-protection.ts:MetaApiProtectionSpecification.priceCalculationMode",
+        "name": "priceCalculationMode",
+        "filePath": "src/lib/live-execution/metaapi-protection.ts"
+      },
+      {
+        "uid": "Property:src/lib/live-execution/metaapi-protection.ts:MetaApiProtectionSpecification.tradeMode",
+        "name": "tradeMode",
+        "filePath": "src/lib/live-execution/metaapi-protection.ts"
+      }
+    ],
+    "uses": [
+      {
+        "uid": "TypeAlias:src/lib/live-execution/metaapi-protection.ts:MetaApiProtectionSpecification",
+        "name": "MetaApiProtectionSpecification",
+        "filePath": "src/lib/live-execution/metaapi-protection.ts"
+      }
+    ]
+  },
+  "processes": []
+}

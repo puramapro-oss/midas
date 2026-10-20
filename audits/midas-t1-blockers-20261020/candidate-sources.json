@@ -1,0 +1,82 @@
+{
+  "candidate_commit": "f630067fcbf7a4e51aa8a111da992094e26216e5",
+  "deployed_baseline": "813580358398ad2aea348d655d3ad9e9401e8010",
+  "files": [
+    {
+      "path": "ERRORS.md",
+      "sha256": "8b4e53e8f71d5318e82232aa88ac6042bce1111c3b0daf348d055462fe910bd4"
+    },
+    {
+      "path": "deploy/ovh/FINANCIAL-APPROVAL.md",
+      "sha256": "390e466242436d2b2ef8c1ce96de95e9068adc7a65ac593babd6a05967930a02"
+    },
+    {
+      "path": "deploy/ovh/METAAPI-DEMO-QUALIFICATION.md",
+      "sha256": "b046c094b9658a2517d713845698bfd53350566cb559c1e88614549735036c24"
+    },
+    {
+      "path": "deploy/ovh/PROTECTION-DEPLOYMENT-PLAN.md",
+      "sha256": "58dd5c7bcce09d631c42ffb151aa2a33852345a31595f34cfca380bd366238cd"
+    },
+    {
+      "path": "deploy/ovh/PROVIDER-QUALIFICATION.md",
+      "sha256": "58700306d0285c6e4c95430a3f2ffbfe387d326439702b3b57c7bde50d73193e"
+    },
+    {
+      "path": "deploy/ovh/metaapi-demo-preflight.py",
+      "sha256": "79cdceb0438bcbb139e3b59ec313d415bf5748550b6e89ada6785d3a46f45f7a"
+    },
+    {
+      "path": "deploy/ovh/metaapi-demo-preflight.test.py",
+      "sha256": "437c065ea9166700ed734d511a7a6c84c5172cee4294004381a39623cb04982b"
+    },
+    {
+      "path": "src/lib/brokers/metaapi/connector.test.ts",
+      "sha256": "e17348142936296e6e19c3a9b650c9e242d4604ac871fbc12b8c6c77c9a5c61a"
+    },
+    {
+      "path": "src/lib/brokers/metaapi/connector.ts",
+      "sha256": "7d39f187a803d05699e9dcb6417b6c24e7f826e7ae047bdb452eb0a9760733d2"
+    },
+    {
+      "path": "src/lib/live-execution/metaapi-margin.test.tsx",
+      "sha256": "bb83ee09e796dfaac5d553eff179b5c0f21c458d8be55e8f7a0187be620db53f"
+    },
+    {
+      "path": "src/lib/live-execution/metaapi-protection.test.tsx",
+      "sha256": "a539b793c10c77accac44db5d77b2c08d7a17b75be6d2bd9dfdbaa8e549ee13e"
+    },
+    {
+      "path": "src/lib/live-execution/metaapi-protection.ts",
+      "sha256": "75b5656550de742c1f61d20092c95f8f76cf9559215ed6bb00478080363a0a15"
+    },
+    {
+      "path": "src/lib/live-execution/metaapi-symbol.test.tsx",
+      "sha256": "b5f0f3891b197363e11179523697fe63bffd8e571f7b8fbc143e9277df3b0e95"
+    },
+    {
+      "path": "src/lib/live-execution/metaapi-symbol.ts",
+      "sha256": "b52659d21c2d39f2c44d98eb6a5403620dcc36acb4862b47368bd580101f438b"
+    },
+    {
+      "path": "src/lib/live-execution/provider-transports.ts",
+      "sha256": "c9f2e68b5ed79f1c1da867acd8630c46a47092bf4974ac58c153f7c62cd63f28"
+    },
+    {
+      "path": "src/lib/live-execution/server-admission.ts",
+      "sha256": "cca457767901b7ab9dc280795fd44f9a783cbc8ed8aa2018b5b121a7437b1eb1"
+    },
+    {
+      "path": "src/lib/live-execution/service.ts",
+      "sha256": "9decce4df4df16e50d6a24d8a709ccb1a1e2de517fe3ec1ad4b46ba0cc47c2ae"
+    },
+    {
+      "path": "supabase/migrations/20261020140000_live_approval_existing_consent.sql",
+      "sha256": "1a9328af3c4cdc6cc659dc19cd5c1e0ff185a71d6322792d0a1e6f496e9d9d7e"
+    },
+    {
+      "path": "task_plan.md",
+      "sha256": "a13c587b96d74bad5039f4bc450c762b49ce1fd29e3e2f5314b3c61459d3ae39"
+    }
+  ]
+}

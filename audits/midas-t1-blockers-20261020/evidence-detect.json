@@ -1,0 +1,501 @@
+{
+  "summary": {
+    "changed_count": 70,
+    "affected_count": 0,
+    "changed_files": 35,
+    "risk_level": "low"
+  },
+  "changed_symbols": [
+    {
+      "id": "Section:audits/midas-t1-blockers-20261020/README.md:L1:MIDAS T1 — finalisation des bloqueurs, 20 octobre 2026",
+      "name": "MIDAS T1 — finalisation des bloqueurs, 20 octobre 2026",
+      "type": "Section",
+      "filePath": "audits/midas-t1-blockers-20261020/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-blockers-20261020/README.md:L10:Reprise et périmètre",
+      "name": "Reprise et périmètre",
+      "type": "Section",
+      "filePath": "audits/midas-t1-blockers-20261020/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-blockers-20261020/README.md:L24:PASS / FAIL / BLOCKED",
+      "name": "PASS / FAIL / BLOCKED",
+      "type": "Section",
+      "filePath": "audits/midas-t1-blockers-20261020/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-blockers-20261020/README.md:L39:Défaut d'approbation : preuve, correction et limites",
+      "name": "Défaut d'approbation : preuve, correction et limites",
+      "type": "Section",
+      "filePath": "audits/midas-t1-blockers-20261020/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-blockers-20261020/README.md:L66:Validation isolée SL/TP et démo",
+      "name": "Validation isolée SL/TP et démo",
+      "type": "Section",
+      "filePath": "audits/midas-t1-blockers-20261020/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-blockers-20261020/README.md:L93:Tests et empreintes",
+      "name": "Tests et empreintes",
+      "type": "Section",
+      "filePath": "audits/midas-t1-blockers-20261020/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-blockers-20261020/README.md:L123:Coordination, déploiement et reprise",
+      "name": "Coordination, déploiement et reprise",
+      "type": "Section",
+      "filePath": "audits/midas-t1-blockers-20261020/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-blockers-20261020/README.md:L147:Actions humaines indispensables",
+      "name": "Actions humaines indispensables",
+      "type": "Section",
+      "filePath": "audits/midas-t1-blockers-20261020/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-blockers-20261020/approval-concurrency.py:schema",
+      "name": "schema",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-blockers-20261020/approval-concurrency.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-blockers-20261020/approval-concurrency.py:command",
+      "name": "command",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-blockers-20261020/approval-concurrency.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-blockers-20261020/approval-concurrency.py:children",
+      "name": "children",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-blockers-20261020/approval-concurrency.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-blockers-20261020/approval-concurrency.py:created",
+      "name": "created",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-blockers-20261020/approval-concurrency.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-blockers-20261020/approval-concurrency.py:results",
+      "name": "results",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-blockers-20261020/approval-concurrency.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-blockers-20261020/approval-concurrency.py:query",
+      "name": "query",
+      "type": "Function",
+      "filePath": "audits/midas-t1-blockers-20261020/approval-concurrency.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-blockers-20261020/approval-concurrency.py:start",
+      "name": "start",
+      "type": "Function",
+      "filePath": "audits/midas-t1-blockers-20261020/approval-concurrency.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-blockers-20261020/approval-concurrency.py:await_lock",
+      "name": "await_lock",
+      "type": "Function",
+      "filePath": "audits/midas-t1-blockers-20261020/approval-concurrency.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-blockers-20261020/approval-concurrency.py:fingerprint",
+      "name": "fingerprint",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-blockers-20261020/approval-concurrency.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-blockers-20261020/approval-concurrency.py:approval",
+      "name": "approval",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-blockers-20261020/approval-concurrency.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-blockers-20261020/prepare-approval-tests.py:HERE",
+      "name": "HERE",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-blockers-20261020/prepare-approval-tests.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-blockers-20261020/prepare-approval-tests.py:ROOT",
+      "name": "ROOT",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-blockers-20261020/prepare-approval-tests.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-blockers-20261020/prepare-approval-tests.py:old",
+      "name": "old",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-blockers-20261020/prepare-approval-tests.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-blockers-20261020/prepare-approval-tests.py:match",
+      "name": "match",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-blockers-20261020/prepare-approval-tests.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-blockers-20261020/prepare-approval-tests.py:old_function",
+      "name": "old_function",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-blockers-20261020/prepare-approval-tests.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-blockers-20261020/prepare-approval-tests.py:body",
+      "name": "body",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-blockers-20261020/prepare-approval-tests.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-blockers-20261020/prepare-approval-tests.py:check",
+      "name": "check",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-blockers-20261020/prepare-approval-tests.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-blockers-20261020/prepare-approval-tests.py:prefix",
+      "name": "prefix",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-blockers-20261020/prepare-approval-tests.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-blockers-20261020/prepare-approval-tests.py:fixtures",
+      "name": "fixtures",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-blockers-20261020/prepare-approval-tests.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-blockers-20261020/prepare-approval-tests.py:legacy_case",
+      "name": "legacy_case",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-blockers-20261020/prepare-approval-tests.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-blockers-20261020/prepare-approval-tests.py:new_function",
+      "name": "new_function",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-blockers-20261020/prepare-approval-tests.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-blockers-20261020/protection-isolated.test.ts:lines",
+      "name": "lines",
+      "type": "Const",
+      "filePath": "audits/midas-t1-blockers-20261020/protection-isolated.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-blockers-20261020/protection-isolated.test.ts:snapshot",
+      "name": "snapshot",
+      "type": "Const",
+      "filePath": "audits/midas-t1-blockers-20261020/protection-isolated.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-blockers-20261020/protection-isolated.test.ts:intent",
+      "name": "intent",
+      "type": "Const",
+      "filePath": "audits/midas-t1-blockers-20261020/protection-isolated.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-blockers-20261020/protection-isolated.test.ts:intent.credentialOwnerId",
+      "name": "credentialOwnerId",
+      "type": "Property",
+      "filePath": "audits/midas-t1-blockers-20261020/protection-isolated.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-blockers-20261020/protection-isolated.test.ts:intent.ownerId",
+      "name": "ownerId",
+      "type": "Property",
+      "filePath": "audits/midas-t1-blockers-20261020/protection-isolated.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-blockers-20261020/protection-isolated.test.ts:intent.idempotencyKey",
+      "name": "idempotencyKey",
+      "type": "Property",
+      "filePath": "audits/midas-t1-blockers-20261020/protection-isolated.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-blockers-20261020/protection-isolated.test.ts:intent.provider",
+      "name": "provider",
+      "type": "Property",
+      "filePath": "audits/midas-t1-blockers-20261020/protection-isolated.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-blockers-20261020/protection-isolated.test.ts:intent.symbol",
+      "name": "symbol",
+      "type": "Property",
+      "filePath": "audits/midas-t1-blockers-20261020/protection-isolated.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-blockers-20261020/protection-isolated.test.ts:intent.expectedPrice",
+      "name": "expectedPrice",
+      "type": "Property",
+      "filePath": "audits/midas-t1-blockers-20261020/protection-isolated.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-blockers-20261020/protection-isolated.test.ts:intent.operation",
+      "name": "operation",
+      "type": "Property",
+      "filePath": "audits/midas-t1-blockers-20261020/protection-isolated.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-blockers-20261020/protection-isolated.test.ts:intent.quantity",
+      "name": "quantity",
+      "type": "Property",
+      "filePath": "audits/midas-t1-blockers-20261020/protection-isolated.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-blockers-20261020/protection-isolated.test.ts:intent.side",
+      "name": "side",
+      "type": "Property",
+      "filePath": "audits/midas-t1-blockers-20261020/protection-isolated.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-blockers-20261020/protection-isolated.test.ts:intent.type",
+      "name": "type",
+      "type": "Property",
+      "filePath": "audits/midas-t1-blockers-20261020/protection-isolated.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-blockers-20261020/protection-isolated.test.ts:intent.stopLoss",
+      "name": "stopLoss",
+      "type": "Property",
+      "filePath": "audits/midas-t1-blockers-20261020/protection-isolated.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-blockers-20261020/protection-isolated.test.ts:intent.takeProfit",
+      "name": "takeProfit",
+      "type": "Property",
+      "filePath": "audits/midas-t1-blockers-20261020/protection-isolated.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-blockers-20261020/protection-isolated.test.ts:risk",
+      "name": "risk",
+      "type": "Const",
+      "filePath": "audits/midas-t1-blockers-20261020/protection-isolated.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-blockers-20261020/protection-isolated.test.ts:risk.marketObservedAt",
+      "name": "marketObservedAt",
+      "type": "Property",
+      "filePath": "audits/midas-t1-blockers-20261020/protection-isolated.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-blockers-20261020/protection-isolated.test.ts:risk.now",
+      "name": "now",
+      "type": "Property",
+      "filePath": "audits/midas-t1-blockers-20261020/protection-isolated.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-blockers-20261020/protection-isolated.test.ts:risk.killSwitch",
+      "name": "killSwitch",
+      "type": "Property",
+      "filePath": "audits/midas-t1-blockers-20261020/protection-isolated.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-blockers-20261020/protection-isolated.test.ts:risk.killSwitchObservedAt",
+      "name": "killSwitchObservedAt",
+      "type": "Property",
+      "filePath": "audits/midas-t1-blockers-20261020/protection-isolated.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-blockers-20261020/protection-isolated.test.ts:risk.credentialProvider",
+      "name": "credentialProvider",
+      "type": "Property",
+      "filePath": "audits/midas-t1-blockers-20261020/protection-isolated.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-blockers-20261020/protection-isolated.test.ts:risk.tradingPermission",
+      "name": "tradingPermission",
+      "type": "Property",
+      "filePath": "audits/midas-t1-blockers-20261020/protection-isolated.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-blockers-20261020/protection-isolated.test.ts:risk.userEmergencyStop",
+      "name": "userEmergencyStop",
+      "type": "Property",
+      "filePath": "audits/midas-t1-blockers-20261020/protection-isolated.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-blockers-20261020/protection-isolated.test.ts:risk.withdrawalsEnabled",
+      "name": "withdrawalsEnabled",
+      "type": "Property",
+      "filePath": "audits/midas-t1-blockers-20261020/protection-isolated.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-blockers-20261020/protection-isolated.test.ts:risk.currentExposure",
+      "name": "currentExposure",
+      "type": "Property",
+      "filePath": "audits/midas-t1-blockers-20261020/protection-isolated.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-blockers-20261020/protection-isolated.test.ts:risk.dailyLoss",
+      "name": "dailyLoss",
+      "type": "Property",
+      "filePath": "audits/midas-t1-blockers-20261020/protection-isolated.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-blockers-20261020/protection-isolated.test.ts:risk.openPositions",
+      "name": "openPositions",
+      "type": "Property",
+      "filePath": "audits/midas-t1-blockers-20261020/protection-isolated.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-blockers-20261020/protection-isolated.test.ts:risk.positionSignedQuantity",
+      "name": "positionSignedQuantity",
+      "type": "Property",
+      "filePath": "audits/midas-t1-blockers-20261020/protection-isolated.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-blockers-20261020/protection-isolated.test.ts:risk.quantityMultiplier",
+      "name": "quantityMultiplier",
+      "type": "Property",
+      "filePath": "audits/midas-t1-blockers-20261020/protection-isolated.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-blockers-20261020/protection-isolated.test.ts:risk.estimatedSlippageBps",
+      "name": "estimatedSlippageBps",
+      "type": "Property",
+      "filePath": "audits/midas-t1-blockers-20261020/protection-isolated.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-blockers-20261020/protection-isolated.test.ts:risk.observedSpreadBps",
+      "name": "observedSpreadBps",
+      "type": "Property",
+      "filePath": "audits/midas-t1-blockers-20261020/protection-isolated.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-blockers-20261020/protection-isolated.test.ts:risk.limits",
+      "name": "limits",
+      "type": "Property",
+      "filePath": "audits/midas-t1-blockers-20261020/protection-isolated.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-blockers-20261020/protection-isolated.test.ts:forbiddenNetwork",
+      "name": "forbiddenNetwork",
+      "type": "Function",
+      "filePath": "audits/midas-t1-blockers-20261020/protection-isolated.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-blockers-20261020/protection-isolated.test.ts:fn@34:124.side@35:31",
+      "name": "side",
+      "type": "Property",
+      "filePath": "audits/midas-t1-blockers-20261020/protection-isolated.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-blockers-20261020/protection-isolated.test.ts:fn@34:124.fixtureFetch@40:2",
+      "name": "fixtureFetch",
+      "type": "Function",
+      "filePath": "audits/midas-t1-blockers-20261020/protection-isolated.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-blockers-20261020/protection-isolated.test.ts:fn@54:86.limitPrice@55:55",
+      "name": "limitPrice",
+      "type": "Property",
+      "filePath": "audits/midas-t1-blockers-20261020/protection-isolated.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-blockers-20261020/protection-isolated.test.ts:fn@54:86.type@55:31",
+      "name": "type",
+      "type": "Property",
+      "filePath": "audits/midas-t1-blockers-20261020/protection-isolated.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-blockers-20261020/run-approval-concurrency.py:here",
+      "name": "here",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-blockers-20261020/run-approval-concurrency.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-blockers-20261020/run-approval-concurrency.py:root",
+      "name": "root",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-blockers-20261020/run-approval-concurrency.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-blockers-20261020/run-approval-concurrency.py:payload",
+      "name": "payload",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-blockers-20261020/run-approval-concurrency.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-blockers-20261020/run-approval-concurrency.py:result",
+      "name": "result",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-blockers-20261020/run-approval-concurrency.py",
+      "change_type": "touched"
+    }
+  ],
+  "affected_processes": []
+}
