@@ -1,0 +1,46 @@
+{
+  "checked_at": "2026-10-20T14:54:52.382855+00:00",
+  "status": "PASS_APPLIED",
+  "applied": true,
+  "paths": [
+    "/opt/purama/apps/midas/staging/releases/4979d36c507f5c4e774b92b1c50eb2a699023e77/packages/purama-retention/node_modules",
+    "/opt/purama/apps/midas/staging/releases/4979d36c507f5c4e774b92b1c50eb2a699023e77/packages/purama-entraide/node_modules",
+    "/opt/purama/apps/midas/staging/releases/4979d36c507f5c4e774b92b1c50eb2a699023e77/packages/purama-antifraud/node_modules",
+    "/opt/purama/apps/midas/staging/releases/a7af88bd5f4256566151707cfb9f293d9ce5a568/packages/purama-retention/node_modules",
+    "/opt/purama/apps/midas/staging/releases/a7af88bd5f4256566151707cfb9f293d9ce5a568/packages/purama-entraide/node_modules",
+    "/opt/purama/apps/midas/staging/releases/a7af88bd5f4256566151707cfb9f293d9ce5a568/packages/purama-antifraud/node_modules",
+    "/opt/purama/apps/midas/staging/releases/e8b3eff60d3c78a35d69f9e3367cc83039a68d23/packages/purama-retention/node_modules",
+    "/opt/purama/apps/midas/staging/releases/e8b3eff60d3c78a35d69f9e3367cc83039a68d23/packages/purama-entraide/node_modules",
+    "/opt/purama/apps/midas/staging/releases/e8b3eff60d3c78a35d69f9e3367cc83039a68d23/packages/purama-antifraud/node_modules",
+    "/opt/purama/apps/midas/staging/releases/b6b63229c5fbad0bff1224dc5200f80c03494e52/packages/purama-retention/node_modules",
+    "/opt/purama/apps/midas/staging/releases/b6b63229c5fbad0bff1224dc5200f80c03494e52/packages/purama-entraide/node_modules",
+    "/opt/purama/apps/midas/staging/releases/b6b63229c5fbad0bff1224dc5200f80c03494e52/packages/purama-antifraud/node_modules",
+    "/opt/purama/apps/midas/staging/releases/a393aac0d7a75e2aa1efcae750b3704bf2da46b3/packages/purama-retention/node_modules",
+    "/opt/purama/apps/midas/staging/releases/a393aac0d7a75e2aa1efcae750b3704bf2da46b3/packages/purama-entraide/node_modules",
+    "/opt/purama/apps/midas/staging/releases/a393aac0d7a75e2aa1efcae750b3704bf2da46b3/packages/purama-antifraud/node_modules",
+    "/opt/purama/apps/midas/staging/releases/65038e283d9c29f4255b8c9775a857f7a5f67375/packages/purama-retention/node_modules",
+    "/opt/purama/apps/midas/staging/releases/65038e283d9c29f4255b8c9775a857f7a5f67375/packages/purama-entraide/node_modules",
+    "/opt/purama/apps/midas/staging/releases/65038e283d9c29f4255b8c9775a857f7a5f67375/packages/purama-antifraud/node_modules",
+    "/tmp/midas-source-3520edb1b923113420081b6ade62148b93d7cfdc.tar",
+    "/tmp/midas-source-430f8c35bda39d50af68d60149d719f8929825e2.tar"
+  ],
+  "archives": [
+    {
+      "path": "/tmp/midas-source-3520edb1b923113420081b6ade62148b93d7cfdc.tar",
+      "sha256_matches_git_archive": true,
+      "retained_files_identical": 2665
+    },
+    {
+      "path": "/tmp/midas-source-430f8c35bda39d50af68d60149d719f8929825e2.tar",
+      "sha256_matches_git_archive": true,
+      "retained_files_identical": 2665
+    }
+  ],
+  "protected_files_checked": 16487,
+  "containers_images_volumes_unchanged": true,
+  "free_before": 8389578752,
+  "free_after": 9548828672,
+  "gain_bytes": 1159249920,
+  "df_h": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda1       193G  184G  8.9G  96% /\n",
+  "build_minimum_met": true
+}

@@ -1,0 +1,4 @@
+{"stage": "BUILD_RUNNING", "elapsed_seconds": 30, "free_bytes": 7983046656}
+{"stage": "BUILD_RUNNING", "elapsed_seconds": 60, "free_bytes": 7557324800}
+{"stage": "BUILD_RUNNING", "elapsed_seconds": 90, "free_bytes": 7557312512}
+{"checked_at": "2026-10-20T15:01:06.247765+00:00", "status": "PASS_BUILD_ONLY", "candidate": "f630067fcbf7a4e51aa8a111da992094e26216e5", "image": "sha256:a348a758059fd5825c6bc58ca87981372a515cd29b74afb04ceb710f0c1ca91f", "baseline": "813580358398ad2aea348d655d3ad9e9401e8010", "rollback_image": "sha256:e1a3692d273bf3c9e71f6c27ed872e37ac217c612453d62f3eb39b8d2fa0f5c2", "source_files_verified": 2933, "package_files_verified": 277, "minimum_free_bytes": 7348006912, "free_bytes": 7248224256, "elapsed_seconds": 106, "containers_volumes_vault_unchanged": true, "deployed": false, "orders_sent": 0}

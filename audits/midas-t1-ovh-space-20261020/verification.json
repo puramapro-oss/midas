@@ -1,0 +1,13 @@
+{
+  "python_syntax": "PASS",
+  "gitnexus": {
+    "changed_count": 0,
+    "affected_count": 0,
+    "changed_files": 25,
+    "risk_level": "low"
+  },
+  "gitnexus_limit": "Private index reused; new operational scripts have no existing indexed application symbol. Manual scope review also performed.",
+  "source_product_changes": 0,
+  "build_deployed": false,
+  "financial_orders": 0
+}

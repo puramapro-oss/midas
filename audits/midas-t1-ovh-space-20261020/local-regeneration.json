@@ -1,0 +1,52 @@
+{
+  "release_commits": [
+    {
+      "sha": "4979d36c507f5c4e774b92b1c50eb2a699023e77",
+      "ancestor_of_candidate": true,
+      "committed_node_modules": false
+    },
+    {
+      "sha": "a7af88bd5f4256566151707cfb9f293d9ce5a568",
+      "ancestor_of_candidate": true,
+      "committed_node_modules": false
+    },
+    {
+      "sha": "e8b3eff60d3c78a35d69f9e3367cc83039a68d23",
+      "ancestor_of_candidate": true,
+      "committed_node_modules": false
+    },
+    {
+      "sha": "b6b63229c5fbad0bff1224dc5200f80c03494e52",
+      "ancestor_of_candidate": true,
+      "committed_node_modules": false
+    },
+    {
+      "sha": "a393aac0d7a75e2aa1efcae750b3704bf2da46b3",
+      "ancestor_of_candidate": true,
+      "committed_node_modules": false
+    },
+    {
+      "sha": "65038e283d9c29f4255b8c9775a857f7a5f67375",
+      "ancestor_of_candidate": true,
+      "committed_node_modules": false
+    }
+  ],
+  "archives": [
+    {
+      "path": "/tmp/midas-source-3520edb1b923113420081b6ade62148b93d7cfdc.tar",
+      "commit": "3520edb1b923113420081b6ade62148b93d7cfdc",
+      "sha256": "4102914917234a6bda0ed72d606238e127447b38557629cc67582f95271f6891",
+      "bytes": 127621120,
+      "retained_source": "/opt/purama/apps/midas/staging/releases/3520edb1b923113420081b6ade62148b93d7cfdc/source"
+    },
+    {
+      "path": "/tmp/midas-source-430f8c35bda39d50af68d60149d719f8929825e2.tar",
+      "commit": "430f8c35bda39d50af68d60149d719f8929825e2",
+      "sha256": "f84b913710081cc96317f0e043a879c13b24d0a74edf567b936876b23a710aa9",
+      "bytes": 127621120,
+      "retained_source": "/opt/purama/apps/midas/staging/releases/430f8c35bda39d50af68d60149d719f8929825e2/source"
+    }
+  ],
+  "current_git_status": "?? audits/midas-t1-ovh-space-20261020/\n",
+  "existing_tests_reused": true
+}

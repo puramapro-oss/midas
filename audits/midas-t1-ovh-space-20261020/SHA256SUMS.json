@@ -1,0 +1,113 @@
+{
+  "schema": "midas.evidence.sha256.v1",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "c40e07e6097056d1cafa3c39254df0ca5cf224420c2ad8e6e9916416f521757b"
+    },
+    {
+      "path": "build-image.py",
+      "sha256": "b4e3b55be628259c54804d0b02f719a22c9208804bfb9f59728828347d8fb818"
+    },
+    {
+      "path": "build-result.jsonl",
+      "sha256": "eed963be009215b43ab51a6dbed671947885f17e0a37a4e1e9bb94d82701dd9d"
+    },
+    {
+      "path": "cache-verification.json",
+      "sha256": "e50e7187558fd59c327c1fea84d523e929734d8ae14a79f76cec79c307fd8d0f"
+    },
+    {
+      "path": "cleanup-allowlist.json",
+      "sha256": "99d065552f3099622736c93c33688fbb79e5bdc8ead1f3854b762c33510f2e6d"
+    },
+    {
+      "path": "cleanup-dry-run.json",
+      "sha256": "bfa75433318c3f5bc6bdc42460e835c97c55c5fbf9f3eb5a78e121f8c8229bf4"
+    },
+    {
+      "path": "cleanup-result.json",
+      "sha256": "f2cec7ed02fcbebba87717c25ae411f39ddc3234b700a47860004145bd15860b"
+    },
+    {
+      "path": "cleanup.py",
+      "sha256": "73b97cebfd523a1ad38878bf901a64f9a5ce3c940ab1675219911a89c5c153c5"
+    },
+    {
+      "path": "gitnexus-detect.json",
+      "sha256": "ead64107918fd9c96e0fafadf312c6be4a3aa05d3fcda69a7df4b083be358a62"
+    },
+    {
+      "path": "image-verification.json",
+      "sha256": "e77d4419f8a914b8ca6f131ae975753db45c2e3e03fd1fc9879397d6c83c46cd"
+    },
+    {
+      "path": "inventory-before.json",
+      "sha256": "a3f16938178be6a3460b0f9fad444539074387ea69db8d3f195c8b4b0a20c2a1"
+    },
+    {
+      "path": "inventory.json",
+      "sha256": "e8f57b450b47a132c9d254da03963490f688cbc0fe9309becb0c60619bb0cabe"
+    },
+    {
+      "path": "inventory.py",
+      "sha256": "a283f9d515da6701261bbcf8af2b45679aa2c04b0fae539bd0668453fdfc2f77"
+    },
+    {
+      "path": "local-regeneration.json",
+      "sha256": "9616f8ffb6ae1e42e921af9f11e6dab7ef9f8b9ddbd728ac33e45079f2ce9dc6"
+    },
+    {
+      "path": "prebuild.json",
+      "sha256": "0d4dd6f41c216297f3375cdbf9bd5ecd75708ffba3a3e0dcc13d286a850224de"
+    },
+    {
+      "path": "prebuild.py",
+      "sha256": "40ff66e31541239216e3bef1070e4301ca64dd1ce729e54df1ee0d219c8eebdc"
+    },
+    {
+      "path": "proof-reuse.json",
+      "sha256": "b06844127fb3e937c7b0148c929ba7063542068ac93c3c8b7a3cc7fb8213d408"
+    },
+    {
+      "path": "release-manifest.json",
+      "sha256": "c4e1d3919be87f53c73f9d17eebb1506edc57450243de264164d90988b47aea2"
+    },
+    {
+      "path": "run-build.py",
+      "sha256": "6964114e3a453eefd08040457193dd4d60031b2c8344274a0f5310c2c5ad20f1"
+    },
+    {
+      "path": "run-cleanup.py",
+      "sha256": "5a0263f167355ba11cab03818e5ddd506e1280ff7c14d20e4d2251fd087931b1"
+    },
+    {
+      "path": "runtime-after.json",
+      "sha256": "d99c94447b6315872072a2210a17083bf6bc952a47d7189c7f5802e9a97d9542"
+    },
+    {
+      "path": "runtime-before.json",
+      "sha256": "36a9be458a980625f84b9fb60457131e94396909547f3bd2db9147e3392928dc"
+    },
+    {
+      "path": "stage-release.jsonl",
+      "sha256": "2354f2642e28e21a9e874ee3a319ee1522005f81995b6e2586c4aab7e52ed52a"
+    },
+    {
+      "path": "stage-release.py",
+      "sha256": "92bfb491d74cd2730bc468f74ab70936e3716ca6092c9deb0a003b4905418113"
+    },
+    {
+      "path": "verification.json",
+      "sha256": "02fd5a92d5ab5b398a7c9ae21f1ab7ad87f8ce7f76360788d446c6d18172ba81"
+    },
+    {
+      "path": "verify-caches.py",
+      "sha256": "418b6b91a73c205852078d49b7597a18f813a7119ed787cb0a28f635edf386d4"
+    },
+    {
+      "path": "verify-image-and-rollback.py",
+      "sha256": "6977915dd97fb5c3ad446565b5bc7aacc36068e5c73c76c65c42eaafff3e505f"
+    }
+  ]
+}
