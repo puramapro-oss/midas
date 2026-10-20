@@ -431,3 +431,12 @@ Capacité OVH chiffrée sans mutation : `11,702,865,920` octets libres; pic cons
 - Tests pont 7/7 et namespace mondial 23/23 PASS ; TypeScript global, lint global (0 erreur) et build Next 184 pages PASS sous Node 26. Régression bornée 122/123 : l'unique échec sentiment est reproduit sur le parent propre et reste hors lot.
 - Limites : sources/licences réelles, digest de contenu, runtime/persistance et E2E intégré restent à vérifier par OSIRIS/T01 ; compatibilité Node 24 non rejouée. Audit dépendances partagé : 5 high/1 moderate préexistants sans correctif automatique. GitNexus partagé incompatible stockage 43/moteur 42, portée graphe `UNKNOWN`.
 - Preuves et contrat : `audits/midas-t08-osiris-history-bridge-20261025/`. Aucun accès privé, caméra, renseignement militaire sensible, surveillance de personnes, secret, ordre ou déploiement.
+## Jalon T05 — diversification et validation brute fail-closed, 20 octobre 2026
+
+- Défaut reproduit : un historique plus court que `correlation_lookback` produisait une corrélation inconnue ensuite assimilée à zéro, permettant une diversification sans preuve suffisante.
+- Correction : historiques courts/non finis refusés; corrélation de même sens indéterminée refusée. Aucun signal ou trade n'est créé pour compenser ces rejets.
+- Frontière externe durcie : les frais par trade déjà appliqués, dates invalides et sorties antérieures à l'entrée sont refusés avant calcul des métriques.
+- Gates fraîches : tests affectés 12/12, Vitest 351/351, TypeScript, lint global `--quiet`, build canonique Node 24 avec 184 pages et diff-check PASS.
+- GitNexus reste `UNKNOWN` pour incompatibilité index 43 / moteur 42; recherche textuelle bornée aux modules et tests T05. Aucun rebuild partagé.
+- Paper/PGlite 49/49 et Node global historique 1046 PASS, 2 FAIL hérités, 1 SKIP non rejoués : périmètres inchangés.
+- Aucun ordre, réseau fournisseur, permission, consentement, plafond, protection, secret, production, migration, push ou déploiement.

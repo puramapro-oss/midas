@@ -4,7 +4,7 @@ Cette couche est exclusivement locale et analytique. Elle n'accepte ni ordre, ni
 
 ## Contrat
 
-`buildStrategyValidationReport()` reçoit des `BacktestResult` déjà produits par un simulateur. Chaque entrée doit être **brute** : `fee_rate=0` et `slippage_pct=0`. Le validateur applique ensuite un modèle de coûts unique et comparable :
+`buildStrategyValidationReport()` reçoit des `BacktestResult` déjà produits par un simulateur. Chaque entrée doit être **brute** : `fee_rate=0`, `slippage_pct=0` et `trade.fees=0`. Les dates d'entrée et de sortie doivent être valides et la sortie ne peut pas précéder l'entrée. Le validateur applique ensuite un modèle de coûts unique et comparable :
 
 - frais proportionnels et commission fixe par trade ;
 - demi-spread par côté, slippage et impact de liquidité en points de base ;
@@ -22,7 +22,7 @@ Le rapport regroupe les marchés et candidats, mais conserve chaque résultat pa
 - signaux : tendance et retour à la moyenne, arbitrés par consensus pondéré ;
 - sizing de recherche : budget de risque borné par ATR, allocation par marché et exposition brute fournies dans la configuration ;
 - sorties de recherche : stop et prise de bénéfices configurables en multiples d'ATR, sans modifier les protections de l'exécution réelle ;
-- diversification : classement par confiance, nombre maximal de marchés et plafond de corrélation des rendements historiques ;
+- diversification : classement par confiance, nombre maximal de marchés et plafond de corrélation des rendements historiques ; un historique trop court, non fini ou une corrélation mathématiquement indéterminée sont refusés au lieu d'être assimilés à une corrélation nulle ;
 - références : cash à 0 % et buy-and-hold calculé sur la même fenêtre.
 
 Chaque décision ne voit que le préfixe d'historique terminé à l'instant `t`. Le signal est daté après la clôture de cette bougie et l'entrée utilise l'ouverture de la bougie suivante. Sur cette bougie d'évaluation, le runner applique les niveaux `atr_stop_multiple` et `atr_take_profit_multiple`; si aucun niveau n'est touché, il clôture à la fermeture avec le motif `timeout`. Une preuve structurée enregistre `source_max_timestamp < executed_at < exited_at`; le runner s'arrête si cette chronologie n'est pas respectée.

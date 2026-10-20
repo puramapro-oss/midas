@@ -32,7 +32,8 @@ La finalisation ajoute le producteur chronologique de ces runs :
 - filtres de liquidité, spread, volatilité et ATR ;
 - signaux tendance/retour à la moyenne avec arbitrage pondéré ;
 - sizing de recherche borné par le risque ATR, l'allocation par marché et l'exposition brute configurée ;
-- diversification avec plafond de corrélation et de marchés simultanés ;
+- diversification avec plafond de corrélation et de marchés simultanés, fermée si l'historique de corrélation est insuffisant, non fini ou indéterminé ;
+- frontière de coûts strictement brute (`fee_rate`, `slippage_pct` et frais par trade à zéro) et intervalles de détention valides avant calcul des métriques ;
 - split IS/embargo/OOS, sélection walk-forward sur données antérieures seulement, puis test futur ;
 - baselines cash et buy-and-hold sur fenêtres identiques ;
 - preuves temporelles source/signal/exécution/sortie et refus des historiques désalignés ou discontinus.
@@ -157,3 +158,23 @@ Les preuves paper/PGlite 49/49 et Node globale 1046 PASS, 2 FAIL hérités, 1 SK
 ### Verdict
 
 Le composant T05 est `PRODUCTION_READY_LOCAL` pour intégration coordonnée. La version globale MIDAS reste `BLOCKED` jusqu'au cherry-pick explicite de ce nouveau commit par T1/FINAL16, aux gates d'intégration du candidat partagé et aux autorisations de déploiement déjà documentées. Aucun déploiement ni essai réel n'a été effectué.
+
+## Complément final — diversification et frontière brute fail-closed
+
+La revue finale a reproduit une qualification erronée : quand un candidat contenait moins de rendements que `correlation_lookback`, `correlation()` retournait `null`, puis `selectDiversifiedSignals()` remplaçait cette absence de preuve par zéro. Deux marchés parfaitement corrélés sur leur court historique pouvaient ainsi être admis comme diversifiés. Le filtre refuse désormais tout historique trop court ou non fini. Pour deux signaux de même sens, une corrélation indéterminée, notamment par variance nulle, est également refusée au lieu d'être interprétée comme une décorrélation.
+
+La frontière de validation exigeait déjà `fee_rate=0` et `slippage_pct=0`, mais acceptait encore des `trade.fees` non nuls avant de réappliquer le modèle canonique. Elle refusait aussi insuffisamment les dates de sortie invalides ou antérieures à l'entrée. Ces entrées échouent maintenant avant tout calcul de coûts, drawdown ou exposition.
+
+### Preuves fraîches du complément final
+
+| Gate | Résultat |
+|---|---|
+| tests recherche/validation affectés | PASS — 12/12 en 270 ms |
+| Vitest complet | PASS — 38 fichiers, 351/351 |
+| TypeScript | PASS |
+| lint global `--quiet` | PASS |
+| build canonique Node 24 | PASS — Next 16.3.5, TypeScript, 184 pages |
+| `git diff --check` | PASS |
+| GitNexus impact | UNKNOWN — index partagé 43, moteur disponible 42; appelants corroborés par recherche textuelle |
+
+Le delta reste exclusivement analytique, sans accès réseau, ordre, credential, consentement, plafond, protection ou déploiement. Les preuves paper/PGlite et la suite Node globale restent inchangées et ne sont pas rejouées, leurs sources et dépendances n'ayant pas changé.

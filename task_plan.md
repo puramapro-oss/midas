@@ -1627,3 +1627,11 @@ de secrets, DNS et rotation dans les sections historiques ci-dessus.
 - [x] Documenter contrat, preuves, limites et handoff T01.
 - [ ] T01 doit intégrer au runtime, persister les traces et rejouer sous Node 24 un E2E avec un lot OSIRIS public autorisé.
 - [ ] Propriétaires partagés : qualifier l'échec sentiment hérité, les advisories npm et l'index GitNexus incompatible.
+## T05 — diversification et validation brute fail-closed, 20 octobre 2026
+
+- [x] Reproduire le traitement fail-open d'un historique de corrélation insuffisant.
+- [x] Refuser les historiques courts/non finis et les corrélations indéterminées sans augmenter le nombre de trades.
+- [x] Refuser les trades préfacturés, dates invalides et intervalles de détention inversés à la frontière de validation.
+- [x] Vérifier 12/12 tests affectés, 351/351 Vitest, TypeScript, lint global, build 184 pages et diff-check.
+- [x] Vérifier l'absence de réseau, ordre, secret, permission, consentement, plafond, protection et exécution réelle.
+ - [x] Intégrer le commit final T05 sous réservation explicite — reçu exactement par T1/FINAL16 le 25 octobre 2026.
