@@ -1,0 +1,106 @@
+{
+  "status": "PASS_BUILD_AND_ISOLATED_QUALIFICATION",
+  "deployment_status": "NOT_AUTHORIZED",
+  "source": {
+    "sha": "5cad23907f92c1321b2aedb5781a5c4fb79f830f",
+    "parent": "2f604d31cf6039a602da022ebc089adb30e04082",
+    "tree": "d7f78a5c79d415a764471bb22f1794a4382d8fe4"
+  },
+  "release": {
+    "restaged": false,
+    "source_files": 3388,
+    "package_files": 277,
+    "manifest_bytes": 504169,
+    "manifest_sha256": "1d22b5b4810dee7c977c46355e27049467896ac21b482aa11e46e4a381bff13f"
+  },
+  "build": {
+    "command": "python3 audits/midas-t1-rollback-qualification-20261021/run-build.py",
+    "completed_at_utc": "2026-10-20T23:59:48Z",
+    "elapsed_seconds": 72,
+    "image_tag": "purama-midas:5cad23907f92c1321b2aedb5781a5c4fb79f830f",
+    "image_config_id": "sha256:3226cbfff30847c18d5fff3305ea0e1f537bfe333c1e4b5c8ffd832875b06e16",
+    "repo_digest": "purama-midas@sha256:3226cbfff30847c18d5fff3305ea0e1f537bfe333c1e4b5c8ffd832875b06e16",
+    "remote_registry_push": false,
+    "platform": "linux/amd64",
+    "size_bytes": 95688145,
+    "revision_label_matches_source": true,
+    "orchestration_deviation": "purama-heavy local slot-file write was sandbox-denied before any remote action; shared holder was recorded and the same run-build helper invoked directly"
+  },
+  "capacity": {
+    "contract_threshold_bytes": 10970698665,
+    "minimum_operating_reserve_bytes": 8589934592,
+    "prebuild_available_bytes": 11230662656,
+    "prebuild_headroom_bytes": 259963991,
+    "minimum_observed_during_build_bytes": 10330693632,
+    "postbuild_available_bytes": 10309857280,
+    "final_available_bytes": 10309877760,
+    "final_delta_contract_threshold_bytes": -660820905,
+    "final_delta_operating_reserve_bytes": 1719943168,
+    "rebuild_contract_gate": "FAIL_UNTIL_CAPACITY_RECOVERED_OR_PROVISIONED",
+    "operating_reserve_gate": "PASS"
+  },
+  "image_comparison": {
+    "runtime": {
+      "network": "none",
+      "read_only": true,
+      "tmpfs": "/tmp",
+      "cap_drop": "ALL",
+      "no_new_privileges": true,
+      "user": "nextjs",
+      "live_trading_enabled": false,
+      "cmd": ["node", "/app/source/server.js"]
+    },
+    "compiled_artifacts_identical": true,
+    "sha256": {
+      "public_route": "beaa8b2d8585e001dac930df78358df85d8411a22d76ec8837ace704377e23db",
+      "public_route_map": "a8ae20908e3aa88a005bf3b5cadedd7f1107cf28a6e4db9da80280fe9f54de95",
+      "public_action_chunk": "47ffe8f8f53ac716bc20188c384573abe20859a95728f5a9807b1887d2e6b891",
+      "internal_action_chunk": "75d0a74ef4f29ae41ce347b0f1ad028c9b669523a40ceb60a4d62a95a45e17b2",
+      "event_scope_chunk": "0a291e578d9682eb3337ee36ba1cd7e262c5b899e84bd5224f205f7f79e11274"
+    }
+  },
+  "isolated_qualification": {
+    "postgres": "15.8",
+    "network": "none",
+    "mounts_or_volumes": false,
+    "rootfs_read_only": true,
+    "synthetic_data_only": true,
+    "native_checks": {"status": "PASS", "passed": 26, "total": 26, "concurrent_sessions": 16, "postmaster_crashes": 2, "wal_recoveries": 2},
+    "seed": {"status": "PASS", "passed": 17, "total": 17, "ssh_calls": 147, "durable_effect_rows": 13},
+    "dump_restore": {"status": "PASS", "passed": 6, "total": 6, "dump_bytes": 13577, "dump_sha256": "b7b2a469dfb86f8da8ff04b9aa6bc653e5ea5c26d05f1bd1ba1eb473f8f21ecb", "restored_snapshot_equal": true},
+    "replay": {"status": "PASS", "passed": 3, "total": 3, "ssh_calls": 84, "requests": 64, "completed_event_requests": 48, "blocked_or_uncertain_requests": 16, "effect_rows_after": 13, "added_effects": 0, "duplicate_effects": 0},
+    "teardown": {"status": "PASS", "completed_at_utc": "2026-10-21T00:08:59.213721Z", "fixture_removed": true, "other_containers_unchanged": true, "volumes_unchanged": true},
+    "provider_network_calls": 0,
+    "real_payments": 0,
+    "real_orders": 0,
+    "limitation": "Pinned source modules were exercised in a JavaScript VM against native PostgreSQL; this is not a full Next HTTP server E2E. Compiled Stripe artifacts were independently byte-identical between candidate and rollback images."
+  },
+  "runtime_final": {
+    "services_healthy": 4,
+    "services_expected": 4,
+    "restart_count_total": 0,
+    "production_image_id": "sha256:a348a758059fd5825c6bc58ca87981372a515cd29b74afb04ceb710f0c1ca91f",
+    "integrated_candidate_image_id": "sha256:8a67b8de49baab1887cb7d0b58ca2bf14f1f7d7e98e577e982a61bf6e67c524c",
+    "rollback_image_id": "sha256:3226cbfff30847c18d5fff3305ea0e1f537bfe333c1e4b5c8ffd832875b06e16",
+    "live_trading_enabled": false,
+    "d2_mode": "A",
+    "niyama_live_execution": "DENIED"
+  },
+  "effects": {
+    "deployed": false,
+    "compose_up": false,
+    "production_migration": false,
+    "service_restart": false,
+    "registry_push": false,
+    "production_data_changed": false,
+    "volumes_changed": false,
+    "backups_changed": false,
+    "secrets_changed": false,
+    "financial_controls_changed": false,
+    "real_orders_or_payments": 0
+  },
+  "remaining_decisions": [
+    "Explicit FINAL16 production deployment authorization is required.",
+    "Before any rebuild, recover or provision at least 660820905 additional bytes relative to the final snapshot and repeat the fresh capacity gate."
+  ]
+}
