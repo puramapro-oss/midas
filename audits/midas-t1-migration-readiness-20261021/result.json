@@ -1,0 +1,58 @@
+{
+  "status": "BLOCKED",
+  "base_commit": "32df885d6097f752b2e48358339fa29a32150639",
+  "audit_mode": "read_only",
+  "migrations": [
+    {
+      "timestamp": "20261020140000",
+      "sha256": "1a9328af3c4cdc6cc659dc19cd5c1e0ff185a71d6322792d0a1e6f496e9d9d7e",
+      "candidate": true,
+      "rollback": true,
+      "production_source": true,
+      "production_applied_state": "UNKNOWN"
+    },
+    {
+      "timestamp": "20261020170000",
+      "sha256": "a069c872885098168f24ea78fd6e582819062393126451eee41f78e2b602d09f",
+      "candidate": true,
+      "rollback": true,
+      "production_source": false,
+      "production_applied_state": "UNKNOWN"
+    },
+    {
+      "timestamp": "20261020190000",
+      "sha256": "539361fb69bd22ac81a8d91a59c3fe61661fda5beaf5ccd014c85e17277fadf1",
+      "candidate": true,
+      "rollback": true,
+      "production_source": false,
+      "production_applied_state": "UNKNOWN"
+    }
+  ],
+  "transaction_wrapper_in_files": false,
+  "runner_transaction_proof_required": true,
+  "native_stripe": {
+    "status": "PASS",
+    "postgres": "15.8",
+    "checks": 26,
+    "concurrent_sessions": 16,
+    "wal_recovery_observed": true,
+    "limits": "process crash in tmpfs; not physical host or power-loss"
+  },
+  "fresh_image_to_image": {
+    "status": "PASS",
+    "seed_effects": 16,
+    "dump_bytes": 12360,
+    "dump_sha256": "7801d6af50cab6cd9c65a29531e039afc26453bbb0306b8afa5bb06528690fd1",
+    "restore_equal": true,
+    "replay_requests": 64,
+    "duplicate_responses": 64,
+    "duplicate_effect_groups": 0
+  },
+  "native_190000": "NOT_RUN",
+  "production_restore": "NOT_RUN",
+  "fresh_production_schema_receipt": false,
+  "fresh_postgresql_ack": false,
+  "fresh_final16_deploy_ack": false,
+  "real_orders": 0,
+  "production_changes": 0
+}
