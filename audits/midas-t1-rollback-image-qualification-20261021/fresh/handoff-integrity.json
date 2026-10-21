@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "scope": "documentation integrity only",
+  "qualification_commit": "0bb18c5f68c4ef2804845760dd9be6e5629d7dcc",
+  "current_readme_sha256": "e8579e7a2cd59dc820e0f33f8fe2acbf868114c9f02a78b27bfa47998b93859d",
+  "current_result_sha256": "8354e8f1959d51b792f1923e7f2e8ee0e117d739d3dbecd65e52d0523da8f85e",
+  "fresh_aggregate_sha256": "bd03aefa452392158d2ab9bc376b07b1096cfee3321fddc575e47f874aa919eb",
+  "corrected_handoff_sha256": "1cd6bcabc0c1224c34de11be28e969ba04c15df14dd45f42c64afd635d39954f",
+  "tests_run": false,
+  "build_run": false,
+  "ssh_used": false,
+  "deployment": false
+}
