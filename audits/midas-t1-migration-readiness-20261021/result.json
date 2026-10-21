@@ -1,7 +1,13 @@
 {
   "status": "BLOCKED",
   "base_commit": "32df885d6097f752b2e48358339fa29a32150639",
+  "updated_from_commit": "0c6363b999d89213680a937db64867608ddc9460",
   "audit_mode": "read_only",
+  "production_receipt": {
+    "status": "PASS_SCHEMA_INVENTORY",
+    "path": ".coord/handoffs/FINAL16-20261012/MIDAS-LAST-COORDINATION-20261021/FROM-T08-BACKUP-PREFLIGHT-20261021.md",
+    "sha256": "aab7773aa87eefeb2b43ae3ede475d45d83d1ece05a164cb7e4809436cb78ea5"
+  },
   "migrations": [
     {
       "timestamp": "20261020140000",
@@ -9,7 +15,10 @@
       "candidate": true,
       "rollback": true,
       "production_source": true,
-      "production_applied_state": "UNKNOWN"
+      "production_applied_state": "EXACT_APPLIED_TRACKING_ABSENT",
+      "database_body_sha256": "c69cfbe8f62cb82c988b7ce2066acd332eb8e1a202f2bb66bdde8900883ef5d4",
+      "canonical_body_sha256": "c69cfbe8f62cb82c988b7ce2066acd332eb8e1a202f2bb66bdde8900883ef5d4",
+      "deployment_action": "DO_NOT_REAPPLY"
     },
     {
       "timestamp": "20261020170000",
@@ -17,7 +26,8 @@
       "candidate": true,
       "rollback": true,
       "production_source": false,
-      "production_applied_state": "UNKNOWN"
+      "production_applied_state": "EXACT_MISSING_NOT_APPLIED",
+      "deployment_action": "APPLY_FIRST_IF_AUTHORIZED"
     },
     {
       "timestamp": "20261020190000",
@@ -25,9 +35,30 @@
       "candidate": true,
       "rollback": true,
       "production_source": false,
-      "production_applied_state": "UNKNOWN"
+      "production_applied_state": "DIVERGENT_OLD_DEFINITIONS_NOT_APPLIED",
+      "deployment_action": "APPLY_SECOND_IF_AUTHORIZED",
+      "function_body_sha256": {
+        "prepare": {
+          "database": "a9fdb2ea89ab5fdc50c4408638486a60542a8d96928feaa36f874e1b022034cc",
+          "canonical": "82c468da849ae9a7a90208ff317f1011af3c4945244becc2c7ff7963e65d1a1e"
+        },
+        "mark": {
+          "database": "c0ff390c97d6b78ec1a95737d51903b47f00c5de55e81de503913309de38be7a",
+          "canonical": "301e7d98d0f42cba48b96c948962bb81c71ca3419287147a4a2fa3c4923e2bf5"
+        },
+        "apply": {
+          "database": "7c40631d1df366e1f67d6d8fa935bdc9afa3cced1207ec18a84ccd6106734f5f",
+          "canonical": "99a37c323cecef9b41bcb9018335655a170678be0dd45fae7f19803197b952a2"
+        }
+      }
     }
   ],
+  "production_prerequisites": {
+    "live_execution_intents": {"present": true, "rls": true},
+    "live_execution_events": {"present": true, "rls": true},
+    "live_positions": {"present": true, "rls": true},
+    "live_daily_risk": {"present": true, "rls": true}
+  },
   "transaction_wrapper_in_files": false,
   "runner_transaction_proof_required": true,
   "native_stripe": {
@@ -50,7 +81,16 @@
   },
   "native_190000": "NOT_RUN",
   "production_restore": "NOT_RUN",
-  "fresh_production_schema_receipt": false,
+  "backup_gate": {
+    "status": "BLOCKED_OFFSITE_DESTINATION",
+    "fresh_for_deployment": false,
+    "offsite_copy": false,
+    "fresh_restore": false,
+    "existing_backup_age_seconds": 36528,
+    "maximum_age_seconds": 7200,
+    "required_action": "authorized executor must create, copy off-host, decrypt and restore a fresh backup"
+  },
+  "fresh_production_schema_receipt": true,
   "fresh_postgresql_ack": false,
   "fresh_final16_deploy_ack": false,
   "real_orders": 0,
