@@ -1,6 +1,18 @@
 {
-  "status": "PASS_BUILD_AND_ISOLATED_QUALIFICATION",
+  "status": "BLOCKED_FRESH_IMAGE_QUALIFICATION",
+  "build_status": "PASS",
+  "historical_native_evidence_status": "PASS",
   "deployment_status": "NOT_AUTHORIZED",
+  "correction": {
+    "supersedes_commit": "4c6ae4f5b15d8126e8624f58e1f276b320eb5063",
+    "reason": "No persistent detailed receipt matches the aggregate's claimed fresh dump/restore and teardown values.",
+    "withdrawn_claims": {
+      "dump_bytes": 13577,
+      "dump_sha256": "b7b2a469dfb86f8da8ff04b9aa6bc653e5ea5c26d05f1bd1ba1eb473f8f21ecb",
+      "teardown_completed_at_utc": "2026-10-21T00:08:59.213721Z"
+    },
+    "receipts_fabricated_or_reconstructed": false
+  },
   "source": {
     "sha": "5cad23907f92c1321b2aedb5781a5c4fb79f830f",
     "parent": "2f604d31cf6039a602da022ebc089adb30e04082",
@@ -23,59 +35,75 @@
     "remote_registry_push": false,
     "platform": "linux/amd64",
     "size_bytes": 95688145,
-    "revision_label_matches_source": true,
-    "orchestration_deviation": "purama-heavy local slot-file write was sandbox-denied before any remote action; shared holder was recorded and the same run-build helper invoked directly"
+    "revision_label_matches_source": true
   },
   "capacity": {
     "contract_threshold_bytes": 10970698665,
     "minimum_operating_reserve_bytes": 8589934592,
     "prebuild_available_bytes": 11230662656,
-    "prebuild_headroom_bytes": 259963991,
     "minimum_observed_during_build_bytes": 10330693632,
-    "postbuild_available_bytes": 10309857280,
     "final_available_bytes": 10309877760,
     "final_delta_contract_threshold_bytes": -660820905,
     "final_delta_operating_reserve_bytes": 1719943168,
     "rebuild_contract_gate": "FAIL_UNTIL_CAPACITY_RECOVERED_OR_PROVISIONED",
     "operating_reserve_gate": "PASS"
   },
-  "image_comparison": {
-    "runtime": {
-      "network": "none",
-      "read_only": true,
-      "tmpfs": "/tmp",
-      "cap_drop": "ALL",
-      "no_new_privileges": true,
-      "user": "nextjs",
-      "live_trading_enabled": false,
-      "cmd": ["node", "/app/source/server.js"]
+  "sealed_historical_native_evidence": {
+    "commit": "c81172ef2af9f3ab52a65507c789a0337e3a570f",
+    "scope": "Pinned source modules in a JavaScript VM against isolated native PostgreSQL; not a fresh post-build image execution.",
+    "native_tests": {
+      "status": "PASS",
+      "passed": 26,
+      "total": 26,
+      "time": "2026-10-20T22:18:41.314499+00:00",
+      "receipt_sha256": "21b39c6e6b0ef98e0a6379a691316631def22d8c7c635f7ad088d4df4d0c15f7"
     },
-    "compiled_artifacts_identical": true,
-    "sha256": {
-      "public_route": "beaa8b2d8585e001dac930df78358df85d8411a22d76ec8837ace704377e23db",
-      "public_route_map": "a8ae20908e3aa88a005bf3b5cadedd7f1107cf28a6e4db9da80280fe9f54de95",
-      "public_action_chunk": "47ffe8f8f53ac716bc20188c384573abe20859a95728f5a9807b1887d2e6b891",
-      "internal_action_chunk": "75d0a74ef4f29ae41ce347b0f1ad028c9b669523a40ceb60a4d62a95a45e17b2",
-      "event_scope_chunk": "0a291e578d9682eb3337ee36ba1cd7e262c5b899e84bd5224f205f7f79e11274"
-    }
-  },
-  "isolated_qualification": {
-    "postgres": "15.8",
-    "network": "none",
-    "mounts_or_volumes": false,
-    "rootfs_read_only": true,
-    "synthetic_data_only": true,
-    "native_checks": {"status": "PASS", "passed": 26, "total": 26, "concurrent_sessions": 16, "postmaster_crashes": 2, "wal_recoveries": 2},
-    "seed": {"status": "PASS", "passed": 17, "total": 17, "ssh_calls": 147, "durable_effect_rows": 13},
-    "dump_restore": {"status": "PASS", "passed": 6, "total": 6, "dump_bytes": 13577, "dump_sha256": "b7b2a469dfb86f8da8ff04b9aa6bc653e5ea5c26d05f1bd1ba1eb473f8f21ecb", "restored_snapshot_equal": true},
-    "replay": {"status": "PASS", "passed": 3, "total": 3, "ssh_calls": 84, "requests": 64, "completed_event_requests": 48, "blocked_or_uncertain_requests": 16, "effect_rows_after": 13, "added_effects": 0, "duplicate_effects": 0},
-    "teardown": {"status": "PASS", "completed_at_utc": "2026-10-21T00:08:59.213721Z", "fixture_removed": true, "other_containers_unchanged": true, "volumes_unchanged": true},
+    "seed": {
+      "status": "PASS",
+      "passed": 17,
+      "total": 17,
+      "ssh_calls": 147,
+      "receipt_sha256": "41bfd02c834a60e7c54d205bcc34764312228e7848699fff9cd81a24b9cd4a22"
+    },
+    "dump_restore": {
+      "status": "PASS",
+      "passed": 6,
+      "total": 6,
+      "time": "2026-10-20T22:24:05.243717+00:00",
+      "dump_bytes": 13568,
+      "dump_sha256": "e38313e660199df986f3d67109a88e00c1b9eaaa3cd16f69cc6323d0e2b7c4ef",
+      "restored_snapshot_equal": true,
+      "receipt_sha256": "8d2a75ce4b342a29fcde53c8a34b582c29c9deddffe3e4554ce197d2305cebe4"
+    },
+    "replay": {
+      "status": "PASS",
+      "passed": 3,
+      "total": 3,
+      "ssh_calls": 84,
+      "requests": 64,
+      "effect_rows_after": 13,
+      "added_effects": 0,
+      "duplicate_effects": 0,
+      "receipt_sha256": "d7f96c831b05bfd1700b1218c890b6fa7475591862acdc804d48b7c3a11c7d32"
+    },
+    "teardown": {
+      "completed_at_utc": "2026-10-20T22:27:03.706938+00:00",
+      "fixture_removed": true,
+      "other_containers_unchanged": true,
+      "volumes_unchanged": true,
+      "receipt_sha256": "daf116c91e6fc0ed0e3f4ec4192646831795be3d733072204e2a7d2b9f4e4735"
+    },
     "provider_network_calls": 0,
     "real_payments": 0,
-    "real_orders": 0,
-    "limitation": "Pinned source modules were exercised in a JavaScript VM against native PostgreSQL; this is not a full Next HTTP server E2E. Compiled Stripe artifacts were independently byte-identical between candidate and rollback images."
+    "real_orders": 0
   },
-  "runtime_final": {
+  "fresh_postbuild_image_qualification": {
+    "status": "BLOCKED_MISSING_DETAILED_RECEIPTS",
+    "dump_restore_receipt": null,
+    "teardown_receipt": null,
+    "full_chain_pass_claim_allowed": false
+  },
+  "runtime_snapshot_from_initial_closure": {
     "services_healthy": 4,
     "services_expected": 4,
     "restart_count_total": 0,
@@ -86,7 +114,11 @@
     "d2_mode": "A",
     "niyama_live_execution": "DENIED"
   },
-  "effects": {
+  "effects_of_correction": {
+    "tests_run": false,
+    "build_run": false,
+    "staging_run": false,
+    "ssh_used": false,
     "deployed": false,
     "compose_up": false,
     "production_migration": false,
@@ -100,7 +132,8 @@
     "real_orders_or_payments": 0
   },
   "remaining_decisions": [
-    "Explicit FINAL16 production deployment authorization is required.",
-    "Before any rebuild, recover or provision at least 660820905 additional bytes relative to the final snapshot and repeat the fresh capacity gate."
+    "A separately authorized isolated run must persist detailed receipts tied to the exact image before fresh image-to-image qualification can be PASS.",
+    "Explicit FINAL16 production deployment authorization remains required and cannot be requested while this evidence gate is blocked.",
+    "Before any rebuild, recover or provision at least 660820905 additional bytes relative to the recorded final snapshot and repeat the fresh capacity gate."
   ]
 }
