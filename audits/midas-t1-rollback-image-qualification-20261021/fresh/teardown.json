@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "started_at_utc": "2026-10-21T00:29:57Z",
+  "postgres_stopped_at_utc": "2026-10-21T00:30:09Z",
+  "completed_at_utc": "2026-10-21T00:30:16Z",
+  "container_id": "97970173b534cc24849770dd37c72eb056796b4cac63ea781ec8e101afefa27a",
+  "container_name": "midas-t1-image-qual-pg-20261021",
+  "container_image": "sha256:af083ef64d0408c8f098ee6f5c364a59b26f36fbc0f3a334a62c5c1d57362e9b",
+  "readonly_rootfs": true,
+  "mount_count": 0,
+  "network_name": "midas-t1-image-qual-net-20261021",
+  "network_internal": true,
+  "network_label": "fresh-image-20261021",
+  "remaining_qualification_containers": 0,
+  "qualification_network_present_after": false,
+  "volumes_removed": 0,
+  "production_services_restarted": 0,
+  "note": "The first explicit pg_ctl path was absent; the actual Nix pg_ctl then stopped PostgreSQL cleanly before the disposable container and network were removed."
+}

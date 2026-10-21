@@ -1,5 +1,5 @@
 {
-  "status": "BLOCKED_FRESH_IMAGE_QUALIFICATION",
+  "status": "PASS_FRESH_IMAGE_QUALIFICATION",
   "build_status": "PASS",
   "historical_native_evidence_status": "PASS",
   "deployment_status": "NOT_AUTHORIZED",
@@ -98,10 +98,30 @@
     "real_orders": 0
   },
   "fresh_postbuild_image_qualification": {
-    "status": "BLOCKED_MISSING_DETAILED_RECEIPTS",
-    "dump_restore_receipt": null,
-    "teardown_receipt": null,
-    "full_chain_pass_claim_allowed": false
+    "status": "PASS",
+    "scope": "Exact candidate and fallback compiled Next routes against disposable native PostgreSQL; synthetic data only.",
+    "probe_sha256": "84a00295fb5a0067c25690d264db92ce3fd4523c1a5505a7802503a06ca89a4a",
+    "seed_receipt": "fresh/seed.json",
+    "dump_restore_receipt": "fresh/restore.json",
+    "replay_receipts": [
+      "fresh/replay-candidate-public.json",
+      "fresh/replay-candidate-internal.json",
+      "fresh/replay-fallback-public.json",
+      "fresh/replay-fallback-internal.json"
+    ],
+    "teardown_receipt": "fresh/teardown.json",
+    "aggregate_receipt": "fresh/result.json",
+    "dump_bytes": 12360,
+    "dump_sha256": "7801d6af50cab6cd9c65a29531e039afc26453bbb0306b8afa5bb06528690fd1",
+    "restored_snapshot_equal": true,
+    "replay_requests": 64,
+    "duplicate_responses": 64,
+    "ledger_rows_before_and_after": 16,
+    "effect_rows_before_and_after": 16,
+    "duplicate_effect_groups": 0,
+    "provider_network_calls": 0,
+    "real_payments_or_orders": 0,
+    "full_chain_pass_claim_allowed": true
   },
   "runtime_snapshot_from_initial_closure": {
     "services_healthy": 4,
@@ -114,11 +134,11 @@
     "d2_mode": "A",
     "niyama_live_execution": "DENIED"
   },
-  "effects_of_correction": {
-    "tests_run": false,
+  "fresh_execution_scope": {
+    "tests_run": true,
     "build_run": false,
     "staging_run": false,
-    "ssh_used": false,
+    "ssh_used": true,
     "deployed": false,
     "compose_up": false,
     "production_migration": false,
@@ -131,9 +151,23 @@
     "financial_controls_changed": false,
     "real_orders_or_payments": 0
   },
+  "fresh_final_runtime": {
+    "available_bytes": 10309144576,
+    "operating_reserve_gate": "PASS",
+    "rebuild_contract_gate": "FAIL",
+    "services_healthy": 4,
+    "services_expected": 4,
+    "restart_count_total": 0,
+    "production_image_id": "sha256:a348a758059fd5825c6bc58ca87981372a515cd29b74afb04ceb710f0c1ca91f",
+    "candidate_image_id": "sha256:8a67b8de49baab1887cb7d0b58ca2bf14f1f7d7e98e577e982a61bf6e67c524c",
+    "rollback_image_id": "sha256:3226cbfff30847c18d5fff3305ea0e1f537bfe333c1e4b5c8ffd832875b06e16",
+    "live_trading_enabled": false,
+    "d2_mode": "A",
+    "niyama_live_execution": "DENIED",
+    "qualification_resources_removed": true
+  },
   "remaining_decisions": [
-    "A separately authorized isolated run must persist detailed receipts tied to the exact image before fresh image-to-image qualification can be PASS.",
-    "Explicit FINAL16 production deployment authorization remains required and cannot be requested while this evidence gate is blocked.",
-    "Before any rebuild, recover or provision at least 660820905 additional bytes relative to the recorded final snapshot and repeat the fresh capacity gate."
+    "Explicit FINAL16 production deployment authorization remains required; this technical qualification does not authorize deployment.",
+    "Before any new build, recover or provision at least 661554089 additional bytes relative to the fresh final snapshot and repeat the capacity preflight."
   ]
 }

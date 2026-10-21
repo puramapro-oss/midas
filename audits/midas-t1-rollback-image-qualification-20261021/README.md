@@ -1,6 +1,6 @@
 # MIDAS T1 — correction de la qualification de l'image de repli ledger-aware
 
-Verdict corrigé : **PASS_BUILD / PASS_HISTORICAL_NATIVE_EVIDENCE / BLOCKED_FRESH_IMAGE_QUALIFICATION**. Verdict déploiement : **NOT_AUTHORIZED**.
+Verdict final : **PASS_BUILD / PASS_HISTORICAL_NATIVE_EVIDENCE / PASS_FRESH_IMAGE_QUALIFICATION**. Verdict déploiement : **NOT_AUTHORIZED**.
 
 Ce document corrige formellement le commit `4c6ae4f5b15d8126e8624f58e1f276b320eb5063`. QA T08 a constaté que les valeurs annoncées comme fraîches pour le dump/restauration et le teardown ne disposent d'aucun reçu détaillé persistant. Une recherche bornée dans le dépôt, les audits T1 et les artefacts temporaires n'a retrouvé aucun reçu correspondant à `13 577` octets, au SHA-256 `b7b2a469…` ou au teardown `2026-10-21T00:08:59.213721Z`. Ces trois affirmations sont retirées. Aucun reçu n'a été reconstruit à partir de mémoire ou de sortie partielle.
 
@@ -35,13 +35,25 @@ Les reçus ci-dessous proviennent du lot natif antérieur scellé par `c81172ef2
 
 Le harness historique exerce les modules sources figés dans une VM JavaScript contre PostgreSQL natif. Il ne pilote pas le serveur Next complet via HTTP. Les cinq artefacts Stripe compilés avaient été observés octet pour octet identiques entre candidate et rollback, mais l'absence de reçus détaillés frais dump/restore/teardown interdit de qualifier la chaîne post-build complète PASS.
 
-## État final et condition restante
+## Qualification fraîche post-build
+
+Après autorisation distincte, une nouvelle qualification technique isolée a exécuté les routes Next compilées contenues dans les images exactes du candidat (`sha256:8a67b8d…`) et du rollback (`sha256:3226cbf…`) contre PostgreSQL 15.8 natif jetable. Les reçus détaillés sont persistés sous `fresh/`.
+
+- seed rollback/public : 16 requêtes, journal `0 -> 16`, effets synthétiques `0 -> 16`, zéro doublon;
+- dump/restore natif : `12 360` octets, SHA-256 `7801d6af50cab6cd9c65a29531e039afc26453bbb0306b8afa5bb06528690fd1`, snapshot restauré identique (`fc4e7476…`);
+- rejeu candidat/rollback × public/interne : 64/64 réponses duplicate, journal `16 -> 16`, effets `16 -> 16`, zéro groupe dupliqué;
+- teardown : conteneur PostgreSQL et réseau interne jetables retirés, aucun volume utilisé ou supprimé;
+- aucun appel fournisseur, paiement, ordre, build, restaging, push, déploiement, migration de production ou redémarrage de service.
+
+La plus basse mesure d'espace explicitement enregistrée pendant cette qualification est `10 309 074 944` octets, au-dessus de la réserve 8 Gio. La mesure finale est `10 309 144 576` octets. Elle reste `661 554 089` octets sous le seuil contractuel d'un nouveau build : **aucun nouveau build** sans capacité et préflight frais.
+
+## État final et décision restante
 
 - build et identité de l'image : PASS;
 - preuves PostgreSQL/Stripe natives historiques scellées : PASS;
-- qualification fraîche post-build image-à-image : **BLOCKED_MISSING_DETAILED_RECEIPTS**;
-- services observés à la clôture initiale : `4/4 healthy`, restart count `0`, production inchangée;
-- protections observées : `LIVE_TRADING_ENABLED=false`, `MIDAS_D2_DECISION=A`, `NIYAMA_LIVE_EXECUTION=DENIED`;
+- qualification fraîche post-build image-à-image : **PASS**;
+- services observés à la clôture fraîche : `4/4 healthy`, restart count `0`, production inchangée;
+- protections observées à la clôture fraîche : `LIVE_TRADING_ENABLED=false`, `MIDAS_D2_DECISION=A`, `NIYAMA_LIVE_EXECUTION=DENIED`;
 - déploiement : **NOT_AUTHORIZED**.
 
-Pour lever le blocage, il faut une exécution technique isolée distinctement autorisée qui persiste ses reçus détaillés sous l'identité exacte de l'image, ou une décision humaine acceptant explicitement que les preuves natives historiques ne constituent pas une qualification post-build. Aucun test, build, staging, accès SSH, déploiement, migration, redémarrage, cleanup, paiement ou ordre réel n'a été exécuté pendant cette correction.
+La condition technique de qualification fraîche est levée. Une autorisation FINAL16 de production distincte reste obligatoire avant tout déploiement. Aucun déploiement, push, migration de production, redémarrage, paiement ou ordre réel n'a été exécuté.
