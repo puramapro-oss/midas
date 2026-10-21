@@ -10,10 +10,17 @@
     "20261020190000": "DIVERGENT_OLD_DEFINITIONS_PREPARED"
   },
   "native_190000": {
-    "status": "BLOCKED_SYSV_BEFORE_INITDB",
-    "tests_executed": 0,
-    "orphan_processes": 0,
-    "fixture_removed": true
+    "status": "PASS_T08_ISOLATED_NATIVE_POSTGRESQL_15_8",
+    "tests_executed": 10,
+    "tests_passed": 10,
+    "harness_sha256": "cb59d216ac76cbdcb6b6b8be8d13a48ea989d33f4bf77eecb9a530d27240c626",
+    "receipt_sha256": "aa74c0f1e149529f228c4061917bf317e3ab9a96d064fef21a41100d24395317",
+    "handoff_sha256": "6678abca5b78e0e2284dd45aa1f5d4e3882eca808f5a54021af7b1bc2afb41d9",
+    "cluster_stopped": true,
+    "cluster_removed": true,
+    "container_removed": true,
+    "stripe_replay_executed": false,
+    "production_environment_changed": false
   },
   "candidate": {
     "source_sha": "ec8f1526d9c0a4673dc6836bd8135b24aa3348c3",
@@ -35,7 +42,6 @@
   "fresh_postgresql_ack": false,
   "fresh_final16_deployment_ack": false,
   "blockers": [
-    "NATIVE_190000_SYSV_RUNTIME",
     "OFFSITE_BACKUP_AND_FRESH_RESTORE",
     "POSTGRESQL_OWNER_ACK",
     "FINAL16_EXPLICIT_DEPLOYMENT_ACK",

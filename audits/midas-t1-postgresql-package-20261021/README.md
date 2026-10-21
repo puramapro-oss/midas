@@ -1,13 +1,13 @@
 # FINAL16 — paquet PostgreSQL MIDAS 170000 → 190000
 
-Verdict : **PASS_PACKAGE / BLOCKED_NATIVE_190000 / BLOCKED_BACKUP_OFFSITE / BLOCKED_ACK / NO_DEPLOY**.
+Verdict : **PASS_PACKAGE / PASS_NATIVE_190000 / BLOCKED_BACKUP_OFFSITE / BLOCKED_ACK / NO_DEPLOY**.
 
 Ce lot reprend le commit parent `2bc620b5ab73d05302ebd9ee92126fc6fbb37113` et le reçu T08
 `/Users/matissdornier/purama/.coord/handoffs/FINAL16-20261012/MIDAS-LAST-COORDINATION-20261021/FROM-T08-BACKUP-PREFLIGHT-20261021.md`, SHA-256
 `aab7773aa87eefeb2b43ae3ede475d45d83d1ece05a164cb7e4809436cb78ea5`.
 Aucun SQL production, SSH, migration, rejeu Stripe, build, push, compose, redémarrage, déploiement, appel fournisseur ou ordre n'a été exécuté.
 
-Validation locale du paquet : `POLICY_OK`; JSON valides; syntaxe Python compilable sans exécution; ordre `170000` puis `190000`, exclusion de `140000`, empreintes sources et gardes transactionnelles vérifiés statiquement; `git diff --check` PASS. Cette validation ne remplace pas le test PostgreSQL natif bloqué ci-dessous.
+Validation locale du paquet : `POLICY_OK`; JSON valides; syntaxe Python compilable sans exécution; ordre `170000` puis `190000`, exclusion de `140000`, empreintes sources et gardes transactionnelles vérifiés statiquement; `git diff --check` PASS. La preuve PostgreSQL native fraîche est désormais fournie séparément par T08 et référencée ci-dessous.
 Le contrôle GitNexus `detect-changes --scope staged` a été tenté avant commit, mais l'index existant est illisible par son propre runtime : version de stockage fichier `43`, build courant `42`. Aucun symbole produit n'est modifié par ce lot (sept nouveaux fichiers sous `audits/` seulement); l'index n'a pas été reconstruit, afin d'éviter une analyse lourde et une mutation transversale hors périmètre.
 
 ## État de production repris sans nouvel audit
@@ -55,11 +55,15 @@ Commande tentée localement :
 python3 audits/midas-t1-postgresql-package-20261021/native-190000-qualification.py
 ```
 
-Résultat : **BLOCKED avant initdb**, `0` test exécuté. macOS a refusé le segment SysV minimal :
+La tentative locale historique reste **BLOCKED avant initdb**, `0` test exécuté. macOS a refusé le segment SysV minimal :
 `shmget(... size=56) = No space left on device`; le message PostgreSQL précise qu'il ne s'agit pas d'un manque d'espace disque, mais d'une limite d'identifiants/mémoire partagée. Le reçu exact est `native-190000-result.json`. Aucun processus PostgreSQL n'a démarré; le répertoire vide `/private/tmp/midas-t1-pg190000-101qnng3` a été retiré après constat, donc aucune fixture ni processus n'est orphelin.
 Le délai observé avant cette tentative venait de l'attente du sémaphore lourd, interrompue avant lancement du harnais. La tentative directe a échoué en moins d'une seconde; aucun timeout interne n'a expiré. Le harnais borne chaque sous-processus à 45 s par défaut et chaque `pg_ctl` à 20 s.
 
-Les preuves antérieures restent inchangées et ne sont pas présentées comme un PASS frais : PGlite `190000` 42/42 PASS; PostgreSQL natif Stripe `170000` 26/26 PASS (16 sessions, crash/WAL); qualification image-à-image Stripe 64/64 doublons sans double effet. Conformément à la consigne, aucun test Stripe PASS n'a été rejoué. Il reste nécessaire d'exécuter `native-190000-qualification.py` dans un runtime PostgreSQL natif jetable autorisé (ou le banc T08 isolé) pour obtenir la preuve fraîche multi-session/crash/WAL spécifique à `190000`.
+T08 a ensuite exécuté une copie immuable du même harnais, SHA-256 `cb59d216ac76cbdcb6b6b8be8d13a48ea989d33f4bf77eecb9a530d27240c626`, depuis le commit `225c61666a147686a3d6ae44593b916ae1630064`, sur PostgreSQL `15.8` jetable, réseau `none`, sans volume et avec données synthétiques. Résultat frais : **10/10 PASS**, exit `0`, stderr `0` octet; 16 préparations concurrentes sérialisées en 1 insertion et 15 refus stale; 16 écritures cumulatives sans double comptage; deux crashs immédiats avec récupération WAL; ACL et refus fail-closed PASS. Cluster, conteneur et staging ont été supprimés.
+
+Reçu canonique T08 : `/Users/matissdornier/purama/.coord/handoffs/FINAL16-20261012/MIDAS-LAST-COORDINATION-20261021/t08-native-190000-result.json`, SHA-256 `aa74c0f1e149529f228c4061917bf317e3ab9a96d064fef21a41100d24395317`. Handoff : `FROM-T08-PG190000-AND-BACKUP-GATE-20261021.md`, SHA-256 `6678abca5b78e0e2284dd45aa1f5d4e3882eca808f5a54021af7b1bc2afb41d9`. Les cinq empreintes source concordent. Exclusions explicites : aucun `140000`, `170000`, rejeu Stripe ou image candidat/rollback n'a été exécuté par ce harnais; aucune production, requête fournisseur ou ordre n'a été touché. Le contrôle T1 détaillé est dans `T08-RECEIPT-VERIFICATION.md`.
+
+Les preuves antérieures restent inchangées : PGlite `190000` 42/42 PASS; PostgreSQL natif Stripe `170000` 26/26 PASS (16 sessions, crash/WAL); qualification image-à-image Stripe 64/64 doublons sans double effet. Conformément à la consigne, aucun de ces tests Stripe PASS n'a été rejoué.
 
 ## Checklist broker et exploitation 24/7
 
@@ -78,10 +82,9 @@ Les preuves antérieures restent inchangées et ne sont pas présentées comme u
 
 ## Bloqueurs avant tout ACK de déploiement
 
-1. **PostgreSQL natif 190000** : runtime jetable sans saturation SysV, puis PASS concurrence/crash/WAL spécifique à `190000`. Responsable : propriétaire PostgreSQL/infrastructure T08.
-2. **Sauvegarde** : backup frais, copie hors OVH et restauration isolée vérifiée; le reçu T08 actuel est `BLOCKED_OFFSITE_DESTINATION`. Responsable : exécuteur T1 disposant du droit d'écriture hors OVH / propriétaire infrastructure.
-3. **ACK PostgreSQL** : texte nommé et signé après préflight frais. Responsable : propriétaire PostgreSQL/infrastructure désigné par FINAL16.
-4. **ACK FINAL16** : autorisation humaine explicite de la fenêtre et des quatre services seulement, après les trois PASS précédents. Responsable : coordinateur FINAL16 / Matiss.
-5. **Qualité opérationnelle broker** : les contrôles MT4/SLTP/reconnexion/réconciliation/soak/astreinte ci-dessus restent NOT_RUN ou BLOCKED_HUMAN. Ils ne peuvent pas être transformés en PASS documentaire.
+1. **Sauvegarde** : backup frais chiffré, copie hors OVH et restauration isolée vérifiée; le reçu T08 est `BLOCKED_OFFSITE_DESTINATION`, la destination canonique n'étant pas inscriptible depuis son runtime. Responsable : exécuteur backup disposant du droit d'écriture hors OVH / propriétaire infrastructure.
+2. **ACK PostgreSQL** : texte nommé et signé après réception de la chaîne backup/restore fraîche. Responsable : propriétaire PostgreSQL/infrastructure désigné par FINAL16.
+3. **ACK FINAL16** : autorisation humaine explicite de la fenêtre et des quatre services seulement, après backup/restore PASS et ACK PostgreSQL. Responsable : coordinateur FINAL16 / Matiss.
+4. **Qualité opérationnelle broker** : les contrôles MT4/SLTP/reconnexion/réconciliation/soak/astreinte ci-dessus restent NOT_RUN ou BLOCKED_HUMAN. Ils ne peuvent pas être transformés en PASS documentaire.
 
 La fenêtre **2026-10-22 02:00–03:00 UTC** est seulement proposée dans `ACK-PROPOSED.md`; elle n'est ni réservée ni autorisée. Aucun déploiement ne doit commencer avec les statuts actuels.
