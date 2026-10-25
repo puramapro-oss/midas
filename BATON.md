@@ -447,7 +447,7 @@ Capacité OVH chiffrée sans mutation : `11,702,865,920` octets libres; pic cons
 - Existant réutilisé sans duplication : stratégie et indicateurs momentum, régimes de marché, droits OSIRIS, pont T08 `94ef3fd` et single-flight MIDAS.
 - Commit T05 libéré `4adf7c5` reçu sous `fb6de95`; commit ultérieur `598822c` exclu faute de libération centrale.
 - Ajout borné : calcul relatif versionné, hiérarchie pays/secteur/industrie/action, rangs/rotation, filtres/watchlist, cutoff anti-fuite, FX, fraîcheur, cache et autorisation serveur fail-closed. Fonction désactivée par défaut, analyse uniquement, zéro intention d'ordre.
-- Gates finales : radar 14/14, radar+T05 23/23, Node 1173 PASS/1 SKIP PostgreSQL/0 FAIL, Vitest 523/523, TypeScript, lint ciblé, build 184/184 pages et diff-check PASS. Lint global bloqué uniquement par quatre fichiers d'audit hérités hors réservation.
+- Commit produit `e4a05e2371c465d2a81a8df27de2238177f8aff5` (arbre `3815b75a614d34e74ca8c3264484635f310add4d`). Gates finales : radar 14/14, radar+recherche/validation T05 26/26, Node 1173 PASS/1 SKIP PostgreSQL/0 FAIL, Vitest 523/523, TypeScript, lint ciblé, build 184/184 pages et diff-check PASS. Lint global bloqué uniquement par quatre fichiers d'audit hérités hors réservation.
 - GitNexus `UNKNOWN` : impact demandé mais index partagé format 43 incompatible avec moteur local format 42 ; aucun rebuild transversal.
 - Fournisseur et UI live `BLOCKED_EXTERNAL_DATA_RIGHTS`; aucune donnée actions autorisée n'a été fournie et MetaApi/Kraken ne sont pas présumés couvrir ce besoin.
 - Dossier : `audits/midas-t01-momentum-radar-20261025/REPORT.md`; méthode : `docs/MOMENTUM-RADAR.md`.

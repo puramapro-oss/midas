@@ -4,6 +4,8 @@
 
 - Worktree : `midas/.worktrees/midas-t01-integrated-20261025-r2`.
 - Base avant réception : `626072ff4627af9ecc4b1ebb15c4626fbe5b27d8`.
+- Commit produit : `e4a05e2371c465d2a81a8df27de2238177f8aff5`, arbre
+  `3815b75a614d34e74ca8c3264484635f310add4d`.
 - Réservation : `.coord/MIDAS-T01-MOMENTUM-RADAR-20261025.claim` et deux
   registres `LOCKS.md` append-only.
 - Commit T05 reçu : `4adf7c5a793b8beabf133c75a3af14aca3222d5e`
@@ -35,7 +37,7 @@ Preuves finales sur le delta complet :
 
 - tests radar : 14/14 PASS, dont panne du service d'autorisation refusée
   avant tout accès cache/fournisseur ;
-- tests radar + stratégie T05 : 23/23 PASS ;
+- tests radar + recherche/validation T05 : 26/26 PASS ;
 - gate Node finale : 1173 PASS, 1 SKIP PostgreSQL non configuré, 0 FAIL ;
 - Vitest : 47 fichiers, 523/523 PASS ;
 - ESLint ciblé : PASS ;
