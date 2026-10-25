@@ -462,3 +462,11 @@ Capacité OVH chiffrée sans mutation : `11,702,865,920` octets libres; pic cons
 - Preuves fraîches : adaptation 7/7, contrats connecteurs 39/39, contrats broker/live 61/61, Node global 1180 PASS/0 FAIL/1 SKIP PostgreSQL, Vitest 523/523, TypeScript, lint ciblé et build Next 184 pages PASS.
 - PostgreSQL natif reste `BLOCKED_NATIVE_POSTGRESQL` avant SQL (`shmget: No space left on device`; inspection SysV interdite). Aucun nettoyage IPC, appel fournisseur réel, ordre, migration distante ou déploiement.
 - GitNexus `UNKNOWN` : runner bloqué par cache npm root-owned (`EPERM`); aucun rebuild transversal. Rapport : `audits/midas-t01-day-trader-v2-20261025/REPORT.md`.
+
+## Jalon T01 — durcissement Zod et nouvelle candidate, 25 octobre 2026
+
+- Commit applicatif `9ed34672d001ad424bf6f2f8dc76597b778902b2` : Zod `4.6.6`, Undici `7.30.1`, limite pré-parse 65 536 octets et régression 5/5 sur tableaux invalides/dépassements/authentification.
+- Gates PASS : audits npm production et complet 0 vulnérabilité, TypeScript, 1 185 tests unitaires (+1 skip PostgreSQL), 523 Vitest, lint `src e2e`, build Node 24/Next 16.4.1 avec 184 pages, diff-check et recherche de secrets.
+- Image OVH isolée : `sha256:8001ce748b9cd99aaffb1c111402db086168ca788f587bba30d5073a759a6f96`; tar `15de443168583b646d8b0621edcdd8bb6d148279bb36df6f319d2dc790613dd3`; smoke healthy/HTTP 200 et Compose candidate/rollback en dry-run PASS.
+- Production inchangée : quatre services healthy sur l'ancienne image; `LIVE_TRADING_ENABLED=false`, décision `A`, NIYAMA `DENIED`; rollback `sha256:3226cbfff30847c18d5fff3305ea0e1f537bfe333c1e4b5c8ffd832875b06e16` présent.
+- **NO-GO déploiement** : lint global bloqué par quatre erreurs héritées hors réservation; E2E navigateur `NOT_RUN` sur sandbox IPC; MetaApi/Vantage post-réouverture Forex `NOT_TESTED`. Rapport : `audits/midas-t01-zod-hardening-20261025/REPORT.md`.

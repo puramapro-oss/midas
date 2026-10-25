@@ -1659,3 +1659,16 @@ de secrets, DNS et rotation dans les sections historiques ci-dessus.
 - [x] Vérifier 7/7 tests adaptation, 39/39 connecteurs, 61/61 contrats live ciblés, 1180 Node, 523 Vitest, TypeScript, lint et build 184 pages.
 - [ ] Qualifier le trigger T04 sur PostgreSQL natif isolé — bloqué par l'épuisement SysV de l'hôte avant exécution SQL.
 - [ ] Qualifier les fournisseurs réels/démo — autorisation et compte démo confirmé requis; aucun appel ou ordre réel dans ce lot.
+
+## T01 — durcissement Zod et candidate isolée, 25 octobre 2026
+
+- [x] Vérifier locks/propriétaires et réserver seulement les dépendances, la route profil, son test et le dossier d'audit.
+- [x] Épingler Zod corrigé `4.6.6`, éliminer l'avis Undici transitif et obtenir les audits npm production/complet à zéro vulnérabilité.
+- [x] Refuser avant JSON/Zod les corps supérieurs à 65 536 octets et couvrir tableaux invalides, streaming, Content-Length et auth-before-body (5/5).
+- [x] Qualifier TypeScript, tests unitaires/Vitest, lint produit, build Node 24, diff et secrets.
+- [x] Construire et charger sans déploiement l'image isolée `sha256:8001ce748b9cd99aaffb1c111402db086168ca788f587bba30d5073a759a6f96` sur `/srv/purama-data`; smoke et plans Compose candidate/rollback PASS.
+- [x] Préserver les quatre services, le rollback et les verrous `false/A/DENIED`; réserve `/` supérieure à 8 Gio après qualification.
+- [ ] Propriétaires des audits : libérer/corriger les quatre erreurs lint globales hors périmètre, puis rejouer la gate affectée.
+- [ ] Exécuter les E2E navigateur sur un hôte Playwright autorisant l'IPC; Chrome est arrêté avant page dans le sandbox actuel.
+- [ ] Après réouverture Forex, exécuter le contrôle MetaApi/Vantage strictement en lecture seule; aucun appel anticipé ni ordre réel.
+- [ ] Obtenir ensuite un ACK de déploiement distinct avec SHA/digest, quatre services, rollback et fenêtre UTC; aucun déploiement dans ce lot.
