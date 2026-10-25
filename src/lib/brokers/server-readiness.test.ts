@@ -82,6 +82,32 @@ test('MetaApi readiness rejects provisioning failures other than an explicit for
   assert.equal(result.reason, 'provider_rejected');
 });
 
+test('MetaApi readiness exposes provider throttling without retrying through Retry-After', async () => {
+  let calls = 0;
+  const throttledFetch = (): Promise<Response> => {
+    calls += 1;
+    return Promise.resolve(Response.json({}, { status: 429, headers: { 'Retry-After': '120' } }));
+  };
+  const result = await probeMetaApiReadonly(metaEnvironment, throttledFetch as typeof fetch);
+  assert.equal(result.status, 'down');
+  assert.equal(result.reason, 'provider_rate_limited');
+  assert.equal(result.httpStatus, 429);
+  assert.equal(calls, 1);
+});
+
+test('MetaApi readiness distinguishes a transport failure from a provider rejection', async () => {
+  let calls = 0;
+  const offlineFetch = (): Promise<Response> => {
+    calls += 1;
+    return Promise.reject(new TypeError('synthetic network failure'));
+  };
+  const result = await probeMetaApiReadonly(metaEnvironment, offlineFetch as typeof fetch);
+  assert.equal(result.status, 'down');
+  assert.equal(result.reason, 'provider_connection_failed');
+  assert.equal(result.httpStatus, 0);
+  assert.equal(calls, 1);
+});
+
 test('MetaApi readiness fails closed when live trading is enabled', async () => {
   const result = await probeMetaApiReadonly({ ...metaEnvironment, LIVE_TRADING_ENABLED: 'true' }, metaFetch as typeof fetch);
   assert.equal(result.status, 'down');

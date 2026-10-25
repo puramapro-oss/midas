@@ -16,7 +16,7 @@ export type ProviderProbe = Readonly<{
   latencyMs: number;
   checks: readonly string[];
   missing?: readonly string[];
-  reason?: 'configuration_missing' | 'invalid_configuration' | 'provider_rejected' | 'unsafe_permissions' | 'provider_disabled' | 'market_quote_unavailable' | 'market_quote_stale';
+  reason?: 'configuration_missing' | 'invalid_configuration' | 'provider_rejected' | 'provider_rate_limited' | 'provider_connection_failed' | 'unsafe_permissions' | 'provider_disabled' | 'market_quote_unavailable' | 'market_quote_stale';
   quoteObservedAt?: string;
   quoteMaxAgeMs?: number;
   failedCheck?: string;
@@ -74,6 +74,20 @@ function failed(startedAt: number, reason: ProviderProbe['reason'], extras: Part
     latencyMs: Date.now() - startedAt,
     checks: [], reason, ...extras,
   };
+}
+
+function metaApiFailureReason(error: unknown, failedCheck: string): ProviderProbe['reason'] {
+  if (failedCheck === 'eurusd_quote' && error instanceof BrokerStaleQuoteError) return 'market_quote_stale';
+  if (failedCheck === 'eurusd_quote' && error instanceof BrokerValidationError) return 'market_quote_unavailable';
+  if (error instanceof BrokerReadError) {
+    if (error.status === 429 || error.status === 418 || error.retryAfterMs !== undefined) {
+      return 'provider_rate_limited';
+    }
+    if (error.status === 0 && (error.state === 'unknown' || error.state === 'cancelled')) {
+      return 'provider_connection_failed';
+    }
+  }
+  return 'provider_rejected';
 }
 
 async function withTimeout<T>(operation: Promise<T>, timeoutMs: number): Promise<T> {
@@ -148,9 +162,7 @@ export async function probeMetaApiReadonly(
       permissions: { trading: 'unknown', funding: 'unknown', withdrawals: 'unknown' },
     };
   } catch (error) {
-    result = failed(startedAt, failedCheck === 'eurusd_quote' && error instanceof BrokerStaleQuoteError ?
-      'market_quote_stale' : failedCheck === 'eurusd_quote' && error instanceof BrokerValidationError ?
-      'market_quote_unavailable' : 'provider_rejected', { checks, failedCheck,
+    result = failed(startedAt, metaApiFailureReason(error, failedCheck), { checks, failedCheck,
       ...(error instanceof BrokerStaleQuoteError ? { quoteObservedAt: new Date(error.observedAt).toISOString(),
         quoteMaxAgeMs: error.maxAgeMs } : {}),
       ...(error instanceof BrokerReadError ? { httpStatus: error.status } : {}) });
