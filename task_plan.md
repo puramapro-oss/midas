@@ -1635,3 +1635,16 @@ de secrets, DNS et rotation dans les sections historiques ci-dessus.
 - [x] Vérifier 12/12 tests affectés, 351/351 Vitest, TypeScript, lint global, build 184 pages et diff-check.
 - [x] Vérifier l'absence de réseau, ordre, secret, permission, consentement, plafond, protection et exécution réelle.
  - [x] Intégrer le commit final T05 sous réservation explicite — reçu exactement par T1/FINAL16 le 25 octobre 2026.
+
+## T01 — complément radar momentum indépendant, 25 octobre 2026
+
+- [x] Vérifier les réservations, handoffs T05/T08 et l'absence d'intégration MomentumRadar nommée.
+- [x] Réutiliser les composants momentum, régimes, contrats OSIRIS et cache existants sans les modifier.
+- [x] Recevoir uniquement le commit T05 libéré `4adf7c5`; exclure `598822c` non libéré.
+- [x] Définir une formule indépendante versionnée, benchmark/fenêtres/poids explicites et devise de base.
+- [x] Refuser droits/fraîcheur/prix ajustés/FX/historique/cutoff invalides sans valeur de secours.
+- [x] Ajouter rangs pays/secteurs/industries/actions, rotation, filtres et watchlist hors cache partagé.
+- [x] Imposer désactivation par défaut, autorisation serveur, scopes isolés, single-flight et budget de chargements.
+- [x] Prouver absence de fuite temporelle, égalités, historique court, non-fini, trous, FX, cache, permissions et absence d'autorité d'ordre.
+- [ ] Brancher une UI et un flux réel — bloqué jusqu'à dataset actions et licence/redistribution/classification point-in-time explicitement autorisés.
+- [ ] Intégrer MomentumRadar.fr — bloqué jusqu'à API documentée et autorisation écrite couvrant l'usage ; aucun scraping ou abonnement autorisé.

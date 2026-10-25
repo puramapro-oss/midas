@@ -440,3 +440,14 @@ Capacité OVH chiffrée sans mutation : `11,702,865,920` octets libres; pic cons
 - GitNexus reste `UNKNOWN` pour incompatibilité index 43 / moteur 42; recherche textuelle bornée aux modules et tests T05. Aucun rebuild partagé.
 - Paper/PGlite 49/49 et Node global historique 1046 PASS, 2 FAIL hérités, 1 SKIP non rejoués : périmètres inchangés.
 - Aucun ordre, réseau fournisseur, permission, consentement, plafond, protection, secret, production, migration, push ou déploiement.
+
+## Jalon T01 — radar momentum comparatif indépendant, 25 octobre 2026
+
+- Demande complémentaire reçue après lecture de `MIDAS_AJOUT_RADAR_MOMENTUM_20261025.md`; aucun accès ou extraction MomentumRadar.fr autorisé.
+- Existant réutilisé sans duplication : stratégie et indicateurs momentum, régimes de marché, droits OSIRIS, pont T08 `94ef3fd` et single-flight MIDAS.
+- Commit T05 libéré `4adf7c5` reçu sous `fb6de95`; commit ultérieur `598822c` exclu faute de libération centrale.
+- Ajout borné : calcul relatif versionné, hiérarchie pays/secteur/industrie/action, rangs/rotation, filtres/watchlist, cutoff anti-fuite, FX, fraîcheur, cache et autorisation serveur fail-closed. Fonction désactivée par défaut, analyse uniquement, zéro intention d'ordre.
+- Gates finales : radar 14/14, radar+T05 23/23, Node 1173 PASS/1 SKIP PostgreSQL/0 FAIL, Vitest 523/523, TypeScript, lint ciblé, build 184/184 pages et diff-check PASS. Lint global bloqué uniquement par quatre fichiers d'audit hérités hors réservation.
+- GitNexus `UNKNOWN` : impact demandé mais index partagé format 43 incompatible avec moteur local format 42 ; aucun rebuild transversal.
+- Fournisseur et UI live `BLOCKED_EXTERNAL_DATA_RIGHTS`; aucune donnée actions autorisée n'a été fournie et MetaApi/Kraken ne sont pas présumés couvrir ce besoin.
+- Dossier : `audits/midas-t01-momentum-radar-20261025/REPORT.md`; méthode : `docs/MOMENTUM-RADAR.md`.
