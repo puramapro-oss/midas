@@ -103,11 +103,16 @@ test.describe('M4 — API données marché (providers indisponibles dans la rece
     await expectUnavailablePrices(res);
   });
 
-  test('GET /api/market/pairs → 200 avec paires Binance statiques', async ({ request }) => {
+  test('GET /api/market/pairs → 200 avec catalogue Kraken non exécutable', async ({ request }) => {
     const res = await request.get('/api/market/pairs');
     expect(res.status()).toBe(200);
     const body = await res.json();
-    expect(body.pairs.binance).toContain('BTC/USDT');
+    expect(body).toMatchObject({
+      source: 'static_catalog',
+      availability: 'UNVERIFIED',
+      executable: false,
+    });
+    expect(body.pairs.kraken).toContain('BTC/USDT');
   });
 
   test('GET /api/market/candles sans paramètre pair → 400', async ({ request }) => {

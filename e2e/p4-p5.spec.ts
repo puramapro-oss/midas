@@ -50,7 +50,7 @@ test.describe('P4 — FAQ Page', () => {
 });
 
 test.describe('P4 — API Routes', () => {
-  test('POST /api/contact explicitly fails when the local database is unavailable', async ({ request }) => {
+  test('POST /api/contact fails closed when the isolated rate limiter is unavailable', async ({ request }) => {
     const res = await request.post('/api/contact', {
       data: {
         name: 'Test User',
@@ -59,16 +59,16 @@ test.describe('P4 — API Routes', () => {
         message: 'Ceci est un message de test.',
       },
     });
-    expect(res.status()).toBe(500);
-    expect(await res.json()).toEqual({ error: "Impossible d'envoyer le message. Réessaie dans quelques instants." });
+    expect(res.status()).toBe(429);
+    expect(await res.json()).toEqual({ error: 'Trop de messages envoyés, réessaie plus tard.' });
   });
 
-  test('POST /api/contact with invalid data returns 400', async ({ request }) => {
+  test('POST /api/contact rejects before validation when the isolated rate limiter is unavailable', async ({ request }) => {
     const res = await request.post('/api/contact', {
       data: { name: '' },
     });
-    expect(res.status()).toBe(400);
-    expect(await res.json()).toEqual({ error: 'Le nom est requis' });
+    expect(res.status()).toBe(429);
+    expect(await res.json()).toEqual({ error: 'Trop de messages envoyés, réessaie plus tard.' });
   });
 
   test('GET /api/faq explicitly fails when the local database is unavailable', async ({ request }) => {

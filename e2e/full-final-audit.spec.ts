@@ -241,7 +241,11 @@ test.describe('API routes', () => {
     const response = await request.get('/api/status');
     expect(response.status()).toBe(200);
     const json = await response.json();
-    expect(json).toMatchObject({ status: 'degraded', app: 'midas', services: { public_market_data: 'degraded' } });
+    expect(json).toMatchObject({
+      status: 'degraded',
+      app: 'midas',
+      services: { kraken_public_market_data: 'degraded', binance: 'disabled' },
+    });
   });
 
   test('/api/chat requires auth (401)', async ({ request }) => {
