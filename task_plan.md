@@ -1582,3 +1582,15 @@ de secrets, DNS et rotation dans les sections historiques ci-dessus.
 - [ ] Figer le candidat et son digest; accepter l'enveloppe build mesurée ou la remplacer par une mesure du candidat exact.
 - [ ] Décider au niveau FINAL16 si la marge formelle suffit ou si une contingence additionnelle de 2 Gio est exigée; dans ce cas libérer exactement `1,415,316,393` octets ou étendre le stockage, de préférence d'au moins 4 Gio.
 - [ ] Obtenir les allowlists exactes MIDAS, SUTRA et autres propriétaires avant toute suppression ciblée de cache ou d'image.
+
+## T04 — machine d'etats de l'execution, 25 octobre 2026
+
+- [x] Reprendre la base T01, les handoffs, reservations, preuves et implementations existantes sans rejouer le travail valide.
+- [x] Auditer le cycle signal, admission, risque, preparation durable, soumission unique, accuse, remplissage partiel, rejet, expiration, annulation et reconciliation.
+- [x] Auditer simulation par defaut, activation separee, arrets, limites, exposition, perte, levier, solde, fraicheur et refus ferme.
+- [x] Reproduire la regression d'etat `submitted/unknown -> prepared` autorisee par le ledger existant.
+- [x] Ajouter une garde additive de table imposant le graphe explicite et l'immutabilite des etats terminaux.
+- [x] Verifier le contrat de migration 3/3, live-execution 306/306, Vitest complet 510/510, TypeScript, lint cible, build 184 pages, NIYAMA et diff-check.
+- [x] Confirmer zero ordre financier, zero requete fournisseur, zero secret lu/modifie, zero migration distante et aucun contournement VAJRA/NIYAMA.
+- [ ] Executer le nouveau trigger sur PostgreSQL 15 natif : `BLOCKED_NATIVE_POSTGRESQL`, epuisement SysV de l'hote avant chargement SQL; responsable hote puis T01/FINAL16.
+- [ ] Integrer/deployer : reserve a T01/FINAL16 apres qualification PostgreSQL et ACK explicite.

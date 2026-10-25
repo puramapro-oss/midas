@@ -398,3 +398,12 @@ Clôture globale **BLOCKED** : T04 a un SHA local `4b2cede` ultérieur au SHA of
 ## MIDAS-T1-OVH-CAPACITY-CLOSURE-20261020 — 2026-10-20
 
 Capacité OVH chiffrée sans mutation : `11,702,865,920` octets libres; pic conservateur `2,380,764,073` (pipeline mesuré `2,300,588,032` + backup `1,495,977` + rollback writable `36,864` + logs bornés `78,643,200`); réserve d'exploitation `8,589,934,592`. Besoin total `10,970,698,665`, marge finale `732,167,255`: **PASS_CAPACITY_ENVELOPE**, zéro octet supplémentaire requis pour le seuil formel. Les quatre services restent healthy/restart0 et les images production/rollback sont protégées. **BLOCKED_FINAL_CANDIDATE** : SHA/digest final non figés; aucune suppression, construction ou mise en production. Pour une contingence additionnelle de 2 Gio, manque exact `1,415,316,393` octets; extension >=4 Gio préférable aux caches multi-propriétaires. Preuves : `audits/midas-t1-ovh-capacity-closure-20261020/`.
+
+## Jalon T04 — machine d'etats du ledger d'execution — 2026-10-25
+
+- Base T01 `e020582db6a4157cef0d1320df4e2401bcd36199`, worktree et reservation T04 dedies; aucun fichier reserve par un autre agent modifie.
+- Defaut prouve : le ledger acceptait `submitted/unknown -> prepared`; une preuve de soumission pouvait donc regresser. Correction additive au niveau table par trigger, sans changement de chemin d'ordre, consentement, limite, protection, permission ou activation reelle.
+- Preuves fraiches : contrat migration 3/3, live-execution 306/306, Vitest complet 510/510, TypeScript, lint cible, build Node 24/Next 16.4.1 (184 pages), NIYAMA et diff-check PASS. Zero ordre, zero requete fournisseur, zero migration distante.
+- Limites heritees non masquees : lint global trois `max-lines`; audit npm six vulnerabilites sans correctif compatible.
+- `BLOCKED_NATIVE_POSTGRESQL` : l'hote refuse le demarrage du cluster jetable par epuisement SysV avant toute execution SQL. T01/FINAL16 doit rejouer `audits/midas-t04-execution-engine-20261025/state-machine-qualification.py` sur PostgreSQL 15 jetable avant integration/deploiement.
+- Dossier : `audits/midas-t04-execution-engine-20261025/README.md`. Handoff T01 et SHA seront ajoutes apres le commit produit.
