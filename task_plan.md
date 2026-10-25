@@ -1669,6 +1669,6 @@ de secrets, DNS et rotation dans les sections historiques ci-dessus.
 - [x] Construire et charger sans déploiement l'image isolée `sha256:8001ce748b9cd99aaffb1c111402db086168ca788f587bba30d5073a759a6f96` sur `/srv/purama-data`; smoke et plans Compose candidate/rollback PASS.
 - [x] Préserver les quatre services, le rollback et les verrous `false/A/DENIED`; réserve `/` supérieure à 8 Gio après qualification.
 - [ ] Propriétaires des audits : libérer/corriger les quatre erreurs lint globales hors périmètre, puis rejouer la gate affectée.
-- [ ] Exécuter les E2E navigateur sur un hôte Playwright autorisant l'IPC; Chrome est arrêté avant page dans le sandbox actuel.
+- [x] Exécuter les E2E navigateur sur un hôte isolé autorisé : Chrome+WebKit, 500 PASS/492 skips conditionnels/0 échec.
 - [ ] Après réouverture Forex, exécuter le contrôle MetaApi/Vantage strictement en lecture seule; aucun appel anticipé ni ordre réel.
 - [ ] Obtenir ensuite un ACK de déploiement distinct avec SHA/digest, quatre services, rollback et fenêtre UTC; aucun déploiement dans ce lot.

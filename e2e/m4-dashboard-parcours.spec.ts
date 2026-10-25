@@ -41,12 +41,11 @@ test.describe('M4 — Onboarding → compte simulé → dashboard (contrat auth)
     });
   }
 
-  test('settings/exchanges est neutralisé (NIYAMA) vers /dashboard/help, qui redemande l\'auth', async ({ page }) => {
-    // EDUCATION_ONLY_PAGE_PREFIXES redirige d'abord vers /dashboard/help (1er
-    // hop, indépendant de l'auth) — mais /dashboard/help est lui-même une page
-    // protégée, donc la chaîne complète non-authentifiée finit sur /login.
+  test('settings/exchanges exige d\'abord une session sans exposer la page neutralisée', async ({ page }) => {
+    // La barrière d'authentification s'exécute avant toute neutralisation
+    // fonctionnelle : un visiteur anonyme conserve la destination originale.
     await page.goto('/dashboard/settings/exchanges');
-    await expect(page).toHaveURL(/\/login\?next=.*dashboard.*help/);
+    await expect(page).toHaveURL(/\/login\?next=.*dashboard.*settings.*exchanges/);
   });
 });
 

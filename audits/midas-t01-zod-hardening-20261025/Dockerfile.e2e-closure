@@ -1,0 +1,55 @@
+# syntax=docker/dockerfile:1.7
+FROM node:24-bookworm AS test
+
+WORKDIR /workspace/source
+
+COPY source/package.json source/package-lock.json ./
+COPY source/vendor/purama-smarana-0.1.0.tgz ./vendor/purama-smarana-0.1.0.tgz
+COPY packages /workspace/packages
+
+RUN --mount=type=cache,target=/root/.npm,sharing=locked npm ci
+RUN npx playwright install --with-deps chromium webkit
+
+COPY source/ ./
+COPY e2e-overlay/ ./
+
+# Build and exercise only the candidate plus the four bounded E2E-harness
+# corrections. This does not export or replace the production image.
+RUN node tests/midasquota/local-runtime.mjs build
+ENV CI=1
+RUN --network=none <<'SHELL'
+node --input-type=module <<'NODE'
+import { execFileSync, spawn } from 'node:child_process';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+const directory = mkdtempSync(join(tmpdir(), 'midas-e2e-tls-'));
+try {
+  const keyPath = join(directory, 'key.pem');
+  const certPath = join(directory, 'cert.pem');
+  const configPath = join(directory, 'openssl.cnf');
+  writeFileSync(configPath, '[req]\ndistinguished_name=dn\n[dn]\n[local_test]\nsubjectAltName=IP:127.0.0.1\nbasicConstraints=critical,CA:TRUE\n');
+  execFileSync('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes',
+    '-keyout', keyPath, '-out', certPath, '-days', '1', '-subj', '/CN=127.0.0.1',
+    '-config', configPath, '-extensions', 'local_test'], { stdio: ['ignore', 'ignore', 'ignore'] });
+  process.env.MIDAS_SYNTHETIC_TLS_FIXTURE = JSON.stringify({
+    key: readFileSync(keyPath, 'utf8'), cert: readFileSync(certPath, 'utf8'),
+  });
+  const child = spawn('./node_modules/.bin/playwright', ['test', '--reporter=list'], {
+    stdio: 'inherit', env: process.env,
+  });
+  const code = await new Promise((resolve, reject) => {
+    child.once('error', reject);
+    child.once('exit', value => resolve(value ?? 1));
+  });
+  process.exitCode = code;
+} finally {
+  delete process.env.MIDAS_SYNTHETIC_TLS_FIXTURE;
+  rmSync(directory, { recursive: true, force: true });
+}
+NODE
+SHELL
+
+FROM scratch AS receipt
+COPY --from=test /workspace/source/package.json /receipt/package.json

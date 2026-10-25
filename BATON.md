@@ -470,3 +470,11 @@ Capacité OVH chiffrée sans mutation : `11,702,865,920` octets libres; pic cons
 - Image OVH isolée : `sha256:8001ce748b9cd99aaffb1c111402db086168ca788f587bba30d5073a759a6f96`; tar `15de443168583b646d8b0621edcdd8bb6d148279bb36df6f319d2dc790613dd3`; smoke healthy/HTTP 200 et Compose candidate/rollback en dry-run PASS.
 - Production inchangée : quatre services healthy sur l'ancienne image; `LIVE_TRADING_ENABLED=false`, décision `A`, NIYAMA `DENIED`; rollback `sha256:3226cbfff30847c18d5fff3305ea0e1f537bfe333c1e4b5c8ffd832875b06e16` présent.
 - **NO-GO déploiement** : lint global bloqué par quatre erreurs héritées hors réservation; E2E navigateur `NOT_RUN` sur sandbox IPC; MetaApi/Vantage post-réouverture Forex `NOT_TESTED`. Rapport : `audits/midas-t01-zod-hardening-20261025/REPORT.md`.
+
+## Jalon T01 — clôture E2E candidate Zod, 25 octobre 2026
+
+- Candidate applicative et image `9ed34672` conservées sans reconstruction.
+- Quatre divergences E2E corrigées uniquement dans le harnais/les attentes : origine HTTPS, CTA courant et ordre auth; aucun symbole produit modifié.
+- Preuves fraîches : runtime 11/11, lint ciblé PASS, Playwright isolé OVH Chrome+WebKit 500 PASS/492 skips conditionnels/0 échec en 6,1 min.
+- Quatre services production healthy/restart0, ancienne image inchangée; gardes `LIVE=false`, `D2=A`, `NIYAMA=DENIED`; rollback présent.
+- NO-GO maintenu : quatre erreurs lint hors propriété attendent des commits propriétaires rescéllés; contrôle MetaApi/Vantage post-réouverture Forex encore temporellement `NOT_TESTED`; aucun appel fournisseur, ordre ou déploiement.

@@ -35,7 +35,7 @@ test.describe('Landing page (NIYAMA D2=A)', () => {
   });
 
   test('CTA register + lien disclaimer existent', async ({ page }) => {
-    await expect(page.getByRole('link', { name: /Accéder à l’espace éducatif/ })).toBeVisible();
+    await expect(page.getByRole('link', { name: /Créer un compte éducatif/ })).toBeVisible();
     await expect(page.getByRole('link', { name: /Lire l’avertissement/ })).toBeVisible();
   });
 

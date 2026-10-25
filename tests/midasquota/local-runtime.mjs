@@ -14,6 +14,7 @@ export function localRuntimeEnvironment(parent = process.env, mode = 'start') {
     MIDAS_STAGING_HTTP: '1',
     MIDAS_LOCAL_BUILD_IPC: mode === 'build' ? '1' : mode === 'dev' ? 'dev' : '0',
     NODE_OPTIONS: `--require ${JSON.stringify(path.join(root, 'tests/midasquota/build-guard.cjs'))}`,
+    SITE_URL: 'https://127.0.0.1:4612',
     NEXT_PUBLIC_SUPABASE_URL: 'http://127.0.0.1:4643',
     NEXT_PUBLIC_SUPABASE_ANON_KEY: 'local-proof-synthetic-anon-not-a-credential',
     SUPABASE_SERVICE_ROLE_KEY: 'local-proof-synthetic-service-not-a-credential',
