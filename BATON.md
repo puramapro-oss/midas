@@ -416,3 +416,18 @@ Capacité OVH chiffrée sans mutation : `11,702,865,920` octets libres; pic cons
 - Aucun fichier `.env` lu ou modifié, aucun secret affiché, aucun appel fournisseur et aucun déploiement. Les tests emploient uniquement des doubles synthétiques.
 - Gates locales : tests connecteurs Node 59/59 et Vitest ciblés 27/27, suite Vitest 515/515, TypeScript PASS, build Next/Webpack 184 pages PASS, NIYAMA PASS et lint ciblé PASS. La gate Node globale reste 1096 PASS / 1 FAIL / 1 SKIP à cause de la dépendance héritée absente `@purama/entraide`; le lint global reste bloqué par trois scripts d'audit T1 hérités au-dessus de `max-lines`. `npm audit --omit=dev` reste FAIL sur 5 vulnérabilités high héritées via `ccxt/undici` et `SMARANA/OpenAI/Anthropic/zod`, sans correctif publié par npm au moment du contrôle.
 - Handoff T01/FINAL16 : `audits/midas-t02-connectors-final-20261025/HANDOFF-T01-FINAL16.md`.
+
+- Contre-audit T1 corrigé dans le seul namespace T04 : déduplication sensible à la polarité, au risque et à toute la provenance ; `blocking` obligatoire ; métadonnées OSIRIS de cycle de vie/droits/confiance conservées ; synthétique/incomplet/expiré inutilisable et `HOLD`.
+- BEA reste le calendrier macro officiel déjà validé et injecté sans duplication de l'adaptateur T1. CoinMarketCal 403 est `BLOCKED_EXTERNAL_ENTITLEMENT` et non retryable ; aucun contournement. Aucun fallback crypto commercial n'est autorisé sans droit contractuel de redistribution démontré.
+- Preuves fraîches sur le diff final : T04 16/16, régression bornée 117/117, compatibilité T02→T04 TypeScript PASS, lint T04 PASS, typecheck global PASS, build Next/Turbopack PASS (184 pages), diff-check PASS.
+- Le défaut Redis initial venait de l'absence de dépendances dans le worktree ; avec l'arbre T1 déclaré, les gates globales passent. Aucun fichier Redis, retry, ordre, limite, consentement, secret, provider, runtime ou déploiement modifié.
+- GitNexus frais reste `GRAPH_POISONED` (10 fichiers/22 symboles mais collision vers 829 flux, contexte incohérent et FTS UTF-8 en échec) ; recoupement textuel exact limité au namespace/tests T04.
+- État : `PASS_LOCAL_T04`, `PASS_GLOBAL_BUILD`, `BLOCKED_T1_INTEGRATION`, `BLOCKED_EXTERNAL_ENTITLEMENT`, `GRAPH_POISONED`.
+
+## Jalon T08 — pont OSIRIS historique vers MIDAS — 2026-10-25
+
+- Pont pur `osiris.world-history/1` → `midas.osiris-history-bridge/1` ajouté sans modifier OSIRIS : sources publiques HTTPS seulement, licences/droits explicites, digest/version, dates zonées, cutoff triple (`validTime`, `publishedAt`, `availableAt`), révisions et déduplication traçables.
+- Faits, reconstructions, prédictions et simulations restent séparés. Trou de données, fraîcheur absente/périmée, preuve synthétique, droits ou vérification insuffisants produisent `HOLD`. Sortie toujours non exécutable, zéro intention d'ordre.
+- Tests pont 7/7 et namespace mondial 23/23 PASS ; TypeScript global, lint global (0 erreur) et build Next 184 pages PASS sous Node 26. Régression bornée 122/123 : l'unique échec sentiment est reproduit sur le parent propre et reste hors lot.
+- Limites : sources/licences réelles, digest de contenu, runtime/persistance et E2E intégré restent à vérifier par OSIRIS/T01 ; compatibilité Node 24 non rejouée. Audit dépendances partagé : 5 high/1 moderate préexistants sans correctif automatique. GitNexus partagé incompatible stockage 43/moteur 42, portée graphe `UNKNOWN`.
+- Preuves et contrat : `audits/midas-t08-osiris-history-bridge-20261025/`. Aucun accès privé, caméra, renseignement militaire sensible, surveillance de personnes, secret, ordre ou déploiement.

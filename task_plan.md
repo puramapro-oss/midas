@@ -1606,3 +1606,24 @@ de secrets, DNS et rotation dans les sections historiques ci-dessus.
 - [ ] T01/FINAL16 : intégrer le commit T02 après revue du contrat et qualifier les permissions réelles en lecture seule dans une fenêtre explicitement autorisée; aucun appel réel n'a été effectué par T02.
 - [ ] Propriétaire environnement/dépendances : restaurer le paquet workspace `@purama/entraide` pour la gate Node globale et traiter les trois scripts d'audit T1 hors limite lint sans réécrire les preuves scellées.
 - [ ] Propriétaire dépendances/FINAL16 : traiter ou accepter explicitement les avis high hérités `ccxt/undici` et `SMARANA/OpenAI/Anthropic/zod`; `npm audit` ne propose actuellement aucun correctif.
+
+- [x] Résoudre les cinq écarts du contre-audit T1 sans modifier T02, T09, les agents ou les adaptateurs runtime.
+- [x] Préserver tout le contrat OSIRIS T02 et refuser `blocking` ambigu, droits non vérifiés, données synthétiques, incomplètes ou expirées.
+- [x] Garantir données manquantes/périmées/inutilisables = `HOLD`, `orderIntentCount: 0`, `executable: false`.
+- [x] Réutiliser BEA par le port d'injection existant, sans dupliquer l'adaptateur T1.
+- [x] Documenter CoinMarketCal 403 comme non retryable et les limites de licence des candidats crypto, sans sonde ni contournement.
+- [x] Valider T04 16/16, régression bornée 117/117, compatibilité T02, lint, TypeScript global et build 184 pages.
+- [ ] T1 doit adopter le contrat dans le runtime et établir un droit fournisseur explicite avant tout calendrier crypto commercial.
+- [ ] Certification graphe : `GRAPH_POISONED`, collisions sur 829 flux et FTS UTF-8 en échec malgré appelants textuels bornés à T04.
+
+## T08 — interface OSIRIS historique vers MIDAS (2026-10-25)
+
+- [x] Vérifier le contrat OSIRIS T03 et conserver OSIRIS en lecture seule.
+- [x] Valider provenance, licence, droits, digest/version, horodatage zoné, cutoff, fraîcheur, trous, révisions et déduplication.
+- [x] Séparer strictement fait observé, reconstruction, prédiction et simulation ; imposer `HOLD` aux preuves non factuelles ou incomplètes.
+- [x] Exclure les sources privées, caméras, données militaires sensibles et surveillance de personnes par contrat public fermé.
+- [x] Prouver l'absence de fuite temporelle et d'autorité financière : 7/7 tests pont, 23/23 namespace mondial, zéro intention d'ordre.
+- [x] Valider TypeScript global, lint global (0 erreur), build 184 pages et diff-check localement.
+- [x] Documenter contrat, preuves, limites et handoff T01.
+- [ ] T01 doit intégrer au runtime, persister les traces et rejouer sous Node 24 un E2E avec un lot OSIRIS public autorisé.
+- [ ] Propriétaires partagés : qualifier l'échec sentiment hérité, les advisories npm et l'index GitNexus incompatible.

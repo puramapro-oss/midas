@@ -312,4 +312,5 @@ export function compileWorldIntelligence(input: WorldIntelligenceInput): WorldIn
 
 export type { EvidencePolarity };
 export { adaptOsirisObservation } from './osiris-boundary.ts';
+export { adaptOsirisHistoryForMidas } from './osiris-history-boundary.ts';
 export { detectWorldContradictions } from './world-contradictions.ts';
