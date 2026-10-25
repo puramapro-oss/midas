@@ -5,6 +5,55 @@ import { NextRequest, NextResponse } from 'next/server';
 import { createServiceClient } from '@/lib/supabase/server';
 import { z } from 'zod';
 
+const MAX_PROFILE_REQUEST_BYTES = 64 * 1024;
+
+class ProfilePayloadTooLargeError extends Error {}
+class ProfileInvalidJsonError extends Error {}
+
+async function readBoundedJson(req: NextRequest): Promise<unknown> {
+  const contentLength = req.headers.get('content-length');
+  if (contentLength !== null) {
+    if (!/^\d+$/.test(contentLength)) {
+      throw new ProfileInvalidJsonError();
+    }
+    if (Number(contentLength) > MAX_PROFILE_REQUEST_BYTES) {
+      throw new ProfilePayloadTooLargeError();
+    }
+  }
+
+  if (!req.body) {
+    throw new ProfileInvalidJsonError();
+  }
+
+  const reader = req.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let byteLength = 0;
+
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    byteLength += value.byteLength;
+    if (byteLength > MAX_PROFILE_REQUEST_BYTES) {
+      await reader.cancel();
+      throw new ProfilePayloadTooLargeError();
+    }
+    chunks.push(value);
+  }
+
+  const payload = new Uint8Array(byteLength);
+  let offset = 0;
+  for (const chunk of chunks) {
+    payload.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+
+  try {
+    return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(payload));
+  } catch {
+    throw new ProfileInvalidJsonError();
+  }
+}
+
 const updateProfileSchema = z.object({
   skillsOffered: z.array(z.string()).max(10),
   skillsNeeded: z.array(z.string()).max(10),
@@ -63,8 +112,6 @@ export async function GET() {
 export async function PUT(req: NextRequest) {
   try {
     const supabase = await createServiceClient();
-    const body = await req.json();
-    const validated = updateProfileSchema.parse(body);
 
     const {
       data: { user },
@@ -74,6 +121,9 @@ export async function PUT(req: NextRequest) {
     if (authError || !user) {
       return NextResponse.json({ error: 'Non authentifié' }, { status: 401 });
     }
+
+    const body = await readBoundedJson(req);
+    const validated = updateProfileSchema.parse(body);
 
     // Upsert profil (INSERT si pas de profil, UPDATE sinon)
     const { error: upsertError } = await supabase
@@ -96,8 +146,14 @@ export async function PUT(req: NextRequest) {
 
     return NextResponse.json({ success: true }, { status: 200 });
   } catch (error) {
+    if (error instanceof ProfilePayloadTooLargeError) {
+      return NextResponse.json({ error: 'Requête trop volumineuse' }, { status: 413 });
+    }
     if (error instanceof z.ZodError) {
       return NextResponse.json({ error: error.issues }, { status: 400 });
+    }
+    if (error instanceof ProfileInvalidJsonError) {
+      return NextResponse.json({ error: 'Corps JSON invalide' }, { status: 400 });
     }
     console.error('[PUT /api/entraide/profil]', error);
     return NextResponse.json(
