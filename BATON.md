@@ -454,6 +454,7 @@ Capacité OVH chiffrée sans mutation : `11,702,865,920` octets libres; pic cons
 
 ## Jalon T01 — adaptation Day Trader v2 sans doublon, 25 octobre 2026
 
+- Commit produit : `3f49085de9c0d80ca1a537ce8681fff59781b3e7`.
 - Pack amont `3d0f4ef6986f4984b7c6bd46f7ff4f87744c3abd` et handoff relus; les 315 tests amont sont conservés comme preuve amont, non comme preuve MIDAS et n'ont pas été rejoués.
 - Périmètre libre ajouté : analyse ORB haussière pure sur bougie clôturée, données contiguës/fraîches et état marché explicite; sortie toujours `analysis_only=true` et `order_authorized=false`.
 - Réutilisation sans changement : bougies MIDAS, sizing/Kelly, coûts, SHIELD, sorties, alertes/news, Vantage MT4/MetaApi et Kraken. Radar momentum préservé; aucun broker, fournisseur ou chemin d'ordre ajouté.

@@ -4,6 +4,8 @@ Date: 2026-10-25
 
 Base SHA: `2440d6d882a8a8980f3ef426be3af523cbe524ed`
 
+Product commit: `3f49085de9c0d80ca1a537ce8681fff59781b3e7`
+
 Upstream pack reference: `3d0f4ef6986f4984b7c6bd46f7ff4f87744c3abd`
 
 ## Disposition

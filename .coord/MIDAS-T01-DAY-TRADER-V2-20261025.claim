@@ -1,6 +1,7 @@
 owner: T01/FINAL16
 date: 2026-10-25
-status: ACTIVE
+status: RELEASED
+product_commit: 3f49085de9c0d80ca1a537ce8681fff59781b3e7
 scope:
   - src/lib/trading/day-trader-v2.ts
   - src/lib/trading/day-trader-v2.test.ts
