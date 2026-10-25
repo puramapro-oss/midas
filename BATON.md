@@ -407,3 +407,12 @@ Capacité OVH chiffrée sans mutation : `11,702,865,920` octets libres; pic cons
 - Limites heritees non masquees : lint global trois `max-lines`; audit npm six vulnerabilites sans correctif compatible.
 - `BLOCKED_NATIVE_POSTGRESQL` : l'hote refuse le demarrage du cluster jetable par epuisement SysV avant toute execution SQL. T01/FINAL16 doit rejouer `audits/midas-t04-execution-engine-20261025/state-machine-qualification.py` sur PostgreSQL 15 jetable avant integration/deploiement.
 - Dossier : `audits/midas-t04-execution-engine-20261025/README.md`. Handoff T01 et SHA seront ajoutes apres le commit produit.
+
+## Jalon T02 — connecteurs MIDAS lecture seule, 25 octobre 2026
+
+- Vantage mainnet est verrouillé sur MetaApi MT4, identité `MIDAS-Vantage-MT4-RO` et serveur `VantageMarkets-Live 6`; MT5 et les identités divergentes sont refusés avant validation.
+- L'historique MetaApi est paginé et borné; toute ligne hors fenêtre demandée est refusée.
+- Le nouvel adaptateur privé Kraken ne présente que des lectures : positions spot, ordres ouverts/clos, historique et précision de symbole. Il réutilise timeout, retry/backoff, rate limit et circuit breaker existants, sans ordre, dépôt, retrait ni transfert.
+- Aucun fichier `.env` lu ou modifié, aucun secret affiché, aucun appel fournisseur et aucun déploiement. Les tests emploient uniquement des doubles synthétiques.
+- Gates locales : tests connecteurs Node 59/59 et Vitest ciblés 27/27, suite Vitest 515/515, TypeScript PASS, build Next/Webpack 184 pages PASS, NIYAMA PASS et lint ciblé PASS. La gate Node globale reste 1096 PASS / 1 FAIL / 1 SKIP à cause de la dépendance héritée absente `@purama/entraide`; le lint global reste bloqué par trois scripts d'audit T1 hérités au-dessus de `max-lines`. `npm audit --omit=dev` reste FAIL sur 5 vulnérabilités high héritées via `ccxt/undici` et `SMARANA/OpenAI/Anthropic/zod`, sans correctif publié par npm au moment du contrôle.
+- Handoff T01/FINAL16 : `audits/midas-t02-connectors-final-20261025/HANDOFF-T01-FINAL16.md`.

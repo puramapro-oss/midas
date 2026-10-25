@@ -5,7 +5,7 @@ import { brokerConnectionSchema, validateBrokerConnection } from './connection-v
 const input = { provider: 'metaapi', environment: 'mainnet_readonly', platform: 'mt4', label: 'Scoped reader',
   accountId: 'synthetic-account', token: 'T'.repeat(3000), region: 'london' };
 const account = { equity: 1000, balance: 950, margin: 0, freeMargin: 1000, currency: 'USD',
-  platform: 'mt4', type: 'ACCOUNT_TRADE_MODE_REAL' };
+  server: 'VantageMarkets-Live 6', platform: 'mt4', type: 'ACCOUNT_TRADE_MODE_REAL' };
 
 function scenario(body: unknown = account, managementStatus = 403, accountStatus = 200) {
   const calls: string[] = [];
@@ -53,6 +53,8 @@ describe('MetaApi scoped client token', () => {
   for (const [name, body] of [
     ['missing platform', { ...account, platform: undefined }],
     ['wrong platform', { ...account, platform: 'mt5' }],
+    ['wrong server', { ...account, server: 'VantageMarkets-Demo' }],
+    ['missing server', { ...account, server: undefined }],
     ['wrong account type', { ...account, type: 'ACCOUNT_TRADE_MODE_DEMO' }],
     ['missing type', { ...account, type: undefined }],
     ['malformed account', { ...account, equity: '1000' }],

@@ -1594,3 +1594,15 @@ de secrets, DNS et rotation dans les sections historiques ci-dessus.
 - [x] Confirmer zero ordre financier, zero requete fournisseur, zero secret lu/modifie, zero migration distante et aucun contournement VAJRA/NIYAMA.
 - [ ] Executer le nouveau trigger sur PostgreSQL 15 natif : `BLOCKED_NATIVE_POSTGRESQL`, epuisement SysV de l'hote avant chargement SQL; responsable hote puis T01/FINAL16.
 - [ ] Integrer/deployer : reserve a T01/FINAL16 apres qualification PostgreSQL et ACK explicite.
+
+## T02 — finalisation connecteurs lecture seule, 25 octobre 2026
+
+- [x] Verrouiller le parcours Vantage réel sur MT4, `VantageMarkets-Live 6` et l'identité MetaApi canonique, avec refus MT5 et mismatch.
+- [x] Ajouter pagination et validation de fenêtre à l'historique MetaApi.
+- [x] Ajouter l'adaptateur privé Kraken lecture seule pour positions, ordres, historique et précision, sans surface de mutation financière.
+- [x] Réutiliser les timeouts, retries/backoff, circuit breaker et rate limiter existants; exiger une reconnexion explicite après timeout.
+- [x] Normaliser les erreurs et l'audit sans message fournisseur brut ni credential; borner pages et horodatages futurs.
+- [x] Vérifier sur mocks synthétiques : 59 tests connecteurs Node, 27 Vitest ciblés, suite Vitest 515/515, TypeScript, build 184 pages, NIYAMA, lint ciblé et diff-check PASS.
+- [ ] T01/FINAL16 : intégrer le commit T02 après revue du contrat et qualifier les permissions réelles en lecture seule dans une fenêtre explicitement autorisée; aucun appel réel n'a été effectué par T02.
+- [ ] Propriétaire environnement/dépendances : restaurer le paquet workspace `@purama/entraide` pour la gate Node globale et traiter les trois scripts d'audit T1 hors limite lint sans réécrire les preuves scellées.
+- [ ] Propriétaire dépendances/FINAL16 : traiter ou accepter explicitement les avis high hérités `ccxt/undici` et `SMARANA/OpenAI/Anthropic/zod`; `npm audit` ne propose actuellement aucun correctif.

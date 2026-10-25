@@ -1,12 +1,7 @@
 import 'server-only';
 import { BrokerValidationError } from '../errors.ts';
 import { MetaApiConnector, type MetaApiConnectorOptions } from './connector.ts';
-
-export const VANTAGE_METAAPI_IDENTITY = Object.freeze({
-  name: 'MIDAS-Vantage-MT4-RO',
-  server: 'VantageMarkets-Live 6',
-  platform: 'mt4' as const,
-});
+export { assertVantageMetaApiIdentity, VANTAGE_METAAPI_IDENTITY } from './identity.ts';
 
 type ServerEnvironment = Readonly<Record<string, string | undefined>>;
 
@@ -33,16 +28,4 @@ export function createVantageMetaApiReadonlyConnector(
     baseUrl: `https://mt-client-api-v1.${region}.agiliumtrade.ai`,
     provisioningBaseUrl: 'https://mt-provisioning-api-v1.agiliumtrade.agiliumtrade.ai',
   });
-}
-
-export function assertVantageMetaApiIdentity(status: {
-  name: string; server: string; platform: 'mt4' | 'mt5'; state: string; connectionStatus: string;
-}): void {
-  if (status.name !== VANTAGE_METAAPI_IDENTITY.name || status.server !== VANTAGE_METAAPI_IDENTITY.server ||
-      status.platform !== VANTAGE_METAAPI_IDENTITY.platform) {
-    throw new BrokerValidationError('MetaApi account identity mismatch');
-  }
-  if (status.state !== 'DEPLOYED' || status.connectionStatus !== 'CONNECTED') {
-    throw new BrokerValidationError('MetaApi account is not connected');
-  }
 }

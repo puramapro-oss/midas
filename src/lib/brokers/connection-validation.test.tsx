@@ -30,7 +30,8 @@ describe('read-only broker connection validation', () => {
     const result = await validateBrokerConnection(meta, { createMetaApi: () => ({
       connect: vi.fn().mockResolvedValue(undefined), disconnect,
       getAccountDetails: vi.fn().mockResolvedValue({ equity: 1000, balance: 950, currency: 'USD' }),
-      getProvisioningStatus: vi.fn().mockResolvedValue({ id: meta.accountId, platform: 'mt4', state: 'DEPLOYED', connectionStatus: 'CONNECTED' }),
+      getProvisioningStatus: vi.fn().mockResolvedValue({ id: meta.accountId, name: 'MIDAS-Vantage-MT4-RO',
+        server: 'VantageMarkets-Live 6', platform: 'mt4', state: 'DEPLOYED', connectionStatus: 'CONNECTED' }),
     }), now: () => new Date('2026-10-15T12:00:00Z') });
     expect(result.verified).toEqual({ provider: 'metaapi', environment: 'mainnet_readonly', platform: 'mt4', region: 'london',
       permissions: ['read'], ordersEnabled: false, verifiedAt: '2026-10-15T12:00:00.000Z' });
@@ -42,9 +43,28 @@ describe('read-only broker connection validation', () => {
     await expect(validateBrokerConnection(meta, { createMetaApi: () => ({
       connect: async () => undefined, disconnect: async () => undefined,
       getAccountDetails: async () => ({ equity: 1000, balance: 950, currency: 'USD' }),
-      getProvisioningStatus: async () => ({ id: meta.accountId, platform: 'mt4', state: 'DEPLOYED', connectionStatus: 'DISCONNECTED' }),
-    }) })).rejects.toThrow('METAAPI_ACCOUNT_NOT_CONNECTED');
+      getProvisioningStatus: async () => ({ id: meta.accountId, name: 'MIDAS-Vantage-MT4-RO',
+        server: 'VantageMarkets-Live 6', platform: 'mt4' as const, state: 'DEPLOYED', connectionStatus: 'DISCONNECTED' }),
+    }) })).rejects.toThrow('MetaApi account is not connected');
   });
+
+  it('rejects MT5 for the Vantage mainnet contract before constructing a client', async () => {
+    const createMetaApi = vi.fn();
+    await expect(validateBrokerConnection({ ...meta, platform: 'mt5' }, { createMetaApi })).rejects.toThrow('MT4 only');
+    expect(createMetaApi).not.toHaveBeenCalled();
+  });
+
+  for (const [field, value] of [['name', 'other'], ['server', 'VantageMarkets-Demo']] as const) {
+    it(`rejects a Vantage mainnet provisioning identity with wrong ${field}`, async () => {
+      await expect(validateBrokerConnection(meta, { createMetaApi: () => ({
+        connect: async () => undefined, disconnect: async () => undefined,
+        getAccountDetails: async () => ({ equity: 1000, balance: 950, currency: 'USD' }),
+        getProvisioningStatus: async () => ({ id: meta.accountId, name: 'MIDAS-Vantage-MT4-RO',
+          server: 'VantageMarkets-Live 6', platform: 'mt4' as const, state: 'DEPLOYED',
+          connectionStatus: 'CONNECTED', [field]: value }),
+      }) })).rejects.toThrow('identity mismatch');
+    });
+  }
 
   it('rejects new Binance connections before constructing any exchange client', async () => {
     const createKraken = vi.fn();

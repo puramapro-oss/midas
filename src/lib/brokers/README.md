@@ -17,9 +17,11 @@ stockés ne donnent à MIDAS qu'une capacité de lecture.
 
 ## Pourquoi l'exécution d'ordre reste "paper" même dans les connecteurs "réels"
 
-`binance/connector.ts`, `metaapi/connector.ts` et `fundednext/connector.ts`
-utilisent de vrais clients (ccxt testnet, REST MetaApi) pour les données de
-marché et de compte — ces appels sont en lecture seule et sans risque. Le
+`metaapi/connector.ts` et `fundednext/connector.ts` utilisent REST uniquement
+pour les données de marché et de compte. Pour le parcours France, Kraken a
+remplacé Binance : les lectures privées passent par `exchange/ccxt-client.ts`
+et `server-readiness.ts`. Le connecteur Binance demeure du code historique et
+n'est pas un parcours de connexion actif. Ces appels sont en lecture seule. Le
 placement d'ordre, lui, délègue systématiquement à `paper-engine.ts`
 (`PaperOrderEngine`), qui ne contient aucun appel vers un endpoint d'ordre
 broker, réel ou sandbox. C'est le même principe que
@@ -36,8 +38,9 @@ revue séparément (pas un sous-produit de M2).
 - `types.ts` — contrat `BrokerConnector` commun aux 3 brokers
 - `errors.ts` — taxonomie d'erreurs typées
 - `credentials.ts` — schémas Zod par broker, aucune clé codée en dur
-- `connection-validation.ts` — validation réseau strictement GET/lecture seule,
-  Binance testnet ou personnel et MetaApi démo uniquement
+- `connection-validation.ts` — validation de connexion strictement en lecture
+  seule : Kraken mainnet ou MetaApi démo/Vantage mainnet ; Vantage mainnet est
+  exclusivement MT4 sur `VantageMarkets-Live 6`
 - `idempotency.ts` — clé déterministe + store de déduplication
 - `retry.ts` — backoff exponentiel + jitter, retry uniquement sur erreurs transitoires
 - `rate-limiter.ts` — token bucket par broker
@@ -45,7 +48,8 @@ revue séparément (pas un sous-produit de M2).
 - `audit.ts` — sink d'audit pluggable (pas d'écriture DB automatique)
 - `stream.ts` — contrat disconnect/reconnect pour les flux de marché
 - `paper-engine.ts` — moteur de lifecycle d'ordre partagé (paper uniquement)
-- `binance/`, `metaapi/`, `fundednext/` — `connector.ts` (réel, données sandbox) + `mock.ts` (fixtures, offline) + `fixtures.ts`
+- `metaapi/`, `fundednext/` — adaptateurs de lecture REST + moteur paper ;
+  `binance/` est conservé pour compatibilité historique, sans nouvelle connexion
 - `fundednext/rules.ts` — moteur de règles prop-firm (perte journalière, drawdown total) évalué avant chaque ordre
 
 ## Credentials — jamais de secret global
@@ -54,3 +58,29 @@ Chaque broker a son schéma Zod (`credentials.ts`). Les credentials sont
 passés en paramètre à chaque connecteur, jamais stockés en singleton module,
 jamais loggés en clair (`redactCredentials`). Aucune variable d'environnement
 globale n'est lue par ce module.
+
+La configuration serveur Vantage lit seulement `METAAPI_TOKEN`,
+`METAAPI_ACCOUNT_ID`, `METAAPI_REGION` et le verrou
+`LIVE_TRADING_ENABLED`. La configuration serveur Kraken lit seulement
+`KRAKEN_API_KEY` et `KRAKEN_API_SECRET`. Aucun adaptateur de lecture ne réalise
+de dépôt, retrait ou ordre réel.
+
+## Contrat historique MetaApi
+
+`getHistory(start, end, limit, offset)` lit une seule page fournisseur. Les
+bornes sont inclusives, `limit` vaut 1 à 1000 et `offset` vaut 0 à 1 000 000.
+Le consommateur avance l'offset du nombre d'éléments reçus et s'arrête quand la
+page est plus courte que la limite. Une réponse dépassant la taille demandée ou
+contenant un horodatage hors fenêtre est refusée afin de ne pas mélanger les
+périodes.
+
+## Contrat privé Kraken
+
+`kraken/readonly-connector.ts` expose uniquement la connexion, la reconnexion,
+la déconnexion et les lectures de soldes, ordres ouverts/clos, transactions et
+précision de marché. Il n'expose aucune méthode d'ordre, dépôt, retrait ou
+transfert. Chaque page est bornée à 100 lignes avec un offset maximal de
+1 000 000. Les lectures utilisent le token bucket et le circuit breaker
+partagés, un backoff borné sur erreurs transitoires et un timeout qui invalide
+la connexion avant toute reprise explicite. Les erreurs et événements d'audit
+ne recopient jamais le message brut du fournisseur ni les credentials.

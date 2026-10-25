@@ -214,17 +214,22 @@ export class MetaApiConnector implements BrokerConnector {
     return status;
   }
 
-  async getHistory(startTime: Date, endTime: Date, limit = 100): Promise<MtDealRead[]> {
+  /** One provider page. Advance offset by the returned length; stop when length is below limit. */
+  async getHistory(startTime: Date, endTime: Date, limit = 100, offset = 0): Promise<MtDealRead[]> {
     if (!this.connected) throw new BrokerConnectionError();
     if (!Number.isInteger(limit) || limit < 1 || limit > 1000 || !Number.isFinite(startTime.getTime()) ||
-        !Number.isFinite(endTime.getTime()) || startTime >= endTime) {
-      throw new BrokerValidationError('Invalid history range or limit');
+        !Number.isFinite(endTime.getTime()) || startTime >= endTime || !Number.isSafeInteger(offset) ||
+        offset < 0 || offset > 1_000_000) {
+      throw new BrokerValidationError('Invalid history range, limit or offset');
     }
     const generation = this.generation;
     const path = `/users/current/accounts/${encodeURIComponent(this.credentials.accountId)}/history-deals/time/` +
-      `${encodeURIComponent(startTime.toISOString())}/${encodeURIComponent(endTime.toISOString())}?offset=0&limit=${limit}`;
+      `${encodeURIComponent(startTime.toISOString())}/${encodeURIComponent(endTime.toISOString())}?offset=${offset}&limit=${limit}`;
     const deals = parseMtDeals(await this.request(path));
     if (!this.connected || generation !== this.generation) throw new BrokerConnectionError('History read superseded');
+    if (deals.length > limit || deals.some(deal => deal.timestamp < startTime.getTime() || deal.timestamp > endTime.getTime())) {
+      throw new BrokerValidationError('MetaApi history outside requested page or time range');
+    }
     return deals;
   }
 

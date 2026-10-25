@@ -157,24 +157,41 @@ test('MetaApi lit et valide la taille de contrat réelle utilisée par le risque
 test('MetaApi valide identité, serveur, état de connexion et historique borné', async () => {
   const start = new Date('2026-10-01T00:00:00.000Z');
   const end = new Date('2026-10-02T00:00:00.000Z');
+  const historyUrls: string[] = [];
   const connector = new MetaApiConnector(credentials, { userId: 'synthetic-user', fetchImpl: async url => {
     const path = String(url);
     if (path.endsWith('account-information')) return Response.json(account);
     if (path.includes('mt-provisioning-api')) return Response.json({ _id: credentials.accountId,
       name: 'MIDAS-Vantage-MT4-RO', server: 'VantageMarkets-Live 6', version: 4,
       state: 'DEPLOYED', connectionStatus: 'CONNECTED' });
-    if (path.includes('/history-deals/time/')) return Response.json({ deals: [{ id: 'd-1', positionId: 'p-1',
-      orderId: 'o-1', type: 'DEAL_TYPE_BUY', symbol: 'EURUSD', volume: 0.1, price: 1.08,
-      profit: 4, commission: -0.2, swap: 0, time: '2026-10-01T10:00:00.000Z' }] });
+    if (path.includes('/history-deals/time/')) {
+      historyUrls.push(path);
+      return Response.json({ deals: [{ id: 'd-1', positionId: 'p-1', orderId: 'o-1', type: 'DEAL_TYPE_BUY',
+        symbol: 'EURUSD', volume: 0.1, price: 1.08, profit: 4, commission: -0.2, swap: 0,
+        time: '2026-10-01T10:00:00.000Z' }] });
+    }
     return Response.json({}, { status: 404 });
   } });
   await connector.connect();
   assert.equal((await connector.getProvisioningStatus()).connectionStatus, 'CONNECTED');
-  assert.deepEqual(await connector.getHistory(start, end, 25), [{ id: 'd-1', positionId: 'p-1',
+  assert.deepEqual(await connector.getHistory(start, end, 25, 50), [{ id: 'd-1', positionId: 'p-1',
     orderId: 'o-1', type: 'DEAL_TYPE_BUY', symbol: 'EURUSD', volume: 0.1, price: 1.08,
     profit: 4, commission: -0.2, swap: 0, timestamp: Date.parse('2026-10-01T10:00:00.000Z') }]);
+  assert.match(historyUrls[0] ?? '', /\?offset=50&limit=25$/);
   await assert.rejects(connector.getHistory(end, start), /range/);
   await assert.rejects(connector.getHistory(start, end, 1001), /limit/);
+  await assert.rejects(connector.getHistory(start, end, 25, -1), /range|limit/);
+});
+
+test('MetaApi refuse une page historique hors fenêtre demandée', async () => {
+  const start = new Date('2026-10-01T00:00:00.000Z');
+  const end = new Date('2026-10-02T00:00:00.000Z');
+  const connector = new MetaApiConnector(credentials, { userId: 'synthetic-user', fetchImpl: async url =>
+    Response.json(String(url).endsWith('account-information') ? account : { deals: [{ id: 'future-deal',
+      type: 'DEAL_TYPE_BUY', symbol: 'EURUSD', volume: 0.1, price: 1.08, profit: 4,
+      commission: -0.2, swap: 0, time: '2026-10-02T00:00:00.001Z' }] }) });
+  await connector.connect();
+  await assert.rejects(connector.getHistory(start, end), /outside requested/);
 });
 
 test('MetaApi se reconnecte avec une nouvelle génération après coupure', async () => {
