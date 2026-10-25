@@ -1,0 +1,29 @@
+{
+  "stateFile": "/opt/purama/apps/midas/runtime/supervision-state.json",
+  "diskPath": "/opt/purama/apps/midas",
+  "intervalMs": 60000,
+  "timeoutMs": 5000,
+  "serviceProbes": [
+    { "name": "app", "url": "http://app:3000/api/status", "critical": true }
+  ],
+  "dependencyChecks": [
+    { "name": "node", "kind": "node_major", "expected": "24" },
+    { "name": "platform", "kind": "platform", "expected": "linux" },
+    { "name": "immutable-release", "kind": "file", "expected": "present", "path": "/app/server.js" }
+  ],
+  "thresholds": {
+    "serviceLatencyWarningMs": 1500,
+    "providerLatencyWarningMs": 2000,
+    "quoteFreshnessMs": 60000,
+    "agentFreshnessMs": 1800000,
+    "backupFreshnessMs": 93600000,
+    "restoreTestFreshnessMs": 2678400000,
+    "cpuWarningPercent": 85,
+    "memoryWarningPercent": 90,
+    "diskWarningPercent": 90,
+    "diskCriticalPercent": 95,
+    "quotaWarningRatio": 0.8,
+    "costWarningRatio": 0.8,
+    "consecutiveFailureAlert": 3
+  }
+}
