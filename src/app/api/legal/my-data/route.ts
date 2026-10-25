@@ -80,6 +80,14 @@ export async function GET(_req: NextRequest) {
         .from('retractions')
         .select('id, app_id, requested_at, amount_refunded, prime_deducted, processed, processed_at, notes')
         .eq('user_id', user.id),
+      // Current broker storage is separate from the legacy exchange table.
+      // Export the same metadata exposed by the account APIs, never ciphertext.
+      legalDb.from('broker_connections')
+        .select('id,provider,environment,platform,label,validation_state,permissions,last_validated_at,created_at')
+        .eq('user_id', user.id),
+      legalDb.from('live_trading_authorizations')
+        .select('id,provider,broker_connection_id,credential_source,status,consent_version,consented_at,approved_at,revoked_at,updated_at')
+        .eq('user_id', user.id),
     ]);
 
     if (results.some(({ error }) => error)) {
@@ -103,6 +111,8 @@ export async function GET(_req: NextRequest) {
       { data: primeTranches },
       { data: subscriptions },
       { data: retractions },
+      { data: brokerConnections },
+      { data: liveAuthorizations },
     ] = results;
 
     const exportPayload = {
@@ -124,6 +134,8 @@ export async function GET(_req: NextRequest) {
       primesPaliers: primeTranches ?? [],
       abonnements: subscriptions ?? [],
       retractations: retractions ?? [],
+      connexionsCourtiers: brokerConnections ?? [],
+      autorisationsTrading: liveAuthorizations ?? [],
     };
 
     return new NextResponse(JSON.stringify(exportPayload, null, 2), {

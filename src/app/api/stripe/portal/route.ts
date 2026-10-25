@@ -3,6 +3,8 @@ import { cookies } from 'next/headers';
 import { createReadOnlyServerClient as createServerClient } from '@/lib/supabase/request-client';
 import Stripe from 'stripe';
 
+const headers = { 'Cache-Control': 'private, no-store' };
+
 function getStripe() {
   return new Stripe(process.env.STRIPE_SECRET_KEY!, { typescript: true });
 }
@@ -19,15 +21,15 @@ async function getAuthUser() {
       },
     }
   );
-  const { data: { user } } = await supabase.auth.getUser();
-  return { user, supabase };
+  const { data: { user }, error } = await supabase.auth.getUser();
+  return { user: error ? null : user, supabase };
 }
 
 export async function POST() {
   try {
     const { user, supabase } = await getAuthUser();
     if (!user) {
-      return NextResponse.json({ error: 'Non autorise' }, { status: 401 });
+      return NextResponse.json({ error: 'Non autorise' }, { status: 401, headers });
     }
 
     // D-MI03 (2026-09-03) : l'ancienne branche ?action=cancel écrivait sur
@@ -38,25 +40,25 @@ export async function POST() {
     // portail Stripe pur (gestion moyen de paiement).
 
     // Portail de gestion abo
-    const stripe = getStripe();
-    const { data: profile } = await supabase
+    const { data: profile, error } = await supabase
       .from('profiles')
       .select('stripe_customer_id')
       .eq('id', user.id)
       .single();
 
+    if (error) return NextResponse.json({ error: 'Portail de facturation indisponible.' }, { status: 503, headers });
+
     if (!profile?.stripe_customer_id) {
-      return NextResponse.json({ error: 'Aucun abonnement Stripe actif' }, { status: 400 });
+      return NextResponse.json({ error: 'Aucun abonnement Stripe actif' }, { status: 400, headers });
     }
 
-    const session = await stripe.billingPortal.sessions.create({
+    const session = await getStripe().billingPortal.sessions.create({
       customer: profile.stripe_customer_id,
       return_url: `${process.env.NEXT_PUBLIC_SITE_URL}/dashboard`, // D2=A : /dashboard/settings/abonnement neutralisé — retour sur le dashboard
     });
 
-    return NextResponse.json({ url: session.url });
-  } catch (error) {
-    const message = error instanceof Error ? error.message : 'Erreur interne';
-    return NextResponse.json({ error: message }, { status: 500 });
+    return NextResponse.json({ url: session.url }, { headers });
+  } catch {
+    return NextResponse.json({ error: 'Portail de facturation indisponible.' }, { status: 503, headers });
   }
 }

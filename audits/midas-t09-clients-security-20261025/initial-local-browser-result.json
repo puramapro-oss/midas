@@ -1,0 +1,25 @@
+{
+  "status": "BLOCKED_BROWSER",
+  "checks": [
+    "production build serves login on loopback",
+    "/api/admin/users: anonymous denied",
+    "/api/broker-connections: anonymous denied",
+    "/api/live/authorizations: anonymous denied",
+    "/api/legal/my-data: anonymous denied",
+    "/api/account/delete: cross-origin mutation blocked",
+    "/api/legal/accept: cross-origin mutation blocked",
+    "/api/stripe/portal: cross-origin mutation blocked",
+    "NIYAMA checkout stays disabled in compiled server",
+    "OAuth missing code redirects locally without contacting provider"
+  ],
+  "errors": [
+    {
+      "phase": "browser-launch",
+      "error": "Error: browserType.launch: Executable doesn't exist at /Users/matissdornier/Library/Caches/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+    }
+  ],
+  "providersContacted": false,
+  "realPayments": 0,
+  "realOrders": 0,
+  "serverStopped": true
+}

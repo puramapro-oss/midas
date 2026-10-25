@@ -1,0 +1,90 @@
+[
+  {
+    "path": ".gitignore",
+    "sha256": "308768a0c84bae78c485dd761f9cf2798515717483f8015a20c4e7acbd58e8f4"
+  },
+  {
+    "path": "src/app/api/account/delete/route.ts",
+    "sha256": "335890f1d283ba82bb9df2b2a6ed7905b8607a1cb835d2c44489ad12d479f564"
+  },
+  {
+    "path": "src/app/api/cron/account-deletion/route.ts",
+    "sha256": "ed0bfef35da7f0c509e7f77d163542c5a4c3636be70293f15e30489c36a92b28"
+  },
+  {
+    "path": "src/app/api/legal/my-data/route.ts",
+    "sha256": "d731b31b874822559f91aa3adcef8bd92d63f84fd3dccac4686968d86aac0771"
+  },
+  {
+    "path": "src/app/api/notifications/preferences/route.ts",
+    "sha256": "1a114f672fd3dee7316034f89aa500196f78bbee02c0302d0ee00c16b21384e2"
+  },
+  {
+    "path": "src/app/api/notifications/route.ts",
+    "sha256": "72e34a1240cc9ad0b69590257b7046c919375e1cd6df2f93766359353effb700"
+  },
+  {
+    "path": "src/app/api/stripe/checkout/route.ts",
+    "sha256": "0ab48669c57145563c78724647ffea5bc9517e02335b019c20a22144e76d8b63"
+  },
+  {
+    "path": "src/app/api/stripe/portal/route.ts",
+    "sha256": "94a76149efad7604d24cbd5a2675affd4b1addaa14c1fb0411cfd938f735f120"
+  },
+  {
+    "path": "src/components/layout/NotificationBell.security.test.tsx",
+    "sha256": "1fd2caf3c6cf3a2bda8a5ba2497a3e1219715dc1c9e5abc7e0c812ed84cddb63"
+  },
+  {
+    "path": "src/components/layout/NotificationBell.tsx",
+    "sha256": "e99244a96c1d0c57b8d73d2465a4c724d283ce69b978e3bb1572e4038a3094e4"
+  },
+  {
+    "path": "src/lib/security/api-mutation-origin.test.ts",
+    "sha256": "ebc0271773a28df603193fd461e0c9c1333a52c5d6c93f80039eb29840e9cb82"
+  },
+  {
+    "path": "src/lib/security/api-mutation-origin.ts",
+    "sha256": "cd2015ef7f66b41a4f84b9601f19e416d36ed989c1aec94ce52aa0e4e7977e06"
+  },
+  {
+    "path": "src/lib/security/checkout-customer-boundary.test.ts",
+    "sha256": "c35215eda7187b66e61ba55fbc172a24c42e0b9b696feeee78ea686bf4b95f07"
+  },
+  {
+    "path": "src/lib/security/client-mutations.test.ts",
+    "sha256": "5bd7e51ac58c64537b61a2ba97ab133d1d6342b6aa43a8560fc92817d62ec6d8"
+  },
+  {
+    "path": "src/lib/security/current-data-export.test.ts",
+    "sha256": "a83a4ae7bc7dcc292a18cc1783c46cecfddda859093b101bc773aaebf1dbd5d9"
+  },
+  {
+    "path": "src/lib/security/deletion-race.test.ts",
+    "sha256": "3ec7b8ae241b7635667780998a92ab4d53a2222f6ade4156c960ee2d333595cc"
+  },
+  {
+    "path": "src/lib/security/identity-routes.test.ts",
+    "sha256": "19d772cbbf2a6a67296579b7ca13b77b80e50dfe1061f622a1a74f637d72e61a"
+  },
+  {
+    "path": "src/lib/security/rate-response-boundary.test.ts",
+    "sha256": "ebe763f126a9d8c0e8692edc8843973b2c5f9fdcdb667e2f9ea357b9765e8f08"
+  },
+  {
+    "path": "src/lib/stripe/checkout-customer.ts",
+    "sha256": "2bb18ca744ce70da1f3cf52099b270610ce893450e01243b93d16a9439655ac3"
+  },
+  {
+    "path": "src/lib/utils/rate-limiter.ts",
+    "sha256": "f3a52a75b9abc2cf2d686cb699789f45c7577135cdf04df6f2593288b735f4f3"
+  },
+  {
+    "path": "src/middleware.ts",
+    "sha256": "c865f7e285c7808d006b918197b4ddfef3d961fa02561e81324eb51a21d0669f"
+  },
+  {
+    "path": "supabase/migrations/20261025093000_client_legal_write_boundary.sql",
+    "sha256": "050bc6438640ab9fb97e203b1fc468802f1bb2b01613516b54354639bcde1829"
+  }
+]

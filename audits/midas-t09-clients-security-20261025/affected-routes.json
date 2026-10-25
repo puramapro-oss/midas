@@ -1,0 +1,19 @@
+{
+  "name": "affected-routes",
+  "start": "2026-10-25T10:04:08.610Z",
+  "end": "2026-10-25T10:04:09.197Z",
+  "exitCode": 0,
+  "signal": null,
+  "command": [
+    "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+    "--experimental-strip-types",
+    "--experimental-test-module-mocks",
+    "--import",
+    "./test/register-test-loader.mjs",
+    "--test",
+    "--test-reporter=tap",
+    "src/lib/trading/backtest-api.test.ts",
+    "src/lib/ai/chat-context.test.ts"
+  ],
+  "environment": "clean allowlist; no .env or real credentials; providers mocked"
+}

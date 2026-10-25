@@ -30,46 +30,64 @@ export default function NotificationBell() {
   const [notifs, setNotifs] = useState<Notification[]>([]);
   const [unread, setUnread] = useState(0);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const mutationPending = useRef(false);
   const ref = useRef<HTMLDivElement>(null);
 
   const fetchNotifs = async () => {
     try {
       const res = await fetch('/api/notifications');
-      if (!res.ok) return;
+      if (!res.ok) throw new Error('NOTIFICATIONS_UNAVAILABLE');
       const json = await res.json();
       setNotifs(json.notifications ?? []);
       setUnread(json.unread ?? 0);
+      setError(null);
     } catch {
-      // silent
+      setError('Notifications indisponibles. Réessayez dans quelques instants.');
     }
   };
 
   const markAllRead = async () => {
+    if (mutationPending.current) return;
+    mutationPending.current = true;
     setLoading(true);
     try {
-      await fetch('/api/notifications', {
+      const response = await fetch('/api/notifications', {
         method: 'PATCH',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ all: true }),
       });
+      if (!response.ok || (await response.json()).ok !== true) throw new Error('NOTIFICATIONS_UNCONFIRMED');
       setNotifs((prev) => prev.map((n) => ({ ...n, read: true })));
       setUnread(0);
+      setError(null);
+    } catch {
+      setError('Lecture non enregistrée. Réessayez.');
     } finally {
+      mutationPending.current = false;
       setLoading(false);
     }
   };
 
   const markOneRead = async (id: string) => {
+    if (mutationPending.current) return;
+    mutationPending.current = true;
+    setLoading(true);
     try {
-      await fetch('/api/notifications', {
+      const response = await fetch('/api/notifications', {
         method: 'PATCH',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ ids: [id] }),
       });
+      if (!response.ok || (await response.json()).ok !== true) throw new Error('NOTIFICATIONS_UNCONFIRMED');
       setNotifs((prev) => prev.map((n) => (n.id === id ? { ...n, read: true } : n)));
       setUnread((u) => Math.max(0, u - 1));
+      setError(null);
     } catch {
-      // silent
+      setError('Lecture non enregistrée. Réessayez.');
+    } finally {
+      mutationPending.current = false;
+      setLoading(false);
     }
   };
 
@@ -141,13 +159,14 @@ export default function NotificationBell() {
               )}
             </div>
 
+            {error && <p role="alert" className="px-4 py-2 text-sm text-amber-300">{error}</p>}
             <div className="overflow-y-auto max-h-[calc(70vh-60px)]">
-              {notifs.length === 0 ? (
+              {notifs.length === 0 ? (error ? null : (
                 <div className="p-8 text-center text-white/40 text-sm" data-testid="notification-empty">
                   <Bell className="size-8 mx-auto mb-2 opacity-30" />
                   Aucune notification
                 </div>
-              ) : (
+              )) : (
                 <div className="divide-y divide-white/5">
                   {notifs.map((n) => (
                     <div
@@ -172,6 +191,7 @@ export default function NotificationBell() {
                         {!n.read && (
                           <button
                             onClick={() => markOneRead(n.id)}
+                            disabled={loading}
                             className="p-1 rounded hover:bg-white/10 text-white/60"
                             aria-label="Marquer lu"
                           >

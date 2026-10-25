@@ -40,7 +40,12 @@ mock.module('@/lib/supabase/server', { namedExports: {
   } }, from }),
 } });
 mock.module('@/lib/legal/db', { namedExports: {
-  getLegalServiceClient: () => { serviceCalls++; return { from }; },
+  getLegalServiceClient: () => { serviceCalls++; return { from, rpc: async (name: string, params: Record<string, unknown>) => {
+    assert.equal(name, 'schedule_account_deletion');
+    calls.push({ table: 'account_deletion_requests', filters: [], payload: { user_id: params.p_user_id, reason: params.p_reason } });
+    if (storageFailure === 'rejected') throw new Error(SENTINEL);
+    return { data: new Date(Date.now() + 30 * 86400000).toISOString(), error: storageFailure === 'resolved' ? { message: SENTINEL } : null };
+  } }; },
 } });
 mock.module('@supabase/ssr', { namedExports: {
   createServerClient: (url: unknown, _key: unknown, options: { cookieOptions?: { name?: string }; cookies: { setAll: (values: unknown[]) => void } }) => {
@@ -119,14 +124,14 @@ test('OAuth callback fails closed when only an internal listener origin is avail
   assert.equal(response.headers.get('location'), null);
 });
 
-test('two independent export identities ignore a forged user_id and scope all 16 reads', async () => {
+test('two independent export identities ignore a forged user_id and scope all 18 reads', async () => {
   for (const id of ['synthetic-a', 'synthetic-b']) {
     user = { id, email: `${id}@example.invalid`, created_at: '2026-01-01' }; calls = [];
     const response = await exportRoute.GET(request());
     assert.equal(response.status, 200);
     assert.match(response.headers.get('cache-control') ?? '', /private.*no-store/);
     assert.equal((await response.json()).compte.id, id);
-    assert.equal(calls.length, 16);
+    assert.equal(calls.length, 18);
     for (const call of calls) assert.deepEqual(call.filters, [[call.table === 'profiles' ? 'id' : call.table === 'identity_fingerprints' ? 'account_id' : 'user_id', id]], call.table);
   }
 });

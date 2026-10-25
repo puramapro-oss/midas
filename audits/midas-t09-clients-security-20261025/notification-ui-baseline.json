@@ -1,0 +1,15 @@
+{
+  "name": "notification-ui-baseline",
+  "start": "2026-10-25T09:46:16.017Z",
+  "end": "2026-10-25T09:46:18.166Z",
+  "exitCode": 1,
+  "signal": null,
+  "command": [
+    "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+    "node_modules/vitest/vitest.mjs",
+    "run",
+    "src/components/layout/NotificationBell.security.test.tsx",
+    "--maxWorkers=1"
+  ],
+  "environment": "clean allowlist; no .env or real credentials; providers mocked"
+}

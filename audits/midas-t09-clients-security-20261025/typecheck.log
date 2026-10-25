@@ -1,0 +1,5 @@
+src/lib/security/api-mutation-origin.test.ts(22,105): error TS2322: Type '{ cookie: string; 'sec-fetch-site'?: undefined; } | { 'sec-fetch-site': string; cookie?: undefined; }' is not assignable to type 'HeadersInit | undefined'.
+  Type '{ cookie: string; 'sec-fetch-site'?: undefined; }' is not assignable to type 'HeadersInit | undefined'.
+    Type '{ cookie: string; 'sec-fetch-site'?: undefined; }' is not assignable to type 'Record<string, string>'.
+      Property ''sec-fetch-site'' is incompatible with index signature.
+        Type 'undefined' is not assignable to type 'string'.

@@ -1,0 +1,1269 @@
+TAP version 13
+# (node:30969) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/app/api/admin/vantage/route.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:30969) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+# (node:30969) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+# Subtest: Vantage admin route fails closed before any provider call
+ok 1 - Vantage admin route fails closed before any provider call
+  ---
+  duration_ms: 1.550833
+  type: 'test'
+  ...
+# Subtest: Vantage admin route refuses to start without isolated Auth configuration
+ok 2 - Vantage admin route refuses to start without isolated Auth configuration
+  ---
+  duration_ms: 0.1525
+  type: 'test'
+  ...
+# Subtest: Vantage admin route exposes confirmed read-only data without credential or account identity
+ok 3 - Vantage admin route exposes confirmed read-only data without credential or account identity
+  ---
+  duration_ms: 1.567875
+  type: 'test'
+  ...
+# Subtest: Vantage admin route returns an unknown state without leaking provider errors
+ok 4 - Vantage admin route returns an unknown state without leaking provider errors
+  ---
+  duration_ms: 0.256584
+  type: 'test'
+  ...
+# Subtest: personal owner can read account data with provisioning denied, without gaining trading permission
+ok 5 - personal owner can read account data with provisioning denied, without gaining trading permission
+  ---
+  duration_ms: 0.368125
+  type: 'test'
+  ...
+# Subtest: provisioning fallback still refuses a mismatching financial account server
+ok 6 - provisioning fallback still refuses a mismatching financial account server
+  ---
+  duration_ms: 0.263875
+  type: 'test'
+  ...
+# (node:30970) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/app/api/broker-connections/personal/route.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:30970) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+# (node:30970) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+# Subtest: anonymous and other accounts are rejected before touching personal providers
+ok 7 - anonymous and other accounts are rejected before touching personal providers
+  ---
+  duration_ms: 1.718458
+  type: 'test'
+  ...
+# Subtest: missing owner configuration cannot grant access
+ok 8 - missing owner configuration cannot grant access
+  ---
+  duration_ms: 0.193292
+  type: 'test'
+  ...
+# Subtest: owner receives only the two read-only receipts, never credentials or live activation
+ok 9 - owner receives only the two read-only receipts, never credentials or live activation
+  ---
+  duration_ms: 1.332125
+  type: 'test'
+  ...
+# Subtest: provider exceptions remain redacted and never report connected
+ok 10 - provider exceptions remain redacted and never report connected
+  ---
+  duration_ms: 0.2955
+  type: 'test'
+  ...
+# (node:30994) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/app/api/broker-connections/route.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:30994) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+# (node:30994) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+# Subtest: missing encryption is a server configuration failure, never a provider authentication rejection
+ok 11 - missing encryption is a server configuration failure, never a provider authentication rejection
+  ---
+  duration_ms: 7.072667
+  type: 'test'
+  ...
+# Subtest: returns only the safe failure code KRAKEN_NONCE_REJECTED
+ok 12 - returns only the safe failure code KRAKEN_NONCE_REJECTED
+  ---
+  duration_ms: 1.031125
+  type: 'test'
+  ...
+# Subtest: returns only the safe failure code KRAKEN_AUTH_REJECTED
+ok 13 - returns only the safe failure code KRAKEN_AUTH_REJECTED
+  ---
+  duration_ms: 1.059208
+  type: 'test'
+  ...
+# Subtest: returns only the safe failure code BROKER_PERMISSION_DENIED
+ok 14 - returns only the safe failure code BROKER_PERMISSION_DENIED
+  ---
+  duration_ms: 0.884084
+  type: 'test'
+  ...
+# Subtest: returns only the safe failure code BROKER_VALIDATION_TIMEOUT
+ok 15 - returns only the safe failure code BROKER_VALIDATION_TIMEOUT
+  ---
+  duration_ms: 0.68925
+  type: 'test'
+  ...
+# Subtest: anonymous requests never validate or store credentials
+ok 16 - anonymous requests never validate or store credentials
+  ---
+  duration_ms: 0.443667
+  type: 'test'
+  ...
+# Subtest: read-only validation does not activate trading
+ok 17 - read-only validation does not activate trading
+  ---
+  duration_ms: 0.510916
+  type: 'test'
+  ...
+# (node:30995) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/app/api/legal/my-data/route.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:30995) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+# (node:30995) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+# Subtest: GET /api/legal/my-data exporte les 7 tables manquantes + 2 trouvees en cours de route, sans secrets
+ok 18 - GET /api/legal/my-data exporte les 7 tables manquantes + 2 trouvees en cours de route, sans secrets
+  ---
+  duration_ms: 111.536667
+  type: 'test'
+  ...
+# (node:30995) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/app/api/legal/my-data/route.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:31009) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/app/api/live/authorizations/consent-security.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:31009) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+# (node:31009) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+# Subtest: anonymous requests cannot record any consent
+ok 19 - anonymous requests cannot record any consent
+  ---
+  duration_ms: 2.281666
+  type: 'test'
+  ...
+# Subtest: checkbox false, missing confirmation and injected secrets are rejected server-side
+ok 20 - checkbox false, missing confirmation and injected secrets are rejected server-side
+  ---
+  duration_ms: 1.589166
+  type: 'test'
+  ...
+# Subtest: a different account cannot use system credentials even with explicit consent
+ok 21 - a different account cannot use system credentials even with explicit consent
+  ---
+  duration_ms: 0.330333
+  type: 'test'
+  ...
+# Subtest: foreign origins and missing server consent version fail closed
+ok 22 - foreign origins and missing server consent version fail closed
+  ---
+  duration_ms: 0.398291
+  type: 'test'
+  ...
+# Subtest: MetaApi personal consent can only become pending while live execution remains disabled
+ok 23 - MetaApi personal consent can only become pending while live execution remains disabled
+  ---
+  duration_ms: 0.546792
+  type: 'test'
+  ...
+# (node:31010) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/app/api/live/authorizations/route.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:31010) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+# (node:31010) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+# Subtest: personal consent uses a service-only RPC and remains pending while live is disabled
+ok 24 - personal consent uses a service-only RPC and remains pending while live is disabled
+  ---
+  duration_ms: 3.665291
+  type: 'test'
+  ...
+# Subtest: a client account cannot request system credentials
+ok 25 - a client account cannot request system credentials
+  ---
+  duration_ms: 0.347042
+  type: 'test'
+  ...
+# Subtest: client consent stays bound to its own verified connection RPC
+ok 26 - client consent stays bound to its own verified connection RPC
+  ---
+  duration_ms: 0.378209
+  type: 'test'
+  ...
+# (node:31011) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/app/api/stripe/webhook/checkout-contract.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:31011) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+# (node:31011) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+# Subtest: handleCheckoutCompleted: missing billing storage cannot acknowledge a paid checkout or credit a wallet
+ok 27 - handleCheckoutCompleted: missing billing storage cannot acknowledge a paid checkout or credit a wallet
+  ---
+  duration_ms: 0.8675
+  type: 'test'
+  ...
+# Subtest: handleCheckoutCompletedFulfillment: missing billing storage cannot acknowledge a paid checkout or credit a wallet
+ok 28 - handleCheckoutCompletedFulfillment: missing billing storage cannot acknowledge a paid checkout or credit a wallet
+  ---
+  duration_ms: 0.139667
+  type: 'test'
+  ...
+# Subtest: public checkout preserves incomplete status without granting paid access or credit
+ok 29 - public checkout preserves incomplete status without granting paid access or credit
+  ---
+  duration_ms: 1.175958
+  type: 'test'
+  ...
+# Subtest: public delayed checkout cannot reactivate a canceled subscription
+ok 30 - public delayed checkout cannot reactivate a canceled subscription
+  ---
+  duration_ms: 0.101416
+  type: 'test'
+  ...
+# Subtest: public subscription/customer/user/app conflicts are rejected before any write
+ok 31 - public subscription/customer/user/app conflicts are rejected before any write
+  ---
+  duration_ms: 0.127208
+  type: 'test'
+  ...
+# Subtest: forwarded checkout preserves incomplete status without granting paid access or credit
+ok 32 - forwarded checkout preserves incomplete status without granting paid access or credit
+  ---
+  duration_ms: 0.061583
+  type: 'test'
+  ...
+# Subtest: forwarded delayed checkout cannot reactivate a canceled subscription
+ok 33 - forwarded delayed checkout cannot reactivate a canceled subscription
+  ---
+  duration_ms: 0.072458
+  type: 'test'
+  ...
+# Subtest: forwarded subscription/customer/user/app conflicts are rejected before any write
+ok 34 - forwarded subscription/customer/user/app conflicts are rejected before any write
+  ---
+  duration_ms: 0.085666
+  type: 'test'
+  ...
+# (node:31012) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/app/api/stripe/webhook/connect-persistence.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: a partial transfer reversal is quarantined and never marked complete
+ok 35 - a partial transfer reversal is quarantined and never marked complete
+  ---
+  duration_ms: 2.1545
+  type: 'test'
+  ...
+# (node:31013) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/app/api/stripe/webhook/handlers-subscription.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:31013) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+# (node:31013) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+# Subtest: creates an app-scoped subscription using columns present in production
+ok 36 - creates an app-scoped subscription using columns present in production
+  ---
+  duration_ms: 1.067916
+  type: 'test'
+  ...
+# Subtest: suspension synchronizes the entitlement row even with an unknown price
+ok 37 - suspension synchronizes the entitlement row even with an unknown price
+  ---
+  duration_ms: 0.14625
+  type: 'test'
+  ...
+# Subtest: database failures propagate so Stripe can retry instead of losing the update
+ok 38 - database failures propagate so Stripe can retry instead of losing the update
+  ---
+  duration_ms: 0.267167
+  type: 'test'
+  ...
+# Subtest: deletion revokes the entitlement before a subsequent profile failure
+ok 39 - deletion revokes the entitlement before a subsequent profile failure
+  ---
+  duration_ms: 0.119542
+  type: 'test'
+  ...
+# (node:31014) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/app/api/stripe/webhook/payment-persistence.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:31014) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+# (node:31014) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+# Subtest: invoice.payment_failed quarantines a resolved SQL error and never completes
+ok 40 - invoice.payment_failed quarantines a resolved SQL error and never completes
+  ---
+  duration_ms: 2.0295
+  type: 'test'
+  ...
+# Subtest: invoice.payment_failed quarantines a missing SQL result and never completes
+ok 41 - invoice.payment_failed quarantines a missing SQL result and never completes
+  ---
+  duration_ms: 0.096791
+  type: 'test'
+  ...
+# Subtest: invoice.payment_failed completes only after a confirmed mutation
+ok 42 - invoice.payment_failed completes only after a confirmed mutation
+  ---
+  duration_ms: 0.087542
+  type: 'test'
+  ...
+# (node:31016) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/app/api/stripe/webhook/subscription-ordering.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:31016) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+# (node:31016) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+# Subtest: a delayed active event cannot reactivate a canceled subscription
+ok 43 - a delayed active event cannot reactivate a canceled subscription
+  ---
+  duration_ms: 1.332459
+  type: 'test'
+  ...
+# Subtest: an unavailable provider causes a retry with no fallback writes
+ok 44 - an unavailable provider causes a retry with no fallback writes
+  ---
+  duration_ms: 0.409208
+  type: 'test'
+  ...
+# Subtest: current state must keep the signed event customer, subscriber and subscription identity
+ok 45 - current state must keep the signed event customer, subscriber and subscription identity
+  ---
+  duration_ms: 0.26525
+  type: 'test'
+  ...
+# Subtest: a failed prime revocation is retryable after durable entitlement revocation
+ok 46 - a failed prime revocation is retryable after durable entitlement revocation
+  ---
+  duration_ms: 0.111667
+  type: 'test'
+  ...
+# (node:31017) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/app/api/stripe/webhook/subscription-ownership.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:31017) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+# (node:31017) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+# Subtest: all subscription transitions reject a customer belonging to another user before writing
+ok 47 - all subscription transitions reject a customer belonging to another user before writing
+  ---
+  duration_ms: 1.621209
+  type: 'test'
+  ...
+# Subtest: an existing subscription cannot be reassigned through metadata
+ok 48 - an existing subscription cannot be reassigned through metadata
+  ---
+  duration_ms: 0.102125
+  type: 'test'
+  ...
+# Subtest: missing customer association and conflicting app attribution fail closed
+ok 49 - missing customer association and conflicting app attribution fail closed
+  ---
+  duration_ms: 0.114041
+  type: 'test'
+  ...
+# Subtest: expanded Stripe customer objects use their ID without overwriting association
+ok 50 - expanded Stripe customer objects use their ID without overwriting association
+  ---
+  duration_ms: 0.1035
+  type: 'test'
+  ...
+# Subtest: revocation also removes stale paid display benefits
+ok 51 - revocation also removes stale paid display benefits
+  ---
+  duration_ms: 0.101334
+  type: 'test'
+  ...
+# (node:31019) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/hooks/useAuth.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:31019) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+# (node:31019) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+# Subtest: a late profile cannot restore admin permissions after signOut
+ok 52 - a late profile cannot restore admin permissions after signOut
+  ---
+  duration_ms: 51.795458
+  type: 'test'
+  ...
+# Subtest: a late A profile cannot replace B, including when B storage fails
+ok 53 - a late A profile cannot replace B, including when B storage fails
+  ---
+  duration_ms: 8.39725
+  type: 'test'
+  ...
+# Subtest: refetch clears a revoked or expired local session and profile
+ok 54 - refetch clears a revoked or expired local session and profile
+  ---
+  duration_ms: 4.524667
+  type: 'test'
+  ...
+# Subtest: a late initial session cannot undo logout
+ok 55 - a late initial session cannot undo logout
+  ---
+  duration_ms: 5.915292
+  type: 'test'
+  ...
+# Subtest: auth callback completes synchronously while its profile is loading
+ok 56 - auth callback completes synchronously while its profile is loading
+  ---
+  duration_ms: 4.288459
+  type: 'test'
+  ...
+# Subtest: pending legal acceptance is submitted once and cleared only after every response succeeds
+ok 57 - pending legal acceptance is submitted once and cleared only after every response succeeds
+  ---
+  duration_ms: 5.18075
+  type: 'test'
+  ...
+# Subtest: unavailable browser storage still settles anonymous auth without an unhandled rejection
+ok 58 - unavailable browser storage still settles anonymous auth without an unhandled rejection
+  ---
+  duration_ms: 4.04325
+  type: 'test'
+  ...
+# Subtest: logout preserves SDK cookies until the request settles, then clears only auth storage
+ok 59 - logout preserves SDK cookies until the request settles, then clears only auth storage
+  ---
+  duration_ms: 5.119333
+  type: 'test'
+  ...
+# Subtest: a token refresh while logout waits cannot restore the user or profile
+ok 60 - a token refresh while logout waits cannot restore the user or profile
+  ---
+  duration_ms: 4.754875
+  type: 'test'
+  ...
+# Subtest: a component logout immediately invalidates every mounted auth instance
+ok 61 - a component logout immediately invalidates every mounted auth instance
+  ---
+  duration_ms: 5.712458
+  type: 'test'
+  ...
+# Subtest: a successful login response arriving after logout cannot claim success or leave new cookies
+ok 62 - a successful login response arriving after logout cannot claim success or leave new cookies
+  ---
+  duration_ms: 4.687083
+  type: 'test'
+  ...
+# (node:31020) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/brokers/rate-limiter.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: consume succeeds while tokens are available
+ok 63 - consume succeeds while tokens are available
+  ---
+  duration_ms: 0.34775
+  type: 'test'
+  ...
+# Subtest: consume throws BrokerRateLimitError once the bucket is empty
+ok 64 - consume throws BrokerRateLimitError once the bucket is empty
+  ---
+  duration_ms: 0.180292
+  type: 'test'
+  ...
+# Subtest: tokens refill over time, bounded by capacity
+ok 65 - tokens refill over time, bounded by capacity
+  ---
+  duration_ms: 0.047333
+  type: 'test'
+  ...
+# Subtest: BrokerRateLimitError reports a positive retryAfterMs
+ok 66 - BrokerRateLimitError reports a positive retryAfterMs
+  ---
+  duration_ms: 0.069958
+  type: 'test'
+  ...
+# (node:31024) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/exchange/encryption.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: synthetic credentials round-trip, have independent IVs, and reject a changed key or payload
+ok 67 - synthetic credentials round-trip, have independent IVs, and reject a changed key or payload
+  ---
+  duration_ms: 0.90225
+  type: 'test'
+  ...
+# Subtest: rejects malformed encodings instead of silently truncating their bytes
+ok 68 - rejects malformed encodings instead of silently truncating their bytes
+  ---
+  duration_ms: 0.211083
+  type: 'test'
+  ...
+# Subtest: invalid configuration fails without exposing its value
+ok 69 - invalid configuration fails without exposing its value
+  ---
+  duration_ms: 0.125375
+  type: 'test'
+  ...
+# Subtest: empty plaintext uses the same authenticated round-trip contract
+ok 70 - empty plaintext uses the same authenticated round-trip contract
+  ---
+  duration_ms: 0.1015
+  type: 'test'
+  ...
+# (node:31032) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/security/api-mutation-origin.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:31032) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+# (node:31032) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+# Subtest: mutation refuses untrusted Origin https://attacker.invalid before session work
+ok 71 - mutation refuses untrusted Origin https://attacker.invalid before session work
+  ---
+  duration_ms: 2.932292
+  type: 'test'
+  ...
+# Subtest: mutation refuses untrusted Origin https://other.purama.dev before session work
+ok 72 - mutation refuses untrusted Origin https://other.purama.dev before session work
+  ---
+  duration_ms: 0.482833
+  type: 'test'
+  ...
+# Subtest: mutation refuses untrusted Origin null before session work
+ok 73 - mutation refuses untrusted Origin null before session work
+  ---
+  duration_ms: 0.285167
+  type: 'test'
+  ...
+# Subtest: mutation refuses untrusted Origin https://midas.test@attacker.invalid before session work
+ok 74 - mutation refuses untrusted Origin https://midas.test@attacker.invalid before session work
+  ---
+  duration_ms: 0.67475
+  type: 'test'
+  ...
+# Subtest: mutation refuses untrusted Origin https://midas.test/path before session work
+ok 75 - mutation refuses untrusted Origin https://midas.test/path before session work
+  ---
+  duration_ms: 0.448833
+  type: 'test'
+  ...
+# Subtest: cookie mutation without origin and originless cross-site browser mutation are refused
+ok 76 - cookie mutation without origin and originless cross-site browser mutation are refused
+  ---
+  duration_ms: 0.523625
+  type: 'test'
+  ...
+# Subtest: same-origin and configured public origin behind Docker remain usable
+ok 77 - same-origin and configured public origin behind Docker remain usable
+  ---
+  duration_ms: 0.488625
+  type: 'test'
+  ...
+# Subtest: configured origin does not trust a forged request host or invalid configuration
+ok 78 - configured origin does not trust a forged request host or invalid configuration
+  ---
+  duration_ms: 0.448417
+  type: 'test'
+  ...
+# Subtest: signed server transports without browser cookies and OAuth GET are not obstructed
+ok 79 - signed server transports without browser cookies and OAuth GET are not obstructed
+  ---
+  duration_ms: 0.267584
+  type: 'test'
+  ...
+# Subtest: valid origin never bypasses NIYAMA-disabled checkout
+ok 80 - valid origin never bypasses NIYAMA-disabled checkout
+  ---
+  duration_ms: 0.214459
+  type: 'test'
+  ...
+# (node:31044) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/security/client-mutations.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: portal rejects stripe-error without exposing provider detail
+ok 81 - portal rejects stripe-error without exposing provider detail
+  ---
+  duration_ms: 26.301125
+  type: 'test'
+  ...
+# Subtest: portal rejects db-error without exposing provider detail
+ok 82 - portal rejects db-error without exposing provider detail
+  ---
+  duration_ms: 3.715417
+  type: 'test'
+  ...
+# Subtest: portal rejects db-throw without exposing provider detail
+ok 83 - portal rejects db-throw without exposing provider detail
+  ---
+  duration_ms: 2.876042
+  type: 'test'
+  ...
+# Subtest: portal rejects auth-error without exposing provider detail
+ok 84 - portal rejects auth-error without exposing provider detail
+  ---
+  duration_ms: 3.721292
+  type: 'test'
+  ...
+# Subtest: portal uses only the authenticated customer; anonymous requests never reach Stripe
+ok 85 - portal uses only the authenticated customer; anonymous requests never reach Stripe
+  ---
+  duration_ms: 8.179666
+  type: 'test'
+  ...
+# Subtest: notifications reject ambiguous selection {} without mutation
+ok 86 - notifications reject ambiguous selection {} without mutation
+  ---
+  duration_ms: 42.180167
+  type: 'test'
+  ...
+# Subtest: notifications reject ambiguous selection {"ids":[]} without mutation
+ok 87 - notifications reject ambiguous selection {"ids":[]} without mutation
+  ---
+  duration_ms: 5.629625
+  type: 'test'
+  ...
+# Subtest: notifications reject ambiguous selection {"all":false} without mutation
+ok 88 - notifications reject ambiguous selection {"all":false} without mutation
+  ---
+  duration_ms: 3.065
+  type: 'test'
+  ...
+# Subtest: notifications reject ambiguous selection {"ids":["not-a-uuid"]} without mutation
+ok 89 - notifications reject ambiguous selection {"ids":["not-a-uuid"]} without mutation
+  ---
+  duration_ms: 2.726834
+  type: 'test'
+  ...
+# Subtest: notifications reject ambiguous selection {"all":true,"user_id":"other"} without mutation
+ok 90 - notifications reject ambiguous selection {"all":true,"user_id":"other"} without mutation
+  ---
+  duration_ms: 3.886959
+  type: 'test'
+  ...
+# Subtest: notifications malformed JSON never becomes mark-all
+ok 91 - notifications malformed JSON never becomes mark-all
+  ---
+  duration_ms: 2.583125
+  type: 'test'
+  ...
+# Subtest: notifications preserve owner filter for explicit selections and mark-all
+ok 92 - notifications preserve owner filter for explicit selections and mark-all
+  ---
+  duration_ms: 9.625041
+  type: 'test'
+  ...
+# Subtest: src/app/api/notifications/route.ts db-error fails closed without sensitive errors
+ok 93 - src/app/api/notifications/route.ts db-error fails closed without sensitive errors
+  ---
+  duration_ms: 5.064833
+  type: 'test'
+  ...
+# Subtest: src/app/api/notifications/route.ts db-throw fails closed without sensitive errors
+ok 94 - src/app/api/notifications/route.ts db-throw fails closed without sensitive errors
+  ---
+  duration_ms: 5.240208
+  type: 'test'
+  ...
+# Subtest: src/app/api/notifications/route.ts auth-error fails closed without sensitive errors
+ok 95 - src/app/api/notifications/route.ts auth-error fails closed without sensitive errors
+  ---
+  duration_ms: 7.711125
+  type: 'test'
+  ...
+# Subtest: src/app/api/notifications/preferences/route.ts db-error fails closed without sensitive errors
+ok 96 - src/app/api/notifications/preferences/route.ts db-error fails closed without sensitive errors
+  ---
+  duration_ms: 6.885666
+  type: 'test'
+  ...
+# Subtest: src/app/api/notifications/preferences/route.ts db-throw fails closed without sensitive errors
+ok 97 - src/app/api/notifications/preferences/route.ts db-throw fails closed without sensitive errors
+  ---
+  duration_ms: 4.454375
+  type: 'test'
+  ...
+# Subtest: src/app/api/notifications/preferences/route.ts auth-error fails closed without sensitive errors
+ok 98 - src/app/api/notifications/preferences/route.ts auth-error fails closed without sensitive errors
+  ---
+  duration_ms: 7.744875
+  type: 'test'
+  ...
+# Subtest: preferences do not acknowledge a failed write as success
+ok 99 - preferences do not acknowledge a failed write as success
+  ---
+  duration_ms: 2.649167
+  type: 'test'
+  ...
+# Subtest: preferences cannot overwrite another identity
+ok 100 - preferences cannot overwrite another identity
+  ---
+  duration_ms: 2.341375
+  type: 'test'
+  ...
+# (node:31063) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/security/daily-gift-availability.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: daily gift never claims availability or writes when auth/profile cannot be verified
+ok 101 - daily gift never claims availability or writes when auth/profile cannot be verified
+  ---
+  duration_ms: 59.688959
+  type: 'test'
+  ...
+# (node:31073) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/security/identity-routes.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:31073) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+# (node:31073) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+# Subtest: OAuth destinations stay same-origin and preserve session cookies on success
+ok 102 - OAuth destinations stay same-origin and preserve session cookies on success
+  ---
+  duration_ms: 2.058208
+  type: 'test'
+  ...
+# Subtest: OAuth failure returns only a generic local error
+ok 103 - OAuth failure returns only a generic local error
+  ---
+  duration_ms: 0.158125
+  type: 'test'
+  ...
+# Subtest: OAuth callback uses the configured public origin instead of the container listener
+ok 104 - OAuth callback uses the configured public origin instead of the container listener
+  ---
+  duration_ms: 0.230417
+  type: 'test'
+  ...
+# Subtest: OAuth callback fails closed when only an internal listener origin is available
+ok 105 - OAuth callback fails closed when only an internal listener origin is available
+  ---
+  duration_ms: 0.713667
+  type: 'test'
+  ...
+# Subtest: two independent export identities ignore a forged user_id and scope all 16 reads
+ok 106 - two independent export identities ignore a forged user_id and scope all 16 reads
+  ---
+  duration_ms: 2.38
+  type: 'test'
+  ...
+# Subtest: storage resolved errors never yield a successful empty export or raw error
+ok 107 - storage resolved errors never yield a successful empty export or raw error
+  ---
+  duration_ms: 0.256959
+  type: 'test'
+  ...
+# Subtest: legal writes hide resolved storage errors
+ok 108 - legal writes hide resolved storage errors
+  ---
+  duration_ms: 0.86875
+  type: 'test'
+  ...
+# Subtest: storage rejected errors never yield a successful empty export or raw error
+ok 109 - storage rejected errors never yield a successful empty export or raw error
+  ---
+  duration_ms: 0.240875
+  type: 'test'
+  ...
+# Subtest: legal writes hide rejected storage errors
+ok 110 - legal writes hide rejected storage errors
+  ---
+  duration_ms: 0.294916
+  type: 'test'
+  ...
+# Subtest: anonymous, expired and revoked sessions cannot read or mutate another account
+ok 111 - anonymous, expired and revoked sessions cannot read or mutate another account
+  ---
+  duration_ms: 0.714625
+  type: 'test'
+  ...
+# Subtest: authenticated legal/account writes derive identity and permissions on the server
+ok 112 - authenticated legal/account writes derive identity and permissions on the server
+  ---
+  duration_ms: 0.511042
+  type: 'test'
+  ...
+# Subtest: invalid confirmation does not write and permission-denied storage errors stay generic
+ok 113 - invalid confirmation does not write and permission-denied storage errors stay generic
+  ---
+  duration_ms: 0.355417
+  type: 'test'
+  ...
+# Subtest: account POST contains rejected authentication errors
+ok 114 - account POST contains rejected authentication errors
+  ---
+  duration_ms: 0.090792
+  type: 'test'
+  ...
+# Subtest: account DELETE contains rejected authentication errors
+ok 115 - account DELETE contains rejected authentication errors
+  ---
+  duration_ms: 0.061167
+  type: 'test'
+  ...
+# Subtest: account POST contains rejected storage errors
+ok 116 - account POST contains rejected storage errors
+  ---
+  duration_ms: 0.072125
+  type: 'test'
+  ...
+# Subtest: account DELETE contains rejected storage errors
+ok 117 - account DELETE contains rejected storage errors
+  ---
+  duration_ms: 0.067875
+  type: 'test'
+  ...
+# (node:31074) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/security/integration-route-boundaries.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: missions reject anonymous, expired and revoked sessions before any privileged or data access
+ok 118 - missions reject anonymous, expired and revoked sessions before any privileged or data access
+  ---
+  duration_ms: 61.603292
+  type: 'test'
+  ...
+# Subtest: missions follow authenticated read policy and bind all writes to the cookie identity
+ok 119 - missions follow authenticated read policy and bind all writes to the cookie identity
+  ---
+  duration_ms: 23.422708
+  type: 'test'
+  ...
+# Subtest: all missions read/write failures are explicit, private and sanitized
+ok 120 - all missions read/write failures are explicit, private and sanitized
+  ---
+  duration_ms: 13.117875
+  type: 'test'
+  ...
+# Subtest: financer exceptions are sanitized and anonymous writes never acquire a service client
+ok 121 - financer exceptions are sanitized and anonymous writes never acquire a service client
+  ---
+  duration_ms: 15.412416
+  type: 'test'
+  ...
+# (node:31084) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/security/mission-actions-boundaries.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: actions authenticate cookie identity before service access and reject client identity injection
+ok 122 - actions authenticate cookie identity before service access and reject client identity injection
+  ---
+  duration_ms: 44.534042
+  type: 'test'
+  ...
+# Subtest: only the organizer can start, complete or cancel
+ok 123 - only the organizer can start, complete or cancel
+  ---
+  duration_ms: 14.723
+  type: 'test'
+  ...
+# Subtest: leave persists only the real actor delta and never overwrites mission metadata
+ok 124 - leave persists only the real actor delta and never overwrites mission metadata
+  ---
+  duration_ms: 3.291458
+  type: 'test'
+  ...
+# Subtest: missing rows, dependency failures and stale CAS are distinct, private, sanitized outcomes
+ok 125 - missing rows, dependency failures and stale CAS are distinct, private, sanitized outcomes
+  ---
+  duration_ms: 14.920458
+  type: 'test'
+  ...
+# (node:31091) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/security/server-boundaries.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:31091) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+# (node:31091) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+# Subtest: unauthorized callers cannot enter admin API handlers or construct a service client
+ok 126 - unauthorized callers cannot enter admin API handlers or construct a service client
+  ---
+  duration_ms: 4.089125
+  type: 'test'
+  ...
+# Subtest: cron authorization rejects absent/mismatched secrets before work
+ok 127 - cron authorization rejects absent/mismatched secrets before work
+  ---
+  duration_ms: 0.610833
+  type: 'test'
+  ...
+# Subtest: expired-session deletion cookies survive protected-page and non-admin redirects
+ok 128 - expired-session deletion cookies survive protected-page and non-admin redirects
+  ---
+  duration_ms: 0.6655
+  type: 'test'
+  ...
+# Subtest: every existing NIYAMA-disabled API remains HTTP 403 for anonymous and authenticated direct requests
+ok 129 - every existing NIYAMA-disabled API remains HTTP 403 for anonymous and authenticated direct requests
+  ---
+  duration_ms: 34.458208
+  type: 'test'
+  ...
+# Subtest: asset-like dynamic parameters cannot bypass NIYAMA or protected route middleware
+ok 130 - asset-like dynamic parameters cannot bypass NIYAMA or protected route middleware
+  ---
+  duration_ms: 1.407666
+  type: 'test'
+  ...
+# (node:31098) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/security/webhook-boundaries.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:31098) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+# (node:31098) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+# Subtest: public webhook rejects missing, forged and body-mismatched signatures before any handler
+ok 131 - public webhook rejects missing, forged and body-mismatched signatures before any handler
+  ---
+  duration_ms: 2.770375
+  type: 'test'
+  ...
+# Subtest: internal webhook requires both its bearer secret and a valid payload signature
+ok 132 - internal webhook requires both its bearer secret and a valid payload signature
+  ---
+  duration_ms: 0.634416
+  type: 'test'
+  ...
+# Subtest: correct synthetic signatures reach only the unknown-event acknowledgement
+ok 133 - correct synthetic signatures reach only the unknown-event acknowledgement
+  ---
+  duration_ms: 0.67975
+  type: 'test'
+  ...
+# Subtest: missing server configuration fails closed without leaking configured synthetic secrets
+ok 134 - missing server configuration fails closed without leaking configured synthetic secrets
+  ---
+  duration_ms: 0.273
+  type: 'test'
+  ...
+# Subtest: signed events for another app or without attribution never reach MIDAS handlers
+ok 135 - signed events for another app or without attribution never reach MIDAS handlers
+  ---
+  duration_ms: 0.480709
+  type: 'test'
+  ...
+# Subtest: signed events with failing business handlers fail closed with 500 and no exception disclosure
+ok 136 - signed events with failing business handlers fail closed with 500 and no exception disclosure
+  ---
+  duration_ms: 0.399458
+  type: 'test'
+  ...
+# (node:31117) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/stripe/billing-storage.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: missing or uncertain billing prerequisites fail closed without financial RPCs
+ok 137 - missing or uncertain billing prerequisites fail closed without financial RPCs
+  ---
+  duration_ms: 0.738542
+  type: 'test'
+  ...
+# Subtest: an explicit true storage probe is accepted without granting any entitlement
+ok 138 - an explicit true storage probe is accepted without granting any entitlement
+  ---
+  duration_ms: 0.065291
+  type: 'test'
+  ...
+# (node:31126) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/stripe/checkout-idempotency.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: checkout key is stable for an exact retry and rollback-compatible with the previous binary
+ok 139 - checkout key is stable for an exact retry and rollback-compatible with the previous binary
+  ---
+  duration_ms: 0.3545
+  type: 'test'
+  ...
+# Subtest: checkout key changes only when the request intent UUID changes
+ok 140 - checkout key changes only when the request intent UUID changes
+  ---
+  duration_ms: 0.064125
+  type: 'test'
+  ...
+# (node:31127) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/stripe/client.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Stripe is initialized lazily and fails closed without a server key
+ok 141 - Stripe is initialized lazily and fails closed without a server key
+  ---
+  duration_ms: 0.491
+  type: 'test'
+  ...
+# (node:31132) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/stripe/event-scope.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: accepts explicit MIDAS attribution on checkout, subscription and both invoice schemas
+ok 142 - accepts explicit MIDAS attribution on checkout, subscription and both invoice schemas
+  ---
+  duration_ms: 0.334375
+  type: 'test'
+  ...
+# Subtest: rejects missing, foreign, malformed and contradictory app attribution
+ok 143 - rejects missing, foreign, malformed and contradictory app attribution
+  ---
+  duration_ms: 0.078167
+  type: 'test'
+  ...
+# (node:31134) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/stripe/helpers.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:31134) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+# (node:31134) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+# Subtest: billing uses the MIDAS schema and authorized internal production endpoint
+ok 144 - billing uses the MIDAS schema and authorized internal production endpoint
+  ---
+  duration_ms: 0.5915
+  type: 'test'
+  ...
+# (node:31137) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/stripe/persistence-result.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: accepts a confirmed Supabase result
+ok 145 - accepts a confirmed Supabase result
+  ---
+  duration_ms: 0.390708
+  type: 'test'
+  ...
+# Subtest: rejects a resolved Supabase error without exposing provider details
+ok 146 - rejects a resolved Supabase error without exposing provider details
+  ---
+  duration_ms: 0.160458
+  type: 'test'
+  ...
+# Subtest: rejects a missing or structurally indeterminate result
+ok 147 - rejects a missing or structurally indeterminate result
+  ---
+  duration_ms: 0.072208
+  type: 'test'
+  ...
+# (node:31142) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/stripe/webhook-ledger.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: webhook ledger claims, runs and terminally completes one event
+ok 148 - webhook ledger claims, runs and terminally completes one event
+  ---
+  duration_ms: 0.987167
+  type: 'test'
+  ...
+# Subtest: webhook ledger acknowledges a completed duplicate without running the handler
+ok 149 - webhook ledger acknowledges a completed duplicate without running the handler
+  ---
+  duration_ms: 0.071875
+  type: 'test'
+  ...
+# Subtest: webhook ledger fails closed for state processing
+ok 150 - webhook ledger fails closed for state processing
+  ---
+  duration_ms: 0.196959
+  type: 'test'
+  ...
+# Subtest: webhook ledger fails closed for state manual_review
+ok 151 - webhook ledger fails closed for state manual_review
+  ---
+  duration_ms: 0.054542
+  type: 'test'
+  ...
+# Subtest: webhook ledger fails closed for state conflict
+ok 152 - webhook ledger fails closed for state conflict
+  ---
+  duration_ms: 0.0545
+  type: 'test'
+  ...
+# Subtest: webhook ledger quarantines a failed handler and never marks it completed
+ok 153 - webhook ledger quarantines a failed handler and never marks it completed
+  ---
+  duration_ms: 0.107792
+  type: 'test'
+  ...
+# Subtest: webhook ledger quarantines an uncertain completion instead of rerunning automatically
+ok 154 - webhook ledger quarantines an uncertain completion instead of rerunning automatically
+  ---
+  duration_ms: 0.090791
+  type: 'test'
+  ...
+# (node:31144) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/supabase/logout.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:31144) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+# (node:31144) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+# Subtest: chunked credentials survive async SDK reads; cleanup is targeted and duplicate exits coalesce
+ok 155 - chunked credentials survive async SDK reads; cleanup is targeted and duplicate exits coalesce
+  ---
+  duration_ms: 40.194334
+  type: 'test'
+  ...
+# Subtest: reject: local denial persists without claiming server revocation
+ok 156 - reject: local denial persists without claiming server revocation
+  ---
+  duration_ms: 4.119625
+  type: 'test'
+  ...
+# Subtest: resolved-error: local denial persists without claiming server revocation
+ok 157 - resolved-error: local denial persists without claiming server revocation
+  ---
+  duration_ms: 3.099541
+  type: 'test'
+  ...
+# Subtest: denied localStorage does not prevent sessionStorage/cookie cleanup or in-memory denial
+ok 158 - denied localStorage does not prevent sessionStorage/cookie cleanup or in-memory denial
+  ---
+  duration_ms: 2.898125
+  type: 'test'
+  ...
+# Subtest: explicit new authentication waits for the old cleanup before permitting a new identity
+ok 159 - explicit new authentication waits for the old cleanup before permitting a new identity
+  ---
+  duration_ms: 6.27875
+  type: 'test'
+  ...
+# Subtest: an older login intent cannot cancel a newer pending logout
+ok 160 - an older login intent cannot cancel a newer pending logout
+  ---
+  duration_ms: 3.249333
+  type: 'test'
+  ...
+# Subtest: a login waiting for cleanup retains its explicitly prepared remember/session preferences
+ok 161 - a login waiting for cleanup retains its explicitly prepared remember/session preferences
+  ---
+  duration_ms: 2.836542
+  type: 'test'
+  ...
+# Subtest: failed SDK cleanup also purges its installed PKCE cookie names and chunks
+ok 162 - failed SDK cleanup also purges its installed PKCE cookie names and chunks
+  ---
+  duration_ms: 4.773916
+  type: 'test'
+  ...
+# (node:31150) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/supabase/request-client.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: reads the configured project/chunks only; malformed or absent tokens fail closed
+ok 163 - reads the configured project/chunks only; malformed or absent tokens fail closed
+  ---
+  duration_ms: 0.786209
+  type: 'test'
+  ...
+# Subtest: concurrent SSR/API readers verify remotely and use RLS bearer, never refresh a near-expiry cookie
+ok 164 - concurrent SSR/API readers verify remotely and use RLS bearer, never refresh a near-expiry cookie
+  ---
+  duration_ms: 16.641541
+  type: 'test'
+  ...
+# Subtest: expired/revoked bearer is rejected, not refreshed, hidden, or promoted from cookie user
+ok 165 - expired/revoked bearer is rejected, not refreshed, hidden, or promoted from cookie user
+  ---
+  duration_ms: 0.529875
+  type: 'test'
+  ...
+# Subtest: all request consumers use the refresh-free boundary; only PKCE establishes server cookies
+ok 166 - all request consumers use the refresh-free boundary; only PKCE establishes server cookies
+  ---
+  duration_ms: 86.659292
+  type: 'test'
+  ...
+# Subtest: read-only clients preserve each route schema and signed bearer without refresh
+ok 167 - read-only clients preserve each route schema and signed bearer without refresh
+  ---
+  duration_ms: 0.511
+  type: 'test'
+  ...
+# Subtest: isolated staging keeps the public cookie identity while using the private server endpoint
+ok 168 - isolated staging keeps the public cookie identity while using the private server endpoint
+  ---
+  duration_ms: 0.651834
+  type: 'test'
+  ...
+# (node:31165) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/trading/trade-quota.stress.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: midas trade-quota — stress concurrence
+    # Subtest: claimDailyTradeUse — N=2 tentatives concurrentes, limite=3 : jamais plus de 3 autorisees
+    ok 1 - claimDailyTradeUse — N=2 tentatives concurrentes, limite=3 : jamais plus de 3 autorisees
+      ---
+      duration_ms: 0.916208
+      type: 'test'
+      ...
+    # Subtest: claimDailyTradeUse — N=5 tentatives concurrentes, limite=3 : jamais plus de 3 autorisees
+    ok 2 - claimDailyTradeUse — N=5 tentatives concurrentes, limite=3 : jamais plus de 3 autorisees
+      ---
+      duration_ms: 0.159375
+      type: 'test'
+      ...
+    # Subtest: claimDailyTradeUse — N=10 tentatives concurrentes, limite=3 : jamais plus de 3 autorisees
+    ok 3 - claimDailyTradeUse — N=10 tentatives concurrentes, limite=3 : jamais plus de 3 autorisees
+      ---
+      duration_ms: 0.198667
+      type: 'test'
+      ...
+    # Subtest: claimDailyTradeUse — N=25 tentatives concurrentes, limite=3 : jamais plus de 3 autorisees
+    ok 4 - claimDailyTradeUse — N=25 tentatives concurrentes, limite=3 : jamais plus de 3 autorisees
+      ---
+      duration_ms: 0.335583
+      type: 'test'
+      ...
+    # Subtest: enforceMaxPositions — N=2 positions concurrentes, max=3 : jamais plus de 3 gardees ouvertes
+    ok 5 - enforceMaxPositions — N=2 positions concurrentes, max=3 : jamais plus de 3 gardees ouvertes
+      ---
+      duration_ms: 0.173708
+      type: 'test'
+      ...
+    # Subtest: enforceMaxPositions — N=5 positions concurrentes, max=3 : jamais plus de 3 gardees ouvertes
+    ok 6 - enforceMaxPositions — N=5 positions concurrentes, max=3 : jamais plus de 3 gardees ouvertes
+      ---
+      duration_ms: 0.106917
+      type: 'test'
+      ...
+    # Subtest: enforceMaxPositions — N=10 positions concurrentes, max=3 : jamais plus de 3 gardees ouvertes
+    ok 7 - enforceMaxPositions — N=10 positions concurrentes, max=3 : jamais plus de 3 gardees ouvertes
+      ---
+      duration_ms: 0.133083
+      type: 'test'
+      ...
+    1..7
+ok 169 - midas trade-quota — stress concurrence
+  ---
+  duration_ms: 2.541417
+  type: 'suite'
+  ...
+# (node:31168) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/utils/rate-limiter.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:31168) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+# (node:31168) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+# Subtest: rate limit uses one atomic Redis script and returns the verified allowance
+ok 170 - rate limit uses one atomic Redis script and returns the verified allowance
+  ---
+  duration_ms: 0.784584
+  type: 'test'
+  ...
+# Subtest: rate limit refuses an exhausted allowance
+ok 171 - rate limit refuses an exhausted allowance
+  ---
+  duration_ms: 0.134958
+  type: 'test'
+  ...
+# Subtest: Redis outage or malformed atomic response fails closed
+ok 172 - Redis outage or malformed atomic response fails closed
+  ---
+  duration_ms: 0.117167
+  type: 'test'
+  ...
+# Subtest: a route unavailable to the plan refuses without touching Redis
+ok 173 - a route unavailable to the plan refuses without touching Redis
+  ---
+  duration_ms: 0.0825
+  type: 'test'
+  ...
+1..173
+# tests 179
+# suites 1
+# pass 179
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3047.543375

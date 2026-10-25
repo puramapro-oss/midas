@@ -1,0 +1,237 @@
+{
+  "processes": [
+    {
+      "id": "proc_47_post",
+      "summary": "POST → ServiceRpc",
+      "priority": 0.099,
+      "symbol_count": 2,
+      "process_type": "cross_community",
+      "step_count": 4
+    },
+    {
+      "id": "proc_48_post",
+      "summary": "POST → UserRpc",
+      "priority": 0.099,
+      "symbol_count": 2,
+      "process_type": "cross_community",
+      "step_count": 4
+    },
+    {
+      "id": "proc_136_get",
+      "summary": "GET → ServiceRpc",
+      "priority": 0.097,
+      "symbol_count": 2,
+      "process_type": "cross_community",
+      "step_count": 4
+    },
+    {
+      "id": "proc_137_get",
+      "summary": "GET → UserRpc",
+      "priority": 0.097,
+      "symbol_count": 2,
+      "process_type": "cross_community",
+      "step_count": 4
+    },
+    {
+      "id": "proc_460_post",
+      "summary": "POST → Getter",
+      "priority": 0.088,
+      "symbol_count": 1,
+      "process_type": "cross_community",
+      "step_count": 5
+    }
+  ],
+  "process_symbols": [
+    {
+      "id": "Function:src/app/api/connect/onboard/route.ts:POST",
+      "name": "POST",
+      "filePath": "src/app/api/connect/onboard/route.ts",
+      "startLine": 45,
+      "endLine": 106,
+      "module": "Stripe",
+      "process_id": "proc_47_post",
+      "step_index": 1
+    },
+    {
+      "id": "Function:src/lib/stripe/connect.ts:syncConnectAccount",
+      "name": "syncConnectAccount",
+      "filePath": "src/lib/stripe/connect.ts",
+      "startLine": 128,
+      "endLine": 154,
+      "module": "Stripe",
+      "process_id": "proc_47_post",
+      "step_index": 3
+    },
+    {
+      "id": "Function:src/lib/stripe/connect.ts:getConnectAccountSummary",
+      "name": "getConnectAccountSummary",
+      "filePath": "src/lib/stripe/connect.ts",
+      "startLine": 177,
+      "endLine": 222,
+      "module": "Stripe",
+      "process_id": "proc_136_get",
+      "step_index": 2
+    },
+    {
+      "id": "Function:src/app/api/account/delete/route.ts:POST",
+      "name": "POST",
+      "filePath": "src/app/api/account/delete/route.ts",
+      "startLine": 25,
+      "endLine": 62,
+      "module": "Hooks",
+      "process_id": "proc_460_post",
+      "step_index": 1
+    }
+  ],
+  "definitions": [
+    {
+      "id": "Property:src/app/api/connect/onboard/route.ts:POST.stripe_account_id@59:8",
+      "name": "stripe_account_id",
+      "filePath": "src/app/api/connect/onboard/route.ts",
+      "startLine": 60,
+      "endLine": 60
+    },
+    {
+      "id": "Property:src/app/api/connect/onboard/route.ts:POST.stripe_account_id@93:6",
+      "name": "stripe_account_id",
+      "filePath": "src/app/api/connect/onboard/route.ts",
+      "startLine": 94,
+      "endLine": 94
+    },
+    {
+      "id": "Function:src/app/api/stripe/webhook/handlers-connect.ts:handleAccountUpdated",
+      "name": "handleAccountUpdated",
+      "filePath": "src/app/api/stripe/webhook/handlers-connect.ts",
+      "startLine": 10,
+      "endLine": 63,
+      "module": "Webhook"
+    },
+    {
+      "id": "Function:src/app/api/stripe/webhook/handlers-connect.ts:handleTransferCreated",
+      "name": "handleTransferCreated",
+      "filePath": "src/app/api/stripe/webhook/handlers-connect.ts",
+      "startLine": 65,
+      "endLine": 79,
+      "module": "Webhook"
+    },
+    {
+      "id": "Function:src/app/api/stripe/webhook/handlers-connect.ts:handlePayoutEvent",
+      "name": "handlePayoutEvent",
+      "filePath": "src/app/api/stripe/webhook/handlers-connect.ts",
+      "startLine": 130,
+      "endLine": 171,
+      "module": "Webhook"
+    },
+    {
+      "id": "Interface:src/types/stripe.ts:ConnectAccountSessionResponse",
+      "name": "ConnectAccountSessionResponse",
+      "filePath": "src/types/stripe.ts",
+      "startLine": 138,
+      "endLine": 142
+    },
+    {
+      "id": "Property:src/types/stripe.ts:ConnectAccountSessionResponse.stripe_account_id",
+      "name": "stripe_account_id",
+      "filePath": "src/types/stripe.ts",
+      "startLine": 141,
+      "endLine": 141
+    },
+    {
+      "id": "Property:src/types/stripe.ts:ConnectOnboardResponse.stripe_account_id",
+      "name": "stripe_account_id",
+      "filePath": "src/types/stripe.ts",
+      "startLine": 145,
+      "endLine": 145
+    },
+    {
+      "id": "Property:src/types/database.ts:Profile.notification_email",
+      "name": "notification_email",
+      "filePath": "src/types/database.ts",
+      "startLine": 26,
+      "endLine": 26
+    },
+    {
+      "id": "Property:src/types/database.ts:ConnectAccount.stripe_account_id",
+      "name": "stripe_account_id",
+      "filePath": "src/types/database.ts",
+      "startLine": 226,
+      "endLine": 226
+    },
+    {
+      "id": "Property:src/types/database.ts:ConnectAccountSummary.stripe_account_id",
+      "name": "stripe_account_id",
+      "filePath": "src/types/database.ts",
+      "startLine": 249,
+      "endLine": 249
+    },
+    {
+      "id": "Property:audits/midas-t7-20261012/visual-followup/auth.ts:profile.notification_email",
+      "name": "notification_email",
+      "filePath": "audits/midas-t7-20261012/visual-followup/auth.ts",
+      "startLine": 12,
+      "endLine": 12
+    },
+    {
+      "id": "Property:audits/midas-t7-20261012/visual-followup/auth.ts:profile.notification_push",
+      "name": "notification_push",
+      "filePath": "audits/midas-t7-20261012/visual-followup/auth.ts",
+      "startLine": 12,
+      "endLine": 12
+    },
+    {
+      "id": "File:audits/midas-t7-20261012/visual-followup/auth.ts",
+      "name": "auth.ts",
+      "filePath": "audits/midas-t7-20261012/visual-followup/auth.ts"
+    },
+    {
+      "id": "Property:audits/midas-t7-20261012/visual-review/auth.ts:profile.notification_email",
+      "name": "notification_email",
+      "filePath": "audits/midas-t7-20261012/visual-review/auth.ts",
+      "startLine": 12,
+      "endLine": 12
+    },
+    {
+      "id": "Property:audits/midas-t7-20261012/visual-review/auth.ts:profile.notification_push",
+      "name": "notification_push",
+      "filePath": "audits/midas-t7-20261012/visual-review/auth.ts",
+      "startLine": 12,
+      "endLine": 12
+    },
+    {
+      "id": "File:audits/midas-t7-20261012/visual-review/auth.ts",
+      "name": "auth.ts",
+      "filePath": "audits/midas-t7-20261012/visual-review/auth.ts"
+    },
+    {
+      "id": "Property:mobile/stores/notifications.ts:NotifState.notifications",
+      "name": "notifications",
+      "filePath": "mobile/stores/notifications.ts",
+      "startLine": 6,
+      "endLine": 6
+    },
+    {
+      "id": "Function:mobile/stores/notifications.ts:useNotifStore",
+      "name": "useNotifStore",
+      "filePath": "mobile/stores/notifications.ts",
+      "startLine": 13,
+      "endLine": 48
+    },
+    {
+      "id": "Function:mobile/stores/notifications.ts:useNotifStore.fetch@17:2",
+      "name": "fetch",
+      "filePath": "mobile/stores/notifications.ts",
+      "startLine": 18,
+      "endLine": 33,
+      "module": "(stack)"
+    }
+  ],
+  "timing": {
+    "vector": 2.7,
+    "bm25": 205.9,
+    "merge": 0.1,
+    "symbol_lookup": 14.8,
+    "ranking": 0,
+    "formatting": 0.1,
+    "wall": 221.6
+  }
+}

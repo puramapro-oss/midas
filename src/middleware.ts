@@ -1,6 +1,7 @@
 import { type NextRequest, NextResponse } from 'next/server';
 import { updateSession } from '@/lib/supabase/middleware';
 import { SUPER_ADMIN_EMAIL } from '@/types/database';
+import { isAllowedApiMutation } from '@/lib/security/api-mutation-origin';
 
 const PUBLIC_ROUTES = new Set([
   '/',
@@ -118,6 +119,11 @@ function isAdminRoute(pathname: string): boolean {
 }
 
 export async function middleware(request: NextRequest) {
+  if (request.nextUrl.pathname.startsWith('/api/') && !isAllowedApiMutation(request)) {
+    return NextResponse.json({ error: 'Origine de la requête refusée.' }, {
+      status: 403, headers: { 'Cache-Control': 'private, no-store' },
+    });
+  }
   const { supabaseResponse, user } = await updateSession(request);
   const { pathname } = request.nextUrl;
 

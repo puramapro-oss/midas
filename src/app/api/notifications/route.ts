@@ -3,6 +3,8 @@ import { createReadOnlyServerClient as createServerClient } from '@/lib/supabase
 import { cookies } from 'next/headers';
 import { z } from 'zod';
 
+const headers = { 'Cache-Control': 'private, no-store' };
+
 async function getAuthClient() {
   const cookieStore = await cookies();
   return createServerClient(
@@ -27,9 +29,9 @@ async function getAuthClient() {
 export async function GET() {
   try {
     const supabase = await getAuthClient();
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user) {
-      return NextResponse.json({ error: 'Non authentifié' }, { status: 401 });
+    const { data: { user }, error: authError } = await supabase.auth.getUser();
+    if (authError || !user) {
+      return NextResponse.json({ error: 'Non authentifié' }, { status: 401, headers });
     }
 
     const { data: notifs, error } = await supabase
@@ -40,31 +42,32 @@ export async function GET() {
       .limit(50);
 
     if (error) {
-      return NextResponse.json({ notifications: [], unread: 0 });
+      return NextResponse.json({ error: 'Notifications indisponibles.' }, { status: 503, headers });
     }
 
     const unread = (notifs ?? []).filter((n) => !n.read).length;
-    return NextResponse.json({ notifications: notifs ?? [], unread });
-  } catch (error) {
-    const msg = error instanceof Error ? error.message : 'Unknown error';
-    return NextResponse.json({ error: msg }, { status: 500 });
+    return NextResponse.json({ notifications: notifs ?? [], unread }, { headers });
+  } catch {
+    return NextResponse.json({ error: 'Notifications indisponibles.' }, { status: 503, headers });
   }
 }
 
 const patchSchema = z.object({
-  ids: z.array(z.string().uuid()).optional(),
+  ids: z.array(z.string().uuid()).min(1).max(100).optional(),
   all: z.boolean().optional(),
-});
+}).strict().refine(value => value.all === true || Boolean(value.ids?.length));
 
 export async function PATCH(req: NextRequest) {
   try {
     const supabase = await getAuthClient();
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user) {
-      return NextResponse.json({ error: 'Non authentifié' }, { status: 401 });
+    const { data: { user }, error: authError } = await supabase.auth.getUser();
+    if (authError || !user) {
+      return NextResponse.json({ error: 'Non authentifié' }, { status: 401, headers });
     }
 
-    const body = patchSchema.parse(await req.json().catch(() => ({})));
+    const parsed = patchSchema.safeParse(await req.json().catch(() => null));
+    if (!parsed.success) return NextResponse.json({ error: 'Sélection de notifications invalide.' }, { status: 400, headers });
+    const body = parsed.data;
 
     let query = supabase.from('notifications').update({ read: true }).eq('user_id', user.id);
     if (!body.all && body.ids && body.ids.length > 0) {
@@ -72,11 +75,10 @@ export async function PATCH(req: NextRequest) {
     }
     const { error } = await query;
     if (error) {
-      return NextResponse.json({ error: error.message }, { status: 500 });
+      return NextResponse.json({ error: 'Mise à jour des notifications indisponible.' }, { status: 503, headers });
     }
-    return NextResponse.json({ ok: true });
-  } catch (error) {
-    const msg = error instanceof Error ? error.message : 'Unknown error';
-    return NextResponse.json({ error: msg }, { status: 400 });
+    return NextResponse.json({ ok: true }, { headers });
+  } catch {
+    return NextResponse.json({ error: 'Mise à jour des notifications indisponible.' }, { status: 503, headers });
   }
 }

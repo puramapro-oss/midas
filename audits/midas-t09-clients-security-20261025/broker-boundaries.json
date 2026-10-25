@@ -1,0 +1,19 @@
+{
+  "name": "broker-boundaries",
+  "start": "2026-10-25T10:05:56.832Z",
+  "end": "2026-10-25T10:05:56.979Z",
+  "exitCode": 0,
+  "signal": null,
+  "command": [
+    "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+    "--experimental-strip-types",
+    "--experimental-test-module-mocks",
+    "--import",
+    "./test/register-test-loader.mjs",
+    "--test",
+    "--test-reporter=tap",
+    "src/lib/brokers/credentials.test.ts",
+    "src/lib/brokers/metaapi/server-config.test.ts"
+  ],
+  "environment": "clean allowlist; no .env or real credentials; providers mocked"
+}

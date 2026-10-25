@@ -77,7 +77,8 @@ async function applyLimit(prefix: string, userId: string, config: RateLimitConfi
   const seconds = windowSeconds(config.window);
   try {
     const result = await redis.eval<[number, number]>(RATE_LIMIT, [`${prefix}:${userId}`], [seconds]);
-    if (!Array.isArray(result) || result.length !== 2 || !result.every(Number.isFinite)) throw new Error('Invalid Redis response');
+    if (!Array.isArray(result) || result.length !== 2 || !result.every(Number.isSafeInteger) ||
+        result[0] < 1 || result[1] < 0 || result[1] > seconds) throw new Error('Invalid Redis response');
     const [count, ttl] = result;
     return {
       allowed: count <= config.requests,
@@ -148,6 +149,6 @@ export function rateLimitHeaders(result: RateLimitResult): Record<string, string
     'X-RateLimit-Limit': String(result.limit),
     'X-RateLimit-Remaining': String(result.remaining),
     'X-RateLimit-Reset': String(result.reset),
-    ...(result.allowed ? {} : { 'Retry-After': String(Math.ceil((result.reset - Date.now()) / 1000)) }),
+    ...(result.allowed ? {} : { 'Retry-After': String(Math.max(1, Math.ceil((result.reset - Date.now()) / 1000))) }),
   };
 }

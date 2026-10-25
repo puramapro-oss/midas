@@ -1,0 +1,19 @@
+{
+  "name": "baseline-reproduction",
+  "start": "2026-10-25T09:41:51.891Z",
+  "end": "2026-10-25T09:41:52.197Z",
+  "exitCode": 1,
+  "signal": null,
+  "command": [
+    "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+    "--experimental-strip-types",
+    "--experimental-test-module-mocks",
+    "--import",
+    "./test/register-test-loader.mjs",
+    "--test",
+    "--test-reporter=tap",
+    "src/lib/security/client-mutations.test.ts",
+    "src/lib/security/api-mutation-origin.test.ts"
+  ],
+  "environment": "clean allowlist; no .env or real credentials; providers mocked"
+}

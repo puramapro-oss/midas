@@ -1,0 +1,28 @@
+{
+  "name": "final-lint",
+  "start": "2026-10-25T09:52:06.971Z",
+  "end": "2026-10-25T09:52:09.636Z",
+  "exitCode": 0,
+  "signal": null,
+  "command": [
+    "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+    "node_modules/eslint/bin/eslint.js",
+    "src/middleware.ts",
+    "src/lib/security/api-mutation-origin.ts",
+    "src/lib/security/api-mutation-origin.test.ts",
+    "src/lib/security/client-mutations.test.ts",
+    "src/lib/security/checkout-customer-boundary.test.ts",
+    "src/lib/security/deletion-race.test.ts",
+    "src/lib/security/rate-response-boundary.test.ts",
+    "src/lib/stripe/checkout-customer.ts",
+    "src/lib/utils/rate-limiter.ts",
+    "src/app/api/cron/account-deletion/route.ts",
+    "src/app/api/notifications/route.ts",
+    "src/app/api/notifications/preferences/route.ts",
+    "src/app/api/stripe/portal/route.ts",
+    "src/app/api/stripe/checkout/route.ts",
+    "src/components/layout/NotificationBell.tsx",
+    "src/components/layout/NotificationBell.security.test.tsx"
+  ],
+  "environment": "clean allowlist; no .env or real credentials; providers mocked"
+}

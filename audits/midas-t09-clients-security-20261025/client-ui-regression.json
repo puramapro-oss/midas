@@ -1,0 +1,21 @@
+{
+  "name": "client-ui-regression",
+  "start": "2026-10-25T09:46:39.392Z",
+  "end": "2026-10-25T09:46:42.277Z",
+  "exitCode": 0,
+  "signal": null,
+  "command": [
+    "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+    "node_modules/vitest/vitest.mjs",
+    "run",
+    "src/components/layout/NotificationBell.security.test.tsx",
+    "src/app/subscribe/SubscribeClient.test.tsx",
+    "src/app/register/RegisterForm.test.tsx",
+    "src/app/api/stripe/checkout/availability.test.tsx",
+    "src/lib/security/broker-connection-boundary.test.tsx",
+    "src/app/dashboard/settings/exchanges/consent-flow.test.tsx",
+    "src/app/api/legal/accept/route.test.tsx",
+    "--maxWorkers=1"
+  ],
+  "environment": "clean allowlist; no .env or real credentials; providers mocked"
+}

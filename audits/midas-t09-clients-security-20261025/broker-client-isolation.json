@@ -1,0 +1,16 @@
+{
+  "name": "broker-client-isolation",
+  "start": "2026-10-25T10:07:56.868Z",
+  "end": "2026-10-25T10:07:58.625Z",
+  "exitCode": 0,
+  "signal": null,
+  "command": [
+    "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+    "node_modules/vitest/vitest.mjs",
+    "run",
+    "src/lib/brokers/connection-validation.test.tsx",
+    "src/lib/brokers/metaapi-client-scope.test.tsx",
+    "--maxWorkers=1"
+  ],
+  "environment": "clean allowlist; no .env or real credentials; providers mocked"
+}

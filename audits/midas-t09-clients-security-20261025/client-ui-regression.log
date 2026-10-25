@@ -1,0 +1,79 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.11 [39m[90m/Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025[39m
+
+ [32m✓[39m src/components/layout/NotificationBell.security.test.tsx [2m([22m[2m8 tests[22m[2m)[22m[32m 63[2mms[22m[39m
+ [32m✓[39m src/app/dashboard/settings/exchanges/consent-flow.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[32m 61[2mms[22m[39m
+[90mstderr[2m | src/app/subscribe/SubscribeClient.test.tsx[2m > [22m[2mSubscribeClient checkout recovery[2m > [22m[2mrecovers from an incomplete successful response and announces the error
+[22m[39mThe current testing environment is not configured to support act(...)
+
+[90mstderr[2m | src/app/subscribe/SubscribeClient.test.tsx[2m > [22m[2mSubscribeClient checkout recovery[2m > [22m[2mrecovers from an incomplete successful response and announces the error
+[22m[39mThe current testing environment is not configured to support act(...)
+The current testing environment is not configured to support act(...)
+
+[90mstderr[2m | src/app/subscribe/SubscribeClient.test.tsx[2m > [22m[2mSubscribeClient checkout recovery[2m > [22m[2mrecovers from an incomplete successful response and announces the error
+[22m[39mThe current testing environment is not configured to support act(...)
+The current testing environment is not configured to support act(...)
+
+[90mstderr[2m | src/app/subscribe/SubscribeClient.test.tsx[2m > [22m[2mSubscribeClient checkout recovery[2m > [22m[2mrecovers from an incomplete successful response and announces the error
+[22m[39mThe current testing environment is not configured to support act(...)
+
+[90mstderr[2m | src/app/subscribe/SubscribeClient.test.tsx[2m > [22m[2mSubscribeClient checkout recovery[2m > [22m[2mkeeps the same client attempt key for a safe retry after a network failure
+[22m[39mThe current testing environment is not configured to support act(...)
+
+[90mstderr[2m | src/app/subscribe/SubscribeClient.test.tsx[2m > [22m[2mSubscribeClient checkout recovery[2m > [22m[2mkeeps the same client attempt key for a safe retry after a network failure
+[22m[39mThe current testing environment is not configured to support act(...)
+The current testing environment is not configured to support act(...)
+
+[90mstderr[2m | src/app/subscribe/SubscribeClient.test.tsx[2m > [22m[2mSubscribeClient checkout recovery[2m > [22m[2mkeeps the same client attempt key for a safe retry after a network failure
+[22m[39mThe current testing environment is not configured to support act(...)
+The current testing environment is not configured to support act(...)
+
+[90mstderr[2m | src/app/subscribe/SubscribeClient.test.tsx[2m > [22m[2mSubscribeClient checkout recovery[2m > [22m[2mkeeps the same client attempt key for a safe retry after a network failure
+[22m[39mThe current testing environment is not configured to support act(...)
+The current testing environment is not configured to support act(...)
+
+[90mstderr[2m | src/app/subscribe/SubscribeClient.test.tsx[2m > [22m[2mSubscribeClient checkout recovery[2m > [22m[2mkeeps the same client attempt key for a safe retry after a network failure
+[22m[39mThe current testing environment is not configured to support act(...)
+The current testing environment is not configured to support act(...)
+
+[90mstderr[2m | src/app/subscribe/SubscribeClient.test.tsx[2m > [22m[2mSubscribeClient checkout recovery[2m > [22m[2mkeeps the same client attempt key for a safe retry after a network failure
+[22m[39mThe current testing environment is not configured to support act(...)
+
+[90mstderr[2m | src/app/subscribe/SubscribeClient.test.tsx[2m > [22m[2mSubscribeClient checkout recovery[2m > [22m[2mredirects an unauthenticated checkout request to login without leaving the button disabled
+[22m[39mThe current testing environment is not configured to support act(...)
+
+[90mstderr[2m | src/app/subscribe/SubscribeClient.test.tsx[2m > [22m[2mSubscribeClient checkout recovery[2m > [22m[2mredirects an unauthenticated checkout request to login without leaving the button disabled
+[22m[39mThe current testing environment is not configured to support act(...)
+The current testing environment is not configured to support act(...)
+
+[90mstderr[2m | src/app/subscribe/SubscribeClient.test.tsx[2m > [22m[2mSubscribeClient checkout recovery[2m > [22m[2mredirects an unauthenticated checkout request to login without leaving the button disabled
+[22m[39mThe current testing environment is not configured to support act(...)
+
+[90mstderr[2m | src/app/subscribe/SubscribeClient.test.tsx[2m > [22m[2mSubscribeClient checkout recovery[2m > [22m[2mredirects an unauthenticated checkout request to login without leaving the button disabled
+[22m[39mThe current testing environment is not configured to support act(...)
+
+[90mstderr[2m | src/app/subscribe/SubscribeClient.test.tsx[2m > [22m[2mSubscribePage query validation[2m > [22m[2mfalls back to the safe plan and period for untrusted query values
+[22m[39mThe current testing environment is not configured to support act(...)
+
+[90mstderr[2m | src/app/subscribe/SubscribeClient.test.tsx[2m > [22m[2mSubscribePage query validation[2m > [22m[2mfalls back to the safe plan and period for untrusted query values
+[22m[39mThe current testing environment is not configured to support act(...)
+
+[90mstderr[2m | src/app/subscribe/SubscribeClient.test.tsx[2m > [22m[2mSubscribePage query validation[2m > [22m[2maccepts only the supported alternate values
+[22m[39mThe current testing environment is not configured to support act(...)
+
+[90mstderr[2m | src/app/subscribe/SubscribeClient.test.tsx[2m > [22m[2mSubscribePage query validation[2m > [22m[2maccepts only the supported alternate values
+[22m[39mThe current testing environment is not configured to support act(...)
+
+ [32m✓[39m src/app/subscribe/SubscribeClient.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[32m 40[2mms[22m[39m
+ [32m✓[39m src/app/register/RegisterForm.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 33[2mms[22m[39m
+ [32m✓[39m src/app/api/stripe/checkout/availability.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m src/app/api/legal/accept/route.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m src/lib/security/broker-connection-boundary.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m7 passed[39m[22m[90m (7)[39m
+[2m      Tests [22m [1m[32m32 passed[39m[22m[90m (32)[39m
+[2m   Start at [22m 10:46:39
+[2m   Duration [22m 2.70s[2m (transform 69ms, setup 0ms, import 496ms, tests 206ms, environment 1.55s)[22m

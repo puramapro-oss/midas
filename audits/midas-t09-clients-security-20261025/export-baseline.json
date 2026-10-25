@@ -1,0 +1,17 @@
+{
+  "name": "export-baseline",
+  "start": "2026-10-25T09:54:40.306Z",
+  "end": "2026-10-25T09:54:40.555Z",
+  "exitCode": 1,
+  "signal": null,
+  "command": [
+    "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+    "--experimental-strip-types",
+    "--import",
+    "./test/register-test-loader.mjs",
+    "--test",
+    "--test-reporter=tap",
+    "src/lib/security/current-data-export.test.ts"
+  ],
+  "environment": "clean allowlist; no .env or real credentials; providers mocked"
+}

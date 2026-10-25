@@ -8,6 +8,7 @@ import type { MidasPlan, BillingPeriod } from '@/types/stripe';
 import { getAdminSupabase } from '@/lib/stripe/helpers';
 import { assertBillingStorageAvailable } from '@/lib/stripe/billing-storage';
 import { checkoutIdempotencyKey } from '@/lib/stripe/checkout-idempotency';
+import { ensureCheckoutCustomer } from '@/lib/stripe/checkout-customer';
 
 function getStripe() {
   return new Stripe(process.env.STRIPE_SECRET_KEY!, { typescript: true });
@@ -56,8 +57,8 @@ async function getAuthUser() {
       },
     }
   );
-  const { data: { user } } = await supabase.auth.getUser();
-  return { user, supabase };
+  const { data: { user }, error } = await supabase.auth.getUser();
+  return { user: error ? null : user, supabase };
 }
 
 export async function POST(request: Request) {
@@ -67,7 +68,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Non autorise' }, { status: 401 });
     }
 
-    const body = await request.json();
+    const body = await request.json().catch(() => null);
     const parsed = bodySchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json({ error: 'Donnees invalides', details: parsed.error.flatten() }, { status: 400 });
@@ -89,37 +90,17 @@ export async function POST(request: Request) {
     const stripe = getStripe();
 
     // Fetch profile to get or create Stripe customer
-    const { data: profile } = await supabase
+    const { data: profile, error: profileError } = await supabase
       .from('profiles')
       .select('id, email, stripe_customer_id, referral_code')
       .eq('id', user.id)
       .single();
 
-    if (!profile) {
+    if (profileError || !profile) {
       return NextResponse.json({ error: 'Profil introuvable' }, { status: 404 });
     }
 
-    let customerId = profile.stripe_customer_id;
-
-    if (!customerId) {
-      // Create Stripe customer
-      const customer = await stripe.customers.create({
-        email: profile.email ?? user.email ?? '',
-        metadata: {
-          user_id: user.id,
-          app: 'midas',
-        },
-      }, { idempotencyKey: `midas-customer-${user.id}` });
-
-      customerId = customer.id;
-
-      // Save customer ID to profile
-      const { error: customerError } = await supabase
-        .from('profiles')
-        .update({ stripe_customer_id: customerId })
-        .eq('id', user.id);
-      if (customerError) throw new Error('CUSTOMER_ASSOCIATION_FAILED');
-    }
+    const customerId = await ensureCheckoutCustomer(user, profile, getAdminSupabase(), stripe);
 
     const cookieStore = await cookies();
     const promo = readPromoCookie(cookieStore.get(PROMO_COOKIE)?.value);

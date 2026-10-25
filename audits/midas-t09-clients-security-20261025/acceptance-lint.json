@@ -1,0 +1,25 @@
+{
+  "name": "acceptance-lint",
+  "start": "2026-10-25T09:57:52.931Z",
+  "end": "2026-10-25T09:57:54.678Z",
+  "exitCode": 0,
+  "signal": null,
+  "command": [
+    "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+    "node_modules/eslint/bin/eslint.js",
+    "src/middleware.ts",
+    "src/lib/security",
+    "src/lib/stripe/checkout-customer.ts",
+    "src/lib/utils/rate-limiter.ts",
+    "src/app/api/cron/account-deletion/route.ts",
+    "src/app/api/account/delete/route.ts",
+    "src/app/api/legal/my-data/route.ts",
+    "src/app/api/notifications/route.ts",
+    "src/app/api/notifications/preferences/route.ts",
+    "src/app/api/stripe/portal/route.ts",
+    "src/app/api/stripe/checkout/route.ts",
+    "src/components/layout/NotificationBell.tsx",
+    "src/components/layout/NotificationBell.security.test.tsx"
+  ],
+  "environment": "clean allowlist; no .env or real credentials; providers mocked"
+}
