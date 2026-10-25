@@ -1648,3 +1648,14 @@ de secrets, DNS et rotation dans les sections historiques ci-dessus.
 - [x] Prouver absence de fuite temporelle, égalités, historique court, non-fini, trous, FX, cache, permissions et absence d'autorité d'ordre.
 - [ ] Brancher une UI et un flux réel — bloqué jusqu'à dataset actions et licence/redistribution/classification point-in-time explicitement autorisés.
 - [ ] Intégrer MomentumRadar.fr — bloqué jusqu'à API documentée et autorisation écrite couvrant l'usage ; aucun scraping ou abonnement autorisé.
+
+## T01 — adaptation Day Trader v2 sans doublon, 25 octobre 2026
+
+- [x] Lire le handoff, figer le commit pack amont et distinguer ses 315 tests des preuves MIDAS.
+- [x] Identifier le WIP Monte-Carlo/SEC et le préserver faute de propriétaire/libération explicite.
+- [x] Dédupliquer sizing, coûts, sorties, risques, alertes/news, momentum et connecteurs déjà présents.
+- [x] Ajouter uniquement une analyse ORB pure sur bougie clôturée, sans I/O ni autorité d'ordre.
+- [x] Refuser gaps, doublons, mauvais alignement, données non finies/périmées et états marché insuffisants.
+- [x] Vérifier 7/7 tests adaptation, 39/39 connecteurs, 61/61 contrats live ciblés, 1180 Node, 523 Vitest, TypeScript, lint et build 184 pages.
+- [ ] Qualifier le trigger T04 sur PostgreSQL natif isolé — bloqué par l'épuisement SysV de l'hôte avant exécution SQL.
+- [ ] Qualifier les fournisseurs réels/démo — autorisation et compte démo confirmé requis; aucun appel ou ordre réel dans ce lot.

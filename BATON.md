@@ -451,3 +451,13 @@ Capacité OVH chiffrée sans mutation : `11,702,865,920` octets libres; pic cons
 - GitNexus `UNKNOWN` : impact demandé mais index partagé format 43 incompatible avec moteur local format 42 ; aucun rebuild transversal.
 - Fournisseur et UI live `BLOCKED_EXTERNAL_DATA_RIGHTS`; aucune donnée actions autorisée n'a été fournie et MetaApi/Kraken ne sont pas présumés couvrir ce besoin.
 - Dossier : `audits/midas-t01-momentum-radar-20261025/REPORT.md`; méthode : `docs/MOMENTUM-RADAR.md`.
+
+## Jalon T01 — adaptation Day Trader v2 sans doublon, 25 octobre 2026
+
+- Pack amont `3d0f4ef6986f4984b7c6bd46f7ff4f87744c3abd` et handoff relus; les 315 tests amont sont conservés comme preuve amont, non comme preuve MIDAS et n'ont pas été rejoués.
+- Périmètre libre ajouté : analyse ORB haussière pure sur bougie clôturée, données contiguës/fraîches et état marché explicite; sortie toujours `analysis_only=true` et `order_authorized=false`.
+- Réutilisation sans changement : bougies MIDAS, sizing/Kelly, coûts, SHIELD, sorties, alertes/news, Vantage MT4/MetaApi et Kraken. Radar momentum préservé; aucun broker, fournisseur ou chemin d'ordre ajouté.
+- WIP Monte-Carlo/SEC `midas-final-max` : propriétaire/libération introuvable dans les registres courants, donc `BLOCKED_OWNERSHIP`; aucun fichier copié, modifié ou réimplémenté.
+- Preuves fraîches : adaptation 7/7, contrats connecteurs 39/39, contrats broker/live 61/61, Node global 1180 PASS/0 FAIL/1 SKIP PostgreSQL, Vitest 523/523, TypeScript, lint ciblé et build Next 184 pages PASS.
+- PostgreSQL natif reste `BLOCKED_NATIVE_POSTGRESQL` avant SQL (`shmget: No space left on device`; inspection SysV interdite). Aucun nettoyage IPC, appel fournisseur réel, ordre, migration distante ou déploiement.
+- GitNexus `UNKNOWN` : runner bloqué par cache npm root-owned (`EPERM`); aucun rebuild transversal. Rapport : `audits/midas-t01-day-trader-v2-20261025/REPORT.md`.
