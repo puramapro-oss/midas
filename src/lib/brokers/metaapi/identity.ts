@@ -1,4 +1,5 @@
 import { BrokerValidationError } from '../errors.ts';
+import type { MtAccountRead } from '../../data/mt-read-contract.ts';
 
 /** Canonical read-only identity for the installed Vantage account. */
 export const VANTAGE_METAAPI_IDENTITY = Object.freeze({
@@ -16,5 +17,16 @@ export function assertVantageMetaApiIdentity(status: {
   }
   if (status.state !== 'DEPLOYED' || status.connectionStatus !== 'CONNECTED') {
     throw new BrokerValidationError('MetaApi account is not connected');
+  }
+}
+
+export function assertVantageMetaApiTradingAccount(account: MtAccountRead): void {
+  if (account.server !== VANTAGE_METAAPI_IDENTITY.server ||
+      account.platform !== VANTAGE_METAAPI_IDENTITY.platform ||
+      account.type !== 'ACCOUNT_TRADE_MODE_REAL') {
+    throw new BrokerValidationError('MetaApi trading account identity mismatch');
+  }
+  if (account.tradeAllowed !== true || account.investorMode !== false) {
+    throw new BrokerValidationError('MetaApi account trading is disabled');
   }
 }

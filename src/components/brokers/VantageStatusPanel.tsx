@@ -12,7 +12,7 @@ type VantageSnapshot = {
   accountServer?: string;
   provisioningStatus?: 'verified' | 'scope_denied';
   provisioning: { name: string; server: string; platform: string; state: string; connectionStatus: string } | null;
-  credentialMode: 'unverified';
+  tradingPermission: 'enabled' | 'disabled';
   observedAt: string;
 };
 
@@ -57,7 +57,10 @@ export function VantageStatusPanel() {
         <div className="space-y-3" aria-live="polite">
           {snapshot.provisioning ? <p className="text-sm text-emerald-200">Connecté · {snapshot.provisioning.name} · {snapshot.provisioning.server} · {snapshot.provisioning.platform.toUpperCase()}</p>
             : <p className="text-sm text-emerald-200">Lecture du compte confirmée · {snapshot.accountServer}</p>}
-          {snapshot.provisioningStatus === 'scope_denied' ? <p className="text-xs text-amber-200">Accès au provisioning refusé par MetaApi. Les lectures du compte sont confirmées ; les permissions de trading restent non vérifiées.</p> : null}
+          {snapshot.provisioningStatus === 'scope_denied' ? <p className="text-xs text-amber-200">Accès au provisioning refusé par MetaApi ; l’identité est vérifiée directement par le compte authentifié.</p> : null}
+          <p className={`text-xs ${snapshot.tradingPermission === 'enabled' ? 'text-emerald-200' : 'text-amber-200'}`}>
+            Droits de trading fournisseur : {snapshot.tradingPermission === 'enabled' ? 'confirmés' : 'non confirmés'}
+          </p>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <Metric label="Solde" value={money(snapshot.account.balance, snapshot.account.currency)} />
             <Metric label="Équité" value={money(snapshot.account.equity, snapshot.account.currency)} />
@@ -66,7 +69,7 @@ export function VantageStatusPanel() {
           </div>
           <p className="text-xs text-white/50">Positions / deals 30 j : {snapshot.positions.length} / {snapshot.recentDeals.length}</p>
           <p className="text-xs text-white/50">EUR/USD {snapshot.quote.bid} / {snapshot.quote.ask} · observation {new Date(snapshot.observedAt).toLocaleString('fr-FR')}</p>
-          <p className="text-xs text-amber-200/80">Le type de mot de passe MT4 n’est pas exposé par les GET MetaApi : confirmer « investisseur » dans MetaApi avant toute évolution.</p>
+          <p className="text-xs text-white/50">Lecture fournisseur uniquement ; cette vérification n’active pas le trading réel.</p>
         </div>
       )}
     </section>

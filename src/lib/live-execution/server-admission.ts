@@ -10,6 +10,7 @@ import type { LiveAdmission } from './service';
 import type { LiveProvider, RiskContext } from './types';
 import { hasLiveEntitlement } from './entitlement';
 import { assertMetaApiOpeningProtection } from './metaapi-protection';
+import { assertVantageMetaApiTradingAccount } from '@/lib/brokers/metaapi/identity';
 
 type IntentRequest = { provider: LiveProvider; symbol: string; side: 'buy' | 'sell'; quantity: number; expectedPrice: number;
   operation?: 'open' | 'close'; limitPrice?: number; type?: 'market' | 'limit'; stopLoss?: number; takeProfit?: number };
@@ -145,7 +146,11 @@ export async function loadServerLiveAdmission(ownerId: string, request: IntentRe
     const [quote, specification, account] = await Promise.all([
       connector.getMarketSnapshot(request.symbol), connector.getLiveSymbolSpecification(request.symbol), connector.getAccountDetails(),
     ]);
-    if (account.tradeAllowed !== true || account.investorMode !== false) throw new Error('METAAPI_ACCOUNT_TRADING_DISABLED');
+    try {
+      assertVantageMetaApiTradingAccount(account);
+    } catch {
+      throw new Error('METAAPI_ACCOUNT_TRADING_DISABLED');
+    }
     if (specification.profitCurrency !== account.currency || account.currency !== 'USD') throw new Error('METAAPI_RISK_CURRENCY_UNSUPPORTED');
     if (request.quantity < specification.minVolume || request.quantity > specification.maxVolume ||
         Math.abs(request.quantity / specification.volumeStep - Math.round(request.quantity / specification.volumeStep)) > 1e-8) {
@@ -176,7 +181,9 @@ export async function loadServerLiveAdmission(ownerId: string, request: IntentRe
         Math.max(snapshot.last, finite(value.average_entry, 'POSITION_ENTRY'));
     }));
     currentExposure = exposures.reduce((sum, value) => sum + value, 0);
-    tradingPermission = process.env.METAAPI_TRADING_PERMISSION_CONFIRMED === 'true' ? 'enabled' : 'unknown'; withdrawalsEnabled = false;
+    // The authenticated account-information response is the provider proof.
+    // It is stricter and fresher than a manually maintained environment flag.
+    tradingPermission = 'enabled'; withdrawalsEnabled = false;
     adapter = new MetaApiExecutionAdapter(transport);
     close = () => connector.disconnect();
   }

@@ -16,13 +16,14 @@ const request = { provider: 'metaapi' as const, symbol: 'LTCUSD', side: 'buy' as
   quantity: 0.01, expectedPrice: 60, stopLoss: 59, takeProfit: 62 };
 const fetchMock = vi.fn<typeof fetch>();
 const fixtureAccount = { balance: 200, equity: 200, currency: 'USD', margin: 0, freeMargin: 200,
+  server: 'VantageMarkets-Live 6', platform: 'mt4' as const, type: 'ACCOUNT_TRADE_MODE_REAL',
   tradeAllowed: true, investorMode: false };
 
 beforeEach(() => {
   vi.stubGlobal('fetch', fetchMock);
   fetchMock.mockReset().mockImplementation(async () => Response.json({ margin: 3 }));
   for (const [name, value] of Object.entries({ MIDAS_PERSONAL_OWNER_ID: 'owner', METAAPI_ACCOUNT_ID: 'fixture-account',
-    METAAPI_TOKEN: 'synthetic-token', METAAPI_REGION: 'london', METAAPI_TRADING_PERMISSION_CONFIRMED: 'true' })) vi.stubEnv(name, value);
+    METAAPI_TOKEN: 'synthetic-token', METAAPI_REGION: 'london' })) vi.stubEnv(name, value);
   mocks.account.mockReset().mockResolvedValue(fixtureAccount);
   mocks.quote.mockReset().mockImplementation(async () => ({ bid: 59.99, ask: 60.01, last: 60, timestamp: Date.now() }));
   mocks.specification.mockReset().mockResolvedValue({ profitCurrency: 'USD', contractSize: 100,
@@ -76,7 +77,9 @@ it.each([0, 2, 3, -1])('denies opening with free margin %s against required marg
   await expect(loadServerLiveAdmission('owner', request)).rejects.toThrow('METAAPI_INSUFFICIENT_FREE_MARGIN');
 });
 
-it.each([{ tradeAllowed: false }, { investorMode: true }, { tradeAllowed: undefined }])('checks broker account permission independently: %j', async flags => {
+it.each([{ tradeAllowed: false }, { investorMode: true }, { tradeAllowed: undefined },
+  { investorMode: undefined }, { server: 'another-broker' }, { platform: 'mt5' },
+  { type: 'ACCOUNT_TRADE_MODE_DEMO' }])('checks broker account identity and permission independently: %j', async flags => {
   mocks.account.mockResolvedValue({ ...fixtureAccount, ...flags });
   await expect(loadServerLiveAdmission('owner', request)).rejects.toThrow('METAAPI_ACCOUNT_TRADING_DISABLED');
   expect(fetchMock).not.toHaveBeenCalled();
@@ -91,12 +94,13 @@ it('does not require opening margin for a close or cancellation', async () => {
   expect(fetchMock).not.toHaveBeenCalled();
 });
 
-it('does not elevate an unconfirmed trading permission after a successful margin calculation', async () => {
+it('uses the authenticated provider permission instead of a stale manual environment flag', async () => {
   vi.stubEnv('METAAPI_TRADING_PERMISSION_CONFIRMED', 'false');
   const admission = await loadServerLiveAdmission('owner', request);
-  expect(admission.risk.tradingPermission).toBe('unknown');
-  expect(admission.connectionState).toBe('unavailable');
-  expect(admission.permissions).toEqual(['read']);
+  expect(admission.risk.tradingPermission).toBe('enabled');
+  expect(admission.connectionState).toBe('verified_live');
+  expect(admission.permissions).toEqual(['read', 'trade']);
+  expect(fetchMock.mock.calls.every(([url]) => !String(url).endsWith('/trade'))).toBe(true);
 });
 
 it('does not replace the notional ceiling with a cheaper margin requirement', async () => {

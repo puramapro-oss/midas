@@ -26,6 +26,9 @@ mock.module('@/lib/supabase/request-client', { namedExports: {
 } });
 mock.module('@/lib/brokers/metaapi/server-config', { namedExports: {
   assertVantageMetaApiIdentity: () => undefined,
+  assertVantageMetaApiTradingAccount: (account: { tradeAllowed?: boolean; investorMode?: boolean }) => {
+    if (account.tradeAllowed !== true || account.investorMode !== false) throw new Error('disabled');
+  },
   VANTAGE_METAAPI_IDENTITY: { server: 'VantageMarkets-Live 6' },
   createVantageMetaApiReadonlyConnector: () => {
     created++;
@@ -38,7 +41,8 @@ mock.module('@/lib/brokers/metaapi/server-config', { namedExports: {
         return { name: 'MIDAS-Vantage-MT4-RO', server: 'VantageMarkets-Live 6',
           platform: 'mt4', state: 'DEPLOYED', connectionStatus: 'CONNECTED' };
       },
-      getAccountDetails: async () => ({ balance: 1000, equity: 1010, margin: 10, freeMargin: 1000, currency: 'USD', server: accountServer }),
+      getAccountDetails: async () => ({ balance: 1000, equity: 1010, margin: 10, freeMargin: 1000, currency: 'USD', server: accountServer,
+        platform: 'mt4', type: 'ACCOUNT_TRADE_MODE_REAL', tradeAllowed: true, investorMode: false }),
       getPositions: async () => [],
       getHistory: async () => [],
       getMarketSnapshot: async () => ({ symbol: 'EUR/USD', bid: 1.1, ask: 1.2, last: 1.15, timestamp: Date.now() }),
@@ -77,7 +81,7 @@ test('Vantage admin route exposes confirmed read-only data without credential or
   assert.deepEqual(body.account, { balance: 1000, equity: 1010, margin: 10, freeMargin: 1000, currency: 'USD' });
   assert.equal(body.provisioning.connectionStatus, 'CONNECTED');
   assert.equal(body.liveTradingEnabled, false);
-  assert.equal(body.credentialMode, 'unverified');
+  assert.equal(body.tradingPermission, 'enabled');
   assert.equal(/token|accountId|synthetic/i.test(JSON.stringify(body)), false);
   assert.deepEqual(calls, ['connect', 'disconnect']);
   assert.equal(disconnected, 1);
@@ -95,7 +99,7 @@ test('Vantage admin route returns an unknown state without leaking provider erro
   assert.equal(disconnected, 1);
 });
 
-test('personal owner can read account data with provisioning denied, without gaining trading permission', async () => {
+test('personal owner can confirm provider trading rights even when provisioning scope is denied', async () => {
   process.env.MIDAS_PERSONAL_OWNER_ID = 'personal-owner';
   currentUser = { id: 'personal-owner' }; currentRole = 'user'; providerFailure = false; provisioningDenied = true;
   try {
@@ -105,7 +109,7 @@ test('personal owner can read account data with provisioning denied, without gai
     assert.equal(body.provisioningStatus, 'scope_denied');
     assert.equal(body.accountServer, 'VantageMarkets-Live 6');
     assert.equal(body.liveTradingEnabled, false);
-    assert.equal(body.credentialMode, 'unverified');
+    assert.equal(body.tradingPermission, 'enabled');
     currentUser = { id: 'another-user' }; created = 0;
     assert.equal((await GET()).status, 403);
     assert.equal(created, 0);

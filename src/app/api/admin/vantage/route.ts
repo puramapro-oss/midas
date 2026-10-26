@@ -4,6 +4,7 @@ import { createReadOnlyServerClient } from '@/lib/supabase/request-client';
 import { BrokerReadError } from '@/lib/data/broker-read';
 import {
   assertVantageMetaApiIdentity,
+  assertVantageMetaApiTradingAccount,
   createVantageMetaApiReadonlyConnector,
   VANTAGE_METAAPI_IDENTITY,
 } from '@/lib/brokers/metaapi/server-config';
@@ -44,6 +45,13 @@ export async function GET() {
     await connector.connect();
     const account = await connector.getAccountDetails();
     if (account.server !== VANTAGE_METAAPI_IDENTITY.server) throw new Error('Account server mismatch');
+    let tradingPermission: 'enabled' | 'disabled' = 'disabled';
+    try {
+      assertVantageMetaApiTradingAccount(account);
+      tradingPermission = 'enabled';
+    } catch {
+      tradingPermission = 'disabled';
+    }
     let provisioning: Awaited<ReturnType<typeof connector.getProvisioningStatus>> | null = null;
     try {
       provisioning = await connector.getProvisioningStatus();
@@ -82,7 +90,7 @@ export async function GET() {
         state: provisioning.state,
         connectionStatus: provisioning.connectionStatus,
       } : null,
-      credentialMode: 'unverified',
+      tradingPermission,
       liveTradingEnabled: false,
       observedAt: new Date().toISOString(),
     });

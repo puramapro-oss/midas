@@ -1,7 +1,8 @@
 import 'server-only';
 import { BrokerValidationError } from '../errors.ts';
 import { MetaApiConnector, type MetaApiConnectorOptions } from './connector.ts';
-export { assertVantageMetaApiIdentity, VANTAGE_METAAPI_IDENTITY } from './identity.ts';
+export { assertVantageMetaApiIdentity, assertVantageMetaApiTradingAccount,
+  VANTAGE_METAAPI_IDENTITY } from './identity.ts';
 
 type ServerEnvironment = Readonly<Record<string, string | undefined>>;
 
