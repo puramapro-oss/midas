@@ -14,6 +14,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Bell,
+  PanelsTopLeft,
 } from 'lucide-react';
 import MidasLogo from './MidasLogo';
 
@@ -24,6 +25,7 @@ const navItems = [
   { label: 'Simulation', icon: FlaskConical, href: '/dashboard/paper', testId: 'sidebar-paper' },
   { label: 'Backtesting', icon: FlaskConical, href: '/dashboard/backtesting', testId: 'sidebar-backtesting' },
   { label: 'Chat IA', icon: MessageSquare, href: '/dashboard/chat', testId: 'sidebar-chat' },
+  { label: 'Modes MIDAS', icon: PanelsTopLeft, href: '/dashboard/modes', testId: 'sidebar-modes' },
 ];
 
 const bottomItems = [

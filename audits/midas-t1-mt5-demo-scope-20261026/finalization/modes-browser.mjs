@@ -7,7 +7,12 @@ export async function browserAcceptance({ backend, tls, report }) {
   for (const [name, engine] of [['Desktop Chrome', chromium], ['iPhone 14', webkit]]) {
     const row = { name, pageErrors: [], externalRequests: [], checks: [] };
     report.projects.push(row);
-    const browser = await engine.launch(engine === chromium ? { args: [`--ignore-certificate-errors-spki-list=${tls.spki}`] } : {});
+    // Reuse the two installed, matching revisions even though their cache roots
+    // differ. No download, sandbox flag or fabricated Auth success.
+    const browser = await engine.launch(engine === chromium ? {
+      executablePath: '/Users/matissdornier/Library/Caches/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-mac-arm64/chrome-headless-shell',
+      args: [`--ignore-certificate-errors-spki-list=${tls.spki}`],
+    } : { executablePath: '/private/tmp/midas-t01-playwright-1.62.1/webkit-2336/pw_run.sh' });
     try {
       const context = await browser.newContext({ ...devices[name], ignoreHTTPSErrors: true, locale: 'fr-FR' });
       await context.route('**/*', route => {
@@ -54,6 +59,21 @@ export async function browserAcceptance({ backend, tls, report }) {
       row.layout = [];
       for (const width of [320, 390, 1440]) {
         await page.setViewportSize({ width, height: 900 });
+        const modesLink = page.getByTestId(width < 768 ? 'bottomnav-modes' : 'sidebar-modes');
+        await expect(modesLink).toBeVisible();
+        await expect(modesLink).toHaveAttribute('href', '/dashboard/modes');
+        await expect(modesLink).toHaveAttribute('aria-current', 'page');
+        await modesLink.click();
+        await expect(page.getByRole('heading', { name: 'Modes MIDAS', exact: true })).toBeVisible();
+        if (width < 768) {
+          const links = await page.getByTestId('bottom-nav').locator('a').evaluateAll(elements => elements.map(element => {
+            const box = element.getBoundingClientRect();
+            return { x: box.x, right: box.right, width: box.width, height: box.height, label: element.getAttribute('aria-label') };
+          }));
+          assert.equal(links.length, 6);
+          assert.ok(links.every((link, index) => link.width >= 44 && link.height >= 44 && link.label &&
+            link.x >= 0 && link.right <= width && (index === 0 || link.x >= links[index - 1].right - 0.5)), JSON.stringify(links));
+        }
         const layout = await page.evaluate(() => ({ viewport: innerWidth, document: document.documentElement.scrollWidth }));
         assert.ok(layout.document <= layout.viewport, JSON.stringify(layout)); row.layout.push(layout);
       }

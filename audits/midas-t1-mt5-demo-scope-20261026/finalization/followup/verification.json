@@ -1,0 +1,132 @@
+{
+  "checkedAt": "2026-10-26T22:43:13.314614+00:00",
+  "commands": [
+    {
+      "command": [
+        "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+        "--check",
+        "audits/midas-t1-mt5-demo-scope-20261026/finalization/modes-browser.mjs"
+      ],
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+        "--check",
+        "audits/midas-t1-mt5-demo-scope-20261026/finalization/followup/prepare-e2e.mjs"
+      ],
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "ast.parse",
+        "audits/midas-t1-mt5-demo-scope-20261026/finalization/followup/demo-instrument-search.py"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "ast.parse",
+        "audits/midas-t1-mt5-demo-scope-20261026/finalization/followup/test-demo-instrument-search.py"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+        "audits/midas-t1-mt5-demo-scope-20261026/finalization/followup/prepare-e2e.mjs"
+      ],
+      "exit": 2,
+      "qualification": "BLOCKED_NOT_E2E_PASS"
+    }
+  ],
+  "native_postgres_inputs_unchanged": {
+    "audits/midas-t1-mt5-demo-scope-20261026/finalization/postgres-recovery.json": true,
+    "audits/midas-t1-mt5-demo-scope-20261026/finalization/postgres-recovery.py": true,
+    "src/lib/live-execution/account-demo-runtime.test.tsx": true,
+    "src/lib/live-execution/account-demo-runtime.ts": true,
+    "src/lib/live-execution/account-demo.ts": true,
+    "src/lib/live-execution/account-scope-postgres.ts": true,
+    "src/lib/live-execution/engine.ts": true,
+    "supabase/migrations/20261026210000_demo_account_isolation.sql": true
+  },
+  "foreign_wip_unchanged": {
+    "audits/midas-t09-clients-security-20261025/SHA256SUMS.json": true,
+    "audits/midas-t09-clients-security-20261025/local-browser.mjs": true,
+    "audits/midas-t1-blocker-resolution-20261020/SHA256SUMS.json": true,
+    "audits/midas-t1-blocker-resolution-20261020/execution/sql-qualification-green-v1.mjs": true,
+    "audits/midas-t1-blocker-resolution-20261020/execution/sql-qualification-numeric-red.mjs": true,
+    "audits/midas-t1-blocker-resolution-20261020/execution/sql-qualification.mjs": true
+  },
+  "native_postgres_rerun": false,
+  "production_sql_writes": 0,
+  "new_broker_orders": 0,
+  "finalizedAt": "2026-10-26T22:47:50.903480+00:00",
+  "baseSha": "d647846ea29916280e41e54fd51c30c6335da266",
+  "gates": {
+    "vitest": {
+      "exit": 0,
+      "passed": 636,
+      "files": 55,
+      "log": "vitest-final.log"
+    },
+    "python_readonly_search": {
+      "exit": 0,
+      "passed": 8,
+      "log": "demo-search-tests.log"
+    },
+    "typescript": {
+      "exit": 0,
+      "log": "typecheck-final.log"
+    },
+    "eslint": {
+      "exit": 0,
+      "errors": 0,
+      "warnings": 102,
+      "new_delta_diagnostics": 0,
+      "log": "lint-final.log"
+    },
+    "build_delta": {
+      "status": "NOT_TESTED",
+      "reason": "DISK_PRESSURE",
+      "parent_pass_not_reused_for_changed_source": true
+    },
+    "e2e": {
+      "status": "BLOCKED",
+      "assertions_executed": false
+    },
+    "gitnexus": {
+      "status": "UNKNOWN",
+      "exit": 1,
+      "reason": "EPERM_external_npm_cache"
+    }
+  },
+  "react_review": {
+    "status": "STATIC_AND_DOM_ONLY",
+    "new_effects": 0,
+    "new_network_requests": 0,
+    "visual_browser_qualified": false
+  },
+  "localDiskAvailableBytes": 4141551616,
+  "secret_scan": {
+    "scope": "six delta source/harness files and followup delivery files only",
+    "patterns": "private keys, AWS access IDs, GitHub/Stripe tokens, JWT values",
+    "files": 24,
+    "findings": [],
+    "not_a_full_secret_absence_proof": true
+  },
+  "git_diff_check": {
+    "exit": 0
+  },
+  "log_normalization": {
+    "files": [
+      "lint-final.log",
+      "lint.log",
+      "targeted-tests.log",
+      "vitest-final.log"
+    ],
+    "only_terminal_trailing_blank_lines_removed": true
+  }
+}

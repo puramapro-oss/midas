@@ -1714,3 +1714,17 @@ de secrets, DNS et rotation dans les sections historiques ci-dessus.
 - [ ] Cycle externe MT5 ouverture/SLTP/modification/fermeture/réconciliation uniquement si protections et autorisation démo applicables et halt global non armé par procédure légitime ; ne jamais le désarmer pour forcer le test. Aucun ordre effectué ici.
 - [ ] Raccorder observations modèles attribuées/comparables via leur propriétaire ; recevoir guide exact Jev et contrats six bots/Grok. Sans ces preuves, profils indisponibles.
 - [ ] Qualification broker MT4 réelle et soak24h distincts, non démontrés par MT5/simulation ; aucune activation réelle.
+
+
+## T01 — delta depuis d647846, 26 octobre 2026 22:50 UTC
+
+- [x] Réserver les seuls chemins T01 de navigation/adaptateur après contrôle des deux registres ; six WIP étrangers inchangés.
+- [x] Raccorder navigation desktop/mobile aux trois modes existants ; test DOM sans réseau et adaptateur Jev générique à six rôles sans activation.
+- [x] Préparer harnais Chrome/WebKit installés et inventaire E2E fail-closed, sans téléchargements ou reruns aveugles des refus IPC.
+- [x] Chercher quatre instruments MT5 démo au volume minimal sans ordre : notionnels admissibles mais tous spreads excessifs ; aucun élargissement de plafond.
+- [x] Réutiliser les huit PASS natifs PostgreSQL après contrôle des empreintes inchangées ; transmettre demande ciblée aux propriétaires existants.
+- [x] 636 Vitest,8 Python,TypeScript,lint0erreur/102avertissements,syntaxe/diff/scan borné PASS ; GitNexus UNKNOWN documenté.
+- [ ] T08/runtime/infrastructure : hôte E2E/IPC/browser autorisé, Auth/Valkey épinglés et capacité build ; build du delta et assertions navigateur non exécutés.
+- [ ] PostgreSQL+T08 : adopter schéma/runtime démo exact22c99a...04a4 ; réceptionner backup frais hors OVH/restauration avant promotion. Aucun SQL production autorisé ici.
+- [ ] T01+propriétaire producteur à confirmer : fournir observations serveur attribuées pour analyses modes ; propriétaire du guide : guide/droits/version/six rôles/modèles/budgets Jev.
+- [ ] Qualifier un instrument broker avec prix/spread/marge admissibles, puis cycle démo sous autorisation applicable et arrêt global respecté ; aucune désactivation pour forcer PASS.

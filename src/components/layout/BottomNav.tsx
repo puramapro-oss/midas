@@ -3,13 +3,14 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion, useReducedMotion } from 'framer-motion';
-import { LayoutDashboard, TrendingUp, FlaskConical, MessageSquare, HelpCircle } from 'lucide-react';
+import { LayoutDashboard, TrendingUp, FlaskConical, MessageSquare, HelpCircle, PanelsTopLeft } from 'lucide-react';
 
 const items = [
   { label: 'Dashboard', icon: LayoutDashboard, href: '/dashboard' },
   { label: 'Marchés', icon: TrendingUp, href: '/dashboard/markets' },
   { label: 'Simulation', icon: FlaskConical, href: '/dashboard/paper' },
   { label: 'Chat', icon: MessageSquare, href: '/dashboard/chat' },
+  { label: 'Modes', icon: PanelsTopLeft, href: '/dashboard/modes' },
   { label: 'Aide', icon: HelpCircle, href: '/dashboard/help' },
 ];
 
@@ -36,6 +37,7 @@ export default function BottomNav() {
               key={item.href}
               prefetch={false}
               href={item.href}
+              aria-label={item.label}
               aria-current={active ? 'page' : undefined}
               className="relative min-w-0 flex flex-1 flex-col items-center gap-0.5 px-1 py-1.5 rounded-lg transition-colors"
               data-testid={`bottomnav-${item.label.toLowerCase()}`}
@@ -57,7 +59,7 @@ export default function BottomNav() {
                   }`}
                 />
               </motion.div>
-              <span className={`text-xs font-medium transition-colors duration-200 ${
+              <span className={`max-w-full truncate text-xs font-medium transition-colors duration-200 ${
                 active ? 'text-[var(--gold-primary)]' : 'text-[var(--text-secondary)]'
               }`}>
                 {item.label}

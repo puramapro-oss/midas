@@ -1,0 +1,83 @@
+{
+  "checkedAt": "2026-10-26T22:43:13.285Z",
+  "node": "v24.21.0",
+  "baseSha": "d647846ea29916280e41e54fd51c30c6335da266",
+  "status": "BLOCKED_NOT_EXECUTED",
+  "e2ePassed": false,
+  "checks": [
+    {
+      "name": "authArchive",
+      "path": "/private/tmp/midas-t1-auth-20261013.DRRYpD/auth-v2.197.0-darwin-arm64.tar.gz",
+      "expected": "3fb7998e7061e2c14f3f9555b1d94d447358c965395728e0d81eac82e0e5868b",
+      "status": "MISSING"
+    },
+    {
+      "name": "authBinary",
+      "path": "/private/tmp/midas-t1-auth-20261013.DRRYpD/auth",
+      "expected": "54a5afe7997bd16ab5244ab12c02905048b270a8f76eebf95739a6d364ffe01f",
+      "status": "MISSING"
+    },
+    {
+      "name": "postgres",
+      "path": "/opt/homebrew/opt/postgresql@18/bin/initdb",
+      "status": "PRESENT_NOT_RUNTIME_QUALIFIED"
+    },
+    {
+      "name": "postgrest",
+      "path": "/opt/homebrew/bin/postgrest",
+      "status": "PRESENT_NOT_RUNTIME_QUALIFIED"
+    },
+    {
+      "name": "valkeyServer",
+      "path": "/private/tmp/midas-t1-valkey-20261013.0pGK2c/valkey-8.1.10/src/valkey-server",
+      "status": "MISSING_OR_NOT_EXECUTABLE"
+    },
+    {
+      "name": "valkeyCli",
+      "path": "/private/tmp/midas-t1-valkey-20261013.0pGK2c/valkey-8.1.10/src/valkey-cli",
+      "status": "MISSING_OR_NOT_EXECUTABLE"
+    },
+    {
+      "name": "chrome",
+      "path": "/Users/matissdornier/Library/Caches/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-mac-arm64/chrome-headless-shell",
+      "status": "PRESENT_NOT_RUNTIME_QUALIFIED"
+    },
+    {
+      "name": "webkit",
+      "path": "/private/tmp/midas-t01-playwright-1.62.1/webkit-2336/pw_run.sh",
+      "status": "PRESENT_NOT_RUNTIME_QUALIFIED"
+    }
+  ],
+  "availableBytes": 5812625408,
+  "buildNotStarted": true,
+  "history": [
+    {
+      "file": "local-postgres-prerequisite.json",
+      "result": 1,
+      "inherited": true,
+      "rerun": false
+    },
+    {
+      "file": "webkit-readiness.json",
+      "result": "BLOCKED",
+      "inherited": true,
+      "rerun": false
+    },
+    {
+      "file": "browser-independent.json",
+      "result": false,
+      "inherited": true,
+      "rerun": false
+    }
+  ],
+  "prerequisites": [
+    "restore pinned Auth and Valkey bundles under T01 ownership",
+    "infrastructure: isolated native PostgreSQL without foreign SysV cleanup",
+    "authorized browser-capable host (existing Chrome/WebKit failed before assertions)",
+    "capacity and exclusive T01 test ports 4611,4612,4643,4644,4645,5643,5644 before build"
+  ],
+  "commandAfterPrerequisites": "cd '/Users/matissdornier/purama/midas/.worktrees/midas-t01-integrated-20261025-r2/' && env -i PATH='/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin:/opt/homebrew/bin:/usr/bin:/bin' TMPDIR=/private/tmp NEXT_TELEMETRY_DISABLED=1 MIDAS_AUTH_DIRECTORY='/private/tmp/midas-t1-auth-20261013.DRRYpD' MIDAS_VALKEY_DIRECTORY='/private/tmp/midas-t1-valkey-20261013.0pGK2c/valkey-8.1.10/src' '/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node' --import ./audits/midas-t1-mt5-demo-scope-20261026/finalization/modes-browser-loader.mjs tests/authenticated/run-local.mjs",
+  "productionWrites": 0,
+  "brokerRequests": 0,
+  "serverOrBrowserProcessesLaunched": 0
+}
