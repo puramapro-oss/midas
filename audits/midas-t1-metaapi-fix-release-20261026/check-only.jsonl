@@ -1,0 +1,1 @@
+{"status": "PASS_CHECK_ONLY_METAAPI_FIX", "ack_verified": true, "backup_verified": true, "rollback_baseline_verified": true, "candidate_verified": true, "node": "24.22.0", "migrations_registered_exact": 4, "migration_objects_verified": true, "public_origin": "https://midas.purama.dev", "writes": 0, "orders": 0}
