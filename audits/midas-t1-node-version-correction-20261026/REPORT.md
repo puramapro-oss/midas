@@ -67,6 +67,17 @@ volume, plafond financier ou réglage de trading n'a été modifié.
 - `LIVE_TRADING_ENABLED=false`, `NIYAMA_LIVE_EXECUTION=DENIED`, kill-switch
   armé, intents `0`, positions `0`, ordre financier `0`.
 
+### Renouvellement lecture seule à `2026-10-26T14:49Z`
+
+- Quatre services applicatifs: `healthy`, restart `0`, digest rollback exact.
+- API locale OVH `http://127.0.0.1:4624/api/status`: HTTP `200`.
+- Réserve `/`: `9 061 855 232` octets.
+- Résolution de `midas.purama.ai`: `FAIL` depuis le Mac et depuis le VPS;
+  `curl` retourne `Could not resolve host`. Les derniers contrôles publics PASS
+  restent ceux de `14:16Z`, mais HTTPS/TLS public courant est donc
+  `NOT_TESTED_DNS_BLOCKED`, pas PASS. Aucun runtime n'a été modifié. La
+  résolution publique doit être revenue et recontrôlée avant promotion.
+
 ## Nouvelle autorisation requise
 
 Le premier claim a été fermé en fail-stop et son ACK ne couvre pas cette
