@@ -26,8 +26,8 @@ class DemoIsolationTests(unittest.TestCase):
                            "METAAPI_ACCOUNT_ID": "real-fixture", "METAAPI_TOKEN": "production-fixture"}
         self.config = {"METAAPI_DEMO_ACCOUNT_ID": "demo-fixture", "METAAPI_DEMO_TOKEN": synthetic_token(),
                        "METAAPI_DEMO_REGION": "london", "METAAPI_DEMO_LOGIN": "123456",
-                       "METAAPI_DEMO_SERVER": "Vantage-Demo-Fixture"}
-        self.account = {"type": "ACCOUNT_TRADE_MODE_DEMO", "platform": "mt4", "broker": "Vantage",
+                       "METAAPI_DEMO_SERVER": "Vantage-Demo-Fixture", "METAAPI_DEMO_PLATFORM": "mt5"}
+        self.account = {"type": "ACCOUNT_TRADE_MODE_DEMO", "platform": "mt5", "broker": "Vantage",
                         "login": 123456, "server": "Vantage-Demo-Fixture",
                         "tradeAllowed": True, "investorMode": False}
         self.positions = []
@@ -44,9 +44,11 @@ class DemoIsolationTests(unittest.TestCase):
     def test_only_distinct_demo_read_and_no_secret_in_report(self):
         result = demo.inspect_demo(self.production, self.config, self.read)
         self.assertEqual(result["status"], "PASS_DEMO_IDENTITY_ONLY")
+        self.assertEqual(result["platform"], "mt5")
         self.assertEqual(self.calls, ["/account-information", "/positions", "/orders"])
-        for value in self.config.values():
-            self.assertNotIn(value, json.dumps(result))
+        for key, value in self.config.items():
+            if key != "METAAPI_DEMO_PLATFORM":
+                self.assertNotIn(value, json.dumps(result))
 
     def test_real_account_refused_before_request(self):
         self.config["METAAPI_DEMO_ACCOUNT_ID"] = "real-fixture"
@@ -96,6 +98,16 @@ class DemoIsolationTests(unittest.TestCase):
                     demo.inspect_demo(self.production, self.config, self.read)
                 self.account[field] = previous
 
+    def test_platform_is_explicit_and_must_match(self):
+        for configured, observed in [("mt4", "mt5"), ("mt5", "mt4")]:
+            with self.subTest(configured=configured, observed=observed):
+                self.config["METAAPI_DEMO_PLATFORM"] = configured
+                self.account["platform"] = observed
+                with self.assertRaisesRegex(ValueError, "DEMO_VANTAGE_PLATFORM_REQUIRED"):
+                    demo.inspect_demo(self.production, self.config, self.read)
+        self.config["METAAPI_DEMO_PLATFORM"] = "mt5"
+        self.account["platform"] = "mt5"
+
     def test_readonly_or_unknown_investor_access_fails(self):
         for field, value in [("tradeAllowed", False), ("investorMode", True), ("investorMode", None)]:
             with self.subTest(field=field):
@@ -121,7 +133,8 @@ class DemoIsolationTests(unittest.TestCase):
         raw = "\n".join(f"{k}={v}" for k, v in self.config.items()).encode()
         self.assertEqual(demo.parse_demo(raw), self.config)
         for bad in [b"", raw + b"\nMETAAPI_TOKEN=wrong", raw + b"\nMETAAPI_DEMO_REGION=london",
-                    raw.replace(b"demo-fixture\n", b"../production\n")]:
+                    raw.replace(b"demo-fixture\n", b"../production\n"),
+                    raw.replace(b"METAAPI_DEMO_PLATFORM=mt5", b"METAAPI_DEMO_PLATFORM=ctrader")]:
             with self.subTest(length=len(bad)):
                 with self.assertRaises(ValueError):
                     demo.parse_demo(bad)

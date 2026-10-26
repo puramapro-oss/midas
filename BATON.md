@@ -478,3 +478,11 @@ Capacité OVH chiffrée sans mutation : `11,702,865,920` octets libres; pic cons
 - Preuves fraîches : runtime 11/11, lint ciblé PASS, Playwright isolé OVH Chrome+WebKit 500 PASS/492 skips conditionnels/0 échec en 6,1 min.
 - Quatre services production healthy/restart0, ancienne image inchangée; gardes `LIVE=false`, `D2=A`, `NIYAMA=DENIED`; rollback présent.
 - NO-GO maintenu : quatre erreurs lint hors propriété attendent des commits propriétaires rescéllés; contrôle MetaApi/Vantage post-réouverture Forex encore temporellement `NOT_TESTED`; aucun appel fournisseur, ordre ou déploiement.
+
+## Jalon T01 — qualification autonome Vantage MT5 démo, 26 octobre 2026
+
+- Le jeton MetaApi actif voit uniquement le Vantage MT4 réel `VantageMarkets-Live 6`; aucun MT5 démo distinct ni configuration `METAAPI_DEMO_*` n'est disponible. Inventaire lecture seule, 0 appel d'ordre.
+- Défaut T01 corrigé : le préflight n'impose plus MT4 en dur ; il exige une plateforme `mt4|mt5` explicite et identique à MetaApi, tout en conservant type DEMO, Vantage, identité terminal, credential distinct, writer scope, compte vide et gardes production.
+- Preuves fraîches : préflight 13/13, staging 25/25, maintenance token 19/19, recherche/validation 12/12, régimes/smart-entry 13/13, compilation/diff/secrets PASS. Suites candidate inchangées réutilisées : 310 live-engine, 49 paper, 95 intégration, 6 workers.
+- Production lecture seule : image `sha256:b9c754fb5c5fbe1ca6217967f33a5285f69512d48c9704be60a208a216165ab3`, 4/4 healthy, restart 0, racine/API 200, gardes `false/DENIED`. Soak 24 h et cycle externe MT5 NOT_TESTED.
+- Blocage unique : T08/runtime doit déposer par canal sécurisé un token MetaApi distinct limité au compte MT5 démo déjà existant dans `runtime/metaapi-demo.env`; ne pas recréer le compte et ne jamais utiliser le credential MT4 réel. Rapport : `audits/midas-t1-mt5-demo-qualification-20261026/REPORT.md`.

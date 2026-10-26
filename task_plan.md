@@ -1672,3 +1672,15 @@ de secrets, DNS et rotation dans les sections historiques ci-dessus.
 - [x] Exécuter les E2E navigateur sur un hôte isolé autorisé : Chrome+WebKit, 500 PASS/492 skips conditionnels/0 échec.
 - [ ] Après réouverture Forex, exécuter le contrôle MetaApi/Vantage strictement en lecture seule; aucun appel anticipé ni ordre réel.
 - [ ] Obtenir ensuite un ACK de déploiement distinct avec SHA/digest, quatre services, rollback et fenêtre UTC; aucun déploiement dans ce lot.
+
+## T01 — qualification autonome Vantage MT5 démo, 26 octobre 2026
+
+- [x] Vérifier réservations, candidate déployée et protections sans modifier T02–T09.
+- [x] Inventorier MetaApi en lecture seule : un seul compte Vantage MT4 réel visible, aucun MT5 démo dans la portée, zéro appel d'ordre.
+- [x] Corriger le préflight pour qualifier explicitement MT4 ou MT5 sans fallback production.
+- [x] Tester les refus d'identité/type/plateforme/droits/état et les harnais credential voisins : 57/57 PASS.
+- [x] Renouveler stratégie/coûts/OOS/walk-forward et régimes/smart-entry : 25/25 PASS.
+- [x] Vérifier en lecture seule 4/4 services, digest actif, HTTPS/API et gardes `LIVE=false`, `NIYAMA=DENIED`.
+- [ ] Propriétaire infrastructure : rendre le MT5 démo existant visible avec un credential MetaApi séparé et limité, puis déposer `runtime/metaapi-demo.env` par canal sécurisé.
+- [ ] Après préflight PASS et autorisation démo bornée : exécuter le cycle externe ouverture/SL-TP/modification/fermeture, erreurs, reconnexion, inconnu, idempotence, kill-switch et réconciliation ; mesurer frais/slippage/écarts réels du démo.
+- [ ] Exiger une qualification et une autorisation financière séparées avant tout compte MT4 réel ; ne jamais déduire cette preuve d'un test MT5.

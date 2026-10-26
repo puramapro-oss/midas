@@ -1,0 +1,26 @@
+{
+  "checked_at": "2026-10-26T19:21:55.897Z",
+  "status": "PASS_READ_ONLY_INVENTORY",
+  "account_records": 1,
+  "vantage_mt4_records": 1,
+  "vantage_mt5_demo_records": 0,
+  "configured_account_found": true,
+  "distinct_authorized_demo_available": false,
+  "configured_account": {
+    "broker": "Vantage",
+    "server": "VantageMarkets-Live 6",
+    "platform": "mt4",
+    "account_type": "ACCOUNT_TRADE_MODE_REAL",
+    "trade_allowed": true,
+    "investor_mode": false,
+    "state": "DEPLOYED",
+    "connection_status": "CONNECTED"
+  },
+  "production_guards": {
+    "live_trading_enabled": false,
+    "niyama_live_execution": "DENIED"
+  },
+  "trade_endpoint_calls": 0,
+  "orders_sent": 0,
+  "secrets_recorded": 0
+}

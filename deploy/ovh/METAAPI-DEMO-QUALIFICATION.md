@@ -1,4 +1,4 @@
-# Parcours MT4 démo distinct — préparation T1, 20 octobre 2026
+# Parcours MT4/MT5 démo distinct — préparation T1, 26 octobre 2026
 
 Ce parcours n'autorise aucun ordre réel. Aucune commande d'ordre n'est exécutée
 par les outils de préparation. Les flags et arrêts de production restent actifs.
@@ -29,6 +29,7 @@ Noms nécessaires uniquement :
 - `METAAPI_DEMO_TOKEN`
 - `METAAPI_DEMO_LOGIN`
 - `METAAPI_DEMO_SERVER`
+- `METAAPI_DEMO_PLATFORM` (`mt4` ou `mt5`, valeur explicite et vérifiée)
 
 Aucune valeur dans Codex, argv, historique, logs, Git ou environnement de production.
 Aucun fallback vers `METAAPI_TOKEN`, le staging, une connexion client ou le propriétaire.
@@ -44,7 +45,10 @@ Il refuse un même identifiant/token que la production, une portée étrangère,
 une identité serveur/login divergente, un mode investisseur ou inconnu et tout
 compte contenant déjà des ordres/positions. Il ne ferme ni ne supprime rien.
 Le type renvoyé doit être exactement `ACCOUNT_TRADE_MODE_DEMO` et la plateforme
-`mt4` ; un nom de serveur contenant « demo » ne suffit pas.
+doit correspondre exactement à `METAAPI_DEMO_PLATFORM` (`mt4` ou `mt5`) ; un nom
+de serveur contenant « demo » ne suffit pas. Une qualification MT5 démo ne
+qualifie pas le compte MT4 réel : identités, tickets, règles et preuves restent
+séparés.
 Source : [modèle de compte MetaApi](https://metaapi.cloud/docs/client/models/metatraderAccountInformation/).
 
 Un PASS signifie **identité et séparation seulement**, pas marge, marché, ordre

@@ -16,7 +16,8 @@ maintenance = importlib.util.module_from_spec(module_spec)
 module_spec.loader.exec_module(maintenance)
 
 DEMO_KEYS = frozenset(("METAAPI_DEMO_ACCOUNT_ID", "METAAPI_DEMO_REGION",
-                      "METAAPI_DEMO_TOKEN", "METAAPI_DEMO_LOGIN", "METAAPI_DEMO_SERVER"))
+                      "METAAPI_DEMO_TOKEN", "METAAPI_DEMO_LOGIN", "METAAPI_DEMO_SERVER",
+                      "METAAPI_DEMO_PLATFORM"))
 
 
 def parse_demo(raw):
@@ -37,6 +38,8 @@ def parse_demo(raw):
                         and len(values["METAAPI_DEMO_SERVER"]) <= 128
                         and all(32 <= ord(c) < 127 for c in values["METAAPI_DEMO_SERVER"]),
                         "DEMO_IDENTITY_CONFIGURATION")
+    maintenance.require(values["METAAPI_DEMO_PLATFORM"] in ("mt4", "mt5"),
+                        "DEMO_PLATFORM_CONFIGURATION")
     return values
 
 
@@ -55,9 +58,9 @@ def inspect_demo(production, demo, call=maintenance.provider_call):
     account = call(env, token, "/account-information")
     maintenance.require(isinstance(account, dict), "DEMO_ACCOUNT_RESPONSE_INVALID")
     maintenance.require(account.get("type") == "ACCOUNT_TRADE_MODE_DEMO", "DEMO_TYPE_REQUIRED")
-    maintenance.require(account.get("platform") == "mt4"
+    maintenance.require(account.get("platform") == demo["METAAPI_DEMO_PLATFORM"]
                         and "vantage" in str(account.get("broker", "")).lower(),
-                        "DEMO_VANTAGE_MT4_REQUIRED")
+                        "DEMO_VANTAGE_PLATFORM_REQUIRED")
     maintenance.require(str(account.get("login")) == demo["METAAPI_DEMO_LOGIN"]
                         and account.get("server") == demo["METAAPI_DEMO_SERVER"],
                         "DEMO_TERMINAL_IDENTITY_MISMATCH")
@@ -69,6 +72,7 @@ def inspect_demo(production, demo, call=maintenance.provider_call):
                         "DEMO_STATE_RESPONSE_INVALID")
     maintenance.require(not positions and not orders, "DEMO_ACCOUNT_NOT_EMPTY")
     return {"status": "PASS_DEMO_IDENTITY_ONLY", "account_type": "ACCOUNT_TRADE_MODE_DEMO",
+            "platform": demo["METAAPI_DEMO_PLATFORM"],
             "distinct_account_and_credential": True, "terminal_identity_matches": True,
             "account_scoped_claims": True, "positions": 0, "orders": 0,
             "provider_requests": 3, "real_account_requests": 0, "trade_endpoint_calls": 0,
