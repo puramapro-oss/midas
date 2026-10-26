@@ -1,0 +1,39 @@
+{
+  "checked_at": "2026-10-26T22:20:47.823329+00:00",
+  "base_sha": "10bf787784eb445e2a251a1f8f04a492d576a4a2",
+  "foreign_wip_unchanged": true,
+  "foreign_hashes": {
+    "audits/midas-t09-clients-security-20261025/SHA256SUMS.json": "fe1876a8014043befe00f439376c85f8d6dc6fab54ed6bbb439c18154f04e3e2",
+    "audits/midas-t09-clients-security-20261025/local-browser.mjs": "df0634339264483cb01eb7bda6319ab67e0d9e61107a0a3522395443a8cd7219",
+    "audits/midas-t1-blocker-resolution-20261020/SHA256SUMS.json": "0038b0e10e1ead5686e3894a82b9e79bc20bb7a6b7548942e6dced4802d53b9c",
+    "audits/midas-t1-blocker-resolution-20261020/execution/sql-qualification-green-v1.mjs": "ece7cf401dad7cb3d50058ea2107595eb35a4d50eed670ca0e87ef4d9eb522c1",
+    "audits/midas-t1-blocker-resolution-20261020/execution/sql-qualification-numeric-red.mjs": "db101c7ebcb1b3753b1fa6e741cfe916f78a1b9c7b7a88390b9b6e465def1b86",
+    "audits/midas-t1-blocker-resolution-20261020/execution/sql-qualification.mjs": "cd2054aa0bbf1fe80f5a6d89678507402d60252278c5d2b2a02f5689c19e3c03"
+  },
+  "python_ast_files": 4,
+  "secret_pattern_hits": 0,
+  "secret_scan_scope": "owned delta only; bounded patterns, not universal proof",
+  "sql_sha256": {
+    "20261025120000_live_execution_state_machine.sql": "287f804a5f9b05cabafa0f6f9005fa276aca234f14a00aebda288c018d892789",
+    "20261025093000_client_legal_write_boundary.sql": "050bc6438640ab9fb97e203b1fc468802f1bb2b01613516b54354639bcde1829",
+    "20261020170000_stripe_webhook_ledger.sql": "a069c872885098168f24ea78fd6e582819062393126451eee41f78e2b602d09f",
+    "20261020190000_live_execution_identity_guards.sql": "539361fb69bd22ac81a8d91a59c3fe61661fda5beaf5ccd014c85e17277fadf1",
+    "20261026210000_demo_account_isolation.sql": "22c99a6689ec839758aeca93b6036f26fc78fd172d3cf35d61d17455551504a4"
+  },
+  "diff_check": 0,
+  "lint_global": {
+    "errors": 0,
+    "warnings": 101
+  },
+  "lint_final_harness_delta": {
+    "errors": 0,
+    "warnings": 2
+  },
+  "mutations_production": 0,
+  "broker_trade_calls": 0,
+  "log_whitespace_normalized": [
+    "targeted-tests.log",
+    "composition-tests.log",
+    "build.log"
+  ]
+}

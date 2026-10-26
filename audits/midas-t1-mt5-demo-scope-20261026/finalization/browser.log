@@ -1,0 +1,16 @@
+node:internal/fs/promises:1345
+  return new FileHandle(await PromisePrototypeThen(
+                        ^
+
+Error: ENOENT: no such file or directory, open '/private/tmp/midas-t1-auth-20261013.DRRYpD/auth-v2.197.0-darwin-arm64.tar.gz'
+    at async open (node:internal/fs/promises:1345:25)
+    at async readFile (node:internal/fs/promises:1996:14)
+    at async startBackend (file:///Users/matissdornier/purama/midas/.worktrees/midas-t01-integrated-20261025-r2/tests/authenticated/backend.mjs:42:19)
+    at async file:///Users/matissdornier/purama/midas/.worktrees/midas-t01-integrated-20261025-r2/tests/authenticated/run-local.mjs:31:17 {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/private/tmp/midas-t1-auth-20261013.DRRYpD/auth-v2.197.0-darwin-arm64.tar.gz'
+}
+
+Node.js v24.21.0

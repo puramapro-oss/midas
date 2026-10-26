@@ -1,0 +1,12 @@
+{
+  "command": [
+    "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+    "/Users/matissdornier/purama/.gitnexus/run.cjs",
+    "detect_changes",
+    "--scope",
+    "all"
+  ],
+  "exit": 1,
+  "output": "npm error code EPERM\nnpm error syscall open\nnpm error path /Users/matissdornier/.npm/_cacache/tmp/***\nnpm error errno EPERM\nnpm error\nnpm error Your cache folder contains root-owned files, due to a bug in previous versions of npm which has since been addressed.\nnpm error\nnpm error To permanently fix this problem, please run:\nnpm error   sudo chown -R 501:20 \"/Users/matissdornier/.npm\"\nnpm notice\nnpm notice New major version of npm available! 11.12.1 -> 12.2.1\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.1\nnpm notice To update run: npm install -g npm@12.2.1\nnpm notice\nnpm error Log files were not written due to an error writing to the directory: /Users/matissdornier/.npm/_logs\nnpm error You can rerun the command with `--loglevel=verbose` to see the logs in your terminal\n",
+  "status": "UNKNOWN_NOT_A_GRAPH_PASS"
+}

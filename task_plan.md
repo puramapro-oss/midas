@@ -1698,3 +1698,19 @@ de secrets, DNS et rotation dans les sections historiques ci-dessus.
 - [ ] Qualifier le cycle broker MT5 sous autorisation applicable, protections indépendantes et halt global respecté ; actuellement BLOCKED, zéro ordre.
 - [ ] Recevoir le guide exact Jev + six Grok Bots ; profil indisponible jusque-là.
 - [ ] Qualifier séparément UI/appels réels multi-IA, durée 24 h et crash/WAL/restauration du nouveau schéma ; non démontrés par les tests locaux.
+
+
+## T01 — delta finalisation modes / MT5 démo, 26 octobre 2026 22:20 UTC
+
+- [x] Reprendre le SHA réel 10bf787...576a4a2, relire réservations/handoffs et préserver les six WIP étrangers par empreinte.
+- [x] Composer les briques serveur démo existantes sans activation ni nouvelle voie d'ordres.
+- [x] Ajouter UI/contrat GET authentifié des trois modes, adaptateurs détachés et refus des preuves absentes/dates invalides ; préserver momentum et fichiers T02–T09.
+- [x] Tests frais : 620 Vitest, TypeScript, lint 0 erreur/101 avertissements, build et trois contrôles HTTP réels anonymes PASS. 8 contrôles PostgreSQL natifs supplémentaires PASS, crash/WAL/restauration logique/RLS/ACL sans volume production.
+- [x] Confirmer identité MT5 DEMO distincte, permissions et token existant ; vérifier EURUSD par trois lectures bornées sans ordre. Cotation7544ms >5000ms et minimum broker supérieur au plafond diagnostique : refus conservés, pas d'élargissement.
+- [x] Vérifier lecture seule quatre services healthy, anciennes migrations enregistrées sans rejeu, halt global prioritaire true, rollback présent et protections false/A/DENIED.
+- [ ] Infrastructure : environnement E2E autorisé avec PostgreSQL IPC/Auth et Chrome/WebKit fonctionnels ; aucun PASS navigateur avant assertions (blocages consigné dans finalization).
+- [ ] T08/runtime + PostgreSQL : adoption ciblée de composition/schéma démo et provisionnement serveur autorisé ; backup frais chiffré hors OVH et restauration de ce backup.
+- [ ] Qualifier image exacte sur builder du disque additionnel, nouvelle fenêtre et ACK SQL/déploiement applicables ; pas de build racine près de la réserve8Gio, pas de reprise d'ACK expiré.
+- [ ] Cycle externe MT5 ouverture/SLTP/modification/fermeture/réconciliation uniquement si protections et autorisation démo applicables et halt global non armé par procédure légitime ; ne jamais le désarmer pour forcer le test. Aucun ordre effectué ici.
+- [ ] Raccorder observations modèles attribuées/comparables via leur propriétaire ; recevoir guide exact Jev et contrats six bots/Grok. Sans ces preuves, profils indisponibles.
+- [ ] Qualification broker MT4 réelle et soak24h distincts, non démontrés par MT5/simulation ; aucune activation réelle.

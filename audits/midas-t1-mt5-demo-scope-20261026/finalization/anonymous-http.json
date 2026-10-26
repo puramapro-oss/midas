@@ -1,0 +1,10 @@
+{
+  "at": "2026-10-26T22:17:25.523Z",
+  "scope": "ANONYMOUS_BUILT_HTTP_ONLY",
+  "checks": [
+    "anonymous/foreign owner query denied with no-store, no data",
+    "actual built dashboard redirects anonymous access",
+    "no mutation endpoint"
+  ],
+  "passed": true
+}
