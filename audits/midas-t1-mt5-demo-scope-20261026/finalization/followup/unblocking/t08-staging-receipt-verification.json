@@ -1,0 +1,15 @@
+{
+  "sha256": "17e5c499103f164d8bf2526546d53c7270feca33d9031cb2e18a33cf5c319af4",
+  "bytes": 1108,
+  "path": "/srv/purama-data/midas-e2e-runner/29cc62e0b30fe83b3f7026293e6b46457177d9a7/receipts/staging-summary.json",
+  "checked_at": "2026-10-26T23:19:04.139872+00:00",
+  "result": "PASS_HASH_MATCH",
+  "owner": "T08/runtime-infrastructure",
+  "final_capacity_owner_receipt": {
+    "root_available": 8719638528,
+    "data_available": 491426410496,
+    "build_threshold": 8657043456,
+    "root_margin_over_build_threshold": 62595072,
+    "final_service_health": "NOT_TESTED"
+  }
+}

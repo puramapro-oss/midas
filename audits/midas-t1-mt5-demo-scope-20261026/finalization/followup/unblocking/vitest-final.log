@@ -1,0 +1,129 @@
+
+ RUN  v4.1.12 /Users/matissdornier/purama/midas/.worktrees/midas-t01-integrated-20261025-r2
+
+ ✓ src/components/brokers/VantageStatusPanel.test.tsx (3 tests) 92ms
+ ✓ src/app/dashboard/settings/exchanges/consent-flow.test.tsx (6 tests) 114ms
+ ✓ src/lib/live-execution/reconciliation.test.tsx (11 tests) 68ms
+ ✓ src/components/layout/midas-modes-navigation.test.tsx (2 tests) 40ms
+ ✓ src/app/register/RegisterForm.test.tsx (2 tests) 50ms
+ ✓ src/components/layout/NotificationBell.security.test.tsx (8 tests) 164ms
+ ✓ src/components/ui/Select.test.tsx (3 tests) 97ms
+ ✓ src/app/dashboard/signals/signals-ui.test.tsx (7 tests) 141ms
+ ✓ src/components/layout/logout-navigation.test.tsx (2 tests) 61ms
+ ✓ src/lib/live-execution/provider-transports.test.tsx (3 tests) 6ms
+ ✓ src/app/dashboard/backtesting/page.test.tsx (5 tests) 166ms
+ ✓ src/app/dashboard/agents/agents-ui.test.tsx (7 tests) 152ms
+ ✓ src/components/brokers/PersonalBrokerStatusPanel.test.tsx (2 tests) 34ms
+ ✓ src/components/ai/MidasModesPanel.test.tsx (3 tests) 45ms
+ ✓ src/app/dashboard/alerts/alerts-ui.test.tsx (4 tests) 549ms
+     ✓ ferme au clavier et restaure le focus sur le déclencheur  414ms
+ ✓ src/app/dashboard/settings/exchanges/page.test.tsx (2 tests) 85ms
+ ✓ src/lib/data/bea-calendar.test.tsx (29 tests) 28ms
+ ✓ src/components/brokers/LegalConsentPanel.test.tsx (3 tests) 59ms
+ ✓ src/components/settings/PasswordChangeForm.test.tsx (4 tests) 132ms
+ ✓ src/app/subscribe/SubscribeClient.test.tsx (5 tests) 60ms
+ ✓ src/app/dashboard/DashboardShell.test.tsx (3 tests) 78ms
+ ✓ src/app/forgot-password/page.test.tsx (1 test) 30ms
+ ✓ src/components/shared/DisclaimerBanner.test.tsx (1 test) 25ms
+ ✓ src/app/dashboard/backtesting/BacktestResults.test.tsx (1 test) 45ms
+ ✓ src/lib/live-execution/account-demo-market.test.tsx (35 tests) 44ms
+ ✓ src/lib/live-execution/order-discovery.test.tsx (85 tests) 16ms
+ ✓ src/app/dashboard/dashboard-ux.test.tsx (27 tests) 622ms
+ ✓ src/lib/ai/midas-modes.test.tsx (19 tests) 13ms
+ ✓ src/lib/ai/midas-mode-adapters.test.tsx (11 tests) 12ms
+ ✓ src/lib/ai/jev-grok-adapter.test.tsx (14 tests) 12ms
+ ✓ src/lib/live-execution/engine.test.tsx (34 tests) 8ms
+ ✓ src/app/api/legal/accept/route.test.tsx (3 tests) 4ms
+ ✓ src/app/dashboard/paper/paper-ui.test.tsx (42 tests) 1228ms
+ ✓ src/lib/live-execution/account-demo-runtime.test.tsx (17 tests) 8ms
+ ✓ src/lib/live-execution/metaapi-margin.test.tsx (29 tests) 14ms
+ ✓ src/lib/live-execution/metaapi-history-integrity.test.tsx (17 tests) 8ms
+ ✓ src/lib/brokers/metaapi-client-scope.test.tsx (14 tests) 11ms
+ ✓ src/lib/live-execution/account-scope.test.tsx (46 tests) 12ms
+ ✓ src/lib/agents/economic-calendar-agent.test.tsx (7 tests) 7ms
+ ✓ src/lib/live-execution/protection-regressions.test.tsx (17 tests) 9ms
+ ✓ src/lib/live-execution/service.test.tsx (15 tests) 6ms
+ ✓ src/lib/brokers/connection-validation.test.tsx (13 tests) 6ms
+ ✓ src/lib/live-execution/read-only-reconciliation.test.tsx (8 tests) 9ms
+ ✓ src/app/api/stripe/checkout/availability.test.tsx (2 tests) 5ms
+ ✓ src/lib/live-execution/receipt-integrity.test.tsx (12 tests) 16ms
+ ✓ src/app/api/midas-modes/route.test.tsx (4 tests) 6ms
+ ✓ src/lib/live-execution/metaapi-receipts.test.tsx (15 tests) 4ms
+ ✓ src/lib/live-execution/final-boundaries.test.tsx (14 tests) 4ms
+ ✓ src/lib/live-execution/metaapi-symbol.test.tsx (18 tests) 7ms
+ ✓ src/lib/live-execution/kraken-cancel.test.tsx (5 tests) 3ms
+ ✓ src/lib/live-execution/metaapi-protection.test.tsx (22 tests) 3ms
+ ✓ src/lib/live-execution/admission-freshness.test.tsx (1 test) 3ms
+ ✓ src/lib/data/calendar-time-integrity.test.tsx (5 tests) 2ms
+ ✓ src/lib/live-execution/postgres-ledger.test.tsx (3 tests) 3ms
+ ✓ src/lib/security/broker-connection-boundary.test.tsx (6 tests) 2ms
+ ✓ src/lib/live-execution/cancel.test.tsx (1 test) 2ms
+
+ Test Files  56 passed (56)
+      Tests  678 passed (678)
+   Start at  00:08:45
+   Duration  3.42s (transform 3.16s, setup 0ms, import 11.37s, tests 4.43s, environment 26.66s)
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+stderr | src/app/subscribe/SubscribeClient.test.tsx > SubscribeClient checkout recovery > recovers from an incomplete successful response and announces the error
+The current testing environment is not configured to support act(...)
+
+stderr | src/app/subscribe/SubscribeClient.test.tsx > SubscribeClient checkout recovery > recovers from an incomplete successful response and announces the error
+The current testing environment is not configured to support act(...)
+The current testing environment is not configured to support act(...)
+
+stderr | src/app/subscribe/SubscribeClient.test.tsx > SubscribeClient checkout recovery > recovers from an incomplete successful response and announces the error
+The current testing environment is not configured to support act(...)
+The current testing environment is not configured to support act(...)
+
+stderr | src/app/subscribe/SubscribeClient.test.tsx > SubscribeClient checkout recovery > recovers from an incomplete successful response and announces the error
+The current testing environment is not configured to support act(...)
+
+stderr | src/app/subscribe/SubscribeClient.test.tsx > SubscribeClient checkout recovery > keeps the same client attempt key for a safe retry after a network failure
+The current testing environment is not configured to support act(...)
+
+stderr | src/app/subscribe/SubscribeClient.test.tsx > SubscribeClient checkout recovery > keeps the same client attempt key for a safe retry after a network failure
+The current testing environment is not configured to support act(...)
+The current testing environment is not configured to support act(...)
+
+stderr | src/app/subscribe/SubscribeClient.test.tsx > SubscribeClient checkout recovery > keeps the same client attempt key for a safe retry after a network failure
+The current testing environment is not configured to support act(...)
+The current testing environment is not configured to support act(...)
+
+stderr | src/app/subscribe/SubscribeClient.test.tsx > SubscribeClient checkout recovery > keeps the same client attempt key for a safe retry after a network failure
+The current testing environment is not configured to support act(...)
+The current testing environment is not configured to support act(...)
+
+stderr | src/app/subscribe/SubscribeClient.test.tsx > SubscribeClient checkout recovery > keeps the same client attempt key for a safe retry after a network failure
+The current testing environment is not configured to support act(...)
+The current testing environment is not configured to support act(...)
+
+stderr | src/app/subscribe/SubscribeClient.test.tsx > SubscribeClient checkout recovery > keeps the same client attempt key for a safe retry after a network failure
+The current testing environment is not configured to support act(...)
+
+stderr | src/app/subscribe/SubscribeClient.test.tsx > SubscribeClient checkout recovery > redirects an unauthenticated checkout request to login without leaving the button disabled
+The current testing environment is not configured to support act(...)
+
+stderr | src/app/subscribe/SubscribeClient.test.tsx > SubscribeClient checkout recovery > redirects an unauthenticated checkout request to login without leaving the button disabled
+The current testing environment is not configured to support act(...)
+The current testing environment is not configured to support act(...)
+
+stderr | src/app/subscribe/SubscribeClient.test.tsx > SubscribeClient checkout recovery > redirects an unauthenticated checkout request to login without leaving the button disabled
+The current testing environment is not configured to support act(...)
+
+stderr | src/app/subscribe/SubscribeClient.test.tsx > SubscribeClient checkout recovery > redirects an unauthenticated checkout request to login without leaving the button disabled
+The current testing environment is not configured to support act(...)
+
+stderr | src/app/subscribe/SubscribeClient.test.tsx > SubscribePage query validation > falls back to the safe plan and period for untrusted query values
+The current testing environment is not configured to support act(...)
+
+stderr | src/app/subscribe/SubscribeClient.test.tsx > SubscribePage query validation > falls back to the safe plan and period for untrusted query values
+The current testing environment is not configured to support act(...)
+
+stderr | src/app/subscribe/SubscribeClient.test.tsx > SubscribePage query validation > accepts only the supported alternate values
+The current testing environment is not configured to support act(...)
+
+stderr | src/app/subscribe/SubscribeClient.test.tsx > SubscribePage query validation > accepts only the supported alternate values
+The current testing environment is not configured to support act(...)

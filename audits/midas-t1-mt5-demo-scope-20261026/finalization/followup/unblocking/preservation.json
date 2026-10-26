@@ -1,0 +1,71 @@
+{
+  "at": "2026-10-26T23:15:11.491185+00:00",
+  "base": "29cc62e0b30fe83b3f7026293e6b46457177d9a7",
+  "foreign_wip_unchanged": {
+    "audits/midas-t09-clients-security-20261025/SHA256SUMS.json": true,
+    "audits/midas-t09-clients-security-20261025/local-browser.mjs": true,
+    "audits/midas-t1-blocker-resolution-20261020/SHA256SUMS.json": true,
+    "audits/midas-t1-blocker-resolution-20261020/execution/sql-qualification-green-v1.mjs": true,
+    "audits/midas-t1-blocker-resolution-20261020/execution/sql-qualification-numeric-red.mjs": true,
+    "audits/midas-t1-blocker-resolution-20261020/execution/sql-qualification.mjs": true
+  },
+  "reused_unchanged_contracts": [
+    {
+      "path": "src/app/api/midas-modes/route.test.tsx",
+      "sha256": "6a84a8c1a256864ee7fdac8060d3cd49d54eb9389d231b58eb2426b287101b43"
+    },
+    {
+      "path": "src/app/api/midas-modes/route.ts",
+      "sha256": "1d388d3b4515abd16b2c755315693a799a49dd530c969ddb8d325fcb443ad00e"
+    },
+    {
+      "path": "src/app/dashboard/modes/page.tsx",
+      "sha256": "b9f9050322abc55318c00d23ec83deb89e57f4a6dd77a4d49d4085663cf2348d"
+    },
+    {
+      "path": "src/lib/ai/jev-grok-adapter.ts",
+      "sha256": "2e89518a62db3c4c8e3f17f5d6f70e51b3a410e5e94f19782c570074fd0d7d95"
+    },
+    {
+      "path": "src/lib/ai/midas-mode-adapters.ts",
+      "sha256": "3922c598a316737b3fea7b1a123cc604754e186c532ff046a717748970e97189"
+    },
+    {
+      "path": "src/lib/ai/midas-modes.ts",
+      "sha256": "bb78689b91833f48368d69b6398519831f23948d49312dd5aad03ae28ba91775"
+    },
+    {
+      "path": "src/lib/analysis/momentum-radar/contracts.ts",
+      "sha256": "9386c9cce2549384b74b84e8bb360a2e1d187527423e93cd26a1892f4cde556b"
+    },
+    {
+      "path": "src/lib/analysis/momentum-radar/index.ts",
+      "sha256": "647d534a4990b2aafbd503dbd76bda23080117ed6e68769eb9e14ec5f2f5687b"
+    },
+    {
+      "path": "src/lib/analysis/momentum-radar/ranking.test.ts",
+      "sha256": "8f96a3a4a6dd3e97a28131b595a4be7ff1b3d28cd8cff424b1b3384189cecaf3"
+    },
+    {
+      "path": "src/lib/analysis/momentum-radar/ranking.ts",
+      "sha256": "9fb7ec45282e9edd1e0aa2a5d8a2f821204c6204d9b379f5ac30378ce8b657b6"
+    },
+    {
+      "path": "src/lib/analysis/momentum-radar/service.test.ts",
+      "sha256": "ed8227d3dcc395025f9c974c7e0316f4e8b2db6d5525059bad4ef22687252377"
+    },
+    {
+      "path": "src/lib/analysis/momentum-radar/service.ts",
+      "sha256": "e95a9ffa835d78c1a502f58fd8c39d09e0a61f665efe7700638b5484b12a98f0"
+    },
+    {
+      "path": "src/lib/live-execution/account-scope-postgres.ts",
+      "sha256": "75cd5c396de088ee0fa0496a8dbf2ea71cd6e13172045e527e915f3f08d9660c"
+    },
+    {
+      "path": "supabase/migrations/20261026210000_demo_account_isolation.sql",
+      "sha256": "22c99a6689ec839758aeca93b6036f26fc78fd172d3cf35d61d17455551504a4"
+    }
+  ],
+  "note": "Exact byte comparison; no promotion of historical tests to changed runtime."
+}

@@ -1,0 +1,300 @@
+▲ Next.js 16.4.1 (Turbopack)
+✓ Running next.config.ts took 32ms
+- Experiments (use with caution):
+  ✓ externalDir
+  ⨯ turbopackFileSystemCacheForBuild
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 3.8s
+  Running TypeScript ...
+  Finished TypeScript in 3.1s ...
+  Collecting page data using 15 workers ...
+  Generating static pages using 15 workers (0/184) ...
+  Generating static pages using 15 workers (46/184)
+  Generating static pages using 15 workers (92/184)
+  Generating static pages using 15 workers (138/184)
+✓ Generating static pages using 15 workers (184/184) in 268ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+├ ƒ /_not-found
+├ ƒ /admin
+├ ƒ /admin/contests
+├ ƒ /admin/financement
+├ ƒ /admin/monitoring
+├ ƒ /admin/partenaires
+├ ƒ /admin/partenaires/[id]
+├ ƒ /admin/users
+├ ƒ /admin/withdrawals
+├ ƒ /api/account/delete
+├ ƒ /api/achievements
+├ ƒ /api/admin/contests
+├ ƒ /api/admin/financement
+├ ƒ /api/admin/integrations
+├ ƒ /api/admin/kill-switch
+├ ƒ /api/admin/monitoring
+├ ƒ /api/admin/stats
+├ ƒ /api/admin/users
+├ ƒ /api/admin/vantage
+├ ƒ /api/admin/withdrawals
+├ ƒ /api/agents/run
+├ ƒ /api/agents/status
+├ ƒ /api/ai/speech-to-text
+├ ƒ /api/ai/text-to-speech
+├ ƒ /api/alerts
+├ ƒ /api/analysis/calendar
+├ ƒ /api/analysis/coordinator
+├ ƒ /api/analysis/onchain
+├ ƒ /api/analysis/sentiment
+├ ƒ /api/analysis/technical
+├ ƒ /api/auth/callback
+├ ƒ /api/automation/policy-preview
+├ ƒ /api/backtest/run
+├ ƒ /api/bot/create
+├ ƒ /api/bot/delete
+├ ƒ /api/bot/toggle
+├ ƒ /api/bot/update
+├ ƒ /api/boutique
+├ ƒ /api/breathing
+├ ƒ /api/broker-connections
+├ ƒ /api/broker-connections/personal
+├ ƒ /api/ceremonies
+├ ƒ /api/challenges
+├ ƒ /api/chat
+├ ƒ /api/collaborative-missions
+├ ƒ /api/collective
+├ ƒ /api/community-goals
+├ ƒ /api/community/buddy
+├ ƒ /api/community/circles
+├ ƒ /api/community/wall
+├ ƒ /api/connect/account-session
+├ ƒ /api/connect/onboard
+├ ƒ /api/connect/status
+├ ƒ /api/connect/withdraw
+├ ƒ /api/contact
+├ ƒ /api/contest
+├ ƒ /api/copy-trading
+├ ƒ /api/cron/account-deletion
+├ ƒ /api/cron/analyze-markets
+├ ƒ /api/cron/broker-readiness
+├ ƒ /api/cron/check-news
+├ ƒ /api/cron/check-positions
+├ ƒ /api/cron/check-whales
+├ ƒ /api/cron/cleanup-cache
+├ ƒ /api/cron/contest-monthly
+├ ƒ /api/cron/contest-weekly
+├ ƒ /api/cron/daily-report
+├ ƒ /api/cron/deep-analysis
+├ ƒ /api/cron/educational-analysis
+├ ƒ /api/cron/email-sequence
+├ ƒ /api/cron/events-sync
+├ ƒ /api/cron/fiscal-annual-pdf
+├ ƒ /api/cron/fiscal-das2
+├ ƒ /api/cron/fiscal-paliers
+├ ƒ /api/cron/generate-signals
+├ ƒ /api/cron/health-check
+├ ƒ /api/cron/live-reconciliation
+├ ƒ /api/cron/monitor-crash
+├ ƒ /api/cron/nightly-learn
+├ ƒ /api/cron/prime-tranches
+├ ƒ /api/cron/ranking-monthly
+├ ƒ /api/cron/reconciliation
+├ ƒ /api/cron/reset-counters
+├ ƒ /api/cron/retention-followup
+├ ƒ /api/cron/sync-balances
+├ ƒ /api/cron/update-fear-greed
+├ ƒ /api/cron/weekly-backtest
+├ ƒ /api/cron/weekly-pdf-report
+├ ƒ /api/cross-promo
+├ ƒ /api/cross-promo/click
+├ ƒ /api/daily-gift
+├ ƒ /api/earn/opportunities
+├ ƒ /api/earn/positions
+├ ƒ /api/entraide/contacts
+├ ƒ /api/entraide/contacts/[id]/respond
+├ ƒ /api/entraide/matches
+├ ƒ /api/entraide/missions
+├ ƒ /api/entraide/missions/[id]/actions
+├ ƒ /api/entraide/profil
+├ ƒ /api/exchange/balance
+├ ƒ /api/exchange/connect
+├ ƒ /api/exchange/disconnect
+├ ƒ /api/exchange/test
+├ ƒ /api/export/report
+├ ƒ /api/export/trades
+├ ƒ /api/faq
+├ ƒ /api/feedback
+├ ƒ /api/financer
+├ ƒ /api/financer/dossiers
+├ ƒ /api/financer/pdf
+├ ƒ /api/golden-hour
+├ ƒ /api/gratitude
+├ ƒ /api/internal/stripe-fulfillment
+├ ƒ /api/kyc
+├ ƒ /api/legal/accept
+├ ƒ /api/legal/cookie-consent
+├ ƒ /api/legal/my-data
+├ ƒ /api/live/authorizations
+├ ƒ /api/live/intents
+├ ƒ /api/live/intents/[key]/cancel
+├ ƒ /api/locale
+├ ƒ /api/lottery
+├ ƒ /api/market/candles
+├ ƒ /api/market/pairs
+├ ƒ /api/market/prices
+├ ƒ /api/mentorship
+├ ƒ /api/midas-modes
+├ ƒ /api/notifications
+├ ƒ /api/notifications/email
+├ ƒ /api/notifications/preferences
+├ ƒ /api/og
+├ ƒ /api/onboarding/complete
+├ ƒ /api/paper/trades
+├ ƒ /api/paper/trades/[id]/close
+├ ƒ /api/partner/coach
+├ ƒ /api/partner/commissions
+├ ƒ /api/partner/payouts
+├ ƒ /api/partner/qr/[code]
+├ ƒ /api/partner/register
+├ ƒ /api/partner/scan
+├ ƒ /api/partner/stats
+├ ƒ /api/phase
+├ ƒ /api/points
+├ ƒ /api/ranking
+├ ƒ /api/referral/reward
+├ ƒ /api/referral/stats
+├ ƒ /api/referral/track
+├ ƒ /api/review-prompt
+├ ƒ /api/risk-settings
+├ ƒ /api/setup
+├ ƒ /api/share
+├ ƒ /api/signals
+├ ƒ /api/signals/generate
+├ ƒ /api/status
+├ ƒ /api/story
+├ ƒ /api/stripe/checkout
+├ ƒ /api/stripe/portal
+├ ƒ /api/stripe/retention/annual
+├ ƒ /api/stripe/retention/cancel
+├ ƒ /api/stripe/retention/discount50
+├ ƒ /api/stripe/retention/eligibility
+├ ƒ /api/stripe/retention/palier
+├ ƒ /api/stripe/retention/pause
+├ ƒ /api/stripe/webhook
+├ ƒ /api/tax/[year]
+├ ƒ /api/tax/[year]/pdf
+├ ƒ /api/trade/close
+├ ƒ /api/trade/execute
+├ ƒ /api/trade/history
+├ ƒ /api/trust
+├ ƒ /api/wallet
+├ ƒ /api/wallet/balance
+├ ƒ /api/wallet/card-waitlist
+├ ƒ /api/wallet/prime
+├ ƒ /api/wallet/withdraw
+├ ƒ /api/wealth
+├ ƒ /api/wealth/card
+├ ƒ /api/wealth/nature
+├ ƒ /api/wealth/split
+├ ƒ /api/wrapped
+├ ƒ /changelog
+├ ƒ /compte/configuration
+├ ƒ /compte/connect
+├ ƒ /compte/documents
+├ ƒ /compte/gestion
+├ ƒ /compte/notifications
+├ ƒ /compte/paiements
+├ ƒ /compte/soldes
+├ ƒ /compte/virements
+├ ƒ /confirmation
+├ ƒ /contact
+├ ƒ /dashboard
+├ ƒ /dashboard/achievements
+├ ƒ /dashboard/agents
+├ ƒ /dashboard/alerts
+├ ƒ /dashboard/analysis/[pair]
+├ ƒ /dashboard/backtesting
+├ ƒ /dashboard/bots
+├ ƒ /dashboard/bots/[id]
+├ ƒ /dashboard/boutique
+├ ƒ /dashboard/breathing
+├ ƒ /dashboard/buddies
+├ ƒ /dashboard/challenges
+├ ƒ /dashboard/chat
+├ ƒ /dashboard/chat/voice
+├ ƒ /dashboard/classement
+├ ƒ /dashboard/community
+├ ƒ /dashboard/contest
+├ ƒ /dashboard/copy-trading
+├ ƒ /dashboard/earn
+├ ƒ /dashboard/entraide
+├ ƒ /dashboard/gratitude
+├ ƒ /dashboard/guide
+├ ƒ /dashboard/help
+├ ƒ /dashboard/help/connect-binance
+├ ƒ /dashboard/help/faq
+├ ƒ /dashboard/help/referral-wallet
+├ ƒ /dashboard/help/shield
+├ ƒ /dashboard/help/strategies
+├ ƒ /dashboard/kyc
+├ ƒ /dashboard/lottery
+├ ƒ /dashboard/ma-memoire
+├ ƒ /dashboard/markets
+├ ƒ /dashboard/modes
+├ ƒ /dashboard/paper
+├ ƒ /dashboard/partenaire
+├ ƒ /dashboard/partenaire/coach
+├ ƒ /dashboard/partenaire/commissions
+├ ƒ /dashboard/partenaire/filleuls
+├ ƒ /dashboard/partenaire/outils
+├ ƒ /dashboard/portfolio
+├ ƒ /dashboard/referral
+├ ƒ /dashboard/settings
+├ ƒ /dashboard/settings/abonnement
+├ ƒ /dashboard/settings/exchanges
+├ ƒ /dashboard/share
+├ ƒ /dashboard/signals
+├ ƒ /dashboard/stories
+├ ƒ /dashboard/tax
+├ ƒ /dashboard/trading
+├ ƒ /dashboard/wallet
+├ ƒ /dashboard/wealth
+├ ƒ /dashboard/wrapped
+├ ƒ /ecosystem
+├ ƒ /financer
+├ ƒ /fiscal
+├ ƒ /forgot-password
+├ ƒ /go/[slug]
+├ ƒ /how-it-works
+├ ƒ /legal/cgu
+├ ƒ /legal/cgv
+├ ƒ /legal/cookies
+├ ƒ /legal/disclaimer
+├ ƒ /legal/mentions
+├ ƒ /legal/privacy
+├ ƒ /login
+├ ƒ /offline
+├ ƒ /onboarding
+├ ƒ /p/[slug]
+├ ƒ /partenariat
+├ ƒ /partenariat/[canal]
+├ ƒ /pricing
+├ ƒ /register
+├ ƒ /scan/[code]
+├ ƒ /status
+└ ƒ /subscribe
+
+
+ƒ Proxy (Middleware)
+
+ƒ  (Dynamic)  server-rendered on demand
+
+⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+⚠ The Edge Runtime is deprecated. You can use the "nodejs" runtime instead. Learn more: https://nextjs.org/docs/messages/edge-runtime-deprecated
+⚠ Using edge runtime on a page currently disables static generation for that page

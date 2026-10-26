@@ -1,0 +1,65 @@
+{
+  "checked_at": "2026-10-26T23:16:04.273769+00:00",
+  "base_sha": "29cc62e0b30fe83b3f7026293e6b46457177d9a7",
+  "vitest": {
+    "exit": 0,
+    "tests": 678,
+    "files": 56,
+    "log": "vitest-final.log"
+  },
+  "python": {
+    "exit": 0,
+    "tests": 8,
+    "log": "catalog-tests-final.log"
+  },
+  "typecheck": {
+    "exit": 0,
+    "log": "typecheck-final.log"
+  },
+  "lint": {
+    "exit": 0,
+    "errors": 0,
+    "warnings": 102,
+    "log": "lint-final.log"
+  },
+  "build": {
+    "exit": 0,
+    "log": "build-ipc-final.log",
+    "environment": "NODE_OPTIONS=--require ./tests/midasquota/build-guard.cjs; MIDAS_LOCAL_BUILD_IPC=1",
+    "previous_attempt": {
+      "exit": 1,
+      "log": "build-final.log",
+      "reason": "Missing existing MIDAS_LOCAL_BUILD_IPC=1 command setting; no guard edited"
+    }
+  },
+  "diff_check": {
+    "exit": 0
+  },
+  "secret_scan": {
+    "result": "PASS_BOUNDED_PATTERNS",
+    "files": 22,
+    "patterns": [
+      "private_key",
+      "jwt",
+      "github_token",
+      "aws_access"
+    ],
+    "scope": "owned delta only; not a complete security certification"
+  },
+  "gitnexus": {
+    "impact": "UNKNOWN_TARGET_NOT_INDEXED",
+    "detect": "exit0 but no indexed symbols overlap; not an impact PASS",
+    "logs": [
+      "gitnexus-impact.log",
+      "gitnexus-detect.log",
+      "gitnexus-detect-staged.log"
+    ],
+    "staged": "exit0;27 staged files, no indexed overlap; UNKNOWN coverage"
+  },
+  "orders": 0,
+  "deployments": 0,
+  "production_sql": 0,
+  "guards_modified": false,
+  "browser_e2e": "NOT_TESTED",
+  "postgresql": "SQL and ledger unchanged; reuse eight native PG15.8 tests only for unchanged database contracts"
+}

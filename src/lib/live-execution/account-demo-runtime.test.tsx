@@ -1,12 +1,15 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Pool } from 'pg';
 import type { ExecutionAccountScope, LiveExecutionIntent, RiskContext } from './types';
-import { createAccountDemoRuntime } from './account-demo-runtime';
+import { createAccountDemoRuntime, createMetaApiAccountDemoRuntime } from './account-demo-runtime';
 
 // Composition tests: database/transport are doubles. The actual risk kernel is
 // retained; native durability and adapter HTTP contracts have separate tests.
 const mock = vi.hoisted(() => ({ admission: vi.fn(), guard: vi.fn(), prepare: vi.fn(), mark: vi.fn(),
-  modify: vi.fn(), submit: vi.fn(), reconcile: vi.fn(), ledgers: vi.fn(), adapters: vi.fn() }));
+  modify: vi.fn(), submit: vi.fn(), reconcile: vi.fn(), ledgers: vi.fn(), adapters: vi.fn(), marketFactory: vi.fn(), readMarket: vi.fn() }));
+vi.mock('./account-demo-market', () => ({ createMetaApiDemoMarketReader: (options: unknown) => {
+  mock.marketFactory(options); return mock.readMarket;
+} }));
 vi.mock('./account-scope-postgres', () => ({ PostgresAccountDemoLedger: class {
   accountScope;
   constructor(...args: unknown[]) { this.accountScope = args[1]; mock.ledgers(...args); }
@@ -94,5 +97,33 @@ describe('server-only account demo composition', () => {
     mock.modify.mockResolvedValue({ state: 'confirmed', replayed: false });
     expect(await setup().runtime.modifyProtection(value)).toEqual({ state: 'confirmed', replayed: false });
     expect(mock.modify).toHaveBeenCalledWith(value, expect.objectContaining({ accountScope: scope }));
+  });
+  it('passes detached intent and purpose without rewriting the durable payload', async () => {
+    const f = setup(); f.options.readMarket.mockResolvedValue({ ...market, referencePrice: 100 });
+    await f.runtime.execute(intent);
+    expect(f.options.readMarket).toHaveBeenCalledWith('ETHUSD', scope, { intent, purpose: 'execute' });
+    expect(mock.submit.mock.calls[0][0]).toEqual(intent);
+    expect(intent.expectedPrice).toBe(100);
+  });
+  it('rejects an understated exposure before ledger access without changing the intent', async () => {
+    const f = setup(); f.options.readMarket.mockResolvedValue({ ...market, referencePrice: 101 });
+    await expect(f.runtime.execute(intent)).rejects.toThrow('MARKET_REFERENCE_PRICE_UNDERSTATED');
+    expect(mock.ledgers).not.toHaveBeenCalled(); expect(intent.expectedPrice).toBe(100);
+  });
+  it.each([NaN, Infinity, 0, -1])('rejects invalid market valuation %s before ledger or transport', async referencePrice => {
+    const f = setup(); f.options.readMarket.mockResolvedValue({ ...market, referencePrice });
+    await expect(f.runtime.execute(intent)).rejects.toThrow('MARKET_REFERENCE_PRICE_INVALID');
+    expect(mock.ledgers).not.toHaveBeenCalled(); expect(mock.submit).not.toHaveBeenCalled();
+  });
+  it('composes the bound market reader with the same demo credentials, limits and durable runtime', async () => {
+    const f = setup(); const config = { symbols: ['ETHUSD'], maxAgeMs: 1000, maxSpreadBps: 10,
+      maxSlippageBps: 10, minReadIntervalMs: 1000, minimumFreeMarginAfterOrder: 10 };
+    mock.readMarket.mockResolvedValue({ ...market, referencePrice: 100 });
+    const runtime = createMetaApiAccountDemoRuntime({ ...f.options, market: config });
+    expect(mock.marketFactory).toHaveBeenCalledWith({ ...f.options.connection, ...config, scope });
+    expect(mock.submit).not.toHaveBeenCalled(); // construction installs/schedules nothing
+    expect((await runtime.execute(intent)).state).toBe('confirmed');
+    expect(mock.readMarket).toHaveBeenCalledWith(intent.symbol, scope, { intent, purpose: 'execute' });
+    expect(mock.adapters.mock.calls[0][0]).toMatchObject({ scope, token: 'synthetic-demo' });
   });
 });

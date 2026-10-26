@@ -1,0 +1,49 @@
+{
+  "base": "29cc62e0b30fe83b3f7026293e6b46457177d9a7",
+  "created_at": "2026-10-26T23:20:11.731380+00:00",
+  "files": {
+    "BATON.md": "4f231b36c3cd448fd4fb9b6e8522f5b5198e60ebee9c2508e69f152b987594aa",
+    "task_plan.md": "bb73214b0b70772fec4c4d2da15365baaef398a8813482fb8803f2f77e631215",
+    "src/lib/live-execution/account-demo-market.ts": "2970ad30ae13e27d534f58bb45f3727b5326ecfcb5fe091bc07a66840db50375",
+    "src/lib/live-execution/account-demo-market.test.tsx": "b5b18bc7b5ba6ed0010131eca27e5465a436c0bb5c540519049260d30df12b9c",
+    "src/lib/live-execution/account-demo-runtime.ts": "456f4e45b726fbda323d0a80caaee07d4ecc26356b32b4b7e97e7ceaf3d578c9",
+    "src/lib/live-execution/account-demo-runtime.test.tsx": "1bf6ec09e613d8a7a84563f8a64b96afd5491d37c3ab1fe5d9e5311bf906a5a2",
+    "audits/midas-t1-mt5-demo-scope-20261026/finalization/followup/unblocking/REPORT.md": "2d7a6ddbc9c31e93b42079349c6e57b255f1ff2be0dd43d73d5852349cbeac7b",
+    "audits/midas-t1-mt5-demo-scope-20261026/finalization/followup/unblocking/build-final.log": "2884241ffe77e32e253e8c7564a73e95d4a52282bfce2ea0b72f427f7113b29b",
+    "audits/midas-t1-mt5-demo-scope-20261026/finalization/followup/unblocking/build-ipc-final.log": "f2034137b547d008d9dfa8f43218c67ade762f85ca8b388b53fc6f3194764dbe",
+    "audits/midas-t1-mt5-demo-scope-20261026/finalization/followup/unblocking/catalog-liquid-search-v2.json": "a1c3566747d9611f87ae7d79d5f7691e70b835bfd300a6075dc0f1dcf8a796f9",
+    "audits/midas-t1-mt5-demo-scope-20261026/finalization/followup/unblocking/catalog-liquid-search.json": "c2046437ec33992937f2fb4e91db41fb33c8177065df4919dee70ea11d20b314",
+    "audits/midas-t1-mt5-demo-scope-20261026/finalization/followup/unblocking/catalog-liquid-syntax.log": "39459f32b28b5a7ef1a04eb151b5d6af5cd5eb2602957aa69db89cf3295faabe",
+    "audits/midas-t1-mt5-demo-scope-20261026/finalization/followup/unblocking/catalog-liquid-v2-syntax.log": "39459f32b28b5a7ef1a04eb151b5d6af5cd5eb2602957aa69db89cf3295faabe",
+    "audits/midas-t1-mt5-demo-scope-20261026/finalization/followup/unblocking/catalog-search.json": "67b717c47ae49c6f4687eac4d908d30c420d46ec1b17b5c9205099934dbac57f",
+    "audits/midas-t1-mt5-demo-scope-20261026/finalization/followup/unblocking/catalog-search.py": "d2eb6c09dc35b130704d2ec0293462cba4a2909ada261fe68a6078cd26afdded",
+    "audits/midas-t1-mt5-demo-scope-20261026/finalization/followup/unblocking/catalog-syntax.log": "39459f32b28b5a7ef1a04eb151b5d6af5cd5eb2602957aa69db89cf3295faabe",
+    "audits/midas-t1-mt5-demo-scope-20261026/finalization/followup/unblocking/catalog-tests-final.log": "75ff54e727b57e4bd7b88956ed0c92c4b9a416e6f0976707e8fb54aa385ac0bd",
+    "audits/midas-t1-mt5-demo-scope-20261026/finalization/followup/unblocking/catalog-tests.log": "21c7e48d0b1ec908feef784bbce1fa55f2c9a7acf76382fa7578754a78bd1ed8",
+    "audits/midas-t1-mt5-demo-scope-20261026/finalization/followup/unblocking/gitnexus-detect-staged.log": "5f7daa036b538f335e02dbb9f04464abe704266ecfa7aab5f7b032df5dda4e10",
+    "audits/midas-t1-mt5-demo-scope-20261026/finalization/followup/unblocking/gitnexus-detect.log": "5da2cef6ba8a5126d696b4e821ef79245bca6e4ddb48fb8608e3322069e08707",
+    "audits/midas-t1-mt5-demo-scope-20261026/finalization/followup/unblocking/gitnexus-impact.log": "060a76a0ae481543e773143012603178a4c1d749f60cad658140be931b5544af",
+    "audits/midas-t1-mt5-demo-scope-20261026/finalization/followup/unblocking/lint-final.log": "bed3d9d8a3be0416719c3ba40bffa82e3be9df210b680e26e2ac9299dff9fad6",
+    "audits/midas-t1-mt5-demo-scope-20261026/finalization/followup/unblocking/preservation.json": "43f44735463683b66f0d17db4d27e92ad0b7cd8b3ccac90eba3b86fdeac40e90",
+    "audits/midas-t1-mt5-demo-scope-20261026/finalization/followup/unblocking/t08-staging-receipt-verification.json": "f40c76397f16f71ce712574ccc59746c737ec267dff82d0aea73974d9efecac9",
+    "audits/midas-t1-mt5-demo-scope-20261026/finalization/followup/unblocking/test-catalog-search.py": "5b6b70eb972cb18a414673e6054283f6f937852e630204dd183f83ab796def23",
+    "audits/midas-t1-mt5-demo-scope-20261026/finalization/followup/unblocking/typecheck-final.log": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "audits/midas-t1-mt5-demo-scope-20261026/finalization/followup/unblocking/verification.json": "684cd8af12472b017c8ed4c6a647023d95ad2cfe3248624ab721058383d81d95",
+    "audits/midas-t1-mt5-demo-scope-20261026/finalization/followup/unblocking/vitest-final.log": "b35b6e6352c3aa4635a30b2dbfecd8da4dd7212fec5f2fb0c631a0f7a610583b",
+    "audits/midas-t1-mt5-demo-scope-20261026/finalization/followup/unblocking/log-normalization.json": "5c117015968160989db50881e496ca7e1c290fc60ce16ef3fdff218b0da7322c"
+  },
+  "reused_dependencies": {
+    "src/lib/data/read-transport.ts": "84ac305910221b52cf0f9314e56424b4d9f002865c547c62ad930d0c3f7d698a",
+    "src/lib/live-execution/metaapi-protection.ts": "75b5656550de742c1f61d20092c95f8f76cf9559215ed6bb00478080363a0a15",
+    "src/lib/live-execution/provider-transports.ts": "b326471eea604720f321de5476be4440cee4d297640573892bcdf02b3aedb731",
+    "src/lib/live-execution/account-scope.ts": "78f4664d6e4596e1c070db5333ebc3e0a9be39586449af1c3ba79a62f6d31796",
+    "src/lib/live-execution/account-scope-postgres.ts": "75cd5c396de088ee0fa0496a8dbf2ea71cd6e13172045e527e915f3f08d9660c",
+    "src/lib/live-execution/engine.ts": "55abc9a2acbb2b420e55feb793ee47aae6329f2c5367d8d92dfeaf47da7b0d6d",
+    "package.json": "0f264ff104c8bf76737e384bcf1086a9c0c7cbc3f49443bafeb5a462d0c72c80",
+    "package-lock.json": "5622af39e2fbb5ce7998af0cb86ee398ce5b64353afc50a2b0ec74a51b7604a9"
+  },
+  "coordination_claim": {
+    "path": "/Users/matissdornier/purama/.coord/MIDAS-T08-E2E-RUNNER-OVH-20261027.claim/CLAIM.md",
+    "note": "Append-only coordination record, not included in app commit or a production ACK"
+  }
+}

@@ -1728,3 +1728,16 @@ de secrets, DNS et rotation dans les sections historiques ci-dessus.
 - [ ] PostgreSQL+T08 : adopter schéma/runtime démo exact22c99a...04a4 ; réceptionner backup frais hors OVH/restauration avant promotion. Aucun SQL production autorisé ici.
 - [ ] T01+propriétaire producteur à confirmer : fournir observations serveur attribuées pour analyses modes ; propriétaire du guide : guide/droits/version/six rôles/modèles/budgets Jev.
 - [ ] Qualifier un instrument broker avec prix/spread/marge admissibles, puis cycle démo sous autorisation applicable et arrêt global respecté ; aucune désactivation pour forcer PASS.
+
+
+## T01 — prérequis restants, 2026-10-26T23:18:05.239603+00:00
+
+- [x] Livrer lecteur marché MT5 démo lié au compte et composition sans activation ; conserver idempotence et limites.
+- [x] 678 Vitest,8 Python,TypeScript,lint0erreur et build local frais PASS ; WIP tiers/momentum/SQL inchangés.
+- [x] Coordonner staging OCI T08 sur disque additionnel sans Docker racine ; trois artefacts et source base29cc vérifiés.
+- [x] Recherche instruments distincts et diagnostic catalogue vide sans ordre ; aucune hausse des plafonds.
+- [ ] T08 : fournir runtime OCI daemonless/rootless approuvé et lancer E2E Chrome/WebKit sur nouveau SHA exact ; runner stagé n'est pas un E2E PASS.
+- [ ] PostgreSQL+T08 : adopter schéma démo isolé, roles/RLS/grants/pool/TLS ; raccorder factory et scheduler désactivé par défaut, aucun fallback MT4.
+- [ ] T01+producteur : observations complètes attribuées pour modes ; propriétaire du guide : spécification Jev autorisée et complète.
+- [ ] MetaApi/T08 : synchronisation du catalogue et instrument entièrement admissible ; cycle broker démo sous autorisation et arrêts applicables.
+- [ ] Release : image immuable du nouveau SHA via builder isolé, backup frais chiffré hors OVH/restauré, gates E2E et nouvelle fenêtre/autorisation ; aucune ancienne autorisation expirée.
