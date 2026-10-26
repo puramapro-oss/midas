@@ -2,10 +2,11 @@
 
 ## Verdict
 
-`PASS_IMAGE_QUALIFIED / BLOCKED_DEPLOYMENT_ACK / BLOCKED_DEMO_ACCOUNT / NOT_TESTED_24X7_SOAK`
+`PASS_DEPLOYED / BLOCKED_DEMO_ACCOUNT / NOT_TESTED_24X7_SOAK`
 
-No migration, production service recreation, financial order, provider write,
-account creation, limit change or protection change was performed.
+The exact candidate was deployed to the four authorized MIDAS services at
+`2026-10-26T18:35:28Z`. No migration, financial order, provider write, account
+creation, limit change or protection change was performed.
 
 ## Exact candidate and rollback
 
@@ -32,18 +33,21 @@ image namespace. This consumed about 111 MB on `/`; it did not recreate,
 restart or retag any service. The final qualification was rerun directly on the
 loaded immutable image and passed.
 
-## Production read-only state
+## Production state
 
-At `2026-10-26T17:58:29Z`:
+The baseline below was captured at `2026-10-26T17:58:29Z`. The independent
+postflight at `2026-10-26T18:35:51Z` then proved:
 
-- active production remains the rollback source/image above;
+- active production is the candidate source/image above; the exact rollback
+  image remains present;
 - `app`, `watchdog`, `live-worker`, `analysis-worker`: 4/4 running and healthy,
   restart count `0`;
 - `https://midas.purama.dev/` and `/api/status`: HTTP 200 with TLS validation;
-- live reconciliation: 40/40 successful cycles in ten minutes, all HTTP 200;
+- candidate live reconciliation: 3 observed successful cycles, latest HTTP 200
+  at `2026-10-26T18:35:38.629Z`;
 - four migration registrations and required objects: exact; migrations run: 0;
-- `/` free: 8,726,679,552 bytes, above the 8 GiB contractual reserve by
-  136,744,960 bytes; `/srv/purama-data` free: 493,643,259,904 bytes;
+- `/` free: 8,726,155,264 bytes, above the 8 GiB contractual reserve by
+  136,220,672 bytes;
 - `LIVE_TRADING_ENABLED=false`, `NIYAMA_LIVE_EXECUTION=DENIED`, D2 `A`;
 - orders sent: 0.
 
@@ -74,10 +78,9 @@ account must not be substituted.
 ## Supervision boundary
 
 Restart policies and healthchecks are configured for all four services. The
-current runtime proves point-in-time health and ten minutes of uninterrupted
-reconciliation. The candidate heartbeat specifically fails closed on a failed
-reconciliation, but the candidate is not deployed. A 24-hour soak on the exact
-candidate therefore remains `NOT_TESTED`, not `PASS`.
+deployed candidate proves point-in-time health, successful reconciliation and a
+fresh heartbeat. A 24-hour soak on the exact candidate remains `NOT_TESTED`,
+not `PASS`.
 
 ## Exact deployment gate
 
@@ -91,6 +94,14 @@ Required owner acknowledgement, exactly:
 
 `MIDAS_AUTONOMOUS_ENGINE_RELEASE_ACK=APPROVED; identity=Matiss Dornier; proposal_sha256=34727302661de9f5ba3857f58613603d68c00b98920db616510cfd483c1ebd81; window_utc=2026-10-26T18:30:00Z/2026-10-26T19:15:00Z`
 
-Until that exact ACK is received and recorded in the bounded production claim,
-the four-service promotion is blocked. Any window expiry requires a new
-proposal/ACK; the digest verification is never bypassed.
+The ACK was recorded exactly once in the bounded claim. One attempt was refused
+before mutation due to a vault/Compose guard-source mismatch. Two attempts
+reached postflight and restored the exact rollback after strict receipt parsing
+failures. Regression tests cover both defects. The final attempt passed; the
+remote receipt SHA-256 is
+`7ca11ba31fe99579f0662344497eda3de204731ccb61cb9c5cf96a249b0d30f5`.
+
+Post-deployment MetaApi inventory remained read-only: one connected deployed
+Vantage MT4 account, type `REAL`, and no distinct authorized demo account.
+Trade endpoint calls: 0. Broker open/modify/close/native-SLTP proof and the
+24-hour candidate soak remain outside this deployment proof.
