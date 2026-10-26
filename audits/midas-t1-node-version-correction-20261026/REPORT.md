@@ -6,8 +6,51 @@ Date UTC: `2026-10-26`
 
 - Correction de configuration: `PASS`.
 - Candidate corrigée exacte: `PASS`.
-- État de production inchangé: `PASS`, rollback qualifié actif.
-- Nouvelle tentative de déploiement: `BLOCKED_ACK`, non exécutée.
+- Déploiement V4 ciblé: `PASS` à `2026-10-26T15:27:20Z`.
+- Production effective: candidate corrigée, quatre services `healthy`.
+
+## Addendum — correction du domaine et reprise V4
+
+Le contrôle de `midas.purama.ai` consigné plus bas à `14:49Z` visait le mauvais
+domaine et ne constituait pas un blocage de production MIDAS. Le domaine
+configuré et vérifié est `midas.purama.dev`; aucune modification DNS, OAuth ou
+TLS de `.ai` n'a été effectuée. Avant et après la bascule, `.dev` a résolu vers
+`144.217.14.210` et `/login` ainsi que `/api/status` ont répondu HTTP `200`,
+avec validation TLS `0`. `/dashboard` sans session répond `307` vers `/login`.
+
+Le propriétaire a fourni l'ACK exact de la proposition SHA-256
+`4effb4f7af52bcf47a733624b2c487193b2215087beca1c365c1fca3f5a6e14c`
+pour la fenêtre `15:00Z/16:00Z`. Le lanceur V4 distinct a d'abord passé son
+préflight sans écriture. Il vérifie quatre migrations enregistrées exactement
+une fois et leurs objets; il ne contient aucune voie d'application ou de rejeu
+SQL. Les tests de refus couvrent ACK, fenêtre, backup, domaine, digests, scope,
+Node, guards, santé, maintenance et registre de migrations.
+
+Promotion exécutée sans rebuild des seuls services `app`, `watchdog`,
+`live-worker` et `analysis-worker`:
+
+- source: `6b59ae690b2718cce4149f4b14f93479b0a2b86e`;
+- digest actif sur les quatre services:
+  `sha256:4f5fbfbb89d4a319d4336aaf8ac6c3686b2879c44a50af5e5121497f0f3e305a`;
+- santé: `4/4 healthy`, restart `0`;
+- Node: `24.22.0`;
+- migrations rejouées: `0`; quatre couples filename/checksum présents une
+  seule fois;
+- PostgreSQL: `trading_halted=true`, intents `0`, positions `0`;
+- protections: `LIVE_TRADING_ENABLED=false`,
+  `NIYAMA_LIVE_EXECUTION=DENIED`, D2 `A`;
+- logs sur 10 minutes: aucun `fatal`, `panic` ou `uncaught exception`;
+- réserve `/`: `9 061 494 784` octets, supérieure à 8 Gio;
+- rollback toujours présent:
+  `sha256:3226cbfff30847c18d5fff3305ea0e1f537bfe333c1e4b5c8ffd832875b06e16`;
+- état financier et conteneurs tiers inchangés; ordre envoyé: `0`.
+
+Reçu local `deployment-resume-v4-20261026T152720Z.jsonl`, SHA-256
+`d9a7fc6138c27dda728ca75bc8ec558118163c06ee1c20b3ee0f3627fdb31768`.
+Reçu runtime OVH SHA-256
+`7f40b76e86f4f4671bce13282388703534d4f2747be4a3bc1355693721e48563`.
+Les deux manifestes du backup `20261026T140009Z` ont été revérifiés après la
+bascule.
 
 ## Divergence démontrée
 
