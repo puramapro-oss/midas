@@ -45,7 +45,7 @@ def parse_demo(raw):
 
 def inspect_demo(production, demo, call=maintenance.provider_call):
     """Credentials are validated before any request; only the demo is queried."""
-    maintenance.require(all(production.get(k) == v for k, v in maintenance.GUARDS.items()),
+    maintenance.require(production.get("LIVE_TRADING_ENABLED") == "false",
                         "PRODUCTION_GUARDS_REQUIRED")
     maintenance.require(demo["METAAPI_DEMO_ACCOUNT_ID"] != production["METAAPI_ACCOUNT_ID"],
                         "DEMO_ACCOUNT_MUST_DIFFER")
@@ -91,6 +91,7 @@ def main():
             return 2
         production = maintenance.parse_vault(
             maintenance.private_read(maintenance.ROOT / "runtime/.env"))
+        maintenance.protected_runtime(production)
         demo = parse_demo(maintenance.private_read(demo_path))
         result = inspect_demo(production, demo)
         print(json.dumps({**result, "writes": 0}))

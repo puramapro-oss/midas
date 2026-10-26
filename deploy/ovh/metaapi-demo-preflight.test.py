@@ -80,6 +80,13 @@ class DemoIsolationTests(unittest.TestCase):
             demo.inspect_demo(self.production, self.config, self.read)
         self.assertEqual(self.calls, [])
 
+    def test_effective_runtime_guards_need_not_be_duplicated_in_vault(self):
+        production = {"LIVE_TRADING_ENABLED": "false",
+                      "METAAPI_ACCOUNT_ID": "real-fixture",
+                      "METAAPI_TOKEN": "production-fixture"}
+        result = demo.inspect_demo(production, self.config, self.read)
+        self.assertEqual(result["status"], "PASS_DEMO_IDENTITY_ONLY")
+
     def test_real_contest_or_missing_type_never_reaches_order_reads(self):
         for kind in ["ACCOUNT_TRADE_MODE_REAL", "ACCOUNT_TRADE_MODE_CONTEST", None]:
             with self.subTest(kind=kind):

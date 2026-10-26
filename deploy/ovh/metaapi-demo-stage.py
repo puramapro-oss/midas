@@ -76,7 +76,10 @@ def provisioning_accounts(token, opener=None):
 
 
 def discover_demo(production, token, accounts, call=maintenance.provider_call):
-    maintenance.require(all(production.get(k) == v for k, v in maintenance.GUARDS.items()),
+    # The vault owns the activation boundary. The other two guards are injected
+    # into the four containers and are verified against the effective runtime by
+    # stage(), rather than incorrectly requiring duplicate vault entries.
+    maintenance.require(production.get("LIVE_TRADING_ENABLED") == "false",
                         "PRODUCTION_GUARDS_REQUIRED")
     account_id = scoped_account_id(token)
     maintenance.require(account_id != production.get("METAAPI_ACCOUNT_ID"),
@@ -154,16 +157,16 @@ def stage_lock(runtime):
         os.close(descriptor)
 
 
-def stage(runtime, raw, account_fetch=provisioning_accounts, call=maintenance.provider_call):
+def stage(runtime, raw, account_fetch=provisioning_accounts, call=maintenance.provider_call,
+          runtime_check=maintenance.protected_runtime):
     production_raw = maintenance.private_read(runtime / ".env")
     production = maintenance.parse_vault(production_raw)
+    runtime_check(production)
     maintenance.require(isinstance(raw, bytes) and len(raw) <= 4096, "TOKEN_TOO_LONG")
     try:
         token = raw.decode("ascii")
     except UnicodeError:
         raise ValueError("TOKEN_FORMAT") from None
-    maintenance.require(all(production.get(key) == value for key, value in maintenance.GUARDS.items()),
-                        "PRODUCTION_GUARDS_REQUIRED")
     candidate_account = scoped_account_id(token)
     maintenance.require(candidate_account != production.get("METAAPI_ACCOUNT_ID"),
                         "DEMO_ACCOUNT_MUST_DIFFER")
