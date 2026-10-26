@@ -3,6 +3,7 @@ import datetime as dt
 import fcntl
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -77,17 +78,22 @@ def reconciliation_ok(logs):
     return False
 
 
+def parse_heartbeat_age(value):
+    age = float(value)
+    require(math.isfinite(age) and 0 <= age <= 60000, "LIVE_HEARTBEAT_STALE")
+    return age
+
+
 def wait_reconciliation():
     deadline = time.monotonic() + 60
     while True:
         logs = run_logs(["docker", "logs", "--since", "5m", "purama-midas-live-worker"], "LOG_READ_FAILED")
         require(re.search(r"(?i)(fatal|panic|uncaught exception)", logs) is None, "LIVE_WORKER_FATAL_LOG")
         if reconciliation_ok(logs):
-            heartbeat_age = int(run([
+            heartbeat_age = parse_heartbeat_age(run([
                 "docker", "exec", "purama-midas-live-worker", "node", "-e",
                 "const s=require('node:fs').statSync('/tmp/midas-live-worker.heartbeat');process.stdout.write(String(Date.now()-s.mtimeMs))",
             ], "LIVE_HEARTBEAT_READ_FAILED").strip())
-            require(0 <= heartbeat_age <= 60000, "LIVE_HEARTBEAT_STALE")
             return heartbeat_age
         require(time.monotonic() < deadline, "LIVE_RECONCILIATION_MISSING")
         time.sleep(5)

@@ -69,6 +69,12 @@ class DeploymentGateTests(unittest.TestCase):
             '{"component":"midas-live-worker","ok":true,"status":200,"liveTradingEnabled":true}\n'))
         self.assertFalse(module.reconciliation_ok("not-json\n"))
 
+    def test_fractional_heartbeat_age_is_bounded(self):
+        self.assertEqual(module.parse_heartbeat_age("123.75"), 123.75)
+        for value in ("nan", "inf", "-1", "60000.01"):
+            with self.subTest(value=value), self.assertRaisesRegex(RuntimeError, "^LIVE_HEARTBEAT_STALE$"):
+                module.parse_heartbeat_age(value)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
