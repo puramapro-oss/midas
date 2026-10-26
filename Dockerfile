@@ -1,13 +1,13 @@
 # syntax=docker/dockerfile:1.7
 
-FROM node:24-bookworm-slim AS dependencies
+FROM node:24.22.0-bookworm-slim@sha256:91acba91b842bec0bf7ea6f5e09c644c7ccad72c4996ed9616d861d1c7cd60d4 AS dependencies
 WORKDIR /workspace/source
 COPY source/package.json source/package-lock.json ./
 COPY source/vendor/purama-smarana-0.1.0.tgz ./vendor/purama-smarana-0.1.0.tgz
 COPY packages /workspace/packages
 RUN --mount=type=cache,target=/root/.npm,sharing=locked npm ci
 
-FROM node:24-bookworm-slim AS builder
+FROM node:24.22.0-bookworm-slim@sha256:91acba91b842bec0bf7ea6f5e09c644c7ccad72c4996ed9616d861d1c7cd60d4 AS builder
 WORKDIR /workspace/source
 ARG MIDAS_STAGING_HTTP=0
 ENV NEXT_TELEMETRY_DISABLED=1
@@ -23,7 +23,7 @@ RUN --mount=type=secret,id=midas_env,target=/run/secrets/midas_env,required=true
     export NEXT_PUBLIC_SUPABASE_URL NEXT_PUBLIC_SUPABASE_ANON_KEY; \
     LIVE_TRADING_ENABLED=false NEXT_PRIVATE_STANDALONE=true npm run build
 
-FROM node:24-bookworm-slim AS runtime
+FROM node:24.22.0-bookworm-slim@sha256:91acba91b842bec0bf7ea6f5e09c644c7ccad72c4996ed9616d861d1c7cd60d4 AS runtime
 WORKDIR /app/source
 ENV NODE_ENV=production \
     NEXT_TELEMETRY_DISABLED=1 \
