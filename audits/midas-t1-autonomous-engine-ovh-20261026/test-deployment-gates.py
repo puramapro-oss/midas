@@ -49,6 +49,17 @@ class DeploymentGateTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "^WINDOW_INVALID$"):
                 module.validate_ack(valid_ack(), now)
 
+    def test_vault_only_requires_persisted_guard(self):
+        module.validate_vault_baseline({
+            "MIDAS_IMAGE_TAG": module.ROLLBACK,
+            "LIVE_TRADING_ENABLED": "false",
+        })
+        with self.assertRaisesRegex(RuntimeError, "^RUNTIME_GUARD_CHANGED$"):
+            module.validate_vault_baseline({
+                "MIDAS_IMAGE_TAG": module.ROLLBACK,
+                "LIVE_TRADING_ENABLED": "true",
+            })
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

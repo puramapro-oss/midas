@@ -89,6 +89,11 @@ def validate_ack(ack, now):
     require(ack.get("services") == TARGETS and ack.get("migrations") == "verify_exact_four_no_replay", "ACK_SCOPE_MISMATCH")
 
 
+def validate_vault_baseline(values):
+    require(values.get("MIDAS_IMAGE_TAG") == ROLLBACK, "BASELINE_CHANGED")
+    require(values.get("LIVE_TRADING_ENABLED") == "false", "RUNTIME_GUARD_CHANGED")
+
+
 def inspect_runtime():
     return json.loads(run(["docker", "inspect", *NAMES], "CONTAINER_INSPECT_FAILED"))
 
@@ -227,8 +232,7 @@ def main(ack):
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         raw = VAULT.read_bytes()
         values = dict(line.split("=", 1) for line in raw.decode().splitlines() if "=" in line and not line.startswith("#"))
-        require(values.get("MIDAS_IMAGE_TAG") == ROLLBACK, "BASELINE_CHANGED")
-        require(all(values.get(k) == v for k, v in GUARDS.items()), "RUNTIME_GUARD_CHANGED")
+        validate_vault_baseline(values)
         candidate_raw = metadata_bytes(raw, CANDIDATE_ROOT, CANDIDATE)
         require(metadata_bytes(candidate_raw, ROLLBACK_ROOT, ROLLBACK) == raw, "NON_METADATA_VAULT_DIFFERENCE")
         before = snapshot()
