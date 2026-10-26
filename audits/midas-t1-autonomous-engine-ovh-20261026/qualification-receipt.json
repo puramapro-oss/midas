@@ -1,0 +1,27 @@
+{
+  "app_status_smoke": "PASS",
+  "archive_bytes": 95757824,
+  "archive_sha256": "e7f678a69a9b7920ca2abc6ca87d18e0deaab2208d40c0068f09ea22a47f7926",
+  "candidate": "6356c2b9478bc730523c72c98f6a9f53a164e825",
+  "checked_at": "2026-10-26T17:56:17.236199+00:00",
+  "data_free_bytes": 493643264000,
+  "image_id": "sha256:b9c754fb5c5fbe1ca6217967f33a5285f69512d48c9704be60a208a216165ab3",
+  "image_size_bytes": 95735258,
+  "live_trading_enabled": false,
+  "live_worker_tests": {
+    "fail": 0,
+    "pass": 3
+  },
+  "migrations_run": 0,
+  "niyama_live_execution": "DENIED",
+  "node_version": "v24.22.0",
+  "operating_reserve_bytes": 8589934592,
+  "orders_sent": 0,
+  "production_services_healthy": 4,
+  "production_services_unchanged": true,
+  "root_free_bytes": 8726724608,
+  "smoke_network_mode": "none",
+  "smoke_read_only": true,
+  "status": "PASS_LOADED_IMAGE_QUALIFICATION",
+  "worker_syntax_checks": 3
+}

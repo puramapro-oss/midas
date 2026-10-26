@@ -1,0 +1,22 @@
+MIDAS autonomous engine deployment proposal
+candidate_source_sha=6356c2b9478bc730523c72c98f6a9f53a164e825
+candidate_image=sha256:b9c754fb5c5fbe1ca6217967f33a5285f69512d48c9704be60a208a216165ab3
+candidate_archive_sha256=e7f678a69a9b7920ca2abc6ca87d18e0deaab2208d40c0068f09ea22a47f7926
+rollback_source_sha=a0cb6abf18f863d7ef9c72e4649973aebff36099
+rollback_image=sha256:c187ea3ddb3cfcbd5ff6393bf9d06b94cf207c339ab0a494d0d6f69049f0407f
+services=app,watchdog,live-worker,analysis-worker
+window_utc=2026-10-26T18:30:00Z/2026-10-26T19:15:00Z
+public_origin=https://midas.purama.dev
+migrations=verify_exact_four_no_replay
+build=false
+preserve_volumes=true
+preserve_data=true
+preserve_other_containers=true
+live_trading_enabled=false
+niyama_live_execution=DENIED
+midas_d2_decision=A
+preserve_financial_limits=true
+kill_switch=armed
+financial_orders=forbidden
+minimum_root_free_bytes=8589934592
+fail_stop=true

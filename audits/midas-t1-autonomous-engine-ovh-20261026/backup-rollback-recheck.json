@@ -1,0 +1,23 @@
+{
+  "checked_at": "2026-10-26T17:59:47Z",
+  "backup": "/opt/purama/apps/midas/backups/20261026T140009Z",
+  "plaintext_manifest": {
+    "sha256": "d394383f53280c683016ce2c1559b9634089ccf29746429373a2338bf0f1181c",
+    "entries_ok": 5,
+    "valid": true
+  },
+  "encrypted_manifest": {
+    "sha256": "e8c5d6bf600f62136ed3857ac1f61d43bd189c4a03335ed23d91fb259f74ecdd",
+    "entries_ok": 5,
+    "valid": true
+  },
+  "isolated_restore_receipt": {
+    "path": "../midas-t1-deployment-preflight-20261025/offsite-restore-delivery/RESTORE-VERIFIED-v3-20261026T140009Z.txt",
+    "sha256": "209cf1fc17425f25d3d3b81de179ff7e4d9679c45352c1a8d47a999288b5bb35"
+  },
+  "candidate_image": "sha256:b9c754fb5c5fbe1ca6217967f33a5285f69512d48c9704be60a208a216165ab3",
+  "rollback_image": "sha256:c187ea3ddb3cfcbd5ff6393bf9d06b94cf207c339ab0a494d0d6f69049f0407f",
+  "migrations_run": 0,
+  "orders_sent": 0,
+  "status": "PASS_READ_ONLY_RECHECK"
+}

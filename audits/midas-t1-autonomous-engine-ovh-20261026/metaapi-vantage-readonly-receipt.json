@@ -1,0 +1,48 @@
+{
+  "actualOrderLifecycleTested": false,
+  "checkedAt": "2026-10-26T17:56:53.400Z",
+  "guards": {
+    "killSwitchRequired": true,
+    "liveTradingEnabled": false,
+    "niyamaLiveExecution": "DENIED"
+  },
+  "identity": {
+    "accountType": "ACCOUNT_TRADE_MODE_REAL",
+    "platform": "mt4",
+    "server": "VantageMarkets-Live 6"
+  },
+  "market": {
+    "freezeLevelFinite": true,
+    "freshUnderConfiguredLimit": true,
+    "quoteAgeMs": 777,
+    "slTpDeclared": true,
+    "spreadBps": 1.4295797928890734,
+    "stopsLevelFinite": true,
+    "symbol": "EURUSD",
+    "tradeMode": "SYMBOL_TRADE_MODE_FULL"
+  },
+  "permissions": {
+    "investorMode": false,
+    "tradeAllowed": true
+  },
+  "requests": [
+    {
+      "elapsedMs": 326,
+      "endpoint": "/account-information",
+      "http": 200
+    },
+    {
+      "elapsedMs": 936,
+      "endpoint": "/symbols/EURUSD/specification",
+      "http": 200
+    },
+    {
+      "elapsedMs": 111,
+      "endpoint": "/symbols/EURUSD/current-price",
+      "http": 200
+    }
+  ],
+  "source": "DEPLOYED_3f22843",
+  "status": "PASS_VANTAGE_RIGHTS_READ_ONLY",
+  "tradeEndpointCalls": 0
+}
