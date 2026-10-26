@@ -60,6 +60,15 @@ class DeploymentGateTests(unittest.TestCase):
                 "LIVE_TRADING_ENABLED": "true",
             })
 
+    def test_reconciliation_log_contract(self):
+        self.assertTrue(module.reconciliation_ok(
+            '{"component":"midas-live-worker","ok":true,"status":200,"liveTradingEnabled":false}\n'))
+        self.assertFalse(module.reconciliation_ok(
+            '{"component":"midas-live-worker","ok":false,"status":500,"liveTradingEnabled":false}\n'))
+        self.assertFalse(module.reconciliation_ok(
+            '{"component":"midas-live-worker","ok":true,"status":200,"liveTradingEnabled":true}\n'))
+        self.assertFalse(module.reconciliation_ok("not-json\n"))
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -1,0 +1,3 @@
+{"candidate": "6356c2b9478bc730523c72c98f6a9f53a164e825", "migrations_replayed": 0, "orders_sent": 0, "phase": "rollout_start", "services": ["app", "watchdog", "live-worker", "analysis-worker"]}
+{"phase": "postflight", "private_details_withheld": true, "reason": "LIVE_RECONCILIATION_MISSING", "rollout_started": true, "status": "FAIL"}
+{"image": "sha256:c187ea3ddb3cfcbd5ff6393bf9d06b94cf207c339ab0a494d0d6f69049f0407f", "migrations_preserved": true, "orders_sent": 0, "rollback": "PASS"}

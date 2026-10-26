@@ -65,6 +65,34 @@ def run_logs(command, reason, *, timeout=120):
     return result.stdout + result.stderr
 
 
+def reconciliation_ok(logs):
+    for line in logs.splitlines():
+        try:
+            row = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if (row.get("component") == "midas-live-worker" and row.get("ok") is True and
+                row.get("status") == 200 and row.get("liveTradingEnabled") is False):
+            return True
+    return False
+
+
+def wait_reconciliation():
+    deadline = time.monotonic() + 60
+    while True:
+        logs = run_logs(["docker", "logs", "--since", "5m", "purama-midas-live-worker"], "LOG_READ_FAILED")
+        require(re.search(r"(?i)(fatal|panic|uncaught exception)", logs) is None, "LIVE_WORKER_FATAL_LOG")
+        if reconciliation_ok(logs):
+            heartbeat_age = int(run([
+                "docker", "exec", "purama-midas-live-worker", "node", "-e",
+                "const s=require('node:fs').statSync('/tmp/midas-live-worker.heartbeat');process.stdout.write(String(Date.now()-s.mtimeMs))",
+            ], "LIVE_HEARTBEAT_READ_FAILED").strip())
+            require(0 <= heartbeat_age <= 60000, "LIVE_HEARTBEAT_STALE")
+            return heartbeat_age
+        require(time.monotonic() < deadline, "LIVE_RECONCILIATION_MISSING")
+        time.sleep(5)
+
+
 def emit(row):
     print(json.dumps(row, sort_keys=True), flush=True)
 
@@ -267,12 +295,11 @@ def main(ack):
         require(shutil.disk_usage("/").free >= MIN_ROOT_FREE, "POST_ROLLOUT_DISK_PRESSURE")
         after = snapshot()
         require({k: v for k, v in before.items() if k not in NAMES} == {k: v for k, v in after.items() if k not in NAMES}, "OTHER_CONTAINER_DRIFT")
-        logs = run_logs(["docker", "logs", "--since", "5m", "purama-midas-live-worker"], "LOG_READ_FAILED")
-        require("reconciliation_cycle_ok" in logs and re.search(r"(?i)(fatal|panic|uncaught exception)", logs) is None, "LIVE_RECONCILIATION_MISSING")
+        heartbeat_age = wait_reconciliation()
         for path in ("/", "/api/status"):
             with urllib.request.urlopen(PUBLIC_ORIGIN + path, timeout=20) as response:
                 require(response.status == 200, "PUBLIC_HTTPS_FAILED")
-        receipt = {"status": "PASS_AUTONOMOUS_ENGINE_DEPLOYMENT", "checked_at": dt.datetime.now(dt.timezone.utc).isoformat(), "candidate": CANDIDATE, "candidate_image": CANDIDATE_IMAGE, "services": [{"name": row["Name"].lstrip("/"), "image": row["Image"], "health": row["State"]["Health"]["Status"], "restarts": row["RestartCount"]} for row in rows], "migrations_replayed": 0, "migrations_registered_exact": 4, "financial_state_unchanged": True, "other_containers_unchanged": True, "live_trading_enabled": False, "niyama_live_execution": "DENIED", "https": 200, "api": 200, "rollback_preserved": True, "orders_sent": 0, "root_free_bytes": shutil.disk_usage("/").free, "minimum_root_free_bytes": MIN_ROOT_FREE}
+        receipt = {"status": "PASS_AUTONOMOUS_ENGINE_DEPLOYMENT", "checked_at": dt.datetime.now(dt.timezone.utc).isoformat(), "candidate": CANDIDATE, "candidate_image": CANDIDATE_IMAGE, "services": [{"name": row["Name"].lstrip("/"), "image": row["Image"], "health": row["State"]["Health"]["Status"], "restarts": row["RestartCount"]} for row in rows], "migrations_replayed": 0, "migrations_registered_exact": 4, "financial_state_unchanged": True, "other_containers_unchanged": True, "live_worker_heartbeat_age_ms": heartbeat_age, "live_trading_enabled": False, "niyama_live_execution": "DENIED", "https": 200, "api": 200, "rollback_preserved": True, "orders_sent": 0, "root_free_bytes": shutil.disk_usage("/").free, "minimum_root_free_bytes": MIN_ROOT_FREE}
         stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
         receipt_path = ROOT / ("runtime/autonomous-engine-deployment-" + stamp + ".json")
         with receipt_path.open("x", encoding="utf-8") as stream:
