@@ -1,4 +1,4 @@
-"""Invoke the certified MIDAS backup with unchanged runtime and financial state."""
+"""Preflight or invoke the certified MIDAS backup without reading its vault."""
 import datetime
 import hashlib
 import json
@@ -10,10 +10,18 @@ import subprocess
 
 root = Path("/opt/purama/apps/midas")
 ops = root / "ops/releases/2c792e5556b541478ba574d1f37f06661ac899e3"
-baseline = "813580358398ad2aea348d655d3ad9e9401e8010"
-candidate = "f630067fcbf7a4e51aa8a111da992094e26216e5"
+mode = globals().get("HARNESS_MODE", "backup")
+deployed = "f630067fcbf7a4e51aa8a111da992094e26216e5"
+candidate = "9ed34672d001ad424bf6f2f8dc76597b778902b2"
+rollback = "5cad23907f92c1321b2aedb5781a5c4fb79f830f"
+expected_images = {
+    deployed: "sha256:a348a758059fd5825c6bc58ca87981372a515cd29b74afb04ceb710f0c1ca91f",
+    candidate: "sha256:8001ce748b9cd99aaffb1c111402db086168ca788f587bba30d5073a759a6f96",
+    rollback: "sha256:3226cbfff30847c18d5fff3305ea0e1f537bfe333c1e4b5c8ffd832875b06e16",
+}
 try:
     os.umask(0o077)
+    assert mode in ("preflight", "backup"), "INVALID_HARNESS_MODE"
     assert shutil.disk_usage(root).free > 5 * 1024**3, "DISK_PRESSURE"
     for name, expected in SCRIPT_HASHES.items():
         assert hashlib.sha256((ops / name).read_bytes()).hexdigest() == expected, "BACKUP_SCRIPT_DRIFT"
@@ -29,24 +37,20 @@ try:
         assert not (name in ("apt", "apt-get", "dpkg") or
                     name == "docker" and re.search(r"\b(build|buildx|compose|prune)\b", args)), "CONCURRENT_MAINTENANCE"
         assert not ("backup-production.sh" in args and str(root) in args), "CONCURRENT_MIDAS_BACKUP"
-    vault = root / "runtime/.env"
-    vault_before = hashlib.sha256(vault.read_bytes()).digest()
-    values = dict(line.split("=", 1) for line in vault.read_text().splitlines()
-                  if "=" in line and not line.startswith("#"))
-    assert values["MIDAS_IMAGE_TAG"] == baseline and values["LIVE_TRADING_ENABLED"] == "false"
     names = ["purama-midas", "purama-midas-watchdog", "purama-midas-live-worker", "purama-midas-analysis-worker"]
     containers = json.loads(subprocess.check_output(["docker", "inspect", *names], text=True))
     for row in containers:
         env = dict(line.split("=", 1) for line in row["Config"]["Env"] if "=" in line)
+        assert row["Image"] == expected_images[deployed]
+        assert row["State"].get("Running") is True
         assert row["State"].get("Health", {}).get("Status") == "healthy"
         assert env["LIVE_TRADING_ENABLED"] == "false"
         assert env["MIDAS_D2_DECISION"] == "A" and env["NIYAMA_LIVE_EXECUTION"] == "DENIED"
     images = {}
-    for sha in (baseline, candidate):
+    for sha, expected in expected_images.items():
         images[sha] = subprocess.check_output(
             ["docker", "image", "inspect", "purama-midas:" + sha, "--format", "{{.Id}}"], text=True).strip()
-    assert images[baseline] == "sha256:e1a3692d273bf3c9e71f6c27ed872e37ac217c612453d62f3eb39b8d2fa0f5c2"
-    assert images[candidate] == "sha256:a348a758059fd5825c6bc58ca87981372a515cd29b74afb04ceb710f0c1ca91f"
+        assert images[sha] == expected, "IMAGE_DIGEST_MISMATCH"
     command = ["docker", "ps", "-a", "--no-trunc", "--format", "{{.ID}} {{.Names}} {{.Image}} {{.State}}"]
     containers_before = subprocess.check_output(command, text=True)
     sql = """SELECT json_build_object(
@@ -59,6 +63,21 @@ try:
                 "psql", "-U", "supabase_admin", "-d", "postgres", "-At", "-v", "ON_ERROR_STOP=1"]
     financial_before = subprocess.check_output(database, input=sql, text=True)
     assert json.loads(financial_before)["halt"] is True
+    if mode == "preflight":
+        financial_after = subprocess.check_output(database, input=sql, text=True)
+        assert financial_before == financial_after, "FINANCIAL_STATE_CHANGED"
+        assert containers_before == subprocess.check_output(command, text=True), "CONTAINER_STATE_CHANGED"
+        receipt = {
+            "checked_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+            "status": "PASS", "mode": "preflight", "backup_created": False,
+            "containers_financial_state_unchanged": True, "images": images,
+            "four_services_healthy": True, "live_trading_enabled": False,
+            "niyama_live_execution": "DENIED", "kill_switch": "armed",
+            "free_bytes": shutil.disk_usage(root).free, "deployed": False,
+            "orders_sent": 0,
+        }
+        print(json.dumps(receipt, indent=2))
+        raise SystemExit(0)
     result = subprocess.run(["bash", str(ops / "backup-production.sh")], text=True, capture_output=True)
     assert result.returncode == 0, "BACKUP_FAILED_PRIVATE_OUTPUT_WITHHELD"
     lines = [line for line in result.stdout.splitlines() if line.startswith("BACKUP_OK ")]
@@ -79,14 +98,13 @@ try:
     assert "midas user_risk_settings" in listing.stdout
     financial_after = subprocess.check_output(database, input=sql, text=True)
     assert financial_before == financial_after, "FINANCIAL_STATE_CHANGED"
-    assert vault_before == hashlib.sha256(vault.read_bytes()).digest(), "VAULT_CHANGED"
     assert containers_before == subprocess.check_output(command, text=True), "CONTAINER_STATE_CHANGED"
     receipt = {
         "checked_at": datetime.datetime.now(datetime.timezone.utc).isoformat(), "status": "PASS",
         "path": str(target), "encrypted_files": 5, "plaintext_and_cipher_checksums_valid": True,
         "directory_mode": "0700", "files_mode": "0600", "owner": "root",
         "postgres_archive_list_valid": True, "financial_tables_in_archive": True,
-        "containers_vault_financial_state_unchanged": True,
+        "containers_financial_state_unchanged": True,
         "images": images, "free_bytes": shutil.disk_usage(root).free,
         "deployed": False, "orders_sent": 0,
     }
