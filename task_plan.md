@@ -1684,3 +1684,17 @@ de secrets, DNS et rotation dans les sections historiques ci-dessus.
 - [ ] Propriétaire infrastructure : rendre le MT5 démo existant visible avec un credential MetaApi séparé et limité, puis déposer `runtime/metaapi-demo.env` par canal sécurisé.
 - [ ] Après préflight PASS et autorisation démo bornée : exécuter le cycle externe ouverture/SL-TP/modification/fermeture, erreurs, reconnexion, inconnu, idempotence, kill-switch et réconciliation ; mesurer frais/slippage/écarts réels du démo.
 - [ ] Exiger une qualification et une autorisation financière séparées avant tout compte MT4 réel ; ne jamais déduire cette preuve d'un test MT5.
+
+
+## T01 — isolation MT5 démo et modes, 26 octobre 2026
+
+- [x] Relire propriétaires, handoffs et livraisons sans réintégrer les commits non libérés.
+- [x] Comparer les neuf références sur sources officielles/licences sans importer leur code.
+- [x] Isoler identités, plafonds, arrêts personnels, positions, pertes, idempotence et journaux ; conserver le halt global prioritaire.
+- [x] Préparer trois profils analytiques, réutiliser scoring/coordinateur ; interdire toute autorité d'ordre du comparateur.
+- [x] Corriger et couvrir refus des cotations futures et permissions append-only malgré les grants Supabase par défaut.
+- [x] Gates sources et PostgreSQL natif isolé : 592 Vitest, 1187 Node (+1 skip), 11 Python, 20 PostgreSQL, TypeScript/lint/build PASS. Preuves et empreintes dans le dossier T01 de ce jalon.
+- [ ] T08/runtime + PostgreSQL : revue et autorisation ciblées d'adoption du nouveau schéma/runtime démo ; aucun SQL production dans cette livraison.
+- [ ] Qualifier le cycle broker MT5 sous autorisation applicable, protections indépendantes et halt global respecté ; actuellement BLOCKED, zéro ordre.
+- [ ] Recevoir le guide exact Jev + six Grok Bots ; profil indisponible jusque-là.
+- [ ] Qualifier séparément UI/appels réels multi-IA, durée 24 h et crash/WAL/restauration du nouveau schéma ; non démontrés par les tests locaux.

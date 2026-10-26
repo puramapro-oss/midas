@@ -23,6 +23,7 @@ export class PostgresLiveExecutionLedger implements LiveExecutionLedger {
     private readonly riskRevision: string | null = null) {}
 
   async prepare(key: string, intent: LiveExecutionIntent) {
+    if (intent.accountScope) throw new Error('ACCOUNT_SCOPED_LEDGER_REQUIRED');
     if (this.riskRevision === null || !/^\d+$/.test(this.riskRevision)) throw new Error('RISK_SNAPSHOT_REQUIRED');
     const { data, error } = await this.client.rpc('prepare_live_execution_intent_guarded', {
       p_durable_key: key,

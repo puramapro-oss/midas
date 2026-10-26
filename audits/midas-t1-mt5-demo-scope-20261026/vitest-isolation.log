@@ -1,0 +1,21 @@
+
+> midas@0.1.0 test
+> vitest run
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.12 /Users/matissdornier/purama/midas/.worktrees/midas-t01-integrated-20261025-r2
+
+
+ Test Files  49 passed (49)
+      Tests  592 passed (592)
+   Start at  22:00:36
+   Duration  6.23s (transform 9.13s, setup 0ms, import 23.46s, tests 8.46s, environment 44.75s)
+
+npm notice
+npm notice New major version of npm available! 11.12.1 -> 12.2.1
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.1
+npm notice To update run: npm install -g npm@12.2.1
+npm notice

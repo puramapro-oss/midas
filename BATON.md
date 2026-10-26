@@ -486,3 +486,16 @@ Capacité OVH chiffrée sans mutation : `11,702,865,920` octets libres; pic cons
 - Preuves fraîches : préflight 13/13, staging 25/25, maintenance token 19/19, recherche/validation 12/12, régimes/smart-entry 13/13, compilation/diff/secrets PASS. Suites candidate inchangées réutilisées : 310 live-engine, 49 paper, 95 intégration, 6 workers.
 - Production lecture seule : image `sha256:b9c754fb5c5fbe1ca6217967f33a5285f69512d48c9704be60a208a216165ab3`, 4/4 healthy, restart 0, racine/API 200, gardes `false/DENIED`. Soak 24 h et cycle externe MT5 NOT_TESTED.
 - Blocage unique : T08/runtime doit déposer par canal sécurisé un token MetaApi distinct limité au compte MT5 démo déjà existant dans `runtime/metaapi-demo.env`; ne pas recréer le compte et ne jamais utiliser le credential MT4 réel. Rapport : `audits/midas-t1-mt5-demo-qualification-20261026/REPORT.md`.
+
+
+## Jalon T01 — isolation par compte et modes analytiques, 26 octobre 2026
+
+- Base `85dcd0c3380d2a710447774c58a799f899a8dde4`, livraison : commit contenant ce jalon et manifeste `ISOLATION-MODES-SHA256.json`. Réservations T01 étendues dans les deux registres, WIP T02–T09 exclus.
+- Réutilisation coordinateur six agents, scoring, stratégies/backtests T05 et noyau de risque/exécution ; aucune dépendance tierce importée, comparatif licences documenté. Radar momentum inchangé.
+- Isolation démo propriétaire/fournisseur/compte, autorisation distincte bornée, ledger PostgreSQL additif, idempotence, pertes/frais/positions/commandes séparés, SL/TP vérifiés ; halt global prioritaire. Ancien harnais de mutation empruntant les protections MT4 désactivé fail-closed.
+- Régressions : temps de cotation futur/non fini refusé ; privilèges Supabase par défaut révoqués avant grants minimaux, journal append-only effectivement testé. Migration uniquement en PostgreSQL temporaire réseau isolé/tmpfs.
+- Gates : Vitest 592 PASS, Node 1187 PASS/1 SKIP historique, Python 11 PASS, PostgreSQL natif 20 PASS (concurrence 12→1, reprise inconnue, ACL/RLS et sentinelle réel), TypeScript, lint global 0 erreur/101 avertissements, build final PASS. Zéro ordre et zéro écriture production.
+- Contrats préparés Autonome et Multi-IA Comparatif, aucune autorité d'ordre ; Jev+Grok indisponible faute de guide exact, aucun appel réel multi-IA ni UI ajouté.
+- Production observée : source `6356c2b9`, 4/4 healthy, HTTPS et /api/status 200, rollback présent, LIVE=false/D2=A/NIYAMA=DENIED, halt global true et arrêts MetaApi actifs. Le jeton démo a depuis été stagé ; l'ancien blocage de dépôt du token ci-dessus est historique et ne doit pas être rejoué.
+- Restant : revue/adoption T08-runtime/PostgreSQL du schéma/runtime démo, autorisation démo applicable et environnement compatible avec le halt global ; cycle broker NOT_TESTED. Aucun relâchement du halt pour obtenir PASS. Guide Jev manquant, UI/appels multi-IA et supervision prolongée non qualifiés. GitNexus UNKNOWN (EPERM runner), pas de rebuild partagé.
+- Dossier : `audits/midas-t1-mt5-demo-scope-20261026/ISOLATION-MODES-REPORT.md` et reçu final `account-native-acl-final-result.json`.

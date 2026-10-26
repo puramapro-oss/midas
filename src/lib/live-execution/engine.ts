@@ -1,12 +1,10 @@
 import { resolveLiveExecutionAuthority } from './authority';
 import { assertLiveRisk } from './risk';
 import { resolveProviderRiskLimits } from './risk-config';
+import { accountLedgerKey, assertAccountBindings } from './account-scope';
+import { demoAccountRejection, type DemoAccountAuthorization } from './account-demo-authorization';
 import type { ExecutionResult, LiveExecutionAdapter, LiveExecutionIntent, LiveExecutionLedger,
   LiveExecutionRecord, ProviderReceipt, RiskContext } from './types';
-
-function ledgerKey(intent: LiveExecutionIntent): string {
-  return [intent.ownerId, intent.provider, intent.idempotencyKey].map(encodeURIComponent).join(':');
-}
 
 function completeFinalReceipt(receipt: ProviderReceipt, requestedQuantity: number): boolean {
   if (!receipt.providerOrderId || receipt.clientOrderId.length < 8 || !Number.isFinite(receipt.observedAt)) return false;
@@ -97,6 +95,9 @@ export async function executeLiveIntent(input: {
 }): Promise<ExecutionResult> {
   const authority = resolveLiveExecutionAuthority(input.environment);
   if (!authority.allowed) return { state: 'rejected', replayed: false, reason: authority.reason };
+  if (input.intent.accountScope?.environment === 'demo') {
+    return { state: 'rejected', replayed: false, reason: 'DEMO_REQUIRES_SEPARATE_AUTHORIZATION' };
+  }
   const providerLimits = resolveProviderRiskLimits(input.intent.provider, input.environment);
   if (!providerLimits.configured) {
     return { state: 'rejected', replayed: false, reason: 'RISK_LIMITS_NOT_CONFIGURED' };
@@ -108,11 +109,21 @@ export async function executeLiveIntent(input: {
     ]),
   ) as RiskContext['limits'];
   const effectiveRisk: RiskContext = { ...input.risk, limits: effectiveLimits };
+  return executeRiskCheckedIntent({ ...input, risk: effectiveRisk });
+}
+
+/** Internal shared kernel. Public entrypoints must first resolve their own authority. */
+async function executeRiskCheckedIntent(input: {
+  intent: LiveExecutionIntent; risk: RiskContext; ledger: LiveExecutionLedger; adapter: LiveExecutionAdapter;
+}): Promise<ExecutionResult> {
+  try { assertAccountBindings(input.intent, input.risk, input.ledger, input.adapter); }
+  catch (error) { return { state: 'rejected', replayed: false, reason: error instanceof Error ? error.message : 'INVALID_ACCOUNT_SCOPE' }; }
+  const effectiveRisk = input.risk;
   try { assertLiveRisk(input.intent, effectiveRisk); } catch (error) {
     return { state: 'rejected', replayed: false, reason: error instanceof Error ? error.message : 'RISK_REJECTED' };
   }
 
-  const durableKey = ledgerKey(input.intent);
+  const durableKey = accountLedgerKey(input.intent);
   let prepared;
   try { prepared = await input.ledger.prepare(durableKey, input.intent); } catch {
     return { state: 'unknown', replayed: false, reason: 'DURABLE_LEDGER_UNAVAILABLE' };
@@ -135,4 +146,19 @@ export async function executeLiveIntent(input: {
     await input.ledger.mark(durableKey, 'unknown').catch(() => undefined);
     return { state: 'unknown', replayed: false, reason: 'SUBMISSION_OUTCOME_UNKNOWN' };
   }
+}
+
+/** Separate server-only demo authority; never impersonates a live release ACK. */
+export async function executeAccountDemoIntent(input: {
+  intent: LiveExecutionIntent; risk: RiskContext; ledger: LiveExecutionLedger; adapter: LiveExecutionAdapter;
+  authorization: DemoAccountAuthorization; ceilings: RiskContext['limits'];
+  environment: Readonly<Record<string, string | undefined>>;
+}): Promise<ExecutionResult> {
+  let reason: string | null;
+  try { reason = demoAccountRejection(input); }
+  catch { reason = 'INVALID_ACCOUNT_SCOPE'; }
+  if (reason) return { state: 'rejected', replayed: false, reason };
+  const limits = Object.fromEntries(Object.entries(input.risk.limits).map(([key, value]) =>
+    [key, Math.min(value, input.ceilings[key as keyof typeof input.ceilings])])) as RiskContext['limits'];
+  return executeRiskCheckedIntent({ ...input, risk: { ...input.risk, limits } });
 }

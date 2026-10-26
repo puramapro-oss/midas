@@ -68,6 +68,13 @@ class DemoCycleTests(unittest.TestCase):
     def test_known_admissible_catalog_candidate_is_in_scope(self):
         self.assertIn("ETHUSD", cycle.SYMBOLS)
 
+    def test_old_mutation_path_cannot_bypass_global_halt(self):
+        client = object.__new__(cycle.DemoQualificationClient)
+        with self.assertRaisesRegex(ValueError, "ACCOUNT_SCOPED_RUNTIME_REQUIRED"):
+            client.trade({"actionType": "POSITION_CLOSE_ID", "positionId": "demo-only", "clientId": "test-only"})
+        with self.assertRaisesRegex(ValueError, "ACCOUNT_SCOPED_RUNTIME_REQUIRED"):
+            client.request("/trade", {}, mutation=True, gate=False)
+
 
 if __name__ == "__main__":
     unittest.main()

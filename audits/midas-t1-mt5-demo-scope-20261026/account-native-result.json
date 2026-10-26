@@ -1,0 +1,51 @@
+{
+  "status": "PASS",
+  "checks": [
+    "additive migration applies on native PostgreSQL",
+    "global halt blocks kernel and durable admission",
+    "demo-b stop independent of demo-a",
+    "demo open and native-protection receipt simulated through real durable kernel",
+    "jsonb replay and repeated fill do not duplicate position or fees",
+    "same key with changed payload rejected",
+    "protection modification scoped durable idempotency",
+    "foreign account cannot modify demo-a position",
+    "scoped close reconciles position and realized loss plus fees",
+    "positions and losses never leak to demo-b",
+    "one-opening authorization budget cannot be reset by new idempotency key",
+    "12 concurrent prepares admit one scoped order",
+    "worker restart retains unknown intent and blocks replacement/reprepare",
+    "foreign durable key cannot update another account",
+    "prepared reservation counted once and stale quote blocks mutation",
+    "lowered account ceiling rechecked immediately before mutation",
+    "invalid settlement rolls back atomically",
+    "browser ACL/RLS and append-only service audit",
+    "real positions and personal emergency stop byte-for-byte preserved"
+  ],
+  "count": 19,
+  "providerRequests": 0,
+  "brokerOrders": 0,
+  "productionWrites": 0,
+  "fixtureGlobalHaltChangesOnly": true,
+  "fixture": {
+    "postgresImage": "sha256:af083ef64d0408c8f098ee6f5c364a59b26f36fbc0f3a334a62c5c1d57362e9b",
+    "nodeImage": "sha256:b9c754fb5c5fbe1ca6217967f33a5285f69512d48c9704be60a208a216165ab3",
+    "network": "none (shared fixture namespace)",
+    "volumes": [],
+    "tmpfs": true
+  },
+  "rootAvailableBefore": 8721215488,
+  "rootAvailableAfter": 8721072128,
+  "servicesBefore": [
+    "purama-midas-live-worker|purama-midas:6356c2b9478bc730523c72c98f6a9f53a164e825|Up 2 hours (healthy)",
+    "purama-midas-analysis-worker|purama-midas:6356c2b9478bc730523c72c98f6a9f53a164e825|Up 2 hours (healthy)",
+    "purama-midas-watchdog|purama-midas:6356c2b9478bc730523c72c98f6a9f53a164e825|Up 2 hours (healthy)",
+    "purama-midas|purama-midas:6356c2b9478bc730523c72c98f6a9f53a164e825|Up 2 hours (healthy)"
+  ],
+  "servicesAfter": [
+    "purama-midas-live-worker|purama-midas:6356c2b9478bc730523c72c98f6a9f53a164e825|Up 2 hours (healthy)",
+    "purama-midas-analysis-worker|purama-midas:6356c2b9478bc730523c72c98f6a9f53a164e825|Up 2 hours (healthy)",
+    "purama-midas-watchdog|purama-midas:6356c2b9478bc730523c72c98f6a9f53a164e825|Up 2 hours (healthy)",
+    "purama-midas|purama-midas:6356c2b9478bc730523c72c98f6a9f53a164e825|Up 2 hours (healthy)"
+  ],
+  "timestamp": "2026-10-26T20:57:56.694Z"
+}

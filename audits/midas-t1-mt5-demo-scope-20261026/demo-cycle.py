@@ -152,11 +152,7 @@ class DemoQualificationClient:
     def request(self, path, body=None, mutation=False, gate=True):
         maintenance.require(path.startswith("/") and ".." not in path, "ENDPOINT_FORBIDDEN")
         if mutation:
-            maintenance.require(path == "/trade" and body is not None and self.execute
-                                and os.environ.get("MIDAS_DEMO_EXECUTION_ACK") == ACK,
-                                "DEMO_EXECUTION_NOT_AUTHORIZED")
-            if gate:
-                self._identity_gate()
+            raise ValueError("ACCOUNT_SCOPED_RUNTIME_REQUIRED")
         else:
             allowed = {"/account-information", "/positions", "/orders", "/calculate-margin"}
             allowed.update(f"/symbols/{symbol}/{suffix}" for symbol in SYMBOLS
@@ -199,7 +195,10 @@ class DemoQualificationClient:
         }
         maintenance.require(action in schemas and set(body) == schemas[action], "TRADE_SCHEMA_FORBIDDEN")
         maintenance.require(action != "ORDER_TYPE_BUY" or body.get("symbol") in SYMBOLS, "TRADE_SYMBOL_FORBIDDEN")
-        return self.request("/trade", body, mutation=True)
+        # Retired mutation entrypoint: its risk settings were provider-scoped and
+        # its production guard required a GLOBAL halt. Never bypass that halt.
+        # The new account-scoped kernel/journal must be qualified and deployed.
+        raise ValueError("ACCOUNT_SCOPED_RUNTIME_REQUIRED")
 
 
 def exact_position(client, position_id, symbol, volume, stop_loss=None, take_profit=None, tick=None):

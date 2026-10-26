@@ -1,7 +1,16 @@
 export type LiveProvider = 'kraken' | 'metaapi';
 export type ExecutionState = 'prepared' | 'submitted' | 'unknown' | 'confirmed' | 'rejected' | 'canceled';
 
+/** Server-resolved identity. Never accepted from a browser request. */
+export interface ExecutionAccountScope {
+  ownerId: string;
+  provider: LiveProvider;
+  accountId: string;
+  environment: 'demo' | 'real';
+}
+
 export interface LiveExecutionIntent {
+  accountScope?: ExecutionAccountScope;
   idempotencyKey: string;
   ownerId: string;
   credentialOwnerId: string;
@@ -21,6 +30,7 @@ export interface LiveExecutionIntent {
 }
 
 export interface RiskContext {
+  accountScope?: ExecutionAccountScope;
   now: number;
   marketObservedAt: number;
   killSwitch: 'armed' | 'clear' | 'unavailable';
@@ -63,11 +73,13 @@ export interface LiveExecutionRecord {
 }
 
 export interface LiveExecutionLedger {
+  readonly accountScope?: ExecutionAccountScope;
   prepare(key: string, intent: LiveExecutionIntent): Promise<{ inserted: boolean; record: LiveExecutionRecord }>;
   mark(key: string, state: ExecutionState, receipt?: ProviderReceipt): Promise<LiveExecutionRecord>;
 }
 
 export interface LiveExecutionAdapter {
+  readonly accountScope?: ExecutionAccountScope;
   submit(intent: LiveExecutionIntent): Promise<ProviderReceipt>;
   reconcile(record: LiveExecutionRecord): Promise<ProviderReceipt>;
   cancel?(record: LiveExecutionRecord): Promise<ProviderReceipt>;
