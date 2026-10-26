@@ -5,8 +5,8 @@ import { createExchangeClient } from '@/lib/exchange/ccxt-client';
 import { BrokerReadError } from '@/lib/data/broker-read.ts';
 import { BrokerValidationError } from './errors.ts';
 import { BrokerStaleQuoteError } from '../data/mt-read-contract.ts';
-import { assertVantageMetaApiIdentity, createVantageMetaApiReadonlyConnector,
-  VANTAGE_METAAPI_IDENTITY } from './metaapi/server-config.ts';
+import { assertVantageMetaApiIdentity, assertVantageMetaApiTradingAccount,
+  createVantageMetaApiReadonlyConnector } from './metaapi/server-config.ts';
 
 type ServerEnvironment = Readonly<Record<string, string | undefined>>;
 
@@ -131,9 +131,7 @@ export async function probeMetaApiReadonly(
   try {
     await connector.connect();
     const account = await connector.getAccountDetails();
-    if (account.server !== VANTAGE_METAAPI_IDENTITY.server) {
-      throw new BrokerValidationError('MetaApi account server mismatch');
-    }
+    assertVantageMetaApiTradingAccount(account);
     checks.push('account_server');
     failedCheck = 'provisioning_identity';
     let provisioningCheck = 'provisioning_identity';
@@ -159,7 +157,7 @@ export async function probeMetaApiReadonly(
     result = {
       status: 'up', evidence: 'authenticated_read_only_get', latencyMs: Date.now() - startedAt,
       checks,
-      permissions: { trading: 'unknown', funding: 'unknown', withdrawals: 'unknown' },
+      permissions: { trading: 'enabled', funding: 'unknown', withdrawals: 'unknown' },
     };
   } catch (error) {
     result = failed(startedAt, metaApiFailureReason(error, failedCheck), { checks, failedCheck,
