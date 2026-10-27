@@ -34,6 +34,8 @@ it('selection displays the missing Jev contract and comparative requirements wit
   await act(async () => choices[1].click());
   expect(container.querySelector('h2')?.textContent).toBe('Jev + Grok Crypto');
   expect(container.querySelectorAll('li')).toHaveLength(5);
+  expect(container.textContent).toContain('Version du guide Jev et droits d’utilisation à qualifier');
+  expect(container.textContent).not.toContain('restent à fournir');
   expect(container.textContent).toContain('Rôles, entrées et sorties des six bots');
   await act(async () => choices[2].click());
   expect(container.querySelector('h2')?.textContent).toBe('Multi-IA Comparatif');
@@ -96,7 +98,7 @@ it('renders the comparable model rows and clears them when switching to the unav
   await act(async () => choices[1].click());
   expect(container.querySelector('table, time')).toBeNull();
   expect(container.textContent).not.toContain(context.inputSha256);
-  expect(container.textContent).toContain('Le guide Jev et le contrat Grok restent à fournir.');
+  expect(container.textContent).toContain('La méthode Jev et le contrat Grok restent à qualifier.');
   expect(fetch).not.toHaveBeenCalled();
 });
 

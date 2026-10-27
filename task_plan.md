@@ -1753,3 +1753,15 @@ de secrets, DNS et rotation dans les sections historiques ci-dessus.
 - [ ] PostgreSQL + T08 : adopter cible synthétique isolée/permissions/pool/scheduler démo ; SQL inchangé et 8 PASS natifs réutilisés ne constituent pas cet ACK.
 - [ ] T01 + producteur à attribuer : raccorder observations serveur complètes ; propriétaire guide Jev : spécification/droits/six rôles/contrats/budgets.
 - [ ] MT5 démo : instrument frais admissible, marge et SL/TP natifs puis cycle ouverture/modification/fermeture/réconciliation sous autorisation applicable, arrêt global respecté. Aucun ordre effectué ; qualification réelle séparée.
+## T01 — reprise finale MIDAS, 27 octobre 2026
+
+- [x] Reprendre exactement `45909aff` et le handoff T08 `5733c44` sans nouvelle session ni écrasement des WIP étrangers.
+- [x] Remplacer les chemins navigateur absolus par les révisions Playwright installées, conserver le sandbox Chromium et filtrer l'environnement enfant.
+- [x] Corriger le libellé Jev : guide reçu, version/droits/méthode toujours à qualifier, aucune admission Grok ni autorité d'ordre.
+- [x] Vérifier 3/3 helper, 22/22 modes, 4/4 harnais backup statique, TypeScript, lint, build 184 pages, Chromium/WebKit anonymes et diff-check.
+- [x] Vérifier et compiler Valkey 8.1.10 en répertoire privé ; résultat borné au build/version, sans daemon ni qualification applicative.
+- [x] Conserver `LIVE_TRADING_ENABLED=false`, D2 A, NIYAMA DENIED, halt global et zéro ordre réel/démo.
+- [ ] PostgreSQL frais : `BLOCKED_HOST`, limite System V `shmget` avant création de base ; ressource privée/ACK propriétaire requis.
+- [ ] Backup/restauration fraîche : `NOT_RUN`, ACK opérateur et fenêtre de promotion requis malgré sonde d'écriture canonique PASS.
+- [ ] MT5 démo : aucun instrument frais admissible ; marge et cycle broker ouverture/modification/fermeture/réconciliation `NOT_RUN`, ne pas désarmer le halt.
+- [ ] Promotion : exécuteur OCI isolé, image du SHA exact, E2E authentifié, ACK FINAL16 et fenêtre de déploiement explicites.

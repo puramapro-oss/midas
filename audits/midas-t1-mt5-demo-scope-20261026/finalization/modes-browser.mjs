@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { chromium, webkit, devices, expect } from '@playwright/test';
+import { localBrowserLaunchOptions } from './browser-launch-options.mjs';
 const base = 'https://127.0.0.1:4612';
 
 export async function browserAcceptance({ backend, tls, report }) {
@@ -7,12 +8,7 @@ export async function browserAcceptance({ backend, tls, report }) {
   for (const [name, engine] of [['Desktop Chrome', chromium], ['iPhone 14', webkit]]) {
     const row = { name, pageErrors: [], externalRequests: [], checks: [] };
     report.projects.push(row);
-    // Reuse the two installed, matching revisions even though their cache roots
-    // differ. No download, sandbox flag or fabricated Auth success.
-    const browser = await engine.launch(engine === chromium ? {
-      executablePath: '/Users/matissdornier/Library/Caches/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-mac-arm64/chrome-headless-shell',
-      args: [`--ignore-certificate-errors-spki-list=${tls.spki}`],
-    } : { executablePath: '/private/tmp/midas-t01-playwright-1.62.1/webkit-2336/pw_run.sh' });
+    const browser = await engine.launch(localBrowserLaunchOptions(engine === chromium ? 'chromium' : 'webkit', tls.spki));
     try {
       const context = await browser.newContext({ ...devices[name], ignoreHTTPSErrors: true, locale: 'fr-FR' });
       await context.route('**/*', route => {
@@ -80,7 +76,7 @@ export async function browserAcceptance({ backend, tls, report }) {
       await page.getByRole('radio', { name: 'Autonome', exact: true }).focus();
       await page.keyboard.press('ArrowRight');
       await expect(page.getByRole('radio', { name: 'Jev + Grok Crypto', exact: true })).toBeChecked();
-      await expect(page.locator('#midas-mode-result')).toContainText('Guide Jev exact');
+      await expect(page.locator('#midas-mode-result')).toContainText('Version du guide Jev');
       row.checks.push('keyboard radio navigation and responsive layout');
       assert.deepEqual(row.pageErrors, []); assert.deepEqual(row.externalRequests, []);
       row.passed = true;

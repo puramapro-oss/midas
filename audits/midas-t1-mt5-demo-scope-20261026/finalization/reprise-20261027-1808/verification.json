@@ -1,0 +1,42 @@
+{
+  "checked_at": "2026-10-27T17:56:08Z",
+  "base_sha": "45909aff7f36989f0f4dfea999cd839013a304a8",
+  "t08_handoff_sha": "5733c44afd8f3fb46c050a69bf75c910ebe7496f",
+  "policy": "POLICY_OK",
+  "tests": {
+    "browser_launch_options": { "status": "PASS", "passed": 3, "failed": 0 },
+    "modes_vitest": { "status": "PASS", "passed": 22, "failed": 0, "files": 3 },
+    "backup_harness": { "status": "PASS_STATIC_ONLY", "passed": 4, "failed": 0 },
+    "typecheck": { "status": "PASS", "exit": 0 },
+    "lint": { "status": "PASS", "exit": 0 },
+    "build": { "status": "PASS", "pages": 184, "build_id": "F67i3Yie4q1WgO9tUl7Vc" },
+    "valkey_dependency": { "status": "PASS_BUILD_VERSION_ONLY", "version": "8.1.10", "server_started": false, "application_integration_tested": false },
+    "anonymous_browser": { "status": "PASS", "projects": ["chromium", "webkit"], "authenticated": "NOT_TESTED_NATIVE_POSTGRES_IPC_BLOCKED" },
+    "diff_check": { "status": "PASS" },
+    "gitnexus": { "status": "UNKNOWN", "reason": "INDEX_STORAGE_VERSION_43_ENGINE_42" }
+  },
+  "environment": {
+    "postgresql": "BLOCKED_SYSV_SHMGET_BEFORE_DATABASE",
+    "backup_restore_fresh": "NOT_RUN_NO_APPLICABLE_OPERATOR_ACK",
+    "mt5_demo_cycle": "NOT_RUN_NO_ADMISSIBLE_INSTRUMENT_AND_GLOBAL_HALT",
+    "deployment": "NOT_RUN",
+    "real_orders": 0,
+    "demo_orders": 0
+  },
+  "guards": {
+    "live_trading_enabled": false,
+    "midas_d2_decision": "A",
+    "niyama_live_execution": "DENIED",
+    "global_halt": true
+  },
+  "inputs_sha256": {
+    "audits/midas-t1-mt5-demo-scope-20261026/finalization/modes-browser.mjs": "8144ec49387c232d4810f24e7dfd9dc8468c49231365baa83f03adaf9dce23c7",
+    "audits/midas-t1-mt5-demo-scope-20261026/finalization/browser-launch-options.mjs": "7d3d4405857d1f1e2ea7a02bbac0f706c7ca67420e18fe9f671eaabef1604d8e",
+    "audits/midas-t1-mt5-demo-scope-20261026/finalization/browser-launch-options.test.mjs": "6f4ee585143f6a9a59ee7702821cee845c188e58b55e0a9dcc117f721163b551",
+    "audits/midas-t1-mt5-demo-scope-20261026/finalization/reprise-20261027-1808/anonymous-browser.mjs": "a8642fabc7d8e41e97ae84651089316283d85c83cb5d1c481557b3e5137171bc",
+    "src/components/ai/MidasModesPanel.test.tsx": "41411e81cde3e9f03793870678d518f7f54fb2e3d40cf1c3d7d5eddda1c4b53b",
+    "src/components/ai/MidasModesPanel.tsx": "43d3d1495697f4aa44db152613326f8ea9fc0a6594455b9cab700727ba0dae66",
+    "src/lib/ai/midas-mode-adapters.ts": "4ad815603893465f1a07e85ec63aa73a2dae5bcefd969d2b2be694f7a36acbce",
+    "package-lock.json": "5622af39e2fbb5ce7998af0cb86ee398ce5b64353afc50a2b0ec74a51b7604a9"
+  }
+}

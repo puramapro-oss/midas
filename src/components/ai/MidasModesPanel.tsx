@@ -6,7 +6,7 @@ import type { MidasMode } from '@/lib/ai/midas-modes';
 
 const REASONS: Record<string, string> = {
   server_observations_not_connected: 'Les observations serveur de ce mode ne sont pas raccordées.',
-  jev_guide_and_grok_contract_required: 'Le guide Jev et le contrat Grok restent à fournir.',
+  jev_guide_and_grok_contract_required: 'La méthode Jev et le contrat Grok restent à qualifier.',
   multiple_models_required: 'Deux modèles distincts sur le même instantané sont nécessaires.',
   single_coordinator_required: 'Une observation du coordinateur est nécessaire pour ce mode.',
   invalid_or_stale_context: 'L’instantané de marché est absent, invalide ou périmé.',

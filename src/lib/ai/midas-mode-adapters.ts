@@ -2,7 +2,7 @@ import type { CoordinatorDecision } from '../agents/types';
 import { MIDAS_MODES, prepareMidasMode, type MidasMode, type ModeContext, type ModelObservation } from './midas-modes';
 
 export const JEV_GROK_REQUIREMENTS = Object.freeze([
-  'Guide Jev exact, version et droits d’utilisation',
+  'Version du guide Jev et droits d’utilisation à qualifier',
   'Rôles, entrées et sorties des six bots attendus',
   'Identifiants des modèles Grok et contrat fournisseur autorisé',
   'Sources autorisées, horodatage et empreinte du même instantané de marché',

@@ -1,0 +1,9 @@
+{
+  "directory": "/private/tmp/midas-t01-valkey-20261027-w3mh3xxr/valkey-8.1.10/src",
+  "source_url": "https://github.com/valkey-io/valkey/archive/refs/tags/8.1.10.tar.gz",
+  "official_hash_source": "https://github.com/valkey-io/valkey-hashes",
+  "archive_sha256": "c74e50cd83f6d398a3dc570e04ac2fe538249585d021f76ee2449bbf9ebd04ed",
+  "build_exit": 0,
+  "production_config_changed": false,
+  "version": "Valkey server v=8.1.10 sha=00000000:1 malloc=libc bits=64 build=862c0de269acd753"
+}
