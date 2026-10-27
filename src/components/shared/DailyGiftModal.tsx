@@ -30,7 +30,7 @@ export default function DailyGiftModal() {
 
   const checkGift = useCallback(async () => {
     try {
-      const res = await fetch('/api/daily-gift');
+      const res = await fetch('/api/daily-gift', { keepalive: true });
       if (!res.ok) return;
       const data = await res.json();
       setAvailable(data.available);
