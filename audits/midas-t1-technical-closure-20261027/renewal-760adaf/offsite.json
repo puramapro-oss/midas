@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "backup": "/opt/purama/apps/midas/backups/20261027T205440Z",
+  "local_encrypted_copy": "/Users/matissdornier/.local/share/midas/recovery/20261027T205440Z",
+  "artifacts": 5,
+  "ciphertext_verified": true,
+  "decryption_verified": true,
+  "plaintext_written_on_mac": false,
+  "private_key_transferred": false
+}

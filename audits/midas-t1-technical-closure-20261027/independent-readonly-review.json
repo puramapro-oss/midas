@@ -1,0 +1,15 @@
+{
+  "checked_at": "2026-10-27T21:32:51.071876+00:00",
+  "reviewer": "/root/midas_closure_readonly",
+  "scope": "Bounded evidence review only; no writes, no tests, no runtime",
+  "result": "EVIDENCE_CONSISTENT_WITH_GLOBAL_FAIL",
+  "not_t08_ack": true,
+  "findings": [
+    "49 scenarios recorded per browser is not 98 PASS tests",
+    "Chrome PASS; WebKit strict pageerror FAIL",
+    "Engine mechanism reproduced, individual original occurrences not correlated",
+    "E2E build and OCI build differ at same source SHA; exact image smoke only",
+    "Configuration decrypted and hash checked, not installed",
+    "Actual broker cycle NOT_TESTED"
+  ]
+}

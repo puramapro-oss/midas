@@ -1,0 +1,13 @@
+{
+  "checked_at": "2026-10-27T21:09:41.026594+00:00",
+  "base": "f6d3c37e00dd9fc3da1f4f09fbb593782f4299c5",
+  "candidate": "760adaf0c8192256fbff002344f119253efcc7ef",
+  "changed_product_and_test_paths": [
+    "src/app/login/page.test.tsx",
+    "src/app/login/page.tsx"
+  ],
+  "financial_sources_dependencies_migrations_deployment_config_unchanged": true,
+  "new_provider_key_or_account": false,
+  "real_orders": 0,
+  "reuse_scope": "Prior results for unchanged financial sources, not a claim of provider execution or fresh external observations"
+}

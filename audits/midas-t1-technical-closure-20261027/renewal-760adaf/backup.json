@@ -1,0 +1,44 @@
+{
+  "status": "PASS_BACKUP_ENCRYPTED",
+  "path": "/opt/purama/apps/midas/backups/20261027T205440Z",
+  "created_at": "20261027T205440Z",
+  "items": [
+    {
+      "file": "postgres.dump.cms",
+      "plain": "70a90732e5e9e13f7ad0d792c0c9d385ceb9b3142f35a2b8204ccdee56293bb7",
+      "cipher": "11851d6f9031ecf0dfe3dd825b0f68db1fbdbba0d75b4aac50713396bd9590fc",
+      "bytes": 1012897
+    },
+    {
+      "file": "roles.sql.cms",
+      "plain": "874bb4c7f06069ae48084b25f2a1230a13cf4b55b0bc52281578f055fd5922ef",
+      "cipher": "81090eb2180888844a8a1a66658594eb65d6bf3aab2e4c33f54b95699a33ab3d",
+      "bytes": 4829
+    },
+    {
+      "file": "graphql-bootstrap.sql.cms",
+      "plain": "852ce2a9e5d8690ba567818401dc3dfb01c503c21a15f0f28661447d76062508",
+      "cipher": "bb612a273a7068b92561a8640c99bcae928de7a2e4fc158c3e4e01936253ed09",
+      "bytes": 1072
+    },
+    {
+      "file": "configuration.tar.cms",
+      "plain": "b5e4c48c860ad9689eb421e0ae55723c8c2ddb6cc7a0a835ad0be2db7ac9c70d",
+      "cipher": "305509d1f3bd6e6853fe9b5b40bec99b6deb9a1fc393ba7642788a1ee38c92f5",
+      "bytes": 21060
+    },
+    {
+      "file": "valkey.rdb.cms",
+      "plain": "7dd0fbb5b6071fae21c54c979d2cd01037f2f28481612afa5e3226a14c8685f1",
+      "cipher": "df5dca619301790f9f1d20a7e73c9b83ed44c2f138ad6b276fb46dc70c444ac5",
+      "bytes": 794
+    }
+  ],
+  "guard_fingerprint_unchanged": true,
+  "services_healthy": 4,
+  "production_image": "sha256:b9c754fb5c5fbe1ca6217967f33a5285f69512d48c9704be60a208a216165ab3",
+  "docker_containers_created": 0,
+  "orders_sent": 0,
+  "restore": "NOT_TESTED",
+  "offsite": "NOT_TESTED"
+}

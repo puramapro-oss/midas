@@ -1,0 +1,16 @@
+{
+  "checked_at": "2026-10-27T21:50:05.921893+00:00",
+  "scope": "T01 evidence and state documents only",
+  "initial_full_staged_diff_check": "FAIL_RAW_LOG_TRAILING_WHITESPACE",
+  "raw_log_unchanged": "candidate-image-760adaf-build.log",
+  "raw_logs_preserved_byte_for_byte": true,
+  "documentation_eof_blank_corrected": "OWNERSHIP-RECONCILIATION.md",
+  "non_log_staged_diff_check": {
+    "command": "git diff --cached --check -- . :(exclude,glob)**/*.log",
+    "exit_code": 0,
+    "status": "PASS"
+  },
+  "staged_paths_before_this_receipt": 127,
+  "outside_scope_staged": 0,
+  "product_tests_rerun": false
+}

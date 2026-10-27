@@ -1,0 +1,6 @@
+{
+  "name": "postgrest-v16.2-linux-static-x86-64.tar.xz",
+  "digest": "sha256:4712595baae0f5d84a527d55a11166d6bf4d9b0f1d102505c5e9d59219787f08",
+  "size": 4518896,
+  "browser_download_url": "https://github.com/PostgREST/postgrest/releases/download/v16.2/postgrest-v16.2-linux-static-x86-64.tar.xz"
+}

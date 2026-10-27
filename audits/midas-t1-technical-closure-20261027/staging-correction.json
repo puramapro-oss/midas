@@ -1,0 +1,19 @@
+{
+  "checked_at": "2026-10-27T21:04:24.992427+00:00",
+  "source_commit": "760adaf0c8192256fbff002344f119253efcc7ef",
+  "failed_staging_attempts": [
+    {
+      "step": "host git clone",
+      "reason": "dubious ownership of source/.git; command-local safe.directory did not propagate to upload-pack",
+      "production_writes": 0
+    },
+    {
+      "step": "first final E2E launch",
+      "reason": "cwd source-760adaf absent after failed staging; no tests ran",
+      "status": "NOT_TESTED"
+    }
+  ],
+  "correction": "Clone exact source with its uid1000 inside the already-owned runtime, then fetch the verified incremental Git bundle. Original source and WIP retained.",
+  "final_staging": "login-candidate-staging.json",
+  "new_engine_or_session": false
+}

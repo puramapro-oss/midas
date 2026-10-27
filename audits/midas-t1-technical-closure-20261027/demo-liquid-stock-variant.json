@@ -1,0 +1,10 @@
+{
+  "original_sha256": "93acd6d8d5becb64e06dd9af8dda1dbff641a253ada9a7789d3fdb203099e8d7",
+  "variant_sha256": "06bbcdd7028bb45116ec6d1bc5e6ddb9b68eff1f96e622a2b7320780cb31d3f1",
+  "delta": [
+    "previously untested high-liquidity stock names",
+    "exclude .24H variant",
+    "exclusive output receipt"
+  ],
+  "risk_checks_changed": false
+}

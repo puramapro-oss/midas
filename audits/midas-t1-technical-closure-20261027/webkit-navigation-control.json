@@ -1,0 +1,74 @@
+{
+  "checkedAt": "2026-10-27T21:22:17.495Z",
+  "node": "v24.22.0",
+  "playwright": "1.62.1",
+  "cells": [
+    {
+      "browser": "chromium",
+      "version": "151.0.7922.34",
+      "navigating": false,
+      "pageErrors": [],
+      "unhandled": [],
+      "requests": [],
+      "result": {
+        "sameDocument": true,
+        "sameOrigin": true,
+        "status": 503,
+        "caught": false
+      },
+      "serverApiRequests": 1
+    },
+    {
+      "browser": "chromium",
+      "version": "151.0.7922.34",
+      "navigating": true,
+      "pageErrors": [],
+      "unhandled": [],
+      "requests": [],
+      "result": {
+        "contextDestroyed": true
+      },
+      "serverApiRequests": 0
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "navigating": false,
+      "pageErrors": [],
+      "unhandled": [],
+      "requests": [],
+      "result": {
+        "sameDocument": true,
+        "sameOrigin": true,
+        "status": 503,
+        "caught": false
+      },
+      "serverApiRequests": 1
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "navigating": true,
+      "pageErrors": [
+        {
+          "name": "Fetch API cannot load http",
+          "message": "/127.0.0.1:4642/api/daily-gift due to access control checks.",
+          "stack": "Fetch API cannot load http://127.0.0.1:4642/api/daily-gift due to access control checks.\n    at unknown (:3:40)\n    at evaluate (:313:22)\n    at unknown (:1:52)"
+        }
+      ],
+      "unhandled": [],
+      "requests": [],
+      "result": {
+        "sameDocument": true,
+        "sameOrigin": true,
+        "status": null,
+        "caught": true,
+        "error": "TypeError: Load failed"
+      },
+      "serverApiRequests": 0
+    }
+  ],
+  "providerRequests": 0,
+  "engineCancellationReproduced": true,
+  "status": "PASS_MECHANISM_REPRODUCED"
+}

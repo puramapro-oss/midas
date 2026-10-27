@@ -1,0 +1,11 @@
+
+  GitNexus Detect Changes (1.6.12)
+file:///Users/matissdornier/.npm/_npx/e46929201c1128dd/node_modules/gitnexus/dist/core/lbug/lbug-config.js:535
+    throw new Error(`${STORAGE_VERSION_MISMATCH_SUGGESTION} (${msg})`);
+          ^
+
+Error: This index was written by a different @ladybugdb/core build (a different storage version) than the one currently installed. Run `gitnexus analyze --force` on this repo to rebuild it with the current engine. (Runtime exception: Trying to read a database file with a different version. Database file version: 43, Current build storage version: 42)
+    at throwIfStorageVersionMismatch (file:///Users/matissdornier/.npm/_npx/e46929201c1128dd/node_modules/gitnexus/dist/core/lbug/lbug-config.js:535:11)
+    at doInitLbug (file:///Users/matissdornier/.npm/_npx/e46929201c1128dd/node_modules/gitnexus/dist/core/lbug/pool-adapter.js:708:13)
+
+Node.js v26.0.0

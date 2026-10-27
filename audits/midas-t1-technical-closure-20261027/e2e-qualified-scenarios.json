@@ -1,0 +1,55 @@
+{
+  "candidate": "f6d3c37e00dd9fc3da1f4f09fbb593782f4299c5",
+  "checked_at": "2026-10-27T20:29:26.481254+00:00",
+  "status": "PASS_SCENARIOS_WITH_OPEN_LOGIN_RELIABILITY_INVESTIGATION",
+  "input_hashes_identical": 2360,
+  "input_manifest_sha256": "0c1847e0f84cf0c3b4bc45f12dc24b95ef94598759b7798f46fafac45bdfe9fc",
+  "runs": [
+    {
+      "report": "e2e-v6.json",
+      "report_passed": false,
+      "build_id": "8vxcNq3f34UNlmnzefGXp",
+      "project": "Desktop Chrome",
+      "project_passed": true,
+      "critical_checks": 17,
+      "security_checks": 7,
+      "paper_cases": 25,
+      "paper_remaining": 0
+    },
+    {
+      "report": "e2e-v6.json",
+      "report_passed": false,
+      "build_id": "8vxcNq3f34UNlmnzefGXp",
+      "project": "iPhone 14",
+      "project_passed": false,
+      "critical_checks": 17,
+      "security_checks": 7,
+      "paper_cases": 2,
+      "paper_remaining": 23
+    },
+    {
+      "report": "e2e-webkit-diagnostic.json",
+      "report_passed": false,
+      "build_id": "r9opHwfcMdk9HQdRHToyZ",
+      "project": "iPhone 14",
+      "project_passed": false,
+      "critical_checks": 17,
+      "security_checks": 7,
+      "paper_cases": 11,
+      "paper_remaining": 14
+    },
+    {
+      "report": "e2e-webkit-input-events.json",
+      "report_passed": true,
+      "build_id": "FVl1olVGeH1kRpwc8MAQV",
+      "project": "iPhone 14",
+      "project_passed": true,
+      "critical_checks": 0,
+      "security_checks": 0,
+      "paper_cases": 25,
+      "paper_remaining": 0
+    }
+  ],
+  "scope": "Real isolated Auth/PostgreSQL/PostgREST/Valkey; production-mode Next source build; synthetic broker/market transport; not execution on the production OCI image or a real broker. Explicit Linux/Kraken/Origin adapters and WebKit input tracing.",
+  "remaining": "Intermittent WebKit input loss from earlier runs; passive trace ongoing. A green instrumented run does not prove its correction."
+}

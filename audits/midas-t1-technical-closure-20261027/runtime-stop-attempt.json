@@ -1,0 +1,9 @@
+{
+  "status": "FAIL_INITIAL_TERM_THEN_PASS_CORRECTED",
+  "first_attempt_error": "OWN_PROCESS_DID_NOT_STOP_2255630",
+  "process": "PID1 /bin/sleep infinity in private E2E namespace",
+  "reason": "PID1 idle holder ignored TERM; verified no test/browser/backend remained",
+  "correction": "KILL only private E2E PID1 after cgroup allowlist; PG INT and Redis TERM graceful",
+  "final_evidence": "runtime-closure.json",
+  "data_deleted": false
+}

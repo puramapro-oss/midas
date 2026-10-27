@@ -1765,3 +1765,21 @@ de secrets, DNS et rotation dans les sections historiques ci-dessus.
 - [ ] Backup/restauration fraîche : `NOT_RUN`, ACK opérateur et fenêtre de promotion requis malgré sonde d'écriture canonique PASS.
 - [ ] MT5 démo : aucun instrument frais admissible ; marge et cycle broker ouverture/modification/fermeture/réconciliation `NOT_RUN`, ne pas désarmer le halt.
 - [ ] Promotion : exécuteur OCI isolé, image du SHA exact, E2E authentifié, ACK FINAL16 et fenêtre de déploiement explicites.
+
+## T01 — état de reprise 760adaf, 27 octobre 2026
+
+Cette section remplace les blocages techniques historiques levés ci-dessus;
+elle ne convertit pas des résultats partiels en qualification production.
+
+- [x] Corriger le login sans toucher aux protections; unité/TS/ESLint/build Node24 PASS, contrôles d’hydratation Chrome/WebKit PASS. Source760adaf, reçus dans `audits/midas-t1-technical-closure-20261027/`.
+- [x] Runtime PG15.8 privé sur disque additionnel, schéma/pool démo et isolation interbases qualifiés; restauration PG/Redis effective depuis backup hors OVH `20261027T205440Z`.
+- [x] Construire l’image exacte `57770760…fc69c`, vérifier ses couches et démarrer candidat puis rollback `b9c754fb…ab3` isolément.
+- [x] E2E Chrome exact-SHA PASS. Arrêter tous les runtimes T01 après collecte des preuves; préserver états, volumes, archives et WIP étrangers.
+- [x] Inventorier67worktrees/56claims historiques; attribuer sept nouveaux périmètres distincts aux terminaux MIDAS T02–T08 existants. ACK propres et transmission/release finale consignés dans les registres.
+- [ ] T05 : WebKit strict FAIL, mécanisme isolé reproduit; démontrer correction moteur/version puis delta E2E, sans ignorer les erreurs.
+- [ ] T05 puis T08 : E2E complet de l’OCI exacte et revue indépendante. Le smoke image ne remplace pas cette gate.
+- [ ] T02 + titulaire : compte démo USD existant compatible (compte actuel EUR), marge, cycle broker réel démo sous autorisation et protections; aucun compte réel substitut.
+- [ ] T04 : revue d’adoption du pool lié au compte; fraîcheur backup à la promotion (échéance22:54:40UTC), sans rejouer les SQL/restaurations verts.
+- [ ] Approbateur mandaté : identité/référence NIYAMA; procédure préparée mais non exécutée. Réarmement séparé après réconciliation et conditions applicables.
+- [ ] T08/opérateur : décision exacte SHA/image/services/fenêtre après gates; aucun déploiement ni activation réelle autorisé par un PASS local.
+- [ ] T06/T07 : comparaison de blobs pour seuls deltas stratégies/pont OSIRIS encore manquants; préserver les travaux historiques. Observations modes et qualification Jev restent distinctes.

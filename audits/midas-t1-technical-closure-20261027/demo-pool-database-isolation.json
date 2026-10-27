@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "checked_at": "2026-10-27T19:50:51.566265+00:00",
+  "database_isolation": "private demo pool role rejected by pg_hba from restored production database",
+  "exit_code": 2,
+  "production_mutations": 0
+}

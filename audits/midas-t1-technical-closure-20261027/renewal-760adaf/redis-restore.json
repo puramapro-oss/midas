@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "checked_at": "2026-10-27T20:58:05.681003+00:00",
+  "backup": "20261027T205440Z",
+  "image_index": "sha256:858f009f9709ce576febc734aa78b8f6d624b82571f9ddb6bda4377c833b3499",
+  "image_manifest": "sha256:ca0acbb137c1dc3339c8b147a58fd6f42775d4599327b50e7b116c23de501af2",
+  "version": "Redis server v=7.4.11 sha=00000000:0 malloc=jemalloc-5.3.0 bits=64 build=40ff01a501d8e4b6",
+  "ping": "PONG",
+  "dbsize": 0,
+  "rdb_sha256": "7dd0fbb5b6071fae21c54c979d2cd01037f2f28481612afa5e3226a14c8685f1",
+  "rdb_integrity": "PASS",
+  "ports": [],
+  "production_mounts": [],
+  "writes_to_production": 0,
+  "runtime_stopped": true
+}

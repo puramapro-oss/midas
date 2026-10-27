@@ -1,0 +1,46 @@
+LOCAL_AUTH_BACKEND_READY
+LOCAL_AUTH_BUILD_START
+LOCAL_AUTH_BUILD_PASS
+LOCAL_AUTH_BROWSER_START iPhone 14
+LOCAL_AUTH_LOGIN_A_PASS iPhone 14
+LOCAL_AUTH_LOGIN_B_PASS iPhone 14
+LOCAL_SECURITY_PASS iPhone 14 forgedBodyCase
+LOCAL_SECURITY_PASS iPhone 14 realCloseCase
+LOCAL_SECURITY_PASS iPhone 14 adminCase
+LOCAL_SECURITY_PASS iPhone 14 interleavedBacktestCase
+LOCAL_SECURITY_PASS iPhone 14 profileUnavailableCase
+PAPER_LOGIN_READINESS iPhone 14 {"formHydrated":true,"emailStateMatches":true,"passwordStateMatches":true,"buttonDisabled":false,"visibility":"visible"}
+LOCAL_PAPER_FAULT_PASS iPhone 14 PM04_open_stale_quote_recovery
+PAPER_LOGIN_READINESS iPhone 14 {"formHydrated":true,"emailStateMatches":true,"passwordStateMatches":true,"buttonDisabled":false,"visibility":"visible"}
+LOCAL_PAPER_FAULT_PASS iPhone 14 PM04_open_malformed_quote_recovery
+PAPER_LOGIN_READINESS iPhone 14 {"formHydrated":true,"emailStateMatches":true,"passwordStateMatches":true,"buttonDisabled":false,"visibility":"visible"}
+LOCAL_PAPER_FAULT_PASS iPhone 14 PM04_open_missing_crash_history_recovery
+PAPER_LOGIN_READINESS iPhone 14 {"formHydrated":true,"emailStateMatches":true,"passwordStateMatches":true,"buttonDisabled":false,"visibility":"visible"}
+LOCAL_PAPER_FAULT_PASS iPhone 14 PM04_open_401_committed_recovery
+PAPER_LOGIN_READINESS iPhone 14 {"formHydrated":true,"emailStateMatches":true,"passwordStateMatches":true,"buttonDisabled":false,"visibility":"visible"}
+LOCAL_PAPER_FAULT_PASS iPhone 14 PM04_open_403_committed_recovery
+PAPER_LOGIN_READINESS iPhone 14 {"formHydrated":true,"emailStateMatches":true,"passwordStateMatches":true,"buttonDisabled":false,"visibility":"visible"}
+LOCAL_PAPER_FAULT_PASS iPhone 14 PM04_open_429_committed_recovery
+PAPER_LOGIN_READINESS iPhone 14 {"formHydrated":true,"emailStateMatches":true,"passwordStateMatches":true,"buttonDisabled":false,"visibility":"visible"}
+LOCAL_PAPER_FAULT_PASS iPhone 14 PM04_open_500_committed_recovery
+PAPER_LOGIN_READINESS iPhone 14 {"formHydrated":true,"emailStateMatches":true,"passwordStateMatches":true,"buttonDisabled":false,"visibility":"visible"}
+LOCAL_PAPER_FAULT_PASS iPhone 14 PM04_open_timeout_committed_recovery
+PAPER_LOGIN_READINESS iPhone 14 {"formHydrated":true,"emailStateMatches":true,"passwordStateMatches":true,"buttonDisabled":false,"visibility":"visible"}
+LOCAL_PAPER_FAULT_PASS iPhone 14 PM04_open_malformed_committed_recovery
+PAPER_LOGIN_READINESS iPhone 14 {"formHydrated":true,"emailStateMatches":true,"passwordStateMatches":true,"buttonDisabled":false,"visibility":"visible"}
+LOCAL_PAPER_FAULT_PASS iPhone 14 PM04_close_401_committed_recovery
+PAPER_LOGIN_READINESS iPhone 14 {"formHydrated":true,"emailStateMatches":true,"passwordStateMatches":true,"buttonDisabled":false,"visibility":"visible"}
+LOCAL_PAPER_FAULT_PASS iPhone 14 PM04_close_403_committed_recovery
+PAPER_LOGIN_READINESS iPhone 14 {"formHydrated":true,"emailStateMatches":true,"passwordStateMatches":true,"buttonDisabled":false,"visibility":"visible"}
+expect(page).toHaveURL(expected) failed
+
+Expected: "https://127.0.0.1:4612/dashboard/paper"
+Received: "https://127.0.0.1:4612/login?next=/dashboard/paper"
+Timeout:  30000ms
+
+Call log:
+  - Expect "to.have.url" with timeout 30000ms
+    63 × locator resolved to <html lang="fr" dir="ltr" class="Zjos3W_variable MobyDa_variable ubJTZW_variable dark h-full antialiased">…</html>
+       - unexpected value "https://127.0.0.1:4612/login?next=/dashboard/paper"
+
+{"passed":false,"report":"/work/tmp/midas-auth-local-f1Q2pS/report.json","log":"/work/tmp/midas-auth-local-f1Q2pS/next.log"}

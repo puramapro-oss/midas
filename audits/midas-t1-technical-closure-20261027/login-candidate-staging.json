@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "checked_at": "2026-10-27T20:51:36.419172+00:00",
+  "candidate": "760adaf0c8192256fbff002344f119253efcc7ef",
+  "tree": "d543d08e257ac086a0f4b659665dea23bdf0d80a",
+  "clean": true,
+  "source": "/srv/purama-data/midas-technical-closure-f6d3c37-20261027/e2e-work/source-760adaf",
+  "prior_source_preserved": true,
+  "dependency_lock_identical": true,
+  "bundle_sha256": "ae3c0415b46f95e3fc4c18e27ace5465767779c1451b942a10bd081cf884119e",
+  "new_session": false
+}

@@ -1,0 +1,36 @@
+{
+  "provider_attempts": 6,
+  "retries": 0,
+  "trade_endpoint_calls": 0,
+  "real_account_requests": 0,
+  "writes": 0,
+  "instruments": [],
+  "execution_authorized": false,
+  "broker_sl_tp_verified": false,
+  "limits_scope": "existing conservative diagnostic limits, not demo authorization",
+  "identity": "MT5_DEMO_VERIFIED_DISTINCT",
+  "status": "BLOCKED",
+  "reason": "READ_ONLY_SEARCH_FAILED",
+  "catalog_count": 1394,
+  "sampled_symbols": [
+    "ETHUSD",
+    "BTCUSD",
+    "BNBUSD",
+    "SOLUSD"
+  ],
+  "prior_rejected_symbols_skipped": [
+    "ADAUSD",
+    "BCHUSD",
+    "DOTUSD",
+    "EURUSD",
+    "LTCUSD",
+    "NEOUSD",
+    "TRXUSD",
+    "XLMUSD",
+    "XTZUSD"
+  ],
+  "coverage": "bounded four-instrument sample, not exhaustive",
+  "guards": "false/A/DENIED; global halt true",
+  "retry_after_seconds": null,
+  "checked_at": "2026-10-27T18:51:12.941981+00:00"
+}

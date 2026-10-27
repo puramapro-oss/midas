@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "backup": "20261027T205440Z",
+  "candidate": "760adaf0c8192256fbff002344f119253efcc7ef",
+  "source": "offsite ciphertext decrypted on Mac and streamed over SSH",
+  "private_key_transferred": false,
+  "configuration_restored_to_test": false,
+  "roles_reused_by_exact_hash": true,
+  "redis_restore_reused_if_same_plain_hash": false,
+  "checks": {
+    "halt": true,
+    "tables": 29,
+    "graphql_wrapper": true,
+    "extensions": {
+      "plpgsql": "1.0",
+      "pg_net": "0.14.0",
+      "pg_graphql": "1.5.11",
+      "pg_stat_statements": "1.10",
+      "pgcrypto": "1.3",
+      "pgjwt": "0.2.0",
+      "supabase_vault": "0.3.1",
+      "uuid-ossp": "1.1"
+    },
+    "authorizations": true,
+    "intents": true,
+    "events": true,
+    "stripe_ledger": true,
+    "risk_rows": 4,
+    "risk_hash": "be527422faa473d33777e905426641f4"
+  },
+  "production_static_guards_match": true,
+  "database": "midas_restored_760adaf",
+  "namespace_network": "private with no host interface",
+  "sql_errors_fatal": true,
+  "production_writes": 0,
+  "checked_at": "2026-10-27T20:57:40.750637+00:00"
+}
