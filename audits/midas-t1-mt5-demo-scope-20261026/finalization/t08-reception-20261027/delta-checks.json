@@ -1,0 +1,20 @@
+{
+  "typecheck": {
+    "command": [
+      "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+      "node_modules/typescript/bin/tsc",
+      "--noEmit"
+    ],
+    "exit": 0,
+    "checked_at": "2026-10-27T10:35:17.583492+00:00"
+  },
+  "lint": {
+    "command": [
+      "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+      "node_modules/eslint/bin/eslint.js",
+      "src/components/ai/MidasModesPanel.test.tsx"
+    ],
+    "exit": 0,
+    "checked_at": "2026-10-27T10:35:15.504579+00:00"
+  }
+}

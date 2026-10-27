@@ -1,0 +1,8 @@
+{
+  "audits/midas-t09-clients-security-20261025/SHA256SUMS.json": "fe1876a8014043befe00f439376c85f8d6dc6fab54ed6bbb439c18154f04e3e2",
+  "audits/midas-t09-clients-security-20261025/local-browser.mjs": "df0634339264483cb01eb7bda6319ab67e0d9e61107a0a3522395443a8cd7219",
+  "audits/midas-t1-blocker-resolution-20261020/SHA256SUMS.json": "0038b0e10e1ead5686e3894a82b9e79bc20bb7a6b7548942e6dced4802d53b9c",
+  "audits/midas-t1-blocker-resolution-20261020/execution/sql-qualification-green-v1.mjs": "ece7cf401dad7cb3d50058ea2107595eb35a4d50eed670ca0e87ef4d9eb522c1",
+  "audits/midas-t1-blocker-resolution-20261020/execution/sql-qualification-numeric-red.mjs": "db101c7ebcb1b3753b1fa6e741cfe916f78a1b9c7b7a88390b9b6e465def1b86",
+  "audits/midas-t1-blocker-resolution-20261020/execution/sql-qualification.mjs": "cd2054aa0bbf1fe80f5a6d89678507402d60252278c5d2b2a02f5689c19e3c03"
+}

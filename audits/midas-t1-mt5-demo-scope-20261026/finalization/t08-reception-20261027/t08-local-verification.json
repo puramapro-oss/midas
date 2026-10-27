@@ -1,0 +1,22 @@
+{
+  "source_commit": "5733c44afd8f3fb46c050a69bf75c910ebe7496f",
+  "parent": "ce8939ed5e9d3425b142cf6076ff8e34b5c73e2b",
+  "head_before_integration": "ce8939ed5e9d3425b142cf6076ff8e34b5c73e2b",
+  "files": [
+    {
+      "path": "audits/midas-t08-unblocking-20261027/REPORT.md",
+      "sha256": "dc97ca450eebe8eb22f7ec40a39067c3a4f4022afb4f24817fd779b2fc8bd1f6",
+      "bytes": 5437,
+      "matches_commit": true
+    },
+    {
+      "path": "audits/midas-t08-unblocking-20261027/result.json",
+      "sha256": "e7597ae42e96570aff96e238f90fe87d597b22dc6bd71bbe0992c9946a39b83b",
+      "bytes": 1795,
+      "matches_commit": true
+    }
+  ],
+  "application_source_delta": 0,
+  "signer_identity_verified": false,
+  "note": "Git author metadata is not a deployment signature."
+}

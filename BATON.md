@@ -534,3 +534,12 @@ Capacité OVH chiffrée sans mutation : `11,702,865,920` octets libres; pic cons
 - Recherche MT5 bornée :TRX/XTZ/NEO/DOT refusés (plafond/âge/spread), puis catalogue devenu vide ;20 appels au total,0retry/ordre/compte réel. Marge et SLTP effectifs broker non qualifiés. Gardes false/A/DENIED et halt global true conservés.
 - Restant : exécuteur E2E isolé (T08), adoption schéma/pool (PG+T08), source observations modes (T01+producteur à confirmer), guide Jev complet/droits (propriétaire du guide), synchronisation et instrument admissible MetaApi. Build image exact/backup frais restauré/fenêtre après ces gates, pas de nouvel ACK demandé prématurément.
 - Rapport/preuves : `audits/midas-t1-mt5-demo-scope-20261026/finalization/followup/unblocking/REPORT.md`. LOCAL_PASS, déploiement et broker BLOCKED ; aucun trading réel activé.
+
+
+## Jalon T01 — réception T08, 27 octobre 2026 10:36 UTC
+
+- Fast-forward exact 5733c44afd8f3fb46c050a69bf75c910ebe7496f depuis ce8939e ; deux fichiers audit T08 uniquement, empreintes locales/distantes vérifiées ; aucune source applicative recopiée.
+- Delta T01 : quatre cas de régression DOM des modes (scores admis, comparatif, effacement, propriétaire/fraîcheur), sans appels fournisseur ; 22/22 tests ciblés PASS, tsc/lint ciblé PASS ; build ce8939e réutilisé, application/dépendances/SQL inchangés. Six WIP étrangers et 12 fichiers momentum préservés. GitNexus UNKNOWN cible privée non indexée.
+- Coordination T08/PG effectuée : namespace rootless ubuntu refusé et helpers absents ; sauvegarde hors site canonique non inscriptible, V3 existant hors claim partagé et déficit départ 146 157 568 octets au relevé 10:34 ; adoption isolée SQL 22c99a...04a4 sans ACK/pool/scheduler. Huit PASS SQL natifs inchangés réutilisés, pas rejoués.
+- Production lecture seule 10:36:10 UTC : 4/4 healthy, restart 0, image b9c754...ab3, rollback c187...07f présent, LIVE=false/D2=A/NIYAMA=DENIED. Aucun déploiement, SQL production, secret ou ordre.
+- E2E/broker/backup frais restauré NOT_TESTED ; observations producteur modes et guide Jev encore manquants. Rapport et reçus : audits/midas-t1-mt5-demo-scope-20261026/finalization/t08-reception-20261027/REPORT.md. Reprendre uniquement après fourniture des ressources/autorisations ciblées, sans désarmer le halt global.

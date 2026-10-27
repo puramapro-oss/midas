@@ -1,0 +1,70 @@
+{
+  "source": "Existing T08/runtime and PostgreSQL owner channels resumed for this mission; responses recorded by T01, not independently issued ACKs.",
+  "ack_created": false,
+  "production_sql": 0,
+  "orders": 0,
+  "infrastructure": {
+    "owner": "T08/runtime + infrastructure/FINAL16",
+    "reported_at_utc": "2026-10-27T10:34Z",
+    "root_free_bytes": 8712212480,
+    "data_free_bytes": 491370758144,
+    "rootless": {
+      "probe": "runuser -u ubuntu -- unshare --user --map-root-user id",
+      "result": "write failed /proc/self/uid_map: Operation not permitted",
+      "apparmor_restrict_unprivileged_userns": 1,
+      "missing": [
+        "newuidmap",
+        "newgidmap",
+        "rootlesskit",
+        "nerdctl",
+        "podman",
+        "slirp4netns",
+        "fuse-overlayfs"
+      ],
+      "ubuntu_uid": 1000,
+      "subuid_subgid": "100000:65536",
+      "runner_owner_mode": "root:root 0755; ubuntu cannot write",
+      "inherited_xdg_runtime_dir": "/run/user/0",
+      "required": "Approved separate runner, or bounded infrastructure provisioning of rootless runtime and private user state; no shared Docker or global sysctl bypass."
+    },
+    "fresh_backup": {
+      "canonical_offsite": "/Users/matissdornier/.local/share/midas/recovery",
+      "mode": "0700",
+      "writable_in_runtime": false,
+      "created": false,
+      "v3_harness": "audits/midas-t1-deployment-preflight-20261025/offsite-restore-delivery/restore-fresh-backup-v3.sh",
+      "v3_sha256": "ea1a4be7b41cfdc6ea8dc0f76522430d0c3bf422b1c8de6bc9610653d6993f5e",
+      "v3_uses_shared_docker": true,
+      "required_start_free_bytes": 8858370048,
+      "root_deficit_bytes": 146157568,
+      "minimum_final_reserve_bytes": 8589934592,
+      "historic_restore": "20261026T140009Z; not a fresh receipt for this release",
+      "required": "Authorized executor with canonical offsite write and isolated restore scope/capacity; validate full current candidate-compatible backup/copy/restore chain before execution."
+    }
+  },
+  "postgresql": {
+    "owner": "PostgreSQL/FINAL16 + T08/runtime",
+    "sql_sha256": "22c99a6689ec839758aeca93b6036f26fc78fd172d3cf35d61d17455551504a4",
+    "native_tests_reused": 8,
+    "owner_ack_found": false,
+    "runtime_installed": false,
+    "scheduler_installed": false,
+    "required": "Named non-production isolated target/operator/duration; synth prerequisites, service_role/RLS permissions and bounded pool/TLS; no production fallback. Existing synthetic-only claim does not authorize durable adoption."
+  },
+  "modes": {
+    "owner": "T01 plus observation-producer owner to attribute; Jev guide owner",
+    "ui_existing": true,
+    "server_observations": "Not connected: page/API currently fail closed with null context. Producer full owner/model/input-hash observation contract missing.",
+    "jev": "Exact authorized guide/version/rights, six roles/models/contracts and budgets/cadence missing."
+  },
+  "broker": {
+    "state": "NOT_TESTED this mission; no order or new provider reads",
+    "requirements": [
+      "Isolated schema/runtime adopted",
+      "Global stop respected; never disarmed for test",
+      "Applicable demo execution authorization",
+      "Fresh identity-bound MT5 quote with admissible volume/spread/margin/native SLTP",
+      "Bounded cycle opening/modification/closing/reconciliation"
+    ]
+  }
+}

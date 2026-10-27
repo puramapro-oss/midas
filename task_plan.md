@@ -1741,3 +1741,15 @@ de secrets, DNS et rotation dans les sections historiques ci-dessus.
 - [ ] T01+producteur : observations complètes attribuées pour modes ; propriétaire du guide : spécification Jev autorisée et complète.
 - [ ] MetaApi/T08 : synchronisation du catalogue et instrument entièrement admissible ; cycle broker démo sous autorisation et arrêts applicables.
 - [ ] Release : image immuable du nouveau SHA via builder isolé, backup frais chiffré hors OVH/restauré, gates E2E et nouvelle fenêtre/autorisation ; aucune ancienne autorisation expirée.
+
+
+## T01 — réception T08 du 27 octobre 2026
+
+- [x] Intégrer 5733c44 par fast-forward ; vérifier deux blobs, archive source et reçu distant exacts sans restaging.
+- [x] Qualifier le delta de rendu des modes : 22 tests ciblés PASS, TypeScript/lint ciblé PASS ; six WIP étrangers/momentum préservés, application et build ce8939e inchangés.
+- [x] Coordonner les canaux T08/runtime et PostgreSQL ; lire quatre services/guards/rollback sans mutation.
+- [ ] Infrastructure : fournir runner isolé autorisé ; user namespace ubuntu refusé, rootless/helpers absents. E2E Chrome/WebKit NOT_TESTED.
+- [ ] T08/runtime + propriétaire destination Mac : exécuteur pour backup frais chiffré/copie canonique/restauration isolée admissible ; V3 existant hors claim Docker partagé et manque 146 157 568 octets au départ mesuré. Ne pas lancer sans capacité/autorité.
+- [ ] PostgreSQL + T08 : adopter cible synthétique isolée/permissions/pool/scheduler démo ; SQL inchangé et 8 PASS natifs réutilisés ne constituent pas cet ACK.
+- [ ] T01 + producteur à attribuer : raccorder observations serveur complètes ; propriétaire guide Jev : spécification/droits/six rôles/contrats/budgets.
+- [ ] MT5 démo : instrument frais admissible, marge et SL/TP natifs puis cycle ouverture/modification/fermeture/réconciliation sous autorisation applicable, arrêt global respecté. Aucun ordre effectué ; qualification réelle séparée.

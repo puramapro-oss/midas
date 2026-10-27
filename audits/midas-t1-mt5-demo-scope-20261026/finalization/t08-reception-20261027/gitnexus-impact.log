@@ -1,0 +1,11 @@
+{
+  "error": "Target 'MidasModesPanel' not found",
+  "target": {
+    "name": "MidasModesPanel"
+  },
+  "direction": "upstream",
+  "impactedCount": null,
+  "risk": "UNKNOWN"
+}
+
+  GitNexus Impact (1.6.12)

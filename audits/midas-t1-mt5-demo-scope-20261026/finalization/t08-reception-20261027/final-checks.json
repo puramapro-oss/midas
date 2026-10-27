@@ -1,0 +1,18 @@
+{
+  "checked_at": "2026-10-27T10:41:10.063563+00:00",
+  "secret_scan": "PASS_BOUNDED_PATTERNS",
+  "patterns": [
+    "private_key",
+    "jwt",
+    "github_token",
+    "aws_access"
+  ],
+  "files": 17,
+  "complete_security_certification": false,
+  "gitnexus_detect": "exit0, no indexed symbols overlap; UNKNOWN coverage",
+  "test_log_normalization": "Removed terminal blank line only for diff whitespace check; no result content altered.",
+  "orders": 0,
+  "deployments": 0,
+  "production_sql": 0,
+  "guards_changed": false
+}
