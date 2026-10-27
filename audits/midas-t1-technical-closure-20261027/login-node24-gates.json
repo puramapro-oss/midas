@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "checked_at": "2026-10-27T20:48:16.646428+00:00",
+  "node": "24.22.0",
+  "runtime": "midas-t01-closure-e2e",
+  "cwd": "/work/source",
+  "command": "node node_modules/vitest/vitest.mjs run src/app/login/page.test.tsx && node node_modules/typescript/bin/tsc --noEmit --incremental false && node node_modules/eslint/bin/eslint.js src/app/login/page.tsx src/app/login/page.test.tsx",
+  "exit_code": 0,
+  "log": "login-node24-gates.log",
+  "source_hashes": {
+    "src/app/login/page.tsx": "05a61b7c1420b92f11f7169accf7ab295d1d24458a779366b90b1296760a56bf",
+    "src/app/login/page.test.tsx": "063f924bf864189670ba80741135aa5055f79c4815671c96e50167bfd3f889da"
+  }
+}
