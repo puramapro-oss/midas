@@ -18,6 +18,7 @@ CREATE TABLE midas.osiris_history_runs (
   exclusions jsonb NOT NULL CHECK (jsonb_typeof(exclusions) = 'array'),
   deduplication jsonb NOT NULL CHECK (
     jsonb_typeof(deduplication) = 'object'
+    AND deduplication ?& ARRAY['receivedCount', 'uniqueCount', 'duplicateRecordIds']
     AND jsonb_typeof(deduplication->'receivedCount') = 'number'
     AND jsonb_typeof(deduplication->'uniqueCount') = 'number'
     AND jsonb_typeof(deduplication->'duplicateRecordIds') = 'array'
@@ -40,6 +41,10 @@ CREATE TABLE midas.mode_observations (
   observed_at timestamptz NOT NULL,
   decision jsonb NOT NULL CHECK (
     jsonb_typeof(decision) = 'object'
+    AND decision ?& ARRAY['action', 'approved_by_shield', 'position_size_pct']
+    AND jsonb_typeof(decision->'action') = 'string'
+    AND jsonb_typeof(decision->'approved_by_shield') = 'boolean'
+    AND jsonb_typeof(decision->'position_size_pct') = 'number'
     AND decision @> '{"action":"hold","approved_by_shield":false,"position_size_pct":0}'::jsonb
   ),
   created_at timestamptz NOT NULL DEFAULT now(),
@@ -51,5 +56,7 @@ CREATE TABLE midas.mode_observations (
 ALTER TABLE midas.osiris_history_runs ENABLE ROW LEVEL SECURITY;
 ALTER TABLE midas.mode_observations ENABLE ROW LEVEL SECURITY;
 
+REVOKE ALL ON SCHEMA midas FROM PUBLIC, anon, authenticated, service_role;
+GRANT USAGE ON SCHEMA midas TO service_role;
 REVOKE ALL ON midas.osiris_history_runs, midas.mode_observations FROM PUBLIC, anon, authenticated, service_role;
 GRANT SELECT, INSERT ON midas.osiris_history_runs, midas.mode_observations TO service_role;
