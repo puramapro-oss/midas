@@ -56,7 +56,6 @@ CREATE TABLE midas.mode_observations (
 ALTER TABLE midas.osiris_history_runs ENABLE ROW LEVEL SECURITY;
 ALTER TABLE midas.mode_observations ENABLE ROW LEVEL SECURITY;
 
-REVOKE ALL ON SCHEMA midas FROM PUBLIC, anon, authenticated, service_role;
 GRANT USAGE ON SCHEMA midas TO service_role;
 REVOKE ALL ON midas.osiris_history_runs, midas.mode_observations FROM PUBLIC, anon, authenticated, service_role;
 GRANT SELECT, INSERT ON midas.osiris_history_runs, midas.mode_observations TO service_role;
