@@ -14,6 +14,18 @@ export interface MarketResearchSeries {
   market: string;
   candles: Candle[];
   assumed_spread_bps: number;
+  data_delay_bars: number;
+  execution_constraints: {
+    min_quantity: number;
+    quantity_step: number;
+    price_tick: number;
+  };
+  universe: {
+    selection: 'point_in_time';
+    snapshot_at: number;
+    membership_start: number;
+    membership_end: number | null;
+  };
 }
 
 export interface StrategyParameterSet {
@@ -53,12 +65,15 @@ export interface DiversificationConfig {
 
 export interface ChronologicalResearchConfig {
   schema_version: 1;
+  seed: number;
   created_at: string;
   phase: 'research' | 'simulation' | 'validation';
   timeframe: Timeframe;
   initial_capital: number;
   in_sample_fraction: number;
   embargo_bars: number;
+  additional_execution_latency_bars: number;
+  max_data_delay_bars: number;
   walk_forward_train_bars: number;
   walk_forward_test_bars: number;
   max_walk_forward_windows: number;
@@ -142,6 +157,7 @@ export interface ChronologicalResearchStudy {
   validation_input: StrategyValidationInput;
   chronology: ChronologyProof[];
   walk_forward_selections: WalkForwardSelection[];
+  final_selection: { parameter_id: string; validation_net_pnl: number; final_test_start: number };
   baselines: Array<{ run_id: string; buy_and_hold_return_pct: number; cash_return_pct: 0 }>;
   robustness: {
     markets: number;

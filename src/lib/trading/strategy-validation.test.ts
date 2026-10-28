@@ -51,9 +51,10 @@ function run(id: string, strategy: string, family: string, market: string,
 }
 
 function input(): StrategyValidationInput {
-  return { schema_version: 1, phase: 'validation', created_at: '2026-10-20T18:00:00.000Z', max_runs: 20,
+  return { schema_version: 1, seed: 20261020, phase: 'validation', created_at: '2026-10-20T18:00:00.000Z', max_runs: 20,
     opportunity_frequency: { min_bars_between_entries: 12, max_entries_per_1000_bars: 50 },
-    costs: { fee_rate: 0.001, commission_per_trade: 0.25, spread_bps: 4, slippage_bps: 3, liquidity_impact_bps: 2 },
+    costs: { fee_rate: 0.001, commission_per_trade: 0.25, spread_bps: 4, slippage_bps: 3, liquidity_impact_bps: 2,
+      funding_bps_per_period: 1, funding_period_ms: 8 * HOUR },
     stress_scenarios: [
       { id: 'liquidity-crisis', cost_multiplier: 3, pnl_shock_pct: 25, liquidity_impact_multiplier: 8 },
       { id: 'extreme-gap', cost_multiplier: 5, pnl_shock_pct: 60, liquidity_impact_multiplier: 12 },
@@ -78,6 +79,8 @@ test('strategy validation covers multi-market OOS, walk-forward, costs, stress a
   assert.equal(report.walk_forward.find(row => row.strategy_id === 'alpha-10')?.windows, 2);
   assert.equal(report.stress_tests.length, 6);
   assert.ok(report.runs.every(item => item.net_pnl < item.adjusted_trades.reduce((sum, item) => sum + item.gross_pnl, 0)));
+  assert.ok(report.runs.every(item => item.adjusted_trades.every(trade => trade.funding_cost > 0)));
+  assert.equal(report.assumptions.deterministic_seed, 20261020);
   assert.ok(report.runs.some(item => item.exposure_pct > 0));
   assert.equal(report.correlations['BTC/USDT']?.['BTC/USDT'], 1);
   assert.equal(report.sensitivity.find(item => item.strategy_family === 'alpha')?.variants, 2);
@@ -99,6 +102,9 @@ test('reports are byte-reproducible and parameter or result changes alter the re
   const resultReport = buildStrategyValidationReport(changedResult);
   assert.notEqual(resultReport.report_id, first.report_id);
   assert.notEqual(resultReport.journal[0]!.input_fingerprint, first.journal[0]!.input_fingerprint);
+  const changedSeed = input();
+  changedSeed.seed += 1;
+  assert.notEqual(buildStrategyValidationReport(changedSeed).report_id, first.report_id);
 });
 
 test('validation fails closed on execution phases, pre-costed runs and artificial opportunity density', () => {

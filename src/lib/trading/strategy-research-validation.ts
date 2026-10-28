@@ -18,7 +18,10 @@ function positiveInteger(value: number, label: string): void {
 }
 
 export function validateConfiguration(config: ChronologicalResearchConfig): void {
-  if (config.schema_version !== 1 || !Number.isFinite(Date.parse(config.created_at))) throw new Error('Invalid research metadata');
+  if (config.schema_version !== 1 || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(config.created_at) ||
+      new Date(config.created_at).toISOString() !== config.created_at || !Number.isSafeInteger(config.seed) || config.seed < 0) {
+    throw new Error('Invalid research metadata');
+  }
   if (!['research', 'simulation', 'validation'].includes(config.phase)) throw new Error('Execution phases are forbidden');
   if (!Number.isFinite(config.initial_capital) || config.initial_capital <= 0) throw new Error('Invalid initial capital');
   if (!(config.in_sample_fraction > 0.2 && config.in_sample_fraction < 0.9)) throw new Error('Invalid chronological split');
@@ -26,6 +29,8 @@ export function validateConfiguration(config: ChronologicalResearchConfig): void
   positiveInteger(config.walk_forward_test_bars, 'walk_forward_test_bars');
   positiveInteger(config.max_walk_forward_windows, 'max_walk_forward_windows');
   if (!Number.isSafeInteger(config.embargo_bars) || config.embargo_bars < 1) throw new Error('An embargo is required');
+  if (!Number.isSafeInteger(config.additional_execution_latency_bars) || config.additional_execution_latency_bars < 0 ||
+      !Number.isSafeInteger(config.max_data_delay_bars) || config.max_data_delay_bars < 0) throw new Error('Invalid latency constraints');
   if (!Number.isSafeInteger(config.max_runs) || config.max_runs < 1) throw new Error('Invalid run cap');
   if (!config.parameters.length || new Set(config.parameters.map(item => item.id)).size !== config.parameters.length) throw new Error('Parameter sets must be non-empty and unique');
   for (const parameters of config.parameters) {
@@ -54,7 +59,13 @@ export function validateMarkets(markets: MarketResearchSeries[]): number {
   const length = markets[0]?.candles.length ?? 0;
   if (length < 3) throw new Error('Insufficient market history');
   for (const market of markets) {
-    if (market.candles.length !== length || !Number.isFinite(market.assumed_spread_bps) || market.assumed_spread_bps < 0) throw new Error('Markets must be aligned');
+    if (market.candles.length !== length || !Number.isFinite(market.assumed_spread_bps) || market.assumed_spread_bps < 0 ||
+        !Number.isSafeInteger(market.data_delay_bars) || market.data_delay_bars < 0) throw new Error('Markets must be aligned');
+    const constraints = market.execution_constraints;
+    if (!constraints || ![constraints.min_quantity, constraints.quantity_step, constraints.price_tick]
+      .every(value => Number.isFinite(value) && value > 0)) {
+      throw new Error(`Invalid execution constraints for ${market.market}`);
+    }
     for (let index = 0; index < market.candles.length; index += 1) {
       const candle = market.candles[index]!;
       if (!Number.isSafeInteger(candle.timestamp) || ![candle.open, candle.high, candle.low, candle.close].every(value => Number.isFinite(value) && value > 0) ||
@@ -66,5 +77,16 @@ export function validateMarkets(markets: MarketResearchSeries[]): number {
   const period = markets[0]!.candles[1]!.timestamp - markets[0]!.candles[0]!.timestamp;
   if (!Number.isSafeInteger(period) || period <= 0 || markets.some(market => market.candles.some((candle, index) =>
     index > 0 && candle.timestamp - market.candles[index - 1]!.timestamp !== period))) throw new Error('Market histories must be continuous');
+  const firstTimestamp = markets[0]!.candles[0]!.timestamp;
+  const historyEnd = markets[0]!.candles.at(-1)!.timestamp + period;
+  for (const market of markets) {
+    const universe = market.universe;
+    if (!universe || universe.selection !== 'point_in_time' || !Number.isSafeInteger(universe.snapshot_at) ||
+        !Number.isSafeInteger(universe.membership_start) || universe.snapshot_at > firstTimestamp ||
+        universe.membership_start > firstTimestamp || (universe.membership_end !== null &&
+          (!Number.isSafeInteger(universe.membership_end) || universe.membership_end < historyEnd))) {
+      throw new Error(`Invalid point-in-time universe evidence for ${market.market}`);
+    }
+  }
   return period;
 }

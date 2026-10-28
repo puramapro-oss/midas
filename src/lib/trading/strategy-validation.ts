@@ -34,10 +34,15 @@ function validateInput(input: StrategyValidationInput): asserts input is Strateg
   if (!['research', 'simulation', 'validation'].includes(input.phase)) {
     throw new Error('Real execution is forbidden in strategy validation');
   }
-  if (input.schema_version !== 1 || !Number.isFinite(Date.parse(input.created_at))) throw new Error('Invalid experiment metadata');
+  if (input.schema_version !== 1 || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(input.created_at) ||
+      new Date(input.created_at).toISOString() !== input.created_at || !Number.isSafeInteger(input.seed) || input.seed < 0) {
+    throw new Error('Invalid experiment metadata');
+  }
   if (!Number.isSafeInteger(input.max_runs) || input.max_runs < 1 || input.runs.length > input.max_runs) throw new Error('Experiment run limit exceeded');
   const costs = input.costs;
-  if (![costs.fee_rate, costs.commission_per_trade, costs.spread_bps, costs.slippage_bps, costs.liquidity_impact_bps].every(finiteNonNegative) || costs.fee_rate >= 1) {
+  if (![costs.fee_rate, costs.commission_per_trade, costs.spread_bps, costs.slippage_bps,
+    costs.liquidity_impact_bps, costs.funding_bps_per_period].every(finiteNonNegative) || costs.fee_rate >= 1 ||
+      !Number.isSafeInteger(costs.funding_period_ms) || costs.funding_period_ms < 1) {
     throw new Error('Invalid cost model');
   }
   const frequency = input.opportunity_frequency;
@@ -62,16 +67,19 @@ function adjustedTrades(run: ValidationRun, costs: CostModel): AdjustedTrade[] {
     const exitTime = Date.parse(trade.exit_date);
     if (![trade.entry_price, trade.exit_price, trade.quantity, trade.pnl, trade.pnl_pct, trade.fees,
       trade.signal_confidence, notional, entryTime, exitTime].every(Number.isFinite) || trade.quantity <= 0 || notional <= 0 ||
-      trade.fees !== 0 || exitTime < entryTime) {
+      trade.fees !== 0 || exitTime < entryTime || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(trade.entry_date) ||
+      !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(trade.exit_date)) {
       throw new Error(`Run ${run.run_id} contains an invalid trade`);
     }
     const feeCost = notional * costs.fee_rate;
     const spreadCost = notional * costs.spread_bps / 20_000;
     const slippageCost = notional * costs.slippage_bps / 10_000;
     const liquidityCost = notional * costs.liquidity_impact_bps / 10_000;
-    const netPnl = trade.pnl - feeCost - costs.commission_per_trade - spreadCost - slippageCost - liquidityCost;
+    const fundingCost = trade.entry_price * trade.quantity * costs.funding_bps_per_period / 10_000 *
+      ((exitTime - entryTime) / costs.funding_period_ms);
+    const netPnl = trade.pnl - feeCost - costs.commission_per_trade - spreadCost - slippageCost - liquidityCost - fundingCost;
     return { ...trade, gross_pnl: trade.pnl, fee_cost: feeCost, commission_cost: costs.commission_per_trade,
-      spread_cost: spreadCost, slippage_cost: slippageCost, liquidity_cost: liquidityCost, net_pnl: netPnl };
+      spread_cost: spreadCost, slippage_cost: slippageCost, liquidity_cost: liquidityCost, funding_cost: fundingCost, net_pnl: netPnl };
   });
 }
 
@@ -183,7 +191,7 @@ export function buildStrategyValidationReport(input: StrategyValidationInput): S
     return metricsFor(run, input.costs);
   });
   const strategyGroups = grouped(runs, run => run.strategy_id);
-  const comparison = [...strategyGroups].map(([strategyId, all]) => {
+  const comparison = [...strategyGroups].filter(([, all]) => all.some(run => run.split === 'out_of_sample')).map(([strategyId, all]) => {
     const oos = all.filter(run => run.split === 'out_of_sample');
     return { strategy_id: strategyId, out_of_sample_return_pct: round(mean(oos.map(run => run.return_pct))),
       excess_return_pct: round(mean(oos.map(run => run.excess_return_pct))),
@@ -195,11 +203,12 @@ export function buildStrategyValidationReport(input: StrategyValidationInput): S
     return { strategy_id: strategyId, windows: windows.length, mean_return_pct: round(mean(windows.map(run => run.return_pct))),
       positive_windows_pct: round(windows.length ? windows.filter(run => run.return_pct > 0).length / windows.length * 100 : 0) };
   });
-  const stressTests = input.stress_scenarios.flatMap(scenario => [...strategyGroups].map(([strategyId, all]) => {
+  const stressTests = input.stress_scenarios.flatMap(scenario => [...strategyGroups]
+    .filter(([, all]) => all.some(run => run.split === 'out_of_sample')).map(([strategyId, all]) => {
     const oos = all.filter(run => run.split === 'out_of_sample');
     const capital = oos.reduce((sum, run) => sum + input.runs.find(source => source.run_id === run.run_id)!.result.config.initial_capital, 0);
     const pnl = oos.flatMap(run => run.adjusted_trades).map(trade => {
-      const nonLiquidityCosts = trade.fee_cost + trade.commission_cost + trade.spread_cost + trade.slippage_cost;
+      const nonLiquidityCosts = trade.fee_cost + trade.commission_cost + trade.spread_cost + trade.slippage_cost + trade.funding_cost;
       return trade.gross_pnl * (1 - scenario.pnl_shock_pct / 100) - nonLiquidityCosts * scenario.cost_multiplier - trade.liquidity_cost * scenario.liquidity_impact_multiplier;
     });
     return { scenario_id: scenario.id, strategy_id: strategyId, stressed_return_pct: round(capital > 0 ? pnl.reduce((sum, value) => sum + value, 0) / capital * 100 : 0),
@@ -232,7 +241,8 @@ export function buildStrategyValidationReport(input: StrategyValidationInput): S
   const reportWithoutId = { schema_version: 1 as const, created_at: input.created_at, phase: input.phase,
     disclaimer: 'historical_simulation_does_not_guarantee_future_returns' as const,
     separation: { real_execution: false as const, accepts_orders: false as const, accepts_credentials: false as const },
-    assumptions: { gross_input_required: true as const, costs: input.costs, opportunity_frequency: input.opportunity_frequency },
+    assumptions: { gross_input_required: true as const, deterministic_seed: input.seed,
+      costs: input.costs, opportunity_frequency: input.opportunity_frequency },
     runs, comparison, walk_forward: walkForward, stress_tests: stressTests, correlations: buildCorrelations(runs), sensitivity,
     overfitting, performance_drift: performanceDrift,
     journal: input.runs.map(run => ({ run_id: run.run_id, input_fingerprint: fingerprint(run), outcome: 'completed' as const })),
