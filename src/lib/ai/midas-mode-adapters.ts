@@ -22,6 +22,9 @@ export function adaptCoordinatorObservation(
 export interface MidasModeView {
   version: 'midas.modes-view/1';
   orderAuthority: false;
+  connection: { state: 'connected' | 'degraded' | 'unavailable'; errorCode: string | null; observedAt: number | null };
+  parameters: { maxAgeMs: number; maxObservations: 8; readOnly: true };
+  history: Array<{ mode: MidasMode; status: 'analysis_only' | 'unavailable'; observedAt: number | null; modelCount: number }>;
   modes: Array<{
     id: MidasMode;
     label: string;
@@ -33,12 +36,12 @@ export interface MidasModeView {
 
 /** Authenticated server supplies context and observations, never query/body
  * fields. Missing sources remain unavailable, with no synthetic market data. */
-export function buildMidasModesView(context: ModeContext | null, observations: readonly ModelObservation[] = []): MidasModeView {
+export function buildMidasModesView(context: ModeContext | null, observations: readonly ModelObservation[] = [],
+  connection: MidasModeView['connection'] = { state: 'unavailable', errorCode: 'SERVER_OBSERVATIONS_NOT_CONNECTED', observedAt: null }): MidasModeView {
   const invalidDate = context !== null && [context.marketAsOf, context.now].some(value =>
     !Number.isFinite(value) || value < 0 || value > 8_640_000_000_000_000);
   if (invalidDate) context = null;
-  return { version: 'midas.modes-view/1', orderAuthority: false,
-    modes: (Object.keys(MIDAS_MODES) as MidasMode[]).map(id => {
+  const modes = (Object.keys(MIDAS_MODES) as MidasMode[]).map(id => {
       const receipt = context ? prepareMidasMode(id, context, observations) : {
         version: 'midas.analysis-modes/1' as const, mode: id, status: 'unavailable' as const,
         reason: invalidDate ? 'invalid_or_stale_context' : id === 'jev-grok-crypto' ?
@@ -53,6 +56,10 @@ export function buildMidasModesView(context: ModeContext | null, observations: r
         missing: id === 'jev-grok-crypto' ? JEV_GROK_REQUIREMENTS : receipt.status === 'unavailable' ?
           ['Observations serveur attribuées au propriétaire, datées et comparables'] : [],
       };
-    }),
-  };
+    });
+  return { version: 'midas.modes-view/1', orderAuthority: false, connection,
+    parameters: { maxAgeMs: context?.maxAgeMs ?? 900_000, maxObservations: 8, readOnly: true },
+    history: modes.map(mode => ({ mode: mode.id, status: mode.receipt.status,
+      observedAt: mode.receipt.status === 'analysis_only' ? connection.observedAt : null,
+      modelCount: mode.receipt.rows.length })), modes };
 }

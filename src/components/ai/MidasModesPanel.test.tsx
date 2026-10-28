@@ -33,13 +33,13 @@ it('selection displays the missing Jev contract and comparative requirements wit
   const choices = container.querySelectorAll<HTMLInputElement>('input');
   await act(async () => choices[1].click());
   expect(container.querySelector('h2')?.textContent).toBe('Jev + Grok Crypto');
-  expect(container.querySelectorAll('li')).toHaveLength(5);
+  expect(container.querySelectorAll('#midas-mode-result li')).toHaveLength(5);
   expect(container.textContent).toContain('Version du guide Jev et droits d’utilisation à qualifier');
   expect(container.textContent).not.toContain('restent à fournir');
   expect(container.textContent).toContain('Rôles, entrées et sorties des six bots');
   await act(async () => choices[2].click());
   expect(container.querySelector('h2')?.textContent).toBe('Multi-IA Comparatif');
-  expect(container.querySelectorAll('li')).toHaveLength(1);
+  expect(container.querySelectorAll('#midas-mode-result li')).toHaveLength(1);
   expect(fetch).not.toHaveBeenCalled();
   expect(container.querySelector('form, button, a')).toBeNull();
 });
@@ -47,7 +47,7 @@ it('selection displays the missing Jev contract and comparative requirements wit
 it('announces an absent mode contract without falling back to another mode', async () => {
   const view = buildMidasModesView(null); view.modes.shift();
   await act(async () => root.render(<MidasModesPanel view={view} />));
-  expect(container.querySelector('[role=alert]')?.textContent).toBe('Contrat de mode indisponible.');
+  expect(container.querySelector('#midas-mode-result [role=alert]')?.textContent).toBe('Contrat de mode indisponible.');
 });
 
 // Synthetic server observations exercise rendering only. They do not constitute
@@ -79,7 +79,7 @@ it('renders admitted autonomous scores with UTC provenance and explicit confiden
   expect(container.querySelector('caption')?.textContent).toContain('confiance heuristique non calibrée');
   expect(container.querySelector('caption')?.textContent).toContain('Appels modèles non vérifiés indépendamment');
   expect(container.querySelectorAll('tbody tr')).toHaveLength(1);
-  expect(container.querySelector('tbody th')?.textContent).toBe('synthetic / coordinator');
+  expect(container.querySelector('tbody th')?.textContent).toBe('synthetic / coordinator — fixture synthétique');
   expect(container.querySelector('td')?.textContent).toBe('0.200');
   expect(container.textContent).not.toMatch(/PRIVATE_|synthetic-owner/);
   expect(fetch).not.toHaveBeenCalled();
@@ -94,7 +94,7 @@ it('renders the comparable model rows and clears them when switching to the unav
   await act(async () => choices[2].click());
   expect(container.querySelector('h2')?.textContent).toBe('Multi-IA Comparatif');
   expect([...container.querySelectorAll('tbody th')].map(cell => cell.textContent))
-    .toEqual(['synthetic / a-model', 'synthetic / z-model']);
+    .toEqual(['synthetic / a-model — fixture synthétique', 'synthetic / z-model — fixture synthétique']);
   await act(async () => choices[1].click());
   expect(container.querySelector('table, time')).toBeNull();
   expect(container.textContent).not.toContain(context.inputSha256);

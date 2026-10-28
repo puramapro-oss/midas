@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
-import { buildMidasModesView } from '@/lib/ai/midas-mode-adapters';
+import { loadMidasModesView } from '@/lib/ai/midas-modes-server';
 
 export const dynamic = 'force-dynamic';
 const headers = { 'Cache-Control': 'private, no-store', Vary: 'Cookie' };
@@ -12,7 +12,7 @@ export async function GET() {
     const client = await createClient();
     const { data: { user }, error } = await client.auth.getUser();
     if (error || !user) return NextResponse.json({ error: 'UNAUTHENTICATED' }, { status: 401, headers });
-    return NextResponse.json(buildMidasModesView(null), { headers });
+    return NextResponse.json(await loadMidasModesView(user.id), { headers });
   } catch {
     return NextResponse.json({ error: 'MODE_CONTRACT_UNAVAILABLE' }, { status: 503, headers });
   }
