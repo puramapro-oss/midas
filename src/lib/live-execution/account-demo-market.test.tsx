@@ -37,9 +37,9 @@ beforeEach(() => { vi.useFakeTimers(); vi.setSystemTime(time); });
 afterEach(() => { vi.useRealTimers(); });
 
 describe('credential-bound MT5 demo market composition', () => {
-  it('verifies identity, contract, quote, protection and actual-volume margin without an order call', async () => {
+  it('rejects untyped provider margin without an order call', async () => {
     const f = setup();
-    expect(await f.call()).toMatchObject({ marketObservedAt: time, referencePrice: 100, quantityMultiplier: 1, tradingPermission: 'enabled' });
+    await expect(f.call()).rejects.toThrow('DEMO_MARGIN_UNIT_UNPROVEN');
     expect(f.fetcher).toHaveBeenCalledTimes(4);
     const [url, init] = f.fetcher.mock.calls[3];
     expect(String(url)).toMatch(/\/calculate-margin$/);
@@ -51,10 +51,10 @@ describe('credential-bound MT5 demo market composition', () => {
   });
   it('pins mutable config and coalesces identical concurrent requests into one bounded observation', async () => {
     const f = setup(); const request = structuredClone(intent);
-    const first = f.call(request); const second = f.call();
+    const first = f.call(request, 'modifyProtection'); const second = f.call(structuredClone(intent), 'modifyProtection');
     request.symbol = 'OTHER'; f.options.scope.accountId = 'mt4-real'; f.options.token = 'synthetic-real';
     const [a, b] = await Promise.all([first, second]);
-    expect(f.fetcher).toHaveBeenCalledTimes(4); expect(a).toEqual(b); expect(a).not.toBe(b);
+    expect(f.fetcher).toHaveBeenCalledTimes(3); expect(a).toEqual(b); expect(a).not.toBe(b);
     a.quantityMultiplier = 999; expect(b.quantityMultiplier).toBe(1);
   });
   it('rejects foreign owner/account/provider, unlisted symbol and real scope before I/O', async () => {
@@ -93,11 +93,11 @@ describe('credential-bound MT5 demo market composition', () => {
     const h = setup(); h.spec.allowedOrderTypes = ['SYMBOL_ORDER_MARKET'];
     await expect(h.call()).rejects.toThrow('METAAPI_REQUIRED_PROTECTION_UNSUPPORTED');
   });
-  it('rejects non-linear valuation and insufficient free margin', async () => {
+  it('rejects non-linear valuation and never infers margin units from numeric values', async () => {
     const f = setup(); f.spec.priceCalculationMode = 'SYMBOL_CALC_MODE_FUTURES';
     await expect(f.call()).rejects.toThrow('METAAPI_CONTRACT_VALUATION_UNSUPPORTED');
     const g = setup(); g.account.freeMargin = 11;
-    await expect(g.call()).rejects.toThrow('DEMO_MARGIN_INSUFFICIENT');
+    await expect(g.call()).rejects.toThrow('DEMO_MARGIN_UNIT_UNPROVEN');
   });
   it('rechecks quote freshness after the non-executing margin calculation', async () => {
     const f = setup(); f.fetcher.mockImplementationOnce(async () => Response.json(f.account))
@@ -112,13 +112,13 @@ describe('credential-bound MT5 demo market composition', () => {
     await expect(f.call({ ...intent, symbol: 'LTCUSD' })).rejects.toThrow('DEMO_PROVIDER_COOLDOWN');
     expect(f.fetcher).toHaveBeenCalledTimes(1);
     vi.setSystemTime(time + 30001); f.quote.time = new Date(time + 30001).toISOString();
-    await expect(f.call()).resolves.toMatchObject({ tradingPermission: 'enabled' });
+    await expect(f.call(structuredClone(intent), 'modifyProtection')).resolves.toMatchObject({ tradingPermission: 'enabled' });
   });
   it('limits cadence, and rejects a different concurrent request rather than queueing it', async () => {
-    const f = setup(); const first = f.call();
+    const f = setup(); const first = f.call(structuredClone(intent), 'modifyProtection');
     await expect(f.call({ ...intent, idempotencyKey: 'other-request' })).rejects.toThrow('DEMO_READ_CAPACITY');
-    await first; await expect(f.call()).rejects.toThrow('DEMO_READ_CADENCE');
-    expect(f.fetcher).toHaveBeenCalledTimes(4);
+    await first; await expect(f.call(structuredClone(intent), 'modifyProtection')).rejects.toThrow('DEMO_READ_CADENCE');
+    expect(f.fetcher).toHaveBeenCalledTimes(3);
   });
   it('does not request opening margin for a close or protection change', async () => {
     for (const [value, purpose] of [[{ ...intent, operation: 'close' }, 'execute'], [intent, 'modifyProtection']] as const) {

@@ -2,6 +2,7 @@ import { createJsonReader, retryAfterMs } from '../data/read-transport';
 import { accountScopeKey, sameAccount } from './account-scope';
 import { isMetaApiBrokerSymbol } from './metaapi-symbol';
 import { assertMetaApiOpeningProtection, type MetaApiProtectionSpecification } from './metaapi-protection';
+import { assertMinimumAccountMargin, configuredAccountMoney, unknownProviderMoney } from './provider-money';
 import { createMetaApiTradeTransport } from './provider-transports';
 import type { ExecutionAccountScope, LiveExecutionIntent, RiskContext } from './types';
 
@@ -123,11 +124,16 @@ export function createMetaApiDemoMarketReader(input: DemoMarketOptions) {
       } catch {
         throw new Error(Date.now() < cooldownUntil ? 'DEMO_PROVIDER_COOLDOWN' : 'DEMO_MARGIN_UNAVAILABLE');
       }
-      if (!positive(account.freeMargin) || account.freeMargin - required <= options.minimumFreeMarginAfterOrder) {
-        throw new Error('DEMO_MARGIN_INSUFFICIENT');
-      }
+      fresh(); // Unit validation must not turn an expired quote into PASS.
+      if (!positive(account.freeMargin)) throw new Error('DEMO_MARGIN_INSUFFICIENT');
+      assertMinimumAccountMargin({
+        freeMargin: unknownProviderMoney(account.freeMargin, 'accountInformation.freeMargin'),
+        requiredMargin: unknownProviderMoney(required, 'calculateMargin.margin'),
+        minimumRemaining: configuredAccountMoney(options.minimumFreeMarginAfterOrder, String(account.currency)),
+        accountCurrency: String(account.currency),
+      });
     }
-    fresh(); // A slow margin calculation cannot turn an expired quote into PASS.
+    fresh();
     return { marketObservedAt: observed, tradingPermission: 'enabled', withdrawalsEnabled: false,
       quantityMultiplier: spec.contractSize, observedSpreadBps: spread, estimatedSlippageBps: slippage,
       referencePrice: quote.ask };
