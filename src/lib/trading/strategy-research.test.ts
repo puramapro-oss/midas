@@ -5,6 +5,7 @@ import { buildStrategyValidationReport } from './strategy-validation.ts';
 import {
   arbitrateSignals,
   buildChronologicalResearchStudy,
+  buildSignalCandidates,
   calculateResearchPositionSize,
   computeResearchIndicators,
   evaluateMarketFilter,
@@ -84,6 +85,39 @@ test('indicators, filters, arbitration and sizing are finite and bounded', () =>
   const stepped = calculateResearchPositionSize(10_000, 100, 2, config().sizing, 2,
     { min_quantity: 0.01, quantity_step: 0.01, price_tick: 0.01 });
   assert.ok(Math.abs(stepped / 0.01 - Math.round(stepped / 0.01)) < 1e-9);
+});
+
+test('indicator readiness covers every bounded window before accepting history', () => {
+  const candles = market('BTC/USDT', 6.77, 0).candles.slice(0, 120);
+  const cases = [
+    { parameters: conservative, volume: 20, required: 36 },
+    { parameters: { ...conservative, fast_period: 8 }, volume: 20, required: 31 },
+    { parameters: { ...conservative, rsi_period: 40 }, volume: 20, required: 41 },
+    { parameters: { ...conservative, atr_period: 41 }, volume: 20, required: 42 },
+    { parameters: { ...conservative, zscore_period: 43 }, volume: 20, required: 43 },
+    { parameters: conservative, volume: 44, required: 44 },
+  ];
+  for (const { parameters, volume, required } of cases) {
+    assert.throws(() => computeResearchIndicators(candles.slice(-(required - 1)), parameters, volume),
+      /Insufficient completed history/);
+    assert.deepEqual(computeResearchIndicators(candles.slice(-required), parameters, volume),
+      computeResearchIndicators(candles, parameters, volume));
+  }
+  assert.throws(() => computeResearchIndicators(candles.slice(-30), conservative, 20),
+    /Insufficient completed history/);
+});
+
+test('complete warmup makes decisions stable on the startup sensitivity witness', () => {
+  const candles = market('BTC/USDT', 6.77, 0).candles.slice(0, 120);
+  const decision = (history: typeof candles) => arbitrateSignals(
+    buildSignalCandidates(computeResearchIndicators(history, conservative, 20), conservative), 0.2);
+  assert.equal(decision(candles).direction, 'hold');
+  assert.deepEqual(decision(candles.slice(-36)), decision(candles));
+
+  const study = buildChronologicalResearchStudy([market('BTC/USDT', 0), market('ETH/USDT', 1.1)],
+    { ...config(), parameters: [conservative] });
+  assert.ok(study.chronology.length > 0);
+  assert.ok(study.chronology.every(item => item.source_max_timestamp >= START + 35 * HOUR));
 });
 
 test('diversification keeps the strongest correlated signal and admits a decorrelated market', () => {

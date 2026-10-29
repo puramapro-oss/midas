@@ -65,8 +65,14 @@ function atr(candles: Candle[], period: number): number {
   return mean(ranges);
 }
 
+function requiredIndicatorHistory(parameters: StrategyParameterSet, volumeLookback: number): number {
+  // EMA uses a bounded three-period seed window; volatility needs one extra close.
+  return Math.max(parameters.fast_period * 3, parameters.slow_period + 1,
+    parameters.rsi_period + 1, parameters.atr_period + 1, parameters.zscore_period, volumeLookback);
+}
+
 export function computeResearchIndicators(candles: readonly Candle[], parameters: StrategyParameterSet, volumeLookback: number): ResearchIndicators {
-  const required = Math.max(parameters.slow_period, parameters.rsi_period + 1, parameters.atr_period + 1, parameters.zscore_period, volumeLookback);
+  const required = requiredIndicatorHistory(parameters, volumeLookback);
   if (candles.length < required) throw new Error('Insufficient completed history for indicators');
   const closes = candles.map(candle => candle.close);
   const recentReturns = closes.slice(-(parameters.slow_period + 1)).slice(1).map((value, index) => value / closes.slice(-(parameters.slow_period + 1))[index]! - 1);
@@ -173,8 +179,7 @@ function runRange(markets: MarketResearchSeries[], config: ChronologicalResearch
   const chronology: ResearchRunResult['chronology'] = [];
   const filterRejections: Record<string, number> = {}; const diversificationRejections: Record<string, number> = {};
   const lastEntry = new Map<string, number>();
-  const warmup = Math.max(parameters.slow_period, parameters.rsi_period + 1, parameters.atr_period + 1,
-    parameters.zscore_period, config.market_filter.volume_lookback);
+  const warmup = requiredIndicatorHistory(parameters, config.market_filter.volume_lookback);
   const executionOffset = 1 + config.additional_execution_latency_bars + markets[0]!.data_delay_bars;
   for (let index = Math.max(start, warmup - 1); index < end - executionOffset; index += 1) {
     const eligible: DiversificationCandidate[] = [];
