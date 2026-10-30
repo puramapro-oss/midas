@@ -16,6 +16,7 @@ COPY --from=dependencies /workspace/source/node_modules ./node_modules
 COPY --from=dependencies /workspace/packages /workspace/packages
 COPY source/ ./
 RUN --mount=type=secret,id=midas_env,target=/run/secrets/midas_env,required=true \
+    set -eu; \
     NEXT_PUBLIC_SUPABASE_URL="$(sed -n 's/^NEXT_PUBLIC_SUPABASE_URL=//p' /run/secrets/midas_env | tail -n 1)"; \
     NEXT_PUBLIC_SUPABASE_ANON_KEY="$(sed -n 's/^NEXT_PUBLIC_SUPABASE_ANON_KEY=//p' /run/secrets/midas_env | tail -n 1)"; \
     test -n "$NEXT_PUBLIC_SUPABASE_URL"; \
