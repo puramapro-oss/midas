@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { MidasModeView } from '@/lib/ai/midas-mode-adapters';
 import type { MidasMode } from '@/lib/ai/midas-modes';
 
@@ -9,6 +9,7 @@ const REASONS: Record<string, string> = {
   jev_guide_and_grok_contract_required: 'La méthode Jev et le contrat Grok restent à qualifier.',
   multiple_models_required: 'Deux modèles distincts sur le même instantané sont nécessaires.',
   single_coordinator_required: 'Une observation du coordinateur est nécessaire pour ce mode.',
+  input_provenance_unqualified: 'La provenance des entrées n’est pas qualifiée ; aucun résultat réel ne peut être établi.',
   invalid_or_stale_context: 'L’instantané de marché est absent, invalide ou périmé.',
 };
 
@@ -22,12 +23,25 @@ const CONNECTION_LABELS = {
  * the displayed analysis; it never saves an execution mode or enables a bot. */
 export default function MidasModesPanel({ view }: { view: MidasModeView }) {
   const [selected, setSelected] = useState<MidasMode>('autonomous');
+  const [now, setNow] = useState(Date.now);
+  const expiresAt = view.freshness.expiresAt;
+  useEffect(() => {
+    const update = () => setNow(Date.now());
+    const timer = expiresAt === null ? undefined : setTimeout(update, Math.max(0, expiresAt - Date.now() + 1));
+    window.addEventListener('focus', update);
+    document.addEventListener('visibilitychange', update);
+    return () => { clearTimeout(timer); window.removeEventListener('focus', update); document.removeEventListener('visibilitychange', update); };
+  }, [expiresAt]);
+  const expired = expiresAt !== null && now > expiresAt;
   const mode = view.modes.find(value => value.id === selected);
+  const connectionState = expired ? 'unavailable' : view.connection.state;
   return <section className="mx-auto max-w-4xl space-y-6" aria-labelledby="midas-modes-title">
     <header className="space-y-2">
       <h1 id="midas-modes-title" className="text-2xl font-semibold">Modes MIDAS</h1>
       <p className="text-sm text-slate-300">Analyse uniquement. Les autorisations d’exécution, plafonds et arrêts d’urgence restent gérés par le moteur de risque.</p>
-      <p role="status" className="text-sm" data-state={view.connection.state}>{CONNECTION_LABELS[view.connection.state]}</p>
+      <p role="status" className="text-sm" data-state={connectionState}>{CONNECTION_LABELS[connectionState]}</p>
+      <p className="text-sm text-amber-300">{view.provenance.inputKind === 'synthetic' ? 'Données synthétiques de test — aucune observation réelle ni aucun ordre réel.' : 'Provenance non qualifiée — aucun résultat réel établi.'}</p>
+      {expired && <p role="alert">Instantané périmé. Actualisez la page pour obtenir les derniers états serveur.</p>}
       {view.connection.errorCode && <p role="alert" className="break-words text-sm text-amber-300">État serveur : {view.connection.errorCode}</p>}
     </header>
     <fieldset className="grid gap-3 sm:grid-cols-3">
@@ -39,7 +53,7 @@ export default function MidasModesPanel({ view }: { view: MidasModeView }) {
       </label>)}
     </fieldset>
     <div id="midas-mode-result" aria-live="polite" aria-atomic="true" className="space-y-4 rounded border border-slate-600 p-4">
-      {mode ? <>
+      {mode && !expired ? <>
         <h2 className="text-xl font-medium">{mode.label}</h2>
         <p>{mode.receipt.status === 'analysis_only' ? 'Analyse disponible' : 'Indisponible'}</p>
         {mode.receipt.reason && <p>{REASONS[mode.receipt.reason] ?? 'Les preuves d’analyse ne satisfont pas le contrat de ce mode.'}</p>}
@@ -54,6 +68,7 @@ export default function MidasModesPanel({ view }: { view: MidasModeView }) {
           <dl className="mt-2 grid gap-2 sm:grid-cols-3">
             <div><dt>Fraîcheur maximale</dt><dd>{Math.round(view.parameters.maxAgeMs / 60_000)} min</dd></div>
             <div><dt>Observations maximales</dt><dd>{view.parameters.maxObservations}</dd></div>
+            <div><dt>Quota fournisseur</dt><dd>Inconnu — non fourni par le serveur</dd></div>
             <div><dt>Mode</dt><dd>{view.parameters.readOnly ? 'Lecture seule' : 'Non qualifié'}</dd></div>
           </dl>
         </details>
@@ -61,18 +76,19 @@ export default function MidasModesPanel({ view }: { view: MidasModeView }) {
           <caption className="mb-2 text-left">Scores locaux −1 à +1 ; confiance heuristique non calibrée. Appels modèles non vérifiés indépendamment.</caption>
           <thead><tr><th scope="col">Source / modèle</th><th scope="col">Score</th><th scope="col">Confiance</th></tr></thead>
           <tbody>{mode.receipt.rows.map(row => <tr key={`${row.provider}/${row.model}`}>
-            <th scope="row" className="break-all py-2">{row.provider} / {row.model}{row.provider === 'synthetic' ? ' — fixture synthétique' : ''}</th><td>{row.score.toFixed(3)}</td><td>{row.confidence.toFixed(3)}</td>
+            <th scope="row" className="break-all py-2">{row.provider} / {row.model}{view.provenance.inputKind === 'synthetic' ? ' — fixture synthétique' : ''}</th><td>{row.score.toFixed(3)}</td><td>{row.confidence.toFixed(3)}</td>
           </tr>)}</tbody>
         </table></div>}
-      </> : <p role="alert">Contrat de mode indisponible.</p>}
+      </> : <p role="alert">{expired ? 'Résultats masqués : instantané périmé.' : 'Contrat de mode indisponible.'}</p>}
     </div>
     <section aria-labelledby="midas-history-title" className="space-y-2">
-      <h2 id="midas-history-title" className="text-lg font-medium">Historique de lecture</h2>
-      <ul className="grid gap-2 sm:grid-cols-3">{view.history.map(entry => <li key={entry.mode} className="rounded border border-slate-700 p-3 text-sm">
+      <h2 id="midas-history-title" className="text-lg font-medium">Derniers états serveur</h2>
+      <p className="text-sm text-slate-300">Un seul instantané ; l’historique chronologique n’est pas fourni par ce contrat.</p>
+      {!expired && <ul className="grid gap-2 sm:grid-cols-3">{view.history.map(entry => <li key={entry.mode} className="rounded border border-slate-700 p-3 text-sm">
         <span className="block font-medium">{view.modes.find(item => item.id === entry.mode)?.label ?? entry.mode}</span>
         <span>{entry.status === 'analysis_only' ? 'Analyse disponible' : 'Indisponible'} · {entry.modelCount} observation(s)</span>
         {entry.observedAt !== null && <time className="block break-all" dateTime={new Date(entry.observedAt).toISOString()}>{new Date(entry.observedAt).toISOString()}</time>}
-      </li>)}</ul>
+      </li>)}</ul>}
     </section>
   </section>;
 }

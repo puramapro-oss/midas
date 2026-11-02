@@ -30,6 +30,7 @@ if (process.argv.includes('--self-test')) {
 }
 assert.ok(psql?.startsWith('/')); assert.match(port ?? '', /^\d+$/); assert.equal(database, 'midas_osiris_t07'); assert.equal(user, 'midas_t07');
 const migration = await readFile(path.join(root, 'supabase/migrations/20261028120000_osiris_mode_observations.sql'), 'utf8');
+const provenanceMigration = await readFile(path.join(root, 'supabase/migrations/20261102010000_osiris_input_provenance.sql'), 'utf8');
 const args = ['-X','-q','-v','ON_ERROR_STOP=1','-v','VERBOSITY=verbose','-h','127.0.0.1','-p',port,'-U',user,'-d',database,'-At'];
 function sql(input, expected = 0, errorPattern = /ERROR:/) {
   const result = spawnSync(psql, args, {
@@ -60,6 +61,26 @@ assert.equal(sql(`SELECT count(*) FROM pg_policies WHERE schemaname='midas' AND 
 sql(`INSERT INTO auth.users(id) VALUES ('00000000-0000-4000-8000-00000000000a'),('00000000-0000-4000-8000-00000000000b');
 INSERT INTO midas.osiris_history_runs(id,owner_id,pair,input_sha256,market_as_of,bridge_as_of,observed_at,bridge_contract,upstream_contract,connection_state,error_code,traces,exclusions,deduplication)
 VALUES ('10000000-0000-4000-8000-000000000001','00000000-0000-4000-8000-00000000000a','BTC/USDT',repeat('a',64),'2026-10-28 09:00Z','2026-10-28 09:00Z','2026-10-28 09:01Z','midas.osiris-history-bridge/1','osiris.world-history/1','connected',null,'[]','[]','{"receivedCount":1,"uniqueCount":1,"duplicateRecordIds":[]}');`);
+// Additive migration over an existing row: rollback, conservative default and unchanged privileges.
+sql(`BEGIN; ${provenanceMigration} ROLLBACK;`);
+assert.equal(sql(`SELECT count(*) FROM information_schema.columns WHERE table_schema='midas' AND table_name='osiris_history_runs' AND column_name='input_kind';`), '0');
+sql(provenanceMigration);
+assert.equal(sql(`SELECT input_kind FROM midas.osiris_history_runs WHERE id='10000000-0000-4000-8000-000000000001';`), 'unknown');
+assert.equal(sql(`SELECT string_agg(grantee||':'||privilege_type,',' ORDER BY grantee,privilege_type) FROM information_schema.role_table_grants WHERE table_schema='midas' AND table_name='osiris_history_runs' AND grantee='service_role';`), 'service_role:INSERT,service_role:SELECT');
+assert.equal(sql(`SELECT has_schema_privilege('authenticated','midas','USAGE') AND has_table_privilege('authenticated','midas.existing_acl_sentinel','SELECT');`), 't');
+assert.equal(sql(`SELECT relrowsecurity AND NOT relforcerowsecurity FROM pg_class WHERE oid='midas.osiris_history_runs'::regclass;`), 't');
+const provenanceInsert = value => `BEGIN; SET ROLE service_role;
+INSERT INTO midas.osiris_history_runs(id,owner_id,pair,input_sha256,market_as_of,bridge_as_of,observed_at,bridge_contract,upstream_contract,connection_state,error_code,traces,exclusions,deduplication,input_kind)
+SELECT '10000000-0000-4000-8000-000000000099',owner_id,pair,repeat('9',64),market_as_of,bridge_as_of,observed_at,bridge_contract,upstream_contract,connection_state,error_code,traces,exclusions,deduplication,${value}
+FROM midas.osiris_history_runs WHERE id='10000000-0000-4000-8000-000000000001';
+SELECT input_kind FROM midas.osiris_history_runs WHERE id='10000000-0000-4000-8000-000000000099'; ROLLBACK;`;
+assert.equal(sql(provenanceInsert("'synthetic'")), 'synthetic');
+assert.equal(sql(provenanceInsert("'unknown'")), 'unknown');
+sql(provenanceInsert("'real'"), 1, /ERROR:\s+23514:/);
+sql(provenanceInsert("'unrecognised'"), 1, /ERROR:\s+23514:/);
+sql(provenanceInsert('NULL'), 1, /ERROR:\s+23502:/);
+sql(`SET ROLE service_role; UPDATE midas.osiris_history_runs SET input_kind='synthetic';`, 1, /ERROR:\s+42501:/);
+sql(provenanceMigration, 1, /ERROR:\s+42701:/);
 sql(`INSERT INTO midas.osiris_history_runs(owner_id,pair,input_sha256,market_as_of,bridge_as_of,observed_at,bridge_contract,upstream_contract,connection_state,traces,exclusions,deduplication)
 VALUES ('00000000-0000-4000-8000-00000000000a','',repeat('b',64),now(),now(),now(),'midas.osiris-history-bridge/1','osiris.world-history/1','connected','[]','[]','{"receivedCount":1,"uniqueCount":1,"duplicateRecordIds":[]}');`, 1, /ERROR:\s+23514:/);
 sql(`INSERT INTO midas.osiris_history_runs(owner_id,pair,input_sha256,market_as_of,bridge_as_of,observed_at,bridge_contract,upstream_contract,connection_state,traces,exclusions,deduplication)

@@ -7,11 +7,12 @@ import MidasModesPanel from './MidasModesPanel';
 
 let root: Root, container: HTMLDivElement;
 beforeEach(() => {
+  vi.useFakeTimers(); vi.setSystemTime(2000);
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
   vi.stubGlobal('fetch', vi.fn(() => { throw new Error('NO_PROVIDER_OR_ORDER_ACCESS'); }));
   container = document.createElement('div'); document.body.append(container); root = createRoot(container);
 });
-afterEach(async () => { await act(async () => root.unmount()); container.remove(); vi.unstubAllGlobals(); });
+afterEach(async () => { await act(async () => root.unmount()); container.remove(); vi.unstubAllGlobals(); vi.useRealTimers(); });
 
 it('offers all three named modes with native labels and an announced unavailable state', async () => {
   await act(async () => root.render(<MidasModesPanel view={buildMidasModesView(null)} />));
@@ -52,6 +53,7 @@ it('announces an absent mode contract without falling back to another mode', asy
 
 // Synthetic server observations exercise rendering only. They do not constitute
 // provider-call, authenticated-browser or broker qualification evidence.
+const connected = { state: 'connected' as const, errorCode: null, observedAt: 2000 };
 const context = { ownerId: 'synthetic-owner', pair: 'BTC/USDT', inputSha256: 'a'.repeat(64),
   marketAsOf: 1000, now: 2000, maxAgeMs: 1000 };
 function observation(model: string) {
@@ -71,7 +73,7 @@ function observation(model: string) {
 }
 
 it('renders admitted autonomous scores with UTC provenance and explicit confidence limits', async () => {
-  await act(async () => root.render(<MidasModesPanel view={buildMidasModesView(context, [observation('coordinator')])} />));
+  await act(async () => root.render(<MidasModesPanel view={buildMidasModesView(context, [observation('coordinator')], connected, 'synthetic')} />));
   expect(container.querySelector('h2')?.textContent).toBe('Autonome');
   expect(container.textContent).toContain('Analyse disponible');
   expect(container.querySelector('time')?.dateTime).toBe('1970-01-01T00:00:01.000Z');
@@ -87,7 +89,7 @@ it('renders admitted autonomous scores with UTC provenance and explicit confiden
 
 it('renders the comparable model rows and clears them when switching to the unavailable Jev mode', async () => {
   await act(async () => root.render(<MidasModesPanel view={buildMidasModesView(context,
-    [observation('z-model'), observation('a-model')])} />));
+    [observation('z-model'), observation('a-model')], connected, 'synthetic')} />));
   const choices = container.querySelectorAll<HTMLInputElement>('input');
   // A comparative set cannot silently become an autonomous coordinator.
   expect(container.querySelector('table')).toBeNull();
@@ -96,7 +98,7 @@ it('renders the comparable model rows and clears them when switching to the unav
   expect([...container.querySelectorAll('tbody th')].map(cell => cell.textContent))
     .toEqual(['synthetic / a-model — fixture synthétique', 'synthetic / z-model — fixture synthétique']);
   await act(async () => choices[1].click());
-  expect(container.querySelector('table, time')).toBeNull();
+  expect(container.querySelector('#midas-mode-result table, #midas-mode-result time')).toBeNull();
   expect(container.textContent).not.toContain(context.inputSha256);
   expect(container.textContent).toContain('La méthode Jev et le contrat Grok restent à qualifier.');
   expect(fetch).not.toHaveBeenCalled();
@@ -105,11 +107,34 @@ it('renders the comparable model rows and clears them when switching to the unav
 it.each(['owner', 'stale'] as const)('does not render %s observations or market provenance', async kind => {
   const value = observation('coordinator');
   if (kind === 'owner') value.ownerId = 'foreign-owner';
-  const view = buildMidasModesView(kind === 'stale' ? { ...context, now: 9000 } : context, [value]);
+  const view = buildMidasModesView(kind === 'stale' ? { ...context, now: 9000 } : context, [value], connected, 'synthetic');
   await act(async () => root.render(<MidasModesPanel view={view} />));
   expect(container.textContent).toContain('Indisponible');
   expect(container.querySelector('table, time')).toBeNull();
   expect(container.textContent).not.toMatch(/foreign-owner|PRIVATE_|synthetic \/ coordinator/);
   expect(container.textContent).not.toContain(context.inputSha256);
   expect(fetch).not.toHaveBeenCalled();
+});
+
+
+it('expires visible scores and snapshot states after the freshness deadline', async () => {
+  const view = buildMidasModesView(context, [observation('coordinator')], connected, 'synthetic');
+  await act(async () => root.render(<MidasModesPanel view={view} />));
+  expect(container.querySelector('table')).not.toBeNull();
+  await act(async () => vi.advanceTimersByTimeAsync(2));
+  expect(container.querySelector('table, time')).toBeNull();
+  expect(container.querySelector('[role=status]')?.getAttribute('data-state')).toBe('unavailable');
+  expect(container.textContent).toContain('Résultats masqués : instantané périmé.');
+  expect(fetch).not.toHaveBeenCalled();
+});
+
+it('labels synthetic inputs independently of provider identity and distinguishes unknown quota from a balance', async () => {
+  const value = observation('fixture'); value.provider = 'openai';
+  await act(async () => root.render(<MidasModesPanel view={buildMidasModesView(context, [value], connected, 'synthetic')} />));
+  expect(container.querySelector('tbody th')?.textContent).toBe('openai / fixture — fixture synthétique');
+  expect(container.textContent).toContain('Données synthétiques de test');
+  expect(container.textContent).toContain('Quota fournisseur');
+  expect(container.textContent).toContain('Inconnu — non fourni par le serveur');
+  expect(container.textContent).toContain('Derniers états serveur');
+  expect(container.textContent).not.toContain('Historique de lecture');
 });

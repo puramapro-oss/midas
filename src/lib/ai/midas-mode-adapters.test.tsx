@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { adaptCoordinatorObservation, buildMidasModesView, JEV_GROK_REQUIREMENTS } from './midas-mode-adapters';
 import type { CoordinatorDecision } from '../agents/types';
 
+const connected = { state: 'connected' as const, errorCode: null, observedAt: 2000 };
 const context = { ownerId: 'owner-a', pair: 'BTC/USDT', inputSha256: 'a'.repeat(64), marketAsOf: 1000, now: 2000, maxAgeMs: 1000 };
 const decision = (): CoordinatorDecision => ({ action: 'hold', pair: 'BTC/USDT', composite_score: 0, confidence: 0,
   entry_price: 0, stop_loss: 0, take_profit: 0, position_size_pct: 0, strategy: 'education_only', reasoning: 'private explanation',
@@ -34,10 +35,10 @@ describe('independent mode adapters', () => {
     expect(view.modes[2].receipt.reason).toBe('server_observations_not_connected');
   });
   it('routes the existing coordinator receipt and compares only identical market inputs', () => {
-    const one = buildMidasModesView(context, [observation()]);
+    const one = buildMidasModesView(context, [observation()], connected, 'synthetic');
     expect(one.modes[0].receipt.status).toBe('analysis_only');
     expect(one.modes[2].receipt.reason).toBe('multiple_models_required');
-    const two = buildMidasModesView(context, [observation(), observation('second-model')]);
+    const two = buildMidasModesView(context, [observation(), observation('second-model')], connected, 'synthetic');
     expect(two.modes[2].receipt.rows).toHaveLength(2);
     expect(two.modes[2].market?.asOf).toBe(1000);
     expect(JSON.stringify(two)).not.toContain('private');
@@ -47,13 +48,13 @@ describe('independent mode adapters', () => {
     const value = observation();
     if (kind === 'owner') value.ownerId = 'foreign';
     if (kind === 'snapshot') value.inputSha256 = 'b'.repeat(64);
-    const view = buildMidasModesView(kind === 'stale' ? { ...context, now: 9000 } : context, [value]);
+    const view = buildMidasModesView(kind === 'stale' ? { ...context, now: 9000 } : context, [value], connected, 'synthetic');
     expect(view.modes[0].receipt.status).toBe('unavailable');
     expect(view.modes[0].market).toBeNull();
     expect(view.modes[0].receipt.rows).toEqual([]);
   });
   it('keeps the unknown Jev method blocked regardless of available model observations', () => {
-    const mode = buildMidasModesView(context, [observation(), observation('grok')]).modes[1];
+    const mode = buildMidasModesView(context, [observation(), observation('grok')], connected, 'synthetic').modes[1];
     expect(mode.receipt.reason).toBe('jev_guide_and_grok_contract_required');
     expect(mode.missing).toEqual(JEV_GROK_REQUIREMENTS);
     expect(mode.receipt.rows).toEqual([]);

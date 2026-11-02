@@ -11,7 +11,7 @@ mock.module('@/lib/supabase/server', { namedExports: { createServiceClient: () =
     maybeSingle: async () => state.runError ? { data: null, error: new Error('PRIVATE_RUN') } : { data: {
       id: 'run-a', owner_id: state.runOwner, pair: 'BTC/USDT', input_sha256: 'a'.repeat(64),
       market_as_of: '2026-10-28T09:00:00Z', bridge_as_of: '2026-10-28T09:00:00Z', observed_at: '2026-10-28T09:01:00Z',
-      connection_state: 'connected', error_code: null }, error: null },
+      input_kind: 'synthetic', connection_state: 'connected', error_code: null }, error: null },
     then: (resolve: (value: unknown) => unknown) => resolve(state.observationError ? { data: null, error: new Error('PRIVATE_OBSERVATION') } : {
       data: table === 'mode_observations' ? [{ owner_id: state.runOwner, run_id: 'run-a', provider: 'synthetic', model: 'coordinator',
         observed_at: '2026-10-28T09:02:00Z', decision: { action: 'hold', pair: 'BTC/USDT', composite_score: 0, confidence: 0,
@@ -34,8 +34,8 @@ test('MIDAS loader filters both reads by owner and reconstructs Date observation
 });
 
 test('MIDAS loader fails closed on a stale run', async () => {
-  const view = await loadMidasModesView('owner-b', Date.parse('2026-10-28T10:00:01Z'));
-  assert.ok(state.requested.some(value => value[0] === 'owner_id' && value[1] === 'owner-b'));
+  const view = await loadMidasModesView('owner-a', Date.parse('2026-10-28T10:00:01Z'));
+  assert.ok(state.requested.some(value => value[0] === 'owner_id' && value[1] === 'owner-a'));
   assert.deepEqual(view.connection, { state: 'unavailable', errorCode: 'STALE_OR_INVALID_RUN', observedAt: null });
   assert.ok(view.modes.every(mode => mode.receipt.status === 'unavailable'));
 });

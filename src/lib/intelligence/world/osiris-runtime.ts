@@ -7,6 +7,7 @@ export interface OsirisRunRecord {
   id: string; ownerId: string; pair: string; inputSha256: string;
   marketAsOf: number; bridgeAsOf: number; observedAt: number;
   connectionState: 'connected' | 'degraded' | 'unavailable'; errorCode: string | null;
+  inputKind: 'synthetic';
   bridge: OsirisHistoryBridgeResult;
 }
 export interface OsirisRuntimeRepository {
@@ -18,7 +19,7 @@ export interface OsirisRuntimeRepository {
 
 export interface OsirisRunReceipt {
   version: 'midas.osiris-runtime/1'; runId: string; status: 'inserted' | 'replayed';
-  inputSha256: string; connectionState: OsirisRunRecord['connectionState'];
+  inputKind: 'synthetic'; inputSha256: string; connectionState: OsirisRunRecord['connectionState'];
   action: 'HOLD' | 'REVIEW'; orderIntentCount: 0; executable: false;
 }
 
@@ -41,11 +42,11 @@ export async function persistOsirisHistoryRun(input: {
   const connectionState = bridge.evidence.length === 0 ? 'unavailable' : bridge.decision.action === 'REVIEW' ? 'connected' : 'degraded';
   const result = await repository.insertRun({
     ownerId: input.ownerId, pair: input.pair, inputSha256: canonicalInputSha256(input.batch),
-    marketAsOf, bridgeAsOf: marketAsOf, observedAt: Date.now(), connectionState,
+    inputKind: 'synthetic', marketAsOf, bridgeAsOf: marketAsOf, observedAt: Date.now(), connectionState,
     errorCode: connectionState === 'unavailable' ? 'NO_HISTORY_AT_CUTOFF' : null, bridge,
   });
   return Object.freeze({ version: 'midas.osiris-runtime/1', runId: result.run.id, status: result.status,
-    inputSha256: result.run.inputSha256, connectionState: result.run.connectionState,
+    inputKind: 'synthetic', inputSha256: result.run.inputSha256, connectionState: result.run.connectionState,
     action: result.run.bridge.decision.action, orderIntentCount: 0, executable: false });
 }
 
