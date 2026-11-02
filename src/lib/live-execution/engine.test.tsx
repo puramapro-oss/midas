@@ -26,6 +26,45 @@ function ledger(existing?: LiveExecutionRecord): LiveExecutionLedger & { mark: R
 }
 
 describe('live execution fail-closed kernel', () => {
+  async function expectIncompleteRiskRejected(unsafe: RiskContext, environment = allowed, order = intent) {
+    const store = ledger(); const submit = vi.fn(); const reconcile = vi.fn();
+    const result = await executeLiveIntent({ intent: order, risk: unsafe, ledger: store, adapter: { submit, reconcile }, environment });
+    expect(result).toEqual({ state: 'rejected', replayed: false, reason: 'INVALID_RISK_INPUT' });
+    expect(store.prepare).not.toHaveBeenCalled(); expect(store.mark).not.toHaveBeenCalled();
+    expect(submit).not.toHaveBeenCalled(); expect(reconcile).not.toHaveBeenCalled();
+  }
+
+  it.each(Object.keys(risk.limits))('rejects an omitted account limit: %s', async field => {
+    const unsafe = structuredClone(risk);
+    delete (unsafe.limits as Partial<RiskContext['limits']>)[field as keyof RiskContext['limits']];
+    await expectIncompleteRiskRejected(unsafe);
+  });
+
+  it('rejects an omitted notional limit even when the provider ceiling is lower', async () => {
+    const unsafe = structuredClone(risk); delete (unsafe.limits as Partial<RiskContext['limits']>).maxOrderNotional;
+    await expectIncompleteRiskRejected(unsafe, { ...allowed, MIDAS_KRAKEN_RISK_MAX_ORDER_NOTIONAL: '100' });
+  });
+
+  it('rejects stale observations when the freshness limit is omitted', async () => {
+    const unsafe = structuredClone(risk); unsafe.marketObservedAt = unsafe.killSwitchObservedAt = 1;
+    delete (unsafe.limits as Partial<RiskContext['limits']>).maxDataAgeMs;
+    await expectIncompleteRiskRejected(unsafe);
+  });
+
+  it.each(['userEmergencyStop', 'withdrawalsEnabled'] as const)('rejects an omitted or invalid safety indicator: %s', async field => {
+    const unsafe = structuredClone(risk); delete (unsafe as Partial<RiskContext>)[field];
+    await expectIncompleteRiskRejected(unsafe);
+    for (const value of [undefined, null, 0, '', 'false']) {
+      await expectIncompleteRiskRejected({ ...risk, [field]: value } as unknown as RiskContext);
+    }
+  });
+
+  it('rejects an incomplete contract even for a reducing close', async () => {
+    const unsafe = structuredClone(risk); unsafe.positionSignedQuantity = -intent.quantity;
+    delete (unsafe.limits as Partial<RiskContext['limits']>).maxDailyLoss;
+    await expectIncompleteRiskRejected(unsafe, allowed, { ...intent, operation: 'close', stopLoss: 0, takeProfit: 0 });
+  });
+
   it('blocks before ledger and provider while live execution is disabled', async () => {
     const store = ledger(); const submit = vi.fn();
     const result = await executeLiveIntent({ intent, risk, ledger: store, adapter: { submit, reconcile: vi.fn() },

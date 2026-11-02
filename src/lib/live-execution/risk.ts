@@ -1,6 +1,13 @@
 import type { LiveExecutionIntent, RiskContext } from './types';
 
 export function assertLiveRisk(intent: LiveExecutionIntent, risk: RiskContext): void {
+  // Missing limits and unknown safety indicators must never become permission.
+  if (!risk?.limits || typeof risk.userEmergencyStop !== 'boolean' || typeof risk.withdrawalsEnabled !== 'boolean' ||
+      ![risk.limits.maxOrderNotional, risk.limits.maxExposure, risk.limits.maxDailyLoss, risk.limits.maxOpenPositions,
+        risk.limits.maxLeverage, risk.limits.maxDataAgeMs, risk.limits.maxSpreadBps, risk.limits.maxSlippageBps]
+        .every(value => Number.isFinite(value) && value >= 0)) {
+    throw new Error('INVALID_RISK_INPUT');
+  }
   if (![risk.now, risk.marketObservedAt, risk.killSwitchObservedAt].every(value => Number.isFinite(value) && value >= 0) ||
       risk.marketObservedAt > risk.now + 5000 || risk.killSwitchObservedAt > risk.now + 5000 ||
       !Number.isInteger(risk.openPositions) || risk.openPositions < 0 || !(risk.quantityMultiplier > 0)) {
