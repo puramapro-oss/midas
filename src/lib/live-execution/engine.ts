@@ -1,5 +1,5 @@
 import { resolveLiveExecutionAuthority } from './authority';
-import { assertLiveRisk } from './risk';
+import { assertLiveRisk, clampRiskLimits } from './risk';
 import { resolveProviderRiskLimits } from './risk-config';
 import { accountLedgerKey, assertAccountBindings } from './account-scope';
 import { demoAccountRejection, type DemoAccountAuthorization } from './account-demo-authorization';
@@ -102,12 +102,9 @@ export async function executeLiveIntent(input: {
   if (!providerLimits.configured) {
     return { state: 'rejected', replayed: false, reason: 'RISK_LIMITS_NOT_CONFIGURED' };
   }
-  const effectiveLimits = Object.fromEntries(
-    Object.entries(input.risk.limits).map(([name, value]) => [
-      name,
-      Math.min(value, providerLimits.limits[name as keyof typeof providerLimits.limits]),
-    ]),
-  ) as RiskContext['limits'];
+  let effectiveLimits: RiskContext['limits'];
+  try { effectiveLimits = clampRiskLimits(input.risk, providerLimits.limits); }
+  catch { return { state: 'rejected', replayed: false, reason: 'INVALID_RISK_INPUT' }; }
   const effectiveRisk: RiskContext = { ...input.risk, limits: effectiveLimits };
   return executeRiskCheckedIntent({ ...input, risk: effectiveRisk });
 }
@@ -158,7 +155,8 @@ export async function executeAccountDemoIntent(input: {
   try { reason = demoAccountRejection(input); }
   catch { reason = 'INVALID_ACCOUNT_SCOPE'; }
   if (reason) return { state: 'rejected', replayed: false, reason };
-  const limits = Object.fromEntries(Object.entries(input.risk.limits).map(([key, value]) =>
-    [key, Math.min(value, input.ceilings[key as keyof typeof input.ceilings])])) as RiskContext['limits'];
+  let limits: RiskContext['limits'];
+  try { limits = clampRiskLimits(input.risk, input.ceilings); }
+  catch { return { state: 'rejected', replayed: false, reason: 'INVALID_RISK_INPUT' }; }
   return executeRiskCheckedIntent({ ...input, risk: { ...input.risk, limits } });
 }

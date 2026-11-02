@@ -3,7 +3,7 @@ import { isDeepStrictEqual } from 'node:util';
 import { accountLedgerKey, accountScopeKey, sameAccount } from './account-scope';
 import { demoAccountRejection, type DemoAccountAuthorization } from './account-demo-authorization';
 import type { AccountDemoAdapter } from './account-demo';
-import { assertLiveRisk } from './risk';
+import { assertLiveRisk, clampRiskLimits } from './risk';
 import type { ExecutionAccountScope, LiveExecutionIntent, LiveExecutionLedger, LiveExecutionRecord, ProviderReceipt, RiskContext } from './types';
 
 type MarketRisk = Pick<RiskContext, 'marketObservedAt' | 'referencePrice' | 'tradingPermission' | 'withdrawalsEnabled' |
@@ -76,6 +76,10 @@ export class PostgresAccountDemoLedger implements LiveExecutionLedger {
     return this.transaction(async client => {
       const snapshot = await this.snapshot(client, intent.symbol);
       let authorized = !demoAccountRejection({ ...snapshot, intent, environment: this.environment });
+      let limits: RiskContext['limits'];
+      try { limits = clampRiskLimits(snapshot.risk, snapshot.ceilings); }
+      catch { return { globalHalt: snapshot.risk.killSwitch !== 'clear', accountEmergencyStop: snapshot.risk.userEmergencyStop,
+        authorizationValid: false, observedAt: snapshot.risk.now }; }
       const key = accountLedgerKey(intent);
       const pending = snapshot.pending.find(row => accountLedgerKey(row.intent) === key);
       if (pending && pending.state === 'prepared' && !pending.receipt && isDeepStrictEqual(pending.intent, intent)) {
@@ -85,8 +89,7 @@ export class PostgresAccountDemoLedger implements LiveExecutionLedger {
         const ownReservation = opening ? intent.quantity * pending.multiplier * Math.max(intent.expectedPrice, intent.limitPrice ?? 0) : 0;
         const risk = { ...snapshot.risk, currentExposure: Math.max(0, snapshot.risk.currentExposure - ownReservation),
           openPositions: snapshot.risk.openPositions - (opening && snapshot.risk.positionSignedQuantity === 0 ? 1 : 0),
-          limits: Object.fromEntries(Object.entries(snapshot.risk.limits).map(([key, value]) =>
-            [key, Math.min(value, snapshot.ceilings[key as keyof RiskContext['limits']])])) as RiskContext['limits'] };
+          limits };
         try { assertLiveRisk(intent, risk); } catch { authorized = false; }
       } else {
         const command = (await client.query<{ state: string; intent: LiveExecutionIntent }>(`SELECT state,intent FROM midas.demo_execution_commands
@@ -94,8 +97,8 @@ export class PostgresAccountDemoLedger implements LiveExecutionLedger {
         authorized = authorized && command?.state === 'prepared' && isDeepStrictEqual(command.intent, intent) &&
           snapshot.risk.providerPositionId === intent.providerPositionId && snapshot.risk.positionSignedQuantity !== 0 &&
           Number.isFinite(snapshot.risk.marketObservedAt) && snapshot.risk.marketObservedAt <= snapshot.risk.now &&
-          snapshot.risk.now - snapshot.risk.marketObservedAt <= Math.min(snapshot.risk.limits.maxDataAgeMs, snapshot.ceilings.maxDataAgeMs) &&
-          snapshot.risk.dailyLoss < Math.min(snapshot.risk.limits.maxDailyLoss, snapshot.ceilings.maxDailyLoss);
+          snapshot.risk.now - snapshot.risk.marketObservedAt <= limits.maxDataAgeMs &&
+          snapshot.risk.dailyLoss < limits.maxDailyLoss;
       }
       return { globalHalt: snapshot.risk.killSwitch !== 'clear', accountEmergencyStop: snapshot.risk.userEmergencyStop,
         authorizationValid: authorized, observedAt: snapshot.risk.now };
@@ -110,8 +113,7 @@ export class PostgresAccountDemoLedger implements LiveExecutionLedger {
       const snapshot = await this.snapshot(client, intent.symbol);
       const reason = demoAccountRejection({ ...snapshot, intent, environment: this.environment });
       if (reason) throw new Error(reason);
-      const risk = { ...snapshot.risk, limits: Object.fromEntries(Object.entries(snapshot.risk.limits).map(([key, value]) =>
-        [key, Math.min(value, snapshot.ceilings[key as keyof RiskContext['limits']])])) as RiskContext['limits'] };
+      const risk = { ...snapshot.risk, limits: clampRiskLimits(snapshot.risk, snapshot.ceilings) };
       // Global/account stops take precedence even on idempotent retries.
       if (risk.killSwitch !== 'clear' || risk.userEmergencyStop) throw new Error('ACCOUNT_OR_GLOBAL_STOP_ACTIVE');
       const previous = (await client.query<Journal>(`SELECT * FROM midas.demo_execution_intents
@@ -156,12 +158,12 @@ export class PostgresAccountDemoLedger implements LiveExecutionLedger {
         if (!isDeepStrictEqual(previous.intent, intent)) throw new Error('IDEMPOTENCY_PAYLOAD_MISMATCH');
         return { state: previous.state, replayed: true };
       }
-      const risk = snapshot.risk;
+      const risk = { ...snapshot.risk, limits: clampRiskLimits(snapshot.risk, snapshot.ceilings) };
       if (!intent.providerPositionId || intent.providerPositionId !== risk.providerPositionId ||
           intent.quantity !== Math.abs(risk.positionSignedQuantity) ||
           intent.side !== (risk.positionSignedQuantity > 0 ? 'buy' : 'sell') ||
           !Number.isFinite(intent.stopLoss) || intent.stopLoss <= 0 ||
-          risk.dailyLoss >= Math.min(risk.limits.maxDailyLoss, snapshot.ceilings.maxDailyLoss)) throw new Error('POSITION_PROTECTION_MISMATCH');
+          risk.dailyLoss >= risk.limits.maxDailyLoss) throw new Error('POSITION_PROTECTION_MISMATCH');
       if (snapshot.pending.some(row => row.intent.symbol === intent.symbol)) throw new Error('ACCOUNT_SYMBOL_OUTCOME_UNRESOLVED');
       const unresolved = await client.query(`SELECT 1 FROM midas.demo_execution_commands WHERE owner_id=$1 AND provider=$2 AND account_id=$3
         AND intent->>'symbol'=$4 AND state IN ('prepared','unknown')`, [...identity(this.accountScope), intent.symbol]);

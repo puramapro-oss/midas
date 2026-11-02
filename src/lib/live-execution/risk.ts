@@ -1,6 +1,6 @@
 import type { LiveExecutionIntent, RiskContext } from './types';
 
-export function assertLiveRisk(intent: LiveExecutionIntent, risk: RiskContext): void {
+function assertRiskContract(risk: RiskContext): void {
   // Missing limits and unknown safety indicators must never become permission.
   if (!risk?.limits || typeof risk.userEmergencyStop !== 'boolean' || typeof risk.withdrawalsEnabled !== 'boolean' ||
       ![risk.limits.maxOrderNotional, risk.limits.maxExposure, risk.limits.maxDailyLoss, risk.limits.maxOpenPositions,
@@ -8,6 +8,20 @@ export function assertLiveRisk(intent: LiveExecutionIntent, risk: RiskContext): 
         .every(value => Number.isFinite(value) && value >= 0)) {
     throw new Error('INVALID_RISK_INPUT');
   }
+}
+
+/** Validate raw inputs before Math.min can coerce strings/null or conceal infinity. */
+export function clampRiskLimits(risk: RiskContext, ceilings: RiskContext['limits']): RiskContext['limits'] {
+  assertRiskContract(risk);
+  assertRiskContract({ ...risk, limits: ceilings });
+  const limits = Object.fromEntries(Object.entries(risk.limits).map(([name, value]) =>
+    [name, Math.min(value, ceilings[name as keyof RiskContext['limits']])])) as RiskContext['limits'];
+  if (!Object.values(limits).every(value => Number.isFinite(value) && value >= 0)) throw new Error('INVALID_RISK_INPUT');
+  return limits;
+}
+
+export function assertLiveRisk(intent: LiveExecutionIntent, risk: RiskContext): void {
+  assertRiskContract(risk);
   if (![risk.now, risk.marketObservedAt, risk.killSwitchObservedAt].every(value => Number.isFinite(value) && value >= 0) ||
       risk.marketObservedAt > risk.now + 5000 || risk.killSwitchObservedAt > risk.now + 5000 ||
       !Number.isInteger(risk.openPositions) || risk.openPositions < 0 || !(risk.quantityMultiplier > 0)) {

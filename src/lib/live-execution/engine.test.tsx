@@ -34,9 +34,10 @@ describe('live execution fail-closed kernel', () => {
     expect(submit).not.toHaveBeenCalled(); expect(reconcile).not.toHaveBeenCalled();
   }
 
-  it.each(Object.keys(risk.limits))('rejects an omitted account limit: %s', async field => {
-    const unsafe = structuredClone(risk);
-    delete (unsafe.limits as Partial<RiskContext['limits']>)[field as keyof RiskContext['limits']];
+  it.each(Object.keys(risk.limits).flatMap(field => [undefined, null, NaN, Infinity, -Infinity, -1, '1000', false, '']
+    .map(value => ({ field, value }))))('rejects an invalid raw account limit: $field=$value', async ({ field, value }) => {
+    const unsafe = { ...risk, limits: { ...risk.limits, [field]: value } } as unknown as RiskContext;
+    if (value === undefined) delete (unsafe.limits as Partial<RiskContext['limits']>)[field as keyof RiskContext['limits']];
     await expectIncompleteRiskRejected(unsafe);
   });
 
@@ -144,7 +145,8 @@ describe('live execution fail-closed kernel', () => {
     const submit = vi.fn().mockResolvedValue({ providerOrderId: 'K-close', clientOrderId: intent.idempotencyKey,
       status: 'filled', filledQuantity: 0.01, averagePrice: 50_000, fees: 1, observedAt: 10_001 });
     const result = await executeLiveIntent({ intent: closeIntent,
-      risk: { ...risk, positionSignedQuantity: -0.01, currentExposure: 9_999, dailyLoss: 9_999, openPositions: 9 },
+      risk: { ...risk, positionSignedQuantity: -0.01, currentExposure: 9_999, dailyLoss: 9_999, openPositions: 9,
+        limits: { ...risk.limits, maxDailyLoss: 0, maxExposure: 0, maxOpenPositions: 0 } },
       ledger: ledger(), adapter: { submit, reconcile: vi.fn() }, environment: allowed });
     expect(result.state).toBe('confirmed'); expect(submit).toHaveBeenCalledOnce();
   });

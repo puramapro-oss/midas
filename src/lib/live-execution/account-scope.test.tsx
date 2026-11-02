@@ -1,6 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
+import type { Pool } from 'pg';
+import { PostgresAccountDemoLedger } from './account-scope-postgres';
 import { accountBrokerIntent, accountLedgerKey } from './account-scope';
-import { createIsolatedMetaApiDemoAdapter, type DemoAccountAuthorization } from './account-demo';
+import { createIsolatedMetaApiDemoAdapter, type DemoAccountAuthorization, type AccountDemoAdapter } from './account-demo';
 import { executeAccountDemoIntent, executeLiveIntent } from './engine';
 import type { ExecutionAccountScope, LiveExecutionAdapter, LiveExecutionIntent, LiveExecutionLedger, LiveExecutionRecord, RiskContext } from './types';
 
@@ -171,4 +173,78 @@ describe('demo-only credential transport', () => {
     expect(f.fetchImpl.mock.calls.filter(([url]) => String(url).endsWith('/trade'))).toHaveLength(1);
   });
 
+});
+
+// Synthetic SQL-client contract tests; these do not qualify a PostgreSQL runtime.
+describe('raw demo risk before numeric coercion', () => {
+  const invalid = Object.keys(limits).flatMap(field => [undefined, null, NaN, Infinity, -Infinity, -1, '1000', false, '']
+    .map(value => ({ field, value })));
+  function sqlFixture(rawLimits = limits, mode: 'prepare' | 'prepared' | 'modify' | 'modifyPrepare' = 'prepare', ceiling = limits, replay?: 'prepared' | 'unknown') {
+    const command = { ...intent, providerPositionId: 'demo-position' };
+    const query = vi.fn(async (sql: string) => {
+      const rows = replay && /SELECT \* FROM midas.demo_execution_(intents|commands)[\s\S]*durable_key=\$4/u.test(sql) ?
+        [{ intent: mode === 'modifyPrepare' ? command : intent, state: replay, receipt: null, multiplier: 1, updated_at: new Date(10000) }] :
+        sql.includes('SELECT * FROM midas.demo_execution_accounts') ? [{ emergency_stop: false,
+        limits: rawLimits, ceilings: ceiling, execution_authorization: authorization, opening_count: 0, revision: '1' }] :
+        sql.includes('SELECT trading_halted') ? [{ trading_halted: false }] :
+        sql.includes('SELECT * FROM midas.demo_execution_positions') && mode.startsWith('modify') ? [{ symbol: intent.symbol,
+          position_id: 'demo-position', quantity: intent.quantity, entry_price: 100, multiplier: 1 }] :
+        sql.includes("state IN ('prepared','submitted','unknown')") && mode === 'prepared' ?
+          [{ intent, state: 'prepared', receipt: null, multiplier: 1, updated_at: new Date(10000) }] :
+        sql.includes('SELECT state,intent FROM midas.demo_execution_commands') && mode === 'modify' ?
+          [{ intent: command, state: 'prepared' }] : [];
+      return { rows, rowCount: rows.length };
+    });
+    const release = vi.fn(); const pool = { connect: vi.fn().mockResolvedValue({ query, release }) } as unknown as Pool;
+    return { ledger: new PostgresAccountDemoLedger(pool, scope, risk, environment, () => 10000), query, release,
+      order: mode.startsWith('modify') ? command : intent,
+      adapter: { accountScope: scope, submit: vi.fn(), reconcile: vi.fn(), modifyProtection: vi.fn().mockResolvedValue({}) } as AccountDemoAdapter };
+  }
+  it.each(invalid)('rejects raw demo limit $field=$value before ledger/provider access', async ({ field, value }) => {
+    const input = fixtures(); input.risk = { ...risk, limits: { ...limits, [field]: value } } as unknown as RiskContext;
+    expect(await executeAccountDemoIntent(input)).toEqual({ state: 'rejected', replayed: false, reason: 'INVALID_RISK_INPUT' });
+    expect(input.ledger.prepare).not.toHaveBeenCalled(); expect(input.adapter.submit).not.toHaveBeenCalled();
+  });
+  it.each(invalid.flatMap(sample => (['prepare', 'prepared', 'modify', 'modifyPrepare'] as const).map(mode => ({ ...sample, mode }))))
+    ('rejects raw persisted limit $field=$value in $mode before writes/calls', async ({ field, value, mode }) => {
+      const f = sqlFixture({ ...limits, [field]: value } as RiskContext['limits'], mode);
+      if (mode === 'prepare') await expect(f.ledger.prepare(accountLedgerKey(intent), intent)).rejects.toThrow('INVALID_RISK_INPUT');
+      else if (mode === 'modifyPrepare') await expect(f.ledger.modifyProtection(f.order, f.adapter)).rejects.toThrow('INVALID_RISK_INPUT');
+      else expect(await f.ledger.mutationGuard(f.order)).toMatchObject({ authorizationValid: false });
+      expect(f.query.mock.calls.some(([sql]) => /^(INSERT|UPDATE|DELETE) /u.test(sql))).toBe(false);
+      expect(f.adapter.modifyProtection).not.toHaveBeenCalled(); expect(f.release).toHaveBeenCalledOnce();
+    });
+  it.each(['prepare', 'prepared', 'modify', 'modifyPrepare'] as const)('keeps a fully qualified synthetic %s path usable', async mode => {
+    const f = sqlFixture(limits, mode);
+    if (mode === 'prepare') await expect(f.ledger.prepare(accountLedgerKey(intent), intent)).resolves.toMatchObject({ inserted: true });
+    else if (mode === 'modifyPrepare') await expect(f.ledger.modifyProtection(f.order, f.adapter)).resolves.toMatchObject({ state: 'confirmed' });
+    else expect(await f.ledger.mutationGuard(f.order)).toMatchObject({ authorizationValid: true });
+    expect(f.release).toHaveBeenCalledTimes(mode === 'modifyPrepare' ? 2 : 1);
+  });
+  it.each((['prepare', 'modifyPrepare'] as const).flatMap(mode => (['prepared', 'unknown'] as const).map(replay => ({ mode, replay }))))
+    ('replays $mode/$replay without writes when opening capacity is zero', async ({ mode, replay }) => {
+      const f = sqlFixture({ ...limits, maxDailyLoss: 0, maxExposure: 0, maxOpenPositions: 0 }, mode, limits, replay);
+      if (mode === 'prepare') await expect(f.ledger.prepare(accountLedgerKey(intent), intent)).resolves.toMatchObject({ inserted: false, record: { state: replay } });
+      else await expect(f.ledger.modifyProtection(f.order, f.adapter)).resolves.toEqual({ state: replay, replayed: true });
+      expect(f.query.mock.calls.some(([sql]) => /^(INSERT|UPDATE|DELETE) /u.test(sql))).toBe(false);
+      expect(f.adapter.modifyProtection).not.toHaveBeenCalled(); expect(f.release).toHaveBeenCalledOnce();
+    });
+  it('does not discard an unexpected account limit while clamping', async () => {
+    const input = fixtures(); input.risk = { ...risk, limits: { ...limits, unrelated: 1 } } as RiskContext;
+    expect((await executeAccountDemoIntent(input)).reason).toBe('INVALID_RISK_INPUT');
+    expect(input.ledger.prepare).not.toHaveBeenCalled(); expect(input.adapter.submit).not.toHaveBeenCalled();
+  });
+  it('enforces a lower finite SQL ceiling without replacing the account limits', async () => {
+    const f = sqlFixture(limits, 'prepare', { ...limits, maxOrderNotional: 0.5 });
+    await expect(f.ledger.prepare(accountLedgerKey(intent), intent)).rejects.toThrow('MAX_ORDER_NOTIONAL_EXCEEDED');
+    expect(f.query.mock.calls.some(([sql]) => /^(INSERT|UPDATE|DELETE) /u.test(sql))).toBe(false);
+  });
+  it('refuses an omitted ceiling hidden behind an unrelated eighth field', async () => {
+    const ceiling = { ...limits, unrelated: 100 } as Partial<typeof limits>;
+    delete ceiling.maxDailyLoss;
+    const input = { ...fixtures(), ceilings: ceiling as typeof limits };
+    expect((await executeAccountDemoIntent(input)).state).toBe('rejected'); expect(input.ledger.prepare).not.toHaveBeenCalled();
+    const f = sqlFixture(limits, 'modify', ceiling as typeof limits);
+    expect(await f.ledger.mutationGuard(f.order)).toMatchObject({ authorizationValid: false });
+  });
 });
