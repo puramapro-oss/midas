@@ -109,6 +109,7 @@ export async function loadServerLiveAdmission(ownerId: string, request: IntentRe
   let adapter: LiveAdmission['adapter']; let close: (() => Promise<void>) | undefined;
   let tradingPermission: RiskContext['tradingPermission'] = 'unknown'; let withdrawalsEnabled = true;
   let quantityMultiplier = 1;
+  let referencePrice = Number.POSITIVE_INFINITY;
   let marketObservedAt = 0; let observedSpreadBps = Number.POSITIVE_INFINITY; let estimatedSlippageBps = Number.POSITIVE_INFINITY;
   if (request.provider === 'kraken') {
     const exchange = createExchangeClient('kraken', { apiKey: identifier, secret, testnet: false }) as Exchange & { privatePostGetApiKeyInfo(): Promise<unknown> };
@@ -129,6 +130,7 @@ export async function loadServerLiveAdmission(ownerId: string, request: IntentRe
       const used = Math.min(remaining, amount); quote += used * price; remaining -= used; if (remaining <= 0) break;
     }
     estimatedSlippageBps = remaining > 0 ? Number.POSITIVE_INFINITY : Math.abs((quote / request.quantity - request.expectedPrice) / request.expectedPrice) * 10_000;
+    referencePrice = Math.max(ask, quote / request.quantity);
     const exposures = await Promise.all(positionRows.map(async row => {
       const value = row as Record<string, unknown>;
       const positionTicker = await exchange.fetchTicker(String(value.symbol));
@@ -157,8 +159,16 @@ export async function loadServerLiveAdmission(ownerId: string, request: IntentRe
       throw new Error('METAAPI_VOLUME_INVALID');
     }
     quantityMultiplier = specification.contractSize;
+    if (![quote.bid, quote.ask, quote.last].every(value => Number.isFinite(value) && value > 0) || quote.ask < quote.bid) {
+      throw new Error('METAAPI_QUOTE_INVALID');
+    }
+    referencePrice = quote.ask;
     marketObservedAt = quote.timestamp; observedSpreadBps = ((quote.ask - quote.bid) / quote.last) * 10_000;
-    estimatedSlippageBps = observedSpreadBps / 2;
+    const executablePrice = request.side === 'buy' ? quote.ask : quote.bid;
+    // A tight spread says nothing about drift from the caller's expected price.
+    // Preserve the spread floor and conservatively bound drift in either direction.
+    estimatedSlippageBps = Math.max(observedSpreadBps / 2,
+      Math.abs(executablePrice - request.expectedPrice) / request.expectedPrice * 10_000);
     const transport = createMetaApiTradeTransport({ token: secret, accountId: identifier, region });
     // Provider margin is an additional admission check, never a substitute for
     // notional caps, explicit permission confirmation or financial approval.
@@ -192,7 +202,7 @@ export async function loadServerLiveAdmission(ownerId: string, request: IntentRe
     provider: request.provider, authorizationStatus: authorization.status,
     consentVersion: authorization.consent_version, subscriptionActive, legalAccepted,
     connectionState: connection?.validation_state ?? (tradingPermission === 'enabled' && !withdrawalsEnabled ? 'verified_live' : 'unavailable'),
-    permissions, risk: { now: Date.now(), marketObservedAt, killSwitch: killSwitch.trading_halted ? 'armed' : 'clear',
+    permissions, risk: { now: Date.now(), marketObservedAt, referencePrice, killSwitch: killSwitch.trading_halted ? 'armed' : 'clear',
       // Freshness measures this database read, not the date the switch was last changed.
       // Use the start of admission conservatively, including provider/network latency.
       killSwitchObservedAt: admissionStartedAt, tradingPermission, userEmergencyStop: riskSettings.emergency_stop !== false,

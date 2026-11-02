@@ -20,7 +20,7 @@ const intent: LiveExecutionIntent = {
   stopLoss: 2390, takeProfit: 2400,
 };
 const risk: RiskContext = {
-  now: Date.parse(snapshot.observed_at), marketObservedAt: Date.parse(snapshot.observed_at) - snapshot.quote_age_ms,
+  now: Date.parse(snapshot.observed_at), marketObservedAt: Date.parse(snapshot.observed_at) - snapshot.quote_age_ms, referencePrice: snapshot.ask,
   killSwitch: 'clear', killSwitchObservedAt: Date.parse(snapshot.observed_at),
   tradingPermission: 'enabled', userEmergencyStop: false, withdrawalsEnabled: false, credentialProvider: 'metaapi',
   quantityMultiplier: 1, positionSignedQuantity: 0, currentExposure: 0, dailyLoss: 0, openPositions: 0,

@@ -16,7 +16,7 @@ it('recovers incomplete provider history without another submission or duplicate
     expectedPrice: 2400, stopLoss: 2390, takeProfit: 2420,
   };
   const risk: RiskContext = {
-    now: 10_000, marketObservedAt: 9900, killSwitchObservedAt: 9900, killSwitch: 'clear',
+    now: 10_000, marketObservedAt: 9900, referencePrice: 2400, killSwitchObservedAt: 9900, killSwitch: 'clear',
     tradingPermission: 'enabled', userEmergencyStop: false, withdrawalsEnabled: false,
     credentialProvider: 'metaapi', quantityMultiplier: 1, positionSignedQuantity: 0,
     currentExposure: 0, dailyLoss: 0, openPositions: 0, observedSpreadBps: 10, estimatedSlippageBps: 5,

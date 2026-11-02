@@ -8,7 +8,7 @@ afterEach(() => vi.restoreAllMocks());
 const intent: LiveExecutionIntent = { idempotencyKey: 'synthetic-mt4-open-0001', ownerId: 'isolated-owner',
   credentialOwnerId: 'isolated-owner', provider: 'metaapi', symbol: 'ETHUSD', type: 'market', side: 'buy',
   quantity: 0.01, expectedPrice: 2400, stopLoss: 2390, takeProfit: 2420, operation: 'open' };
-const risk: RiskContext = { now: 10000, marketObservedAt: 9999, killSwitch: 'clear', killSwitchObservedAt: 9999,
+const risk: RiskContext = { now: 10000, marketObservedAt: 9999, referencePrice: 2400, killSwitch: 'clear', killSwitchObservedAt: 9999,
   tradingPermission: 'enabled', userEmergencyStop: false, withdrawalsEnabled: false, credentialProvider: 'metaapi',
   quantityMultiplier: 1, positionSignedQuantity: 0, currentExposure: 0, dailyLoss: 0, openPositions: 0,
   observedSpreadBps: 5, estimatedSlippageBps: 5, limits: { maxOrderNotional: 100, maxExposure: 500,

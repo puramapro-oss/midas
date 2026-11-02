@@ -33,6 +33,8 @@ export interface RiskContext {
   accountScope?: ExecutionAccountScope;
   now: number;
   marketObservedAt: number;
+  /** Positive server-observed upper price for exposure; never taken from the request. */
+  referencePrice: number;
   killSwitch: 'armed' | 'clear' | 'unavailable';
   killSwitchObservedAt: number;
   tradingPermission: 'enabled' | 'disabled' | 'unknown';

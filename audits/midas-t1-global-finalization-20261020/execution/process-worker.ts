@@ -23,7 +23,7 @@ const now = 10000;
 const intent: LiveExecutionIntent = { idempotencyKey: 'process-fixture-open-0001', ownerId: 'fixture-owner',
   credentialOwnerId: 'fixture-owner', provider: 'metaapi', symbol: 'ETHUSD', side: 'buy', type: 'market',
   quantity: 0.01, expectedPrice: 2400, stopLoss: 2390, takeProfit: 2420, operation: 'open' };
-const risk: RiskContext = { now, marketObservedAt: now - 1, killSwitchObservedAt: now - 1,
+const risk: RiskContext = { now, marketObservedAt: now - 1, referencePrice: 2400, killSwitchObservedAt: now - 1,
   killSwitch: phase === 'halted' ? 'armed' : 'clear', userEmergencyStop: false, tradingPermission: 'enabled',
   withdrawalsEnabled: false, credentialProvider: 'metaapi', quantityMultiplier: 1, positionSignedQuantity: 0,
   currentExposure: 0, dailyLoss: 0, openPositions: 0, observedSpreadBps: 5, estimatedSlippageBps: 5,

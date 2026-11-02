@@ -6,7 +6,7 @@ import type { LiveExecutionIntent, RiskContext } from './types';
 const intent: LiveExecutionIntent = { ownerId: 'owner', credentialOwnerId: 'owner', provider: 'kraken',
   idempotencyKey: 'synthetic-close-001', symbol: 'BTC/USD', side: 'sell', type: 'market', quantity: 0.001,
   expectedPrice: 50_000, stopLoss: 0, takeProfit: 0, operation: 'close' };
-const risk: RiskContext = { now: 10_000, marketObservedAt: 9999, killSwitch: 'clear', killSwitchObservedAt: 9999,
+const risk: RiskContext = { now: 10_000, marketObservedAt: 9999, referencePrice: 50_000, killSwitch: 'clear', killSwitchObservedAt: 9999,
   tradingPermission: 'enabled', withdrawalsEnabled: false, userEmergencyStop: false, credentialProvider: 'kraken',
   quantityMultiplier: 1, positionSignedQuantity: 0.001, currentExposure: 50, dailyLoss: 0, openPositions: 1,
   observedSpreadBps: 1, estimatedSlippageBps: 1, limits: { maxOrderNotional: 100, maxExposure: 200,

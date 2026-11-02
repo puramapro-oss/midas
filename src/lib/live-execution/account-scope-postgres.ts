@@ -6,7 +6,7 @@ import type { AccountDemoAdapter } from './account-demo';
 import { assertLiveRisk } from './risk';
 import type { ExecutionAccountScope, LiveExecutionIntent, LiveExecutionLedger, LiveExecutionRecord, ProviderReceipt, RiskContext } from './types';
 
-type MarketRisk = Pick<RiskContext, 'marketObservedAt' | 'tradingPermission' | 'withdrawalsEnabled' |
+type MarketRisk = Pick<RiskContext, 'marketObservedAt' | 'referencePrice' | 'tradingPermission' | 'withdrawalsEnabled' |
   'quantityMultiplier' | 'observedSpreadBps' | 'estimatedSlippageBps'>;
 type Position = { symbol: string; position_id: string; quantity: number; entry_price: number; multiplier: number };
 type AccountRow = { emergency_stop: boolean; limits: RiskContext['limits']; ceilings: RiskContext['limits'];

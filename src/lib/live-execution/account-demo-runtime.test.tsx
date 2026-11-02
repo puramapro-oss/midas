@@ -26,7 +26,7 @@ const intent: LiveExecutionIntent = { accountScope: scope, ownerId: scope.ownerI
   quantity: 0.01, expectedPrice: 100, stopLoss: 90, takeProfit: 120 };
 const limits = { maxOrderNotional: 100, maxExposure: 200, maxDailyLoss: 10, maxOpenPositions: 2,
   maxLeverage: 1, maxDataAgeMs: 1000, maxSpreadBps: 10, maxSlippageBps: 10 };
-const market = { marketObservedAt: 9999, tradingPermission: 'enabled' as const, withdrawalsEnabled: false,
+const market = { marketObservedAt: 9999, referencePrice: 100, tradingPermission: 'enabled' as const, withdrawalsEnabled: false,
   quantityMultiplier: 1, observedSpreadBps: 1, estimatedSlippageBps: 1 };
 const risk: RiskContext = { ...market, accountScope: scope, now: 10000, killSwitchObservedAt: 10000,
   killSwitch: 'clear', userEmergencyStop: false, credentialProvider: 'metaapi', positionSignedQuantity: 0,

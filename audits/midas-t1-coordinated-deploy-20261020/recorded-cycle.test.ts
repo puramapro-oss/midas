@@ -65,7 +65,7 @@ function setup() {
     ownerId: 'isolated-owner', credentialOwnerId: 'isolated-owner', credentialSource: 'system',
     provider: 'metaapi', authorizationStatus: 'approved', consentVersion: 'fixture-v1',
     subscriptionActive: false, legalAccepted: true, connectionState: 'verified_live', permissions: ['read', 'trade'],
-    risk: { now, marketObservedAt: Date.parse(market.quote.time), killSwitch: 'clear', killSwitchObservedAt: now,
+    risk: { now, marketObservedAt: Date.parse(market.quote.time), referencePrice: market.quote.ask, killSwitch: 'clear', killSwitchObservedAt: now,
       tradingPermission: 'enabled', userEmergencyStop: false, withdrawalsEnabled: false,
       credentialProvider: 'metaapi', quantityMultiplier: market.specification.contractSize,
       positionSignedQuantity: 0, currentExposure: 0, dailyLoss: 0, openPositions: 0,

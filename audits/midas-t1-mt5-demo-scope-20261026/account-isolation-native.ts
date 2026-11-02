@@ -17,7 +17,7 @@ export async function run(migration: string) {
   const environment = { LIVE_TRADING_ENABLED: 'false', MIDAS_D2_DECISION: 'A', NIYAMA_LIVE_EXECUTION: 'DENIED' };
   const limits = { maxOrderNotional: 100, maxExposure: 200, maxDailyLoss: 10, maxOpenPositions: 2,
     maxLeverage: 1, maxDataAgeMs: 1000, maxSpreadBps: 10, maxSlippageBps: 10 };
-  const market = { marketObservedAt: time, tradingPermission: 'enabled' as const, withdrawalsEnabled: false,
+  const market = { marketObservedAt: time, referencePrice: 100, tradingPermission: 'enabled' as const, withdrawalsEnabled: false,
     quantityMultiplier: 1, observedSpreadBps: 1, estimatedSlippageBps: 1 };
   const auth = (accountScope: ExecutionAccountScope): DemoAccountAuthorization => ({ accountScope, reference: 'fixture-demo-only',
     issuedAt: time - 1000, expiresAt: time + 100000, maxOpeningOrders: 1, maxVolume: 0.01 });

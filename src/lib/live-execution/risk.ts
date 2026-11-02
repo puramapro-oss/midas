@@ -16,10 +16,11 @@ export function assertLiveRisk(intent: LiveExecutionIntent, risk: RiskContext): 
   if (risk.now - risk.marketObservedAt > risk.limits.maxDataAgeMs) throw new Error('MARKET_DATA_STALE');
   const leverage = intent.leverage ?? 1;
   const numbers = [intent.quantity, leverage, intent.expectedPrice, intent.stopLoss, intent.takeProfit,
-    risk.quantityMultiplier, Math.abs(risk.positionSignedQuantity), risk.currentExposure, risk.dailyLoss,
+    risk.quantityMultiplier, risk.referencePrice, Math.abs(risk.positionSignedQuantity), risk.currentExposure, risk.dailyLoss,
     risk.observedSpreadBps, risk.estimatedSlippageBps,
     ...Object.values(risk.limits)];
-  if (numbers.some(value => !Number.isFinite(value) || value < 0) || intent.quantity <= 0 || leverage <= 0 || intent.expectedPrice <= 0) {
+  if (numbers.some(value => !Number.isFinite(value) || value < 0) || intent.quantity <= 0 || leverage <= 0 ||
+      intent.expectedPrice <= 0 || risk.referencePrice <= 0) {
     throw new Error('INVALID_RISK_INPUT');
   }
   if (intent.type === 'limit' && (!intent.limitPrice || !Number.isFinite(intent.limitPrice) || intent.limitPrice <= 0)) {
@@ -56,9 +57,9 @@ export function assertLiveRisk(intent: LiveExecutionIntent, risk: RiskContext): 
   if (intent.provider === 'metaapi' && risk.positionSignedQuantity !== 0) {
     throw new Error('METAAPI_POSITION_ALREADY_EXISTS');
   }
-  // A limit order may execute above the expected snapshot. Never understate its
-  // exposure by accepting the client's lower expected price as the upper bound.
-  const riskPrice = Math.max(intent.expectedPrice, intent.type === 'limit' ? intent.limitPrice! : intent.expectedPrice);
+  // Neither the caller's expectation nor its limit can replace the server's
+  // observed price. Keep the intent intact for durable idempotency checks.
+  const riskPrice = Math.max(risk.referencePrice, intent.expectedPrice, intent.type === 'limit' ? intent.limitPrice! : 0);
   const notional = intent.quantity * risk.quantityMultiplier * riskPrice;
   if (leverage > risk.limits.maxLeverage) throw new Error('MAX_LEVERAGE_EXCEEDED');
   if (notional > risk.limits.maxOrderNotional) throw new Error('MAX_ORDER_NOTIONAL_EXCEEDED');

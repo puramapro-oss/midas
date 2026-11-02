@@ -7,7 +7,7 @@ import type { LiveExecutionIntent, LiveExecutionLedger, LiveExecutionRecord, Ris
 const intent: LiveExecutionIntent = { idempotencyKey: 'intent-00000001', ownerId: 'owner-a', credentialOwnerId: 'owner-a',
   provider: 'kraken', symbol: 'BTC/USD', side: 'buy', type: 'limit', quantity: 0.01, limitPrice: 50_000,
   stopLoss: 49_000, takeProfit: 52_000, expectedPrice: 50_000 };
-const risk: RiskContext = { now: 10_000, marketObservedAt: 9_900, killSwitch: 'clear', killSwitchObservedAt: 9_900,
+const risk: RiskContext = { now: 10_000, marketObservedAt: 9_900, referencePrice: 50_000, killSwitch: 'clear', killSwitchObservedAt: 9_900,
   tradingPermission: 'enabled', userEmergencyStop: false, withdrawalsEnabled: false, credentialProvider: 'kraken', quantityMultiplier: 1,
   positionSignedQuantity: 0, currentExposure: 0,
   dailyLoss: 0, openPositions: 0, observedSpreadBps: 4, estimatedSlippageBps: 5,
@@ -55,7 +55,7 @@ describe('live execution fail-closed kernel', () => {
     const submit = vi.fn();
     const metaIntent: LiveExecutionIntent = { ...intent, provider: 'metaapi', symbol: 'EUR/USD', quantity: 0.01,
       expectedPrice: 1.12, limitPrice: 1.12, stopLoss: 1.11, takeProfit: 1.14 };
-    const metaRisk: RiskContext = { ...risk, credentialProvider: 'metaapi', quantityMultiplier: 100_000,
+    const metaRisk: RiskContext = { ...risk, referencePrice: 1.12, credentialProvider: 'metaapi', quantityMultiplier: 100_000,
       limits: { ...risk.limits, maxOrderNotional: 100 } };
     const environment = Object.fromEntries(Object.entries(allowed).map(([name, value]) =>
       [name.replace('MIDAS_KRAKEN_RISK_', 'MIDAS_VANTAGE_RISK_'), value]));
