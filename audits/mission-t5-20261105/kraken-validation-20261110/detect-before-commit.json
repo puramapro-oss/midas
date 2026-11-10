@@ -1,0 +1,64 @@
+{
+  "summary": {
+    "changed_count": 4,
+    "affected_count": 2,
+    "changed_files": 4,
+    "risk_level": "medium"
+  },
+  "changed_symbols": [
+    {
+      "id": "Class:src/lib/brokers/kraken/readonly-connector.ts:KrakenReadonlyConnector",
+      "name": "KrakenReadonlyConnector",
+      "type": "Class",
+      "filePath": "src/lib/brokers/kraken/readonly-connector.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:src/lib/brokers/kraken/readonly-connector.ts:KrakenReadonlyConnector.normalizeOrder#2",
+      "name": "normalizeOrder",
+      "type": "Method",
+      "filePath": "src/lib/brokers/kraken/readonly-connector.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:src/lib/brokers/kraken/readonly-connector.ts:KrakenReadonlyConnector.normalizeTrade#2",
+      "name": "normalizeTrade",
+      "type": "Method",
+      "filePath": "src/lib/brokers/kraken/readonly-connector.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:src/lib/brokers/kraken/readonly-connector.ts:KrakenReadonlyConnector.mapProviderError#1",
+      "name": "mapProviderError",
+      "type": "Method",
+      "filePath": "src/lib/brokers/kraken/readonly-connector.ts",
+      "change_type": "touched"
+    }
+  ],
+  "affected_processes": [
+    {
+      "id": "proc_36_normalizeorder",
+      "name": "NormalizeOrder → BrokerConnectionError",
+      "process_type": "intra_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "normalizeOrder",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_37_normalizetrade",
+      "name": "NormalizeTrade → BrokerConnectionError",
+      "process_type": "intra_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "normalizeTrade",
+          "step": 1
+        }
+      ]
+    }
+  ]
+}

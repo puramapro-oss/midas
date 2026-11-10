@@ -1,0 +1,42 @@
+{
+  "source": "/Users/matissdornier/purama/LOCKS.md",
+  "entries": [
+    {
+      "id": "T1-T5-KRAKEN-BOUNDED-RENEWAL-20261110",
+      "timestamp": "2026-11-10T15:39:01.179532+00:00",
+      "owner": "01a1c5f5-fbd2-7111-8ae3-af95cee58a19",
+      "authority": "Mandat utilisateur finalisation intégrée; demande explicite T5 reçue, propriétaire mission conservé, aucun transfert tiers",
+      "worktree": "/Users/matissdornier/purama/midas/.worktrees/mission-t5-robots-20261105",
+      "base": "949b308243f3465f0319bd70a4cc9ed896826766",
+      "paths": [
+        "src/lib/brokers/kraken/readonly-connector.ts",
+        "src/lib/brokers/kraken/readonly-connector.test.ts",
+        "audits/mission-t5-20261105/kraken-validation-20261110/**"
+      ],
+      "status": "RESERVED_CONDITIONAL_IMPACT_REQUIRED",
+      "miniIndexPreparation": true,
+      "miniIndexExecution": "Only after existing reader flags and effective 120s/128MiB stop verified; <20 exact source/import/test files; no shared registry/index write; external coverage UNKNOWN",
+      "productEdit": "Only after impact on exact source; no waiver; stop on collision/drift",
+      "verification": "New targeted local tests; Node26 supplemental only; Node24/build NOT_TESTED until qualified; detect_changes before any commit",
+      "exclusions": [
+        "financial execution",
+        "configuration thresholds",
+        "provider/network",
+        "build/install",
+        "push/merge/deploy",
+        "foreign WIP"
+      ]
+    },
+    {
+      "id": "T1-T5-MINI-INDEX-EXECUTION-20261110",
+      "timestamp": "2026-11-10T15:40:35.390830+00:00",
+      "owner": "01a1c5f5-fbd2-7111-8ae3-af95cee58a19",
+      "scope": "T5 audits/mission-t5-20261105/kraken-validation-20261110 isolated 10 exact blobs/imports/tests (~47KiB), base949b308",
+      "admitted": "Single bounded local index with existing reader; no shared registry or index, install, embeddings, network or product mutation",
+      "caps": "120s,128MiB total; T5 tested hard32MiB/file + aggregated watchdog96MiB and32MiB reserve; evidence remains owner reported pending T8",
+      "concurrency": "Global UNKNOWN; no claim all node programs idle. Independent private capped micro job admitted, not global heavy builds",
+      "codeGate": "Exact impact remains required, HIGH/CRITICAL announced before code; sandbox refusals require formal review, not bypass",
+      "status": "BOUNDED_INDEX_EXECUTION_ADMITTED_NOT_PRODUCT_PASS"
+    }
+  ]
+}

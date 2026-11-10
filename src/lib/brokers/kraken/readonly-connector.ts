@@ -229,7 +229,10 @@ export class KrakenReadonlyConnector {
 
   private normalizeOrder(order: KrakenOrder, observedAt: number): KrakenNormalizedOrder {
     if (!order.id || !order.symbol || !order.status || !order.side || !order.type
-      || !Number.isFinite(order.amount) || !Number.isFinite(order.filled)) {
+      || !Number.isFinite(order.amount) || (order.amount as number) <= 0
+      || !Number.isFinite(order.filled) || (order.filled as number) < 0
+      || (order.filled as number) > (order.amount as number)
+      || (order.price != null && (!Number.isFinite(order.price) || order.price <= 0))) {
       throw new BrokerConnectionError('Kraken returned an invalid order');
     }
     this.assertTimestamp(order.timestamp, observedAt, 'order');
@@ -241,7 +244,9 @@ export class KrakenReadonlyConnector {
 
   private normalizeTrade(trade: KrakenTrade, observedAt: number): KrakenNormalizedTrade {
     if (!trade.id || !trade.symbol || !trade.side || !Number.isFinite(trade.timestamp)
-      || !Number.isFinite(trade.amount) || !Number.isFinite(trade.price) || !Number.isFinite(trade.cost)) {
+      || !Number.isFinite(trade.amount) || (trade.amount as number) <= 0
+      || !Number.isFinite(trade.price) || (trade.price as number) <= 0
+      || !Number.isFinite(trade.cost) || (trade.cost as number) < 0) {
       throw new BrokerConnectionError('Kraken returned an invalid trade');
     }
     this.assertTimestamp(trade.timestamp, observedAt, 'trade');
@@ -252,7 +257,8 @@ export class KrakenReadonlyConnector {
   }
 
   private assertTimestamp(timestamp: number | undefined, observedAt: number, kind: string): void {
-    if (timestamp !== undefined && (!Number.isSafeInteger(timestamp) || timestamp > observedAt + this.clockSkewMs)) {
+    if (timestamp !== undefined && (!Number.isSafeInteger(timestamp) || timestamp < 0
+      || timestamp > observedAt + this.clockSkewMs)) {
       throw new BrokerConnectionError(`Kraken returned an invalid ${kind} timestamp`);
     }
   }

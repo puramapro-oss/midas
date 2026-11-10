@@ -1,0 +1,10 @@
+{
+  "src/lib/live-execution/engine.ts": "6cc17392137afcf5d6045410e9489df1e8b2af545ff51bd25479c5935b2e1d79",
+  "src/lib/live-execution/engine.test.tsx": "7b266aa62547347aec8774017c4f28838bfbe851a4995cb9ee34ce180b8e595d",
+  "src/lib/live-execution/receipt-integrity.test.tsx": "10a6e79e3e6e4335d5a5917073b66275eb410363c60759de80279868c94b799b",
+  "src/lib/live-execution/reconciliation.test.tsx": "2649211a9d5d4c088f463718dda572cb9b3492b7a4eb9fba2a7a6f99ff8b53ab",
+  "package.json": "0f264ff104c8bf76737e384bcf1086a9c0c7cbc3f49443bafeb5a462d0c72c80",
+  "package-lock.json": "5622af39e2fbb5ce7998af0cb86ee398ce5b64353afc50a2b0ec74a51b7604a9",
+  "vitest.config.ts": "67c2d7a0bb9ef3d7718a26da9f1a30459380665d32f89f9e3a6f22fd2099490b",
+  "test/register-test-loader.mjs": "3745e5c1a4643a8704d67c24a2f83978e04b078f6cecc6e27985e2503e59b2b2"
+}

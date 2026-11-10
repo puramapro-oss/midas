@@ -1,0 +1,16 @@
+{
+  "source": "949b308243f3465f0319bd70a4cc9ed896826766",
+  "files": {
+    "src/lib/brokers/kraken/readonly-connector.ts": "1fbdcef8ed813a01a836405f2e0a79b1e10eb0f2938e24ec17f8d617e8c3c470",
+    "src/lib/brokers/kraken/readonly-types.ts": "c56eb13b6e246e6d363a30474060bf0cfb732521c3c3155b52267411d7082ec9",
+    "src/lib/brokers/kraken/readonly-connector.test.ts": "b3eed2a5fd0b77ecfef9abf2fe676c18e4e4e142a77f64f5ae48c48972880eae",
+    "src/lib/brokers/kraken/readonly-lifecycle.test.ts": "eabebfe8fa23c74973545b1d4707f1c174a1755143addf478314bbda7de4a918",
+    "src/lib/brokers/errors.ts": "9ec2f0b0926294691dc1a46f4eed0f4eb3160ac5157e6a2c794b641e776a8777",
+    "src/lib/brokers/rate-limiter.ts": "b65f6584d6b44ab3cf15f9e48e548be065e5739624dabdc8a22b65c2ba503c29",
+    "src/lib/brokers/retry.ts": "4692f733d3116101f6b9e6402f83a5041d07deeee17ac7a4779a241043703009",
+    "src/lib/brokers/types.ts": "1097dd2717fa2ab119e2c84eb1e1636091c74b11e5e5c5986063e3bd8ba97d96",
+    "src/lib/circuit-breaker.ts": "46b12fb026082fd2a346df6478819769531dccb0e2ab9f22ca48c9fc3ae489d3",
+    "src/lib/exchange/ccxt-client.ts": "dfe941d3c7272cc0667824afa6cfbe108d90e77b8df9ed29f970468660d72b32"
+  },
+  "bytes": 46604
+}

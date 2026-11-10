@@ -1,0 +1,365 @@
+(node:86725) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/mission-t5-robots-20261105/src/lib/brokers/kraken/readonly-connector.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/mission-t5-robots-20261105/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ Kraken reader synchronizes balances as spot positions without zero holdings (8.400084ms)
+✔ Kraken reader sends bounded offset pagination and exposes the next offset (0.389291ms)
+✔ Kraken reader synchronizes paginated trade history and preserves provider timestamps (0.1835ms)
+✔ Kraken reader returns loaded symbol precision and rejects inactive markets (0.285375ms)
+✔ Kraken reader rejects future timestamps and oversized pages (0.233042ms)
+✔ Kraken reader maps provider failures without leaking messages and retries network reads (0.307375ms)
+✔ Kraken timeout invalidates the client and requires explicit reconnection (7.71625ms)
+✔ Kraken credentials and pagination fail closed before provider construction (0.174125ms)
+✖ Kraken rejects open order filled=2 (0.45425ms)
+✖ Kraken rejects open order filled=-1 (0.139625ms)
+✔ Kraken rejects open order filled=NaN (0.081208ms)
+✔ Kraken rejects open order filled=Infinity (0.057083ms)
+✖ Kraken rejects open order amount=0 (0.065542ms)
+✖ Kraken rejects open order amount=-1 (0.08875ms)
+✔ Kraken rejects open order amount=NaN (0.059166ms)
+✔ Kraken rejects open order amount=Infinity (0.047708ms)
+✖ Kraken rejects open order price=0 (0.058917ms)
+✖ Kraken rejects open order price=-1 (0.058416ms)
+✖ Kraken rejects open order price=NaN (0.054208ms)
+✖ Kraken rejects open order price=Infinity (0.052416ms)
+✖ Kraken rejects closed order filled=2 (0.067833ms)
+✖ Kraken rejects closed order filled=-1 (0.056084ms)
+✔ Kraken rejects closed order filled=NaN (0.033583ms)
+✔ Kraken rejects closed order filled=Infinity (0.035417ms)
+✖ Kraken rejects closed order amount=0 (0.051833ms)
+✖ Kraken rejects closed order amount=-1 (0.050833ms)
+✔ Kraken rejects closed order amount=NaN (0.03375ms)
+✔ Kraken rejects closed order amount=Infinity (0.032125ms)
+✖ Kraken rejects closed order price=0 (0.047917ms)
+✖ Kraken rejects closed order price=-1 (0.05125ms)
+✖ Kraken rejects closed order price=NaN (0.0545ms)
+✖ Kraken rejects closed order price=Infinity (0.045375ms)
+✖ Kraken rejects trade amount=-1 (0.089417ms)
+✔ Kraken rejects trade amount=NaN (0.034084ms)
+✔ Kraken rejects trade amount=Infinity (0.03275ms)
+✔ Kraken rejects trade amount=-Infinity (0.038125ms)
+✖ Kraken rejects trade amount=0 (0.053416ms)
+✖ Kraken rejects trade price=-1 (0.056209ms)
+✔ Kraken rejects trade price=NaN (0.036916ms)
+✔ Kraken rejects trade price=Infinity (0.035292ms)
+✔ Kraken rejects trade price=-Infinity (0.036917ms)
+✖ Kraken rejects trade price=0 (0.049041ms)
+✖ Kraken rejects trade cost=-1 (0.050333ms)
+✔ Kraken rejects trade cost=NaN (0.036458ms)
+✔ Kraken rejects trade cost=Infinity (0.033167ms)
+✔ Kraken rejects trade cost=-Infinity (0.031416ms)
+✖ Kraken rejects invalid provider timestamp -1 on every read (0.092083ms)
+✔ Kraken rejects invalid provider timestamp 0.5 on every read (0.1025ms)
+✔ Kraken rejects invalid provider timestamp 9007199254740992 on every read (0.072333ms)
+✔ Kraken rejects invalid provider timestamp 1800000060001 on every read (0.084209ms)
+✔ Kraken rejects invalid provider timestamp NaN on every read (0.116291ms)
+✔ Kraken rejects invalid provider timestamp Infinity on every read (0.071166ms)
+✔ Kraken preserves partial, exact tiny and canceled zero fills with optional market prices (0.0935ms)
+✔ Kraken accepts epoch and skew boundary timestamps, rounded zero cost and fee rebates (0.146291ms)
+(node:86726) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/mission-t5-robots-20261105/src/lib/brokers/kraken/readonly-lifecycle.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/mission-t5-robots-20261105/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ disconnect fences a pending market load and closes its obsolete client (2.480625ms)
+✔ a slow older connect cannot replace a newer connected client (1.0045ms)
+✔ a successful balance from before reconnect is rejected rather than returned (0.258833ms)
+✔ three old timeouts neither disconnect nor trip the new connection circuit (0.371167ms)
+✔ reconnect during retry backoff prevents another request on the old client (0.227625ms)
+✔ a stalled provider close cannot indefinitely block reconnect (4.389333ms)
+✔ invalid Kraken balances fail closed rather than omitting unknown exposure (0.2935ms)
+ℹ tests 61
+ℹ suites 0
+ℹ pass 39
+ℹ fail 22
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1096.421209
+
+✖ failing tests:
+
+test at src/lib/brokers/kraken/readonly-connector.test.ts:143:5
+✖ Kraken rejects open order filled=2 (0.45425ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection (BrokerConnectionError).
+      at async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/mission-t5-robots-20261105/src/lib/brokers/kraken/readonly-connector.test.ts:147:7)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at src/lib/brokers/kraken/readonly-connector.test.ts:143:5
+✖ Kraken rejects open order filled=-1 (0.139625ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection (BrokerConnectionError).
+      at async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/mission-t5-robots-20261105/src/lib/brokers/kraken/readonly-connector.test.ts:147:7)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at src/lib/brokers/kraken/readonly-connector.test.ts:143:5
+✖ Kraken rejects open order amount=0 (0.065542ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection (BrokerConnectionError).
+      at async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/mission-t5-robots-20261105/src/lib/brokers/kraken/readonly-connector.test.ts:147:7)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at src/lib/brokers/kraken/readonly-connector.test.ts:143:5
+✖ Kraken rejects open order amount=-1 (0.08875ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection (BrokerConnectionError).
+      at async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/mission-t5-robots-20261105/src/lib/brokers/kraken/readonly-connector.test.ts:147:7)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at src/lib/brokers/kraken/readonly-connector.test.ts:143:5
+✖ Kraken rejects open order price=0 (0.058917ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection (BrokerConnectionError).
+      at async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/mission-t5-robots-20261105/src/lib/brokers/kraken/readonly-connector.test.ts:147:7)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at src/lib/brokers/kraken/readonly-connector.test.ts:143:5
+✖ Kraken rejects open order price=-1 (0.058416ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection (BrokerConnectionError).
+      at async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/mission-t5-robots-20261105/src/lib/brokers/kraken/readonly-connector.test.ts:147:7)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at src/lib/brokers/kraken/readonly-connector.test.ts:143:5
+✖ Kraken rejects open order price=NaN (0.054208ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection (BrokerConnectionError).
+      at async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/mission-t5-robots-20261105/src/lib/brokers/kraken/readonly-connector.test.ts:147:7)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at src/lib/brokers/kraken/readonly-connector.test.ts:143:5
+✖ Kraken rejects open order price=Infinity (0.052416ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection (BrokerConnectionError).
+      at async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/mission-t5-robots-20261105/src/lib/brokers/kraken/readonly-connector.test.ts:147:7)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at src/lib/brokers/kraken/readonly-connector.test.ts:143:5
+✖ Kraken rejects closed order filled=2 (0.067833ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection (BrokerConnectionError).
+      at async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/mission-t5-robots-20261105/src/lib/brokers/kraken/readonly-connector.test.ts:147:7)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at src/lib/brokers/kraken/readonly-connector.test.ts:143:5
+✖ Kraken rejects closed order filled=-1 (0.056084ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection (BrokerConnectionError).
+      at async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/mission-t5-robots-20261105/src/lib/brokers/kraken/readonly-connector.test.ts:147:7)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at src/lib/brokers/kraken/readonly-connector.test.ts:143:5
+✖ Kraken rejects closed order amount=0 (0.051833ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection (BrokerConnectionError).
+      at async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/mission-t5-robots-20261105/src/lib/brokers/kraken/readonly-connector.test.ts:147:7)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at src/lib/brokers/kraken/readonly-connector.test.ts:143:5
+✖ Kraken rejects closed order amount=-1 (0.050833ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection (BrokerConnectionError).
+      at async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/mission-t5-robots-20261105/src/lib/brokers/kraken/readonly-connector.test.ts:147:7)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at src/lib/brokers/kraken/readonly-connector.test.ts:143:5
+✖ Kraken rejects closed order price=0 (0.047917ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection (BrokerConnectionError).
+      at async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/mission-t5-robots-20261105/src/lib/brokers/kraken/readonly-connector.test.ts:147:7)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at src/lib/brokers/kraken/readonly-connector.test.ts:143:5
+✖ Kraken rejects closed order price=-1 (0.05125ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection (BrokerConnectionError).
+      at async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/mission-t5-robots-20261105/src/lib/brokers/kraken/readonly-connector.test.ts:147:7)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at src/lib/brokers/kraken/readonly-connector.test.ts:143:5
+✖ Kraken rejects closed order price=NaN (0.0545ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection (BrokerConnectionError).
+      at async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/mission-t5-robots-20261105/src/lib/brokers/kraken/readonly-connector.test.ts:147:7)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at src/lib/brokers/kraken/readonly-connector.test.ts:143:5
+✖ Kraken rejects closed order price=Infinity (0.045375ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection (BrokerConnectionError).
+      at async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/mission-t5-robots-20261105/src/lib/brokers/kraken/readonly-connector.test.ts:147:7)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at src/lib/brokers/kraken/readonly-connector.test.ts:154:5
+✖ Kraken rejects trade amount=-1 (0.089417ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection (BrokerConnectionError).
+      at async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/mission-t5-robots-20261105/src/lib/brokers/kraken/readonly-connector.test.ts:157:7)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at src/lib/brokers/kraken/readonly-connector.test.ts:154:5
+✖ Kraken rejects trade amount=0 (0.053416ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection (BrokerConnectionError).
+      at async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/mission-t5-robots-20261105/src/lib/brokers/kraken/readonly-connector.test.ts:157:7)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at src/lib/brokers/kraken/readonly-connector.test.ts:154:5
+✖ Kraken rejects trade price=-1 (0.056209ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection (BrokerConnectionError).
+      at async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/mission-t5-robots-20261105/src/lib/brokers/kraken/readonly-connector.test.ts:157:7)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at src/lib/brokers/kraken/readonly-connector.test.ts:154:5
+✖ Kraken rejects trade price=0 (0.049041ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection (BrokerConnectionError).
+      at async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/mission-t5-robots-20261105/src/lib/brokers/kraken/readonly-connector.test.ts:157:7)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at src/lib/brokers/kraken/readonly-connector.test.ts:154:5
+✖ Kraken rejects trade cost=-1 (0.050333ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection (BrokerConnectionError).
+      at async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/mission-t5-robots-20261105/src/lib/brokers/kraken/readonly-connector.test.ts:157:7)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at src/lib/brokers/kraken/readonly-connector.test.ts:163:3
+✖ Kraken rejects invalid provider timestamp -1 on every read (0.092083ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection (BrokerConnectionError).
+      at async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/mission-t5-robots-20261105/src/lib/brokers/kraken/readonly-connector.test.ts:171:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }

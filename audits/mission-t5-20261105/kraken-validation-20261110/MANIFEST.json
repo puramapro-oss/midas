@@ -1,0 +1,35 @@
+{
+  "parent": "949b308243f3465f0319bd70a4cc9ed896826766",
+  "files": {
+    "src/lib/brokers/kraken/readonly-connector.ts": "e6ec92139e4ffb4e457fb06c4bf1dea8560e8effba29c6d76bf9bd9107fb1c91",
+    "src/lib/brokers/kraken/readonly-connector.test.ts": "c81342862d16050eff606d4fad3dea9e85d2689e531a184f7473be402715c47c",
+    "audits/mission-t5-20261105/kraken-validation-20261110/ADMISSION.json": "ef44be2bfbf5d6dbbc405a3b74b0ccf6891acf6fad6b194a14de4effa9a34cde",
+    "audits/mission-t5-20261105/kraken-validation-20261110/GATES.md": "c8ffedededcfef30e99b99a823271494a9089b0f5f68aa68ec57f279e2d02fcd",
+    "audits/mission-t5-20261105/kraken-validation-20261110/PR.md": "29490f1c2eec4c5848e533e413de594e1579789662bf74d8d9695f005220b5d1",
+    "audits/mission-t5-20261105/kraken-validation-20261110/REPORT.md": "2f69c15f48310a1b966e5762da40dbd0a04a31a18b1aaef908b0c030cfd94566",
+    "audits/mission-t5-20261105/kraken-validation-20261110/REGRESSION-PLAN.md": "808bc62bded0bc1b2ee57d71e0ca703fd7c3eeb9c53aedfe9f039550d6e9959e",
+    "audits/mission-t5-20261105/kraken-validation-20261110/bounded-run.py": "72827701803bce4dce3fe236b657676fec6b46296b4f0a8574f41ef95c79bca5",
+    "audits/mission-t5-20261105/kraken-validation-20261110/detect.mjs": "3e28789065def46e65d8934065411cc1e655e21c2a7fe601865592e0e9374feb",
+    "audits/mission-t5-20261105/kraken-validation-20261110/detect-before-commit.json": "72756a5fde5975eea7cd59444414292385ef27188068fdd33bd3b2cffff75eae",
+    "audits/mission-t5-20261105/kraken-validation-20261110/green-node26.log": "d4b21e3f13b0d85eb6642e5a35ebc48171ddeb622270f1da04cf786f095901c3",
+    "audits/mission-t5-20261105/kraken-validation-20261110/red-node26.log": "51a0ceda84e442cce5e5da1cb30f9eea6a9d493687fca4edb014b8330d408bf7",
+    "audits/mission-t5-20261105/kraken-validation-20261110/impact-before.json": "a3dd5323762650c7ed311d7497cb4bfe85b0d9bc677f64957bd8f11a6a2bef11",
+    "audits/mission-t5-20261105/kraken-validation-20261110/impact.py": "a972b85fc9827bcc53275c6ba4d43f3dc20c6e0f77bbb20c65a74f8245a4f541",
+    "audits/mission-t5-20261105/kraken-validation-20261110/impact-order.log": "02a84e49fe45f5c6df36f1525ff4addb47beff482056c241bcfe3b174ee4e0e3",
+    "audits/mission-t5-20261105/kraken-validation-20261110/impact-time.log": "ea60c74f3c227453c4c2d87d4c565555f7d9f380ebb96adf4b864bc9dddad7ee",
+    "audits/mission-t5-20261105/kraken-validation-20261110/impact-trade.log": "6bfd564ef18ba281941b241963b013a952be587ebec93018bd2440584f07f71c",
+    "audits/mission-t5-20261105/kraken-validation-20261110/index.log": "defa6bcfad1980a75e5bc2e73097f141b8461179e796d1d8c2ad8fe94f575732",
+    "audits/mission-t5-20261105/kraken-validation-20261110/lint-node26.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "audits/mission-t5-20261105/kraken-validation-20261110/types-node26.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "audits/mission-t5-20261105/kraken-validation-20261110/protected-inputs.json": "cd9221e9b26aac558764ac991a18dd1011287faa4b1b939bb09a54119b4ab6d4",
+    "audits/mission-t5-20261105/kraken-validation-20261110/snapshot-manifest.json": "6fa5b060f5a32748827bcde7c10d9dee07c1de1fcfed0e4d9ac4842aecc26fcf",
+    "audits/mission-t5-20261105/kraken-validation-20261110/unchanged-execution.json": "d618d5723ae095d12db6d169dfb30433889b0bec53b5b9171da13cf6a121904c"
+  },
+  "notPublished": [
+    "snapshot/",
+    "private-registry/",
+    "guard-selftest/",
+    "regressions.txt"
+  ],
+  "note": "Native private database and local snapshot retained on disk, not part of commit. No automatic gate-check approval; direct command evidence only."
+}

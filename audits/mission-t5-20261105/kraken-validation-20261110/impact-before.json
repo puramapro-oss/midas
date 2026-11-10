@@ -1,0 +1,21 @@
+{
+  "head": "949b308243f3465f0319bd70a4cc9ed896826766",
+  "source_sha256": "1fbdcef8ed813a01a836405f2e0a79b1e10eb0f2938e24ec17f8d617e8c3c470",
+  "upstream": {
+    "normalizeOrder": [
+      "syncOrders"
+    ],
+    "normalizeTrade": [
+      "syncHistory"
+    ],
+    "assertTimestamp": [
+      "syncOrders",
+      "syncHistory",
+      "syncPositions"
+    ]
+  },
+  "tracked_references": "src/lib/brokers/README.md:79:`kraken/readonly-connector.ts` expose uniquement la connexion, la reconnexion,\nsrc/lib/brokers/kraken/readonly-connector.test.ts:4:import { KrakenReadonlyConnector, type KrakenReadonlyClient } from './readonly-connector.ts';\nsrc/lib/brokers/kraken/readonly-connector.test.ts:22:function connector(client: KrakenReadonlyClient, extra: ConstructorParameters<typeof KrakenReadonlyConnector>[1] = {}) {\nsrc/lib/brokers/kraken/readonly-connector.test.ts:23:  return new KrakenReadonlyConnector({ apiKey: 'synthetic-key', secret: 'synthetic-secret' }, {\nsrc/lib/brokers/kraken/readonly-connector.test.ts:123:  assert.throws(() => new KrakenReadonlyConnector({ apiKey: '', secret: '' }), BrokerValidationError);\nsrc/lib/brokers/kraken/readonly-connector.test.ts:125:  const reader = new KrakenReadonlyConnector({ apiKey: 'synthetic-key', secret: 'synthetic-secret' }, {\nsrc/lib/brokers/kraken/readonly-connector.ts:21:  KrakenReadonlyConnectorOptions,\nsrc/lib/brokers/kraken/readonly-connector.ts:34:  KrakenReadonlyConnectorOptions,\nsrc/lib/brokers/kraken/readonly-connector.ts:48:export class KrakenReadonlyConnector {\nsrc/lib/brokers/kraken/readonly-connector.ts:60:  private readonly clientFactory: NonNullable<KrakenReadonlyConnectorOptions['clientFactory']>;\nsrc/lib/brokers/kraken/readonly-connector.ts:64:    options: KrakenReadonlyConnectorOptions = {},\nsrc/lib/brokers/kraken/readonly-lifecycle.test.ts:4:import { KrakenReadonlyConnector, type KrakenReadonlyClient } from './readonly-connector.ts';\nsrc/lib/brokers/kraken/readonly-lifecycle.test.ts:20:  return new KrakenReadonlyConnector({ apiKey: 'synthetic', secret: 'synthetic' }, {\nsrc/lib/brokers/kraken/readonly-types.ts:105:export interface KrakenReadonlyConnectorOptions {\n",
+  "calls": "src/lib/brokers/kraken/readonly-connector.ts:118:    this.assertTimestamp(balance.timestamp, observedAt, 'balance');\nsrc/lib/brokers/kraken/readonly-connector.ts:133:    const rows = raw.map((order) => this.normalizeOrder(order, observedAt));\nsrc/lib/brokers/kraken/readonly-connector.ts:143:    const rows = raw.map((trade) => this.normalizeTrade(trade, observedAt));\nsrc/lib/brokers/kraken/readonly-connector.ts:255:  private normalizeOrder(order: KrakenOrder, observedAt: number): KrakenNormalizedOrder {\nsrc/lib/brokers/kraken/readonly-connector.ts:260:    this.assertTimestamp(order.timestamp, observedAt, 'order');\nsrc/lib/brokers/kraken/readonly-connector.ts:267:  private normalizeTrade(trade: KrakenTrade, observedAt: number): KrakenNormalizedTrade {\nsrc/lib/brokers/kraken/readonly-connector.ts:272:    this.assertTimestamp(trade.timestamp, observedAt, 'trade');\nsrc/lib/brokers/kraken/readonly-connector.ts:279:  private assertTimestamp(timestamp: number | undefined, observedAt: number, kind: string): void {\n",
+  "risk": "Financial read validation: bounded static surface; dynamic/external callers UNKNOWN. No execution API added.",
+  "index": "Historical private index unavailable; substitute requires explicit T1 validation."
+}
