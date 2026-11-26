@@ -19,7 +19,8 @@ test.describe('Security', () => {
     const response = await page.goto('/?id=1%27%20OR%201%3D1%20--');
     expect(response).not.toBeNull();
     expect(response!.status()).toBe(200);
-    await expect(page.locator('h1')).toHaveText('Comprendre les marchés crypto sans ordre réel ni conseil personnalisé.');
+    await expect(page.locator('h1')).toHaveText('Investir et trader');
+    await expect(page.getByText('Mode simulation · Les ordres en argent réel sont indisponibles.')).toBeVisible();
     // The landing does not query a database; this is not a SQL security proof.
   });
 

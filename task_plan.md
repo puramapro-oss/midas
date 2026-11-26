@@ -1,5 +1,39 @@
 # MIDAS — Task Plan
 
+## Réconciliation du 26 novembre 2026 — en cours
+
+- Responsable : agent `midas_dependances`, périmètre exclusif du candidat
+  `fix/midas-reconciliation-20261126-2c655a`.
+- Base : `fd5e69ff847bd952966804d9c2064d9895dfe10c`, branche de réparation déjà
+  qualifiée ; réutiliser les travaux existants des PR #34 et #35 sans reconstruire
+  leurs fonctionnalités ni l'installation des dépendances privées.
+- Validation : demande de Matiss du 26 novembre 2026 de corriger, tester et
+  terminer le code existant ; aucune activation d'ordre, de paiement ou de
+  publication n'est incluse.
+- Critères : préserver les deux lots, l'historique et les contrôles NIYAMA ;
+  composer les parcours publics, vérifier les assertions navigateur affectées,
+  les tests métier, le typage, le lint et le build avec les dépendances réelles.
+- État initial : PR #34 et #35 bloquées à `npm ci` ; installation privée et
+  qualification complètes déjà réussies sur la base de réparation le 24 novembre.
+- Composition : les sept commits existants des PR #34 et #35 sont repris ;
+  le seul conflit de contenu, dans `vercel.json`, conserve l'union des branches
+  désactivées et ajoute celle de ce candidat. Les cinq suites navigateur qui
+  attendaient l'ancien accueil vérifient désormais les parcours publics actuels,
+  les limites d'exécution et les redirections d'authentification exactes.
+- `PASS` local : installation des 683 dépendances verrouillées, bootstrap des
+  24 fichiers privés authentiques et rebuild sans identifiants de dépôt. Les
+  manifests et lockfiles n'ont pas changé ; SMARANA reste à `531cc653c81ffa3c99ab94667067f217deb5f944`.
+- `PASS` local : 199 tests unitaires, 31 tests d'acquisition privée, 55 contrats
+  statut/risque/tentatives de retrait, 21 contrats d'isolation/build, 5 contrôles
+  des dépendances réelles et 21 contrôles de quotas — 332 tests réussis au total.
+- `PASS` local : TypeScript complet sans émission, ESLint strict du périmètre,
+  NIYAMA, `git diff --check`, audit npm complet sans vulnérabilité signalée.
+- `NON TESTÉ` à ce commit : build complet avec les types de routes générés,
+  navigateur de l'application composée et infrastructure déployée. Leur
+  qualification isolée sur Hostinger est en cours de préparation ; aucune
+  publication ni exécution financière n'a eu lieu. Les résultats historiques
+  ci-dessous ne prouvent pas cette nouvelle composition.
+
 ## Goal
 Compléter MIDAS avec TOUTES les features du CLAUDE.md V3 ULTIMATE.
 
