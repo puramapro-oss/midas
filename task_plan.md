@@ -55,6 +55,16 @@
   de connexion exacts. Le test Lighthouse historique conserve maintenant le
   sandbox et vérifie les arguments du processus qu'il lance. Leur qualification
   navigateur au nouveau commit reste à exécuter.
+- Première campagne complète sur `f3b084b7` : 691 succès directs, 5 succès après
+  nouvelle tentative et 2 échecs (la même représentation Location sur les deux
+  navigateurs), 492 exclusions. Le journal fixture ne contient aucune sortie
+  imprévue ; les processus et le serveur sont arrêtés correctement.
+- Diagnostic des nouvelles tentatives : le noyau a refusé un fork dans notre
+  cgroup limité à 512 tâches ; le prochain essai utilise 1024 tâches, toujours
+  deux CPU, six Go de RAM, un worker, les mêmes délais et les mêmes sandbox.
+  L'autre attente provenait du vrai bandeau cookies interceptant S'inscrire :
+  la suite auth fixe maintenant une préférence anonyme persistée avant la
+  navigation, sans forcer le clic ; les contrats de choix réels restent actifs.
 - L'inventaire reste 698 scénarios actifs et 492 exclusions historiques dans
   25 fichiers (246 scénarios sur deux navigateurs), toutes explicitement liées
   aux anciennes specs pré-NIYAMA de production gelée. Aucun scénario ni contrôle
