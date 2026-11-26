@@ -1,6 +1,6 @@
 # MIDAS — Task Plan
 
-## Réconciliation du 26 novembre 2026 — en cours
+## Réconciliation du 26 novembre 2026 — qualifiée en isolement
 
 - Responsable : agent `midas_dependances`, périmètre exclusif du candidat
   `fix/midas-reconciliation-20261126-2c655a`.
@@ -54,7 +54,7 @@
   l'URL relative puis exige toujours le statut 307, l'origine et la destination
   de connexion exacts. Le test Lighthouse historique conserve maintenant le
   sandbox et vérifie les arguments du processus qu'il lance. Leur qualification
-  navigateur au nouveau commit reste à exécuter.
+  navigateur au commit `e44232a` est désormais réussie.
 - Première campagne complète sur `f3b084b7` : 691 succès directs, 5 succès après
   nouvelle tentative et 2 échecs (la même représentation Location sur les deux
   navigateurs), 492 exclusions. Le journal fixture ne contient aucune sortie
@@ -69,6 +69,21 @@
   25 fichiers (246 scénarios sur deux navigateurs), toutes explicitement liées
   aux anciennes specs pré-NIYAMA de production gelée. Aucun scénario ni contrôle
   financier n'est supprimé. Le build applicatif reste identique à `f3b084b7`.
+- `PASS` final sur `e44232a` : campagne complète de 698 scénarios actifs réussie
+  sans aucun échec ni nouvelle tentative, 492 exclusions historiques conservées
+  (10 min 41 s). Les 5 tests de compatibilité, dont Lighthouse avec le sandbox
+  conservé, et les 17 scénarios réels de composants de retrait en fixtures sont
+  également réussis. Aucun événement fixture inattendu ; nettoyage intégral.
+- Le service final est arrêté avec code zéro et source propre. Pic de 605 tâches
+  sur 1024 et 3 826 630 656 octets de mémoire sur six Gio ; aucun refus de fork
+  ni événement OOM. Le profil Chrome et le cache dynamique de l'hôte conservent
+  leurs SHA256 ; le Chrome temporaire ne subsiste pas dans le /opt de l'hôte.
+- Réception : `test-results/reconciliation/qualification-index.json`, inventaire
+  exact des exclusions et preuve d'identité du build. Archive des 46 preuves
+  Hostinger : `midas-final-evidence.tar.gz`, SHA256
+  `9dc4115dd0a2b2436f3b90ecb6d8a06f233ba0b322d2046494fc64c9fc05d305`.
+  Les 534 contrôles hors compatibilité, les 5 compatibilités et les 17 scénarios
+  de composants sont des ensembles distincts ; aucune réexécution n'est ajoutée.
 - `NON TESTÉ` : infrastructure déployée et fournisseurs réels. Aucune publication
   ni exécution financière n'a eu lieu. Les résultats historiques ci-dessous ne
   prouvent pas cette nouvelle composition.
