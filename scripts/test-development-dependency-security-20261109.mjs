@@ -67,8 +67,10 @@ test('Lighthouse and Puppeteer cooperate with a real local browser and an isolat
   const url = 'http://127.0.0.1:' + server.address().port + '/'
   const puppeteer = dependencyRequire('puppeteer-core')
   const browser = await puppeteer.launch({ executablePath, headless: true, timeout: 15000, protocolTimeout: 15000,
-    args: ['--no-sandbox', '--disable-dev-shm-usage', '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'] })
+    args: ['--disable-dev-shm-usage', '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'] })
   t.after(() => browser.close())
+  assert.equal(browser.process()?.spawnargs.some(argument => /^--no-sandbox(?:=|$)/.test(argument)), false,
+    'The compatibility check must preserve the installed browser sandbox')
   const page = await browser.newPage()
   await page.goto(url, { waitUntil: 'load', timeout: 10000 })
   await page.click('#action')

@@ -34,7 +34,9 @@ test.describe('Current public links and actual CTA navigation', () => {
           expect(response.status(), `${path} → ${href}`).toBe(307);
           const login = new URL('/login', baseURL);
           login.searchParams.set('next', destination.pathname);
-          expect(response.headers().location).toBe(login.href);
+          // Location may be relative after the isolated proxy forwards it.
+          // Resolving it must still yield the exact same-origin login target.
+          expect(new URL(response.headers().location, href).href).toBe(login.href);
           const loginResponse = await request.get(login.href, { maxRedirects: 0 });
           expect(loginResponse.status()).toBe(200);
           expect(loginResponse.headers()['content-type']).toContain('text/html');

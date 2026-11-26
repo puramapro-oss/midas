@@ -31,5 +31,5 @@ assert.equal(receipt.status, 'PASS');
 assert.equal(receipt.runtime.started, true);
 assert.equal(receipt.runtime.stopped, true, 'The private cluster must be stopped');
 assert.equal(receipt.runtime.removed, true, 'The private cluster must be removed');
-console.log(`PASS ${results.checks.length} native checks; no skips; private cluster stopped and removed`);
-console.log(`Evidence: ${evidence}`);
+process.stdout.write(`PASS ${results.checks.length} native checks; no skips; private cluster stopped and removed\n`);
+process.stdout.write(`Evidence: ${evidence}\n`);

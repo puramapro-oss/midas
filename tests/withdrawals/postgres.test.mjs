@@ -1,3 +1,4 @@
+/* eslint-disable max-lines -- Keep real concurrent database cases beside their shared fixture and cleanup helpers. */
 // Native PostgreSQL, isolated account fixtures only. Never a broker or Stripe call.
 import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
@@ -63,7 +64,7 @@ async function client(role='service_role') {
 // midas-withdraw-review/native-fragments.json. This file requires a fresh run;
 // historical PASS counts do not qualify the reconstruction.
 
-async function use(action, role='service_role') {
+async function withFixtureClient(action, role='service_role') {
   const c=await client(role);
   try { return await action(c); }
   finally { await c.end(); }
@@ -94,14 +95,14 @@ async function admit(a, amount=20, overrides={}, connection) {
   const args={user:a.user,key:a.key,amount,destination:a.destination,cap:100000,...overrides};
   const action=async(c)=>(await c.query('SELECT public.admit_connect_withdrawal($1,$2,$3,$4,$5) AS r',
     [args.user,args.key,args.amount,args.destination,args.cap])).rows[0].r;
-  return connection ? action(connection) : use(action);
+  return connection ? action(connection) : withFixtureClient(action);
 }
 async function reconcile(a, receipt, reversed=0, overrides={}, connection) {
   const args={user:a.user,id:receipt.id,transfer:'tr_'+receipt.id.replaceAll('-',''),destination:a.destination,
     amount:Number(receipt.amount_eur),currency:'eur',reversed,...overrides};
   const action=async(c)=>(await c.query('SELECT public.reconcile_connect_withdrawal($1,$2,$3,$4,$5,$6,$7) AS r',
     [args.user,args.id,args.transfer,args.destination,args.amount,args.currency,args.reversed])).rows[0].r;
-  return connection ? action(connection) : use(action);
+  return connection ? action(connection) : withFixtureClient(action);
 }
 async function legacy(a, {amount=20,proof=true,status='pending',marker=false}={}) {
   const id=randomUUID();
@@ -112,7 +113,7 @@ async function legacy(a, {amount=20,proof=true,status='pending',marker=false}={}
 }
 async function decide(id, action='rejected', actor=adminId, connection) {
   const run=async(c)=>(await c.query('SELECT midas.decide_wallet_withdrawal($1,$2,$3,$4) AS r',[actor,id,action,'fixture'])).rows[0].r;
-  return connection ? run(connection) : use(run);
+  return connection ? run(connection) : withFixtureClient(run);
 }
 async function expectNativeWait(waiterPid, blockerPid) {
   const deadline=Date.now()+5000;
@@ -255,7 +256,7 @@ test('ambiguous legacy Connect rows remain unmodified and require reconciliation
 });
 test('authenticated and anonymous roles cannot call monetary RPCs or forge legacy requests',async()=>{
   const a=await account(),r=await admit(a);
-  for(const role of ['authenticated','anon']) await use(async(c)=>{
+  for(const role of ['authenticated','anon']) await withFixtureClient(async(c)=>{
     await c.query("SELECT set_config('request.jwt.claim.sub',$1,false)",[a.user]);
     await assert.rejects(admit(a,20,{},c),/permission denied/);
     await assert.rejects(reconcile(a,r,5,{},c),/permission denied/);
@@ -313,7 +314,7 @@ test('processing a proven request does not refund and a contrary decision is ref
 
 test('old unbound debit/refund RPCs and direct Connect journal writes are denied to service clients',async()=>{
   const a=await account();
-  await use(async(c)=>{
+  await withFixtureClient(async(c)=>{
     for(const name of ['debit_wallet_for_withdrawal','credit_wallet_on_withdrawal_failure']){
       const permission=await admin.query("SELECT has_function_privilege('service_role',$1,'EXECUTE') AS allowed",[`public.${name}(uuid,numeric)`]);
       assert.equal(permission.rows[0].allowed,false);
@@ -382,7 +383,7 @@ async function walletAccount(initialBalance=100) {
 }
 async function walletAdmit(a,{id=a.key,amount=20,iban=fixtureIban}={},connection) {
   const action=async(c)=>(await c.query('SELECT midas.admit_wallet_withdrawal($1,$2,$3,$4) AS r',[a.user,id,amount,iban])).rows[0].r;
-  return connection?action(connection):use(action);
+  return connection?action(connection):withFixtureClient(action);
 }
 async function debitCount(id) {
   return (await admin.query("SELECT count(*)::int AS n FROM midas.wallet_transactions WHERE reference_id=$1 AND type='debit'",[id])).rows[0].n;
@@ -507,10 +508,10 @@ test('a silently suppressed IBAN refusal cannot claim to close its key',async()=
 });
 test('the new IBAN admission and internal receipt are restricted and direct service request writes are denied',async()=>{
   const a=await walletAccount();
-  for(const role of ['anon','authenticated']) await use(async(c)=>{
+  for(const role of ['anon','authenticated']) await withFixtureClient(async(c)=>{
     await assert.rejects(walletAdmit(a,{},c),/permission denied/);
   },role);
-  await use(async(c)=>{
+  await withFixtureClient(async(c)=>{
     await assert.rejects(c.query('SELECT midas.wallet_withdrawal_receipt(NULL::midas.withdrawal_requests,0,false)'),/permission denied/);
     await assert.rejects(c.query("INSERT INTO midas.withdrawal_requests(id,user_id,amount,iban) VALUES($1,$2,20,$3)",[a.key,a.user,fixtureIban]),/permission denied/);
     await assert.rejects(c.query("UPDATE midas.withdrawal_requests SET status='processed' WHERE user_id=$1",[a.user]),/permission denied/);
@@ -535,7 +536,7 @@ test('API roles cannot truncate withdrawal proofs or attach triggers or foreign 
     await admin.query(`CREATE TABLE public.fixture_reference_probe_${role}(reference_id uuid); ALTER TABLE public.fixture_reference_probe_${role} OWNER TO ${role}`);
   }
   try {
-    for(const role of ['anon','authenticated','service_role']) await use(async(c)=>{
+    for(const role of ['anon','authenticated','service_role']) await withFixtureClient(async(c)=>{
       for(const table of tables) {
         for(const privilege of ['TRUNCATE','TRIGGER','REFERENCES']) {
           assert.equal((await admin.query('SELECT has_table_privilege($1,$2,$3) AS allowed',[role,table,privilege])).rows[0].allowed,false);

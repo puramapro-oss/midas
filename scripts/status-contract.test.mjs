@@ -54,9 +54,9 @@ async function loadRoute(path, options = {}) {
     if (moduleCache.has(relative)) return moduleCache.get(relative)
     const url = new URL('../' + relative, import.meta.url)
     const code = stripTypeScriptTypes(await readFile(url, 'utf8'), { mode: 'strip' })
-    const module = new SourceTextModule(code, { context, identifier: url.href })
-    moduleCache.set(relative, module)
-    await module.link(async specifier => {
+    const loadedModule = new SourceTextModule(code, { context, identifier: url.href })
+    moduleCache.set(relative, loadedModule)
+    await loadedModule.link(async specifier => {
       if (specifier === '@/lib/cron-auth') return load('src/lib/cron-auth.ts')
       const exports = imports[specifier]
       assert.ok(exports, `Unexpected dependency (no real transport allowed): ${specifier}`)
@@ -64,7 +64,7 @@ async function loadRoute(path, options = {}) {
         for (const [key, value] of Object.entries(exports)) this.setExport(key, value)
       }, { context })
     })
-    return module
+    return loadedModule
   }
   const route = await load(path)
   await route.evaluate()

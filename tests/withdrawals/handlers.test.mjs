@@ -1,3 +1,4 @@
+/* eslint-disable max-lines -- Preserve the full handler failure matrix beside its common financial receipt fixture. */
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { createFixture, withdrawalBody, transferFor, USER, KEY, ACCOUNT, LEGACY_ID, IBAN } from './handler-fixture.mjs';

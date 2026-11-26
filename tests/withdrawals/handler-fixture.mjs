@@ -219,7 +219,7 @@ export function createFixture(options = {}) {
     const compiled = ts.transpileModule(source, { fileName: filename, compilerOptions: {
       module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, esModuleInterop: true,
     } });
-    const module = { exports: {} }; cache.set(relative, module);
+    const fixtureModule = { exports: {} }; cache.set(relative, fixtureModule);
     function dependency(name) {
       if (name === 'next/server') return { NextResponse: { json: (body, init) => Response.json(body, init) } };
       if (name === 'next/headers') return { cookies: async () => ({ getAll: () => [], set: () => {} }) };
@@ -245,8 +245,8 @@ export function createFixture(options = {}) {
       process: { env: { STRIPE_WEBHOOK_SECRET: 'whsec_local_fixture_only' } },
       fetch: () => { throw new Error('Network forbidden in withdrawal handler tests'); },
     }, { filename, timeout: 5000 });
-    run(dependency, module, module.exports);
-    return module.exports;
+    run(dependency, fixtureModule, fixtureModule.exports);
+    return fixtureModule.exports;
   }
 
   return { state, load,

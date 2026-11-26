@@ -1,3 +1,4 @@
+/* eslint-disable max-lines -- Keep dependent native database cases beside their shared fixture and cleanup evidence. */
 // Native PostgreSQL only. Every account, identity, observation and amount is
 // synthetic. Private loopback cluster, no broker and no external database.
 import assert from 'node:assert/strict';
@@ -24,7 +25,7 @@ async function check(name, action) {
   const at = Date.now();
   try { await action(); checks.push({ name, status: 'PASS', milliseconds: Date.now() - at }); }
   catch (error) { checks.push({ name, status: 'FAIL', error: error.message }); throw error; }
-  console.log(`PASS ${name}`);
+  process.stdout.write(`PASS ${name}\n`);
 }
 let metrics = {};
 try {

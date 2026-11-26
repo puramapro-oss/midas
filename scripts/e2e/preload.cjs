@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- Node loads this transport guard through --require before application modules. */
 'use strict';
 // Loaded only by the isolated test launcher. This is a test transport, not a
 // production endpoint override or a substitute for real provider qualification.

@@ -28,11 +28,40 @@
   des dépendances réelles et 21 contrôles de quotas — 332 tests réussis au total.
 - `PASS` local : TypeScript complet sans émission, ESLint strict du périmètre,
   NIYAMA, `git diff --check`, audit npm complet sans vulnérabilité signalée.
-- `NON TESTÉ` à ce commit : build complet avec les types de routes générés,
-  navigateur de l'application composée et infrastructure déployée. Leur
-  qualification isolée sur Hostinger est en cours de préparation ; aucune
-  publication ni exécution financière n'a eu lieu. Les résultats historiques
-  ci-dessous ne prouvent pas cette nouvelle composition.
+- `PASS` sur `f3b084b7` : build de production canonique dans un réseau privé
+  sans sortie, typage complet avec les routes générées, artefacts, démarrage,
+  CSP et quatre contrats HTTP réels. Le premier essai avait compilé puis échoué
+  au nettoyage des descendants ; le second, avec un init de conteneur standard,
+  réussit aussi le nettoyage. Les deux preuves sont conservées.
+- `PASS` complémentaire : 23 tests des vrais handlers de retrait, 5 contrôles
+  distincts des dépendances de sécurité, 74 tests paper, 25 contrats natifs de
+  risque partagé, 12 tests de concurrence PostgreSQL paper, 45 tests PostgreSQL
+  de retraits et 18 tests de durcissement Chrome. Les réexécutions ciblées ne
+  s'ajoutent pas à ces nombres. Les clusters privés sont arrêtés et supprimés.
+- Le premier lancement parallèle paper a produit 67 réussites et une sortie
+  de fichier de test non concluante ; le fichier isolé réussit 7 tests, puis
+  toute la suite séquencée réussit 74 tests sans exclusion. La première preuve
+  reste conservée ; aucune cause système non observée n'est déclarée certaine.
+- `PASS` : audit npm des deux runtimes de test supplémentaires, sans vulnérabilité
+  signalée. Le lint complet révèle puis corrige 18 erreurs et 3 avertissements
+  de scripts/fixtures, sans modification du code applicatif : noms locaux non
+  ambigus, sortie de diagnostic explicite et six exceptions de style locales
+  justifiées (CommonJS requis et longues matrices de qualification). Le lint
+  complet est désormais strictement vert ; les 81 tests affectés et les 45
+  tests de retraits PostgreSQL sont rejoués sans échec.
+- `PARTIEL` : la première campagne navigateur de `f3b084b7` révèle une attente
+  trop stricte de représentation du champ HTTP Location. La correction résout
+  l'URL relative puis exige toujours le statut 307, l'origine et la destination
+  de connexion exacts. Le test Lighthouse historique conserve maintenant le
+  sandbox et vérifie les arguments du processus qu'il lance. Leur qualification
+  navigateur au nouveau commit reste à exécuter.
+- L'inventaire reste 698 scénarios actifs et 492 exclusions historiques dans
+  25 fichiers (246 scénarios sur deux navigateurs), toutes explicitement liées
+  aux anciennes specs pré-NIYAMA de production gelée. Aucun scénario ni contrôle
+  financier n'est supprimé. Le build applicatif reste identique à `f3b084b7`.
+- `NON TESTÉ` : infrastructure déployée et fournisseurs réels. Aucune publication
+  ni exécution financière n'a eu lieu. Les résultats historiques ci-dessous ne
+  prouvent pas cette nouvelle composition.
 
 ## Goal
 Compléter MIDAS avec TOUTES les features du CLAUDE.md V3 ULTIMATE.

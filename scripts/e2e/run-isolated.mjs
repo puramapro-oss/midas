@@ -1,3 +1,4 @@
+/* eslint-disable max-lines -- Keep the qualification lifecycle and its cleanup guards together in one auditable launcher. */
 import assert from 'node:assert/strict';
 import { spawn, execFileSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
