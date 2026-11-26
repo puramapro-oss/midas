@@ -1,5 +1,36 @@
 # MIDAS — Task Plan
 
+## Complément polices du 26 novembre 2026 — PASS en isolement
+
+- Responsable : agent `continuite_technique`, reprise exclusive du candidat
+  `fix/midas-reconciliation-20261126-2c655a` à partir de `1cefe096`.
+- Contre-preuve : les neuf assets WOFF2 historiques du build et les neuf assets
+  de développement correspondent aux octets verrouillés. Les journaux prouvent
+  Next 16.4.5 avec Turbopack ; le helper de mock Webpack qui renvoie une URL texte
+  n'est pas le pipeline qualifié. Aucun résultat antérieur n'est invalidé par
+  cette hypothèse non reproduite sur les artefacts conservés.
+- Périmètre : rendre le contrôle direct des assets Next, de leurs réponses HTTP
+  et de leur décodage obligatoire ; démontrer le refus des octets d'une URL texte.
+  Le mapping Turbopack, les polices, CSS, lockfiles, sources produit et assertions
+  navigateur restent identiques. Aucune publication ni opération financière.
+- Preuves séparées : `test-results/reconciliation-font-assets-20261126-2c655a/`.
+- `PASS` : 22 contrats ciblés, soit 21 contrôles existants rejoués et un seul
+  nouveau contrôle négatif. Le cas négatif est intégré au fichier de tests
+  production déjà exécuté par le gate existant ; les répétitions ne sont pas
+  ajoutées aux 534 contrôles antérieurs ni aux cinq tests de compatibilité.
+- `PASS` : les neuf vrais assets `/_next/static/media/` sont servis par le
+  Next de production conservé, vérifiés octet par octet puis décodés par Chrome
+  avec sandbox. Les quinze combinaisons de famille et de graisse de la page
+  réelle chargent. Les neuf assets dev ont exactement les mêmes URL et octets.
+- `PASS` : source, build, mapping et fichiers système contrôlés inchangés ; aucun
+  événement réseau imprévu, aucun processus restant, unité de recette arrêtée.
+  Le nouveau banc conserve CPU 200 %, 6 Gio, 1024 tâches, réseau privé, sources
+  en lecture seule, identité 61026 sans capabilities et no-new-privileges.
+- Lint strict ciblé et diff-check réussis ; contre-revue indépendante sans
+  défaut concret. Les 698 PASS historiques sur `e44232a` restent reçus par identité
+  des sources, des assets et des conditions de rendu ; ils ne sont pas déclarés
+  réexécutés. Aucun rebuild ni installation supplémentaire n'était nécessaire.
+
 ## Réconciliation du 26 novembre 2026 — qualifiée en isolement
 
 - Responsable : agent `midas_dependances`, périmètre exclusif du candidat

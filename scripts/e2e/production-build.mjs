@@ -7,6 +7,7 @@ import path from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import fixtures from './fixtures.cjs';
 import { loadPreparedFonts, assertFontRuntime } from './prepare-fonts.mjs';
+import { assertEmittedFontAssets, verifyServedFontAssets } from './font-assets.mjs';
 
 const { ORIGIN, ANON_KEY, SERVICE_KEY, REDIS_KEY, createFixtureServer } = fixtures;
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -212,6 +213,7 @@ export async function runProductionQualification({ root, fontDirectory, temporar
     await run('build', 'npm', ['run', 'build'], 600000);
     result.phase = 'artifacts';
     result.output = assertProductionOutput(root);
+    result.fontAssets = assertEmittedFontAssets(path.join(root, '.next/static/media'), manifest);
     assert.deepEqual(Object.fromEntries(inputNames.map(name => [name, hash(readFileSync(path.join(root, name)))])), result.inputs,
       'Build must not change canonical config, manifests or dependency locks');
     result.network = assertProductionJournal(journal);
@@ -243,6 +245,7 @@ export async function runProductionQualification({ root, fontDirectory, temporar
     result.stages.start = { status: 'PASS', readinessStatus: 200, productionCsp: true };
     result.phase = 'smoke';
     result.stages.smoke = { status: 'PASS', gates: await verifyHttpGates() };
+    result.servedFontAssets = await verifyServedFontAssets(result.fontAssets);
     result.network = assertProductionJournal(journal);
     assert.equal(interrupted, null, 'Production qualification was interrupted');
     assert.equal(next.child.exitCode, null, 'Production server exited during smoke verification');

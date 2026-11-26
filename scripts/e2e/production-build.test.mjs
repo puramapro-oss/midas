@@ -7,6 +7,7 @@ import path from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { assertProductionInputs, productionEnvironment, executeStage,
   assertProductionOutput, assertProductionJournal } from './production-build.mjs';
+import { assertEmittedFontAssets } from './font-assets.mjs';
 
 async function owned(run) {
   const root = mkdtempSync(path.join(tmpdir(), 'midas-build-contract-'));
@@ -177,6 +178,26 @@ test('cancellation cleans up a SIGTERM-resistant child before its long stage tim
     assert.throws(() => process.kill(pid, 0), { code: 'ESRCH' });
     assert.equal(children.size, 0);
   });
+});
+
+test('font output gate rejects HTTP URL bytes returned by the actual Next Webpack mock helper', async () => {
+  const directory = mkdtempSync(path.join(tmpdir(), 'midas-font-output-negative-'));
+  const previous = process.env.NEXT_FONT_GOOGLE_MOCKED_RESPONSES;
+  try {
+    process.env.NEXT_FONT_GOOGLE_MOCKED_RESPONSES = 'synthetic-font-helper-no-network';
+    const require = createRequire(import.meta.url);
+    const { fetchFontFile } = require('next/dist/compiled/@next/font/dist/google/fetch-font-file');
+    const lock = JSON.parse(readFileSync(new URL('./fonts.lock.json', import.meta.url), 'utf8'));
+    const url = 'http://127.0.0.1:3000/__e2e/fonts/' + lock.fonts[0].sha256 + '.woff2';
+    const bytes = await fetchFontFile(url, false);
+    assert.equal(bytes.toString(), url, 'This regression concerns the Webpack mock helper, not the Turbopack build');
+    writeFileSync(path.join(directory, 'url-text.woff2'), bytes);
+    assert.throws(() => assertEmittedFontAssets(directory, { files: lock.fonts }), /not WOFF2/);
+  } finally {
+    if (previous === undefined) delete process.env.NEXT_FONT_GOOGLE_MOCKED_RESPONSES;
+    else process.env.NEXT_FONT_GOOGLE_MOCKED_RESPONSES = previous;
+    rmSync(directory, { recursive: true, force: true });
+  }
 });
 
 test('provider or application failure remains fatal even if the command otherwise succeeded', async () => {
