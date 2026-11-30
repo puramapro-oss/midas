@@ -102,3 +102,51 @@ test('smart-entry: deterministic (same candles → same signal)', async () => {
   assert.equal(signal1.confidence, signal2.confidence);
   assert.equal(signal1.entry_price, signal2.entry_price);
 });
+
+// Test-only indicator seams keep every non-Trend factor neutral. The real public
+// analyze/evaluateConfluence/Trend path and its weights/thresholds are unchanged.
+class IsolatedTrendStrategy extends SmartEntryStrategy {
+  protected override calculateEMA(): number[] { return [100]; }
+  protected override calculateRSI(): number { return 50; }
+  protected override calculateBollingerBands() { return { upper: 110, middle: 100, lower: 90 }; }
+  protected override findSwingHigh(): number { return 120; }
+  protected override findSwingLow(): number { return 80; }
+}
+
+function trendCandles(highStep: (index: number) => number, lowStep = highStep, count = 60): Candle[] {
+  return Array.from({ length: count }, (_, i) => ({
+    timestamp: 1_700_000_000_000 + i * 60_000,
+    open: 100, close: 100, high: 110 + highStep(i) * 0.01,
+    low: 90 + lowStep(i) * 0.01, volume: 100,
+  }));
+}
+
+const equal = () => 0;
+const rising = (i: number) => i;
+const falling = (i: number) => -i;
+const risingWithTies = (i: number) => Math.floor(i / 4);
+const fallingWithTies = (i: number) => -Math.floor(i / 4);
+const balancedWithTies = (i: number) => i >= 51 && i <= 57 ? 1 : 0;
+
+for (const { name, candles, score, bullish, bearish } of [
+  { name: 'flat swings are neutral', candles: trendCandles(equal), score: 0, bullish: 0, bearish: 0 },
+  { name: 'strict higher swings stay bullish', candles: trendCandles(rising), score: 6, bullish: 1, bearish: 0 },
+  { name: 'strict lower swings stay bearish', candles: trendCandles(falling), score: -6, bullish: 0, bearish: 1 },
+  { name: 'ties do not reverse higher swings', candles: trendCandles(risingWithTies), score: 6, bullish: 1, bearish: 0 },
+  { name: 'ties preserve lower swings', candles: trendCandles(fallingWithTies), score: -6, bullish: 0, bearish: 1 },
+  { name: 'equal highs do not cancel higher lows', candles: trendCandles(equal, rising), score: 6, bullish: 1, bearish: 0 },
+  { name: 'equal lows do not cancel lower highs', candles: trendCandles(falling, equal), score: -6, bullish: 0, bearish: 1 },
+  { name: 'balanced swings and ties stay neutral', candles: trendCandles(balancedWithTies), score: 0, bullish: 0, bearish: 0 },
+  { name: '19 candles retain the Trend history guard', candles: trendCandles(rising, rising, 19), score: 0, bullish: 0, bearish: 0 },
+  { name: '20 candles enable Trend comparisons', candles: trendCandles(rising, rising, 20), score: 6, bullish: 1, bearish: 0 },
+]) {
+  test(`smart-entry: isolated Trend ${name}`, async () => {
+    const signal = await new IsolatedTrendStrategy(defaultConfig).analyze(candles, {});
+    assert.equal(signal.action, 'hold'); // Trend alone must never authorize an entry.
+    assert.equal(signal.entry_price, 100);
+    assert.equal(signal.stop_loss, 0);
+    assert.equal(signal.take_profit, 0);
+    assert.ok(signal.reasoning.includes(`Score: ${score}/100`), signal.reasoning);
+    assert.ok(signal.reasoning.includes(`Bullish: ${bullish}, Bearish: ${bearish}, Neutral: ${7 - bullish - bearish}.`), signal.reasoning);
+  });
+}

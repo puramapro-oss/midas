@@ -330,9 +330,9 @@ export class SmartEntryStrategy extends BaseStrategy {
       if (!curr || !prev) continue;
 
       if (curr.high > prev.high) higherHighs++;
-      else lowerHighs++;
+      else if (curr.high < prev.high) lowerHighs++;
       if (curr.low > prev.low) higherLows++;
-      else lowerLows++;
+      else if (curr.low < prev.low) lowerLows++;
     }
 
     const bullishScore = higherHighs + higherLows;
