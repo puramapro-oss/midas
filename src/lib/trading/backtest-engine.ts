@@ -14,6 +14,8 @@ import type {
 import type { BaseStrategy, StrategySignal } from './strategies/base-strategy';
 import {
   type ActivePosition,
+  type BacktestResearchRiskContext,
+  validBacktestRiskContext,
   type PositionState,
   openTrade,
   checkPositionClose,
@@ -38,8 +40,12 @@ interface BacktestState extends PositionState {
 export async function runBacktest(
   config: BacktestConfig,
   candles: Candle[],
-  strategy: BaseStrategy
+  strategy: BaseStrategy,
+  riskContext?: BacktestResearchRiskContext
 ): Promise<BacktestResult> {
+  config = { ...config, custom_params: { ...config.custom_params } };
+  const researchRisk = riskContext === undefined ? undefined : structuredClone(riskContext);
+  if (!validBacktestRiskContext(researchRisk, config)) throw new Error('Invalid or unsupported NET research risk context');
   const step = CANDLE_INTERVAL_MS[config.timeframe as CandleInterval];
   if (!step || !Number.isFinite(config.initial_capital) || config.initial_capital <= 0 ||
       !Number.isFinite(config.fee_rate) || config.fee_rate < 0 || config.fee_rate >= 1 ||
@@ -79,6 +85,8 @@ export async function runBacktest(
 
   // Equity observations are at candle CLOSE, with a starting value at the first open.
   for (const candle of candles.slice(0, warmupPeriod)) state.equityCurve.push({ timestamp: candle.timestamp + step, value: state.capital });
+  const plannedStops: Array<{ entry_date: string; side: 'buy' | 'sell'; quantity: number;
+    planned_net_loss: number; risk_budget: number }> = [];
   let pendingSignal: StrategySignal | null = null;
   let lastDcaIndex: number | undefined;
   for (let i = warmupPeriod; i < candles.length; i++) {
@@ -90,7 +98,14 @@ export async function runBacktest(
     // A signal calculated from a completed candle becomes executable only on
     // the following opening, whose price was not known when it was calculated.
     if (!state.position && pendingSignal) {
-      openTrade(state, pendingSignal, { ...currentCandle, close: currentCandle.open }, config);
+      openTrade(state, pendingSignal, { ...currentCandle, close: currentCandle.open }, config, researchRisk);
+      if (state.position && researchRisk) {
+        const pos = state.position as NonNullable<PositionState['position']>;
+        const exit = pos.stopLoss * (1 + config.slippage_pct / 100 * (pos.side === 'buy' ? -1 : 1));
+        plannedStops.push({ entry_date: pos.entryDate, side: pos.side, quantity: pos.quantity,
+          planned_net_loss: Math.abs(pos.entryPrice - exit) * pos.quantity + pos.entryFee + pos.quantity * exit * config.fee_rate,
+          risk_budget: (state.capital + pos.entryFee) * researchRisk.risk_per_trade_pct / 100 });
+      }
       if (state.position && config.strategy === 'dca') lastDcaIndex = i;
     }
     pendingSignal = null;
@@ -151,7 +166,13 @@ export async function runBacktest(
   };
 
   return {
-    config,
+    config: { ...config, custom_params: { ...config.custom_params,
+      research_risk_status: researchRisk === undefined ? 'NOT_NET_QUALIFIED' : 'MODELED_NET_STOP_ONLY',
+      // Full provenance must also be pinned in the operator's result manifest.
+      research_risk_context: researchRisk === undefined ? null : structuredClone(researchRisk),
+      research_planned_stops: plannedStops,
+      research_gap_risk: 'REALIZED_GAP_LOSS_MAY_EXCEED_PLANNED_STOP_BUDGET',
+    } },
     summary: buildSummary(state.trades, metrics, state.equityCurve, step),
     trades: state.trades,
     equity_curve: state.equityCurve,

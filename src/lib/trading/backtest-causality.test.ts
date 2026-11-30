@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { runBacktest } from './backtest-engine.ts';
+import type { BacktestResearchRiskContext } from './backtest-position.ts';
 import { buildMonthlyReturns } from './backtest-stats.ts';
 import type { BaseStrategy } from './strategies/base-strategy';
 import type { BacktestConfig, BacktestTrade } from '@/types/trading';
@@ -81,4 +82,81 @@ test('monthly grouping uses UTC closing instant and becomes undefined after exha
   const trades = [{ exit_date: '2026-02-01T00:30:00+01:00', pnl: -100 }, { exit_date: '2026-02-02T00:00:00Z', pnl: 10 }] as BacktestTrade[];
   const returns = buildMonthlyReturns(trades, 100);
   assert.equal(returns[0].month, '2026-01'); assert.equal(returns[0].pnl_pct, -100); assert.equal(returns[1].pnl_pct, null);
+});
+
+function netContext(): BacktestResearchRiskContext {
+  return { model: 'base_quote_research', symbol: config.symbol, risk_per_trade_pct: 1,
+    holding_period_ms: 3600000, min_notional: 0,
+    costs: { fee_rate: 0, commission_per_trade: 1, spread_bps: 0, slippage_bps: 0,
+      liquidity_impact_bps: 0, funding_bps_per_period: 0, funding_period_ms: 3600000 },
+    execution_constraints: { min_quantity: 1, quantity_step: 1, price_tick: 0.01 },
+    units: { base: 'BTC', quote: 'USDT', capital_currency: 'USDT', commission_currency: 'USDT', quantity: 'base', price: 'quote_per_base' },
+    provenance: { kind: 'synthetic', costs: 'explicit fixture costs', units: 'synthetic base/quote',
+      constraints: 'integer fixture lot', slippage: 'explicit zero config slippage' } };
+}
+function netCandles(length = 52) {
+  return Array.from({ length }, (_, i) => ({ timestamp: 1700000000000 + i * 3600000,
+    open: 100, high: 100.5, low: 99.5, close: 100, volume: 100 }));
+}
+function sideStrategy(side: 'buy' | 'sell'): BaseStrategy {
+  return { analyze: async () => ({ action: side, confidence: 1, entry_price: 100,
+    stop_loss: side === 'buy' ? 99 : 101, take_profit: side === 'buy' ? 104 : 96, reasoning: 'synthetic integration' }) } as unknown as BaseStrategy;
+}
+for (const side of ['buy', 'sell'] as const) {
+  test(`NET engine ${side}: next-open 99-unit actual stop before target, no gross fallback`, async () => {
+    const cfg = { ...config, stop_loss_pct: 1, take_profit_pct: 1, fee_rate: 0 };
+    const candles = netCandles(); candles[51] = { ...candles[51], high: 102, low: 98 };
+    const result = await runBacktest(cfg, candles, sideStrategy(side), netContext());
+    assert.equal(result.trades.length, 1); const trade = result.trades[0];
+    assert.equal(trade.side, side); assert.equal(trade.quantity, 99); assert.equal(trade.exit_reason, 'stop_loss');
+    assert.equal(trade.entry_date, new Date(candles[51].timestamp).toISOString());
+    assert.equal(trade.exit_date, new Date(candles[51].timestamp + 3600000).toISOString());
+    assert.equal(trade.pnl, -100); assert.equal(trade.fees, 1);
+    assert.equal(result.summary.total_pnl, -100); assert.equal(result.summary.total_fees, 1);
+    assert.equal(result.equity_curve.at(-1)!.value, 9900); assert.equal(result.summary.max_drawdown, 100);
+    assert.equal(result.config.custom_params.research_risk_status, 'MODELED_NET_STOP_ONLY');
+    assert.deepEqual(result.config.custom_params.research_risk_context, netContext());
+  });
+  test(`NET engine ${side}: adverse gap is actual loss, never clipped to planned stop budget`, async () => {
+    const cfg = { ...config, stop_loss_pct: 1, fee_rate: 0 };
+    const candles = netCandles(53); const gap = side === 'buy' ? 95 : 105;
+    candles[52] = { ...candles[52], open: gap, close: gap, high: gap + 0.5, low: gap - 0.5 };
+    const result = await runBacktest(cfg, candles, sideStrategy(side), netContext());
+    assert.equal(result.trades.length, 1); const trade = result.trades[0];
+    assert.equal(trade.quantity, 99); assert.equal(trade.entry_price, 100); assert.equal(trade.exit_price, gap);
+    assert.equal(trade.pnl, -496); assert.equal(trade.fees, 1);
+    assert.deepEqual(result.config.custom_params.research_planned_stops, [{ entry_date: trade.entry_date,
+      side, quantity: 99, planned_net_loss: 100, risk_budget: 100 }]);
+    assert.equal(result.equity_curve.at(-1)!.value, 9504); assert.equal(result.summary.max_drawdown, 496);
+    assert.equal(result.config.custom_params.research_gap_risk, 'REALIZED_GAP_LOSS_MAY_EXCEED_PLANNED_STOP_BUDGET');
+  });
+}
+
+test('engine validates NET context before analysis even when no strategy trade would occur', async () => {
+  const cfg = { ...config, fee_rate: 0 }; const ctx = netContext(); let calls = 0;
+  const hold = { analyze: async () => { calls++; return { action: 'hold', confidence: 1 }; } } as unknown as BaseStrategy;
+  const invalid = [null, { ...ctx, risk_per_trade_pct: 1.01 }, { ...ctx, symbol: 'OTHER' },
+    { ...ctx, costs: { ...ctx.costs, spread_bps: 1 } }, { ...ctx, costs: { ...ctx.costs, slippage_bps: 1 } },
+    { ...ctx, costs: { ...ctx.costs, liquidity_impact_bps: 1 } }, { ...ctx, costs: { ...ctx.costs, funding_bps_per_period: 1 } },
+    { ...ctx, costs: { ...ctx.costs, commission_per_trade: undefined } }, { ...ctx, costs: { ...ctx.costs, fee_rate: 0.001 } },
+    { ...ctx, units: { ...ctx.units, commission_currency: 'EUR' } }, { ...ctx, provenance: { ...ctx.provenance, constraints: '' } }];
+  for (const value of invalid) {
+    await assert.rejects(runBacktest(cfg, netCandles(), hold, value as BacktestResearchRiskContext), /NET research risk context/);
+  }
+  assert.equal(calls, 0);
+  const valid = await runBacktest(cfg, netCandles(), hold, ctx);
+  assert.equal(valid.trades.length, 0); assert.equal(calls, 1); // Coverage only, never performance qualification.
+  const legacy = await runBacktest(cfg, netCandles(), hold);
+  assert.equal(legacy.config.custom_params.research_risk_status, 'NOT_NET_QUALIFIED');
+});
+
+test('engine snapshots the NET context before awaiting strategy code', async () => {
+  const cfg = { ...config, fee_rate: 0, stop_loss_pct: 1 }; const ctx = netContext();
+  const candles = netCandles(); candles[51] = { ...candles[51], low: 98 };
+  const mutating = { analyze: async () => { ctx.risk_per_trade_pct = 100; ctx.costs.commission_per_trade = 0;
+    return { action: 'buy', confidence: 1, entry_price: 100, stop_loss: 99, take_profit: 104, reasoning: 'mutation fixture' };
+  } } as unknown as BaseStrategy;
+  const result = await runBacktest(cfg, candles, mutating, ctx);
+  assert.equal(result.trades.length, 1); assert.equal(result.trades[0].quantity, 99); assert.equal(result.trades[0].pnl, -100);
+  assert.equal((result.config.custom_params.research_risk_context as BacktestResearchRiskContext).risk_per_trade_pct, 1);
 });
