@@ -1,61 +1,15 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { buildStrategyValidationReport } from './strategy-validation.ts';
+import { buildStrategyValidationReport, calculateCostAdjustedPnl } from './strategy-validation.ts';
 import {
-  arbitrateSignals,
-  buildChronologicalResearchStudy,
-  buildSignalCandidates,
-  calculateResearchPositionSize,
-  computeResearchIndicators,
-  evaluateMarketFilter,
-  resolveResearchExit,
-  selectDiversifiedSignals,
-  type ChronologicalResearchConfig,
-  type MarketResearchSeries,
-  type StrategyParameterSet,
+  arbitrateSignals, buildChronologicalResearchStudy, buildSignalCandidates,
+  calculateResearchPositionSize, computeResearchIndicators, evaluateMarketFilter,
+  resolveResearchExit, selectDiversifiedSignals,
 } from './strategy-research.ts';
+import { HOUR, START, conservative, market, config, netSizingFixture, netStopRun, netStopWitness, netTickSizingCase }
+  from './strategy-research-test-fixtures.ts';
 import { selectWalkForwardParameter } from './strategy-research-validation.ts';
-
-const HOUR = 3_600_000;
-const START = Date.parse('2025-01-01T00:00:00Z');
-
-const conservative: StrategyParameterSet = { id: 'balanced-12-30', fast_period: 12, slow_period: 30,
-  rsi_period: 14, atr_period: 14, zscore_period: 20, zscore_entry: 1.1, trend_weight: 0.65, reversion_weight: 0.35 };
-const responsive: StrategyParameterSet = { ...conservative, id: 'responsive-8-24', fast_period: 8, slow_period: 24,
-  zscore_period: 16, zscore_entry: 0.9, trend_weight: 0.55, reversion_weight: 0.45 };
-
-function market(name: string, phase: number, direction = 1): MarketResearchSeries {
-  const candles = Array.from({ length: 270 }, (_, index) => {
-    const trend = direction * index * 0.045;
-    const cycle = Math.sin(index / 5 + phase) * 3.8 + Math.sin(index / 17 + phase) * 2;
-    const close = 100 + trend + cycle;
-    const previous = index === 0 ? close : 100 + direction * (index - 1) * 0.045 + Math.sin((index - 1) / 5 + phase) * 3.8 + Math.sin((index - 1) / 17 + phase) * 2;
-    const open = previous + Math.sin(index * 1.7 + phase) * 0.25;
-    return { timestamp: START + index * HOUR, open, close, high: Math.max(open, close) + 0.8,
-      low: Math.min(open, close) - 0.8, volume: 20_000 + index * 10 };
-  });
-  return { market: name, assumed_spread_bps: name.startsWith('BTC') ? 3 : 5, data_delay_bars: 0,
-    execution_constraints: { min_quantity: 0.001, quantity_step: 0.001, price_tick: 0.01 },
-    universe: { selection: 'point_in_time', snapshot_at: START - HOUR, membership_start: START - HOUR,
-      membership_end: null }, candles };
-}
-
-function config(): ChronologicalResearchConfig {
-  return { schema_version: 1, seed: 20261020, created_at: '2026-10-20T18:30:00.000Z', phase: 'validation', timeframe: '1h',
-    initial_capital: 10_000, in_sample_fraction: 0.6, embargo_bars: 2, additional_execution_latency_bars: 0,
-    max_data_delay_bars: 0, walk_forward_train_bars: 100,
-    walk_forward_test_bars: 30, max_walk_forward_windows: 4, parameters: [conservative, responsive],
-    market_filter: { volume_lookback: 20, min_average_quote_volume: 500_000, max_spread_bps: 12, max_volatility_pct: 5 },
-    sizing: { risk_per_trade_pct: 0.5, atr_stop_multiple: 2, atr_take_profit_multiple: 3, max_market_allocation_pct: 20,
-      max_gross_exposure_pct: 30, min_notional: 25 },
-    diversification: { correlation_lookback: 30, max_absolute_correlation: 0.85, max_simultaneous_markets: 2, minimum_consensus: 0.2 },
-    opportunity_frequency: { min_bars_between_entries: 3, max_entries_per_1000_bars: 400 },
-    costs: { fee_rate: 0.001, commission_per_trade: 0.1, spread_bps: 4, slippage_bps: 3, liquidity_impact_bps: 2,
-      funding_bps_per_period: 1, funding_period_ms: 8 * HOUR },
-    stress_scenarios: [{ id: 'flash-crash', cost_multiplier: 4, pnl_shock_pct: 55, liquidity_impact_multiplier: 10 }],
-    max_runs: 40 };
-}
 
 test('indicators, filters, arbitration and sizing are finite and bounded', () => {
   const candles = market('BTC/USDT', 0).candles.slice(0, 80);
@@ -79,12 +33,83 @@ test('indicators, filters, arbitration and sizing are finite and bounded', () =>
     { source: 'mean_reversion', direction: 'sell', confidence: 0.5, weight: 1 },
   ], 0.2).direction, 'hold');
 
-  const quantity = calculateResearchPositionSize(10_000, 100, 2, config().sizing, 2);
+  const context = { costs: config().costs, direction: 'buy' as const, holding_period_ms: HOUR, stop_reference_price: 100 };
+  const quantity = calculateResearchPositionSize(10_000, 100, 2, config().sizing, 2,
+    market('BTC/USDT', 0).execution_constraints, context);
   assert.ok(quantity > 0);
   assert.ok(quantity * 100 <= 1_500 + 1e-8, 'portfolio gross exposure is divided across simultaneous markets');
   const stepped = calculateResearchPositionSize(10_000, 100, 2, config().sizing, 2,
-    { min_quantity: 0.01, quantity_step: 0.01, price_tick: 0.01 });
+    { min_quantity: 0.01, quantity_step: 0.01, price_tick: 0.01 }, context);
+  assert.ok(stepped > 0);
   assert.ok(Math.abs(stepped / 0.01 - Math.round(stepped / 0.01)) < 1e-9);
+});
+
+test('net sizing rejects the 1.01 percent oracle and keeps the downstream cost convention', () => {
+  const { sizing, constraints, costs, context } = netSizingFixture();
+  const quantity = calculateResearchPositionSize(10_000, 100, 1, sizing, 1, constraints, context);
+  assert.equal(quantity, 99);
+  assert.equal(calculateResearchPositionSize(10_000, 100, 1, { ...sizing, risk_per_trade_pct: 2 }, 1,
+    constraints, context), 99, 'configured gross risk cannot relax the one percent net ceiling');
+  assert.equal(calculateResearchPositionSize(10_000, 100, 1, { ...sizing, risk_per_trade_pct: 0.5 }, 1,
+    constraints, context), 49, 'a stricter configured risk remains binding');
+
+  const run = netStopRun(quantity);
+  assert.equal(calculateCostAdjustedPnl(run, costs), -100);
+  assert.equal(calculateCostAdjustedPnl({ ...run, result: { ...run.result,
+    trades: [{ ...run.result.trades[0]!, quantity: 100, pnl: -100 }] } }, costs), -101,
+  'positive control reproduces the original gross sizing defect');
+
+  for (const direction of ['buy', 'sell'] as const) {
+    for (const priceTick of [0.01, 0.25]) {
+      const { open, entryPrice, exitPrice, expensiveCosts, qty } = netTickSizingCase(direction, priceTick);
+      assert.ok(qty > 0);
+      assert.ok(Math.abs(qty / 0.1 - Math.round(qty / 0.1)) < 1e-9);
+      const pnl = Number(((direction === 'buy' ? exitPrice - entryPrice : entryPrice - exitPrice) * qty).toFixed(10));
+      const stopRun = { ...run, result: { ...run.result, trades: [{ ...run.result.trades[0]!,
+        side: direction, entry_price: entryPrice, exit_price: exitPrice, quantity: qty, pnl,
+        exit_date: new Date(START + 2 * HOUR).toISOString() }] } };
+      assert.ok(calculateCostAdjustedPnl(stopRun, expensiveCosts) >= -100,
+        `${direction}/${priceTick}: rounded stop plus all explicit costs must fit the net budget`);
+      const longer = calculateResearchPositionSize(10_000, entryPrice, 1, sizing, 1,
+        { ...constraints, quantity_step: 0.1, min_quantity: 0.1, price_tick: priceTick },
+        { costs: expensiveCosts, direction, holding_period_ms: 24 * HOUR, stop_reference_price: open });
+      assert.ok(longer > 0 && longer <= qty, 'longer funding duration never increases size');
+    }
+  }
+});
+
+test('net sizing refuses unknown costs, invalid units, exhausted budgets and impossible lots', () => {
+  const { sizing, constraints, context: oracleContext } = netSizingFixture();
+  const context = { ...oracleContext, costs: config().costs };
+  assert.equal(calculateResearchPositionSize(10_000, 100, 1, sizing, 1, constraints), 0);
+  assert.equal(calculateResearchPositionSize(10_000, 100, 1, sizing, 1, undefined, context), 0);
+  for (const key of ['fee_rate', 'commission_per_trade', 'spread_bps', 'slippage_bps',
+    'liquidity_impact_bps', 'funding_bps_per_period', 'funding_period_ms'] as const) {
+    for (const invalid of [Number.NaN, Number.POSITIVE_INFINITY, -1]) {
+      assert.equal(calculateResearchPositionSize(10_000, 100, 1, sizing, 1, constraints,
+        { ...context, costs: { ...context.costs, [key]: invalid } }), 0, `${key}/${invalid}`);
+    }
+  }
+  assert.equal(calculateResearchPositionSize(10_000, 100, 1, sizing, 1, constraints,
+    { ...context, costs: { ...context.costs, commission_per_trade: 100 } }), 0);
+  for (const key of ['min_quantity', 'quantity_step', 'price_tick'] as const) {
+    for (const invalid of [0, -1, Number.NaN]) {
+      assert.equal(calculateResearchPositionSize(10_000, 100, 1, sizing, 1,
+        { ...constraints, [key]: invalid }, context), 0);
+    }
+  }
+  assert.equal(calculateResearchPositionSize(10_000, 100, 1, sizing, 1,
+    { ...constraints, quantity_step: 1e-11 }, context), 0, 'unsupported precision is refused');
+  assert.equal(calculateResearchPositionSize(10_000, 100, 1, sizing, 1,
+    { ...constraints, min_quantity: 1000 }, context), 0);
+  assert.equal(calculateResearchPositionSize(10_000, 100, 1, sizing, 0, constraints, context), 0);
+  assert.equal(calculateResearchPositionSize(10_000, 100, 1, sizing, 1, constraints,
+    { ...context, holding_period_ms: 0 }), 0);
+  assert.equal(calculateResearchPositionSize(10_000, 100, 1, sizing, 1, constraints,
+    { ...context, stop_reference_price: 0.5 }), 0, 'nonpositive long stop is refused');
+  const capped = calculateResearchPositionSize(10_000, 100, 1,
+    { ...sizing, max_gross_exposure_pct: 10, max_market_allocation_pct: 8 }, 2, constraints, context);
+  assert.equal(capped, 5, 'portfolio and market caps still apply independently of the risk budget');
 });
 
 test('indicator readiness covers every bounded window before accepting history', () => {
@@ -207,6 +232,25 @@ test('chronological multi-market study produces embargoed OOS, walk-forward, bas
   assert.ok(report.runs.every(run => run.adjusted_trades.every(trade => trade.net_pnl < trade.gross_pnl)));
   assert.equal(report.overfitting.length, 2);
   assert.equal(report.correlations['BTC/USDT']?.['BTC/USDT'], 1);
+});
+
+test('consumer stop losses exercise the net budget for longs and shorts in every chronological split', () => {
+  const { markets, base, witnessConfig } = netStopWitness();
+  const study = buildChronologicalResearchStudy(markets, witnessConfig);
+  const report = buildStrategyValidationReport(study.validation_input);
+  const budget = base.initial_capital * Math.min(base.sizing.risk_per_trade_pct, 1) / 100;
+  for (const split of ['in_sample', 'walk_forward', 'out_of_sample'] as const) {
+    for (const side of ['buy', 'sell'] as const) {
+      const trades = report.runs.filter(run => run.split === split)
+        .flatMap(run => run.adjusted_trades).filter(trade => trade.side === side);
+      assert.ok(trades.length > 0, `${split}/${side}: consumer integration must exercise actual modeled stop losses`);
+      assert.ok(trades.every(trade => trade.exit_reason === 'stop_loss'), `${split}/${side}: every witness crosses its stop`);
+      assert.ok(trades.every(trade => -Number(trade.net_pnl.toFixed(10)) <= budget),
+        `${split}/${side}: rounded stop losses plus all configured costs must fit the net budget`);
+      assert.ok(trades.some(trade => -Number(trade.net_pnl.toFixed(10)) > budget * 0.99),
+        `${split}/${side}: the risk budget must bind rather than hide behind an allocation cap`);
+    }
+  }
 });
 
 test('walk-forward ranks training candidates after configured execution costs', () => {

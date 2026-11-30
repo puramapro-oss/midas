@@ -203,7 +203,8 @@ function runRange(markets: MarketResearchSeries[], config: ChronologicalResearch
       const indicators = computeResearchIndicators(market.candles.slice(0, index + 1), parameters, config.market_filter.volume_lookback);
       const entryPrice = adversePrice(entry.open, market.execution_constraints.price_tick, direction, true);
       const quantity = calculateResearchPositionSize(config.initial_capital, entryPrice, indicators.atr, config.sizing,
-        diversified.accepted.length, market.execution_constraints);
+        diversified.accepted.length, market.execution_constraints,
+        { costs: config.costs, direction, holding_period_ms: period, stop_reference_price: entry.open });
       if (quantity <= 0) { increment(filterRejections, 'below_execution_minimum'); continue; }
       const exit = resolveResearchExit(entry, direction, indicators.atr, config.sizing);
       const exitPrice = adversePrice(exit.exit_price, market.execution_constraints.price_tick, direction, false);
