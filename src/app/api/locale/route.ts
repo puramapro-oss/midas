@@ -1,11 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
-
-const VALID_LOCALES = ['fr', 'en', 'es', 'de', 'it', 'pt', 'ar', 'zh', 'ja', 'ko', 'hi', 'ru', 'tr', 'nl', 'pl', 'sv'];
+import { isLocale } from '@/i18n/locales';
 
 export async function POST(request: NextRequest) {
   try {
     const { locale } = await request.json();
-    if (!VALID_LOCALES.includes(locale)) {
+    if (!isLocale(locale)) {
       return NextResponse.json({ error: 'Invalid locale' }, { status: 400 });
     }
 
