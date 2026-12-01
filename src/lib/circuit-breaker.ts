@@ -35,6 +35,7 @@ const DEFAULT_OPTIONS: CircuitBreakerOptions = {
 export class CircuitBreaker {
   readonly name: string;
   private state: CircuitBreakerState = 'closed';
+  private generation = { probePending: false };
   private failureCount = 0;
   private successCount = 0;
   private lastFailureTime: number | null = null;
@@ -51,21 +52,28 @@ export class CircuitBreaker {
    * Lance CircuitOpenError si le circuit est ouvert et le timeout pas expire.
    */
   async execute<T>(fn: () => Promise<T>): Promise<T> {
-    if (this.state === 'open') {
-      if (this.shouldAttemptReset()) {
-        this.transitionTo('half-open');
-      } else {
-        throw new CircuitOpenError(this.name, this.getRemainingTimeoutMs());
+    const state = this.getState();
+    if (state === 'open') {
+      throw new CircuitOpenError(this.name, this.getRemainingTimeoutMs());
+    }
+
+    const generation = this.generation;
+    if (state === 'half-open') {
+      if (generation.probePending) {
+        throw new CircuitOpenError(this.name, 0, true);
       }
+      generation.probePending = true;
     }
 
     try {
       const result = await fn();
-      this.onSuccess();
+      if (generation === this.generation) this.onSuccess();
       return result;
     } catch (error) {
-      this.onFailure();
+      if (generation === this.generation) this.onFailure();
       throw error;
+    } finally {
+      generation.probePending = false;
     }
   }
 
@@ -148,9 +156,10 @@ export class CircuitBreaker {
 
   private transitionTo(newState: CircuitBreakerState): void {
     const oldState = this.state;
-    if (oldState === newState) return;
+    // Chaque transition et chaque reset invalide les anciens appels encore en vol.
+    this.generation = { probePending: false };
     this.state = newState;
-    this.options.onStateChange?.(oldState, newState, this.name);
+    if (oldState !== newState) this.options.onStateChange?.(oldState, newState, this.name);
   }
 }
 
@@ -161,9 +170,11 @@ export class CircuitOpenError extends Error {
   readonly serviceName: string;
   readonly remainingMs: number;
 
-  constructor(serviceName: string, remainingMs: number) {
+  constructor(serviceName: string, remainingMs: number, probePending = false) {
     super(
-      `Circuit breaker "${serviceName}" est ouvert. Reessayez dans ${Math.ceil(remainingMs / 1000)}s.`
+      probePending
+        ? `Circuit breaker "${serviceName}" : une verification de reprise est en cours.`
+        : `Circuit breaker "${serviceName}" est ouvert. Reessayez dans ${Math.ceil(remainingMs / 1000)}s.`
     );
     this.name = 'CircuitOpenError';
     this.serviceName = serviceName;
