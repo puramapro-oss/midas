@@ -158,6 +158,8 @@ jobs:
           NODE
       - name: Verify corrected dependency behavior with loopback-only transports
         run: node --test scripts/test-production-dependencies-20261111.mjs
+      - name: Verify notification receipts with isolated account and provider fixtures
+        run: npm run test:notifications
       - name: Verify isolated HTTP and rejection contracts
         run: node --test scripts/e2e/isolation.test.mjs
       - name: Verify fail-closed quotas with the locked SDK and loopback fixture

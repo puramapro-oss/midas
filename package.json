@@ -17,7 +17,9 @@
     "test:shared-risk:adapter": "node --experimental-strip-types --test tests/shared-account-risk/adapter.test.mjs",
     "test:shared-risk:postgres": "node --experimental-strip-types tests/shared-account-risk/run-native.mjs",
     "test:dependency-security": "node --experimental-strip-types --test scripts/test-dependency-security-20261109.mjs",
-    "test:development-dependency-security": "node --test scripts/test-development-dependency-security-20261109.mjs"
+    "test:development-dependency-security": "node --test scripts/test-development-dependency-security-20261109.mjs",
+    "test:notifications": "node --experimental-strip-types --import ./tests/notifications-api/register.mjs --test tests/notifications-api/routes.test.mjs",
+    "test:notifications:ui": "npm run build --prefix tests/notifications-ui/fixture && playwright test --config tests/notifications-ui/playwright.config.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.127.0",
