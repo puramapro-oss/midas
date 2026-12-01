@@ -4,6 +4,7 @@ test('identifie un titre par ISIN et respecte le filtre de marché', async ({ pa
   await page.goto('/');
   const search = page.getByRole('searchbox');
   await search.fill('nl 0000235190');
+  await expect(page.getByText('1 fiche disponible', { exact: true })).toBeVisible();
   await page.getByRole('link', { name: 'Actions AIR Airbus' }).click();
   const sheet = page.locator('#fiche-instrument');
   await expect(sheet).toContainText('ISIN NL0000235190');

@@ -62,7 +62,10 @@ function subscribeFavorite(notify: () => void) {
 }
 
 export default function MarketExplorer() {
-  const symbol = useSyncExternalStore(subscribeFavorite, readFavorite, () => null);
+  // The server has no storage snapshot. Wait until the filter handlers are attached
+  // before accepting edits. A hydrated browser with no saved favorite reads null.
+  const symbol = useSyncExternalStore<string | null | undefined>(subscribeFavorite, readFavorite, () => undefined);
+  const filtersReady = symbol !== undefined;
   const favorite = instruments.find(item => item.symbol === symbol);
   const [storageMessage, setStorageMessage] = useState('');
 
@@ -96,11 +99,11 @@ export default function MarketExplorer() {
         <h2 id="titre-marches" className="text-2xl font-semibold">Marchés</h2>
         <div className="flex flex-wrap items-end gap-3">
           <label className="grow text-sm">Rechercher un instrument
-            <input type="search" value={query} onChange={e => filter(family, e.target.value)}
+            <input type="search" disabled={!filtersReady} value={query} onChange={e => filter(family, e.target.value)}
               placeholder="Nom, symbole ou code ISIN" className="mt-1 block min-h-11 w-full rounded-xl border border-white/25 bg-[#101722] px-3" />
           </label>
           <label className="text-sm">Marché
-            <select value={family} onChange={e => filter(e.target.value, query)} className="mt-1 block min-h-11 rounded-xl border border-white/25 bg-[#101722] px-3">
+            <select disabled={!filtersReady} value={family} onChange={e => filter(e.target.value, query)} className="mt-1 block min-h-11 rounded-xl border border-white/25 bg-[#101722] px-3">
               {families.map(value => <option key={value}>{value}</option>)}
             </select>
           </label>
