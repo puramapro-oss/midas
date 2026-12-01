@@ -67,7 +67,7 @@ function addCacheTimestamp(response) {
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(STATIC_CACHE).then((cache) =>
-      cache.addAll(['/offline'])
+      cache.addAll(['/offline', new Request('/manifest.json', { cache: 'reload' })])
     )
   )
   self.skipWaiting()
