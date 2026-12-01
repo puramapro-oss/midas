@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- Shared by the Node CommonJS preload; keep this module loadable by require(). */
 'use strict';
 const { appendFileSync, readFileSync, lstatSync } = require('node:fs');
 const { createHash } = require('node:crypto');

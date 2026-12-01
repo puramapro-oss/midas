@@ -91,16 +91,19 @@ test.describe('P4 — API Routes', () => {
 });
 
 test.describe('P5 — Design & Animations', () => {
-  test('Landing page displays its educational heading', async ({ page }) => {
+  test('Landing page displays its current heading and simulation boundary', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('h1')).toHaveText('Comprendre les marchés crypto sans ordre réel ni conseil personnalisé.');
+    await expect(page.locator('h1')).toHaveText('Investir et trader');
+    await expect(page.getByText('Mode simulation · Les ordres en argent réel sont indisponibles.')).toBeVisible();
   });
 
-  test('Landing page renders both educational articles and its footer', async ({ page }) => {
+  test('Landing page renders both explained modes and its footer', async ({ page }) => {
     await page.goto('/');
-    // Landing NIYAMA D2=A : H1 éducation, sans branding ni sections trading
-    await expect(page.locator('h1')).toContainText('crypto');
-    await expect(page.locator('main article')).toHaveCount(2);
+    const modes = page.getByRole('region', { name: 'Modes MIDAS' });
+    await expect(modes.getByRole('article')).toHaveCount(2);
+    await expect(modes.getByRole('heading', { name: 'Assisté — je passe mes ordres' })).toBeVisible();
+    await expect(modes.getByRole('heading', { name: 'Automatique — MIDAS exécute' })).toBeVisible();
+    await expect(modes).toContainText('Le trading automatique en argent réel est indisponible.');
     const footer = page.locator('footer');
     await expect(footer).toBeVisible();
   });

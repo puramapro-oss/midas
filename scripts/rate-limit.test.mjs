@@ -33,8 +33,8 @@ async function fixture(t, transport) {
   });
   t.mock.method(console, 'error', () => {});
   t.mock.method(console, 'warn', () => {});
-  const module = await import(new URL('../src/lib/utils/rate-limiter.ts?test=' + revision++, import.meta.url));
-  return { ...module, calls };
+  const rateLimiter = await import(new URL('../src/lib/utils/rate-limiter.ts?test=' + revision++, import.meta.url));
+  return { ...rateLimiter, calls };
 }
 const serverError = commands => Response.json(commands.map(() => ({ error: 'ERR synthetic datastore unavailable' })));
 const allowed = commands => Response.json(commands.map(command => ({

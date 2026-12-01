@@ -1,3 +1,4 @@
+/* eslint-disable max-lines -- Keep the qualification lifecycle and its cleanup guards together in one auditable launcher. */
 import assert from 'node:assert/strict';
 import { spawn, execFileSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
@@ -218,7 +219,7 @@ async function inside(args, { productionBuild = false } = {}) {
     receipt('readiness.json', { status: 'PASS', gates: result.httpGates });
     console.log(JSON.stringify({ httpGates: 'PASS', gates: result.httpGates }));
     result.phase = 'font-decode';
-    result.fonts = await fontGate(manifest, env, browserDirectory);
+    result.fonts = await fontGate(manifest, env, browserDirectory, path.join(root, '.next/dev/static/media'));
     receipt('fonts.json', { status: 'PASS', decoded: result.fonts, inputs: manifest.files });
     result.phase = 'playwright';
     tests = start(process.execPath, ['node_modules/@playwright/test/cli.js', 'test'], env, 'playwright.log');

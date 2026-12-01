@@ -5,6 +5,7 @@ import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import fixtures from './fixtures.cjs';
+import { assertEmittedFontAssets, verifyServedFontAssets } from './font-assets.mjs';
 
 const { ORIGIN, validateFonts } = fixtures;
 const require = createRequire(new URL('../../package.json', import.meta.url));
@@ -143,16 +144,18 @@ function inspectInstalledChrome() {
   return { executable, paths: entries, profilePath: installedChromeProfile, profileSha256: sha256(profile),
     profileEvidence: 'Existing root-owned profile file observed; active kernel policy is not inferred from this file alone' };
 }
-export async function fontGate(manifest, env, browserDirectory) {
+export async function fontGate(manifest, env, browserDirectory, emittedDirectory) {
+  const emitted = assertEmittedFontAssets(emittedDirectory, manifest);
+  const served = await verifyServedFontAssets(emitted);
   const originalBrowsers = process.env.PLAYWRIGHT_BROWSERS_PATH;
   process.env.PLAYWRIGHT_BROWSERS_PATH = browserDirectory;
-  try { return await verifyFontRendering(manifest, env); }
+  try { return { ...await verifyFontRendering(manifest, env, emitted), emitted, served }; }
   finally {
     if (originalBrowsers === undefined) delete process.env.PLAYWRIGHT_BROWSERS_PATH;
     else process.env.PLAYWRIGHT_BROWSERS_PATH = originalBrowsers;
   }
 }
-async function verifyFontRendering(manifest, env) {
+async function verifyFontRendering(manifest, env, emitted) {
   const { chromium } = require('playwright');
   const installation = inspectInstalledChrome();
   let previousChildren;
@@ -204,15 +207,15 @@ async function verifyFontRendering(manifest, env) {
           families.push({ variable, family, weight, status: 'loaded' });
         }
       }
-      for (const [index, file] of files.entries()) {
-        const face = new FontFace('MidasPinnedProbe' + index, 'url("/__e2e/fonts/' + file + '")');
+      for (const [index, asset] of files.entries()) {
+        const face = new FontFace('MidasEmittedProbe' + index, 'url("' + asset.asset + '")');
         await face.load();
-        if (face.status !== 'loaded') throw new Error('Pinned WOFF2 did not decode');
-        results.push({ file, status: face.status });
+        if (face.status !== 'loaded') throw new Error('Emitted WOFF2 did not decode');
+        results.push({ file: asset.file, asset: asset.asset, sha256: asset.sha256, status: face.status });
       }
       await document.fonts.ready;
       return { files: results, families };
-    }, manifest.files.map(item => item.file));
+    }, emitted.files);
     assert.equal(loaded.files.length, manifest.files.length);
     assert.equal(loaded.families.length, 15);
     assert.deepEqual(externalRequests, []);

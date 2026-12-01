@@ -5,8 +5,9 @@ test.describe('V3 Features — Public Pages', () => {
   test('Landing page loads and displays hero', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('h1')).toBeVisible();
-    // NIYAMA D2=A : landing éducation, H1 sans branding ni promesse trading
-    await expect(page.locator('h1')).toContainText('sans ordre réel');
+    await expect(page.locator('h1')).toHaveText('Investir et trader');
+    // NIYAMA D2=A remains explicit alongside the instrument comparison.
+    await expect(page.getByText('Mode simulation · Les ordres en argent réel sont indisponibles.')).toBeVisible();
   });
 
   test('/pricing renders current PURAMA access and its return link', async ({ page }) => {

@@ -1,5 +1,124 @@
 # MIDAS — Task Plan
 
+## Complément polices du 26 novembre 2026 — PASS en isolement
+
+- Responsable : agent `continuite_technique`, reprise exclusive du candidat
+  `fix/midas-reconciliation-20261126-2c655a` à partir de `1cefe096`.
+- Contre-preuve : les neuf assets WOFF2 historiques du build et les neuf assets
+  de développement correspondent aux octets verrouillés. Les journaux prouvent
+  Next 16.4.5 avec Turbopack ; le helper de mock Webpack qui renvoie une URL texte
+  n'est pas le pipeline qualifié. Aucun résultat antérieur n'est invalidé par
+  cette hypothèse non reproduite sur les artefacts conservés.
+- Périmètre : rendre le contrôle direct des assets Next, de leurs réponses HTTP
+  et de leur décodage obligatoire ; démontrer le refus des octets d'une URL texte.
+  Le mapping Turbopack, les polices, CSS, lockfiles, sources produit et assertions
+  navigateur restent identiques. Aucune publication ni opération financière.
+- Preuves séparées : `test-results/reconciliation-font-assets-20261126-2c655a/`.
+- `PASS` : 22 contrats ciblés, soit 21 contrôles existants rejoués et un seul
+  nouveau contrôle négatif. Le cas négatif est intégré au fichier de tests
+  production déjà exécuté par le gate existant ; les répétitions ne sont pas
+  ajoutées aux 534 contrôles antérieurs ni aux cinq tests de compatibilité.
+- `PASS` : les neuf vrais assets `/_next/static/media/` sont servis par le
+  Next de production conservé, vérifiés octet par octet puis décodés par Chrome
+  avec sandbox. Les quinze combinaisons de famille et de graisse de la page
+  réelle chargent. Les neuf assets dev ont exactement les mêmes URL et octets.
+- `PASS` : source, build, mapping et fichiers système contrôlés inchangés ; aucun
+  événement réseau imprévu, aucun processus restant, unité de recette arrêtée.
+  Le nouveau banc conserve CPU 200 %, 6 Gio, 1024 tâches, réseau privé, sources
+  en lecture seule, identité 61026 sans capabilities et no-new-privileges.
+- Lint strict ciblé et diff-check réussis ; contre-revue indépendante sans
+  défaut concret. Les 698 PASS historiques sur `e44232a` restent reçus par identité
+  des sources, des assets et des conditions de rendu ; ils ne sont pas déclarés
+  réexécutés. Aucun rebuild ni installation supplémentaire n'était nécessaire.
+
+## Réconciliation du 26 novembre 2026 — qualifiée en isolement
+
+- Responsable : agent `midas_dependances`, périmètre exclusif du candidat
+  `fix/midas-reconciliation-20261126-2c655a`.
+- Base : `fd5e69ff847bd952966804d9c2064d9895dfe10c`, branche de réparation déjà
+  qualifiée ; réutiliser les travaux existants des PR #34 et #35 sans reconstruire
+  leurs fonctionnalités ni l'installation des dépendances privées.
+- Validation : demande de Matiss du 26 novembre 2026 de corriger, tester et
+  terminer le code existant ; aucune activation d'ordre, de paiement ou de
+  publication n'est incluse.
+- Critères : préserver les deux lots, l'historique et les contrôles NIYAMA ;
+  composer les parcours publics, vérifier les assertions navigateur affectées,
+  les tests métier, le typage, le lint et le build avec les dépendances réelles.
+- État initial : PR #34 et #35 bloquées à `npm ci` ; installation privée et
+  qualification complètes déjà réussies sur la base de réparation le 24 novembre.
+- Composition : les sept commits existants des PR #34 et #35 sont repris ;
+  le seul conflit de contenu, dans `vercel.json`, conserve l'union des branches
+  désactivées et ajoute celle de ce candidat. Les cinq suites navigateur qui
+  attendaient l'ancien accueil vérifient désormais les parcours publics actuels,
+  les limites d'exécution et les redirections d'authentification exactes.
+- `PASS` local : installation des 683 dépendances verrouillées, bootstrap des
+  24 fichiers privés authentiques et rebuild sans identifiants de dépôt. Les
+  manifests et lockfiles n'ont pas changé ; SMARANA reste à `531cc653c81ffa3c99ab94667067f217deb5f944`.
+- `PASS` local : 199 tests unitaires, 31 tests d'acquisition privée, 55 contrats
+  statut/risque/tentatives de retrait, 21 contrats d'isolation/build, 5 contrôles
+  des dépendances réelles et 21 contrôles de quotas — 332 tests réussis au total.
+- `PASS` local : TypeScript complet sans émission, ESLint strict du périmètre,
+  NIYAMA, `git diff --check`, audit npm complet sans vulnérabilité signalée.
+- `PASS` sur `f3b084b7` : build de production canonique dans un réseau privé
+  sans sortie, typage complet avec les routes générées, artefacts, démarrage,
+  CSP et quatre contrats HTTP réels. Le premier essai avait compilé puis échoué
+  au nettoyage des descendants ; le second, avec un init de conteneur standard,
+  réussit aussi le nettoyage. Les deux preuves sont conservées.
+- `PASS` complémentaire : 23 tests des vrais handlers de retrait, 5 contrôles
+  distincts des dépendances de sécurité, 74 tests paper, 25 contrats natifs de
+  risque partagé, 12 tests de concurrence PostgreSQL paper, 45 tests PostgreSQL
+  de retraits et 18 tests de durcissement Chrome. Les réexécutions ciblées ne
+  s'ajoutent pas à ces nombres. Les clusters privés sont arrêtés et supprimés.
+- Le premier lancement parallèle paper a produit 67 réussites et une sortie
+  de fichier de test non concluante ; le fichier isolé réussit 7 tests, puis
+  toute la suite séquencée réussit 74 tests sans exclusion. La première preuve
+  reste conservée ; aucune cause système non observée n'est déclarée certaine.
+- `PASS` : audit npm des deux runtimes de test supplémentaires, sans vulnérabilité
+  signalée. Le lint complet révèle puis corrige 18 erreurs et 3 avertissements
+  de scripts/fixtures, sans modification du code applicatif : noms locaux non
+  ambigus, sortie de diagnostic explicite et six exceptions de style locales
+  justifiées (CommonJS requis et longues matrices de qualification). Le lint
+  complet est désormais strictement vert ; les 81 tests affectés et les 45
+  tests de retraits PostgreSQL sont rejoués sans échec.
+- `PARTIEL` : la première campagne navigateur de `f3b084b7` révèle une attente
+  trop stricte de représentation du champ HTTP Location. La correction résout
+  l'URL relative puis exige toujours le statut 307, l'origine et la destination
+  de connexion exacts. Le test Lighthouse historique conserve maintenant le
+  sandbox et vérifie les arguments du processus qu'il lance. Leur qualification
+  navigateur au commit `e44232a` est désormais réussie.
+- Première campagne complète sur `f3b084b7` : 691 succès directs, 5 succès après
+  nouvelle tentative et 2 échecs (la même représentation Location sur les deux
+  navigateurs), 492 exclusions. Le journal fixture ne contient aucune sortie
+  imprévue ; les processus et le serveur sont arrêtés correctement.
+- Diagnostic des nouvelles tentatives : le noyau a refusé un fork dans notre
+  cgroup limité à 512 tâches ; le prochain essai utilise 1024 tâches, toujours
+  deux CPU, six Go de RAM, un worker, les mêmes délais et les mêmes sandbox.
+  L'autre attente provenait du vrai bandeau cookies interceptant S'inscrire :
+  la suite auth fixe maintenant une préférence anonyme persistée avant la
+  navigation, sans forcer le clic ; les contrats de choix réels restent actifs.
+- L'inventaire reste 698 scénarios actifs et 492 exclusions historiques dans
+  25 fichiers (246 scénarios sur deux navigateurs), toutes explicitement liées
+  aux anciennes specs pré-NIYAMA de production gelée. Aucun scénario ni contrôle
+  financier n'est supprimé. Le build applicatif reste identique à `f3b084b7`.
+- `PASS` final sur `e44232a` : campagne complète de 698 scénarios actifs réussie
+  sans aucun échec ni nouvelle tentative, 492 exclusions historiques conservées
+  (10 min 41 s). Les 5 tests de compatibilité, dont Lighthouse avec le sandbox
+  conservé, et les 17 scénarios réels de composants de retrait en fixtures sont
+  également réussis. Aucun événement fixture inattendu ; nettoyage intégral.
+- Le service final est arrêté avec code zéro et source propre. Pic de 605 tâches
+  sur 1024 et 3 826 630 656 octets de mémoire sur six Gio ; aucun refus de fork
+  ni événement OOM. Le profil Chrome et le cache dynamique de l'hôte conservent
+  leurs SHA256 ; le Chrome temporaire ne subsiste pas dans le /opt de l'hôte.
+- Réception : `test-results/reconciliation/qualification-index.json`, inventaire
+  exact des exclusions et preuve d'identité du build. Archive des 46 preuves
+  Hostinger : `midas-final-evidence.tar.gz`, SHA256
+  `9dc4115dd0a2b2436f3b90ecb6d8a06f233ba0b322d2046494fc64c9fc05d305`.
+  Les 534 contrôles hors compatibilité, les 5 compatibilités et les 17 scénarios
+  de composants sont des ensembles distincts ; aucune réexécution n'est ajoutée.
+- `NON TESTÉ` : infrastructure déployée et fournisseurs réels. Aucune publication
+  ni exécution financière n'a eu lieu. Les résultats historiques ci-dessous ne
+  prouvent pas cette nouvelle composition.
+
 ## Goal
 Compléter MIDAS avec TOUTES les features du CLAUDE.md V3 ULTIMATE.
 

@@ -204,13 +204,13 @@ test.describe('Legal pages have content', () => {
 // 7. LANDING PAGE — sections and navigation
 // ============================================================
 test.describe('Landing page', () => {
-  test('has the educational heading and the two current CTAs', async ({ page }) => {
+  test('has the current heading, simulation boundary and account/legal CTAs', async ({ page }) => {
     await page.goto('/');
     await dismissCookies(page);
 
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-      'Comprendre les marchés crypto sans ordre réel ni conseil personnalisé.');
-    await expect(page.getByRole('link', { name: 'Accéder à l’espace éducatif' })).toHaveAttribute('href', '/register');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Investir et trader');
+    await expect(page.getByText('Mode simulation · Les ordres en argent réel sont indisponibles.')).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Mon espace', exact: true })).toHaveAttribute('href', '/dashboard');
     await expect(page.getByRole('link', { name: 'Lire l’avertissement' })).toHaveAttribute('href', '/legal/disclaimer');
   });
 
@@ -221,20 +221,25 @@ test.describe('Landing page', () => {
     const footer = page.locator('footer');
     await expect(footer).toBeVisible();
     await expect(footer.getByRole('navigation', { name: 'Liens légaux' })).toBeVisible();
-    const legalDestinations = ['/legal/cgu', '/legal/cgv', '/legal/privacy', '/legal/mentions'];
+    const legalDestinations = ['/legal/disclaimer', '/legal/cgu', '/legal/cgv', '/legal/privacy', '/legal/mentions'];
     await expect(footer.getByRole('link')).toHaveCount(legalDestinations.length);
     for (const href of legalDestinations) {
       await expect(footer.locator(`a[href="${href}"]`)).toBeVisible();
     }
   });
 
-  test('landing explains general learning and explicit limits', async ({ page }) => {
+  test('landing offers instrument comparison and preserves explicit execution limits', async ({ page }) => {
     await page.goto('/');
     await dismissCookies(page);
 
-    await expect(page.locator('main article')).toHaveCount(2);
-    await expect(page.getByRole('heading', { name: 'Apprentissage général' })).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Limites explicites' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Marchés', exact: true })).toBeVisible();
+    await expect(page.getByRole('searchbox', { name: 'Rechercher un instrument' })).toBeVisible();
+    await expect(page.getByRole('combobox', { name: 'Marché', exact: true })).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Comparer le coût de deux offres' })).toBeVisible();
+    const modes = page.getByRole('region', { name: 'Modes MIDAS' });
+    await expect(modes.getByRole('article')).toHaveCount(2);
+    await expect(modes).toContainText('Lire ou valider une alerte ne transmet aucun ordre.');
+    await expect(modes).toContainText('Le trading automatique en argent réel est indisponible.');
     const visibleText = await page.locator('main').innerText();
     expect(visibleText).not.toMatch(/Lorem ipsum|\\u[0-9a-f]{4}/i);
   });

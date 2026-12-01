@@ -9,7 +9,9 @@
       "audit/midas-production-dependencies-20261111": false,
       "audit/midas-educational-metadata-20261111": false,
       "codex/midas-rate-limit-fail-closed-20261112": false,
-      "audit/midas-precise-cost-risk-20261112": false
+      "audit/midas-precise-cost-risk-20261112": false,
+      "feat/trading-cost-comparison": false,
+      "fix/midas-reconciliation-20261126-2c655a": false
     }
   },
   "functions": {

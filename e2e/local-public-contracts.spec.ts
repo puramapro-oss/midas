@@ -25,16 +25,31 @@ test.describe('Current public links and actual CTA navigation', () => {
         }))]);
       expect(links.length).toBeGreaterThan(0);
       for (const href of links) {
-        expect(new URL(href).origin).toBe(baseURL);
+        const destination = new URL(href);
+        expect(destination.origin).toBe(baseURL);
         const response = await request.get(href, { maxRedirects: 0 });
-        expect(response.status(), `${path} → ${href}`).toBe(200);
-        expect(response.headers()['content-type']).toContain('text/html');
+        if (['/dashboard', '/dashboard/paper'].includes(destination.pathname)) {
+          // These account links are useful only after authentication; the
+          // middleware must preserve their exact destination and refuse access.
+          expect(response.status(), `${path} → ${href}`).toBe(307);
+          const login = new URL('/login', baseURL);
+          login.searchParams.set('next', destination.pathname);
+          // Location may be relative after the isolated proxy forwards it.
+          // Resolving it must still yield the exact same-origin login target.
+          expect(new URL(response.headers().location, href).href).toBe(login.href);
+          const loginResponse = await request.get(login.href, { maxRedirects: 0 });
+          expect(loginResponse.status()).toBe(200);
+          expect(loginResponse.headers()['content-type']).toContain('text/html');
+        } else {
+          expect(response.status(), `${path} → ${href}`).toBe(200);
+          expect(response.headers()['content-type']).toContain('text/html');
+        }
       }
     });
   }
 
   for (const [name, target, heading] of [
-    ['Accéder à l’espace éducatif', '/register', 'MIDAS'],
+    ['Mon espace', '/login?next=%2Fdashboard', 'MIDAS'],
     ['Lire l’avertissement', '/legal/disclaimer', 'Avertissement sur les risques'],
   ]) {
     test(`landing CTA ${name} reaches its current destination`, async ({ page, baseURL }) => {
