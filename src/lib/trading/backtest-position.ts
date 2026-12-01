@@ -8,6 +8,7 @@ import type { StrategySignal } from './strategies/base-strategy';
 import { calculateResearchPositionSize } from './strategy-research-execution.ts';
 import type { CostModel } from './strategy-validation-types.ts';
 import type { MarketResearchSeries } from './strategy-research-types.ts';
+import { capitalOpeningPrice, type PreparedCapitalExecution } from './backtest-capital-quotes.ts';
 
 // Research base/quote arithmetic only; this context grants no broker authority.
 export interface BacktestResearchRiskContext {
@@ -107,9 +108,10 @@ export function openTrade(
   signal: StrategySignal,
   candle: Candle,
   config: BacktestConfig,
-  riskContext?: BacktestResearchRiskContext
+  riskContext?: BacktestResearchRiskContext,
+  execution?: PreparedCapitalExecution
 ): void {
-  if (!validBacktestRiskContext(riskContext, config)) return;
+  if (!validBacktestRiskContext(riskContext, config) || (execution !== undefined && riskContext === undefined)) return;
   if (state.position || (signal.action !== 'buy' && signal.action !== 'sell') ||
       !Number.isFinite(state.capital) || state.capital <= 0 ||
       !Number.isFinite(config.fee_rate) || config.fee_rate < 0 || config.fee_rate >= 1 ||
@@ -118,7 +120,8 @@ export function openTrade(
       !Number.isFinite(candle.close) || candle.close <= 0 ||
       !Number.isFinite(signal.stop_loss) || signal.stop_loss <= 0 ||
       !Number.isFinite(signal.take_profit) || signal.take_profit <= 0) return;
-  const entryPrice = candle.close * (1 + config.slippage_pct / 100 * (signal.action === 'buy' ? 1 : -1));
+  const quoteOpen = capitalOpeningPrice(execution, candle, signal.action, config);
+  const entryPrice = quoteOpen * (1 + config.slippage_pct / 100 * (signal.action === 'buy' ? 1 : -1));
   const direction = signal.action === 'buy' ? 1 : -1;
   const stopLoss = config.stop_loss_pct === undefined ? signal.stop_loss : entryPrice * (1 - direction * config.stop_loss_pct / 100);
   const takeProfit = config.take_profit_pct === undefined ? signal.take_profit : entryPrice * (1 + direction * config.take_profit_pct / 100);

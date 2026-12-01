@@ -6,6 +6,7 @@
 import type { Candle } from '@/types/trading';
 import { CANDLE_INTERVAL_MS, type CandleInterval } from '../exchange/candle-contract.ts';
 import { backtestWarmup } from './backtest-contract.ts';
+import { capitalCandle, prepareCapitalExecution, type CapitalBidAskResearchExecution } from './backtest-capital-quotes.ts';
 import type {
   BacktestConfig,
   BacktestResult,
@@ -41,8 +42,13 @@ export async function runBacktest(
   config: BacktestConfig,
   candles: Candle[],
   strategy: BaseStrategy,
-  riskContext?: BacktestResearchRiskContext
+  riskContext?: BacktestResearchRiskContext,
+  execution?: CapitalBidAskResearchExecution
 ): Promise<BacktestResult> {
+  if (execution !== undefined) {
+    // One coherent snapshot before any await; generic callers keep their contract.
+    ({ config, candles, riskContext, execution } = structuredClone({ config, candles, riskContext, execution }));
+  }
   config = { ...config, custom_params: { ...config.custom_params } };
   const researchRisk = riskContext === undefined ? undefined : structuredClone(riskContext);
   if (!validBacktestRiskContext(researchRisk, config)) throw new Error('Invalid or unsupported NET research risk context');
@@ -63,6 +69,7 @@ export async function runBacktest(
       c.low > Math.min(c.open, c.close, c.high) || (i > 0 && c.timestamp - candles[i - 1].timestamp !== step))) {
     throw new Error('Invalid or incomplete backtest candles');
   }
+  const capitalExecution = prepareCapitalExecution(config, candles, execution, researchRisk !== undefined);
   if (candles.length < backtestWarmup(config.strategy) + 2) throw new Error('Insufficient backtest history');
 
   const state: BacktestState = {
@@ -98,7 +105,7 @@ export async function runBacktest(
     // A signal calculated from a completed candle becomes executable only on
     // the following opening, whose price was not known when it was calculated.
     if (!state.position && pendingSignal) {
-      openTrade(state, pendingSignal, { ...currentCandle, close: currentCandle.open }, config, researchRisk);
+      openTrade(state, pendingSignal, { ...currentCandle, close: currentCandle.open }, config, researchRisk, capitalExecution);
       if (state.position && researchRisk) {
         const pos = state.position as NonNullable<PositionState['position']>;
         const exit = pos.stopLoss * (1 + config.slippage_pct / 100 * (pos.side === 'buy' ? -1 : 1));
@@ -111,7 +118,8 @@ export async function runBacktest(
     pendingSignal = null;
 
     if (state.position) {
-      const closeResult = checkPositionClose(state.position, currentCandle, config);
+      const liquidating = capitalCandle(capitalExecution, currentCandle, state.position.side);
+      const closeResult = checkPositionClose(state.position, liquidating, config);
       if (closeResult) {
         closeTrade(state, closeResult.exitPrice, closeResult.reason, { ...currentCandle, timestamp: currentCandle.timestamp + step }, config);
       }
@@ -123,14 +131,15 @@ export async function runBacktest(
         if (!['hold', 'buy', 'sell'].includes(signal.action) || !Number.isFinite(signal.confidence) || signal.confidence < 0 || signal.confidence > 1) throw new Error('Invalid strategy signal');
         if (signal.action !== 'hold' && (![signal.entry_price, signal.stop_loss, signal.take_profit].every(value => Number.isFinite(value) && value > 0))) throw new Error('Invalid strategy prices');
         if (signal.action !== 'hold' && signal.confidence >= 0.4) {
-          pendingSignal = signal;
+          pendingSignal = capitalExecution ? { ...signal } : signal;
         }
       } catch {
         throw new Error('Strategy analysis failed; incomplete backtest discarded');
       }
     }
 
-    const equity = calculateEquity(state, currentCandle);
+    const equity = calculateEquity(state, state.position
+      ? capitalCandle(capitalExecution, currentCandle, state.position.side) : currentCandle);
     if (!Number.isFinite(equity)) throw new Error('Backtest equity outside finite bounds');
     state.equityCurve.push({ timestamp: currentCandle.timestamp + step, value: equity });
 
@@ -140,7 +149,8 @@ export async function runBacktest(
   if (state.position && candles.length > 0) {
     const lastCandle = candles[candles.length - 1];
     if (lastCandle) {
-      closeTrade(state, lastCandle.close, 'timeout', { ...lastCandle, timestamp: lastCandle.timestamp + step }, config);
+      const liquidating = capitalCandle(capitalExecution, lastCandle, state.position.side);
+      closeTrade(state, liquidating.close, 'timeout', { ...lastCandle, timestamp: lastCandle.timestamp + step }, config);
       // The final chart point must include forced-close fees and slippage.
       state.equityCurve[state.equityCurve.length - 1] = { timestamp: lastCandle.timestamp + step, value: state.capital };
 
@@ -167,6 +177,7 @@ export async function runBacktest(
 
   return {
     config: { ...config, custom_params: { ...config.custom_params,
+      ...(capitalExecution ? { research_capital_execution: capitalExecution.report } : {}),
       research_risk_status: researchRisk === undefined ? 'NOT_NET_QUALIFIED' : 'MODELED_NET_STOP_ONLY',
       // Full provenance must also be pinned in the operator's result manifest.
       research_risk_context: researchRisk === undefined ? null : structuredClone(researchRisk),
