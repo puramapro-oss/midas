@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
 
 interface NotificationSession { accountId: string; generation: number; }
+type AccountSession = { user: { id: string } } | null;
 
 /** A new generation also isolates a rapid A → B → A account change. */
 export function useNotificationSession() {
@@ -13,7 +14,7 @@ export function useNotificationSession() {
 
   useEffect(() => {
     let active = true;
-    const { data: { subscription } } = createClient().auth.onAuthStateChange((_event, next) => {
+    const { data: { subscription } } = createClient().auth.onAuthStateChange((_event: string, next: AccountSession) => {
       if (!active) return;
       const accountId = next?.user.id ?? null;
       if (identity.current === accountId) return;
