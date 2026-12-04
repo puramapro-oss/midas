@@ -29,6 +29,9 @@ export async function executeTrade(
   }
   try {
     const result = await simulate(decision, userId, options.quoteAmount);
+    if (!result || typeof result.passed !== 'boolean') {
+      return paperFailure('Invalid paper validation acknowledgement; no execution submitted', options.operationId);
+    }
     if (!result.passed) {
       const { error } = await createServiceClient().from('trade_audit_logs').insert({
         user_id: userId, action: 'blocked_by_simulation', symbol: decision.pair,

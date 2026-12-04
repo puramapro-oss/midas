@@ -53,7 +53,8 @@ export function level7CheckUserLimits(
   if (!Number.isFinite(nominalStopLoss) || nominalStopLoss <= 0) {
     return { passed: false, message: '[L7 User Limits] Invalid nominal stop loss' };
   }
-  if (paperExposure && (![paperExposure.newPositionLoss, paperExposure.openPositionsLoss]
+  if (paperExposure !== undefined && (!paperExposure || typeof paperExposure !== 'object'
+    || Array.isArray(paperExposure) || ![paperExposure.newPositionLoss, paperExposure.openPositionsLoss]
     .every(value => Number.isFinite(value) && value >= 0) || paperExposure.newPositionLoss <= 0)) {
     return { passed: false, message: '[L7 User Limits] Invalid projected paper exposure' };
   }
@@ -65,12 +66,14 @@ export function level7CheckUserLimits(
     : `nominal stop loss $${nominalStopLoss}`;
 
   const now = Date.now();
-  if (!Array.isArray(recentTrades) || !recentTrades.every((trade) =>
-    trade !== null && typeof trade === 'object'
-    && Number.isFinite(trade.pnl)
-    && Number.isFinite(trade.closed_at) && trade.closed_at >= 0 && trade.closed_at <= now
-  )) {
+  if (!Array.isArray(recentTrades)) {
     return { passed: false, message: '[L7 User Limits] Unavailable or invalid loss history' };
+  }
+  for (const trade of recentTrades) {
+    if (!trade || typeof trade !== 'object' || !Number.isFinite(trade.pnl)
+      || !Number.isFinite(trade.closed_at) || trade.closed_at < 0 || trade.closed_at > now) {
+      return { passed: false, message: '[L7 User Limits] Unavailable or invalid loss history' };
+    }
   }
 
   const dayAgo = now - 24 * 60 * 60 * 1000;
@@ -110,6 +113,11 @@ export function level7CheckUserLimits(
       passed: false,
       message: `[L7 User Limits] Monthly loss $${Math.abs(monthlyLoss)} plus ${riskDescription} would reach limit $${profile.monthly_loss_limit_usd}`,
     };
+  }
+
+  if (![decision.confidence, config.min_confidence].every(value =>
+    Number.isFinite(value) && value >= 0 && value <= 1)) {
+    return { passed: false, message: '[L7 User Limits] Invalid confidence or minimum confidence' };
   }
 
   if (decision.confidence < config.min_confidence) {

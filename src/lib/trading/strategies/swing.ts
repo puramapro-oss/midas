@@ -4,7 +4,7 @@
 // =============================================================================
 
 import type { Candle } from '@/types/trading';
-import { BaseStrategy, type StrategyConfig, type StrategySignal } from './base-strategy';
+import { BaseStrategy, type StrategyConfig, type StrategySignal } from './base-strategy.ts';
 
 interface SwingConfig extends StrategyConfig {
   ema_fast: number;
@@ -37,6 +37,13 @@ export class SwingStrategy extends BaseStrategy {
   constructor(config: StrategyConfig, overrides?: Partial<Omit<SwingConfig, keyof StrategyConfig>>) {
     super(config);
     this.swingConfig = { ...config, ...DEFAULT_SWING, ...overrides };
+    const c = this.swingConfig;
+    if (![c.ema_fast, c.ema_slow, c.ema_trend, c.rsi_period, c.swing_lookback].every(value => Number.isSafeInteger(value) && value > 0) ||
+        c.ema_fast >= c.ema_slow || c.ema_slow >= c.ema_trend || !Number.isFinite(c.rsi_oversold) || c.rsi_oversold < 0 || c.rsi_oversold > 50 ||
+        !Number.isFinite(c.rsi_overbought) || c.rsi_overbought < 50 || c.rsi_overbought > 100 || c.rsi_oversold >= c.rsi_overbought ||
+        ![c.atr_sl_multiplier, c.atr_tp_multiplier].every(value => Number.isFinite(value) && value > 0)) {
+      throw new RangeError('Invalid Swing configuration');
+    }
   }
 
   async analyze(candles: Candle[], _indicators: Record<string, unknown>): Promise<StrategySignal> {
@@ -51,8 +58,8 @@ export class SwingStrategy extends BaseStrategy {
     const currentFast = fastEMA[fastEMA.length - 1] ?? 0;
     const currentSlow = slowEMA[slowEMA.length - 1] ?? 0;
     const currentTrend = trendEMA[trendEMA.length - 1] ?? 0;
-    const prevFast = fastEMA[fastEMA.length - 2] ?? 0;
-    const prevSlow = slowEMA[slowEMA.length - 2] ?? 0;
+    const prevFast = fastEMA[fastEMA.length - 2];
+    const prevSlow = slowEMA[slowEMA.length - 2];
 
     const rsi = this.calculateRSI(candles, this.swingConfig.rsi_period);
     const atr = this.calculateATR(candles, 14);
@@ -60,6 +67,7 @@ export class SwingStrategy extends BaseStrategy {
     const avgVolume = this.calculateAverageVolume(candles, 20);
 
     // Swing high/low levels
+    if (candles.length < this.swingConfig.swing_lookback) throw new RangeError('Incomplete swing history');
     const swingHigh = this.findSwingHigh(candles, this.swingConfig.swing_lookback);
     const swingLow = this.findSwingLow(candles, this.swingConfig.swing_lookback);
     const fib = this.calculateFibonacciLevels(swingHigh, swingLow);
@@ -69,8 +77,8 @@ export class SwingStrategy extends BaseStrategy {
     const downtrend = currentFast < currentSlow && currentSlow < currentTrend;
 
     // MACD-like signal from EMA crossover
-    const bullishCross = prevFast <= prevSlow && currentFast > currentSlow;
-    const bearishCross = prevFast >= prevSlow && currentFast < currentSlow;
+    const bullishCross = prevFast !== undefined && prevSlow !== undefined && prevFast <= prevSlow && currentFast > currentSlow;
+    const bearishCross = prevFast !== undefined && prevSlow !== undefined && prevFast >= prevSlow && currentFast < currentSlow;
 
     // Pullback detection in trend
     const bullishPullback = uptrend && price <= currentFast * 1.005 && price > currentSlow;
@@ -150,13 +158,13 @@ export class SwingStrategy extends BaseStrategy {
       takeProfit = Math.min(price - tpDistance, swingLow * 1.005);
     }
 
-    return {
+    return this.protectSignal({
       action,
       confidence,
       entry_price: price,
       stop_loss: stopLoss,
       take_profit: takeProfit,
       reasoning,
-    };
+    });
   }
 }

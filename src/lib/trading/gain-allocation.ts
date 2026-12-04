@@ -6,6 +6,7 @@ export type Destination = (typeof destinations)[number];
 export type Allocation = Record<Destination, number>;
 
 export function readAmount(value: string, signed = false): number | null {
+  if (typeof value !== 'string' || typeof signed !== 'boolean') return null;
   const match = /^(-?)(\d{1,8})(?:[,.](\d{1,2}))?$/.exec(value.trim());
   if (!match || (match[1] && !signed)) return null;
   const cents = Number(match[2]) * 100 + Number((match[3] ?? '').padEnd(2, '0'));
@@ -23,6 +24,31 @@ export interface FirstYear {
 
 function validAmount(value: number, signed = false) {
   return Number.isSafeInteger(value) && Math.abs(value) <= MAX_MINOR && (signed || value >= 0);
+}
+
+// Read only explicit data properties. Normalize once so the calculation and
+// statement cannot disagree because of inherited or lazily evaluated inputs.
+function ownData(object: object, key: PropertyKey): unknown {
+  const property = Object.getOwnPropertyDescriptor(object, key);
+  if (!property || !('value' in property)) throw new RangeError('Donnée manquante ou invalide.');
+  return property.value;
+}
+
+export function snapshotGainHistory(years: readonly FirstYear[]): FirstYear[] {
+  if (!Array.isArray(years)) throw new RangeError('Historique invalide.');
+  const snapshot: FirstYear[] = [];
+  for (let index = 0; index < years.length; index++) {
+    const row = ownData(years, index);
+    if (!row || typeof row !== 'object' || Array.isArray(row)) throw new RangeError('Année invalide.');
+    const read = (key: keyof FirstYear, signed = false): number => {
+      const value = ownData(row, key);
+      if (typeof value !== 'number' || !validAmount(value, signed)) throw new RangeError('Montants hors limites.');
+      return value;
+    };
+    snapshot.push({ realized: read('realized', true), marketCosts: read('marketCosts'),
+      subscription: read('subscription'), earlierLoss: read('earlierLoss'), openPnl: read('openPnl', true), target: read('target') });
+  }
+  return snapshot;
 }
 
 export interface AnnualProjection {
@@ -55,11 +81,7 @@ export function projectGainHistory(years: readonly FirstYear[]): AnnualProjectio
   let cumulativeFeeBase = 0;
   let previousFees = 0;
 
-  for (const { realized, marketCosts, subscription, earlierLoss, openPnl, target } of years) {
-    if (!validAmount(realized, true) || !validAmount(openPnl, true) ||
-        ![marketCosts, subscription, earlierLoss, target].every(value => validAmount(value))) {
-      throw new RangeError('Montants hors limites.');
-    }
+  for (const { realized, marketCosts, subscription, earlierLoss, openPnl, target } of snapshotGainHistory(years)) {
     const realizedNet = realized - earlierLoss - marketCosts - subscription;
     cumulativeRealized += realizedNet;
     const economicGain = cumulativeRealized + Math.min(0, openPnl);
@@ -98,12 +120,15 @@ export function allocateGain(netGain: number, availableCash: number, percentages
   if (!Number.isSafeInteger(netGain) || !validAmount(availableCash)) {
     throw new RangeError('Disponibilité inconnue ou invalide.');
   }
+  if (!percentages || typeof percentages !== 'object' || Array.isArray(percentages)) {
+    throw new RangeError('Répartition invalide.');
+  }
   let total = 0;
   const available = Math.min(Math.max(0, netGain), availableCash);
   const amounts: Allocation = { bank: 0, savings: 0, investment: 0, shopping: 0 };
   for (const destination of destinations) {
-    const percent = percentages[destination];
-    if (!Number.isSafeInteger(percent) || percent < 0 || percent > 100) {
+    const percent = ownData(percentages, destination);
+    if (typeof percent !== 'number' || !Number.isSafeInteger(percent) || percent < 0 || percent > 100) {
       throw new RangeError('Chaque part doit être comprise entre 0 et 100 %.');
     }
     total += percent;

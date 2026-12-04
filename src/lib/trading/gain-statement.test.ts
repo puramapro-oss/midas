@@ -26,3 +26,17 @@ test('empty history exports only headings and invalid source figures cannot beco
   assert.equal(buildGainStatementCsv([]).trim().split('\r\n').length, 1);
   assert.throws(() => buildGainStatementCsv([{ ...base, realized: NaN }]), RangeError);
 });
+
+test('non-enumerable own amounts are exported consistently with the calculated result', () => {
+  const row = { ...base };
+  Object.defineProperty(row, 'realized', { value: 10000, enumerable: false });
+  const [header, values] = buildGainStatementCsv([row]).trim().split('\r\n').map(line => line.split(';'));
+  assert.equal(values[header.indexOf('Résultat réalisé saisi (€)')], '100,00');
+  assert.equal(values[header.indexOf('Commission simulée de l’année à 3 % (€)')], '3,00');
+});
+test('CSV cannot export a different amount by evaluating an accessor again', () => {
+  let reads = 0;
+  const row = { ...base, get realized() { return ++reads === 1 ? 10000 : 20000; } };
+  assert.throws(() => buildGainStatementCsv([row]), RangeError);
+  assert.equal(reads, 0);
+});

@@ -21,8 +21,29 @@ export interface StrategyConfig {
   allocated_capital: number;
 }
 
+function checkedPeriod(period: number): void {
+  if (!Number.isSafeInteger(period) || period < 1) throw new RangeError('Invalid indicator period');
+}
+
+function checkedCandle(candle: Candle | undefined): Candle {
+  if (!candle || ![candle.open, candle.high, candle.low, candle.close].every(value => Number.isFinite(value) && value > 0) ||
+      !Number.isFinite(candle.volume) || candle.volume < 0 ||
+      candle.high < Math.max(candle.open, candle.low, candle.close) ||
+      candle.low > Math.min(candle.open, candle.high, candle.close)) {
+    throw new RangeError('Invalid indicator candle');
+  }
+  return candle;
+}
+
+function finiteIndicator(value: number): number {
+  if (!Number.isFinite(value)) throw new RangeError('Indicator exceeds numeric limits');
+  return value;
+}
+
 export abstract class BaseStrategy {
-  constructor(protected config: StrategyConfig) {}
+  protected config: StrategyConfig;
+
+  constructor(config: StrategyConfig) { this.config = config; }
 
   abstract name: string;
 
@@ -31,15 +52,27 @@ export abstract class BaseStrategy {
     indicators: Record<string, unknown>
   ): Promise<StrategySignal>;
 
+  protected validateCandle(candle: Candle | undefined): Candle { return checkedCandle(candle); }
+
+  protected protectSignal(signal: StrategySignal): StrategySignal {
+    if (signal.action === 'hold') return signal;
+    const { entry_price: price, stop_loss: stop, take_profit: target } = signal;
+    if ([price, stop, target].every(value => Number.isFinite(value) && value > 0) &&
+        (signal.action === 'buy' ? stop < price && price < target : stop > price && price > target)) return signal;
+    return { action: 'hold', confidence: 0.2, entry_price: price, stop_loss: 0, take_profit: 0,
+      reasoning: 'Invalid stop or target; no executable signal.' };
+  }
+
   protected getLastCandle(candles: Candle[]): Candle {
     const last = candles[candles.length - 1];
     if (!last) {
       throw new Error('No candles available for analysis');
     }
-    return last;
+    return checkedCandle(last);
   }
 
   protected calculateATR(candles: Candle[], period: number = 14): number {
+    checkedPeriod(period);
     if (candles.length < period + 1) {
       throw new Error(`Not enough candles for ATR calculation. Need ${period + 1}, got ${candles.length}`);
     }
@@ -47,9 +80,8 @@ export abstract class BaseStrategy {
     const trueRanges: number[] = [];
 
     for (let i = 1; i <= period; i++) {
-      const current = candles[candles.length - i];
-      const previous = candles[candles.length - i - 1];
-      if (!current || !previous) continue;
+      const current = checkedCandle(candles[candles.length - i]);
+      const previous = checkedCandle(candles[candles.length - i - 1]);
 
       const tr = Math.max(
         current.high - current.low,
@@ -60,34 +92,37 @@ export abstract class BaseStrategy {
     }
 
     if (trueRanges.length === 0) return 0;
-    return trueRanges.reduce((sum, tr) => sum + tr, 0) / trueRanges.length;
+    return finiteIndicator(trueRanges.reduce((sum, tr) => sum + tr, 0) / trueRanges.length);
   }
 
   protected calculateEMA(candles: Candle[], period: number, field: 'close' | 'high' | 'low' | 'volume' = 'close'): number[] {
+    checkedPeriod(period);
+    if (!(['close', 'high', 'low', 'volume'] as const).includes(field)) throw new RangeError('Invalid EMA field');
     if (candles.length < period) {
       throw new Error(`Not enough candles for EMA(${period}). Need ${period}, got ${candles.length}`);
     }
 
-    const values = candles.map((c) => c[field]);
+    const values = Array.from(candles, c => checkedCandle(c)[field]);
     const multiplier = 2 / (period + 1);
     const ema: number[] = [];
 
     let sum = 0;
     for (let i = 0; i < period; i++) {
-      sum += values[i] ?? 0;
+      sum += values[i]!;
     }
-    ema.push(sum / period);
+    ema.push(finiteIndicator(sum / period));
 
     for (let i = period; i < values.length; i++) {
-      const value = values[i] ?? 0;
-      const prev = ema[ema.length - 1] ?? 0;
-      ema.push(value * multiplier + prev * (1 - multiplier));
+      const value = values[i]!;
+      const prev = ema[ema.length - 1]!;
+      ema.push(finiteIndicator(value * multiplier + prev * (1 - multiplier)));
     }
 
     return ema;
   }
 
   protected calculateRSI(candles: Candle[], period: number = 14): number {
+    checkedPeriod(period);
     if (candles.length < period + 1) {
       throw new Error(`Not enough candles for RSI. Need ${period + 1}, got ${candles.length}`);
     }
@@ -96,9 +131,8 @@ export abstract class BaseStrategy {
     let losses = 0;
 
     for (let i = candles.length - period; i < candles.length; i++) {
-      const current = candles[i];
-      const previous = candles[i - 1];
-      if (!current || !previous) continue;
+      const current = checkedCandle(candles[i]);
+      const previous = checkedCandle(candles[i - 1]);
 
       const change = current.close - previous.close;
       if (change > 0) {
@@ -108,10 +142,11 @@ export abstract class BaseStrategy {
       }
     }
 
-    const avgGain = gains / period;
-    const avgLoss = losses / period;
+    const avgGain = finiteIndicator(gains / period);
+    const avgLoss = finiteIndicator(losses / period);
 
-    if (avgLoss === 0) return 100;
+    // No gains and no losses carry no directional information.
+    if (avgLoss === 0) return avgGain === 0 ? 50 : 100;
     const rs = avgGain / avgLoss;
     return 100 - 100 / (1 + rs);
   }
@@ -121,43 +156,57 @@ export abstract class BaseStrategy {
     middle: number;
     lower: number;
   } {
+    checkedPeriod(period);
+    if (!Number.isFinite(stdDevMultiplier) || stdDevMultiplier < 0) throw new RangeError('Invalid Bollinger multiplier');
     if (candles.length < period) {
       throw new Error(`Not enough candles for Bollinger Bands. Need ${period}, got ${candles.length}`);
     }
 
-    const recentCloses = candles.slice(-period).map((c) => c.close);
-    const middle = recentCloses.reduce((sum, v) => sum + v, 0) / period;
+    const recentCloses = Array.from(candles.slice(-period), c => checkedCandle(c).close);
+    const middle = finiteIndicator(recentCloses.reduce((sum, v) => sum + v, 0) / period);
 
     const squaredDiffs = recentCloses.map((v) => Math.pow(v - middle, 2));
     const variance = squaredDiffs.reduce((sum, v) => sum + v, 0) / period;
     const stdDev = Math.sqrt(variance);
 
     return {
-      upper: middle + stdDev * stdDevMultiplier,
+      upper: finiteIndicator(middle + stdDev * stdDevMultiplier),
       middle,
-      lower: middle - stdDev * stdDevMultiplier,
+      lower: finiteIndicator(middle - stdDev * stdDevMultiplier),
     };
   }
 
   protected calculateAverageVolume(candles: Candle[], period: number = 20): number {
-    if (candles.length < period) {
-      return candles.reduce((sum, c) => sum + c.volume, 0) / candles.length;
-    }
+    checkedPeriod(period);
     const recent = candles.slice(-period);
-    return recent.reduce((sum, c) => sum + c.volume, 0) / period;
+    if (!recent.length) throw new RangeError('No candles available for volume');
+    let total = 0;
+    for (const candle of recent) total += checkedCandle(candle).volume;
+    return finiteIndicator(total / recent.length);
   }
 
   protected findSwingLow(candles: Candle[], lookback: number = 10): number {
+    checkedPeriod(lookback);
     const recent = candles.slice(-lookback);
-    return Math.min(...recent.map((c) => c.low));
+    if (!recent.length) throw new RangeError('No candles available for swing low');
+    let low = Infinity;
+    for (const candle of recent) low = Math.min(low, checkedCandle(candle).low);
+    return low;
   }
 
   protected findSwingHigh(candles: Candle[], lookback: number = 10): number {
+    checkedPeriod(lookback);
     const recent = candles.slice(-lookback);
-    return Math.max(...recent.map((c) => c.high));
+    if (!recent.length) throw new RangeError('No candles available for swing high');
+    let high = -Infinity;
+    for (const candle of recent) high = Math.max(high, checkedCandle(candle).high);
+    return high;
   }
 
   protected calculateFibonacciLevels(high: number, low: number): Record<string, number> {
+    if (!Number.isFinite(high) || !Number.isFinite(low) || low <= 0 || high < low) {
+      throw new RangeError('Invalid Fibonacci bounds');
+    }
     const diff = high - low;
     return {
       '0.0': high,

@@ -9,10 +9,7 @@ export interface PaperRiskExposure {
   openPositionsLoss: number;
 }
 
-export function paperStoredAmount(value: unknown): number {
-  if (typeof value !== 'number' && (typeof value !== 'string' || !value.trim())) return NaN;
-  return Number(value);
-}
+export { parseRecordedAmount as paperStoredAmount } from './recorded-pnl.ts';
 
 export function paperSlippagePct(pair: string): number {
   return ['BTC/USDT', 'ETH/USDT', 'BNB/USDT', 'SOL/USDT'].includes(pair) ? 0.05 : 0.10;
@@ -23,12 +20,23 @@ function positive(value: number): boolean {
 }
 
 export function estimatePaperExecution(decision: CoordinatorDecision, quote: number) {
+  if (!decision || typeof decision !== 'object' || Array.isArray(decision)
+    || typeof decision.pair !== 'string' || !/^[A-Z0-9]{1,20}\/USDT$/.test(decision.pair)
+    || !positive(decision.entry_price)) {
+    throw new Error('Invalid paper entry price or pair');
+  }
   const direction = decision.action === 'buy' ? 1 : decision.action === 'sell' ? -1 : 0;
   const price = Math.round(decision.entry_price * (1 + paperSlippagePct(decision.pair) / 100 * direction) * 1e8) / 1e8;
   const quantity = quote / price;
   if (!direction || ![quote, price, quantity, decision.stop_loss, decision.take_profit].every(positive)
     || (price - decision.stop_loss) * direction <= 0 || (decision.take_profit - price) * direction <= 0) {
     throw new Error('Invalid paper stop or target after slippage');
+  }
+  // Reject fills that cannot be represented by the SQL engine's eight-decimal storage.
+  // The actual transaction still owns decimal rounding and admission.
+  const storedQuantity = Math.trunc(quantity * 1e8) / 1e8;
+  if (storedQuantity <= 0 || Math.round(storedQuantity * price * 1e8) <= 0) {
+    throw new Error('Paper quantity or quote outside storage precision');
   }
   // Use the whole requested quote before quantity truncation. Reserve a small
   // buffer for the three 8-decimal rounded amounts in SQL (gross and two fees).
@@ -42,10 +50,14 @@ export function estimatePaperExecution(decision: CoordinatorDecision, quote: num
 }
 
 export function openPaperStopLoss(positions: OpenPosition[]): number {
+  if (!Array.isArray(positions)) throw new Error('Invalid open paper positions');
   let loss = 0;
   for (const position of positions) {
+    if (!position || typeof position !== 'object' || Array.isArray(position)) {
+      throw new Error('Invalid open paper position');
+    }
     const { entry_price: entry, current_price: current, quantity, stop_loss: stop, fees, quote_amount: quote } = position;
-    if (!/^[A-Z0-9]{1,20}\/USDT$/.test(position.symbol)
+    if (typeof position.symbol !== 'string' || !/^[A-Z0-9]{1,20}\/USDT$/.test(position.symbol)
       || (position.side !== 'buy' && position.side !== 'sell')
       || ![entry, current, quantity, stop, quote].every(positive)
       || !Number.isFinite(fees) || fees < 0 || fees >= 1e12

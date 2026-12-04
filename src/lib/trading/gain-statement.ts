@@ -1,4 +1,4 @@
-import { projectGainHistory, type AnnualProjection, type FirstYear } from './gain-allocation.ts';
+import { projectGainHistory, snapshotGainHistory, type AnnualProjection, type FirstYear } from './gain-allocation.ts';
 
 const columns: ReadonlyArray<readonly [keyof (FirstYear & AnnualProjection), string]> = [
   ['realized', 'Résultat réalisé saisi (€)'],
@@ -29,8 +29,9 @@ function decimalEuros(cents: number): string {
 export function buildGainStatementCsv(years: readonly FirstYear[]): string {
   const header = ['Simulation MIDAS · Année', ...columns.map(([, label]) => label)];
   const lines = [header.join(';')];
-  for (const [index, projection] of projectGainHistory(years).entries()) {
-    const entry = { ...years[index], ...projection };
+  const snapshot = snapshotGainHistory(years);
+  for (const [index, projection] of projectGainHistory(snapshot).entries()) {
+    const entry = { ...snapshot[index], ...projection };
     const amounts = columns.map(([key]) => decimalEuros(entry[key]));
     lines.push([String(index + 1), ...amounts].join(';'));
   }

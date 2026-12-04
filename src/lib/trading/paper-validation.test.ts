@@ -62,3 +62,56 @@ test('the crash shield rejects stale, future, incomplete and invalid price histo
   assert.equal(hasUsableCrashHistory([...history, { timestamp: now + 60000, close: 100 }], now), false);
   assert.equal(hasUsableCrashHistory([...history, { timestamp: now, close: NaN }], now), false);
 });
+
+test('a missing or non-object decision is rejected without throwing', () => {
+  for (const invalid of [null, undefined, [], false, 'buy']) {
+    assert.ok(validatePaperDecision(invalid as unknown as CoordinatorDecision).length > 0);
+  }
+});
+test('an overflow in the capital and percentage product fails closed', () => {
+  assert.throws(() => paperPositionSize(1e308, 50), /Invalid paper/);
+});
+test('an unrepresentably small effective allocation is rejected', () => {
+  assert.throws(() => paperPositionSize(1e308, 1, Number.MIN_VALUE), /Invalid paper/);
+});
+test('malformed clocks cannot make a stale history usable', () => {
+  const now = 1800000000000;
+  const stale = Array.from({ length: 61 }, (_, i) => ({ timestamp: now - 3600000 - (60 - i) * 60000, close: 100 }));
+  for (const invalid of [NaN, Infinity, -Infinity, -1, 0.5]) assert.equal(hasUsableCrashHistory(stale, invalid), false);
+});
+test('sparse and null candle samples are rejected without throwing', () => {
+  const now = 1800000000000;
+  const history = Array.from({ length: 61 }, (_, i) => ({ timestamp: now - (60 - i) * 60000, close: 100 }));
+  const sparse = [...history]; Reflect.deleteProperty(sparse, '30');
+  assert.equal(hasUsableCrashHistory(sparse, now), false);
+  assert.equal(hasUsableCrashHistory([...history, null] as typeof history, now), false);
+  assert.equal(hasUsableCrashHistory(null as unknown as typeof history, now), false);
+});
+test('market history is insensitive to ordering but rejects duplicates', () => {
+  const now = 1800000000000;
+  const history = Array.from({ length: 61 }, (_, i) => ({ timestamp: now - (60 - i) * 60000, close: 100 }));
+  assert.equal(hasUsableCrashHistory([...history].reverse(), now), true);
+  assert.equal(hasUsableCrashHistory([...history, history[0]], now), false);
+});
+function validReceipt() {
+  return { ...paperFailure('', operation), success: true, trade_id: 'abcdefab-cdef-4abc-8def-abcdefabcdef', executed_price: 100,
+    executed_quantity: 1, error: null, state: 'paper_executed', audit_status: 'recorded' };
+}
+test('a receipt must identify a real UUID-shaped paper trade', () => {
+  const receipt = validReceipt();
+  assert.equal(parsePaperReceipt(receipt, operation).trade_id, receipt.trade_id);
+  for (const invalid of ['bogus', ' ', '00000000-0000-0000-0000-000000000000']) {
+    assert.throws(() => parsePaperReceipt({ ...receipt, trade_id: invalid }, operation), /receipt/);
+  }
+});
+test('receipt timestamps must be positive safe integer milliseconds', () => {
+  const receipt = validReceipt();
+  for (const invalid of [0, 0.5, Number.MAX_SAFE_INTEGER + 1]) {
+    assert.throws(() => parsePaperReceipt({ ...receipt, timestamp: invalid }, operation), /receipt/);
+  }
+});
+test('a malformed replay indicator cannot masquerade as a valid receipt', () => {
+  const receipt = validReceipt();
+  assert.equal(parsePaperReceipt({ ...receipt, replayed: true }, operation).replayed, true);
+  assert.throws(() => parsePaperReceipt({ ...receipt, replayed: 'false' }, operation), /receipt/);
+});

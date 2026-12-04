@@ -40,20 +40,42 @@ export async function runBacktest(
   candles: Candle[],
   strategy: BaseStrategy
 ): Promise<BacktestResult> {
+  // Capture primitive settings once, so an asynchronous strategy cannot change the run.
+  config = { ...config };
   const step = CANDLE_INTERVAL_MS[config.timeframe as CandleInterval];
-  if (!step || !Number.isFinite(config.initial_capital) || config.initial_capital <= 0 ||
+  if (!Object.hasOwn(CANDLE_INTERVAL_MS, config.timeframe) || !step || !Number.isFinite(config.initial_capital) || config.initial_capital <= 0 ||
       !Number.isFinite(config.fee_rate) || config.fee_rate < 0 || config.fee_rate >= 1 ||
       !Number.isFinite(config.slippage_pct) || config.slippage_pct < 0 || config.slippage_pct >= 100 ||
+      [config.stop_loss_pct, config.take_profit_pct].some(value => value !== undefined && (!Number.isFinite(value) || value <= 0)) ||
+      (config.trailing_stop && (!Number.isFinite(config.trailing_stop_pct) || config.trailing_stop_pct <= 0 || config.trailing_stop_pct >= 100)) ||
       (config.leverage !== undefined && config.leverage !== 1) ||
       (config.max_concurrent_positions !== undefined && config.max_concurrent_positions !== 1) || config.use_ai_signals) {
     throw new Error('Invalid or unsupported backtest configuration');
   }
-  if (candles.some((c, i) => !Number.isSafeInteger(c.timestamp) || !Number.isFinite(new Date(c.timestamp + step).getTime()) ||
-      ![c.open, c.high, c.low, c.close].every(v => Number.isFinite(v) && v > 0) ||
-      !Number.isFinite(c.volume) || c.volume < 0 || c.high < Math.max(c.open, c.close, c.low) ||
-      c.low > Math.min(c.open, c.close, c.high) || (i > 0 && c.timestamp - candles[i - 1].timestamp !== step))) {
+  // The provider returns open timestamps; only completed bars may enter a backtest.
+  // Copy once and freeze each validated bar, avoiding shared mutable input across awaits.
+  const now = Date.now();
+  if (!Array.isArray(candles) || !Number.isSafeInteger(now) || now <= 0) {
     throw new Error('Invalid or incomplete backtest candles');
   }
+  const validated: Candle[] = [];
+  for (let i = 0; i < candles.length; i++) {
+    if (!Object.hasOwn(candles, i) || !candles[i] || typeof candles[i] !== 'object') {
+      throw new Error('Invalid or incomplete backtest candles');
+    }
+    const { timestamp, open, high, low, close, volume } = candles[i];
+    const c = { timestamp, open, high, low, close, volume };
+    if (!Number.isSafeInteger(c.timestamp) || c.timestamp <= 0 ||
+        !Number.isSafeInteger(c.timestamp + step) || c.timestamp + step > now ||
+        !Number.isFinite(new Date(c.timestamp + step).getTime()) ||
+        ![c.open, c.high, c.low, c.close].every(v => Number.isFinite(v) && v > 0) ||
+        !Number.isFinite(c.volume) || c.volume < 0 || c.high < Math.max(c.open, c.close, c.low) ||
+        c.low > Math.min(c.open, c.close, c.high) || (i > 0 && c.timestamp - validated[i - 1].timestamp !== step)) {
+      throw new Error('Invalid or incomplete backtest candles');
+    }
+    validated.push(Object.freeze(c));
+  }
+  candles = validated;
   if (candles.length === 0) {
     return emptyResult(config);
   }
@@ -107,8 +129,14 @@ export async function runBacktest(
     if (!state.position && i + 1 < candles.length) {
       try {
         const signal = await strategy.analyze(candleSlice, { last_dca_candle_index: lastDcaIndex });
+        if (!signal || !['buy', 'sell', 'hold'].includes(signal.action) ||
+            !Number.isFinite(signal.confidence) || signal.confidence < 0 || signal.confidence > 1 ||
+            (signal.action !== 'hold' && ![signal.entry_price, signal.stop_loss, signal.take_profit]
+              .every(value => Number.isFinite(value) && value > 0))) {
+          throw new Error('Invalid strategy signal');
+        }
         if (signal.action !== 'hold' && signal.confidence >= 0.4) {
-          pendingSignal = signal;
+          pendingSignal = { ...signal };
         }
       } catch {
         throw new Error('Strategy analysis failed; incomplete backtest discarded');
@@ -116,6 +144,7 @@ export async function runBacktest(
     }
 
     const equity = calculateEquity(state, currentCandle);
+    if (!Number.isFinite(equity)) throw new Error('Invalid backtest equity; incomplete backtest discarded');
     state.equityCurve.push({ timestamp: currentCandle.timestamp + step, value: equity });
 
     if (equity > state.peakEquity) {

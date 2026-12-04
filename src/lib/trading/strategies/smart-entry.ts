@@ -4,7 +4,7 @@
 // =============================================================================
 
 import type { Candle } from '@/types/trading';
-import { BaseStrategy, type StrategyConfig, type StrategySignal } from './base-strategy';
+import { BaseStrategy, type StrategyConfig, type StrategySignal } from './base-strategy.ts';
 
 interface SmartEntryConfig extends StrategyConfig {
   min_confluence_score: number; // Minimum score out of 100 to trigger
@@ -43,6 +43,13 @@ export class SmartEntryStrategy extends BaseStrategy {
   constructor(config: StrategyConfig, overrides?: Partial<Omit<SmartEntryConfig, keyof StrategyConfig>>) {
     super(config);
     this.smartConfig = { ...config, ...DEFAULT_SMART, ...overrides };
+    const c = this.smartConfig;
+    if (![c.ema_fast, c.ema_slow, c.ema_trend, c.rsi_period].every(value => Number.isSafeInteger(value) && value > 0) ||
+        c.ema_fast >= c.ema_slow || c.ema_slow >= c.ema_trend || !Number.isSafeInteger(c.bb_period) || c.bb_period < 2 ||
+        !Number.isFinite(c.min_confluence_score) || c.min_confluence_score <= 0 || c.min_confluence_score > 100 ||
+        ![c.atr_sl_multiplier, c.atr_tp_multiplier].every(value => Number.isFinite(value) && value > 0)) {
+      throw new RangeError('Invalid Smart Entry configuration');
+    }
   }
 
   async analyze(candles: Candle[], _indicators: Record<string, unknown>): Promise<StrategySignal> {
@@ -96,14 +103,14 @@ export class SmartEntryStrategy extends BaseStrategy {
     const slDistance = atr * this.smartConfig.atr_sl_multiplier;
     const tpDistance = atr * this.smartConfig.atr_tp_multiplier;
 
-    return {
+    return this.protectSignal({
       action,
       confidence: Math.max(0.1, Math.min(0.95, confidence)),
       entry_price: price,
       stop_loss: action === 'buy' ? price - slDistance : action === 'sell' ? price + slDistance : 0,
       take_profit: action === 'buy' ? price + tpDistance : action === 'sell' ? price - tpDistance : 0,
       reasoning,
-    };
+    });
   }
 
   private evaluateConfluence(candles: Candle[]): ConfluenceFactor[] {
@@ -236,7 +243,9 @@ export class SmartEntryStrategy extends BaseStrategy {
   private checkVolumeProfile(candles: Candle[]): ConfluenceFactor {
     const last = this.getLastCandle(candles);
     const avg = this.calculateAverageVolume(candles, 20);
-    const ratio = avg > 0 ? last.volume / avg : 1;
+    if (avg <= 0) return { name: 'Volume', weight: 15, signal: 'neutral', score: 0, detail: 'Volume unavailable or zero' };
+    const ratio = last.volume / avg;
+    if (last.close === last.open) return { name: 'Volume', weight: 15, signal: 'neutral', score: 0, detail: 'No directional candle body' };
     const isBullish = last.close > last.open;
 
     if (ratio > 2.0 && isBullish) {
@@ -265,11 +274,17 @@ export class SmartEntryStrategy extends BaseStrategy {
     const nearFib618 = Math.abs(price - fib['0.618']) / price < 0.005;
     const nearFib382 = Math.abs(price - fib['0.382']) / price < 0.005;
 
+    if (nearSupport && nearResistance) {
+      return { name: 'Key Levels', weight: 15, signal: 'neutral', score: 0, detail: 'Support and resistance overlap' };
+    }
     if (nearSupport) {
       return { name: 'Key Levels', weight: 15, signal: 'bullish', score: 70, detail: 'Price at swing low support' };
     }
     if (nearResistance) {
       return { name: 'Key Levels', weight: 15, signal: 'bearish', score: -70, detail: 'Price at swing high resistance' };
+    }
+    if (nearFib618 && nearFib382) {
+      return { name: 'Key Levels', weight: 15, signal: 'neutral', score: 0, detail: 'Fibonacci levels overlap' };
     }
     if (nearFib618) {
       return { name: 'Key Levels', weight: 15, signal: 'bullish', score: 60, detail: 'Price at 0.618 Fibonacci support' };
@@ -347,9 +362,9 @@ export class SmartEntryStrategy extends BaseStrategy {
       if (!curr || !prev) continue;
 
       if (curr.high > prev.high) higherHighs++;
-      else lowerHighs++;
+      else if (curr.high < prev.high) lowerHighs++;
       if (curr.low > prev.low) higherLows++;
-      else lowerLows++;
+      else if (curr.low < prev.low) lowerLows++;
     }
 
     const bullishScore = higherHighs + higherLows;

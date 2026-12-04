@@ -124,8 +124,10 @@ export function closeTrade(
 
   const pos = state.position;
   const slippageAdjusted = exitPrice * (1 + config.slippage_pct / 100 * (pos.side === 'buy' ? -1 : 1));
-  if (!Number.isFinite(slippageAdjusted) || slippageAdjusted <= 0 ||
+  if (!Number.isFinite(config.slippage_pct) || config.slippage_pct < 0 || config.slippage_pct >= 100 ||
+      !Number.isFinite(slippageAdjusted) || slippageAdjusted <= 0 ||
       !Number.isFinite(candle.timestamp) || !Number.isFinite(new Date(candle.timestamp).getTime()) ||
+      !Number.isFinite(Date.parse(pos.entryDate)) || candle.timestamp < Date.parse(pos.entryDate) ||
       !Number.isFinite(config.fee_rate) || config.fee_rate < 0 || config.fee_rate >= 1) {
     throw new Error('Invalid backtest closing price, date or fees');
   }
@@ -138,6 +140,10 @@ export function closeTrade(
 
   const netPnl = rawPnl - pos.entryFee - fee;
   const pnlPct = (netPnl / (pos.entryPrice * pos.quantity)) * 100;
+
+  if (![fee, rawPnl, netPnl, pnlPct, pos.entryFee + fee, state.capital + (rawPnl - fee), state.totalFees + fee].every(Number.isFinite)) {
+    throw new Error('Invalid backtest closing amounts');
+  }
 
   // Capital already includes the principal; the entry fee was debited on open.
   state.capital += rawPnl - fee;

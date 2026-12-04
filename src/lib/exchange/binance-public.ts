@@ -1,6 +1,7 @@
 // Public market candles with an exact pair/interval contract. Indicative USD
 // observations are exposed separately and never substituted for exchange bars.
 import type { Candle } from '@/lib/agents/types';
+import { parseRecordedAmount as numeric } from '../trading/recorded-pnl.ts';
 import { createSingleFlight } from '../cache/single-flight.ts';
 import { CANDLE_INTERVAL_MS as INTERVAL_MS, historicalWindow, type CandleInterval as Interval } from './candle-contract.ts';
 
@@ -21,22 +22,20 @@ export interface KlineFetchResult {
 }
 
 export function pairToSymbol(pair: string): string {
-  const value = pair.trim().toUpperCase();
-  if (!/^[A-Z0-9]{1,15}(?:\/[A-Z0-9]{1,15})?$/.test(value)) throw new Error('Invalid market pair');
-  return value.replace('/', '');
+  if (typeof pair !== 'string') throw new Error('Invalid market pair');
+  const value = pair.trim();
+  if (!/^[A-Za-z0-9]{1,15}(?:\/[A-Za-z0-9]{1,15})?$/.test(value)) throw new Error('Invalid market pair');
+  return value.toUpperCase().replace('/', '');
 }
 
-function numeric(value: unknown): number {
-  if (typeof value !== 'number' && (typeof value !== 'string' || !value.trim())) return NaN;
-  return Number(value);
-}
 function validCandle(c: Candle): boolean {
   return Number.isSafeInteger(c.timestamp) && c.timestamp > 0 && c.timestamp <= Date.now() + 5000 &&
     [c.open, c.high, c.low, c.close].every(n => Number.isFinite(n) && n > 0) &&
     Number.isFinite(c.volume) && c.volume >= 0 && c.high >= Math.max(c.open, c.close, c.low) &&
     c.low <= Math.min(c.open, c.close, c.high);
 }
-function parseBinanceKlines(raw: unknown, interval: Interval, limit: number): Candle[] | null {
+function parseBinanceKlines(raw: unknown, interval: Interval, limit: number,
+  window?: { startTime: number; endTime: number }): Candle[] | null {
   if (!Array.isArray(raw) || !raw.length || raw.length > limit) return null;
   const candles: Candle[] = [];
   const step = INTERVAL_MS[interval];
@@ -44,7 +43,7 @@ function parseBinanceKlines(raw: unknown, interval: Interval, limit: number): Ca
     if (!Array.isArray(row) || row.length < 7) return null;
     const candle = { timestamp: numeric(row[0]), open: numeric(row[1]), high: numeric(row[2]),
       low: numeric(row[3]), close: numeric(row[4]), volume: numeric(row[5]) };
-    if (!validCandle(candle) || candle.timestamp % step !== 0 || numeric(row[6]) !== candle.timestamp + step - 1 ||
+    if (!validCandle(candle) || (window && (candle.timestamp < window.startTime || candle.timestamp > window.endTime)) || candle.timestamp % step !== 0 || numeric(row[6]) !== candle.timestamp + step - 1 ||
         (candles.length > 0 && candle.timestamp - candles[candles.length - 1].timestamp !== step)) return null;
     candles.push(candle);
   }
@@ -72,8 +71,13 @@ export async function fetchKlinesWithSource(pair: string, interval: Interval = '
   window?: { startTime: number; endTime: number }): Promise<KlineFetchResult> {
   const symbol = pairToSymbol(pair);
   if (!Object.hasOwn(INTERVAL_MS, interval) || !Number.isInteger(limit) || limit < 1 || limit > 1000) throw new Error('Invalid candle interval or limit');
-  if (window && (!Number.isSafeInteger(window.startTime) || !Number.isSafeInteger(window.endTime) ||
-      window.startTime <= 0 || window.endTime < window.startTime)) throw new Error('Invalid candle window');
+  if (window !== undefined) {
+    if (!window || typeof window !== 'object' || Array.isArray(window)) throw new Error('Invalid candle window');
+    const { startTime, endTime } = window;
+    if (!Number.isSafeInteger(startTime) || !Number.isSafeInteger(endTime) ||
+        startTime <= 0 || endTime < startTime) throw new Error('Invalid candle window');
+    window = { startTime, endTime };
+  }
   const normalized = pair.trim().toUpperCase();
   return coalesce(`${normalized}:${interval}:${limit}:${window?.startTime ?? ''}:${window?.endTime ?? ''}`, async () => {
     const base = { pair: normalized, interval, timestamp_basis: 'open' as const };
@@ -82,7 +86,7 @@ export async function fetchKlinesWithSource(pair: string, interval: Interval = '
     if (window) { query.set('startTime', String(window.startTime)); query.set('endTime', String(window.endTime)); }
     const direct = await requestJSON(`${BINANCE_BASE}/api/v3/klines?${query}`);
     if (direct.status === 200) {
-      const candles = parseBinanceKlines(direct.body, interval, limit);
+      const candles = parseBinanceKlines(direct.body, interval, limit, window);
       if (candles) return { ...base, candles, source: 'binance', volume_available: true, fetched_at: Date.now() };
     }
     // A denied or throttled provider must not be retried through another origin.
@@ -100,7 +104,7 @@ export async function fetchKlinesWithSource(pair: string, interval: Interval = '
       } catch { return empty('invalid_relay_configuration'); }
       const response = await requestJSON(url.toString(), { 'X-Midas-Token': token });
       if (response.status === 200) {
-        const candles = parseBinanceKlines(response.body, interval, limit);
+        const candles = parseBinanceKlines(response.body, interval, limit, window);
         if (candles) return { ...base, candles, source: 'vps_proxy', volume_available: true, fetched_at: Date.now() };
       }
     }

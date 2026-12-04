@@ -152,3 +152,51 @@ test('conserves mandate gain and respects both fee caps across 4,000 mixed anniv
     }
   }
 });
+
+test('non-string amount inputs return null instead of throwing or invoking coercion', () => {
+  for (const value of [null, undefined, 12, [], { trim: () => '12' }]) {
+    assert.equal(readAmount(value as unknown as string), null);
+  }
+});
+test('only an actual boolean enables signed amounts', () => {
+  assert.equal(readAmount('-1', 'false' as unknown as boolean), null);
+  assert.equal(readAmount('-1', true), -100);
+});
+test('history must be an array, not an empty string or another iterable', () => {
+  for (const value of ['', new Set([firstYear]), null, {}]) {
+    assert.throws(() => projectGainHistory(value as unknown as FirstYear[]), RangeError);
+  }
+});
+test('missing or null annual rows are rejected consistently', () => {
+  for (const value of [Array(1), [null], [undefined]]) {
+    assert.throws(() => projectGainHistory(value as FirstYear[]), RangeError);
+  }
+});
+test('annual rows cannot obtain amounts from their prototype', () => {
+  assert.throws(() => projectGainHistory([Object.create(firstYear)]), RangeError);
+});
+test('annual amount accessors are rejected without evaluating them', () => {
+  let reads = 0;
+  const row = { ...firstYear, get realized() { reads++; return 100; } };
+  assert.throws(() => projectGainHistory([row]), RangeError);
+  assert.equal(reads, 0);
+});
+test('a customized iterator cannot omit the recorded annual rows', () => {
+  const history = [firstYear];
+  history[Symbol.iterator] = function* () { /* omit input */ };
+  assert.equal(projectGainHistory(history).length, 1);
+});
+test('allocation requires an object rather than null or an array', () => {
+  for (const value of [null, Object.assign([], allocation)]) {
+    assert.throws(() => allocateGain(100, 100, value as unknown as typeof allocation), RangeError);
+  }
+});
+test('allocation requires explicitly recorded shares, not inherited shares', () => {
+  assert.throws(() => allocateGain(100, 100, Object.create(allocation)), RangeError);
+});
+test('allocation refuses accessor-based shares without evaluating them', () => {
+  let reads = 0;
+  const shares = { ...allocation, get bank() { reads++; return 40; } };
+  assert.throws(() => allocateGain(100, 100, shares), RangeError);
+  assert.equal(reads, 0);
+});
