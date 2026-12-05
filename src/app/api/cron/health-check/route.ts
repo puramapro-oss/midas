@@ -72,6 +72,7 @@ async function checkKrakenPublic(): Promise<void> {
   const timeoutId = setTimeout(() => controller.abort(), SERVICE_TIMEOUT_MS);
   try {
     const response = await fetch(KRAKEN_STATUS_URL, {
+      cache: 'no-store',
       signal: controller.signal,
       headers: { Accept: 'application/json' },
     });
@@ -211,19 +212,20 @@ export async function GET(request: NextRequest) {
       };
     }
 
+    const coreDegraded = configuration.status !== 'configured' || supabase.status !== 'up' || redisCheck.status !== 'up';
+    const probedDown = [kraken, stripe, supabase, redisCheck].some((service) => service.status === 'down');
     const response: HealthCheckResponse = {
-      success: true,
+      success: overallStatus === 'healthy',
       status: overallStatus,
       services,
       circuitBreakers,
       timestamp: new Date().toISOString(),
-      coreStatus: configuration.status === 'configured' && supabase.status === 'up' && redisCheck.status === 'up'
-        ? 'healthy' : 'degraded',
+      coreStatus: coreDegraded ? 'degraded' : 'healthy',
       readiness: 'not_evaluated',
     };
 
     return NextResponse.json(response, {
-      status: response.coreStatus === 'degraded' ? 503 : 200,
+      status: coreDegraded || probedDown ? 503 : 200,
       headers: { 'Cache-Control': 'private, no-store' },
     });
   } catch {
@@ -234,7 +236,7 @@ export async function GET(request: NextRequest) {
         error: 'Health check unavailable',
         timestamp: new Date().toISOString(),
       },
-      { status: 500 }
+      { status: 500, headers: { 'Cache-Control': 'no-store' } }
     );
   }
 }

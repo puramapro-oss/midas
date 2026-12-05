@@ -5,7 +5,7 @@ import { paperFailure } from './paper-outcome.ts';
 
 const operation = '11111111-1111-4111-8111-111111111111';
 const intent = { operation_id: operation, pair: 'BTC/USDT', side: 'buy', quoteAmount: 100, stopLossPct: 1, takeProfitPct: 2 };
-const receipt = { ...paperFailure('', operation), success: true, trade_id: 'trade', executed_price: 100, executed_quantity: 1,
+const receipt = { ...paperFailure('', operation), success: true, trade_id: '22222222-2222-4222-8222-222222222222', executed_price: 100, executed_quantity: 1,
   error: null, state: 'paper_executed', audit_status: 'recorded' };
 function setup(result: unknown = receipt, mode = 'ok') {
   const calls: unknown[][] = [];

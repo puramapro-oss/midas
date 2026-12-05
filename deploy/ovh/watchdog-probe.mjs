@@ -14,7 +14,7 @@ function fresh(value, now) {
 export function validateWatchdogEvidence(path, body, now = Date.now()) {
   if (!body || typeof body !== 'object' || Array.isArray(body) || !Number.isFinite(now)) return false;
   if (path === '/api/status') return body.app === 'midas' && body.status === 'ok' &&
-    body.services?.kraken_public_market_data === 'operational' && fresh(body.timestamp, now);
+    body.services?.public_market_data === 'operational' && fresh(body.timestamp, now);
   if (path === '/api/cron/broker-readiness') return body.success === true && body.mode === 'read_only' &&
     body.liveTradingEnabled === false && body.providers?.kraken?.status === 'up' &&
     body.providers?.metaapi?.status === 'up';

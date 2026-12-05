@@ -1,6 +1,7 @@
 import type { CoordinatorDecision } from '../agents/types';
 
 export function validatePaperDecision(decision: CoordinatorDecision): string[] {
+  if (!decision || typeof decision !== 'object' || Array.isArray(decision)) return ['Invalid paper decision'];
   const reasons: string[] = [];
   if (decision.action !== 'buy' && decision.action !== 'sell') reasons.push('A paper operation requires buy or sell');
   if (typeof decision.pair !== 'string' || !/^[A-Z0-9]{2,20}\/USDT$/.test(decision.pair) || decision.pair === 'USDT/USDT') reasons.push('Invalid pair');
@@ -26,7 +27,11 @@ export function paperPositionSize(capital: number, percentage: number, quoteAmou
   }
   const quote = quoteAmount ?? capital * percentage / 100;
   if (!Number.isFinite(quote) || quote <= 0 || quote > capital) throw new Error('Invalid paper quote amount');
-  return { quoteAmount: quote, percentage: quote / capital * 100 };
+  const effectivePercentage = quote / capital * 100;
+  if (!Number.isFinite(effectivePercentage) || effectivePercentage <= 0 || effectivePercentage > 100) {
+    throw new Error('Invalid paper effective position size');
+  }
+  return { quoteAmount: quote, percentage: effectivePercentage };
 }
 
 export function paperRequest(decision: CoordinatorDecision, quoteAmount?: number) {
@@ -57,8 +62,12 @@ export function validateOperationId(operationId: string): string {
 
 /** The crash shield needs a recent, continuous hour of one-minute samples. */
 export function hasUsableCrashHistory(candles: Array<{ timestamp: number; close: number }>, now = Date.now()): boolean {
-  if (candles.length < 2 || candles.some(c => !Number.isFinite(c.timestamp) || !Number.isFinite(c.close) || c.close <= 0)) return false;
-  const times = candles.map(c => c.timestamp);
+  if (!Number.isSafeInteger(now) || now < 0 || !Array.isArray(candles) || candles.length < 2) return false;
+  for (const candle of candles) {
+    if (!candle || typeof candle !== 'object' || !Number.isSafeInteger(candle.timestamp) || candle.timestamp < 0 ||
+        !Number.isFinite(candle.close) || candle.close <= 0) return false;
+  }
+  const times = candles.map(c => c.timestamp).sort((a, b) => a - b);
   const last = times[times.length - 1];
   if (last < now - 120000 || last > now + 5000 || times[0] > now - 58 * 60000) return false;
   return times.every((time, i) => i === 0 || (time > times[i - 1] && time - times[i - 1] <= 120000));

@@ -3,6 +3,9 @@ export type CandleInterval = keyof typeof CANDLE_INTERVAL_MS;
 
 /** End is exclusive; only whole, completed candles belong to a backtest. */
 export function historicalWindow(start: number, end: number, interval: CandleInterval, now = Date.now()) {
+  if (!Object.hasOwn(CANDLE_INTERVAL_MS, interval) || !Number.isSafeInteger(now) || now <= 0) {
+    throw new Error('Invalid historical date range');
+  }
   const step = CANDLE_INTERVAL_MS[interval];
   if (!step || !Number.isSafeInteger(start) || !Number.isSafeInteger(end) || start <= 0 || end <= start || end > now) {
     throw new Error('Invalid historical date range');

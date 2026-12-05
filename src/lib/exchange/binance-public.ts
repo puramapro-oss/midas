@@ -3,6 +3,7 @@
 import type { Candle } from '@/lib/agents/types';
 import { readPublicJSON, type ReadOptions, type ReadResult } from '../data/read-transport.ts';
 import { CANDLE_INTERVAL_MS as INTERVAL_MS, historicalWindow, type CandleInterval as Interval } from './candle-contract.ts';
+import { parseRecordedAmount } from '../trading/recorded-pnl.ts';
 
 const BINANCE_BASE = 'https://api.binance.com';
 export const MIN_CANDLES = 200;
@@ -22,14 +23,14 @@ export interface KlineFetchResult {
 }
 
 export function pairToSymbol(pair: string): string {
-  const value = pair.trim().toUpperCase();
-  if (!/^(?:[A-Z0-9]{1,30}|[A-Z0-9]{1,15}\/[A-Z0-9]{1,15})$/.test(value)) throw new Error('Invalid market pair');
-  return value.replace('/', '');
+  if (typeof pair !== 'string') throw new Error('Invalid market pair');
+  const value = pair.trim();
+  if (!/^(?:[A-Za-z0-9]{1,30}|[A-Za-z0-9]{1,15}\/[A-Za-z0-9]{1,15})$/.test(value)) throw new Error('Invalid market pair');
+  return value.toUpperCase().replace('/', '');
 }
 
 function numeric(value: unknown): number {
-  if (typeof value !== 'number' && (typeof value !== 'string' || !value.trim())) return NaN;
-  return Number(value);
+  return parseRecordedAmount(value);
 }
 function validCandle(c: Candle): boolean {
   return Number.isSafeInteger(c.timestamp) && c.timestamp > 0 && c.timestamp <= Date.now() + 5000 &&
@@ -63,6 +64,7 @@ export async function fetchKlinesWithSource(pair: string, interval: Interval = '
   if (!/^[A-Z0-9]{1,15}\/[A-Z0-9]{1,15}$/.test(normalized)) throw new Error('Explicit BASE/QUOTE pair required');
   if (!Object.hasOwn(INTERVAL_MS, interval) || !Number.isInteger(limit) || limit < 1 || limit > 1000) throw new Error('Invalid candle interval or limit');
   const closedEnd = Math.floor(Date.now() / INTERVAL_MS[interval]) * INTERVAL_MS[interval];
+  if (window === null) throw new Error('Invalid closed candle window');
   if (window && (!Number.isSafeInteger(window.startTime) || !Number.isSafeInteger(window.endTime) ||
       window.startTime <= 0 || window.endTime < window.startTime || window.endTime >= closedEnd ||
       window.startTime % INTERVAL_MS[interval] !== 0 || (window.endTime + 1) % INTERVAL_MS[interval] !== 0)) throw new Error('Invalid closed candle window');

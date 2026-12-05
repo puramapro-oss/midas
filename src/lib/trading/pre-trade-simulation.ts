@@ -7,7 +7,8 @@ import type { CoordinatorDecision } from '@/lib/agents/types';
 import { createServiceClient } from '@/lib/supabase/server';
 import { RiskManager, type UserProfile, type OpenPosition, type TradeHistory } from './risk-manager';
 import { fetchKlines } from '@/lib/exchange/kraken-public';
-import { validatePaperDecision, hasUsableCrashHistory } from './paper-validation';
+import { validatePaperDecision, hasUsableCrashHistory, paperPositionSize } from './paper-validation';
+import { estimatePaperExecution, openPaperStopLoss, paperSlippagePct, type PaperRiskExposure } from './paper-risk';
 import { checkKillSwitch, checkDecisionLatency, checkPriceStaleness } from './execution-gates';
 
 export interface SimulationResult {
@@ -151,6 +152,9 @@ export async function simulate(
       entry_price: Number(p.entry_price),
       current_price: Number(p.current_price ?? p.entry_price),
       quantity: Number(p.quantity),
+      quote_amount: Number(p.quote_amount),
+      stop_loss: Number(p.stop_loss),
+      fees: Number(p.fees ?? 0),
       unrealized_pnl: Number(p.unrealized_pnl ?? 0),
       leverage: Number(p.leverage ?? 1),
       allocation_pct: userProfile.capital_usd > 0
@@ -212,11 +216,30 @@ export async function simulate(
     }
 
     const riskManager = new RiskManager(undefined, recentTrades, btcPriceHistory);
-    const shieldResult = riskManager.checkAllLevels(effectiveDecision, userProfile, openPositions);
-
-    if (!shieldResult.passed) {
-      shieldPassed = false;
-      reasons.push(...shieldResult.failures);
+    if (shieldPassed) {
+      try {
+        const size = paperPositionSize(userProfile.capital_usd, decision.position_size_pct, requestedQuoteAmount);
+        quoteAmount = size.quoteAmount;
+        const execution = estimatePaperExecution(decision, size.quoteAmount);
+        const checkedDecision = {
+          ...effectiveDecision,
+          position_size_pct: size.percentage,
+          entry_price: execution.entryPrice,
+          risk_reward_ratio: Math.min(decision.risk_reward_ratio, execution.riskRewardRatio),
+        };
+        const paperExposure: PaperRiskExposure = {
+          newPositionLoss: execution.stopLoss,
+          openPositionsLoss: openPaperStopLoss(openPositions),
+        };
+        const shieldResult = riskManager.checkAllLevels(checkedDecision, userProfile, openPositions, paperExposure);
+        if (!shieldResult.passed) {
+          shieldPassed = false;
+          reasons.push(...shieldResult.failures);
+        }
+      } catch (error) {
+        shieldPassed = false;
+        reasons.push(error instanceof Error ? error.message : 'Paper exposure unavailable');
+      }
     }
   }
 
@@ -288,24 +311,7 @@ export function checkDataQuality(decision: CoordinatorDecision): {
 }
 
 export function estimateSlippage(decision: CoordinatorDecision): number {
-  // Estimate slippage based on pair characteristics
-  const pair = decision.pair.toUpperCase();
-
-  // Major pairs: low slippage
-  const majorPairs = ['BTC/USDT', 'ETH/USDT', 'BNB/USDT', 'SOL/USDT', 'XRP/USDT'];
-  if (majorPairs.includes(pair)) {
-    return 0.05;
-  }
-
-  // Mid-cap: moderate slippage
-  const midCapPairs = [
-    'ADA/USDT', 'DOT/USDT', 'AVAX/USDT', 'MATIC/USDT', 'LINK/USDT',
-    'ATOM/USDT', 'UNI/USDT', 'LTC/USDT',
-  ];
-  if (midCapPairs.includes(pair)) {
-    return 0.15;
-  }
-
-  // Small cap: higher slippage
-  return 0.5;
+  // Same tiers as the paper SQL engine and paperSlippagePct.
+  if (!decision || typeof decision.pair !== 'string') return 0.10;
+  return paperSlippagePct(decision.pair.trim().toUpperCase());
 }

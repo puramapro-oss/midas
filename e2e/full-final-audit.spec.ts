@@ -237,15 +237,20 @@ test.describe('Landing page', () => {
 // 8. API ROUTES — public endpoints return correct status
 // ============================================================
 test.describe('API routes', () => {
-  test('/api/status reports degraded when market provider is unavailable', async ({ request }) => {
+  test('/api/status reports only the checked public market service', async ({ request }) => {
     const response = await request.get('/api/status');
-    expect(response.status()).toBe(200);
     const json = await response.json();
-    expect(json).toMatchObject({
-      status: 'degraded',
-      app: 'midas',
-      services: { kraken_public_market_data: 'degraded', binance: 'disabled' },
-    });
+    expect(json.app).toBe('midas');
+    expect(json.services?.binance).toBeUndefined();
+    expect(['operational', 'degraded']).toContain(json.services?.public_market_data);
+    if (json.services?.public_market_data === 'operational') {
+      expect(response.status()).toBe(200);
+      expect(json.status).toBe('ok');
+    } else {
+      expect(response.status()).toBe(503);
+      expect(json.status).toBe('degraded');
+    }
+    expect(response.headers()['cache-control'] ?? '').toContain('no-store');
   });
 
   test('/api/chat requires auth (401)', async ({ request }) => {

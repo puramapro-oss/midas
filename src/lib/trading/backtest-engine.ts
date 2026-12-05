@@ -53,22 +53,38 @@ export async function runBacktest(
   const researchRisk = riskContext === undefined ? undefined : structuredClone(riskContext);
   if (!validBacktestRiskContext(researchRisk, config)) throw new Error('Invalid or unsupported NET research risk context');
   const step = CANDLE_INTERVAL_MS[config.timeframe as CandleInterval];
-  if (!step || !Number.isFinite(config.initial_capital) || config.initial_capital <= 0 ||
+  if (!Object.hasOwn(CANDLE_INTERVAL_MS, config.timeframe) || !step || !Number.isFinite(config.initial_capital) || config.initial_capital <= 0 ||
       !Number.isFinite(config.fee_rate) || config.fee_rate < 0 || config.fee_rate >= 1 ||
       !Number.isFinite(config.slippage_pct) || config.slippage_pct < 0 || config.slippage_pct >= 100 ||
       (config.leverage !== undefined && config.leverage !== 1) ||
       (config.max_concurrent_positions !== undefined && config.max_concurrent_positions !== 1) || config.use_ai_signals ||
-      !Number.isFinite(config.stop_loss_pct) || config.stop_loss_pct <= 0 || config.stop_loss_pct >= 100 ||
-      !Number.isFinite(config.take_profit_pct) || config.take_profit_pct <= 0 || config.take_profit_pct >= 100 ||
+      (config.stop_loss_pct !== undefined && (!Number.isFinite(config.stop_loss_pct) || config.stop_loss_pct <= 0 || config.stop_loss_pct >= 100)) ||
+      (config.take_profit_pct !== undefined && (!Number.isFinite(config.take_profit_pct) || config.take_profit_pct <= 0 || config.take_profit_pct >= 100)) ||
       (config.trailing_stop && (!Number.isFinite(config.trailing_stop_pct) || config.trailing_stop_pct <= 0 || config.trailing_stop_pct >= 100))) {
     throw new Error('Invalid or unsupported backtest configuration');
   }
-  if (candles.some((c, i) => !Number.isSafeInteger(c.timestamp) || !Number.isFinite(new Date(c.timestamp + step).getTime()) ||
-      ![c.open, c.high, c.low, c.close].every(v => Number.isFinite(v) && v > 0) ||
-      !Number.isFinite(c.volume) || c.volume < 0 || c.high < Math.max(c.open, c.close, c.low) ||
-      c.low > Math.min(c.open, c.close, c.high) || (i > 0 && c.timestamp - candles[i - 1].timestamp !== step))) {
+  const now = Date.now();
+  if (!Array.isArray(candles) || !Number.isSafeInteger(now) || now <= 0) {
     throw new Error('Invalid or incomplete backtest candles');
   }
+  const validated: Candle[] = [];
+  for (let i = 0; i < candles.length; i++) {
+    if (!Object.hasOwn(candles, i) || !candles[i] || typeof candles[i] !== 'object') {
+      throw new Error('Invalid or incomplete backtest candles');
+    }
+    const { timestamp, open, high, low, close, volume } = candles[i];
+    const bar = { timestamp, open, high, low, close, volume };
+    if (!Number.isSafeInteger(bar.timestamp) || bar.timestamp <= 0 ||
+        !Number.isSafeInteger(bar.timestamp + step) || bar.timestamp + step > now ||
+        !Number.isFinite(new Date(bar.timestamp + step).getTime()) ||
+        ![bar.open, bar.high, bar.low, bar.close].every(v => Number.isFinite(v) && v > 0) ||
+        !Number.isFinite(bar.volume) || bar.volume < 0 || bar.high < Math.max(bar.open, bar.close, bar.low) ||
+        bar.low > Math.min(bar.open, bar.close, bar.high) || (i > 0 && bar.timestamp - validated[i - 1].timestamp !== step)) {
+      throw new Error('Invalid or incomplete backtest candles');
+    }
+    validated.push(Object.freeze(bar));
+  }
+  candles = validated;
   const capitalExecution = prepareCapitalExecution(config, candles, execution, researchRisk !== undefined);
   if (candles.length < backtestWarmup(config.strategy) + 2) throw new Error('Insufficient backtest history');
 
@@ -128,7 +144,7 @@ export async function runBacktest(
     if (!state.position && i + 1 < candles.length) {
       try {
         const signal = await strategy.analyze(candleSlice, { last_dca_candle_index: lastDcaIndex });
-        if (!['hold', 'buy', 'sell'].includes(signal.action) || !Number.isFinite(signal.confidence) || signal.confidence < 0 || signal.confidence > 1) throw new Error('Invalid strategy signal');
+        if (!signal || typeof signal !== 'object' || !['hold', 'buy', 'sell'].includes(signal.action) || !Number.isFinite(signal.confidence) || signal.confidence < 0 || signal.confidence > 1) throw new Error('Invalid strategy signal');
         if (signal.action !== 'hold' && (![signal.entry_price, signal.stop_loss, signal.take_profit].every(value => Number.isFinite(value) && value > 0))) throw new Error('Invalid strategy prices');
         if (signal.action !== 'hold' && signal.confidence >= 0.4) {
           pendingSignal = capitalExecution ? { ...signal } : signal;

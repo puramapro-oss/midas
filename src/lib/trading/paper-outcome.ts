@@ -30,12 +30,22 @@ export function paperFailure(error: string, operationId: string | null, uncertai
 
 export function parsePaperReceipt(value: unknown, operationId: string): TradeResult {
   operationId = validateOperationId(operationId);
-  if (!value || typeof value !== 'object') throw new Error('Invalid paper receipt');
+  if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('Invalid paper receipt');
   const receipt = value as Record<string, unknown>;
   if (receipt.success !== true || receipt.is_paper !== true || receipt.operation_id !== operationId ||
       typeof receipt.trade_id !== 'string' || !receipt.trade_id || receipt.order_id !== `PAPER-${operationId}` ||
       receipt.state !== 'paper_executed' || receipt.audit_status !== 'recorded' || receipt.error !== null) {
     throw new Error('Invalid paper receipt');
+  }
+  // The SQL receipt uses a generated UUID and an integer millisecond timestamp.
+  try {
+    validateOperationId(receipt.trade_id);
+  } catch {
+    throw new Error('Invalid paper receipt trade identity');
+  }
+  if (receipt.replayed !== undefined && typeof receipt.replayed !== 'boolean') throw new Error('Invalid paper receipt replay flag');
+  if (typeof receipt.timestamp !== 'number' || !Number.isSafeInteger(receipt.timestamp) || receipt.timestamp <= 0) {
+    throw new Error('Invalid paper receipt timestamp');
   }
   for (const key of ['executed_price', 'executed_quantity', 'fees', 'slippage_pct', 'timestamp']) {
     const n = receipt[key];

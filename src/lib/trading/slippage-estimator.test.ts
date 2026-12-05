@@ -5,7 +5,7 @@ import {
   estimateSlippageWithProfitCheck,
   recommendExecutionMethod,
 } from './slippage-estimator.ts';
-import { makeLcg, randMaybeSpecial } from '@/lib/test-utils/lcg';
+import { makeLcg, randMaybeSpecial } from '../test-utils/lcg.ts';
 
 test('slippage is tiered by pair liquidity', () => {
   const major = estimateSlippage('BTC/USDT', 1_000, 50_000, 1_000_000_000);

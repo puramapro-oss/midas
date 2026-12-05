@@ -144,7 +144,7 @@ test.describe('FULL AUDIT — All pages and links', () => {
 
   test('API routes return proper status (not 404)', async ({ page }) => {
     const apis = [
-      { path: '/api/status', method: 'GET', expect: 200 },
+      { path: '/api/status', method: 'GET', expect: [200, 503] },
       { path: '/api/chat', method: 'POST', expect: 401 },
       { path: '/api/stripe/checkout', method: 'POST', expect: 401 },
       { path: '/api/keys/save', method: 'POST', expect: 401 },
@@ -156,7 +156,8 @@ test.describe('FULL AUDIT — All pages and links', () => {
             data: { test: true },
             headers: { 'Content-Type': 'application/json' },
           });
-      expect(resp.status()).toBe(api.expect);
+      const allowed = Array.isArray(api.expect) ? api.expect : [api.expect];
+      expect(allowed).toContain(resp.status());
       console.log(`  ✅ ${api.method} ${api.path} → ${resp.status()}`);
     }
   });
