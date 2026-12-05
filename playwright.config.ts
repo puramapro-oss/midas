@@ -44,6 +44,10 @@ export default defineConfig({
       name: 'iPhone 14',
       use: { ...devices['iPhone 14'] },
     },
+    {
+      name: 'iPad (gen 7)',
+      use: { ...devices['iPad (gen 7)'] },
+    },
   ],
   webServer: {
     // Build the candidate with local-runtime.mjs build before running this suite.

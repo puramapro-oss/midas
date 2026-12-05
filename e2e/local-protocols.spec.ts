@@ -29,6 +29,36 @@ function evaluateFunction(relative: string, name: string, globals: Record<string
     { filename: relative, timeout: 1000 }) as (...args: unknown[]) => unknown;
 }
 
+function evaluateLogoutHandler(relative: string, globals: Record<string, unknown>) {
+  const logoutSource = readFileSync(path.join(process.cwd(), 'src/lib/supabase/logout.ts'), 'utf8')
+    .replace(/^'use client';\s*/, '');
+  const logout = ts.transpileModule(logoutSource, {
+    fileName: 'src/lib/supabase/logout.ts',
+    compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS },
+    reportDiagnostics: true,
+  });
+  expect(logout.diagnostics?.filter(item => item.category === ts.DiagnosticCategory.Error)).toEqual([]);
+  const { file, declaration } = readFunction(relative, 'handleLogout');
+  const handler = ts.transpileModule(declaration.getText(file), {
+    fileName: relative,
+    compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS },
+    reportDiagnostics: true,
+  });
+  expect(handler.diagnostics?.filter(item => item.category === ts.DiagnosticCategory.Error)).toEqual([]);
+  const sandbox: vm.Context = {
+    ...globals,
+    exports: {},
+    require(id: string) {
+      if (id === './client') return { createClient: globals.createClient };
+      throw new Error(`unexpected import ${id}`);
+    },
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(logout.outputText, sandbox, { filename: 'src/lib/supabase/logout.ts', timeout: 1000 });
+  return vm.runInContext(`${handler.outputText}\n;handleLogout;`, sandbox,
+    { filename: relative, timeout: 1000 }) as () => Promise<void>;
+}
+
 function localStorageDouble(seed: Record<string, string>, events: string[]) {
   const data = { ...seed };
   Object.defineProperties(data, {
@@ -65,14 +95,14 @@ for (const [relative, testId] of logoutSources) {
     });
 
     for (const providerThrows of [false, true]) {
-      test(`the real handler clears local auth and redirects with providerThrows=${providerThrows}`, () => {
+      test(`the real handler clears local auth and redirects with providerThrows=${providerThrows}`, async () => {
         const events: string[] = [];
         const localStorage = localStorageDouble({
           'sb-local-fixture-auth-token': 'synthetic', supabaseFixture: 'synthetic',
           midas_remember: 'true', 'midas-theme': 'oled', unrelated: 'keep',
         }, events);
         const sessionStorage = localStorageDouble({ midas_session_valid: 'true', unrelated: 'keep' }, events);
-        const cookies = new Map([['sb-visible-fixture', 'synthetic'], ['midas-visible-fixture', 'value']]);
+        const cookies = new Map([['sb-local-auth-token', 'synthetic'], ['midas-visible-fixture', 'value']]);
         const cookieWrites: string[] = [];
         const document = {
           get cookie() { return [...cookies].map(([key, value]) => `${key}=${value}`).join('; '); },
@@ -90,29 +120,31 @@ for (const [relative, testId] of logoutSources) {
         const calls: string[] = [];
         const createClient = () => ({ auth: { signOut: (options: { scope: string }) => {
           expect(localStorage.getItem('midas_forced_logout')).toBe('true');
-          expect(localStorage.getItem('sb-local-fixture-auth-token')).toBeNull();
+          expect(localStorage.getItem('sb-local-fixture-auth-token')).toBe('synthetic');
           calls.push(options.scope);
           events.push('signout');
           if (providerThrows) throw new Error('synthetic synchronous provider failure');
           return Promise.resolve({ error: null });
         } } });
-        const run = evaluateFunction(relative, 'handleLogout', { localStorage, sessionStorage,
+        const run = evaluateLogoutHandler(relative, { localStorage, sessionStorage,
           document, window: { location }, createClient });
-        run();
+        await run();
 
         expect(events[0]).toBe('set:midas_forced_logout');
-        expect(events.indexOf('signout')).toBeGreaterThan(events.indexOf('remove:midas_remember'));
+        expect(events.indexOf('remove:midas_remember')).toBeGreaterThan(events.indexOf('signout'));
         expect(events.at(-1)).toBe('redirect');
         expect(calls).toEqual(['local']);
         expect(href).toBe('/login');
         expect(localStorage.getItem('supabaseFixture')).toBeNull();
         expect(localStorage.getItem('midas_remember')).toBeNull();
+        expect(localStorage.getItem('sb-local-fixture-auth-token')).toBeNull();
         expect(sessionStorage.getItem('midas_session_valid')).toBeNull();
         expect(localStorage.getItem('midas-theme')).toBe('oled');
         expect(localStorage.getItem('unrelated')).toBe('keep');
         expect(sessionStorage.getItem('unrelated')).toBe('keep');
-        expect(cookies.size).toBe(0);
-        expect(cookieWrites).toHaveLength(2);
+        expect(cookies.get('sb-local-auth-token')).toBeUndefined();
+        expect(cookies.get('midas-visible-fixture')).toBe('value');
+        expect(cookieWrites).toHaveLength(1);
         for (const write of cookieWrites) expect(write).toContain('expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/');
       });
     }
