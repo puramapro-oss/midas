@@ -23,6 +23,7 @@ jobs:
         run: |
           mkdir -m 700 -- "$TMPDIR"
           node scripts/install-private-dependencies.mjs --shared-source "$GITHUB_WORKSPACE/shared-source"
+          ln -s "$GITHUB_WORKSPACE/shared-source/packages" "$GITHUB_WORKSPACE/../packages"
       - run: npm ci
       - run: npx playwright install --with-deps chromium webkit
       - run: node tests/midasquota/local-runtime.mjs build

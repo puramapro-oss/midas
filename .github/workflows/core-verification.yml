@@ -9,15 +9,25 @@ permissions:
 jobs:
   unit:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      # These tests use only Node built-ins; a private dependency must not stop
-      # the independent core checks. The Playwright job remains mandatory work.
+      # The script checks use only Node built-ins. The suite below needs the
+      # locked install, including manifest-listed sibling packages.
       - run: node --test scripts/bootstrap-shared-packages.test.mjs scripts/install-private-dependencies.test.mjs
+      - name: Retrieve manifest-listed private packages
+        env:
+          PURAMA_PACKAGES_READ_SSH_KEY: ${{ secrets.PURAMA_PACKAGES_READ_SSH_KEY }}
+          TMPDIR: ${{ runner.temp }}/midas-shared-source-${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          mkdir -m 700 -- "$TMPDIR"
+          node scripts/install-private-dependencies.mjs --shared-source "$GITHUB_WORKSPACE/shared-source"
+          ln -s "$GITHUB_WORKSPACE/shared-source/packages" "$GITHUB_WORKSPACE/../packages"
+      - name: Install locked dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm run test:unit
       - name: Verify durable withdrawal attempts without providers or dependencies
         run: node --experimental-strip-types --test tests/withdrawals/attempt.test.mjs
