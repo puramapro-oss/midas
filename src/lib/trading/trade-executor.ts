@@ -50,8 +50,15 @@ export async function executeTrade(
     decisionLockToken = await acquireUserDecisionLock(userId);
     if (!decisionLockToken) return paperFailure('Another decision is in progress; retry this operation', operationId);
     const simulation = await simulate(decision, userId, options.quoteAmount);
+    if (!simulation || typeof simulation.passed !== 'boolean' || !Array.isArray(simulation.reasons)) {
+      return paperFailure('Invalid paper validation acknowledgement; no execution submitted', operationId);
+    }
     if (!simulation.passed) {
-      await logAudit(createServiceClient(), userId, decision, 'blocked_by_simulation', simulation.reasons);
+      try {
+        await logAudit(createServiceClient(), userId, decision, 'blocked_by_simulation', simulation.reasons);
+      } catch {
+        return paperFailure('Simulation blocked; audit unavailable', operationId);
+      }
       return paperFailure(`Pre-trade simulation failed: ${simulation.reasons.join('; ')}`, operationId);
     }
     // Preserve the original request (including an omitted quote) for replay.

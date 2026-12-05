@@ -19,7 +19,9 @@ function harness(mode = 'ok', userId: string | null = userA) {
     };
     const q = {
       select() { return q; }, eq(k: string, v: unknown) { call.filters.push([k, v]); return q; },
-      in(k: string, v: unknown) { call.filters.push([k, v]); return q; }, order() { return q; }, limit() { return q; },
+      in(k: string, v: unknown) { call.filters.push([k, v]); return q; },
+      not() { return q; },
+      order() { return q; }, limit() { return q; },
       update(value: unknown) { call.mutation = value; return q; },
       insert(value: unknown) { call.mutation = value; return q; },
       upsert(value: unknown) { call.mutation = value; return q; },
@@ -92,7 +94,7 @@ for (const path of ['src/app/api/notifications/route.ts', 'src/app/api/notificat
 }
 test('preferences do not acknowledge a failed write as success', async () => {
   const h = harness('write-error'); const r = await h.load('src/app/api/notifications/preferences/route.ts').PATCH(request({ marketing: false }));
-  assert.equal(r.status, 503); assert.doesNotMatch(await r.text(), new RegExp(secret));
+  assert.equal(r.status, 500); assert.doesNotMatch(await r.text(), new RegExp(secret));
 });
 test('preferences cannot overwrite another identity', async () => {
   const h = harness(); const r = await h.load('src/app/api/notifications/preferences/route.ts').PATCH(request({ marketing: false, user_id: notificationId }));

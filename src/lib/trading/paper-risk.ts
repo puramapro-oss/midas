@@ -59,6 +59,7 @@ export function openPaperStopLoss(positions: OpenPosition[]): number {
     const { entry_price: entry, current_price: current, quantity, stop_loss: stop, fees, quote_amount: quote } = position;
     if (typeof position.symbol !== 'string' || !/^[A-Z0-9]{1,20}\/USDT$/.test(position.symbol)
       || (position.side !== 'buy' && position.side !== 'sell')
+      || typeof stop !== 'number' || typeof quote !== 'number' || typeof fees !== 'number'
       || ![entry, current, quantity, stop, quote].every(positive)
       || !Number.isFinite(fees) || fees < 0 || fees >= 1e12
       || Math.abs(quote - Math.round(entry * quantity * 1e8) / 1e8) > 1e-8) {

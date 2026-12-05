@@ -21,9 +21,11 @@ export function buildSummary(
   equityCurve: EquityPoint[] = [],
   periodMs = 86400000,
 ): BacktestSummary {
-  if (!Number.isFinite(metrics.initialCapital) || metrics.initialCapital <= 0 ||
+  if (!Array.isArray(trades) || !metrics || !Number.isFinite(metrics.initialCapital) || metrics.initialCapital <= 0 ||
+      !Number.isFinite(metrics.peakEquity) || metrics.peakEquity <= 0 ||
       ![metrics.maxDrawdown, metrics.maxDrawdownPct, metrics.totalFees].every(n => Number.isFinite(n) && n >= 0) ||
-      trades.some(t => ![t.pnl, t.pnl_pct, t.fees].every(Number.isFinite) || t.fees < 0 || !Number.isFinite(Date.parse(t.entry_date)) || !Number.isFinite(Date.parse(t.exit_date)) || Date.parse(t.exit_date) < Date.parse(t.entry_date))) throw new Error('Invalid backtest metrics');
+      ![metrics.maxConsecutiveWins, metrics.maxConsecutiveLosses].every(n => Number.isSafeInteger(n) && n >= 0) ||
+      trades.some(t => !t || ![t.pnl, t.pnl_pct, t.fees].every(Number.isFinite) || t.fees < 0 || !Number.isFinite(Date.parse(t.entry_date)) || !Number.isFinite(Date.parse(t.exit_date)) || Date.parse(t.exit_date) < Date.parse(t.entry_date))) throw new Error('Invalid backtest metrics');
   const wins = trades.filter((t) => t.pnl > 0);
   const losses = trades.filter((t) => t.pnl < 0);
 
@@ -61,7 +63,7 @@ export function buildSummary(
       ? returns.reduce((s, r) => s + Math.pow(r - meanReturn, 2), 0) / (returns.length - 1)
       : 0;
   const stdDev = Math.sqrt(variance);
-  const sharpeRatio = returns.length >= 2 && stdDev > 1e-12 ? (meanReturn / stdDev) * Math.sqrt(scale) : null;
+  const sharpeRatio = returns.length >= 2 && Number.isFinite(stdDev) && Number.isFinite(meanReturn) && stdDev > 1e-12 ? (meanReturn / stdDev) * Math.sqrt(scale) : null;
 
   // Downside semi-deviation uses all observations in its denominator, including
   // a single negative return; positive deviations contribute zero.

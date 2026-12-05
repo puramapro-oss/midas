@@ -1,5 +1,12 @@
 import { test, expect } from '@playwright/test';
 
+test.beforeEach(async ({ page }) => {
+  // Exercise auth navigation after a saved anonymous privacy choice. The
+  // first-visit banner and each actual choice have their own browser contracts.
+  await page.addInitScript(() => localStorage.setItem('midas-cookie-consent',
+    JSON.stringify({ necessary: true, analytics: false, performance: false })));
+});
+
 test.describe('Authentication - Login', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/login');

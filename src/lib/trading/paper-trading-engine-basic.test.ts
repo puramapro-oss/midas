@@ -18,7 +18,7 @@ for (const [label, change] of [ ['hold', { action: 'hold' }], ['zero', { entry_p
 }
 for (const side of ['buy', 'sell'] as const) {
   test(`executePaperTrade forwards ${side} intent and preserves the atomic receipt`, async t => {
-    const receipt = { success: true, trade_id: 'trade-1', order_id: `PAPER-${operationId}`, operation_id: operationId,
+    const receipt = { success: true, trade_id: '22222222-2222-4222-8222-222222222222', order_id: `PAPER-${operationId}`, operation_id: operationId,
       executed_price: side === 'buy' ? 100.05 : 99.95, executed_quantity: 0.99950024, fees: 0.1,
       slippage_pct: 0.05, is_paper: true, error: null, timestamp: Date.now(), state: 'paper_executed', audit_status: 'recorded' };
     const request = { ...decision, action: side, stop_loss: side === 'buy' ? 95 : 105, take_profit: side === 'buy' ? 110 : 90 };
