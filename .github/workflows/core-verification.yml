@@ -70,10 +70,10 @@ jobs:
         image: postgres:18
         env:
           POSTGRES_USER: postgres
-          POSTGRES_PASSWORD: local-ci-only
+          POSTGRES_HOST_AUTH_METHOD: trust
           POSTGRES_DB: midas_ci
         ports:
-          - 5432:5432
+          - 5643:5432
         options: >-
           --health-cmd "pg_isready -U postgres -d midas_ci"
           --health-interval 5s
@@ -87,7 +87,7 @@ jobs:
       - run: npm ci --prefix tests/paper --ignore-scripts --no-audit --fund=false
       - run: npm run test:postgres --prefix tests/paper
         env:
-          TEST_DATABASE_URL: postgres://postgres:local-ci-only@localhost:5432/midas_ci
+          TEST_DATABASE_URL: postgres://postgres@127.0.0.1:5643/midas_ci
           MIDAS_TEST_DATABASE_IS_DISPOSABLE: 'true'
   withdrawal-transactions:
     runs-on: ubuntu-24.04
