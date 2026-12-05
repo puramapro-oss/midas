@@ -101,7 +101,6 @@
     "dompurify": "3.5.1",
     "undici": "7.30.1",
     "zod": "4.6.6",
-    "sharp": "^0.36.0",
     "brace-expansion": "^5.0.8",
     "ccxt": {
       "ws": "8.23.1"
@@ -121,5 +120,8 @@
     "satori": {
       "fflate": "0.7.5"
     }
+  },
+  "optionalDependencies": {
+    "sharp": "0.35.6"
   }
 }
