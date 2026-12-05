@@ -8,13 +8,24 @@ readonly TARGET="$BACKUP_ROOT/$TIMESTAMP"
 readonly DB_CONTAINER="${MIDAS_PRODUCTION_DB_CONTAINER:-purama-midas-supabase-db-production}"
 
 umask 077
-install -d -m 700 "$BACKUP_ROOT" "$TARGET"
-
 if [[ "$DB_CONTAINER" != purama-midas-supabase-db-production ]]; then
   printf 'BACKUP_REFUSED unexpected database container: %s\n' "$DB_CONTAINER" >&2
   exit 1
 fi
+if [[ ! "$TIMESTAMP" =~ ^[0-9]{8}T[0-9]{6}Z$ || -L "$BACKUP_ROOT" ]]; then
+  printf 'BACKUP_REFUSED invalid snapshot destination\n' >&2
+  exit 1
+fi
+install -d -m 700 "$BACKUP_ROOT"
+if ! mkdir -m 700 "$TARGET"; then
+  printf 'BACKUP_REFUSED cannot reserve a new snapshot directory\n' >&2
+  exit 1
+fi
 docker inspect "$DB_CONTAINER" >/dev/null
+if ! docker inspect purama-midas-valkey >/dev/null 2>&1; then
+  printf 'BACKUP_REFUSED Valkey container unavailable\n' >&2
+  exit 1
+fi
 docker exec "$DB_CONTAINER" pg_dump -U postgres -d postgres -Fc >"$TARGET/postgres.dump"
 chmod 600 "$TARGET/postgres.dump"
 # PostgreSQL dumps do not include cluster roles or this extension-owned wrapper.
@@ -25,14 +36,16 @@ tar -C "$MIDAS_ROOT" -cf "$TARGET/configuration.tar" runtime/.env runtime/valkey
   production/supabase/runtime.conf production/supabase/google-oauth.secret
 chmod 600 "$TARGET/roles.sql" "$TARGET/graphql-bootstrap.sql" "$TARGET/configuration.tar"
 
-if docker inspect purama-midas-valkey >/dev/null 2>&1; then
-  docker run --rm \
-    --network purama-midas-valkey \
-    -v /opt/purama/apps/midas/runtime/valkey.password:/run/secrets/valkey_password:ro \
-    -v "$TARGET":/backup \
-    redis:7-alpine sh -ec 'REDISCLI_AUTH="$(sed -n "1p" /run/secrets/valkey_password)" redis-cli --no-auth-warning --user midas -h purama-midas-valkey --rdb /backup/valkey.rdb'
-  chmod 600 "$TARGET/valkey.rdb"
+docker run --rm \
+  --network purama-midas-valkey \
+  -v /opt/purama/apps/midas/runtime/valkey.password:/run/secrets/valkey_password:ro \
+  -v "$TARGET":/backup \
+  redis:7-alpine sh -ec 'REDISCLI_AUTH="$(sed -n "1p" /run/secrets/valkey_password)" redis-cli --no-auth-warning --user midas -h purama-midas-valkey --rdb /backup/valkey.rdb'
+if [[ ! -f "$TARGET/valkey.rdb" || -L "$TARGET/valkey.rdb" || ! -s "$TARGET/valkey.rdb" ]]; then
+  printf 'BACKUP_REFUSED Valkey dump missing, invalid or empty\n' >&2
+  exit 1
 fi
+chmod 600 "$TARGET/valkey.rdb"
 
 sha256sum "$TARGET"/* >"$TARGET/SHA256SUMS"
 chmod 600 "$TARGET/SHA256SUMS"

@@ -3,7 +3,7 @@ import { createExchangeClient } from '@/lib/exchange/ccxt-client';
 import { createServiceClient } from '@/lib/supabase/server';
 import { KrakenExecutionAdapter, MetaApiExecutionAdapter } from './adapters';
 import { createMetaApiTradeTransport } from './provider-transports';
-import type { LiveExecutionAdapter, LiveProvider } from './types';
+import { isLiveProvider, type LiveExecutionAdapter, type LiveProvider } from './types';
 
 export type OrderObserver = Pick<LiveExecutionAdapter, 'reconcile'> & { close?: () => Promise<void> };
 const refuseMutation = async (): Promise<never> => { throw new Error('READ_ONLY_RECONCILIATION'); };
@@ -17,6 +17,7 @@ function required(value: string | undefined): string {
  */
 export async function loadReadOnlyReconciliation(ownerId: string, provider: LiveProvider,
   connectionId: string | null, environment: Readonly<Record<string, string | undefined>>): Promise<OrderObserver> {
+  if (!isLiveProvider(provider)) throw new Error('UNSUPPORTED_LIVE_PROVIDER');
   let identifier: string, secret: string, region: string | undefined;
   if (connectionId === null) {
     if (!ownerId || ownerId !== environment.MIDAS_PERSONAL_OWNER_ID) throw new Error('SYSTEM_OWNER_MISMATCH');

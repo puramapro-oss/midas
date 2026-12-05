@@ -7,7 +7,7 @@ import { KrakenExecutionAdapter, MetaApiExecutionAdapter } from './adapters';
 import { PostgresLiveExecutionLedger } from './postgres-ledger';
 import { createMetaApiTradeTransport } from './provider-transports';
 import type { LiveAdmission } from './service';
-import type { LiveProvider, RiskContext } from './types';
+import { isLiveProvider, type LiveProvider, type RiskContext } from './types';
 import { hasLiveEntitlement } from './entitlement';
 import { assertMetaApiOpeningProtection } from './metaapi-protection';
 import { assertVantageMetaApiTradingAccount } from '@/lib/brokers/metaapi/identity';
@@ -42,6 +42,7 @@ async function one<T>(promise: PromiseLike<{ data: unknown; error: unknown }>, n
 
 export async function loadServerLiveAdmission(ownerId: string, request: IntentRequest,
   purpose: 'submit' | 'cancel' = 'submit'): Promise<LiveAdmission> {
+  if (!isLiveProvider(request.provider)) throw new Error('UNSUPPORTED_LIVE_PROVIDER');
   const admissionStartedAt = Date.now();
   const root = createServiceClient();
   const midas = root.schema('midas');

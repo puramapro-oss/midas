@@ -1,4 +1,8 @@
 export type LiveProvider = 'kraken' | 'metaapi';
+
+export function isLiveProvider(value: unknown): value is LiveProvider {
+  return value === 'kraken' || value === 'metaapi';
+}
 export type ExecutionState = 'prepared' | 'submitted' | 'unknown' | 'confirmed' | 'rejected' | 'canceled';
 
 /** Server-resolved identity. Never accepted from a browser request. */

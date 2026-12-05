@@ -1,4 +1,4 @@
-import type { LiveProvider, RiskContext } from './types';
+import { isLiveProvider, type LiveProvider, type RiskContext } from './types';
 
 export type LiveRiskLimits = RiskContext['limits'];
 export type RiskLimitResolution = { configured: true; limits: LiveRiskLimits } |
@@ -17,6 +17,7 @@ const fields = {
 
 export function resolveProviderRiskLimits(provider: LiveProvider,
   environment: Readonly<Record<string, string | undefined>>): RiskLimitResolution {
+  if (!isLiveProvider(provider)) return { configured: false, missingOrInvalid: ['UNSUPPORTED_LIVE_PROVIDER'] };
   const prefix = provider === 'kraken' ? 'MIDAS_KRAKEN_RISK_' : 'MIDAS_VANTAGE_RISK_';
   const values: Partial<Record<keyof LiveRiskLimits, number>> = {};
   const missingOrInvalid: string[] = [];

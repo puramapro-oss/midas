@@ -4,7 +4,7 @@
 // =============================================================================
 
 import type { Candle } from '@/types/trading';
-import { BaseStrategy, type StrategyConfig, type StrategySignal } from './base-strategy';
+import { BaseStrategy, type StrategyConfig, type StrategySignal } from './base-strategy.ts';
 
 interface MomentumConfig extends StrategyConfig {
   fast_ema: number;
@@ -35,6 +35,14 @@ export class MomentumStrategy extends BaseStrategy {
   constructor(config: StrategyConfig, overrides?: Partial<Omit<MomentumConfig, keyof StrategyConfig>>) {
     super(config);
     this.momConfig = { ...config, ...DEFAULT_MOMENTUM, ...overrides };
+    const c = this.momConfig;
+    if (![c.fast_ema, c.slow_ema, c.rsi_period].every(value => Number.isSafeInteger(value) && value > 0) ||
+        c.fast_ema >= c.slow_ema || !Number.isFinite(c.rsi_oversold) || c.rsi_oversold < 0 || c.rsi_oversold > 50 ||
+        !Number.isFinite(c.rsi_overbought) || c.rsi_overbought < 50 || c.rsi_overbought > 100 ||
+        c.rsi_oversold >= c.rsi_overbought || typeof c.volume_confirmation !== 'boolean' ||
+        ![c.atr_sl_multiplier, c.atr_tp_multiplier].every(value => Number.isFinite(value) && value > 0)) {
+      throw new RangeError('Invalid Momentum configuration');
+    }
   }
 
   async analyze(candles: Candle[], _indicators: Record<string, unknown>): Promise<StrategySignal> {
@@ -50,12 +58,12 @@ export class MomentumStrategy extends BaseStrategy {
 
     const currentFast = fastEMA[fastEMA.length - 1] ?? 0;
     const currentSlow = slowEMA[slowEMA.length - 1] ?? 0;
-    const prevFast = fastEMA[fastEMA.length - 2] ?? 0;
-    const prevSlow = slowEMA[slowEMA.length - 2] ?? 0;
+    const prevFast = fastEMA[fastEMA.length - 2];
+    const prevSlow = slowEMA[slowEMA.length - 2];
 
     // EMA crossover detection
-    const bullishCross = prevFast <= prevSlow && currentFast > currentSlow;
-    const bearishCross = prevFast >= prevSlow && currentFast < currentSlow;
+    const bullishCross = prevFast !== undefined && prevSlow !== undefined && prevFast <= prevSlow && currentFast > currentSlow;
+    const bearishCross = prevFast !== undefined && prevSlow !== undefined && prevFast >= prevSlow && currentFast < currentSlow;
     const fastAboveSlow = currentFast > currentSlow;
     const fastBelowSlow = currentFast < currentSlow;
 
@@ -79,7 +87,7 @@ export class MomentumStrategy extends BaseStrategy {
       confidence = 0.75;
       reasoning = `Bullish EMA crossover (${this.momConfig.fast_ema}/${this.momConfig.slow_ema}) confirmed. `;
       reasoning += `RSI ${rsi.toFixed(1)} with upward momentum. `;
-      if (volumeConfirmed) reasoning += 'Volume above average confirms move. ';
+      if (this.momConfig.volume_confirmation && volumeConfirmed) reasoning += 'Volume above average confirms move. ';
     } else if (fastAboveSlow && rsiMomentumUp && emaSpread > 0.5) {
       action = 'buy';
       confidence = 0.6;
@@ -92,7 +100,7 @@ export class MomentumStrategy extends BaseStrategy {
       confidence = 0.75;
       reasoning = `Bearish EMA crossover (${this.momConfig.fast_ema}/${this.momConfig.slow_ema}) confirmed. `;
       reasoning += `RSI ${rsi.toFixed(1)} with downward momentum. `;
-      if (volumeConfirmed) reasoning += 'Volume confirms sell-off. ';
+      if (this.momConfig.volume_confirmation && volumeConfirmed) reasoning += 'Volume confirms sell-off. ';
     } else if (fastBelowSlow && rsiMomentumDown && emaSpread > 0.5) {
       action = 'sell';
       confidence = 0.6;
@@ -116,13 +124,13 @@ export class MomentumStrategy extends BaseStrategy {
     const slDistance = atr * this.momConfig.atr_sl_multiplier;
     const tpDistance = atr * this.momConfig.atr_tp_multiplier;
 
-    return {
+    return this.protectSignal({
       action,
       confidence,
       entry_price: price,
       stop_loss: action === 'buy' ? price - slDistance : action === 'sell' ? price + slDistance : 0,
       take_profit: action === 'buy' ? price + tpDistance : action === 'sell' ? price - tpDistance : 0,
       reasoning,
-    };
+    });
   }
 }

@@ -35,6 +35,7 @@ const DEFAULT_OPTIONS: CircuitBreakerOptions = {
 export class CircuitBreaker {
   readonly name: string;
   private state: CircuitBreakerState = 'closed';
+  private generation = { probePending: false };
   private failureCount = 0;
   private successCount = 0;
   private lastFailureTime: number | null = null;
@@ -44,6 +45,12 @@ export class CircuitBreaker {
   constructor(name: string, options?: Partial<CircuitBreakerOptions>) {
     this.name = name;
     this.options = { ...DEFAULT_OPTIONS, ...options };
+    for (const threshold of [this.options.failureThreshold, this.options.halfOpenSuccessThreshold]) {
+      if (!Number.isSafeInteger(threshold) || threshold < 1) throw new RangeError("Invalid circuit breaker threshold");
+    }
+    if (!Number.isSafeInteger(this.options.resetTimeoutMs) || this.options.resetTimeoutMs < 0 || this.options.resetTimeoutMs > 8_640_000_000_000_000 - Date.now()) {
+      throw new RangeError("Invalid circuit breaker reset timeout");
+    }
   }
 
   /**
@@ -51,21 +58,28 @@ export class CircuitBreaker {
    * Lance CircuitOpenError si le circuit est ouvert et le timeout pas expire.
    */
   async execute<T>(fn: () => Promise<T>): Promise<T> {
-    if (this.state === 'open') {
-      if (this.shouldAttemptReset()) {
-        this.transitionTo('half-open');
-      } else {
-        throw new CircuitOpenError(this.name, this.getRemainingTimeoutMs());
+    const state = this.getState();
+    if (state === 'open') {
+      throw new CircuitOpenError(this.name, this.getRemainingTimeoutMs());
+    }
+
+    const generation = this.generation;
+    if (state === 'half-open') {
+      if (generation.probePending) {
+        throw new CircuitOpenError(this.name, 0, true);
       }
+      generation.probePending = true;
     }
 
     try {
       const result = await fn();
-      this.onSuccess();
+      if (generation === this.generation) this.onSuccess();
       return result;
     } catch (error) {
-      this.onFailure();
+      if (generation === this.generation) this.onFailure();
       throw error;
+    } finally {
+      generation.probePending = false;
     }
   }
 
@@ -85,13 +99,13 @@ export class CircuitBreaker {
       state: this.getState(),
       failureCount: this.failureCount,
       successCount: this.successCount,
-      lastFailureTime: this.lastFailureTime
+      lastFailureTime: this.lastFailureTime !== null
         ? new Date(this.lastFailureTime).toISOString()
         : null,
-      lastSuccessTime: this.lastSuccessTime
+      lastSuccessTime: this.lastSuccessTime !== null
         ? new Date(this.lastSuccessTime).toISOString()
         : null,
-      nextRetryTime: this.state === 'open' && this.lastFailureTime
+      nextRetryTime: this.state === 'open' && this.lastFailureTime !== null
         ? new Date(this.lastFailureTime + this.options.resetTimeoutMs).toISOString()
         : null,
     };
@@ -148,9 +162,17 @@ export class CircuitBreaker {
 
   private transitionTo(newState: CircuitBreakerState): void {
     const oldState = this.state;
-    if (oldState === newState) return;
+    // Chaque transition et chaque reset invalide les anciens appels encore en vol.
+    this.generation = { probePending: false };
     this.state = newState;
-    this.options.onStateChange?.(oldState, newState, this.name);
+    if (oldState !== newState) {
+      try {
+        this.options.onStateChange?.(oldState, newState, this.name);
+      } catch {
+        // Observability must not change the result of the protected operation.
+        console.warn("MIDAS circuit breaker state observer failed");
+      }
+    }
   }
 }
 
@@ -161,9 +183,11 @@ export class CircuitOpenError extends Error {
   readonly serviceName: string;
   readonly remainingMs: number;
 
-  constructor(serviceName: string, remainingMs: number) {
+  constructor(serviceName: string, remainingMs: number, probePending = false) {
     super(
-      `Circuit breaker "${serviceName}" est ouvert. Reessayez dans ${Math.ceil(remainingMs / 1000)}s.`
+      probePending
+        ? `Circuit breaker "${serviceName}" : une verification de reprise est en cours.`
+        : `Circuit breaker "${serviceName}" est ouvert. Reessayez dans ${Math.ceil(remainingMs / 1000)}s.`
     );
     this.name = 'CircuitOpenError';
     this.serviceName = serviceName;
@@ -196,7 +220,7 @@ export function getCircuitBreaker(
  * Retourne le statut de tous les circuit breakers enregistres.
  */
 export function getServiceStatus(): Record<string, CircuitBreakerStatus> {
-  const status: Record<string, CircuitBreakerStatus> = {};
+  const status: Record<string, CircuitBreakerStatus> = Object.create(null);
   for (const [name, breaker] of registry) {
     status[name] = breaker.getStatus();
   }

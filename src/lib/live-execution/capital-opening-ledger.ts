@@ -36,7 +36,8 @@ export const CAPITAL_OPENING_FIELDS = [
   'netRisk', 'snapshotRevision', 'riskRevision', 'policyRevision', 'accountFence', 'costEvidenceRef',
 ] as const satisfies readonly (keyof CapitalOpeningRequest)[];
 
-type OpeningRpc = 'reserve_capital_opening' | 'consume_capital_opening' | 'reconcile_capital_opening';
+type OpeningRpc = 'reserve_capital_opening' | 'consume_capital_opening' | 'reconcile_capital_opening'
+  | 'bind_capital_broker_reference' | 'read_capital_broker_reference';
 export interface OpeningCommitBinding {
   readonly rpc: OpeningRpc;
   readonly ownerId: string;
@@ -122,6 +123,12 @@ export interface OpeningConsumptionRequest extends OpeningReservation {
   readonly expectedRiskRevision: string;
   readonly accountFence: string;
 }
+type OpeningReferenceRequest = OpeningReservation & Readonly<{ ownerId: string; accountId: string }>;
+
+function isBrokerReference(value: unknown): value is string {
+  return typeof value === 'string' && /^[A-Za-z0-9_-]{1,128}$/.test(value);
+}
+
 const INERT = { qualificationOnly: true, transportAllowed: false, financialAuthority: false } as const;
 
 export class CapitalOpeningLedgerCandidate {
@@ -194,6 +201,32 @@ export class CapitalOpeningLedgerCandidate {
     return Object.freeze({ ...INERT, candidateWinner: row.winner,
       reservationId: request.reservationId, fingerprint: request.fingerprint,
       dispatchFence: row.winner ? String(row.dispatchFence) : null });
+  }
+
+
+  private async brokerReference(rpc: 'bind_capital_broker_reference' | 'read_capital_broker_reference',
+    input: OpeningReferenceRequest, bind?: Readonly<{ dispatchFence: string; reference: string }>) {
+    const { ownerId, accountId, reservationId, fingerprint } = input;
+    if (!UUID.test(reservationId) || !HASH.test(fingerprint)) throw new Error('OPENING_REFERENCE_BINDING_INVALID');
+    if (bind && (!UUID.test(bind.dispatchFence) || !isBrokerReference(bind.reference))) {
+      throw new Error('OPENING_REFERENCE_BINDING_INVALID');
+    }
+    const row = await this.committed(rpc, ownerId, accountId, {
+      p_owner: ownerId, p_account: accountId, p_reservation: reservationId, p_fingerprint: fingerprint,
+      ...(bind && { p_dispatch_fence: bind.dispatchFence, p_reference: bind.reference }),
+    });
+    if (row.reservationId !== reservationId || row.fingerprint !== fingerprint ||
+        (row.reference !== null && !isBrokerReference(row.reference)) ||
+        (bind && row.reference !== bind.reference)) throw new Error('OPENING_REFERENCE_RESPONSE_INVALID');
+    return row.reference;
+  }
+
+  bindCapitalBrokerReference(input: OpeningReferenceRequest, dispatchFence: string, reference: string) {
+    return this.brokerReference('bind_capital_broker_reference', input, { dispatchFence, reference });
+  }
+
+  readCapitalBrokerReference(input: OpeningReferenceRequest) {
+    return this.brokerReference('read_capital_broker_reference', input);
   }
 
   async reconcileCapitalOpening(ownerId: string, accountId: string, eventId: string) {
