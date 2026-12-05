@@ -23,10 +23,12 @@ test('minimatch keeps amplified glob preprocessing within the configured budget'
       return super.secondPhasePreProcess(parts)
     }
   }
-  // Five repetitions are deliberately small even on the vulnerable version.
-  new ObservedMinimatch('**/../a/b/'.repeat(5) + 'fixture.ts', { optimizationLevel: 2, braceExpandMax: 8 })
-  assert.ok(rowsBeforePairwiseProcessing > 0)
-  assert.ok(rowsBeforePairwiseProcessing <= 8, 'preprocessing exceeded braceExpandMax before pairwise work: ' + rowsBeforePairwiseProcessing)
+  // minimatch >= 11.0.8 rejects this amplified pattern before pairwise expansion.
+  assert.throws(
+    () => new ObservedMinimatch('**/../a/b/'.repeat(5) + 'fixture.ts', { optimizationLevel: 2, braceExpandMax: 8 }),
+    (error) => error instanceof RangeError && error.message.includes("too many patterns from '**/..'")
+  )
+  assert.equal(rowsBeforePairwiseProcessing, 0)
 })
 
 test('the minimatch API used by typescript-estree preserves dotfiles, braces and exclusions', () => {
