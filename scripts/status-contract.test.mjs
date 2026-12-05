@@ -22,9 +22,18 @@ async function loadRoute(path, options = {}) {
     process: { env },
     fetch: async (url, init) => {
       calls.push({ transport: 'fetch', url, init })
-      assert.ok(['https://api.binance.com/api/v3/ping', 'https://api.stripe.com/v1/balance'].includes(url))
+      assert.ok(['https://api.kraken.com/0/public/SystemStatus', 'https://api.stripe.com/v1/balance'].includes(url))
       if (options.fetchThrows) throw new Error('fixture network unavailable')
-      return { ok: !options.failedHttp?.includes(url), status: options.failedHttp?.includes(url) ? 503 : 200 }
+      const failed = options.failedHttp?.includes(url)
+      return {
+        ok: !failed,
+        status: failed ? 503 : 200,
+        async json() {
+          return url === 'https://api.kraken.com/0/public/SystemStatus'
+            ? { error: [], result: { status: 'online' } }
+            : {}
+        },
+      }
     },
   })
   const imports = {
@@ -47,7 +56,10 @@ async function loadRoute(path, options = {}) {
       if (options.redisError) throw new Error('fixture redis unavailable')
       return 'PONG'
     } } },
-    '@/lib/integrations/registry': { getRequiredEnvironmentErrors: () => options.configurationErrors ?? [] },
+    '@/lib/integrations/registry': {
+      getRequiredEnvironmentErrors: () => options.configurationErrors ?? [],
+      getIntegrationConfiguration: () => [{ id: 'anthropic', configured: Boolean(env.ANTHROPIC_API_KEY) }],
+    },
   }
   const moduleCache = new Map()
   async function load(relative) {
@@ -89,7 +101,7 @@ test('public status checks a fresh market response and identifies only the check
 })
 
 test('public status returns 503 for a degraded HTTP dependency', async () => {
-  const route = await loadRoute(statusRoute, { failedHttp: ['https://api.binance.com/api/v3/ping'] })
+  const route = await loadRoute(statusRoute, { failedHttp: ['https://api.kraken.com/0/public/SystemStatus'] })
   const response = await route.GET()
   assert.equal(response.status, 503)
   assert.equal((await response.json()).status, 'degraded')
@@ -107,14 +119,21 @@ test('configuration alone never claims a verified Anthropic service', async () =
   const route = await loadRoute(cronRoute)
   const response = await route.GET(request())
   const body = await response.json()
-  assert.equal(body.services.configuration.status, 'up')
-  assert.equal(body.services.binance.status, 'up')
-  assert.equal(body.services.claude.status, 'unverified')
-  assert.equal(body.services.claude.verification, 'configuration-only')
+  assert.equal(body.services.configuration.status, 'configured')
+  assert.equal(body.services.configuration.evidence, 'configuration_only')
+  assert.equal(body.services.kraken.status, 'up')
+  assert.equal(body.services.kraken.evidence, 'read_only_probe')
+  assert.equal(body.services.binance.status, 'disabled')
+  assert.equal(body.services.claude.status, 'not_probed')
+  assert.equal(body.services.claude.evidence, 'configuration_only')
+  assert.equal(body.services.claude.verification, undefined)
+  assert.equal(JSON.stringify(body).includes('fixture-anthropic-key'), false)
   assert.equal(body.status, 'degraded')
   assert.equal(body.success, false)
-  assert.equal(response.status, 503)
-  assert.equal(response.headers.get('cache-control'), 'no-store')
+  assert.equal(body.coreStatus, 'healthy')
+  assert.equal(response.status, 200)
+  assert.match(response.headers.get('cache-control') ?? '', /no-store/)
+  assert.doesNotMatch(response.headers.get('cache-control') ?? '', /public/)
 })
 
 test('partial cron failures are not HTTP or JSON successes', async () => {

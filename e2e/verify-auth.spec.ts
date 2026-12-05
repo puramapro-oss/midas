@@ -97,11 +97,13 @@ test.describe('Auth & Layout Verification', () => {
     console.log('Protected routes: correctly redirect to login')
   })
 
-  test('API status returns healthy', async ({ page }) => {
+  test('API status reports only the checked public market service', async ({ page }) => {
     const response = await page.request.get(`${BASE}/api/status`)
     const json = await response.json()
-    console.log(`API status: ${json.status}`)
-    console.log(`Services: ${Object.entries(json.services as Record<string, {status: string}>).map(([k, v]) => `${k}=${v.status}`).join(', ')}`)
-    expect(json.status).toBe('ok')
+    const market = json.services?.public_market_data
+    expect(['operational', 'degraded']).toContain(market)
+    expect(json.services?.binance).toBeUndefined()
+    expect(response.status()).toBe(market === 'operational' ? 200 : 503)
+    expect(json.status).toBe(market === 'operational' ? 'ok' : 'degraded')
   })
 })
