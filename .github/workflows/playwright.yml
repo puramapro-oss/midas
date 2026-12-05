@@ -27,7 +27,7 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium webkit
       - run: node tests/midasquota/local-runtime.mjs build
-      - run: npx playwright test
+      - run: node tests/midasquota/playwright-node24.mjs test
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -47,8 +47,13 @@ test.describe('Edge image API', () => {
   for (const imageCase of cases) {
     test(imageCase.name, async ({ request, baseURL }, testInfo) => {
       const command = testInfo.config.webServer?.command;
+      const expected = process.env.MIDAS_PLAYWRIGHT_HTTPS_COMMAND;
+      const suffix = ' tests/midasquota/local-https.mjs';
+      const official = typeof expected === 'string' && expected.endsWith(suffix)
+        && expected.slice(0, -suffix.length).startsWith('/')
+        && !/\s/.test(expected.slice(0, -suffix.length));
       const inferred = command === 'npm run dev' ? 'development'
-        : command === 'node tests/midasquota/local-https.mjs' ? 'production'
+        : official && command === expected ? 'production'
         : undefined;
       const mode = process.env.MIDAS_EDGE_IMAGE_MODE ?? inferred;
       if (mode !== 'development' && mode !== 'production') {

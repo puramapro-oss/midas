@@ -1,5 +1,13 @@
 import { defineConfig, devices } from '@playwright/test';
 import { localTlsFixture } from './tests/midasquota/local-tls-fixture.mjs';
+import { officialHttpsCommand, resolveNode24 } from './tests/midasquota/node24-bin.mjs';
+
+const node24 = resolveNode24();
+if (!node24.version.startsWith('24.')) {
+  throw new Error(`Playwright bench requires Node 24, resolved ${node24.version}`);
+}
+process.stderr.write(`MIDAS_PLAYWRIGHT_NODE ${node24.version} ${node24.bin}\n`);
+process.env.MIDAS_PLAYWRIGHT_HTTPS_COMMAND = officialHttpsCommand(node24.bin);
 
 const { spki } = localTlsFixture();
 
@@ -55,7 +63,7 @@ export default defineConfig({
   ],
   webServer: {
     // Build the candidate with local-runtime.mjs build before running this suite.
-    command: 'node tests/midasquota/local-https.mjs',
+    command: officialHttpsCommand(node24.bin),
     url: baseURL,
     ignoreHTTPSErrors: true,
     reuseExistingServer: false,

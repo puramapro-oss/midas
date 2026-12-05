@@ -1,6 +1,7 @@
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { resolveNode24 } from './node24-bin.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 
@@ -42,7 +43,15 @@ export function localRuntimeArgs(args) {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  if (Number(process.versions.node.split('.')[0]) !== 24) throw new Error('Local MIDAS proof requires Node 24');
+  const node24 = resolveNode24();
+  if (process.execPath !== node24.bin) {
+    process.stderr.write(`MIDAS_NODE24_RELAUNCH ${node24.version} ${node24.bin}\n`);
+    const relaunch = spawn(node24.bin, process.argv.slice(1), { stdio: 'inherit' });
+    for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => relaunch.kill(signal));
+    relaunch.on('exit', (code, signal) => { process.exit(code ?? (signal ? 1 : 0)); });
+  } else if (Number(process.versions.node.split('.')[0]) !== 24) {
+    throw new Error('Local MIDAS proof requires Node 24');
+  } else {
   const args = localRuntimeArgs(process.argv.slice(2));
   const child = spawn(process.execPath, [path.join(root, 'node_modules/next/dist/bin/next'), ...args], {
     cwd: root, env: localRuntimeEnvironment(process.env, args[0]), stdio: 'inherit',
@@ -50,4 +59,5 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => child.kill(signal));
   child.on('error', error => { console.error(error.message); process.exitCode = 1; });
   child.on('exit', (code, signal) => { process.exitCode = code ?? (signal ? 1 : 0); });
+  }
 }

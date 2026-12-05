@@ -24,7 +24,7 @@
     "test:development-dependency-security": "node --test scripts/test-development-dependency-security-20261109.mjs",
     "test:notifications": "node --experimental-strip-types --import ./tests/notifications-api/register.mjs --test tests/notifications-api/routes.test.mjs",
     "test:notifications:ui": "npm run build --prefix tests/notifications-ui/fixture && playwright test --config tests/notifications-ui/playwright.config.ts",
-    "test:e2e": "playwright test",
+    "test:e2e": "node tests/midasquota/playwright-node24.mjs test",
     "test:e2e:ui": "playwright test --ui",
     "test:e2e:headed": "playwright test --headed",
     "test:all": "npm run lint && npm run typecheck && npm run test:unit && npm test && npm run test:paper && npm run test:shared-risk && npm run test:dependency-security && npm run test:development-dependency-security && npm run test:notifications && node scripts/check-niyama-decisions.mjs && npm run build && npm run test:e2e"
