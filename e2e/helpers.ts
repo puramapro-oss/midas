@@ -1,5 +1,16 @@
 import { expect, type APIResponse, type Page } from '@playwright/test';
 
+/** Reserved local fixtures only. Any other origin stays refused. */
+export const ISOLATED_FIXTURE_ORIGINS = [
+  'http://127.0.0.1:3000',
+  'https://127.0.0.1:4612',
+] as const;
+
+export function expectIsolatedFixture(baseURL: string | undefined) {
+  expect(process.env.MIDAS_E2E_ISOLATED).toBe('1');
+  expect(ISOLATED_FIXTURE_ORIGINS).toContain(baseURL);
+}
+
 /** A server error or HTML page is never evidence of an anonymous JSON contract. */
 export async function expectJsonResponse(response: APIResponse, status: number, error?: string) {
   expect(response.status()).toBe(status);

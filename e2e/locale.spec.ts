@@ -14,10 +14,19 @@ test('ranks supported browser languages and gives the saved preference priority'
   await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
 
-  const saved = await page.request.post('/api/locale', { data: { locale: 'it' } });
-  expect(await saved.json()).toEqual({ success: true, locale: 'it' });
-  const rejected = await page.request.post('/api/locale', { data: { locale: 'invalid' } });
-  expect(rejected.status()).toBe(400);
+  const postLocale = (locale: string) => page.evaluate(async (value) => {
+    const response = await fetch('/api/locale', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ locale: value }),
+    });
+    return { status: response.status, body: await response.json() };
+  }, locale);
+  const saved = await postLocale('it');
+  expect(saved).toEqual({ status: 200, body: { success: true, locale: 'it' } });
+  const rejected = await postLocale('invalid');
+  expect(rejected.status).toBe(400);
+  expect(rejected.body).toEqual({ error: 'Invalid locale' });
 
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('lang', 'it');

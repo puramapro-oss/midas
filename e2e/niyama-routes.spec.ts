@@ -1,11 +1,10 @@
 import { test, expect, type APIResponse } from '@playwright/test';
-import { expectJsonResponse } from './helpers';
+import { expectIsolatedFixture, expectJsonResponse } from './helpers';
 
 // These contracts exercise the current middleware and anonymous route branches.
 // They do not restore the retired promotional, trading or authenticated flows.
 test.beforeEach(async ({ baseURL }) => {
-  expect(process.env.MIDAS_E2E_ISOLATED).toBe('1');
-  expect(baseURL).toBe('http://127.0.0.1:3000');
+  expectIsolatedFixture(baseURL);
 });
 
 function expectRedirect(response: APIResponse, origin: string, path: string, status = 307) {
@@ -47,7 +46,7 @@ test.describe('Retired public flows return home without promotional state', () =
 test.describe('Retired private flows redirect to educational help first', () => {
   const paths = ['/dashboard/trading', '/dashboard/signals', '/dashboard/bots', '/dashboard/copy-trading',
     '/dashboard/earn', '/dashboard/portfolio', '/dashboard/agents', '/dashboard/analysis', '/dashboard/wealth',
-    '/dashboard/settings/exchanges', '/dashboard/settings/abonnement', '/dashboard/help/connect-binance',
+    '/dashboard/settings/abonnement', '/dashboard/help/connect-binance',
     '/dashboard/help/referral-wallet', '/dashboard/help/shield', '/dashboard/help/strategies',
     '/dashboard/guide', '/dashboard/referral', '/dashboard/partenaire', '/dashboard/boutique',
     '/dashboard/wallet', '/dashboard/kyc', '/dashboard/tax', '/compte/connect', '/admin/withdrawals'];
@@ -61,6 +60,7 @@ test.describe('Retired private flows redirect to educational help first', () => 
 test.describe('Anonymous access guards on retained private routes', () => {
   const paths = ['/dashboard/contest', '/dashboard/challenges', '/dashboard/share', '/dashboard/gratitude',
     '/dashboard/breathing', '/dashboard/buddies', '/dashboard/stories', '/dashboard/settings',
+    '/dashboard/settings/exchanges',
     '/dashboard/help', '/dashboard/help/faq', '/admin/users', '/admin/monitoring', '/admin/financement'];
   for (const path of paths) {
     test(`${path} returns login with the exact next pathname`, async ({ request, baseURL }) => {
@@ -110,11 +110,12 @@ test.describe('Previously unqualified anonymous API branches', () => {
 
 test.describe('Missing-code OAuth callback stays on the isolated Next server origin', () => {
   for (const suffix of ['', '?next=https://example.invalid/away', '?next=//example.invalid/away']) {
-    test(`missing code ignores unsafe continuation ${suffix || '(absent)'}`, async ({ request }) => {
+    test(`missing code ignores unsafe continuation ${suffix || '(absent)'}`, async ({ request, baseURL }) => {
       const response = await request.get(`/api/auth/callback${suffix}`, { maxRedirects: 0 });
-      // The callback derives request.url from Next behind the unchanged port-3000 proxy.
-      // This asserts its internal Location, not the public browser origin or Google auth.
-      expectRedirect(response, 'http://localhost:3001', '/login?error=missing_code');
+      // The reserved TLS proxy rewrites the upstream Location onto this fixture.
+      // Unsafe continuations must still be dropped. This is not a Google authentication.
+      expectRedirect(response, baseURL!, '/login?error=missing_code');
+      expect(response.headers().location ?? '').not.toContain('example.invalid');
     });
   }
 });

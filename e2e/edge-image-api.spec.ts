@@ -46,21 +46,19 @@ const cases: ImageCase[] = [
 test.describe('Edge image API', () => {
   for (const imageCase of cases) {
     test(imageCase.name, async ({ request, baseURL }, testInfo) => {
-      const isolated = process.env.MIDAS_E2E_ISOLATED === '1';
-      const knownDevelopmentRecipe = isolated || testInfo.config.webServer?.command === 'npm run dev';
-      const mode = process.env.MIDAS_EDGE_IMAGE_MODE ?? (knownDevelopmentRecipe ? 'development' : undefined);
+      const command = testInfo.config.webServer?.command;
+      const inferred = command === 'npm run dev' ? 'development'
+        : command === 'node tests/midasquota/local-https.mjs' ? 'production'
+        : undefined;
+      const mode = process.env.MIDAS_EDGE_IMAGE_MODE ?? inferred;
       if (mode !== 'development' && mode !== 'production') {
         throw new Error('Set MIDAS_EDGE_IMAGE_MODE=development or production to match the server.');
       }
       if (!baseURL) throw new Error('The isolated server baseURL is required.');
 
       const base = new URL(baseURL);
-      expect(base.protocol, 'Only the local HTTP fixture server is allowed').toBe('http:');
-      if (isolated || process.env.CI) {
-        expect(base.hostname, 'CI and isolation require the numeric loopback fixture address').toBe('127.0.0.1');
-      } else {
-        expect(['127.0.0.1', 'localhost'], 'Local development must stay on loopback').toContain(base.hostname);
-      }
+      expect(['http://127.0.0.1:3000', 'https://127.0.0.1:4612'],
+        'Only a reserved loopback fixture origin is allowed').toContain(base.origin);
       expect(base.username).toBe('');
       expect(base.password).toBe('');
 
@@ -88,20 +86,14 @@ test.describe('Edge image API', () => {
         const png = await response.body();
         expect(png.subarray(0, 8)).toEqual(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]));
 
-        // Resolve the decoder owned by the application's Next installation.
-        // No new dependency or substitute renderer is needed by this spec.
-        const fromTest = createRequire(testInfo.file);
-        const fromNext = createRequire(fromTest.resolve('next/package.json'));
-        const sharp = fromNext('sharp');
-        const decoder = sharp(png, {
-          failOn: 'warning',
-          limitInputPixels: imageCase.width * imageCase.height,
-        });
-        expect((await decoder.metadata()).format).toBe('png');
-        const { data, info } = await decoder.ensureAlpha().raw().toBuffer({ resolveWithObject: true });
-        expect(info.width).toBe(imageCase.width);
-        expect(info.height).toBe(imageCase.height);
-        expect(info.channels).toBe(4);
+        // Next lists sharp as an optional dependency. This install does not
+        // contain that native module. pngjs is already present and still checks
+        // the decoded pixels; it does not replace the image renderer.
+        const { PNG } = createRequire(testInfo.file)('pngjs');
+        const image = PNG.sync.read(Buffer.from(png));
+        expect(image.width).toBe(imageCase.width);
+        expect(image.height).toBe(imageCase.height);
+        const data = image.data;
         expect(data.length).toBe(imageCase.width * imageCase.height * 4);
 
         // A decoded but empty or uniform canvas is not a successful image render.

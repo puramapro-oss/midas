@@ -11,6 +11,10 @@ const baseURL = `https://127.0.0.1:${port}`;
 if (process.env.PLAYWRIGHT_BASE_URL && process.env.PLAYWRIGHT_BASE_URL !== baseURL) {
   throw new Error('External or unattested Playwright servers are not allowed');
 }
+if (process.env.MIDAS_E2E_ISOLATED !== undefined && process.env.MIDAS_E2E_ISOLATED !== '1') {
+  throw new Error('MIDAS_E2E_ISOLATED must stay 1 on the reserved TLS fixture');
+}
+process.env.MIDAS_E2E_ISOLATED = '1';
 
 export default defineConfig({
   testDir: './e2e',

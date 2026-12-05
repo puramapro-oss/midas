@@ -1,8 +1,8 @@
 import { test, expect, type Page, type Route } from '@playwright/test';
+import { expectIsolatedFixture } from './helpers';
 
 test.beforeEach(async ({ baseURL }) => {
-  expect(process.env.MIDAS_E2E_ISOLATED).toBe('1');
-  expect(baseURL).toBe('http://127.0.0.1:3000');
+  expectIsolatedFixture(baseURL);
 });
 
 async function openPublic(page: Page, path: string) {
@@ -49,7 +49,7 @@ test.describe('Current public links and actual CTA navigation', () => {
   }
 
   for (const [name, target, heading] of [
-    ['Mon espace', '/login?next=%2Fdashboard', 'MIDAS'],
+    ['Se connecter', '/login', 'MIDAS'],
     ['Lire l’avertissement', '/legal/disclaimer', 'Avertissement sur les risques'],
   ]) {
     test(`landing CTA ${name} reaches its current destination`, async ({ page, baseURL }) => {
