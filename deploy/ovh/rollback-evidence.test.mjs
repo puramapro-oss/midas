@@ -22,4 +22,11 @@ test('isolated restore measurements stay distinct from production RTO', () => {
   assert.match(procedure, new RegExp(measured.production_image_kept));
   assert.match(procedure, /non exécuté/);
   assert.match(procedure, /NOT_MEASURED/);
+  const merge = fs.readFileSync(path.join(here, 'PR-44-MERGE-PREP.md'), 'utf8');
+  assert.match(merge, /non fusionnée/);
+  assert.match(merge, /n'exécute pas `gh pr merge`/);
+  const deploy = fs.readFileSync(path.join(here, 'OVH-DEPLOY-PREP.md'), 'utf8');
+  assert.match(deploy, /non exécuté/);
+  assert.match(deploy, /6356c2b9478bc730523c72c98f6a9f53a164e825/);
+  assert.match(deploy, /ne se connecte pas à OVH/);
 });

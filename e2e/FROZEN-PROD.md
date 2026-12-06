@@ -16,4 +16,6 @@ Remplacements déjà exercés sur `https://127.0.0.1:4612` :
 | `bloc1.spec.ts`, `bloc2.spec.ts`, `bloc3.spec.ts`, `bloc4.spec.ts`, `bloc-v7.spec.ts`, `phase14.spec.ts`, `sim21.spec.ts`, `tutorial-guide.spec.ts` | `niyama-routes.spec.ts` et `p4-p5.spec.ts` pour les routes encore au contrat |
 | `particles.spec.ts`, `particles-everywhere.spec.ts` | aucun. Le visuel Pollinations / particules n'est pas un contrat actuel |
 
-Le projet `Pixel 5` couvre la même suite isolée. `e2e/a11y-android.spec.ts` ajoute les règles axe `document-title`, `html-has-lang`, `image-alt`, `button-name`, `label` et `link-name` sur `/`, `/login` et `/legal/mentions`. Une violation reste un échec.
+Le run `47607443070` du commit `b9a96b3`, repris à l'identique par `47608769968` sur `8b029a4`, a enregistré 1512 passes et 984 skips sur 4 projets. 984 = 246 tests inscrits × 4. Ces 246 restent les scénarios gelés, pas des assertions assouplies. Ce lot ne les décommente pas et ne supprime pas les 25 fichiers.
+
+Le projet `Pixel 5` couvre la même suite isolée. `e2e/a11y-android.spec.ts` garde les règles axe `document-title`, `html-has-lang`, `image-alt`, `button-name`, `label` et `link-name`, avec `toEqual([])`, sur `/`, `/login`, `/register`, `/forgot-password`, `/offline`, `/status`, `/legal/mentions`, `/legal/cgu`, `/legal/cgv`, `/legal/privacy`, `/legal/disclaimer` et `/legal/cookies`. Une violation reste un échec. Les parcours dashboard et admin restent hors de cette spec : plusieurs boutons d'icône n'y ont pas de nom accessible, et la session isolée les redirige.

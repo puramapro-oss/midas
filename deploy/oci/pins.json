@@ -5,6 +5,10 @@
   "parentManifest": "sha256:caae3d066f437332d593011e3e7ecf78ab005ce9b89378efd53f97f0410563ad",
   "parentConfig": "sha256:8613ba8eab946dff6674a2db6aab75b80aa101da39035fe20f62b0c7591ab35d",
   "derivedManifest": "sha256:3fafd370a91dae8c1613f507df8b32293d13eeeb25c804f41b62035bb3e20e2e",
+  "derivedConfig": "sha256:4e45305de8dcfd0e7f26dfd2dacb25c00200747fb1515bd11437ef5b106d2680",
+  "derivedLayer": "sha256:93bf46f2f96684b9a30b2d45f0fa5e97529726ace184f7474957863473f37916",
+  "derivedCreated": "2026-12-01T00:00:00Z",
+  "derivedCreatedBy": "PURAMA MIDAS: change /nix/store directory mode from 01775 to 01755",
   "productionImage": "purama-midas:6356c2b9478bc730523c72c98f6a9f53a164e825",
   "platform": { "os": "linux", "architecture": "amd64" }
 }

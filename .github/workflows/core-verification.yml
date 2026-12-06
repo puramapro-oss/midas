@@ -31,6 +31,8 @@ jobs:
           deploy/ovh/rollback-evidence.test.mjs
           deploy/oci/qualify-pins.test.mjs
           deploy/oci/isolated-runtime.test.mjs
+          deploy/oci/derive-candidate.test.mjs
+          deploy/oci/candidate-runtime.test.mjs
       - name: Retrieve manifest-listed private packages
         env:
           PURAMA_PACKAGES_READ_SSH_KEY: ${{ secrets.PURAMA_PACKAGES_READ_SSH_KEY }}

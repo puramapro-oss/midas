@@ -15,4 +15,20 @@ test('axe spec stays loadable by the Playwright CJS transform', () => {
   }
   assert.match(source, /toEqual\(\[\]\)/);
   assert.match(source, /not\.toContain\('midas\.purama\.dev'\)/);
+  for (const route of [
+    "'/'",
+    "'/login'",
+    "'/register'",
+    "'/forgot-password'",
+    "'/offline'",
+    "'/status'",
+    "'/legal/mentions'",
+    "'/legal/cgu'",
+    "'/legal/cgv'",
+    "'/legal/privacy'",
+    "'/legal/disclaimer'",
+    "'/legal/cookies'",
+  ]) {
+    assert.equal(source.includes(route), true, route);
+  }
 });
