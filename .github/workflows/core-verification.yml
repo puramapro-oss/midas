@@ -23,6 +23,7 @@ jobs:
           scripts/install-private-dependencies.test.mjs
           checks/frozen-prod-registry.test.mjs
           checks/a11y-loader.test.mjs
+          checks/oci-layer-bytes.test.mjs
           checks/six-agents-contract.test.mjs
           checks/real-cost-qualification.test.mjs
           checks/storage-report.test.mjs
