@@ -1,0 +1,89 @@
+name: OCI linux/amd64 qualification
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/oci-linux-amd64.yml'
+      - 'deploy/oci/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pins:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --test deploy/oci/qualify-pins.test.mjs deploy/oci/isolated-runtime.test.mjs deploy/oci/derive-candidate.test.mjs deploy/oci/candidate-runtime.test.mjs deploy/oci/exact-archive.test.mjs deploy/oci/exact-image-match.test.mjs deploy/oci/exact-runtime.test.mjs deploy/oci/exact-receipt-gate.test.mjs deploy/oci/schema-baseline.test.mjs checks/oci-layer-bytes.test.mjs
+      - name: Authenticate the public parent pins
+        run: node deploy/oci/qualify-pins.mjs
+      - name: Match the derived documents without starting them
+        run: node deploy/oci/derive-candidate.mjs
+  parent-runtime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run the public parent without touching the OVH image
+        env:
+          MIDAS_OCI_CONTAINER_NAME: midas-oci-qualify-${{ github.run_id }}
+          MIDAS_OCI_RECEIPT: ${{ runner.temp }}/oci-parent-receipt.json
+        run: bash deploy/oci/isolated-runtime.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: oci-parent-receipt
+          path: ${{ runner.temp }}/oci-parent-receipt.json
+          retention-days: 7
+  candidate-runtime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Extract the published layer onto the public parent
+        env:
+          MIDAS_OCI_CONTAINER_NAME: midas-oci-candidate-${{ github.run_id }}
+          MIDAS_OCI_RECEIPT: ${{ runner.temp }}/oci-candidate-receipt.json
+        run: bash deploy/oci/candidate-runtime.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: oci-candidate-receipt
+          path: ${{ runner.temp }}/oci-candidate-receipt.json
+          retention-days: 7
+  exact-runtime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Load the published config bytes and apply the isolated migrations
+        env:
+          MIDAS_OCI_CONTAINER_NAME: midas-oci-exact-${{ github.run_id }}
+          MIDAS_OCI_RECEIPT: ${{ runner.temp }}/oci-exact-receipt.json
+        run: bash deploy/oci/exact-runtime.sh
+      - name: Fail unless the loaded id, mode 1755, isolated migrations and schema restore are all in the receipt
+        env:
+          MIDAS_OCI_RECEIPT: ${{ runner.temp }}/oci-exact-receipt.json
+        run: node deploy/oci/exact-receipt-gate.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: oci-exact-receipt
+          path: ${{ runner.temp }}/oci-exact-receipt.json
+          retention-days: 7
