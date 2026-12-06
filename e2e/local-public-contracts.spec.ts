@@ -77,13 +77,14 @@ test.describe('Current public links and actual CTA navigation', () => {
 
   test('a rejected fixture password stays on login and never leaves the loopback', async ({ page, baseURL }) => {
     const hosts = new Set<string>();
-    let tokenPosts = 0;
+    const tokenPosts: string[] = [];
+    const loopback = new URL(baseURL!).host;
     page.on('request', request => hosts.add(new URL(request.url()).host));
-    await page.route('**/auth/v1/token**', async (route) => {
-      const url = new URL(route.request().url());
-      expect(url.host).toBe(new URL(baseURL!).host);
-      expect(route.request().method()).toBe('POST');
-      tokenPosts += 1;
+    // WebKit does not deliver a service-worker-controlled fetch to page.route.
+    // The installed worker ignores POST, but it still owns the page on iPhone and iPad.
+    await page.context().route(/\/auth\/v1\/token(?:\?|$)/, async (route) => {
+      const request = route.request();
+      if (request.method() === 'POST') tokenPosts.push(request.url());
       await route.fulfill({
         status: 400,
         contentType: 'application/json',
@@ -96,8 +97,9 @@ test.describe('Current public links and actual CTA navigation', () => {
     await page.getByTestId('login-button').click();
     await expect(page.getByTestId('login-error')).toHaveText('Email ou mot de passe incorrect');
     await expect(page).toHaveURL(`${baseURL}/login`);
-    expect(tokenPosts).toBe(1);
-    expect([...hosts]).toEqual([new URL(baseURL!).host]);
+    expect(tokenPosts).toHaveLength(1);
+    expect(new URL(tokenPosts[0]).host).toBe(loopback);
+    expect([...hosts]).toEqual([loopback]);
   });
 
   test('registration keeps its three current legal destinations', async ({ page }) => {
