@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, Suspense } from 'react'
+import { useState, useSyncExternalStore, Suspense } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
@@ -14,7 +14,13 @@ const loginSchema = z.object({
   password: z.string().min(6, 'Le mot de passe doit contenir au moins 6 caracteres'),
 })
 
+const subscribeToClient = () => () => {}
+const clientReady = () => true
+const serverReady = () => false
+
 function LoginContent() {
+  // SSR controls stay disabled until React can retain their input events.
+  const ready = useSyncExternalStore(subscribeToClient, clientReady, serverReady)
   const router = useRouter()
   const searchParams = useSearchParams()
   const { signIn, signInWithGoogle } = useAuth()
@@ -211,7 +217,7 @@ function LoginContent() {
             {/* Submit */}
             <motion.button
               type="submit"
-              disabled={loading}
+              disabled={!ready || loading}
               whileTap={loading ? undefined : { scale: 0.97 }}
               whileHover={loading ? undefined : { scale: 1.02 }}
               transition={{ type: 'spring', stiffness: 400, damping: 17 }}
@@ -236,7 +242,7 @@ function LoginContent() {
           <motion.button
             type="button"
             onClick={handleGoogle}
-            disabled={googleLoading}
+            disabled={!ready || googleLoading}
             whileTap={googleLoading ? undefined : { scale: 0.97 }}
             whileHover={googleLoading ? undefined : { scale: 1.02 }}
             transition={{ type: 'spring', stiffness: 400, damping: 17 }}

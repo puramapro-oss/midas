@@ -1,8 +1,10 @@
 import { test, expect } from '@playwright/test';
+import { dismissCookies } from './helpers';
 
 test.describe('Authentication - Login', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/login');
+    await dismissCookies(page);
   });
 
   test('login page loads with email and password inputs', async ({ page }) => {
@@ -35,6 +37,7 @@ test.describe('Authentication - Login', () => {
 test.describe('Authentication - Register', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/register');
+    await dismissCookies(page);
   });
 
   test('register page loads with name, email, password fields', async ({ page }) => {
