@@ -56,6 +56,7 @@ while [ "$attempt" -lt 90 ]; do
 done
 
 mode="$(docker exec "$NAME" stat -c %a /nix/store 2>/dev/null || printf '%s' 'unavailable')"
+# Upstream digest caae3d06 stores /nix/store as 1775. Mode 1755 is only the derived layer.
 digests="$(docker image inspect --format '{{json .RepoDigests}}' "$IMAGE" 2>/dev/null || printf '%s' '[]')"
 case "$digests" in
   *"$DERIVED"*) printf '%s\n' 'UNEXPECTED_DERIVED_DIGEST'; exit 1 ;;
@@ -66,10 +67,19 @@ status='PARTIEL_PARENT_NOT_HEALTHY'
 if [ "$ready" -eq 1 ]; then
   status='PARTIEL_PARENT_RUNTIME'
 fi
+case "$mode" in
+  1775|unavailable) ;;
+  *)
+    status='PARENT_MODE_UNEXPECTED'
+    ;;
+esac
 
 mkdir -p "$(dirname "$RECEIPT")"
 cat > "$RECEIPT" <<EOF
 {"status":"$status","image":"supabase/postgres@$PARENT","derivedManifest":"$DERIVED","derivedMatched":false,"derivedMatchedReason":"PARENT_PULL_IS_NOT_DIGEST_3fafd370","nixStoreMode":"$mode","productionImageUntouched":"$PRODUCTION","migrations":"NOT_RUN","network":"none","containerRemovedOnExit":true,"satya":false}
 EOF
 printf '%s\n' "$status"
+if [ "$status" = 'PARENT_MODE_UNEXPECTED' ]; then
+  exit 1
+fi
 exit 0

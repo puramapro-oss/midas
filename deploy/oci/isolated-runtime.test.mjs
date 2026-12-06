@@ -66,6 +66,27 @@ test('a healthy parent is recorded as partial and removed by name only', () => {
   const removed = fs.readFileSync(path.join(result.dir, 'docker.log.removed'), 'utf8');
   assert.match(removed, /midas-oci-qualify-test/);
   assert.equal(removed.includes('6356c2b9'), false);
+  assert.equal(receipt.derivedMatchedReason, 'PARENT_PULL_IS_NOT_DIGEST_3fafd370');
   const source = fs.readFileSync(script, 'utf8');
   assert.equal(/docker (system prune|volume rm|rmi|compose)/.test(source), false);
+});
+
+test('a parent mode other than upstream 1775 is unexpected', () => {
+  const result = run(
+    { MIDAS_OCI_CONTAINER_NAME: 'midas-oci-qualify-test' },
+    `case "$1" in
+      ps) exit 0 ;;
+      pull|run) exit 0 ;;
+      exec) if [ "$3" = "pg_isready" ]; then exit 0; fi; printf '%s\\n' 1755; exit 0 ;;
+      image) printf '%s\\n' '["supabase/postgres@sha256:caae3d066f437332d593011e3e7ecf78ab005ce9b89378efd53f97f0410563ad"]'; exit 0 ;;
+      rm) exit 0 ;;
+    esac
+    exit 0`,
+  );
+  assert.equal(result.status, 1);
+  assert.match(result.stdout, /PARENT_MODE_UNEXPECTED/);
+  const receipt = JSON.parse(result.receipt);
+  assert.equal(receipt.nixStoreMode, '1755');
+  assert.equal(receipt.derivedMatched, false);
+  assert.equal(receipt.satya, false);
 });

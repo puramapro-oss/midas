@@ -61,7 +61,8 @@ test.describe('Anonymous access guards on retained private routes', () => {
   const paths = ['/dashboard/contest', '/dashboard/challenges', '/dashboard/share', '/dashboard/gratitude',
     '/dashboard/breathing', '/dashboard/buddies', '/dashboard/stories', '/dashboard/settings',
     '/dashboard/settings/exchanges',
-    '/dashboard/help', '/dashboard/help/faq', '/admin/users', '/admin/monitoring', '/admin/financement'];
+    '/dashboard/help', '/dashboard/help/faq', '/dashboard/alerts', '/admin/users',
+    '/admin/monitoring', '/admin/financement', '/admin/contests'];
   for (const path of paths) {
     test(`${path} returns login with the exact next pathname`, async ({ request, baseURL }) => {
       const target = new URL('/login', baseURL!);
@@ -95,6 +96,9 @@ test.describe('Previously unqualified anonymous API branches', () => {
     ['/api/challenges', 'Non autorisé'], ['/api/share', 'Non autorisé'],
     ['/api/community/wall', 'Non autorisé'], ['/api/community/circles', 'Non autorisé'],
     ['/api/notifications/preferences', 'Non autorisé'],
+    ['/api/cross-promo', 'Non autorisé'], ['/api/points', 'Non autorisé'],
+    ['/api/daily-gift', 'Non autorisé'], ['/api/boutique', 'Non autorisé'],
+    ['/api/achievements', 'Non autorisé'], ['/api/lottery', 'Non autorisé'],
   ];
   for (const [path, error] of routes) {
     test(`GET ${path} refuses anonymously with exact JSON`, async ({ request }) => {
@@ -106,6 +110,13 @@ test.describe('Previously unqualified anonymous API branches', () => {
       await expectJsonResponse(await request.post(path, { data: {} }), 401, 'Non autorise');
     });
   }
+});
+
+test('the historical leaderboard alias reaches classement before login', async ({ request, baseURL }) => {
+  expectRedirect(await request.get('/dashboard/leaderboard', { maxRedirects: 0 }), baseURL!, '/dashboard/classement', 308);
+  const target = new URL('/login', baseURL!);
+  target.searchParams.set('next', '/dashboard/classement');
+  expectRedirect(await request.get('/dashboard/classement', { maxRedirects: 0 }), baseURL!, target.href);
 });
 
 test.describe('Missing-code OAuth callback stays on the isolated Next server origin', () => {

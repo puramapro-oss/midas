@@ -101,6 +101,8 @@ test('mode 1755 applies the isolated migrations and stays off the published dige
   assert.equal(source.includes('TEMPLATE postgres'), false);
   const commands = source.replace(/#[^\n]*/g, '');
   assert.equal(commands.includes('pg_terminate_backend'), false);
+  assert.match(source, /pg_isready -q -h 127\.0\.0\.1/);
+  assert.equal(source.includes('pg_isready -q;'), false);
 });
 
 test('mode 1775 does not run migrations', () => {

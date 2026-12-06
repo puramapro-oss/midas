@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { expectJsonResponse } from './helpers';
 import { expectUnavailablePrices } from './local-provider-contracts';
 
 test.describe('V3 Features — Public Pages', () => {
@@ -68,60 +69,11 @@ test.describe('V3 Features — Dashboard Auth Guard', () => {
 });
 
 test.describe('V3 Features — API Routes Auth', () => {
-  test('GET /api/points without auth returns 401', async ({ request }) => {
-    const res = await request.get('/api/points');
-    const ct = res.headers()['content-type'] ?? '';
-    if (ct.includes('application/json')) {
-      const body = await res.json();
-      expect(body.error).toBeTruthy();
-    }
-  });
-
-  test('GET /api/daily-gift without auth returns 401', async ({ request }) => {
-    const res = await request.get('/api/daily-gift');
-    const ct = res.headers()['content-type'] ?? '';
-    if (ct.includes('application/json')) {
-      const body = await res.json();
-      expect(body.error).toBeTruthy();
-    }
-  });
-
-  test('GET /api/boutique returns items (public)', async ({ request }) => {
-    const res = await request.get('/api/boutique');
-    const ct = res.headers()['content-type'] ?? '';
-    if (ct.includes('application/json')) {
-      const body = await res.json();
-      // Either items array or auth error
-      expect(body.items || body.error).toBeTruthy();
-    }
-  });
-
-  test('GET /api/achievements returns data', async ({ request }) => {
-    const res = await request.get('/api/achievements');
-    const ct = res.headers()['content-type'] ?? '';
-    if (ct.includes('application/json')) {
-      const body = await res.json();
-      expect(body.achievements || body.error).toBeTruthy();
-    }
-  });
-
-  test('GET /api/lottery returns data', async ({ request }) => {
-    const res = await request.get('/api/lottery');
-    const ct = res.headers()['content-type'] ?? '';
-    if (ct.includes('application/json')) {
-      const body = await res.json();
-      expect(body.draws || body.current_draw || body.error).toBeTruthy();
-    }
-  });
-
-  test('GET /api/cross-promo returns apps', async ({ request }) => {
-    const res = await request.get('/api/cross-promo');
-    const ct = res.headers()['content-type'] ?? '';
-    if (ct.includes('application/json')) {
-      const body = await res.json();
-      expect(body.apps || body.error).toBeTruthy();
-    }
-  });
+  for (const path of ['/api/points', '/api/daily-gift', '/api/boutique', '/api/achievements', '/api/lottery', '/api/cross-promo']) {
+    test(`GET ${path} without auth returns the exact 401 JSON`, async ({ request }) => {
+      await expectJsonResponse(await request.get(path), 401, 'Non autorisé');
+    });
+  }
 
   test('POST /api/feedback without auth returns error', async ({ request }) => {
     const res = await request.post('/api/feedback', {
@@ -154,6 +106,8 @@ test.describe('V3 Features — Responsive', () => {
     await page.setViewportSize({ width: 768, height: 1024 });
     await page.goto('/');
     await expect(page.locator('h1')).toBeVisible();
+    const bodyWidth = await page.evaluate(() => document.body.scrollWidth);
+    expect(bodyWidth).toBeLessThanOrEqual(769);
   });
 
   test('Pricing responsive at 375px', async ({ page }) => {
