@@ -1,0 +1,182 @@
+{
+  "sha": "c6d17641ab3a8680028c93d9e83613cfe9a3ca65",
+  "directory": "/private/tmp/midasquota-t1-final-lgiAPq",
+  "steps": [
+    {
+      "name": "init",
+      "startedAt": "2026-10-13T00:11:31.722Z",
+      "command": [
+        "/opt/homebrew/opt/postgresql@18/bin/initdb",
+        "-D",
+        "/private/tmp/midasquota-t1-final-lgiAPq/data",
+        "--auth=trust",
+        "--encoding=UTF8",
+        "--locale=C",
+        "-U",
+        "matissdornier"
+      ],
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "start-5643",
+      "startedAt": "2026-10-13T00:11:32.126Z",
+      "command": [
+        "/opt/homebrew/opt/postgresql@18/bin/pg_ctl",
+        "-D",
+        "/private/tmp/midasquota-t1-final-lgiAPq/data",
+        "-l",
+        "/private/tmp/midasquota-t1-final-lgiAPq/5643.log",
+        "-o",
+        "-h 127.0.0.1 -p 5643 -k /private/tmp/midasquota-t1-final-lgiAPq",
+        "-w",
+        "start"
+      ],
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "create-paper",
+      "startedAt": "2026-10-13T00:11:32.247Z",
+      "command": [
+        "/opt/homebrew/opt/postgresql@18/bin/psql",
+        "-X",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "127.0.0.1",
+        "-p",
+        "5643",
+        "-d",
+        "postgres",
+        "-At"
+      ],
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "paper",
+      "startedAt": "2026-10-13T00:11:32.317Z",
+      "command": [
+        "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+        "--test",
+        "tests/paper/postgres.integration.mjs"
+      ],
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "stop-paper",
+      "startedAt": "2026-10-13T00:11:34.887Z",
+      "command": [
+        "/opt/homebrew/opt/postgresql@18/bin/pg_ctl",
+        "-D",
+        "/private/tmp/midasquota-t1-final-lgiAPq/data",
+        "-m",
+        "fast",
+        "-w",
+        "stop"
+      ],
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "start-55439",
+      "startedAt": "2026-10-13T00:11:35.002Z",
+      "command": [
+        "/opt/homebrew/opt/postgresql@18/bin/pg_ctl",
+        "-D",
+        "/private/tmp/midasquota-t1-final-lgiAPq/data",
+        "-l",
+        "/private/tmp/midasquota-t1-final-lgiAPq/55439.log",
+        "-o",
+        "-h 127.0.0.1 -p 55439 -k /private/tmp/midasquota-t1-final-lgiAPq",
+        "-w",
+        "start"
+      ],
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "quota",
+      "startedAt": "2026-10-13T00:11:35.125Z",
+      "command": [
+        "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+        "--experimental-test-module-mocks",
+        "--test",
+        "tests/midasquota/atomic-quota.test.mjs"
+      ],
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "create-daily",
+      "startedAt": "2026-10-13T00:11:35.371Z",
+      "command": [
+        "/opt/homebrew/opt/postgresql@18/bin/psql",
+        "-X",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "127.0.0.1",
+        "-p",
+        "55439",
+        "-d",
+        "postgres",
+        "-At"
+      ],
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "schema-daily",
+      "startedAt": "2026-10-13T00:11:35.420Z",
+      "command": [
+        "/opt/homebrew/opt/postgresql@18/bin/psql",
+        "-X",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "127.0.0.1",
+        "-p",
+        "55439",
+        "-d",
+        "midas_daily_t1",
+        "-At"
+      ],
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "daily",
+      "startedAt": "2026-10-13T00:11:35.456Z",
+      "command": [
+        "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+        "--experimental-test-module-mocks",
+        "--import",
+        "./test/register-test-loader.mjs",
+        "--test",
+        "src/app/api/cron/daily-report/route.schema.test.ts"
+      ],
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "stop-final",
+      "startedAt": "2026-10-13T00:11:35.659Z",
+      "command": [
+        "/opt/homebrew/opt/postgresql@18/bin/pg_ctl",
+        "-D",
+        "/private/tmp/midasquota-t1-final-lgiAPq/data",
+        "-m",
+        "fast",
+        "-w",
+        "stop"
+      ],
+      "exitCode": 0,
+      "error": null
+    }
+  ],
+  "stopped": true,
+  "passed": true
+}

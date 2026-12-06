@@ -160,8 +160,8 @@ export default function OutilsPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
             <div>
-              <label className="text-xs text-[var(--text-tertiary)] mb-1 block">Source</label>
-              <input
+              <label className="text-xs text-[var(--text-tertiary)] mb-1 block" htmlFor="utmSource">Source</label>
+              <input id="utmSource"
                 type="text"
                 value={utmSource}
                 onChange={(e) => setUtmSource(e.target.value)}
@@ -170,8 +170,8 @@ export default function OutilsPage() {
               />
             </div>
             <div>
-              <label className="text-xs text-[var(--text-tertiary)] mb-1 block">Medium</label>
-              <input
+              <label className="text-xs text-[var(--text-tertiary)] mb-1 block" htmlFor="utmMedium">Medium</label>
+              <input id="utmMedium"
                 type="text"
                 value={utmMedium}
                 onChange={(e) => setUtmMedium(e.target.value)}
@@ -180,8 +180,8 @@ export default function OutilsPage() {
               />
             </div>
             <div>
-              <label className="text-xs text-[var(--text-tertiary)] mb-1 block">Campagne</label>
-              <input
+              <label className="text-xs text-[var(--text-tertiary)] mb-1 block" htmlFor="utmCampaign">Campagne</label>
+              <input id="utmCampaign"
                 type="text"
                 value={utmCampaign}
                 onChange={(e) => setUtmCampaign(e.target.value)}

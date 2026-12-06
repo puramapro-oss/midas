@@ -81,26 +81,42 @@ export async function persistMissionCollective(
 
   if (missionError) throw missionError;
 
-  // 2. Remplacer participants (delete + insert atomique dans une transaction serait mieux,
-  //    mais pour simplifier on fait delete all puis insert all — acceptable car service_role)
-  await supabase
-    .from(`${SCHEMA}.missions_collectives_participants`)
-    .delete()
-    .eq('mission_id', mission.id);
-
+  // 2. INSERT ciblé et idempotent (ON CONFLICT DO NOTHING) — JAMAIS un DELETE-all
+  //    puis re-INSERT du snapshot complet (lost-update réel sous concurrence,
+  //    reproduit sur PostgreSQL local réel, cf HANDOFF-R1.md). Le retrait (leave)
+  //    est géré à part par removeMissionParticipant() (DELETE ciblé par clé
+  //    primaire, jamais un DELETE de toute la mission).
   if (mission.participantIds.length > 0) {
     const { error: participantsError } = await supabase
       .from(`${SCHEMA}.missions_collectives_participants`)
-      .insert(
+      .upsert(
         mission.participantIds.map((userId) => ({
           mission_id: mission.id,
           user_id: userId,
           joined_at: new Date().toISOString(),
-        }))
+        })),
+        { onConflict: 'mission_id,user_id', ignoreDuplicates: true }
       );
 
     if (participantsError) throw participantsError;
   }
+}
+
+/**
+ * Retire UN participant précis (action "leave") — DELETE ciblé par clé primaire,
+ * ne touche jamais les lignes des autres participants.
+ */
+export async function removeMissionParticipant(
+  supabase: SupabaseClient,
+  missionId: string,
+  userId: string
+): Promise<void> {
+  const { error } = await supabase
+    .from(`${SCHEMA}.missions_collectives_participants`)
+    .delete()
+    .eq('mission_id', missionId)
+    .eq('user_id', userId);
+  if (error) throw error;
 }
 
 /** Compteur demandes contact envoyées aujourd'hui par userId */

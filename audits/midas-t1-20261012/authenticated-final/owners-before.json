@@ -1,0 +1,118 @@
+{
+  "at": "2026-10-12T23:39:07.940Z",
+  "t1Head": "0c68f2aa66b38b20d79078591ae371e168d5affe",
+  "owners": [
+    {
+      "role": "T2",
+      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t2-identity-20261012",
+      "branch": "codex/midas-t2-identity-20261012",
+      "head": "e4b24a1cf66a5a759ab6f9bbc361c1b67a8d86e7",
+      "statusCount": 0,
+      "headDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "indexDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "handoffSha256": "30f02956aa37158053034633fedc3ac81641d25ece50bc32aee82842129a4941",
+      "packages": [
+        "/Users/matissdornier/purama/packages/purama-antifraud",
+        "/Users/matissdornier/purama/packages/purama-entraide",
+        "/Users/matissdornier/purama/packages/purama-retention",
+        "/Users/matissdornier/purama/packages/eslint-config-purama"
+      ]
+    },
+    {
+      "role": "T3",
+      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012",
+      "branch": "codex/midas-t3-paper-20261012",
+      "head": "9b2220591a67b30aebf5dd8df01cef9b1123fed6",
+      "statusCount": 63,
+      "headDiffSha256": "bdf56986f5dec819980af43222ffb101be72689f67e251bbfbda28147c57a72e",
+      "indexDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "handoffSha256": "ebe5da39cc9436931ae6120e3a48c8ff429dc8ac562a9cdddf60a8816b75d4bb",
+      "packages": [
+        "/Users/matissdornier/purama/packages/purama-antifraud",
+        "/Users/matissdornier/purama/packages/purama-entraide",
+        "/Users/matissdornier/purama/packages/purama-retention",
+        "/Users/matissdornier/purama/packages/eslint-config-purama"
+      ]
+    },
+    {
+      "role": "T4",
+      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012",
+      "branch": "codex/midas-t4-reports-20261012",
+      "head": "fee8c02f6f265bea819c5b1cd5a96ba02ba47f56",
+      "statusCount": 0,
+      "headDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "indexDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "handoffSha256": "69da2813b89afa953bf0614d79a7c2aa4a7358dff3b43eb1a8480ca6fab13acd",
+      "packages": [
+        "/Users/matissdornier/purama/packages/purama-antifraud",
+        "/Users/matissdornier/purama/packages/purama-entraide",
+        "/Users/matissdornier/purama/packages/purama-retention",
+        "/Users/matissdornier/purama/packages/eslint-config-purama"
+      ]
+    },
+    {
+      "role": "T5",
+      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012",
+      "branch": "codex/midas-t5-data-20261012",
+      "head": "21848e540e29f273cd2ad61221b2cbb7f3de40cd",
+      "statusCount": 0,
+      "headDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "indexDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "handoffSha256": "575119a9fc26911d6f26fdb7a0f1c9f9a0ee04aca3f95923f62540fd80c1a4bc",
+      "packages": [
+        "/Users/matissdornier/purama/packages/purama-antifraud",
+        "/Users/matissdornier/purama/packages/purama-entraide",
+        "/Users/matissdornier/purama/packages/purama-retention",
+        "/Users/matissdornier/purama/packages/eslint-config-purama"
+      ]
+    },
+    {
+      "role": "T6",
+      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012",
+      "branch": "codex/midas-t6-agents-20261012",
+      "head": "9cf7b1d5c349b2d8b1dc2da6463c01bdb217bded",
+      "statusCount": 76,
+      "headDiffSha256": "c610cad106761eb7f2b8eb0cdaf7bd28e052c397dbdb834494a75e77e56557ed",
+      "indexDiffSha256": "c610cad106761eb7f2b8eb0cdaf7bd28e052c397dbdb834494a75e77e56557ed",
+      "handoffSha256": "83b024ded02816c881eb03655775481a1e815a337579a41dc6d701c1f8dc5001",
+      "packages": [
+        "/Users/matissdornier/purama/packages/purama-antifraud",
+        "/Users/matissdornier/purama/packages/purama-entraide",
+        "/Users/matissdornier/purama/packages/purama-retention",
+        "/Users/matissdornier/purama/packages/eslint-config-purama"
+      ]
+    },
+    {
+      "role": "T7",
+      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t7-ui-20261012",
+      "branch": "codex/midas-t7-ui-20261012",
+      "head": "66035b48e7b10f7e31118560b360e739c5314847",
+      "statusCount": 0,
+      "headDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "indexDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "handoffSha256": "efccff1e40f3d888db706a85a12e39ebdfeacdffc8db64f5e2b20b7c86d6932f",
+      "packages": [
+        "/Users/matissdornier/purama/packages/purama-antifraud",
+        "/Users/matissdornier/purama/packages/purama-entraide",
+        "/Users/matissdornier/purama/packages/purama-retention",
+        "/Users/matissdornier/purama/packages/eslint-config-purama"
+      ]
+    },
+    {
+      "role": "T8",
+      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012",
+      "branch": "codex/midas-t8-qa-20261012",
+      "head": "512c1988df79436faef1d871c4585434567908e9",
+      "statusCount": 0,
+      "headDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "indexDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "handoffSha256": "326631353830095c440e41facfc836bf34cbe78fec0e5073b293fd843b982da5",
+      "packages": [
+        "/Users/matissdornier/purama/packages/purama-antifraud",
+        "/Users/matissdornier/purama/packages/purama-entraide",
+        "/Users/matissdornier/purama/packages/purama-retention",
+        "/Users/matissdornier/purama/packages/eslint-config-purama"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.11 [39m[90m/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012[39m
+
+ [32m✓[39m src/app/dashboard/alerts/alerts-ui.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 492[2mms[22m[39m
+     [33m[2m✓[22m[39m ferme au clavier et restaure le focus sur le déclencheur [33m 412[2mms[22m[39m
+ [32m✓[39m src/app/dashboard/paper/paper-ui.test.tsx [2m([22m[2m42 tests[22m[2m)[22m[33m 605[2mms[22m[39m
+ [32m✓[39m src/app/dashboard/backtesting/page.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[32m 87[2mms[22m[39m
+ [32m✓[39m src/app/dashboard/dashboard-ux.test.tsx [2m([22m[2m27 tests[22m[2m)[22m[32m 300[2mms[22m[39m
+ [32m✓[39m src/app/dashboard/agents/agents-ui.test.tsx [2m([22m[2m7 tests[22m[2m)[22m[32m 77[2mms[22m[39m
+ [32m✓[39m src/app/dashboard/signals/signals-ui.test.tsx [2m([22m[2m7 tests[22m[2m)[22m[32m 79[2mms[22m[39m
+ [32m✓[39m src/app/dashboard/settings/exchanges/consent-flow.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[32m 74[2mms[22m[39m
+ [32m✓[39m src/app/register/RegisterForm.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 35[2mms[22m[39m
+ [32m✓[39m src/components/ui/Select.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 43[2mms[22m[39m
+ [32m✓[39m src/components/settings/PasswordChangeForm.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 43[2mms[22m[39m
+ [32m✓[39m src/lib/live-execution/reconciliation.test.tsx [2m([22m[2m11 tests[22m[2m)[22m[32m 57[2mms[22m[39m
+ [32m✓[39m src/components/brokers/VantageStatusPanel.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 44[2mms[22m[39m
+ [32m✓[39m src/components/brokers/LegalConsentPanel.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 29[2mms[22m[39m
+ [32m✓[39m src/components/layout/logout-navigation.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 32[2mms[22m[39m
+ [32m✓[39m src/app/dashboard/backtesting/BacktestResults.test.tsx [2m([22m[2m1 test[22m[2m)[22m[32m 36[2mms[22m[39m
+ [32m✓[39m src/app/dashboard/settings/exchanges/page.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 39[2mms[22m[39m
+ [32m✓[39m src/components/brokers/PersonalBrokerStatusPanel.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 23[2mms[22m[39m
+[90mstderr[2m | src/app/subscribe/SubscribeClient.test.tsx[2m > [22m[2mSubscribeClient checkout recovery[2m > [22m[2mrecovers from an incomplete successful response and announces the error
+[22m[39mThe current testing environment is not configured to support act(...)
+
+[90mstderr[2m | src/app/subscribe/SubscribeClient.test.tsx[2m > [22m[2mSubscribeClient checkout recovery[2m > [22m[2mrecovers from an incomplete successful response and announces the error
+[22m[39mThe current testing environment is not configured to support act(...)
+The current testing environment is not configured to support act(...)
+
+[90mstderr[2m | src/app/subscribe/SubscribeClient.test.tsx[2m > [22m[2mSubscribeClient checkout recovery[2m > [22m[2mrecovers from an incomplete successful response and announces the error
+[22m[39mThe current testing environment is not configured to support act(...)
+The current testing environment is not configured to support act(...)
+
+[90mstderr[2m | src/app/subscribe/SubscribeClient.test.tsx[2m > [22m[2mSubscribeClient checkout recovery[2m > [22m[2mrecovers from an incomplete successful response and announces the error
+[22m[39mThe current testing environment is not configured to support act(...)
+
+[90mstderr[2m | src/app/subscribe/SubscribeClient.test.tsx[2m > [22m[2mSubscribeClient checkout recovery[2m > [22m[2mkeeps the same client attempt key for a safe retry after a network failure
+[22m[39mThe current testing environment is not configured to support act(...)
+
+[90mstderr[2m | src/app/subscribe/SubscribeClient.test.tsx[2m > [22m[2mSubscribeClient checkout recovery[2m > [22m[2mkeeps the same client attempt key for a safe retry after a network failure
+[22m[39mThe current testing environment is not configured to support act(...)
+The current testing environment is not configured to support act(...)
+
+[90mstderr[2m | src/app/subscribe/SubscribeClient.test.tsx[2m > [22m[2mSubscribeClient checkout recovery[2m > [22m[2mkeeps the same client attempt key for a safe retry after a network failure
+[22m[39mThe current testing environment is not configured to support act(...)
+The current testing environment is not configured to support act(...)
+
+[90mstderr[2m | src/app/subscribe/SubscribeClient.test.tsx[2m > [22m[2mSubscribeClient checkout recovery[2m > [22m[2mkeeps the same client attempt key for a safe retry after a network failure
+[22m[39mThe current testing environment is not configured to support act(...)
+The current testing environment is not configured to support act(...)
+
+[90mstderr[2m | src/app/subscribe/SubscribeClient.test.tsx[2m > [22m[2mSubscribeClient checkout recovery[2m > [22m[2mkeeps the same client attempt key for a safe retry after a network failure
+[22m[39mThe current testing environment is not configured to support act(...)
+The current testing environment is not configured to support act(...)
+
+[90mstderr[2m | src/app/subscribe/SubscribeClient.test.tsx[2m > [22m[2mSubscribeClient checkout recovery[2m > [22m[2mkeeps the same client attempt key for a safe retry after a network failure
+[22m[39mThe current testing environment is not configured to support act(...)
+
+[90mstderr[2m | src/app/subscribe/SubscribeClient.test.tsx[2m > [22m[2mSubscribeClient checkout recovery[2m > [22m[2mredirects an unauthenticated checkout request to login without leaving the button disabled
+[22m[39mThe current testing environment is not configured to support act(...)
+
+[90mstderr[2m | src/app/subscribe/SubscribeClient.test.tsx[2m > [22m[2mSubscribeClient checkout recovery[2m > [22m[2mredirects an unauthenticated checkout request to login without leaving the button disabled
+[22m[39mThe current testing environment is not configured to support act(...)
+The current testing environment is not configured to support act(...)
+
+[90mstderr[2m | src/app/subscribe/SubscribeClient.test.tsx[2m > [22m[2mSubscribeClient checkout recovery[2m > [22m[2mredirects an unauthenticated checkout request to login without leaving the button disabled
+[22m[39mThe current testing environment is not configured to support act(...)
+
+[90mstderr[2m | src/app/subscribe/SubscribeClient.test.tsx[2m > [22m[2mSubscribeClient checkout recovery[2m > [22m[2mredirects an unauthenticated checkout request to login without leaving the button disabled
+[22m[39mThe current testing environment is not configured to support act(...)
+
+[90mstderr[2m | src/app/subscribe/SubscribeClient.test.tsx[2m > [22m[2mSubscribePage query validation[2m > [22m[2mfalls back to the safe plan and period for untrusted query values
+[22m[39mThe current testing environment is not configured to support act(...)
+
+[90mstderr[2m | src/app/subscribe/SubscribeClient.test.tsx[2m > [22m[2mSubscribePage query validation[2m > [22m[2mfalls back to the safe plan and period for untrusted query values
+[22m[39mThe current testing environment is not configured to support act(...)
+
+[90mstderr[2m | src/app/subscribe/SubscribeClient.test.tsx[2m > [22m[2mSubscribePage query validation[2m > [22m[2maccepts only the supported alternate values
+[22m[39mThe current testing environment is not configured to support act(...)
+
+[90mstderr[2m | src/app/subscribe/SubscribeClient.test.tsx[2m > [22m[2mSubscribePage query validation[2m > [22m[2maccepts only the supported alternate values
+[22m[39mThe current testing environment is not configured to support act(...)
+
+ [32m✓[39m src/app/subscribe/SubscribeClient.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[32m 45[2mms[22m[39m
+ [32m✓[39m src/app/dashboard/DashboardShell.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 27[2mms[22m[39m
+ [32m✓[39m src/lib/data/bea-calendar.test.tsx [2m([22m[2m29 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+ [32m✓[39m src/lib/live-execution/metaapi-margin.test.tsx [2m([22m[2m25 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m src/app/forgot-password/page.test.tsx [2m([22m[2m1 test[22m[2m)[22m[32m 28[2mms[22m[39m
+ [32m✓[39m src/components/shared/DisclaimerBanner.test.tsx [2m([22m[2m1 test[22m[2m)[22m[32m 20[2mms[22m[39m
+ [32m✓[39m src/lib/live-execution/service.test.tsx [2m([22m[2m15 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m src/lib/live-execution/protection-regressions.test.tsx [2m([22m[2m17 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m src/lib/live-execution/order-discovery.test.tsx [2m([22m[2m85 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m src/lib/live-execution/engine.test.tsx [2m([22m[2m34 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m src/app/api/legal/accept/route.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m src/lib/live-execution/metaapi-history-integrity.test.tsx [2m([22m[2m17 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m src/lib/brokers/metaapi-client-scope.test.tsx [2m([22m[2m12 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m src/lib/agents/economic-calendar-agent.test.tsx [2m([22m[2m7 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m src/lib/live-execution/metaapi-symbol.test.tsx [2m([22m[2m18 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m src/lib/live-execution/provider-transports.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m src/lib/live-execution/metaapi-receipts.test.tsx [2m([22m[2m15 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m src/lib/brokers/connection-validation.test.tsx [2m([22m[2m10 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m src/lib/live-execution/receipt-integrity.test.tsx [2m([22m[2m12 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m src/lib/live-execution/read-only-reconciliation.test.tsx [2m([22m[2m8 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m src/lib/live-execution/final-boundaries.test.tsx [2m([22m[2m14 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m src/app/api/stripe/checkout/availability.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m src/lib/live-execution/kraken-cancel.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m src/lib/live-execution/admission-freshness.test.tsx [2m([22m[2m1 test[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m src/lib/live-execution/metaapi-protection.test.tsx [2m([22m[2m22 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m src/lib/live-execution/postgres-ledger.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m src/lib/data/calendar-time-integrity.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m src/lib/security/broker-connection-boundary.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m src/lib/live-execution/cancel.test.tsx [2m([22m[2m1 test[22m[2m)[22m[32m 2[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m46 passed[39m[22m[90m (46)[39m
+[2m      Tests [22m [1m[32m510 passed[39m[22m[90m (510)[39m
+[2m   Start at [22m 22:54:05
+[2m   Duration [22m 10.73s[2m (transform 510ms, setup 0ms, import 4.25s, tests 2.36s, environment 11.31s)[22m
+

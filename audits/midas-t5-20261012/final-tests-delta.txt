@@ -1,0 +1,74 @@
+TAP version 13
+# (node:9024) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/exchange/binance-public.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: binance-public: pairToSymbol preserves explicit base/quote
+ok 1 - binance-public: pairToSymbol preserves explicit base/quote
+  ---
+  duration_ms: 0.818292
+  type: 'test'
+  ...
+# Subtest: binance-public: valid controlled data preserves complete values
+ok 2 - binance-public: valid controlled data preserves complete values
+  ---
+  duration_ms: 20.7385
+  type: 'test'
+  ...
+# Subtest: binance-public: unknown pair refusal keeps requested source and currency
+ok 3 - binance-public: unknown pair refusal keeps requested source and currency
+  ---
+  duration_ms: 0.549459
+  type: 'test'
+  ...
+# Subtest: binance-public: NaN/Infinity rejects the entire series without hiding holes
+ok 4 - binance-public: NaN/Infinity rejects the entire series without hiding holes
+  ---
+  duration_ms: 0.960416
+  type: 'test'
+  ...
+# Subtest: binance-public: timeout bounds an uncooperative fetch and leaves result unknown
+ok 5 - binance-public: timeout bounds an uncooperative fetch and leaves result unknown
+  ---
+  duration_ms: 11.780958
+  type: 'test'
+  ...
+# Subtest: binance-public: malformed JSON is an explicit failed result
+ok 6 - binance-public: malformed JSON is an explicit failed result
+  ---
+  duration_ms: 0.380459
+  type: 'test'
+  ...
+# Subtest: binance-public: 500 retries twice on the same origin then fails
+ok 7 - binance-public: 500 retries twice on the same origin then fails
+  ---
+  duration_ms: 101.336084
+  type: 'test'
+  ...
+# Subtest: binance-public: 451 never relays through a proxy or another provider
+ok 8 - binance-public: 451 never relays through a proxy or another provider
+  ---
+  duration_ms: 0.495
+  type: 'test'
+  ...
+# Subtest: binance-public: empty success body differs from network uncertainty
+ok 9 - binance-public: empty success body differs from network uncertainty
+  ---
+  duration_ms: 0.396292
+  type: 'test'
+  ...
+# Subtest: binance-public: zero volume remains valid
+ok 10 - binance-public: zero volume remains valid
+  ---
+  duration_ms: 0.208917
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 230.878083

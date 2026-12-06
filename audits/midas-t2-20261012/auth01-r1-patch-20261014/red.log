@@ -1,0 +1,261 @@
+✖ R1 revoked fresh stored session stays on login after remote 401 (57.417167ms)
+✖ valid current bearer resumes only after successful remote verification (1.132459ms)
+✖ 403, 500, malformed JSON and unavailable transport leave the form usable (1.39425ms)
+✖ remote identity must match the locally displayed user (1.081208ms)
+✖ late A 200 cannot redirect or clear B, even when transport ignores abort (1.569541ms)
+✖ late A 401 cannot redirect or clear B, even when transport ignores abort (1.227042ms)
+✖ same-user token rotation invalidates the old response and permits the new one (1.341333ms)
+✖ local logout invalidates a late success before any SDK SIGNED_OUT event (0.906584ms)
+✖ SDK SIGNED_OUT invalidates a late success without a storage flag (0.941375ms)
+✖ unmount cancels the verifier and drops a late success (0.835667ms)
+✖ loading, absent session/user and forced logout never start verification (1.693792ms)
+✔ verified resumption preserves next URL validation (2.218375ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 1
+ℹ fail 11
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 249.187917
+
+✖ failing tests:
+
+test at audits/midas-t2-20261012/auth01-r1-patch-20261014/acceptance.test.mjs:92:1
+✖ R1 revoked fresh stored session stays on login after remote 401 (57.417167ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   '/dashboard'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t2-identity-20261012/audits/midas-t2-20261012/auth01-r1-patch-20261014/acceptance.test.mjs:95:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '/dashboard' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at audits/midas-t2-20261012/auth01-r1-patch-20261014/acceptance.test.mjs:101:1
+✖ valid current bearer resumes only after successful remote verification (1.132459ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   '/dashboard/paper?view=open'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t2-identity-20261012/audits/midas-t2-20261012/auth01-r1-patch-20261014/acceptance.test.mjs:103:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '/dashboard/paper?view=open' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at audits/midas-t2-20261012/auth01-r1-patch-20261014/acceptance.test.mjs:119:1
+✖ 403, 500, malformed JSON and unavailable transport leave the form usable (1.39425ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   '/dashboard'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t2-identity-20261012/audits/midas-t2-20261012/auth01-r1-patch-20261014/acceptance.test.mjs:125:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '/dashboard' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at audits/midas-t2-20261012/auth01-r1-patch-20261014/acceptance.test.mjs:132:1
+✖ remote identity must match the locally displayed user (1.081208ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   '/dashboard'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t2-identity-20261012/audits/midas-t2-20261012/auth01-r1-patch-20261014/acceptance.test.mjs:135:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '/dashboard' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at audits/midas-t2-20261012/auth01-r1-patch-20261014/acceptance.test.mjs:139:38
+✖ late A 200 cannot redirect or clear B, even when transport ignores abort (1.569541ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   '/dashboard'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t2-identity-20261012/audits/midas-t2-20261012/auth01-r1-patch-20261014/acceptance.test.mjs:145:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '/dashboard' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at audits/midas-t2-20261012/auth01-r1-patch-20261014/acceptance.test.mjs:139:38
+✖ late A 401 cannot redirect or clear B, even when transport ignores abort (1.227042ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   '/dashboard'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t2-identity-20261012/audits/midas-t2-20261012/auth01-r1-patch-20261014/acceptance.test.mjs:145:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '/dashboard' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at audits/midas-t2-20261012/auth01-r1-patch-20261014/acceptance.test.mjs:155:1
+✖ same-user token rotation invalidates the old response and permits the new one (1.341333ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   '/dashboard'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t2-identity-20261012/audits/midas-t2-20261012/auth01-r1-patch-20261014/acceptance.test.mjs:161:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '/dashboard' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at audits/midas-t2-20261012/auth01-r1-patch-20261014/acceptance.test.mjs:167:1
+✖ local logout invalidates a late success before any SDK SIGNED_OUT event (0.906584ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   '/dashboard'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t2-identity-20261012/audits/midas-t2-20261012/auth01-r1-patch-20261014/acceptance.test.mjs:171:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '/dashboard' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at audits/midas-t2-20261012/auth01-r1-patch-20261014/acceptance.test.mjs:177:1
+✖ SDK SIGNED_OUT invalidates a late success without a storage flag (0.941375ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   '/dashboard'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t2-identity-20261012/audits/midas-t2-20261012/auth01-r1-patch-20261014/acceptance.test.mjs:181:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '/dashboard' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at audits/midas-t2-20261012/auth01-r1-patch-20261014/acceptance.test.mjs:186:1
+✖ unmount cancels the verifier and drops a late success (0.835667ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   '/dashboard'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t2-identity-20261012/audits/midas-t2-20261012/auth01-r1-patch-20261014/acceptance.test.mjs:190:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '/dashboard' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at audits/midas-t2-20261012/auth01-r1-patch-20261014/acceptance.test.mjs:195:1
+✖ loading, absent session/user and forced logout never start verification (1.693792ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   '/dashboard'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t2-identity-20261012/audits/midas-t2-20261012/auth01-r1-patch-20261014/acceptance.test.mjs:202:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '/dashboard' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState, useCallback } from 'react';
-import { Heart, Users, Send, MessageCircle, Flame, Star, Award, Smile } from 'lucide-react';
+import { Heart, Users, Send, MessageCircle, Star, Award, Smile } from 'lucide-react';
 import type { LoveWallPost, LoveCircle } from '@/types/database';
 
 type Tab = 'wall' | 'circles';
@@ -14,6 +14,7 @@ export default function CommunityPage() {
   const [newPost, setNewPost] = useState('');
   const [postType, setPostType] = useState<LoveWallPost['type']>('victory');
   const [posting, setPosting] = useState(false);
+  const [joiningCircleId, setJoiningCircleId] = useState<string | null>(null);
 
   const loadWall = useCallback(async () => {
     const res = await fetch('/api/community/wall');
@@ -53,12 +54,17 @@ export default function CommunityPage() {
   };
 
   const handleJoinCircle = async (circleId: string) => {
-    await fetch('/api/community/circles', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ circle_id: circleId }),
-    });
-    await loadCircles();
+    setJoiningCircleId(circleId);
+    try {
+      const res = await fetch('/api/community/circles', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ circle_id: circleId }),
+      });
+      if (res.ok) await loadCircles();
+    } finally {
+      setJoiningCircleId(null);
+    }
   };
 
   const TYPE_ICONS = {
@@ -130,7 +136,7 @@ export default function CommunityPage() {
               ))}
             </div>
             <div className="flex gap-2">
-              <input
+              <input aria-label="Partage une victoire, un encouragement..."
                 value={newPost}
                 onChange={e => setNewPost(e.target.value)}
                 placeholder="Partage une victoire, un encouragement..."
@@ -138,7 +144,7 @@ export default function CommunityPage() {
                 maxLength={500}
                 onKeyDown={e => e.key === 'Enter' && !e.shiftKey && handlePost()}
               />
-              <button
+              <button aria-label="Envoyer"
                 onClick={handlePost}
                 disabled={!newPost.trim() || posting}
                 className="bg-amber-500/20 text-amber-400 px-4 py-2 rounded-lg hover:bg-amber-500/30 transition-all disabled:opacity-50"
@@ -163,12 +169,9 @@ export default function CommunityPage() {
                   </div>
                   <p className="text-white/70 text-sm mt-1">{post.content}</p>
                   <div className="flex items-center gap-3 mt-2">
-                    <button className="text-white/30 hover:text-pink-400 transition-colors text-xs flex items-center gap-1">
-                      <Heart className="w-3 h-3" /> {post.reactions_count}
-                    </button>
-                    <button className="text-white/30 hover:text-amber-400 transition-colors text-xs flex items-center gap-1">
-                      <Flame className="w-3 h-3" />
-                    </button>
+                    <span className="text-white/30 text-xs flex items-center gap-1">
+                      <Heart className="w-3 h-3" aria-hidden="true" /> {post.reactions_count}
+                    </span>
                   </div>
                 </div>
               </div>
@@ -197,10 +200,10 @@ export default function CommunityPage() {
                 ) : (
                   <button
                     onClick={() => handleJoinCircle(circle.id)}
-                    disabled={circle.status === 'full'}
+                    disabled={circle.status === 'full' || joiningCircleId === circle.id}
                     className="px-3 py-1.5 rounded-lg text-sm bg-amber-500/20 text-amber-400 hover:bg-amber-500/30 transition-all disabled:opacity-50"
                   >
-                    Rejoindre
+                    {joiningCircleId === circle.id ? 'Envoi…' : 'Rejoindre'}
                   </button>
                 )}
               </div>

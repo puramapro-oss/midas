@@ -1,0 +1,18 @@
+{
+  "authored_source_and_documents": "PASS",
+  "raw_evidence_default_diff_check_exit": 2,
+  "preserved_raw_evidence_warnings": {
+    "audits/midas-t1-global-finalization-20261020/affected-regressions.log": 1,
+    "audits/midas-t1-global-finalization-20261020/build-node24.log": 4,
+    "audits/midas-t1-global-finalization-20261020/calendar-research/bea-release-dates.public.json": 334,
+    "audits/midas-t1-global-finalization-20261020/dependencies/T06-proposal.patch": 3,
+    "audits/midas-t1-global-finalization-20261020/execution/discovery/tests-initial.log": 1,
+    "audits/midas-t1-global-finalization-20261020/execution/discovery/tests.log": 1,
+    "audits/midas-t1-global-finalization-20261020/final-build-node24.log": 4,
+    "audits/midas-t1-global-finalization-20261020/final-execution-regressions.log": 1,
+    "audits/midas-t1-global-finalization-20261020/gitnexus-final-refresh.log": 1,
+    "audits/midas-t1-global-finalization-20261020/gitnexus-refresh.log": 1,
+    "audits/midas-t1-global-finalization-20261020/lint.log": 1
+  },
+  "reason": "Preserve original CRLF public feed, raw tool log bytes and unified patch context; these bytes are covered by existing evidence hashes. No product/source warning excluded."
+}

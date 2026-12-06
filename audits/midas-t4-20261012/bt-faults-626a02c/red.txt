@@ -1,0 +1,149 @@
+✔ missing integration capabilities are PRECONDITION_NOT_READY before side effects (0.822667ms)
+✔ raw fault fixture is exact-window GET only, preserves malformed bytes and Retry-After (3.094833ms)
+✔ BT03 real upstream malformed refuses totals then recovers without cached failure (175.607209ms)
+✔ BT03 real upstream incomplete refuses totals then recovers without cached failure (56.308292ms)
+✔ BT03 real upstream stale refuses totals then recovers without cached failure (53.342417ms)
+✔ BT03 real upstream 401 refuses totals then recovers without cached failure (41.394917ms)
+✔ BT03 real upstream 403 refuses totals then recovers without cached failure (43.911125ms)
+✔ BT03 real upstream 500 refuses totals then recovers without cached failure (145.042292ms)
+✖ RED-BT03-01 upstream Retry-After survives route and cooldown recovery (44.704417ms)
+✖ RED-BT03-02 real reader timeout remains distinct and a subsequent request recovers (35.528084ms)
+✖ RED-BT03-03 route propagates cancellation and never runs a result after abort (34.335791ms)
+✖ RED-BT03-04 local 429 exposes bounded delay from the existing limiter reset (50.709292ms)
+✖ RED-BT03-05 client retains HTTP code/status and bounded Retry-After without automatic POST retry (3.483875ms)
+✖ RED-BT04-01 aborted A settles before late JSON; B parameters remain independent (4.133709ms)
+✖ RED-BT04-02 request parameters are snapshotted before the first await (2.530125ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 8
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 833.799041
+
+✖ failing tests:
+
+test at audits/midas-t4-20261012/bt-faults-626a02c/cases.test.mjs:66:1
+✖ RED-BT03-01 upstream Retry-After survives route and cooldown recovery (44.704417ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'HISTORY_INCOMPLETE'
+  - 'HISTORY_RATE_LIMITED'
+             ^
+  
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/audits/midas-t4-20261012/bt-faults-626a02c/cases.test.mjs:72:44)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'HISTORY_INCOMPLETE',
+    expected: 'HISTORY_RATE_LIMITED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at audits/midas-t4-20261012/bt-faults-626a02c/cases.test.mjs:80:1
+✖ RED-BT03-02 real reader timeout remains distinct and a subsequent request recovers (35.528084ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'HISTORY_INCOMPLETE'
+  - 'HISTORY_TIMEOUT'
+             ^
+  
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/audits/midas-t4-20261012/bt-faults-626a02c/cases.test.mjs:87:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'HISTORY_INCOMPLETE',
+    expected: 'HISTORY_TIMEOUT',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at audits/midas-t4-20261012/bt-faults-626a02c/cases.test.mjs:91:1
+✖ RED-BT03-03 route propagates cancellation and never runs a result after abort (34.335791ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 503
+  
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/audits/midas-t4-20261012/bt-faults-626a02c/cases.test.mjs:98:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 503,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at audits/midas-t4-20261012/bt-faults-626a02c/cases.test.mjs:102:1
+✖ RED-BT03-04 local 429 exposes bounded delay from the existing limiter reset (50.709292ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== '2'
+  
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/audits/midas-t4-20261012/bt-faults-626a02c/cases.test.mjs:105:46)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: '2',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at audits/midas-t4-20261012/bt-faults-626a02c/cases.test.mjs:109:1
+✖ RED-BT03-05 client retains HTTP code/status and bounded Retry-After without automatic POST retry (3.483875ms)
+  AssertionError [ERR_ASSERTION]: The validation function is expected to return "true". Received false
+  
+  Caught error:
+  
+  Error: Historique indisponible
+      at async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/audits/midas-t4-20261012/bt-faults-626a02c/cases.test.mjs:113:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Historique indisponible
+        at Object.requestBacktest (/Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/src/lib/trading/backtest-client.ts:11:15)
+        at async waitForActual (node:assert:646:5)
+        at async strict.rejects (node:assert:769:25)
+        at async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/audits/midas-t4-20261012/bt-faults-626a02c/cases.test.mjs:113:3)
+        at async Test.run (node:internal/test_runner/test:1409:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:974:7),
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at audits/midas-t4-20261012/bt-faults-626a02c/cases.test.mjs:117:1
+✖ RED-BT04-01 aborted A settles before late JSON; B parameters remain independent (4.133709ms)
+  AssertionError [ERR_ASSERTION]: Must settle at abort, not after a late JSON body
+  + actual - expected
+  
+  + 'PENDING'
+  - 'AbortError'
+  
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/audits/midas-t4-20261012/bt-faults-626a02c/cases.test.mjs:133:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'PENDING',
+    expected: 'AbortError',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at audits/midas-t4-20261012/bt-faults-626a02c/cases.test.mjs:137:1
+✖ RED-BT04-02 request parameters are snapshotted before the first await (2.530125ms)
+  Error: Réponse de simulation incohérente ou incomplète
+      at Object.requestBacktest (/Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/src/lib/trading/backtest-client.ts:25:15)
+      at async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/audits/midas-t4-20261012/bt-faults-626a02c/cases.test.mjs:143:18)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)

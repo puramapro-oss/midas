@@ -7,19 +7,12 @@ import type { CoordinatorDecision } from '@/lib/agents/types';
 import { createServiceClient } from '@/lib/supabase/server';
 import { simulate } from './pre-trade-simulation';
 import { executePaperTrade } from './paper-trading-engine';
+import { checkIdempotency, clearIdempotency, acquireUserDecisionLock, releaseUserDecisionLock } from './idempotency';
 
-export interface TradeResult {
-  success: boolean;
-  trade_id: string | null;
-  order_id: string | null;
-  executed_price: number;
-  executed_quantity: number;
-  fees: number;
-  slippage_pct: number;
-  is_paper: boolean;
-  error: string | null;
-  timestamp: number;
-}
+export type { TradeResult } from './paper-outcome';
+import { paperFailure, type TradeResult } from './paper-outcome';
+import { findPaperExecution, type PaperExecutionOptions } from './paper-trading-engine';
+import { validateOperationId, validatePaperDecision } from './paper-validation';
 
 // Décision Tissma D2=A (2026-09-05), contrat check-niyama-decisions.mjs :
 // MIDAS reste en simulation éducative — aucun ordre vers un exchange, même
@@ -29,45 +22,57 @@ export interface TradeResult {
 export async function executeTrade(
   decision: CoordinatorDecision,
   userId: string,
-  options: { quoteAmount?: number } = {},
+  options: PaperExecutionOptions,
 ): Promise<TradeResult> {
-  const timestamp = Date.now();
-  const supabase = createServiceClient();
-
+  let operationId: string;
+  try { operationId = validateOperationId(options?.operationId); }
+  catch { return paperFailure('A stable operation UUID is required', null); }
+  options = { ...options, operationId };
+  // Receipt lookup precedes changing market/risk checks and advisory Redis locks.
   try {
-    // 1. Pre-trade simulation — pipeline Shield complet (profil, limites,
-    //    positions ouvertes, circuit breaker 30j, crash-protection BTC).
-    //    Source unique du gate risque : ne PAS dupliquer les requêtes ici.
-    const simResult = await simulate(decision, userId);
-
-    if (!simResult.passed) {
-      await logAudit(supabase, userId, decision, 'blocked_by_simulation', simResult.reasons);
-      return failResult(`Pre-trade simulation failed: ${simResult.reasons.join('; ')}`, timestamp);
+    const receipt = await findPaperExecution(decision, userId, options);
+    if (receipt) return receipt;
+  } catch { return paperFailure('Paper receipt lookup unavailable; reconcile this operation', operationId, true); }
+  const invalid = validatePaperDecision(decision);
+  if (invalid.length) return paperFailure(invalid.join('; '), operationId);
+  const side = decision.action as 'buy' | 'sell';
+  let pairLockToken: string | null = null;
+  let decisionLockToken: string | null = null;
+  let persistenceStarted = false;
+  try {
+    // Preserve M3 SET NX EX and per-account serialization. SQL is authoritative
+    // even when a Redis TTL expires while a request is still in flight.
+    const pairLock = await checkIdempotency(userId, decision.pair, side);
+    if (pairLock.duplicate) {
+      return paperFailure('Duplicate or concurrent submission; reconcile the same operation', operationId, true);
     }
-
-    // 2. Exécution paper uniquement
-    const paperResult = await executePaperTrade(decision, userId, options.quoteAmount);
-    await logAudit(supabase, userId, decision, 'paper_executed', []);
-    return paperResult;
-  } catch (err) {
-    const message = err instanceof Error ? err.message : 'Unknown execution error';
-    return failResult(message, timestamp);
+    pairLockToken = pairLock.token;
+    decisionLockToken = await acquireUserDecisionLock(userId);
+    if (!decisionLockToken) return paperFailure('Another decision is in progress; retry this operation', operationId);
+    const simulation = await simulate(decision, userId, options.quoteAmount);
+    if (!simulation || typeof simulation.passed !== 'boolean' || !Array.isArray(simulation.reasons)) {
+      return paperFailure('Invalid paper validation acknowledgement; no execution submitted', operationId);
+    }
+    if (!simulation.passed) {
+      try {
+        await logAudit(createServiceClient(), userId, decision, 'blocked_by_simulation', simulation.reasons);
+      } catch {
+        return paperFailure('Simulation blocked; audit unavailable', operationId);
+      }
+      return paperFailure(`Pre-trade simulation failed: ${simulation.reasons.join('; ')}`, operationId);
+    }
+    // Preserve the original request (including an omitted quote) for replay.
+    // The database recomputes sizing and all account-dependent limits under lock.
+    persistenceStarted = true;
+    return await executePaperTrade(decision, userId, options);
+  } catch {
+    return paperFailure(persistenceStarted ? 'Paper execution requires reconciliation' : 'Paper validation unavailable', operationId, persistenceStarted);
+  } finally {
+    // Never release the pair guard after an unknown commit outcome. A retry
+    // consults the durable receipt first; it does not invent a second operation.
+    if (pairLockToken && !persistenceStarted) await clearIdempotency(userId, decision.pair, side, pairLockToken).catch(() => undefined);
+    if (decisionLockToken) await releaseUserDecisionLock(userId, decisionLockToken).catch(() => undefined);
   }
-}
-
-function failResult(error: string, timestamp: number): TradeResult {
-  return {
-    success: false,
-    trade_id: null,
-    order_id: null,
-    executed_price: 0,
-    executed_quantity: 0,
-    fees: 0,
-    slippage_pct: 0,
-    is_paper: true,
-    error,
-    timestamp,
-  };
 }
 
 async function logAudit(
@@ -77,7 +82,7 @@ async function logAudit(
   action: string,
   details: string[]
 ): Promise<void> {
-  await supabase.from('trade_audit_logs').insert({
+  const { error } = await supabase.from('trade_audit_logs').insert({
     user_id: userId,
     action,
     symbol: decision.pair,
@@ -91,4 +96,5 @@ async function logAudit(
     details: { failures: details, reasoning: decision.reasoning },
     created_at: new Date().toISOString(),
   });
+  if (error) throw new Error('Audit unavailable');
 }

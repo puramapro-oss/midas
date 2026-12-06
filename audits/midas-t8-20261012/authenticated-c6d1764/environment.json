@@ -1,0 +1,60 @@
+{
+  "subjectSha": "c6d17641ab3a8680028c93d9e83613cfe9a3ca65",
+  "commands": {
+    "os": {
+      "command": [
+        "/usr/bin/sw_vers"
+      ],
+      "exitCode": 0,
+      "stdout": "ProductName:\t\tmacOS\nProductVersion:\t\t26.7\nBuildVersion:\t\t25G229",
+      "stderr": ""
+    },
+    "kernel": {
+      "command": [
+        "/usr/bin/uname",
+        "-m"
+      ],
+      "exitCode": 0,
+      "stdout": "arm64",
+      "stderr": ""
+    },
+    "cpu": {
+      "command": [
+        "/usr/sbin/sysctl",
+        "-n",
+        "machdep.cpu.brand_string"
+      ],
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "sysctl: sysctl fmt -1 1024 1: Operation not permitted"
+    },
+    "memory": {
+      "command": [
+        "/usr/sbin/sysctl",
+        "-n",
+        "hw.memsize"
+      ],
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "sysctl: sysctl fmt -1 1024 1: Operation not permitted"
+    }
+  },
+  "notes": [
+    "Local shared workstation, serial heavy MIDAS tests; not an isolated performance laboratory.",
+    "HTTP browser cache disabled by safety routing; warm means same running process, not warm HTTP cache.",
+    "No performance baseline for authenticated process-tree RSS supplied by T1."
+  ],
+  "privilegedHardwareRead": {
+    "at": "2026-10-13T00:27:38.373683+00:00",
+    "cpu": {
+      "exitCode": 0,
+      "value": "Apple M4 Max",
+      "error": ""
+    },
+    "memoryBytes": {
+      "exitCode": 0,
+      "value": "51539607552",
+      "error": ""
+    }
+  }
+}

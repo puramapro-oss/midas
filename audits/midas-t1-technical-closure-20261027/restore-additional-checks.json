@@ -1,0 +1,9 @@
+{
+  "status": "BLOCKED",
+  "checked_at": "2026-10-27T19:20:14.293651+00:00",
+  "valkey_rdb_integrity_exit": 1,
+  "sql_error_exit": 1,
+  "sql_error_is_fatal": true,
+  "pg_pid": 2249433,
+  "pg_config_sha256": "49cb2984e722fbbcbdd81be7d196012af864776690f25dcbb75969e6a3bdeb9c"
+}

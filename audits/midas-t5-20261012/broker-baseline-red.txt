@@ -1,0 +1,310 @@
+(node:86787) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/brokers/metaapi/connector.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✖ metaapi: compte valide préserve devise, marge et fonds disponibles (25.94775ms)
+✖ metaapi: 200 malformé ne valide pas des identifiants (0.476833ms)
+✖ metaapi: prix exact, fraîcheur, horodatage fournisseur, OHLC non inventé (8.6845ms)
+✔ metaapi: refus 401 une seule demande (0.39725ms)
+✔ metaapi: refus 403 une seule demande (0.158292ms)
+✖ metaapi: refus 429 une seule demande (1484.7135ms)
+✖ metaapi: refus 451 une seule demande (1430.38425ms)
+✖ metaapi: déconnexion invalide une connexion tardive (0.543625ms)
+✖ metaapi: timeout JSON, résultat inconnu sans fuite d’erreur brute (1370.975375ms)
+✖ fundednext: compte valide préserve devise, marge et fonds disponibles (0.853042ms)
+✖ fundednext: 200 malformé ne valide pas des identifiants (0.193041ms)
+✖ fundednext: prix exact, fraîcheur, horodatage fournisseur, OHLC non inventé (0.303ms)
+✔ fundednext: refus 401 une seule demande (0.089833ms)
+✔ fundednext: refus 403 une seule demande (0.062167ms)
+✖ fundednext: refus 429 une seule demande (1473.520708ms)
+✖ fundednext: refus 451 une seule demande (1473.52675ms)
+✖ fundednext: déconnexion invalide une connexion tardive (0.581958ms)
+✖ fundednext: timeout JSON, résultat inconnu sans fuite d’erreur brute (1429.294375ms)
+✖ FundedNext sans bridge authentifié ne tente aucun réseau réel (1.146ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 4
+ℹ fail 15
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8955.994083
+
+✖ failing tests:
+
+test at src/lib/brokers/metaapi/connector.test.ts:15:3
+✖ metaapi: compte valide préserve devise, marge et fonds disponibles (25.94775ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+    [
+      {
+        currency: 'EUR',
+  +     free: 1000,
+  -     free: 900,
+        total: 1100,
+  +     used: 100
+  -     used: 200
+      }
+    ]
+
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/brokers/metaapi/connector.test.ts:19:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { currency: 'EUR', free: 1000, used: 100, total: 1100 } ],
+    expected: [ { currency: 'EUR', free: 900, used: 200, total: 1100 } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at src/lib/brokers/metaapi/connector.test.ts:21:3
+✖ metaapi: 200 malformé ne valide pas des identifiants (0.476833ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/brokers/metaapi/connector.test.ts:24:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at src/lib/brokers/metaapi/connector.test.ts:27:3
+✖ metaapi: prix exact, fraîcheur, horodatage fournisseur, OHLC non inventé (8.6845ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + 1791762605987
+  - 1791762605978
+               ^
+
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/brokers/metaapi/connector.test.ts:32:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1791762605987,
+    expected: 1791762605978,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at src/lib/brokers/metaapi/connector.test.ts:40:5
+✖ metaapi: refus 429 une seule demande (1484.7135ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  4 !== 1
+
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/brokers/metaapi/connector.test.ts:43:57)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 4,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at src/lib/brokers/metaapi/connector.test.ts:40:5
+✖ metaapi: refus 451 une seule demande (1430.38425ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  4 !== 1
+
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/brokers/metaapi/connector.test.ts:43:57)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 4,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at src/lib/brokers/metaapi/connector.test.ts:46:3
+✖ metaapi: déconnexion invalide une connexion tardive (0.543625ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/brokers/metaapi/connector.test.ts:53:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at src/lib/brokers/metaapi/connector.test.ts:55:3
+✖ metaapi: timeout JSON, résultat inconnu sans fuite d’erreur brute (1370.975375ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /timeout|timed out|unknown/i. Input:
+
+  'BrokerConnectionError: MetaApi HTTP 200'
+
+      at async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/brokers/metaapi/connector.test.ts:57:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: BrokerConnectionError: MetaApi HTTP 200
+        at MetaApiConnector.request (file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/brokers/metaapi/connector.ts:92:31)
+        at async withRetry (file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/brokers/retry.ts:46:14)
+        at async MetaApiConnector.validateCredentials (file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/brokers/metaapi/connector.ts:104:5)
+        at async MetaApiConnector.connect (file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/brokers/metaapi/connector.ts:115:5)
+        at async waitForActual (node:assert:646:5)
+        at async strict.rejects (node:assert:769:25)
+        at async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/brokers/metaapi/connector.test.ts:57:5)
+        at async Test.run (node:internal/test_runner/test:1409:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:974:7),
+    expected: /timeout|timed out|unknown/i,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at src/lib/brokers/metaapi/connector.test.ts:15:3
+✖ fundednext: compte valide préserve devise, marge et fonds disponibles (0.853042ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+    [
+      {
+        currency: 'EUR',
+  +     free: 1000,
+  -     free: 900,
+        total: 1100,
+  +     used: 100
+  -     used: 200
+      }
+    ]
+
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/brokers/metaapi/connector.test.ts:19:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { currency: 'EUR', free: 1000, used: 100, total: 1100 } ],
+    expected: [ { currency: 'EUR', free: 900, used: 200, total: 1100 } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at src/lib/brokers/metaapi/connector.test.ts:21:3
+✖ fundednext: 200 malformé ne valide pas des identifiants (0.193041ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/brokers/metaapi/connector.test.ts:24:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at src/lib/brokers/metaapi/connector.test.ts:27:3
+✖ fundednext: prix exact, fraîcheur, horodatage fournisseur, OHLC non inventé (0.303ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/brokers/metaapi/connector.test.ts:36:24)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at src/lib/brokers/metaapi/connector.test.ts:40:5
+✖ fundednext: refus 429 une seule demande (1473.520708ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  4 !== 1
+
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/brokers/metaapi/connector.test.ts:43:57)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 4,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at src/lib/brokers/metaapi/connector.test.ts:40:5
+✖ fundednext: refus 451 une seule demande (1473.52675ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  4 !== 1
+
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/brokers/metaapi/connector.test.ts:43:57)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 4,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at src/lib/brokers/metaapi/connector.test.ts:46:3
+✖ fundednext: déconnexion invalide une connexion tardive (0.581958ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/brokers/metaapi/connector.test.ts:53:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at src/lib/brokers/metaapi/connector.test.ts:55:3
+✖ fundednext: timeout JSON, résultat inconnu sans fuite d’erreur brute (1429.294375ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /timeout|timed out|unknown/i. Input:
+
+  'BrokerConnectionError: FundedNext HTTP 200'
+
+      at async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/brokers/metaapi/connector.test.ts:57:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: BrokerConnectionError: FundedNext HTTP 200
+        at FundedNextConnector.request (file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/brokers/fundednext/connector.ts:96:31)
+        at async withRetry (file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/brokers/retry.ts:46:14)
+        at async FundedNextConnector.connect (file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/brokers/fundednext/connector.ts:119:18)
+        at async waitForActual (node:assert:646:5)
+        at async strict.rejects (node:assert:769:25)
+        at async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/brokers/metaapi/connector.test.ts:57:5)
+        at async Test.run (node:internal/test_runner/test:1409:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:974:7),
+    expected: /timeout|timed out|unknown/i,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at src/lib/brokers/metaapi/connector.test.ts:62:1
+✖ FundedNext sans bridge authentifié ne tente aucun réseau réel (1.146ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/brokers/metaapi/connector.test.ts:65:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /bridge|provision/i,
+    operator: 'rejects',
+    diff: 'simple'
+  }

@@ -1,0 +1,621 @@
+{
+  "at": "2026-10-13T20:12:11.954595+00:00",
+  "candidate": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+  "verifiedCurrentInputs": 1065,
+  "dependencies": {
+    "purama-antifraud": "08af52147ff8245cc1925da48d7aef7f512e44bb8a2019965e638e4e3456a880",
+    "purama-entraide": "a639d64f5b06ba0bcdcd3f740fd7dea80143000be28cdcb2f36044594f3d5cf8",
+    "purama-retention": "6b426460981c10e8bea0bfae40f57ffb62410cb26094f9d9c395cd2d93f38318",
+    "eslint-config-purama": "2274791553aab1839e0820e79d451d0b7c5702f5d73442c824545f52f7b694a0"
+  },
+  "installedLockSha256": "ef6f03ce37d94d3735a2f01fc25219684ca27b9ab24276f653193db408ad2c93",
+  "gates": [
+    {
+      "label": "lint",
+      "result": "REUSED_BY_INPUT_IDENTITY_NOT_REEXECUTED",
+      "executedObservedHead": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "reconciledCandidate": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "manifest": {
+        "path": "audits/midas-t1-20261012/integrated-gates/2026-10-13T17-42-32-094Z-lint.json",
+        "sha256": "1869be6d9e7345c60aeb0c71a329ea9f82d918592cda73c82422625b627aab5a"
+      },
+      "log": {
+        "path": "audits/midas-t1-20261012/integrated-gates/2026-10-13T17-42-32-094Z-lint.log",
+        "sha256": "3c1dac06290a3c024a3b7213a419b0b327b589e5ef70e3934392ba16f0d8762b"
+      },
+      "command": [
+        "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+        "node_modules/eslint/bin/eslint.js"
+      ],
+      "startedAt": "2026-10-13T17:42:32.094Z",
+      "finishedAt": "2026-10-13T17:42:41.027Z",
+      "counts": {
+        "errors": 0,
+        "warnings": 60
+      },
+      "inputCount": 1065,
+      "differences": {},
+      "boundary": "All 1065 inputs identical to candidate blobs and worktree."
+    },
+    {
+      "label": "typecheck",
+      "result": "REUSED_BY_INPUT_IDENTITY_NOT_REEXECUTED",
+      "executedObservedHead": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "reconciledCandidate": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "manifest": {
+        "path": "audits/midas-t1-20261012/integrated-gates/2026-10-13T17-43-01-643Z-typecheck.json",
+        "sha256": "8bbd47f8131d6b705541b80caca25e84d673dcd2dbd3bed6885a6f8c4e0becae"
+      },
+      "log": {
+        "path": "audits/midas-t1-20261012/integrated-gates/2026-10-13T17-43-01-643Z-typecheck.log",
+        "sha256": "a3680b6601c39b586ea892ad2bbaa58a7f72b62a64f73917b09aa8c5f188110e"
+      },
+      "command": [
+        "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--incremental",
+        "false"
+      ],
+      "startedAt": "2026-10-13T17:43:01.643Z",
+      "finishedAt": "2026-10-13T17:43:07.831Z",
+      "counts": {
+        "exit": 0
+      },
+      "inputCount": 1065,
+      "differences": {},
+      "boundary": "All 1065 inputs identical to candidate blobs and worktree."
+    },
+    {
+      "label": "unit",
+      "result": "REUSED_BY_INPUT_IDENTITY_NOT_REEXECUTED",
+      "executedObservedHead": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "reconciledCandidate": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "manifest": {
+        "path": "audits/midas-t1-20261012/integrated-gates/2026-10-13T17-43-07-996Z-unit.json",
+        "sha256": "ddaa32183000cc723e050d29cba30be8832b8de84afb559d0c1ba112fe5274f7"
+      },
+      "log": {
+        "path": "audits/midas-t1-20261012/integrated-gates/2026-10-13T17-43-07-996Z-unit.log",
+        "sha256": "99576ca392019387729c1d8fa6181cf71782f3161a1784037d032192c25ee853"
+      },
+      "command": [
+        "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+        "--experimental-strip-types",
+        "--experimental-test-module-mocks",
+        "--import",
+        "./test/register-test-loader.mjs",
+        "--test",
+        "--test-concurrency=1",
+        "--test-reporter=tap",
+        "src/app/api/admin/integrations/route.test.ts",
+        "src/app/api/cron/daily-report/route.schema.test.ts",
+        "src/app/api/cron/health-check/route.test.ts",
+        "src/app/api/legal/my-data/route.test.ts",
+        "src/app/api/market/market.test.ts",
+        "src/hooks/useAuth.test.ts",
+        "src/hooks/useRealtime.test.ts",
+        "src/lib/agents/agent-bus.test.ts",
+        "src/lib/agents/calendar-agent.test.ts",
+        "src/lib/agents/defi-agent.test.ts",
+        "src/lib/agents/execution-agent-invalid.test.ts",
+        "src/lib/agents/execution-agent-scoring.test.ts",
+        "src/lib/agents/execution-agent-validation.test.ts",
+        "src/lib/agents/legacy-sentiment-transport.test.ts",
+        "src/lib/agents/macro-agent.test.ts",
+        "src/lib/agents/memory-agent.test.ts",
+        "src/lib/agents/memory-history.test.ts",
+        "src/lib/agents/onchain-agent.test.ts",
+        "src/lib/agents/pattern-agent.test.ts",
+        "src/lib/agents/risk-agent-invalid.test.ts",
+        "src/lib/agents/risk-agent-shield-l1-l4.test.ts",
+        "src/lib/agents/risk-agent-shield-l5-l9.test.ts",
+        "src/lib/agents/sentiment-agent.test.ts",
+        "src/lib/agents/sentiment-source-boundary.test.ts",
+        "src/lib/agents/technical-agent-scorers-momentum-advanced.test.ts",
+        "src/lib/agents/technical-agent-scorers-momentum-oscillators.test.ts",
+        "src/lib/agents/technical-agent-scorers-trend.test.ts",
+        "src/lib/agents/technical-agent-scorers-volume.test.ts",
+        "src/lib/agents/technical-agent.test.ts",
+        "src/lib/ai/chat-context.test.ts",
+        "src/lib/ai/claude-client.test.ts",
+        "src/lib/ai/confluence-scoring.test.ts",
+        "src/lib/ai/conversation-boundaries.test.ts",
+        "src/lib/ai/coordinator-brief-rules-diversification.test.ts",
+        "src/lib/ai/coordinator-brief-rules-ema-rr.test.ts",
+        "src/lib/ai/coordinator-brief-rules-shield-score.test.ts",
+        "src/lib/ai/coordinator-claude-fallback.test.ts",
+        "src/lib/ai/coordinator-d2a-guard.test.ts",
+        "src/lib/ai/dynamic-weighting.test.ts",
+        "src/lib/ai/model-json.test.ts",
+        "src/lib/ai/scoring.test.ts",
+        "src/lib/analysis/indicators/elder.test.ts",
+        "src/lib/brokers/binance/ccxt-errors.test.ts",
+        "src/lib/brokers/binance/connector.test.ts",
+        "src/lib/brokers/binance/m3-shape-compat.test.ts",
+        "src/lib/brokers/binance/mock.test.ts",
+        "src/lib/brokers/contract.test.ts",
+        "src/lib/brokers/credentials.test.ts",
+        "src/lib/brokers/fundednext/mock.test.ts",
+        "src/lib/brokers/fundednext/rules.test.ts",
+        "src/lib/brokers/idempotency.test.ts",
+        "src/lib/brokers/metaapi/connector.test.ts",
+        "src/lib/brokers/metaapi/mock.test.ts",
+        "src/lib/brokers/rate-limiter.test.ts",
+        "src/lib/brokers/reconciliation.test.ts",
+        "src/lib/brokers/retry.test.ts",
+        "src/lib/brokers/stream.test.ts",
+        "src/lib/cache/single-flight.test.ts",
+        "src/lib/cache/upstash.test.ts",
+        "src/lib/circuit-breaker.test.ts",
+        "src/lib/copy-trading/utils.test.ts",
+        "src/lib/data/binance-contract.test.ts",
+        "src/lib/data/binance.test.ts",
+        "src/lib/data/legacy-read-contract.test.ts",
+        "src/lib/data/legacy-readers-boundary.test.ts",
+        "src/lib/data/market-prices.test.ts",
+        "src/lib/data/no-fallback.test.ts",
+        "src/lib/data/provider-errors.test.ts",
+        "src/lib/data/read-transport-delta.test.ts",
+        "src/lib/data/read-transport.test.ts",
+        "src/lib/engagement/daily-gift.test.ts",
+        "src/lib/exchange/binance-advanced.test.ts",
+        "src/lib/exchange/binance-public-contract.test.ts",
+        "src/lib/exchange/binance-public-history.test.ts",
+        "src/lib/exchange/binance-public.test.ts",
+        "src/lib/exchange/candle-contract.test.ts",
+        "src/lib/exchange/ccxt-boundary.test.ts",
+        "src/lib/exchange/connect-boundary.test.ts",
+        "src/lib/exchange/encryption.test.ts",
+        "src/lib/integrations/registry.test.ts",
+        "src/lib/security/daily-gift-availability.test.ts",
+        "src/lib/security/identity-routes.test.ts",
+        "src/lib/security/integration-route-boundaries.test.ts",
+        "src/lib/security/mission-actions-boundaries.test.ts",
+        "src/lib/security/server-boundaries.test.ts",
+        "src/lib/security/webhook-boundaries.test.ts",
+        "src/lib/signals/generate-and-persist.test.ts",
+        "src/lib/signals/generate-verified-signal-strength.test.ts",
+        "src/lib/signals/generate-verified-signal.test.ts",
+        "src/lib/supabase/logout.test.ts",
+        "src/lib/trading/advanced-orders.test.ts",
+        "src/lib/trading/backtest-api.test.ts",
+        "src/lib/trading/backtest-causality.test.ts",
+        "src/lib/trading/backtest-engine.test.ts",
+        "src/lib/trading/backtest-position-capital.test.ts",
+        "src/lib/trading/backtest-position-closing.test.ts",
+        "src/lib/trading/backtest-position-opening.test.ts",
+        "src/lib/trading/backtest-ratios.test.ts",
+        "src/lib/trading/backtest-stats.test.ts",
+        "src/lib/trading/drawdown.test.ts",
+        "src/lib/trading/execution-gates-invalid.test.ts",
+        "src/lib/trading/execution-gates.test.ts",
+        "src/lib/trading/execution-safety.test.ts",
+        "src/lib/trading/idempotency.test.ts",
+        "src/lib/trading/kelly-sizing.test.ts",
+        "src/lib/trading/market-regime.test.ts",
+        "src/lib/trading/paper-manual.test.ts",
+        "src/lib/trading/paper-position.test.ts",
+        "src/lib/trading/paper-route-integration.test.ts",
+        "src/lib/trading/paper-trading-engine-basic.test.ts",
+        "src/lib/trading/paper-trading-engine-edge-cases.test.ts",
+        "src/lib/trading/paper-trading.test.ts",
+        "src/lib/trading/pnl-consistency.test.ts",
+        "src/lib/trading/portfolio-rebalancer.test.ts",
+        "src/lib/trading/position-sizer.test.ts",
+        "src/lib/trading/pre-trade-simulation-checks.test.ts",
+        "src/lib/trading/pre-trade-simulation-confidence-action.test.ts",
+        "src/lib/trading/pre-trade-simulation-klines-success.test.ts",
+        "src/lib/trading/pre-trade-simulation-profile-exchange.test.ts",
+        "src/lib/trading/recorded-crons.test.ts",
+        "src/lib/trading/recorded-performance.test.ts",
+        "src/lib/trading/recorded-report.test.ts",
+        "src/lib/trading/recorded-routes.test.ts",
+        "src/lib/trading/risk-levels.test.ts",
+        "src/lib/trading/risk-manager.test.ts",
+        "src/lib/trading/slippage-estimator.test.ts",
+        "src/lib/trading/strategies/smart-entry.test.ts",
+        "src/lib/trading/strategy-selector.test.ts",
+        "src/lib/trading/trade-executor.test.ts",
+        "src/lib/trading/trade-monitor.test.ts",
+        "src/lib/trading/trade-quota.stress.test.ts",
+        "src/lib/wallet/withdraw-idempotency.test.ts"
+      ],
+      "startedAt": "2026-10-13T17:43:07.996Z",
+      "finishedAt": "2026-10-13T17:43:23.068Z",
+      "counts": {
+        "pass": 877,
+        "skip": 1
+      },
+      "inputCount": 1065,
+      "differences": {},
+      "boundary": "All 1065 inputs identical to candidate blobs and worktree."
+    },
+    {
+      "label": "react",
+      "result": "REUSED_BY_INPUT_IDENTITY_NOT_REEXECUTED",
+      "executedObservedHead": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "reconciledCandidate": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "manifest": {
+        "path": "audits/midas-t1-20261012/integrated-gates/2026-10-13T17-43-23-231Z-react.json",
+        "sha256": "5a3b0f5f20a13c44e35000c0dd840b9ab47ab2e5ee5cf51c377a787461653133"
+      },
+      "log": {
+        "path": "audits/midas-t1-20261012/integrated-gates/2026-10-13T17-43-23-231Z-react.log",
+        "sha256": "dd5b26e81ef492bc5ba78d554ec4852fdc9e33de61faddba8d1509b0580f64cd"
+      },
+      "command": [
+        "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--maxWorkers=1"
+      ],
+      "startedAt": "2026-10-13T17:43:23.231Z",
+      "finishedAt": "2026-10-13T17:43:27.295Z",
+      "counts": {
+        "pass": 79
+      },
+      "inputCount": 1065,
+      "differences": {},
+      "boundary": "All 1065 inputs identical to candidate blobs and worktree."
+    },
+    {
+      "label": "paper",
+      "result": "REUSED_BY_INPUT_IDENTITY_NOT_REEXECUTED",
+      "executedObservedHead": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "reconciledCandidate": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "manifest": {
+        "path": "audits/midas-t1-20261012/integrated-gates/2026-10-13T17-43-27-453Z-paper.json",
+        "sha256": "6bbd57cf013134105735e6081ce48fc532c12d257154e3a0feebb95e50da1133"
+      },
+      "log": {
+        "path": "audits/midas-t1-20261012/integrated-gates/2026-10-13T17-43-27-453Z-paper.log",
+        "sha256": "83f163ead8876a806f1076a8e9ba764518ffb722b95c177105baf5228d38d5a4"
+      },
+      "command": [
+        "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+        "--experimental-test-module-mocks",
+        "--test",
+        "--test-concurrency=1",
+        "--test-reporter=tap",
+        "tests/paper/atomic.test.mjs",
+        "tests/paper/executor.test.mjs",
+        "tests/paper/monitor.test.mjs",
+        "tests/paper/simulation.test.mjs"
+      ],
+      "startedAt": "2026-10-13T17:43:27.453Z",
+      "finishedAt": "2026-10-13T17:43:28.486Z",
+      "counts": {
+        "pass": 48
+      },
+      "inputCount": 1065,
+      "differences": {},
+      "boundary": "All 1065 inputs identical to candidate blobs and worktree."
+    },
+    {
+      "label": "quota",
+      "result": "REUSED_BY_INPUT_IDENTITY_NOT_REEXECUTED",
+      "executedObservedHead": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "reconciledCandidate": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "manifest": {
+        "path": "audits/midas-t1-20261012/integrated-gates/2026-10-13T17-47-08-752Z-quota.json",
+        "sha256": "70c3388e4f5b847acc602a2eab93defc6ffafe511f3824682306c2eacf35ad77"
+      },
+      "log": {
+        "path": "audits/midas-t1-20261012/integrated-gates/2026-10-13T17-47-08-752Z-quota.log",
+        "sha256": "72a23e3900bc53e3afe2ae7a1d75132efd8c109b55f9998cc8599db1854fdbfd"
+      },
+      "command": [
+        "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+        "--experimental-strip-types",
+        "--experimental-test-module-mocks",
+        "--import",
+        "./test/register-test-loader.mjs",
+        "--test",
+        "--test-concurrency=1",
+        "--test-reporter=tap",
+        "tests/midasquota/execution.test.mjs",
+        "tests/midasquota/legacy-quota.test.mjs",
+        "tests/midasquota/local-runtime.test.mjs"
+      ],
+      "startedAt": "2026-10-13T17:47:08.752Z",
+      "finishedAt": "2026-10-13T17:47:09.570Z",
+      "counts": {
+        "pass": 63
+      },
+      "inputCount": 1065,
+      "differences": {},
+      "boundary": "All 1065 inputs identical to candidate blobs and worktree."
+    },
+    {
+      "label": "niyama",
+      "result": "REUSED_BY_INPUT_IDENTITY_NOT_REEXECUTED",
+      "executedObservedHead": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "reconciledCandidate": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "manifest": {
+        "path": "audits/midas-t1-20261012/integrated-gates/2026-10-13T17-47-09-723Z-niyama.json",
+        "sha256": "9fd899e4d89ed5edfe0c87ce6fd9177f5c0ad559525202f77dd59ca49b030482"
+      },
+      "log": {
+        "path": "audits/midas-t1-20261012/integrated-gates/2026-10-13T17-47-09-723Z-niyama.log",
+        "sha256": "d3aa94bc806f57731ec11c71ffd9c268eb068fd4e42c08f6a84c8c7562aebe13"
+      },
+      "command": [
+        "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+        "scripts/check-niyama-decisions.mjs"
+      ],
+      "startedAt": "2026-10-13T17:47:09.723Z",
+      "finishedAt": "2026-10-13T17:47:09.751Z",
+      "counts": {
+        "exit": 0
+      },
+      "inputCount": 1065,
+      "differences": {},
+      "boundary": "All 1065 inputs identical to candidate blobs and worktree."
+    },
+    {
+      "label": "publicBuild",
+      "result": "REUSED_BY_INPUT_IDENTITY_NOT_REEXECUTED",
+      "executedObservedHead": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "reconciledCandidate": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "manifest": {
+        "path": "audits/midas-t1-20261012/integrated-gates/2026-10-13T17-47-09-874Z-publicBuild.json",
+        "sha256": "366d5412606eafa0699ecf8166750704a7abb6752980356498943bedef26f8e6"
+      },
+      "log": {
+        "path": "audits/midas-t1-20261012/integrated-gates/2026-10-13T17-47-09-874Z-publicBuild.log",
+        "sha256": "88cc22a512976a0a5bb7bab8a9877f3341b3e1933565c199294f813734e544cf"
+      },
+      "command": [
+        "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+        "tests/midasquota/local-runtime.mjs",
+        "build"
+      ],
+      "startedAt": "2026-10-13T17:47:09.874Z",
+      "finishedAt": "2026-10-13T17:47:17.545Z",
+      "counts": {
+        "exit": 0
+      },
+      "inputCount": 1065,
+      "differences": {},
+      "boundary": "All 1065 inputs identical to candidate blobs and worktree."
+    },
+    {
+      "label": "publicE2E",
+      "result": "REUSED_BY_INPUT_IDENTITY_NOT_REEXECUTED",
+      "executedObservedHead": "626a02c065a9d675130a9075d64363fb38e76d90",
+      "reconciledCandidate": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "manifest": {
+        "path": "audits/midas-t1-20261012/integrated-gates/2026-10-13T17-47-17-740Z-publicE2E.json",
+        "sha256": "77455e7212900fabaefccda4cdbe126843c172367b96558f36f1c1ebdb2106e5"
+      },
+      "log": {
+        "path": "audits/midas-t1-20261012/integrated-gates/2026-10-13T17-47-17-740Z-publicE2E.log",
+        "sha256": "2a7dcff3e7bd69a2d32dbe4f356a28d41ccb4f222f8026143b5f4d639c50e37e"
+      },
+      "command": [
+        "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+        "node_modules/@playwright/test/cli.js",
+        "test",
+        "--reporter=dot,json"
+      ],
+      "startedAt": "2026-10-13T17:47:17.740Z",
+      "finishedAt": "2026-10-13T17:49:46.845Z",
+      "counts": {
+        "pass": 498,
+        "skip": 492,
+        "fail": 0,
+        "flaky": 0
+      },
+      "inputCount": 1065,
+      "differences": {},
+      "boundary": "All 1065 inputs identical to candidate blobs and worktree."
+    }
+  ],
+  "sql": {
+    "inputs": {
+      "package-lock.json": "d6e49d121a4066acba452de8b999c964f7070b18872bfe0da8902573891e5702",
+      "package.json": "d5f06715b4619ff85e01e4fe9cb46b2429081b359194d38414c36bf7a468ba48",
+      "src/app/api/cron/daily-report/route.schema.test.ts": "493a9c64d9a051f93f697abed2a817a634826f2376c5f1eee96e3d7fe2a90af2",
+      "src/app/api/cron/daily-report/route.ts": "03f66a26dadb06e25cc5d800202ede09f095c4fa3b614e44987dd02c280be00a",
+      "src/lib/cache/signal-cache.ts": "eaff538b7e8a7e07570de99b97cca47de8b05ba21b0e693c3e774a11a2fcfd64",
+      "src/lib/cache/single-flight.test.ts": "17a6ef5466ff8a5433eb374eca4b989d80772b1c21625ced9af48d9252019894",
+      "src/lib/cache/single-flight.ts": "4557cd436ae7483ed984c3fe13b991cdff6887d005eeb24c475e327df0644b3a",
+      "src/lib/cache/upstash.test.ts": "9795083b8ca44eab268ffcb63b7edca1bfe42aba16ff8dc10aba4f7c3eaef419",
+      "src/lib/cache/upstash.ts": "5d50bda57e75982da1fdbb09b2312eeeab7ac1577b87f9673451c704de2b4500",
+      "src/lib/supabase/client.ts": "3f422a007435b0f5088587d86ecf18e43fb69c568842200032b224f84e14d84c",
+      "src/lib/supabase/logout.test.ts": "a1019397191a1f2d1d00e21bd34939de41e5119da321f67aff9109346213ee2a",
+      "src/lib/supabase/logout.ts": "05e4fe212d31e0ef4adca273576e1a643718ebd398f43aacc38739ca12afa4d7",
+      "src/lib/supabase/middleware.ts": "03617549870e289c691f620afcea39e29dc0839b2a0a3c10c131c6c033615fc0",
+      "src/lib/supabase/server.ts": "fa8e26cdc12f49fd12de77de635761a699673ea129f55e2111adbf5c42f63322",
+      "src/lib/trading/advanced-orders.test.ts": "6788f3058884ddad36458f9f000ef413ff4f7e8278e1892ebdd5b4156f6a05ec",
+      "src/lib/trading/advanced-orders.ts": "1fdec5affd049279671a64d8f00f2662ed8f617e47be312676b05436fef6a0ed",
+      "src/lib/trading/backtest-api.test.ts": "74c072f5e98da219b3f931ede1a75b2f6c2a29284d1a095752a61806ca671f47",
+      "src/lib/trading/backtest-causality.test.ts": "2bccc22893426ce137e6163e6c94ca782f8d4bb812750c9bc6493d466169b7e1",
+      "src/lib/trading/backtest-client.ts": "59d1d00a3aeee61dc87625ee7dff66d5d555b654ae9a8353a6aca156860e42d6",
+      "src/lib/trading/backtest-contract.ts": "9c2b023e8b422d4df2749c900ed7088d4f27015096fd1e2a307c80f6544a531e",
+      "src/lib/trading/backtest-engine.test.ts": "78a82bd929805d36917c8f2415e9c02dc7f6db4e335c78835566d52890eceeb9",
+      "src/lib/trading/backtest-engine.ts": "a725cf57ad0f49ddf54bfceae4a1f2ee2a4df47806792ecc264220d288767f30",
+      "src/lib/trading/backtest-position-capital.test.ts": "9adf5077eea422fc1312c21e676089ef5050166a0f985ddbacd02c63858b5354",
+      "src/lib/trading/backtest-position-closing.test.ts": "d632de361550f3b9818a0fd5443646c36b16c2b172ba1a329404ec545360e079",
+      "src/lib/trading/backtest-position-opening.test.ts": "a15b3affb952ec58757c49ba3110b16bb731fd82c266871d9c3421b3bcaab4ee",
+      "src/lib/trading/backtest-position.ts": "a131ced3ced21394013447a65a9706105bb6f27ad370ba4f9ea77bfe35ceebb9",
+      "src/lib/trading/backtest-ratios.test.ts": "480db324a4e1ad03f0b08eb711e541609aad0535d8b75ca1fc2c08ec21b89f11",
+      "src/lib/trading/backtest-stats.test.ts": "40c2edfc37146aafc4b0b04819f4d6d45e73c1d16f382f212c95e258190bc0a7",
+      "src/lib/trading/backtest-stats.ts": "e2a44d71c2a37ea82b99c8a41b1b82638ed845117489c60812ab0c05eb0c3c7a",
+      "src/lib/trading/constants.ts": "5d9805f66a4bf783bf9b2a74239a2b1ba5deb87521e7d595ec7083d63d5dca1c",
+      "src/lib/trading/constants/strategy-matrix-bear.ts": "e5c526d5930104e5471672047f99d0a42d89cf229a497acf8c871ca1f40d68d3",
+      "src/lib/trading/constants/strategy-matrix-bull.ts": "b4033208bbf2fe08eebccc1ba0974c01ef561c32e4d46a10b63daa73e9172f48",
+      "src/lib/trading/constants/strategy-matrix-ranging.ts": "4bf494426fd46b53e091962d4c74db588c3093a1706be2924030feb327bc8e16",
+      "src/lib/trading/constants/strategy-matrix-types.ts": "41b92845e27d49bac27541ae574c3f255e94e440cd4bbef4569ae920e8d4a41e",
+      "src/lib/trading/constants/strategy-matrix-volatility.ts": "d14a14f1162d75a7a318e0486af27084bb2062ca770d592e449a8c6ac9f8ccc5",
+      "src/lib/trading/constants/strategy-matrix.ts": "2fa861afbe20610330de87233055fce5375d7d50710eb59081fdc663abae0b3b",
+      "src/lib/trading/drawdown.test.ts": "a03e5bc699c241f52959256f8f0544014636fb442951bdac40f8d433bfccde8a",
+      "src/lib/trading/drawdown.ts": "da19317084e32ca0836755136375155a3e715248ee1391a9adb6c510f2ebef8f",
+      "src/lib/trading/execution-gates-invalid.test.ts": "59fc84bf47d67b091b376f8691842352d0879b82c0353f5f7492beb84aab0be2",
+      "src/lib/trading/execution-gates.test.ts": "d2bd2796e8a0113c820f6bdec770dbdbfa1473052775a3e03595d0301ca16c08",
+      "src/lib/trading/execution-gates.ts": "adc0b6cc0a6f361f1f98b2ad0d4aae2efc819987b68f663c34878169b6fe2911",
+      "src/lib/trading/execution-safety.test.ts": "e4d83a0c887ec76e0de9374d98c520f4e4ab3f6db9afbed85d0166273c4b9a34",
+      "src/lib/trading/execution-safety.ts": "583aefc799a964ad85e19e42dddc653b9dd512bc49085e1e3dee8934da9cf268",
+      "src/lib/trading/idempotency.test.ts": "c0458d3c19b9ceef88f4a2b1881cce6686e726080201f2bac53ade7976a6ce0c",
+      "src/lib/trading/idempotency.ts": "a61621f58b6d6f16d43d417b1a0fd84e329db5c8b05aa32f300c32d1419a7376",
+      "src/lib/trading/kelly-sizing.test.ts": "cee80470e8a1ac422ff6ece74ec3555310bfe4c4151e4b3818d3069cf654f25d",
+      "src/lib/trading/kelly-sizing.ts": "801737e9f529103ca2207ab40a03cbd1b2bb0e938f8cef69d70a2935b833368c",
+      "src/lib/trading/market-regime.test.ts": "13627bee6ce1118890d9855e2ec268f6a48b70051202c6b09e37f20feb88b83f",
+      "src/lib/trading/market-regime.ts": "bd996a937ae028b56379d3e20ac3ccea668405751675e31f70648075abbab147",
+      "src/lib/trading/paper-manual.test.ts": "de0c5f9c3b3039197aa249b3f26333e24ecb280ad9919928a752d8fd57e4f243",
+      "src/lib/trading/paper-manual.ts": "49ba395769c765a96635fb9c322dd8de24b512fc77ef1f664bc709f9fda2c064",
+      "src/lib/trading/paper-outcome.ts": "c9df3ee5e4a18965a98a9caca2fbf910e701132a679a52ff2bdd994dcc4d2330",
+      "src/lib/trading/paper-position.test.ts": "5ea5efd1ffbb6c298e30e3fd734c6d814e88dd8be9fdf7b614dc5915037d2ce5",
+      "src/lib/trading/paper-position.ts": "275138011ef4795735574f0622e41070308aebb826f88abc36fc2e9bd8b307d5",
+      "src/lib/trading/paper-route-integration.test.ts": "2e8d465fcda894d9dd959216fe8a5c9d8a0f9bf1286ec0eca552d6e90c928a93",
+      "src/lib/trading/paper-trading-engine-basic.test.ts": "c5f2320a0887db81c9998e8eea9b8e3998beb22e374301ae56e4c12ba862248f",
+      "src/lib/trading/paper-trading-engine-edge-cases.test.ts": "1d3158b4344953f8622557d6813f982037e7ba9b04c1492a36d019a98e16cdc3",
+      "src/lib/trading/paper-trading-engine.ts": "cb4989b523d047690baecc33e14cf57041d4c39ea359b463d566c26c3d5eb3e3",
+      "src/lib/trading/paper-trading.test.ts": "9c4fee2183990fdc406101c14589ccafe800b64af09bf774e48976ddaa47dda5",
+      "src/lib/trading/paper-trading.ts": "ea06ea4a44e9b7dabccc5be94fcf796281b35ef5dba84b93fb1242933bced16e",
+      "src/lib/trading/paper-validation.ts": "170779a5f8246cc2c3daee2388d495ca023dbe5232458d5c3057ac9220731a7c",
+      "src/lib/trading/pnl-consistency.test.ts": "04cc0534320abc4e06ead6017cd90b1d5524a0a9f323d60910c3df75919132f3",
+      "src/lib/trading/pnl-consistency.ts": "aa2da95e541ce09e9f1733c7fc7bb67407904ba24ad50cd72d82b8f08d4eaa91",
+      "src/lib/trading/portfolio-rebalancer.test.ts": "86d077bf1199f96f937fb47bd7205e77d996c634abf58d7bb9345b5451e75f46",
+      "src/lib/trading/portfolio-rebalancer.ts": "7e0b84e3809c99a01bc26e2014245d3dcb70216c13852962be22e44bc6944350",
+      "src/lib/trading/position-sizer.test.ts": "293de64d6615425bfeffbafee9653b0522f1acb0ac3411b363aa9b13fc5d9d14",
+      "src/lib/trading/position-sizer.ts": "a8231d6b6d8ed9d7a5c0d81b737a4468ccb13712e9932b7b2ed7694dab4d9876",
+      "src/lib/trading/pre-trade-simulation-checks.test.ts": "99392ec3667865154baec8d1e2383c91a11dfa06d084d6f865c316febe0a8b03",
+      "src/lib/trading/pre-trade-simulation-confidence-action.test.ts": "cda606d2b28aeb512ef88f26213d52477d3ba37bdd5fb2beb961348f4986886d",
+      "src/lib/trading/pre-trade-simulation-klines-success.test.ts": "9f23c311e1f1200c4d639b949d3aabcd072907e2714ddc92951d047537d4eac0",
+      "src/lib/trading/pre-trade-simulation-profile-exchange.test.ts": "f20761d83916005f00a361aefd4f60365d0bf5520ad3d714dd64dad4e759d885",
+      "src/lib/trading/pre-trade-simulation.ts": "25f6166a1bd7fd0a5366f8ed803cc2bbf898aeca02fa41db25c5e93c9733b543",
+      "src/lib/trading/reconciliation.ts": "ddd8745aee7ccb2fd338c2540c5bd250d7aceb54ddd125164408110d85618fbb",
+      "src/lib/trading/recorded-crons.test.ts": "41509c7e95e481134996af50b176ba326375ed1e801055589dbb934b77c799fc",
+      "src/lib/trading/recorded-performance.test.ts": "4d3944ad242c7e2170e967532c741f6d2fc587b40809cf957b4f97d7ccaa4c7c",
+      "src/lib/trading/recorded-performance.ts": "177cc0da3f9c84289b28b2a67d28337a9e9b930b2e626ac03beab76dbee7a8e7",
+      "src/lib/trading/recorded-pnl.ts": "0cf0a9fc3a79098e87485e33ee30ecb5ff7135bb66c6d5b116e21f941a95d120",
+      "src/lib/trading/recorded-report.test.ts": "2180352073ace27ad0b5bf25248d5ba10ce682e9e11704b5ab59c84887d86f42",
+      "src/lib/trading/recorded-report.ts": "41baf5846855f8466bb4f4839fbd9461a58738c8be9ba3e37a70d3af1f600c38",
+      "src/lib/trading/recorded-routes.test.ts": "da3396e4fe7fb55f777ebe07c1eed5fdc7a5ea6397dedf621398578ff371c069",
+      "src/lib/trading/risk-levels.test.ts": "5df8ae6a13ddefa06754a92ed0d376930e8cd68a7bf7db815037df5283d855dc",
+      "src/lib/trading/risk-levels.ts": "de444e4f41bf9e834a7e8f68682ef7f18758aee62a6b1ba9af110540ba3770cb",
+      "src/lib/trading/risk-manager.test.ts": "9c7504e810c6fe5e9fbe305320f7e0ec71aa1d44bc1c5e3ee3264bd080b83dc8",
+      "src/lib/trading/risk-manager.ts": "65d8902936c5c5e1a6b0135be6bd1aeac0ad29330426104212fc3f877cfdc769",
+      "src/lib/trading/slippage-estimator.test.ts": "a7da141f549903c7a97dc149ff78de41a283ee0b6e45c37bf431864d54e18b1e",
+      "src/lib/trading/slippage-estimator.ts": "0c87d7fa394b1c9f738eb11d0274211969384a6ff6f6dece74d6b213a4ae31e8",
+      "src/lib/trading/strategies/base-strategy.ts": "d5f6009c02b0a11a51d29dc4f848809e9d04efcadc0a7d46eee888c9c95ac72f",
+      "src/lib/trading/strategies/dca.ts": "015d76c8c9222a5c40a29399d88962dbda70ee11b2645016f756de0630e98ee8",
+      "src/lib/trading/strategies/grid.ts": "3f6c2aa8a4aca80ce2a2bc5cb5a6855ca4d4df167e5d6cb12d5317a574368abb",
+      "src/lib/trading/strategies/mean-reversion.ts": "fa7d64b41fbc5cb7f917706cfa4b0979c815b6906f4c06cc127d24936f5eae97",
+      "src/lib/trading/strategies/momentum.ts": "59956a8d81b5112d8686ba582cbf56b5f01dc07f96f8f2f348083aa5b929caad",
+      "src/lib/trading/strategies/scalping.ts": "26a0d655b0d4119e10d0c090e87a2abdec56eaa5110e34a04a5b9dc68a616da9",
+      "src/lib/trading/strategies/smart-entry.test.ts": "e68a5cf8b9f3840ee5295351925308df2868d82193a1e1422dc1da1302e522b1",
+      "src/lib/trading/strategies/smart-entry.ts": "73d90851fb531835f3f0c030d3d521cf5c14a8cc330bd2c8a9e3dcf5fc72b84b",
+      "src/lib/trading/strategies/swing.ts": "06cf63fff98f73f2c09626f070fb23a55cb873d05f02e982713fbbef68b6a1db",
+      "src/lib/trading/strategy-selector.test.ts": "02d67ad1e582157039dbe78a6c0fe3c695261000fda607ccadb238f9fe285d28",
+      "src/lib/trading/strategy-selector.ts": "f712ae3813a4628ff9696821c9a4ba435489f59c2c5230117196701d23a32f2c",
+      "src/lib/trading/trade-executor.test.ts": "ea4f927d55be9329de72171ef4c94ec7fb3351f4c6f269b0c3e047126fef2f3d",
+      "src/lib/trading/trade-executor.ts": "3a4ad70f8b5762e6b73c1a36be52019865259baed222e30c88df400e7474fd5e",
+      "src/lib/trading/trade-monitor.test.ts": "e24bafa3f6982ff870e8a872c1a6946f132dce5bf9d41bb07c7184f7176615b4",
+      "src/lib/trading/trade-monitor.ts": "36f9a0d12631e2ca397b8fd58d57bc16681d484d8eacbf741b3a0af7ef19d716",
+      "src/lib/trading/trade-quota.stress.test.ts": "0fcae727330ea4dc6a5e320ef51acb4fd6aaf9b69dd73e8d3e914d0ed9dee579",
+      "src/lib/trading/trade-quota.ts": "1a13e1d127310a09e48ec488c6b22d4dcf44aeed71c904b743fec1588badcd61",
+      "src/lib/trading/utils.ts": "bdb174c657c5e256bec5ab985544ae80eeda4b39972adfb90594c30a8fb66dac",
+      "src/lib/utils/constants.ts": "8d1fdcd7f462c9eae1c06cd844614524c9bbfc462c556f8be022f59fc07e86cf",
+      "supabase/migrations/001_initial_schema.sql": "63f2b89281a54a675ff0817be578cf30dafb9b73ce494e8e8242d13ca8cc9da6",
+      "supabase/migrations/002_exchange_connections_midas_schema.sql": "581b88a4bf6ae250de2c1a25b5539e0fc38a103d93ec4131b06c2901ce4652e0",
+      "supabase/migrations/003_legal_core.sql": "708328cec66880cfb505a5f8deb0b05a2392bef8eb4736927d3de852cd6e7571",
+      "supabase/migrations/004_retention_ladder.sql": "26ad558555ade9370e6d795d2a0d968c8b9fa4776a2a2148c0f19b2ad9fcde4c",
+      "supabase/migrations/005_antifraud_identity.sql": "2d473633c308d3ad2b9549f607bcf21add2a1f0b7cccd094710f86d33afc4a65",
+      "supabase/migrations/006_antifraud_commission_status.sql": "ec7a992f6a847b15eb9d0c33bed4cbdc0dc1e2be38cb42c22aee54bb3b7e936b",
+      "supabase/migrations/007_trade_execution_intents.sql": "346c03c849d0f2cf5f7a42fc2771a8ec490530cc14295f87eb69eace39e54502",
+      "supabase/migrations/008_security_hardening.sql": "5e0f6ef60c3c4f7efff2d3efee35fa4c3eeb3e576f63d6625482cb45eea8d3ac",
+      "supabase/migrations/009_daily_gift_atomic_claim.sql": "888742ce0800c75d3971addc7edf45eb826a48f6bb70df17741878286f2508fc",
+      "supabase/migrations/010_paper_trade_atomic_quota.sql": "03c65cc8ece90d711a2fbad157572c1fe5690b99254a4192124e3ce3af25e88e",
+      "supabase/migrations/011_midas_m3_risk_hardening.sql": "b2d1afa7b63d3482cc9230dd684fdbb97fc8b081862a7eb599a88517119145a3",
+      "supabase/migrations/012_handle_new_user_search_path.sql": "8a6a8dfb0c7a74ec2de7d63e9392523e298c36a69a6e28bfb1eb7d5603bbfc94",
+      "supabase/migrations/20261011153000_atomic_paper_execution.sql": "f574051f7001cca04385d499be93612de0b8a2290555b165c8045d2069eacefe",
+      "supabase/migrations/20261011194000_atomic_paper_observation.sql": "3874fd09107cfa8dbb3421a7d3549c35bdb629e36c3a2228101e0a27a98e11db",
+      "supabase/migrations/20261012010000_paper_admission_guards.sql": "11b089fe9e26375a6e7a4d53d807f21da5d21c0f1173f33dc81180ea2ee5f5e9",
+      "supabase/migrations/20261013010000_authenticated_permissions.sql": "e48b7722578c41ff0faa8b514d4b8ea5d5176db56b8cc8b4651f2c5548f7c285",
+      "test/register-test-loader.mjs": "3745e5c1a4643a8704d67c24a2f83978e04b078f6cecc6e27985e2503e59b2b2",
+      "tests/authenticated/backend.integration.mjs": "b24624d73a31b9ad361f238221f6c1c96bf252a338461fd682f62c241f8e368f",
+      "tests/authenticated/backend.mjs": "d255a43be6e0bae9fb5863686e2f8d2d8a8dcab75789a9b315f3d2aa1359c52d",
+      "tests/authenticated/history-fixture.mjs": "e253fdbcc6fca5d4055a9a20e1cd08f59faccf8cb7cf9030f084fe688a0e48ab",
+      "tests/authenticated/run-postgres.mjs": "775e9fe55f2287d1beb29fab82860eb2b268849d6f6d79bba2dcd71e65d73cf1",
+      "tests/midasquota/atomic-quota.test.mjs": "39678d43093c320460d0f8f39e6221d12f2c05ab0be9e41fe09ce297a512ed8a",
+      "tests/paper/.gitignore": "4d56952b0fb13bf8f9b6c13a6d4c34a075bac3af447636a1df4335d7576e2f97",
+      "tests/paper/README.md": "9905cf1a6fc8b4bbab69df086d1db47b106a8d2dac72a1e2ba25370eacbeaa58",
+      "tests/paper/atomic.test.mjs": "68685bc35e193d62e88a87e2ee40dd764bd528c7a747b994037e4fa0975c36c8",
+      "tests/paper/executor.test.mjs": "96ef8ba695de8679060341cb57af96bf1cf75dc7adeb957aedbf1b4102c941c6",
+      "tests/paper/monitor.test.mjs": "cb5cf8f709548ac5b8d8ab0e5b4355ab0266221e1355dc4aa8cc03424aebd7a7",
+      "tests/paper/package-lock.json": "d0fe5d41a3f6a0ae9b510e1f73783562131edf58ffd908e1aa2930575e1e0ca3",
+      "tests/paper/package.json": "10c1888f12ac27c1a9f415eccd27c20f39e895d4ec47d7d030e270611a8cad24",
+      "tests/paper/postgres.integration.mjs": "2839bfca3513c683209806b19a902c4108d62f7ca8a183f97a6138182ecc2045",
+      "tests/paper/schema.mjs": "c383879c21dfba595f8d53df502f8507cac85d90acc340efb6c4f6feb305c5a6",
+      "tests/paper/simulation.test.mjs": "f921aac62090152369b89611b4ff4fbbb209f82089f73f52155fbe8c5f41ef50",
+      "tsconfig.json": "db8d0e5727af2f626ba3c4fd899d630402dfcfe8db0334b67f07b923c2470f8c",
+      "schema.sql": "83747b0d335d0340b027bb0f68ac53a7a5eb0cdecd6a20c1a7f7a4f02f231704",
+      "migrations/v7.0-entraide.sql": "ca16117919dca2703780b14b064383f992739a3f6d601cbf738d9887511d1f24"
+    },
+    "count": 140,
+    "gates": [
+      {
+        "label": "backend",
+        "passed": 7,
+        "result": "HISTORICAL_REUSED_NOT_REEXECUTED",
+        "executedSha": "c6d17641ab3a8680028c93d9e83613cfe9a3ca65",
+        "candidate": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+        "record": {
+          "path": "audits/midas-t8-20261012/authenticated-c6d1764/backend.json",
+          "sha256": "faeb0c38dce3f292b6d373b01486cb565a310679f28e0fb94dbf3186e7ecf581"
+        },
+        "log": {
+          "path": "audits/midas-t8-20261012/authenticated-c6d1764/backend.log",
+          "sha256": "3c40f8c1e55556a49eda787f36e5723a2431a5fdca46e66b5fb044b75e4c2813"
+        },
+        "command": [
+          "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+          "--test",
+          "--test-reporter=tap",
+          "tests/authenticated/backend.integration.mjs"
+        ]
+      },
+      {
+        "label": "postgres",
+        "passed": 29,
+        "result": "HISTORICAL_REUSED_NOT_REEXECUTED",
+        "executedSha": "c6d17641ab3a8680028c93d9e83613cfe9a3ca65",
+        "candidate": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+        "record": {
+          "path": "audits/midas-t8-20261012/authenticated-c6d1764/postgres.json",
+          "sha256": "7ce1b188f2e5e105a1db1318bf440cbfedcbd5a6f6d9a717d449f49d042af37c"
+        },
+        "log": {
+          "path": "audits/midas-t8-20261012/authenticated-c6d1764/postgres.log",
+          "sha256": "26c0d6877e3996db309ccbfe53136c9ccd7e4042e5883fc5d2a5e567ce3681a7"
+        },
+        "command": [
+          "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+          "tests/authenticated/run-postgres.mjs"
+        ]
+      }
+    ],
+    "carryOmissionCorrected": "backend.mjs reads migrations/v7.0-entraide.sql; added and verified against old manifest and both commits",
+    "boundary": "Selected SQL/backend dependency boundary; new browser mutations use fresh real PostgreSQL separately"
+  },
+  "retainedFailedGate": {
+    "manifest": {
+      "path": "audits/midas-t1-20261012/integrated-gates/2026-10-13T17-43-28-636Z-quota.json",
+      "sha256": "c238f08472cb51eb44d7907765ddd8736baa73f1640a2e55e76fa48eaefe744b"
+    },
+    "log": {
+      "path": "audits/midas-t1-20261012/integrated-gates/2026-10-13T17-43-28-636Z-quota.log",
+      "sha256": "0cf959aef26f66561db2640cd145f851e6d3f370e62a80d2b08046f635bafa91"
+    },
+    "status": 1,
+    "counts": {
+      "pass": 62,
+      "fail": 1
+    },
+    "boundary": "Sandbox TLS failure retained; later PASS did not edit source"
+  },
+  "niyamaBoundary": "26 read paths verified in independent preflight; compare to preceding executed 626 record in evidence supplement"
+}

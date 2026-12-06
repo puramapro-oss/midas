@@ -1,0 +1,69 @@
+TAP version 13
+# Subtest: reproduces 008 missing billing column; additive correction preserves normal profile updates
+ok 1 - reproduces 008 missing billing column; additive correction preserves normal profile updates
+  ---
+  duration_ms: 1339.42175
+  type: 'test'
+  ...
+# Subtest: PostgreSQL oracle matches A/B mixed gross/net fixtures exactly
+ok 2 - PostgreSQL oracle matches A/B mixed gross/net fixtures exactly
+  ---
+  duration_ms: 0.726833
+  type: 'test'
+  ...
+# Subtest: real JWT and PostgREST RLS isolate A/B; anonymous access sees no private row
+ok 3 - real JWT and PostgREST RLS isolate A/B; anonymous access sees no private row
+  ---
+  duration_ms: 7.124625
+  type: 'test'
+  ...
+# Subtest: profile billing/role escalation denied; owner deletion and trade mutations have no effect
+ok 4 - profile billing/role escalation denied; owner deletion and trade mutations have no effect
+  ---
+  duration_ms: 14.078833
+  type: 'test'
+  ...
+# Subtest: mission creation and CAS preserve metadata and deny direct authenticated RPC
+ok 5 - mission creation and CAS preserve metadata and deny direct authenticated RPC
+  ---
+  duration_ms: 8.38025
+  type: 'test'
+  ...
+# Subtest: mission transaction rolls back a forced participant insertion failure
+ok 6 - mission transaction rolls back a forced participant insertion failure
+  ---
+  duration_ms: 1.169042
+  type: 'test'
+  ...
+# Subtest: real expiry denies JWT, refresh restores access, then server logout invalidates refresh
+not ok 7 - real expiry denies JWT, refresh restores access, then server logout invalidates refresh
+  ---
+  duration_ms: 121107.5135
+  type: 'test'
+  location: '/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/tests/authenticated/backend.integration.mjs:97:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+
+    200 !== 401
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 401
+  actual: 200
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/tests/authenticated/backend.integration.mjs:102:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 6
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 122661.704125

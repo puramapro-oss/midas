@@ -2,8 +2,14 @@ import Stripe from 'stripe';
 import { PLANS, getPlanByPriceId } from '@/lib/stripe/plans';
 import { PRIME_TRANCHE_1, PRIME_TRANCHE_2, PRIME_TRANCHE_3 } from '@/lib/constants/prime';
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { assertCheckoutSubscription, isPaidActiveCheckout } from '@/lib/stripe/checkout-contract';
+import { assertSubscriptionOwner, stripeObjectId } from '@/lib/stripe/subscription-owner';
+import { handleSubscriptionUpdated } from '../../stripe/webhook/handlers-subscription';
+import { assertBillingStorageAvailable } from '@/lib/stripe/billing-storage';
 
-type AdminSupabase = SupabaseClient;
+// Legacy tables are untyped; the factory pins the runtime schema to MIDAS.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type AdminSupabase = SupabaseClient<any, any, any>;
 
 export async function handleCheckoutCompletedFulfillment(
   session: Stripe.Checkout.Session,
@@ -14,7 +20,14 @@ export async function handleCheckoutCompletedFulfillment(
   if (!userId) return;
 
   if (session.subscription) {
-    const subscription = await stripe.subscriptions.retrieve(session.subscription as string);
+    const subscription = await stripe.subscriptions.retrieve(stripeObjectId(session.subscription)!);
+    assertCheckoutSubscription(session, subscription);
+    await assertSubscriptionOwner(subscription, adminSupabase);
+    if (!isPaidActiveCheckout(session, subscription)) {
+      await handleSubscriptionUpdated(subscription, adminSupabase);
+      return;
+    }
+    await assertBillingStorageAvailable(adminSupabase);
     const priceId = subscription.items.data[0]?.price?.id;
 
     if (priceId) {
@@ -27,7 +40,7 @@ export async function handleCheckoutCompletedFulfillment(
           .update({
             plan: planInfo.plan,
             billing_period: planInfo.period,
-            stripe_customer_id: session.customer as string,
+            stripe_customer_id: stripeObjectId(session.customer),
             stripe_subscription_id: subscription.id,
             subscription_status: 'active',
             subscription_started_at: now.toISOString(),
@@ -40,7 +53,7 @@ export async function handleCheckoutCompletedFulfillment(
           user_id: userId,
           app_id: 'midas',
           stripe_subscription_id: subscription.id,
-          stripe_customer_id: session.customer as string,
+          stripe_customer_id: stripeObjectId(session.customer),
           status: 'active',
           plan: planInfo.plan,
           started_at: now.toISOString(),
@@ -72,6 +85,7 @@ export async function handleCheckoutCompletedFulfillment(
   }
 
   if (session.amount_total) {
+    await assertBillingStorageAvailable(adminSupabase);
     await adminSupabase.from('payments').insert({
       user_id: userId,
       stripe_payment_id: session.payment_intent as string,

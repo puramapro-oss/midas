@@ -1,0 +1,1509 @@
+{
+  "recordedAt": "2026-10-20T20:45:03.839Z",
+  "indexNotRebuilt": true,
+  "results": [
+    {
+      "target": "finite",
+      "impact": {
+        "target": {
+          "id": "Function:deploy/ovh/supervision-core.mjs:finite",
+          "name": "finite",
+          "type": "Function",
+          "filePath": "deploy/ovh/supervision-core.mjs"
+        },
+        "direction": "upstream",
+        "impactedCount": 6,
+        "risk": "LOW",
+        "riskSharedAxes": "LOW",
+        "riskScale": {
+          "comparableAcrossKinds": true,
+          "unusedAxes": []
+        },
+        "epistemic": "lower-bound",
+        "boundaries": [
+          "19 call sites invoking `finite` were dropped at index time because the receiver's type could not be established (e.g. an unresolved constructor, factory or chained expression). Those callers are absent from this result — actual impact may be higher."
+        ],
+        "causes": {
+          "scopeExtractionFiles": 0,
+          "receiverTyping": 19,
+          "dispatchBoundary": 0,
+          "externalBoundary": 0,
+          "undecidedSatisfaction": 0,
+          "callableValueReferences": 0
+        },
+        "summary": {
+          "direct": 4,
+          "processes_affected": 0,
+          "modules_affected": 1
+        },
+        "byDepthCounts": {
+          "1": 4,
+          "2": 1,
+          "3": 1
+        },
+        "affected_processes": [],
+        "affected_modules": [
+          {
+            "name": "Ovh",
+            "hits": 6,
+            "impact": "direct"
+          }
+        ],
+        "byDepth": {
+          "1": [
+            {
+              "depth": 1,
+              "id": "Function:deploy/ovh/supervision-core.mjs:evaluateAgents",
+              "name": "evaluateAgents",
+              "filePath": "deploy/ovh/supervision-core.mjs",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:deploy/ovh/supervision-core.mjs:evaluateHost",
+              "name": "evaluateHost",
+              "filePath": "deploy/ovh/supervision-core.mjs",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:deploy/ovh/supervision-core.mjs:evaluateProviders",
+              "name": "evaluateProviders",
+              "filePath": "deploy/ovh/supervision-core.mjs",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:deploy/ovh/supervision-core.mjs:evaluateServices",
+              "name": "evaluateServices",
+              "filePath": "deploy/ovh/supervision-core.mjs",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            }
+          ],
+          "2": [
+            {
+              "depth": 2,
+              "id": "Function:deploy/ovh/supervision-core.mjs:buildSupervisionSnapshot",
+              "name": "buildSupervisionSnapshot",
+              "filePath": "deploy/ovh/supervision-core.mjs",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            }
+          ],
+          "3": [
+            {
+              "depth": 3,
+              "id": "Function:deploy/ovh/watchdog-supervision.mjs:summarizeWatchdogChecks",
+              "name": "summarizeWatchdogChecks",
+              "filePath": "deploy/ovh/watchdog-supervision.mjs",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            }
+          ]
+        },
+        "staleness": {
+          "status": "behind",
+          "commitsBehind": 11,
+          "hint": "⚠️ Index is 11 commits behind HEAD. Run analyze tool to update."
+        }
+      }
+    },
+    {
+      "target": "iso",
+      "impact": {
+        "target": {
+          "id": "Function:deploy/ovh/supervision-core.mjs:iso",
+          "name": "iso",
+          "type": "Function",
+          "filePath": "deploy/ovh/supervision-core.mjs"
+        },
+        "direction": "upstream",
+        "impactedCount": 7,
+        "risk": "MEDIUM",
+        "riskSharedAxes": "MEDIUM",
+        "riskScale": {
+          "comparableAcrossKinds": true,
+          "unusedAxes": []
+        },
+        "epistemic": "exact",
+        "summary": {
+          "direct": 5,
+          "processes_affected": 0,
+          "modules_affected": 1
+        },
+        "byDepthCounts": {
+          "1": 5,
+          "2": 1,
+          "3": 1
+        },
+        "affected_processes": [],
+        "affected_modules": [
+          {
+            "name": "Ovh",
+            "hits": 7,
+            "impact": "direct"
+          }
+        ],
+        "byDepth": {
+          "1": [
+            {
+              "depth": 1,
+              "id": "Function:deploy/ovh/supervision-core.mjs:buildSupervisionSnapshot",
+              "name": "buildSupervisionSnapshot",
+              "filePath": "deploy/ovh/supervision-core.mjs",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:deploy/ovh/supervision-core.mjs:evaluateAgents",
+              "name": "evaluateAgents",
+              "filePath": "deploy/ovh/supervision-core.mjs",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:deploy/ovh/supervision-core.mjs:evaluateBackups",
+              "name": "evaluateBackups",
+              "filePath": "deploy/ovh/supervision-core.mjs",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:deploy/ovh/supervision-core.mjs:evaluateProviders",
+              "name": "evaluateProviders",
+              "filePath": "deploy/ovh/supervision-core.mjs",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:deploy/ovh/supervision-core.mjs:evaluateServices",
+              "name": "evaluateServices",
+              "filePath": "deploy/ovh/supervision-core.mjs",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            }
+          ],
+          "2": [
+            {
+              "depth": 2,
+              "id": "Function:deploy/ovh/watchdog-supervision.mjs:summarizeWatchdogChecks",
+              "name": "summarizeWatchdogChecks",
+              "filePath": "deploy/ovh/watchdog-supervision.mjs",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            }
+          ],
+          "3": [
+            {
+              "depth": 3,
+              "id": "Function:deploy/ovh/watchdog.mjs:cycle",
+              "name": "cycle",
+              "filePath": "deploy/ovh/watchdog.mjs",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            }
+          ]
+        },
+        "staleness": {
+          "status": "behind",
+          "commitsBehind": 11,
+          "hint": "⚠️ Index is 11 commits behind HEAD. Run analyze tool to update."
+        }
+      }
+    },
+    {
+      "target": "ageMs",
+      "impact": {
+        "status": "ambiguous",
+        "message": "Found 2 symbols matching 'ageMs'. Blast radius differs per candidate (max 5 impacted at risk UNKNOWN; LOW among the candidates that resolved, and at least one could not be walked). Disambiguate with target_uid (or file_path/kind) for a single authoritative result.",
+        "target": {
+          "name": "ageMs"
+        },
+        "direction": "upstream",
+        "totalCandidates": 2,
+        "impactedCount": null,
+        "risk": "UNKNOWN",
+        "maxImpactedCount": 5,
+        "maxRisk": "UNKNOWN",
+        "knownMaxRisk": "LOW",
+        "candidates": [
+          {
+            "uid": "Function:deploy/ovh/supervision-core.mjs:ageMs",
+            "name": "ageMs",
+            "kind": "Function",
+            "filePath": "deploy/ovh/supervision-core.mjs",
+            "line": 35,
+            "score": 0.96,
+            "impactedCount": 5,
+            "risk": "LOW",
+            "riskSharedAxes": "LOW",
+            "riskScale": {
+              "comparableAcrossKinds": false,
+              "unusedAxes": [
+                {
+                  "axis": "processes",
+                  "reason": "enrichment-skipped"
+                },
+                {
+                  "axis": "modules",
+                  "reason": "enrichment-skipped"
+                }
+              ]
+            },
+            "direct": 3
+          },
+          {
+            "uid": "Property:deploy/ovh/supervision-core.mjs:evaluateAgents.fn@81:25.ageMs@96:40",
+            "name": "ageMs",
+            "kind": "",
+            "filePath": "deploy/ovh/supervision-core.mjs",
+            "line": 97,
+            "score": 0.9,
+            "impactedCount": 0,
+            "risk": "UNKNOWN",
+            "riskSharedAxes": "UNKNOWN",
+            "riskScale": {
+              "comparableAcrossKinds": false,
+              "unusedAxes": [
+                {
+                  "axis": "processes",
+                  "reason": "enrichment-skipped"
+                },
+                {
+                  "axis": "modules",
+                  "reason": "enrichment-skipped"
+                }
+              ]
+            },
+            "direct": 0,
+            "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe."
+          }
+        ],
+        "staleness": {
+          "status": "behind",
+          "commitsBehind": 11,
+          "hint": "⚠️ Index is 11 commits behind HEAD. Run analyze tool to update."
+        }
+      }
+    },
+    {
+      "target": "ratio",
+      "impact": {
+        "target": {
+          "id": "Function:deploy/ovh/supervision-core.mjs:ratio",
+          "name": "ratio",
+          "type": "Function",
+          "filePath": "deploy/ovh/supervision-core.mjs"
+        },
+        "direction": "upstream",
+        "impactedCount": 3,
+        "risk": "LOW",
+        "riskSharedAxes": "LOW",
+        "riskScale": {
+          "comparableAcrossKinds": true,
+          "unusedAxes": []
+        },
+        "epistemic": "exact",
+        "summary": {
+          "direct": 1,
+          "processes_affected": 0,
+          "modules_affected": 1
+        },
+        "byDepthCounts": {
+          "1": 1,
+          "2": 1,
+          "3": 1
+        },
+        "affected_processes": [],
+        "affected_modules": [
+          {
+            "name": "Ovh",
+            "hits": 3,
+            "impact": "direct"
+          }
+        ],
+        "byDepth": {
+          "1": [
+            {
+              "depth": 1,
+              "id": "Function:deploy/ovh/supervision-core.mjs:evaluateProviders",
+              "name": "evaluateProviders",
+              "filePath": "deploy/ovh/supervision-core.mjs",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            }
+          ],
+          "2": [
+            {
+              "depth": 2,
+              "id": "Function:deploy/ovh/supervision-core.mjs:buildSupervisionSnapshot",
+              "name": "buildSupervisionSnapshot",
+              "filePath": "deploy/ovh/supervision-core.mjs",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            }
+          ],
+          "3": [
+            {
+              "depth": 3,
+              "id": "Function:deploy/ovh/watchdog-supervision.mjs:summarizeWatchdogChecks",
+              "name": "summarizeWatchdogChecks",
+              "filePath": "deploy/ovh/watchdog-supervision.mjs",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            }
+          ]
+        },
+        "staleness": {
+          "status": "behind",
+          "commitsBehind": 11,
+          "hint": "⚠️ Index is 11 commits behind HEAD. Run analyze tool to update."
+        }
+      }
+    },
+    {
+      "target": "state",
+      "impact": {
+        "target": {
+          "id": "Function:deploy/ovh/supervision-core.mjs:state",
+          "name": "state",
+          "type": "Function",
+          "filePath": "deploy/ovh/supervision-core.mjs"
+        },
+        "direction": "upstream",
+        "impactedCount": 4,
+        "risk": "LOW",
+        "riskSharedAxes": "LOW",
+        "riskScale": {
+          "comparableAcrossKinds": true,
+          "unusedAxes": []
+        },
+        "epistemic": "exact",
+        "summary": {
+          "direct": 2,
+          "processes_affected": 0,
+          "modules_affected": 1
+        },
+        "byDepthCounts": {
+          "1": 2,
+          "2": 1,
+          "3": 1
+        },
+        "affected_processes": [],
+        "affected_modules": [
+          {
+            "name": "Ovh",
+            "hits": 4,
+            "impact": "direct"
+          }
+        ],
+        "byDepth": {
+          "1": [
+            {
+              "depth": 1,
+              "id": "Function:deploy/ovh/supervision-core.mjs:evaluateAgents",
+              "name": "evaluateAgents",
+              "filePath": "deploy/ovh/supervision-core.mjs",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "Function:deploy/ovh/supervision-core.mjs:evaluateServices",
+              "name": "evaluateServices",
+              "filePath": "deploy/ovh/supervision-core.mjs",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            }
+          ],
+          "2": [
+            {
+              "depth": 2,
+              "id": "Function:deploy/ovh/supervision-core.mjs:buildSupervisionSnapshot",
+              "name": "buildSupervisionSnapshot",
+              "filePath": "deploy/ovh/supervision-core.mjs",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            }
+          ],
+          "3": [
+            {
+              "depth": 3,
+              "id": "Function:deploy/ovh/watchdog-supervision.mjs:summarizeWatchdogChecks",
+              "name": "summarizeWatchdogChecks",
+              "filePath": "deploy/ovh/watchdog-supervision.mjs",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            }
+          ]
+        },
+        "staleness": {
+          "status": "behind",
+          "commitsBehind": 11,
+          "hint": "⚠️ Index is 11 commits behind HEAD. Run analyze tool to update."
+        }
+      }
+    },
+    {
+      "target": "worstState",
+      "impact": {
+        "target": {
+          "id": "Function:deploy/ovh/supervision-core.mjs:worstState",
+          "name": "worstState",
+          "type": "Function",
+          "filePath": "deploy/ovh/supervision-core.mjs"
+        },
+        "direction": "upstream",
+        "impactedCount": 3,
+        "risk": "LOW",
+        "riskSharedAxes": "LOW",
+        "riskScale": {
+          "comparableAcrossKinds": true,
+          "unusedAxes": []
+        },
+        "epistemic": "exact",
+        "summary": {
+          "direct": 1,
+          "processes_affected": 0,
+          "modules_affected": 1
+        },
+        "byDepthCounts": {
+          "1": 1,
+          "2": 1,
+          "3": 1
+        },
+        "affected_processes": [],
+        "affected_modules": [
+          {
+            "name": "Ovh",
+            "hits": 3,
+            "impact": "direct"
+          }
+        ],
+        "byDepth": {
+          "1": [
+            {
+              "depth": 1,
+              "id": "Function:deploy/ovh/supervision-core.mjs:buildSupervisionSnapshot",
+              "name": "buildSupervisionSnapshot",
+              "filePath": "deploy/ovh/supervision-core.mjs",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            }
+          ],
+          "2": [
+            {
+              "depth": 2,
+              "id": "Function:deploy/ovh/watchdog-supervision.mjs:summarizeWatchdogChecks",
+              "name": "summarizeWatchdogChecks",
+              "filePath": "deploy/ovh/watchdog-supervision.mjs",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            }
+          ],
+          "3": [
+            {
+              "depth": 3,
+              "id": "Function:deploy/ovh/watchdog.mjs:cycle",
+              "name": "cycle",
+              "filePath": "deploy/ovh/watchdog.mjs",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            }
+          ]
+        },
+        "staleness": {
+          "status": "behind",
+          "commitsBehind": 11,
+          "hint": "⚠️ Index is 11 commits behind HEAD. Run analyze tool to update."
+        }
+      }
+    },
+    {
+      "target": "issue",
+      "impact": {
+        "target": {
+          "id": "Function:deploy/ovh/supervision-core.mjs:issue",
+          "name": "issue",
+          "type": "Function",
+          "filePath": "deploy/ovh/supervision-core.mjs"
+        },
+        "direction": "upstream",
+        "impactedCount": 3,
+        "risk": "LOW",
+        "riskSharedAxes": "LOW",
+        "riskScale": {
+          "comparableAcrossKinds": true,
+          "unusedAxes": []
+        },
+        "epistemic": "exact",
+        "summary": {
+          "direct": 1,
+          "processes_affected": 0,
+          "modules_affected": 1
+        },
+        "byDepthCounts": {
+          "1": 1,
+          "2": 1,
+          "3": 1
+        },
+        "affected_processes": [],
+        "affected_modules": [
+          {
+            "name": "Ovh",
+            "hits": 3,
+            "impact": "direct"
+          }
+        ],
+        "byDepth": {
+          "1": [
+            {
+              "depth": 1,
+              "id": "Function:deploy/ovh/supervision-core.mjs:buildIssues",
+              "name": "buildIssues",
+              "filePath": "deploy/ovh/supervision-core.mjs",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            }
+          ],
+          "2": [
+            {
+              "depth": 2,
+              "id": "Function:deploy/ovh/supervision-core.mjs:buildSupervisionSnapshot",
+              "name": "buildSupervisionSnapshot",
+              "filePath": "deploy/ovh/supervision-core.mjs",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            }
+          ],
+          "3": [
+            {
+              "depth": 3,
+              "id": "Function:deploy/ovh/watchdog-supervision.mjs:summarizeWatchdogChecks",
+              "name": "summarizeWatchdogChecks",
+              "filePath": "deploy/ovh/watchdog-supervision.mjs",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            }
+          ]
+        },
+        "staleness": {
+          "status": "behind",
+          "commitsBehind": 11,
+          "hint": "⚠️ Index is 11 commits behind HEAD. Run analyze tool to update."
+        }
+      }
+    },
+    {
+      "target": "evaluateServices",
+      "impact": {
+        "target": {
+          "id": "Function:deploy/ovh/supervision-core.mjs:evaluateServices",
+          "name": "evaluateServices",
+          "type": "Function",
+          "filePath": "deploy/ovh/supervision-core.mjs"
+        },
+        "direction": "upstream",
+        "impactedCount": 3,
+        "risk": "LOW",
+        "riskSharedAxes": "LOW",
+        "riskScale": {
+          "comparableAcrossKinds": true,
+          "unusedAxes": []
+        },
+        "epistemic": "exact",
+        "summary": {
+          "direct": 1,
+          "processes_affected": 0,
+          "modules_affected": 1
+        },
+        "byDepthCounts": {
+          "1": 1,
+          "2": 1,
+          "3": 1
+        },
+        "affected_processes": [],
+        "affected_modules": [
+          {
+            "name": "Ovh",
+            "hits": 3,
+            "impact": "direct"
+          }
+        ],
+        "byDepth": {
+          "1": [
+            {
+              "depth": 1,
+              "id": "Function:deploy/ovh/supervision-core.mjs:buildSupervisionSnapshot",
+              "name": "buildSupervisionSnapshot",
+              "filePath": "deploy/ovh/supervision-core.mjs",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            }
+          ],
+          "2": [
+            {
+              "depth": 2,
+              "id": "Function:deploy/ovh/watchdog-supervision.mjs:summarizeWatchdogChecks",
+              "name": "summarizeWatchdogChecks",
+              "filePath": "deploy/ovh/watchdog-supervision.mjs",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            }
+          ],
+          "3": [
+            {
+              "depth": 3,
+              "id": "Function:deploy/ovh/watchdog.mjs:cycle",
+              "name": "cycle",
+              "filePath": "deploy/ovh/watchdog.mjs",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            }
+          ]
+        },
+        "staleness": {
+          "status": "behind",
+          "commitsBehind": 11,
+          "hint": "⚠️ Index is 11 commits behind HEAD. Run analyze tool to update."
+        }
+      }
+    },
+    {
+      "target": "evaluateAgents",
+      "impact": {
+        "target": {
+          "id": "Function:deploy/ovh/supervision-core.mjs:evaluateAgents",
+          "name": "evaluateAgents",
+          "type": "Function",
+          "filePath": "deploy/ovh/supervision-core.mjs"
+        },
+        "direction": "upstream",
+        "impactedCount": 3,
+        "risk": "LOW",
+        "riskSharedAxes": "LOW",
+        "riskScale": {
+          "comparableAcrossKinds": true,
+          "unusedAxes": []
+        },
+        "epistemic": "exact",
+        "summary": {
+          "direct": 1,
+          "processes_affected": 0,
+          "modules_affected": 1
+        },
+        "byDepthCounts": {
+          "1": 1,
+          "2": 1,
+          "3": 1
+        },
+        "affected_processes": [],
+        "affected_modules": [
+          {
+            "name": "Ovh",
+            "hits": 3,
+            "impact": "direct"
+          }
+        ],
+        "byDepth": {
+          "1": [
+            {
+              "depth": 1,
+              "id": "Function:deploy/ovh/supervision-core.mjs:buildSupervisionSnapshot",
+              "name": "buildSupervisionSnapshot",
+              "filePath": "deploy/ovh/supervision-core.mjs",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            }
+          ],
+          "2": [
+            {
+              "depth": 2,
+              "id": "Function:deploy/ovh/watchdog-supervision.mjs:summarizeWatchdogChecks",
+              "name": "summarizeWatchdogChecks",
+              "filePath": "deploy/ovh/watchdog-supervision.mjs",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            }
+          ],
+          "3": [
+            {
+              "depth": 3,
+              "id": "Function:deploy/ovh/watchdog.mjs:cycle",
+              "name": "cycle",
+              "filePath": "deploy/ovh/watchdog.mjs",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            }
+          ]
+        },
+        "staleness": {
+          "status": "behind",
+          "commitsBehind": 11,
+          "hint": "⚠️ Index is 11 commits behind HEAD. Run analyze tool to update."
+        }
+      }
+    },
+    {
+      "target": "evaluateProviders",
+      "impact": {
+        "target": {
+          "id": "Function:deploy/ovh/supervision-core.mjs:evaluateProviders",
+          "name": "evaluateProviders",
+          "type": "Function",
+          "filePath": "deploy/ovh/supervision-core.mjs"
+        },
+        "direction": "upstream",
+        "impactedCount": 3,
+        "risk": "LOW",
+        "riskSharedAxes": "LOW",
+        "riskScale": {
+          "comparableAcrossKinds": true,
+          "unusedAxes": []
+        },
+        "epistemic": "exact",
+        "summary": {
+          "direct": 1,
+          "processes_affected": 0,
+          "modules_affected": 1
+        },
+        "byDepthCounts": {
+          "1": 1,
+          "2": 1,
+          "3": 1
+        },
+        "affected_processes": [],
+        "affected_modules": [
+          {
+            "name": "Ovh",
+            "hits": 3,
+            "impact": "direct"
+          }
+        ],
+        "byDepth": {
+          "1": [
+            {
+              "depth": 1,
+              "id": "Function:deploy/ovh/supervision-core.mjs:buildSupervisionSnapshot",
+              "name": "buildSupervisionSnapshot",
+              "filePath": "deploy/ovh/supervision-core.mjs",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            }
+          ],
+          "2": [
+            {
+              "depth": 2,
+              "id": "Function:deploy/ovh/watchdog-supervision.mjs:summarizeWatchdogChecks",
+              "name": "summarizeWatchdogChecks",
+              "filePath": "deploy/ovh/watchdog-supervision.mjs",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            }
+          ],
+          "3": [
+            {
+              "depth": 3,
+              "id": "Function:deploy/ovh/watchdog.mjs:cycle",
+              "name": "cycle",
+              "filePath": "deploy/ovh/watchdog.mjs",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            }
+          ]
+        },
+        "staleness": {
+          "status": "behind",
+          "commitsBehind": 11,
+          "hint": "⚠️ Index is 11 commits behind HEAD. Run analyze tool to update."
+        }
+      }
+    },
+    {
+      "target": "evaluateHost",
+      "impact": {
+        "target": {
+          "id": "Function:deploy/ovh/supervision-core.mjs:evaluateHost",
+          "name": "evaluateHost",
+          "type": "Function",
+          "filePath": "deploy/ovh/supervision-core.mjs"
+        },
+        "direction": "upstream",
+        "impactedCount": 3,
+        "risk": "LOW",
+        "riskSharedAxes": "LOW",
+        "riskScale": {
+          "comparableAcrossKinds": true,
+          "unusedAxes": []
+        },
+        "epistemic": "exact",
+        "summary": {
+          "direct": 1,
+          "processes_affected": 0,
+          "modules_affected": 1
+        },
+        "byDepthCounts": {
+          "1": 1,
+          "2": 1,
+          "3": 1
+        },
+        "affected_processes": [],
+        "affected_modules": [
+          {
+            "name": "Ovh",
+            "hits": 3,
+            "impact": "direct"
+          }
+        ],
+        "byDepth": {
+          "1": [
+            {
+              "depth": 1,
+              "id": "Function:deploy/ovh/supervision-core.mjs:buildSupervisionSnapshot",
+              "name": "buildSupervisionSnapshot",
+              "filePath": "deploy/ovh/supervision-core.mjs",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            }
+          ],
+          "2": [
+            {
+              "depth": 2,
+              "id": "Function:deploy/ovh/watchdog-supervision.mjs:summarizeWatchdogChecks",
+              "name": "summarizeWatchdogChecks",
+              "filePath": "deploy/ovh/watchdog-supervision.mjs",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            }
+          ],
+          "3": [
+            {
+              "depth": 3,
+              "id": "Function:deploy/ovh/watchdog.mjs:cycle",
+              "name": "cycle",
+              "filePath": "deploy/ovh/watchdog.mjs",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            }
+          ]
+        },
+        "staleness": {
+          "status": "behind",
+          "commitsBehind": 11,
+          "hint": "⚠️ Index is 11 commits behind HEAD. Run analyze tool to update."
+        }
+      }
+    },
+    {
+      "target": "evaluateBackups",
+      "impact": {
+        "target": {
+          "id": "Function:deploy/ovh/supervision-core.mjs:evaluateBackups",
+          "name": "evaluateBackups",
+          "type": "Function",
+          "filePath": "deploy/ovh/supervision-core.mjs"
+        },
+        "direction": "upstream",
+        "impactedCount": 3,
+        "risk": "LOW",
+        "riskSharedAxes": "LOW",
+        "riskScale": {
+          "comparableAcrossKinds": true,
+          "unusedAxes": []
+        },
+        "epistemic": "exact",
+        "summary": {
+          "direct": 1,
+          "processes_affected": 0,
+          "modules_affected": 1
+        },
+        "byDepthCounts": {
+          "1": 1,
+          "2": 1,
+          "3": 1
+        },
+        "affected_processes": [],
+        "affected_modules": [
+          {
+            "name": "Ovh",
+            "hits": 3,
+            "impact": "direct"
+          }
+        ],
+        "byDepth": {
+          "1": [
+            {
+              "depth": 1,
+              "id": "Function:deploy/ovh/supervision-core.mjs:buildSupervisionSnapshot",
+              "name": "buildSupervisionSnapshot",
+              "filePath": "deploy/ovh/supervision-core.mjs",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            }
+          ],
+          "2": [
+            {
+              "depth": 2,
+              "id": "Function:deploy/ovh/watchdog-supervision.mjs:summarizeWatchdogChecks",
+              "name": "summarizeWatchdogChecks",
+              "filePath": "deploy/ovh/watchdog-supervision.mjs",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            }
+          ],
+          "3": [
+            {
+              "depth": 3,
+              "id": "Function:deploy/ovh/watchdog.mjs:cycle",
+              "name": "cycle",
+              "filePath": "deploy/ovh/watchdog.mjs",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            }
+          ]
+        },
+        "staleness": {
+          "status": "behind",
+          "commitsBehind": 11,
+          "hint": "⚠️ Index is 11 commits behind HEAD. Run analyze tool to update."
+        }
+      }
+    },
+    {
+      "target": "evaluateDependencies",
+      "impact": {
+        "target": {
+          "id": "Function:deploy/ovh/supervision-core.mjs:evaluateDependencies",
+          "name": "evaluateDependencies",
+          "type": "Function",
+          "filePath": "deploy/ovh/supervision-core.mjs"
+        },
+        "direction": "upstream",
+        "impactedCount": 3,
+        "risk": "LOW",
+        "riskSharedAxes": "LOW",
+        "riskScale": {
+          "comparableAcrossKinds": true,
+          "unusedAxes": []
+        },
+        "epistemic": "exact",
+        "summary": {
+          "direct": 1,
+          "processes_affected": 0,
+          "modules_affected": 1
+        },
+        "byDepthCounts": {
+          "1": 1,
+          "2": 1,
+          "3": 1
+        },
+        "affected_processes": [],
+        "affected_modules": [
+          {
+            "name": "Ovh",
+            "hits": 3,
+            "impact": "direct"
+          }
+        ],
+        "byDepth": {
+          "1": [
+            {
+              "depth": 1,
+              "id": "Function:deploy/ovh/supervision-core.mjs:buildSupervisionSnapshot",
+              "name": "buildSupervisionSnapshot",
+              "filePath": "deploy/ovh/supervision-core.mjs",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            }
+          ],
+          "2": [
+            {
+              "depth": 2,
+              "id": "Function:deploy/ovh/watchdog-supervision.mjs:summarizeWatchdogChecks",
+              "name": "summarizeWatchdogChecks",
+              "filePath": "deploy/ovh/watchdog-supervision.mjs",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            }
+          ],
+          "3": [
+            {
+              "depth": 3,
+              "id": "Function:deploy/ovh/watchdog.mjs:cycle",
+              "name": "cycle",
+              "filePath": "deploy/ovh/watchdog.mjs",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            }
+          ]
+        },
+        "staleness": {
+          "status": "behind",
+          "commitsBehind": 11,
+          "hint": "⚠️ Index is 11 commits behind HEAD. Run analyze tool to update."
+        }
+      }
+    },
+    {
+      "target": "buildIssues",
+      "impact": {
+        "target": {
+          "id": "Function:deploy/ovh/supervision-core.mjs:buildIssues",
+          "name": "buildIssues",
+          "type": "Function",
+          "filePath": "deploy/ovh/supervision-core.mjs"
+        },
+        "direction": "upstream",
+        "impactedCount": 3,
+        "risk": "LOW",
+        "riskSharedAxes": "LOW",
+        "riskScale": {
+          "comparableAcrossKinds": true,
+          "unusedAxes": []
+        },
+        "epistemic": "exact",
+        "summary": {
+          "direct": 1,
+          "processes_affected": 0,
+          "modules_affected": 1
+        },
+        "byDepthCounts": {
+          "1": 1,
+          "2": 1,
+          "3": 1
+        },
+        "affected_processes": [],
+        "affected_modules": [
+          {
+            "name": "Ovh",
+            "hits": 3,
+            "impact": "direct"
+          }
+        ],
+        "byDepth": {
+          "1": [
+            {
+              "depth": 1,
+              "id": "Function:deploy/ovh/supervision-core.mjs:buildSupervisionSnapshot",
+              "name": "buildSupervisionSnapshot",
+              "filePath": "deploy/ovh/supervision-core.mjs",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            }
+          ],
+          "2": [
+            {
+              "depth": 2,
+              "id": "Function:deploy/ovh/watchdog-supervision.mjs:summarizeWatchdogChecks",
+              "name": "summarizeWatchdogChecks",
+              "filePath": "deploy/ovh/watchdog-supervision.mjs",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            }
+          ],
+          "3": [
+            {
+              "depth": 3,
+              "id": "Function:deploy/ovh/watchdog.mjs:cycle",
+              "name": "cycle",
+              "filePath": "deploy/ovh/watchdog.mjs",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            }
+          ]
+        },
+        "staleness": {
+          "status": "behind",
+          "commitsBehind": 11,
+          "hint": "⚠️ Index is 11 commits behind HEAD. Run analyze tool to update."
+        }
+      }
+    },
+    {
+      "target": "retryPlan",
+      "impact": {
+        "target": {
+          "id": "Function:deploy/ovh/supervision-core.mjs:retryPlan",
+          "name": "retryPlan",
+          "type": "Function",
+          "filePath": "deploy/ovh/supervision-core.mjs"
+        },
+        "direction": "upstream",
+        "impactedCount": 3,
+        "risk": "LOW",
+        "riskSharedAxes": "LOW",
+        "riskScale": {
+          "comparableAcrossKinds": true,
+          "unusedAxes": []
+        },
+        "epistemic": "exact",
+        "summary": {
+          "direct": 1,
+          "processes_affected": 0,
+          "modules_affected": 1
+        },
+        "byDepthCounts": {
+          "1": 1,
+          "2": 1,
+          "3": 1
+        },
+        "affected_processes": [],
+        "affected_modules": [
+          {
+            "name": "Ovh",
+            "hits": 3,
+            "impact": "direct"
+          }
+        ],
+        "byDepth": {
+          "1": [
+            {
+              "depth": 1,
+              "id": "Function:deploy/ovh/supervision-core.mjs:buildSupervisionSnapshot",
+              "name": "buildSupervisionSnapshot",
+              "filePath": "deploy/ovh/supervision-core.mjs",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            }
+          ],
+          "2": [
+            {
+              "depth": 2,
+              "id": "Function:deploy/ovh/watchdog-supervision.mjs:summarizeWatchdogChecks",
+              "name": "summarizeWatchdogChecks",
+              "filePath": "deploy/ovh/watchdog-supervision.mjs",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            }
+          ],
+          "3": [
+            {
+              "depth": 3,
+              "id": "Function:deploy/ovh/watchdog.mjs:cycle",
+              "name": "cycle",
+              "filePath": "deploy/ovh/watchdog.mjs",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            }
+          ]
+        },
+        "staleness": {
+          "status": "behind",
+          "commitsBehind": 11,
+          "hint": "⚠️ Index is 11 commits behind HEAD. Run analyze tool to update."
+        }
+      }
+    },
+    {
+      "target": "buildSupervisionSnapshot",
+      "impact": {
+        "target": {
+          "id": "Function:deploy/ovh/supervision-core.mjs:buildSupervisionSnapshot",
+          "name": "buildSupervisionSnapshot",
+          "type": "Function",
+          "filePath": "deploy/ovh/supervision-core.mjs"
+        },
+        "direction": "upstream",
+        "impactedCount": 3,
+        "risk": "LOW",
+        "riskSharedAxes": "LOW",
+        "riskScale": {
+          "comparableAcrossKinds": true,
+          "unusedAxes": []
+        },
+        "epistemic": "exact",
+        "summary": {
+          "direct": 1,
+          "processes_affected": 0,
+          "modules_affected": 1
+        },
+        "byDepthCounts": {
+          "1": 1,
+          "2": 1,
+          "3": 1
+        },
+        "affected_processes": [],
+        "affected_modules": [
+          {
+            "name": "Ovh",
+            "hits": 2,
+            "impact": "direct"
+          }
+        ],
+        "byDepth": {
+          "1": [
+            {
+              "depth": 1,
+              "id": "Function:deploy/ovh/watchdog-supervision.mjs:summarizeWatchdogChecks",
+              "name": "summarizeWatchdogChecks",
+              "filePath": "deploy/ovh/watchdog-supervision.mjs",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            }
+          ],
+          "2": [
+            {
+              "depth": 2,
+              "id": "Function:deploy/ovh/watchdog.mjs:cycle",
+              "name": "cycle",
+              "filePath": "deploy/ovh/watchdog.mjs",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            }
+          ],
+          "3": [
+            {
+              "depth": 3,
+              "id": "File:deploy/ovh/watchdog.mjs",
+              "name": "watchdog.mjs",
+              "filePath": "deploy/ovh/watchdog.mjs",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": []
+            }
+          ]
+        },
+        "staleness": {
+          "status": "behind",
+          "commitsBehind": 11,
+          "hint": "⚠️ Index is 11 commits behind HEAD. Run analyze tool to update."
+        }
+      }
+    },
+    {
+      "target": "transitionAlerts",
+      "impact": {
+        "target": {
+          "id": "Function:deploy/ovh/supervision-core.mjs:transitionAlerts",
+          "name": "transitionAlerts",
+          "type": "Function",
+          "filePath": "deploy/ovh/supervision-core.mjs"
+        },
+        "direction": "upstream",
+        "impactedCount": 0,
+        "risk": "UNKNOWN",
+        "riskSharedAxes": "UNKNOWN",
+        "riskScale": {
+          "comparableAcrossKinds": true,
+          "unusedAxes": []
+        },
+        "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe.",
+        "epistemic": "exact",
+        "summary": {
+          "direct": 0,
+          "processes_affected": 0,
+          "modules_affected": 0
+        },
+        "byDepthCounts": {},
+        "affected_processes": [],
+        "affected_modules": [],
+        "byDepth": {},
+        "staleness": {
+          "status": "behind",
+          "commitsBehind": 11,
+          "hint": "⚠️ Index is 11 commits behind HEAD. Run analyze tool to update."
+        }
+      }
+    },
+    {
+      "target": "notifyAlerts",
+      "impact": {
+        "target": {
+          "id": "Function:deploy/ovh/supervision-core.mjs:notifyAlerts",
+          "name": "notifyAlerts",
+          "type": "Function",
+          "filePath": "deploy/ovh/supervision-core.mjs"
+        },
+        "direction": "upstream",
+        "impactedCount": 0,
+        "risk": "UNKNOWN",
+        "riskSharedAxes": "UNKNOWN",
+        "riskScale": {
+          "comparableAcrossKinds": true,
+          "unusedAxes": []
+        },
+        "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe.",
+        "epistemic": "exact",
+        "summary": {
+          "direct": 0,
+          "processes_affected": 0,
+          "modules_affected": 0
+        },
+        "byDepthCounts": {},
+        "affected_processes": [],
+        "affected_modules": [],
+        "byDepth": {},
+        "staleness": {
+          "status": "behind",
+          "commitsBehind": 11,
+          "hint": "⚠️ Index is 11 commits behind HEAD. Run analyze tool to update."
+        }
+      }
+    },
+    {
+      "target": "executeNonFinancialRecovery",
+      "impact": {
+        "target": {
+          "id": "Function:deploy/ovh/supervision-core.mjs:executeNonFinancialRecovery",
+          "name": "executeNonFinancialRecovery",
+          "type": "Function",
+          "filePath": "deploy/ovh/supervision-core.mjs"
+        },
+        "direction": "upstream",
+        "impactedCount": 0,
+        "risk": "UNKNOWN",
+        "riskSharedAxes": "UNKNOWN",
+        "riskScale": {
+          "comparableAcrossKinds": true,
+          "unusedAxes": []
+        },
+        "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe.",
+        "epistemic": "exact",
+        "summary": {
+          "direct": 0,
+          "processes_affected": 0,
+          "modules_affected": 0
+        },
+        "byDepthCounts": {},
+        "affected_processes": [],
+        "affected_modules": [],
+        "byDepth": {},
+        "staleness": {
+          "status": "behind",
+          "commitsBehind": 11,
+          "hint": "⚠️ Index is 11 commits behind HEAD. Run analyze tool to update."
+        }
+      }
+    },
+    {
+      "target": "availabilityReport",
+      "impact": {
+        "target": {
+          "id": "Function:deploy/ovh/supervision-core.mjs:availabilityReport",
+          "name": "availabilityReport",
+          "type": "Function",
+          "filePath": "deploy/ovh/supervision-core.mjs"
+        },
+        "direction": "upstream",
+        "impactedCount": 0,
+        "risk": "UNKNOWN",
+        "riskSharedAxes": "UNKNOWN",
+        "riskScale": {
+          "comparableAcrossKinds": true,
+          "unusedAxes": []
+        },
+        "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe.",
+        "epistemic": "exact",
+        "summary": {
+          "direct": 0,
+          "processes_affected": 0,
+          "modules_affected": 0
+        },
+        "byDepthCounts": {},
+        "affected_processes": [],
+        "affected_modules": [],
+        "byDepth": {},
+        "staleness": {
+          "status": "behind",
+          "commitsBehind": 11,
+          "hint": "⚠️ Index is 11 commits behind HEAD. Run analyze tool to update."
+        }
+      }
+    },
+    {
+      "target": "structuredLog",
+      "impact": {
+        "target": {
+          "id": "Function:deploy/ovh/supervision-core.mjs:structuredLog",
+          "name": "structuredLog",
+          "type": "Function",
+          "filePath": "deploy/ovh/supervision-core.mjs"
+        },
+        "direction": "upstream",
+        "impactedCount": 0,
+        "risk": "UNKNOWN",
+        "riskSharedAxes": "UNKNOWN",
+        "riskScale": {
+          "comparableAcrossKinds": true,
+          "unusedAxes": []
+        },
+        "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe.",
+        "epistemic": "exact",
+        "summary": {
+          "direct": 0,
+          "processes_affected": 0,
+          "modules_affected": 0
+        },
+        "byDepthCounts": {},
+        "affected_processes": [],
+        "affected_modules": [],
+        "byDepth": {},
+        "staleness": {
+          "status": "behind",
+          "commitsBehind": 11,
+          "hint": "⚠️ Index is 11 commits behind HEAD. Run analyze tool to update."
+        }
+      }
+    }
+  ]
+}

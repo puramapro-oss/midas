@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server';
 import Stripe from 'stripe';
 import { getStripe, getAdminSupabase } from '@/lib/stripe/helpers';
+import { isMidasStripeObject } from '@/lib/stripe/event-scope';
+import { isSupportedStripeEvent, withStripeWebhookClaim } from '@/lib/stripe/webhook-ledger';
 import {
   handleCheckoutCompleted,
   handleInvoicePaid,
@@ -8,9 +10,7 @@ import {
   handleChargeRefunded,
 } from './handlers-payment';
 import {
-  handleSubscriptionCreated,
-  handleSubscriptionUpdated,
-  handleSubscriptionDeleted,
+  handleSubscriptionEvent,
 } from './handlers-subscription';
 import {
   handleAccountUpdated,
@@ -34,7 +34,6 @@ export async function POST(request: Request) {
     }
 
     const stripe = getStripe();
-    const adminSupabase = getAdminSupabase();
     let event: Stripe.Event;
 
     try {
@@ -43,7 +42,11 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Signature invalide' }, { status: 400 });
     }
 
-    switch (event.type) {
+    if (!isMidasStripeObject(event.data.object)) return NextResponse.json({ received: true });
+    if (!isSupportedStripeEvent(event.type)) return NextResponse.json({ received: true });
+    const adminSupabase = getAdminSupabase();
+    const outcome = await withStripeWebhookClaim(event, rawBody, adminSupabase, async () => {
+      switch (event.type) {
       case 'checkout.session.completed': {
         const session = event.data.object as Stripe.Checkout.Session;
         await handleCheckoutCompleted(session, stripe, adminSupabase);
@@ -62,21 +65,11 @@ export async function POST(request: Request) {
         break;
       }
 
-      case 'customer.subscription.created': {
-        const subscription = event.data.object as Stripe.Subscription;
-        await handleSubscriptionCreated(subscription, adminSupabase);
-        break;
-      }
-
-      case 'customer.subscription.updated': {
-        const subscription = event.data.object as Stripe.Subscription;
-        await handleSubscriptionUpdated(subscription, adminSupabase);
-        break;
-      }
-
+      case 'customer.subscription.created':
+      case 'customer.subscription.updated':
       case 'customer.subscription.deleted': {
         const subscription = event.data.object as Stripe.Subscription;
-        await handleSubscriptionDeleted(subscription, adminSupabase);
+        await handleSubscriptionEvent(subscription, stripe, adminSupabase);
         break;
       }
 
@@ -111,11 +104,11 @@ export async function POST(request: Request) {
         await handlePayoutEvent(event, adminSupabase);
         break;
       }
-    }
+      }
+    });
 
-    return NextResponse.json({ received: true });
-  } catch (error) {
-    const message = error instanceof Error ? error.message : 'Erreur interne';
-    return NextResponse.json({ error: message }, { status: 500 });
+    return NextResponse.json({ received: true, ...(outcome === 'duplicate' ? { duplicate: true } : {}) });
+  } catch {
+    return NextResponse.json({ error: 'Erreur interne' }, { status: 500 });
   }
 }

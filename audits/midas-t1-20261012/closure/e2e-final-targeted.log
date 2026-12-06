@@ -1,0 +1,19 @@
+
+Running 12 tests using 1 worker
+
+  ✓   1 [Desktop Chrome] › e2e/local-closure.spec.ts:5:5 › callback without code redirects to the missing-code login error (24ms)
+  ✓   2 [Desktop Chrome] › e2e/local-closure.spec.ts:20:7 › legal redirect /mentions-legales preserves its accepted destination (3ms)
+  ✓   3 [Desktop Chrome] › e2e/local-closure.spec.ts:20:7 › legal redirect /politique-confidentialite preserves its accepted destination (3ms)
+  ✓   4 [Desktop Chrome] › e2e/local-closure.spec.ts:20:7 › legal redirect /cgv preserves its accepted destination (4ms)
+  ✓   5 [Desktop Chrome] › e2e/local-closure.spec.ts:20:7 › legal redirect /cgu preserves its accepted destination (2ms)
+  ✓   6 [Desktop Chrome] › e2e/v3-features.spec.ts:168:7 › V3 Features — No Console Errors › Landing has no critical console errors (2.3s)
+  ✓   7 [iPhone 14] › e2e/local-closure.spec.ts:5:5 › callback without code redirects to the missing-code login error (13ms)
+  ✓   8 [iPhone 14] › e2e/local-closure.spec.ts:20:7 › legal redirect /mentions-legales preserves its accepted destination (2ms)
+  ✓   9 [iPhone 14] › e2e/local-closure.spec.ts:20:7 › legal redirect /politique-confidentialite preserves its accepted destination (2ms)
+  ✓  10 [iPhone 14] › e2e/local-closure.spec.ts:20:7 › legal redirect /cgv preserves its accepted destination (4ms)
+  ✓  11 [iPhone 14] › e2e/local-closure.spec.ts:20:7 › legal redirect /cgu preserves its accepted destination (2ms)
+  ✓  12 [iPhone 14] › e2e/v3-features.spec.ts:168:7 › V3 Features — No Console Errors › Landing has no critical console errors (2.7s)
+
+  12 passed (6.5s)
+
+STDERR

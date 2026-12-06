@@ -1,0 +1,13 @@
+{
+  "checked_at": "2026-10-27T19:17:47.968622+00:00",
+  "identity": "MT5_DEMO_VERIFIED_DISTINCT",
+  "status": "BLOCKED",
+  "account_currency": "EUR",
+  "candidate_required_currency": "USD",
+  "reason": "METAAPI_RISK_CURRENCY_UNSUPPORTED",
+  "provider_requests": 1,
+  "orders_sent": 0,
+  "writes": 0,
+  "real_account_requests": 0,
+  "guards": "false/A/DENIED; global halt true"
+}

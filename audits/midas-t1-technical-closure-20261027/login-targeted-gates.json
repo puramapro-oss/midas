@@ -1,0 +1,44 @@
+{
+  "checked_at": "2026-10-27T20:46:25.383476+00:00",
+  "node": "v26.0.0",
+  "checks": [
+    {
+      "name": "vitest",
+      "command": [
+        "./node_modules/.bin/vitest",
+        "run",
+        "src/app/login/page.test.tsx"
+      ],
+      "exit_code": 0,
+      "status": "PASS",
+      "log": "login-final-vitest.log"
+    },
+    {
+      "name": "typescript",
+      "command": [
+        "./node_modules/.bin/tsc",
+        "--noEmit",
+        "--incremental",
+        "false"
+      ],
+      "exit_code": 0,
+      "status": "PASS",
+      "log": "login-final-typescript.log"
+    },
+    {
+      "name": "eslint",
+      "command": [
+        "./node_modules/.bin/eslint",
+        "src/app/login/page.tsx",
+        "src/app/login/page.test.tsx"
+      ],
+      "exit_code": 0,
+      "status": "PASS",
+      "log": "login-final-eslint.log"
+    }
+  ],
+  "source_hashes": {
+    "src/app/login/page.tsx": "05a61b7c1420b92f11f7169accf7ab295d1d24458a779366b90b1296760a56bf",
+    "src/app/login/page.test.tsx": "063f924bf864189670ba80741135aa5055f79c4815671c96e50167bfd3f889da"
+  }
+}

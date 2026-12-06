@@ -1,0 +1,7 @@
+src/lib/trading/backtest-engine.test.ts(170,13): error TS18047: 'result.summary.win_rate' is possibly 'null'.
+src/lib/trading/backtest-engine.test.ts(171,13): error TS18047: 'result.summary.win_rate' is possibly 'null'.
+src/lib/trading/backtest-engine.ts(134,5): error TS2739: Type '{ total_trades: number; winning_trades: number; losing_trades: number; win_rate: number; total_pnl: number; total_pnl_pct: number; max_drawdown: number; max_drawdown_pct: number; sharpe_ratio: number; ... 11 more ...; recovery_factor: number; }' is missing the following properties from type 'BacktestSummary': breakeven_trades, annualized_return_pct, metric_basis, metric_warnings
+src/lib/trading/backtest-stats.test.ts(92,13): error TS18047: 'summary.win_rate' is possibly 'null'.
+src/lib/trading/backtest-stats.test.ts(93,13): error TS18047: 'summary.win_rate' is possibly 'null'.
+src/lib/trading/backtest-stats.test.ts(95,22): error TS18047: 'summary.win_rate' is possibly 'null'.
+src/lib/trading/backtest-stats.ts(65,3): error TS2739: Type '{ total_trades: number; winning_trades: number; losing_trades: number; win_rate: number; total_pnl: number; total_pnl_pct: number; max_drawdown: number; max_drawdown_pct: number; sharpe_ratio: number; ... 11 more ...; recovery_factor: number; }' is missing the following properties from type 'BacktestSummary': breakeven_trades, annualized_return_pct, metric_basis, metric_warnings

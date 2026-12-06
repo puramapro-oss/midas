@@ -1,0 +1,17 @@
+{
+  "at": "2026-10-12T19:02:54.744934+00:00",
+  "t1Head": "f6da3a2ca4dc43725530d808eca72c1a40ec223f",
+  "t1Status": "",
+  "productDeltaFromExecutedBase": "",
+  "renderInputsIdenticalTo8773973": true,
+  "sourceModules": 49,
+  "patchedInputs": {
+    "src/components/layout/BottomNav.tsx": "e40f64927a448e7a64022e6b1c5735728a9a7abd89cc6c6c427955dfc1f20ae5",
+    "src/app/dashboard/paper/PaperOpenForm.tsx": "dcf46630387fea441e9006d45f847ceaf9cab4029dda285b4c24fedb66895cba"
+  },
+  "patchSha256": "39eb926b9bf8f99dbb4adb9be70e528e327b64020a7a53b53ae6c0018078c1b6",
+  "browserStateFiles": [],
+  "serverPid": 43225,
+  "listen": "127.0.0.1:4717",
+  "browserControl": "CUA native Safari only; waiting for user to select local fixture window"
+}

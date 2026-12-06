@@ -1,0 +1,132 @@
+{
+  "recordedAt": "2026-10-20T20:41:25.817863+00:00",
+  "t1": "2f604d31cf6039a602da022ebc089adb30e04082",
+  "ownerHead": "6a344f7975d45bba593c211232b2918d21f44c0f",
+  "ownerProduct": "c20377588963bfc31d8891913b07ded30f58e7b3",
+  "priorConsumedOwner": "30abb26a0514a468de24a7c7605b3c75abbdc246",
+  "ownerWorktreeClean": true,
+  "claimStatus": "DONE_LOCAL",
+  "claimNamesOlderCommit": true,
+  "releaseAuthority": "FINAL16-HANDOFF.md and current BATON at exact ownerHead",
+  "ownerReportedTests": {
+    "passed": 37,
+    "failed": 0,
+    "reexecuted": false
+  },
+  "delta": [
+    {
+      "path": "BATON.md",
+      "ownerTargetSha256": "d4a609c4417c6b9687540c45e596adc186a48b9faf6089395ab022697049299d",
+      "priorOwnerSha256": "048f523b7d100dad7bf03871e6e51a3fa8384b4ed3b0a16cdf86a0b5fb443b27",
+      "t1SourceSha256": "8b3e1739c751faf6b24a89d068b595a103ab8e4cdc75bfc73c4123fa5811392a",
+      "classification": "coordination_docs",
+      "applyAutomatically": false
+    },
+    {
+      "path": "audits/midas-t06-supervision-20261020/FINAL16-HANDOFF.md",
+      "ownerTargetSha256": "4269879f4ca448d7978ad73c22c728cace5c3a6f7d7fb19bca67e0ccf20cd6ef",
+      "priorOwnerSha256": null,
+      "t1SourceSha256": null,
+      "classification": "coordination_docs",
+      "applyAutomatically": false
+    },
+    {
+      "path": "audits/midas-t06-supervision-20261020/HANDOFF-T1-V2.md",
+      "ownerTargetSha256": "802ef9f211cc774c8c384f61bb21c8708d4b415270eed117d6a5466980927b26",
+      "priorOwnerSha256": null,
+      "t1SourceSha256": null,
+      "classification": "coordination_docs",
+      "applyAutomatically": false
+    },
+    {
+      "path": "audits/midas-t06-supervision-20261020/REPORT.md",
+      "ownerTargetSha256": "feafbad5133453b82593be71dbff1f58c1f1ca39194cb61921f9b2e39801fbff",
+      "priorOwnerSha256": "e5722173d2139e1de2040711a5195c35c4be7e998292f2b4701a704753e492cb",
+      "t1SourceSha256": null,
+      "classification": "coordination_docs",
+      "applyAutomatically": false
+    },
+    {
+      "path": "audits/midas-t06-supervision-20261020/T1-INTERFACE.md",
+      "ownerTargetSha256": "c426fbcc738a283e71d91da3f30bd90517dd6d82f2171362fd031cd81df9b5d2",
+      "priorOwnerSha256": null,
+      "t1SourceSha256": null,
+      "classification": "coordination_docs",
+      "applyAutomatically": false
+    },
+    {
+      "path": "deploy/ovh/SUPERVISION-RUNBOOK.md",
+      "ownerTargetSha256": "057f79b5a1556e6da8256e5627f86ac3f55b28604a199b257c406a31b5f36caf",
+      "priorOwnerSha256": "69eafded9456f2223823bc14e430f5361f1c619eb241f6da9957f14f0136e149",
+      "t1SourceSha256": null,
+      "classification": "coordination_docs",
+      "applyAutomatically": false
+    },
+    {
+      "path": "deploy/ovh/supervision-core.mjs",
+      "ownerTargetSha256": "3479344258b1f039f8b69d2e6b0b44423d4c14e9dcff3b324e57c2854217d6bc",
+      "priorOwnerSha256": "de17ae1d155efe55531d18ae0ef2365abad1a12a5b62ba122cf88e845d84e7b7",
+      "t1SourceSha256": "de17ae1d155efe55531d18ae0ef2365abad1a12a5b62ba122cf88e845d84e7b7",
+      "classification": "minimal_core_or_contract",
+      "applyAutomatically": false
+    },
+    {
+      "path": "deploy/ovh/supervision-core.test.mjs",
+      "ownerTargetSha256": "a2dbf4c4bc281346db6507a1d572b6d9e7291925f5e681343b99dc77c2b8177a",
+      "priorOwnerSha256": "a7d85c1b29e25ee77a84ac11f89987efa4ed0a9dbac67eb906c0ae7605052f0d",
+      "t1SourceSha256": "a7d85c1b29e25ee77a84ac11f89987efa4ed0a9dbac67eb906c0ae7605052f0d",
+      "classification": "owner_test",
+      "applyAutomatically": false
+    },
+    {
+      "path": "deploy/ovh/supervision-evaluators.mjs",
+      "ownerTargetSha256": "0d31160c964f482effa42ab8e089dbe16d3ce14f2623983b537f2d25a81b7baf",
+      "priorOwnerSha256": null,
+      "t1SourceSha256": null,
+      "classification": "minimal_core_or_contract",
+      "applyAutomatically": false
+    },
+    {
+      "path": "deploy/ovh/supervision-load.test.mjs",
+      "ownerTargetSha256": "edea9e83656ca2960c5c4f300db99392f4e44df235f74b7410133b1b6afb1f34",
+      "priorOwnerSha256": "f48a7c4c0149f0876c07421b5cf7e99401a9558387b0fc8a52bb262ab585d53e",
+      "t1SourceSha256": null,
+      "classification": "owner_test",
+      "applyAutomatically": false
+    },
+    {
+      "path": "deploy/ovh/supervision-runtime.test.mjs",
+      "ownerTargetSha256": "f4b956a3fe7732913dd787e4bbe1a66bf2f79a8be67920f32c9eb1118fcbd442",
+      "priorOwnerSha256": "de76818c3b28e3f58e3248c97478c51dc6bd499b8ee229ad585fd9387ffc46d9",
+      "t1SourceSha256": null,
+      "classification": "owner_test",
+      "applyAutomatically": false
+    },
+    {
+      "path": "deploy/ovh/supervision-state.example.json",
+      "ownerTargetSha256": "162d7fee9684ab41f672bb5ce2da769c6a78ba2af005d90056ca4ee17692ff28",
+      "priorOwnerSha256": null,
+      "t1SourceSha256": null,
+      "classification": "minimal_core_or_contract",
+      "applyAutomatically": false
+    },
+    {
+      "path": "deploy/ovh/supervision-state.schema.json",
+      "ownerTargetSha256": "d37531dfdb2680a975527ee9f80b22a54805c73343ee4ed305b93ccab444c3d0",
+      "priorOwnerSha256": null,
+      "t1SourceSha256": null,
+      "classification": "minimal_core_or_contract",
+      "applyAutomatically": false
+    },
+    {
+      "path": "task_plan.md",
+      "ownerTargetSha256": "5816296e22464bb9a35e2afaba55e6d3e4d93cefdfce687279a69add5d9ea7f7",
+      "priorOwnerSha256": "5e2c5534f67c395711905cab671819b4f73e5c8417b0a7c7c2cd8838604c381f",
+      "t1SourceSha256": "aaa18990f454011e2bff90012b2e1f7fa172d9e5f97c0f77dd2c7a4408efad36",
+      "classification": "coordination_docs",
+      "applyAutomatically": false
+    }
+  ],
+  "requiredT1PackagingAddition": "COPY source deploy/ovh/supervision-evaluators.mjs to /app/supervision-evaluators.mjs beside supervision-core.mjs",
+  "newRuntimeOrSchedulerRequired": false
+}

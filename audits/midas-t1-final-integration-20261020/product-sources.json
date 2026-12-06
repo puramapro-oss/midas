@@ -1,0 +1,163 @@
+{
+  "base": "2f604d31cf6039a602da022ebc089adb30e04082",
+  "files": [
+    {
+      "path": "Dockerfile",
+      "sha256": "ed9eb4384a309d37a66c4cbfa79f50a3e00a5fa3693854bc22eee5266b8e56a8"
+    },
+    {
+      "path": "deploy/ovh/supervision-core.mjs",
+      "sha256": "3479344258b1f039f8b69d2e6b0b44423d4c14e9dcff3b324e57c2854217d6bc"
+    },
+    {
+      "path": "deploy/ovh/supervision-core.test.mjs",
+      "sha256": "a2dbf4c4bc281346db6507a1d572b6d9e7291925f5e681343b99dc77c2b8177a"
+    },
+    {
+      "path": "deploy/ovh/supervision-evaluators.mjs",
+      "sha256": "0d31160c964f482effa42ab8e089dbe16d3ce14f2623983b537f2d25a81b7baf"
+    },
+    {
+      "path": "deploy/ovh/supervision-state.example.json",
+      "sha256": "162d7fee9684ab41f672bb5ce2da769c6a78ba2af005d90056ca4ee17692ff28"
+    },
+    {
+      "path": "deploy/ovh/supervision-state.schema.json",
+      "sha256": "d37531dfdb2680a975527ee9f80b22a54805c73343ee4ed305b93ccab444c3d0"
+    },
+    {
+      "path": "src/app/api/internal/stripe-fulfillment/route.ts",
+      "sha256": "fa7d4ad9a27979113ffd173945edc1719e5782b342fc9b436feb513cdafdd0a9"
+    },
+    {
+      "path": "src/app/api/stripe/checkout/availability.test.tsx",
+      "sha256": "ecaa08c98e572302a5574b27bd9bf48647f7fd6ad14c8f20b2b0ac97e2c18f64"
+    },
+    {
+      "path": "src/app/api/stripe/checkout/route.ts",
+      "sha256": "a08cad7c441796b1cd53c6d337b690fe1f7a226eba4a200962bfae72de193cfe"
+    },
+    {
+      "path": "src/app/api/stripe/webhook/connect-persistence.test.ts",
+      "sha256": "1154b060c3c4a7274daf1ddeb5d2eb01bef1a820538e210322549b05ffd405d7"
+    },
+    {
+      "path": "src/app/api/stripe/webhook/handlers-connect.ts",
+      "sha256": "6b212af8729582f65560f390fff8bd6d0a0cab330c607fdc82871a3986e3240b"
+    },
+    {
+      "path": "src/app/api/stripe/webhook/handlers-payment.ts",
+      "sha256": "cec12635df30ef4f40424d6f2fe3ce8cf6d1fd83f5aa7db04e8b42fc943f1099"
+    },
+    {
+      "path": "src/app/api/stripe/webhook/payment-persistence.test.ts",
+      "sha256": "d1d35f37ff96e1f608798d459fded01015e9f4c37c6876902542cc91be0e0d22"
+    },
+    {
+      "path": "src/app/api/stripe/webhook/route.ts",
+      "sha256": "95a0ce2cd4e7ad6182a6d32d51dfcba3e3f62d311e6b78661a4b6964fa73d4a5"
+    },
+    {
+      "path": "src/app/subscribe/SubscribeClient.test.tsx",
+      "sha256": "e6fa0916e3ddfbb39e14f78d0c100b7b20904d72e33f5fe80325ec846f2bdb98"
+    },
+    {
+      "path": "src/app/subscribe/SubscribeClient.tsx",
+      "sha256": "985dbdb0432d4282144870badc8e0d8337e1d1b58dfc11762cbe1a98a27d9604"
+    },
+    {
+      "path": "src/app/subscribe/page.tsx",
+      "sha256": "6cf8fe405bdc34607b60d2e480d4f35b41dffd6e1ab1fc17cf5a88e7ca8aad9d"
+    },
+    {
+      "path": "src/components/landing/Pricing.tsx",
+      "sha256": "16e505382e512d781f728e86b0883ab78fbcf43a8faf8b64d6dcca26a8e7ab34"
+    },
+    {
+      "path": "src/components/shared/UpgradePrompt.tsx",
+      "sha256": "c71fafc2b5a4d218dd4f23f8be311dd3f6cedc7ddb09f1a2e1ea2bbf727c2aaa"
+    },
+    {
+      "path": "src/lib/intelligence/world/README.md",
+      "sha256": "c5259008c6d3d85be666dd995f20bc66811d2985c0d923652ccdd8ca88f9c8e3"
+    },
+    {
+      "path": "src/lib/intelligence/world/contracts.ts",
+      "sha256": "0f5360689fa8b52a179f58fa6c2336d998ae730b8a730289b9dc3deee84cb255"
+    },
+    {
+      "path": "src/lib/intelligence/world/osiris-boundary.test.ts",
+      "sha256": "25b888792bdc9a006789a41b4a6a4267172409ac887c43ddf02235d9be2988d7"
+    },
+    {
+      "path": "src/lib/intelligence/world/osiris-boundary.ts",
+      "sha256": "138119363152de1e9e83679b30c8e232223ccccd8fa1caa58b0e1e471651a68e"
+    },
+    {
+      "path": "src/lib/intelligence/world/osiris-safety.ts",
+      "sha256": "5f5ba03088fd3d3ae32deb0bf4b7e72e5863f7f46914956191a1ec5129df83bb"
+    },
+    {
+      "path": "src/lib/intelligence/world/world-contradictions.ts",
+      "sha256": "29f3794d08a91588bd02438f56bdf45954d7be2b28e780c7277e3ec1915ef065"
+    },
+    {
+      "path": "src/lib/intelligence/world/world-intelligence.test.ts",
+      "sha256": "253549510812ce34666219e03c1e6d78342627b2e24f61c44937aee6b0702537"
+    },
+    {
+      "path": "src/lib/intelligence/world/world-intelligence.ts",
+      "sha256": "eaba86313935fb0df86b9a5a8b02b6c2229fe6ac7b4bc3d7d7f44b277afbce27"
+    },
+    {
+      "path": "src/lib/security/webhook-boundaries.test.ts",
+      "sha256": "564cf734fda26d0c69ee038aa9922b383c23dd7ad4aee9b4311823599892489b"
+    },
+    {
+      "path": "src/lib/stripe/checkout-idempotency.test.ts",
+      "sha256": "20d2c6683f628317471f5a06fed29065a90f10857254878c527d9b39b739d3b4"
+    },
+    {
+      "path": "src/lib/stripe/checkout-idempotency.ts",
+      "sha256": "750da93c7c1a54a1bd9b0afd45879d163466cfd7e9b398165ea053f28133666e"
+    },
+    {
+      "path": "src/lib/stripe/persistence-result.test.ts",
+      "sha256": "4e789537fedd3801bc6ab50ac34c983d9a0bcfe71d918b0fba80a8970640f7e7"
+    },
+    {
+      "path": "src/lib/stripe/persistence-result.ts",
+      "sha256": "5392e71c7cca7cdc2bfa77f1353e7f40959710d0d808c7a702226979c83ef307"
+    },
+    {
+      "path": "src/lib/stripe/webhook-ledger.test.ts",
+      "sha256": "b6390952d04af823e1314cd3fac69e40e7ecfe3978356d2867afff3956c0dca6"
+    },
+    {
+      "path": "src/lib/stripe/webhook-ledger.ts",
+      "sha256": "e5d877033a0c87fda1355df54e281ac3b6d2d8fc5280faf6231e1c734b1c282f"
+    },
+    {
+      "path": "src/lib/trading/strategy-research.test.ts",
+      "sha256": "de28b4425c6c8d82ddf4d5516e6da3fafb5221b09a050bc908827fdb441a45fb"
+    },
+    {
+      "path": "src/lib/trading/strategy-research.ts",
+      "sha256": "b866a5e6a1b8c1b1170f26bebe979e3c86ce78c28c25b891249fb90426eab7f1"
+    },
+    {
+      "path": "src/lib/trading/strategy-validation.test.ts",
+      "sha256": "0825508d16339992dfbc5cbfe86f0077951905f2cd779c12baeeaaa13e6773ab"
+    },
+    {
+      "path": "src/lib/trading/strategy-validation.ts",
+      "sha256": "e203a82e127f704bb482f9a4c8c0785f6a70ad5fee3bff3f63408889b418687c"
+    },
+    {
+      "path": "supabase/migrations/20261020170000_stripe_webhook_ledger.sql",
+      "sha256": "a069c872885098168f24ea78fd6e582819062393126451eee41f78e2b602d09f"
+    }
+  ],
+  "forbidden_financial_paths_changed": false,
+  "package_lock_changed": false
+}

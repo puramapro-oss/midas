@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Landmark, Loader2, X } from 'lucide-react';
+import { useModalA11y } from '@/hooks/useModalA11y';
 
 interface AddFundingModalProps {
   onClose: () => void;
@@ -63,6 +64,10 @@ export default function AddFundingModal({ onClose, onSuccess }: AddFundingModalP
     }
   }
 
+  // R6 a11y : 0 role="dialog", 0 piège de focus, 0 Échap avant ce commit — seul un clic
+  // (fond ou bouton) fermait la boîte, formulaire admin réel sans sortie clavier.
+  const dialogRef = useModalA11y(true, onClose);
+
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -71,27 +76,32 @@ export default function AddFundingModal({ onClose, onSuccess }: AddFundingModalP
       onClick={onClose}
     >
       <motion.div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="add-funding-title"
+        tabIndex={-1}
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
-        className="bg-[#0A0F1A] border border-white/10 rounded-2xl p-6 w-full max-w-md mx-4"
+        className="bg-[#0A0F1A] border border-white/10 rounded-2xl p-6 w-full max-w-md mx-4 outline-none"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center gap-3">
             <Landmark className="w-5 h-5 text-[#FFD700]" />
-            <h2 className="text-lg font-bold font-[family-name:var(--font-orbitron)] text-white">
+            <h2 id="add-funding-title" className="text-lg font-bold font-[family-name:var(--font-orbitron)] text-white">
               Ajouter un financement
             </h2>
           </div>
-          <button onClick={onClose} className="text-white/30 hover:text-white">
+          <button aria-label="Fermer" onClick={onClose} className="text-white/30 hover:text-white">
             <X className="w-5 h-5" />
           </button>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="text-sm text-white/50 mb-1 block">Pool</label>
-            <select
+            <label className="text-sm text-white/50 mb-1 block" htmlFor="poolType">Pool</label>
+            <select id="poolType"
               value={poolType}
               onChange={(e) => setPoolType(e.target.value as 'reward' | 'asso' | 'partner')}
               className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-[#FFD700]/30"
@@ -103,8 +113,8 @@ export default function AddFundingModal({ onClose, onSuccess }: AddFundingModalP
           </div>
 
           <div>
-            <label className="text-sm text-white/50 mb-1 block">Montant (EUR)</label>
-            <input
+            <label className="text-sm text-white/50 mb-1 block" htmlFor="amount">Montant (EUR)</label>
+            <input id="amount"
               type="number"
               step="0.01"
               min="0.01"
@@ -117,8 +127,8 @@ export default function AddFundingModal({ onClose, onSuccess }: AddFundingModalP
           </div>
 
           <div>
-            <label className="text-sm text-white/50 mb-1 block">Source</label>
-            <input
+            <label className="text-sm text-white/50 mb-1 block" htmlFor="sourceName">Source</label>
+            <input id="sourceName"
               type="text"
               value={sourceName}
               onChange={(e) => setSourceName(e.target.value)}
@@ -129,8 +139,8 @@ export default function AddFundingModal({ onClose, onSuccess }: AddFundingModalP
           </div>
 
           <div>
-            <label className="text-sm text-white/50 mb-1 block">Raison</label>
-            <input
+            <label className="text-sm text-white/50 mb-1 block" htmlFor="reason">Raison</label>
+            <input id="reason"
               type="text"
               value={reason}
               onChange={(e) => setReason(e.target.value)}
@@ -141,13 +151,13 @@ export default function AddFundingModal({ onClose, onSuccess }: AddFundingModalP
           </div>
 
           {formError && (
-            <p className="text-sm text-red-400 bg-red-500/10 rounded-lg px-3 py-2">
+            <p role="alert" className="text-sm text-red-400 bg-red-500/10 rounded-lg px-3 py-2">
               {formError}
             </p>
           )}
 
           {formSuccess && (
-            <p className="text-sm text-green-400 bg-green-500/10 rounded-lg px-3 py-2">
+            <p role="status" className="text-sm text-green-400 bg-green-500/10 rounded-lg px-3 py-2">
               Financement ajoute avec succes
             </p>
           )}

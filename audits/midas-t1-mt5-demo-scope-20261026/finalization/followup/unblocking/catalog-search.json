@@ -1,0 +1,125 @@
+{
+  "provider_attempts": 12,
+  "retries": 0,
+  "trade_endpoint_calls": 0,
+  "real_account_requests": 0,
+  "writes": 0,
+  "instruments": [
+    {
+      "symbol": "TRXUSD",
+      "quote_age_ms": 10087.047,
+      "min_volume": 0.01,
+      "min_notional_usd": 330.16,
+      "spread_bps": 30.638091337914204,
+      "limits": {
+        "max_order_notional": 100.0,
+        "max_data_age_ms": 5000.0,
+        "max_spread_bps": 25.0,
+        "max_slippage_bps": 20.0
+      },
+      "fresh": false,
+      "notional_within_limit": false,
+      "spread_within_limit": false,
+      "estimated_slippage_within_limit": true,
+      "market_orders_declared_supported": true,
+      "full_trading_mode_declared": true,
+      "sl_tp_declared_supported": true,
+      "minimum_stop_distance": 0.0,
+      "broker_execution_verified": false,
+      "linear_valuation_supported": true
+    },
+    {
+      "symbol": "XTZUSD",
+      "quote_age_ms": 1508.649,
+      "min_volume": 0.01,
+      "min_notional_usd": 2.828,
+      "spread_bps": 352.6448362720394,
+      "limits": {
+        "max_order_notional": 100.0,
+        "max_data_age_ms": 5000.0,
+        "max_spread_bps": 25.0,
+        "max_slippage_bps": 20.0
+      },
+      "fresh": true,
+      "notional_within_limit": true,
+      "spread_within_limit": false,
+      "estimated_slippage_within_limit": false,
+      "market_orders_declared_supported": true,
+      "full_trading_mode_declared": true,
+      "sl_tp_declared_supported": true,
+      "minimum_stop_distance": 0.0,
+      "broker_execution_verified": false,
+      "linear_valuation_supported": true
+    },
+    {
+      "symbol": "NEOUSD",
+      "quote_age_ms": 7360.275,
+      "min_volume": 0.01,
+      "min_notional_usd": 2.15,
+      "spread_bps": 722.8915662650597,
+      "limits": {
+        "max_order_notional": 100.0,
+        "max_data_age_ms": 5000.0,
+        "max_spread_bps": 25.0,
+        "max_slippage_bps": 20.0
+      },
+      "fresh": false,
+      "notional_within_limit": true,
+      "spread_within_limit": false,
+      "estimated_slippage_within_limit": false,
+      "market_orders_declared_supported": true,
+      "full_trading_mode_declared": true,
+      "sl_tp_declared_supported": true,
+      "minimum_stop_distance": 0.0,
+      "broker_execution_verified": false,
+      "linear_valuation_supported": true
+    },
+    {
+      "symbol": "DOTUSD",
+      "quote_age_ms": 1209.948,
+      "min_volume": 0.01,
+      "min_notional_usd": 1.045,
+      "spread_bps": 868.6969545681474,
+      "limits": {
+        "max_order_notional": 100.0,
+        "max_data_age_ms": 5000.0,
+        "max_spread_bps": 25.0,
+        "max_slippage_bps": 20.0
+      },
+      "fresh": true,
+      "notional_within_limit": true,
+      "spread_within_limit": false,
+      "estimated_slippage_within_limit": false,
+      "market_orders_declared_supported": true,
+      "full_trading_mode_declared": true,
+      "sl_tp_declared_supported": true,
+      "minimum_stop_distance": 0.0,
+      "broker_execution_verified": false,
+      "linear_valuation_supported": true
+    }
+  ],
+  "execution_authorized": false,
+  "broker_sl_tp_verified": false,
+  "limits_scope": "existing conservative diagnostic limits, not demo authorization",
+  "identity": "MT5_DEMO_VERIFIED_DISTINCT",
+  "status": "BLOCKED_NO_ADMISSIBLE_INSTRUMENT",
+  "margin": "NOT_QUALIFIED",
+  "catalog_count": 1345,
+  "sampled_symbols": [
+    "TRXUSD",
+    "XTZUSD",
+    "NEOUSD",
+    "DOTUSD"
+  ],
+  "prior_rejected_symbols_skipped": [
+    "ADAUSD",
+    "BCHUSD",
+    "EURUSD",
+    "LTCUSD",
+    "XLMUSD"
+  ],
+  "coverage": "bounded four-instrument sample, not exhaustive",
+  "guards": "false/A/DENIED; global halt true",
+  "retry_after_seconds": null,
+  "checked_at": "2026-10-26T23:05:19.210097+00:00"
+}

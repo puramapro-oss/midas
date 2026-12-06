@@ -1,0 +1,261 @@
+{
+  "target": {
+    "id": "Function:src/lib/exchange/binance-public.ts:fetchKlines",
+    "name": "fetchKlines",
+    "type": "Function",
+    "filePath": "src/lib/exchange/binance-public.ts"
+  },
+  "direction": "upstream",
+  "impactedCount": 5,
+  "risk": "HIGH",
+  "riskSharedAxes": "LOW",
+  "riskScale": {
+    "comparableAcrossKinds": true,
+    "unusedAxes": []
+  },
+  "epistemic": "exact",
+  "summary": {
+    "direct": 3,
+    "processes_affected": 3,
+    "modules_affected": 1
+  },
+  "byDepthCounts": {
+    "1": 3,
+    "2": 1,
+    "3": 1
+  },
+  "affected_processes": [
+    {
+      "name": "GET",
+      "type": "Function",
+      "filePath": "src/app/api/cron/deep-analysis/route.ts",
+      "affected_process_count": 10,
+      "total_hits": 10,
+      "earliest_broken_step": 1
+    },
+    {
+      "name": "POST",
+      "type": "Function",
+      "filePath": "src/app/api/trade/execute/route.ts",
+      "affected_process_count": 5,
+      "total_hits": 10,
+      "earliest_broken_step": 1
+    },
+    {
+      "name": "simulate",
+      "type": "Function",
+      "filePath": "src/lib/trading/pre-trade-simulation.ts",
+      "affected_process_count": 4,
+      "total_hits": 4,
+      "earliest_broken_step": 1
+    }
+  ],
+  "affected_modules": [
+    {
+      "name": "Trading",
+      "hits": 5,
+      "impact": "direct"
+    }
+  ],
+  "byDepth": {
+    "1": [
+      {
+        "depth": 1,
+        "id": "Function:src/app/api/cron/deep-analysis/route.ts:GET",
+        "name": "GET",
+        "filePath": "src/app/api/cron/deep-analysis/route.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": [
+          {
+            "id": "proc_134_get",
+            "label": "GET → PairToSymbol",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_148_get",
+            "label": "GET → CoinToNewsCategory",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_156_get",
+            "label": "GET → FetchFearGreed",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_135_get",
+            "label": "GET → ParseBinanceKlines",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_147_get",
+            "label": "GET → ExtractCoinSymbol",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_149_get",
+            "label": "GET → ExtractPrices",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_123_get",
+            "label": "GET → FetchKlinesWithSource",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_145_get",
+            "label": "GET → SecondToLast",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_120_get",
+            "label": "GET → FetchCoinGeckoOhlc",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_144_get",
+            "label": "GET → LastValue",
+            "processType": "cross_community",
+            "step": 1
+          }
+        ]
+      },
+      {
+        "depth": 1,
+        "id": "Function:src/lib/agents/technical-agent.ts:analyzeTechnicalMultiTimeframe",
+        "name": "analyzeTechnicalMultiTimeframe",
+        "filePath": "src/lib/agents/technical-agent.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": []
+      },
+      {
+        "depth": 1,
+        "id": "Function:src/lib/trading/pre-trade-simulation.ts:simulate",
+        "name": "simulate",
+        "filePath": "src/lib/trading/pre-trade-simulation.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": [
+          {
+            "id": "proc_81_simulate",
+            "label": "Simulate → Level3TrailingStopReady",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_51_simulate",
+            "label": "Simulate → PctDrop",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_80_simulate",
+            "label": "Simulate → Level2ValidateStopLoss",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_79_simulate",
+            "label": "Simulate → Level1PositionSizing",
+            "processType": "cross_community",
+            "step": 1
+          }
+        ]
+      }
+    ],
+    "2": [
+      {
+        "depth": 2,
+        "id": "Function:src/lib/trading/trade-executor.ts:executeTrade",
+        "name": "executeTrade",
+        "filePath": "src/lib/trading/trade-executor.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": [
+          {
+            "id": "proc_14_post",
+            "label": "POST → LogAudit",
+            "processType": "intra_community",
+            "step": 2
+          },
+          {
+            "id": "proc_72_post",
+            "label": "POST → FailResult",
+            "processType": "intra_community",
+            "step": 2
+          },
+          {
+            "id": "proc_48_post",
+            "label": "POST → BuildKey",
+            "processType": "intra_community",
+            "step": 2
+          },
+          {
+            "id": "proc_173_post",
+            "label": "POST → CreateServiceClient",
+            "processType": "cross_community",
+            "step": 2
+          },
+          {
+            "id": "proc_223_post",
+            "label": "POST → From",
+            "processType": "cross_community",
+            "step": 2
+          }
+        ]
+      }
+    ],
+    "3": [
+      {
+        "depth": 3,
+        "id": "Function:src/app/api/trade/execute/route.ts:POST",
+        "name": "POST",
+        "filePath": "src/app/api/trade/execute/route.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": [
+          {
+            "id": "proc_72_post",
+            "label": "POST → FailResult",
+            "processType": "intra_community",
+            "step": 1
+          },
+          {
+            "id": "proc_173_post",
+            "label": "POST → CreateServiceClient",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_223_post",
+            "label": "POST → From",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_48_post",
+            "label": "POST → BuildKey",
+            "processType": "intra_community",
+            "step": 1
+          },
+          {
+            "id": "proc_14_post",
+            "label": "POST → LogAudit",
+            "processType": "intra_community",
+            "step": 1
+          }
+        ]
+      }
+    ]
+  }
+}

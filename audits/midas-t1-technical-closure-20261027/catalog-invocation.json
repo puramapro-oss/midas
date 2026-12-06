@@ -1,0 +1,7 @@
+{
+  "source": "/Users/matissdornier/purama/midas/.worktrees/midas-t01-integrated-20261025-r2/audits/midas-t1-mt5-demo-scope-20261026/finalization/followup/unblocking/catalog-search.py",
+  "sha256": "d2eb6c09dc35b130704d2ec0293462cba4a2909ada261fe68a6078cd26afdded",
+  "delta": "output receipt destination only",
+  "mode": "--liquid-sample-v2",
+  "orders_authorized": false
+}

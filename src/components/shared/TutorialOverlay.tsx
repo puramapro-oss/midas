@@ -66,7 +66,7 @@ const TUTORIAL_STEPS: TutorialStep[] = [
     targetSelector: '[data-testid="sidebar-settings"], [data-testid="bottomnav-dashboard"]',
     title: 'Réglages',
     description:
-      'Dans les réglages, tu peux modifier ton profil de risque, connecter tes clés API Binance, changer de thème et gérer tes notifications.',
+      'Dans les réglages, tu peux modifier ton profil de risque, connecter Kraken, changer de thème et gérer tes notifications.',
     position: 'top',
   },
 ];

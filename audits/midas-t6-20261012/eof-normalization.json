@@ -1,0 +1,26 @@
+[
+  {
+    "path": "audits/midas-t6-20261012/gitnexus-index.txt",
+    "originalSha256": "65ab916281f5a17f7ea0bc15d0eea858c1ab14cb863568ce9daa7a567f5ca510",
+    "originalTrailingLF": 2,
+    "normalizedSha256": "fc78d3c9ad37f60e478b135de46596bfd5456a9f4afc0d8c52c8c0bdf8b73e0b",
+    "normalizedTrailingLF": 1,
+    "change": "EOF blank lines only; content and outcomes unchanged"
+  },
+  {
+    "path": "audits/midas-t6-20261012/lint-delta2.txt",
+    "originalSha256": "704466944d3cb04979eae009c7c18b4d5fd35620b5516d56c2723bb23bb1fd1c",
+    "originalTrailingLF": 2,
+    "normalizedSha256": "16517adf45b2dd5346ac70682e9ef05ba0b12c18e5621f949c4259b09dbfbe01",
+    "normalizedTrailingLF": 1,
+    "change": "EOF blank lines only; content and outcomes unchanged"
+  },
+  {
+    "path": "src/lib/agents/sentiment-source-boundary.test.ts",
+    "originalSha256": "4a06b0087a3725bb254b334b083ebfef35b6bac0a0c5f9dfcf7a78d2e299e50f",
+    "originalTrailingLF": 2,
+    "normalizedSha256": "22819e56d4df29404e11e6afa314521c6f2727599b355e0c74943927a36c7cf0",
+    "normalizedTrailingLF": 1,
+    "change": "EOF blank lines only; content and outcomes unchanged"
+  }
+]

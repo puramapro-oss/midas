@@ -1,0 +1,392 @@
+{
+  "observedAt": "2026-10-12T14:59:56.529Z",
+  "sourceManifest": "../integrated-gates/2026-10-12T14-52-41-280Z-typecheck.json",
+  "sourceDigest": "0f137645515f8d129b7e07f7ce717947c9049c6bd6a5fa4e26a56ab56b00d658",
+  "worktreeInputMismatches": [],
+  "stats": {
+    "startTime": "2026-10-12T14:53:15.439Z",
+    "duration": 146443.66,
+    "expected": 498,
+    "skipped": 492,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "errors": [],
+  "projects": {
+    "Desktop Chrome": {
+      "expected": 249,
+      "skipped": 246
+    },
+    "iPhone 14": {
+      "expected": 249,
+      "skipped": 246
+    }
+  },
+  "performance": [
+    {
+      "project": "Desktop Chrome",
+      "samples": [
+        {
+          "run": 0,
+          "visibleContentMs": 48,
+          "domContentLoadedMs": 20,
+          "ttfbMs": 8,
+          "transferBytes": 11213,
+          "overflowPx": 0
+        },
+        {
+          "run": 1,
+          "visibleContentMs": 28,
+          "domContentLoadedMs": 17,
+          "ttfbMs": 8,
+          "transferBytes": 11213,
+          "overflowPx": 0
+        },
+        {
+          "run": 2,
+          "visibleContentMs": 27,
+          "domContentLoadedMs": 14,
+          "ttfbMs": 6,
+          "transferBytes": 34570,
+          "overflowPx": 0
+        }
+      ]
+    },
+    {
+      "project": "iPhone 14",
+      "samples": [
+        {
+          "run": 0,
+          "visibleContentMs": 91,
+          "domContentLoadedMs": 48,
+          "ttfbMs": 5,
+          "transferBytes": 11242,
+          "overflowPx": 0
+        },
+        {
+          "run": 1,
+          "visibleContentMs": 37,
+          "domContentLoadedMs": 13,
+          "ttfbMs": 4,
+          "transferBytes": 11242,
+          "overflowPx": 0
+        },
+        {
+          "run": 2,
+          "visibleContentMs": 40,
+          "domContentLoadedMs": 19,
+          "ttfbMs": 4,
+          "transferBytes": 11242,
+          "overflowPx": 0
+        }
+      ]
+    }
+  ],
+  "skips": {
+    "audit-100.spec.ts": {
+      "count": 52,
+      "reasons": [
+        "PROD gelée (deployment paused) — specs pré-NIYAMA obsolètes"
+      ]
+    },
+    "audit-buttons.spec.ts": {
+      "count": 2,
+      "reasons": [
+        "PROD gelée (deployment paused) — specs pré-NIYAMA obsolètes"
+      ]
+    },
+    "audit-live.spec.ts": {
+      "count": 14,
+      "reasons": [
+        "PROD gelée (deployment paused) — specs pré-NIYAMA obsolètes"
+      ]
+    },
+    "bloc-v7.spec.ts": {
+      "count": 18,
+      "reasons": [
+        "PROD gelée (deployment paused) — specs pré-NIYAMA obsolètes"
+      ]
+    },
+    "bloc1.spec.ts": {
+      "count": 14,
+      "reasons": [
+        "PROD gelée (deployment paused) — specs pré-NIYAMA obsolètes"
+      ]
+    },
+    "bloc2.spec.ts": {
+      "count": 14,
+      "reasons": [
+        "PROD gelée (deployment paused) — specs pré-NIYAMA obsolètes"
+      ]
+    },
+    "bloc3.spec.ts": {
+      "count": 14,
+      "reasons": [
+        "PROD gelée (deployment paused) — specs pré-NIYAMA obsolètes"
+      ]
+    },
+    "bloc4.spec.ts": {
+      "count": 18,
+      "reasons": [
+        "PROD gelée (deployment paused) — specs pré-NIYAMA obsolètes"
+      ]
+    },
+    "bugfixes.spec.ts": {
+      "count": 8,
+      "reasons": [
+        "PROD gelée (deployment paused) — specs pré-NIYAMA obsolètes"
+      ]
+    },
+    "checkout-redirect.spec.ts": {
+      "count": 12,
+      "reasons": [
+        "PROD gelée (deployment paused) — specs pré-NIYAMA obsolètes"
+      ]
+    },
+    "final-bugs.spec.ts": {
+      "count": 20,
+      "reasons": [
+        "PROD gelée (deployment paused) — specs pré-NIYAMA obsolètes"
+      ]
+    },
+    "full-audit.spec.ts": {
+      "count": 16,
+      "reasons": [
+        "PROD gelée (deployment paused) — specs pré-NIYAMA obsolètes"
+      ]
+    },
+    "legal-complete.spec.ts": {
+      "count": 18,
+      "reasons": [
+        "PROD gelée (deployment paused) — specs pré-NIYAMA obsolètes"
+      ]
+    },
+    "legal-compliance.spec.ts": {
+      "count": 12,
+      "reasons": [
+        "PROD gelée (deployment paused) — specs pré-NIYAMA obsolètes"
+      ]
+    },
+    "particles-everywhere.spec.ts": {
+      "count": 8,
+      "reasons": [
+        "PROD gelée (deployment paused) — specs pré-NIYAMA obsolètes"
+      ]
+    },
+    "particles.spec.ts": {
+      "count": 2,
+      "reasons": [
+        "PROD gelée (deployment paused) — specs pré-NIYAMA obsolètes"
+      ]
+    },
+    "perf.spec.ts": {
+      "count": 4,
+      "reasons": [
+        "PROD gelée (deployment paused) — specs pré-NIYAMA obsolètes"
+      ]
+    },
+    "phase14.spec.ts": {
+      "count": 58,
+      "reasons": [
+        "PROD gelée (deployment paused) — specs pré-NIYAMA obsolètes"
+      ]
+    },
+    "signout-critical.spec.ts": {
+      "count": 12,
+      "reasons": [
+        "PROD gelée (deployment paused) — specs pré-NIYAMA obsolètes"
+      ]
+    },
+    "signout-flow.spec.ts": {
+      "count": 12,
+      "reasons": [
+        "PROD gelée (deployment paused) — specs pré-NIYAMA obsolètes"
+      ]
+    },
+    "sim21.spec.ts": {
+      "count": 96,
+      "reasons": [
+        "PROD gelée (deployment paused) — specs pré-NIYAMA obsolètes"
+      ]
+    },
+    "three-bugs.spec.ts": {
+      "count": 18,
+      "reasons": [
+        "PROD gelée (deployment paused) — specs pré-NIYAMA obsolètes"
+      ]
+    },
+    "tutorial-guide.spec.ts": {
+      "count": 10,
+      "reasons": [
+        "PROD gelée (deployment paused) — specs pré-NIYAMA obsolètes"
+      ]
+    },
+    "verify-auth.spec.ts": {
+      "count": 14,
+      "reasons": [
+        "PROD gelée (deployment paused) — specs pré-NIYAMA obsolètes"
+      ]
+    },
+    "verify-buttons.spec.ts": {
+      "count": 26,
+      "reasons": [
+        "PROD gelée (deployment paused) — specs pré-NIYAMA obsolètes"
+      ]
+    }
+  },
+  "skipQualification": "Pre-existing blanket skips in 25 legacy suites, mixed NIYAMA-retired, authentication/provider-dependent and public assertions. Not all externally blocked; active local replacements are deliberately bounded, not equivalent coverage of all 492 skipped cases.",
+  "syntheticTlsMaterialFound": false,
+  "archived": [
+    {
+      "file": "e2e-closure.log",
+      "sha256": "f8bbf36173c35f5bd08a0708958f7b60696e07852d7f94d01eb0bc00b76e0d03",
+      "bytes": 147221
+    },
+    {
+      "file": "e2e-closure.json",
+      "sha256": "276f89cf934702dc70fd7a3fd3408a3eb48bcdc961a9263a7a8fefc58ef40eb0",
+      "bytes": 1692498
+    },
+    {
+      "file": "e2e-closure-command.json",
+      "sha256": "8c2ea1fd6b41e1fec3804f7d83b5faf4477d006088040a6a859c3fc345cae29a",
+      "bytes": 313
+    },
+    {
+      "file": "e2e-strict-targeted.log",
+      "sha256": "fbb969239941a58380f73dcf515791dd752297d3ee5843d6059da826447bcc45",
+      "bytes": 6161
+    },
+    {
+      "file": "tls-runtime.log",
+      "sha256": "7df586ccea3b92c8d085e4c5292559e87e4d5da3b9d7ad4fcc4a5c0bc843ec53",
+      "bytes": 1034
+    },
+    {
+      "file": "e2e-final-targeted.log",
+      "sha256": "b96b8d96a8b051c2b69b44a627f2d93f8e81e5f15980496b4fcae15c5e5999c2",
+      "bytes": 1688
+    },
+    {
+      "file": "e2e-final.log",
+      "sha256": "bf8cd143768960dd73c2d07b1df7a6677a479b78e3424d9d810a372abdd9646c",
+      "bytes": 144242
+    },
+    {
+      "file": "e2e-final.json",
+      "sha256": "f6317c1e157b555866e5329e99d017a798e616d6ef2e3f642efac7f448bdccd7",
+      "bytes": 1685318
+    },
+    {
+      "file": "e2e-final-command.json",
+      "sha256": "265f5f859de0e3db90627ac678aa83f41f86e62e3b974535e4c3cf3c6b9ec316",
+      "bytes": 480
+    }
+  ],
+  "manifestComparisons": [
+    {
+      "manifest": "2026-10-12T14-32-01-143Z-unit.json",
+      "changedInputs": [
+        "e2e/auth-session.spec.ts",
+        "e2e/p4-p5.spec.ts",
+        "e2e/v3-features.spec.ts",
+        "playwright.config.ts",
+        "src/app/api/og/route.tsx",
+        "src/app/layout.tsx",
+        "tests/midasquota/atomic-quota.test.mjs",
+        "tests/midasquota/local-https.mjs",
+        "tests/midasquota/local-runtime.test.mjs",
+        "e2e/local-closure.spec.ts",
+        "tests/midasquota/local-tls-fixture.mjs"
+      ],
+      "dependenciesUnchanged": true,
+      "installedLockUnchanged": true
+    },
+    {
+      "manifest": "2026-10-12T14-32-14-076Z-react.json",
+      "changedInputs": [
+        "e2e/auth-session.spec.ts",
+        "e2e/p4-p5.spec.ts",
+        "e2e/v3-features.spec.ts",
+        "playwright.config.ts",
+        "src/app/api/og/route.tsx",
+        "src/app/layout.tsx",
+        "tests/midasquota/atomic-quota.test.mjs",
+        "tests/midasquota/local-https.mjs",
+        "tests/midasquota/local-runtime.test.mjs",
+        "e2e/local-closure.spec.ts",
+        "tests/midasquota/local-tls-fixture.mjs"
+      ],
+      "dependenciesUnchanged": true,
+      "installedLockUnchanged": true
+    },
+    {
+      "manifest": "2026-10-12T14-32-17-035Z-paper.json",
+      "changedInputs": [
+        "e2e/auth-session.spec.ts",
+        "e2e/p4-p5.spec.ts",
+        "e2e/v3-features.spec.ts",
+        "playwright.config.ts",
+        "src/app/api/og/route.tsx",
+        "src/app/layout.tsx",
+        "tests/midasquota/atomic-quota.test.mjs",
+        "tests/midasquota/local-https.mjs",
+        "tests/midasquota/local-runtime.test.mjs",
+        "e2e/local-closure.spec.ts",
+        "tests/midasquota/local-tls-fixture.mjs"
+      ],
+      "dependenciesUnchanged": true,
+      "installedLockUnchanged": true
+    },
+    {
+      "manifest": "2026-10-12T14-32-19-050Z-historical.json",
+      "changedInputs": [
+        "e2e/auth-session.spec.ts",
+        "e2e/p4-p5.spec.ts",
+        "e2e/v3-features.spec.ts",
+        "playwright.config.ts",
+        "src/app/api/og/route.tsx",
+        "src/app/layout.tsx",
+        "tests/midasquota/atomic-quota.test.mjs",
+        "tests/midasquota/local-https.mjs",
+        "tests/midasquota/local-runtime.test.mjs",
+        "e2e/local-closure.spec.ts",
+        "tests/midasquota/local-tls-fixture.mjs"
+      ],
+      "dependenciesUnchanged": true,
+      "installedLockUnchanged": true
+    },
+    {
+      "manifest": "2026-10-12T14-32-19-496Z-serviceWorker.json",
+      "changedInputs": [
+        "e2e/auth-session.spec.ts",
+        "e2e/p4-p5.spec.ts",
+        "e2e/v3-features.spec.ts",
+        "playwright.config.ts",
+        "src/app/api/og/route.tsx",
+        "src/app/layout.tsx",
+        "tests/midasquota/atomic-quota.test.mjs",
+        "tests/midasquota/local-https.mjs",
+        "tests/midasquota/local-runtime.test.mjs",
+        "e2e/local-closure.spec.ts",
+        "tests/midasquota/local-tls-fixture.mjs"
+      ],
+      "dependenciesUnchanged": true,
+      "installedLockUnchanged": true
+    },
+    {
+      "manifest": "2026-10-12T14-39-06-104Z-typecheck.json",
+      "changedInputs": [
+        "e2e/local-closure.spec.ts",
+        "e2e/p4-p5.spec.ts",
+        "e2e/v3-features.spec.ts",
+        "playwright.config.ts",
+        "tests/midasquota/local-https.mjs",
+        "tests/midasquota/local-runtime.test.mjs",
+        "tests/midasquota/local-tls-fixture.mjs"
+      ],
+      "dependenciesUnchanged": true,
+      "installedLockUnchanged": true
+    }
+  ]
+}

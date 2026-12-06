@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Image as ImageIcon,
   Share2,
@@ -38,6 +38,13 @@ export default function StoriesPage() {
   const [generatedUrl, setGeneratedUrl] = useState<string | null>(null);
 
   const selectedTemplate = TEMPLATES.find(t => t.type === selectedType)!;
+
+  // L'object URL de la story générée retient l'image en mémoire : révoquée quand
+  // une nouvelle génération la remplace et au démontage de la page.
+  useEffect(() => {
+    if (!generatedUrl) return;
+    return () => URL.revokeObjectURL(generatedUrl);
+  }, [generatedUrl]);
 
   const handleGenerate = async () => {
     setGenerating(true);

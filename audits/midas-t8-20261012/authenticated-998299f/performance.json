@@ -1,0 +1,100 @@
+{
+  "sha": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+  "buildId": "AFccBa6247lVdsrjRsjiV",
+  "baseline": {
+    "path": "authenticated-626a02c/performance.json",
+    "sha256": "f2e63f3aab47c86c0cd2d4f0405826080a86c39775dd8f6a552c33e616172215"
+  },
+  "projects": [
+    {
+      "name": "Desktop Chrome",
+      "browserVersion": "151.0.7922.34",
+      "samplesMs": [
+        130,
+        128,
+        125,
+        125,
+        125,
+        125,
+        128,
+        122,
+        126,
+        126,
+        127
+      ],
+      "current": {
+        "scope": "same process; HTTP cache disabled by safety routing; emulated device",
+        "n": 10,
+        "firstAfterLoginMs": 130,
+        "p50": 125,
+        "p95": 128,
+        "p99": 128
+      },
+      "baseline626": {
+        "scope": "same process; HTTP cache disabled by safety routing; emulated device",
+        "n": 10,
+        "coldMs": 123,
+        "p50": 123,
+        "p95": 128,
+        "p99": 128
+      },
+      "deltaMs": {
+        "p50": 2,
+        "p95": 0,
+        "p99": 0
+      },
+      "firstAfterLoginDeltaMs": 7
+    },
+    {
+      "name": "iPhone 14",
+      "browserVersion": "26.5",
+      "samplesMs": [
+        148,
+        137,
+        151,
+        146,
+        133,
+        140,
+        142,
+        136,
+        134,
+        143,
+        149
+      ],
+      "current": {
+        "scope": "same process; HTTP cache disabled by safety routing; emulated device",
+        "n": 10,
+        "firstAfterLoginMs": 148,
+        "p50": 140,
+        "p95": 151,
+        "p99": 151
+      },
+      "baseline626": {
+        "scope": "same process; HTTP cache disabled by safety routing; emulated device",
+        "n": 10,
+        "coldMs": 138,
+        "p50": 137,
+        "p95": 149,
+        "p99": 149
+      },
+      "deltaMs": {
+        "p50": 3,
+        "p95": 2,
+        "p99": 2
+      },
+      "firstAfterLoginDeltaMs": 10
+    }
+  ],
+  "resources": {
+    "userSeconds": 92.726931,
+    "systemSeconds": 18.912029,
+    "maxRssBytesDarwin": 2295267328,
+    "scope": "waited children; not simultaneous process-tree RSS"
+  },
+  "resourceComparison": "NOT_MEASURED comparable process-tree resource baseline absent",
+  "limitations": [
+    "First measured navigation AFTER login, not true cold start. Historical coldMs label corrected, no changed timing boundary.",
+    "10 repeats per engine; no statistical or causal speedup claim. HTTP cache disabled; shared machine; emulated device.",
+    "True cold start, mutation/backtest latency percentiles and process-tree CPU/RSS remain NOT_MEASURED."
+  ]
+}

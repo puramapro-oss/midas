@@ -1,0 +1,136 @@
+{
+  "target": {
+    "id": "Function:src/lib/live-execution/adapters.ts:metaApiReceipt",
+    "name": "metaApiReceipt",
+    "type": "Function",
+    "filePath": "src/lib/live-execution/adapters.ts"
+  },
+  "direction": "upstream",
+  "impactedCount": 6,
+  "risk": "LOW",
+  "riskSharedAxes": "LOW",
+  "riskScale": {
+    "comparableAcrossKinds": true,
+    "unusedAxes": []
+  },
+  "epistemic": "exact",
+  "summary": {
+    "direct": 2,
+    "processes_affected": 1,
+    "modules_affected": 1
+  },
+  "byDepthCounts": {
+    "1": 2,
+    "2": 3,
+    "3": 1
+  },
+  "affected_processes": [
+    {
+      "name": "POST",
+      "type": "Function",
+      "filePath": "src/app/api/live/intents/route.ts",
+      "affected_process_count": 4,
+      "total_hits": 4,
+      "earliest_broken_step": 3
+    }
+  ],
+  "affected_modules": [
+    {
+      "name": "Live-execution",
+      "hits": 6,
+      "impact": "direct"
+    }
+  ],
+  "byDepth": {
+    "1": [
+      {
+        "depth": 1,
+        "id": "Method:src/lib/live-execution/adapters.ts:MetaApiExecutionAdapter.reconcile#1",
+        "name": "reconcile",
+        "filePath": "src/lib/live-execution/adapters.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": []
+      },
+      {
+        "depth": 1,
+        "id": "Method:src/lib/live-execution/adapters.ts:MetaApiExecutionAdapter.submit#1",
+        "name": "submit",
+        "filePath": "src/lib/live-execution/adapters.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": []
+      }
+    ],
+    "2": [
+      {
+        "depth": 2,
+        "id": "Function:src/lib/live-execution/engine.ts:reconcileOnly",
+        "name": "reconcileOnly",
+        "filePath": "src/lib/live-execution/engine.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": []
+      },
+      {
+        "depth": 2,
+        "id": "Function:src/lib/live-execution/read-only-reconciliation.ts:loadReadOnlyReconciliation.reconcile@43:11",
+        "name": "reconcile",
+        "filePath": "src/lib/live-execution/read-only-reconciliation.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": []
+      },
+      {
+        "depth": 2,
+        "id": "Method:src/lib/live-execution/adapters.ts:MetaApiExecutionAdapter.cancel#1",
+        "name": "cancel",
+        "filePath": "src/lib/live-execution/adapters.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": []
+      }
+    ],
+    "3": [
+      {
+        "depth": 3,
+        "id": "Function:src/lib/live-execution/engine.ts:executeLiveIntent",
+        "name": "executeLiveIntent",
+        "filePath": "src/lib/live-execution/engine.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": [
+          {
+            "id": "proc_64_post",
+            "label": "POST → ResolveProviderRiskLimits",
+            "processType": "cross_community",
+            "step": 3
+          },
+          {
+            "id": "proc_65_post",
+            "label": "POST → AssertLiveRisk",
+            "processType": "cross_community",
+            "step": 3
+          },
+          {
+            "id": "proc_62_post",
+            "label": "POST → ResolveLiveExecutionAuthority",
+            "processType": "cross_community",
+            "step": 3
+          },
+          {
+            "id": "proc_63_post",
+            "label": "POST → LedgerKey",
+            "processType": "cross_community",
+            "step": 3
+          }
+        ]
+      }
+    ]
+  },
+  "staleness": {
+    "status": "behind",
+    "commitsBehind": 2,
+    "hint": "⚠️ Index is 2 commits behind HEAD. Run analyze tool to update."
+  }
+}

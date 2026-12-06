@@ -103,7 +103,7 @@ export default function BotsPage() {
       {/* Search */}
       <div className="relative">
         <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-white/30" />
-        <input
+        <input aria-label="Rechercher un bot..."
           type="text"
           placeholder="Rechercher un bot..."
           value={search}

@@ -23,56 +23,62 @@ const requestSchema = z.object({
 });
 
 export async function POST(req: NextRequest) {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) return NextResponse.json({ error: 'Connexion requise.' }, { status: 401 });
+  try {
+    const supabase = await createClient();
+    const {
+      data: { user },
+      error: authError,
+    } = await supabase.auth.getUser();
+    if (authError || !user) return NextResponse.json({ error: 'Connexion requise.' }, { status: 401 });
 
-  const json = await req.json().catch(() => null);
-  const parsed = requestSchema.safeParse(json);
-  if (!parsed.success) {
-    return NextResponse.json({ error: "Confirmation invalide. Tape 'DELETE_MY_ACCOUNT' pour confirmer." }, { status: 400 });
-  }
+    const json = await req.json().catch(() => null);
+    const parsed = requestSchema.safeParse(json);
+    if (!parsed.success) {
+      return NextResponse.json({ error: "Confirmation invalide. Tape 'DELETE_MY_ACCOUNT' pour confirmer." }, { status: 400 });
+    }
 
-  const scheduledFor = new Date(Date.now() + GRACE_PERIOD_DAYS * 24 * 3600 * 1000);
-  const legalDb = getLegalServiceClient();
+    const legalDb = getLegalServiceClient();
+    // Row-level conflict handling must be atomic with the cron's claim.
+    const { data: scheduledFor, error } = await legalDb.rpc('schedule_account_deletion', {
+      p_user_id: user.id, p_reason: parsed.data.reason ?? null,
+    });
 
-  const { error } = await legalDb.from('account_deletion_requests').upsert(
-    {
-      user_id: user.id,
-      scheduled_for: scheduledFor.toISOString(),
-      reason: parsed.data.reason ?? null,
-      status: 'scheduled',
-      cancelled_at: null,
-      completed_at: null,
-    },
-    { onConflict: 'user_id' }
-  );
+    if (error) {
+      return NextResponse.json({ error: 'Demande impossible. Reessaie ou contacte le support.' }, { status: 500 });
+    }
 
-  if (error) {
+    if (scheduledFor === null) return NextResponse.json({ error: 'Suppression déjà prise en charge. Contacte le support.' }, { status: 409 });
+    if (typeof scheduledFor !== 'string' || !Number.isFinite(Date.parse(scheduledFor))) {
+      return NextResponse.json({ error: 'Planification non confirmée.' }, { status: 503 });
+    }
+    return NextResponse.json({ ok: true, scheduled_for: scheduledFor, grace_period_days: GRACE_PERIOD_DAYS });
+  } catch {
     return NextResponse.json({ error: 'Demande impossible. Reessaie ou contacte le support.' }, { status: 500 });
   }
-
-  return NextResponse.json({ ok: true, scheduled_for: scheduledFor.toISOString(), grace_period_days: GRACE_PERIOD_DAYS });
 }
 
 export async function DELETE(_req: NextRequest) {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) return NextResponse.json({ error: 'Connexion requise.' }, { status: 401 });
+  try {
+    const supabase = await createClient();
+    const {
+      data: { user },
+      error: authError,
+    } = await supabase.auth.getUser();
+    if (authError || !user) return NextResponse.json({ error: 'Connexion requise.' }, { status: 401 });
 
-  const legalDb = getLegalServiceClient();
-  const { error } = await legalDb
-    .from('account_deletion_requests')
-    .update({ status: 'cancelled', cancelled_at: new Date().toISOString() })
-    .eq('user_id', user.id)
-    .eq('status', 'scheduled');
+    const legalDb = getLegalServiceClient();
+    const { data, error } = await legalDb
+      .from('account_deletion_requests')
+      .update({ status: 'cancelled', cancelled_at: new Date().toISOString() })
+      .eq('user_id', user.id)
+      .eq('status', 'scheduled').select('id').maybeSingle();
 
-  if (error) {
+    if (error) {
+      return NextResponse.json({ error: 'Annulation impossible. Reessaie ou contacte le support.' }, { status: 500 });
+    }
+    if (!data) return NextResponse.json({ error: 'Aucune demande en attente annulable. Vérifie son état ou contacte le support.' }, { status: 409 });
+    return NextResponse.json({ ok: true });
+  } catch {
     return NextResponse.json({ error: 'Annulation impossible. Reessaie ou contacte le support.' }, { status: 500 });
   }
-  return NextResponse.json({ ok: true });
 }

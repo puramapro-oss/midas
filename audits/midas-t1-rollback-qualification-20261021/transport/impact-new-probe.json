@@ -1,0 +1,82 @@
+[
+  {
+    "args": {
+      "repo": "midas-t1-metaapi-20261020",
+      "target": "t1RollbackNativeQuery",
+      "direction": "upstream"
+    },
+    "result": {
+      "error": "Target 't1RollbackNativeQuery' not found",
+      "target": {
+        "name": "t1RollbackNativeQuery"
+      },
+      "direction": "upstream",
+      "impactedCount": null,
+      "risk": "UNKNOWN"
+    }
+  },
+  {
+    "args": {
+      "repo": "midas-t1-metaapi-20261020",
+      "target": "t1RollbackNativeRpc",
+      "direction": "upstream"
+    },
+    "result": {
+      "error": "Target 't1RollbackNativeRpc' not found",
+      "target": {
+        "name": "t1RollbackNativeRpc"
+      },
+      "direction": "upstream",
+      "impactedCount": null,
+      "risk": "UNKNOWN"
+    }
+  },
+  {
+    "args": {
+      "repo": "midas-t1-metaapi-20261020",
+      "target": "t1RollbackLoadRelease",
+      "direction": "upstream"
+    },
+    "result": {
+      "error": "Target 't1RollbackLoadRelease' not found",
+      "target": {
+        "name": "t1RollbackLoadRelease"
+      },
+      "direction": "upstream",
+      "impactedCount": null,
+      "risk": "UNKNOWN"
+    }
+  },
+  {
+    "args": {
+      "repo": "midas-t1-metaapi-20261020",
+      "target": "t1RollbackCheck",
+      "direction": "upstream"
+    },
+    "result": {
+      "error": "Target 't1RollbackCheck' not found",
+      "target": {
+        "name": "t1RollbackCheck"
+      },
+      "direction": "upstream",
+      "impactedCount": null,
+      "risk": "UNKNOWN"
+    }
+  },
+  {
+    "args": {
+      "repo": "midas-t1-metaapi-20261020",
+      "target": "t1RollbackRequest",
+      "direction": "upstream"
+    },
+    "result": {
+      "error": "Target 't1RollbackRequest' not found",
+      "target": {
+        "name": "t1RollbackRequest"
+      },
+      "direction": "upstream",
+      "impactedCount": null,
+      "risk": "UNKNOWN"
+    }
+  }
+]

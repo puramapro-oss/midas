@@ -1,0 +1,8 @@
+{
+  "checkedAt": "2026-10-26T22:13:18.119Z",
+  "scope": "browser launch only",
+  "status": "BLOCKED",
+  "productionWrites": 0,
+  "brokerRequests": 0,
+  "error": "Error: browserType.launch: Target page, context or browser has been closed\nBrowser logs:\n\n<launching> /private/tmp/midas-t01-playwright-1.62.1/webkit-2336/pw_run.sh --inspector-pipe --headless --no-startup-window\n<launched> pid=56900\n[pid=56900][err] /private/tmp/midas-t01-playwright-1.62.1/webkit-2336/pw_run.sh: line 7: 56906 Abort trap: 6           DYLD_FRAMEWORK_PATH=\"$DYLIB_PATH\" DYLD_LIBRARY_PATH=\"$DYLIB_PATH\" \"$PLAYWRIGHT\" \"$@\"\nCall log:\n  - <launching> /private/tmp/midas-t01-playwright-1.62.1/webkit-2336/pw_run.sh --inspector-pipe --headless --no-startup-window\n  - <launched> pid=56900\n  - [pid=56900][err] /private/tmp/midas-t01-playwright-1.62.1/webkit-2336/pw_run.sh: line 7: 56906 Abort trap: 6           DYLD_FRAMEWORK_PATH=\"$DYLIB_PATH\" DYLD_LIBRARY_PATH=\"$DYLIB_PATH\" \"$PLAYWRIGHT\" \"$@\"\n  - [pid=56900] <gracefully close start>\n  - [pid=56900] <kill>\n  - [pid=56900] <will force kill>\n  - [pid=56900] exception while trying to kill process: Error: kill ESRCH\n  - [pid=56900] <process did exit: exitCode=134, signal=null>\n  - [pid=56900] starting temporary directories cleanup\n  - [pid=56900] finished temporary directories cleanup\n  - [pid=56900] <gracefully close end>\n"
+}

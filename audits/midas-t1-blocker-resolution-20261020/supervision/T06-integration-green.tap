@@ -1,0 +1,12 @@
+✔ adopted T06 core qualifies endpoint probes without claiming six agents or financial readiness (6.833333ms)
+✔ latency, malformed, missing or duplicate evidence degrades the cycle (1.27425ms)
+✔ repeated faults preserve the existing hourly notification budget and recovery semantics (0.116917ms)
+✔ integrated owner correction still rejects future evidence and unclassified financial recovery (0.18325ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 101.362916

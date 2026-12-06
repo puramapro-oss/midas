@@ -1,0 +1,449 @@
+{
+  "checked_at": "2026-10-27T21:47:34.924161+00:00",
+  "claims": [
+    {
+      "claim": ".coord/MIDAS-T01-AUTONOMOUS-ENGINE-RELEASE-20261026.claim",
+      "kind": "file",
+      "sha256": "a645f6ed70d017300a322f708b7cc2db0cc04432fbe6915112e7c318a3b96d14",
+      "new_followup": false,
+      "metadata_file": ".coord/MIDAS-T01-AUTONOMOUS-ENGINE-RELEASE-20261026.claim"
+    },
+    {
+      "claim": ".coord/MIDAS-T01-BACKUP-HARNESS-RENEWAL-20261026.claim",
+      "kind": "file",
+      "sha256": "32769e9fb120d0a0fbed7cceea994a6184ee08b9de110730b885e6d1d2fdec27",
+      "new_followup": false,
+      "metadata_file": ".coord/MIDAS-T01-BACKUP-HARNESS-RENEWAL-20261026.claim"
+    },
+    {
+      "claim": ".coord/MIDAS-T01-DEPLOYMENT-PREFLIGHT-20261025.claim",
+      "kind": "directory",
+      "sha256": "1d3dc6ac578b9f3b6e8bd159b78993cc73503d7ea39ff492a03cbd6d79e4e286",
+      "new_followup": false,
+      "metadata_file": ".coord/MIDAS-T01-DEPLOYMENT-PREFLIGHT-20261025.claim/CLAIM.md"
+    },
+    {
+      "claim": ".coord/MIDAS-T01-E2E-CONTRACTS-20261025.claim",
+      "kind": "directory",
+      "sha256": "96a3a9f750ba0cfcc615e97e6bb24c6e30a492d56acf3f5067950e3ccc067a4e",
+      "new_followup": false,
+      "metadata_file": ".coord/MIDAS-T01-E2E-CONTRACTS-20261025.claim/CLAIM.md"
+    },
+    {
+      "claim": ".coord/MIDAS-T01-E2E-ZOD-CLOSURE-20261025.claim",
+      "kind": "directory",
+      "sha256": "32d3d6491b0d583eb16d45a143303e4afe190212c3c50aa202b8fda75bd264c3",
+      "new_followup": false,
+      "metadata_file": ".coord/MIDAS-T01-E2E-ZOD-CLOSURE-20261025.claim/CLAIM.md"
+    },
+    {
+      "claim": ".coord/MIDAS-T01-FINAL-INTEGRATION-20261025.claim",
+      "kind": "directory",
+      "sha256": "00fbf1c3495e68f8233f5cc2fb9689706064560d4f46edd211132602de8221c8",
+      "new_followup": false,
+      "metadata_file": ".coord/MIDAS-T01-FINAL-INTEGRATION-20261025.claim/README.md"
+    },
+    {
+      "claim": ".coord/MIDAS-T01-FINAL-UNBLOCKING-20261027.claim",
+      "kind": "directory",
+      "sha256": "a2e716dc109ad075f262771f881502e98014ee1f0912d09552538b0114cb8839",
+      "new_followup": false,
+      "metadata_file": ".coord/MIDAS-T01-FINAL-UNBLOCKING-20261027.claim/CLAIM.md"
+    },
+    {
+      "claim": ".coord/MIDAS-T01-INFRA-BACKUP-F6D3C37-20261027.claim",
+      "kind": "directory",
+      "sha256": "77ae84be0f2fe16cd66bf93660964d33a0f60dbff5f189fe33a96136c38eb2d9",
+      "new_followup": false,
+      "metadata_file": ".coord/MIDAS-T01-INFRA-BACKUP-F6D3C37-20261027.claim/CLAIM.md"
+    },
+    {
+      "claim": ".coord/MIDAS-T01-INTEGRATION-R2-20261025.claim",
+      "kind": "directory",
+      "sha256": "1995b6808e5bf79c69eea2334a000c6ce03cc9ea82515434e4d9ca8c9f2447aa",
+      "new_followup": false,
+      "metadata_file": ".coord/MIDAS-T01-INTEGRATION-R2-20261025.claim/CLAIM.md"
+    },
+    {
+      "claim": ".coord/MIDAS-T01-METAAPI-FIX-RELEASE-20261026.claim",
+      "kind": "directory",
+      "sha256": "18c73b1ab0a528ebe97b581575cb04c6562f5130fb8871cb92c5ceb6c85329a2",
+      "new_followup": false,
+      "metadata_file": ".coord/MIDAS-T01-METAAPI-FIX-RELEASE-20261026.claim/CLAIM.md"
+    },
+    {
+      "claim": ".coord/MIDAS-T01-METAAPI-READONLY-RENEWAL-20261025.claim",
+      "kind": "directory",
+      "sha256": "fd80184856539427cc0502f4545c25535f210e0950ab005a0cd1f7c854687cae",
+      "new_followup": false,
+      "metadata_file": ".coord/MIDAS-T01-METAAPI-READONLY-RENEWAL-20261025.claim/CLAIM.md"
+    },
+    {
+      "claim": ".coord/MIDAS-T01-MOMENTUM-RADAR-20261025.claim",
+      "kind": "directory",
+      "sha256": "e842058f4c9c89b27ab27f2dafcbc35f3ac5c2720eb5cfc64e18757d0675be33",
+      "new_followup": false,
+      "metadata_file": ".coord/MIDAS-T01-MOMENTUM-RADAR-20261025.claim/CLAIM.md"
+    },
+    {
+      "claim": ".coord/MIDAS-T01-MT5-DEMO-QUALIFICATION-20261026.claim",
+      "kind": "file",
+      "sha256": "8c0bcf6c17608fd8f64655daf29e0c680b30482dd4aa6e5832f048ec71e66993",
+      "new_followup": false,
+      "metadata_file": ".coord/MIDAS-T01-MT5-DEMO-QUALIFICATION-20261026.claim"
+    },
+    {
+      "claim": ".coord/MIDAS-T01-MT5-DEMO-SCOPE-20261026.claim",
+      "kind": "file",
+      "sha256": "048dbe8c1546b572748dd8ae70eae0b51ce1617d0cadc6fb2899364b20575d60",
+      "new_followup": false,
+      "metadata_file": ".coord/MIDAS-T01-MT5-DEMO-SCOPE-20261026.claim"
+    },
+    {
+      "claim": ".coord/MIDAS-T01-NATIVE-PG-CLOSURE-20261025.claim",
+      "kind": "directory",
+      "sha256": "819ba085119363f9c733d63da1e8f31f200c03c58a852fbb323c8baf32844c62",
+      "new_followup": false,
+      "metadata_file": ".coord/MIDAS-T01-NATIVE-PG-CLOSURE-20261025.claim/CLAIM.md"
+    },
+    {
+      "claim": ".coord/MIDAS-T01-NODE-VERSION-CORRECTION-20261026.claim",
+      "kind": "file",
+      "sha256": "fa9ccb22a03561a88daf05923c62043005e4ed34b872d7bcd40186481fde3d08",
+      "new_followup": false,
+      "metadata_file": ".coord/MIDAS-T01-NODE-VERSION-CORRECTION-20261026.claim"
+    },
+    {
+      "claim": ".coord/MIDAS-T01-NODE-VERSION-RELEASE-20261026.claim",
+      "kind": "file",
+      "sha256": "da25945a27b593b7f4b6fb71f5e8deec53254c7b15351d1444945d979ffed0c9",
+      "new_followup": false,
+      "metadata_file": ".coord/MIDAS-T01-NODE-VERSION-RELEASE-20261026.claim"
+    },
+    {
+      "claim": ".coord/MIDAS-T01-OVH-ISOLATED-BUILD-7CDF5ED-20261025.claim",
+      "kind": "directory",
+      "sha256": "f3995ee84580dc543bf895910dd025ae2b33785e1f15114f436d72c65ab85ed3",
+      "new_followup": false,
+      "metadata_file": ".coord/MIDAS-T01-OVH-ISOLATED-BUILD-7CDF5ED-20261025.claim/CLAIM.md"
+    },
+    {
+      "claim": ".coord/MIDAS-T01-PG-FINAL-F6D3C37-20261027.claim",
+      "kind": "directory",
+      "sha256": "766821c22ffb8b95d8ca11035566606100a6781e2d887d6b5acbcf5923b350d1",
+      "new_followup": false,
+      "metadata_file": ".coord/MIDAS-T01-PG-FINAL-F6D3C37-20261027.claim/CLAIM.md"
+    },
+    {
+      "claim": ".coord/MIDAS-T01-PRODUCTION-RELEASE-20261026.claim",
+      "kind": "file",
+      "sha256": "da87cc55e34b8de2afcaa0af0e74048b5fd5e3b8b7f2f1ed37e79035e30aa406",
+      "new_followup": false,
+      "metadata_file": ".coord/MIDAS-T01-PRODUCTION-RELEASE-20261026.claim"
+    },
+    {
+      "claim": ".coord/MIDAS-T01-SQL-HARNESS-LINT-RENEWAL-20261025.claim",
+      "kind": "directory",
+      "sha256": "6a5db0719df831637070745ae3ad3ac10764e3eae9b92f9c2dfae441816f8e3c",
+      "new_followup": false,
+      "metadata_file": ".coord/MIDAS-T01-SQL-HARNESS-LINT-RENEWAL-20261025.claim/CLAIM.md"
+    },
+    {
+      "claim": ".coord/MIDAS-T01-TECHNICAL-CLOSURE-F6D3C37-20261027.claim",
+      "kind": "directory",
+      "sha256": "0af45670fe188f853f59e87c63ccbd5b0bdd2f431a2242c8b2f7fc6aeb7143bc",
+      "new_followup": false,
+      "metadata_file": ".coord/MIDAS-T01-TECHNICAL-CLOSURE-F6D3C37-20261027.claim/CLAIM.md"
+    },
+    {
+      "claim": ".coord/MIDAS-T01-ZOD-HARDENING-20261025.claim",
+      "kind": "directory",
+      "sha256": "f278b1ba59d7617a0a4e890300a6f41e491dfc0a62147e38c4e9a6e4449a94f9",
+      "new_followup": false,
+      "metadata_file": ".coord/MIDAS-T01-ZOD-HARDENING-20261025.claim/CLAIM.md"
+    },
+    {
+      "claim": ".coord/MIDAS-T02-FOLLOWUP-760ADAF-20261027.claim",
+      "kind": "directory",
+      "sha256": "88704c88d2976ce19e9b53d4cf0a4d73168782c4a7c1def5ee58773fb62132d9",
+      "new_followup": true,
+      "metadata_file": ".coord/MIDAS-T02-FOLLOWUP-760ADAF-20261027.claim/CLAIM.md"
+    },
+    {
+      "claim": ".coord/MIDAS-T03-FOLLOWUP-760ADAF-20261027.claim",
+      "kind": "directory",
+      "sha256": "235733ee29b5968cc49e0541a601a6228c337cef00f1fc04ed0de7dd44b6f781",
+      "new_followup": true,
+      "metadata_file": ".coord/MIDAS-T03-FOLLOWUP-760ADAF-20261027.claim/CLAIM.md"
+    },
+    {
+      "claim": ".coord/MIDAS-T04-FOLLOWUP-760ADAF-20261027.claim",
+      "kind": "directory",
+      "sha256": "fc93c41b21fa4fe2e3863d8660ac77a4e8ede7e0a0004775d6f9aa650ff1b5cb",
+      "new_followup": true,
+      "metadata_file": ".coord/MIDAS-T04-FOLLOWUP-760ADAF-20261027.claim/CLAIM.md"
+    },
+    {
+      "claim": ".coord/MIDAS-T04-WORLD-INTELLIGENCE-FINAL-20261020.claim",
+      "kind": "directory",
+      "sha256": "1ab6df5fe415a4f1773465550ec0656767f27d1e5063c2e4bb8c9c6fbde78ea4",
+      "new_followup": false,
+      "metadata_file": ".coord/MIDAS-T04-WORLD-INTELLIGENCE-FINAL-20261020.claim/README.md"
+    },
+    {
+      "claim": ".coord/MIDAS-T05-DIVERSIFICATION-FAIL-CLOSED-20261020.claim",
+      "kind": "file",
+      "sha256": "5b6d48a311318e3efc33d23e16eb11ca5185bc81051194618baf532cd8101958",
+      "new_followup": false,
+      "metadata_file": ".coord/MIDAS-T05-DIVERSIFICATION-FAIL-CLOSED-20261020.claim"
+    },
+    {
+      "claim": ".coord/MIDAS-T05-FOLLOWUP-760ADAF-20261027.claim",
+      "kind": "directory",
+      "sha256": "f03effb4257ae7d7a95aac9408c2643c9f7818dfdb2299fc5bac957b6cf8b459",
+      "new_followup": true,
+      "metadata_file": ".coord/MIDAS-T05-FOLLOWUP-760ADAF-20261027.claim/CLAIM.md"
+    },
+    {
+      "claim": ".coord/MIDAS-T05-NET-WALK-FORWARD-20261020.claim",
+      "kind": "file",
+      "sha256": "6d635375277f9c64f5f5886c579c712ee045995e38958ef9fee6258e6a20f969",
+      "new_followup": false,
+      "metadata_file": ".coord/MIDAS-T05-NET-WALK-FORWARD-20261020.claim"
+    },
+    {
+      "claim": ".coord/MIDAS-T05-STRATEGY-AUDIT-COMPLEMENT-20261020.claim",
+      "kind": "file",
+      "sha256": "0bdf461b637362d772cd9db7b4b2479deed0a90496e123c2d08c1c90eae5b690",
+      "new_followup": false,
+      "metadata_file": ".coord/MIDAS-T05-STRATEGY-AUDIT-COMPLEMENT-20261020.claim"
+    },
+    {
+      "claim": ".coord/MIDAS-T05-STRATEGY-VALIDATION-FINAL-20261020.claim",
+      "kind": "file",
+      "sha256": "97eb7aa8e77d1fd8368cc0075662453abacbf4a2c1e89223431d8bf37a085dd8",
+      "new_followup": false,
+      "metadata_file": ".coord/MIDAS-T05-STRATEGY-VALIDATION-FINAL-20261020.claim"
+    },
+    {
+      "claim": ".coord/MIDAS-T06-FOLLOWUP-760ADAF-20261027.claim",
+      "kind": "directory",
+      "sha256": "255643f9176b1463ae5450365ed5292a68fd79bd701d7603df43f6530fc507bc",
+      "new_followup": true,
+      "metadata_file": ".coord/MIDAS-T06-FOLLOWUP-760ADAF-20261027.claim/CLAIM.md"
+    },
+    {
+      "claim": ".coord/MIDAS-T07-BUILD-CACHE-PERF-20261025.claim",
+      "kind": "file",
+      "sha256": "3327b2d082fc22bd3770c19fa5dd221b212e70adbe03fbb2e752fd741c663861",
+      "new_followup": false,
+      "metadata_file": ".coord/MIDAS-T07-BUILD-CACHE-PERF-20261025.claim"
+    },
+    {
+      "claim": ".coord/MIDAS-T07-FOLLOWUP-760ADAF-20261027.claim",
+      "kind": "directory",
+      "sha256": "ef80375afcc725107fd20c6452caecb04984bdc75939dd9900de1961f1d368b5",
+      "new_followup": true,
+      "metadata_file": ".coord/MIDAS-T07-FOLLOWUP-760ADAF-20261027.claim/CLAIM.md"
+    },
+    {
+      "claim": ".coord/MIDAS-T07-INTERFACE-FINAL-20261020.claim",
+      "kind": "file",
+      "sha256": "88708533c13a23c5d0d45306843b69aa745590a313e3d777e80c27055eea4293",
+      "new_followup": false,
+      "metadata_file": ".coord/MIDAS-T07-INTERFACE-FINAL-20261020.claim"
+    },
+    {
+      "claim": ".coord/MIDAS-T07-SIGNALS-TEMPORAL-20261020.claim",
+      "kind": "file",
+      "sha256": "c9fd3a725faa49ef92b113808bd3865d506b98bbc95189935f833244bc16f562",
+      "new_followup": false,
+      "metadata_file": ".coord/MIDAS-T07-SIGNALS-TEMPORAL-20261020.claim"
+    },
+    {
+      "claim": ".coord/MIDAS-T08-BACKUP-RESTORE-CLOSURE-20261025.claim",
+      "kind": "directory",
+      "sha256": "31af9cbba410725b695f4deba20060cf85d8ac1179e39fc10adae9439af9235a",
+      "new_followup": false,
+      "metadata_file": ".coord/MIDAS-T08-BACKUP-RESTORE-CLOSURE-20261025.claim/CLAIM.md"
+    },
+    {
+      "claim": ".coord/MIDAS-T08-E2E-RUNNER-OVH-20261027.claim",
+      "kind": "directory",
+      "sha256": "41048f11492b3cb1d9b412ccd71aacd2e5cb580a691e8433d89adf20f6b2c05f",
+      "new_followup": false,
+      "metadata_file": ".coord/MIDAS-T08-E2E-RUNNER-OVH-20261027.claim/CLAIM.md"
+    },
+    {
+      "claim": ".coord/MIDAS-T08-FOLLOWUP-760ADAF-20261027.claim",
+      "kind": "directory",
+      "sha256": "a257368b13bf3f8366c93bdd784515edf7aa2799960c76b653a029dc65eadaf3",
+      "new_followup": true,
+      "metadata_file": ".coord/MIDAS-T08-FOLLOWUP-760ADAF-20261027.claim/CLAIM.md"
+    },
+    {
+      "claim": ".coord/MIDAS-T08-INFRA-CAPACITY-20261021.claim",
+      "kind": "directory",
+      "sha256": "778adba5891fea6975bf389d28b84522299fa168986f7959ad7c28246d2202b6",
+      "new_followup": false,
+      "metadata_file": ".coord/MIDAS-T08-INFRA-CAPACITY-20261021.claim/README.md"
+    },
+    {
+      "claim": ".coord/MIDAS-T08-OSIRIS-HISTORY-BRIDGE-20261025.claim",
+      "kind": "directory",
+      "sha256": "a2a041fcc9462137b5981aa415f1046a82147c9dd649f3ff11a98858e44988a1",
+      "new_followup": false,
+      "metadata_file": ".coord/MIDAS-T08-OSIRIS-HISTORY-BRIDGE-20261025.claim/README.md"
+    },
+    {
+      "claim": ".coord/MIDAS-T08-PG190000-QUALIFICATION-20261021.claim",
+      "kind": "file",
+      "sha256": "5ea43295e15e861c61f7f53ea6a066dd5128e16a4517638a0751859ca6f6c0a4",
+      "new_followup": false,
+      "metadata_file": ".coord/MIDAS-T08-PG190000-QUALIFICATION-20261021.claim"
+    },
+    {
+      "claim": ".coord/MIDAS-T08-SUPABASE-PRINCIPAL-RECOVERY-20261025.claim",
+      "kind": "file",
+      "sha256": "56934b5f31c55fcd50874b2416e3162432f50eca63c285f748fd6f63c58d7bea",
+      "new_followup": false,
+      "metadata_file": ".coord/MIDAS-T08-SUPABASE-PRINCIPAL-RECOVERY-20261025.claim"
+    },
+    {
+      "claim": ".coord/MIDAS-T08-UNBLOCKING-20261027.claim",
+      "kind": "directory",
+      "sha256": "6ea372350b6d440c06ae82808616001b76cd2926bf9383332b27bde26af5012c",
+      "new_followup": false,
+      "metadata_file": ".coord/MIDAS-T08-UNBLOCKING-20261027.claim/CLAIM.md"
+    },
+    {
+      "claim": ".coord/MIDAS-T09-LINT-PROOF-RENEWAL-20261025.claim",
+      "kind": "directory",
+      "sha256": "9d163bf604c80cd013852e1e28d512f1bb751f5192bd40456e236a4136564907",
+      "new_followup": false,
+      "metadata_file": ".coord/MIDAS-T09-LINT-PROOF-RENEWAL-20261025.claim/CLAIM.md"
+    },
+    {
+      "claim": ".coord/MIDAS-T1-DEPLOYMENT-PLAN-20261021.claim",
+      "kind": "file",
+      "sha256": "68ee50cc3089713f25dc3064d723f59ee2878c6a522c486381acf1bd5e1938c9",
+      "new_followup": false,
+      "metadata_file": ".coord/MIDAS-T1-DEPLOYMENT-PLAN-20261021.claim"
+    },
+    {
+      "claim": ".coord/MIDAS-T1-FINAL-PRODUCTION-CLOSURE-20261020.claim",
+      "kind": "file",
+      "sha256": "8e5034c9fe3566d8f5a0e827b7ebdb955d4a6bd7caa8039617c78bbe8b1deeb2",
+      "new_followup": false,
+      "metadata_file": ".coord/MIDAS-T1-FINAL-PRODUCTION-CLOSURE-20261020.claim"
+    },
+    {
+      "claim": ".coord/MIDAS-T1-FRESH-IMAGE-QUALIFICATION-20261021.claim",
+      "kind": "file",
+      "sha256": "f63668dc8181f18465b91e2f22782847f521f0baa5c8c02e29122a50c51affe3",
+      "new_followup": false,
+      "metadata_file": ".coord/MIDAS-T1-FRESH-IMAGE-QUALIFICATION-20261021.claim"
+    },
+    {
+      "claim": ".coord/MIDAS-T1-MIGRATION-READINESS-20261021.claim",
+      "kind": "file",
+      "sha256": "f93b12261ec896923fbbb15da7a84e474ff0c739d0020f190076cdae47c4ce4f",
+      "new_followup": false,
+      "metadata_file": ".coord/MIDAS-T1-MIGRATION-READINESS-20261021.claim"
+    },
+    {
+      "claim": ".coord/MIDAS-T1-MIGRATION-RECEIPT-20261021.claim",
+      "kind": "file",
+      "sha256": "fb6d21c1db52fb579e47254304ec1c106a4783402fd9b34127d2cb2e6b214abb",
+      "new_followup": false,
+      "metadata_file": ".coord/MIDAS-T1-MIGRATION-RECEIPT-20261021.claim"
+    },
+    {
+      "claim": ".coord/MIDAS-T1-OVH-CAPACITY-CLOSURE-20261020.claim",
+      "kind": "file",
+      "sha256": "3467c861a729b1656ff11179d9fe59ee2eff84af10902bb0cb8e4dbf123baad8",
+      "new_followup": false,
+      "metadata_file": ".coord/MIDAS-T1-OVH-CAPACITY-CLOSURE-20261020.claim"
+    },
+    {
+      "claim": ".coord/MIDAS-T1-OVH-DOCKER-CLEANUP-20261020.claim",
+      "kind": "file",
+      "sha256": "69d31838c1b11bcaaa6bfe8dddf475620f87b54fcb0c9929bcd941723dff5983",
+      "new_followup": false,
+      "metadata_file": ".coord/MIDAS-T1-OVH-DOCKER-CLEANUP-20261020.claim"
+    },
+    {
+      "claim": ".coord/MIDAS-T1-OVH-DOCKER-CLEANUP-CONTINUATION-20261020.claim",
+      "kind": "file",
+      "sha256": "58cbbfb7e8c004a28b09e9eb447bfb572edd1a15eee96de1623c0f18f6f89ef3",
+      "new_followup": false,
+      "metadata_file": ".coord/MIDAS-T1-OVH-DOCKER-CLEANUP-CONTINUATION-20261020.claim"
+    },
+    {
+      "claim": ".coord/MIDAS-T1-PG190000-RECEIPT-INTEGRATION-20261021.claim",
+      "kind": "file",
+      "sha256": "2677ff363329c5784c0ca68e4637711493ddf223034d6708b1bbf6ff31a665e3",
+      "new_followup": false,
+      "metadata_file": ".coord/MIDAS-T1-PG190000-RECEIPT-INTEGRATION-20261021.claim"
+    },
+    {
+      "claim": ".coord/MIDAS-T1-POSTGRESQL-PACKAGE-20261021.claim",
+      "kind": "file",
+      "sha256": "f8350236fad8f133630b51ee731e915cc57ba137aea85b8b5011a8c17e80fa03",
+      "new_followup": false,
+      "metadata_file": ".coord/MIDAS-T1-POSTGRESQL-PACKAGE-20261021.claim"
+    },
+    {
+      "claim": ".coord/MIDAS-T1-POSTSTAGE-CAPACITY-ALLOWLIST-20261021.claim",
+      "kind": "file",
+      "sha256": "74a8f5dfce63930f7744cc583e87ffd43e8de678570d62bfde54d22e29ae1418",
+      "new_followup": false,
+      "metadata_file": ".coord/MIDAS-T1-POSTSTAGE-CAPACITY-ALLOWLIST-20261021.claim"
+    },
+    {
+      "claim": ".coord/MIDAS-T1-ROLLBACK-BUILD-EXECUTION-20261021.claim",
+      "kind": "file",
+      "sha256": "f708fbfb79a46a2844ef6086f4838cd0d7fea0cff2ab9a34c4fd57b8e4005c6a",
+      "new_followup": false,
+      "metadata_file": ".coord/MIDAS-T1-ROLLBACK-BUILD-EXECUTION-20261021.claim"
+    },
+    {
+      "claim": ".coord/MIDAS-T1-ROLLBACK-BUILD-GATE-20261021.claim",
+      "kind": "file",
+      "sha256": "ed1c34f876d65ca1a92f605531a766b6c7eed4233aff6a4fc9de80ab56fee84b",
+      "new_followup": false,
+      "metadata_file": ".coord/MIDAS-T1-ROLLBACK-BUILD-GATE-20261021.claim"
+    },
+    {
+      "claim": ".coord/MIDAS-T1-ROLLBACK-IMAGE-QUALIFICATION-20261021.claim",
+      "kind": "file",
+      "sha256": "c6ab8ad91a92c8a22adafeeb885adb8813ccc2bff9bf9966bcccb0672c0ecf17",
+      "new_followup": false,
+      "metadata_file": ".coord/MIDAS-T1-ROLLBACK-IMAGE-QUALIFICATION-20261021.claim"
+    },
+    {
+      "claim": ".coord/MIDAS-T1-ROLLBACK-IMAGE-QUALIFICATION-CORRECTION-20261021.claim",
+      "kind": "file",
+      "sha256": "c996aa27f5921bca518767863128e7e4a659bee520765e8fd536e384805b7fc2",
+      "new_followup": false,
+      "metadata_file": ".coord/MIDAS-T1-ROLLBACK-IMAGE-QUALIFICATION-CORRECTION-20261021.claim"
+    },
+    {
+      "claim": ".coord/T06-MIDAS-SUPERVISION-20261020.claim",
+      "kind": "directory",
+      "sha256": "a51234b48fcbe5fe7b8df38a4ebfd65d5c38ce5f9cd0b5c933f91709565ba1d7",
+      "new_followup": false,
+      "metadata_file": ".coord/T06-MIDAS-SUPERVISION-20261020.claim/README.md"
+    },
+    {
+      "claim": ".coord/T08-MIDAS-CLIENTS-API-CLOUD-20261020.claim",
+      "kind": "directory",
+      "sha256": "86cb771c5292638bb4ff2811404d22967e6e472a8e09947997ed11a19434dadf",
+      "new_followup": false,
+      "metadata_file": ".coord/T08-MIDAS-CLIENTS-API-CLOUD-20261020.claim/README.md"
+    }
+  ],
+  "old_count": 56,
+  "new_count": 7,
+  "process_activity_not_inferred": true
+}

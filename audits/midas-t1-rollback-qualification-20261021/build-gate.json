@@ -1,0 +1,14 @@
+{
+  "status": "BLOCKED_CAPACITY",
+  "time": "2026-10-20T22:27:03.706938+00:00",
+  "source_sha": "5cad23907f92c1321b2aedb5781a5c4fb79f830f",
+  "free_bytes": 10603732992,
+  "required_bytes": 10970698665,
+  "missing_bytes": 366965673,
+  "image_built": false,
+  "image_digest": null,
+  "release_staged": false,
+  "deletion_performed": false,
+  "owner": "FINAL16/T08 capacity",
+  "required_action": "Provide capacity or exact owner-authorized reclaim list. Do not reduce reserve or reuse an unqualified pre-ledger image."
+}

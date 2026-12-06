@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+    "--test",
+    "audits/midas-t4-20261012/bt-faults-626a02c/cases.test.mjs"
+  ],
+  "exitCode": 0,
+  "elapsedSeconds": 1.02060216688551,
+  "reason": "fixture-state precondition added after the 22-test run; product sources unchanged",
+  "inputs": {
+    "audits/midas-t4-20261012/bt-faults-626a02c/cases.mjs": "5e393c6ef9313f82e2d4dd70a7ae15862f8a09a834d503cda86ed21a6ea631ef",
+    "audits/midas-t4-20261012/bt-faults-626a02c/cases.test.mjs": "96508b2e0424c7c08b091453530b66e95473e15266544cc1905499b75b831f82"
+  }
+}

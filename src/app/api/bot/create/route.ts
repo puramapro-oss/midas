@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
-import { createServerClient } from '@supabase/ssr';
+import { createReadOnlyServerClient as createServerClient } from '@/lib/supabase/request-client';
 import { z } from 'zod';
 import { PLAN_LIMITS } from '@/lib/utils/constants';
 import type { MidasPlan } from '@/types/stripe';
@@ -101,6 +101,17 @@ export async function POST(request: Request) {
 
     if (!exchangeConn.is_active) {
       return NextResponse.json({ error: 'Connexion exchange inactive' }, { status: 400 });
+    }
+
+    if (exchangeConn.exchange !== 'kraken') {
+      return NextResponse.json({ error: 'Seules les connexions Kraken sont autorisées' }, { status: 400 });
+    }
+
+    if (!isPaperTrading) {
+      return NextResponse.json({
+        error: 'Le trading réel reste désactivé. Crée un bot paper trading.',
+        state: 'live_disabled',
+      }, { status: 503 });
     }
 
     // Insert bot

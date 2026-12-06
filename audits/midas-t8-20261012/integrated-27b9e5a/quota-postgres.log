@@ -1,0 +1,28 @@
+✔ 25 concurrent admissions: exactly three positions and three quota uses (84.355083ms)
+✔ 25 concurrent admissions at the last daily slot: exactly one persists (5.61875ms)
+✔ settings capacity and plan capacity both apply (1.5825ms)
+✔ failed INSERT rolls back the daily allowance (0.782ms)
+✔ expired quota resets in admission; unknown expiry does not reopen exhausted quota (1.550125ms)
+✔ cron reset and concurrent admissions serialize on the same account row (4.680375ms)
+✔ negative counter, non-finite amount, oversized amount and real execution fail closed (4.650042ms)
+✔ closed trade cannot reopen or move to a different account (1.438333ms)
+✔ authenticated clients cannot call RPC, insert directly, or reset quota (1.641292ms)
+✔ SQL plan limits exactly match the current canonical TypeScript constants (0.294292ms)
+✔ REPEATABLE READ: stale concurrent snapshot aborts instead of admitting a fourth position (2.444208ms)
+✔ SERIALIZABLE: stale concurrent snapshot aborts instead of admitting a fourth position (1.44625ms)
+✔ distinct accounts retain independent capacities (2.833834ms)
+(node:41198) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:41198) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+(node:41198) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/src/lib/trading/paper-trading-engine.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/package.json.
+✔ current paper engine persists and replays its durable receipt at the last quota slot (47.074875ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 202.498875

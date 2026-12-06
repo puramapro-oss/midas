@@ -1,0 +1,173 @@
+{
+  "status": "PASS_FRESH_IMAGE_QUALIFICATION",
+  "build_status": "PASS",
+  "historical_native_evidence_status": "PASS",
+  "deployment_status": "NOT_AUTHORIZED",
+  "correction": {
+    "supersedes_commit": "4c6ae4f5b15d8126e8624f58e1f276b320eb5063",
+    "reason": "No persistent detailed receipt matches the aggregate's claimed fresh dump/restore and teardown values.",
+    "withdrawn_claims": {
+      "dump_bytes": 13577,
+      "dump_sha256": "b7b2a469dfb86f8da8ff04b9aa6bc653e5ea5c26d05f1bd1ba1eb473f8f21ecb",
+      "teardown_completed_at_utc": "2026-10-21T00:08:59.213721Z"
+    },
+    "receipts_fabricated_or_reconstructed": false
+  },
+  "source": {
+    "sha": "5cad23907f92c1321b2aedb5781a5c4fb79f830f",
+    "parent": "2f604d31cf6039a602da022ebc089adb30e04082",
+    "tree": "d7f78a5c79d415a764471bb22f1794a4382d8fe4"
+  },
+  "release": {
+    "restaged": false,
+    "source_files": 3388,
+    "package_files": 277,
+    "manifest_bytes": 504169,
+    "manifest_sha256": "1d22b5b4810dee7c977c46355e27049467896ac21b482aa11e46e4a381bff13f"
+  },
+  "build": {
+    "command": "python3 audits/midas-t1-rollback-qualification-20261021/run-build.py",
+    "completed_at_utc": "2026-10-20T23:59:48Z",
+    "elapsed_seconds": 72,
+    "image_tag": "purama-midas:5cad23907f92c1321b2aedb5781a5c4fb79f830f",
+    "image_config_id": "sha256:3226cbfff30847c18d5fff3305ea0e1f537bfe333c1e4b5c8ffd832875b06e16",
+    "repo_digest": "purama-midas@sha256:3226cbfff30847c18d5fff3305ea0e1f537bfe333c1e4b5c8ffd832875b06e16",
+    "remote_registry_push": false,
+    "platform": "linux/amd64",
+    "size_bytes": 95688145,
+    "revision_label_matches_source": true
+  },
+  "capacity": {
+    "contract_threshold_bytes": 10970698665,
+    "minimum_operating_reserve_bytes": 8589934592,
+    "prebuild_available_bytes": 11230662656,
+    "minimum_observed_during_build_bytes": 10330693632,
+    "final_available_bytes": 10309877760,
+    "final_delta_contract_threshold_bytes": -660820905,
+    "final_delta_operating_reserve_bytes": 1719943168,
+    "rebuild_contract_gate": "FAIL_UNTIL_CAPACITY_RECOVERED_OR_PROVISIONED",
+    "operating_reserve_gate": "PASS"
+  },
+  "sealed_historical_native_evidence": {
+    "commit": "c81172ef2af9f3ab52a65507c789a0337e3a570f",
+    "scope": "Pinned source modules in a JavaScript VM against isolated native PostgreSQL; not a fresh post-build image execution.",
+    "native_tests": {
+      "status": "PASS",
+      "passed": 26,
+      "total": 26,
+      "time": "2026-10-20T22:18:41.314499+00:00",
+      "receipt_sha256": "21b39c6e6b0ef98e0a6379a691316631def22d8c7c635f7ad088d4df4d0c15f7"
+    },
+    "seed": {
+      "status": "PASS",
+      "passed": 17,
+      "total": 17,
+      "ssh_calls": 147,
+      "receipt_sha256": "41bfd02c834a60e7c54d205bcc34764312228e7848699fff9cd81a24b9cd4a22"
+    },
+    "dump_restore": {
+      "status": "PASS",
+      "passed": 6,
+      "total": 6,
+      "time": "2026-10-20T22:24:05.243717+00:00",
+      "dump_bytes": 13568,
+      "dump_sha256": "e38313e660199df986f3d67109a88e00c1b9eaaa3cd16f69cc6323d0e2b7c4ef",
+      "restored_snapshot_equal": true,
+      "receipt_sha256": "8d2a75ce4b342a29fcde53c8a34b582c29c9deddffe3e4554ce197d2305cebe4"
+    },
+    "replay": {
+      "status": "PASS",
+      "passed": 3,
+      "total": 3,
+      "ssh_calls": 84,
+      "requests": 64,
+      "effect_rows_after": 13,
+      "added_effects": 0,
+      "duplicate_effects": 0,
+      "receipt_sha256": "d7f96c831b05bfd1700b1218c890b6fa7475591862acdc804d48b7c3a11c7d32"
+    },
+    "teardown": {
+      "completed_at_utc": "2026-10-20T22:27:03.706938+00:00",
+      "fixture_removed": true,
+      "other_containers_unchanged": true,
+      "volumes_unchanged": true,
+      "receipt_sha256": "daf116c91e6fc0ed0e3f4ec4192646831795be3d733072204e2a7d2b9f4e4735"
+    },
+    "provider_network_calls": 0,
+    "real_payments": 0,
+    "real_orders": 0
+  },
+  "fresh_postbuild_image_qualification": {
+    "status": "PASS",
+    "scope": "Exact candidate and fallback compiled Next routes against disposable native PostgreSQL; synthetic data only.",
+    "probe_sha256": "84a00295fb5a0067c25690d264db92ce3fd4523c1a5505a7802503a06ca89a4a",
+    "seed_receipt": "fresh/seed.json",
+    "dump_restore_receipt": "fresh/restore.json",
+    "replay_receipts": [
+      "fresh/replay-candidate-public.json",
+      "fresh/replay-candidate-internal.json",
+      "fresh/replay-fallback-public.json",
+      "fresh/replay-fallback-internal.json"
+    ],
+    "teardown_receipt": "fresh/teardown.json",
+    "aggregate_receipt": "fresh/result.json",
+    "dump_bytes": 12360,
+    "dump_sha256": "7801d6af50cab6cd9c65a29531e039afc26453bbb0306b8afa5bb06528690fd1",
+    "restored_snapshot_equal": true,
+    "replay_requests": 64,
+    "duplicate_responses": 64,
+    "ledger_rows_before_and_after": 16,
+    "effect_rows_before_and_after": 16,
+    "duplicate_effect_groups": 0,
+    "provider_network_calls": 0,
+    "real_payments_or_orders": 0,
+    "full_chain_pass_claim_allowed": true
+  },
+  "runtime_snapshot_from_initial_closure": {
+    "services_healthy": 4,
+    "services_expected": 4,
+    "restart_count_total": 0,
+    "production_image_id": "sha256:a348a758059fd5825c6bc58ca87981372a515cd29b74afb04ceb710f0c1ca91f",
+    "integrated_candidate_image_id": "sha256:8a67b8de49baab1887cb7d0b58ca2bf14f1f7d7e98e577e982a61bf6e67c524c",
+    "rollback_image_id": "sha256:3226cbfff30847c18d5fff3305ea0e1f537bfe333c1e4b5c8ffd832875b06e16",
+    "live_trading_enabled": false,
+    "d2_mode": "A",
+    "niyama_live_execution": "DENIED"
+  },
+  "fresh_execution_scope": {
+    "tests_run": true,
+    "build_run": false,
+    "staging_run": false,
+    "ssh_used": true,
+    "deployed": false,
+    "compose_up": false,
+    "production_migration": false,
+    "service_restart": false,
+    "registry_push": false,
+    "production_data_changed": false,
+    "volumes_changed": false,
+    "backups_changed": false,
+    "secrets_changed": false,
+    "financial_controls_changed": false,
+    "real_orders_or_payments": 0
+  },
+  "fresh_final_runtime": {
+    "available_bytes": 10309144576,
+    "operating_reserve_gate": "PASS",
+    "rebuild_contract_gate": "FAIL",
+    "services_healthy": 4,
+    "services_expected": 4,
+    "restart_count_total": 0,
+    "production_image_id": "sha256:a348a758059fd5825c6bc58ca87981372a515cd29b74afb04ceb710f0c1ca91f",
+    "candidate_image_id": "sha256:8a67b8de49baab1887cb7d0b58ca2bf14f1f7d7e98e577e982a61bf6e67c524c",
+    "rollback_image_id": "sha256:3226cbfff30847c18d5fff3305ea0e1f537bfe333c1e4b5c8ffd832875b06e16",
+    "live_trading_enabled": false,
+    "d2_mode": "A",
+    "niyama_live_execution": "DENIED",
+    "qualification_resources_removed": true
+  },
+  "remaining_decisions": [
+    "Explicit FINAL16 production deployment authorization remains required; this technical qualification does not authorize deployment.",
+    "Before any new build, recover or provision at least 661554089 additional bytes relative to the fresh final snapshot and repeat the capacity preflight."
+  ]
+}

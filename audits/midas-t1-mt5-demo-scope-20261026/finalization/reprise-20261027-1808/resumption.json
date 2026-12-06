@@ -1,0 +1,9 @@
+{
+  "base_sha": "45909aff7f36989f0f4dfea999cd839013a304a8",
+  "brief_manifest_verified": true,
+  "guide_sha256": "facd744900a4165c9e3949c56538a36cf2d6d0911abcaf877b5ac9a153442e92",
+  "canonical_offsite_write_probe": "PASS",
+  "policy": "POLICY_OK",
+  "no_teams_restarted": true,
+  "real_orders": 0
+}

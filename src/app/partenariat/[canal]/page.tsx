@@ -230,7 +230,7 @@ export default function ChannelRegistrationPage() {
                 <label className="block text-sm font-medium text-[var(--text-secondary)] mb-1.5">
                   Nom d&apos;affichage *
                 </label>
-                <input
+                <input aria-label="Votre nom ou pseudo"
                   type="text"
                   value={formData.display_name}
                   onChange={(e) => handleChange('display_name', e.target.value)}
@@ -246,7 +246,7 @@ export default function ChannelRegistrationPage() {
                 <label className="block text-sm font-medium text-[var(--text-secondary)] mb-1.5">
                   Bio / Presentation
                 </label>
-                <textarea
+                <textarea aria-label="Decrivez votre activite en quelques mots"
                   value={formData.bio}
                   onChange={(e) => handleChange('bio', e.target.value)}
                   placeholder="Decrivez votre activite en quelques mots"
@@ -280,7 +280,7 @@ export default function ChannelRegistrationPage() {
                 <label className="block text-sm font-medium text-[var(--text-secondary)] mb-1.5">
                   Pourquoi voulez-vous devenir partenaire ?
                 </label>
-                <textarea
+                <textarea aria-label="Dites-nous ce qui vous motive..."
                   value={formData.motivation}
                   onChange={(e) => handleChange('motivation', e.target.value)}
                   placeholder="Dites-nous ce qui vous motive..."

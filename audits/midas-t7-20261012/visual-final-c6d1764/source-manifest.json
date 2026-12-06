@@ -1,0 +1,160 @@
+{
+  "recordedAt": "2026-10-13T00:59:36.845816+00:00",
+  "subject": "c6d17641ab3a8680028c93d9e83613cfe9a3ca65",
+  "productReference": "10f0b6f664e2b65575f493b0184bd85c9425f7ef",
+  "t1HeadObserved": "c6d17641ab3a8680028c93d9e83613cfe9a3ca65",
+  "producerBase": "66035b48e7b10f7e31118560b360e739c5314847",
+  "sourceMethod": "git show exact commit only; no product worktree source reads",
+  "entries": [
+    {
+      "path": "src/app/dashboard/paper/page.tsx",
+      "blob": "e55d172f49016c25707883de20c70c20996e8ab3",
+      "sha256": "31a00f968f95384899a3b274d3b284b634c13ca66efb67ddb6dbad0c15fa2576",
+      "bytes": 11655
+    },
+    {
+      "path": "src/app/dashboard/paper/PaperOpenForm.tsx",
+      "blob": "7a654bd40bfd5a0922cd4d11d96d05199f206f67",
+      "sha256": "dcf46630387fea441e9006d45f847ceaf9cab4029dda285b4c24fedb66895cba",
+      "bytes": 8029
+    },
+    {
+      "path": "src/app/dashboard/paper/PaperTradesTable.tsx",
+      "blob": "b0e5867591ca59833ee3c94008e85f00e27128fd",
+      "sha256": "27fbb195035a5acea94fd1cc1ad3c207a91bad05e498455a1d811afc909ae1ee",
+      "bytes": 6656
+    },
+    {
+      "path": "src/app/dashboard/paper/paper-view.ts",
+      "blob": "4904aed3f2bf0469e86309ecb2e4c9ce4ceab9f6",
+      "sha256": "c5ce47afada54b439a709942d0dfbf696058e91a6dd4ae52917f4084a4e18c99",
+      "bytes": 4093
+    },
+    {
+      "path": "src/app/dashboard/paper/paper-ui.test.tsx",
+      "blob": "c2d6893b66a49225fc40145cdf60f26d9b98e4ce",
+      "sha256": "d042b9c26e5ea65b7a8a402f491f67214f4dcc0d4a417613253dbc99706c221a",
+      "bytes": 14191
+    },
+    {
+      "path": "src/lib/trading/paper-outcome.ts",
+      "blob": "95d462b80285f6fa63e62c9e4acea6126be92abe",
+      "sha256": "c9df3ee5e4a18965a98a9caca2fbf910e701132a679a52ff2bdd994dcc4d2330",
+      "bytes": 2075
+    },
+    {
+      "path": "src/app/register/page.tsx",
+      "blob": "7d302c4039ad68c8d1c415880ff8f6e74625c335",
+      "sha256": "9a32604819b940fc6ee6ccd59b4a77784b46559c94ea5d593c7b02ea1bac8e2e",
+      "bytes": 7457
+    },
+    {
+      "path": "src/app/register/RegisterForm.tsx",
+      "blob": "1b95db7cc78917509f51b7509a4745a2aa9f8927",
+      "sha256": "ba3ba91b2f93344c5920ac9fa59ffb9e1e5836a1044e8e93e259e001676dc199",
+      "bytes": 8888
+    },
+    {
+      "path": "src/app/register/RegisterOAuth.tsx",
+      "blob": "09d14bc6844bace5a9ac1334c40e5e0b35a53709",
+      "sha256": "46702393c3831df8bf9698fed96aded815ee3ec764873bd9699f27ff83144053",
+      "bytes": 2093
+    },
+    {
+      "path": "src/app/register/register-schema.ts",
+      "blob": "1097405df4f930d77f63791611e2c500809abf5b",
+      "sha256": "aa856fb96aecf9ca1ec19c0a28993003ab547ed57f5a88f82ec7b7c74e22c17b",
+      "bytes": 775
+    },
+    {
+      "path": "src/components/auth/PasswordStrength.tsx",
+      "blob": "f7609dfbd319e9bdcdbf07c54a483d2ba4884435",
+      "sha256": "d8565c19a7b31c84b639a574ccf943fa563425dfe7a21f30237b7fdfd8a53b3e",
+      "bytes": 2186
+    },
+    {
+      "path": "src/components/ui/Select.tsx",
+      "blob": "41a2b5276f5c738c6e9cea719ef2d8ec442870b1",
+      "sha256": "1dd4c7f8168908b7912387b9e25480874376f416d5348ce8987755ce8e1583f7",
+      "bytes": 7791
+    },
+    {
+      "path": "src/components/ui/Button.tsx",
+      "blob": "a63c468658963c971a270d0fdd24f8447cc0430e",
+      "sha256": "add12ea9a3d0b1a3d3543375993892c413f82190ae01a601914738bf1d22aae6",
+      "bytes": 2514
+    },
+    {
+      "path": "src/components/ui/Card.tsx",
+      "blob": "3bd753dc3868db1e18768ea4095e9a92ce26cfa3",
+      "sha256": "27024922bae690804921e46ee2c839d0b4d14c753e271c3b8db6cf1452736773",
+      "bytes": 2375
+    },
+    {
+      "path": "src/app/globals.css",
+      "blob": "227f29c7899c35fe79b30e22a516e8bcc73e505d",
+      "sha256": "7bd101387ba77a889d8a84e198d6177d686f01a21eb9e8f58712d5a3c34437c2",
+      "bytes": 8808
+    },
+    {
+      "path": "src/app/layout.tsx",
+      "blob": "d462c2404073585eeda0d317c7525186a2a22f49",
+      "sha256": "6cca6934a385240d0e89b3bf1cd5be6bf59f83aafca620d9ccc0378fa16d578d",
+      "bytes": 4724
+    },
+    {
+      "path": "src/app/dashboard/DashboardShell.tsx",
+      "blob": "263bd1074196ac1a114a97aa1aa5a1c1bed53836",
+      "sha256": "6b3ed470680193041406f017c59d6a759b24935eab35540847cb71a7d5ae170d",
+      "bytes": 4860
+    },
+    {
+      "path": "src/app/dashboard/layout.tsx",
+      "blob": "2b3b6b761a22e55080926b5ec5d150372031e8c8",
+      "sha256": "a9bf9c69b41459e8e14737f85d362e58d63e7a31e026fe7918db1ffc98cf7d94",
+      "bytes": 232
+    },
+    {
+      "path": "package.json",
+      "blob": "5656c883d1a3d12253c7db32b4d7558f00e5a837",
+      "sha256": "d5f06715b4619ff85e01e4fe9cb46b2429081b359194d38414c36bf7a468ba48",
+      "bytes": 2980
+    },
+    {
+      "path": "package-lock.json",
+      "blob": "1c73f07b6a0785e732fcb90f41cc3021e6c4dbc4",
+      "sha256": "d6e49d121a4066acba452de8b999c964f7070b18872bfe0da8902573891e5702",
+      "bytes": 442828
+    }
+  ],
+  "coordinationReferences": [
+    {
+      "path": "/Users/matissdornier/purama/.coord/handoffs/MIDAS-T1-20261012/T1.md",
+      "sha256": "733f0c9c4a1a7ac3a7594052ef2fa317ad922eb74458676544bd016b3e939ff7"
+    },
+    {
+      "path": "/Users/matissdornier/purama/.coord/handoffs/MIDAS-T1-20261012/T8.md",
+      "sha256": "4eef682ddbe1068765cc004f283a4924edd9367fce8e96d93948a66a3e3cd457"
+    },
+    {
+      "path": "/Users/matissdornier/purama/.coord/handoffs/MIDAS-T1-20261012/T1-PASSATION-T7-VISUEL-c6d1764.md",
+      "sha256": "6449a8bdf88a50f0131d1edef3a56296f80d9902cf49c85867fcc1930a62b0d0"
+    },
+    {
+      "path": "/Users/matissdornier/purama/.coord/handoffs/MIDAS-T1-20261012/T1-T8-AUTH-01-diagnostic.json",
+      "sha256": "a2129eddc04af1083e02576d7acdbfb347ac6517af49ae16a339ea85be070068"
+    },
+    {
+      "path": "/Users/matissdornier/purama/.coord/handoffs/MIDAS-T1-20261012/T1-T8-AUTH-02-diagnostic.json",
+      "sha256": "37fc466e2aa1b5da8824e5f3d8bcc76dd09327a333d575cf94223b735c178538"
+    },
+    {
+      "path": "/Users/matissdornier/purama/midas/OWNERSHIP-MIDAS-T1-20261012.md",
+      "sha256": "c5e00282a62b5a781ad6ecd44a4c319ea0cb44e25147a1ef1c33213e4c021bb8"
+    }
+  ],
+  "candidateFinal": false,
+  "runtime": "NON_TESTE",
+  "cssAssets": "NOT_FROZEN_NOT_READ_FROM_MUTABLE_NEXT",
+  "coverage": "20 selected committed blobs, not a complete render dependency manifest"
+}

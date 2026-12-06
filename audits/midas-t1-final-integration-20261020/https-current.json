@@ -1,0 +1,22 @@
+{
+  "at": "2026-10-20T20:44:13.396698+00:00",
+  "requests": [
+    {
+      "path": "/login",
+      "status": 200,
+      "https": true,
+      "tls_verification": true,
+      "elapsed_ms": 449
+    },
+    {
+      "path": "/api/status",
+      "status": 200,
+      "https": true,
+      "tls_verification": true,
+      "elapsed_ms": 527
+    }
+  ],
+  "authenticated_session_tested": false,
+  "writes": 0,
+  "orders": 0
+}

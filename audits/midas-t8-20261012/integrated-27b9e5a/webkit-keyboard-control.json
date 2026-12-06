@@ -1,0 +1,122 @@
+[
+  {
+    "name": "desktop",
+    "key": "Tab",
+    "focus": [
+      {
+        "tag": "INPUT",
+        "id": "input"
+      },
+      {
+        "tag": "BODY",
+        "id": ""
+      },
+      {
+        "tag": "INPUT",
+        "id": "input"
+      },
+      {
+        "tag": "BODY",
+        "id": ""
+      },
+      {
+        "tag": "INPUT",
+        "id": "input"
+      },
+      {
+        "tag": "BODY",
+        "id": ""
+      }
+    ]
+  },
+  {
+    "name": "desktop",
+    "key": "Alt+Tab",
+    "focus": [
+      {
+        "tag": "BUTTON",
+        "id": "first"
+      },
+      {
+        "tag": "A",
+        "id": "link"
+      },
+      {
+        "tag": "INPUT",
+        "id": "input"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "last"
+      },
+      {
+        "tag": "BODY",
+        "id": ""
+      },
+      {
+        "tag": "BUTTON",
+        "id": "first"
+      }
+    ]
+  },
+  {
+    "name": "iPhone 14",
+    "key": "Tab",
+    "focus": [
+      {
+        "tag": "INPUT",
+        "id": "input"
+      },
+      {
+        "tag": "BODY",
+        "id": ""
+      },
+      {
+        "tag": "INPUT",
+        "id": "input"
+      },
+      {
+        "tag": "BODY",
+        "id": ""
+      },
+      {
+        "tag": "INPUT",
+        "id": "input"
+      },
+      {
+        "tag": "BODY",
+        "id": ""
+      }
+    ]
+  },
+  {
+    "name": "iPhone 14",
+    "key": "Alt+Tab",
+    "focus": [
+      {
+        "tag": "BUTTON",
+        "id": "first"
+      },
+      {
+        "tag": "A",
+        "id": "link"
+      },
+      {
+        "tag": "INPUT",
+        "id": "input"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "last"
+      },
+      {
+        "tag": "BODY",
+        "id": ""
+      },
+      {
+        "tag": "BUTTON",
+        "id": "first"
+      }
+    ]
+  }
+]

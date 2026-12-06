@@ -1,0 +1,200 @@
+TAP version 13
+# (node:29887) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/security/api-mutation-origin.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29887) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+# (node:29887) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+# Subtest: mutation refuses untrusted Origin https://attacker.invalid before session work
+ok 1 - mutation refuses untrusted Origin https://attacker.invalid before session work
+  ---
+  duration_ms: 3.452208
+  type: 'test'
+  ...
+# Subtest: mutation refuses untrusted Origin https://other.purama.dev before session work
+ok 2 - mutation refuses untrusted Origin https://other.purama.dev before session work
+  ---
+  duration_ms: 0.419208
+  type: 'test'
+  ...
+# Subtest: mutation refuses untrusted Origin null before session work
+ok 3 - mutation refuses untrusted Origin null before session work
+  ---
+  duration_ms: 0.270625
+  type: 'test'
+  ...
+# Subtest: mutation refuses untrusted Origin https://midas.test@attacker.invalid before session work
+ok 4 - mutation refuses untrusted Origin https://midas.test@attacker.invalid before session work
+  ---
+  duration_ms: 0.246709
+  type: 'test'
+  ...
+# Subtest: mutation refuses untrusted Origin https://midas.test/path before session work
+ok 5 - mutation refuses untrusted Origin https://midas.test/path before session work
+  ---
+  duration_ms: 0.279666
+  type: 'test'
+  ...
+# Subtest: cookie mutation without origin and originless cross-site browser mutation are refused
+ok 6 - cookie mutation without origin and originless cross-site browser mutation are refused
+  ---
+  duration_ms: 0.348166
+  type: 'test'
+  ...
+# Subtest: same-origin and configured public origin behind Docker remain usable
+ok 7 - same-origin and configured public origin behind Docker remain usable
+  ---
+  duration_ms: 0.334875
+  type: 'test'
+  ...
+# Subtest: configured origin does not trust a forged request host or invalid configuration
+ok 8 - configured origin does not trust a forged request host or invalid configuration
+  ---
+  duration_ms: 0.275792
+  type: 'test'
+  ...
+# Subtest: signed server transports without browser cookies and OAuth GET are not obstructed
+ok 9 - signed server transports without browser cookies and OAuth GET are not obstructed
+  ---
+  duration_ms: 0.211666
+  type: 'test'
+  ...
+# Subtest: valid origin never bypasses NIYAMA-disabled checkout
+ok 10 - valid origin never bypasses NIYAMA-disabled checkout
+  ---
+  duration_ms: 0.20275
+  type: 'test'
+  ...
+# (node:29888) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/security/client-mutations.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: portal rejects stripe-error without exposing provider detail
+ok 11 - portal rejects stripe-error without exposing provider detail
+  ---
+  duration_ms: 26.020917
+  type: 'test'
+  ...
+# Subtest: portal rejects db-error without exposing provider detail
+ok 12 - portal rejects db-error without exposing provider detail
+  ---
+  duration_ms: 3.826667
+  type: 'test'
+  ...
+# Subtest: portal rejects db-throw without exposing provider detail
+ok 13 - portal rejects db-throw without exposing provider detail
+  ---
+  duration_ms: 2.768291
+  type: 'test'
+  ...
+# Subtest: portal rejects auth-error without exposing provider detail
+ok 14 - portal rejects auth-error without exposing provider detail
+  ---
+  duration_ms: 3.704834
+  type: 'test'
+  ...
+# Subtest: portal uses only the authenticated customer; anonymous requests never reach Stripe
+ok 15 - portal uses only the authenticated customer; anonymous requests never reach Stripe
+  ---
+  duration_ms: 8.791083
+  type: 'test'
+  ...
+# Subtest: notifications reject ambiguous selection {} without mutation
+ok 16 - notifications reject ambiguous selection {} without mutation
+  ---
+  duration_ms: 41.869584
+  type: 'test'
+  ...
+# Subtest: notifications reject ambiguous selection {"ids":[]} without mutation
+ok 17 - notifications reject ambiguous selection {"ids":[]} without mutation
+  ---
+  duration_ms: 5.674208
+  type: 'test'
+  ...
+# Subtest: notifications reject ambiguous selection {"all":false} without mutation
+ok 18 - notifications reject ambiguous selection {"all":false} without mutation
+  ---
+  duration_ms: 3.120875
+  type: 'test'
+  ...
+# Subtest: notifications reject ambiguous selection {"ids":["not-a-uuid"]} without mutation
+ok 19 - notifications reject ambiguous selection {"ids":["not-a-uuid"]} without mutation
+  ---
+  duration_ms: 2.868541
+  type: 'test'
+  ...
+# Subtest: notifications reject ambiguous selection {"all":true,"user_id":"other"} without mutation
+ok 20 - notifications reject ambiguous selection {"all":true,"user_id":"other"} without mutation
+  ---
+  duration_ms: 3.762167
+  type: 'test'
+  ...
+# Subtest: notifications malformed JSON never becomes mark-all
+ok 21 - notifications malformed JSON never becomes mark-all
+  ---
+  duration_ms: 2.149958
+  type: 'test'
+  ...
+# Subtest: notifications preserve owner filter for explicit selections and mark-all
+ok 22 - notifications preserve owner filter for explicit selections and mark-all
+  ---
+  duration_ms: 8.704
+  type: 'test'
+  ...
+# Subtest: src/app/api/notifications/route.ts db-error fails closed without sensitive errors
+ok 23 - src/app/api/notifications/route.ts db-error fails closed without sensitive errors
+  ---
+  duration_ms: 4.549041
+  type: 'test'
+  ...
+# Subtest: src/app/api/notifications/route.ts db-throw fails closed without sensitive errors
+ok 24 - src/app/api/notifications/route.ts db-throw fails closed without sensitive errors
+  ---
+  duration_ms: 4.435375
+  type: 'test'
+  ...
+# Subtest: src/app/api/notifications/route.ts auth-error fails closed without sensitive errors
+ok 25 - src/app/api/notifications/route.ts auth-error fails closed without sensitive errors
+  ---
+  duration_ms: 4.843875
+  type: 'test'
+  ...
+# Subtest: src/app/api/notifications/preferences/route.ts db-error fails closed without sensitive errors
+ok 26 - src/app/api/notifications/preferences/route.ts db-error fails closed without sensitive errors
+  ---
+  duration_ms: 6.609833
+  type: 'test'
+  ...
+# Subtest: src/app/api/notifications/preferences/route.ts db-throw fails closed without sensitive errors
+ok 27 - src/app/api/notifications/preferences/route.ts db-throw fails closed without sensitive errors
+  ---
+  duration_ms: 4.512166
+  type: 'test'
+  ...
+# Subtest: src/app/api/notifications/preferences/route.ts auth-error fails closed without sensitive errors
+ok 28 - src/app/api/notifications/preferences/route.ts auth-error fails closed without sensitive errors
+  ---
+  duration_ms: 8.1215
+  type: 'test'
+  ...
+# Subtest: preferences do not acknowledge a failed write as success
+ok 29 - preferences do not acknowledge a failed write as success
+  ---
+  duration_ms: 2.0335
+  type: 'test'
+  ...
+# Subtest: preferences cannot overwrite another identity
+ok 30 - preferences cannot overwrite another identity
+  ---
+  duration_ms: 1.897125
+  type: 'test'
+  ...
+1..30
+# tests 30
+# suites 0
+# pass 30
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 320.840958

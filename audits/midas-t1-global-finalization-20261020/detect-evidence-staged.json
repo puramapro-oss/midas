@@ -1,0 +1,3112 @@
+{
+  "summary": {
+    "changed_count": 443,
+    "affected_count": 0,
+    "changed_files": 123,
+    "risk_level": "low"
+  },
+  "changed_symbols": [
+    {
+      "id": "Section:audits/midas-t1-global-finalization-20261020/README.md:L1:MIDAS T1 — finalisation globale du 20 octobre 2026",
+      "name": "MIDAS T1 — finalisation globale du 20 octobre 2026",
+      "type": "Section",
+      "filePath": "audits/midas-t1-global-finalization-20261020/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-global-finalization-20261020/README.md:L8:Reprise et périmètre",
+      "name": "Reprise et périmètre",
+      "type": "Section",
+      "filePath": "audits/midas-t1-global-finalization-20261020/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-global-finalization-20261020/README.md:L28:Matrice de validation",
+      "name": "Matrice de validation",
+      "type": "Section",
+      "filePath": "audits/midas-t1-global-finalization-20261020/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-global-finalization-20261020/README.md:L58:Corrections réellement livrées",
+      "name": "Corrections réellement livrées",
+      "type": "Section",
+      "filePath": "audits/midas-t1-global-finalization-20261020/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-global-finalization-20261020/README.md:L84:Calendrier : alternative vérifiée et limites explicites",
+      "name": "Calendrier : alternative vérifiée et limites explicites",
+      "type": "Section",
+      "filePath": "audits/midas-t1-global-finalization-20261020/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-global-finalization-20261020/README.md:L118:Tests et qualité",
+      "name": "Tests et qualité",
+      "type": "Section",
+      "filePath": "audits/midas-t1-global-finalization-20261020/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-global-finalization-20261020/README.md:L158:Production, sécurité et consentements",
+      "name": "Production, sécurité et consentements",
+      "type": "Section",
+      "filePath": "audits/midas-t1-global-finalization-20261020/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-global-finalization-20261020/README.md:L190:Sauvegarde et rollback",
+      "name": "Sauvegarde et rollback",
+      "type": "Section",
+      "filePath": "audits/midas-t1-global-finalization-20261020/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-global-finalization-20261020/README.md:L222:Coordination, dépendances et reprise autorisée",
+      "name": "Coordination, dépendances et reprise autorisée",
+      "type": "Section",
+      "filePath": "audits/midas-t1-global-finalization-20261020/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-global-finalization-20261020/README.md:L255:Coûts et état final",
+      "name": "Coûts et état final",
+      "type": "Section",
+      "filePath": "audits/midas-t1-global-finalization-20261020/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-global-finalization-20261020/backup.py:root",
+      "name": "root",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-global-finalization-20261020/backup.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-global-finalization-20261020/backup.py:ops",
+      "name": "ops",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-global-finalization-20261020/backup.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-global-finalization-20261020/backup.py:baseline",
+      "name": "baseline",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-global-finalization-20261020/backup.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-global-finalization-20261020/build-public-probe.mjs:root",
+      "name": "root",
+      "type": "Const",
+      "filePath": "audits/midas-t1-global-finalization-20261020/build-public-probe.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-global-finalization-20261020/build-public-probe.mjs:base",
+      "name": "base",
+      "type": "Const",
+      "filePath": "audits/midas-t1-global-finalization-20261020/build-public-probe.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-global-finalization-20261020/build-public-probe.mjs:allowed",
+      "name": "allowed",
+      "type": "Const",
+      "filePath": "audits/midas-t1-global-finalization-20261020/build-public-probe.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-global-finalization-20261020/build-public-probe.mjs:cache",
+      "name": "cache",
+      "type": "Const",
+      "filePath": "audits/midas-t1-global-finalization-20261020/build-public-probe.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-global-finalization-20261020/build-public-probe.mjs:hashes",
+      "name": "hashes",
+      "type": "Const",
+      "filePath": "audits/midas-t1-global-finalization-20261020/build-public-probe.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-global-finalization-20261020/build-public-probe.mjs:compile",
+      "name": "compile",
+      "type": "Function",
+      "filePath": "audits/midas-t1-global-finalization-20261020/build-public-probe.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-global-finalization-20261020/build-public-probe.mjs:moduleURL",
+      "name": "moduleURL",
+      "type": "Const",
+      "filePath": "audits/midas-t1-global-finalization-20261020/build-public-probe.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-global-finalization-20261020/build-public-probe.mjs:probe",
+      "name": "probe",
+      "type": "Const",
+      "filePath": "audits/midas-t1-global-finalization-20261020/build-public-probe.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-global-finalization-20261020/calendar-research/README.md:L1:Calendar alternative qualification — 2026-10-20",
+      "name": "Calendar alternative qualification — 2026-10-20",
+      "type": "Section",
+      "filePath": "audits/midas-t1-global-finalization-20261020/calendar-research/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-global-finalization-20261020/calendar-research/README.md:L8:Selected source: BEA official machine-readable release calendar",
+      "name": "Selected source: BEA official machine-readable release calendar",
+      "type": "Section",
+      "filePath": "audits/midas-t1-global-finalization-20261020/calendar-research/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-global-finalization-20261020/calendar-research/README.md:L39:Contract and implementation requirements",
+      "name": "Contract and implementation requirements",
+      "type": "Section",
+      "filePath": "audits/midas-t1-global-finalization-20261020/calendar-research/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-global-finalization-20261020/calendar-research/README.md:L74:Rights and cost",
+      "name": "Rights and cost",
+      "type": "Section",
+      "filePath": "audits/midas-t1-global-finalization-20261020/calendar-research/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-global-finalization-20261020/calendar-research/README.md:L83:Other candidates and limits",
+      "name": "Other candidates and limits",
+      "type": "Section",
+      "filePath": "audits/midas-t1-global-finalization-20261020/calendar-research/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-global-finalization-20261020/calendar-research/README.md:L101:Isolated adapter validation",
+      "name": "Isolated adapter validation",
+      "type": "Section",
+      "filePath": "audits/midas-t1-global-finalization-20261020/calendar-research/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-global-finalization-20261020/calendar-research/README.md:L117:Remaining validation",
+      "name": "Remaining validation",
+      "type": "Section",
+      "filePath": "audits/midas-t1-global-finalization-20261020/calendar-research/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-global-finalization-20261020/calendar-research/verify-public-bea.py:URL",
+      "name": "URL",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-global-finalization-20261020/calendar-research/verify-public-bea.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-global-finalization-20261020/calendar-research/verify-public-bea.py:DIRECTORY",
+      "name": "DIRECTORY",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-global-finalization-20261020/calendar-research/verify-public-bea.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-global-finalization-20261020/calendar-research/verify-public-bea.py:LIMIT",
+      "name": "LIMIT",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-global-finalization-20261020/calendar-research/verify-public-bea.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Class:audits/midas-t1-global-finalization-20261020/calendar-research/verify-public-bea.py:NoRedirect",
+      "name": "NoRedirect",
+      "type": "Class",
+      "filePath": "audits/midas-t1-global-finalization-20261020/calendar-research/verify-public-bea.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:audits/midas-t1-global-finalization-20261020/calendar-research/verify-public-bea.py:NoRedirect.redirect_request#6",
+      "name": "redirect_request",
+      "type": "Method",
+      "filePath": "audits/midas-t1-global-finalization-20261020/calendar-research/verify-public-bea.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-global-finalization-20261020/calendar-research/verify-public-bea.py:opener",
+      "name": "opener",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-global-finalization-20261020/calendar-research/verify-public-bea.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-global-finalization-20261020/calendar-research/verify-public-bea.py:request",
+      "name": "request",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-global-finalization-20261020/calendar-research/verify-public-bea.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-global-finalization-20261020/calendar-research/verify-public-bea.py:started",
+      "name": "started",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-global-finalization-20261020/calendar-research/verify-public-bea.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-global-finalization-20261020/capacity-candidates.py:root",
+      "name": "root",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-global-finalization-20261020/capacity-candidates.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-global-finalization-20261020/capacity-candidates.py:sha",
+      "name": "sha",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-global-finalization-20261020/capacity-candidates.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-global-finalization-20261020/capacity-candidates.py:paths",
+      "name": "paths",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-global-finalization-20261020/capacity-candidates.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-global-finalization-20261020/capacity-candidates.py:rows",
+      "name": "rows",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-global-finalization-20261020/capacity-candidates.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-global-finalization-20261020/capacity-candidates.py:recent",
+      "name": "recent",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-global-finalization-20261020/capacity-candidates.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-global-finalization-20261020/copy-and-verify-backup.py:base",
+      "name": "base",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-global-finalization-20261020/copy-and-verify-backup.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-global-finalization-20261020/dependencies/OWNER-REQUESTS.md:L1:Demandes de coordination — T1 vers propriétaires",
+      "name": "Demandes de coordination — T1 vers propriétaires",
+      "type": "Section",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/OWNER-REQUESTS.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-global-finalization-20261020/dependencies/OWNER-REQUESTS.md:L7:MIDAS T06 — deux invariants de supervision",
+      "name": "MIDAS T06 — deux invariants de supervision",
+      "type": "Section",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/OWNER-REQUESTS.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-global-finalization-20261020/dependencies/OWNER-REQUESTS.md:L30:FINAL16 T03 IAO/KARTA, T04 SMARANA et intégrateur T16",
+      "name": "FINAL16 T03 IAO/KARTA, T04 SMARANA et intégrateur T16",
+      "type": "Section",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/OWNER-REQUESTS.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-global-finalization-20261020/dependencies/OWNER-REQUESTS.md:L56:MIDAS T07 / T08 — réception des lots UI et clients",
+      "name": "MIDAS T07 / T08 — réception des lots UI et clients",
+      "type": "Section",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/OWNER-REQUESTS.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-global-finalization-20261020/dependencies/OWNER-REQUESTS.md:L72:FINAL16 T01 / T08 infrastructure — fenêtre unique",
+      "name": "FINAL16 T01 / T08 infrastructure — fenêtre unique",
+      "type": "Section",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/OWNER-REQUESTS.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-global-finalization-20261020/dependencies/README.md:L1:T1 — dépendances réservées et contrats consommés",
+      "name": "T1 — dépendances réservées et contrats consommés",
+      "type": "Section",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-global-finalization-20261020/dependencies/README.md:L9:Delta réel",
+      "name": "Delta réel",
+      "type": "Section",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-global-finalization-20261020/dependencies/README.md:L35:Six agents et IAO/SMARANA",
+      "name": "Six agents et IAO/SMARANA",
+      "type": "Section",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-global-finalization-20261020/dependencies/README.md:L63:Défaut de test T1 corrigé",
+      "name": "Défaut de test T1 corrigé",
+      "type": "Section",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-global-finalization-20261020/dependencies/README.md:L82:Proposition T06 non intégrée",
+      "name": "Proposition T06 non intégrée",
+      "type": "Section",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-global-finalization-20261020/dependencies/README.md:L111:Suite autorisée",
+      "name": "Suite autorisée",
+      "type": "Section",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-global-finalization-20261020/dependencies/T06-proposal.test.mjs:observedAt",
+      "name": "observedAt",
+      "type": "Const",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/T06-proposal.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-global-finalization-20261020/dependencies/T06-proposal.test.mjs:time",
+      "name": "time",
+      "type": "Const",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/T06-proposal.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-global-finalization-20261020/dependencies/T06-proposal.test.mjs:iso",
+      "name": "iso",
+      "type": "Function",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/T06-proposal.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-global-finalization-20261020/dependencies/T06-proposal.test.mjs:fn@9:102.snapshot@10:2",
+      "name": "snapshot",
+      "type": "Function",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/T06-proposal.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/T06-proposal.test.mjs:fn@37:97.attempts@38:51",
+      "name": "attempts",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/T06-proposal.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/T06-proposal.test.mjs:fn@37:97.id@38:17",
+      "name": "id",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/T06-proposal.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/T06-proposal.test.mjs:fn@37:97.idempotencyKey@38:80",
+      "name": "idempotencyKey",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/T06-proposal.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/T06-proposal.test.mjs:fn@37:97.maxAttempts@38:64",
+      "name": "maxAttempts",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/T06-proposal.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/T06-proposal.test.mjs:fn@37:97.state@38:34",
+      "name": "state",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/T06-proposal.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-global-finalization-20261020/dependencies/T06-proposal.test.mjs:fn@37:97.result@39:2",
+      "name": "result",
+      "type": "Function",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/T06-proposal.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:AGENT_NAMES",
+      "name": "AGENT_NAMES",
+      "type": "Const",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:DEFAULT_THRESHOLDS",
+      "name": "DEFAULT_THRESHOLDS",
+      "type": "Const",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:DEFAULT_THRESHOLDS.serviceLatencyWarningMs",
+      "name": "serviceLatencyWarningMs",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:DEFAULT_THRESHOLDS.providerLatencyWarningMs",
+      "name": "providerLatencyWarningMs",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:DEFAULT_THRESHOLDS.quoteFreshnessMs",
+      "name": "quoteFreshnessMs",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:DEFAULT_THRESHOLDS.agentFreshnessMs",
+      "name": "agentFreshnessMs",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:DEFAULT_THRESHOLDS.backupFreshnessMs",
+      "name": "backupFreshnessMs",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:DEFAULT_THRESHOLDS.restoreTestFreshnessMs",
+      "name": "restoreTestFreshnessMs",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:DEFAULT_THRESHOLDS.cpuWarningPercent",
+      "name": "cpuWarningPercent",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:DEFAULT_THRESHOLDS.memoryWarningPercent",
+      "name": "memoryWarningPercent",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:DEFAULT_THRESHOLDS.diskWarningPercent",
+      "name": "diskWarningPercent",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:DEFAULT_THRESHOLDS.diskCriticalPercent",
+      "name": "diskCriticalPercent",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:DEFAULT_THRESHOLDS.quotaWarningRatio",
+      "name": "quotaWarningRatio",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:DEFAULT_THRESHOLDS.costWarningRatio",
+      "name": "costWarningRatio",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:DEFAULT_THRESHOLDS.consecutiveFailureAlert",
+      "name": "consecutiveFailureAlert",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:VALID_STATES",
+      "name": "VALID_STATES",
+      "type": "Const",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:STATE_RANK",
+      "name": "STATE_RANK",
+      "type": "Const",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:STATE_RANK.degraded",
+      "name": "degraded",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:STATE_RANK.down",
+      "name": "down",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:STATE_RANK.healthy",
+      "name": "healthy",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:STATE_RANK.unknown",
+      "name": "unknown",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:finite",
+      "name": "finite",
+      "type": "Function",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:iso",
+      "name": "iso",
+      "type": "Function",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:ageMs",
+      "name": "ageMs",
+      "type": "Function",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:ratio",
+      "name": "ratio",
+      "type": "Function",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:state",
+      "name": "state",
+      "type": "Function",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:worstState",
+      "name": "worstState",
+      "type": "Function",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:issue",
+      "name": "issue",
+      "type": "Function",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:issue.component@52:25",
+      "name": "component",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:issue.id@52:11",
+      "name": "id",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:issue.reason@52:36",
+      "name": "reason",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:issue.severity@52:15",
+      "name": "severity",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:evaluateServices",
+      "name": "evaluateServices",
+      "type": "Function",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:evaluateServices.fn@56:55.critical@71:36",
+      "name": "critical",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:evaluateServices.fn@56:55.latencyMs@71:71",
+      "name": "latencyMs",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:evaluateServices.fn@56:55.name@71:13",
+      "name": "name",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:evaluateServices.fn@56:55.status@71:19",
+      "name": "status",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:evaluateServices.fn@56:55.checkedAt@72:27",
+      "name": "checkedAt",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:evaluateServices.fn@56:55.consecutiveFailures@72:6",
+      "name": "consecutiveFailures",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:evaluateServices.fn@56:55.reasons@72:59",
+      "name": "reasons",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:evaluateAgents",
+      "name": "evaluateAgents",
+      "type": "Function",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:evaluateAgents.fn@81:25.name@95:13",
+      "name": "name",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:evaluateAgents.fn@81:25.role@95:19",
+      "name": "role",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:evaluateAgents.fn@81:25.status@95:75",
+      "name": "status",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:evaluateAgents.fn@81:25.ageMs@96:40",
+      "name": "ageMs",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:evaluateAgents.fn@81:25.latencyMs@96:62",
+      "name": "latencyMs",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:evaluateAgents.fn@81:25.observedAt@96:6",
+      "name": "observedAt",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:evaluateAgents.fn@81:25.reasons@96:97",
+      "name": "reasons",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:evaluateProviders",
+      "name": "evaluateProviders",
+      "type": "Function",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:evaluateProviders.fn@101:57.authenticated@132:59",
+      "name": "authenticated",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:evaluateProviders.fn@101:57.configured@132:36",
+      "name": "configured",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:evaluateProviders.fn@101:57.latencyMs@132:74",
+      "name": "latencyMs",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:evaluateProviders.fn@101:57.name@132:13",
+      "name": "name",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:evaluateProviders.fn@101:57.reachable@132:48",
+      "name": "reachable",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:evaluateProviders.fn@101:57.status@132:19",
+      "name": "status",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:evaluateProviders.fn@101:57.costRatio@133:74",
+      "name": "costRatio",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:evaluateProviders.fn@101:57.quotaRatio@133:62",
+      "name": "quotaRatio",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:evaluateProviders.fn@101:57.quoteAgeMs@133:50",
+      "name": "quoteAgeMs",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:evaluateProviders.fn@101:57.quoteObservedAt@133:6",
+      "name": "quoteObservedAt",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:evaluateProviders.fn@101:57.reasons@133:85",
+      "name": "reasons",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:evaluateHost",
+      "name": "evaluateHost",
+      "type": "Function",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:evaluateHost.rxBytes@142:4",
+      "name": "rxBytes",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:evaluateHost.txBytes@142:45",
+      "name": "txBytes",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:evaluateHost.errors@143:4",
+      "name": "errors",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:evaluateHost.cpuPercent@156:28",
+      "name": "cpuPercent",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:evaluateHost.diskPercent@156:55",
+      "name": "diskPercent",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:evaluateHost.memoryPercent@156:40",
+      "name": "memoryPercent",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:evaluateHost.network@156:68",
+      "name": "network",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:evaluateHost.reasons@156:77",
+      "name": "reasons",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:evaluateHost.status@156:11",
+      "name": "status",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:evaluateBackups",
+      "name": "evaluateBackups",
+      "type": "Function",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:evaluateBackups.fn@160:59.name@169:13",
+      "name": "name",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:evaluateBackups.fn@160:59.status@169:81",
+      "name": "status",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:evaluateBackups.fn@160:59.checksumVerified@170:52",
+      "name": "checksumVerified",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:evaluateBackups.fn@160:59.createdAgeMs@170:38",
+      "name": "createdAgeMs",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:evaluateBackups.fn@160:59.createdAt@170:6",
+      "name": "createdAt",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:evaluateBackups.fn@160:59.reasons@171:64",
+      "name": "reasons",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:evaluateBackups.fn@160:59.restoreAgeMs@171:50",
+      "name": "restoreAgeMs",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:evaluateBackups.fn@160:59.restoreTestedAt@171:6",
+      "name": "restoreTestedAt",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:evaluateDependencies",
+      "name": "evaluateDependencies",
+      "type": "Function",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:buildIssues",
+      "name": "buildIssues",
+      "type": "Function",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:retryPlan",
+      "name": "retryPlan",
+      "type": "Function",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:buildSupervisionSnapshot",
+      "name": "buildSupervisionSnapshot",
+      "type": "Function",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:buildSupervisionSnapshot.services@224:4",
+      "name": "services",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:buildSupervisionSnapshot.agents@225:4",
+      "name": "agents",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:buildSupervisionSnapshot.providers@226:4",
+      "name": "providers",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:buildSupervisionSnapshot.host@227:4",
+      "name": "host",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:buildSupervisionSnapshot.backups@228:4",
+      "name": "backups",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:buildSupervisionSnapshot.dependencies@229:4",
+      "name": "dependencies",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:buildSupervisionSnapshot.degradedMode@239:65",
+      "name": "degradedMode",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:buildSupervisionSnapshot.observedAt@239:36",
+      "name": "observedAt",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:buildSupervisionSnapshot.schema@239:4",
+      "name": "schema",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:buildSupervisionSnapshot.status@239:48",
+      "name": "status",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:buildSupervisionSnapshot.automaticRestarts@240:35",
+      "name": "automaticRestarts",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:buildSupervisionSnapshot.financialActions@240:4",
+      "name": "financialActions",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:buildSupervisionSnapshot.issueFingerprint@241:22",
+      "name": "issueFingerprint",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:buildSupervisionSnapshot.issues@241:14",
+      "name": "issues",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:buildSupervisionSnapshot.nonFinancialRecovery@241:53",
+      "name": "nonFinancialRecovery",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:transitionAlerts",
+      "name": "transitionAlerts",
+      "type": "Function",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:notifyAlerts",
+      "name": "notifyAlerts",
+      "type": "Function",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:notifyAlerts.attempted@264:73",
+      "name": "attempted",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:notifyAlerts.delivered@264:87",
+      "name": "delivered",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:notifyAlerts.status@264:47",
+      "name": "status",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:notifyAlerts.attempted@268:64",
+      "name": "attempted",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:notifyAlerts.delivered@268:90",
+      "name": "delivered",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:notifyAlerts.status@268:46",
+      "name": "status",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:notifyAlerts.attempted@271:32",
+      "name": "attempted",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:notifyAlerts.delivered@271:58",
+      "name": "delivered",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:notifyAlerts.status@271:11",
+      "name": "status",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:executeNonFinancialRecovery",
+      "name": "executeNonFinancialRecovery",
+      "type": "Function",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:executeNonFinancialRecovery.attempted@275:73",
+      "name": "attempted",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:executeNonFinancialRecovery.completed@275:87",
+      "name": "completed",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:executeNonFinancialRecovery.receipts@275:101",
+      "name": "receipts",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:executeNonFinancialRecovery.status@275:47",
+      "name": "status",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:executeNonFinancialRecovery.attempted@284:83",
+      "name": "attempted",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:executeNonFinancialRecovery.status@284:11",
+      "name": "status",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:executeNonFinancialRecovery.completed@285:4",
+      "name": "completed",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:executeNonFinancialRecovery.receipts@285:61",
+      "name": "receipts",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:availabilityReport",
+      "name": "availabilityReport",
+      "type": "Function",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:availabilityReport.samples@301:37",
+      "name": "samples",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:availabilityReport.schema@301:4",
+      "name": "schema",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:availabilityReport.availabilityPercent@302:4",
+      "name": "availabilityPercent",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:availabilityReport.observabilityPercent@303:4",
+      "name": "observabilityPercent",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:availabilityReport.services@304:4",
+      "name": "services",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs:structuredLog",
+      "name": "structuredLog",
+      "type": "Function",
+      "filePath": "audits/midas-t1-global-finalization-20261020/dependencies/supervision-core.proposed.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-global-finalization-20261020/execution/README.md:L1:T1 — qualification isolée d'exécution, 20 octobre 2026",
+      "name": "T1 — qualification isolée d'exécution, 20 octobre 2026",
+      "type": "Section",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-global-finalization-20261020/execution/README.md:L9:Reprise, périmètre et corrections",
+      "name": "Reprise, périmètre et corrections",
+      "type": "Section",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-global-finalization-20261020/execution/README.md:L39:Résultats exécutés",
+      "name": "Résultats exécutés",
+      "type": "Section",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-global-finalization-20261020/execution/README.md:L60:Reprise de processus : preuve et limites",
+      "name": "Reprise de processus : preuve et limites",
+      "type": "Section",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-global-finalization-20261020/execution/README.md:L84:PostgreSQL isolé : BLOCKED, zéro test exécuté",
+      "name": "PostgreSQL isolé : BLOCKED, zéro test exécuté",
+      "type": "Section",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-global-finalization-20261020/execution/README.md:L108:Ce qui reste bloqué",
+      "name": "Ce qui reste bloqué",
+      "type": "Section",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/README.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-global-finalization-20261020/execution/REMAINING-CONTRACTS.md:L1:Deux contrats d'exécution restant à qualifier — T1, 20 octobre 2026",
+      "name": "Deux contrats d'exécution restant à qualifier — T1, 20 octobre 2026",
+      "type": "Section",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/REMAINING-CONTRACTS.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-global-finalization-20261020/execution/REMAINING-CONTRACTS.md:L8:1. Modification d'ordre ou de protections : absence fonctionnelle",
+      "name": "1. Modification d'ordre ou de protections : absence fonctionnelle",
+      "type": "Section",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/REMAINING-CONTRACTS.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-global-finalization-20261020/execution/REMAINING-CONTRACTS.md:L76:2. Soumission inconnue sans orderId : récupération partielle manquante",
+      "name": "2. Soumission inconnue sans orderId : récupération partielle manquante",
+      "type": "Section",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/REMAINING-CONTRACTS.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-global-finalization-20261020/execution/REMAINING-CONTRACTS.md:L94:Kraken : identifiant disponible, résolution non qualifiée",
+      "name": "Kraken : identifiant disponible, résolution non qualifiée",
+      "type": "Section",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/REMAINING-CONTRACTS.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-global-finalization-20261020/execution/REMAINING-CONTRACTS.md:L115:MetaApi : ce n'est pas un simple commentaire récupérable",
+      "name": "MetaApi : ce n'est pas un simple commentaire récupérable",
+      "type": "Section",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/REMAINING-CONTRACTS.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-global-finalization-20261020/execution/REMAINING-CONTRACTS.md:L134:Liaison durable requise pour les deux fournisseurs",
+      "name": "Liaison durable requise pour les deux fournisseurs",
+      "type": "Section",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/REMAINING-CONTRACTS.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-global-finalization-20261020/execution/REMAINING-CONTRACTS.md:L168:3. Existant à réutiliser, sans doublon",
+      "name": "3. Existant à réutiliser, sans doublon",
+      "type": "Section",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/REMAINING-CONTRACTS.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t1-global-finalization-20261020/execution/REMAINING-CONTRACTS.md:L193:4. Conclusion de portée",
+      "name": "4. Conclusion de portée",
+      "type": "Section",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/REMAINING-CONTRACTS.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:intent",
+      "name": "intent",
+      "type": "Const",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:intent.idempotencyKey",
+      "name": "idempotencyKey",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:intent.ownerId",
+      "name": "ownerId",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:intent.credentialOwnerId",
+      "name": "credentialOwnerId",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:intent.provider",
+      "name": "provider",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:intent.side",
+      "name": "side",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:intent.symbol",
+      "name": "symbol",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:intent.type",
+      "name": "type",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:intent.expectedPrice",
+      "name": "expectedPrice",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:intent.operation",
+      "name": "operation",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:intent.quantity",
+      "name": "quantity",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:intent.stopLoss",
+      "name": "stopLoss",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:intent.takeProfit",
+      "name": "takeProfit",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:risk",
+      "name": "risk",
+      "type": "Const",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:risk.killSwitch",
+      "name": "killSwitch",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:risk.killSwitchObservedAt",
+      "name": "killSwitchObservedAt",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:risk.marketObservedAt",
+      "name": "marketObservedAt",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:risk.now",
+      "name": "now",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:risk.credentialProvider",
+      "name": "credentialProvider",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:risk.tradingPermission",
+      "name": "tradingPermission",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:risk.userEmergencyStop",
+      "name": "userEmergencyStop",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:risk.withdrawalsEnabled",
+      "name": "withdrawalsEnabled",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:risk.currentExposure",
+      "name": "currentExposure",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:risk.dailyLoss",
+      "name": "dailyLoss",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:risk.openPositions",
+      "name": "openPositions",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:risk.positionSignedQuantity",
+      "name": "positionSignedQuantity",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:risk.quantityMultiplier",
+      "name": "quantityMultiplier",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:risk.estimatedSlippageBps",
+      "name": "estimatedSlippageBps",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:risk.limits",
+      "name": "limits",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:risk.observedSpreadBps",
+      "name": "observedSpreadBps",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:environment",
+      "name": "environment",
+      "type": "Const",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:environment.LIVE_TRADING_ENABLED",
+      "name": "LIVE_TRADING_ENABLED",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:environment.MIDAS_D2_DECISION",
+      "name": "MIDAS_D2_DECISION",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:environment.NIYAMA_LIVE_EXECUTION",
+      "name": "NIYAMA_LIVE_EXECUTION",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:environment.LIVE_TRADING_APPROVAL_REF",
+      "name": "LIVE_TRADING_APPROVAL_REF",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:environment.MIDAS_VANTAGE_RISK_MAX_ORDER_NOTIONAL",
+      "name": "MIDAS_VANTAGE_RISK_MAX_ORDER_NOTIONAL",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:environment.MIDAS_VANTAGE_RISK_MAX_DAILY_LOSS",
+      "name": "MIDAS_VANTAGE_RISK_MAX_DAILY_LOSS",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:environment.MIDAS_VANTAGE_RISK_MAX_EXPOSURE",
+      "name": "MIDAS_VANTAGE_RISK_MAX_EXPOSURE",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:environment.MIDAS_VANTAGE_RISK_MAX_OPEN_POSITIONS",
+      "name": "MIDAS_VANTAGE_RISK_MAX_OPEN_POSITIONS",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:environment.MIDAS_VANTAGE_RISK_MAX_DATA_AGE_MS",
+      "name": "MIDAS_VANTAGE_RISK_MAX_DATA_AGE_MS",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:environment.MIDAS_VANTAGE_RISK_MAX_LEVERAGE",
+      "name": "MIDAS_VANTAGE_RISK_MAX_LEVERAGE",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:environment.MIDAS_VANTAGE_RISK_MAX_SPREAD_BPS",
+      "name": "MIDAS_VANTAGE_RISK_MAX_SPREAD_BPS",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:environment.MIDAS_VANTAGE_RISK_MAX_SLIPPAGE_BPS",
+      "name": "MIDAS_VANTAGE_RISK_MAX_SLIPPAGE_BPS",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:fn@30:105.intent@32:40",
+      "name": "intent",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:fn@30:105.state@32:48",
+      "name": "state",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:fn@30:105.updatedAt@32:67",
+      "name": "updatedAt",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:fn@30:105.mark@33:2",
+      "name": "mark",
+      "type": "Function",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:fn@46:77.intent@47:40",
+      "name": "intent",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:fn@46:77.state@47:48",
+      "name": "state",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:fn@46:77.updatedAt@47:67",
+      "name": "updatedAt",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:fn@46:77.mark@48:2",
+      "name": "mark",
+      "type": "Function",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:fn@59:73.idempotencyKey@60:56",
+      "name": "idempotencyKey",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:fn@59:73.closeMode@61:38",
+      "name": "closeMode",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:fn@59:73.operation@61:4",
+      "name": "operation",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:fn@59:73.providerPositionId@61:85",
+      "name": "providerPositionId",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:fn@59:73.side@61:24",
+      "name": "side",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:fn@59:73.stopLoss@61:57",
+      "name": "stopLoss",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:fn@59:73.takeProfit@61:70",
+      "name": "takeProfit",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:fn@59:73.currentExposure@62:99",
+      "name": "currentExposure",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:fn@59:73.openPositions@62:120",
+      "name": "openPositions",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:fn@59:73.positionSignedQuantity@62:31",
+      "name": "positionSignedQuantity",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:fn@59:73.providerPositionId@62:61",
+      "name": "providerPositionId",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:fn@59:73.intent@63:40",
+      "name": "intent",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:fn@59:73.state@63:61",
+      "name": "state",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:fn@59:73.updatedAt@63:80",
+      "name": "updatedAt",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:fn@59:73.mark@64:2",
+      "name": "mark",
+      "type": "Function",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:fn@74:110.idempotencyKey@75:56",
+      "name": "idempotencyKey",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:fn@74:110.closeMode@76:38",
+      "name": "closeMode",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:fn@74:110.operation@76:4",
+      "name": "operation",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:fn@74:110.providerPositionId@76:85",
+      "name": "providerPositionId",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:fn@74:110.side@76:24",
+      "name": "side",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:fn@74:110.stopLoss@76:57",
+      "name": "stopLoss",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:fn@74:110.takeProfit@76:70",
+      "name": "takeProfit",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:fn@74:110.currentExposure@77:99",
+      "name": "currentExposure",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:fn@74:110.openPositions@77:120",
+      "name": "openPositions",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:fn@74:110.positionSignedQuantity@77:31",
+      "name": "positionSignedQuantity",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:fn@74:110.providerPositionId@77:61",
+      "name": "providerPositionId",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:fn@74:110.intent@78:40",
+      "name": "intent",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:fn@74:110.state@78:61",
+      "name": "state",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:fn@74:110.updatedAt@78:80",
+      "name": "updatedAt",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:fn@74:110.mark@79:2",
+      "name": "mark",
+      "type": "Function",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:fn@93:124.closeMode@94:90",
+      "name": "closeMode",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:fn@93:124.operation@94:56",
+      "name": "operation",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:fn@93:124.side@94:76",
+      "name": "side",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:fn@93:124.providerPositionId@95:4",
+      "name": "providerPositionId",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:fn@93:124.stopLoss@95:42",
+      "name": "stopLoss",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts:fn@93:124.takeProfit@95:55",
+      "name": "takeProfit",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/mt4-position-boundaries.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-global-finalization-20261020/execution/position-identity.test.ts:previous",
+      "name": "previous",
+      "type": "Const",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/position-identity.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/position-identity.test.ts:previous.intent",
+      "name": "intent",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/position-identity.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/position-identity.test.ts:previous.providerOrderId",
+      "name": "providerOrderId",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/position-identity.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/position-identity.test.ts:previous.state",
+      "name": "state",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/position-identity.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/position-identity.test.ts:previous.updatedAt",
+      "name": "updatedAt",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/position-identity.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/position-identity.test.ts:previous.receipt",
+      "name": "receipt",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/position-identity.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/position-identity.test.ts:fn@17:117.readOrder@19:38",
+      "name": "readOrder",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/position-identity.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/position-identity.test.ts:fn@17:117.trade@19:22",
+      "name": "trade",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/position-identity.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/position-identity.test.ts:fn@33:77.filledQuantity@34:77",
+      "name": "filledQuantity",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/position-identity.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/position-identity.test.ts:fn@33:77.status@34:59",
+      "name": "status",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/position-identity.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/position-identity.test.ts:fn@33:77.fees@35:4",
+      "name": "fees",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/position-identity.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/position-identity.test.ts:fn@33:77.observedAt@35:16",
+      "name": "observedAt",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/position-identity.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-global-finalization-20261020/execution/postgres-recovery.py:ROOT",
+      "name": "ROOT",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/postgres-recovery.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-global-finalization-20261020/execution/postgres-recovery.py:HERE",
+      "name": "HERE",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/postgres-recovery.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-global-finalization-20261020/execution/postgres-recovery.py:USER_A",
+      "name": "USER_A",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/postgres-recovery.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-global-finalization-20261020/execution/postgres-recovery.py:USER_B",
+      "name": "USER_B",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/postgres-recovery.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-global-finalization-20261020/execution/postgres-recovery.py:BASE_MIGRATIONS",
+      "name": "BASE_MIGRATIONS",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/postgres-recovery.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-global-finalization-20261020/execution/postgres-recovery.py:main",
+      "name": "main",
+      "type": "Function",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/postgres-recovery.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-global-finalization-20261020/execution/postgres-recovery.py:main.command@48:4",
+      "name": "command",
+      "type": "Function",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/postgres-recovery.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-global-finalization-20261020/execution/postgres-recovery.py:main.query@54:4",
+      "name": "query",
+      "type": "Function",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/postgres-recovery.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-global-finalization-20261020/execution/postgres-recovery.py:main.scalar@58:4",
+      "name": "scalar",
+      "type": "Function",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/postgres-recovery.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-global-finalization-20261020/execution/postgres-recovery.py:main.test@61:4",
+      "name": "test",
+      "type": "Function",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/postgres-recovery.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-global-finalization-20261020/execution/postgres-recovery.py:main.start@64:4",
+      "name": "start",
+      "type": "Function",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/postgres-recovery.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-global-finalization-20261020/execution/postgres-recovery.py:main.intent@68:4",
+      "name": "intent",
+      "type": "Function",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/postgres-recovery.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-global-finalization-20261020/execution/postgres-recovery.py:main.literal@74:4",
+      "name": "literal",
+      "type": "Function",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/postgres-recovery.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-global-finalization-20261020/execution/postgres-recovery.py:main.prepare@77:4",
+      "name": "prepare",
+      "type": "Function",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/postgres-recovery.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-global-finalization-20261020/execution/postgres-recovery.py:main.mark@85:4",
+      "name": "mark",
+      "type": "Function",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/postgres-recovery.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-global-finalization-20261020/execution/postgres-recovery.py:main.receipt@88:4",
+      "name": "receipt",
+      "type": "Function",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/postgres-recovery.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-global-finalization-20261020/execution/process-recovery.test.mjs:directory",
+      "name": "directory",
+      "type": "Const",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-recovery.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-global-finalization-20261020/execution/process-recovery.test.mjs:output",
+      "name": "output",
+      "type": "Const",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-recovery.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-global-finalization-20261020/execution/process-recovery.test.mjs:bundle",
+      "name": "bundle",
+      "type": "Const",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-recovery.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-global-finalization-20261020/execution/process-recovery.test.mjs:fn@11:7.compile@15:2",
+      "name": "compile",
+      "type": "Function",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-recovery.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-global-finalization-20261020/execution/process-recovery.test.mjs:run",
+      "name": "run",
+      "type": "Function",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-recovery.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:networkAttempts",
+      "name": "networkAttempts",
+      "type": "Const",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:ledgerFile",
+      "name": "ledgerFile",
+      "type": "Const",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:providerFile",
+      "name": "providerFile",
+      "type": "Const",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:write",
+      "name": "write",
+      "type": "Function",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:now",
+      "name": "now",
+      "type": "Const",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:intent",
+      "name": "intent",
+      "type": "Const",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:intent.idempotencyKey",
+      "name": "idempotencyKey",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:intent.ownerId",
+      "name": "ownerId",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:intent.credentialOwnerId",
+      "name": "credentialOwnerId",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:intent.provider",
+      "name": "provider",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:intent.side",
+      "name": "side",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:intent.symbol",
+      "name": "symbol",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:intent.type",
+      "name": "type",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:intent.expectedPrice",
+      "name": "expectedPrice",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:intent.operation",
+      "name": "operation",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:intent.quantity",
+      "name": "quantity",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:intent.stopLoss",
+      "name": "stopLoss",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:intent.takeProfit",
+      "name": "takeProfit",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:risk",
+      "name": "risk",
+      "type": "Const",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:risk.killSwitchObservedAt",
+      "name": "killSwitchObservedAt",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:risk.marketObservedAt",
+      "name": "marketObservedAt",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:risk.now",
+      "name": "now",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:risk.killSwitch",
+      "name": "killSwitch",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:risk.tradingPermission",
+      "name": "tradingPermission",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:risk.userEmergencyStop",
+      "name": "userEmergencyStop",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:risk.credentialProvider",
+      "name": "credentialProvider",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:risk.positionSignedQuantity",
+      "name": "positionSignedQuantity",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:risk.quantityMultiplier",
+      "name": "quantityMultiplier",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:risk.withdrawalsEnabled",
+      "name": "withdrawalsEnabled",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:risk.currentExposure",
+      "name": "currentExposure",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:risk.dailyLoss",
+      "name": "dailyLoss",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:risk.estimatedSlippageBps",
+      "name": "estimatedSlippageBps",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:risk.observedSpreadBps",
+      "name": "observedSpreadBps",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:risk.openPositions",
+      "name": "openPositions",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:risk.limits",
+      "name": "limits",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:environment",
+      "name": "environment",
+      "type": "Const",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:environment.LIVE_TRADING_ENABLED",
+      "name": "LIVE_TRADING_ENABLED",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:environment.MIDAS_D2_DECISION",
+      "name": "MIDAS_D2_DECISION",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:environment.NIYAMA_LIVE_EXECUTION",
+      "name": "NIYAMA_LIVE_EXECUTION",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:environment.LIVE_TRADING_APPROVAL_REF",
+      "name": "LIVE_TRADING_APPROVAL_REF",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:environment.MIDAS_VANTAGE_RISK_MAX_ORDER_NOTIONAL",
+      "name": "MIDAS_VANTAGE_RISK_MAX_ORDER_NOTIONAL",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:environment.MIDAS_VANTAGE_RISK_MAX_DAILY_LOSS",
+      "name": "MIDAS_VANTAGE_RISK_MAX_DAILY_LOSS",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:environment.MIDAS_VANTAGE_RISK_MAX_EXPOSURE",
+      "name": "MIDAS_VANTAGE_RISK_MAX_EXPOSURE",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:environment.MIDAS_VANTAGE_RISK_MAX_OPEN_POSITIONS",
+      "name": "MIDAS_VANTAGE_RISK_MAX_OPEN_POSITIONS",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:environment.MIDAS_VANTAGE_RISK_MAX_DATA_AGE_MS",
+      "name": "MIDAS_VANTAGE_RISK_MAX_DATA_AGE_MS",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:environment.MIDAS_VANTAGE_RISK_MAX_LEVERAGE",
+      "name": "MIDAS_VANTAGE_RISK_MAX_LEVERAGE",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:environment.MIDAS_VANTAGE_RISK_MAX_SPREAD_BPS",
+      "name": "MIDAS_VANTAGE_RISK_MAX_SPREAD_BPS",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:environment.MIDAS_VANTAGE_RISK_MAX_SLIPPAGE_BPS",
+      "name": "MIDAS_VANTAGE_RISK_MAX_SLIPPAGE_BPS",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:rpc",
+      "name": "rpc",
+      "type": "Const",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:rpc.rpc#2",
+      "name": "rpc",
+      "type": "Method",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:rpc.rpc.data@41:36",
+      "name": "data",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:rpc.rpc.error@41:90",
+      "name": "error",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:rpc.rpc.intent@42:42",
+      "name": "intent",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:rpc.rpc.state@42:88",
+      "name": "state",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:rpc.rpc.updatedAt@42:107",
+      "name": "updatedAt",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:rpc.rpc.data@46:13",
+      "name": "data",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:rpc.rpc.error@46:47",
+      "name": "error",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:rpc.rpc.state@50:62",
+      "name": "state",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:rpc.rpc.updatedAt@51:79",
+      "name": "updatedAt",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:rpc.rpc.data@56:11",
+      "name": "data",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:rpc.rpc.error@56:25",
+      "name": "error",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:trade",
+      "name": "trade",
+      "type": "Function",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:trade.orderId@63:11",
+      "name": "orderId",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:trade.positionId@63:40",
+      "name": "positionId",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:trade.stringCode@63:75",
+      "name": "stringCode",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:trade.commission@64:42",
+      "name": "commission",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:trade.filledVolume@64:4",
+      "name": "filledVolume",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:trade.openPrice@64:25",
+      "name": "openPrice",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:trade.time@64:61",
+      "name": "time",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:readOrder",
+      "name": "readOrder",
+      "type": "Function",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:readOrder.orderId@70:11",
+      "name": "orderId",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:readOrder.positionId@70:40",
+      "name": "positionId",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:readOrder.state@70:75",
+      "name": "state",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:readOrder.commission@71:41",
+      "name": "commission",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:readOrder.filledVolume@71:4",
+      "name": "filledVolume",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:readOrder.openPrice@71:24",
+      "name": "openPrice",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:readOrder.time@71:60",
+      "name": "time",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:adapter",
+      "name": "adapter",
+      "type": "Const",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:ledger",
+      "name": "ledger",
+      "type": "Const",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:samples",
+      "name": "samples",
+      "type": "Const",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:result",
+      "name": "result",
+      "type": "Const",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:i",
+      "name": "i",
+      "type": "Const",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:started",
+      "name": "started",
+      "type": "Const",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-global-finalization-20261020/final-local-build.py:base",
+      "name": "base",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-global-finalization-20261020/final-local-build.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-global-finalization-20261020/final-local-build.py:worktree",
+      "name": "worktree",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-global-finalization-20261020/final-local-build.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-global-finalization-20261020/final-local-build.py:node",
+      "name": "node",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-global-finalization-20261020/final-local-build.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-global-finalization-20261020/final-local-build.py:gate",
+      "name": "gate",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-global-finalization-20261020/final-local-build.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-global-finalization-20261020/final-local-build.py:task",
+      "name": "task",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-global-finalization-20261020/final-local-build.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-global-finalization-20261020/final-local-build.py:holder",
+      "name": "holder",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-global-finalization-20261020/final-local-build.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-global-finalization-20261020/local-build.py:base",
+      "name": "base",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-global-finalization-20261020/local-build.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-global-finalization-20261020/local-build.py:worktree",
+      "name": "worktree",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-global-finalization-20261020/local-build.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-global-finalization-20261020/local-build.py:node",
+      "name": "node",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-global-finalization-20261020/local-build.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-global-finalization-20261020/local-build.py:gate",
+      "name": "gate",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-global-finalization-20261020/local-build.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-global-finalization-20261020/local-build.py:task",
+      "name": "task",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-global-finalization-20261020/local-build.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-global-finalization-20261020/local-build.py:holder",
+      "name": "holder",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-global-finalization-20261020/local-build.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-global-finalization-20261020/public-calendar-probe.mjs:started",
+      "name": "started",
+      "type": "Const",
+      "filePath": "audits/midas-t1-global-finalization-20261020/public-calendar-probe.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-global-finalization-20261020/public-calendar-probe.mjs:result",
+      "name": "result",
+      "type": "Const",
+      "filePath": "audits/midas-t1-global-finalization-20261020/public-calendar-probe.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t1-global-finalization-20261020/public-calendar-probe.mjs:output",
+      "name": "output",
+      "type": "Const",
+      "filePath": "audits/midas-t1-global-finalization-20261020/public-calendar-probe.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/public-calendar-probe.mjs:output.checked_at",
+      "name": "checked_at",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/public-calendar-probe.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/public-calendar-probe.mjs:output.elapsed_ms",
+      "name": "elapsed_ms",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/public-calendar-probe.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/public-calendar-probe.mjs:output.macro_available",
+      "name": "macro_available",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/public-calendar-probe.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/public-calendar-probe.mjs:output.source",
+      "name": "source",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/public-calendar-probe.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/public-calendar-probe.mjs:output.coverage_complete",
+      "name": "coverage_complete",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/public-calendar-probe.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/public-calendar-probe.mjs:output.overall_available",
+      "name": "overall_available",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/public-calendar-probe.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/public-calendar-probe.mjs:output.reason",
+      "name": "reason",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/public-calendar-probe.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/public-calendar-probe.mjs:output.source_state",
+      "name": "source_state",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/public-calendar-probe.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/public-calendar-probe.mjs:output.upcoming_count",
+      "name": "upcoming_count",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/public-calendar-probe.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/public-calendar-probe.mjs:output.confidence",
+      "name": "confidence",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/public-calendar-probe.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/public-calendar-probe.mjs:output.score",
+      "name": "score",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/public-calendar-probe.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/public-calendar-probe.mjs:output.signal",
+      "name": "signal",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/public-calendar-probe.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/public-calendar-probe.mjs:output.credentials_loaded",
+      "name": "credentials_loaded",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/public-calendar-probe.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/public-calendar-probe.mjs:output.orders_sent",
+      "name": "orders_sent",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/public-calendar-probe.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t1-global-finalization-20261020/public-calendar-probe.mjs:output.tls_verification_disabled",
+      "name": "tls_verification_disabled",
+      "type": "Property",
+      "filePath": "audits/midas-t1-global-finalization-20261020/public-calendar-probe.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-global-finalization-20261020/run-backup.py:base",
+      "name": "base",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-global-finalization-20261020/run-backup.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-global-finalization-20261020/run-backup.py:hashes",
+      "name": "hashes",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-global-finalization-20261020/run-backup.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-global-finalization-20261020/run-backup.py:result",
+      "name": "result",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-global-finalization-20261020/run-backup.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-global-finalization-20261020/verify-rollback.py:root",
+      "name": "root",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-global-finalization-20261020/verify-rollback.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-global-finalization-20261020/verify-rollback.py:baseline",
+      "name": "baseline",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-global-finalization-20261020/verify-rollback.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-global-finalization-20261020/verify-rollback.py:targets",
+      "name": "targets",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-global-finalization-20261020/verify-rollback.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:task_plan.md:L280:MIDAS — Task Plan",
+      "name": "MIDAS — Task Plan",
+      "type": "Section",
+      "filePath": "task_plan.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:task_plan.md:L1508:T1 — lot global du 20 octobre 2026",
+      "name": "T1 — lot global du 20 octobre 2026",
+      "type": "Section",
+      "filePath": "task_plan.md",
+      "change_type": "touched"
+    }
+  ],
+  "affected_processes": []
+}

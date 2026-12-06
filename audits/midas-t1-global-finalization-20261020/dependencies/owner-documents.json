@@ -1,0 +1,35 @@
+{
+  "checked_at": "2026-10-20T17:31:04.486501+00:00",
+  "documents": [
+    {
+      "path": "/Users/matissdornier/purama/.coord/T06-MIDAS-SUPERVISION-20261020.claim/README.md",
+      "sha256": "a51234b48fcbe5fe7b8df38a4ebfd65d5c38ce5f9cd0b5c933f91709565ba1d7",
+      "bytes": 1090
+    },
+    {
+      "path": "/Users/matissdornier/purama/.coord/T08-MIDAS-CLIENTS-API-CLOUD-20261020.claim/README.md",
+      "sha256": "86cb771c5292638bb4ff2811404d22967e6e472a8e09947997ed11a19434dadf",
+      "bytes": 1281
+    },
+    {
+      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t06-supervision-20261020/audits/midas-t06-supervision-20261020/REPORT.md",
+      "sha256": "7172d5ccb6097c5e8e4cfea2d3ff097b517ccf3604e70d309a590d877a5eb63a",
+      "bytes": 3350
+    },
+    {
+      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t7-ui-20261012/audits/midas-t07-personal-ui-20261020/README.md",
+      "sha256": "b1a82f1d730a4c0d7771166795d146ab203a7ad2f96da7cc301b09d0662ec4a0",
+      "bytes": 3204
+    },
+    {
+      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t08-clients-api-cloud-20261020/audits/midas-t08-clients-api-cloud-20261020/REPORT.md",
+      "sha256": "c926c2774f40086aa8e8a9f317b3ed1bdd5f2b0ef06114d81879308e0ad991aa",
+      "bytes": 7255
+    },
+    {
+      "path": "/Users/matissdornier/purama/midas/OWNERSHIP-MIDAS-T1-20261012.md",
+      "sha256": "76c2ef9b7f624c95facbac8625d9033ef9e83989b71ebf4e99d935a196ce02cc",
+      "bytes": 96201
+    }
+  ]
+}

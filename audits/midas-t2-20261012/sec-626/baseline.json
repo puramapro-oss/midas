@@ -1,0 +1,17 @@
+{
+  "lot": "T2-SEC-626",
+  "date": "2026-10-13T20:08:36.648396+00:00",
+  "branch": "codex/midas-t2-identity-20261012",
+  "head": "e4b24a1cf66a5a759ab6f9bbc361c1b67a8d86e7",
+  "base_product": "626a02c065a9d675130a9075d64363fb38e76d90",
+  "candidate_observed": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+  "preserved_wip": {
+    "audits/midas-t2-20261012/C6D1764-PAPER-BACKTEST-SECURITY.md": "6aed7b678bb47e9f95e4bf225b31c7159770deefa12d7687dbda6c2badc81bd2",
+    "audits/midas-t2-20261012/C6D1764-SECURITY-BLOBS.json": "50a27095998966415c4f3f6d814a9649d73ef31ae7ea4ebcd42b5155bf55becb",
+    "audits/midas-t2-20261012/c6-security-blobs.cjs": "575589d987103774b4f47c027bd1c7983d567ef25413111871df8fa436360550"
+  },
+  "new_paths_before": {
+    "tests/authenticated/security-cases.mjs": null,
+    "tests/authenticated/security-cases.test.mjs": null
+  }
+}

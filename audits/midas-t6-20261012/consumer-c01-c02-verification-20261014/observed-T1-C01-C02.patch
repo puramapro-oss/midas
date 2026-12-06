@@ -1,0 +1,37 @@
+diff --git a/src/lib/agents/request-lifetime.ts b/src/lib/agents/request-lifetime.ts
+--- a/src/lib/agents/request-lifetime.ts
++++ b/src/lib/agents/request-lifetime.ts
+@@ -28,6 +28,11 @@
+       if (interrupted) throw interrupted;
+       return result;
+     },
+-    dispose() { clearTimeout(timer); signal.removeEventListener('abort', onAbort); },
++    dispose() {
++      // Terminal response closes every parallel branch, even when a sibling
++      // failed before the request was aborted. Already started I/O is unknown.
++      interrupt('AGENTS_CANCELLED');
++      clearTimeout(timer); signal.removeEventListener('abort', onAbort);
++    },
+   };
+ }
+diff --git a/src/lib/agents/public-observation.ts b/src/lib/agents/public-observation.ts
+--- a/src/lib/agents/public-observation.ts
++++ b/src/lib/agents/public-observation.ts
+@@ -6,10 +6,16 @@
+   const name = result.agent_name;
+   if (!['market_data', 'technical', 'sentiment', 'onchain', 'macro', 'defi'].includes(name)) return null;
+   const data = result.data;
+-  if (data?.available !== true || data.error || data.unavailable_reason ||
++  if (data?.available !== true || (data.error !== undefined && data.error !== null) ||
++      (data.unavailable_reason !== undefined && data.unavailable_reason !== null) ||
++      (data.availability !== undefined && !['available', 'partial'].includes(String(data.availability))) ||
+       !Array.isArray(data.sources) || !Number.isFinite(result.score) || Math.abs(result.score) > 1 ||
+       !Number.isFinite(result.confidence) || result.confidence < 0 || result.confidence > 1 ||
+       !['bullish', 'bearish', 'neutral'].includes(result.signal)) return null;
++  // Same directional consistency as scoring, without extending its weights or
++  // excluding the existing macro/DeFi public-observation producers.
++  if (result.signal === 'neutral' ? Math.abs(result.score) > 0.15
++    : result.signal === 'bullish' ? result.score <= 0 : result.score >= 0) return null;
+   const sources = [];
+   for (const raw of data.sources) {
+     if (!raw || typeof raw !== 'object' || raw.available !== true) continue;

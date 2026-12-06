@@ -1,0 +1,29 @@
+{
+  "at": "2026-10-20T18:51:32.441597+00:00",
+  "nested_manifests": {
+    "dependencies/SHA256SUMS.json": {
+      "verified": 44,
+      "owner_sources_verified": 6
+    },
+    "calendar/SHA256SUMS.json": {
+      "verified": 7,
+      "owner_sources_verified": 0
+    },
+    "execution/evidence.json": {
+      "verified": 27,
+      "owner_sources_verified": 0
+    }
+  },
+  "prior_proof": {
+    "status": "PASS",
+    "proof_files_verified": 121,
+    "candidate_source_files_verified": 48,
+    "candidate_git_blobs_match": true,
+    "candidate": "234e77b66cd1b019d172928030334357d83eb27f",
+    "orders_sent_by_verifier": 0
+  },
+  "heuristic_secret_scan": "PASS_NO_MATCH",
+  "scan_limit": "Pattern scan is not a universal proof of absence of secrets; probes use explicit safe output fields.",
+  "environment_files_in_bundle": [],
+  "financial_orders": 0
+}

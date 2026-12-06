@@ -1,0 +1,876 @@
+(node:71003) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/agents/execution-agent-scoring.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:71003) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+✔ Excellent R/R (>= 2.0) receives score >= 8 and bullish signal (12.265917ms)
+✔ Good R/R (1.5-2.0) receives score 5-7 and bullish signal (1.654083ms)
+✔ Poor R/R (< 1.5) receives score <= 4 and bearish signal (1.253625ms)
+✔ Estimates slippage from recent volatility (high - low) (1.129583ms)
+✔ Recommends maker order for favorable conditions (low volatility, wide spread) (1.08625ms)
+✔ Recommends market order for urgent conditions (high volatility, tight spread) (0.962458ms)
+✔ Returns complete data structure with all required fields (9.873167ms)
+✔ Publishes signals to agent-bus on successful analysis (1.552083ms)
+(node:71004) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/agents/execution-agent-validation.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:71004) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+✔ HOLD action returns neutral signal with confidence 1.0 (12.419458ms)
+✔ Insufficient candles (<5) returns low confidence with warning (1.53375ms)
+✔ Rejects BUY with invalid SL/TP (SL >= entry or TP <= entry) (8.037083ms)
+✔ Rejects SELL with invalid SL/TP (SL <= entry or TP >= entry) (7.7215ms)
+✔ Validates correct BUY parameters and computes R/R (15.493042ms)
+✔ Validates correct SELL parameters and computes R/R (1.210625ms)
+(node:71005) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/agents/risk-agent-shield-l1-l4.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ SHIELD approves a fully valid trade (all 9 levels pass) (14.062792ms)
+✔ SHIELD invariant: approved = criticalFailures===0 AND failedCount<=1 (6.018916ms)
+✔ L1 Drawdown Limit: blocks on excessive daily/weekly/total drawdown (critical) (2.326125ms)
+✔ L2 Position Size: respects regime limits (critical) (45.258333ms)
+✔ L3 Risk/Reward Ratio: enforces 2.0 minimum (high severity) (3.398167ms)
+✔ L4 Daily Limits: blocks when trade or position limits reached (high severity) (13.550667ms)
+(node:71006) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/agents/risk-agent-shield-l5-l9.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ L5 Market Regime: hard blocks crash, cautions on high volatility/strong bear (critical for crash) (25.486625ms)
+✔ L6 Spread Check: tolerates normal ranges, rejects extreme volatility (medium severity) (6.85125ms)
+✔ L7 Signal Quality: enforces minimum composite score and confidence (high severity) (4.193125ms)
+✔ L8 Anti-Manipulation: blocks likely manipulated markets (critical) (1.925625ms)
+✔ L9 Correlation Veto: blocks highly correlated trades (high severity) (4.029166ms)
+✔ SHIELD calculates correct max_position_size_pct based on regime and drawdown (2.029167ms)
+✔ SHIELD assigns correct risk_level based on failures (3.292417ms)
+✔ SHIELD returns correct AgentResult structure (1.600583ms)
+✔ SHIELD signal is neutral when approved, bearish when rejected (5.096ms)
+(node:71007) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/advanced-orders.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ scale-in plan percentages always sum to 100 regardless of level count (0.561875ms)
+✔ scale-in prices are strictly decreasing (averaging down) across levels (0.07125ms)
+✔ scale-in fails closed on invalid input (zero/negative price, levels, or spread) (0.344917ms)
+✔ scale-in clamps levels above 10 and spread above 20%, never throwing (0.073959ms)
+✔ a single-level scale-in plan is one market order at the full entry price (0.063041ms)
+✔ scale-out plan percentages always sum to 100 regardless of level count (0.12125ms)
+✔ scale-out prices are strictly increasing (securing profit progressively) (0.050917ms)
+✔ scale-out fails closed on invalid input (0.0605ms)
+✔ scale-out clamps take-profit above 100% without throwing (0.066ms)
+✔ pyramiding requires an increasing profit threshold for each additional level (0.092125ms)
+✔ pyramiding stops once maxPyramids is reached, regardless of profit (0.053208ms)
+✔ pyramiding is disabled (false) when thresholds are zero or negative (0.044709ms)
+✔ pyramid add-size decays with each additional level and never exceeds the base (0.051542ms)
+✔ pyramid size fails closed at or beyond maxPyramids, and on a non-positive base (0.039125ms)
+✔ breakeven stop loss is the size-weighted average entry across all pyramid adds (0.066375ms)
+✔ a single entry has no breakeven to compute: stop stays at that entry price (0.036708ms)
+✔ with moveStopToBreakeven disabled, the stop stays at the original entry (0.038291ms)
+✔ an empty entries list fails closed to zero rather than throwing (0.037875ms)
+✔ property: NaN/Infinity/negative inputs never leak through advanced-orders fns (fuzz, LCG seed=29, 3000 tirages) (38.839708ms)
+(node:71008) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/drawdown.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ no closed trades -> no drawdown, peak equals base capital (0.405ms)
+✔ a single win moves the peak up and keeps drawdown at zero (0.071209ms)
+✔ a loss after a win produces a real drawdown from the peak, not from base capital (0.092625ms)
+✔ daily drawdown ignores losses older than 24h (0.055ms)
+✔ weekly drawdown captures a loss from 3 days ago (0.0555ms)
+✔ drawdown is never negative when equity recovers above the prior checkpoint (0.053667ms)
+(node:71009) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/execution-gates-invalid.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ decision time and clock must both be finite positive millisecond timestamps (0.394875ms)
+✔ price time and clock must both be finite positive millisecond timestamps (0.088542ms)
+✔ future market observations cannot certify freshness (0.054084ms)
+✔ existing age thresholds stay inclusive without enlarging the freshness window (0.0565ms)
+✔ kill-switch requires an explicit boolean false, not missing or malformed state (0.071166ms)
+(node:71010) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/execution-gates.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ kill-switch: null settings (unavailable/error) fails closed (0.448958ms)
+✔ kill-switch: halted=true blocks with the admin reason (0.061041ms)
+✔ kill-switch: halted=false passes (0.042333ms)
+✔ decision latency: fresh decision passes (0.131542ms)
+✔ decision latency: older than the max threshold is rejected (0.073791ms)
+✔ decision latency: a decision timestamped in the future is rejected (clock skew / tampering) (0.044917ms)
+✔ price staleness: recent candle passes (0.055875ms)
+✔ price staleness: candle older than the max threshold is rejected (0.043959ms)
+✔ idempotency: no duplicate detected passes (0.059042ms)
+✔ idempotency: duplicate or unknown (Redis error) is rejected — fail-closed (0.082208ms)
+(node:71011) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/execution-safety.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ buy sizing never exceeds the available quote balance (0.640417ms)
+✔ sell sizing never exceeds the available base balance (0.070417ms)
+✔ an explicit quote budget is kept separate from percentage and price (0.057333ms)
+✔ invalid or excessive percentages fail closed (0.167333ms)
+✔ an unconfirmed exchange fill is never invented (0.082583ms)
+✔ confirmed exchange fill uses only reported quantity and price (0.0585ms)
+✔ a partial fill is sent to reconciliation instead of treated as complete (0.052125ms)
+(node:71012) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/idempotency.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:71012) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+✔ first submission for a (user, pair, side) is never a duplicate (28.14ms)
+✔ a second concurrent submission for the same triple is blocked atomically (1.548333ms)
+✔ different pairs for the same user never collide (0.999041ms)
+✔ different sides on the same pair never collide (0.824916ms)
+✔ a resubmission after the lock is cleared is treated as a fresh attempt, not a duplicate (0.765458ms)
+✔ the lock sets an expiry so it cannot become a permanent block (0.758583ms)
+✔ acquireUserDecisionLock: the first caller gets the lock, a concurrent second caller for the SAME user is rejected (0.726208ms)
+✔ acquireUserDecisionLock: two DIFFERENT users never collide on the same lock (0.875042ms)
+✔ releaseUserDecisionLock frees the lock for an immediate next decision of the same user (0.781875ms)
+(node:71013) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/kelly-sizing.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ kellyFraction computes the textbook formula on a known edge (0.39825ms)
+✔ kellyFraction returns zero without an edge or with invalid stats (14.363708ms)
+✔ half and quarter Kelly are capped at 5% of capital (0.231958ms)
+✔ optimalSize never risks more than 5% of capital, for every profile (0.312917ms)
+✔ optimalSize ordering respects risk aversion (0.131292ms)
+✔ optimalSize returns zero on invalid statistics (0.068375ms)
+✔ kellyMetrics reports no edge and zero growth for a losing system (0.09675ms)
+✔ property: kelly outputs stay within [0, 0.05] for any valid statistics (2.467584ms)
+✔ property: NaN/Infinity/negative inputs never leak through kelly fns (fuzz, LCG seed=7, 3000 tirages) (22.367583ms)
+(node:71014) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/market-regime.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ fewer than 10 candles fails safe to a low-confidence ranging regime (0.456792ms)
+✔ the brief crash rule fires: F&G < 10 and -15% over the window (5.435375ms)
+✔ a -10% move over 5 candles is classified as a crash (0.093625ms)
+✔ an orderly uptrend above EMA200 with ADX>25 is a strong bull (0.152292ms)
+✔ a mild uptrend without trend strength stays a weak bull (0.3645ms)
+✔ an orderly downtrend below EMA200 with ADX>25 is a strong bear (0.15625ms)
+✔ ATR spikes without trend direction classify as high volatility (0.064333ms)
+✔ allowed strategies are consistent with the strategy map (0.066625ms)
+(node:71015) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/paper-trading-engine-basic.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:71015) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+✖ executePaperTrade: hold action is rejected (22.684ms)
+✖ executePaperTrade: buy slippage increases executed price (1.370792ms)
+✖ executePaperTrade: sell slippage decreases executed price (0.997625ms)
+✖ executePaperTrade: zero entry_price causes zero quantity rejection (0.879542ms)
+✖ executePaperTrade: negative entry_price causes zero quantity rejection (1.408417ms)
+✖ executePaperTrade: DB insert failure is handled gracefully (14.175625ms)
+(node:71016) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/paper-trading-engine-edge-cases.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:71016) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+✖ executePaperTrade: fee calculation is correct (17.132292ms)
+✖ executePaperTrade: NaN entry_price is rejected (29.197125ms)
+✖ executePaperTrade: Infinity requestedQuoteAmount is rejected (1.516292ms)
+✖ executePaperTrade: negative requestedQuoteAmount is rejected (3.809334ms)
+✖ executePaperTrade: position_size_pct > 100 is rejected (2.022791ms)
+(node:71017) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/paper-trading.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ computePaperOpen: quantité = montant / prix d'entrée (0.3855ms)
+✔ computePaperOpen: SL/TP absents si pourcentages non fournis (0.061667ms)
+✔ computePaperOpen: LONG — stop loss sous le prix d'entrée, take profit au-dessus (0.077625ms)
+✔ computePaperOpen: SHORT — stop loss au-dessus du prix d'entrée, take profit sous (0.04975ms)
+✔ computePaperClose: LONG gagnant — pnl positif net des frais simulés (0.067833ms)
+✔ computePaperClose: LONG perdant — pnl négatif (0.045584ms)
+✔ computePaperClose: SHORT — direction inversée (prix baisse = gain) (0.643959ms)
+✔ computePaperClose: SHORT perdant — prix monte (0.051708ms)
+✔ computePaperClose: quoteAmount nul — pnlPct ne divise jamais par zéro (0.060583ms)
+(node:71018) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/pnl-consistency.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ buy trade: pnl matches (exit - entry) * quantity (0.439375ms)
+✔ sell trade: pnl matches (entry - exit) * quantity (0.063209ms)
+✔ flags a pnl that does not match the stored formula beyond tolerance (0.052042ms)
+✔ tolerates small rounding differences (<=1%) (0.047167ms)
+✔ non-evaluable rows (zero/missing price or quantity) are not flagged (0.0505ms)
+(node:71019) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/portfolio-rebalancer.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ calculateRebalance: empty positions and signals returns empty array (2.807708ms)
+✔ calculateRebalance: all negative scores returns all holds (0.137708ms)
+✔ calculateRebalance: build from signals with positive scores (0.182375ms)
+✔ calculateRebalance: single position + signal rebalancing (0.168583ms)
+✔ calculateRebalance: max single asset constraint enforced (0.080292ms)
+✔ calculateRebalance: correlated pairs get penalties (0.064042ms)
+✔ calculateRebalance: determinism — same inputs produce same outputs (0.112667ms)
+✔ calculateRebalance: total target percentages sum to ~100% (0.097042ms)
+✔ calculateRebalance: zero total portfolio value delegates to buildFromSignals (0.090125ms)
+✔ calculateRebalance: negative position values are handled (0.09625ms)
+✔ calculateRebalance: very small positive scores do not cause extreme allocations (0.069375ms)
+(node:71020) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/position-sizer.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ fixed-fractional sizing risks exactly the requested amount at the stop (1.065917ms)
+✔ sizing fails closed on invalid inputs (0.410125ms)
+✔ kellySize is clamped between 0 and 25 percent (0.253833ms)
+✔ volatility adjustment shrinks size when ATR spikes and caps the extremes (0.241959ms)
+✔ optimalPositionSize picks the more conservative of fixed and kelly (0.474875ms)
+✔ optimalPositionSize falls back to fixed-fractional when kelly has no edge (0.146333ms)
+✔ property: NaN/Infinity/negative inputs never leak through sizing fns (fuzz, LCG seed=11, 3000 tirages) (5.329417ms)
+(node:71021) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/pre-trade-simulation-checks.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:71021) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+✔ checkDataQuality: missing pair fails (12.236625ms)
+✔ checkDataQuality: zero entry_price fails (4.417083ms)
+✔ estimateSlippage: major pairs get low slippage (38.723333ms)
+(node:71022) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/pre-trade-simulation-confidence-action.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:71022) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+✖ simulate: low confidence fails simulation (25.385084ms)
+✖ simulate: hold action fails simulation (3.245083ms)
+(node:71023) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/pre-trade-simulation-klines-success.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:71023) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+✖ simulate: fetchKlines throwing is caught and fails simulation (10.262083ms)
+✖ simulate: fully valid decision passes simulation (3.405208ms)
+(node:71024) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/pre-trade-simulation-profile-exchange.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:71024) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+✖ simulate: missing profile fails simulation (40.074584ms)
+✖ simulate: missing exchange connection fails simulation (3.068042ms)
+(node:71025) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/risk-levels.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ L1 rejects a position size above the configured max (0.54225ms)
+✔ L1 implied-loss stays within the capital-based max risk for any valid size (0.134125ms)
+✔ L1 always lets hold decisions through (0.060625ms)
+✔ L2 rejects a missing or zero stop loss (0.069584ms)
+✔ L2 rejects a stop loss that is too tight (noise) or too wide (0.053833ms)
+✔ L2 enforces stop-loss direction relative to entry (0.046ms)
+✔ L3 rejects a risk/reward below the configured minimum (0.062667ms)
+✔ L3 recomputes RRR from prices and rejects an inflated claimed ratio (0.054208ms)
+✔ L4 pauses trading after N consecutive losses inside the cooldown (0.087625ms)
+✔ L4 lets trading resume once the cooldown has elapsed (0.086167ms)
+✔ L4 ignores a streak broken by a win (0.055334ms)
+✔ L5 triggers the emergency stop on a -5% BTC move within one hour (0.085166ms)
+✔ L5 stays quiet on a moderate dip and when data is missing (0.038333ms)
+✔ L5 can be disabled by configuration (0.039791ms)
+✔ L6 caps concurrent positions at the stricter of config and profile (0.086083ms)
+✔ L6 caps exposure per token at 20 percent (0.050791ms)
+✔ L6 rejects blacklisted symbols unconditionally (0.048625ms)
+✔ L7 blocks trading once the daily loss limit is reached (0.091458ms)
+✔ L7 enforces weekly and monthly loss limits independently (0.05ms)
+✔ L7 rejects a decision below the minimum confidence (0.039ms)
+✔ L7 ignores losses older than the monthly window (0.034917ms)
+✔ a fully valid decision passes every level (0.09575ms)
+✔ L8 passes when no existing exposure and within config cap (0.033ms)
+✔ L8 blocks a new position once total portfolio exposure exceeds the cap (0.068416ms)
+✔ L8 ignores hold decisions (0.034792ms)
+✔ L9 blocks once total drawdown reaches the platform limit (0.062542ms)
+✔ L9 blocks once daily drawdown reaches the platform limit (0.043959ms)
+✔ L9 blocks once weekly drawdown reaches the platform limit (0.0375ms)
+✔ L9 passes when equity is at or above its peak (0.027041ms)
+(node:71026) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/risk-manager.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ a valid decision with no history passes all 9 levels (default config) (0.908208ms)
+✔ checkAllLevels aggregates failures from several levels at once (0.1355ms)
+✔ every failing level contributes its own message — none is swallowed (0.074208ms)
+✔ a custom shield config override is actually applied, not ignored (0.087917ms)
+✔ L4 circuit breaker (consecutive losses) blocks via the orchestrator (0.104625ms)
+✔ L5 crash protection blocks via the orchestrator when BTC drops hard (0.073875ms)
+✔ open positions are threaded into diversification (L6) (0.073583ms)
+✔ L8 total exposure blocks via the orchestrator when the portfolio is already saturated (0.072625ms)
+✔ L9 drawdown blocks via the orchestrator once the account is down from its peak (0.111833ms)
+✔ hold decisions are never blocked by the directional levels (L1/L3/L6/L8) (0.107584ms)
+(node:71027) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/slippage-estimator.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ slippage is tiered by pair liquidity (0.417375ms)
+✔ slippage grows with the order-to-volume ratio and is capped at 5% (0.090958ms)
+✔ missing volume data assumes high slippage, not zero (0.052667ms)
+✔ taker fees are computed on the notional and round-trip doubles them (0.081125ms)
+✔ profitability check compares expected profit to round-trip costs (0.065375ms)
+✔ execution method escalates with relative order size (0.075333ms)
+✔ invalid order data yields a zero-cost estimate, never a negative one (0.045ms)
+✔ property: NaN/Infinity/negative inputs never leak through slippage fns (fuzz, LCG seed=23, 3000 tirages) (12.225458ms)
+(node:71028) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/strategy-selector.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ selectStrategy: deterministic (same inputs → same output) (0.519375ms)
+✔ selectStrategy: invalid regime returns fallback smart-entry (0.057541ms)
+✔ selectStrategy: extreme volatility/trend values handled (0.073417ms)
+✔ selectStrategy: volatility classification boundaries (0.064208ms)
+✔ selectStrategy: trend classification boundaries (0.055125ms)
+✔ selectStrategy: all valid regimes produce valid strategies (0.049792ms)
+✔ getStrategyRecommendations: returns array of recommendations (0.05875ms)
+✔ getStrategyRecommendations: sorted by score descending (0.041209ms)
+✔ getStrategyRecommendations: invalid regime returns fallback (0.063958ms)
+✔ getStrategyRecommendations: top recommendation matches selectStrategy (0.083917ms)
+(node:71029) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/trade-executor.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:71029) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+✖ a decision blocked by simulation never reaches paper execution, and clears the lock (14.967708ms)
+✖ a passing simulation executes the paper trade and logs exactly one audit row (2.479667ms)
+✖ a duplicate submission is rejected before simulation runs, and never double-executes (3.24325ms)
+✖ a hold decision is never subject to the idempotency gate (nothing to deduplicate) (2.913459ms)
+✖ a thrown error from the simulation pipeline clears the lock and returns a safe failure result (2.3075ms)
+✖ a non-throwing paper execution failure (e.g. invalid quantity) still clears the lock (2.460666ms)
+✖ checkIdempotency throwing (store outage) fails closed — never executes a trade (2.540625ms)
+✖ a concurrent decision for the SAME user (different pair) is rejected before simulation runs, and releases the idempotency slot (2.168667ms)
+✖ the decision lock is released exactly once after a successful execution (no permanent hold) (1.878083ms)
+(node:71030) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/trade-monitor.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:71030) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+✖ a buy position hitting stop loss closes at the stop price (11.570291ms)
+✖ a sell position hitting stop loss on the way up closes at the stop price (1.792292ms)
+✖ a buy position hitting take profit closes at the TP price (1.212208ms)
+✖ stop loss is checked before take profit when a single price satisfies both (2.794375ms)
+✖ a live (non-paper) position is never mutated and is reported as an error, not silently skipped (1.21925ms)
+✖ two overlapping monitor runs racing on the same position close it exactly once (1.213958ms)
+✖ one position throwing (e.g. a DB failure on its update) does not stop the batch (1.045958ms)
+(node:71031) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/trade-quota.stress.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+▶ midas trade-quota — stress concurrence
+  ✔ claimDailyTradeUse — N=2 tentatives concurrentes, limite=3 : jamais plus de 3 autorisees (1.519542ms)
+  ✔ claimDailyTradeUse — N=5 tentatives concurrentes, limite=3 : jamais plus de 3 autorisees (0.190958ms)
+  ✔ claimDailyTradeUse — N=10 tentatives concurrentes, limite=3 : jamais plus de 3 autorisees (0.218792ms)
+  ✔ claimDailyTradeUse — N=25 tentatives concurrentes, limite=3 : jamais plus de 3 autorisees (0.337792ms)
+  ✔ enforceMaxPositions — N=2 positions concurrentes, max=3 : jamais plus de 3 gardees ouvertes (0.202333ms)
+  ✔ enforceMaxPositions — N=5 positions concurrentes, max=3 : jamais plus de 3 gardees ouvertes (0.105417ms)
+  ✔ enforceMaxPositions — N=10 positions concurrentes, max=3 : jamais plus de 3 gardees ouvertes (0.19825ms)
+✔ midas trade-quota — stress concurrence (3.550167ms)
+ℹ tests 234
+ℹ suites 1
+ℹ pass 201
+ℹ fail 33
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 354.588791
+
+✖ failing tests:
+
+test at src/lib/trading/paper-trading-engine-basic.test.ts:31:1
+✖ executePaperTrade: hold action is rejected (22.684ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'A stable operation UUID is required'
+  - 'Cannot execute paper trade for hold action'
+  
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/paper-trading-engine-basic.test.ts:57:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'A stable operation UUID is required',
+    expected: 'Cannot execute paper trade for hold action',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at src/lib/trading/paper-trading-engine-basic.test.ts:62:1
+✖ executePaperTrade: buy slippage increases executed price (1.370792ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/paper-trading-engine-basic.test.ts:107:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at src/lib/trading/paper-trading-engine-basic.test.ts:113:1
+✖ executePaperTrade: sell slippage decreases executed price (0.997625ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/paper-trading-engine-basic.test.ts:158:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at src/lib/trading/paper-trading-engine-basic.test.ts:163:1
+✖ executePaperTrade: zero entry_price causes zero quantity rejection (0.879542ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'A stable operation UUID is required'
+  - 'Invalid entry price: 0'
+  
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/paper-trading-engine-basic.test.ts:199:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'A stable operation UUID is required',
+    expected: 'Invalid entry price: 0',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at src/lib/trading/paper-trading-engine-basic.test.ts:203:1
+✖ executePaperTrade: negative entry_price causes zero quantity rejection (1.408417ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'A stable operation UUID is required'
+  - 'Invalid entry price: -50000'
+  
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/paper-trading-engine-basic.test.ts:239:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'A stable operation UUID is required',
+    expected: 'Invalid entry price: -50000',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at src/lib/trading/paper-trading-engine-basic.test.ts:242:1
+✖ executePaperTrade: DB insert failure is handled gracefully (14.175625ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(result.error?.includes('Failed to save paper trade'))
+  
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/paper-trading-engine-basic.test.ts:293:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at src/lib/trading/paper-trading-engine-edge-cases.test.ts:31:1
+✖ executePaperTrade: fee calculation is correct (17.132292ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/paper-trading-engine-edge-cases.test.ts:76:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at src/lib/trading/paper-trading-engine-edge-cases.test.ts:83:1
+✖ executePaperTrade: NaN entry_price is rejected (29.197125ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(result.error?.includes('Invalid entry price'))
+  
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/paper-trading-engine-edge-cases.test.ts:109:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at src/lib/trading/paper-trading-engine-edge-cases.test.ts:112:1
+✖ executePaperTrade: Infinity requestedQuoteAmount is rejected (1.516292ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(result.error?.includes('Invalid requested quote amount'))
+  
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/paper-trading-engine-edge-cases.test.ts:138:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at src/lib/trading/paper-trading-engine-edge-cases.test.ts:141:1
+✖ executePaperTrade: negative requestedQuoteAmount is rejected (3.809334ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(result.error?.includes('Invalid requested quote amount'))
+  
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/paper-trading-engine-edge-cases.test.ts:167:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at src/lib/trading/paper-trading-engine-edge-cases.test.ts:170:1
+✖ executePaperTrade: position_size_pct > 100 is rejected (2.022791ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(result.error?.includes('Invalid position size'))
+  
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/paper-trading-engine-edge-cases.test.ts:196:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at src/lib/trading/pre-trade-simulation-confidence-action.test.ts:20:1
+✖ simulate: low confidence fails simulation (25.385084ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(result.reasons.some((r        ) => r.includes('Confidence') && r.includes('below 50%')))
+  
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/pre-trade-simulation-confidence-action.test.ts:129:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at src/lib/trading/pre-trade-simulation-confidence-action.test.ts:132:1
+✖ simulate: hold action fails simulation (3.245083ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(result.reasons.includes('Decision action is "hold" — nothing to execute'))
+  
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/pre-trade-simulation-confidence-action.test.ts:241:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at src/lib/trading/pre-trade-simulation-klines-success.test.ts:20:1
+✖ simulate: fetchKlines throwing is caught and fails simulation (10.262083ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(result.reasons.some((r        ) => r.includes('BTC crash-protection fetch failed')))
+  
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/pre-trade-simulation-klines-success.test.ts:130:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at src/lib/trading/pre-trade-simulation-klines-success.test.ts:133:1
+✖ simulate: fully valid decision passes simulation (3.405208ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/pre-trade-simulation-klines-success.test.ts:248:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at src/lib/trading/pre-trade-simulation-profile-exchange.test.ts:20:1
+✖ simulate: missing profile fails simulation (40.074584ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(result.reasons.includes('Profile or trading settings unavailable'))
+  
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/pre-trade-simulation-profile-exchange.test.ts:88:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at src/lib/trading/pre-trade-simulation-profile-exchange.test.ts:92:1
+✖ simulate: missing exchange connection fails simulation (3.068042ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(result.reasons.includes('No active exchange connection found'))
+  
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/pre-trade-simulation-profile-exchange.test.ts:201:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at src/lib/trading/trade-executor.test.ts:62:1
+✖ a decision blocked by simulation never reaches paper execution, and clears the lock (14.967708ms)
+  file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/trade-executor.ts?case=1:14
+  import { findPaperExecution,                            } from './paper-trading-engine';
+           ^^^^^^^^^^^^^^^^^^
+  SyntaxError: The requested module './paper-trading-engine' does not provide an export named 'findPaperExecution'
+      at #asyncInstantiate (node:internal/modules/esm/module_job:455:21)
+      at async ModuleJob.run (node:internal/modules/esm/module_job:553:5)
+      at async node:internal/modules/esm/loader:647:26
+      at async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/trade-executor.test.ts:83:28)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+
+test at src/lib/trading/trade-executor.test.ts:94:1
+✖ a passing simulation executes the paper trade and logs exactly one audit row (2.479667ms)
+  file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/trade-executor.ts?case=2:14
+  import { findPaperExecution,                            } from './paper-trading-engine';
+           ^^^^^^^^^^^^^^^^^^
+  SyntaxError: The requested module './paper-trading-engine' does not provide an export named 'findPaperExecution'
+      at #asyncInstantiate (node:internal/modules/esm/module_job:455:21)
+      at async ModuleJob.run (node:internal/modules/esm/module_job:553:5)
+      at async node:internal/modules/esm/loader:647:26
+      at async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/trade-executor.test.ts:126:28)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at src/lib/trading/trade-executor.test.ts:135:1
+✖ a duplicate submission is rejected before simulation runs, and never double-executes (3.24325ms)
+  file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/trade-executor.ts?case=3:14
+  import { findPaperExecution,                            } from './paper-trading-engine';
+           ^^^^^^^^^^^^^^^^^^
+  SyntaxError: The requested module './paper-trading-engine' does not provide an export named 'findPaperExecution'
+      at #asyncInstantiate (node:internal/modules/esm/module_job:455:21)
+      at async ModuleJob.run (node:internal/modules/esm/module_job:553:5)
+      at async node:internal/modules/esm/loader:647:26
+      at async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/trade-executor.test.ts:164:28)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at src/lib/trading/trade-executor.test.ts:174:1
+✖ a hold decision is never subject to the idempotency gate (nothing to deduplicate) (2.913459ms)
+  file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/trade-executor.ts?case=4:14
+  import { findPaperExecution,                            } from './paper-trading-engine';
+           ^^^^^^^^^^^^^^^^^^
+  SyntaxError: The requested module './paper-trading-engine' does not provide an export named 'findPaperExecution'
+      at #asyncInstantiate (node:internal/modules/esm/module_job:455:21)
+      at async ModuleJob.run (node:internal/modules/esm/module_job:553:5)
+      at async node:internal/modules/esm/loader:647:26
+      at async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/trade-executor.test.ts:192:28)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at src/lib/trading/trade-executor.test.ts:198:1
+✖ a thrown error from the simulation pipeline clears the lock and returns a safe failure result (2.3075ms)
+  file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/trade-executor.ts?case=5:14
+  import { findPaperExecution,                            } from './paper-trading-engine';
+           ^^^^^^^^^^^^^^^^^^
+  SyntaxError: The requested module './paper-trading-engine' does not provide an export named 'findPaperExecution'
+      at #asyncInstantiate (node:internal/modules/esm/module_job:455:21)
+      at async ModuleJob.run (node:internal/modules/esm/module_job:553:5)
+      at async node:internal/modules/esm/loader:647:26
+      at async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/trade-executor.test.ts:216:28)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at src/lib/trading/trade-executor.test.ts:224:1
+✖ a non-throwing paper execution failure (e.g. invalid quantity) still clears the lock (2.460666ms)
+  file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/trade-executor.ts?case=6:14
+  import { findPaperExecution,                            } from './paper-trading-engine';
+           ^^^^^^^^^^^^^^^^^^
+  SyntaxError: The requested module './paper-trading-engine' does not provide an export named 'findPaperExecution'
+      at #asyncInstantiate (node:internal/modules/esm/module_job:455:21)
+      at async ModuleJob.run (node:internal/modules/esm/module_job:553:5)
+      at async node:internal/modules/esm/loader:647:26
+      at async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/trade-executor.test.ts:252:28)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at src/lib/trading/trade-executor.test.ts:262:1
+✖ checkIdempotency throwing (store outage) fails closed — never executes a trade (2.540625ms)
+  file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/trade-executor.ts?case=7:14
+  import { findPaperExecution,                            } from './paper-trading-engine';
+           ^^^^^^^^^^^^^^^^^^
+  SyntaxError: The requested module './paper-trading-engine' does not provide an export named 'findPaperExecution'
+      at #asyncInstantiate (node:internal/modules/esm/module_job:455:21)
+      at async ModuleJob.run (node:internal/modules/esm/module_job:553:5)
+      at async node:internal/modules/esm/loader:647:26
+      at async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/trade-executor.test.ts:287:28)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at src/lib/trading/trade-executor.test.ts:296:1
+✖ a concurrent decision for the SAME user (different pair) is rejected before simulation runs, and releases the idempotency slot (2.168667ms)
+  file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/trade-executor.ts?case=8:14
+  import { findPaperExecution,                            } from './paper-trading-engine';
+           ^^^^^^^^^^^^^^^^^^
+  SyntaxError: The requested module './paper-trading-engine' does not provide an export named 'findPaperExecution'
+      at #asyncInstantiate (node:internal/modules/esm/module_job:455:21)
+      at async ModuleJob.run (node:internal/modules/esm/module_job:553:5)
+      at async node:internal/modules/esm/loader:647:26
+      at async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/trade-executor.test.ts:324:28)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at src/lib/trading/trade-executor.test.ts:334:1
+✖ the decision lock is released exactly once after a successful execution (no permanent hold) (1.878083ms)
+  file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/trade-executor.ts?case=9:14
+  import { findPaperExecution,                            } from './paper-trading-engine';
+           ^^^^^^^^^^^^^^^^^^
+  SyntaxError: The requested module './paper-trading-engine' does not provide an export named 'findPaperExecution'
+      at #asyncInstantiate (node:internal/modules/esm/module_job:455:21)
+      at async ModuleJob.run (node:internal/modules/esm/module_job:553:5)
+      at async node:internal/modules/esm/loader:647:26
+      at async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/trade-executor.test.ts:360:28)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at src/lib/trading/trade-monitor.test.ts:124:1
+✖ a buy position hitting stop loss closes at the stop price (11.570291ms)
+  file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/paper-position.ts:2
+  import { fetchPaperQuote,                 } from '@/lib/exchange/binance-public';
+           ^^^^^^^^^^^^^^^
+  SyntaxError: The requested module '@/lib/exchange/binance-public' does not provide an export named 'fetchPaperQuote'
+      at #asyncInstantiate (node:internal/modules/esm/module_job:455:21)
+      at async ModuleJob.run (node:internal/modules/esm/module_job:553:5)
+      at async node:internal/modules/esm/loader:647:26
+      at async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/trade-monitor.test.ts:127:32)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+
+test at src/lib/trading/trade-monitor.test.ts:140:1
+✖ a sell position hitting stop loss on the way up closes at the stop price (1.792292ms)
+  file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/paper-position.ts:2
+  import { fetchPaperQuote,                 } from '@/lib/exchange/binance-public';
+           ^^^^^^^^^^^^^^^
+  SyntaxError: The requested module '@/lib/exchange/binance-public' does not provide an export named 'fetchPaperQuote'
+      at #asyncInstantiate (node:internal/modules/esm/module_job:455:21)
+      at async ModuleJob.run (node:internal/modules/esm/module_job:553:5)
+      at async node:internal/modules/esm/loader:647:26
+      at async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/trade-monitor.test.ts:145:32)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at src/lib/trading/trade-monitor.test.ts:154:1
+✖ a buy position hitting take profit closes at the TP price (1.212208ms)
+  file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/paper-position.ts:2
+  import { fetchPaperQuote,                 } from '@/lib/exchange/binance-public';
+           ^^^^^^^^^^^^^^^
+  SyntaxError: The requested module '@/lib/exchange/binance-public' does not provide an export named 'fetchPaperQuote'
+      at #asyncInstantiate (node:internal/modules/esm/module_job:455:21)
+      at async ModuleJob.run (node:internal/modules/esm/module_job:553:5)
+      at async node:internal/modules/esm/loader:647:26
+      at async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/trade-monitor.test.ts:157:32)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at src/lib/trading/trade-monitor.test.ts:166:1
+✖ stop loss is checked before take profit when a single price satisfies both (2.794375ms)
+  file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/paper-position.ts:2
+  import { fetchPaperQuote,                 } from '@/lib/exchange/binance-public';
+           ^^^^^^^^^^^^^^^
+  SyntaxError: The requested module '@/lib/exchange/binance-public' does not provide an export named 'fetchPaperQuote'
+      at #asyncInstantiate (node:internal/modules/esm/module_job:455:21)
+      at async ModuleJob.run (node:internal/modules/esm/module_job:553:5)
+      at async node:internal/modules/esm/loader:647:26
+      at async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/trade-monitor.test.ts:174:32)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at src/lib/trading/trade-monitor.test.ts:182:1
+✖ a live (non-paper) position is never mutated and is reported as an error, not silently skipped (1.21925ms)
+  file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/paper-position.ts:2
+  import { fetchPaperQuote,                 } from '@/lib/exchange/binance-public';
+           ^^^^^^^^^^^^^^^
+  SyntaxError: The requested module '@/lib/exchange/binance-public' does not provide an export named 'fetchPaperQuote'
+      at #asyncInstantiate (node:internal/modules/esm/module_job:455:21)
+      at async ModuleJob.run (node:internal/modules/esm/module_job:553:5)
+      at async node:internal/modules/esm/loader:647:26
+      at async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/trade-monitor.test.ts:185:32)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at src/lib/trading/trade-monitor.test.ts:195:1
+✖ two overlapping monitor runs racing on the same position close it exactly once (1.213958ms)
+  file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/paper-position.ts:2
+  import { fetchPaperQuote,                 } from '@/lib/exchange/binance-public';
+           ^^^^^^^^^^^^^^^
+  SyntaxError: The requested module '@/lib/exchange/binance-public' does not provide an export named 'fetchPaperQuote'
+      at #asyncInstantiate (node:internal/modules/esm/module_job:455:21)
+      at async ModuleJob.run (node:internal/modules/esm/module_job:553:5)
+      at async node:internal/modules/esm/loader:647:26
+      at async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/trade-monitor.test.ts:198:32)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at src/lib/trading/trade-monitor.test.ts:221:1
+✖ one position throwing (e.g. a DB failure on its update) does not stop the batch (1.045958ms)
+  file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/paper-position.ts:2
+  import { fetchPaperQuote,                 } from '@/lib/exchange/binance-public';
+           ^^^^^^^^^^^^^^^
+  SyntaxError: The requested module '@/lib/exchange/binance-public' does not provide an export named 'fetchPaperQuote'
+      at #asyncInstantiate (node:internal/modules/esm/module_job:455:21)
+      at async ModuleJob.run (node:internal/modules/esm/module_job:553:5)
+      at async node:internal/modules/esm/loader:647:26
+      at async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/trade-monitor.test.ts:242:32)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)

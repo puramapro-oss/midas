@@ -1,0 +1,80 @@
+{
+  "transformation": "Trailing whitespace and final blank lines only; test text, results and exit codes unchanged",
+  "logs": [
+    {
+      "path": "audits/midas-t09-clients-security-20261025/broker-client-isolation.log",
+      "raw_sha256": "d56820549e6944dbe0690a48e646f9b86e4fdca55799ad8a2b1d5dd5c862fdd7",
+      "normalized_sha256": "37245a4fffa26c0ffc27c93882f5c32f6c5d803f7a235a9bf079376b8ea0161b"
+    },
+    {
+      "path": "audits/midas-t09-clients-security-20261025/red-tests.tap",
+      "raw_sha256": "26b15862b96c4ce5712356893da5b914ce20275948f7480bbec2ae62b3e2d2e9",
+      "normalized_sha256": "40676f35b29011a12c814737706df372b16a4b6c094bc60d62a7768879b5c6b8"
+    },
+    {
+      "path": "audits/midas-t09-clients-security-20261025/typecheck-final.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "normalized_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "audits/midas-t09-clients-security-20261025/lint.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "normalized_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "audits/midas-t09-clients-security-20261025/client-ui-regression.log",
+      "raw_sha256": "c8e6f4a7e7a6c9f6e49a6239bac9391f0f7be3a817c011ea8cb2c6800190c33e",
+      "normalized_sha256": "d6c441bf1b8736dd96d5fb7b3f961d0d21d86269243dc3d37ca8daac0069a286"
+    },
+    {
+      "path": "audits/midas-t09-clients-security-20261025/final-build-node24.log",
+      "raw_sha256": "4840c224809c6dcbcea1268fc8bb5f2fc9b99b625ce7a848e5ab10ce214544fa",
+      "normalized_sha256": "49839fcd6efbfb563946e4f19e867f29b0986b3e475ebed0213265108218aae6"
+    },
+    {
+      "path": "audits/midas-t09-clients-security-20261025/acceptance-lint.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "normalized_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "audits/midas-t09-clients-security-20261025/rate-baseline.log",
+      "raw_sha256": "8e0c20622cd78963448174c67d2b6b68cb957a13ceec30a5e9583d72b003e8e8",
+      "normalized_sha256": "6a9d7d12b972c0c92edaba6080524563526408b7e5f377febb974c990d13b2fa"
+    },
+    {
+      "path": "audits/midas-t09-clients-security-20261025/checkout-baseline.log",
+      "raw_sha256": "5b2fc4bcaa0fcd5c2bde40346e891706257c7a99fd96fcdaf20f51d9f9f87e5a",
+      "normalized_sha256": "afc11209763a491f80f087fbbdb02fce5109a75ff265249844abf5da700522b5"
+    },
+    {
+      "path": "audits/midas-t09-clients-security-20261025/deletion-baseline.log",
+      "raw_sha256": "07fb7601c2e867c3cf8bb71b50188f29891346406881f8084668243281a04342",
+      "normalized_sha256": "78abc3c94135be64476d898118d95ed79f407866297a1e7c5ac0640938f4a772"
+    },
+    {
+      "path": "audits/midas-t09-clients-security-20261025/baseline-reproduction.log",
+      "raw_sha256": "26a9c4c7047e57188c601bf98536c72b97c7e9c1d2b0f422432831b61e2f0079",
+      "normalized_sha256": "f10162ebe8efbf83c37fc1c037133f87c979aa805e50e129e18314ee6272d762"
+    },
+    {
+      "path": "audits/midas-t09-clients-security-20261025/gitnexus-final-index.log",
+      "raw_sha256": "546d7afdccd9d6a662a92853443eb32b33f81b38cfda5d0c13732154a1a77cd5",
+      "normalized_sha256": "5cc9375a22ca2f4a7571222052b3cfd281630e68bafd054a20e7c68c6c5ff940"
+    },
+    {
+      "path": "audits/midas-t09-clients-security-20261025/gitnexus-index.log",
+      "raw_sha256": "57bf4445d09eb6273e9e5ef9d30c6140c2287adb9340d81392ea1752c848e382",
+      "normalized_sha256": "a5d4aabffc7c413035c270ff3c0ee81c5a6f1a9ddb66d991bc613a93875efec2"
+    },
+    {
+      "path": "audits/midas-t09-clients-security-20261025/final-lint.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "normalized_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "audits/midas-t09-clients-security-20261025/notification-ui-baseline.log",
+      "raw_sha256": "4a5efc82d4fb015080666cb9a4b1652f86ef0fb68705cdf386fc5f1cc7964783",
+      "normalized_sha256": "c90142cad06e025c6420a06176ea956c4e78f3bb1f753c41cf34374e9eab96c7"
+    }
+  ]
+}

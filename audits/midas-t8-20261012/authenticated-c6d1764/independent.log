@@ -1,0 +1,9 @@
+LOCAL_AUTH_BACKEND_READY
+LOCAL_AUTH_BUILD_START
+LOCAL_AUTH_BUILD_PASS
+T8_INDEPENDENT_CHECK Desktop Chrome A_LATE_AFTER_B_LOGIN FAIL
+locator.fill: Timeout 15000ms exceeded.
+Call log:
+  - waiting for getByTestId('email-input')
+
+{"passed":false,"report":"/tmp/midas-auth-local-anq2ke/report.json","log":"/tmp/midas-auth-local-anq2ke/next.log"}

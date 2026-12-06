@@ -1,0 +1,131 @@
+import { test, expect } from '@playwright/test';
+import { expectUnavailablePrices } from './local-provider-contracts';
+
+/**
+ * Mission M4 — Dashboard + parcours E2E.
+ *
+ * Contexte : aucune spec existante dans ce repo ne crée de session authentifiée
+ * réelle (confirmé par grep sur e2e/* et playwright.config.ts — ni
+ * signInWithPassword, ni storageState, ni TEST_USER_*). `middleware.ts` protège
+ * /dashboard/* via `supabase.auth.getUser()`, qui revalide toujours le JWT en
+ * réseau contre auth.purama.dev (comportement Supabase SSR volontaire, pas un
+ * bug) — impossible à contourner sans un vrai compte Supabase, hors scope ici
+ * (secrets réels, effet de bord sur un service partagé). Ces specs couvrent
+ * donc le contrat au niveau gate/API, déterministe et sans dépendance réseau
+ * pour tout ce qui est protégé. Le calcul métier réel (ouverture/clôture paper
+ * trading) est couvert par src/lib/trading/paper-trading.test.ts (mocks purs).
+ */
+
+const PROTECTED_PAGES = [
+  '/dashboard/markets',
+  '/dashboard/backtesting',
+  '/dashboard/paper',
+  '/dashboard/settings',
+];
+
+test.describe('M4 — Onboarding → compte simulé → dashboard (contrat auth)', () => {
+  test('onboarding est public et affiche le CTA d\'activation', async ({ page }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+
+    const res = await page.goto('/onboarding');
+    expect(res?.status()).toBeLessThan(400);
+    await expect(page.locator('[data-testid="activate-midas"]')).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+
+  for (const path of PROTECTED_PAGES) {
+    test(`${path} redirige vers /login?next=... quand non-authentifié`, async ({ page }) => {
+      await page.goto(path);
+      await expect(page).toHaveURL(/\/login\?next=/);
+    });
+  }
+
+  test('settings/exchanges exige d\'abord une session sans exposer la page neutralisée', async ({ page }) => {
+    // La barrière d'authentification s'exécute avant toute neutralisation
+    // fonctionnelle : un visiteur anonyme conserve la destination originale.
+    await page.goto('/dashboard/settings/exchanges');
+    await expect(page).toHaveURL(/\/login\?next=.*dashboard.*settings.*exchanges/);
+  });
+});
+
+test.describe('M4 — API paper trading (ouverture/clôture) : contrat auth + méthodes', () => {
+  test('GET /api/paper/trades sans auth → 401', async ({ request }) => {
+    const res = await request.get('/api/paper/trades');
+    expect(res.status()).toBe(401);
+  });
+
+  test('POST /api/paper/trades sans auth → 401 (avant toute validation Zod)', async ({ request }) => {
+    const res = await request.post('/api/paper/trades', {
+      data: { pair: 'BTC/USDT', side: 'buy', quoteAmount: 1000 },
+    });
+    expect(res.status()).toBe(401);
+    const body = await res.json();
+    expect(body.error).toBeTruthy();
+  });
+
+  test('POST /api/paper/trades avec body invalide sans auth → reste 401 (auth avant Zod)', async ({ request }) => {
+    const res = await request.post('/api/paper/trades', {
+      data: { pair: 'pas-une-paire-valide', side: 'hodl' },
+    });
+    expect(res.status()).toBe(401);
+  });
+
+  test('POST /api/paper/trades/:id/close sans auth → 401', async ({ request }) => {
+    const res = await request.post('/api/paper/trades/00000000-0000-0000-0000-000000000000/close');
+    expect(res.status()).toBe(401);
+  });
+
+  test('GET /api/paper/trades/:id/close (méthode non supportée) → 405', async ({ request }) => {
+    const res = await request.get('/api/paper/trades/00000000-0000-0000-0000-000000000000/close');
+    expect(res.status()).toBe(405);
+  });
+});
+
+test.describe('M4 — API backtesting : contrat auth', () => {
+  test('POST /api/backtest/run sans auth → 401', async ({ request }) => {
+    const res = await request.post('/api/backtest/run', {
+      data: {
+        pair: 'BTC/USDT',
+        startDate: '2026-01-01',
+        endDate: '2026-02-01',
+        strategy: 'momentum',
+      },
+    });
+    expect(res.status()).toBe(401);
+  });
+});
+
+test.describe('M4 — API données marché (providers indisponibles dans la recette isolée)', () => {
+  test('GET /api/market/prices → 503 explicite sans prix fabriqué', async ({ request }) => {
+    const res = await request.get('/api/market/prices');
+    await expectUnavailablePrices(res);
+  });
+
+  test('GET /api/market/pairs → 200 avec catalogue Kraken non exécutable', async ({ request }) => {
+    const res = await request.get('/api/market/pairs');
+    expect(res.status()).toBe(200);
+    const body = await res.json();
+    expect(body).toMatchObject({
+      source: 'static_catalog',
+      availability: 'UNVERIFIED',
+      executable: false,
+    });
+    expect(body.pairs.kraken).toContain('BTC/USDT');
+  });
+
+  test('GET /api/market/candles sans paramètre pair → 400', async ({ request }) => {
+    const res = await request.get('/api/market/candles');
+    expect(res.status()).toBe(400);
+  });
+
+  test('GET /api/market/candles avec paire valide → 200 ou 503 (jamais de donnée inventée)', async ({ request }) => {
+    const res = await request.get('/api/market/candles?pair=BTC/USDT&timeframe=1h&limit=10');
+    expect([200, 503]).toContain(res.status());
+    if (res.status() === 200) {
+      const body = await res.json();
+      expect(Array.isArray(body.candles)).toBe(true);
+      expect(body.candles.length).toBeLessThanOrEqual(10);
+    }
+  });
+});

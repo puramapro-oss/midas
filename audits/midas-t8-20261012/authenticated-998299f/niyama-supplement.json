@@ -1,0 +1,8 @@
+{
+  "candidate": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+  "niyama26InputsUnchanged": true,
+  "source": "authenticated-626a02c/niyama-final.json",
+  "sourceSha256": "cc5a1d321feb694e21015e94fc4359a6ecc53d150d943806b47a1af4b8725282",
+  "boundary": "Historical T8 execution unchanged; current T1 gate also reconciled. Not reexecuted.",
+  "preparationCorrection": "Initial metadata script looked for niyama.json rather than existing niyama-final.json; corrected path only. No product execution/failure."
+}

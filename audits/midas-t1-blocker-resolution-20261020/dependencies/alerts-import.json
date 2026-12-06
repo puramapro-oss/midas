@@ -1,0 +1,28 @@
+{
+  "at": "2026-10-20T18:25:12.763835+00:00",
+  "authorization": "T1 parent: user integration mandate for validated delivered lot; exact three Alertes files only",
+  "files": [
+    {
+      "path": "src/app/dashboard/alerts/page.tsx",
+      "source_commit": "b8135a7b7a5f8b2fcbd0a3dcaaa6a1c6c9476553",
+      "sha256": "69025257f5bde839b7e6cb9610f37aef873ae9076e6e505925fe4fe7aaa5427d",
+      "copied_exact": true
+    },
+    {
+      "path": "src/app/dashboard/alerts/CreateAlertModal.tsx",
+      "source_commit": "b8135a7b7a5f8b2fcbd0a3dcaaa6a1c6c9476553",
+      "sha256": "c801d0131b249d2834e1bce587b73b384fd6a89c6ceb4c3a8b20c11dcbe92e25",
+      "copied_exact": true
+    },
+    {
+      "path": "src/app/dashboard/alerts/alerts-ui.test.tsx",
+      "source_commit": "b8135a7b7a5f8b2fcbd0a3dcaaa6a1c6c9476553",
+      "sha256": "454d68a2fe871b4bebe44d767c802615658d5d86638a4e19de03a2e48d9d0022",
+      "copied_exact": true
+    }
+  ],
+  "owner_worktree_written": false,
+  "signaux_imported": false,
+  "stripe_imported": false,
+  "deployed": false
+}

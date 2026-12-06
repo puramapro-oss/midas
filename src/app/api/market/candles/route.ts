@@ -1,65 +1,28 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
-import { fetchKlinesWithSource } from '@/lib/exchange/binance-public';
-
-const CACHE_MAX_AGE = 60;
-
-const ALLOWED_TIMEFRAMES = ['1m', '5m', '15m', '1h', '4h', '1d'] as const;
-type Timeframe = (typeof ALLOWED_TIMEFRAMES)[number];
+import { fetchKlinesWithSource } from '@/lib/exchange/kraken-public';
 
 const querySchema = z.object({
-  pair: z.string().min(1).max(30),
-  timeframe: z.enum(ALLOWED_TIMEFRAMES).default('1h'),
+  pair: z.string().trim().toUpperCase().regex(/^[A-Z0-9]{1,15}\/[A-Z0-9]{1,15}$/),
+  timeframe: z.enum(['1m', '5m', '15m', '1h', '4h', '1d']).default('1h'),
   limit: z.coerce.number().int().min(10).max(500).default(200),
 });
-
 export async function GET(request: Request) {
+  const headers: Record<string, string> = { 'Cache-Control': 'no-store' };
   try {
     const { searchParams } = new URL(request.url);
-    const parsed = querySchema.safeParse({
-      pair: searchParams.get('pair'),
-      timeframe: (searchParams.get('timeframe') ?? '1h') as Timeframe,
-      limit: searchParams.get('limit') ?? '200',
-    });
-
-    if (!parsed.success) {
-      return NextResponse.json(
-        { error: 'Parametres invalides', details: parsed.error.flatten() },
-        { status: 400 }
-      );
-    }
-
+    const parsed = querySchema.safeParse({ pair: searchParams.get('pair'),
+      timeframe: searchParams.get('timeframe') ?? '1h', limit: searchParams.get('limit') ?? '200' });
+    if (!parsed.success) return NextResponse.json({ error: 'Paramètres invalides' }, { status: 400, headers });
     const { pair, timeframe, limit } = parsed.data;
-
-    // Real data only — Binance direct → VPS proxy → CoinGecko OHLC fallback
-    const { candles: rawCandles, source } = await fetchKlinesWithSource(pair, timeframe, limit);
-
-    if (!rawCandles || rawCandles.length === 0) {
-      return NextResponse.json(
-        { error: 'Données indisponibles pour cette paire', pair, timeframe },
-        { status: 503 }
-      );
+    const result = await fetchKlinesWithSource(pair, timeframe, limit, undefined, { signal: request.signal });
+    if (!result.candles.length) {
+      if (result.read.retry_after_ms !== undefined) headers['Retry-After'] = String(Math.ceil(result.read.retry_after_ms / 1000));
+      const status = request.signal.aborted ? 499 : result.read.reason === 'timeout' ? 504 : result.read.retry_after_ms !== undefined ? 429 : 503;
+      return NextResponse.json({ ...result, timeframe, error: 'Données indisponibles pour cette paire' }, { status, headers });
     }
-
-    const candles = rawCandles.map((c) => ({
-      timestamp: c.timestamp,
-      open: c.open,
-      high: c.high,
-      low: c.low,
-      close: c.close,
-      volume: c.volume,
-    }));
-
-    return NextResponse.json(
-      { candles, source, pair, timeframe },
-      {
-        headers: {
-          'Cache-Control': `public, s-maxage=${CACHE_MAX_AGE}, stale-while-revalidate=${CACHE_MAX_AGE * 2}`,
-        },
-      }
-    );
-  } catch (error) {
-    const message = error instanceof Error ? error.message : 'Erreur interne';
-    return NextResponse.json({ error: message }, { status: 500 });
+    return NextResponse.json({ ...result, timeframe }, { headers });
+  } catch {
+    return NextResponse.json({ error: 'Lecture du marché indisponible' }, { status: 503, headers });
   }
 }

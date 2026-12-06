@@ -1,0 +1,16 @@
+{
+  "runtime": "v24.21.0",
+  "pages": 2,
+  "positions": 120,
+  "gross": 1200,
+  "fees": 240,
+  "net": 960,
+  "mixedGrossNet": true,
+  "currency": "USDT",
+  "textComplete": true,
+  "unicodeEscaped": true,
+  "actualPdfLib": true,
+  "delivery": "NOT_EXECUTED",
+  "visualReview": "PASS_TWO_PAGES",
+  "visualEvidence": "pdf-visual-review.json"
+}

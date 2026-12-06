@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
-import { createServerClient } from '@supabase/ssr';
+import { createReadOnlyServerClient as createServerClient } from '@/lib/supabase/request-client';
 import OpenAI from 'openai';
 import { checkRateLimit } from '@/lib/utils/rate-limiter';
 import type { MidasPlan } from '@/types/stripe';

@@ -1,0 +1,33 @@
+QA_SUBJECT 27b9e5aeaebc501324dcebbbda0fe57ac3f3a6de src/lib/brokers/reconciliation.ts 7b062390f705f19ba993617182215391540960da
+(node:38091) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ newer cancellation cannot silently replace confirmed filled state (0.334625ms)
+✔ late cancellation cannot replace a more recent filled state (0.055916ms)
+✔ late filled result cannot silently replace a newer terminal cancellation (0.045208ms)
+✔ stale partial fill cannot advance a more recently observed order (0.053834ms)
+✔ identical confirmed terminal observations remain a no-op (0.048083ms)
+✔ a newer consistent fill can advance a submitted order (0.380917ms)
+QA_SUBJECT 27b9e5aeaebc501324dcebbbda0fe57ac3f3a6de tests/midasquota/build-guard.cjs 7dfa33784ceb5202232dfb92f276e6378d65e1f7
+✔ guard rejects a synchronous .env filename before the I/O primitive (1.440583ms)
+✔ guard permits an ordinary source read in the inert harness (0.3275ms)
+✔ guard rejects asynchronous .env reads before the I/O primitive (0.372583ms)
+✔ guard rejects callback .env reads before the I/O primitive (0.318584ms)
+✔ guard rejects Buffer .env paths before the I/O primitive (0.3095ms)
+✔ guard decodes file URLs before checking the .env basename (0.276833ms)
+✔ guard rejects .env read streams before the I/O primitive (0.274125ms)
+✔ guard rejects an external database hostname without opening a socket (0.299667ms)
+✔ guard rejects a non-reserved loopback PostgreSQL port (0.330041ms)
+✔ guard rejects an implicit localhost database connection (0.8515ms)
+✔ guard rejects a Unix database socket outside the exclusive test cluster (0.418417ms)
+✔ guard rejects external fetch without calling the HTTP primitive (0.447875ms)
+✔ guard rejects HTTP to a loopback service outside the reserved fixture port (0.34975ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 164.447209
+        0.23 real         0.14 user         0.05 sys
+time: sysctl kern.clockrate: Operation not permitted

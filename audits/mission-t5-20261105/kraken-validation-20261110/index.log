@@ -1,0 +1,17 @@
+
+  GitNexus Analyzer (1.6.12)
+
+  GitNexus Analyzer (1.6.12)
+Warning: npm 11.x can crash while installing gitnexus via npx (npm/arborist "node.target is null"). Prefer: pnpm --allow-build=@ladybugdb/core --allow-build=gitnexus --allow-build=tree-sitter dlx gitnexus@latest analyze or npm install -g gitnexus@latest. See https://github.com/abhigyanpatwari/GitNexus/issues/1939
+  Warning: no .git directory found — commit-tracking and incremental updates disabled.
+
+[2KFTS disabled for this index. To enable keyword search, run gitnexus analyze without --skip-fts and with GITNEXUS_SKIP_FTS unset.
+
+  Repository indexed successfully (5.8s)
+
+  474 nodes | 1,042 edges | 11 clusters | 38 flows
+  /Users/matissdornier/purama/midas/.worktrees/mission-t5-robots-20261105/audits/mission-t5-20261105/kraken-validation-20261110/snapshot
+
+  FTS disabled for this index. To enable keyword search, run gitnexus analyze without --skip-fts and with GITNEXUS_SKIP_FTS unset.
+
+{"exit": 0, "stop": null, "peak_bytes": 15128643, "seconds": 12.675, "budget": 134217728, "hard_per_file_limit": 33554432}

@@ -1,0 +1,400 @@
+{
+  "proof": "MOCK_ADAPTER_LATENCY_ONLY",
+  "provider_live": false,
+  "timestamp": "2026-10-12T00:10:27.117Z",
+  "environment": {
+    "node": "v24.21.0",
+    "platform": "darwin",
+    "arch": "arm64",
+    "os_release": "25.6.0",
+    "cpu": "Apple M4 Max",
+    "concurrency": 1,
+    "artificial_response_delay_ms": 2,
+    "timeout_ms": 250,
+    "quantile_method": "nearest rank",
+    "warmup": "none; first read included",
+    "scope": "real adapter code with controlled fetch, excludes connect for MetaApi/FundedNext, excludes DNS/TLS/network/provider time"
+  },
+  "results": [
+    {
+      "adapter": "binance_public_candles",
+      "n": 106,
+      "p50_ms": 2.47,
+      "p95_ms": 2.72,
+      "p99_ms": 104.616,
+      "max_ms": 251.592,
+      "errors": 6,
+      "by_scenario": {
+        "401": {
+          "n": 1,
+          "p50_ms": 2.678,
+          "p95_ms": 2.678,
+          "p99_ms": 2.678,
+          "max_ms": 2.678,
+          "errors": 1,
+          "outcomes": [
+            "failed"
+          ],
+          "controlled_fetch_calls": 1
+        },
+        "403": {
+          "n": 1,
+          "p50_ms": 2.273,
+          "p95_ms": 2.273,
+          "p99_ms": 2.273,
+          "max_ms": 2.273,
+          "errors": 1,
+          "outcomes": [
+            "failed"
+          ],
+          "controlled_fetch_calls": 1
+        },
+        "429": {
+          "n": 1,
+          "p50_ms": 2.72,
+          "p95_ms": 2.72,
+          "p99_ms": 2.72,
+          "max_ms": 2.72,
+          "errors": 1,
+          "outcomes": [
+            "failed"
+          ],
+          "controlled_fetch_calls": 1
+        },
+        "500": {
+          "n": 1,
+          "p50_ms": 104.616,
+          "p95_ms": 104.616,
+          "p99_ms": 104.616,
+          "max_ms": 104.616,
+          "errors": 1,
+          "outcomes": [
+            "failed"
+          ],
+          "controlled_fetch_calls": 2
+        },
+        "valid": {
+          "n": 100,
+          "p50_ms": 2.468,
+          "p95_ms": 2.666,
+          "p99_ms": 3.071,
+          "max_ms": 11.55,
+          "errors": 0,
+          "outcomes": [
+            "confirmed"
+          ],
+          "controlled_fetch_calls": 100
+        },
+        "malformed": {
+          "n": 1,
+          "p50_ms": 2.517,
+          "p95_ms": 2.517,
+          "p99_ms": 2.517,
+          "max_ms": 2.517,
+          "errors": 1,
+          "outcomes": [
+            "failed"
+          ],
+          "controlled_fetch_calls": 1
+        },
+        "timeout": {
+          "n": 1,
+          "p50_ms": 251.592,
+          "p95_ms": 251.592,
+          "p99_ms": 251.592,
+          "max_ms": 251.592,
+          "errors": 1,
+          "outcomes": [
+            "unknown"
+          ],
+          "controlled_fetch_calls": 1
+        }
+      }
+    },
+    {
+      "adapter": "coingecko_indicative_prices",
+      "n": 106,
+      "p50_ms": 2.475,
+      "p95_ms": 3.109,
+      "p99_ms": 105.934,
+      "max_ms": 251.667,
+      "errors": 6,
+      "by_scenario": {
+        "401": {
+          "n": 1,
+          "p50_ms": 2.434,
+          "p95_ms": 2.434,
+          "p99_ms": 2.434,
+          "max_ms": 2.434,
+          "errors": 1,
+          "outcomes": [
+            "failed"
+          ],
+          "controlled_fetch_calls": 1
+        },
+        "403": {
+          "n": 1,
+          "p50_ms": 2.424,
+          "p95_ms": 2.424,
+          "p99_ms": 2.424,
+          "max_ms": 2.424,
+          "errors": 1,
+          "outcomes": [
+            "failed"
+          ],
+          "controlled_fetch_calls": 1
+        },
+        "429": {
+          "n": 1,
+          "p50_ms": 2.585,
+          "p95_ms": 2.585,
+          "p99_ms": 2.585,
+          "max_ms": 2.585,
+          "errors": 1,
+          "outcomes": [
+            "failed"
+          ],
+          "controlled_fetch_calls": 1
+        },
+        "500": {
+          "n": 1,
+          "p50_ms": 105.934,
+          "p95_ms": 105.934,
+          "p99_ms": 105.934,
+          "max_ms": 105.934,
+          "errors": 1,
+          "outcomes": [
+            "failed"
+          ],
+          "controlled_fetch_calls": 2
+        },
+        "valid": {
+          "n": 100,
+          "p50_ms": 2.475,
+          "p95_ms": 2.931,
+          "p99_ms": 3.496,
+          "max_ms": 3.577,
+          "errors": 0,
+          "outcomes": [
+            "confirmed"
+          ],
+          "controlled_fetch_calls": 100
+        },
+        "malformed": {
+          "n": 1,
+          "p50_ms": 2.391,
+          "p95_ms": 2.391,
+          "p99_ms": 2.391,
+          "max_ms": 2.391,
+          "errors": 1,
+          "outcomes": [
+            "failed"
+          ],
+          "controlled_fetch_calls": 1
+        },
+        "timeout": {
+          "n": 1,
+          "p50_ms": 251.667,
+          "p95_ms": 251.667,
+          "p99_ms": 251.667,
+          "max_ms": 251.667,
+          "errors": 1,
+          "outcomes": [
+            "unknown"
+          ],
+          "controlled_fetch_calls": 1
+        }
+      }
+    },
+    {
+      "adapter": "metaapi_market_snapshot",
+      "n": 106,
+      "p50_ms": 2.45,
+      "p95_ms": 3.276,
+      "p99_ms": 105.749,
+      "max_ms": 250.879,
+      "errors": 6,
+      "by_scenario": {
+        "401": {
+          "n": 1,
+          "p50_ms": 2.497,
+          "p95_ms": 2.497,
+          "p99_ms": 2.497,
+          "max_ms": 2.497,
+          "errors": 1,
+          "outcomes": [
+            "failed"
+          ],
+          "controlled_fetch_calls": 1
+        },
+        "403": {
+          "n": 1,
+          "p50_ms": 1.433,
+          "p95_ms": 1.433,
+          "p99_ms": 1.433,
+          "max_ms": 1.433,
+          "errors": 1,
+          "outcomes": [
+            "failed"
+          ],
+          "controlled_fetch_calls": 1
+        },
+        "429": {
+          "n": 1,
+          "p50_ms": 2.433,
+          "p95_ms": 2.433,
+          "p99_ms": 2.433,
+          "max_ms": 2.433,
+          "errors": 1,
+          "outcomes": [
+            "failed"
+          ],
+          "controlled_fetch_calls": 1
+        },
+        "500": {
+          "n": 1,
+          "p50_ms": 105.749,
+          "p95_ms": 105.749,
+          "p99_ms": 105.749,
+          "max_ms": 105.749,
+          "errors": 1,
+          "outcomes": [
+            "failed"
+          ],
+          "controlled_fetch_calls": 2
+        },
+        "valid": {
+          "n": 100,
+          "p50_ms": 2.441,
+          "p95_ms": 3.15,
+          "p99_ms": 3.507,
+          "max_ms": 4.374,
+          "errors": 0,
+          "outcomes": [
+            "confirmed"
+          ],
+          "controlled_fetch_calls": 100
+        },
+        "malformed": {
+          "n": 1,
+          "p50_ms": 2.594,
+          "p95_ms": 2.594,
+          "p99_ms": 2.594,
+          "max_ms": 2.594,
+          "errors": 1,
+          "outcomes": [
+            "failed"
+          ],
+          "controlled_fetch_calls": 1
+        },
+        "timeout": {
+          "n": 1,
+          "p50_ms": 250.879,
+          "p95_ms": 250.879,
+          "p99_ms": 250.879,
+          "max_ms": 250.879,
+          "errors": 1,
+          "outcomes": [
+            "unknown"
+          ],
+          "controlled_fetch_calls": 1
+        }
+      }
+    },
+    {
+      "adapter": "fundednext_market_snapshot",
+      "n": 106,
+      "p50_ms": 2.404,
+      "p95_ms": 2.621,
+      "p99_ms": 106.165,
+      "max_ms": 251.128,
+      "errors": 6,
+      "by_scenario": {
+        "401": {
+          "n": 1,
+          "p50_ms": 2.435,
+          "p95_ms": 2.435,
+          "p99_ms": 2.435,
+          "max_ms": 2.435,
+          "errors": 1,
+          "outcomes": [
+            "failed"
+          ],
+          "controlled_fetch_calls": 1
+        },
+        "403": {
+          "n": 1,
+          "p50_ms": 2.395,
+          "p95_ms": 2.395,
+          "p99_ms": 2.395,
+          "max_ms": 2.395,
+          "errors": 1,
+          "outcomes": [
+            "failed"
+          ],
+          "controlled_fetch_calls": 1
+        },
+        "429": {
+          "n": 1,
+          "p50_ms": 2.348,
+          "p95_ms": 2.348,
+          "p99_ms": 2.348,
+          "max_ms": 2.348,
+          "errors": 1,
+          "outcomes": [
+            "failed"
+          ],
+          "controlled_fetch_calls": 1
+        },
+        "500": {
+          "n": 1,
+          "p50_ms": 106.165,
+          "p95_ms": 106.165,
+          "p99_ms": 106.165,
+          "max_ms": 106.165,
+          "errors": 1,
+          "outcomes": [
+            "failed"
+          ],
+          "controlled_fetch_calls": 2
+        },
+        "valid": {
+          "n": 100,
+          "p50_ms": 2.404,
+          "p95_ms": 2.602,
+          "p99_ms": 2.684,
+          "max_ms": 2.933,
+          "errors": 0,
+          "outcomes": [
+            "confirmed"
+          ],
+          "controlled_fetch_calls": 100
+        },
+        "malformed": {
+          "n": 1,
+          "p50_ms": 2.342,
+          "p95_ms": 2.342,
+          "p99_ms": 2.342,
+          "max_ms": 2.342,
+          "errors": 1,
+          "outcomes": [
+            "failed"
+          ],
+          "controlled_fetch_calls": 1
+        },
+        "timeout": {
+          "n": 1,
+          "p50_ms": 251.128,
+          "p95_ms": 251.128,
+          "p99_ms": 251.128,
+          "max_ms": 251.128,
+          "errors": 1,
+          "outcomes": [
+            "unknown"
+          ],
+          "controlled_fetch_calls": 1
+        }
+      }
+    }
+  ]
+}

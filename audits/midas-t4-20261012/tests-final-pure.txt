@@ -1,0 +1,112 @@
+/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node --experimental-strip-types --experimental-test-module-mocks --import ./test/register-test-loader.mjs --test src/lib/trading/backtest-engine.test.ts src/lib/trading/backtest-position-capital.test.ts src/lib/trading/backtest-position-opening.test.ts src/lib/trading/backtest-position-closing.test.ts src/lib/trading/backtest-stats.test.ts src/lib/trading/backtest-causality.test.ts src/lib/trading/backtest-ratios.test.ts src/lib/trading/recorded-performance.test.ts src/lib/trading/recorded-report.test.ts
+(node:42661) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/src/lib/trading/backtest-causality.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ a completed-candle signal fills at the next open and final equity includes both fees (6.975041ms)
+✔ a signal on the last available candle cannot be filled retrospectively (0.540916ms)
+✔ monthly realized returns use opening capital including prior net results (5.654ms)
+✔ invalid candles and a strategy exception cannot masquerade as a completed backtest (0.269834ms)
+✔ final liquidation cannot leave an invisible equity peak in drawdown (0.220708ms)
+✔ strategy only sees completed prefixes; mutable aliases and invalid signals are rejected (0.688708ms)
+✔ same-bar stop and target assume stop first; a new trailing extreme applies next bar (0.234875ms)
+✔ monthly grouping uses UTC closing instant and becomes undefined after exhausted capital (0.069542ms)
+(node:42662) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/src/lib/trading/backtest-engine.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ backtest-engine: empty candles are not a valid zero result (1.826792ms)
+✔ backtest-engine: short history is rejected (0.192291ms)
+✔ backtest-engine: sufficient flat history has internally consistent stats (0.757542ms)
+✔ backtest-engine: sufficient candles with hold strategy produces no trades (0.408875ms)
+✔ backtest-engine: sufficient candles with buy strategy produces trades (4.376292ms)
+✔ backtest-engine: strategy throwing is caught gracefully (0.18825ms)
+(node:42663) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/src/lib/trading/backtest-position-capital.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ closeTrade: capital moves by exactly netPnl, never by notional + netPnl (regression) (6.280292ms)
+✔ closeTrade: property — over N random open/close round-trips, capital delta always equals netPnl (fuzz, LCG seed=1337) (12.133416ms)
+(node:42664) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/src/lib/trading/backtest-position-closing.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ checkPositionClose: buy position hits stop loss (10.583375ms)
+✔ checkPositionClose: buy position hits take profit (0.208834ms)
+✔ checkPositionClose: buy position with trailing stop (above entry) (0.136625ms)
+✔ checkPositionClose: sell position hits stop loss (0.122292ms)
+✔ checkPositionClose: sell position hits take profit (0.118084ms)
+✔ closeTrade: winning trade increments consecutiveWins (0.281917ms)
+✔ closeTrade: losing trade increments consecutiveLosses (0.659541ms)
+✔ closeTrade: consecutive wins tracked correctly (0.277083ms)
+✔ calculateEquity: no position returns capital (0.092416ms)
+✔ calculateEquity: buy position with profit increases equity (0.102958ms)
+✔ calculateEquity: sell position with profit increases equity (0.056625ms)
+✔ closeTrade: null position is handled gracefully (0.043416ms)
+(node:42665) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/src/lib/trading/backtest-position-opening.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ openTrade: opens buy position with correct slippage (3.266875ms)
+✔ openTrade: opens sell position with correct slippage (0.114166ms)
+✔ openTrade: zero priceDiff is rejected (fail-closed) (0.069041ms)
+✔ openTrade: position notional plus entry fee is capped by available capital (0.1155ms)
+(node:42666) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/src/lib/trading/backtest-ratios.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ Sharpe and Sortino use equal-duration portfolio returns, including all downside observations (0.597084ms)
+✔ Calmar uses geometric annual return over the actual duration (0.093084ms)
+✔ undefined ratios remain null instead of fabricated zero or 999 (0.690459ms)
+✔ flat trades are not losses, and profit factor divides total gains by total losses (0.096ms)
+✔ irregular, insolvent or invalid equity cannot produce risk-adjusted ratios (0.095625ms)
+✔ overflow is rejected instead of serialized into null financial totals (1.143459ms)
+(node:42667) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/src/lib/trading/backtest-stats.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ buildSummary: empty trades returns zero stats (4.523792ms)
+✔ buildSummary: winning + losing = total trades (0.182084ms)
+✔ buildSummary: win rate in [0, 100] (0.108209ms)
+✔ buildSummary: total PnL equals sum of trade PnLs (0.084ms)
+✔ buildSummary: profit factor is undefined without losses (0.067709ms)
+✔ buildSummary: profit factor calculated correctly with wins and losses (0.061375ms)
+✔ buildSummary: avg win and avg loss calculated correctly (0.06925ms)
+✔ buildSummary: best and worst trades identified (0.064708ms)
+✔ buildSummary: total fees accumulated correctly (0.069417ms)
+✔ buildSummary: max consecutive wins and losses tracked (0.104083ms)
+✔ buildDrawdownCurve: empty equity curve returns empty array (0.062125ms)
+✔ buildDrawdownCurve: no drawdown when equity only increases (0.069125ms)
+✔ buildDrawdownCurve: drawdown calculated correctly (0.049708ms)
+✔ buildMonthlyReturns: empty trades returns empty array (0.08ms)
+✔ buildMonthlyReturns: groups trades by month correctly (10.803583ms)
+✔ buildMonthlyReturns: counts winning and losing months (0.105792ms)
+(node:42668) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/src/lib/trading/recorded-performance.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ recorded performance uses net fees, true rolling periods and total gain/loss profit factor (5.057625ms)
+✔ undefined ratios stay null, simultaneous settlements do not invent an order, and invalid history fails (5.926791ms)
+✔ paper history paginates past a provider row cap without omitting fees or mixing accounts/modes (0.355167ms)
+✔ failed, partial, duplicate, oversized or changing history never becomes a successful empty report (0.358708ms)
+✔ CSV text cannot become a formula and quotes/newlines remain a single cell (0.122875ms)
+(node:42669) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/src/lib/trading/recorded-report.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ 120 closed positions plus open/failed positions: page differs from totals, CSV and JSON agree with independent 120*(10-2) (14.786958ms)
+✔ gross and already-net historical producers agree; unknown provenance fails without guessing (0.240667ms)
+✔ invalid units, dates, currencies and non-finite data cannot become totals (0.321959ms)
+✔ period uses close date, explicit UTC boundaries, date-only end includes the full day (0.239417ms)
+✔ undefined empty metrics stay null and pagination rejects ambiguous parameters (0.177291ms)
+ℹ tests 64
+ℹ suites 0
+ℹ pass 64
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 159.725292
+
+
+EXIT=0

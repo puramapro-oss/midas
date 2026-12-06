@@ -1,0 +1,212 @@
+TAP version 13
+# (node:1918) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/src/lib/intelligence/world/osiris-boundary.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: adapte OSIRIS vers MIDAS en conservant provenance et absence autorite
+ok 1 - adapte OSIRIS vers MIDAS en conservant provenance et absence autorite
+  ---
+  duration_ms: 0.737167
+  type: 'test'
+  ...
+# Subtest: OSIRIS synthetique, incomplet ou expire reste inutilisable et impose HOLD
+ok 2 - OSIRIS synthetique, incomplet ou expire reste inutilisable et impose HOLD
+  ---
+  duration_ms: 1.184083
+  type: 'test'
+  ...
+# Subtest: refuse les contrats OSIRIS ambigus au lieu de les rendre executables
+ok 3 - refuse les contrats OSIRIS ambigus au lieu de les rendre executables
+  ---
+  duration_ms: 0.264125
+  type: 'test'
+  ...
+# Subtest: T1-D6: modification apres reception ou horloge rend le contexte inutilisable
+ok 4 - T1-D6: modification apres reception ou horloge rend le contexte inutilisable
+  ---
+  duration_ms: 0.310042
+  type: 'test'
+  ...
+# Subtest: T1-D6: modification recue valide et evenement futur conservent leurs chronologies distinctes
+ok 5 - T1-D6: modification recue valide et evenement futur conservent leurs chronologies distinctes
+  ---
+  duration_ms: 0.257958
+  type: 'test'
+  ...
+# Subtest: T1-D7: figer le rapport ne fige ni ne partage les metadonnees appelantes
+ok 6 - T1-D7: figer le rapport ne fige ni ne partage les metadonnees appelantes
+  ---
+  duration_ms: 0.173167
+  type: 'test'
+  ...
+# (node:1919) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/src/lib/intelligence/world/world-intelligence.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: couvre les domaines mondiaux et les six agents existants sans autorite financiere
+ok 7 - couvre les domaines mondiaux et les six agents existants sans autorite financiere
+  ---
+  duration_ms: 30.163583
+  type: 'test'
+  ...
+# Subtest: conserve les preuves contradictoires au lieu de choisir arbitrairement
+ok 8 - conserve les preuves contradictoires au lieu de choisir arbitrairement
+  ---
+  duration_ms: 2.061584
+  type: 'test'
+  ...
+# Subtest: rend visibles fraicheur, droits, qualite et verification insuffisants
+ok 9 - rend visibles fraicheur, droits, qualite et verification insuffisants
+  ---
+  duration_ms: 1.409
+  type: 'test'
+  ...
+# Subtest: OSIRIS reste une observation et une relation ne peut devenir executable
+ok 10 - OSIRIS reste une observation et une relation ne peut devenir executable
+  ---
+  duration_ms: 1.115583
+  type: 'test'
+  ...
+# Subtest: refuse doublons, dates futures, references orphelines et volumes non bornes
+ok 11 - refuse doublons, dates futures, references orphelines et volumes non bornes
+  ---
+  duration_ms: 1.118542
+  type: 'test'
+  ...
+# Subtest: ne revendique aucune utilite avec un echantillon insuffisant
+ok 12 - ne revendique aucune utilite avec un echantillon insuffisant
+  ---
+  duration_ms: 0.359833
+  type: 'test'
+  ...
+# Subtest: refuse les dates civiles impossibles et les horodatages futurs sur toutes les frontieres
+ok 13 - refuse les dates civiles impossibles et les horodatages futurs sur toutes les frontieres
+  ---
+  duration_ms: 0.858333
+  type: 'test'
+  ...
+# Subtest: degrade les snapshots agents perimes selon la politique injectee
+ok 14 - degrade les snapshots agents perimes selon la politique injectee
+  ---
+  duration_ms: 0.433791
+  type: 'test'
+  ...
+# Subtest: refuse les agents inconnus et les champs externes non declares
+ok 15 - refuse les agents inconnus et les champs externes non declares
+  ---
+  duration_ms: 1.100125
+  type: 'test'
+  ...
+# Subtest: deduplique semantiquement et ne compte que les sources fraiches utilisables
+ok 16 - deduplique semantiquement et ne compte que les sources fraiches utilisables
+  ---
+  duration_ms: 2.282167
+  type: 'test'
+  ...
+# Subtest: ne deduplique pas une polarite ou un risque different sous la meme identite source
+ok 17 - ne deduplique pas une polarite ou un risque different sous la meme identite source
+  ---
+  duration_ms: 1.177625
+  type: 'test'
+  ...
+# Subtest: les evenements bloques et la volatilite elevee produisent HOLD sans intention ordre
+ok 18 - les evenements bloques et la volatilite elevee produisent HOLD sans intention ordre
+  ---
+  duration_ms: 0.50075
+  type: 'test'
+  ...
+# Subtest: sortie deterministe, gelee et compilation bornee sous charge locale
+ok 19 - sortie deterministe, gelee et compilation bornee sous charge locale
+  ---
+  duration_ms: 16.458
+  type: 'test'
+  ...
+# (node:1920) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/src/lib/trading/strategy-research.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: indicators, filters, arbitration and sizing are finite and bounded
+ok 20 - indicators, filters, arbitration and sizing are finite and bounded
+  ---
+  duration_ms: 1.104125
+  type: 'test'
+  ...
+# Subtest: diversification keeps the strongest correlated signal and admits a decorrelated market
+ok 21 - diversification keeps the strongest correlated signal and admits a decorrelated market
+  ---
+  duration_ms: 0.173792
+  type: 'test'
+  ...
+# Subtest: diversification fails closed without usable correlation evidence
+ok 22 - diversification fails closed without usable correlation evidence
+  ---
+  duration_ms: 0.09725
+  type: 'test'
+  ...
+# Subtest: ATR stops and profit targets resolve conservatively without future candles
+ok 23 - ATR stops and profit targets resolve conservatively without future candles
+  ---
+  duration_ms: 0.10675
+  type: 'test'
+  ...
+# Subtest: chronological multi-market study produces embargoed OOS, walk-forward, baselines, costs and stress evidence
+ok 24 - chronological multi-market study produces embargoed OOS, walk-forward, baselines, costs and stress evidence
+  ---
+  duration_ms: 49.608917
+  type: 'test'
+  ...
+# Subtest: walk-forward ranks training candidates after configured execution costs
+ok 25 - walk-forward ranks training candidates after configured execution costs
+  ---
+  duration_ms: 40.005125
+  type: 'test'
+  ...
+# Subtest: future candle changes cannot alter completed earlier trades
+ok 26 - future candle changes cannot alter completed earlier trades
+  ---
+  duration_ms: 33.959709
+  type: 'test'
+  ...
+# Subtest: malformed alignment, missing walk-forward coverage and run overflow fail closed
+ok 27 - malformed alignment, missing walk-forward coverage and run overflow fail closed
+  ---
+  duration_ms: 23.314584
+  type: 'test'
+  ...
+# (node:1921) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/src/lib/trading/strategy-validation.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: strategy validation covers multi-market OOS, walk-forward, costs, stress and references
+ok 28 - strategy validation covers multi-market OOS, walk-forward, costs, stress and references
+  ---
+  duration_ms: 23.058541
+  type: 'test'
+  ...
+# Subtest: reports are byte-reproducible and parameter or result changes alter the report id
+ok 29 - reports are byte-reproducible and parameter or result changes alter the report id
+  ---
+  duration_ms: 34.292041
+  type: 'test'
+  ...
+# Subtest: validation fails closed on execution phases, pre-costed runs and artificial opportunity density
+ok 30 - validation fails closed on execution phases, pre-costed runs and artificial opportunity density
+  ---
+  duration_ms: 3.764083
+  type: 'test'
+  ...
+# Subtest: run caps and malformed extreme scenarios fail closed
+ok 31 - run caps and malformed extreme scenarios fail closed
+  ---
+  duration_ms: 0.742375
+  type: 'test'
+  ...
+1..31
+# tests 31
+# suites 0
+# pass 31
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 278.809542

@@ -1,0 +1,7 @@
+{
+  "timestamp": "2026-10-26T21:07:04.143421+00:00",
+  "path": "https://midas.purama.dev/api/status",
+  "httpStatus": "200",
+  "commandExit": 0,
+  "note": "Canonical existing API; /api/health is not a MIDAS route and its earlier 404 is retained in the preceding read-only receipt."
+}

@@ -154,9 +154,8 @@ function checkLevel6_Spread(params: RiskParams): ShieldCheck {
   const lastCandle = recentCandles[recentCandles.length - 1];
   const spreadPct = ((lastCandle.high - lastCandle.low) / lastCandle.close) * 100;
 
-  // Si le range est tres faible par rapport au prix, considerer comme spread acceptable
-  const effectiveSpread = Math.min(spreadPct, MAX_SPREAD_PCT * 2);
-  const passed = effectiveSpread <= MAX_SPREAD_PCT * 3; // Tolerance plus large pour les candles
+  // Tolerance plus large pour les candles (3x le max spread normal)
+  const passed = spreadPct <= MAX_SPREAD_PCT * 3;
 
   return {
     level: 6,
@@ -164,8 +163,8 @@ function checkLevel6_Spread(params: RiskParams): ShieldCheck {
     passed,
     severity: 'medium',
     message: passed
-      ? `Range derniere bougie ${effectiveSpread.toFixed(3)}% — acceptable`
-      : `Range trop eleve ${effectiveSpread.toFixed(3)}% — spread potentiellement dangereux`,
+      ? `Range derniere bougie ${spreadPct.toFixed(3)}% — acceptable`
+      : `Range trop eleve ${spreadPct.toFixed(3)}% — spread potentiellement dangereux`,
   };
 }
 
@@ -238,6 +237,35 @@ function checkLevel7_SignalQuality(params: RiskParams): ShieldCheck {
  * Retourne un AgentResult avec l'approbation ou le refus du trade.
  */
 export async function analyzeRisk(params: RiskParams): Promise<AgentResult> {
+  // Reject malformed evidence before any ratio or threshold calculation. The
+  // optional fields retain their existing contract; present values must be valid.
+  const positive = [params.entry_price, params.stop_loss, params.take_profit, params.position_size_pct, params.account_balance];
+  const nonnegative = [params.current_drawdown_pct, params.daily_drawdown_pct ?? 0, params.weekly_drawdown_pct ?? 0];
+  const directional = params.action === 'buy'
+    ? params.stop_loss < params.entry_price && params.take_profit > params.entry_price
+    : params.action === 'sell' && params.stop_loss > params.entry_price && params.take_profit < params.entry_price;
+  const invalid = !directional || positive.some(v => !Number.isFinite(v) || v <= 0) ||
+    nonnegative.some(v => !Number.isFinite(v) || v < 0) ||
+    [params.open_positions, params.daily_trades_count].some(v => !Number.isSafeInteger(v) || v < 0) ||
+    !Object.hasOwn(REGIME_POSITION_LIMITS, params.regime) ||
+    !Number.isFinite(params.confidence) || params.confidence < 0 || params.confidence > 1 ||
+    !Number.isFinite(params.composite_score) || Math.abs(params.composite_score) > 1 ||
+    (params.max_correlation_with_open_positions !== undefined &&
+      (!Number.isFinite(params.max_correlation_with_open_positions) || Math.abs(params.max_correlation_with_open_positions) > 1)) ||
+    !Array.isArray(params.candles) || params.candles.length === 0 || params.candles.some((c, i) =>
+      !Number.isFinite(c.timestamp) || ![c.open, c.high, c.low, c.close].every(v => Number.isFinite(v) && v > 0) ||
+      !Number.isFinite(c.volume) || c.volume < 0 || c.high < Math.max(c.open, c.close, c.low) ||
+      c.low > Math.min(c.open, c.close) || (i > 0 && c.timestamp <= params.candles[i - 1].timestamp));
+  if (invalid) {
+    const data: RiskData = {
+      approved: false, checks: [{ level: 1, name: 'Input evidence', passed: false, severity: 'critical', message: 'Invalid or missing risk evidence' }],
+      passed_count: 0, failed_count: 1, critical_failures: 1,
+      max_position_size_pct: 0, suggested_leverage: 0, risk_level: 'extreme', drawdown_limit_pct: 0,
+    };
+    return { agent_name: 'risk', signal: 'bearish', score: -1, confidence: 0,
+      reasoning: 'MIDAS SHIELD — REFUSE: invalid or missing risk evidence; risk not computed',
+      data: data as unknown as Record<string, unknown>, timestamp: new Date() };
+  }
   const checks: ShieldCheck[] = [
     checkLevel1_DrawdownLimit(params),
     checkLevel2_PositionSize(params),

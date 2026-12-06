@@ -1,0 +1,44 @@
+{
+  "source_commit": "cfa43dd7f16a397549bf2f961fd98b8bebfab9d3",
+  "source_sha256": "beb6bff3afa63365871fff55456102aeefe9a8dfd57b39e81fd360598833bb6f",
+  "prior_evidence": "T07-temporal-contract.json",
+  "now": "2026-10-20T18:30:00.000Z",
+  "results": [
+    {
+      "name": "future_creation",
+      "input": {
+        "id": "fixture",
+        "pair": "ETH/USD",
+        "direction": "hold",
+        "confidence": 0.5,
+        "is_active": true,
+        "created_at": "2026-10-20T18:31:00.000Z",
+        "expires_at": "2026-10-20T18:32:00.000Z"
+      },
+      "previous_freshness": "active",
+      "freshness": "unknown",
+      "dates_preserved": true
+    },
+    {
+      "name": "reversed_validity_interval",
+      "input": {
+        "id": "fixture",
+        "pair": "ETH/USD",
+        "direction": "hold",
+        "confidence": 0.5,
+        "is_active": true,
+        "created_at": "2026-10-20T18:32:00.000Z",
+        "expires_at": "2026-10-20T18:31:00.000Z"
+      },
+      "previous_freshness": "active",
+      "freshness": "unknown",
+      "dates_preserved": true
+    },
+    {
+      "name": "valid_active_positive_control",
+      "freshness": "active"
+    }
+  ],
+  "network_calls": 0,
+  "simulated_inputs_only": true
+}

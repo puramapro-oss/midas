@@ -1,0 +1,19 @@
+{
+  "checked_at": "2026-10-20T20:40:53.341208+00:00",
+  "status": "PASS",
+  "path": "/opt/purama/apps/midas/backups/20261020T204046Z",
+  "encrypted_files": 5,
+  "plaintext_and_cipher_checksums_valid": true,
+  "directory_mode": "0700",
+  "files_mode": "0600",
+  "owner": "root",
+  "postgres_archive_list_valid": true,
+  "financial_tables_in_archive": true,
+  "containers_vault_financial_state_unchanged": true,
+  "images": {
+    "f630067fcbf7a4e51aa8a111da992094e26216e5": "sha256:a348a758059fd5825c6bc58ca87981372a515cd29b74afb04ceb710f0c1ca91f"
+  },
+  "free_bytes": 11701002240,
+  "deployed": false,
+  "orders_sent": 0
+}

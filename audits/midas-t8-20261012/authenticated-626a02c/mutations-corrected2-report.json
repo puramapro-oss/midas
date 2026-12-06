@@ -1,0 +1,313 @@
+{
+  "startedAt": "2026-10-13T12:37:46.637Z",
+  "sha": "626a02c065a9d675130a9075d64363fb38e76d90",
+  "dirty": false,
+  "mode": "production",
+  "node": "v24.21.0",
+  "versions": {
+    "auth": "v2.197.0",
+    "postgres": "postgres (PostgreSQL) 18.4 (Homebrew)",
+    "postgrest": "PostgREST 16.2",
+    "valkey": "Valkey server v=8.1.10 sha=00000000:1 malloc=libc bits=64 build=6d54e0846fb4b277"
+  },
+  "migrations": [
+    "002_exchange_connections_midas_schema.sql",
+    "007_trade_execution_intents.sql",
+    "008_security_hardening.sql",
+    "010_paper_trade_atomic_quota.sql",
+    "011_midas_m3_risk_hardening.sql",
+    "20261011153000_atomic_paper_execution.sql",
+    "20261011194000_atomic_paper_observation.sql",
+    "20261012010000_paper_admission_guards.sql",
+    "migrations/v7.0-entraide.sql",
+    "20261013010000_authenticated_permissions.sql"
+  ],
+  "projects": [],
+  "upstreamErrors": [],
+  "buildId": "fKDtcKpf9r6Ar5TxlLfJc",
+  "independentT8": [
+    {
+      "name": "Desktop Chrome",
+      "checks": [
+        {
+          "id": "PAPER_OPEN_COMMITTED_A_TO_B",
+          "status": "PASS",
+          "detail": {
+            "accepted": 201,
+            "outcome": "CANCELLED_BEFORE_DELIVERY",
+            "confirmedA": 1,
+            "unchangedB": 2,
+            "recoveredOnLoginA": true
+          },
+          "elapsedMs": 6884
+        },
+        {
+          "id": "PAPER_CLOSE_COMMITTED_A_TO_B",
+          "status": "PASS",
+          "detail": {
+            "outcome": "CANCELLED_BEFORE_DELIVERY",
+            "sql": {
+              "status": "closed",
+              "fees": "0.19995002",
+              "pnl": "-0.04997501"
+            },
+            "unchangedB": 2
+          },
+          "elapsedMs": 6747
+        },
+        {
+          "id": "PAPER_TIMEOUT_REAL_EXPIRY_REFRESH_RECONCILE",
+          "status": "PASS",
+          "detail": {
+            "oldAccessActuallyExpired": true,
+            "automaticRefresh": true,
+            "uuidPreserved": true,
+            "outcome": "CANCELLED_BEFORE_DELIVERY",
+            "intents": 1,
+            "audits": 1
+          },
+          "elapsedMs": 152005
+        },
+        {
+          "id": "PAPER_CLOSE_INCOMPLETE_RECEIPT_MUST_REMAIN_UNKNOWN",
+          "status": "FAIL",
+          "error": "AssertionError [ERR_ASSERTION]: Incomplete receipt announced closed although real SQL remains open\n\ntrue !== false\n\n    at file:///Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:255:16\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async check (file:///Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:63:61)\n    at async browserAcceptance (file:///Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:241:7)\n    at async file:///Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/tests/authenticated/run-local.mjs:97:3",
+          "elapsedMs": 507
+        },
+        {
+          "id": "CONSOLE_AND_PROVIDER_BOUNDARY",
+          "status": "PASS",
+          "detail": {
+            "externalRequests": 0,
+            "pageErrors": 0
+          },
+          "elapsedMs": 0
+        }
+      ],
+      "pageErrors": [],
+      "externalRequests": [],
+      "transportFaults": [],
+      "incompleteClose": {
+        "upstreamStatus": 503,
+        "injectedStatus": 200,
+        "provenance": "synthetic downstream corruption after real application refusal",
+        "path": "/api/paper/trades/645c3cd9-1e53-40ae-a9d4-f0ba7ec9a1ae/close",
+        "successToast": true,
+        "sqlStatus": "open"
+      }
+    },
+    {
+      "name": "iPhone 14",
+      "checks": [
+        {
+          "id": "PAPER_OPEN_COMMITTED_A_TO_B",
+          "status": "PASS",
+          "detail": {
+            "accepted": 201,
+            "outcome": "CANCELLED_BEFORE_DELIVERY",
+            "confirmedA": 1,
+            "unchangedB": 2,
+            "recoveredOnLoginA": true
+          },
+          "elapsedMs": 7319
+        },
+        {
+          "id": "PAPER_CLOSE_COMMITTED_A_TO_B",
+          "status": "PASS",
+          "detail": {
+            "outcome": "CANCELLED_BEFORE_DELIVERY",
+            "sql": {
+              "status": "closed",
+              "fees": "0.19995002",
+              "pnl": "-0.04997501"
+            },
+            "unchangedB": 2
+          },
+          "elapsedMs": 7245
+        },
+        {
+          "id": "PAPER_TIMEOUT_REAL_EXPIRY_REFRESH_RECONCILE",
+          "status": "FAIL",
+          "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n502 !== 401\n\n    at file:///Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:229:18\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async check (file:///Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:63:61)\n    at async browserAcceptance (file:///Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:218:7)\n    at async file:///Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/tests/authenticated/run-local.mjs:97:3",
+          "elapsedMs": 151168
+        },
+        {
+          "id": "PAPER_CLOSE_INCOMPLETE_RECEIPT_MUST_REMAIN_UNKNOWN",
+          "status": "FAIL",
+          "error": "locator.click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for getByTestId('paper-close-0dda4125-910d-4949-b637-492be2f3d7ee')\n\n    at /Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:248:58\n    at async check (/Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:63:61)\n    at async browserAcceptance (/Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:241:7)\n    at async file:///Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/tests/authenticated/run-local.mjs:97:3",
+          "elapsedMs": 15061
+        },
+        {
+          "id": "CONSOLE_AND_PROVIDER_BOUNDARY",
+          "status": "PASS",
+          "detail": {
+            "externalRequests": 0,
+            "pageErrors": 0
+          },
+          "elapsedMs": 0
+        }
+      ],
+      "pageErrors": [],
+      "externalRequests": [],
+      "transportFaults": []
+    }
+  ],
+  "passed": false,
+  "failure": "AssertionError [ERR_ASSERTION]: Independent T8 defects remain; inspect per-scenario results\n\nfalse !== true\n\n    at browserAcceptance (file:///Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/candidate-626a02c-extension.mjs:262:10)\n    at async file:///Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/tests/authenticated/run-local.mjs:97:3",
+  "syntheticMarket": {
+    "mode": "available",
+    "reads": [
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=BTCUSDT&limit=1",
+        "mode": "available",
+        "status": 200
+      },
+      {
+        "path": "/api/v3/klines",
+        "query": "?symbol=BTCUSDT&interval=1m&limit=61&endTime=1791895079999",
+        "mode": "available",
+        "status": 200
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=BTCUSDT&limit=1",
+        "mode": "available",
+        "status": 200
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=ETHUSDT&limit=1",
+        "mode": "available",
+        "status": 200
+      },
+      {
+        "path": "/api/v3/klines",
+        "query": "?symbol=BTCUSDT&interval=1m&limit=61&endTime=1791895079999",
+        "mode": "available",
+        "status": 200
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=ETHUSDT&limit=1",
+        "mode": "outage",
+        "status": 503
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=ETHUSDT&limit=1",
+        "mode": "outage",
+        "status": 503
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=BTCUSDT&limit=1",
+        "mode": "available",
+        "status": 200
+      },
+      {
+        "path": "/api/v3/klines",
+        "query": "?symbol=BTCUSDT&interval=1m&limit=61&endTime=1791895199999",
+        "mode": "available",
+        "status": 200
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=BTCUSDT&limit=1",
+        "mode": "available",
+        "status": 200
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=ETHUSDT&limit=1",
+        "mode": "available",
+        "status": 200
+      },
+      {
+        "path": "/api/v3/klines",
+        "query": "?symbol=BTCUSDT&interval=1m&limit=61&endTime=1791895259999",
+        "mode": "available",
+        "status": 200
+      }
+    ]
+  },
+  "responseBarriers": [
+    {
+      "method": "POST",
+      "path": "/api/paper/trades",
+      "status": 201,
+      "mode": "hold",
+      "outcome": "CANCELLED_BEFORE_DELIVERY",
+      "bytes": 368,
+      "capturedAt": "2026-10-13T12:38:02.697Z",
+      "bodySha256": "0737329ee6b594034f4b76c01ebd3933e09ef897de865706f44221aac922b490",
+      "releasedAt": "2026-10-13T12:38:03.841Z"
+    },
+    {
+      "method": "POST",
+      "path": "/api/paper/trades/3f029915-6afe-4fd9-8adc-f093680ab8d6/close",
+      "status": 200,
+      "mode": "hold",
+      "outcome": "CANCELLED_BEFORE_DELIVERY",
+      "bytes": 1576,
+      "capturedAt": "2026-10-13T12:38:09.467Z",
+      "bodySha256": "d0204e668a9a36b443c218566d2a59eda74f269d912dba0e8cc12d93c73439a8",
+      "releasedAt": "2026-10-13T12:38:10.610Z"
+    },
+    {
+      "method": "POST",
+      "path": "/api/paper/trades",
+      "status": 201,
+      "mode": "hold",
+      "outcome": "CANCELLED_BEFORE_DELIVERY",
+      "bytes": 368,
+      "capturedAt": "2026-10-13T12:38:17.747Z",
+      "bodySha256": "ae3730896b7b26348012e3eb9b612314fe86acfbf3f2833b49a5a179b543f5e3",
+      "releasedAt": "2026-10-13T12:40:48.003Z"
+    },
+    {
+      "method": "POST",
+      "path": "/api/paper/trades",
+      "status": 201,
+      "mode": "hold",
+      "outcome": "CANCELLED_BEFORE_DELIVERY",
+      "bytes": 368,
+      "capturedAt": "2026-10-13T12:40:58.538Z",
+      "bodySha256": "84306e0663bba195e466427352781e2ed10e8bf4fd083f7f17620aca25715978",
+      "releasedAt": "2026-10-13T12:40:59.845Z"
+    },
+    {
+      "method": "POST",
+      "path": "/api/paper/trades/0851153c-c001-421e-a017-0214c1b6a731/close",
+      "status": 200,
+      "mode": "hold",
+      "outcome": "CANCELLED_BEFORE_DELIVERY",
+      "bytes": 1575,
+      "capturedAt": "2026-10-13T12:41:05.794Z",
+      "bodySha256": "b9429003be0c8498a571c27dcd70c2612918cc49757792a9ed588e41dd8279e2",
+      "releasedAt": "2026-10-13T12:41:07.098Z"
+    },
+    {
+      "method": "POST",
+      "path": "/api/paper/trades",
+      "status": 201,
+      "mode": "hold",
+      "outcome": "CANCELLED_BEFORE_DELIVERY",
+      "bytes": 368,
+      "capturedAt": "2026-10-13T12:41:14.604Z",
+      "bodySha256": "de660713fd5d77aa0e1561b88a9d99bb373760a9b2c568a8118d632be9f2af8b",
+      "releasedAt": "2026-10-13T12:43:44.008Z"
+    }
+  ],
+  "backtestRequests": [],
+  "realValkey": {
+    "commands": 23,
+    "errors": [
+      {
+        "command": "evalsha",
+        "message": "\"NOSCRIPT No matching script.\""
+      }
+    ],
+    "rejectedRequests": 0
+  }
+}

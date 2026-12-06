@@ -1,0 +1,16 @@
+{
+  "sourceCommit": "877397385f5a9d3478cdb72049aa9d3e00f5a7d9",
+  "sourceDirectory": "audits/midas-t7-20261012/visual-review",
+  "files": {
+    "run.mjs": "406b92d7f23e6f001453c7c5dcc10b7bdaa209e455fd03c472fa433dd39cf9e5",
+    "bootstrap.ts": "67741d3b92b19694aac4ba77642c94d1be3fa3b9e784d0b7a1c6c576c77c6a6b",
+    "view.tsx": "e6090d57da45c5f6f4e4b5966a163425dd41bd5ef7742a8660d8f95abdc45dad",
+    "auth.ts": "917dde9c25859d819a45665640c3bcde6339ffb4cdde259fd2b4994256a98b34",
+    "supabase.ts": "5f74089ba69e5ebaf278a404414d58cb0db005eadc7da9254c608e547edb0fe0",
+    "link.tsx": "c3b0014bb1dbc9b013fa5c974694c53575f85c37117617076e541a74186e0f47",
+    "navigation.ts": "7f655da9124337549fba2703ec2dbf58e4c6fe8326dc21d40a12a725b6038b21",
+    "intl.ts": "d4e43f57a9313fcf642e7d69bf54d122d3688fc30a6d02fe5d786deb0e8551cd",
+    "ui-corrections.patch": "39eb926b9bf8f99dbb4adb9be70e528e327b64020a7a53b53ae6c0018078c1b6"
+  },
+  "timestamp": "2026-10-12T19:01:32.817932+00:00"
+}

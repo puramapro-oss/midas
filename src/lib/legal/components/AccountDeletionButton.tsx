@@ -83,6 +83,7 @@ export default function AccountDeletionButton({
         onChange={(e) => setTyped(e.target.value)}
         className="min-h-11 w-full rounded-md border border-border bg-transparent px-3"
         placeholder={CONFIRM_WORD}
+        aria-label={`Tapez ${CONFIRM_WORD} pour confirmer la suppression`}
       />
       <div className="flex gap-3">
         <button

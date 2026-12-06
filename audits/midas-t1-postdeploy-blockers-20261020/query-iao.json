@@ -1,0 +1,146 @@
+{
+  "processes": [],
+  "process_symbols": [],
+  "definitions": [
+    {
+      "id": "Property:src/types/database.ts:KycVerification.verified_at",
+      "name": "verified_at",
+      "filePath": "src/types/database.ts",
+      "startLine": 210,
+      "endLine": 210
+    },
+    {
+      "id": "Property:src/types/database.ts:ConnectAccount.kyc_verified_at",
+      "name": "kyc_verified_at",
+      "filePath": "src/types/database.ts",
+      "startLine": 233,
+      "endLine": 233
+    },
+    {
+      "id": "Property:src/types/database.ts:TraderProfile.is_verified",
+      "name": "is_verified",
+      "filePath": "src/types/database.ts",
+      "startLine": 282,
+      "endLine": 282
+    },
+    {
+      "id": "Method:audits/midas-t6-20261012/before/reproduce-integration.mjs:resolve#3",
+      "name": "resolve",
+      "filePath": "audits/midas-t6-20261012/before/reproduce-integration.mjs",
+      "startLine": 19,
+      "endLine": 23
+    },
+    {
+      "id": "Const:audits/midas-t6-20261012/before/reproduce-integration.mjs:memory",
+      "name": "memory",
+      "filePath": "audits/midas-t6-20261012/before/reproduce-integration.mjs",
+      "startLine": 26,
+      "endLine": 26
+    },
+    {
+      "id": "File:audits/midas-t6-20261012/before/reproduce-integration.mjs",
+      "name": "reproduce-integration.mjs",
+      "filePath": "audits/midas-t6-20261012/before/reproduce-integration.mjs"
+    },
+    {
+      "id": "Function:deploy/ovh/analysis-cycle-evidence.test.mjs:fixture",
+      "name": "fixture",
+      "filePath": "deploy/ovh/analysis-cycle-evidence.test.mjs",
+      "startLine": 5,
+      "endLine": 10
+    },
+    {
+      "id": "File:deploy/ovh/analysis-cycle-evidence.test.mjs",
+      "name": "analysis-cycle-evidence.test.mjs",
+      "filePath": "deploy/ovh/analysis-cycle-evidence.test.mjs"
+    },
+    {
+      "id": "File:audits/midas-t6-20261012/FLOW.md",
+      "name": "FLOW.md",
+      "filePath": "audits/midas-t6-20261012/FLOW.md"
+    },
+    {
+      "id": "Function:src/lib/ai/claude-client.test.ts:fn@10:65.ask@20:64",
+      "name": "ask",
+      "filePath": "src/lib/ai/claude-client.test.ts",
+      "startLine": 21,
+      "endLine": 21
+    },
+    {
+      "id": "File:src/lib/ai/claude-client.test.ts",
+      "name": "claude-client.test.ts",
+      "filePath": "src/lib/ai/claude-client.test.ts"
+    },
+    {
+      "id": "Function:src/lib/utils/plan-limits.ts:canExecuteTrade",
+      "name": "canExecuteTrade",
+      "filePath": "src/lib/utils/plan-limits.ts",
+      "startLine": 83,
+      "endLine": 93,
+      "module": "Cluster_591"
+    },
+    {
+      "id": "Function:src/lib/utils/plan-limits.ts:getUsageSummary",
+      "name": "getUsageSummary",
+      "filePath": "src/lib/utils/plan-limits.ts",
+      "startLine": 174,
+      "endLine": 208,
+      "module": "Cluster_591"
+    },
+    {
+      "id": "File:src/lib/utils/plan-limits.ts",
+      "name": "plan-limits.ts",
+      "filePath": "src/lib/utils/plan-limits.ts"
+    },
+    {
+      "id": "File:audits/midas-t6-20261012/consumer-c01-c02-verification-20261014/T6-handoff-before.md",
+      "name": "T6-handoff-before.md",
+      "filePath": "audits/midas-t6-20261012/consumer-c01-c02-verification-20261014/T6-handoff-before.md"
+    },
+    {
+      "id": "Function:src/app/api/cron/educational-analysis/route.test.ts:coordinate",
+      "name": "coordinate",
+      "filePath": "src/app/api/cron/educational-analysis/route.test.ts",
+      "startLine": 17,
+      "endLine": 26
+    },
+    {
+      "id": "File:src/app/api/cron/educational-analysis/route.test.ts",
+      "name": "route.test.ts",
+      "filePath": "src/app/api/cron/educational-analysis/route.test.ts"
+    },
+    {
+      "id": "Property:src/lib/agents/types.ts:AgentResult.agent_name",
+      "name": "agent_name",
+      "filePath": "src/lib/agents/types.ts",
+      "startLine": 7,
+      "endLine": 7
+    },
+    {
+      "id": "Interface:src/lib/agents/types.ts:CoordinatorDecision",
+      "name": "CoordinatorDecision",
+      "filePath": "src/lib/agents/types.ts",
+      "startLine": 16,
+      "endLine": 41
+    },
+    {
+      "id": "File:src/lib/agents/types.ts",
+      "name": "types.ts",
+      "filePath": "src/lib/agents/types.ts"
+    }
+  ],
+  "timing": {
+    "vector": 0.7,
+    "bm25": 119.5,
+    "merge": 0,
+    "symbol_lookup": 10.8,
+    "ranking": 0,
+    "formatting": 0,
+    "wall": 130.4
+  },
+  "staleness": {
+    "status": "behind",
+    "commitsBehind": 5,
+    "hint": "⚠️ Index is 5 commits behind HEAD. Run analyze tool to update."
+  }
+}

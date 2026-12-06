@@ -1,0 +1,3518 @@
+{
+  "startedAt": "2026-10-13T01:26:40.592Z",
+  "sha": "c6d17641ab3a8680028c93d9e83613cfe9a3ca65",
+  "dirty": true,
+  "mode": "production",
+  "node": "v24.21.0",
+  "versions": {
+    "auth": "v2.197.0",
+    "postgres": "postgres (PostgreSQL) 18.4 (Homebrew)",
+    "postgrest": "PostgREST 16.2",
+    "valkey": "Valkey server v=8.1.10 sha=00000000:1 malloc=libc bits=64 build=6d54e0846fb4b277"
+  },
+  "migrations": [
+    "002_exchange_connections_midas_schema.sql",
+    "007_trade_execution_intents.sql",
+    "008_security_hardening.sql",
+    "010_paper_trade_atomic_quota.sql",
+    "011_midas_m3_risk_hardening.sql",
+    "20261011153000_atomic_paper_execution.sql",
+    "20261011194000_atomic_paper_observation.sql",
+    "20261012010000_paper_admission_guards.sql",
+    "migrations/v7.0-entraide.sql",
+    "20261013010000_authenticated_permissions.sql"
+  ],
+  "projects": [
+    {
+      "name": "Desktop Chrome",
+      "browser": "chromium",
+      "pageErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+        "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+        "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+        "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+        "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+        "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 409 (Conflict)",
+        "Failed to load resource: the server responded with a status of 409 (Conflict)",
+        "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+        "Failed to load resource: the server responded with a status of 409 (Conflict)",
+        "Failed to load resource: the server responded with a status of 409 (Conflict)",
+        "Failed to load resource: the server responded with a status of 409 (Conflict)",
+        "Failed to load resource: the server responded with a status of 409 (Conflict)",
+        "Failed to load resource: the server responded with a status of 409 (Conflict)",
+        "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+      ],
+      "externalRequests": [],
+      "responses": [
+        {
+          "path": "/api/legal/cookie-consent",
+          "status": 200
+        },
+        {
+          "path": "/auth/v1/token",
+          "status": 200
+        },
+        {
+          "path": "/api/notifications",
+          "status": 200
+        },
+        {
+          "path": "/api/paper/trades",
+          "status": 200
+        },
+        {
+          "path": "/api/daily-gift",
+          "status": 503
+        },
+        {
+          "path": "/api/daily-gift",
+          "status": 503
+        },
+        {
+          "path": "/api/paper/trades",
+          "status": 200
+        },
+        {
+          "path": "/api/paper/trades",
+          "status": 200
+        },
+        {
+          "path": "/api/paper/trades",
+          "status": 200
+        },
+        {
+          "path": "/api/export/report",
+          "status": 200
+        },
+        {
+          "path": "/api/export/trades",
+          "status": 403
+        },
+        {
+          "path": "/api/trade/history",
+          "status": 403
+        },
+        {
+          "path": "/api/entraide/missions",
+          "status": 201
+        },
+        {
+          "path": "/auth/v1/logout",
+          "status": 204
+        },
+        {
+          "path": "/api/paper/trades",
+          "status": 401
+        },
+        {
+          "path": "/api/entraide/missions",
+          "status": 401
+        },
+        {
+          "path": "/auth/v1/token",
+          "status": 200
+        },
+        {
+          "path": "/api/notifications",
+          "status": 200
+        },
+        {
+          "path": "/api/paper/trades",
+          "status": 200
+        },
+        {
+          "path": "/api/paper/trades",
+          "status": 200
+        },
+        {
+          "path": "/api/export/report",
+          "status": 200
+        },
+        {
+          "path": "/api/daily-gift",
+          "status": 503
+        },
+        {
+          "path": "/api/entraide/missions/dc058859-cb73-47fa-a92a-6572a292d89f/actions",
+          "status": 403
+        },
+        {
+          "path": "/api/entraide/missions/dc058859-cb73-47fa-a92a-6572a292d89f/actions",
+          "status": 403
+        },
+        {
+          "path": "/api/entraide/missions/dc058859-cb73-47fa-a92a-6572a292d89f/actions",
+          "status": 200
+        },
+        {
+          "path": "/api/entraide/missions",
+          "status": 200
+        },
+        {
+          "path": "/auth/v1/token",
+          "status": 200
+        },
+        {
+          "path": "/api/notifications",
+          "status": 200
+        },
+        {
+          "path": "/api/paper/trades",
+          "status": 401
+        },
+        {
+          "path": "/auth/v1/token",
+          "status": 200
+        },
+        {
+          "path": "/api/notifications",
+          "status": 200
+        },
+        {
+          "path": "/api/paper/trades",
+          "status": 200
+        },
+        {
+          "path": "/api/notifications",
+          "status": 200
+        },
+        {
+          "path": "/api/paper/trades",
+          "status": 200
+        },
+        {
+          "path": "/auth/v1/token",
+          "status": 200
+        },
+        {
+          "path": "/api/paper/trades",
+          "status": 200
+        },
+        {
+          "path": "/auth/v1/token",
+          "status": 200
+        },
+        {
+          "path": "/api/notifications",
+          "status": 200
+        },
+        {
+          "path": "/auth/v1/token",
+          "status": 200
+        },
+        {
+          "path": "/api/notifications",
+          "status": 200
+        },
+        {
+          "path": "/api/paper/trades",
+          "status": 200
+        },
+        {
+          "path": "/api/notifications",
+          "status": 200
+        },
+        {
+          "path": "/auth/v1/token",
+          "status": 200
+        },
+        {
+          "path": "/api/paper/trades",
+          "status": 200
+        },
+        {
+          "path": "/api/notifications",
+          "status": 200
+        },
+        {
+          "path": "/auth/v1/token",
+          "status": 200
+        },
+        {
+          "path": "/api/paper/trades",
+          "status": 200
+        },
+        {
+          "path": "/auth/v1/token",
+          "status": 200
+        },
+        {
+          "path": "/api/paper/trades",
+          "status": 200
+        },
+        {
+          "path": "/api/notifications",
+          "status": 200
+        },
+        {
+          "path": "/auth/v1/token",
+          "status": 200
+        },
+        {
+          "path": "/api/paper/trades",
+          "status": 200
+        },
+        {
+          "path": "/api/notifications",
+          "status": 200
+        },
+        {
+          "path": "/auth/v1/token",
+          "status": 200
+        },
+        {
+          "path": "/api/notifications",
+          "status": 200
+        },
+        {
+          "path": "/api/paper/trades",
+          "status": 200
+        },
+        {
+          "path": "/auth/v1/token",
+          "status": 200
+        },
+        {
+          "path": "/api/notifications",
+          "status": 200
+        },
+        {
+          "path": "/api/paper/trades",
+          "status": 200
+        },
+        {
+          "path": "/auth/v1/token",
+          "status": 200
+        },
+        {
+          "path": "/api/notifications",
+          "status": 200
+        },
+        {
+          "path": "/api/paper/trades",
+          "status": 200
+        },
+        {
+          "path": "/auth/v1/token",
+          "status": 200
+        },
+        {
+          "path": "/api/notifications",
+          "status": 200
+        },
+        {
+          "path": "/api/paper/trades",
+          "status": 200
+        },
+        {
+          "path": "/api/notifications",
+          "status": 200
+        },
+        {
+          "path": "/api/paper/trades",
+          "status": 200
+        },
+        {
+          "path": "/auth/v1/token",
+          "status": 200
+        },
+        {
+          "path": "/auth/v1/token",
+          "status": 200
+        },
+        {
+          "path": "/api/notifications",
+          "status": 200
+        },
+        {
+          "path": "/api/paper/trades",
+          "status": 200
+        },
+        {
+          "path": "/auth/v1/token",
+          "status": 200
+        },
+        {
+          "path": "/api/notifications",
+          "status": 200
+        },
+        {
+          "path": "/api/paper/trades",
+          "status": 200
+        },
+        {
+          "path": "/auth/v1/logout",
+          "status": 204
+        },
+        {
+          "path": "/auth/v1/token",
+          "status": 400
+        },
+        {
+          "path": "/api/paper/trades",
+          "status": 401
+        },
+        {
+          "path": "/auth/v1/token",
+          "status": 200
+        },
+        {
+          "path": "/api/notifications",
+          "status": 200
+        },
+        {
+          "path": "/api/paper/trades",
+          "status": 200
+        },
+        {
+          "path": "/api/paper/trades",
+          "status": 201
+        },
+        {
+          "path": "/api/paper/trades",
+          "status": 200
+        },
+        {
+          "path": "/api/paper/trades",
+          "status": 200
+        },
+        {
+          "path": "/api/paper/trades",
+          "status": 409
+        },
+        {
+          "path": "/api/paper/trades",
+          "status": 200
+        },
+        {
+          "path": "/api/paper/trades",
+          "status": 200
+        },
+        {
+          "path": "/api/paper/trades/901d75f4-a2fd-4aad-8938-3d4bd048898e/close",
+          "status": 200
+        },
+        {
+          "path": "/api/paper/trades",
+          "status": 200
+        },
+        {
+          "path": "/api/paper/trades/901d75f4-a2fd-4aad-8938-3d4bd048898e/close",
+          "status": 200
+        },
+        {
+          "path": "/api/export/report",
+          "status": 200
+        },
+        {
+          "path": "/api/paper/trades",
+          "status": 409
+        },
+        {
+          "path": "/api/daily-gift",
+          "status": 503
+        },
+        {
+          "path": "/api/paper/trades",
+          "status": 409
+        },
+        {
+          "path": "/api/paper/trades",
+          "status": 409
+        },
+        {
+          "path": "/api/paper/trades",
+          "status": 409
+        },
+        {
+          "path": "/api/paper/trades",
+          "status": 409
+        },
+        {
+          "path": "/api/paper/trades",
+          "status": 409
+        },
+        {
+          "path": "/auth/v1/token",
+          "status": 200
+        },
+        {
+          "path": "/api/notifications",
+          "status": 200
+        },
+        {
+          "path": "/api/paper/trades",
+          "status": 200
+        },
+        {
+          "path": "/api/paper/trades",
+          "status": 200
+        },
+        {
+          "path": "/api/paper/trades",
+          "status": 200
+        },
+        {
+          "path": "/api/daily-gift",
+          "status": 503
+        }
+      ],
+      "requestFailures": [
+        {
+          "path": "/register",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "path": "/forgot-password",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "path": "/api/paper/trades",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "path": "/auth/v1/logout",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "path": "/dashboard/help",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "path": "/dashboard/markets",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "path": "/dashboard/alerts",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "path": "/dashboard/backtesting",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "path": "/dashboard/help",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "path": "/auth/v1/logout",
+          "error": "net::ERR_INTERNET_DISCONNECTED"
+        },
+        {
+          "path": "/dashboard/backtesting",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "path": "/dashboard/chat",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "path": "/dashboard",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "path": "/dashboard/chat",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "path": "/dashboard/help",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "path": "/dashboard/markets",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "path": "/dashboard",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "path": "/dashboard/alerts",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "path": "/dashboard/backtesting",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "path": "/dashboard/backtesting",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "path": "/dashboard/backtesting",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "path": "/dashboard",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "path": "/dashboard/help",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "path": "/dashboard",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "path": "/dashboard/backtesting",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "path": "/dashboard/markets",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "path": "/dashboard/alerts",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "path": "/dashboard/backtesting",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "path": "/dashboard",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "path": "/dashboard/alerts",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "path": "/dashboard/alerts",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "path": "/dashboard/markets",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "path": "/dashboard/paper",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "path": "/dashboard/help",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "path": "/dashboard/chat",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "path": "/dashboard/settings",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "path": "/dashboard/markets",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "path": "/dashboard/alerts",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "path": "/dashboard/backtesting",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "path": "/dashboard/markets",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "path": "/dashboard",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "path": "/dashboard/backtesting",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "path": "/dashboard/chat",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "path": "/auth/v1/logout",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "path": "/dashboard/alerts",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "path": "/dashboard/markets",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "path": "/dashboard/markets",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "path": "/dashboard/backtesting",
+          "error": "net::ERR_ABORTED"
+        }
+      ],
+      "scripts": [
+        {
+          "path": "/_next/static/chunks/1dp80d2vpltl9.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2to4knr38obmf.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/3dszp2gxbvzxy.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0k6h08q3yd-n6.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/turbopack-0k2fy5al28_lx.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2qx90n8-br-gy.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0lrvo8fikoits.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0bwvo185-dgw6.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0dj8z65xrtog-.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2ofkzct3n6cal.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1ik09mtonvq2g.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/37yqa5d5234qh.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0wua3vyoeftyw.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/35t9yuadwg2o7.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/21hdq6-t6xbbs.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1ijp30gwbm32y.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/43ymo0agbf_7r.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0g61bv4uq3rl0.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2_vqsu014r86-.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1g1149i6knocj.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/32kj5rmj1ursa.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0n41zvd6-1tma.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/24fslx1-4kkgc.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/3-5ys6766g-r3.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/16on4h76zs6in.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1dp80d2vpltl9.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2to4knr38obmf.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0lrvo8fikoits.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/3dszp2gxbvzxy.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/turbopack-0k2fy5al28_lx.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0k6h08q3yd-n6.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2qx90n8-br-gy.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0bwvo185-dgw6.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0dj8z65xrtog-.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1ik09mtonvq2g.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2ofkzct3n6cal.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/37yqa5d5234qh.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0wua3vyoeftyw.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1dp80d2vpltl9.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2to4knr38obmf.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0k6h08q3yd-n6.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/turbopack-0k2fy5al28_lx.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0bwvo185-dgw6.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2qx90n8-br-gy.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0dj8z65xrtog-.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2ofkzct3n6cal.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0lrvo8fikoits.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1ik09mtonvq2g.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/3dszp2gxbvzxy.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/37yqa5d5234qh.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0wua3vyoeftyw.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/35t9yuadwg2o7.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1ijp30gwbm32y.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0g61bv4uq3rl0.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/21hdq6-t6xbbs.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/43ymo0agbf_7r.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2_vqsu014r86-.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1g1149i6knocj.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/32kj5rmj1ursa.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/24fslx1-4kkgc.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0n41zvd6-1tma.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/3-5ys6766g-r3.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1dp80d2vpltl9.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2to4knr38obmf.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/turbopack-0k2fy5al28_lx.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/3dszp2gxbvzxy.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0k6h08q3yd-n6.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0lrvo8fikoits.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2qx90n8-br-gy.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0bwvo185-dgw6.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/35t9yuadwg2o7.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/21hdq6-t6xbbs.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2ofkzct3n6cal.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1ik09mtonvq2g.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1ijp30gwbm32y.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0g61bv4uq3rl0.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/37yqa5d5234qh.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/064td699mstw6.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/24fslx1-4kkgc.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2_vqsu014r86-.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1g1149i6knocj.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/32kj5rmj1ursa.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0n41zvd6-1tma.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/3-5ys6766g-r3.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1dp80d2vpltl9.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2to4knr38obmf.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/3dszp2gxbvzxy.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/turbopack-0k2fy5al28_lx.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2ofkzct3n6cal.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0k6h08q3yd-n6.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0dj8z65xrtog-.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2qx90n8-br-gy.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0bwvo185-dgw6.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0lrvo8fikoits.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/37yqa5d5234qh.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1ik09mtonvq2g.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0wua3vyoeftyw.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1dp80d2vpltl9.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2to4knr38obmf.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/turbopack-0k2fy5al28_lx.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/3dszp2gxbvzxy.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0k6h08q3yd-n6.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2qx90n8-br-gy.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0lrvo8fikoits.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2ofkzct3n6cal.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0dj8z65xrtog-.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0bwvo185-dgw6.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1ik09mtonvq2g.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0wua3vyoeftyw.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/37yqa5d5234qh.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/35t9yuadwg2o7.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/21hdq6-t6xbbs.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1ijp30gwbm32y.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0g61bv4uq3rl0.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/43ymo0agbf_7r.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/24fslx1-4kkgc.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2_vqsu014r86-.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1g1149i6knocj.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/32kj5rmj1ursa.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0n41zvd6-1tma.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/3-5ys6766g-r3.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1dp80d2vpltl9.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2to4knr38obmf.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/turbopack-0k2fy5al28_lx.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/3dszp2gxbvzxy.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0k6h08q3yd-n6.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0lrvo8fikoits.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2qx90n8-br-gy.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0bwvo185-dgw6.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/35t9yuadwg2o7.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/21hdq6-t6xbbs.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2ofkzct3n6cal.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1ijp30gwbm32y.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/43ymo0agbf_7r.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1ik09mtonvq2g.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0g61bv4uq3rl0.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/37yqa5d5234qh.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0wua3vyoeftyw.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/24fslx1-4kkgc.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2_vqsu014r86-.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1g1149i6knocj.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/32kj5rmj1ursa.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0n41zvd6-1tma.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/3-5ys6766g-r3.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1dp80d2vpltl9.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2to4knr38obmf.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/turbopack-0k2fy5al28_lx.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0lrvo8fikoits.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/3dszp2gxbvzxy.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0k6h08q3yd-n6.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2qx90n8-br-gy.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0bwvo185-dgw6.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/21hdq6-t6xbbs.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/35t9yuadwg2o7.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2ofkzct3n6cal.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1ijp30gwbm32y.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/43ymo0agbf_7r.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0g61bv4uq3rl0.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1ik09mtonvq2g.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/37yqa5d5234qh.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0wua3vyoeftyw.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/24fslx1-4kkgc.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2_vqsu014r86-.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1g1149i6knocj.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/32kj5rmj1ursa.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0n41zvd6-1tma.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/3-5ys6766g-r3.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1dp80d2vpltl9.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2to4knr38obmf.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/turbopack-0k2fy5al28_lx.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/3dszp2gxbvzxy.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0k6h08q3yd-n6.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0lrvo8fikoits.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2qx90n8-br-gy.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0bwvo185-dgw6.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/35t9yuadwg2o7.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1ijp30gwbm32y.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1ik09mtonvq2g.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/21hdq6-t6xbbs.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2ofkzct3n6cal.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/43ymo0agbf_7r.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0g61bv4uq3rl0.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/37yqa5d5234qh.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0wua3vyoeftyw.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/24fslx1-4kkgc.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2_vqsu014r86-.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1g1149i6knocj.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/32kj5rmj1ursa.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0n41zvd6-1tma.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/3-5ys6766g-r3.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1dp80d2vpltl9.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2to4knr38obmf.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/3dszp2gxbvzxy.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/turbopack-0k2fy5al28_lx.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0k6h08q3yd-n6.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0lrvo8fikoits.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2qx90n8-br-gy.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0bwvo185-dgw6.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/35t9yuadwg2o7.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/21hdq6-t6xbbs.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2ofkzct3n6cal.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1ijp30gwbm32y.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/43ymo0agbf_7r.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0g61bv4uq3rl0.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1ik09mtonvq2g.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0wua3vyoeftyw.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/37yqa5d5234qh.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/24fslx1-4kkgc.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2_vqsu014r86-.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1g1149i6knocj.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/32kj5rmj1ursa.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0n41zvd6-1tma.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/3-5ys6766g-r3.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1dp80d2vpltl9.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2to4knr38obmf.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/3dszp2gxbvzxy.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/turbopack-0k2fy5al28_lx.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0lrvo8fikoits.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0k6h08q3yd-n6.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/21hdq6-t6xbbs.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/35t9yuadwg2o7.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2ofkzct3n6cal.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0bwvo185-dgw6.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1ijp30gwbm32y.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2qx90n8-br-gy.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/43ymo0agbf_7r.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0g61bv4uq3rl0.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1ik09mtonvq2g.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/37yqa5d5234qh.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0wua3vyoeftyw.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/24fslx1-4kkgc.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2_vqsu014r86-.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1g1149i6knocj.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/32kj5rmj1ursa.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0n41zvd6-1tma.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/3-5ys6766g-r3.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1dp80d2vpltl9.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2to4knr38obmf.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/turbopack-0k2fy5al28_lx.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/3dszp2gxbvzxy.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0lrvo8fikoits.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0k6h08q3yd-n6.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2qx90n8-br-gy.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0bwvo185-dgw6.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/35t9yuadwg2o7.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/21hdq6-t6xbbs.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1ijp30gwbm32y.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2ofkzct3n6cal.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/43ymo0agbf_7r.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0g61bv4uq3rl0.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1ik09mtonvq2g.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/37yqa5d5234qh.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0wua3vyoeftyw.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/24fslx1-4kkgc.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2_vqsu014r86-.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1g1149i6knocj.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/32kj5rmj1ursa.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0n41zvd6-1tma.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/3-5ys6766g-r3.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1dp80d2vpltl9.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2to4knr38obmf.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/turbopack-0k2fy5al28_lx.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/3dszp2gxbvzxy.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0k6h08q3yd-n6.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0lrvo8fikoits.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2qx90n8-br-gy.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0bwvo185-dgw6.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/35t9yuadwg2o7.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/21hdq6-t6xbbs.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1ijp30gwbm32y.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2ofkzct3n6cal.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1ik09mtonvq2g.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/43ymo0agbf_7r.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0g61bv4uq3rl0.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/37yqa5d5234qh.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0wua3vyoeftyw.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/24fslx1-4kkgc.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2_vqsu014r86-.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1g1149i6knocj.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/32kj5rmj1ursa.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0n41zvd6-1tma.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/3-5ys6766g-r3.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1dp80d2vpltl9.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2to4knr38obmf.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/turbopack-0k2fy5al28_lx.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/3dszp2gxbvzxy.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0k6h08q3yd-n6.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0lrvo8fikoits.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2qx90n8-br-gy.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0bwvo185-dgw6.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/35t9yuadwg2o7.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/21hdq6-t6xbbs.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1ijp30gwbm32y.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2ofkzct3n6cal.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/43ymo0agbf_7r.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0g61bv4uq3rl0.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1ik09mtonvq2g.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/37yqa5d5234qh.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0wua3vyoeftyw.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/24fslx1-4kkgc.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2_vqsu014r86-.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1g1149i6knocj.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/32kj5rmj1ursa.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0n41zvd6-1tma.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/3-5ys6766g-r3.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1dp80d2vpltl9.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2to4knr38obmf.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/turbopack-0k2fy5al28_lx.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0lrvo8fikoits.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/3dszp2gxbvzxy.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0k6h08q3yd-n6.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2qx90n8-br-gy.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0bwvo185-dgw6.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/21hdq6-t6xbbs.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/35t9yuadwg2o7.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2ofkzct3n6cal.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1ijp30gwbm32y.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/43ymo0agbf_7r.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1ik09mtonvq2g.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0g61bv4uq3rl0.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0wua3vyoeftyw.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/37yqa5d5234qh.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/24fslx1-4kkgc.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2_vqsu014r86-.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1g1149i6knocj.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/32kj5rmj1ursa.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0n41zvd6-1tma.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/3-5ys6766g-r3.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1dp80d2vpltl9.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2to4knr38obmf.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/turbopack-0k2fy5al28_lx.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/3dszp2gxbvzxy.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0k6h08q3yd-n6.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0lrvo8fikoits.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2qx90n8-br-gy.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0bwvo185-dgw6.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/35t9yuadwg2o7.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/21hdq6-t6xbbs.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1ijp30gwbm32y.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2ofkzct3n6cal.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0g61bv4uq3rl0.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/43ymo0agbf_7r.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1ik09mtonvq2g.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0wua3vyoeftyw.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/37yqa5d5234qh.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/24fslx1-4kkgc.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2_vqsu014r86-.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1g1149i6knocj.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/32kj5rmj1ursa.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0n41zvd6-1tma.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/3-5ys6766g-r3.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1dp80d2vpltl9.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2to4knr38obmf.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/3dszp2gxbvzxy.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/turbopack-0k2fy5al28_lx.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0lrvo8fikoits.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0k6h08q3yd-n6.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2qx90n8-br-gy.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0bwvo185-dgw6.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/35t9yuadwg2o7.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/21hdq6-t6xbbs.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2ofkzct3n6cal.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/43ymo0agbf_7r.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1ijp30gwbm32y.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0g61bv4uq3rl0.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1ik09mtonvq2g.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/37yqa5d5234qh.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0wua3vyoeftyw.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/24fslx1-4kkgc.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2_vqsu014r86-.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1g1149i6knocj.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/32kj5rmj1ursa.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0n41zvd6-1tma.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/3-5ys6766g-r3.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1dp80d2vpltl9.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2to4knr38obmf.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/turbopack-0k2fy5al28_lx.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/3dszp2gxbvzxy.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0lrvo8fikoits.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0k6h08q3yd-n6.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2qx90n8-br-gy.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0bwvo185-dgw6.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/21hdq6-t6xbbs.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/35t9yuadwg2o7.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2ofkzct3n6cal.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1ijp30gwbm32y.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0g61bv4uq3rl0.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/43ymo0agbf_7r.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1ik09mtonvq2g.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0wua3vyoeftyw.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/37yqa5d5234qh.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/24fslx1-4kkgc.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2_vqsu014r86-.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1g1149i6knocj.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/32kj5rmj1ursa.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0n41zvd6-1tma.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/3-5ys6766g-r3.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1dp80d2vpltl9.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2to4knr38obmf.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/turbopack-0k2fy5al28_lx.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/3dszp2gxbvzxy.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0k6h08q3yd-n6.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0lrvo8fikoits.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2qx90n8-br-gy.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0bwvo185-dgw6.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/35t9yuadwg2o7.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1ijp30gwbm32y.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/21hdq6-t6xbbs.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2ofkzct3n6cal.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/43ymo0agbf_7r.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0g61bv4uq3rl0.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/37yqa5d5234qh.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1ik09mtonvq2g.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0wua3vyoeftyw.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/24fslx1-4kkgc.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2_vqsu014r86-.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1g1149i6knocj.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/32kj5rmj1ursa.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0n41zvd6-1tma.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/3-5ys6766g-r3.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1dp80d2vpltl9.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2to4knr38obmf.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/turbopack-0k2fy5al28_lx.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0k6h08q3yd-n6.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0lrvo8fikoits.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/3dszp2gxbvzxy.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2qx90n8-br-gy.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0bwvo185-dgw6.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/35t9yuadwg2o7.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/21hdq6-t6xbbs.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2ofkzct3n6cal.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1ijp30gwbm32y.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0g61bv4uq3rl0.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/43ymo0agbf_7r.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1ik09mtonvq2g.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0wua3vyoeftyw.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/37yqa5d5234qh.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/24fslx1-4kkgc.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2_vqsu014r86-.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1g1149i6knocj.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/32kj5rmj1ursa.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0n41zvd6-1tma.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/3-5ys6766g-r3.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1dp80d2vpltl9.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2to4knr38obmf.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/3dszp2gxbvzxy.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/turbopack-0k2fy5al28_lx.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0k6h08q3yd-n6.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2qx90n8-br-gy.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0dj8z65xrtog-.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2ofkzct3n6cal.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0bwvo185-dgw6.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0lrvo8fikoits.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1ik09mtonvq2g.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0wua3vyoeftyw.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/37yqa5d5234qh.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1dp80d2vpltl9.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2to4knr38obmf.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/3dszp2gxbvzxy.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/turbopack-0k2fy5al28_lx.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0lrvo8fikoits.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0k6h08q3yd-n6.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2qx90n8-br-gy.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0dj8z65xrtog-.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2ofkzct3n6cal.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0bwvo185-dgw6.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1ik09mtonvq2g.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/37yqa5d5234qh.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0wua3vyoeftyw.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/35t9yuadwg2o7.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/21hdq6-t6xbbs.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0g61bv4uq3rl0.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1ijp30gwbm32y.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/43ymo0agbf_7r.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/24fslx1-4kkgc.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2_vqsu014r86-.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1g1149i6knocj.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/32kj5rmj1ursa.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0n41zvd6-1tma.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/3-5ys6766g-r3.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1dp80d2vpltl9.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2to4knr38obmf.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/turbopack-0k2fy5al28_lx.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0k6h08q3yd-n6.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/3dszp2gxbvzxy.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2qx90n8-br-gy.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0lrvo8fikoits.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0bwvo185-dgw6.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/35t9yuadwg2o7.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/21hdq6-t6xbbs.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1ijp30gwbm32y.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2ofkzct3n6cal.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/43ymo0agbf_7r.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1ik09mtonvq2g.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0g61bv4uq3rl0.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/37yqa5d5234qh.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0wua3vyoeftyw.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/24fslx1-4kkgc.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/2_vqsu014r86-.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/1g1149i6knocj.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/32kj5rmj1ursa.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/0n41zvd6-1tma.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        },
+        {
+          "path": "/_next/static/chunks/3-5ys6766g-r3.js",
+          "status": 200,
+          "type": "application/javascript; charset=UTF-8"
+        }
+      ],
+      "samples": [
+        332,
+        1698,
+        1078,
+        1157,
+        260,
+        133,
+        125,
+        124,
+        350,
+        334,
+        1212
+      ],
+      "version": "151.0.7922.34",
+      "optionalGift": "unavailable_503_no_reward_claim",
+      "uiPageSizes": [
+        50,
+        50,
+        20
+      ],
+      "authenticatedApi": {
+        "A": 120,
+        "net": 960,
+        "forgedUserIgnored": true,
+        "niyama": 403,
+        "B": 2
+      },
+      "nativeServiceWorker": {
+        "controller": "https://127.0.0.1:4612/sw.js",
+        "lateAOutcome": "DELIVERED_AFTER_RELEASE",
+        "privateCache": []
+      },
+      "uiLogoutRevoked": true,
+      "missionPermissions": {
+        "cookieOrganizer": true,
+        "anonymous": 401,
+        "foreignOrganizer": 403,
+        "join": 200,
+        "list": 200
+      },
+      "profileLogoutDuringAuthOutage": {
+        "localAccessDenied": true,
+        "recoveredByRealLogin": true,
+        "serverRevocation": "NOT_PROVEN_OFFLINE"
+      },
+      "paperLayout": [
+        {
+          "viewport": 320,
+          "document": 320
+        },
+        {
+          "viewport": 390,
+          "document": 390
+        },
+        {
+          "viewport": 1440,
+          "document": 1440
+        }
+      ],
+      "critical": {
+        "provenance": "synthetic raw market transport; real GoTrue/PostgreSQL/Valkey; no provider proof",
+        "checks": [
+          "real_wrong_password_refused",
+          "paper_ui_http_sql_audit_receipt_independent_amounts",
+          "duplicate_uuid_replay_without_quote_no_duplicate",
+          "close_ui_sql_net_export_once_and_replay",
+          "stale_quote_outage_incomplete_crash_history_no_sql_mutation",
+          "kill_switch_risk_limit_account_lock_refuse_without_trade"
+        ],
+        "open": {
+          "status": 201,
+          "receipt": {
+            "fees": 0.1,
+            "error": null,
+            "state": "paper_executed",
+            "success": true,
+            "is_paper": true,
+            "order_id": "PAPER-0761d43d-1e95-4e2e-9f69-c2db10a7f13b",
+            "trade_id": "901d75f4-a2fd-4aad-8938-3d4bd048898e",
+            "timestamp": 1791854844244,
+            "audit_status": "recorded",
+            "operation_id": "0761d43d-1e95-4e2e-9f69-c2db10a7f13b",
+            "slippage_pct": 0.05,
+            "executed_price": 100.05,
+            "executed_quantity": 0.99950024
+          },
+          "intent": {
+            "operation_id": "0761d43d-1e95-4e2e-9f69-c2db10a7f13b",
+            "pair": "BTC/USDT",
+            "side": "buy",
+            "quoteAmount": 100,
+            "stopLossPct": 2,
+            "takeProfitPct": 5
+          }
+        }
+      },
+      "failureDocument": {
+        "readyState": "complete",
+        "scripts": [
+          {
+            "src": "/_next/static/chunks/2to4knr38obmf.js",
+            "type": ""
+          },
+          {
+            "src": "/_next/static/chunks/3dszp2gxbvzxy.js",
+            "type": ""
+          },
+          {
+            "src": "/_next/static/chunks/0lrvo8fikoits.js",
+            "type": ""
+          },
+          {
+            "src": "/_next/static/chunks/turbopack-0k2fy5al28_lx.js",
+            "type": ""
+          },
+          {
+            "src": "/_next/static/chunks/0k6h08q3yd-n6.js",
+            "type": ""
+          },
+          {
+            "src": "/_next/static/chunks/2qx90n8-br-gy.js",
+            "type": ""
+          },
+          {
+            "src": "/_next/static/chunks/0bwvo185-dgw6.js",
+            "type": ""
+          },
+          {
+            "src": "/_next/static/chunks/1ik09mtonvq2g.js",
+            "type": ""
+          },
+          {
+            "src": "/_next/static/chunks/35t9yuadwg2o7.js",
+            "type": ""
+          },
+          {
+            "src": "/_next/static/chunks/1ijp30gwbm32y.js",
+            "type": ""
+          },
+          {
+            "src": "/_next/static/chunks/37yqa5d5234qh.js",
+            "type": ""
+          },
+          {
+            "src": "/_next/static/chunks/0g61bv4uq3rl0.js",
+            "type": ""
+          },
+          {
+            "src": "/_next/static/chunks/21hdq6-t6xbbs.js",
+            "type": ""
+          },
+          {
+            "src": "/_next/static/chunks/43ymo0agbf_7r.js",
+            "type": ""
+          },
+          {
+            "src": "/_next/static/chunks/0wua3vyoeftyw.js",
+            "type": ""
+          },
+          {
+            "src": "/_next/static/chunks/2ofkzct3n6cal.js",
+            "type": ""
+          },
+          {
+            "src": null,
+            "type": ""
+          },
+          {
+            "src": "/_next/static/chunks/0cz1d0mv5g_q7.js",
+            "type": ""
+          },
+          {
+            "src": "/_next/static/chunks/24fslx1-4kkgc.js",
+            "type": ""
+          },
+          {
+            "src": "/_next/static/chunks/2_vqsu014r86-.js",
+            "type": ""
+          },
+          {
+            "src": "/_next/static/chunks/1g1149i6knocj.js",
+            "type": ""
+          },
+          {
+            "src": "/_next/static/chunks/32kj5rmj1ursa.js",
+            "type": ""
+          },
+          {
+            "src": "/_next/static/chunks/0n41zvd6-1tma.js",
+            "type": ""
+          },
+          {
+            "src": "/_next/static/chunks/3-5ys6766g-r3.js",
+            "type": ""
+          },
+          {
+            "src": null,
+            "type": ""
+          },
+          {
+            "src": "/_next/static/chunks/1dp80d2vpltl9.js",
+            "type": ""
+          },
+          {
+            "src": null,
+            "type": ""
+          },
+          {
+            "src": null,
+            "type": ""
+          }
+        ],
+        "next": true,
+        "flightChunks": 0,
+        "hydrated": true
+      }
+    }
+  ],
+  "buildId": "vja660t7rYBVLvy_mIniK",
+  "passed": false,
+  "failure": "Error: expect(locator).toContainText(expected) failed\n\nLocator: getByTestId('paper-open-form').getByRole('alert')\nExpected substring: \"Ouverture non confirmée\"\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"to.have.text\" with timeout 5000ms\n  - waiting for getByTestId('paper-open-form').getByRole('alert')\n\n    at captureRawStack (/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/playwright-core/lib/coreBundle.js:9681:17)\n    at callMatcherAsStep (/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/playwright/lib/matchers/expect.js:13310:57)\n    at Object.toContainText (/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/playwright/lib/matchers/expect.js:13300:23)\n    at criticalJourneys (/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/tests/authenticated/critical-journeys.mjs:97:72)\n    at async browserAcceptance (/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/tests/authenticated/browser-acceptance.mjs:151:7)\n    at async file:///Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/tests/authenticated/run-local.mjs:86:3",
+  "syntheticMarket": {
+    "mode": "available",
+    "reads": [
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=BTCUSDT&limit=1",
+        "mode": "available",
+        "status": 200
+      },
+      {
+        "path": "/api/v3/klines",
+        "query": "?symbol=BTCUSDT&interval=1m&limit=61&endTime=1791854819999",
+        "mode": "available",
+        "status": 200
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=BTCUSDT&limit=1",
+        "mode": "available",
+        "status": 200
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=ETHUSDT&limit=1",
+        "mode": "stale",
+        "status": 200
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=ETHUSDT&limit=1",
+        "mode": "outage",
+        "status": 503
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=ETHUSDT&limit=1",
+        "mode": "outage",
+        "status": 503
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=ETHUSDT&limit=1",
+        "mode": "incomplete",
+        "status": 200
+      },
+      {
+        "path": "/api/v3/klines",
+        "query": "?symbol=BTCUSDT&interval=1m&limit=61&endTime=1791854819999",
+        "mode": "incomplete",
+        "status": 200
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=ETHUSDT&limit=1",
+        "mode": "available",
+        "status": 200
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=ETHUSDT&limit=1",
+        "mode": "available",
+        "status": 200
+      },
+      {
+        "path": "/api/v3/klines",
+        "query": "?symbol=BTCUSDT&interval=1m&limit=61&endTime=1791854819999",
+        "mode": "available",
+        "status": 200
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=ETHUSDT&limit=1",
+        "mode": "available",
+        "status": 200
+      },
+      {
+        "path": "/api/v3/aggTrades",
+        "query": "?symbol=ETHUSDT&limit=1",
+        "mode": "available",
+        "status": 200
+      },
+      {
+        "path": "/api/v3/klines",
+        "query": "?symbol=BTCUSDT&interval=1m&limit=61&endTime=1791854819999",
+        "mode": "available",
+        "status": 200
+      }
+    ]
+  },
+  "responseBarriers": [
+    {
+      "method": "GET",
+      "path": "/api/paper/trades?offset=50&limit=50",
+      "status": 200,
+      "mode": "hold",
+      "outcome": "DELIVERED_AFTER_RELEASE",
+      "bytes": 26564
+    },
+    {
+      "method": "POST",
+      "path": "/api/paper/trades",
+      "status": 201,
+      "mode": "drop",
+      "outcome": "DROPPED_AFTER_APPLICATION_RESPONSE",
+      "bytes": 368
+    }
+  ],
+  "realValkey": {
+    "commands": 48,
+    "errors": [
+      {
+        "command": "evalsha",
+        "message": "\"NOSCRIPT No matching script.\""
+      }
+    ],
+    "rejectedRequests": 0
+  }
+}

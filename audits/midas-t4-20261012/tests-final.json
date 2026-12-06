@@ -1,0 +1,40 @@
+{
+  "runtime": "v24.21.0",
+  "results": [
+    {
+      "name": "pure",
+      "command": [
+        "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+        "--experimental-strip-types",
+        "--experimental-test-module-mocks",
+        "--import",
+        "./test/register-test-loader.mjs",
+        "--test",
+        "src/lib/trading/backtest-engine.test.ts",
+        "src/lib/trading/backtest-position-capital.test.ts",
+        "src/lib/trading/backtest-position-opening.test.ts",
+        "src/lib/trading/backtest-position-closing.test.ts",
+        "src/lib/trading/backtest-stats.test.ts",
+        "src/lib/trading/backtest-causality.test.ts",
+        "src/lib/trading/backtest-ratios.test.ts",
+        "src/lib/trading/recorded-performance.test.ts",
+        "src/lib/trading/recorded-report.test.ts"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "name": "handlers",
+      "command": [
+        "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+        "--experimental-strip-types",
+        "--test",
+        "src/lib/trading/recorded-routes.test.ts",
+        "src/lib/trading/recorded-crons.test.ts",
+        "src/lib/trading/backtest-api.test.ts"
+      ],
+      "exit": 0,
+      "signal": null
+    }
+  ]
+}

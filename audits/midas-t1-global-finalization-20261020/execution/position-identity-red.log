@@ -1,0 +1,38 @@
+
+ RUN  v4.1.11 /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012
+
+ ❯ audits/midas-t1-global-finalization-20261020/execution/position-identity.test.ts (3 tests | 2 failed) 6ms
+   × preserves the known MetaApi position when a later observation reports foreign-position 4ms
+   × preserves the known MetaApi position when a later observation reports undefined 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  audits/midas-t1-global-finalization-20261020/execution/position-identity.test.ts > preserves the known MetaApi position when a later observation reports foreign-position
+ FAIL  audits/midas-t1-global-finalization-20261020/execution/position-identity.test.ts > preserves the known MetaApi position when a later observation reports undefined
+AssertionError: expected { state: 'confirmed', …(2) } to match object { state: 'unknown', …(1) }
+(10 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "reason": "PROVIDER_POSITION_MISMATCH",
+-   "state": "unknown",
++   "state": "confirmed",
+  }
+
+ ❯ audits/midas-t1-global-finalization-20261020/execution/position-identity.test.ts:28:18
+     26|   const mark = vi.fn().mockResolvedValue(previous);
+     27|   const result = await persistObservation({ prepare: vi.fn(), mark }, …
+     28|   expect(result).toMatchObject({ state: 'unknown', reason: 'PROVIDER_P…
+       |                  ^
+     29|   expect(mark).toHaveBeenCalledExactlyOnceWith('synthetic-durable-42',…
+     30|   expect(transport.trade).not.toHaveBeenCalled();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+   Start at  19:25:24
+   Duration  116ms (transform 25ms, setup 0ms, import 35ms, tests 6ms, environment 0ms)

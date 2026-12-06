@@ -1,0 +1,29 @@
+{
+  "sentiment_fixture": {
+    "error": "Target 'fn@5' not found",
+    "target": {
+      "name": "fn@5"
+    },
+    "direction": "upstream",
+    "impactedCount": null,
+    "risk": "UNKNOWN"
+  },
+  "supervision_age": {
+    "error": "Target 'ageMs' not found",
+    "target": {
+      "name": "ageMs"
+    },
+    "direction": "upstream",
+    "impactedCount": null,
+    "risk": "UNKNOWN"
+  },
+  "supervision_retry": {
+    "error": "Target 'retryPlan' not found",
+    "target": {
+      "name": "retryPlan"
+    },
+    "direction": "upstream",
+    "impactedCount": null,
+    "risk": "UNKNOWN"
+  }
+}

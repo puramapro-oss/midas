@@ -1,0 +1,18 @@
+{
+  "status": "BLOCKED",
+  "reason": "CATALOG_INVALID",
+  "catalog_diagnostic": {
+    "type": "list",
+    "count": 0,
+    "invalid_literal_count": 0
+  },
+  "provider_attempts": 4,
+  "retries": 0,
+  "trade_endpoint_calls": 0,
+  "real_account_requests": 0,
+  "writes": 0,
+  "execution_authorized": false,
+  "guards": "false/A/DENIED; global halt true",
+  "retry_after_seconds": null,
+  "checked_at": "2026-10-26T23:14:24.527865+00:00"
+}

@@ -1,0 +1,31 @@
+QA_SUBJECT c6d17641ab3a8680028c93d9e83613cfe9a3ca65 src/lib/brokers/reconciliation.ts 7b062390f705f19ba993617182215391540960da
+(node:4410) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ newer cancellation cannot silently replace confirmed filled state (0.379ms)
+✔ late cancellation cannot replace a more recent filled state (0.073958ms)
+✔ late filled result cannot silently replace a newer terminal cancellation (0.054625ms)
+✔ stale partial fill cannot advance a more recently observed order (0.059083ms)
+✔ identical confirmed terminal observations remain a no-op (0.055459ms)
+✔ a newer consistent fill can advance a submitted order (0.051959ms)
+QA_SUBJECT c6d17641ab3a8680028c93d9e83613cfe9a3ca65 tests/midasquota/build-guard.cjs c8d161386edefb69b9377517e976640eaad88324
+✔ guard rejects a synchronous .env filename before the I/O primitive (1.812667ms)
+✔ guard permits an ordinary source read in the inert harness (0.391125ms)
+✔ guard rejects asynchronous .env reads before the I/O primitive (0.438208ms)
+✔ guard rejects callback .env reads before the I/O primitive (0.366375ms)
+✔ guard rejects Buffer .env paths before the I/O primitive (0.347ms)
+✔ guard decodes file URLs before checking the .env basename (0.301666ms)
+✔ guard rejects .env read streams before the I/O primitive (0.300542ms)
+✔ guard rejects an external database hostname without opening a socket (0.394667ms)
+✔ guard rejects a non-reserved loopback PostgreSQL port (0.30725ms)
+✔ guard rejects an implicit localhost database connection (0.701916ms)
+✔ guard rejects a Unix database socket outside the exclusive test cluster (0.29625ms)
+✔ guard rejects external fetch without calling the HTTP primitive (0.331084ms)
+✔ guard rejects HTTP to a loopback service outside the reserved fixture port (0.28775ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 190.870834

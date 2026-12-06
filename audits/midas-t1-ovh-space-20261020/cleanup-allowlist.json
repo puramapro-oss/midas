@@ -1,0 +1,128 @@
+{
+  "caches": [
+    {
+      "path": "/opt/purama/apps/midas/staging/releases/4979d36c507f5c4e774b92b1c50eb2a699023e77/packages/purama-retention/node_modules",
+      "package_sha256": "dfa5126ce00aede9c424ad33e34f41ff6f06e0282e7682d5aeee190bf427e109",
+      "lock_sha256": "ddae51b189d0bce139c42ebb410080a47b65211c3aa73e9e73fbc5e34ed760a7",
+      "image_id": "sha256:9d6e018798a3bbc4eb7279af7977fa125a6d6e154c6ad08a4213a5908d57486c"
+    },
+    {
+      "path": "/opt/purama/apps/midas/staging/releases/4979d36c507f5c4e774b92b1c50eb2a699023e77/packages/purama-entraide/node_modules",
+      "package_sha256": "1af682212b0b0da4080d655b16445f8ac98a61fcbc4bdc083113cec49dee6ec2",
+      "lock_sha256": "27dc9015cdc59432a80a90e01f64cb1ca12fa0f5c7b759cd687d365e8867e610",
+      "image_id": "sha256:9d6e018798a3bbc4eb7279af7977fa125a6d6e154c6ad08a4213a5908d57486c"
+    },
+    {
+      "path": "/opt/purama/apps/midas/staging/releases/4979d36c507f5c4e774b92b1c50eb2a699023e77/packages/purama-antifraud/node_modules",
+      "package_sha256": "3037c5c0cc8a47de801d9dc6acd4c3434f7a9c05120c100afc2b47109c3c151e",
+      "lock_sha256": "06a9c8e541f452b47899615494cd0193ce63bbb3506c231c370f3ff4166c71ab",
+      "image_id": "sha256:9d6e018798a3bbc4eb7279af7977fa125a6d6e154c6ad08a4213a5908d57486c"
+    },
+    {
+      "path": "/opt/purama/apps/midas/staging/releases/a7af88bd5f4256566151707cfb9f293d9ce5a568/packages/purama-retention/node_modules",
+      "package_sha256": "dfa5126ce00aede9c424ad33e34f41ff6f06e0282e7682d5aeee190bf427e109",
+      "lock_sha256": "ddae51b189d0bce139c42ebb410080a47b65211c3aa73e9e73fbc5e34ed760a7",
+      "image_id": "sha256:c593466b6c386ac8b2f8bb4491a959a0b4e7162ba9ce793583168c655d6c1046"
+    },
+    {
+      "path": "/opt/purama/apps/midas/staging/releases/a7af88bd5f4256566151707cfb9f293d9ce5a568/packages/purama-entraide/node_modules",
+      "package_sha256": "1af682212b0b0da4080d655b16445f8ac98a61fcbc4bdc083113cec49dee6ec2",
+      "lock_sha256": "27dc9015cdc59432a80a90e01f64cb1ca12fa0f5c7b759cd687d365e8867e610",
+      "image_id": "sha256:c593466b6c386ac8b2f8bb4491a959a0b4e7162ba9ce793583168c655d6c1046"
+    },
+    {
+      "path": "/opt/purama/apps/midas/staging/releases/a7af88bd5f4256566151707cfb9f293d9ce5a568/packages/purama-antifraud/node_modules",
+      "package_sha256": "3037c5c0cc8a47de801d9dc6acd4c3434f7a9c05120c100afc2b47109c3c151e",
+      "lock_sha256": "06a9c8e541f452b47899615494cd0193ce63bbb3506c231c370f3ff4166c71ab",
+      "image_id": "sha256:c593466b6c386ac8b2f8bb4491a959a0b4e7162ba9ce793583168c655d6c1046"
+    },
+    {
+      "path": "/opt/purama/apps/midas/staging/releases/e8b3eff60d3c78a35d69f9e3367cc83039a68d23/packages/purama-retention/node_modules",
+      "package_sha256": "dfa5126ce00aede9c424ad33e34f41ff6f06e0282e7682d5aeee190bf427e109",
+      "lock_sha256": "ddae51b189d0bce139c42ebb410080a47b65211c3aa73e9e73fbc5e34ed760a7",
+      "image_id": "sha256:8857c58c5180401aa56fe958ca3b5cc85016f1122007053beaa4697d269c13d7"
+    },
+    {
+      "path": "/opt/purama/apps/midas/staging/releases/e8b3eff60d3c78a35d69f9e3367cc83039a68d23/packages/purama-entraide/node_modules",
+      "package_sha256": "1af682212b0b0da4080d655b16445f8ac98a61fcbc4bdc083113cec49dee6ec2",
+      "lock_sha256": "27dc9015cdc59432a80a90e01f64cb1ca12fa0f5c7b759cd687d365e8867e610",
+      "image_id": "sha256:8857c58c5180401aa56fe958ca3b5cc85016f1122007053beaa4697d269c13d7"
+    },
+    {
+      "path": "/opt/purama/apps/midas/staging/releases/e8b3eff60d3c78a35d69f9e3367cc83039a68d23/packages/purama-antifraud/node_modules",
+      "package_sha256": "3037c5c0cc8a47de801d9dc6acd4c3434f7a9c05120c100afc2b47109c3c151e",
+      "lock_sha256": "06a9c8e541f452b47899615494cd0193ce63bbb3506c231c370f3ff4166c71ab",
+      "image_id": "sha256:8857c58c5180401aa56fe958ca3b5cc85016f1122007053beaa4697d269c13d7"
+    },
+    {
+      "path": "/opt/purama/apps/midas/staging/releases/b6b63229c5fbad0bff1224dc5200f80c03494e52/packages/purama-retention/node_modules",
+      "package_sha256": "dfa5126ce00aede9c424ad33e34f41ff6f06e0282e7682d5aeee190bf427e109",
+      "lock_sha256": "ddae51b189d0bce139c42ebb410080a47b65211c3aa73e9e73fbc5e34ed760a7",
+      "image_id": "sha256:8857c58c5180401aa56fe958ca3b5cc85016f1122007053beaa4697d269c13d7"
+    },
+    {
+      "path": "/opt/purama/apps/midas/staging/releases/b6b63229c5fbad0bff1224dc5200f80c03494e52/packages/purama-entraide/node_modules",
+      "package_sha256": "1af682212b0b0da4080d655b16445f8ac98a61fcbc4bdc083113cec49dee6ec2",
+      "lock_sha256": "27dc9015cdc59432a80a90e01f64cb1ca12fa0f5c7b759cd687d365e8867e610",
+      "image_id": "sha256:8857c58c5180401aa56fe958ca3b5cc85016f1122007053beaa4697d269c13d7"
+    },
+    {
+      "path": "/opt/purama/apps/midas/staging/releases/b6b63229c5fbad0bff1224dc5200f80c03494e52/packages/purama-antifraud/node_modules",
+      "package_sha256": "3037c5c0cc8a47de801d9dc6acd4c3434f7a9c05120c100afc2b47109c3c151e",
+      "lock_sha256": "06a9c8e541f452b47899615494cd0193ce63bbb3506c231c370f3ff4166c71ab",
+      "image_id": "sha256:8857c58c5180401aa56fe958ca3b5cc85016f1122007053beaa4697d269c13d7"
+    },
+    {
+      "path": "/opt/purama/apps/midas/staging/releases/a393aac0d7a75e2aa1efcae750b3704bf2da46b3/packages/purama-retention/node_modules",
+      "package_sha256": "dfa5126ce00aede9c424ad33e34f41ff6f06e0282e7682d5aeee190bf427e109",
+      "lock_sha256": "ddae51b189d0bce139c42ebb410080a47b65211c3aa73e9e73fbc5e34ed760a7",
+      "image_id": "sha256:225a1cc06d8d40383337e15488796fffb483fcfd6cfb9f1268991b5fedc1337d"
+    },
+    {
+      "path": "/opt/purama/apps/midas/staging/releases/a393aac0d7a75e2aa1efcae750b3704bf2da46b3/packages/purama-entraide/node_modules",
+      "package_sha256": "1af682212b0b0da4080d655b16445f8ac98a61fcbc4bdc083113cec49dee6ec2",
+      "lock_sha256": "27dc9015cdc59432a80a90e01f64cb1ca12fa0f5c7b759cd687d365e8867e610",
+      "image_id": "sha256:225a1cc06d8d40383337e15488796fffb483fcfd6cfb9f1268991b5fedc1337d"
+    },
+    {
+      "path": "/opt/purama/apps/midas/staging/releases/a393aac0d7a75e2aa1efcae750b3704bf2da46b3/packages/purama-antifraud/node_modules",
+      "package_sha256": "3037c5c0cc8a47de801d9dc6acd4c3434f7a9c05120c100afc2b47109c3c151e",
+      "lock_sha256": "06a9c8e541f452b47899615494cd0193ce63bbb3506c231c370f3ff4166c71ab",
+      "image_id": "sha256:225a1cc06d8d40383337e15488796fffb483fcfd6cfb9f1268991b5fedc1337d"
+    },
+    {
+      "path": "/opt/purama/apps/midas/staging/releases/65038e283d9c29f4255b8c9775a857f7a5f67375/packages/purama-retention/node_modules",
+      "package_sha256": "dfa5126ce00aede9c424ad33e34f41ff6f06e0282e7682d5aeee190bf427e109",
+      "lock_sha256": "ddae51b189d0bce139c42ebb410080a47b65211c3aa73e9e73fbc5e34ed760a7",
+      "image_id": "sha256:537e09604d7b1d5a72847b84484a7a4171e5f762c0487eaa3debc7691e976063"
+    },
+    {
+      "path": "/opt/purama/apps/midas/staging/releases/65038e283d9c29f4255b8c9775a857f7a5f67375/packages/purama-entraide/node_modules",
+      "package_sha256": "1af682212b0b0da4080d655b16445f8ac98a61fcbc4bdc083113cec49dee6ec2",
+      "lock_sha256": "27dc9015cdc59432a80a90e01f64cb1ca12fa0f5c7b759cd687d365e8867e610",
+      "image_id": "sha256:537e09604d7b1d5a72847b84484a7a4171e5f762c0487eaa3debc7691e976063"
+    },
+    {
+      "path": "/opt/purama/apps/midas/staging/releases/65038e283d9c29f4255b8c9775a857f7a5f67375/packages/purama-antifraud/node_modules",
+      "package_sha256": "3037c5c0cc8a47de801d9dc6acd4c3434f7a9c05120c100afc2b47109c3c151e",
+      "lock_sha256": "06a9c8e541f452b47899615494cd0193ce63bbb3506c231c370f3ff4166c71ab",
+      "image_id": "sha256:537e09604d7b1d5a72847b84484a7a4171e5f762c0487eaa3debc7691e976063"
+    }
+  ],
+  "archives": [
+    {
+      "path": "/tmp/midas-source-3520edb1b923113420081b6ade62148b93d7cfdc.tar",
+      "commit": "3520edb1b923113420081b6ade62148b93d7cfdc",
+      "sha256": "4102914917234a6bda0ed72d606238e127447b38557629cc67582f95271f6891",
+      "bytes": 127621120,
+      "retained_source": "/opt/purama/apps/midas/staging/releases/3520edb1b923113420081b6ade62148b93d7cfdc/source"
+    },
+    {
+      "path": "/tmp/midas-source-430f8c35bda39d50af68d60149d719f8929825e2.tar",
+      "commit": "430f8c35bda39d50af68d60149d719f8929825e2",
+      "sha256": "f84b913710081cc96317f0e043a879c13b24d0a74edf567b936876b23a710aa9",
+      "bytes": 127621120,
+      "retained_source": "/opt/purama/apps/midas/staging/releases/430f8c35bda39d50af68d60149d719f8929825e2/source"
+    }
+  ]
+}

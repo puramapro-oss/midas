@@ -1,0 +1,60 @@
+LOCAL_AUTH_BACKEND_READY
+LOCAL_AUTH_BUILD_START
+LOCAL_AUTH_BUILD_PASS
+LOCAL_AUTH_BROWSER_START Desktop Chrome
+LOCAL_AUTH_LOGIN_A_PASS Desktop Chrome
+LOCAL_AUTH_LOGIN_B_PASS Desktop Chrome
+LOCAL_SECURITY_PASS Desktop Chrome forgedBodyCase
+LOCAL_SECURITY_PASS Desktop Chrome realCloseCase
+LOCAL_SECURITY_PASS Desktop Chrome adminCase
+LOCAL_SECURITY_PASS Desktop Chrome interleavedBacktestCase
+LOCAL_SECURITY_PASS Desktop Chrome profileUnavailableCase
+LOCAL_PAPER_FAULT_PASS Desktop Chrome PM04_open_stale_quote_recovery
+LOCAL_PAPER_FAULT_PASS Desktop Chrome PM04_open_malformed_quote_recovery
+LOCAL_PAPER_FAULT_PASS Desktop Chrome PM04_open_missing_crash_history_recovery
+LOCAL_PAPER_FAULT_PASS Desktop Chrome PM04_open_401_committed_recovery
+LOCAL_PAPER_FAULT_PASS Desktop Chrome PM04_open_403_committed_recovery
+LOCAL_PAPER_FAULT_PASS Desktop Chrome PM04_open_429_committed_recovery
+LOCAL_PAPER_FAULT_PASS Desktop Chrome PM04_open_500_committed_recovery
+LOCAL_PAPER_FAULT_PASS Desktop Chrome PM04_open_timeout_committed_recovery
+LOCAL_PAPER_FAULT_PASS Desktop Chrome PM04_open_malformed_committed_recovery
+LOCAL_PAPER_FAULT_PASS Desktop Chrome PM04_close_401_committed_recovery
+LOCAL_PAPER_FAULT_PASS Desktop Chrome PM04_close_403_committed_recovery
+LOCAL_PAPER_FAULT_PASS Desktop Chrome PM04_close_429_committed_recovery
+LOCAL_PAPER_FAULT_PASS Desktop Chrome PM04_close_500_committed_recovery
+LOCAL_PAPER_FAULT_PASS Desktop Chrome PM04_close_timeout_committed_recovery
+LOCAL_PAPER_FAULT_PASS Desktop Chrome PM04_close_malformed_committed_recovery
+LOCAL_PAPER_FAULT_PASS Desktop Chrome PM04_open_429_retry_after_date
+LOCAL_PAPER_FAULT_PASS Desktop Chrome PM04_open_429_retry_after_overflow
+LOCAL_PAPER_FAULT_PASS Desktop Chrome PM04_open_429_retry_after_invalid
+LOCAL_PAPER_FAULT_PASS Desktop Chrome PM05_open_switch_to_b_late_post
+LOCAL_PM05_WAIT_REAL_EXPIRY Desktop Chrome PM05_open_expire_without_refresh_late_post 121
+LOCAL_PAPER_FAULT_PASS Desktop Chrome PM05_open_expire_without_refresh_late_post
+LOCAL_PAPER_FAULT_PASS Desktop Chrome PM05_close_switch_to_b_late_post
+LOCAL_PM05_WAIT_REAL_EXPIRY Desktop Chrome PM05_close_expire_without_refresh_late_post 121
+LOCAL_PAPER_FAULT_PASS Desktop Chrome PM05_close_expire_without_refresh_late_post
+LOCAL_PAPER_FAULT_PASS Desktop Chrome SEC_P4_http_open_audit_rollback
+LOCAL_PAPER_FAULT_PASS Desktop Chrome SEC_P4_http_open_receipt_rollback
+LOCAL_PAPER_FAULT_PASS Desktop Chrome SEC_P4_http_close_audit_rollback
+LOCAL_AUTH_BROWSER_START iPhone 14
+LOCAL_AUTH_LOGIN_A_PASS iPhone 14
+LOCAL_AUTH_LOGIN_B_PASS iPhone 14
+LOCAL_SECURITY_PASS iPhone 14 forgedBodyCase
+LOCAL_SECURITY_PASS iPhone 14 realCloseCase
+LOCAL_SECURITY_PASS iPhone 14 adminCase
+LOCAL_SECURITY_PASS iPhone 14 interleavedBacktestCase
+LOCAL_SECURITY_PASS iPhone 14 profileUnavailableCase
+LOCAL_PAPER_FAULT_PASS iPhone 14 PM04_open_stale_quote_recovery
+LOCAL_PAPER_FAULT_PASS iPhone 14 PM04_open_malformed_quote_recovery
+expect(page).toHaveURL(expected) failed
+
+Expected: "https://127.0.0.1:4612/dashboard/paper"
+Received: "https://127.0.0.1:4612/login?next=/dashboard/paper"
+Timeout:  30000ms
+
+Call log:
+  - Expect "to.have.url" with timeout 30000ms
+    63 × locator resolved to <html lang="fr" dir="ltr" class="Zjos3W_variable MobyDa_variable ubJTZW_variable dark h-full antialiased">…</html>
+       - unexpected value "https://127.0.0.1:4612/login?next=/dashboard/paper"
+
+{"passed":false,"report":"/work/tmp/midas-auth-local-nJCIbW/report.json","log":"/work/tmp/midas-auth-local-nJCIbW/next.log"}

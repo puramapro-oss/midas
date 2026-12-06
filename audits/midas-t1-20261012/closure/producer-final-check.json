@@ -1,0 +1,69 @@
+{
+  "at": "2026-10-12T15:03:31.064Z",
+  "rows": [
+    {
+      "role": "T2",
+      "head": "e4b24a1cf66a5a759ab6f9bbc361c1b67a8d86e7",
+      "headUnchanged": true,
+      "statusUnchanged": true,
+      "diffUnchanged": true,
+      "indexUnchanged": true,
+      "handoffUnchanged": true
+    },
+    {
+      "role": "T3",
+      "head": "9b2220591a67b30aebf5dd8df01cef9b1123fed6",
+      "headUnchanged": true,
+      "statusUnchanged": true,
+      "diffUnchanged": true,
+      "indexUnchanged": true,
+      "handoffUnchanged": true
+    },
+    {
+      "role": "T4",
+      "head": "fee8c02f6f265bea819c5b1cd5a96ba02ba47f56",
+      "headUnchanged": true,
+      "statusUnchanged": true,
+      "diffUnchanged": true,
+      "indexUnchanged": true,
+      "handoffUnchanged": true
+    },
+    {
+      "role": "T5",
+      "head": "21848e540e29f273cd2ad61221b2cbb7f3de40cd",
+      "headUnchanged": true,
+      "statusUnchanged": true,
+      "diffUnchanged": true,
+      "indexUnchanged": true,
+      "handoffUnchanged": true
+    },
+    {
+      "role": "T6",
+      "head": "9cf7b1d5c349b2d8b1dc2da6463c01bdb217bded",
+      "headUnchanged": true,
+      "statusUnchanged": true,
+      "diffUnchanged": true,
+      "indexUnchanged": true,
+      "handoffUnchanged": true
+    },
+    {
+      "role": "T7",
+      "head": "4a2b59bc14a658a45f7dec9cae6077ebdae56e4c",
+      "headUnchanged": true,
+      "statusUnchanged": true,
+      "diffUnchanged": true,
+      "indexUnchanged": true,
+      "handoffUnchanged": true
+    },
+    {
+      "role": "T8",
+      "head": "90ee0beeed1f0cafe039e23ad7dfffb1e5898714",
+      "headUnchanged": true,
+      "statusUnchanged": true,
+      "diffUnchanged": true,
+      "indexUnchanged": true,
+      "handoffUnchanged": true
+    }
+  ],
+  "mismatches": []
+}

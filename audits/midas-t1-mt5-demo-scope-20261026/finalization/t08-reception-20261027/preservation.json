@@ -1,0 +1,62 @@
+{
+  "checked_at": "2026-10-27T10:39:09.176812+00:00",
+  "foreign_tracked_wip": {
+    "audits/midas-t09-clients-security-20261025/SHA256SUMS.json": {
+      "before": "fe1876a8014043befe00f439376c85f8d6dc6fab54ed6bbb439c18154f04e3e2",
+      "after": "fe1876a8014043befe00f439376c85f8d6dc6fab54ed6bbb439c18154f04e3e2",
+      "unchanged": true
+    },
+    "audits/midas-t09-clients-security-20261025/local-browser.mjs": {
+      "before": "df0634339264483cb01eb7bda6319ab67e0d9e61107a0a3522395443a8cd7219",
+      "after": "df0634339264483cb01eb7bda6319ab67e0d9e61107a0a3522395443a8cd7219",
+      "unchanged": true
+    },
+    "audits/midas-t1-blocker-resolution-20261020/SHA256SUMS.json": {
+      "before": "0038b0e10e1ead5686e3894a82b9e79bc20bb7a6b7548942e6dced4802d53b9c",
+      "after": "0038b0e10e1ead5686e3894a82b9e79bc20bb7a6b7548942e6dced4802d53b9c",
+      "unchanged": true
+    },
+    "audits/midas-t1-blocker-resolution-20261020/execution/sql-qualification-green-v1.mjs": {
+      "before": "ece7cf401dad7cb3d50058ea2107595eb35a4d50eed670ca0e87ef4d9eb522c1",
+      "after": "ece7cf401dad7cb3d50058ea2107595eb35a4d50eed670ca0e87ef4d9eb522c1",
+      "unchanged": true
+    },
+    "audits/midas-t1-blocker-resolution-20261020/execution/sql-qualification-numeric-red.mjs": {
+      "before": "db101c7ebcb1b3753b1fa6e741cfe916f78a1b9c7b7a88390b9b6e465def1b86",
+      "after": "db101c7ebcb1b3753b1fa6e741cfe916f78a1b9c7b7a88390b9b6e465def1b86",
+      "unchanged": true
+    },
+    "audits/midas-t1-blocker-resolution-20261020/execution/sql-qualification.mjs": {
+      "before": "cd2054aa0bbf1fe80f5a6d89678507402d60252278c5d2b2a02f5689c19e3c03",
+      "after": "cd2054aa0bbf1fe80f5a6d89678507402d60252278c5d2b2a02f5689c19e3c03",
+      "unchanged": true
+    }
+  },
+  "source_from_ce8939e_unchanged": true,
+  "current_source_delta": [
+    "src/components/ai/MidasModesPanel.test.tsx"
+  ],
+  "migration": {
+    "path": "supabase/migrations/20261026210000_demo_account_isolation.sql",
+    "sha256": "22c99a6689ec839758aeca93b6036f26fc78fd172d3cf35d61d17455551504a4"
+  },
+  "momentum_unchanged": {
+    "src/lib/agents/technical-agent-scorers-momentum-advanced.test.ts": "c1de12844a6851e8434cace946da2b04cd17c4904254953c545f4e05a84f22b8",
+    "src/lib/agents/technical-agent-scorers-momentum-advanced.ts": "d2443c3e71d9e8b1c2c638b5d0070dae44e49e80824600a7ef21b81a6adee34b",
+    "src/lib/agents/technical-agent-scorers-momentum-oscillators.test.ts": "203b230c43557155c68178bddd0cfc01a25ea92e50ed29389763e1f2651aee5a",
+    "src/lib/agents/technical-agent-scorers-momentum-oscillators.ts": "2a63bc7e6f80d8dd0abb4a2c0d6477ce213259534aae7125ac187f7bf8bf9c1b",
+    "src/lib/analysis/indicators/momentum.ts": "5e14ae32b53eefafa17b010ae4b56aa1fcf00992e59d0840ca33f586f0bff0ee",
+    "src/lib/analysis/momentum-radar/contracts.ts": "9386c9cce2549384b74b84e8bb360a2e1d187527423e93cd26a1892f4cde556b",
+    "src/lib/analysis/momentum-radar/index.ts": "647d534a4990b2aafbd503dbd76bda23080117ed6e68769eb9e14ec5f2f5687b",
+    "src/lib/analysis/momentum-radar/ranking.test.ts": "8f96a3a4a6dd3e97a28131b595a4be7ff1b3d28cd8cff424b1b3384189cecaf3",
+    "src/lib/analysis/momentum-radar/ranking.ts": "9fb7ec45282e9edd1e0aa2a5d8a2f821204c6204d9b379f5ac30378ce8b657b6",
+    "src/lib/analysis/momentum-radar/service.test.ts": "ed8227d3dcc395025f9c974c7e0316f4e8b2db6d5525059bad4ef22687252377",
+    "src/lib/analysis/momentum-radar/service.ts": "e95a9ffa835d78c1a502f58fd8c39d09e0a61f665efe7700638b5484b12a98f0",
+    "src/lib/trading/strategies/momentum.ts": "59956a8d81b5112d8686ba582cbf56b5f01dc07f96f8f2f348083aa5b929caad"
+  },
+  "build_reused": {
+    "from_commit": "ce8939ed5e9d3425b142cf6076ff8e34b5c73e2b",
+    "receipt": "finalization/followup/unblocking/verification.json",
+    "reason": "Only audit/docs and panel test delta; application, dependency and migration bytes unchanged. No claim of a newly built deployment image."
+  }
+}

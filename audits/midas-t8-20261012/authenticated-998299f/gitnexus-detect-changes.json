@@ -1,0 +1,22 @@
+{
+  "at": "2026-10-13T20:29:08.307410+00:00",
+  "command": [
+    "/opt/homebrew/bin/node",
+    "/Users/matissdornier/.npm/_npx/e46929201c1128dd/node_modules/gitnexus/dist/cli/index.js",
+    "detect-changes",
+    "--scope",
+    "staged",
+    "--repo",
+    "midas-t8-qa-20261012"
+  ],
+  "environment": {
+    "PATH": "/opt/homebrew/bin:/usr/bin:/bin",
+    "GITNEXUS_HOME": "/private/tmp/midas-t1-node24-20261012.NRxe8k/gitnexus-home",
+    "GITNEXUS_STORAGE_ROOT": "/private/tmp/midas-t1-node24-20261012.NRxe8k/gitnexus-indexes"
+  },
+  "exitCode": 1,
+  "stdout": "",
+  "stderr": "\n  GitNexus Detect Changes (1.6.12)\nfile:///Users/matissdornier/.npm/_npx/e46929201c1128dd/node_modules/gitnexus/dist/mcp/local/local-backend.js:1435\n            throw new Error(`Repository \"${repoParam}\" not found. Available: ${labels.join(', ')}`);\n                  ^\n\nError: Repository \"midas-t8-qa-20261012\" not found. Available: midas-t1-20261012\n    at LocalBackend.selectToolRepository (file:///Users/matissdornier/.npm/_npx/e46929201c1128dd/node_modules/gitnexus/dist/mcp/local/local-backend.js:1435:19)\n    at async LocalBackend.callTool (file:///Users/matissdornier/.npm/_npx/e46929201c1128dd/node_modules/gitnexus/dist/mcp/local/local-backend.js:2075:22)\n    at async detectChangesCommand (file:///Users/matissdornier/.npm/_npx/e46929201c1128dd/node_modules/gitnexus/dist/cli/tool.js:293:20)\n    at async Command.<anonymous> (file:///Users/matissdornier/.npm/_npx/e46929201c1128dd/node_modules/gitnexus/dist/cli/lazy-action.js:33:9)\n\nNode.js v26.0.0\n",
+  "result": "NOT_CERTIFIED_MISSING_OWN_INDEX",
+  "manualBoundary": "Only BATON/task_plan and audit T8; no product/shared config mutation. No T1 index borrowed."
+}

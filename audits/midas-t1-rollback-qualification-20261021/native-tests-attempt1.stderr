@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "<stdin>", line 72, in <module>
+  File "<stdin>", line 32, in crash
+  File "<stdin>", line 12, in command
+RuntimeError: pg_ctl: could not start server
+Examine the log output.

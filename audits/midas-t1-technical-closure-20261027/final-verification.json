@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "checked_at": "2026-10-27T21:50:06.615773+00:00",
+  "command": "python3 -B audits/midas-t1-technical-closure-20261027/verify-evidence.py",
+  "cwd": "/Users/matissdornier/purama/midas/.worktrees/midas-t01-integrated-20261025-r2",
+  "checks": {
+    "python": 34,
+    "javascript": 11,
+    "json": 62,
+    "files_scanned": 138
+  },
+  "foreign_wip_hashes_unchanged": 6,
+  "scan_scope": "This dossier only; JWT/private-key signatures, not a full secret audit",
+  "product_tests_executed_by_this_verifier": false,
+  "targeted_gate_receipt": "login-node24-gates.json"
+}

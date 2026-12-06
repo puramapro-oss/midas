@@ -1,0 +1,318 @@
+TAP version 13
+# Subtest: paper operation needs no exchange account and records an atomic audited receipt
+ok 1 - paper operation needs no exchange account and records an atomic audited receipt
+  ---
+  duration_ms: 658.697208
+  type: 'test'
+  ...
+# Subtest: retry after a lost response returns exactly the original receipt even after quota exhaustion
+ok 2 - retry after a lost response returns exactly the original receipt even after quota exhaustion
+  ---
+  duration_ms: 2.911583
+  type: 'test'
+  ...
+# Subtest: a reused identifier cannot change the request or expose another account receipt
+ok 3 - a reused identifier cannot change the request or expose another account receipt
+  ---
+  duration_ms: 4.151833
+  type: 'test'
+  ...
+# Subtest: an audit insert failure rolls back both the trade and execution ledger
+ok 4 - an audit insert failure rolls back both the trade and execution ledger
+  ---
+  duration_ms: 2.47375
+  type: 'test'
+  ...
+# Subtest: parallel submissions on this embedded engine preserve one receipt per operation
+ok 5 - parallel submissions on this embedded engine preserve one receipt per operation
+  ---
+  duration_ms: 6.711375
+  type: 'test'
+  ...
+# Subtest: receipt insertion failure rolls back the operation, audit and account counter
+ok 6 - receipt insertion failure rolls back the operation, audit and account counter
+  ---
+  duration_ms: 3.34075
+  type: 'test'
+  ...
+# Subtest: distinct operations cannot exceed the atomic daily quota
+ok 7 - distinct operations cannot exceed the atomic daily quota
+  ---
+  duration_ms: 1.974792
+  type: 'test'
+  ...
+# Subtest: the quote override cannot exceed risk limits and invalid prices do not persist
+ok 8 - the quote override cannot exceed risk limits and invalid prices do not persist
+  ---
+  duration_ms: 1.445208
+  type: 'test'
+  ...
+# Subtest: untrusted database roles cannot call the service-only execution function
+ok 9 - untrusted database roles cannot call the service-only execution function
+  ---
+  duration_ms: 1.338375
+  type: 'test'
+  ...
+# Subtest: the migration can be reapplied without losing stored receipts
+ok 10 - the migration can be reapplied without losing stored receipts
+  ---
+  duration_ms: 5.054917
+  type: 'test'
+  ...
+# Subtest: recorded closing fees reduce available paper capital
+ok 11 - recorded closing fees reduce available paper capital
+  ---
+  duration_ms: 4.427
+  type: 'test'
+  ...
+# Subtest: closing is atomic, includes both fees and replays without a second closing fee
+ok 12 - closing is atomic, includes both fees and replays without a second closing fee
+  ---
+  duration_ms: 4.710833
+  type: 'test'
+  ...
+# Subtest: a failed close audit rolls back the close and its fees
+ok 13 - a failed close audit rolls back the close and its fees
+  ---
+  duration_ms: 2.788958
+  type: 'test'
+  ...
+# Subtest: a stop crossed by a price gap closes at the observed price, not a fictitious stop fill
+ok 14 - a stop crossed by a price gap closes at the observed price, not a fictitious stop fill
+  ---
+  duration_ms: 2.234667
+  type: 'test'
+  ...
+# Subtest: stale, future, negative and foreign observations cannot mutate a position
+ok 15 - stale, future, negative and foreign observations cannot mutate a position
+  ---
+  duration_ms: 3.068583
+  type: 'test'
+  ...
+# Subtest: reordered prices cannot lower a trailing stop or repeat an audited action
+ok 16 - reordered prices cannot lower a trailing stop or repeat an audited action
+  ---
+  duration_ms: 3.402875
+  type: 'test'
+  ...
+# Subtest: live positions and untrusted roles cannot use paper observation persistence
+ok 17 - live positions and untrusted roles cannot use paper observation persistence
+  ---
+  duration_ms: 2.237584
+  type: 'test'
+  ...
+# Subtest: buy and sell slippage and rounded fees are calculated by the real SQL
+ok 18 - buy and sell slippage and rounded fees are calculated by the real SQL
+  ---
+  duration_ms: 3.740667
+  type: 'test'
+  ...
+# Subtest: sell stop gaps and both take-profit directions use the observation, never a fictitious level fill
+ok 19 - sell stop gaps and both take-profit directions use the observation, never a fictitious level fill
+  ---
+  duration_ms: 4.721083
+  type: 'test'
+  ...
+# Subtest: exact USDT, finite amounts and storage minimums fail atomically
+ok 20 - exact USDT, finite amounts and storage minimums fail atomically
+  ---
+  duration_ms: 4.970375
+  type: 'test'
+  ...
+# Subtest: missing settings, stale decisions and the global halt fail closed at admission
+ok 21 - missing settings, stale decisions and the global halt fail closed at admission
+  ---
+  duration_ms: 2.471042
+  type: 'test'
+  ...
+# Subtest: gross and net historical representations consume the same realized loss budgets once
+ok 22 - gross and net historical representations consume the same realized loss budgets once
+  ---
+  duration_ms: 7.279584
+  type: 'test'
+  ...
+# Subtest: three recent net losses activate cooldown; expiry permits a new operation
+ok 23 - three recent net losses activate cooldown; expiry permits a new operation
+  ---
+  duration_ms: 2.716708
+  type: 'test'
+  ...
+# Subtest: unknown PNL provenance and incoherent history block a new admission
+ok 24 - unknown PNL provenance and incoherent history block a new admission
+  ---
+  duration_ms: 7.835542
+  type: 'test'
+  ...
+# Subtest: pair exposure, total exposure and plan caps are checked inside the transaction
+ok 25 - pair exposure, total exposure and plan caps are checked inside the transaction
+  ---
+  duration_ms: 4.114875
+  type: 'test'
+  ...
+# Subtest: ordinary observations are audited and roll back their price on audit failure
+ok 26 - ordinary observations are audited and roll back their price on audit failure
+  ---
+  duration_ms: 3.283625
+  type: 'test'
+  ...
+# Subtest: same-time conflicting observations and inconsistent closed history never return success
+ok 27 - same-time conflicting observations and inconsistent closed history never return success
+  ---
+  duration_ms: 2.774625
+  type: 'test'
+  ...
+# Subtest: the service-only legacy admission function is revoked after all three migrations
+ok 28 - the service-only legacy admission function is revoked after all three migrations
+  ---
+  duration_ms: 0.402542
+  type: 'test'
+  ...
+# Subtest: real RLS policies isolate accounts and block direct writes, role and quota escalation
+ok 29 - real RLS policies isolate accounts and block direct writes, role and quota escalation
+  ---
+  duration_ms: 5.229708
+  type: 'test'
+  ...
+# (node:87422) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:87422) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+# (node:87422) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/src/lib/trading/trade-executor.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/package.json.
+# Subtest: actual executor recovers a committed receipt before re-running changing risk checks
+ok 30 - actual executor recovers a committed receipt before re-running changing risk checks
+  ---
+  duration_ms: 0.826
+  type: 'test'
+  ...
+# Subtest: unavailable receipt lookup never starts a second execution
+ok 31 - unavailable receipt lookup never starts a second execution
+  ---
+  duration_ms: 0.068708
+  type: 'test'
+  ...
+# Subtest: a blocked simulation never reaches atomic persistence
+ok 32 - a blocked simulation never reaches atomic persistence
+  ---
+  duration_ms: 0.653792
+  type: 'test'
+  ...
+# Subtest: an invalid operation identifier fails before service-role access
+ok 33 - an invalid operation identifier fails before service-role access
+  ---
+  duration_ms: 0.05275
+  type: 'test'
+  ...
+# Subtest: uppercase UUIDs reconcile the same canonical operation without a second execution
+ok 34 - uppercase UUIDs reconcile the same canonical operation without a second execution
+  ---
+  duration_ms: 0.111417
+  type: 'test'
+  ...
+# (node:87423) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:87423) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+# (node:87423) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/src/lib/trading/trade-monitor.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/package.json.
+# Subtest: the actual monitor uses fresh market data instead of the stored price
+ok 35 - the actual monitor uses fresh market data instead of the stored price
+  ---
+  duration_ms: 1.712708
+  type: 'test'
+  ...
+# Subtest: missing or stale observations never write or announce successful actions
+ok 36 - missing or stale observations never write or announce successful actions
+  ---
+  duration_ms: 0.266542
+  type: 'test'
+  ...
+# Subtest: a persistence error is reported and never counted as an action taken
+ok 37 - a persistence error is reported and never counted as an action taken
+  ---
+  duration_ms: 0.128459
+  type: 'test'
+  ...
+# Subtest: the paper observation wrapper recovers a close committed before connection loss
+ok 38 - the paper observation wrapper recovers a close committed before connection loss
+  ---
+  duration_ms: 0.255084
+  type: 'test'
+  ...
+# Subtest: a cross-account receipt or position is rejected
+ok 39 - a cross-account receipt or position is rejected
+  ---
+  duration_ms: 0.178333
+  type: 'test'
+  ...
+# Subtest: the scheduled monitoring path uses the same atomic close and reports persistence failures
+ok 40 - the scheduled monitoring path uses the same atomic close and reports persistence failures
+  ---
+  duration_ms: 0.211792
+  type: 'test'
+  ...
+# Subtest: the scheduled monitoring path rejects truncated inventories and live rows
+ok 41 - the scheduled monitoring path rejects truncated inventories and live rows
+  ---
+  duration_ms: 0.116916
+  type: 'test'
+  ...
+# (node:87424) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:87424) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+# (node:87424) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/src/lib/trading/pre-trade-simulation.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/package.json.
+# Subtest: actual simulation uses paper capital and works without an exchange account
+ok 42 - actual simulation uses paper capital and works without an exchange account
+  ---
+  duration_ms: 1.672084
+  type: 'test'
+  ...
+# Subtest: an oversized quote override cannot bypass the original percentage risk check
+ok 43 - an oversized quote override cannot bypass the original percentage risk check
+  ---
+  duration_ms: 0.192625
+  type: 'test'
+  ...
+# Subtest: stale crash data blocks the actual pre-execution path
+ok 44 - stale crash data blocks the actual pre-execution path
+  ---
+  duration_ms: 0.114958
+  type: 'test'
+  ...
+# Subtest: a database failure cannot masquerade as an empty safe account
+ok 45 - a database failure cannot masquerade as an empty safe account
+  ---
+  duration_ms: 0.110375
+  type: 'test'
+  ...
+# Subtest: invalid numeric decisions are rejected before any database reads
+ok 46 - invalid numeric decisions are rejected before any database reads
+  ---
+  duration_ms: 0.067125
+  type: 'test'
+  ...
+# Subtest: recorded fees count toward paper loss limits
+ok 47 - recorded fees count toward paper loss limits
+  ---
+  duration_ms: 0.180166
+  type: 'test'
+  ...
+# Subtest: invalid paper history is rejected instead of being treated as zero profit
+ok 48 - invalid paper history is rejected instead of being treated as zero profit
+  ---
+  duration_ms: 0.309292
+  type: 'test'
+  ...
+1..48
+# tests 48
+# suites 0
+# pass 48
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1053.859084
+
+STDERR

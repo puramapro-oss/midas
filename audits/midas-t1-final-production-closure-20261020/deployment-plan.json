@@ -1,0 +1,51 @@
+{
+  "status": "BLOCKED_NOT_EXECUTED",
+  "candidate": null,
+  "reason_candidate_unset": "T04 final release, T02/T09 and T08 contracts, and infrastructure preconditions are not all available for owner-safe integration",
+  "image_digest": null,
+  "window_utc": null,
+  "services": [
+    "app",
+    "watchdog",
+    "live-worker",
+    "analysis-worker"
+  ],
+  "migration": {
+    "path": "supabase/migrations/20261020190000_live_execution_identity_guards.sql",
+    "sha256": "539361fb69bd22ac81a8d91a59c3fe61661fda5beaf5ccd014c85e17277fadf1",
+    "transactional": true,
+    "executed": false
+  },
+  "preconditions": [
+    "all selected owner commits explicitly released",
+    "final integrated SHA passes affected tests, repository tests, typecheck, product lint and production build",
+    "exact image built and digest frozen",
+    "OVH free space at least 8589934592 bytes plus agreed runtime margin",
+    "native PostgreSQL crash WAL and multi-session gate passes",
+    "fresh encrypted backup and offsite recovery verified",
+    "fresh FINAL16 ACK names UTC start and end, SHA, digest, four services and migration",
+    "no conflicting lock or maintenance"
+  ],
+  "rollback": {
+    "target": "f630067fcbf7a4e51aa8a111da992094e26216e5",
+    "image_digest": "sha256:a348a758059fd5825c6bc58ca87981372a515cd29b74afb04ceb710f0c1ca91f",
+    "services": [
+      "app",
+      "watchdog",
+      "live-worker",
+      "analysis-worker"
+    ],
+    "keep_restrictive_migrations": true,
+    "keep_current_vault_and_protections": true,
+    "restore_financial_dump": false,
+    "executed": false
+  },
+  "forbidden": [
+    "real or demo financial orders",
+    "consent approval",
+    "secret access or rotation",
+    "financial limit or protection changes",
+    "other services applications DNS or Vercel",
+    "shared deployment without FINAL16 approval"
+  ]
+}

@@ -1,0 +1,37 @@
+/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node --experimental-strip-types --test src/lib/trading/recorded-routes.test.ts src/lib/trading/recorded-crons.test.ts src/lib/trading/backtest-api.test.ts
+(node:42672) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/src/lib/trading/backtest-api.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ actual backtest API runs the engine and returns complete net equity with simulated fees (107.414542ms)
+✔ delivered T5 history, route, engine and client reconcile; failed provider page gives no result (77.072834ms)
+✔ actual backtest API discards incomplete/gapped/failed data and retains access errors (208.21775ms)
+✔ backtest client accepts unchanged net totals and refuses stale/partial/corrupted replies (17.772541ms)
+(node:42673) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/src/lib/trading/recorded-crons.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ weekly PDF cron refuses incomplete recipients before producing or sending a report (223.622208ms)
+✔ weekly PDF cron does not count failed history or delivery as success (49.213375ms)
+✔ weekly PDF cron produces a real PDF and escapes HTML with delivery stubbed (18.373833ms)
+✔ weekly backtest cron explicitly labels its 100-row sample of 120 signals as inventory (6.650875ms)
+✔ weekly inventory cron refuses failed, partial or unpersisted reads (16.979625ms)
+(node:42674) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/src/lib/trading/recorded-routes.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ actual GET paper handler: 120 positions, 10 displayed, gross1200 fees240 net960 (94.10475ms)
+✔ actual paper/CSV/JSON handlers never return valid totals for failed, partial or unknown-basis history (105.266833ms)
+✔ actual JSON and CSV handlers share full-history units and totals (26.585917ms)
+✔ actual paper handler returns 401 for anonymous and 400 for invalid page (27.41675ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 576.756916
+
+
+EXIT=0

@@ -1,0 +1,6 @@
+src/lib/live-execution/adapters.ts:66:    return this.reconcile(record);
+src/lib/live-execution/adapters.ts:140:    return this.reconcile(record);
+src/lib/live-execution/read-only-reconciliation.ts:40:    return { reconcile: record => adapter.reconcile(record), close: async () => { await exchange.close?.(); } };
+src/lib/live-execution/read-only-reconciliation.ts:44:  return { reconcile: record => adapter.reconcile(record) };
+src/lib/live-execution/engine.ts:83:    const result = await persistObservation(ledger, durableKey, await adapter.reconcile(record), record.intent.quantity, record);
+src/lib/live-execution/engine.ts:128:    const receipt = await input.adapter.submit(input.intent);

@@ -1,6 +1,6 @@
 // =============================================================================
 // MIDAS — Health Check CRON
-// Verifie tous les services: Binance, Claude, Stripe, Supabase, Redis
+// Verifie tous les services: Kraken public, Claude, Stripe, Supabase, Redis
 // Utilise les circuit breakers pour chaque verification
 // =============================================================================
 
@@ -8,15 +8,16 @@ import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { getCircuitBreaker, getServiceStatus } from '@/lib/circuit-breaker';
 import { redis } from '@/lib/cache/upstash';
-import { getRequiredEnvironmentErrors } from '@/lib/integrations/registry';
+import { getIntegrationConfiguration, getRequiredEnvironmentErrors } from '@/lib/integrations/registry';
 import { assertCronAuth } from '@/lib/cron-auth';
 
-type ServiceStatus = 'up' | 'down' | 'degraded';
+type ServiceStatus = 'up' | 'down' | 'degraded' | 'configured' | 'not_configured' | 'not_probed' | 'disabled';
 
 interface ServiceCheck {
   status: ServiceStatus;
   latencyMs: number;
   error?: string;
+  evidence: 'configuration_only' | 'read_only_probe' | 'none';
 }
 
 interface HealthCheckResponse {
@@ -25,9 +26,11 @@ interface HealthCheckResponse {
   services: Record<string, ServiceCheck>;
   circuitBreakers: Record<string, { state: string; failureCount: number }>;
   timestamp: string;
+  coreStatus: 'healthy' | 'degraded';
+  readiness: 'not_evaluated';
 }
 
-const BINANCE_PING_URL = 'https://api.binance.com/api/v3/ping';
+const KRAKEN_STATUS_URL = 'https://api.kraken.com/0/public/SystemStatus';
 const STRIPE_BALANCE_URL = 'https://api.stripe.com/v1/balance';
 const SERVICE_TIMEOUT_MS = 10_000;
 
@@ -49,30 +52,36 @@ async function checkService(
     return {
       status: 'up',
       latencyMs: Date.now() - start,
+      evidence: 'read_only_probe',
     };
-  } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
+  } catch {
     return {
       status: 'down',
       latencyMs: Date.now() - start,
-      error: message,
+      error: `${name}: probe failed`,
+      evidence: 'read_only_probe',
     };
   }
 }
 
 /**
- * Binance: ping l'API publique
+ * Kraken: vérifie l'état public sans authentification ni ordre.
  */
-async function checkBinance(): Promise<void> {
+async function checkKrakenPublic(): Promise<void> {
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), SERVICE_TIMEOUT_MS);
   try {
-    const response = await fetch(BINANCE_PING_URL, {
+    const response = await fetch(KRAKEN_STATUS_URL, {
+      cache: 'no-store',
       signal: controller.signal,
       headers: { Accept: 'application/json' },
     });
     if (!response.ok) {
-      throw new Error(`Binance HTTP ${response.status}`);
+      throw new Error(`Kraken HTTP ${response.status}`);
+    }
+    const body = await response.json() as { error?: unknown; result?: { status?: unknown } };
+    if (!Array.isArray(body.error) || body.error.length !== 0 || body.result?.status !== 'online') {
+      throw new Error('Kraken status unavailable');
     }
   } finally {
     clearTimeout(timeoutId);
@@ -82,12 +91,9 @@ async function checkBinance(): Promise<void> {
 /**
  * Claude/Anthropic: verifie que la cle API est configuree
  */
-async function checkClaude(): Promise<void> {
-  const apiKey = process.env.ANTHROPIC_API_KEY;
-  if (!apiKey || apiKey.length < 10) {
-    throw new Error('ANTHROPIC_API_KEY manquante ou invalide');
-  }
-  // La cle existe et a une longueur raisonnable
+function checkClaude(): ServiceCheck {
+  const configured = getIntegrationConfiguration().find(item => item.id === 'anthropic')!.configured;
+  return { status: configured ? 'not_probed' : 'not_configured', latencyMs: 0, evidence: 'configuration_only' };
 }
 
 /**
@@ -148,9 +154,13 @@ async function checkRedis(): Promise<void> {
   }
 }
 
-async function checkConfiguration(): Promise<void> {
-  const errors = getRequiredEnvironmentErrors();
-  if (errors.length > 0) throw new Error(`Variables manquantes: ${errors.join(', ')}`);
+function checkConfiguration(): ServiceCheck {
+  const errors = getRequiredEnvironmentErrors('core');
+  return {
+    status: errors.length ? 'not_configured' : 'configured', latencyMs: 0,
+    evidence: 'configuration_only',
+    ...(errors.length ? { error: `Variables manquantes: ${errors.join(', ')}` } : {}),
+  };
 }
 
 export async function GET(request: NextRequest) {
@@ -158,27 +168,30 @@ export async function GET(request: NextRequest) {
   if (unauthorized) return unauthorized;
 
   try {
-    const [configuration, binance, claude, stripe, supabase, redisCheck] = await Promise.all([
-      checkService('configuration', checkConfiguration),
-      checkService('binance', checkBinance),
-      checkService('claude', checkClaude),
-      checkService('stripe', checkStripe),
+    const [configuration, kraken, claude, stripe, supabase, redisCheck] = await Promise.all([
+      checkConfiguration(),
+      checkService('kraken-public', checkKrakenPublic),
+      checkClaude(),
+      process.env.STRIPE_SECRET_KEY?.trim()
+        ? checkService('stripe', checkStripe)
+        : { status: 'not_configured' as const, latencyMs: 0, evidence: 'none' as const },
       checkService('supabase', checkSupabase),
       checkService('redis', checkRedis),
     ]);
 
     const services: Record<string, ServiceCheck> = {
       configuration,
-      binance,
+      kraken,
+      binance: { status: 'disabled', latencyMs: 0, evidence: 'none' },
       claude,
       stripe,
       supabase,
       redis: redisCheck,
     };
 
-    const allStatuses = Object.values(services).map((s) => s.status);
+    const allStatuses = Object.entries(services).filter(([name]) => name !== 'binance').map(([, service]) => service.status);
     const allUp = allStatuses.every((s) => s === 'up');
-    const allDown = allStatuses.every((s) => s === 'down');
+    const allDown = allStatuses.every((s) => s === 'down' || s === 'not_configured');
 
     let overallStatus: HealthCheckResponse['status'];
     if (allUp) {
@@ -199,27 +212,31 @@ export async function GET(request: NextRequest) {
       };
     }
 
+    const coreDegraded = configuration.status !== 'configured' || supabase.status !== 'up' || redisCheck.status !== 'up';
+    const probedDown = [kraken, stripe, supabase, redisCheck].some((service) => service.status === 'down');
     const response: HealthCheckResponse = {
-      success: true,
+      success: overallStatus === 'healthy',
       status: overallStatus,
       services,
       circuitBreakers,
       timestamp: new Date().toISOString(),
+      coreStatus: coreDegraded ? 'degraded' : 'healthy',
+      readiness: 'not_evaluated',
     };
 
     return NextResponse.json(response, {
-      status: overallStatus === 'unhealthy' ? 503 : 200,
+      status: coreDegraded || probedDown ? 503 : 200,
+      headers: { 'Cache-Control': 'private, no-store' },
     });
-  } catch (error) {
-    const message = error instanceof Error ? error.message : 'Erreur interne';
+  } catch {
     return NextResponse.json(
       {
         success: false,
         status: 'unhealthy',
-        error: message,
+        error: 'Health check unavailable',
         timestamp: new Date().toISOString(),
       },
-      { status: 500 }
+      { status: 500, headers: { 'Cache-Control': 'no-store' } }
     );
   }
 }

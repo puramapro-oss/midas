@@ -3,16 +3,25 @@ import { createClient } from '@supabase/supabase-js';
 import { type NextRequest } from 'next/server';
 import { assertCronAuth } from '@/lib/cron-auth';
 
-const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.SUPABASE_SERVICE_ROLE_KEY!,
-  { db: { schema: 'midas' } }
-);
+function getServiceClient() {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
+  if (!url || !key) return null;
+  return createClient(url, key, {
+    db: { schema: 'midas' },
+    auth: { autoRefreshToken: false, persistSession: false },
+  });
+}
 
 export async function GET(request: Request) {
   // Verify cron secret (Vercel sends this header)
   const unauthorized = assertCronAuth(request as unknown as NextRequest);
   if (unauthorized) return unauthorized;
+
+  const supabase = getServiceClient();
+  if (!supabase) {
+    return NextResponse.json({ error: 'service unavailable' }, { status: 503 });
+  }
 
   try {
     // 1. Close active weekly contest

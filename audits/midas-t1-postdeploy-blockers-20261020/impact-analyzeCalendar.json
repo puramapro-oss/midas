@@ -1,0 +1,177 @@
+{
+  "status": "ambiguous",
+  "message": "Found 14 symbols matching 'analyzeCalendar' (showing 6 of 14). Blast radius differs per candidate (max 8 impacted at risk UNKNOWN; LOW among the candidates that resolved, and at least one could not be walked). Disambiguate with target_uid (or file_path/kind) for a single authoritative result.",
+  "target": {
+    "name": "analyzeCalendar"
+  },
+  "direction": "upstream",
+  "totalCandidates": 14,
+  "candidatesTruncated": true,
+  "impactedCount": null,
+  "risk": "UNKNOWN",
+  "maxImpactedCount": 8,
+  "maxRisk": "UNKNOWN",
+  "knownMaxRisk": "LOW",
+  "candidates": [
+    {
+      "uid": "Function:src/lib/agents/calendar-agent.ts:analyzeCalendar",
+      "name": "analyzeCalendar",
+      "kind": "Function",
+      "filePath": "src/lib/agents/calendar-agent.ts",
+      "line": 50,
+      "score": 0.56,
+      "impactedCount": 8,
+      "risk": "LOW",
+      "riskSharedAxes": "LOW",
+      "riskScale": {
+        "comparableAcrossKinds": false,
+        "unusedAxes": [
+          {
+            "axis": "processes",
+            "reason": "enrichment-skipped"
+          },
+          {
+            "axis": "modules",
+            "reason": "enrichment-skipped"
+          }
+        ]
+      },
+      "direct": 3
+    },
+    {
+      "uid": "Function:src/lib/ai/coordinator-d2a-guard.test.ts:fn@177:59.analyzeCalendar@188:20",
+      "name": "analyzeCalendar",
+      "kind": "Function",
+      "filePath": "src/lib/ai/coordinator-d2a-guard.test.ts",
+      "line": 189,
+      "score": 0.56,
+      "impactedCount": 0,
+      "risk": "UNKNOWN",
+      "riskSharedAxes": "UNKNOWN",
+      "riskScale": {
+        "comparableAcrossKinds": false,
+        "unusedAxes": [
+          {
+            "axis": "processes",
+            "reason": "enrichment-skipped"
+          },
+          {
+            "axis": "modules",
+            "reason": "enrichment-skipped"
+          }
+        ]
+      },
+      "direct": 0,
+      "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe."
+    },
+    {
+      "uid": "Function:src/lib/ai/coordinator-d2a-guard.test.ts:fn@254:53.analyzeCalendar@265:20",
+      "name": "analyzeCalendar",
+      "kind": "Function",
+      "filePath": "src/lib/ai/coordinator-d2a-guard.test.ts",
+      "line": 266,
+      "score": 0.56,
+      "impactedCount": 0,
+      "risk": "UNKNOWN",
+      "riskSharedAxes": "UNKNOWN",
+      "riskScale": {
+        "comparableAcrossKinds": false,
+        "unusedAxes": [
+          {
+            "axis": "processes",
+            "reason": "enrichment-skipped"
+          },
+          {
+            "axis": "modules",
+            "reason": "enrichment-skipped"
+          }
+        ]
+      },
+      "direct": 0,
+      "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe."
+    },
+    {
+      "uid": "Function:src/lib/ai/coordinator-d2a-guard.test.ts:fn@54:95.analyzeCalendar@73:6",
+      "name": "analyzeCalendar",
+      "kind": "Function",
+      "filePath": "src/lib/ai/coordinator-d2a-guard.test.ts",
+      "line": 74,
+      "score": 0.56,
+      "impactedCount": 0,
+      "risk": "UNKNOWN",
+      "riskSharedAxes": "UNKNOWN",
+      "riskScale": {
+        "comparableAcrossKinds": false,
+        "unusedAxes": [
+          {
+            "axis": "processes",
+            "reason": "enrichment-skipped"
+          },
+          {
+            "axis": "modules",
+            "reason": "enrichment-skipped"
+          }
+        ]
+      },
+      "direct": 0,
+      "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe."
+    },
+    {
+      "uid": "Function:src/lib/ai/coordinator-claude-fallback.test.ts:fn@122:73.analyzeCalendar@133:20",
+      "name": "analyzeCalendar",
+      "kind": "Function",
+      "filePath": "src/lib/ai/coordinator-claude-fallback.test.ts",
+      "line": 134,
+      "score": 0.56,
+      "impactedCount": 0,
+      "risk": "UNKNOWN",
+      "riskSharedAxes": "UNKNOWN",
+      "riskScale": {
+        "comparableAcrossKinds": false,
+        "unusedAxes": [
+          {
+            "axis": "processes",
+            "reason": "enrichment-skipped"
+          },
+          {
+            "axis": "modules",
+            "reason": "enrichment-skipped"
+          }
+        ]
+      },
+      "direct": 0,
+      "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe."
+    },
+    {
+      "uid": "Function:src/lib/ai/coordinator-claude-fallback.test.ts:fn@54:58.analyzeCalendar@65:20",
+      "name": "analyzeCalendar",
+      "kind": "Function",
+      "filePath": "src/lib/ai/coordinator-claude-fallback.test.ts",
+      "line": 66,
+      "score": 0.56,
+      "impactedCount": 0,
+      "risk": "UNKNOWN",
+      "riskSharedAxes": "UNKNOWN",
+      "riskScale": {
+        "comparableAcrossKinds": false,
+        "unusedAxes": [
+          {
+            "axis": "processes",
+            "reason": "enrichment-skipped"
+          },
+          {
+            "axis": "modules",
+            "reason": "enrichment-skipped"
+          }
+        ]
+      },
+      "direct": 0,
+      "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe."
+    }
+  ],
+  "staleness": {
+    "status": "behind",
+    "commitsBehind": 5,
+    "hint": "⚠️ Index is 5 commits behind HEAD. Run analyze tool to update."
+  }
+}

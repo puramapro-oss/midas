@@ -50,7 +50,7 @@ test.describe('P4 — FAQ Page', () => {
 });
 
 test.describe('P4 — API Routes', () => {
-  test('POST /api/contact with valid data returns success', async ({ request }) => {
+  test('POST /api/contact fails closed when the isolated rate limiter is unavailable', async ({ request }) => {
     const res = await request.post('/api/contact', {
       data: {
         name: 'Test User',
@@ -59,50 +59,34 @@ test.describe('P4 — API Routes', () => {
         message: 'Ceci est un message de test.',
       },
     });
-    const ct = res.headers()['content-type'] ?? '';
-    if (ct.includes('application/json')) {
-      const body = await res.json();
-      // Either success or DB error (table might not exist in test env)
-      expect(body.success || body.error).toBeTruthy();
-    }
+    expect(res.status()).toBe(429);
+    expect(await res.json()).toEqual({ error: 'Trop de messages envoyés, réessaie plus tard.' });
   });
 
-  test('POST /api/contact with invalid data returns 400', async ({ request }) => {
+  test('POST /api/contact rejects before validation when the isolated rate limiter is unavailable', async ({ request }) => {
     const res = await request.post('/api/contact', {
       data: { name: '' },
     });
-    const ct = res.headers()['content-type'] ?? '';
-    if (ct.includes('application/json')) {
-      const body = await res.json();
-      expect(body.error).toBeTruthy();
-    }
+    expect(res.status()).toBe(429);
+    expect(await res.json()).toEqual({ error: 'Trop de messages envoyés, réessaie plus tard.' });
   });
 
-  test('GET /api/faq returns articles', async ({ request }) => {
+  test('GET /api/faq explicitly fails when the local database is unavailable', async ({ request }) => {
     const res = await request.get('/api/faq');
-    const ct = res.headers()['content-type'] ?? '';
-    if (ct.includes('application/json')) {
-      const body = await res.json();
-      expect(body.articles || body.error).toBeTruthy();
-    }
+    expect(res.status()).toBe(500);
+    expect(await res.json()).toEqual({ error: 'Impossible de charger les articles.' });
   });
 
   test('GET /api/admin/monitoring without auth returns error', async ({ request }) => {
     const res = await request.get('/api/admin/monitoring');
-    const ct = res.headers()['content-type'] ?? '';
-    if (ct.includes('application/json')) {
-      const body = await res.json();
-      expect(body.error).toBeTruthy();
-    }
+    expect(res.status()).toBe(401);
+    expect(await res.json()).toEqual({ error: 'Non autorise' });
   });
 
   test('GET /api/admin/financement without auth returns error', async ({ request }) => {
     const res = await request.get('/api/admin/financement');
-    const ct = res.headers()['content-type'] ?? '';
-    if (ct.includes('application/json')) {
-      const body = await res.json();
-      expect(body.error).toBeTruthy();
-    }
+    expect(res.status()).toBe(401);
+    expect(await res.json()).toEqual({ error: 'Non autorise' });
   });
 });
 

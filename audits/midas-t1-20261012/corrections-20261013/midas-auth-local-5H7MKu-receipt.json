@@ -1,0 +1,17 @@
+{
+  "source": "/tmp/midas-auth-local-5H7MKu",
+  "imported": {
+    "report.json": "5e3dd4fa7d1a15fbd4b4ff2b9f430c313522125fa2be1cfb5d9397b6aa8c5771",
+    "next.log": "263da32c38281115a09cb9ce8344f26631613a92e3b22590666a0e0d8954b6b1",
+    "chromium-paper-390.png": "61b9e6726575cdfe74380058f340f15e242cab4a77fd271fff368ba8ff12e307",
+    "chromium-paper.png": "42f5b9f825f67712fe18ee48ad2a40ddce499207ff1e220c23eb2b429ceac152",
+    "chromium-positive-backtest.png": "2cb85239e983e21ac53180a555691323d9d78be175dda0dadae737b5c60c07b7",
+    "webkit-paper-390.png": "97fbec4578ac5abdb7d5882c4764215d7cee51e890c9545f4a7ded1823f69a96",
+    "webkit-paper.png": "aa68df9acf7c3252f0f54d82347eb195b9a7ec4d66d9e999686fad3abd752fa0",
+    "webkit-positive-backtest.png": "8d2d538b0280d2fd61793b643e17a05d42b228640e1e516cc0c472c0722480e6"
+  },
+  "sha": "626a02c065a9d675130a9075d64363fb38e76d90",
+  "dirty": true,
+  "passed": true,
+  "provenance": "LOCAL_PRECOMMIT_CONTENT_NOT_FUTURE_SHA_EXECUTION"
+}

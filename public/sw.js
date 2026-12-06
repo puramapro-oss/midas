@@ -1,49 +1,25 @@
 /// <reference lib="webworker" />
 
-const CACHE_VERSION = 'midas-v1'
+const CACHE_VERSION = 'midas-v3'
 const STATIC_CACHE = `${CACHE_VERSION}-static`
-const TRADING_CACHE = `${CACHE_VERSION}-trading`
-const API_CACHE = `${CACHE_VERSION}-api`
-
 const STATIC_MAX_AGE = 7 * 24 * 60 * 60 * 1000 // 7 days
-const TRADING_MAX_AGE = 60 * 60 * 1000 // 1 hour
 
-// Static asset patterns (Cache First)
-const STATIC_PATTERNS = [
-  /\/_next\/static\//,
-  /\/fonts\//,
-  /\.woff2?$/,
-  /\.ttf$/,
-  /\.ico$/,
-  /\.png$/,
-  /\.jpg$/,
-  /\.jpeg$/,
-  /\.svg$/,
-  /\.webp$/,
-  /\/manifest\.json$/,
-]
-
-// Trading data endpoints (Network First with cache fallback)
-const TRADING_PATTERNS = [
-  /\/api\/signals/,
-  /\/api\/portfolio/,
-  /\/api\/market/,
-  /\/api\/prices/,
-]
-
-// General API patterns (Network First)
-const API_PATTERN = /\/api\//
+// Only build assets and the public files shipped by MIDAS can be cached.
+// A file extension is not proof that a response is public.
+const PUBLIC_ASSETS = new Set([
+  '/window.svg', '/globe.svg', '/next.svg', '/vercel.svg', '/file.svg',
+  '/favicon.ico', '/manifest.json',
+])
 
 function isStaticAsset(url) {
-  return STATIC_PATTERNS.some((pattern) => pattern.test(url))
-}
-
-function isTradingData(url) {
-  return TRADING_PATTERNS.some((pattern) => pattern.test(url))
+  const parsed = new URL(url)
+  return parsed.origin === self.location.origin && !parsed.search &&
+    (parsed.pathname.startsWith('/_next/static/') || PUBLIC_ASSETS.has(parsed.pathname))
 }
 
 function isApiRequest(url) {
-  return API_PATTERN.test(url)
+  const pathname = new URL(url).pathname
+  return pathname === '/api' || pathname.startsWith('/api/')
 }
 
 function isCacheExpired(response, maxAge) {
@@ -79,12 +55,11 @@ self.addEventListener('activate', (event) => {
     caches.keys().then((keys) =>
       Promise.all(
         keys
-          .filter((key) => key.startsWith('midas-') && key !== STATIC_CACHE && key !== TRADING_CACHE && key !== API_CACHE)
+          .filter((key) => key.startsWith('midas-') && key !== STATIC_CACHE)
           .map((key) => caches.delete(key))
       )
-    )
+    ).then(() => self.clients.claim())
   )
-  self.clients.claim()
 })
 
 // Fetch handler
@@ -96,7 +71,19 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return
 
   // Skip chrome-extension and other non-http
-  if (!url.startsWith('http')) return
+  const parsed = new URL(url)
+  if (!['http:', 'https:'].includes(parsed.protocol) || parsed.origin !== self.location.origin) return
+
+  // API data must never survive a change of account in browser storage.
+  // Check this before static assets, including API paths ending in .png.
+  if (isApiRequest(url)) {
+    event.respondWith(fetch(request, { cache: 'no-store' }).catch(() =>
+      new Response(JSON.stringify({ error: 'offline', cached: false }), {
+        status: 503, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
+      })
+    ))
+    return
+  }
 
   // Cache First — static assets
   if (isStaticAsset(url)) {
@@ -108,8 +95,8 @@ self.addEventListener('fetch', (event) => {
           }
           return fetch(request)
             .then((response) => {
-              if (response.ok) {
-                cache.put(request, addCacheTimestamp(response.clone()))
+              if (response.ok && !response.redirected && !/\b(private|no-store)\b/i.test(response.headers.get('cache-control') || '')) {
+                cache.put(request, addCacheTimestamp(response.clone())).catch(() => {})
               }
               return response
             })
@@ -120,69 +107,12 @@ self.addEventListener('fetch', (event) => {
     return
   }
 
-  // Network First — trading data
-  if (isTradingData(url)) {
-    event.respondWith(
-      caches.open(TRADING_CACHE).then((cache) =>
-        fetch(request)
-          .then((response) => {
-            if (response.ok) {
-              cache.put(request, addCacheTimestamp(response.clone()))
-            }
-            return response
-          })
-          .catch(() =>
-            cache.match(request).then((cached) => {
-              if (cached && !isCacheExpired(cached, TRADING_MAX_AGE)) {
-                return cached
-              }
-              return new Response(
-                JSON.stringify({ error: 'offline', cached: false }),
-                {
-                  status: 503,
-                  headers: { 'Content-Type': 'application/json' },
-                }
-              )
-            })
-          )
-      )
-    )
-    return
-  }
-
-  // Network First — general API
-  if (isApiRequest(url)) {
-    event.respondWith(
-      caches.open(API_CACHE).then((cache) =>
-        fetch(request)
-          .then((response) => {
-            if (response.ok) {
-              cache.put(request, addCacheTimestamp(response.clone()))
-            }
-            return response
-          })
-          .catch(() =>
-            cache.match(request).then(
-              (cached) =>
-                cached ||
-                new Response(
-                  JSON.stringify({ error: 'offline' }),
-                  {
-                    status: 503,
-                    headers: { 'Content-Type': 'application/json' },
-                  }
-                )
-            )
-          )
-      )
-    )
-    return
-  }
-
   // Navigation — network first, offline fallback
   if (request.mode === 'navigate') {
     event.respondWith(
-      fetch(request).catch(() => caches.match('/offline').then((r) => r || new Response('Offline', { status: 503 })))
+      fetch(request, { cache: 'no-store' }).catch(() =>
+        caches.open(STATIC_CACHE).then((cache) => cache.match('/offline')).then((r) => r || new Response('Offline', { status: 503 }))
+      )
     )
   }
 })

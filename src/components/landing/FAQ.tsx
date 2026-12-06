@@ -18,7 +18,7 @@ const faqItems: FAQItem[] = [
   {
     question: 'Mes fonds sont-ils en securite ?',
     answer:
-      'Absolument. MIDAS ne detient jamais vos fonds. Vos cryptomonnaies restent a tout moment sur votre exchange (Binance, Kraken, Bybit, etc.). La connexion se fait via des cles API que vous configurez vous-meme avec les permissions minimales necessaires. Pour l\'analyse seule, une cle en lecture suffit. Pour le trading automatique, vous pouvez autoriser le trading sans permission de retrait. Personne — ni MIDAS, ni notre equipe — ne peut retirer vos fonds.',
+      'Absolument. MIDAS ne detient jamais vos fonds. Ils restent chez Kraken ou Vantage. Les acces doivent avoir les permissions minimales et aucune permission de retrait.',
   },
   {
     question: 'MIDAS peut-il retirer mes cryptos ?',
@@ -33,7 +33,7 @@ const faqItems: FAQItem[] = [
   {
     question: 'Comment connecter mon exchange a MIDAS ?',
     answer:
-      'C\'est simple et prend moins de 2 minutes. Allez dans les parametres de votre exchange (Binance, Kraken, Bybit, etc.), creez une nouvelle cle API avec les permissions souhaitees (lecture seule ou lecture + trading). Copiez la cle API et le secret, puis collez-les dans MIDAS > Parametres > Exchanges. MIDAS verifie automatiquement la connexion et vous confirme que tout fonctionne. Des tutoriels detailles sont disponibles pour chaque exchange supporte.',
+      'Dans Kraken, creez une cle API restreinte sans retrait, puis utilisez MIDAS > Parametres > Exchanges. Vantage MT4 est consulte via le compte MetaApi configure cote serveur.',
   },
   {
     question: 'Combien coute MIDAS ?',
@@ -48,7 +48,7 @@ const faqItems: FAQItem[] = [
   {
     question: 'Quels exchanges sont supportes ?',
     answer:
-      'MIDAS supporte les principaux exchanges : Binance, Kraken, Bybit, OKX, Coinbase Pro, KuCoin et Bitget. Nous ajoutons regulierement de nouveaux exchanges en fonction des demandes de nos utilisateurs. Le plan Free permet de connecter 1 exchange, le plan Pro 2, et le plan Ultra offre des connexions illimitees. Si votre exchange n\'est pas encore supporte, contactez-nous — nous l\'ajouterons en priorite.',
+      'Le runtime actif est limite a Kraken et a Vantage MT4 via MetaApi. Binance et les autres connecteurs historiques sont desactives.',
   },
   {
     question: 'Comment fonctionne MIDAS SHIELD ?',

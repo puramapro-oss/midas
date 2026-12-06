@@ -1,0 +1,36 @@
+TAP version 13
+# Subtest: without a process global the guard refuses network without invoking fetch
+ok 1 - without a process global the guard refuses network without invoking fetch
+  ---
+  duration_ms: 1.51525
+  type: 'test'
+  ...
+# Subtest: Auth opt-in opens only the reserved same-origin TLS endpoint
+ok 2 - Auth opt-in opens only the reserved same-origin TLS endpoint
+  ---
+  duration_ms: 0.935791
+  type: 'test'
+  ...
+# Subtest: raw market opt-in redirects only exact read paths; no provider fallback
+ok 3 - raw market opt-in redirects only exact read paths; no provider fallback
+  ---
+  duration_ms: 1.118917
+  type: 'test'
+  ...
+# Subtest: synthetic raw fixture is closed, contiguous, bounded and explicit about faults
+ok 4 - synthetic raw fixture is closed, contiguous, bounded and explicit about faults
+  ---
+  duration_ms: 0.461625
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 81.407833
+
+STDERR

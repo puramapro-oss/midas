@@ -1,0 +1,234 @@
+[
+  {
+    "args": {
+      "repo": "midas-t1-metaapi-20261020",
+      "target": "SignalsPage",
+      "file_path": "src/app/dashboard/signals/page.tsx",
+      "direction": "upstream"
+    },
+    "result": {
+      "target": {
+        "id": "Function:src/app/dashboard/signals/page.tsx:SignalsPage",
+        "name": "SignalsPage",
+        "type": "Function",
+        "filePath": "src/app/dashboard/signals/page.tsx"
+      },
+      "direction": "upstream",
+      "impactedCount": 0,
+      "risk": "UNKNOWN",
+      "riskSharedAxes": "UNKNOWN",
+      "riskScale": {
+        "comparableAcrossKinds": true,
+        "unusedAxes": []
+      },
+      "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe.",
+      "epistemic": "exact",
+      "summary": {
+        "direct": 0,
+        "processes_affected": 0,
+        "modules_affected": 0
+      },
+      "byDepthCounts": {},
+      "affected_processes": [],
+      "affected_modules": [],
+      "byDepth": {},
+      "staleness": {
+        "status": "behind",
+        "commitsBehind": 1,
+        "hint": "⚠️ Index is 1 commit behind HEAD. Run analyze tool to update."
+      }
+    }
+  },
+  {
+    "args": {
+      "repo": "midas-t1-metaapi-20261020",
+      "target": "formatDate",
+      "file_path": "src/app/dashboard/signals/page.tsx",
+      "direction": "upstream"
+    },
+    "result": {
+      "target": {
+        "id": "Function:src/app/dashboard/signals/page.tsx:formatDate",
+        "name": "formatDate",
+        "type": "Function",
+        "filePath": "src/app/dashboard/signals/page.tsx"
+      },
+      "direction": "upstream",
+      "impactedCount": 1,
+      "risk": "LOW",
+      "riskSharedAxes": "LOW",
+      "riskScale": {
+        "comparableAcrossKinds": true,
+        "unusedAxes": []
+      },
+      "epistemic": "exact",
+      "summary": {
+        "direct": 1,
+        "processes_affected": 0,
+        "modules_affected": 1
+      },
+      "byDepthCounts": {
+        "1": 1
+      },
+      "affected_processes": [],
+      "affected_modules": [
+        {
+          "name": "Kyc",
+          "hits": 1,
+          "impact": "direct"
+        }
+      ],
+      "byDepth": {
+        "1": [
+          {
+            "depth": 1,
+            "id": "Function:src/app/dashboard/signals/page.tsx:SignalsPage",
+            "name": "SignalsPage",
+            "filePath": "src/app/dashboard/signals/page.tsx",
+            "relationType": "CALLS",
+            "confidence": 0.85,
+            "processes": []
+          }
+        ]
+      },
+      "staleness": {
+        "status": "behind",
+        "commitsBehind": 1,
+        "hint": "⚠️ Index is 1 commit behind HEAD. Run analyze tool to update."
+      }
+    }
+  },
+  {
+    "args": {
+      "repo": "midas-t1-metaapi-20261020",
+      "target": "formatTime",
+      "file_path": "src/app/dashboard/signals/page.tsx",
+      "direction": "upstream"
+    },
+    "result": {
+      "target": {
+        "id": "Function:src/app/dashboard/signals/page.tsx:formatTime",
+        "name": "formatTime",
+        "type": "Function",
+        "filePath": "src/app/dashboard/signals/page.tsx"
+      },
+      "direction": "upstream",
+      "impactedCount": 1,
+      "risk": "LOW",
+      "riskSharedAxes": "LOW",
+      "riskScale": {
+        "comparableAcrossKinds": true,
+        "unusedAxes": []
+      },
+      "epistemic": "exact",
+      "summary": {
+        "direct": 1,
+        "processes_affected": 0,
+        "modules_affected": 1
+      },
+      "byDepthCounts": {
+        "1": 1
+      },
+      "affected_processes": [],
+      "affected_modules": [
+        {
+          "name": "Kyc",
+          "hits": 1,
+          "impact": "direct"
+        }
+      ],
+      "byDepth": {
+        "1": [
+          {
+            "depth": 1,
+            "id": "Function:src/app/dashboard/signals/page.tsx:SignalsPage",
+            "name": "SignalsPage",
+            "filePath": "src/app/dashboard/signals/page.tsx",
+            "relationType": "CALLS",
+            "confidence": 0.85,
+            "processes": []
+          }
+        ]
+      },
+      "staleness": {
+        "status": "behind",
+        "commitsBehind": 1,
+        "hint": "⚠️ Index is 1 commit behind HEAD. Run analyze tool to update."
+      }
+    }
+  },
+  {
+    "args": {
+      "repo": "midas-t1-metaapi-20261020",
+      "target": "filtered",
+      "file_path": "src/app/dashboard/signals/page.tsx",
+      "direction": "upstream"
+    },
+    "result": {
+      "target": {
+        "id": "Function:src/app/dashboard/signals/page.tsx:SignalsPage.filtered@75:2",
+        "name": "filtered",
+        "type": "Function",
+        "filePath": "src/app/dashboard/signals/page.tsx"
+      },
+      "direction": "upstream",
+      "impactedCount": 0,
+      "risk": "UNKNOWN",
+      "riskSharedAxes": "UNKNOWN",
+      "riskScale": {
+        "comparableAcrossKinds": true,
+        "unusedAxes": []
+      },
+      "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe.",
+      "epistemic": "exact",
+      "summary": {
+        "direct": 0,
+        "processes_affected": 0,
+        "modules_affected": 0
+      },
+      "byDepthCounts": {},
+      "affected_processes": [],
+      "affected_modules": [],
+      "byDepth": {},
+      "staleness": {
+        "status": "behind",
+        "commitsBehind": 1,
+        "hint": "⚠️ Index is 1 commit behind HEAD. Run analyze tool to update."
+      }
+    }
+  },
+  {
+    "args": {
+      "repo": "midas-t1-metaapi-20261020",
+      "target": "parseSignalsPayload",
+      "file_path": "src/app/dashboard/signals/signal-contract.ts",
+      "direction": "upstream"
+    },
+    "result": {
+      "error": "Target 'parseSignalsPayload' not found",
+      "target": {
+        "name": "parseSignalsPayload"
+      },
+      "direction": "upstream",
+      "impactedCount": null,
+      "risk": "UNKNOWN"
+    }
+  },
+  {
+    "args": {
+      "repo": "midas-t1-metaapi-20261020",
+      "target": "parseSignal",
+      "file_path": "src/app/dashboard/signals/signal-contract.ts",
+      "direction": "upstream"
+    },
+    "result": {
+      "error": "Target 'parseSignal' not found",
+      "target": {
+        "name": "parseSignal"
+      },
+      "direction": "upstream",
+      "impactedCount": null,
+      "risk": "UNKNOWN"
+    }
+  }
+]

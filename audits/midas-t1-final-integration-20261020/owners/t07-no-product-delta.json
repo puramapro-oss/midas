@@ -1,0 +1,35 @@
+{
+  "head": "4aeb48a98e31c567d25b4b5ea5ccaf2d21692109",
+  "files": [
+    {
+      "path": "src/app/dashboard/alerts/page.tsx",
+      "owner_equals_t1": true,
+      "sha256": "69025257f5bde839b7e6cb9610f37aef873ae9076e6e505925fe4fe7aaa5427d"
+    },
+    {
+      "path": "src/app/dashboard/alerts/CreateAlertModal.tsx",
+      "owner_equals_t1": true,
+      "sha256": "c801d0131b249d2834e1bce587b73b384fd6a89c6ceb4c3a8b20c11dcbe92e25"
+    },
+    {
+      "path": "src/app/dashboard/alerts/alerts-ui.test.tsx",
+      "owner_equals_t1": true,
+      "sha256": "454d68a2fe871b4bebe44d767c802615658d5d86638a4e19de03a2e48d9d0022"
+    },
+    {
+      "path": "src/app/dashboard/signals/page.tsx",
+      "owner_equals_t1": true,
+      "sha256": "31ee108f0e881dae7c8ac5240b5d0a2a1c3d3e618576fefb3e85ae1614575222"
+    },
+    {
+      "path": "src/app/dashboard/signals/signal-contract.ts",
+      "owner_equals_t1": true,
+      "sha256": "beb6bff3afa63365871fff55456102aeefe9a8dfd57b39e81fd360598833bb6f"
+    },
+    {
+      "path": "src/app/dashboard/signals/signals-ui.test.tsx",
+      "owner_equals_t1": true,
+      "sha256": "5949f556a160e353bf0ff6986a2d59251a3c59e48ce8bc8bb877241966b4b73a"
+    }
+  ]
+}

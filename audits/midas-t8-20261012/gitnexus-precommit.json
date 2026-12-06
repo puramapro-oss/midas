@@ -1,0 +1,32 @@
+{
+  "timestamp_utc": "2026-10-12T01:26:23Z",
+  "argv": [
+    "/opt/homebrew/bin/node",
+    "/Users/matissdornier/.npm/_npx/e46929201c1128dd/node_modules/gitnexus/dist/cli/index.js",
+    "detect-changes",
+    "--scope",
+    "staged",
+    "--repo",
+    "midas-t8-qa-20261012",
+    "--limit",
+    "20"
+  ],
+  "exit_code": 1,
+  "diagnostic": "Error: Repository \"midas-t8-qa-20261012\" not found.",
+  "complete_output_retained": false,
+  "omission": "unrelated available repository registry",
+  "coverage": "UNAVAILABLE_NO_T8_INDEX",
+  "scope": "new isolated audit tests and T8 documentation only; no existing product symbol edited",
+  "direct_diff_paths": [
+    "BATON.md",
+    "audits/midas-t8-20261012/PRECONTROLE.md",
+    "audits/midas-t8-20261012/RESULTATS.md",
+    "audits/midas-t8-20261012/committed-source.mjs",
+    "audits/midas-t8-20261012/matrice-tests.json",
+    "audits/midas-t8-20261012/qa-regressions.tap",
+    "audits/midas-t8-20261012/qa-run.json",
+    "audits/midas-t8-20261012/reconciliation-regressions.test.mjs",
+    "audits/midas-t8-20261012/runtime-isolation.test.mjs",
+    "task_plan.md"
+  ]
+}

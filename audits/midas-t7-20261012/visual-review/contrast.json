@@ -1,0 +1,18 @@
+{
+  "sRGB_background": [
+    12,
+    15,
+    26
+  ],
+  "sRGB_foreground": [
+    248,
+    250,
+    252
+  ],
+  "before_after_alpha_contrast": {
+    "0.4": 3.694003062716184,
+    "0.6": 6.9529451196137435
+  },
+  "minimum_normal_text": 4.5,
+  "scope": "Navigation mobile dark theme; passive browser colors match CSS. No exhaustive WCAG certification."
+}

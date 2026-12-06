@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "checks": [
+    "production build serves login on loopback",
+    "/api/admin/users: anonymous denied",
+    "/api/broker-connections: anonymous denied",
+    "/api/live/authorizations: anonymous denied",
+    "/api/legal/my-data: anonymous denied",
+    "/api/account/delete: cross-origin mutation blocked",
+    "/api/legal/accept: cross-origin mutation blocked",
+    "/api/stripe/portal: cross-origin mutation blocked",
+    "NIYAMA checkout stays disabled in compiled server",
+    "OAuth missing code redirects locally without contacting provider",
+    "login email form rendered in Chromium",
+    "Google login entry rendered without invoking external OAuth",
+    "login no uncaught JavaScript error",
+    "anonymous dashboard redirects to login in browser"
+  ],
+  "errors": [],
+  "browserEngine": "installed Google Chrome via Playwright, fresh isolated context",
+  "providersContacted": false,
+  "realPayments": 0,
+  "realOrders": 0,
+  "serverStopped": true
+}

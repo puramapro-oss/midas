@@ -1,0 +1,64 @@
+{
+  "utc_start": "2026-10-13T23:38:49.482845+00:00",
+  "t1": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012",
+  "head_before": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+  "files": {
+    "src/lib/agents/request-lifetime.ts": {
+      "sha256": "1539e905fbf00840a34791b9a470ab73baf0894948949bab7ad812007fe26852",
+      "bytes": 1728,
+      "previous_sha256": "9b86f3655771f46e9e72fc72ff1f7e1dbddd43ff0b308a7f0caf882d14431ac4",
+      "index": ""
+    },
+    "src/lib/agents/public-observation.ts": {
+      "sha256": "11af4b9aa8415001f315724899688e6fce2a3362f7d3a09ac342fb7a39d960f6",
+      "bytes": 2625,
+      "previous_sha256": "430bea631460ca3c4a91d775ffe34ec13c6c79a7f75ca3e623fd8efa180169ed",
+      "index": ""
+    },
+    "src/lib/agents/request-lifetime.test.ts": {
+      "sha256": "03a240c738ad72e10544524f02fb65c0f742e0f135027c882d0756147cb930f0",
+      "bytes": 1770,
+      "previous_sha256": "0d2d895c792952c16abca2cd824ffc747d192a73b9989b4758a037bd9bf6e9f3",
+      "index": ""
+    },
+    "src/lib/agents/public-observation.test.ts": {
+      "sha256": "2267b585d6719bb4f9ee37531bbac4832e1fcd1a05bdca07682a3af922e7d638",
+      "bytes": 2523,
+      "previous_sha256": "e6049c2830efe78012f2425261265c0fbfdf8005dea6a832951521271caf4787",
+      "index": ""
+    },
+    "src/lib/agents/agent-bus.ts": {
+      "sha256": "7314a3cb413ff0ec425849b7cfbd88640229435a159b5d0a63243ff5397da395",
+      "bytes": 8738,
+      "previous_sha256": "7314a3cb413ff0ec425849b7cfbd88640229435a159b5d0a63243ff5397da395",
+      "index": "100644 73c26c3ce7acf13d39574475e65b9610676775cf 0\tsrc/lib/agents/agent-bus.ts"
+    },
+    "src/lib/ai/scoring.ts": {
+      "sha256": "c9f7b98b3f6b116ff453d3133411b45a0a9b1897af7ac84b2e44a2a1ee75a73e",
+      "bytes": 5801,
+      "previous_sha256": "c9f7b98b3f6b116ff453d3133411b45a0a9b1897af7ac84b2e44a2a1ee75a73e",
+      "index": "100644 bba86a6dd09f1b49e3817fd1bf2cfb6211deefd7 0\tsrc/lib/ai/scoring.ts"
+    },
+    "src/app/api/agents/run/route.ts": {
+      "sha256": "749df247e1b16824cd278f0c6473550575648e303efe34f02d3025451bd21e46",
+      "bytes": 10615,
+      "previous_sha256": "749df247e1b16824cd278f0c6473550575648e303efe34f02d3025451bd21e46",
+      "index": "100644 e4ae228509776254d87d3f97497afee22ac9a259 0\tsrc/app/api/agents/run/route.ts"
+    },
+    "package.json": {
+      "sha256": "d5f06715b4619ff85e01e4fe9cb46b2429081b359194d38414c36bf7a468ba48",
+      "bytes": 2980,
+      "previous_sha256": "d5f06715b4619ff85e01e4fe9cb46b2429081b359194d38414c36bf7a468ba48",
+      "index": "100644 5656c883d1a3d12253c7db32b4d7558f00e5a837 0\tpackage.json"
+    },
+    "package-lock.json": {
+      "sha256": "d6e49d121a4066acba452de8b999c964f7070b18872bfe0da8902573891e5702",
+      "bytes": 442828,
+      "previous_sha256": "d6e49d121a4066acba452de8b999c964f7070b18872bfe0da8902573891e5702",
+      "index": "100644 1c73f07b6a0785e732fcb90f41cc3021e6c4dbc4 0\tpackage-lock.json"
+    }
+  },
+  "drift_during_capture": [],
+  "head_after": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+  "utc_end": "2026-10-13T23:38:49.588942+00:00"
+}

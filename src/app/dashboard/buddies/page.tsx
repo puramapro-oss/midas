@@ -181,7 +181,7 @@ export default function BuddiesPage() {
                 ))}
               </div>
               <div className="flex gap-2">
-                <input
+                <input aria-label="Comment va ton trading aujourd"
                   type="text"
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}

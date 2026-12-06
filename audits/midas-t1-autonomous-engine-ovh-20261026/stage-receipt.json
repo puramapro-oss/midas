@@ -1,0 +1,8 @@
+{
+  "candidate": "6356c2b9478bc730523c72c98f6a9f53a164e825",
+  "package_files": 277,
+  "packages_manifest_sha256": "e007fd92ac40f528cd864b021f907e9d662364e3fb24da316e2177ac3c858e0e",
+  "source_files": 3813,
+  "source_manifest_sha256": "4690aefed2bfc346b1daf8828e94f552a2475c1d962251f6a060276619a314c5",
+  "status": "PASS_IMMUTABLE_STAGE"
+}

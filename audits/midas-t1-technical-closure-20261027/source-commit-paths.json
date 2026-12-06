@@ -1,0 +1,18 @@
+[
+  "src/app/login/page.tsx",
+  "src/app/login/page.test.tsx",
+  "audits/midas-t1-technical-closure-20261027/LOGIN-CORRECTION.md",
+  "audits/midas-t1-technical-closure-20261027/login-targeted-gates.json",
+  "audits/midas-t1-technical-closure-20261027/login-final-vitest.log",
+  "audits/midas-t1-technical-closure-20261027/login-final-typescript.log",
+  "audits/midas-t1-technical-closure-20261027/login-final-eslint.log",
+  "audits/midas-t1-technical-closure-20261027/e2e-login-hydration.json",
+  "audits/midas-t1-technical-closure-20261027/e2e-login-hydration.log",
+  "audits/midas-t1-technical-closure-20261027/login-hydration-hook.mjs",
+  "audits/midas-t1-technical-closure-20261027/linux-backend-hook.mjs",
+  "audits/midas-t1-technical-closure-20261027/e2e-webkit-passive-login.json",
+  "audits/midas-t1-technical-closure-20261027/e2e-webkit-passive-login.log",
+  "audits/midas-t1-technical-closure-20261027/gitnexus-detect-final-escalated.log",
+  "audits/midas-t1-technical-closure-20261027/login-node24-gates.log",
+  "audits/midas-t1-technical-closure-20261027/login-node24-gates.json"
+]

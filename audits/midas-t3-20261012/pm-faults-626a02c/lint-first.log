@@ -1,0 +1,9 @@
+
+/Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/audits/midas-t3-20261012/pm-faults-626a02c/cases.mjs
+  163:13  warning  'price_basis' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+  333:1   error    File has too many lines (315). Maximum allowed is 300                                   max-lines
+
+/Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/audits/midas-t3-20261012/pm-faults-626a02c/cases.test.mjs
+  308:1  error  File has too many lines (376). Maximum allowed is 300  max-lines
+
+✖ 3 problems (2 errors, 1 warning)

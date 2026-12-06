@@ -1,0 +1,23 @@
+{
+  "authorization": "T1.md COMMIT_COMMUN_T1 exact three blobs; T1 remains author",
+  "files": [
+    {
+      "path": "test/register-test-loader.mjs",
+      "sourceCommit": "df14d1f2f3064f4673a76aaa8fa679bc10dcefb9",
+      "sourceBlob": "1be084a836268b9ca4f26dafb413926189828ffd",
+      "sha256": "09ea0605cc9819814dd18d61041d1c785dd6884f1d57c7b2e6f4e4103499a5fd"
+    },
+    {
+      "path": "tests/midasquota/local-runtime.mjs",
+      "sourceCommit": "df14d1f2f3064f4673a76aaa8fa679bc10dcefb9",
+      "sourceBlob": "c89188c0c52a5fe3bfedb0e836c0351a3bde37a3",
+      "sha256": "df39fdc3248f7b6cf21e5515894676562e4e38e3aab00ae1f31b9847c572e00b"
+    },
+    {
+      "path": "tests/midasquota/local-runtime.test.mjs",
+      "sourceCommit": "df14d1f2f3064f4673a76aaa8fa679bc10dcefb9",
+      "sourceBlob": "1a40c4ea9821f39acd23e6525e967b141159878b",
+      "sha256": "77df35d551df6c6f93d6a81d6d876502a116a66c0b711c1c1635f176a5473306"
+    }
+  ]
+}

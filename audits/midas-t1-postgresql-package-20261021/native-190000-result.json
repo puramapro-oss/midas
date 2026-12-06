@@ -1,0 +1,17 @@
+{
+  "timestamp_utc": "2026-10-21T13:40:52.124058+00:00",
+  "mode": "synthetic_isolated_native_postgresql_190000",
+  "status": "BLOCKED",
+  "failure": "2026-10-21 15:40:52.120 CEST [45211] FATAL:  could not create shared memory segment: No space left on device\n2026-10-21 15:40:52.120 CEST [45211] DETAIL:  Failed system call was shmget(key=270199993, size=56, 03600).\n2026-10-21 15:40:52.120 CEST [45211] HINT:  This error does *not* mean that you have run out of disk space.  It occurs either if all available shared memory IDs have been taken, in which case you need to raise the SHMMNI parameter in your kernel, or because the system's overall limit for shared memory has been reached.\n\tThe PostgreSQL documentation contains more information about shared memory configuration.\nchild process exited with exit code 1\ninitdb: removing data directory \"/private/tmp/midas-t1-pg190000-101qnng3/data\"",
+  "production_environment_changed": false,
+  "stripe_replay_executed": false,
+  "provider_requests": 0,
+  "financial_orders": 0,
+  "cluster_directory": "/private/tmp/midas-t1-pg190000-101qnng3",
+  "cluster_stopped": true,
+  "cluster_removed": true,
+  "source_migrations": [],
+  "tests": [],
+  "passed": 0,
+  "failed": 0
+}

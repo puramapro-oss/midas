@@ -1,0 +1,5 @@
+{"event": "guards", "checked_at": "2026-10-20T12:46:38.914622+00:00", "claims": {"account_scope_exact": true, "reader_writer_claims": true, "margin_trade_method_claims": true, "signature_verified_locally": false, "method_wildcard_used": true}, "effective_limits": {"max_order_notional": 100.0, "max_exposure": 500.0, "max_daily_loss": 25.0, "max_open_positions": 3.0, "max_leverage": 1.0, "max_data_age_ms": 5000.0, "max_spread_bps": 25.0, "max_slippage_bps": 20.0}, "emergency_stop": true, "staging_same_account_as_production": true, "demo_named_config_fields": [], "token_already_active": false}
+{"event": "request", "operation": "account", "symbol": null, "http": 200, "elapsed_ms": 761, "estimated_credits": 50}
+{"event": "account", "type": "REAL", "platform": "MT4", "currency": "USD", "trade_allowed": true, "investor_mode": false, "demo_execution_available": false}
+{"event": "request", "operation": "catalog", "symbol": null, "http": 200, "elapsed_ms": 436, "estimated_credits": 550}
+{"event": "fatal", "status": "BLOCKED", "reason": "CATALOG_SCHEMA", "details_withheld": true}

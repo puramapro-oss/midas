@@ -3,8 +3,9 @@
 // Recupere les grosses transactions crypto via Whale Alert API
 // =============================================================================
 
+import { ProviderReadError, providerJSON, assertText, assertFinite, assertFreshTimestamp, unavailableRead, uniqueObservations } from './provider-validation';
+
 const WHALE_ALERT_BASE = 'https://api.whale-alert.io/v1';
-const REQUEST_TIMEOUT_MS = 15000;
 const DEFAULT_MIN_VALUE_USD = 100_000;
 
 export interface WhaleTransaction {
@@ -52,12 +53,13 @@ interface WhaleAlertResponse {
   transactions: WhaleAlertRawTransaction[];
 }
 
-function getApiKey(): string {
-  const key = process.env.WHALE_ALERT_API_KEY;
-  if (!key) {
-    throw new Error('[MIDAS:WhaleAlert] WHALE_ALERT_API_KEY manquante');
-  }
-  return key;
+function getApiKey(): never {
+  // This legacy contract is not requalified; credentials must not enable it.
+  const now = Date.now();
+  throw new ProviderReadError({
+    state: 'failed', reason: 'contract_not_requalified', phases: ['failed'],
+    status: 0, body: null, attempts: 0, started_at: now, completed_at: now,
+  });
 }
 
 function normalizeOwnerType(type: string): 'exchange' | 'unknown' | 'whale' {
@@ -67,6 +69,10 @@ function normalizeOwnerType(type: string): 'exchange' | 'unknown' | 'whale' {
 }
 
 function mapTransaction(raw: WhaleAlertRawTransaction): WhaleTransaction {
+  assertText(raw?.id); assertText(raw.blockchain); assertText(raw.symbol); assertText(raw.hash);
+  if (!['transfer', 'mint', 'burn'].includes(raw.transaction_type) || !raw.from || !raw.to) unavailableRead('invalid_payload');
+  assertFinite(raw.amount, 0); assertFinite(raw.amount_usd, 0);
+  assertFreshTimestamp(raw.timestamp * 1000, 3600_000);
   return {
     id: raw.id,
     blockchain: raw.blockchain,
@@ -95,59 +101,27 @@ async function fetchWhaleAlert<T>(endpoint: string, params?: Record<string, stri
     });
   }
 
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
-
-  try {
-    const response = await fetch(url.toString(), {
-      headers: { Accept: 'application/json' },
-      signal: controller.signal,
-    });
-
-    if (!response.ok) {
-      const body = await response.text().catch(() => 'unknown');
-      throw new Error(
-        `[MIDAS:WhaleAlert] HTTP ${response.status} sur ${endpoint}: ${body.slice(0, 200)}`
-      );
-    }
-
-    return (await response.json()) as T;
-  } catch (error) {
-    if (error instanceof Error && error.name === 'AbortError') {
-      throw new Error(`[MIDAS:WhaleAlert] Timeout sur ${endpoint} apres ${REQUEST_TIMEOUT_MS}ms`);
-    }
-    throw error;
-  } finally {
-    clearTimeout(timeout);
-  }
+  return await providerJSON(url.toString(), { headers: { Accept: 'application/json' } }) as T;
 }
 
 /**
  * Recupere les transactions recentes au-dessus d'un seuil en USD.
- * Retourne un tableau vide si l'API est indisponible.
+ * Rejette explicitement une panne ou une page incomplète.
  * @param minValue - Seuil minimum en USD (defaut: 100 000)
  */
 export async function getRecentTransactions(
   minValue: number = DEFAULT_MIN_VALUE_USD
 ): Promise<WhaleTransaction[]> {
-  try {
-    const now = Math.floor(Date.now() / 1000);
-    const oneHourAgo = now - 3600;
-
-    const data = await fetchWhaleAlert<WhaleAlertResponse>('/transactions', {
-      start: String(oneHourAgo),
-      min_value: String(minValue),
-      cursor: '',
-    });
-
-    if (data.result !== 'success' || !data.transactions) {
-      return [];
-    }
-
-    return data.transactions.map(mapTransaction);
-  } catch {
-    return [];
-  }
+  assertFinite(minValue, 0);
+  const data = await fetchWhaleAlert<WhaleAlertResponse>('/transactions', {
+    start: String(Math.floor(Date.now() / 1000) - 3600), min_value: String(minValue), cursor: '',
+  });
+  if (data?.result !== 'success' || !Array.isArray(data.transactions) || data.count !== data.transactions.length) unavailableRead('invalid_payload');
+  // No complete-flow claim from a truncated page, and no unbounded quota loop.
+  if (data.cursor) unavailableRead('incomplete_result', 'unknown');
+  const transactions = uniqueObservations(data.transactions.map(mapTransaction), item => item.blockchain + ':' + item.id);
+  if (transactions.some(item => item.amount_usd < minValue)) unavailableRead('invalid_payload');
+  return transactions;
 }
 
 /**
@@ -160,6 +134,8 @@ export function analyzeExchangeFlows(transactions: WhaleTransaction[]): {
   signal: 'bullish' | 'bearish' | 'neutral';
   transaction_count: number;
 } {
+  transactions = uniqueObservations(transactions, item => item.blockchain + ':' + item.id);
+  for (const tx of transactions) { assertFinite(tx.amount_usd, 0); assertFreshTimestamp(tx.timestamp * 1000, 3600_000); }
   let inflowsUsd = 0;
   let outflowsUsd = 0;
 

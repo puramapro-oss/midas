@@ -1,0 +1,26 @@
+{
+  "at": "2026-10-12T19:03:58.580735+00:00",
+  "purpose": "HTTP fixture availability only; no visual validation",
+  "checks": [
+    {
+      "route": "/?page=form&scenario=confirmed&w=390",
+      "error": "<urlopen error [Errno 1] Operation not permitted>"
+    },
+    {
+      "route": "/?page=form&scenario=confirmed&w=320",
+      "error": "<urlopen error [Errno 1] Operation not permitted>"
+    },
+    {
+      "route": "/?page=paper&scenario=long&w=1440",
+      "error": "<urlopen error [Errno 1] Operation not permitted>"
+    },
+    {
+      "route": "/view?page=form&scenario=confirmed",
+      "error": "<urlopen error [Errno 1] Operation not permitted>"
+    },
+    {
+      "route": "/view.js",
+      "error": "<urlopen error [Errno 1] Operation not permitted>"
+    }
+  ]
+}

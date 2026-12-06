@@ -1,0 +1,116 @@
+{
+  "status": "PREPARED_NOT_AUTHORIZED_NOT_EXECUTED",
+  "prepared_at": "2026-10-20T23:24:56Z",
+  "preparation_head": "29a27ebac3cf0a8063084c63dd14f33524e1360d",
+  "source": {
+    "candidate": "5cad23907f92c1321b2aedb5781a5c4fb79f830f",
+    "parent": "2f604d31cf6039a602da022ebc089adb30e04082",
+    "tree": "d7f78a5c79d415a764471bb22f1794a4382d8fe4",
+    "branch": "codex/midas-ledger-aware-fallback-20261020",
+    "baseline": "f630067fcbf7a4e51aa8a111da992094e26216e5"
+  },
+  "capacity_receipt": {
+    "status": "PASS_AT_2026-10-20T23:22:22Z_RECHECK_REQUIRED",
+    "available_bytes": 11134238720,
+    "required_bytes": 10970698665,
+    "headroom_bytes": 163540055,
+    "minimum_operating_reserve_bytes": 8589934592,
+    "maximum_build_envelope_bytes": 2300588032,
+    "conservative_peak_bytes": 2380764073,
+    "handoff": ".coord/handoffs/FINAL16-20261012/MIDAS-LAST-COORDINATION-20261021/FROM-T08-BUILDKIT-CLEANUP-20261021.md",
+    "handoff_sha256": "603536abab22ad5d0aa20b2736e8ae27caa12c99ff1adc647c3d43264acc5565",
+    "machine_receipt": ".coord/handoffs/FINAL16-20261012/MIDAS-LAST-COORDINATION-20261021/buildkit-targeted-cleanup-result.json",
+    "machine_receipt_sha256": "3b1213d01a1b5a7887b0eac75208155096bc0efa3b2d06de647689c03116ddee",
+    "gate_rule": "STOP_IF_FRESH_AVAILABLE_BYTES_LT_10970698665"
+  },
+  "protected_images": {
+    "production": "sha256:a348a758059fd5825c6bc58ca87981372a515cd29b74afb04ceb710f0c1ca91f",
+    "integrated_candidate": "sha256:8a67b8de49baab1887cb7d0b58ca2bf14f1f7d7e98e577e982a61bf6e67c524c",
+    "must_be_revalidated_immediately_before_staging": true
+  },
+  "protected_buildkit_records": [
+    "slvnm7zj8gapet5t7l5khf43j",
+    "gi4cif7gztsjbs6oleskpk6ym",
+    "zl44g2y2eeg5a54s77e2o0mfu",
+    "kjzw2k7ubk9p47whai06xzllh",
+    "vrzwo4ye782hngy4gy58y8de4",
+    "o3wzxa0g7jki38ernqafwypct",
+    "1snir942k7acg5b9dc4m16dtk",
+    "mwuexwmbs1tozayp9eu64qja1"
+  ],
+  "helpers": [
+    {
+      "path": "audits/midas-t1-rollback-qualification-20261021/stage-release.py",
+      "sha256": "c67a0b85adb880708552b50140a272089ed0f9aa472c4aec3b9f5cd142423863"
+    },
+    {
+      "path": "audits/midas-t1-rollback-qualification-20261021/build-image.py",
+      "sha256": "759c48c15e313c9d93e9dc7a496283afa539b6b287fbf7c0cd49c581a04e5c7f"
+    },
+    {
+      "path": "audits/midas-t1-rollback-qualification-20261021/run-build.py",
+      "sha256": "6964114e3a453eefd08040457193dd4d60031b2c8344274a0f5310c2c5ad20f1"
+    }
+  ],
+  "fresh_preflight": {
+    "required": true,
+    "performed_in_this_lot": false,
+    "refresh_candidate_pin": true,
+    "refresh_prebuild_json": true,
+    "verify_source_parent_tree_and_file_hashes": true,
+    "verify_capacity_ram_and_no_maintenance": true,
+    "verify_production_and_candidate_image_ids": true,
+    "verify_protected_buildkit_records_and_parents": true,
+    "verify_four_midas_services_running_healthy_restart_zero": true,
+    "verify_vault_hash_without_printing_values": true,
+    "verify_live_trading_enabled_false": true,
+    "verify_d2_mode_a": true,
+    "verify_niyama_denied": true
+  },
+  "heavy_semaphore": {
+    "path": ".coord/handoffs/FINAL16-20261012/SEMAPHORE_HEAVY.json",
+    "max_slots": 1,
+    "observed_holders_during_preparation": [],
+    "acquired_in_this_lot": false,
+    "planned_holder": "MIDAS-T1-ROLLBACK-IMAGE-BUILD-5cad239",
+    "rule": "REGISTER_ONLY_AFTER_FRESH_PREFLIGHT_AND_NEW_BUILD_AUTHORIZATION; RELEASE_ONLY_OWN_ENTRY"
+  },
+  "qualified_commands": [
+    {
+      "order": 1,
+      "command": "python3 audits/midas-t1-rollback-qualification-20261021/stage-release.py",
+      "executed": false,
+      "effect": "stage exact pinned source and validated baseline packages only"
+    },
+    {
+      "order": 2,
+      "command": "$HOME/.purama-perf/bin/purama-heavy python3 audits/midas-t1-rollback-qualification-20261021/run-build.py",
+      "executed": false,
+      "effect": "build only purama-midas:5cad23907f92c1321b2aedb5781a5c4fb79f830f"
+    }
+  ],
+  "execution": {
+    "remote_stage_performed": false,
+    "build_performed": false,
+    "test_performed": false,
+    "migration_performed": false,
+    "deployment_performed": false,
+    "restart_performed": false,
+    "cleanup_performed": false,
+    "orders_sent": 0
+  },
+  "protections": {
+    "live_trading_enabled": false,
+    "d2_mode": "A",
+    "niyama": "DENIED",
+    "consents_changed": false,
+    "financial_limits_changed": false,
+    "emergency_stops_changed": false
+  },
+  "remaining_decisions": [
+    "FINAL16 must issue a new explicit authorization for remote staging and the build-only operation.",
+    "T1 must complete and publish the fresh preflight before acquiring the heavy semaphore.",
+    "The operation must stop if fresh free space is below 10970698665 bytes or any protected artifact/service/guard differs.",
+    "Deployment remains separately prohibited until the built image is qualified and an explicit deployment authorization is issued."
+  ]
+}

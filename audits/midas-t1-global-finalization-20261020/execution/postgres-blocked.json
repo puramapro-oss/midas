@@ -1,0 +1,19 @@
+{
+  "status": "BLOCKED",
+  "tests_executed": 0,
+  "source_log": "postgres-recovery-red.log",
+  "reason": "LOCAL_SYSV_SHARED_MEMORY_IDS_EXHAUSTED",
+  "observed_error": "shmget(size=56) -> No space left on device",
+  "disk_pressure": false,
+  "kernel_modified": false,
+  "shared_memory_segments_removed": false,
+  "other_services_touched": false,
+  "cluster_started": false,
+  "kernel_limits": [
+    "kern.sysv.shmmni: 32",
+    "kern.sysv.shmseg: 8",
+    "kern.sysv.shmall: 1024",
+    "kern.sysv.shmmax: 4194304"
+  ],
+  "allocated_shared_memory_segments": 32
+}

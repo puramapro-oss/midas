@@ -1,0 +1,21 @@
+Changes: 9 files, 45 symbols
+Affected processes: 0
+Risk level: low
+
+Changed symbols:
+  Section MIDAS — ERRORS.md → ERRORS.md
+  Section 2026-08-24 — Refactor fichiers >300L (extraction structure types+constants) → ERRORS.md
+  Section Approbation financière personnelle MIDAS → deploy/ovh/FINANCIAL-APPROVAL.md
+  Section État vérifié le 20 octobre 2026 à 13:49 UTC → deploy/ovh/FINANCIAL-APPROVAL.md
+  Section Dossier de décision à obtenir, sans référence fictive → deploy/ovh/FINANCIAL-APPROVAL.md
+  Section Parcours MT4 démo distinct — préparation T1, 20 octobre 2026 → deploy/ovh/METAAPI-DEMO-QUALIFICATION.md
+  Section Accès préalable → deploy/ovh/METAAPI-DEMO-QUALIFICATION.md
+  Section Contrôle d'identité sans ordres → deploy/ovh/METAAPI-DEMO-QUALIFICATION.md
+  Section Qualification progressive, après accès démo vérifié → deploy/ovh/METAAPI-DEMO-QUALIFICATION.md
+  Section État de ce lot → deploy/ovh/METAAPI-DEMO-QUALIFICATION.md
+  Section Préparation du déploiement coordonné — T1 MIDAS → deploy/ovh/PROTECTION-DEPLOYMENT-PLAN.md
+  Section Contenu et preuves → deploy/ovh/PROTECTION-DEPLOYMENT-PLAN.md
+  Section Coordination stockage et fenêtre → deploy/ovh/PROTECTION-DEPLOYMENT-PLAN.md
+  Section Séquence proposée à l'opérateur T1 → deploy/ovh/PROTECTION-DEPLOYMENT-PLAN.md
+  Section Retour arrière → deploy/ovh/PROTECTION-DEPLOYMENT-PLAN.md
+... and 30 more

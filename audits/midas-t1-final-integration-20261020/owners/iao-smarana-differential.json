@@ -1,0 +1,97 @@
+{
+  "iao_canonical": {
+    "path": "/Users/matissdornier/purama/purama-ai",
+    "head": "108291708a3d6858d26519704eb793d29b67cee6",
+    "dirty_count": 17
+  },
+  "smarana_canonical": {
+    "path": "/Users/matissdornier/purama/packages/smarana",
+    "head": "ee62f1b67c54aa1e72a1ded618b42c4423ffddec",
+    "dirty_count": 7
+  },
+  "t03_worktree": {
+    "path": "/Users/matissdornier/purama-worktrees/claude7-karta-integration-20261005",
+    "head": "3941b7ef984d7f016034df68ade46d1e8130c6b2",
+    "dirty_count": 0
+  },
+  "t04_worktree": {
+    "path": "/Users/matissdornier/purama-worktrees/final16-t04-smarana",
+    "head": "3e495cdc112e1e22b7867add74dba2bd94e41ea0",
+    "dirty_count": 0
+  },
+  "consumed_package_sha256": "7753de5ffba994ee028a4a077c8c42950b041774a10dd9726e58d2ec63c1cfec",
+  "handoffs": {
+    "T03": [
+      {
+        "name": "BILAN_FINAL.txt",
+        "sha256": "afd73090a15693ee627d8519cd33c854ee0305fd407e908bb41e5c52296c2372"
+      },
+      {
+        "name": "ETAT.json",
+        "sha256": "514492f43f9ad58427c2ab346b26eacdd2d66ad20ea0370b4a34c5407ccf7074"
+      },
+      {
+        "name": "FROM-MIDAS-T1-POST-HTTPS-20261017.md",
+        "sha256": "1fbdc7845f66155903270c351f663032533d823d44b164426962bb2737e26346"
+      },
+      {
+        "name": "FROM-OSIRIS-T03-WORLD-HISTORY-20261020.md",
+        "sha256": "dd655543676987a74bd0d78b607acd40db09ba503c9326503a56aa5c16a80990"
+      },
+      {
+        "name": "PREUVES.txt",
+        "sha256": "3c4a7bb30244914ee8b98a0b3b27e25d8f0954b3b2bc6ddc4f84d4ac1e389b77"
+      },
+      {
+        "name": "REPRISE.txt",
+        "sha256": "ec5466b09b76e91b768f71595c4f5a91c76d818ea92053fb9497d0f38e56944f"
+      }
+    ],
+    "T04": [
+      {
+        "name": "BILAN_FINAL.txt",
+        "sha256": "7d15c1e2e2ca794da29b98e8fb271c3960c12fe62dc870771b88d4ab47aa0c3a"
+      },
+      {
+        "name": "CONFLIT_CLIENT_TS_ORIGIN_MAIN.md",
+        "sha256": "433e9415339e5be1aeb1ec2be0938e82124b78ab07f793f6401d2842ee0ad687"
+      },
+      {
+        "name": "CONSENT_GATE_DECISION.md",
+        "sha256": "6fa0ee40adfd7ffeceaa2c1e458e696d5bdd68cff1b7d74aaf23aaa86dd1972e"
+      },
+      {
+        "name": "CONSENT_GATE_RECONCILIATION.md",
+        "sha256": "989058ee2a5e814c03379f1cbcdd510e247e7c77db18fc62c1dce85bc55967ff"
+      },
+      {
+        "name": "CONTRAT_COMPAT.md",
+        "sha256": "a28a29d2e952aad68ab46283775824bcec7f02009355ed3550c8a65b4da56785"
+      },
+      {
+        "name": "E01_E16_MATRICE.md",
+        "sha256": "d34ffe48c2bc569e6bd588a9de1755a34822bbb36db58fda8d3a94c0bf295214"
+      },
+      {
+        "name": "ETAT.json",
+        "sha256": "3b04c095d92ab3cb88380f9daf966af7d8d652c62e78cba3b3837170d3389a0c"
+      },
+      {
+        "name": "FROM-MIDAS-T1-POST-HTTPS-20261017.md",
+        "sha256": "6df651975c88e32f7b26948bfbea8553c39279034816bf41bf7a75c4b781fc77"
+      },
+      {
+        "name": "PREUVES.txt",
+        "sha256": "8be0c63e6a46ec59a292f08c543b76fe50fdbf8bc32309fbec1c184ddfe227c7"
+      },
+      {
+        "name": "REPRISE.txt",
+        "sha256": "034b1ec194b8b8ffdb504104f57930650fb77867f6d915a36cfe8f4eac13d873"
+      },
+      {
+        "name": "VALIDATION_INDEPENDANTE.md",
+        "sha256": "a297c780ac0cee3fe1d82374e54a157af387d73bfeee2fd4b57eb2be6ccecfc2"
+      }
+    ]
+  }
+}

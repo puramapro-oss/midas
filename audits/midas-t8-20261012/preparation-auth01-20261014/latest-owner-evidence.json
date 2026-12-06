@@ -1,0 +1,48 @@
+{
+  "at": "2026-10-13T23:24:26.102541+00:00",
+  "kind": "OWNER_REPORT_REFERENCES_NOT_INDEPENDENT_EXECUTION",
+  "sources": [
+    {
+      "path": "/Users/matissdornier/purama/.coord/handoffs/MIDAS-T1-20261012/T1.md",
+      "exists": true,
+      "sha256": "52617b621743f988ba440aa259826520358508fc0eefce75175a7356d82b161f"
+    },
+    {
+      "path": "/Users/matissdornier/purama/.coord/handoffs/MIDAS-T1-20261012/T2.md",
+      "exists": true,
+      "sha256": "db523e9ee0b280b2cd8af43ae79d4040c8706b6364b86064c367401c6472604f"
+    },
+    {
+      "path": "/Users/matissdornier/purama/.coord/handoffs/MIDAS-T1-20261012/T3.md",
+      "exists": true,
+      "sha256": "7f64699976999964bb69d14e8199ff26092ce303cac85d3f197a00b31936a3fb"
+    },
+    {
+      "path": "/Users/matissdornier/purama/midas/OWNERSHIP-MIDAS-T1-20261012.md",
+      "exists": true,
+      "sha256": "f008f1a276036287ba40f0dd37e9174eb8358431d62c6e97d74e638713650f3d"
+    },
+    {
+      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/audits/midas-t3-20261012/pm-integration-review-20261014/REPORT.md",
+      "exists": true,
+      "sha256": "759ef03f68c092239d120a89bb6156cc47f4f08cdc16dd0135b19429f4c21419"
+    },
+    {
+      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/audits/midas-t3-20261012/pm-integration-review-20261014/review-evidence.json",
+      "exists": true,
+      "sha256": "2ef2cd35294dc024f443dc698421b03fec37ba51c1fc37594066970e285e8bec"
+    },
+    {
+      "path": "/private/tmp/midas-auth-local-Z6PTqg/report.json",
+      "exists": true,
+      "sha256": "0d20ac6455d44eda05da3adabfdeae5d0263324cf6add8b263d7fb22dc6fe18e"
+    }
+  ],
+  "reportedPmState": {
+    "completedChrome": 20,
+    "failedChrome": 1,
+    "notReachedChrome": 4,
+    "webkit": "NOT_REACHED"
+  },
+  "T8ProductRuns": 0
+}

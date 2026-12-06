@@ -1,0 +1,269 @@
+name: purama-midas
+
+services:
+  app:
+    image: purama-midas:${MIDAS_IMAGE_TAG:-local}
+    container_name: purama-midas
+    build:
+      context: ${MIDAS_DEPLOY_ROOT:?MIDAS_DEPLOY_ROOT must name an immutable production release}
+      dockerfile: source/Dockerfile
+      secrets:
+        - midas_env
+    env_file:
+      - /opt/purama/apps/midas/runtime/.env
+    environment:
+      LIVE_TRADING_ENABLED: "false"
+      MIDAS_D2_DECISION: "A"
+      NIYAMA_LIVE_EXECUTION: "DENIED"
+      AUTH_URL: https://midas.purama.dev
+      NEXTAUTH_URL: https://midas.purama.dev
+      SITE_URL: https://midas.purama.dev
+      NEXT_PUBLIC_SITE_URL: https://midas.purama.dev
+      SUPABASE_URL: http://midas-supabase-kong-production:8000
+      MIDAS_KRAKEN_RISK_MAX_ORDER_NOTIONAL: ${MIDAS_KRAKEN_RISK_MAX_ORDER_NOTIONAL:?production Kraken max order notional is required}
+      MIDAS_KRAKEN_RISK_MAX_EXPOSURE: ${MIDAS_KRAKEN_RISK_MAX_EXPOSURE:?production Kraken max exposure is required}
+      MIDAS_KRAKEN_RISK_MAX_DAILY_LOSS: ${MIDAS_KRAKEN_RISK_MAX_DAILY_LOSS:?production Kraken max daily loss is required}
+      MIDAS_KRAKEN_RISK_MAX_OPEN_POSITIONS: ${MIDAS_KRAKEN_RISK_MAX_OPEN_POSITIONS:?production Kraken max open positions is required}
+      MIDAS_KRAKEN_RISK_MAX_LEVERAGE: ${MIDAS_KRAKEN_RISK_MAX_LEVERAGE:?production Kraken max leverage is required}
+      MIDAS_KRAKEN_RISK_MAX_DATA_AGE_MS: ${MIDAS_KRAKEN_RISK_MAX_DATA_AGE_MS:?production Kraken max data age is required}
+      MIDAS_KRAKEN_RISK_MAX_SPREAD_BPS: ${MIDAS_KRAKEN_RISK_MAX_SPREAD_BPS:?production Kraken max spread is required}
+      MIDAS_KRAKEN_RISK_MAX_SLIPPAGE_BPS: ${MIDAS_KRAKEN_RISK_MAX_SLIPPAGE_BPS:?production Kraken max slippage is required}
+      MIDAS_VANTAGE_RISK_MAX_ORDER_NOTIONAL: ${MIDAS_VANTAGE_RISK_MAX_ORDER_NOTIONAL:?production Vantage max order notional is required}
+      MIDAS_VANTAGE_RISK_MAX_EXPOSURE: ${MIDAS_VANTAGE_RISK_MAX_EXPOSURE:?production Vantage max exposure is required}
+      MIDAS_VANTAGE_RISK_MAX_DAILY_LOSS: ${MIDAS_VANTAGE_RISK_MAX_DAILY_LOSS:?production Vantage max daily loss is required}
+      MIDAS_VANTAGE_RISK_MAX_OPEN_POSITIONS: ${MIDAS_VANTAGE_RISK_MAX_OPEN_POSITIONS:?production Vantage max open positions is required}
+      MIDAS_VANTAGE_RISK_MAX_LEVERAGE: ${MIDAS_VANTAGE_RISK_MAX_LEVERAGE:?production Vantage max leverage is required}
+      MIDAS_VANTAGE_RISK_MAX_DATA_AGE_MS: ${MIDAS_VANTAGE_RISK_MAX_DATA_AGE_MS:?production Vantage max data age is required}
+      MIDAS_VANTAGE_RISK_MAX_SPREAD_BPS: ${MIDAS_VANTAGE_RISK_MAX_SPREAD_BPS:?production Vantage max spread is required}
+      MIDAS_VANTAGE_RISK_MAX_SLIPPAGE_BPS: ${MIDAS_VANTAGE_RISK_MAX_SLIPPAGE_BPS:?production Vantage max slippage is required}
+      REDIS_URL: redis://valkey:6379
+      REDIS_USERNAME: midas
+      REDIS_PASSWORD_FILE: /run/secrets/valkey_password
+      NODE_ENV: production
+      PORT: "3000"
+      HOSTNAME: 0.0.0.0
+    restart: unless-stopped
+    stop_grace_period: 20s
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=128m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 256
+    mem_limit: 2g
+    cpus: "2.0"
+    expose:
+      - "3000"
+    ports:
+      - 127.0.0.1:4624:3000
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/status').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
+    logging:
+      driver: local
+      options:
+        max-size: "10m"
+        max-file: "3"
+    networks:
+      - edge
+      - supabase-production
+      - valkey-private
+    secrets:
+      - valkey_password
+    depends_on:
+      valkey:
+        condition: service_healthy
+    labels:
+      traefik.enable: ${MIDAS_PRODUCTION_PUBLIC_ROUTING_ENABLED:-false}
+      traefik.docker.network: supabase_default
+      traefik.http.routers.midas.rule: Host(`midas.purama.dev`)
+      traefik.http.routers.midas.entrypoints: websecure
+      traefik.http.routers.midas.tls: "true"
+      traefik.http.routers.midas.tls.certresolver: mytlschallenge
+      traefik.http.services.midas.loadbalancer.server.port: "3000"
+
+  valkey:
+    image: redis:7-alpine
+    container_name: purama-midas-valkey
+    command: ["redis-server", "/usr/local/etc/redis/redis.conf"]
+    restart: unless-stopped
+    stop_grace_period: 20s
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=32m
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - SETGID
+      - SETUID
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 128
+    mem_limit: 256m
+    cpus: "0.50"
+    volumes:
+      - ./redis.production.conf:/usr/local/etc/redis/redis.conf:ro
+      - valkey-data:/data
+    secrets:
+      - valkey_acl
+      - valkey_password
+    networks:
+      - valkey-private
+    healthcheck:
+      test: ["CMD-SHELL", "REDISCLI_AUTH=$$(sed -n '1p' /run/secrets/valkey_password) redis-cli --no-auth-warning --user midas ping | grep -qx PONG"]
+      interval: 10s
+      timeout: 3s
+      start_period: 10s
+      retries: 5
+    logging:
+      driver: local
+      options:
+        max-size: "5m"
+        max-file: "2"
+
+  watchdog:
+    image: purama-midas:${MIDAS_IMAGE_TAG:-local}
+    container_name: purama-midas-watchdog
+    command: ["node", "/app/watchdog.mjs"]
+    env_file:
+      - /opt/purama/apps/midas/runtime/.env
+    environment:
+      LIVE_TRADING_ENABLED: "false"
+      MIDAS_D2_DECISION: "A"
+      NIYAMA_LIVE_EXECUTION: "DENIED"
+      MIDAS_WATCHDOG_BASE_URL: http://app:3000
+      MIDAS_WATCHDOG_INTERVAL_MS: "300000"
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=16m
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 64
+    mem_limit: 128m
+    cpus: "0.15"
+    depends_on:
+      app:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "try{const age=Date.now()-Date.parse(require('node:fs').readFileSync('/tmp/midas-watchdog.heartbeat','utf8'));process.exit(Number.isFinite(age)&&age>=0&&age<600000?0:1)}catch{process.exit(1)}"]
+      interval: 30s
+      timeout: 5s
+      start_period: 60s
+      retries: 3
+    networks:
+      - edge
+    logging:
+      driver: local
+      options:
+        max-size: "5m"
+        max-file: "3"
+
+  live-worker:
+    image: purama-midas:${MIDAS_IMAGE_TAG:-local}
+    container_name: purama-midas-live-worker
+    command: ["node", "/app/live-worker.mjs"]
+    env_file:
+      - /opt/purama/apps/midas/runtime/.env
+    environment:
+      LIVE_TRADING_ENABLED: "false"
+      MIDAS_D2_DECISION: "A"
+      NIYAMA_LIVE_EXECUTION: "DENIED"
+      MIDAS_LIVE_WORKER_BASE_URL: http://app:3000
+      MIDAS_LIVE_WORKER_INTERVAL_MS: "15000"
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=16m
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 64
+    mem_limit: 128m
+    cpus: "0.15"
+    depends_on:
+      app:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "const f=require('node:fs');try{const age=Date.now()-Date.parse(f.readFileSync('/tmp/midas-live-worker.heartbeat','utf8'));process.exit(Number.isFinite(age)&&age>=0&&age<60000?0:1)}catch{process.exit(1)}"]
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
+    networks:
+      - edge
+    logging:
+      driver: local
+      options:
+        max-size: "5m"
+        max-file: "3"
+
+  analysis-worker:
+    image: purama-midas:${MIDAS_IMAGE_TAG:-local}
+    container_name: purama-midas-analysis-worker
+    command: ["node", "/app/analysis-worker.mjs"]
+    env_file:
+      - /opt/purama/apps/midas/runtime/.env
+    environment:
+      LIVE_TRADING_ENABLED: "false"
+      MIDAS_D2_DECISION: "A"
+      NIYAMA_LIVE_EXECUTION: "DENIED"
+      MIDAS_ANALYSIS_WORKER_BASE_URL: http://app:3000
+      MIDAS_ANALYSIS_WORKER_INTERVAL_MS: "900000"
+      MIDAS_ANALYSIS_WORKER_TIMEOUT_MS: "120000"
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=16m
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 64
+    mem_limit: 256m
+    cpus: "0.50"
+    depends_on:
+      app:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "const f=require('node:fs');try{const age=Date.now()-Date.parse(f.readFileSync('/tmp/midas-analysis-worker.heartbeat','utf8'));process.exit(Number.isFinite(age)&&age<1800000?0:1)}catch{process.exit(1)}"]
+      interval: 60s
+      timeout: 5s
+      start_period: 180s
+      retries: 3
+    networks:
+      - edge
+    logging:
+      driver: local
+      options:
+        max-size: "5m"
+        max-file: "3"
+
+networks:
+  edge:
+    external: true
+    name: supabase_default
+  valkey-private:
+    name: purama-midas-valkey
+    driver: bridge
+    internal: true
+  supabase-production:
+    external: true
+    name: purama-midas-supabase-production
+
+volumes:
+  valkey-data:
+    name: purama-midas-valkey-data
+
+secrets:
+  midas_env:
+    file: /opt/purama/apps/midas/runtime/.env
+  valkey_password:
+    file: /opt/purama/apps/midas/runtime/valkey.password
+  valkey_acl:
+    file: /opt/purama/apps/midas/runtime/valkey.acl

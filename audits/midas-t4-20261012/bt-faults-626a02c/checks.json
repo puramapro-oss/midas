@@ -1,0 +1,23 @@
+[
+  {
+    "name": "types",
+    "argv": [
+      "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+      "audits/midas-t4-20261012/bt-faults-626a02c/check-types.mjs"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 0.9519090838730335
+  },
+  {
+    "name": "lint",
+    "argv": [
+      "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+      "node_modules/eslint/bin/eslint.js",
+      "src/lib/trading/backtest-client.ts",
+      "src/lib/trading/backtest-contract.ts",
+      "src/app/api/backtest/run/route.ts"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 1.4170802088920027
+  }
+]

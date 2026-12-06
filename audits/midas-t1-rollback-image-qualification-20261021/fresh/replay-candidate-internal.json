@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "phase": "replay",
+  "transport": "internal",
+  "release": "candidate",
+  "image_tag": "purama-midas:ec8f1526d9c0a4673dc6836bd8135b24aa3348c3",
+  "image_id": "sha256:8a67b8de49baab1887cb7d0b58ca2bf14f1f7d7e98e577e982a61bf6e67c524c",
+  "route_path": "/app/source/.next/server/app/api/internal/stripe-fulfillment/route.js",
+  "route_sha256": "861d27ca8970f9ccad36fd8162e2065a006b2d6809db7108e73453e48ec1cc67",
+  "requests": 16,
+  "duplicate_responses": 16,
+  "ledger_before": 16,
+  "ledger_after": 16,
+  "effects_before": 16,
+  "effects_after": 16,
+  "duplicate_effects": 0,
+  "claim_results": { "completed": 16 },
+  "provider_network_calls": 0,
+  "real_payments_or_orders": 0
+}

@@ -9,7 +9,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { coordinate } from '@/lib/ai/coordinator';
-import { fetchKlines } from '@/lib/exchange/binance-public';
+import { fetchKlines } from '@/lib/exchange/kraken-public';
 import { assertCronAuth } from '@/lib/cron-auth';
 
 export const maxDuration = 120;

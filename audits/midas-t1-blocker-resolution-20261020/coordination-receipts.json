@@ -1,0 +1,16 @@
+{
+  "at": "2026-10-20T18:50:45.679162+00:00",
+  "candidate": "95347ef7ac4adf16f4b6f54d068584077798bd13",
+  "request_channels": [
+    ".coord/handoffs/FINAL16-20261012/T01/MIDAS-DEPLOYMENT-WINDOW-20261020/FROM-T1-POSTDEPLOY-DEPENDENCIES.md",
+    ".coord/handoffs/FINAL16-20261012/T08/FROM-MIDAS-T1-POST-HTTPS-20261017.md",
+    ".coord/handoffs/MIDAS-T1-20261012/REQUEST-OVH-SPACE-20261020.md"
+  ],
+  "request_sha256": "43e405db33523fe57f0f0007b2f4e1c7d8141150307f50026e8732eedcc48f56",
+  "T07_receipt_sent": true,
+  "T08_checkout_defect_request_sent": true,
+  "T04_request_sent": true,
+  "IAO_SMARANA_request_sent": true,
+  "new_FINAL16_ACK_received": false,
+  "owner_ACK_fabricated": false
+}

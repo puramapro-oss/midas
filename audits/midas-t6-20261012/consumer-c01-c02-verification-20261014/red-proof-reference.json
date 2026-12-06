@@ -1,0 +1,13 @@
+{
+  "source_directory": "/Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/audits/midas-t6-20261012/consumer-followup-20261014",
+  "rerun": false,
+  "reason": "Historical red inputs and unchanged probe retained; rerun only changed current T1 inputs.",
+  "files": {
+    "probe.mjs": "176ec8dc4f4b6c728e18d11cf85bddc8bd641d15a59d8f7c37695adab2982fa6",
+    "probe-results.json": "58c6306f06c42f5d686735979bc5a7b29757f89319127fc2b012dab4e4448582",
+    "probe.log": "b7916fd0b25be3e3844387ab4a15daa54997d497fa8aaecb2c448fb9a35f5ec6",
+    "execution.json": "a4cae721689581bb58dfa23eb8c6e830602dc30e777144b2342e8c552b81cf13",
+    "source-manifest.json": "a496b3c1b9735081e8861a8d5e63bceb6fa87535198c64f8af0f2b6fea91d76e",
+    "proof-index.json": "63df4f47d673b91fa032ffe9b229451425897b6462fa5429833d8d41566a9e44"
+  }
+}

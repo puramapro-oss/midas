@@ -10,11 +10,7 @@ interface StepConnectExchangeProps {
 }
 
 const exchanges = [
-  { id: 'binance', name: 'Binance', color: '#F0B90B', logo: 'B' },
   { id: 'kraken', name: 'Kraken', color: '#5741D9', logo: 'K' },
-  { id: 'bybit', name: 'Bybit', color: '#F7A600', logo: 'By' },
-  { id: 'okx', name: 'OKX', color: '#FFFFFF', logo: 'O' },
-  { id: 'coinbase', name: 'Coinbase', color: '#0052FF', logo: 'C' },
 ]
 
 export default function StepConnectExchange({ onNext, onSkip }: StepConnectExchangeProps) {
@@ -53,7 +49,7 @@ export default function StepConnectExchange({ onNext, onSkip }: StepConnectExcha
       </div>
 
       {/* Exchange grid */}
-      <div className="grid grid-cols-3 sm:grid-cols-5 gap-3 mb-6">
+      <div className="grid grid-cols-1 gap-3 mb-6">
         {exchanges.map((ex, i) => {
           const isActive = selectedExchange === ex.id
           return (
@@ -122,10 +118,10 @@ export default function StepConnectExchange({ onNext, onSkip }: StepConnectExcha
               </div>
 
               <div>
-                <label className="block text-xs text-[var(--text-secondary)] mb-1.5 ml-1">
+                <label className="block text-xs text-[var(--text-secondary)] mb-1.5 ml-1" htmlFor="apiKey">
                   Cle API
                 </label>
-                <input
+                <input id="apiKey"
                   type="text"
                   value={apiKey}
                   onChange={(e) => setApiKey(e.target.value)}
@@ -140,7 +136,7 @@ export default function StepConnectExchange({ onNext, onSkip }: StepConnectExcha
                   Secret API
                 </label>
                 <div className="relative">
-                  <input
+                  <input aria-label="Votre secret API"
                     type={showSecret ? 'text' : 'password'}
                     value={apiSecret}
                     onChange={(e) => setApiSecret(e.target.value)}

@@ -1,0 +1,68 @@
+export type SmaranaTier = 'fast' | 'main' | 'pro';
+export type CacheSource = 'local_rule' | 'cache_exact' | 'cache_semantic' | 'api' | 'batch';
+export interface SmaranaMessage {
+    role: 'user' | 'assistant';
+    content: string;
+}
+/**
+ * Politique de plafond fournie par l'app appelante (Couche 6, §8 brief).
+ * SMARANA ne connaît pas le schéma `profiles` de chaque app (120 schémas différents) —
+ * c'est à l'app de dire où elle en est. Les chiffres eux-mêmes (5/50/150/illimité
+ * questions/jour selon palier) sont verrouillés dans CLAUDE-2.md ligne 379 / FACTS.md,
+ * jamais dans ce package (Loi 5 : jamais inventer un plafond).
+ */
+export interface SmaranaBudget {
+    used: number;
+    limit: number | null;
+}
+export interface AskOptions {
+    /** Slug de l'app appelante, ex: 'samaya', 'vida_grow_origine' — sert au cache, à l'usage, à la mémoire par app. */
+    appSlug: string;
+    /** uuid auth.users — absent seulement pour des appels système (pré-génération). */
+    userId?: string;
+    /** Prompt système STABLE, zéro valeur dynamique dedans (Couche 3, Loi de cache). */
+    system: string;
+    /** Derniers échanges courts uniquement — jamais l'historique complet (Loi 1 interdits). */
+    recentMessages?: SmaranaMessage[];
+    /** Question actuelle de l'utilisateur. */
+    message: string;
+    /**
+     * Image jointe au message (analyse vision), optionnel — 100% rétrocompatible : si absent,
+     * `content` reste une string comme avant. Un seul bloc image supporté (suffisant pour tous
+     * les appelants actuels ; à étendre en tableau le jour où un besoin multi-image apparaît).
+     * `data` = base64 SANS le préfixe `data:...;base64,` (à retirer côté appelant).
+     */
+    image?: {
+        data: string;
+        mediaType: string;
+    };
+    tier?: SmaranaTier;
+    maxTokens?: number;
+    /** 'global' (défaut) = mémoire cross-écosystème, ou un app_slug pour une section dédiée. */
+    memoryScope?: string;
+    /** true = ce contenu peut être servi depuis/écrit dans le cache partagé (uniquement du non-personnalisé, Loi 2). */
+    shareable?: boolean;
+    contentType?: string;
+    ttlSeconds?: number;
+    budget?: SmaranaBudget;
+    /**
+     * Portier §6 étape 1 (gratuit) : intention évidente détectable par l'app elle-même
+     * (elle seule connaît ses propres intents/UX) → retourne une réponse toute faite,
+     * SMARANA n'appelle rien. Retourner `null`/`undefined` pour continuer le pipeline normal.
+     */
+    localRule?: () => string | null | undefined;
+}
+export interface AskResult {
+    text: string;
+    tier: SmaranaTier;
+    model: string;
+    source: CacheSource;
+    tokensIn: number;
+    tokensOut: number;
+    /** Tokens écrits dans le cache Anthropic natif lors de CET appel (facturés ~1,25× le tarif normal). */
+    cacheCreationTokens: number;
+    /** Tokens lus depuis le cache Anthropic natif lors de CET appel (facturés ~0,1× le tarif normal — Couche 3). */
+    cacheReadTokens: number;
+    degraded: boolean;
+    latencyMs: number;
+}

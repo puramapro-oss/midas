@@ -1,0 +1,76 @@
+{
+  "at": "2026-10-12T22:51:22.122214+00:00",
+  "target_pid": 43225,
+  "scope": "T7 owned synthetic bench only",
+  "before": {
+    "ps": {
+      "command": [
+        "ps",
+        "-p",
+        "43225",
+        "-o",
+        "pid=,ppid=,lstart=,command="
+      ],
+      "returncode": 0,
+      "stdout": "43225 34342 Mon Oct 12 21:01:58 2026     /private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node audits/midas-t7-20261012/visual-followup/run.mjs --patch\n",
+      "stderr": ""
+    },
+    "cwd": {
+      "command": [
+        "lsof",
+        "-a",
+        "-p",
+        "43225",
+        "-d",
+        "cwd",
+        "-Fn"
+      ],
+      "returncode": 0,
+      "stdout": "p43225\nfcwd\nn/Users/matissdornier/purama/midas/.worktrees/midas-t7-ui-20261012\n",
+      "stderr": ""
+    },
+    "listener": {
+      "command": [
+        "lsof",
+        "-nP",
+        "-a",
+        "-p",
+        "43225",
+        "-iTCP:4717",
+        "-sTCP:LISTEN"
+      ],
+      "returncode": 0,
+      "stdout": "COMMAND   PID          USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME\nnode    43225 matissdornier   14u  IPv4 0x20195a2c282a62b5      0t0  TCP 127.0.0.1:4717 (LISTEN)\n",
+      "stderr": ""
+    }
+  },
+  "signal": "SIGTERM",
+  "after": {
+    "ps": {
+      "command": [
+        "ps",
+        "-p",
+        "43225",
+        "-o",
+        "pid=,command="
+      ],
+      "returncode": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    "listener": {
+      "command": [
+        "lsof",
+        "-nP",
+        "-iTCP:4717",
+        "-sTCP:LISTEN"
+      ],
+      "returncode": 1,
+      "stdout": "",
+      "stderr": ""
+    }
+  },
+  "stopped": true,
+  "port_released": true,
+  "other_processes_signaled": []
+}

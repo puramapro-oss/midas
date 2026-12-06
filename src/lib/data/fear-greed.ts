@@ -1,9 +1,11 @@
+import { providerJSON, assertRecord, assertFreshTimestamp } from './provider-validation.ts';
+import type { ReadOptions } from './read-transport.ts';
 // =============================================================================
 // MIDAS — Fear & Greed Index Provider
 // Recupere l'indice Fear & Greed depuis alternative.me API
 // =============================================================================
 
-const FEAR_GREED_BASE = 'https://api.alternative.me/fng';
+const FEAR_GREED_BASE = 'https://api.alternative.me/fng/';
 const REQUEST_TIMEOUT_MS = 10000;
 
 export interface FearGreedEntry {
@@ -26,90 +28,47 @@ interface FearGreedResponse {
   };
 }
 
-async function fetchFearGreed(params?: Record<string, string>): Promise<FearGreedResponse> {
+async function fetchFearGreed(params: Record<string, string>, options: ReadOptions): Promise<FearGreedResponse> {
   const url = new URL(FEAR_GREED_BASE);
   url.searchParams.set('format', 'json');
-
-  if (params) {
-    Object.entries(params).forEach(([key, value]) => {
-      url.searchParams.set(key, value);
-    });
-  }
-
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
-
-  try {
-    const response = await fetch(url.toString(), {
-      headers: { Accept: 'application/json' },
-      signal: controller.signal,
-    });
-
-    if (!response.ok) {
-      const body = await response.text().catch(() => 'unknown');
-      throw new Error(
-        `[MIDAS:FearGreed] HTTP ${response.status}: ${body.slice(0, 200)}`
-      );
-    }
-
-    const data = (await response.json()) as FearGreedResponse;
-
-    if (data.metadata?.error) {
-      throw new Error(`[MIDAS:FearGreed] API error: ${data.metadata.error}`);
-    }
-
-    return data;
-  } catch (error) {
-    if (error instanceof Error && error.name === 'AbortError') {
-      throw new Error(`[MIDAS:FearGreed] Timeout apres ${REQUEST_TIMEOUT_MS}ms`);
-    }
-    throw error;
-  } finally {
-    clearTimeout(timeout);
-  }
+  for (const [key, value] of Object.entries(params)) url.searchParams.set(key, value);
+  const body = await providerJSON(url.toString(), { ...options, timeoutMs: options.timeoutMs ?? REQUEST_TIMEOUT_MS });
+  assertRecord(body); assertRecord(body.metadata);
+  if (body.metadata.error !== null || !Array.isArray(body.data) || !body.data.length) throw Error('Unavailable Fear & Greed data');
+  return body as unknown as FearGreedResponse;
 }
 
-function parseEntry(raw: {
-  value: string;
-  value_classification: string;
-  timestamp: string;
-  time_until_update?: string;
-}): FearGreedEntry {
-  return {
-    value: parseInt(raw.value, 10),
-    value_classification: raw.value_classification as FearGreedEntry['value_classification'],
-    timestamp: raw.timestamp,
-    time_until_update: raw.time_until_update ?? null,
-  };
+function parseEntry(raw: FearGreedResponse['data'][number]): FearGreedEntry {
+  assertRecord(raw);
+  if (typeof raw.value !== 'string' || !/^\d{1,3}$/.test(raw.value) || Number(raw.value) > 100 ||
+      !['Extreme Fear', 'Fear', 'Neutral', 'Greed', 'Extreme Greed'].includes(raw.value_classification) ||
+      typeof raw.timestamp !== 'string' || !/^\d+$/.test(raw.timestamp) ||
+      !Number.isSafeInteger(Number(raw.timestamp) * 1000) || Number(raw.timestamp) <= 0 || Number(raw.timestamp) * 1000 > Date.now() + 5000 ||
+      (raw.time_until_update !== undefined && (typeof raw.time_until_update !== 'string' || !/^\d+$/.test(raw.time_until_update)))) throw Error('Invalid Fear & Greed entry');
+  return { value: Number(raw.value), value_classification: raw.value_classification as FearGreedEntry['value_classification'],
+    timestamp: raw.timestamp, time_until_update: raw.time_until_update ?? null };
 }
 
-/**
- * Recupere l'indice Fear & Greed actuel.
- */
-export async function getCurrentIndex(): Promise<FearGreedEntry> {
-  const response = await fetchFearGreed({ limit: '1' });
-
-  if (!response.data || response.data.length === 0) {
-    throw new Error('[MIDAS:FearGreed] Aucune donnee retournee');
-  }
-
-  return parseEntry(response.data[0]);
+export async function getCurrentIndex(options: ReadOptions = {}): Promise<FearGreedEntry> {
+  const response = await fetchFearGreed({ limit: '1' }, options);
+  if (response.data.length !== 1) throw Error('Invalid current index count');
+  const entry = parseEntry(response.data[0]);
+  assertFreshTimestamp(Number(entry.timestamp) * 1000, 36 * 3600000);
+  return entry;
 }
 
-/**
- * Recupere l'historique de l'indice Fear & Greed.
- * @param days - Nombre de jours d'historique (defaut: 30, max: 0 pour tout)
- */
-export async function getHistorical(days = 30): Promise<FearGreedEntry[]> {
-  const response = await fetchFearGreed({
-    limit: String(days),
-  });
-
-  if (!response.data || response.data.length === 0) {
-    return [];
+/** Preserves the provider's newest-first daily order, never silently sorts gaps. */
+export async function getHistorical(days = 30, options: ReadOptions = {}): Promise<FearGreedEntry[]> {
+  if (!Number.isInteger(days) || days < 0 || days > 5000) throw Error('Invalid historical limit');
+  const response = await fetchFearGreed({ limit: String(days) }, options);
+  if (days > 0 && response.data.length !== days) throw Error('Incomplete index history');
+  const entries = response.data.map(parseEntry);
+  assertFreshTimestamp(Number(entries[0].timestamp) * 1000, 36 * 3600000);
+  for (let i = 1; i < entries.length; i++) {
+    const previousDay = Math.floor(Number(entries[i - 1].timestamp) / 86400);
+    if (previousDay - Math.floor(Number(entries[i].timestamp) / 86400) !== 1) throw Error('Gapped or duplicate index history');
   }
-
-  return response.data.map(parseEntry);
+  return entries;
 }
 
 /**
@@ -121,6 +80,7 @@ export function fearGreedToSignal(value: number): {
   strength: number;
   interpretation: string;
 } {
+  if (!Number.isInteger(value) || value < 0 || value > 100) throw Error('Invalid Fear & Greed value');
   if (value <= 15) {
     return {
       signal: 'bullish',

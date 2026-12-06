@@ -1,0 +1,101 @@
+{
+  "kind": "reproduction_commands_not_a_new_test_run",
+  "cwd": "/Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012",
+  "base_commit": "9cf7b1d5c349b2d8b1dc2da6463c01bdb217bded",
+  "candidate_commit": null,
+  "commands": {
+    "unit-current.log": [
+      "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+      "--experimental-strip-types",
+      "--experimental-test-module-mocks",
+      "--import",
+      "./test/register-test-loader.mjs",
+      "--test",
+      "src/lib/agents/execution-agent-invalid.test.ts",
+      "src/lib/agents/risk-agent-invalid.test.ts",
+      "src/lib/trading/advanced-orders.test.ts",
+      "src/lib/trading/drawdown.test.ts",
+      "src/lib/trading/execution-gates-invalid.test.ts",
+      "src/lib/trading/execution-gates.test.ts",
+      "src/lib/trading/execution-safety.test.ts",
+      "src/lib/trading/idempotency.test.ts",
+      "src/lib/trading/kelly-sizing.test.ts",
+      "src/lib/trading/market-regime.test.ts",
+      "src/lib/trading/paper-trading-engine-basic.test.ts",
+      "src/lib/trading/paper-trading-engine-edge-cases.test.ts",
+      "src/lib/trading/paper-trading.test.ts",
+      "src/lib/trading/pnl-consistency.test.ts",
+      "src/lib/trading/portfolio-rebalancer.test.ts",
+      "src/lib/trading/position-sizer.test.ts",
+      "src/lib/trading/pre-trade-simulation-checks.test.ts",
+      "src/lib/trading/pre-trade-simulation-confidence-action.test.ts",
+      "src/lib/trading/pre-trade-simulation-klines-success.test.ts",
+      "src/lib/trading/pre-trade-simulation-profile-exchange.test.ts",
+      "src/lib/trading/risk-levels.test.ts",
+      "src/lib/trading/risk-manager.test.ts",
+      "src/lib/trading/slippage-estimator.test.ts",
+      "src/lib/trading/strategy-selector.test.ts",
+      "src/lib/trading/trade-executor.test.ts",
+      "src/lib/trading/trade-monitor.test.ts",
+      "src/lib/trading/trade-quota.stress.test.ts"
+    ],
+    "manual.log": [
+      "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+      "--experimental-strip-types",
+      "--experimental-test-module-mocks",
+      "--import",
+      "./test/register-test-loader.mjs",
+      "--test",
+      "src/lib/trading/paper-manual.test.ts"
+    ],
+    "position.log": [
+      "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+      "--experimental-strip-types",
+      "--experimental-test-module-mocks",
+      "--import",
+      "./test/register-test-loader.mjs",
+      "--test",
+      "src/lib/trading/paper-position.test.ts"
+    ],
+    "agents-existing-current.log": [
+      "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+      "--experimental-strip-types",
+      "--experimental-test-module-mocks",
+      "--import",
+      "./test/register-test-loader.mjs",
+      "--test",
+      "src/lib/agents/execution-agent-scoring.test.ts",
+      "src/lib/agents/risk-agent-shield-l1-l4.test.ts",
+      "src/lib/agents/risk-agent-shield-l5-l9.test.ts"
+    ],
+    "agents-existing.log": [
+      "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+      "--experimental-strip-types",
+      "--experimental-test-module-mocks",
+      "--import",
+      "./test/register-test-loader.mjs",
+      "--test",
+      "src/lib/agents/execution-agent-scoring.test.ts",
+      "src/lib/agents/execution-agent-validation.test.ts",
+      "src/lib/agents/risk-agent-shield-l1-l4.test.ts",
+      "src/lib/agents/risk-agent-shield-l5-l9.test.ts"
+    ],
+    "monitor-current.log": [
+      "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+      "--experimental-test-module-mocks",
+      "--test",
+      "tests/paper/monitor.test.mjs"
+    ],
+    "typecheck-current.log": [
+      "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+      "node_modules/typescript/bin/tsc",
+      "--noEmit",
+      "--incremental",
+      "false"
+    ],
+    "niyama.log": [
+      "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+      "scripts/check-niyama-decisions.mjs"
+    ]
+  }
+}

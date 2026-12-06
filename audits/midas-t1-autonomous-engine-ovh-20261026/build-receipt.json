@@ -1,0 +1,20 @@
+{
+  "application_containers_unchanged": true,
+  "archive": "/srv/purama-data/midas-candidate-builds/6356c2b9478bc730523c72c98f6a9f53a164e825/output/purama-midas-6356c2b9478bc730523c72c98f6a9f53a164e825.docker.tar",
+  "archive_bytes": 95757824,
+  "archive_sha256": "e7f678a69a9b7920ca2abc6ca87d18e0deaab2208d40c0068f09ea22a47f7926",
+  "builder_container": "midas-buildkit-6356c2b9478b",
+  "buildkit_image": "sha256:98cc6a3fc46220d00f8224ae483f3274fc874e9be8d7dd1e2e2c5481209228b5",
+  "candidate": "6356c2b9478bc730523c72c98f6a9f53a164e825",
+  "checked_at": "2026-10-26T17:52:50.944053+00:00",
+  "data_free_bytes": 493643522048,
+  "deployed": false,
+  "elapsed_seconds": 241,
+  "migrations_run": 0,
+  "minimum_root_free_bytes": 8838320128,
+  "operating_reserve_bytes": 8589934592,
+  "orders_sent": 0,
+  "root_free_bytes": 8838410240,
+  "runtime_env_unchanged": true,
+  "status": "PASS_ISOLATED_BUILD"
+}

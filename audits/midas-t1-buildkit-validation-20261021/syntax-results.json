@@ -1,0 +1,30 @@
+[
+  {
+    "file": "assess-caches.py",
+    "syntax": "PASS"
+  },
+  {
+    "file": "check-id-filters.py",
+    "syntax": "PASS"
+  },
+  {
+    "file": "filter-matrix.py",
+    "syntax": "PASS"
+  },
+  {
+    "file": "read-buildkit.py",
+    "syntax": "PASS"
+  },
+  {
+    "file": "read-provenance.py",
+    "syntax": "PASS"
+  },
+  {
+    "file": "test-assessment.py",
+    "syntax": "PASS"
+  },
+  {
+    "file": "verify-evidence.py",
+    "syntax": "PASS"
+  }
+]

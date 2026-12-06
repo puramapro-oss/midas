@@ -1,0 +1,50 @@
+{
+  "checked_at": "2026-10-20T18:41:28.549645+00:00",
+  "product_paths_restored": 7,
+  "source_blobs_preserved": 7,
+  "files": [
+    {
+      "path": "src/app/api/stripe/checkout/route.ts",
+      "product_matches_head": true,
+      "preserved_exact": true,
+      "sha256": "a08cad7c441796b1cd53c6d337b690fe1f7a226eba4a200962bfae72de193cfe"
+    },
+    {
+      "path": "src/lib/stripe/checkout-idempotency.ts",
+      "product_matches_head": true,
+      "preserved_exact": true,
+      "sha256": "0dce3f618fd89ae8d64638645da40f0e3bf3d8ea2c0de0e1ca495ac0a909b487"
+    },
+    {
+      "path": "src/app/subscribe/SubscribeClient.tsx",
+      "product_matches_head": true,
+      "preserved_exact": true,
+      "sha256": "bfa33cd35c24ae9aa5d28862f5e203498ba24e1cdaeae22b185f4d2db93fae8c"
+    },
+    {
+      "path": "src/components/landing/Pricing.tsx",
+      "product_matches_head": true,
+      "preserved_exact": true,
+      "sha256": "41efb999877e54907c22e9b33a8373b5f656a54e5b119c2b09914c836508b6c0"
+    },
+    {
+      "path": "src/components/shared/UpgradePrompt.tsx",
+      "product_matches_head": true,
+      "preserved_exact": true,
+      "sha256": "d7af602a432545c48a0e17e2c1d91286f43bdf8c17415bc22107c20c2ddc2c6f"
+    },
+    {
+      "path": "src/app/api/stripe/checkout/availability.test.tsx",
+      "product_matches_head": true,
+      "preserved_exact": true,
+      "sha256": "ecaa08c98e572302a5574b27bd9bf48647f7fd6ad14c8f20b2b0ac97e2c18f64"
+    },
+    {
+      "path": "src/lib/stripe/checkout-idempotency.test.ts",
+      "product_matches_head": true,
+      "preserved_exact": true,
+      "sha256": "f9fe9f4111fabbaff67d2ae90098f5c15b78142c640d8c257429c53ab34b2351"
+    }
+  ],
+  "previous_route_matches_head": true
+}

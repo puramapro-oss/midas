@@ -58,8 +58,8 @@ export default function KycAddressStep({
           </div>
           <div className="space-y-4">
             <div>
-              <label className="block text-sm text-white/70 mb-1">Adresse</label>
-              <input
+              <label className="block text-sm text-white/70 mb-1" htmlFor="addressLine">Adresse</label>
+              <input id="addressLine"
                 type="text"
                 value={addressLine}
                 onChange={(e) => setAddressLine(e.target.value)}
@@ -70,8 +70,8 @@ export default function KycAddressStep({
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-sm text-white/70 mb-1">Ville</label>
-                <input
+                <label className="block text-sm text-white/70 mb-1" htmlFor="city">Ville</label>
+                <input id="city"
                   type="text"
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
@@ -81,8 +81,8 @@ export default function KycAddressStep({
                 />
               </div>
               <div>
-                <label className="block text-sm text-white/70 mb-1">Code postal</label>
-                <input
+                <label className="block text-sm text-white/70 mb-1" htmlFor="postalCode">Code postal</label>
+                <input id="postalCode"
                   type="text"
                   value={postalCode}
                   onChange={(e) => setPostalCode(e.target.value)}
@@ -93,8 +93,8 @@ export default function KycAddressStep({
               </div>
             </div>
             <div>
-              <label className="block text-sm text-white/70 mb-1">Pays</label>
-              <select
+              <label className="block text-sm text-white/70 mb-1" htmlFor="country">Pays</label>
+              <select id="country"
                 value={country}
                 onChange={(e) => setCountry(e.target.value)}
                 className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white focus:border-amber-500/50 focus:outline-none transition"

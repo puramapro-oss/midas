@@ -1,0 +1,82 @@
+{
+  "candidate": "ec8f1526d9c0a4673dc6836bd8135b24aa3348c3",
+  "fallback": "5cad23907f92c1321b2aedb5781a5c4fb79f830f",
+  "files": [
+    {
+      "path": "Dockerfile",
+      "candidate_sha256": "ed9eb4384a309d37a66c4cbfa79f50a3e00a5fa3693854bc22eee5266b8e56a8",
+      "fallback_sha256": "9bd45e698c07b7d24062bc0d9ce041156c94c8d157a7a088b5892a34ce566209",
+      "identical": false
+    },
+    {
+      "path": "Dockerfile.dockerignore",
+      "candidate_sha256": "95ec98dba5f6055db9d51e89cbf4741371036fd824750e5bfd304345e33b99b1",
+      "fallback_sha256": "95ec98dba5f6055db9d51e89cbf4741371036fd824750e5bfd304345e33b99b1",
+      "identical": true
+    },
+    {
+      "path": "package.json",
+      "candidate_sha256": "9d0f1682aeba2b0f00c8f4918b82fd5426d223c915845182f8bb95f46c46bc8a",
+      "fallback_sha256": "9d0f1682aeba2b0f00c8f4918b82fd5426d223c915845182f8bb95f46c46bc8a",
+      "identical": true
+    },
+    {
+      "path": "package-lock.json",
+      "candidate_sha256": "cf1ebd9ffa5576a29f3f890a740431992f91c91192a1169c592f569499c5bd0f",
+      "fallback_sha256": "cf1ebd9ffa5576a29f3f890a740431992f91c91192a1169c592f569499c5bd0f",
+      "identical": true
+    },
+    {
+      "path": "src/lib/stripe/webhook-ledger.ts",
+      "candidate_sha256": "e5d877033a0c87fda1355df54e281ac3b6d2d8fc5280faf6231e1c734b1c282f",
+      "fallback_sha256": "e5d877033a0c87fda1355df54e281ac3b6d2d8fc5280faf6231e1c734b1c282f",
+      "identical": true
+    },
+    {
+      "path": "src/app/api/stripe/checkout/route.ts",
+      "candidate_sha256": "a08cad7c441796b1cd53c6d337b690fe1f7a226eba4a200962bfae72de193cfe",
+      "fallback_sha256": "5469ed11fb3099e962ede9ef5f7298ff674d26d1f9855f3a2ac29f5c7b1f0444",
+      "identical": false
+    },
+    {
+      "path": "src/lib/trading/strategy-validation.ts",
+      "candidate_sha256": "e203a82e127f704bb482f9a4c8c0785f6a70ad5fee3bff3f63408889b418687c",
+      "fallback_sha256": "27fa655711f5470684c83655ad92ce4cf13e22d6f2617e081d35550b707db87d",
+      "identical": false
+    }
+  ],
+  "changed_paths": [
+    "Dockerfile",
+    "deploy/ovh/supervision-core.mjs",
+    "deploy/ovh/supervision-core.test.mjs",
+    "deploy/ovh/supervision-evaluators.mjs",
+    "deploy/ovh/supervision-state.example.json",
+    "deploy/ovh/supervision-state.schema.json",
+    "src/app/api/stripe/checkout/availability.test.tsx",
+    "src/app/api/stripe/checkout/route.ts",
+    "src/app/subscribe/SubscribeClient.test.tsx",
+    "src/app/subscribe/SubscribeClient.tsx",
+    "src/app/subscribe/page.tsx",
+    "src/components/landing/Pricing.tsx",
+    "src/components/shared/UpgradePrompt.tsx",
+    "src/lib/intelligence/world/README.md",
+    "src/lib/intelligence/world/contracts.ts",
+    "src/lib/intelligence/world/osiris-boundary.test.ts",
+    "src/lib/intelligence/world/osiris-boundary.ts",
+    "src/lib/intelligence/world/osiris-safety.ts",
+    "src/lib/intelligence/world/world-contradictions.ts",
+    "src/lib/intelligence/world/world-intelligence.test.ts",
+    "src/lib/intelligence/world/world-intelligence.ts",
+    "src/lib/stripe/checkout-idempotency.test.ts",
+    "src/lib/stripe/checkout-idempotency.ts",
+    "src/lib/trading/strategy-research.test.ts",
+    "src/lib/trading/strategy-research.ts",
+    "src/lib/trading/strategy-validation.test.ts",
+    "src/lib/trading/strategy-validation.ts"
+  ],
+  "source_inputs_proving_cache_miss": [
+    "src/app/api/stripe/checkout/route.ts",
+    "src/lib/trading/strategy-validation.ts"
+  ],
+  "changed_inputs_excluded_by_dockerignore": false
+}

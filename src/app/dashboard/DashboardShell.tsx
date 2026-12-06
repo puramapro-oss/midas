@@ -1,6 +1,8 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
+import { MotionConfig, useReducedMotion } from 'framer-motion';
 import { useRouter } from 'next/navigation';
 import dynamic from 'next/dynamic';
 import Sidebar from '@/components/layout/Sidebar';
@@ -9,7 +11,6 @@ import Header from '@/components/layout/Header';
 import ChatModal from '@/components/chat/ChatModal';
 import DisclaimerBanner from '@/components/shared/DisclaimerBanner';
 import { useAuth } from '@/hooks/useAuth';
-import { createClient } from '@/lib/supabase/client';
 
 const ParticleBackground = dynamic(() => import('@/components/shared/ParticleBackground'), {
   ssr: false,
@@ -44,16 +45,22 @@ const SubconsciousEngine = dynamic(() => import('@/components/shared/Subconsciou
 });
 
 export default function DashboardShell({ children }: { children: React.ReactNode }) {
-  const { profile, loading, user } = useAuth();
+  const auth = useAuth();
+  if (!auth.user) return <main id="contenu-principal" className="p-6 text-white" role={auth.loading ? 'status' : 'alert'}>
+    {auth.loading ? 'Vérification de la session…' : <>Session expirée. <Link prefetch={false} href="/login" className="underline">Se reconnecter</Link></>}
+  </main>;
+  return <MotionConfig reducedMotion="user"><DashboardSession key={auth.user.id} auth={auth}>{children}</DashboardSession></MotionConfig>;
+}
+
+function DashboardSession({ children, auth }: { children: React.ReactNode; auth: ReturnType<typeof useAuth> }) {
+  const { profile, loading, user } = auth;
+  const reduceMotion = useReducedMotion();
   const router = useRouter();
   const [chatOpen, setChatOpen] = useState(false);
   const [showTutorial, setShowTutorial] = useState(false);
-  const [tutorialChecked, setTutorialChecked] = useState(false);
   const [showIntro, setShowIntro] = useState(() => {
-    if (typeof window !== 'undefined' && !localStorage.getItem('midas-intro-seen')) {
-      return true;
-    }
-    return false;
+    try { return typeof window !== 'undefined' && !localStorage.getItem('midas-intro-seen'); }
+    catch { return false; }
   });
 
   // Redirect to onboarding if not completed
@@ -63,37 +70,26 @@ export default function DashboardShell({ children }: { children: React.ReactNode
     }
   }, [loading, profile, router]);
 
-  // Check tutorial status (read directly from DB since Profile type may not have field yet on server)
   useEffect(() => {
-    if (!loading && profile && profile.onboarding_completed && user && !tutorialChecked) {
-      void (async () => {
-        setTutorialChecked(true);
-        const supabase = createClient();
-        const { data } = await supabase
-          .from('profiles')
-          .select('tutorial_completed')
-          .eq('id', user.id)
-          .single();
-        if (data && !data.tutorial_completed) {
-          // Small delay to let dashboard render first
-          setTimeout(() => setShowTutorial(true), 1500);
-        }
-      })();
-    }
-  }, [loading, profile, user, tutorialChecked]);
+    // Reuse the authenticated profile. An absent optional capability is not
+    // confirmation that the tutorial is available or incomplete.
+    if (loading || !profile?.onboarding_completed || profile.tutorial_completed !== false || !user) return;
+    const timer = setTimeout(() => setShowTutorial(true), 1500);
+    return () => clearTimeout(timer);
+  }, [loading, profile?.onboarding_completed, profile?.tutorial_completed, user]);
 
   return (
     <div className="trading relative min-h-screen bg-[var(--bg-primary)] text-white flex" data-testid="dashboard-layout">
       {/* Ambient particles */}
       <div className="fixed inset-0 z-0 pointer-events-none" aria-hidden="true">
-        <ParticleBackground variant="dashboard" />
+        {!reduceMotion && <ParticleBackground variant="dashboard" />}
       </div>
 
       {/* Sidebar — desktop only */}
       <Sidebar />
 
       {/* Subliminal empowering words */}
-      <SubconsciousEngine />
+      {!reduceMotion && <SubconsciousEngine />}
 
       {/* Main content area */}
       <div className="relative z-10 flex-1 flex flex-col min-h-screen min-w-0">
@@ -101,7 +97,7 @@ export default function DashboardShell({ children }: { children: React.ReactNode
           profile={profile}
           onOpenChat={() => setChatOpen((prev) => !prev)}
         />
-        <main className="flex-1 p-4 md:p-6 pb-20 md:pb-6">
+        <main id="contenu-principal" tabIndex={-1} className="flex-1 p-4 md:p-6 pb-20 md:pb-6 outline-none">
           <SpiritualLayer>
             {children}
           </SpiritualLayer>
@@ -132,7 +128,7 @@ export default function DashboardShell({ children }: { children: React.ReactNode
       )}
 
       {/* Cinematic intro — first visit only */}
-      {showIntro && (
+      {showIntro && !reduceMotion && (
         <CinematicIntro onComplete={() => setShowIntro(false)} />
       )}
     </div>

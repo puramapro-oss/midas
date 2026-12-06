@@ -7,7 +7,7 @@
 
 import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
-import { createServerClient } from '@supabase/ssr';
+import { createReadOnlyServerClient as createServerClient } from '@/lib/supabase/request-client';
 import { createClient as createServiceSupabase } from '@supabase/supabase-js';
 import { getConnectAccountSummary } from '@/lib/stripe/connect';
 
@@ -50,7 +50,7 @@ export async function GET() {
 
     const service = getServiceSupabase();
     const summary = await getConnectAccountSummary(service, user.id);
-    return NextResponse.json(summary);
+    return NextResponse.json({ ...summary, user_id: user.id }, { headers: { 'Cache-Control': 'no-store' } });
   } catch (error) {
     const message =
       error instanceof Error

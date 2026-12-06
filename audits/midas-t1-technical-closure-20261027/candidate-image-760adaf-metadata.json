@@ -1,0 +1,17 @@
+{
+  "containerimage.config.digest": "sha256:00c9eb2306bf63333780a7f4e2ba0645aecc1a118a8abcd768979a9fdffaa3bd",
+  "containerimage.descriptor": {
+    "mediaType": "application/vnd.oci.image.manifest.v1+json",
+    "digest": "sha256:577707603f0d439856251a6a317b51a2b48d3137f89b1d28f4e2d29f7cbfc69c",
+    "size": 3894,
+    "annotations": {
+      "org.opencontainers.image.created": "2026-10-27T20:55:58Z"
+    },
+    "platform": {
+      "architecture": "amd64",
+      "os": "linux"
+    }
+  },
+  "containerimage.digest": "sha256:577707603f0d439856251a6a317b51a2b48d3137f89b1d28f4e2d29f7cbfc69c",
+  "image.name": "docker.io/library/purama-midas:760adaf0c8192256fbff002344f119253efcc7ef"
+}

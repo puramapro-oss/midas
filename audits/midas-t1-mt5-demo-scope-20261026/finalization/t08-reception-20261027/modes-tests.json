@@ -1,0 +1,13 @@
+{
+  "command": [
+    "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+    "node_modules/vitest/vitest.mjs",
+    "run",
+    "src/components/ai/MidasModesPanel.test.tsx",
+    "src/lib/ai/midas-mode-adapters.test.tsx",
+    "src/app/api/midas-modes/route.test.tsx"
+  ],
+  "exit": 0,
+  "checked_at": "2026-10-27T10:34:18.715462+00:00",
+  "scope": "DOM/adapter/auth contract fixtures only; not browser E2E or provider evidence"
+}

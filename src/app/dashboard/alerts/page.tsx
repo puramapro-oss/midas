@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Bell, Plus, Trash2, CheckCircle } from 'lucide-react'
+import { Bell, Plus, Trash2, CheckCircle, ShieldAlert } from 'lucide-react'
 import { Card, CardContent } from '@/components/ui/Card'
 import Badge from '@/components/ui/Badge'
 import {
@@ -29,13 +29,14 @@ export default function AlertsPage() {
   const triggeredAlerts = alerts.filter((a) => !a.is_active && a.triggered_at)
 
   const handleCreate = () => {
-    if (!newAlert.value) return
+    const value = Number(newAlert.value)
+    if (!Number.isFinite(value) || value <= 0) return
     const alert: Alert = {
       id: Date.now().toString(),
       pair: newAlert.pair,
       type: newAlert.type,
       condition: newAlert.condition,
-      value: Number(newAlert.value),
+      value,
       is_active: true,
       triggered_at: null,
       created_at: new Date().toISOString(),
@@ -58,7 +59,7 @@ export default function AlertsPage() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1
             className="text-2xl font-bold text-[var(--text-primary)]"
@@ -68,24 +69,42 @@ export default function AlertsPage() {
             Alertes
           </h1>
           <p className="text-sm text-[var(--text-secondary)] mt-1">
-            Configure des alertes pour ne jamais rater une opportunite
+            Scénarios locaux pour vérifier l’interface, sans surveillance de marché.
           </p>
         </div>
         <button
           onClick={() => setShowCreate(true)}
-          className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#FFD700]/10 border border-[#FFD700]/20 text-[#FFD700] text-sm font-semibold hover:bg-[#FFD700]/20 transition-all"
+          type="button"
+          className="flex min-h-11 items-center justify-center gap-2 self-start rounded-xl border border-[#FFD700]/20 bg-[#FFD700]/10 px-4 py-2.5 text-sm font-semibold text-[#FFD700] transition-colors hover:bg-[#FFD700]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD700] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0A0F] sm:self-auto"
           data-testid="create-alert-btn"
         >
           <Plus className="h-4 w-4" />
-          Nouvelle alerte
+          Créer une alerte fictive
         </button>
+      </div>
+
+      <div
+        className="rounded-2xl border border-amber-400/25 bg-amber-400/[0.06] p-4 text-sm text-amber-50"
+        role="note"
+        data-testid="alerts-demo-boundary"
+      >
+        <div className="flex items-start gap-3">
+          <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-amber-300" aria-hidden="true" />
+          <div>
+            <p className="font-semibold">Démo locale — lecture seule vis-à-vis des fournisseurs</p>
+            <p className="mt-1 text-xs leading-5 text-amber-100/70">
+              Aucune API fournisseur n’est appelée. Aucune surveillance serveur, notification externe,
+              persistance ou exécution d’ordre n’est active. Les éléments créés disparaissent au rechargement.
+            </p>
+          </div>
+        </div>
       </div>
 
       {/* Stats */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <Card>
           <CardContent className="p-4 text-center">
-            <p className="text-xs text-white/40 mb-1">Actives</p>
+            <p className="text-xs text-white/40 mb-1">Actives dans la démo</p>
             <p className="text-xl font-bold text-emerald-400" style={{ fontFamily: 'var(--font-jetbrains-mono)' }}>
               {activeAlerts.length}
             </p>
@@ -93,7 +112,7 @@ export default function AlertsPage() {
         </Card>
         <Card>
           <CardContent className="p-4 text-center">
-            <p className="text-xs text-white/40 mb-1">Declenchees</p>
+            <p className="text-xs text-white/40 mb-1">Déclenchées fictives</p>
             <p className="text-xl font-bold text-[#FFD700]" style={{ fontFamily: 'var(--font-jetbrains-mono)' }}>
               {triggeredAlerts.length}
             </p>
@@ -129,7 +148,7 @@ export default function AlertsPage() {
       <div>
         <h2 className="text-sm font-semibold text-[var(--text-primary)] mb-3 flex items-center gap-2">
           <Bell className="h-4 w-4 text-emerald-400" />
-          Alertes actives ({activeAlerts.length})
+          Alertes fictives actives ({activeAlerts.length})
         </h2>
         <div className="space-y-2">
           {activeAlerts.map((alert, i) => {
@@ -143,8 +162,8 @@ export default function AlertsPage() {
               >
                 <Card>
                   <CardContent className="p-4">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-3">
+                    <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                      <div className="flex min-w-0 items-center gap-3">
                         <div className={`w-8 h-8 rounded-lg bg-white/[0.03] flex items-center justify-center`}>
                           <config.icon className={`h-4 w-4 ${config.color}`} />
                         </div>
@@ -164,8 +183,11 @@ export default function AlertsPage() {
 
                       <div className="flex items-center gap-2">
                         <button
+                          type="button"
                           onClick={() => handleToggle(alert.id)}
-                          className="p-1.5 rounded-lg hover:bg-white/[0.05] transition-colors"
+                          aria-label={`Désactiver l’alerte fictive ${alert.pair}`}
+                          aria-pressed="true"
+                          className="flex min-h-11 min-w-11 items-center justify-center rounded-lg transition-colors hover:bg-white/[0.05] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD700]"
                           data-testid={`toggle-alert-${alert.id}`}
                         >
                           <div className="w-8 h-4 rounded-full bg-emerald-500/30 relative">
@@ -173,8 +195,10 @@ export default function AlertsPage() {
                           </div>
                         </button>
                         <button
+                          type="button"
                           onClick={() => handleDelete(alert.id)}
-                          className="p-1.5 rounded-lg hover:bg-red-500/10 text-white/20 hover:text-red-400 transition-colors"
+                          aria-label={`Supprimer l’alerte fictive ${alert.pair}`}
+                          className="flex min-h-11 min-w-11 items-center justify-center rounded-lg text-white/40 transition-colors hover:bg-red-500/10 hover:text-red-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
                           data-testid={`delete-alert-${alert.id}`}
                         >
                           <Trash2 className="h-3.5 w-3.5" />
@@ -189,8 +213,8 @@ export default function AlertsPage() {
           {activeAlerts.length === 0 && (
             <div className="py-12 text-center">
               <Bell className="h-8 w-8 text-white/20 mx-auto mb-3" />
-              <p className="text-sm text-[var(--text-secondary)]">Aucune alerte active</p>
-              <p className="text-xs text-white/30 mt-1">Cree une alerte pour commencer</p>
+              <p className="text-sm text-[var(--text-secondary)]">Aucune alerte fictive active</p>
+              <p className="text-xs text-white/40 mt-1">Créez un scénario local pour tester ce parcours.</p>
             </div>
           )}
         </div>
@@ -201,7 +225,7 @@ export default function AlertsPage() {
         <div>
           <h2 className="text-sm font-semibold text-[var(--text-primary)] mb-3 flex items-center gap-2">
             <CheckCircle className="h-4 w-4 text-[#FFD700]" />
-            Historique ({triggeredAlerts.length})
+            Historique fictif ({triggeredAlerts.length})
           </h2>
           <div className="space-y-2">
             {triggeredAlerts.map((alert) => {
@@ -228,8 +252,10 @@ export default function AlertsPage() {
                         </div>
                       </div>
                       <button
+                        type="button"
                         onClick={() => handleDelete(alert.id)}
-                        className="p-1.5 rounded-lg hover:bg-red-500/10 text-white/15 hover:text-red-400 transition-colors"
+                        aria-label={`Supprimer l’alerte fictive ${alert.pair}`}
+                        className="flex min-h-11 min-w-11 items-center justify-center rounded-lg text-white/40 transition-colors hover:bg-red-500/10 hover:text-red-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>

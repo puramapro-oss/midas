@@ -1,0 +1,91 @@
+{
+  "at": "2026-10-13T23:45:56.083Z",
+  "base": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+  "packets": [
+    {
+      "owner": "T2",
+      "source": "../midas-t2-identity-20261012/audits/midas-t2-20261012/auth01-r1-patch-20261014",
+      "destination": "audits/midas-t2-20261012/auth01-r1-patch-20261014",
+      "files": {
+        "AUTH01-R1.patch": "5fa8edbe65b388c9dc4599a21cab6b7cf9c9c99c8c0d0b9fe383276a9f290973",
+        "REPORT.md": "eddfaac8ffddda863a704a48471531eb21856a491c02054ffe7cbe8c951e8483",
+        "acceptance.test.mjs": "a515664af0e9c808bbaa5eea3835af622bc06719cf01a1dc64e05af3cb3cbc3b",
+        "apply-check/src/app/login/page.tsx": "5956439937897e8b83ec196a2d9fd3243d8c32637e0a2ddf9c56daa43a584b4f",
+        "base/src/app/login/page.tsx": "8245df71878793bf6648601ae3d1c19490924a5b9336da7d6ec2a4cd0692f3c1",
+        "base/src/hooks/useAuth.ts": "f198e00fddbe54b4c66378676471d02896a3fe9a527af11f1e0235a319617c6d",
+        "base/src/lib/supabase/client.ts": "3f422a007435b0f5088587d86ecf18e43fb69c568842200032b224f84e14d84c",
+        "base/src/lib/supabase/logout.ts": "05e4fe212d31e0ef4adca273576e1a643718ebd398f43aacc38739ca12afa4d7",
+        "base-manifest.json": "0d4aec47d44cde5db11ae972cd9638db101587fa0cea591d6435dcd6333d5ba5",
+        "checks.json": "55b455484780f761ff0c208fcead8e847959a377302bddd90eeb5100d23d2e4a",
+        "green.log": "0d01da01264ddfc07f5d1487e84dad9e1eb5ea77749b6ff5b447a17834cc8f21",
+        "lint-page.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "patch-apply-check.json": "5533fe8587cd9f5be035e10a8cbbfdf9f90743031ef79b9eca447e7c2d1692da",
+        "patched/src/app/login/page.tsx": "5956439937897e8b83ec196a2d9fd3243d8c32637e0a2ddf9c56daa43a584b4f",
+        "preservation-check.json": "975064f824ea7d3320c4c054e26aa9855f627b802a26eaee977facf962a2dc34",
+        "red.log": "8b252434e5249d133eb48f3117da466c60d4dd96ebc8ec8c84916b1375a03a6f",
+        "syntax-test.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "test-runs.json": "b9f23f55db7467fd80442f3834ed6d5e3e41d0ad359313bf74c7091c60224b30",
+        "validation.json": "5f62d878ee6c546502dd5a7523eb20a0af0ceffb2685a186e30a9b2bb46c5dc7",
+        "SHA256SUMS": "4a797dfade3ee95f1ad28946844de66c7dee2369bb0dd64ad3023e5943328924"
+      },
+      "appliedPatch": "AUTH01-R1.patch",
+      "note": "Transferred exact patch"
+    },
+    {
+      "owner": "T5",
+      "source": "../midas-t5-data-20261012/audits/midas-t5-20261012/whale-guard-998299f",
+      "destination": "audits/midas-t5-20261012/whale-guard-998299f",
+      "files": {
+        "README.md": "7ac4f942a4954e4eebf90d6f1a37ca0804fee027a986c50185d1292a13cf04df",
+        "impact-limit.json": "108564aea564c5e69948e494b6ee1c412baadf6fdb2ea406445467a95b16d58e",
+        "pre-handoff-check.json": "eb8a70956bce2bf140864af1b902fce2f89f0d453cd5a2d0e69569d19d1b2f68",
+        "proof-harness-failure.json": "a36a7475393652e3907048bdb40573cf0d62c5638a16f07072be5d6474049bf0",
+        "proof.json": "b008b5264838c65e7b25d315512cf5c95fb193ada0620831603681dc73d976ee",
+        "run-proof.mjs": "c86ad361810474f77de3e6e006ca62554bb53773cbb9a024e952fae432e56489",
+        "source-manifest.json": "a088bfe414b00617f8a1307c311ad8a675ebc5041d6fd158c61698c0ae68301a",
+        "targeted-test.tap": "d3bcf99aa1b66125154d891a59401598ac29de1b68a5a3e234f7e54f72a6fbed",
+        "whale-guard.patch": "0d3005fc21301ba2f7cdc94f78a36f799f85c84bbb7bfb4cfd6a1e8ba3bc65bf",
+        "SHA256SUMS.json": "11bc45b2605bfe84f54e0e0ec3cbbcfeaec278d30d9f87c5168e9b18c71d67c7"
+      },
+      "appliedPatch": "whale-guard.patch",
+      "note": "Transferred exact patch"
+    },
+    {
+      "owner": "T6",
+      "source": "../midas-t6-agents-20261012/audits/midas-t6-20261012/consumer-c01-c02-verification-20261014",
+      "destination": "audits/midas-t6-20261012/consumer-c01-c02-verification-20261014",
+      "files": {
+        "REPORT.md": "6f463a69ea1ba826fea7166f3bf5caaebc26eac410663528220c3ffe42030f15",
+        "T1-owner-directive.md": "6be088d987b3534f92e3890304adc9dc1c3ed03bebd8fd0d267f74a1f55ec532",
+        "T6-handoff-before.md": "39aeb9a8e406ae2fd59b4ed8048e59e7470b7f4ba22ad717e5e02f2cb23dbe11",
+        "ack-owner.json": "de90081831a56a1f712dfc725411b238b079624b684c9f8e76b71da0ca26b960",
+        "coordination-fingerprints.json": "2b20e1ecf722bb322226679c9c0e27e1665bad6814b934368346ff40fbf50b2b",
+        "execution.json": "d8d7226e5e9f0d9d72fef58e33385a2e3be1c28fa04cf0826ad953187119a7af",
+        "observed-T1-C01-C02.patch": "5bb48f5310d9c6a38b9e863276fd490ed9f8e484b525a6d3a7b3164363bfa484",
+        "observed-patch-verification.json": "ccb6ef8ce510af65ae5ff6236cc1ed9c543b2f1982659cbbcb887e9603c7b5f6",
+        "patch-replay/src/lib/agents/public-observation.ts": "11af4b9aa8415001f315724899688e6fce2a3362f7d3a09ac342fb7a39d960f6",
+        "patch-replay/src/lib/agents/request-lifetime.ts": "1539e905fbf00840a34791b9a470ab73baf0894948949bab7ad812007fe26852",
+        "preservation-after.json": "3ded0e058deee4a4cd15da9c6a63d0ffe4977d2fe7e2253376371dff55a1c909",
+        "preservation-before.json": "7ad3cdc4dd12f828238e865c9a04b2cd7b693f51b3dfe7e138998b9952808b88",
+        "probe-results.json": "2a003b02e1d2783db26b97deb4f762e7fb0eccd649c2bba84ed1453865b3dab1",
+        "probe.log": "c761269267221aed835f591c842e3c1e86bb93acf2a098537d35627b3017dbdc",
+        "probe.mjs": "176ec8dc4f4b6c728e18d11cf85bddc8bd641d15a59d8f7c37695adab2982fa6",
+        "red-green-comparison.json": "80ac426c82dec08f2837d7b172212b2b48c2a9aea276003c3af0e2e58d45c7bb",
+        "red-proof-reference.json": "56764da8b99e7574385684c5dee954d98ef4dead0bf2ce003faca2ab94572bce",
+        "snapshot/package-lock.json": "d6e49d121a4066acba452de8b999c964f7070b18872bfe0da8902573891e5702",
+        "snapshot/package.json": "d5f06715b4619ff85e01e4fe9cb46b2429081b359194d38414c36bf7a468ba48",
+        "snapshot/src/app/api/agents/run/route.ts": "749df247e1b16824cd278f0c6473550575648e303efe34f02d3025451bd21e46",
+        "snapshot/src/lib/agents/agent-bus.ts": "7314a3cb413ff0ec425849b7cfbd88640229435a159b5d0a63243ff5397da395",
+        "snapshot/src/lib/agents/public-observation.test.ts": "2267b585d6719bb4f9ee37531bbac4832e1fcd1a05bdca07682a3af922e7d638",
+        "snapshot/src/lib/agents/public-observation.ts": "11af4b9aa8415001f315724899688e6fce2a3362f7d3a09ac342fb7a39d960f6",
+        "snapshot/src/lib/agents/request-lifetime.test.ts": "03a240c738ad72e10544524f02fb65c0f742e0f135027c882d0756147cb930f0",
+        "snapshot/src/lib/agents/request-lifetime.ts": "1539e905fbf00840a34791b9a470ab73baf0894948949bab7ad812007fe26852",
+        "snapshot/src/lib/ai/scoring.ts": "c9f7b98b3f6b116ff453d3133411b45a0a9b1897af7ac84b2e44a2a1ee75a73e",
+        "source-manifest.json": "a4abf13c3267b987c190ad627a47e247f4e94cf69a7c8e80bfde37d40ebd256f",
+        "proof-index.json": "41c62af86f26b04c809844aad9015652dc107bc30d728b4b41770a419d07c47a"
+      },
+      "appliedPatch": null,
+      "note": "Evidence only; product correction already T1, not reapplied"
+    }
+  ]
+}

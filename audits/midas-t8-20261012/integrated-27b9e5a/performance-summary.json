@@ -1,0 +1,128 @@
+{
+  "subjectSha": "27b9e5aeaebc501324dcebbbda0fe57ac3f3a6de",
+  "serverReadyMs": 709,
+  "scope": "public loopback production; cold browser context then 10 warm navigations; no OS cache flush or physical device",
+  "percentileMethod": "nearest rank ceil(p*n); n=10 warm samples, p95/p99 both maxima, not production SLOs",
+  "samples": [
+    {
+      "project": "Desktop Chrome",
+      "coldContextMs": 108,
+      "warmMs": [
+        36,
+        29,
+        25,
+        24,
+        24,
+        25,
+        24,
+        23,
+        24,
+        22
+      ],
+      "warmN": 10,
+      "warmP50Ms": 24,
+      "warmP95Ms": 36,
+      "warmP99Ms": 36,
+      "navigationHttpErrors": 0,
+      "pageErrors": [],
+      "consoleErrors": [],
+      "maxOverflowPx": 0
+    },
+    {
+      "project": "iPhone 14",
+      "coldContextMs": 131,
+      "warmMs": [
+        42,
+        45,
+        36,
+        29,
+        31,
+        38,
+        30,
+        31,
+        32,
+        32
+      ],
+      "warmN": 10,
+      "warmP50Ms": 32,
+      "warmP95Ms": 45,
+      "warmP99Ms": 45,
+      "navigationHttpErrors": 0,
+      "pageErrors": [
+        "/127.0.0.1:4612/register?_rsc=5CB68i4pnAekjehf due to access control checks.",
+        "/127.0.0.1:4612/legal/disclaimer?_rsc=5CB68i4pnAekjehf due to access control checks.",
+        "/127.0.0.1:4612/register?_rsc=tXyZJ52UQVBCVsD3 due to access control checks.",
+        "/127.0.0.1:4612/legal/disclaimer?_rsc=tXyZJ52UQVBCVsD3 due to access control checks."
+      ],
+      "consoleErrors": [],
+      "maxOverflowPx": 0
+    }
+  ],
+  "sameTestBaselineComparison": [
+    {
+      "project": "Desktop Chrome",
+      "baselineT1Ms": [
+        48,
+        28,
+        27
+      ],
+      "independentT8Ms": [
+        47,
+        32,
+        28
+      ],
+      "deltaMs": [
+        -1,
+        4,
+        1
+      ],
+      "sameSubjectSha": "27b9e5aeaebc501324dcebbbda0fe57ac3f3a6de",
+      "sameTest": "e2e/local-performance.spec.ts",
+      "baselineSource": "T1 audits/midas-t1-20261012/CLOTURE-LOCALE.md and closure/e2e-final.json",
+      "significance": "n=3; no statistical claim; shared machine load not isolated"
+    },
+    {
+      "project": "iPhone 14",
+      "baselineT1Ms": [
+        91,
+        37,
+        40
+      ],
+      "independentT8Ms": [
+        75,
+        32,
+        44
+      ],
+      "deltaMs": [
+        -16,
+        -5,
+        4
+      ],
+      "sameSubjectSha": "27b9e5aeaebc501324dcebbbda0fe57ac3f3a6de",
+      "sameTest": "e2e/local-performance.spec.ts",
+      "baselineSource": "T1 audits/midas-t1-20261012/CLOTURE-LOCALE.md and closure/e2e-final.json",
+      "significance": "n=3; no statistical claim; shared machine load not isolated"
+    }
+  ],
+  "resources": {
+    "build-authorized": {
+      "userSeconds": 35.716662,
+      "systemSeconds": 9.860671,
+      "maxRssBytesDarwin": 2273902592,
+      "scope": "getrusage waited children; not a simultaneous process-tree RSS sum"
+    },
+    "e2e": {
+      "userSeconds": 42.565998,
+      "systemSeconds": 9.452813,
+      "maxRssBytesDarwin": 364625920,
+      "scope": "getrusage waited children; not a simultaneous process-tree RSS sum"
+    },
+    "typecheck": {
+      "userSeconds": 9.837342,
+      "systemSeconds": 0.47280599999999995,
+      "maxRssBytesDarwin": 1627078656,
+      "scope": "getrusage waited children; not a simultaneous process-tree RSS sum"
+    }
+  },
+  "resourceBaseline": "No comparable historical CPU/RSS baseline; this T8 measurement establishes the first local baseline. Values are waited-children getrusage, not browser/server simultaneous process-tree peaks."
+}

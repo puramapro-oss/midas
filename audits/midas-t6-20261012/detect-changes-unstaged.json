@@ -1,0 +1,34 @@
+Changes: 10 files, 64 symbols
+Affected processes: 42
+Risk level: critical
+
+Changed symbols:
+  Const bodySchema → src/app/api/agents/run/route.ts
+  Function POST → src/app/api/agents/run/route.ts
+  Interface Consensus → src/app/api/agents/run/route.ts
+  Property avg_confidence → src/app/api/agents/run/route.ts
+  Property composite_score → src/app/api/agents/run/route.ts
+  Function POST → src/app/api/chat/route.ts
+  Function POST → src/app/api/partner/coach/route.ts
+  Function createServiceClient → src/lib/agents/memory-agent.test.ts
+  Function from → src/lib/agents/memory-agent.test.ts
+  Function select → src/lib/agents/memory-agent.test.ts
+  Function eq → src/lib/agents/memory-agent.test.ts
+  Function eq → src/lib/agents/memory-agent.test.ts
+  Function gte → src/lib/agents/memory-agent.test.ts
+  Function limit → src/lib/agents/memory-agent.test.ts
+  Interface TradeRow → src/lib/agents/memory-agent.ts
+... and 49 more
+
+Affected execution flows:
+  • GET → FetchFearGreed (7 steps) — changed: coordinate, analyzeSentiment
+  • POST → FetchReddit (6 steps) — changed: POST, getMarketSnapshot
+  • POST → FetchCoinMarketCal (5 steps) — changed: POST, getMarketSnapshot
+  • POST → FcnFetch (5 steps) — changed: POST, getMarketSnapshot
+  • POST → FetchFearGreed (3 steps) — changed: POST
+  • POST → FetchFredSeries (3 steps) — changed: POST
+  • POST → GetUserSnapshot (3 steps) — changed: POST
+  • GET → LastValue (7 steps) — changed: coordinate
+  • GET → SecondToLast (7 steps) — changed: coordinate
+  • POST → GetApiKey (6 steps) — changed: POST, getMarketSnapshot
+... and 32 more

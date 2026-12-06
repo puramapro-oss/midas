@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "checked_at": "2026-10-27T19:42:38.572612+00:00",
+  "source_commit": "6356c2b9478bc730523c72c98f6a9f53a164e825",
+  "image_manifest_digest": "sha256:b9c754fb5c5fbe1ca6217967f33a5285f69512d48c9704be60a208a216165ab3",
+  "image_config_digest": "sha256:faf701e277970ae3d9c30321e3a511b68d525e9eb7325e46f80af5e6e2a6900a",
+  "layer_diff_ids_verified": 19,
+  "layout": "/srv/purama-data/midas-technical-closure-f6d3c37-20261027/rollback-b9-oci-v2",
+  "bundle": "/srv/purama-data/midas-technical-closure-f6d3c37-20261027/rollback-b9-bundle",
+  "docker_operation": "read-only export and inspect",
+  "production_mutations": 0,
+  "initial_failure": "Legacy Docker config-ID assumption rejected; original export is OCI and its manifest digest equals the Docker image ID."
+}

@@ -1,0 +1,80 @@
+{
+  "checked_at": "2026-10-20T15:22:10.913937+00:00",
+  "status": "PASS_PREPARATION_ONLY",
+  "configurations": [
+    {
+      "sha": "813580358398ad2aea348d655d3ad9e9401e8010",
+      "image": "sha256:e1a3692d273bf3c9e71f6c27ed872e37ac217c612453d62f3eb39b8d2fa0f5c2",
+      "four_target_services": [
+        "app",
+        "watchdog",
+        "live-worker",
+        "analysis-worker"
+      ],
+      "compose": "PASS",
+      "effective_guards": "PASS",
+      "rollback_shell_syntax": "PASS"
+    },
+    {
+      "sha": "f630067fcbf7a4e51aa8a111da992094e26216e5",
+      "image": "sha256:a348a758059fd5825c6bc58ca87981372a515cd29b74afb04ceb710f0c1ca91f",
+      "four_target_services": [
+        "app",
+        "watchdog",
+        "live-worker",
+        "analysis-worker"
+      ],
+      "compose": "PASS",
+      "effective_guards": "PASS",
+      "rollback_shell_syntax": "PASS"
+    }
+  ],
+  "services": [
+    {
+      "name": "/purama-midas",
+      "healthy": true,
+      "restart_count": 0,
+      "started_at": "2026-10-20T13:20:01.833447298Z",
+      "image": "purama-midas:813580358398ad2aea348d655d3ad9e9401e8010"
+    },
+    {
+      "name": "/purama-midas-watchdog",
+      "healthy": true,
+      "restart_count": 0,
+      "started_at": "2026-10-20T13:20:08.11449898Z",
+      "image": "purama-midas:813580358398ad2aea348d655d3ad9e9401e8010"
+    },
+    {
+      "name": "/purama-midas-live-worker",
+      "healthy": true,
+      "restart_count": 0,
+      "started_at": "2026-10-20T13:20:08.115524596Z",
+      "image": "purama-midas:813580358398ad2aea348d655d3ad9e9401e8010"
+    },
+    {
+      "name": "/purama-midas-analysis-worker",
+      "healthy": true,
+      "restart_count": 0,
+      "started_at": "2026-10-20T13:20:08.114904559Z",
+      "image": "purama-midas:813580358398ad2aea348d655d3ad9e9401e8010"
+    }
+  ],
+  "public": [
+    {
+      "path": "/login",
+      "http_status": 200,
+      "tls_verified": true
+    },
+    {
+      "path": "/api/status",
+      "http_status": 200,
+      "tls_verified": true
+    }
+  ],
+  "free_bytes": 7246422016,
+  "rollback_executed": false,
+  "services_recreated": 0,
+  "migrations_applied": 0,
+  "orders_sent": 0,
+  "writes": 0
+}

@@ -1,0 +1,365 @@
+{
+  "recordedAt": "2026-10-13T23:17:28.652803+00:00",
+  "subject": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+  "subjectStatus": "HISTORICAL_REFERENCE_NOT_FINAL_T1_INTEGRATING",
+  "t7Parent": "b00f1558e184a73b4e021b0f3631747a3f91f0a3",
+  "t1HeadObserved": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+  "t8QaCommit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+  "sources": [
+    {
+      "path": "src/app/dashboard/paper/page.tsx",
+      "commit": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "gitBlob": "142f4d9f7ce3cac996a9feb752a39871a91e1f6c",
+      "sha256": "7bd7eab342d6232dab49392e013bbbcbfabce93464c6fade353fc5486363d55b",
+      "bytes": 11804
+    },
+    {
+      "path": "src/app/dashboard/paper/PaperOpenForm.tsx",
+      "commit": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "gitBlob": "7a654bd40bfd5a0922cd4d11d96d05199f206f67",
+      "sha256": "dcf46630387fea441e9006d45f847ceaf9cab4029dda285b4c24fedb66895cba",
+      "bytes": 8029
+    },
+    {
+      "path": "src/app/dashboard/paper/PaperTradesTable.tsx",
+      "commit": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "gitBlob": "dba9034a89b886d988de3a4324a48767a2965a8a",
+      "sha256": "ad45369a5553ba29ac452a363df00fa95f733c1f9d91ae292e0fc25c7174f0b8",
+      "bytes": 6665
+    },
+    {
+      "path": "src/app/dashboard/paper/paper-view.ts",
+      "commit": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "gitBlob": "4904aed3f2bf0469e86309ecb2e4c9ce4ceab9f6",
+      "sha256": "c5ce47afada54b439a709942d0dfbf696058e91a6dd4ae52917f4084a4e18c99",
+      "bytes": 4093
+    },
+    {
+      "path": "src/app/register/RegisterForm.tsx",
+      "commit": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "gitBlob": "e2bec0676a6fdaa1da30e3209fc426dfcb31669c",
+      "sha256": "b50b3a68567fc06b245e35764cb9a96035d653184b1e6404bc10adbbf757c481",
+      "bytes": 10415
+    },
+    {
+      "path": "src/app/register/page.tsx",
+      "commit": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "gitBlob": "e139ef1a97a1100289419aadde6f073ef8729a8d",
+      "sha256": "1fe426d689918af90df749f560d75ded4b0330a7391a28f2a3dc4664a5be3426",
+      "bytes": 7576
+    },
+    {
+      "path": "src/app/register/RegisterOAuth.tsx",
+      "commit": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "gitBlob": "09d14bc6844bace5a9ac1334c40e5e0b35a53709",
+      "sha256": "46702393c3831df8bf9698fed96aded815ee3ec764873bd9699f27ff83144053",
+      "bytes": 2093
+    },
+    {
+      "path": "src/app/dashboard/backtesting/BacktestResults.tsx",
+      "commit": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "gitBlob": "6f52e33329b94a2f81191df93381c07141a7ed01",
+      "sha256": "5ef5901bc1f0c491a859027ee9012fe1414f96fc4cede24e5cbd36b76e712bf4",
+      "bytes": 6905
+    },
+    {
+      "path": "src/app/dashboard/backtesting/page.tsx",
+      "commit": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "gitBlob": "0667952b7266ba613e15536cf99cccbf596af9fe",
+      "sha256": "224fd4cb6595a538db1b1f7ce88a9828354d26b94ad973ca249ae4aabed832e1",
+      "bytes": 9318
+    },
+    {
+      "path": "src/components/layout/BottomNav.tsx",
+      "commit": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "gitBlob": "2284d2e0d32ccc1ed39d8e599bb84f15cb850ab3",
+      "sha256": "7c8781d2c6e4419c258b1a4f40ad2334654bf0ec60baffb45ac3fbbd692ee824",
+      "bytes": 2840
+    },
+    {
+      "path": "src/components/layout/Header.tsx",
+      "commit": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "gitBlob": "59dd0c8da04cd66388ef7b42443283133cc3a19f",
+      "sha256": "4686565c0e643da862e403d877a4b456349088b4825680dd2e0233be10cf9116",
+      "bytes": 2549
+    },
+    {
+      "path": "src/components/shared/DisclaimerBanner.tsx",
+      "commit": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "gitBlob": "16173139943aa5847d27154aa89a800da7b62fc7",
+      "sha256": "d9ba4e57957a988b5c2a9292da75e76b4885748267521128283a3b0a8f046225",
+      "bytes": 994
+    },
+    {
+      "path": "src/app/dashboard/DashboardShell.tsx",
+      "commit": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "gitBlob": "01798ea4820084161664030c7996deb4b23d173a",
+      "sha256": "7c83965b402ab305296bf0ea607b91f6e186abd18824ad2cb2cc40fd2d07fe9e",
+      "bytes": 4877
+    },
+    {
+      "path": "src/app/globals.css",
+      "commit": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "gitBlob": "227f29c7899c35fe79b30e22a516e8bcc73e505d",
+      "sha256": "7bd101387ba77a889d8a84e198d6177d686f01a21eb9e8f58712d5a3c34437c2",
+      "bytes": 8808
+    },
+    {
+      "path": "package.json",
+      "commit": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "gitBlob": "5656c883d1a3d12253c7db32b4d7558f00e5a837",
+      "sha256": "d5f06715b4619ff85e01e4fe9cb46b2429081b359194d38414c36bf7a468ba48",
+      "bytes": 2980
+    },
+    {
+      "path": "package-lock.json",
+      "commit": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "gitBlob": "1c73f07b6a0785e732fcb90f41cc3021e6c4dbc4",
+      "sha256": "d6e49d121a4066acba452de8b999c964f7070b18872bfe0da8902573891e5702",
+      "bytes": 442828
+    },
+    {
+      "path": "tests/authenticated/run-local.mjs",
+      "commit": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "gitBlob": "3a1b679945b20670ae908b241fdafc7ea7ea4c44",
+      "sha256": "229b6b1971b03e7689008632eeee482f54dc9da861afa27e2a383879ef0dabe3",
+      "bytes": 8295
+    }
+  ],
+  "evidence": [
+    {
+      "owner": "T8",
+      "sourcePath": "/Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/authenticated-998299f/owner-chromium-paper.png",
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "gitBlob": "dbbe0f6df70fe3c3a9f88e0106b202779ef9129e",
+      "sha256": "bd010727ec06c2712dae690595c7085eedb04dded657187a5bee9694879a49d8",
+      "bytes": 347816,
+      "diskEqualsCommittedBlob": true,
+      "displayedByT7": true,
+      "preservedAs": "screens/t8-owner-chromium-paper.png",
+      "pixelDimensions": [
+        1280,
+        2760
+      ],
+      "displayMethod": "tools.view_image; existing synthetic PNG; no browser"
+    },
+    {
+      "owner": "T8",
+      "sourcePath": "/Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/authenticated-998299f/owner-webkit-paper-390.png",
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "gitBlob": "b52cc1b4fba14ad93f31c893651a4bb5556f1356",
+      "sha256": "97bd2bc67ebde7853abf60dd45f92d95d3c2ba89e9a08d638ad1fe3f7c8e09bc",
+      "bytes": 459272,
+      "diskEqualsCommittedBlob": true,
+      "displayedByT7": true,
+      "preservedAs": "screens/t8-owner-webkit-paper-390.png",
+      "pixelDimensions": [
+        1170,
+        3762
+      ],
+      "displayMethod": "tools.view_image; existing synthetic PNG; no browser"
+    },
+    {
+      "owner": "T8",
+      "sourcePath": "/Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/authenticated-998299f/extension-diagnostic-webkit-missing-fees.png",
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "gitBlob": "602e6fd6d8f5d4ebaf7f77c5a6640a7883254653",
+      "sha256": "3d065831ef86c74b11d6a7286f7192f3075f25187e4267d57e138da480168e3d",
+      "bytes": 516599,
+      "diskEqualsCommittedBlob": true,
+      "displayedByT7": true,
+      "preservedAs": "screens/t8-extension-diagnostic-webkit-missing-fees.png",
+      "pixelDimensions": [
+        1170,
+        4248
+      ],
+      "displayMethod": "tools.view_image; existing synthetic PNG; no browser"
+    },
+    {
+      "owner": "T8",
+      "sourcePath": "/Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/authenticated-998299f/extension-diagnostic-webkit-complete-receipt.png",
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "gitBlob": "897d006900a6a713994ffc67289461a110aeb4c1",
+      "sha256": "af449845829b4237a9e701d1655d8ca0ec6157460bf3f8075a0eef2e625f52dd",
+      "bytes": 483006,
+      "diskEqualsCommittedBlob": true,
+      "displayedByT7": true,
+      "preservedAs": "screens/t8-extension-diagnostic-webkit-complete-receipt.png",
+      "pixelDimensions": [
+        1170,
+        3894
+      ],
+      "displayMethod": "tools.view_image; existing synthetic PNG; no browser"
+    },
+    {
+      "owner": "T8",
+      "sourcePath": "/Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/authenticated-998299f/owner-webkit-positive-backtest.png",
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "gitBlob": "eb55fd2dc4c2a49f20e8132c9b842818209b7b90",
+      "sha256": "1b8129e6272fa3934ba9035862bd3a01fbf1abf4f6efc819a42178434c7956b9",
+      "bytes": 612315,
+      "diskEqualsCommittedBlob": true,
+      "displayedByT7": true,
+      "preservedAs": "screens/t8-owner-webkit-positive-backtest.png",
+      "pixelDimensions": [
+        1170,
+        6318
+      ],
+      "displayMethod": "tools.view_image; existing synthetic PNG; no browser"
+    },
+    {
+      "owner": "T8",
+      "sourcePath": "/Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/authenticated-998299f/owner-report.json",
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "gitBlob": "50aa4b2151d83bc76a66dbe648ea4b07b88b078c",
+      "sha256": "fcb42a48630f5f8f5b48f469638383678d64cc3c775d4be43151878bd9c6b401",
+      "bytes": 1453568,
+      "diskEqualsCommittedBlob": true,
+      "displayedByT7": false
+    },
+    {
+      "owner": "T8",
+      "sourcePath": "/Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/authenticated-998299f/requirements-matrix.json",
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "gitBlob": "4a9d604fc6f3e31125fdf8dc33aff74992fbb8ce",
+      "sha256": "a9922914adde5d2a3c0218555d4ef9c742eab371815b6aee855dd02bb360771e",
+      "bytes": 41209,
+      "diskEqualsCommittedBlob": true,
+      "displayedByT7": false
+    },
+    {
+      "owner": "T8",
+      "sourcePath": "/Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/authenticated-998299f/auth-expiry-defect.json",
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "gitBlob": "3bffc7735c4c1b1806fe02b189c581d6bcccfe65",
+      "sha256": "53a6f90dd5f24bc102bfea4296fc58fca25129aa1cfeaec3d935fba5f7d461db",
+      "bytes": 6073,
+      "diskEqualsCommittedBlob": true,
+      "displayedByT7": false
+    },
+    {
+      "owner": "T8",
+      "sourcePath": "/Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/authenticated-998299f/extension-diagnostic-report.json",
+      "commit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "gitBlob": "80a5a04ef6c9205cc098217fd17fa95dd52304cc",
+      "sha256": "9e7106df3fff73ea414eb97ad2d72349e71b7ce2c27ce2499381014e0a6deff6",
+      "bytes": 16249,
+      "diskEqualsCommittedBlob": true,
+      "displayedByT7": false
+    },
+    {
+      "owner": "T1",
+      "sourcePath": "/private/tmp/midas-auth-local-Or9xM5/webkit-complete-receipt.png",
+      "commit": null,
+      "reportedBaseSha": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "dirty": true,
+      "runStartedAt": "2026-10-13T22:22:15.554Z",
+      "sha256": "fe5331813250fac3f7b1ad384c1a585417dbbdbf2272b19e5bf4639eae7c2e42",
+      "bytes": 484153,
+      "preservedAs": "screens/t1-dirty-webkit-complete-receipt.png",
+      "pixelDimensions": [
+        1170,
+        3894
+      ],
+      "displayedByT7": true,
+      "displayMethod": "tools.view_image; existing synthetic PNG; no browser",
+      "limit": "Dirty execution, exact source tree not certified; not a final-SHA proof"
+    },
+    {
+      "owner": "T1",
+      "sourcePath": "/private/tmp/midas-auth-local-Or9xM5/webkit-missing-fees.png",
+      "commit": null,
+      "reportedBaseSha": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "dirty": true,
+      "runStartedAt": "2026-10-13T22:22:15.554Z",
+      "sha256": "c1ce445826f14013378cc1996c281f5ee4e473c6aa3f9a9c7fb34b55833c761a",
+      "bytes": 515514,
+      "preservedAs": "screens/t1-dirty-webkit-missing-fees.png",
+      "pixelDimensions": [
+        1170,
+        4248
+      ],
+      "displayedByT7": true,
+      "displayMethod": "tools.view_image; existing synthetic PNG; no browser",
+      "limit": "Dirty execution, exact source tree not certified; not a final-SHA proof"
+    }
+  ],
+  "coordination": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "7957d73c2153688abbec7522c2d3c614d2793898c834a08ec3334aaa2e66de07",
+      "bytes": 6752,
+      "snapshotAt": "2026-10-13T23:17:28.652803+00:00"
+    },
+    {
+      "path": "POLITIQUE-GLOBALE.md",
+      "sha256": "6efa04c45fa62cf5395ce4301fd077dda7c2a6b4550dde37d21229b34a0034ea",
+      "bytes": 5318,
+      "snapshotAt": "2026-10-13T23:17:28.652803+00:00"
+    },
+    {
+      "path": "LOCKS.md",
+      "sha256": "379a893ae5ae72390bd86ceaed93f9dd3fde31a8cad9d4e444c4dfdd488d5de4",
+      "bytes": 4656449,
+      "snapshotAt": "2026-10-13T23:17:28.652803+00:00"
+    },
+    {
+      "path": "midas/OWNERSHIP-MIDAS-T1-20261012.md",
+      "sha256": "a04ae09134188765a25a577695b6dd6f2b6c7cc7c6f05525095e10bdf080d81d",
+      "bytes": 78259,
+      "snapshotAt": "2026-10-13T23:17:28.652803+00:00"
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1.md",
+      "sha256": "511399079cc045c086f8c45f4af9b1579ba15cb98621f92674790186c88d7781",
+      "bytes": 106204,
+      "snapshotAt": "2026-10-13T23:17:28.652803+00:00"
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T1-PASSATION-T7-998299f.md",
+      "sha256": "146709e8386e45277f331ef6692b72712557e5f2c55da04b402f16d4f7c9dfd8",
+      "bytes": 4126,
+      "snapshotAt": "2026-10-13T23:17:28.652803+00:00"
+    },
+    {
+      "path": ".coord/handoffs/MIDAS-T1-20261012/T8.md",
+      "sha256": "26f01a465ba32d38023ecbf136593b0324295e1fa5ed9cf0026e2275e445dc53",
+      "bytes": 55523,
+      "snapshotAt": "2026-10-13T23:17:28.652803+00:00"
+    }
+  ],
+  "ports": [
+    {
+      "port": 4717,
+      "observedAt": "2026-10-13T23:17:29.235399+00:00",
+      "command": "lsof -nP -iTCP:4717 -sTCP:LISTEN",
+      "exitCode": 1,
+      "noListenerObserved": true,
+      "bindTested": false,
+      "allocatedToT7": false
+    },
+    {
+      "port": 4718,
+      "observedAt": "2026-10-13T23:17:29.251055+00:00",
+      "command": "lsof -nP -iTCP:4718 -sTCP:LISTEN",
+      "exitCode": 1,
+      "noListenerObserved": true,
+      "bindTested": false,
+      "allocatedToT7": false
+    },
+    {
+      "port": 4719,
+      "observedAt": "2026-10-13T23:17:29.266399+00:00",
+      "command": "lsof -nP -iTCP:4719 -sTCP:LISTEN",
+      "exitCode": 1,
+      "noListenerObserved": true,
+      "bindTested": false,
+      "allocatedToT7": false
+    }
+  ],
+  "t1ChangedPathsAmongSources": [
+    "src/app/dashboard/paper/PaperOpenForm.tsx",
+    "src/app/dashboard/paper/page.tsx",
+    "tests/authenticated/run-local.mjs"
+  ]
+}

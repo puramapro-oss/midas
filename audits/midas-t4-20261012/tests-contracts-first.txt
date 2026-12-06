@@ -1,0 +1,99 @@
+(node:61978) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/src/lib/trading/backtest-causality.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ a completed-candle signal fills at the next open and final equity includes both fees (2.552ms)
+✔ a signal on the last available candle cannot be filled retrospectively (0.27425ms)
+✔ monthly realized returns use opening capital including prior net results (5.431958ms)
+✔ invalid candles and a strategy exception cannot masquerade as a completed backtest (0.224834ms)
+✔ final liquidation cannot leave an invisible equity peak in drawdown (0.202209ms)
+✔ strategy only sees completed prefixes; mutable aliases and invalid signals are rejected (0.6835ms)
+✔ same-bar stop and target assume stop first; a new trailing extreme applies next bar (0.259375ms)
+✔ monthly grouping uses UTC closing instant and becomes undefined after exhausted capital (0.065708ms)
+(node:61979) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/src/lib/trading/backtest-ratios.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ Sharpe and Sortino use equal-duration portfolio returns, including all downside observations (1.258042ms)
+✔ Calmar uses geometric annual return over the actual duration (0.11225ms)
+✔ undefined ratios remain null instead of fabricated zero or 999 (0.180458ms)
+✔ flat trades are not losses, and profit factor divides total gains by total losses (0.096875ms)
+✔ irregular, insolvent or invalid equity cannot produce risk-adjusted ratios (0.101166ms)
+(node:61980) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/src/lib/trading/recorded-routes.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✖ actual GET paper handler: 120 positions, 10 displayed, gross1200 fees240 net960 (59.613334ms)
+✖ actual paper/CSV/JSON handlers never return valid totals for failed, partial or unknown-basis history (22.407667ms)
+✔ actual JSON and CSV handlers share full-history units and totals (41.065833ms)
+✖ actual paper handler returns 401 for anonymous and 400 for invalid page (13.603041ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 14
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 345.10325
+
+✖ failing tests:
+
+test at src/lib/trading/recorded-routes.test.ts:18:1
+✖ actual GET paper handler: 120 positions, 10 displayed, gross1200 fees240 net960 (59.613334ms)
+  Error: Cannot find module 'file:///Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/node_modules/zod/v4/classic/external.cjs'
+  Require stack:
+  - /Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/node_modules/zod/index.cjs
+  - /Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/package.json
+      at Module._resolveFilename (node:internal/modules/cjs/loader:1564:15)
+      at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)
+      at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1142:10)
+      at defaultResolve (node:internal/modules/cjs/loader:1199:20)
+      at nextStep (node:internal/modules/customization_hooks:189:26)
+      at resolve (file:///Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/test/register-test-loader.mjs:51:16)
+      at nextStep (node:internal/modules/customization_hooks:189:26)
+      at resolve (file:///Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/audits/midas-t4-20261012/pr24-candle-loader.mjs:12:10)
+      at nextStep (node:internal/modules/customization_hooks:189:26)
+      at resolveWithHooks (node:internal/modules/customization_hooks:417:10) {
+    code: 'MODULE_NOT_FOUND',
+    requireStack: [ '/Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/node_modules/zod/index.cjs', '/Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/package.json' ]
+  }
+
+test at src/lib/trading/recorded-routes.test.ts:25:1
+✖ actual paper/CSV/JSON handlers never return valid totals for failed, partial or unknown-basis history (22.407667ms)
+  Error: Cannot find module 'file:///Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/node_modules/zod/v4/classic/external.cjs'
+  Require stack:
+  - /Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/node_modules/zod/index.cjs
+  - /Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/package.json
+      at Module._resolveFilename (node:internal/modules/cjs/loader:1564:15)
+      at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)
+      at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1142:10)
+      at defaultResolve (node:internal/modules/cjs/loader:1199:20)
+      at nextStep (node:internal/modules/customization_hooks:189:26)
+      at resolve (file:///Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/test/register-test-loader.mjs:51:16)
+      at nextStep (node:internal/modules/customization_hooks:189:26)
+      at resolve (file:///Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/audits/midas-t4-20261012/pr24-candle-loader.mjs:12:10)
+      at nextStep (node:internal/modules/customization_hooks:189:26)
+      at resolveWithHooks (node:internal/modules/customization_hooks:417:10) {
+    code: 'MODULE_NOT_FOUND',
+    requireStack: [ '/Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/node_modules/zod/index.cjs', '/Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/package.json' ]
+  }
+
+test at src/lib/trading/recorded-routes.test.ts:39:1
+✖ actual paper handler returns 401 for anonymous and 400 for invalid page (13.603041ms)
+  Error: Cannot find module 'file:///Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/node_modules/zod/v4/classic/external.cjs'
+  Require stack:
+  - /Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/node_modules/zod/index.cjs
+  - /Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/package.json
+      at Module._resolveFilename (node:internal/modules/cjs/loader:1564:15)
+      at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)
+      at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1142:10)
+      at defaultResolve (node:internal/modules/cjs/loader:1199:20)
+      at nextStep (node:internal/modules/customization_hooks:189:26)
+      at resolve (file:///Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/test/register-test-loader.mjs:51:16)
+      at nextStep (node:internal/modules/customization_hooks:189:26)
+      at resolve (file:///Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/audits/midas-t4-20261012/pr24-candle-loader.mjs:12:10)
+      at nextStep (node:internal/modules/customization_hooks:189:26)
+      at resolveWithHooks (node:internal/modules/customization_hooks:417:10) {
+    code: 'MODULE_NOT_FOUND',
+    requireStack: [ '/Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/node_modules/zod/index.cjs', '/Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/package.json' ]
+  }

@@ -1,0 +1,46 @@
+{
+  "target": {
+    "id": "Function:src/components/layout/NotificationBell.tsx:NotificationBell.fetchNotifs@34:2",
+    "name": "fetchNotifs",
+    "type": "Function",
+    "filePath": "src/components/layout/NotificationBell.tsx"
+  },
+  "direction": "upstream",
+  "impactedCount": 1,
+  "risk": "LOW",
+  "riskSharedAxes": "LOW",
+  "riskScale": {
+    "comparableAcrossKinds": true,
+    "unusedAxes": []
+  },
+  "epistemic": "exact",
+  "summary": {
+    "direct": 1,
+    "processes_affected": 0,
+    "modules_affected": 1
+  },
+  "byDepthCounts": {
+    "1": 1
+  },
+  "affected_processes": [],
+  "affected_modules": [
+    {
+      "name": "Layout",
+      "hits": 1,
+      "impact": "direct"
+    }
+  ],
+  "byDepth": {
+    "1": [
+      {
+        "depth": 1,
+        "id": "Function:src/components/layout/NotificationBell.tsx:NotificationBell",
+        "name": "NotificationBell",
+        "filePath": "src/components/layout/NotificationBell.tsx",
+        "relationType": "CALLS",
+        "confidence": 0.8,
+        "processes": []
+      }
+    ]
+  }
+}

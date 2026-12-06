@@ -1,0 +1,689 @@
+{
+  "at": "2026-10-13T23:05:55.548Z",
+  "results": [
+    {
+      "target": "CoordinatorDecision",
+      "result": {
+        "target": {
+          "id": "Interface:src/lib/agents/types.ts:CoordinatorDecision",
+          "name": "CoordinatorDecision",
+          "type": "Interface",
+          "filePath": "src/lib/agents/types.ts"
+        },
+        "direction": "upstream",
+        "impactedCount": 67,
+        "risk": "CRITICAL",
+        "riskSharedAxes": "CRITICAL",
+        "riskScale": {
+          "comparableAcrossKinds": true,
+          "unusedAxes": []
+        },
+        "epistemic": "exact",
+        "summary": {
+          "direct": 43,
+          "processes_affected": 0,
+          "modules_affected": 0
+        },
+        "byDepthCounts": {
+          "1": 43,
+          "2": 20,
+          "3": 4
+        },
+        "affected_processes": [],
+        "affected_modules": [],
+        "byDepth": {
+          "1": [
+            {
+              "depth": 1,
+              "id": "File:src/app/api/agents/run/route.ts",
+              "name": "route.ts",
+              "filePath": "src/app/api/agents/run/route.ts",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "File:src/lib/agents/calendar-agent.ts",
+              "name": "calendar-agent.ts",
+              "filePath": "src/lib/agents/calendar-agent.ts",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "File:src/lib/agents/defi-agent.ts",
+              "name": "defi-agent.ts",
+              "filePath": "src/lib/agents/defi-agent.ts",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "File:src/lib/agents/execution-agent.ts",
+              "name": "execution-agent.ts",
+              "filePath": "src/lib/agents/execution-agent.ts",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "File:src/lib/agents/macro-agent.ts",
+              "name": "macro-agent.ts",
+              "filePath": "src/lib/agents/macro-agent.ts",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "File:src/lib/agents/memory-agent.ts",
+              "name": "memory-agent.ts",
+              "filePath": "src/lib/agents/memory-agent.ts",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "File:src/lib/agents/onchain-agent.ts",
+              "name": "onchain-agent.ts",
+              "filePath": "src/lib/agents/onchain-agent.ts",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "File:src/lib/agents/pattern-agent.ts",
+              "name": "pattern-agent.ts",
+              "filePath": "src/lib/agents/pattern-agent.ts",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "File:src/lib/agents/risk-agent.ts",
+              "name": "risk-agent.ts",
+              "filePath": "src/lib/agents/risk-agent.ts",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "File:src/lib/agents/sentiment-agent.ts",
+              "name": "sentiment-agent.ts",
+              "filePath": "src/lib/agents/sentiment-agent.ts",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "File:src/lib/agents/technical-agent-scorers-volume.ts",
+              "name": "technical-agent-scorers-volume.ts",
+              "filePath": "src/lib/agents/technical-agent-scorers-volume.ts",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "File:src/lib/agents/technical-agent.ts",
+              "name": "technical-agent.ts",
+              "filePath": "src/lib/agents/technical-agent.ts",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "File:src/lib/agents/types/technical-types.ts",
+              "name": "technical-types.ts",
+              "filePath": "src/lib/agents/types/technical-types.ts",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "File:src/lib/ai/confluence-scoring.ts",
+              "name": "confluence-scoring.ts",
+              "filePath": "src/lib/ai/confluence-scoring.ts",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "File:src/lib/ai/coordinator.ts",
+              "name": "coordinator.ts",
+              "filePath": "src/lib/ai/coordinator.ts",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "File:src/lib/ai/dynamic-weighting.ts",
+              "name": "dynamic-weighting.ts",
+              "filePath": "src/lib/ai/dynamic-weighting.ts",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "File:src/lib/ai/scoring.ts",
+              "name": "scoring.ts",
+              "filePath": "src/lib/ai/scoring.ts",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "File:src/lib/analysis/elliott-waves.ts",
+              "name": "elliott-waves.ts",
+              "filePath": "src/lib/analysis/elliott-waves.ts",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "File:src/lib/analysis/indicators/elder.ts",
+              "name": "elder.ts",
+              "filePath": "src/lib/analysis/indicators/elder.ts",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "File:src/lib/analysis/indicators/momentum.ts",
+              "name": "momentum.ts",
+              "filePath": "src/lib/analysis/indicators/momentum.ts",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "File:src/lib/analysis/indicators/support-resistance.ts",
+              "name": "support-resistance.ts",
+              "filePath": "src/lib/analysis/indicators/support-resistance.ts",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "File:src/lib/analysis/indicators/trend.ts",
+              "name": "trend.ts",
+              "filePath": "src/lib/analysis/indicators/trend.ts",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "File:src/lib/analysis/indicators/volatility.ts",
+              "name": "volatility.ts",
+              "filePath": "src/lib/analysis/indicators/volatility.ts",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "File:src/lib/analysis/indicators/volume.ts",
+              "name": "volume.ts",
+              "filePath": "src/lib/analysis/indicators/volume.ts",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "File:src/lib/analysis/manipulation-detector.ts",
+              "name": "manipulation-detector.ts",
+              "filePath": "src/lib/analysis/manipulation-detector.ts",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "File:src/lib/analysis/order-flow.ts",
+              "name": "order-flow.ts",
+              "filePath": "src/lib/analysis/order-flow.ts",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "File:src/lib/analysis/patterns-advanced.ts",
+              "name": "patterns-advanced.ts",
+              "filePath": "src/lib/analysis/patterns-advanced.ts",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "File:src/lib/analysis/smart-money.ts",
+              "name": "smart-money.ts",
+              "filePath": "src/lib/analysis/smart-money.ts",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "File:src/lib/analysis/wyckoff.ts",
+              "name": "wyckoff.ts",
+              "filePath": "src/lib/analysis/wyckoff.ts",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "File:src/lib/constants/risk.ts",
+              "name": "risk.ts",
+              "filePath": "src/lib/constants/risk.ts",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "File:src/lib/exchange/binance-public.ts",
+              "name": "binance-public.ts",
+              "filePath": "src/lib/exchange/binance-public.ts",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "File:src/lib/signals/generate-verified-signal.ts",
+              "name": "generate-verified-signal.ts",
+              "filePath": "src/lib/signals/generate-verified-signal.ts",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "File:src/lib/trading/constants/strategy-matrix.ts",
+              "name": "strategy-matrix.ts",
+              "filePath": "src/lib/trading/constants/strategy-matrix.ts",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "File:src/lib/trading/market-regime.ts",
+              "name": "market-regime.ts",
+              "filePath": "src/lib/trading/market-regime.ts",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "File:src/lib/trading/paper-manual.ts",
+              "name": "paper-manual.ts",
+              "filePath": "src/lib/trading/paper-manual.ts",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "File:src/lib/trading/paper-trading-engine.ts",
+              "name": "paper-trading-engine.ts",
+              "filePath": "src/lib/trading/paper-trading-engine.ts",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "File:src/lib/trading/paper-validation.ts",
+              "name": "paper-validation.ts",
+              "filePath": "src/lib/trading/paper-validation.ts",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "File:src/lib/trading/pre-trade-simulation.ts",
+              "name": "pre-trade-simulation.ts",
+              "filePath": "src/lib/trading/pre-trade-simulation.ts",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "File:src/lib/trading/risk-levels.ts",
+              "name": "risk-levels.ts",
+              "filePath": "src/lib/trading/risk-levels.ts",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "File:src/lib/trading/risk-manager.ts",
+              "name": "risk-manager.ts",
+              "filePath": "src/lib/trading/risk-manager.ts",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "File:src/lib/trading/strategy-selector.ts",
+              "name": "strategy-selector.ts",
+              "filePath": "src/lib/trading/strategy-selector.ts",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "File:src/lib/trading/trade-executor.ts",
+              "name": "trade-executor.ts",
+              "filePath": "src/lib/trading/trade-executor.ts",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            },
+            {
+              "depth": 1,
+              "id": "File:src/lib/types/risk.ts",
+              "name": "risk.ts",
+              "filePath": "src/lib/types/risk.ts",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            }
+          ],
+          "2": [
+            {
+              "depth": 2,
+              "id": "File:src/app/api/analysis/coordinator/route.ts",
+              "name": "route.ts",
+              "filePath": "src/app/api/analysis/coordinator/route.ts",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            },
+            {
+              "depth": 2,
+              "id": "File:src/app/api/analysis/onchain/route.ts",
+              "name": "route.ts",
+              "filePath": "src/app/api/analysis/onchain/route.ts",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            },
+            {
+              "depth": 2,
+              "id": "File:src/app/api/analysis/sentiment/route.ts",
+              "name": "route.ts",
+              "filePath": "src/app/api/analysis/sentiment/route.ts",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            },
+            {
+              "depth": 2,
+              "id": "File:src/app/api/analysis/technical/route.ts",
+              "name": "route.ts",
+              "filePath": "src/app/api/analysis/technical/route.ts",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            },
+            {
+              "depth": 2,
+              "id": "File:src/app/api/backtest/run/route.ts",
+              "name": "route.ts",
+              "filePath": "src/app/api/backtest/run/route.ts",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            },
+            {
+              "depth": 2,
+              "id": "File:src/app/api/cron/deep-analysis/route.ts",
+              "name": "route.ts",
+              "filePath": "src/app/api/cron/deep-analysis/route.ts",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            },
+            {
+              "depth": 2,
+              "id": "File:src/app/api/market/candles/route.ts",
+              "name": "route.ts",
+              "filePath": "src/app/api/market/candles/route.ts",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            },
+            {
+              "depth": 2,
+              "id": "File:src/app/api/paper/trades/[id]/close/route.ts",
+              "name": "route.ts",
+              "filePath": "src/app/api/paper/trades/[id]/close/route.ts",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            },
+            {
+              "depth": 2,
+              "id": "File:src/app/api/paper/trades/route.ts",
+              "name": "route.ts",
+              "filePath": "src/app/api/paper/trades/route.ts",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            },
+            {
+              "depth": 2,
+              "id": "File:src/lib/agents/technical-agent-scorers-momentum-advanced.ts",
+              "name": "technical-agent-scorers-momentum-advanced.ts",
+              "filePath": "src/lib/agents/technical-agent-scorers-momentum-advanced.ts",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            },
+            {
+              "depth": 2,
+              "id": "File:src/lib/agents/technical-agent-scorers-momentum-oscillators.ts",
+              "name": "technical-agent-scorers-momentum-oscillators.ts",
+              "filePath": "src/lib/agents/technical-agent-scorers-momentum-oscillators.ts",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            },
+            {
+              "depth": 2,
+              "id": "File:src/lib/agents/technical-agent-scorers-trend.ts",
+              "name": "technical-agent-scorers-trend.ts",
+              "filePath": "src/lib/agents/technical-agent-scorers-trend.ts",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            },
+            {
+              "depth": 2,
+              "id": "File:src/lib/agents/technical-agent-scorers.ts",
+              "name": "technical-agent-scorers.ts",
+              "filePath": "src/lib/agents/technical-agent-scorers.ts",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            },
+            {
+              "depth": 2,
+              "id": "File:src/lib/data/binance.ts",
+              "name": "binance.ts",
+              "filePath": "src/lib/data/binance.ts",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            },
+            {
+              "depth": 2,
+              "id": "File:src/lib/signals/generate-and-persist.ts",
+              "name": "generate-and-persist.ts",
+              "filePath": "src/lib/signals/generate-and-persist.ts",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            },
+            {
+              "depth": 2,
+              "id": "File:src/lib/trading/execution-gates.ts",
+              "name": "execution-gates.ts",
+              "filePath": "src/lib/trading/execution-gates.ts",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            },
+            {
+              "depth": 2,
+              "id": "File:src/lib/trading/paper-outcome.ts",
+              "name": "paper-outcome.ts",
+              "filePath": "src/lib/trading/paper-outcome.ts",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            },
+            {
+              "depth": 2,
+              "id": "File:src/lib/trading/paper-position.ts",
+              "name": "paper-position.ts",
+              "filePath": "src/lib/trading/paper-position.ts",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            },
+            {
+              "depth": 2,
+              "id": "File:src/lib/trading/trade-monitor.ts",
+              "name": "trade-monitor.ts",
+              "filePath": "src/lib/trading/trade-monitor.ts",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            },
+            {
+              "depth": 2,
+              "id": "File:src/lib/types/patterns.ts",
+              "name": "patterns.ts",
+              "filePath": "src/lib/types/patterns.ts",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            }
+          ],
+          "3": [
+            {
+              "depth": 3,
+              "id": "File:src/app/api/cron/check-positions/route.ts",
+              "name": "route.ts",
+              "filePath": "src/app/api/cron/check-positions/route.ts",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            },
+            {
+              "depth": 3,
+              "id": "File:src/app/api/cron/generate-signals/route.ts",
+              "name": "route.ts",
+              "filePath": "src/app/api/cron/generate-signals/route.ts",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            },
+            {
+              "depth": 3,
+              "id": "File:src/app/api/signals/generate/route.ts",
+              "name": "route.ts",
+              "filePath": "src/app/api/signals/generate/route.ts",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            },
+            {
+              "depth": 3,
+              "id": "File:src/app/dashboard/paper/PaperOpenForm.tsx",
+              "name": "PaperOpenForm.tsx",
+              "filePath": "src/app/dashboard/paper/PaperOpenForm.tsx",
+              "relationType": "IMPORTS",
+              "confidence": 1,
+              "processes": []
+            }
+          ]
+        },
+        "staleness": {
+          "status": "behind",
+          "commitsBehind": 1,
+          "hint": "⚠️ Index is 1 commit behind HEAD. Run analyze tool to update."
+        }
+      }
+    }
+  ],
+  "limitation": "Index 626a02c; direct source/diff review required for newer symbols.",
+  "repos": {
+    "repositories": [
+      {
+        "name": "midas-t1-20261012",
+        "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012",
+        "indexedAt": "2026-10-13T17:33:44.051Z",
+        "lastCommit": "626a02c065a9d675130a9075d64363fb38e76d90",
+        "remoteUrl": "https://github.com/puramapro-oss/midas",
+        "stats": {
+          "files": 1987,
+          "nodes": 21253,
+          "edges": 38800,
+          "communities": 536,
+          "processes": 238,
+          "embeddings": 0
+        },
+        "staleness": {
+          "status": "behind",
+          "commitsBehind": 1,
+          "hint": "⚠️ Index is 1 commit behind HEAD. Run analyze tool to update."
+        },
+        "branch": "codex/midas-t1-integration-20261012",
+        "storagePath": "/private/tmp/midas-t1-node24-20261012.NRxe8k/gitnexus-indexes/midas-t1-integration-20261012-d91ad47f0842",
+        "contentRetention": "full",
+        "sourceAvailable": true
+      }
+    ],
+    "pagination": {
+      "total": 1,
+      "limit": 50,
+      "offset": 0,
+      "returned": 1,
+      "hasMore": false
+    }
+  }
+}

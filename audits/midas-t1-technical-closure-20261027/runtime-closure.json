@@ -1,0 +1,61 @@
+{
+  "status": "PASS",
+  "checked_at": "2026-10-27T21:27:56.894839+00:00",
+  "candidate": "760adaf0c8192256fbff002344f119253efcc7ef",
+  "strict_e2e_passed": false,
+  "qualification_completed_with_blockers": true,
+  "stopped": [
+    {
+      "id": "midas-t01-closure-e2e",
+      "pid": 2255630,
+      "signal": "KILL"
+    },
+    {
+      "id": "midas-t01-closure-pg",
+      "pid": 2321041,
+      "signal": "INT"
+    },
+    {
+      "id": "midas-t01-closure-redis",
+      "pid": 2276965,
+      "signal": "TERM"
+    },
+    {
+      "id": "private-overlay-buildkit",
+      "pid": 2299309,
+      "signal": "TERM"
+    },
+    {
+      "id": "font-host-relay",
+      "pid": 2268146,
+      "signal": "TERM"
+    }
+  ],
+  "remaining_cgroup_processes": {
+    "midas-t01-closure-e2e": [],
+    "midas-t01-closure-pg": [],
+    "midas-t01-closure-redis": [],
+    "midas-t01-closure-buildkit": []
+  },
+  "runc_states": [
+    {
+      "id": "midas-t01-closure-e2e",
+      "status": "stopped",
+      "pid": 0
+    },
+    {
+      "id": "midas-t01-closure-pg",
+      "status": "stopped",
+      "pid": 0
+    },
+    {
+      "id": "midas-t01-closure-redis",
+      "status": "stopped",
+      "pid": 0
+    }
+  ],
+  "volumes_and_evidence_preserved": true,
+  "foreign_processes_stopped": 0,
+  "production_mutations": 0,
+  "runc_states_deleted": false
+}

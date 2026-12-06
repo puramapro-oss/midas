@@ -1,34 +1,39 @@
 'use client';
 
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import {
-  FlaskConical,
-  Play,
-  TrendingUp,
-  Target,
-  BarChart3,
-  Clock,
-  DollarSign,
-  ArrowUpRight,
-  Lock,
-  Zap,
-} from 'lucide-react';
-import { cn } from '@/lib/utils/formatters';
+import { useEffect, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
+import { FlaskConical, Play, Lock, Zap, AlertCircle } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Select } from '@/components/ui/Select';
-import { Badge } from '@/components/ui/Badge';
+import { useAuth } from '@/hooks/useAuth';
+import BacktestResults from './BacktestResults';
+import { requestBacktest, type BacktestReply } from '@/lib/trading/backtest-client';
 import {
-  SAMPLE_RESULT,
   pairOptions,
   periodOptions,
+  periodToDates,
   strategyOptions,
   slOptions,
   tpOptions,
-  type BacktestResult,
 } from './constants';
 
+const metricWarnings: Record<string, string> = {
+  annualization_assumes_uncorrelated_returns: 'Les ratios annualisés supposent des rendements non corrélés dans le temps.',
+  simulated_fees_and_slippage: 'Les frais et le glissement de prix sont simulés, pas des coûts d’exécution observés.',
+  stop_before_target_if_intrabar_order_unknown: 'Si stop et objectif sont touchés dans la même bougie sans ordre connu, le stop est appliqué en premier.',
+  trailing_extremes_apply_next_bar: 'Les nouveaux extrêmes du stop suiveur ne s’appliquent qu’à la bougie suivante.',
+  final_position_forced_closed: 'Toute position encore ouverte est clôturée artificiellement à la fin de la période.',
+  historical_simulation_not_future_guarantee: 'Cette simulation historique ne garantit aucun résultat futur.',
+  no_closed_trades: 'Aucune transaction clôturée : les statistiques de transactions ne sont pas disponibles.',
+  short_history_less_than_30_days: 'Historique inférieur à 30 jours : les ratios annualisés sont peu représentatifs.',
+  invalid_or_irregular_equity: 'Courbe de capital invalide ou irrégulière : certains ratios ne sont pas calculables.',
+  sharpe_undefined: 'Ratio de Sharpe indéfini avec ces observations.',
+  sortino_undefined: 'Ratio de Sortino indéfini avec ces observations.',
+  profit_factor_undefined: 'Facteur de profit indéfini avec ces observations.',
+};
+
 export default function BacktestingPage() {
+  const { profile, loading: authLoading } = useAuth();
   const [pair, setPair] = useState('BTC/USDT');
   const [period, setPeriod] = useState('3m');
   const [strategy, setStrategy] = useState('momentum');
@@ -36,54 +41,65 @@ export default function BacktestingPage() {
   const [sl, setSl] = useState('2');
   const [tp, setTp] = useState('5');
   const [running, setRunning] = useState(false);
-  const [result, setResult] = useState<BacktestResult | null>(null);
-  const [isFreeUser] = useState(false);
+  const [result, setResult] = useState<BacktestReply | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [planRequired, setPlanRequired] = useState(false);
+  const activeRequest = useRef<AbortController | null>(null);
+  const errorRef = useRef<HTMLDivElement | null>(null);
+  const mounted = useRef(false);
+  useEffect(() => { mounted.current = true; return () => { mounted.current = false; activeRequest.current?.abort(); }; }, []);
+  useEffect(() => {
+    if (!error) return;
+    const alert = errorRef.current;
+    if (!alert) return;
+    alert.focus({ preventScroll: true });
+    if (typeof alert.scrollIntoView === 'function') {
+      alert.scrollIntoView({ block: 'center', inline: 'nearest' });
+    }
+  }, [error]);
 
-  const handleRun = () => {
+  const isFreeUser = !authLoading && (profile?.plan ?? 'free') === 'free';
+
+  const handleRun = async () => {
+    if (activeRequest.current || authLoading) return;
+    const numericCapital = Number(capital);
+    if (!Number.isFinite(numericCapital) || numericCapital <= 0 || numericCapital > 10_000_000) {
+      setResult(null);
+      setError('Saisis un capital supérieur à zéro et inférieur ou égal à 10 000 000 USDT.');
+      return;
+    }
+    const controller = new AbortController();
+    activeRequest.current = controller;
+    const timer = setTimeout(() => controller.abort(), 30_000);
     setRunning(true);
     setResult(null);
-    setTimeout(() => {
-      setResult(SAMPLE_RESULT);
-      setRunning(false);
-    }, 2000);
-  };
+    setError(null);
+    setPlanRequired(false);
 
-  const resultCards = result
-    ? [
-        {
-          label: 'P&L',
-          value: `+${result.pnlPercent}%`,
-          sub: `+${result.pnlAbsolute.toLocaleString('fr-FR')} $`,
-          icon: <TrendingUp className="h-4 w-4" />,
-          color: 'text-emerald-400',
-          bg: 'bg-emerald-500/10 border-emerald-500/20',
-        },
-        {
-          label: 'Win Rate',
-          value: `${result.winRate}%`,
-          sub: `${result.totalTrades} trades`,
-          icon: <Target className="h-4 w-4" />,
-          color: 'text-[#FFD700]',
-          bg: 'bg-[#FFD700]/10 border-[#FFD700]/20',
-        },
-        {
-          label: 'Sharpe Ratio',
-          value: result.sharpeRatio.toFixed(2),
-          sub: result.sharpeRatio >= 1.5 ? 'Excellent' : result.sharpeRatio >= 1 ? 'Bon' : 'Faible',
-          icon: <BarChart3 className="h-4 w-4" />,
-          color: result.sharpeRatio >= 1.5 ? 'text-emerald-400' : 'text-orange-400',
-          bg: result.sharpeRatio >= 1.5 ? 'bg-emerald-500/10 border-emerald-500/20' : 'bg-orange-500/10 border-orange-500/20',
-        },
-        {
-          label: 'Max Drawdown',
-          value: `${result.maxDrawdown}%`,
-          sub: `Profit Factor: ${result.profitFactor}`,
-          icon: <ArrowUpRight className="h-4 w-4" />,
-          color: result.maxDrawdown > 15 ? 'text-red-400' : 'text-orange-400',
-          bg: result.maxDrawdown > 15 ? 'bg-red-500/10 border-red-500/20' : 'bg-orange-500/10 border-orange-500/20',
-        },
-      ]
-    : [];
+    try {
+      const { startDate, endDate } = periodToDates(period);
+      const reply = await requestBacktest({
+        pair, startDate, endDate, strategy, capital: numericCapital,
+        stopLossPct: Number(sl), takeProfitPct: Number(tp), timeframe: '4h',
+      }, controller.signal);
+      const expected = { execution: 'next_bar_open', intrabar: 'stop_before_target', fees: 'simulated', slippage: 'fixed_percentage', finalPosition: 'forced_closed', valuation: 'bar_close', monthlyReturns: 'realized_cash_without_empty_months' };
+      if (!reply.assumptions || Object.entries(expected).some(([key, value]) => reply.assumptions[key as keyof typeof expected] !== value)
+        || reply.result.summary.metric_warnings.some((warning) => typeof warning !== 'string')) throw new Error('Hypothèses non vérifiables');
+      if (mounted.current && !controller.signal.aborted) setResult(reply);
+    } catch (e) {
+      if (!mounted.current) return;
+      const message = e instanceof Error ? e.message : '';
+      if (message === 'Le backtesting necessite un plan Pro ou superieur') setPlanRequired(true);
+      setError(controller.signal.aborted ? 'Délai de simulation dépassé. Tes paramètres sont conservés.'
+        : message === 'Non autorise' ? 'Session expirée. Reconnecte-toi.'
+        : message === 'Trop de requêtes, réessaie dans un instant.' ? message
+        : 'Simulation refusée, indisponible ou résultat non vérifiable. Vérifie les paramètres puis réessaie. Aucun indicateur confirmé.');
+    } finally {
+      clearTimeout(timer);
+      activeRequest.current = null;
+      if (mounted.current) setRunning(false);
+    }
+  };
 
   return (
     <div className="space-y-6" data-testid="backtesting-page">
@@ -92,13 +108,14 @@ export default function BacktestingPage() {
         <h1 className="text-2xl font-bold text-white font-[family-name:var(--font-orbitron)]">
           Backtesting
         </h1>
-        <p className="text-sm text-white/40 mt-1">
-          Teste tes strat&eacute;gies sur des donn&eacute;es historiques avant de risquer du capital r&eacute;el.
+        <p className="text-sm text-white/60 mt-1">
+          Teste tes stratégies sur des données historiques réelles — aucun ordre réel, aucune garantie de
+          performance future.
         </p>
       </div>
 
       {/* Free user upgrade prompt */}
-      {isFreeUser && (
+      {(isFreeUser || planRequired) && (
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
@@ -110,10 +127,10 @@ export default function BacktestingPage() {
           </div>
           <div className="flex-1 min-w-0">
             <h3 className="text-sm font-semibold text-white">
-              Fonctionnalit&eacute; Premium
+              Fonctionnalité Premium
             </h3>
-            <p className="text-xs text-white/40 mt-1">
-              Le backtesting avanc&eacute; est r&eacute;serv&eacute; aux plans Starter et sup&eacute;rieurs. Acc&egrave;de &agrave; des simulations illimit&eacute;es, toutes les strat&eacute;gies et des rapports d&eacute;taill&eacute;s.
+            <p className="text-xs text-white/60 mt-1">
+              Ton accès est vérifié par le serveur. La souscription est actuellement indisponible.
             </p>
           </div>
           <Button
@@ -121,8 +138,9 @@ export default function BacktestingPage() {
             size="sm"
             icon={<Zap className="h-4 w-4" />}
             data-testid="upgrade-button"
+            disabled
           >
-            Passer &agrave; Starter
+            Souscription indisponible
           </Button>
         </motion.div>
       )}
@@ -139,7 +157,7 @@ export default function BacktestingPage() {
           <h2 className="text-sm font-semibold text-white">Configuration du backtest</h2>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <fieldset disabled={running || authLoading} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           <Select
             label="Paire"
             options={pairOptions}
@@ -147,25 +165,26 @@ export default function BacktestingPage() {
             onChange={setPair}
           />
           <Select
-            label="Periode"
+            label="Période"
             options={periodOptions}
             value={period}
             onChange={setPeriod}
           />
           <Select
-            label="Strategie"
+            label="Stratégie"
             options={strategyOptions}
             value={strategy}
             onChange={setStrategy}
           />
           <div className="space-y-1.5">
-            <label className="block text-xs text-white/40">Capital initial ($)</label>
-            <input
+            <label className="block text-xs text-white/60" htmlFor="capital">Capital initial (USDT)</label>
+            <input id="capital"
               type="number"
               value={capital}
               onChange={(e) => setCapital(e.target.value)}
-              min="100"
-              step="100"
+              min="0.00000001"
+              max="10000000"
+              step="any"
               className="w-full h-11 px-4 rounded-xl border border-white/[0.08] bg-white/[0.03] text-sm text-white outline-none transition-all duration-200 hover:border-white/[0.12] focus:border-[#FFD700]/50 focus:shadow-[0_0_12px_rgba(255,215,0,0.15)] font-mono"
               data-testid="capital-input"
             />
@@ -182,7 +201,7 @@ export default function BacktestingPage() {
             value={tp}
             onChange={setTp}
           />
-        </div>
+        </fieldset>
 
         <div className="mt-6 flex justify-end">
           <Button
@@ -190,8 +209,8 @@ export default function BacktestingPage() {
             size="lg"
             icon={<Play className="h-4 w-4" />}
             loading={running}
+            disabled={authLoading}
             onClick={handleRun}
-            disabled={isFreeUser}
             data-testid="run-backtest-button"
           >
             {running ? 'Simulation en cours...' : 'Lancer le Backtest'}
@@ -199,102 +218,25 @@ export default function BacktestingPage() {
         </div>
       </motion.div>
 
-      {/* Results */}
-      <AnimatePresence>
-        {result && (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            className="space-y-4"
-            data-testid="backtest-results"
-          >
-            <div className="flex items-center gap-2">
-              <BarChart3 className="h-5 w-5 text-[#FFD700]/60" />
-              <h2 className="text-sm font-semibold text-white">R&eacute;sultats du backtest</h2>
-              <Badge variant="success" size="sm">
-                Termin&eacute;
-              </Badge>
-            </div>
+      {error && (
+        <div
+          ref={errorRef}
+          role="alert"
+          tabIndex={-1}
+          className="flex scroll-mt-20 items-start gap-3 rounded-xl border border-amber-500/30 bg-amber-500/5 p-4 outline-none focus-visible:ring-2 focus-visible:ring-amber-400/70"
+          data-testid="backtest-error"
+        >
+          <AlertCircle className="size-5 text-amber-400 flex-shrink-0 mt-0.5" />
+          <div className="text-sm text-amber-100/80">{error}</div>
+        </div>
+      )}
 
-            {/* KPI Grid */}
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-              {resultCards.map((card, index) => (
-                <motion.div
-                  key={card.label}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: index * 0.08 }}
-                  className={cn(
-                    'rounded-2xl border backdrop-blur-xl p-5 transition-all duration-300',
-                    card.bg
-                  )}
-                  data-testid={`result-${card.label.toLowerCase().replace(/\s+/g, '-')}`}
-                >
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="text-xs text-white/40">{card.label}</span>
-                    <div className={cn('opacity-60', card.color)}>{card.icon}</div>
-                  </div>
-                  <p className={cn('text-2xl font-bold font-mono', card.color)}>
-                    {card.value}
-                  </p>
-                  <p className="text-[10px] text-white/30 mt-1">{card.sub}</p>
-                </motion.div>
-              ))}
-            </div>
-
-            {/* Extra stats */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.4 }}
-              className="rounded-2xl border border-white/[0.06] bg-white/[0.03] backdrop-blur-xl p-6"
-            >
-              <h3 className="text-xs text-white/40 mb-4 uppercase tracking-wider">
-                D&eacute;tails suppl&eacute;mentaires
-              </h3>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-6">
-                <div>
-                  <p className="text-[10px] text-white/30 flex items-center gap-1">
-                    <Clock className="h-3 w-3" />
-                    Dur&eacute;e moy. trade
-                  </p>
-                  <p className="text-sm font-semibold text-white mt-1 font-mono">
-                    {result.avgTradeDuration}
-                  </p>
-                </div>
-                <div>
-                  <p className="text-[10px] text-white/30 flex items-center gap-1">
-                    <TrendingUp className="h-3 w-3" />
-                    Meilleur trade
-                  </p>
-                  <p className="text-sm font-semibold text-emerald-400 mt-1 font-mono">
-                    +{result.bestTrade.toFixed(2)} $
-                  </p>
-                </div>
-                <div>
-                  <p className="text-[10px] text-white/30 flex items-center gap-1">
-                    <DollarSign className="h-3 w-3" />
-                    Pire trade
-                  </p>
-                  <p className="text-sm font-semibold text-red-400 mt-1 font-mono">
-                    {result.worstTrade.toFixed(2)} $
-                  </p>
-                </div>
-                <div>
-                  <p className="text-[10px] text-white/30 flex items-center gap-1">
-                    <BarChart3 className="h-3 w-3" />
-                    Profit Factor
-                  </p>
-                  <p className="text-sm font-semibold text-[#FFD700] mt-1 font-mono">
-                    {result.profitFactor}
-                  </p>
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {result && <div className="space-y-2 text-sm text-white/70 break-words" role="status">
+        <p>Source : {result.market_data_source}. Couverture complète : {result.coverage.candles} bougies de 4 h, dont {result.coverage.warmup_candles} de préparation. Fenêtre UTC du {new Date(result.coverage.first_open_time).toLocaleString('fr-FR', { timeZone: 'UTC' })} au {new Date(result.coverage.end_exclusive).toLocaleString('fr-FR', { timeZone: 'UTC' })} (fin exclue).</p>
+        <p>Hypothèses : exécution à l’ouverture suivante, stop prioritaire si stop et objectif sont touchés, frais et glissement simulés, position finale clôturée. Valorisation en fin de bougie ; rendements mensuels réalisés, mois sans clôture omis.</p>
+        {result.result.summary.metric_warnings.map((warning, index) => <p key={index}>{Object.hasOwn(metricWarnings, warning) ? metricWarnings[warning] : `Limite statistique non reconnue : ${warning}`}</p>)}
+      </div>}
+      <BacktestResults result={result?.result.summary ?? null} />
     </div>
   );
 }

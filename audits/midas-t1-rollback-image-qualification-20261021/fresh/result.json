@@ -1,0 +1,74 @@
+{
+  "status": "PASS",
+  "recorded_at_utc": "2026-10-21T00:30:49Z",
+  "source_sha": "5cad23907f92c1321b2aedb5781a5c4fb79f830f",
+  "source_tree": "d7f78a5c79d415a764471bb22f1794a4382d8fe4",
+  "release_manifest_sha256": "1d22b5b4810dee7c977c46355e27049467896ac21b482aa11e46e4a381bff13f",
+  "probe_sha256": "84a00295fb5a0067c25690d264db92ce3fd4523c1a5505a7802503a06ca89a4a",
+  "candidate": {
+    "image_id": "sha256:8a67b8de49baab1887cb7d0b58ca2bf14f1f7d7e98e577e982a61bf6e67c524c",
+    "repo_digest": "purama-midas@sha256:8a67b8de49baab1887cb7d0b58ca2bf14f1f7d7e98e577e982a61bf6e67c524c"
+  },
+  "fallback": {
+    "image_id": "sha256:3226cbfff30847c18d5fff3305ea0e1f537bfe333c1e4b5c8ffd832875b06e16",
+    "repo_digest": "purama-midas@sha256:3226cbfff30847c18d5fff3305ea0e1f537bfe333c1e4b5c8ffd832875b06e16"
+  },
+  "seed": {
+    "status": "PASS",
+    "requests": 16,
+    "ledger_after": 16,
+    "effects_after": 16
+  },
+  "dump_restore": {
+    "status": "PASS",
+    "dump_bytes": 12360,
+    "dump_sha256": "7801d6af50cab6cd9c65a29531e039afc26453bbb0306b8afa5bb06528690fd1",
+    "snapshot_sha256": "fc4e7476a260f0720a8c780db1bbbbc1c6ca827490b28783c5bf931796600b7f",
+    "restored_snapshot_equal": true
+  },
+  "replay": {
+    "status": "PASS",
+    "variants": 4,
+    "requests": 64,
+    "duplicate_responses": 64,
+    "ledger_before": 16,
+    "ledger_after": 16,
+    "effects_before": 16,
+    "effects_after": 16,
+    "duplicate_effect_groups": 0
+  },
+  "routes": {
+    "public_sha256": "beaa8b2d8585e001dac930df78358df85d8411a22d76ec8837ace704377e23db",
+    "internal_sha256": "861d27ca8970f9ccad36fd8162e2065a006b2d6809db7108e73453e48ec1cc67",
+    "identical_between_candidate_and_fallback": true
+  },
+  "capacity": {
+    "minimum_operating_reserve_bytes": 8589934592,
+    "pre_replay_available_bytes": 10309128192,
+    "lowest_explicitly_recorded_available_bytes": 10309074944,
+    "final_available_bytes": 10309144576,
+    "operating_reserve_gate": "PASS",
+    "rebuild_contract_threshold_bytes": 10970698665,
+    "rebuild_contract_gate": "FAIL"
+  },
+  "runtime": {
+    "services_healthy": 4,
+    "services_expected": 4,
+    "restart_count_total": 0,
+    "production_image_id": "sha256:a348a758059fd5825c6bc58ca87981372a515cd29b74afb04ceb710f0c1ca91f",
+    "live_trading_enabled": false,
+    "d2_mode": "A",
+    "niyama_live_execution": "DENIED"
+  },
+  "isolation": {
+    "production_data_changed": false,
+    "production_migration": false,
+    "deployment": false,
+    "registry_push": false,
+    "production_service_restart": false,
+    "volumes_used_or_removed": 0,
+    "provider_network_calls": 0,
+    "real_payments_or_orders": 0,
+    "teardown": "PASS"
+  }
+}

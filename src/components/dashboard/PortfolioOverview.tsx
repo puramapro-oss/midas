@@ -1,9 +1,8 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { DollarSign, Target, TrendingUp, Link2 } from 'lucide-react';
+import { DollarSign, Target, TrendingUp, FlaskConical } from 'lucide-react';
 import { usePerformance } from '@/hooks/usePerformance';
-import { useExchange } from '@/hooks/useExchange';
 
 const cardVariants = {
   hidden: { opacity: 0, y: 20, scale: 0.95 } as const,
@@ -22,9 +21,19 @@ const cardVariants = {
 
 export default function PortfolioOverview() {
   const perf = usePerformance();
-  const { connected, balance } = useExchange();
 
-  if (!connected) {
+  if (perf.loading) {
+    return (
+      <div
+        data-testid="portfolio-overview"
+        className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-8 text-center text-sm text-[var(--text-tertiary)]"
+      >
+        Chargement de ta performance…
+      </div>
+    );
+  }
+
+  if (perf.totalTrades === 0) {
     return (
       <motion.div
         data-testid="portfolio-overview"
@@ -39,21 +48,22 @@ export default function PortfolioOverview() {
             transition={{ type: 'spring', stiffness: 400, damping: 15, delay: 0.15 }}
             className="w-12 h-12 rounded-xl bg-[#FFD700]/10 flex items-center justify-center mx-auto mb-4"
           >
-            <Link2 className="w-6 h-6 text-[#FFD700]" />
+            <FlaskConical className="w-6 h-6 text-[#FFD700]" />
           </motion.div>
           <h3 className="text-lg font-semibold text-[var(--text-primary)] mb-2">
-            Connecte ton exchange
+            Ouvre ta première position simulée
           </h3>
           <p className="text-sm text-[var(--text-tertiary)] mb-4 max-w-md mx-auto">
-            Pour voir ton solde, tes positions et tes performances, connecte ton exchange dans les parametres.
+            Ton compte simulé est actif. Ouvre une position en Paper Trading avec des prix réels et un
+            capital 100% fictif pour voir tes performances apparaître ici.
           </p>
           <motion.a
-            href="/dashboard/settings/exchanges"
+            href="/dashboard/paper"
             whileHover={{ scale: 1.04, boxShadow: '0 0 24px rgba(255,215,0,0.2)' }}
             whileTap={{ scale: 0.97 }}
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FFD700]/10 border border-[#FFD700]/20 text-[#FFD700] text-sm font-semibold hover:bg-[#FFD700]/20 transition-colors"
           >
-            Connecter un exchange
+            Aller au Paper Trading
           </motion.a>
         </div>
       </motion.div>
@@ -62,18 +72,10 @@ export default function PortfolioOverview() {
 
   const stats = [
     {
-      label: 'Balance',
-      value: `$${balance.toLocaleString('fr-FR', { minimumFractionDigits: 2 })}`,
-      icon: DollarSign,
-      color: 'var(--gold-primary)',
-      glow: 'rgba(255,215,0,0.15)',
-    },
-    {
       label: 'P&L Total',
       value: perf.totalPnl >= 0
         ? `+$${perf.totalPnl.toLocaleString('fr-FR', { minimumFractionDigits: 2 })}`
         : `-$${Math.abs(perf.totalPnl).toLocaleString('fr-FR', { minimumFractionDigits: 2 })}`,
-      change: perf.totalTrades > 0 ? `${perf.totalPnl >= 0 ? '+' : ''}${((perf.totalPnl / Math.max(balance, 1)) * 100).toFixed(1)}%` : null,
       positive: perf.totalPnl >= 0,
       icon: TrendingUp,
       color: perf.totalPnl >= 0 ? '#10B981' : '#EF4444',
@@ -81,7 +83,7 @@ export default function PortfolioOverview() {
     },
     {
       label: 'Win Rate',
-      value: perf.totalTrades > 0 ? `${perf.winRate.toFixed(1)}%` : '0%',
+      value: perf.winRate === null ? 'Indéfini' : `${perf.winRate.toFixed(1)}%`,
       icon: Target,
       color: '#06B6D4',
       glow: 'rgba(6,182,212,0.12)',
@@ -92,6 +94,13 @@ export default function PortfolioOverview() {
       icon: TrendingUp,
       color: 'var(--gold-primary)',
       glow: 'rgba(255,215,0,0.12)',
+    },
+    {
+      label: 'Meilleur trade',
+      value: perf.bestTrade === null ? 'Aucun' : `${perf.bestTrade >= 0 ? '+' : ''}$${perf.bestTrade.toLocaleString('fr-FR', { minimumFractionDigits: 2 })}`,
+      icon: DollarSign,
+      color: 'var(--gold-primary)',
+      glow: 'rgba(255,215,0,0.15)',
     },
   ];
 
@@ -133,11 +142,6 @@ export default function PortfolioOverview() {
               <p className="text-xl font-bold text-[var(--text-primary)]" style={{ fontFamily: 'var(--font-jetbrains-mono)' }}>
                 {stat.value}
               </p>
-              {'change' in stat && stat.change && (
-                <span className={`text-xs font-medium ${stat.positive ? 'text-emerald-400' : 'text-red-400'}`} style={{ fontFamily: 'var(--font-jetbrains-mono)' }}>
-                  {stat.change}
-                </span>
-              )}
             </div>
           </motion.div>
         ))}

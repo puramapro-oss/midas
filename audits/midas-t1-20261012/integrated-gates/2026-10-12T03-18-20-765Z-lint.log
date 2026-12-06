@@ -1,0 +1,73 @@
+
+/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t1-20261012/run-integration-gates.mjs
+  57:1  warning  Unexpected console statement. Only these console methods are allowed: warn, error  no-console
+  58:1  warning  Unexpected console statement. Only these console methods are allowed: warn, error  no-console
+
+/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t4-20261012/parity-qa.mjs
+  30:3  warning  Unexpected console statement. Only these console methods are allowed: warn, error  no-console
+
+/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t4-20261012/pdf-qa.mjs
+  24:1  warning  Unexpected console statement. Only these console methods are allowed: warn, error  no-console
+
+/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t4-20261012/reproduce-before.mjs
+  68:1  warning  Unexpected console statement. Only these console methods are allowed: warn, error  no-console
+
+/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t4-20261012/run-tests.mjs
+  19:1  warning  Unexpected console statement. Only these console methods are allowed: warn, error  no-console
+
+/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t5-20261012/benchmark.mjs
+  74:1  warning  Unexpected console statement. Only these console methods are allowed: warn, error  no-console
+
+/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t5-20261012/delta2/benchmark-lot1-dependencies.mjs
+  74:1  warning  Unexpected console statement. Only these console methods are allowed: warn, error  no-console
+
+/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t5-20261012/delta2/benchmark.mjs
+  55:1  warning  Unexpected console statement. Only these console methods are allowed: warn, error  no-console
+
+/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t5-20261012/delta2/impact-helpers.mjs
+  9:2  warning  Unexpected console statement. Only these console methods are allowed: warn, error  no-console
+
+/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t5-20261012/delta2/impact-new.mjs
+  9:2  warning  Unexpected console statement. Only these console methods are allowed: warn, error  no-console
+
+/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t5-20261012/delta2/impact.mjs
+  17:2  warning  Unexpected console statement. Only these console methods are allowed: warn, error  no-console
+
+/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t5-20261012/delta2/reproduce-shared-cache.mjs
+  34:1  warning  Unexpected console statement. Only these console methods are allowed: warn, error  no-console
+
+/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t5-20261012/delta2/run-gate.mjs
+  50:3  warning  Unexpected console statement. Only these console methods are allowed: warn, error  no-console
+
+/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t5-20261012/run-gate.mjs
+  47:3  warning  Unexpected console statement. Only these console methods are allowed: warn, error  no-console
+
+/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t6-20261012/before/reproduce-integration.mjs
+  46:1  warning  Unexpected console statement. Only these console methods are allowed: warn, error  no-console
+
+/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t6-20261012/before/reproduce-model.mjs
+  15:1  warning  Unexpected console statement. Only these console methods are allowed: warn, error  no-console
+
+/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t6-20261012/reproduce-chat.mjs
+  45:1  warning  Unexpected console statement. Only these console methods are allowed: warn, error  no-console
+
+/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t7-20261012/reproduce-baseline.mjs
+  89:1  warning  Unexpected console statement. Only these console methods are allowed: warn, error  no-console
+
+/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t7-20261012/typecheck-with-delivered-t4.mjs
+  34:1   warning  Unexpected console statement. Only these console methods are allowed: warn, error  no-console
+  35:46  warning  Unexpected console statement. Only these console methods are allowed: warn, error  no-console
+
+/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t8-20261012/reconciliation-regressions.test.mjs
+  7:1  warning  Unexpected console statement. Only these console methods are allowed: warn, error  no-console
+
+/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t8-20261012/runtime-isolation.test.mjs
+  8:1  warning  Unexpected console statement. Only these console methods are allowed: warn, error  no-console
+
+/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/tests/midasquota/execution.test.mjs
+  309:1  error  File has too many lines (348). Maximum allowed is 300  max-lines
+
+✖ 24 problems (1 error, 23 warnings)
+
+
+STDERR

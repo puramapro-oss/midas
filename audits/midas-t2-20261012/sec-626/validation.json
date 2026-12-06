@@ -1,0 +1,66 @@
+{
+  "date": "2026-10-13T20:19:27.485356+00:00",
+  "node": "v24.21.0",
+  "scope": "LIGHTWEIGHT_CASE_CONTRACT_ONLY_NO_HTTP_SQL_BROWSER_BUILD",
+  "commands": [
+    {
+      "command": [
+        "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+        "--test",
+        "tests/authenticated/security-cases.test.mjs"
+      ],
+      "exit_code": 0,
+      "log": "unit-final.log"
+    },
+    {
+      "command": [
+        "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+        "node_modules/eslint/bin/eslint.js",
+        "tests/authenticated/security-cases.mjs",
+        "tests/authenticated/security-cases.test.mjs"
+      ],
+      "exit_code": 0,
+      "log": "lint-final.log"
+    },
+    {
+      "command": [
+        "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+        "--check",
+        "tests/authenticated/security-cases.mjs"
+      ],
+      "exit_code": 0,
+      "log": "syntax-cases.log"
+    },
+    {
+      "command": [
+        "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+        "--check",
+        "tests/authenticated/security-cases.test.mjs"
+      ],
+      "exit_code": 0,
+      "log": "syntax-test.log"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "log": "diff-check.log"
+    }
+  ],
+  "sha256": {
+    "tests/authenticated/security-cases.mjs": "b45d31906fd638492f8cee3e0b16a1f287ce246c70f618afb81d9b2ce9217690",
+    "tests/authenticated/security-cases.test.mjs": "361f071168e066efc8b78367fc5b1e355ed91e4e63549e6bb354381619bff9ec",
+    "eslint.config.mjs": "f2e7f081efb9a35c30102aa14fee9fd444eea0eab18d863873ca5cf7d938caaa",
+    "package.json": "6edebf10bb31da8f8e85f81b7fb7cafcbcbb600bc69121f22ae7674d616df2c1",
+    "package-lock.json": "0a9a333deb78dd8fe607c00422b6c4f468aab071d31f1e4c22d997af5ed3ea0c"
+  },
+  "proof_normalization": {
+    "file": "lint-first.log",
+    "reason": "git diff --cached --check flagged trailing blank line at EOF; diagnostic content retained",
+    "original_sha256": "1c4a2a1d8e9e940a01b2bde0c1f30062e8ba47c25e2cf657889baf2178806c0e",
+    "normalized_sha256": "4eb4f96b8fa0ba7da033580db82c5c46d422fa122af1f7960b815c014e5691de"
+  }
+}

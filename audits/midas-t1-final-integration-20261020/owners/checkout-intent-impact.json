@@ -1,0 +1,261 @@
+[
+  {
+    "args": {
+      "repo": "midas-t1-metaapi-20261020",
+      "target": "SubscribeClient",
+      "file_path": "src/app/subscribe/SubscribeClient.tsx",
+      "direction": "upstream"
+    },
+    "result": {
+      "target": {
+        "id": "Function:src/app/subscribe/SubscribeClient.tsx:SubscribeClient",
+        "name": "SubscribeClient",
+        "type": "Function",
+        "filePath": "src/app/subscribe/SubscribeClient.tsx"
+      },
+      "direction": "upstream",
+      "impactedCount": 0,
+      "risk": "UNKNOWN",
+      "riskSharedAxes": "UNKNOWN",
+      "riskScale": {
+        "comparableAcrossKinds": true,
+        "unusedAxes": []
+      },
+      "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe.",
+      "epistemic": "exact",
+      "summary": {
+        "direct": 0,
+        "processes_affected": 0,
+        "modules_affected": 0
+      },
+      "byDepthCounts": {},
+      "affected_processes": [],
+      "affected_modules": [],
+      "byDepth": {},
+      "staleness": {
+        "status": "behind",
+        "commitsBehind": 11,
+        "hint": "⚠️ Index is 11 commits behind HEAD. Run analyze tool to update."
+      }
+    }
+  },
+  {
+    "args": {
+      "repo": "midas-t1-metaapi-20261020",
+      "target": "handleStart",
+      "file_path": "src/app/subscribe/SubscribeClient.tsx",
+      "direction": "upstream"
+    },
+    "result": {
+      "target": {
+        "id": "Function:src/app/subscribe/SubscribeClient.tsx:SubscribeClient.handleStart@20:2",
+        "name": "handleStart",
+        "type": "Function",
+        "filePath": "src/app/subscribe/SubscribeClient.tsx"
+      },
+      "direction": "upstream",
+      "impactedCount": 0,
+      "risk": "UNKNOWN",
+      "riskSharedAxes": "UNKNOWN",
+      "riskScale": {
+        "comparableAcrossKinds": true,
+        "unusedAxes": []
+      },
+      "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe.",
+      "epistemic": "exact",
+      "summary": {
+        "direct": 0,
+        "processes_affected": 0,
+        "modules_affected": 0
+      },
+      "byDepthCounts": {},
+      "affected_processes": [],
+      "affected_modules": [],
+      "byDepth": {},
+      "staleness": {
+        "status": "behind",
+        "commitsBehind": 11,
+        "hint": "⚠️ Index is 11 commits behind HEAD. Run analyze tool to update."
+      }
+    }
+  },
+  {
+    "args": {
+      "repo": "midas-t1-metaapi-20261020",
+      "target": "UpgradePrompt",
+      "file_path": "src/components/shared/UpgradePrompt.tsx",
+      "direction": "upstream"
+    },
+    "result": {
+      "target": {
+        "id": "Function:src/components/shared/UpgradePrompt.tsx:UpgradePrompt",
+        "name": "UpgradePrompt",
+        "type": "Function",
+        "filePath": "src/components/shared/UpgradePrompt.tsx"
+      },
+      "direction": "upstream",
+      "impactedCount": 0,
+      "risk": "UNKNOWN",
+      "riskSharedAxes": "UNKNOWN",
+      "riskScale": {
+        "comparableAcrossKinds": true,
+        "unusedAxes": []
+      },
+      "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe.",
+      "epistemic": "exact",
+      "summary": {
+        "direct": 0,
+        "processes_affected": 0,
+        "modules_affected": 0
+      },
+      "byDepthCounts": {},
+      "affected_processes": [],
+      "affected_modules": [],
+      "byDepth": {},
+      "staleness": {
+        "status": "behind",
+        "commitsBehind": 11,
+        "hint": "⚠️ Index is 11 commits behind HEAD. Run analyze tool to update."
+      }
+    }
+  },
+  {
+    "args": {
+      "repo": "midas-t1-metaapi-20261020",
+      "target": "handleCheckout",
+      "file_path": "src/components/shared/UpgradePrompt.tsx",
+      "direction": "upstream"
+    },
+    "result": {
+      "target": {
+        "id": "Function:src/components/shared/UpgradePrompt.tsx:UpgradePrompt.handleCheckout@40:2",
+        "name": "handleCheckout",
+        "type": "Function",
+        "filePath": "src/components/shared/UpgradePrompt.tsx"
+      },
+      "direction": "upstream",
+      "impactedCount": 0,
+      "risk": "UNKNOWN",
+      "riskSharedAxes": "UNKNOWN",
+      "riskScale": {
+        "comparableAcrossKinds": true,
+        "unusedAxes": []
+      },
+      "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe.",
+      "epistemic": "exact",
+      "summary": {
+        "direct": 0,
+        "processes_affected": 0,
+        "modules_affected": 0
+      },
+      "byDepthCounts": {},
+      "affected_processes": [],
+      "affected_modules": [],
+      "byDepth": {},
+      "staleness": {
+        "status": "behind",
+        "commitsBehind": 11,
+        "hint": "⚠️ Index is 11 commits behind HEAD. Run analyze tool to update."
+      }
+    }
+  },
+  {
+    "args": {
+      "repo": "midas-t1-metaapi-20261020",
+      "target": "Pricing",
+      "file_path": "src/components/landing/Pricing.tsx",
+      "direction": "upstream"
+    },
+    "result": {
+      "target": {
+        "id": "Function:src/components/landing/Pricing.tsx:Pricing",
+        "name": "Pricing",
+        "type": "Function",
+        "filePath": "src/components/landing/Pricing.tsx"
+      },
+      "direction": "upstream",
+      "impactedCount": 0,
+      "risk": "UNKNOWN",
+      "riskSharedAxes": "UNKNOWN",
+      "riskScale": {
+        "comparableAcrossKinds": true,
+        "unusedAxes": []
+      },
+      "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe.",
+      "epistemic": "exact",
+      "summary": {
+        "direct": 0,
+        "processes_affected": 0,
+        "modules_affected": 0
+      },
+      "byDepthCounts": {},
+      "affected_processes": [],
+      "affected_modules": [],
+      "byDepth": {},
+      "staleness": {
+        "status": "behind",
+        "commitsBehind": 11,
+        "hint": "⚠️ Index is 11 commits behind HEAD. Run analyze tool to update."
+      }
+    }
+  },
+  {
+    "args": {
+      "repo": "midas-t1-metaapi-20261020",
+      "target": "handleCheckout",
+      "file_path": "src/components/landing/Pricing.tsx",
+      "direction": "upstream"
+    },
+    "result": {
+      "target": {
+        "id": "Function:src/components/landing/Pricing.tsx:Pricing.handleCheckout@20:2",
+        "name": "handleCheckout",
+        "type": "Function",
+        "filePath": "src/components/landing/Pricing.tsx"
+      },
+      "direction": "upstream",
+      "impactedCount": 1,
+      "risk": "LOW",
+      "riskSharedAxes": "LOW",
+      "riskScale": {
+        "comparableAcrossKinds": true,
+        "unusedAxes": []
+      },
+      "epistemic": "exact",
+      "summary": {
+        "direct": 1,
+        "processes_affected": 0,
+        "modules_affected": 1
+      },
+      "byDepthCounts": {
+        "1": 1
+      },
+      "affected_processes": [],
+      "affected_modules": [
+        {
+          "name": "Metaapi",
+          "hits": 1,
+          "impact": "direct"
+        }
+      ],
+      "byDepth": {
+        "1": [
+          {
+            "depth": 1,
+            "id": "Function:src/components/landing/Pricing.tsx:Pricing.getCtaProps@55:22.onClick@75:6",
+            "name": "onClick",
+            "filePath": "src/components/landing/Pricing.tsx",
+            "relationType": "CALLS",
+            "confidence": 0.85,
+            "processes": []
+          }
+        ]
+      },
+      "staleness": {
+        "status": "behind",
+        "commitsBehind": 11,
+        "hint": "⚠️ Index is 11 commits behind HEAD. Run analyze tool to update."
+      }
+    }
+  }
+]

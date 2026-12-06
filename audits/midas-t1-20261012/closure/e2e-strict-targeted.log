@@ -1,0 +1,69 @@
+
+Running 28 tests using 1 worker
+
+  ✓   1 [Desktop Chrome] › e2e/p4-p5.spec.ts:53:7 › P4 — API Routes › POST /api/contact explicitly fails when the local database is unavailable (4.4s)
+  ✓   2 [Desktop Chrome] › e2e/p4-p5.spec.ts:66:7 › P4 — API Routes › POST /api/contact with invalid data returns 400 (4.3s)
+  ✓   3 [Desktop Chrome] › e2e/p4-p5.spec.ts:74:7 › P4 — API Routes › GET /api/faq explicitly fails when the local database is unavailable (7.0s)
+  ✓   4 [Desktop Chrome] › e2e/p4-p5.spec.ts:80:7 › P4 — API Routes › GET /api/admin/monitoring without auth returns error (15ms)
+  ✓   5 [Desktop Chrome] › e2e/p4-p5.spec.ts:86:7 › P4 — API Routes › GET /api/admin/financement without auth returns error (11ms)
+  ✓   6 [Desktop Chrome] › e2e/v3-features.spec.ts:71:7 › V3 Features — API Routes Auth › GET /api/points without auth returns 401 (6ms)
+  ✓   7 [Desktop Chrome] › e2e/v3-features.spec.ts:80:7 › V3 Features — API Routes Auth › GET /api/daily-gift without auth returns 401 (4ms)
+  ✓   8 [Desktop Chrome] › e2e/v3-features.spec.ts:89:7 › V3 Features — API Routes Auth › GET /api/boutique returns items (public) (4ms)
+  ✓   9 [Desktop Chrome] › e2e/v3-features.spec.ts:99:7 › V3 Features — API Routes Auth › GET /api/achievements returns data (5ms)
+  ✓  10 [Desktop Chrome] › e2e/v3-features.spec.ts:108:7 › V3 Features — API Routes Auth › GET /api/lottery returns data (4ms)
+  ✓  11 [Desktop Chrome] › e2e/v3-features.spec.ts:117:7 › V3 Features — API Routes Auth › GET /api/cross-promo returns apps (7ms)
+  ✓  12 [Desktop Chrome] › e2e/v3-features.spec.ts:126:7 › V3 Features — API Routes Auth › POST /api/feedback without auth returns error (4ms)
+  ✓  13 [Desktop Chrome] › e2e/v3-features.spec.ts:137:7 › V3 Features — API Routes Auth › GET /api/market/prices reports unavailable in the isolated proof (5ms)
+  ✘  14 [Desktop Chrome] › e2e/v3-features.spec.ts:168:7 › V3 Features — No Console Errors › Landing has no critical console errors (2.3s)
+  ✓  15 [iPhone 14] › e2e/p4-p5.spec.ts:53:7 › P4 — API Routes › POST /api/contact explicitly fails when the local database is unavailable (4.3s)
+  ✓  16 [iPhone 14] › e2e/p4-p5.spec.ts:66:7 › P4 — API Routes › POST /api/contact with invalid data returns 400 (4.3s)
+  ✓  17 [iPhone 14] › e2e/p4-p5.spec.ts:74:7 › P4 — API Routes › GET /api/faq explicitly fails when the local database is unavailable (7.0s)
+  ✓  18 [iPhone 14] › e2e/p4-p5.spec.ts:80:7 › P4 — API Routes › GET /api/admin/monitoring without auth returns error (16ms)
+  ✓  19 [iPhone 14] › e2e/p4-p5.spec.ts:86:7 › P4 — API Routes › GET /api/admin/financement without auth returns error (10ms)
+  ✓  20 [iPhone 14] › e2e/v3-features.spec.ts:71:7 › V3 Features — API Routes Auth › GET /api/points without auth returns 401 (4ms)
+  ✓  21 [iPhone 14] › e2e/v3-features.spec.ts:80:7 › V3 Features — API Routes Auth › GET /api/daily-gift without auth returns 401 (3ms)
+  ✓  22 [iPhone 14] › e2e/v3-features.spec.ts:89:7 › V3 Features — API Routes Auth › GET /api/boutique returns items (public) (3ms)
+  ✓  23 [iPhone 14] › e2e/v3-features.spec.ts:99:7 › V3 Features — API Routes Auth › GET /api/achievements returns data (3ms)
+  ✓  24 [iPhone 14] › e2e/v3-features.spec.ts:108:7 › V3 Features — API Routes Auth › GET /api/lottery returns data (3ms)
+  ✓  25 [iPhone 14] › e2e/v3-features.spec.ts:117:7 › V3 Features — API Routes Auth › GET /api/cross-promo returns apps (5ms)
+  ✓  26 [iPhone 14] › e2e/v3-features.spec.ts:126:7 › V3 Features — API Routes Auth › POST /api/feedback without auth returns error (2ms)
+  ✓  27 [iPhone 14] › e2e/v3-features.spec.ts:137:7 › V3 Features — API Routes Auth › GET /api/market/prices reports unavailable in the isolated proof (4ms)
+  ✓  28 [iPhone 14] › e2e/v3-features.spec.ts:168:7 › V3 Features — No Console Errors › Landing has no critical console errors (2.6s)
+
+
+  1) [Desktop Chrome] › e2e/v3-features.spec.ts:168:7 › V3 Features — No Console Errors › Landing has no critical console errors 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "An SSL certificate error occurred when fetching the script.",
+    + ]
+
+      173 |     await page.goto('/');
+      174 |     await page.waitForTimeout(2000);
+    > 175 |     expect(errors).toEqual([]);
+          |                    ^
+      176 |   });
+      177 | });
+      178 |
+        at /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/e2e/v3-features.spec.ts:175:20
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/v3-features-V3-Features-—--41059--no-critical-console-errors-Desktop-Chrome/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/v3-features-V3-Features-—--41059--no-critical-console-errors-Desktop-Chrome/error-context.md
+
+  1 failed
+    [Desktop Chrome] › e2e/v3-features.spec.ts:168:7 › V3 Features — No Console Errors › Landing has no critical console errors 
+  27 passed (38.4s)
+
+STDERR
+[WebServer] [rate-limit] Upstash indisponible, requête autorisée — External fetch disabled for local proof
+[WebServer] [rate-limit] Upstash indisponible, requête autorisée — External fetch disabled for local proof
+[WebServer] [rate-limit] Upstash indisponible, requête autorisée — External fetch disabled for local proof
+[WebServer] [rate-limit] Upstash indisponible, requête autorisée — External fetch disabled for local proof

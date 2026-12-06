@@ -1,0 +1,52 @@
+{
+  "status": "PASS_PLAN_BLOCKED_EXECUTION",
+  "prepared_at_utc": "2026-10-21T10:37:22Z",
+  "execution_performed": false,
+  "candidate": {
+    "source_sha": "ec8f1526d9c0a4673dc6836bd8135b24aa3348c3",
+    "image_id": "sha256:8a67b8de49baab1887cb7d0b58ca2bf14f1f7d7e98e577e982a61bf6e67c524c",
+    "repo_digest": "purama-midas@sha256:8a67b8de49baab1887cb7d0b58ca2bf14f1f7d7e98e577e982a61bf6e67c524c"
+  },
+  "rollback": {
+    "source_sha": "5cad23907f92c1321b2aedb5781a5c4fb79f830f",
+    "image_id": "sha256:3226cbfff30847c18d5fff3305ea0e1f537bfe333c1e4b5c8ffd832875b06e16",
+    "repo_digest": "purama-midas@sha256:3226cbfff30847c18d5fff3305ea0e1f537bfe333c1e4b5c8ffd832875b06e16",
+    "ledger_aware": true,
+    "image_to_image_replays_passed": 64,
+    "duplicate_effect_groups": 0
+  },
+  "scope": ["app", "watchdog", "live-worker", "analysis-worker"],
+  "compose_flags": ["up", "-d", "--no-build", "--no-deps", "--force-recreate"],
+  "migrations": {
+    "production_state_verified": false,
+    "candidate_only": [
+      {"file": "20261020170000_stripe_webhook_ledger.sql", "sha256": "a069c872885098168f24ea78fd6e582819062393126451eee41f78e2b602d09f"},
+      {"file": "20261020190000_live_execution_identity_guards.sql", "sha256": "539361fb69bd22ac81a8d91a59c3fe61661fda5beaf5ccd014c85e17277fadf1"}
+    ],
+    "automatic_application_authorized": false,
+    "rollback_down_migration": false
+  },
+  "capacity": {
+    "last_sealed_available_bytes": 10309144576,
+    "minimum_operating_reserve_bytes": 8589934592,
+    "fresh_measurement_required": true,
+    "build_or_pull_in_plan": false
+  },
+  "authorization": {
+    "fresh_deployment_ack_exists": false,
+    "expired_ack_candidate": "f630067fcbf7a4e51aa8a111da992094e26216e5",
+    "final_authority": "FINAL16-20261012:T01-chef on explicit mandate from Matiss, or a replacement explicitly designated by Matiss",
+    "technical_acks_required": ["T1 MIDAS release owner", "T08/OVH infrastructure owner", "PostgreSQL owner if a migration is required"]
+  },
+  "protections": {
+    "live_trading_enabled": false,
+    "d2_mode": "A",
+    "niyama_live_execution": "DENIED",
+    "real_orders_authorized": false
+  },
+  "blockers": [
+    "No fresh exact-scope FINAL16 production authorization and UTC window.",
+    "Production application state of the two candidate migrations is not proved by local receipts.",
+    "A fresh predeployment backup, off-host verification and capacity/conflict snapshot must be produced inside the future window."
+  ]
+}

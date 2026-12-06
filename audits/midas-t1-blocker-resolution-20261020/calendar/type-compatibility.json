@@ -1,0 +1,23 @@
+{
+  "status": "FAIL_OWNER_CONTRACT_COMPATIBILITY",
+  "t04_commit": "17c26e9cf1c96ee8128e3d91515c5dfc6448375d",
+  "t02_commit": "07a07e9c4041a96b118cabb81d9501542bec44b5",
+  "explanation": "TypeScript compiler checked the current delivered owner types in memory; no owner file or runtime modified.",
+  "diagnostics": [
+    {
+      "code": 2345,
+      "category": "Error",
+      "message": "Argument of type 'NormalizedObservation' is not assignable to parameter of type 'OsirisObservationInput'.\n  The types of 'provenance.redistribution' are incompatible between these types.\n    Type '\"permitted\" | \"permitted_with_attribution\" | \"record_license_required\"' is not assignable to type '\"permitted_with_attribution\" | \"record_license_required\"'.\n      Type '\"permitted\"' is not assignable to type '\"permitted_with_attribution\" | \"record_license_required\"'."
+    },
+    {
+      "code": 2322,
+      "category": "Error",
+      "message": "Type '\"permitted\" | \"permitted_with_attribution\" | \"record_license_required\"' is not assignable to type '\"permitted_with_attribution\" | \"record_license_required\"'.\n  Type '\"permitted\"' is not assignable to type '\"permitted_with_attribution\" | \"record_license_required\"'."
+    },
+    {
+      "code": 2322,
+      "category": "Error",
+      "message": "Type '\"local_heuristic_uncalibrated\" | \"uncalibrated\"' is not assignable to type '\"uncalibrated\" | \"source_asserted\"'.\n  Type '\"local_heuristic_uncalibrated\"' is not assignable to type '\"uncalibrated\" | \"source_asserted\"'."
+    }
+  ]
+}

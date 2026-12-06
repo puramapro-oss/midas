@@ -1,0 +1,13 @@
+test_cleanup_targets_only_label_and_image_verified_smoke (__main__.OfflineVerifierTests.test_cleanup_targets_only_label_and_image_verified_smoke) ... ok
+test_image_is_digest_pinned_and_nonroot_with_live_disabled (__main__.OfflineVerifierTests.test_image_is_digest_pinned_and_nonroot_with_live_disabled) ... ok
+test_missing_invalid_or_equal_pins_rejected (__main__.OfflineVerifierTests.test_missing_invalid_or_equal_pins_rejected) ... ok
+test_receipt_path_must_remain_inside_midas_runtime (__main__.OfflineVerifierTests.test_receipt_path_must_remain_inside_midas_runtime) ... ok
+test_receipt_requires_exact_build_pins_and_digests (__main__.OfflineVerifierTests.test_receipt_requires_exact_build_pins_and_digests) ... ok
+test_smoke_starts_no_worker_and_keeps_missing_evidence_unknown (__main__.OfflineVerifierTests.test_smoke_starts_no_worker_and_keeps_missing_evidence_unknown) ... ok
+test_source_preserves_required_container_sandbox_and_no_deployment (__main__.OfflineVerifierTests.test_source_preserves_required_container_sandbox_and_no_deployment) ... ok
+test_valid_preamble_has_no_implicit_candidate (__main__.OfflineVerifierTests.test_valid_preamble_has_no_implicit_candidate) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.001s
+
+OK

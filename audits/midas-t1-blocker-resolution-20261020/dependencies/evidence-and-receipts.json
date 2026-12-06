@@ -1,0 +1,43 @@
+{
+  "checked_at": "2026-10-20T18:22:42.603627+00:00",
+  "owner_documents": [
+    {
+      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t7-ui-20261012/audits/midas-t07-interface-final-20261020/README.md",
+      "sha256": "e9c399c02d7ed971208a43607a5788ad7e81969fb9138602088155ad73e9933e",
+      "mtime_utc": "2026-10-20T18:17:40.534116+00:00",
+      "bytes": 4733,
+      "unchanged_since_prior_review": null
+    },
+    {
+      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t7-ui-20261012/audits/midas-t07-personal-ui-20261020/README.md",
+      "sha256": "b1a82f1d730a4c0d7771166795d146ab203a7ad2f96da7cc301b09d0662ec4a0",
+      "mtime_utc": "2026-10-20T15:16:33.728074+00:00",
+      "bytes": 3204,
+      "unchanged_since_prior_review": true
+    },
+    {
+      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t08-clients-api-cloud-20261020/audits/midas-t08-clients-api-cloud-20261020/REPORT.md",
+      "sha256": "c926c2774f40086aa8e8a9f317b3ed1bdd5f2b0ef06114d81879308e0ad991aa",
+      "mtime_utc": "2026-10-20T15:21:26.710970+00:00",
+      "bytes": 7255,
+      "unchanged_since_prior_review": true
+    },
+    {
+      "path": "/Users/matissdornier/purama/.coord/T08-MIDAS-CLIENTS-API-CLOUD-20261020.claim/README.md",
+      "sha256": "86cb771c5292638bb4ff2811404d22967e6e472a8e09947997ed11a19434dadf",
+      "mtime_utc": "2026-10-20T15:21:50.658949+00:00",
+      "bytes": 1281,
+      "unchanged_since_prior_review": true
+    },
+    {
+      "path": "/Users/matissdornier/purama/.coord/MIDAS-T07-INTERFACE-FINAL-20261020.claim",
+      "sha256": "88708533c13a23c5d0d45306843b69aa745590a313e3d777e80c27055eea4293",
+      "mtime_utc": "2026-10-20T18:18:04.117791+00:00",
+      "bytes": 746,
+      "unchanged_since_prior_review": null
+    }
+  ],
+  "iao_smarana_receipts_since_previous_proof_commit": [],
+  "new_owner_ack_found": false,
+  "previous_validated_tests_repeated": 0
+}

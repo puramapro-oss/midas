@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
-import { createServerClient } from '@supabase/ssr';
+import { createReadOnlyServerClient as createServerClient } from '@/lib/supabase/request-client';
 import { createClient } from '@supabase/supabase-js';
 
 async function getAuthUser() {
@@ -25,7 +25,7 @@ export async function POST() {
     // useAuth côté client. Écrire dans midas.profiles créait une boucle
     // infinie (la flag n'était jamais vue côté client → redirect onboarding).
     const serviceClient = createClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
+      process.env.SUPABASE_URL?.trim() || process.env.NEXT_PUBLIC_SUPABASE_URL!,
       process.env.SUPABASE_SERVICE_ROLE_KEY!
     );
 

@@ -1,0 +1,16 @@
+{
+  "gate": "backend",
+  "startedAt": "2026-10-14T00:31:27.458Z",
+  "finishedAt": "2026-10-14T00:34:00.210Z",
+  "command": [
+    "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+    "--test",
+    "--test-reporter=tap",
+    "tests/authenticated/backend.integration.mjs"
+  ],
+  "status": 0,
+  "signal": null,
+  "error": null,
+  "inputs": "inputs-backend-2026-10-14t00-31-27-458z.json",
+  "provenance": "LOCAL_PRECOMMIT_CONTENT_NOT_FUTURE_SHA_EXECUTION"
+}

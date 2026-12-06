@@ -1,0 +1,815 @@
+{
+  "source_commit": "c6d17641ab3a8680028c93d9e83613cfe9a3ca65",
+  "status": "PREPARED_NOT_EXECUTED",
+  "numeric_expectations": "decimal strings; numeric SQL equality; convert wire price/amounts to numbers only at boundary",
+  "time_contract": "T0_MS is fresh captured DB time for SQL; freeze app clock only in unit harness. NEXT_FRESH_MS strictly increases and remains in freshness window. Never send placeholder strings.",
+  "baseline": {
+    "plan": "free",
+    "role": "user",
+    "paper_capital": 10000,
+    "max_position_size_pct": 2,
+    "max_concurrent_positions": 5,
+    "daily_loss_limit_usd": 100,
+    "weekly_loss_limit_usd": 500,
+    "monthly_loss_limit_usd": 2000,
+    "daily_trades_used": 0,
+    "daily_trades_reset_at": null,
+    "trading_halted": false,
+    "open_rows": 0,
+    "closed_paper_rows": 0,
+    "daily_limit": 5,
+    "max_positions": 3
+  },
+  "fixtures": [
+    {
+      "id": "F01",
+      "operation_id": "c6d17640-0000-4000-8000-000000000001",
+      "input": {
+        "pair": "BTC/USDT",
+        "side": "buy",
+        "quoteAmount": 100.05,
+        "stopLossPct": 2,
+        "takeProfitPct": 4
+      },
+      "quote": {
+        "pair": "BTC/USDT",
+        "price": 100,
+        "observed_at": "${T0_MS}",
+        "source": "binance_aggTrades"
+      },
+      "sql_decision": {
+        "action": "buy",
+        "pair": "BTC/USDT",
+        "entry_price": 100,
+        "stop_loss": 98,
+        "take_profit": 104,
+        "position_size_pct": 1,
+        "confidence": 1,
+        "composite_score": 0,
+        "risk_reward_ratio": 2,
+        "strategy": "manual",
+        "reasoning": "T3 deterministic educational fixture c6d1764",
+        "agent_results": [],
+        "created_at": "${T0_MS}",
+        "observed_at": "${T0_MS}",
+        "price_source": "binance_aggTrades"
+      },
+      "open": {
+        "executed_price": "100.05000000",
+        "executed_quantity": "1.00000000",
+        "quote_amount": "100.05000000",
+        "fees": "0.10005000",
+        "slippage_pct": "0.05",
+        "stop_loss": "98",
+        "take_profit": "104",
+        "counts": {
+          "trades": 1,
+          "audits": 1,
+          "intents": 1,
+          "daily_trades_used": 1
+        }
+      },
+      "fixture_only_setup": {},
+      "observations": [],
+      "close_input": {
+        "price": "110",
+        "observed_at": "${NEXT_FRESH_MS}",
+        "manual_close": true
+      },
+      "close": {
+        "exit_price": "110",
+        "pnl_basis": "gross",
+        "pnl": "9.95000000",
+        "entry_fee": "0.10005000",
+        "exit_fee": "0.11000000",
+        "fees": "0.21005000",
+        "net_pnl": "9.73995000",
+        "pnl_pct_approx": "9.73508245877061469265367316341829085457271364318",
+        "pnl_pct_formula": "(pnl - fees) / (entry_price * quantity) * 100",
+        "result": "win",
+        "close_reason": "manual",
+        "action": "close_manual",
+        "counts": {
+          "trades": 1,
+          "audits": 2,
+          "intents": 1,
+          "daily_trades_used": 1
+        }
+      }
+    },
+    {
+      "id": "F02",
+      "operation_id": "c6d17640-0000-4000-8000-000000000002",
+      "input": {
+        "pair": "BTC/USDT",
+        "side": "sell",
+        "quoteAmount": 99.95,
+        "stopLossPct": 2,
+        "takeProfitPct": 4
+      },
+      "quote": {
+        "pair": "BTC/USDT",
+        "price": 100,
+        "observed_at": "${T0_MS}",
+        "source": "binance_aggTrades"
+      },
+      "sql_decision": {
+        "action": "sell",
+        "pair": "BTC/USDT",
+        "entry_price": 100,
+        "stop_loss": 102,
+        "take_profit": 96,
+        "position_size_pct": 1,
+        "confidence": 1,
+        "composite_score": 0,
+        "risk_reward_ratio": 2,
+        "strategy": "manual",
+        "reasoning": "T3 deterministic educational fixture c6d1764",
+        "agent_results": [],
+        "created_at": "${T0_MS}",
+        "observed_at": "${T0_MS}",
+        "price_source": "binance_aggTrades"
+      },
+      "open": {
+        "executed_price": "99.95000000",
+        "executed_quantity": "1.00000000",
+        "quote_amount": "99.95000000",
+        "fees": "0.09995000",
+        "slippage_pct": "0.05",
+        "stop_loss": "102",
+        "take_profit": "96",
+        "counts": {
+          "trades": 1,
+          "audits": 1,
+          "intents": 1,
+          "daily_trades_used": 1
+        }
+      },
+      "fixture_only_setup": {},
+      "observations": [],
+      "close_input": {
+        "price": "90",
+        "observed_at": "${NEXT_FRESH_MS}",
+        "manual_close": true
+      },
+      "close": {
+        "exit_price": "90",
+        "pnl_basis": "gross",
+        "pnl": "9.95000000",
+        "entry_fee": "0.09995000",
+        "exit_fee": "0.09000000",
+        "fees": "0.18995000",
+        "net_pnl": "9.76005000",
+        "pnl_pct_approx": "9.76493246623311655827913956978489244622311155578",
+        "pnl_pct_formula": "(pnl - fees) / (entry_price * quantity) * 100",
+        "result": "win",
+        "close_reason": "manual",
+        "action": "close_manual",
+        "counts": {
+          "trades": 1,
+          "audits": 2,
+          "intents": 1,
+          "daily_trades_used": 1
+        }
+      }
+    },
+    {
+      "id": "F03",
+      "operation_id": "c6d17640-0000-4000-8000-000000000003",
+      "input": {
+        "pair": "BTC/USDT",
+        "side": "buy",
+        "quoteAmount": 100.05,
+        "stopLossPct": 2,
+        "takeProfitPct": 4
+      },
+      "quote": {
+        "pair": "BTC/USDT",
+        "price": 100,
+        "observed_at": "${T0_MS}",
+        "source": "binance_aggTrades"
+      },
+      "sql_decision": {
+        "action": "buy",
+        "pair": "BTC/USDT",
+        "entry_price": 100,
+        "stop_loss": 98,
+        "take_profit": 104,
+        "position_size_pct": 1,
+        "confidence": 1,
+        "composite_score": 0,
+        "risk_reward_ratio": 2,
+        "strategy": "manual",
+        "reasoning": "T3 deterministic educational fixture c6d1764",
+        "agent_results": [],
+        "created_at": "${T0_MS}",
+        "observed_at": "${T0_MS}",
+        "price_source": "binance_aggTrades"
+      },
+      "open": {
+        "executed_price": "100.05000000",
+        "executed_quantity": "1.00000000",
+        "quote_amount": "100.05000000",
+        "fees": "0.10005000",
+        "slippage_pct": "0.05",
+        "stop_loss": "98",
+        "take_profit": "104",
+        "counts": {
+          "trades": 1,
+          "audits": 1,
+          "intents": 1,
+          "daily_trades_used": 1
+        }
+      },
+      "fixture_only_setup": {},
+      "observations": [],
+      "close_input": {
+        "price": "104",
+        "observed_at": "${NEXT_FRESH_MS}",
+        "manual_close": false
+      },
+      "close": {
+        "exit_price": "104",
+        "pnl_basis": "gross",
+        "pnl": "3.95000000",
+        "entry_fee": "0.10005000",
+        "exit_fee": "0.10400000",
+        "fees": "0.20405000",
+        "net_pnl": "3.74595000",
+        "pnl_pct_approx": "3.74407796101949025487256371814092953523238380810",
+        "pnl_pct_formula": "(pnl - fees) / (entry_price * quantity) * 100",
+        "result": "win",
+        "close_reason": "take_profit",
+        "action": "close_tp",
+        "counts": {
+          "trades": 1,
+          "audits": 2,
+          "intents": 1,
+          "daily_trades_used": 1
+        }
+      }
+    },
+    {
+      "id": "F04",
+      "operation_id": "c6d17640-0000-4000-8000-000000000004",
+      "input": {
+        "pair": "BTC/USDT",
+        "side": "buy",
+        "quoteAmount": 100.05,
+        "stopLossPct": 2,
+        "takeProfitPct": 4
+      },
+      "quote": {
+        "pair": "BTC/USDT",
+        "price": 100,
+        "observed_at": "${T0_MS}",
+        "source": "binance_aggTrades"
+      },
+      "sql_decision": {
+        "action": "buy",
+        "pair": "BTC/USDT",
+        "entry_price": 100,
+        "stop_loss": 98,
+        "take_profit": 104,
+        "position_size_pct": 1,
+        "confidence": 1,
+        "composite_score": 0,
+        "risk_reward_ratio": 2,
+        "strategy": "manual",
+        "reasoning": "T3 deterministic educational fixture c6d1764",
+        "agent_results": [],
+        "created_at": "${T0_MS}",
+        "observed_at": "${T0_MS}",
+        "price_source": "binance_aggTrades"
+      },
+      "open": {
+        "executed_price": "100.05000000",
+        "executed_quantity": "1.00000000",
+        "quote_amount": "100.05000000",
+        "fees": "0.10005000",
+        "slippage_pct": "0.05",
+        "stop_loss": "98",
+        "take_profit": "104",
+        "counts": {
+          "trades": 1,
+          "audits": 1,
+          "intents": 1,
+          "daily_trades_used": 1
+        }
+      },
+      "fixture_only_setup": {},
+      "observations": [],
+      "close_input": {
+        "price": "97",
+        "observed_at": "${NEXT_FRESH_MS}",
+        "manual_close": false
+      },
+      "close": {
+        "exit_price": "97",
+        "pnl_basis": "gross",
+        "pnl": "-3.05000000",
+        "entry_fee": "0.10005000",
+        "exit_fee": "0.09700000",
+        "fees": "0.19705000",
+        "net_pnl": "-3.24705000",
+        "pnl_pct_approx": "-3.24542728635682158920539730134932533733133433283",
+        "pnl_pct_formula": "(pnl - fees) / (entry_price * quantity) * 100",
+        "result": "loss",
+        "close_reason": "stop_loss",
+        "action": "close_sl",
+        "counts": {
+          "trades": 1,
+          "audits": 2,
+          "intents": 1,
+          "daily_trades_used": 1
+        }
+      }
+    },
+    {
+      "id": "F05",
+      "operation_id": "c6d17640-0000-4000-8000-000000000005",
+      "input": {
+        "pair": "BTC/USDT",
+        "side": "sell",
+        "quoteAmount": 99.95,
+        "stopLossPct": 2,
+        "takeProfitPct": 4
+      },
+      "quote": {
+        "pair": "BTC/USDT",
+        "price": 100,
+        "observed_at": "${T0_MS}",
+        "source": "binance_aggTrades"
+      },
+      "sql_decision": {
+        "action": "sell",
+        "pair": "BTC/USDT",
+        "entry_price": 100,
+        "stop_loss": 102,
+        "take_profit": 96,
+        "position_size_pct": 1,
+        "confidence": 1,
+        "composite_score": 0,
+        "risk_reward_ratio": 2,
+        "strategy": "manual",
+        "reasoning": "T3 deterministic educational fixture c6d1764",
+        "agent_results": [],
+        "created_at": "${T0_MS}",
+        "observed_at": "${T0_MS}",
+        "price_source": "binance_aggTrades"
+      },
+      "open": {
+        "executed_price": "99.95000000",
+        "executed_quantity": "1.00000000",
+        "quote_amount": "99.95000000",
+        "fees": "0.09995000",
+        "slippage_pct": "0.05",
+        "stop_loss": "102",
+        "take_profit": "96",
+        "counts": {
+          "trades": 1,
+          "audits": 1,
+          "intents": 1,
+          "daily_trades_used": 1
+        }
+      },
+      "fixture_only_setup": {},
+      "observations": [],
+      "close_input": {
+        "price": "96",
+        "observed_at": "${NEXT_FRESH_MS}",
+        "manual_close": false
+      },
+      "close": {
+        "exit_price": "96",
+        "pnl_basis": "gross",
+        "pnl": "3.95000000",
+        "entry_fee": "0.09995000",
+        "exit_fee": "0.09600000",
+        "fees": "0.19595000",
+        "net_pnl": "3.75405000",
+        "pnl_pct_approx": "3.75592796398199099549774887443721860930465232616",
+        "pnl_pct_formula": "(pnl - fees) / (entry_price * quantity) * 100",
+        "result": "win",
+        "close_reason": "take_profit",
+        "action": "close_tp",
+        "counts": {
+          "trades": 1,
+          "audits": 2,
+          "intents": 1,
+          "daily_trades_used": 1
+        }
+      }
+    },
+    {
+      "id": "F06",
+      "operation_id": "c6d17640-0000-4000-8000-000000000006",
+      "input": {
+        "pair": "BTC/USDT",
+        "side": "sell",
+        "quoteAmount": 99.95,
+        "stopLossPct": 2,
+        "takeProfitPct": 4
+      },
+      "quote": {
+        "pair": "BTC/USDT",
+        "price": 100,
+        "observed_at": "${T0_MS}",
+        "source": "binance_aggTrades"
+      },
+      "sql_decision": {
+        "action": "sell",
+        "pair": "BTC/USDT",
+        "entry_price": 100,
+        "stop_loss": 102,
+        "take_profit": 96,
+        "position_size_pct": 1,
+        "confidence": 1,
+        "composite_score": 0,
+        "risk_reward_ratio": 2,
+        "strategy": "manual",
+        "reasoning": "T3 deterministic educational fixture c6d1764",
+        "agent_results": [],
+        "created_at": "${T0_MS}",
+        "observed_at": "${T0_MS}",
+        "price_source": "binance_aggTrades"
+      },
+      "open": {
+        "executed_price": "99.95000000",
+        "executed_quantity": "1.00000000",
+        "quote_amount": "99.95000000",
+        "fees": "0.09995000",
+        "slippage_pct": "0.05",
+        "stop_loss": "102",
+        "take_profit": "96",
+        "counts": {
+          "trades": 1,
+          "audits": 1,
+          "intents": 1,
+          "daily_trades_used": 1
+        }
+      },
+      "fixture_only_setup": {},
+      "observations": [],
+      "close_input": {
+        "price": "103",
+        "observed_at": "${NEXT_FRESH_MS}",
+        "manual_close": false
+      },
+      "close": {
+        "exit_price": "103",
+        "pnl_basis": "gross",
+        "pnl": "-3.05000000",
+        "entry_fee": "0.09995000",
+        "exit_fee": "0.10300000",
+        "fees": "0.20295000",
+        "net_pnl": "-3.25295000",
+        "pnl_pct_approx": "-3.25457728864432216108054027013506753376688344172",
+        "pnl_pct_formula": "(pnl - fees) / (entry_price * quantity) * 100",
+        "result": "loss",
+        "close_reason": "stop_loss",
+        "action": "close_sl",
+        "counts": {
+          "trades": 1,
+          "audits": 2,
+          "intents": 1,
+          "daily_trades_used": 1
+        }
+      }
+    },
+    {
+      "id": "F07",
+      "operation_id": "c6d17640-0000-4000-8000-000000000007",
+      "input": {
+        "pair": "BTC/USDT",
+        "side": "buy",
+        "quoteAmount": 100.05,
+        "stopLossPct": 2,
+        "takeProfitPct": 4
+      },
+      "quote": {
+        "pair": "BTC/USDT",
+        "price": 100,
+        "observed_at": "${T0_MS}",
+        "source": "binance_aggTrades"
+      },
+      "sql_decision": {
+        "action": "buy",
+        "pair": "BTC/USDT",
+        "entry_price": 100,
+        "stop_loss": 98,
+        "take_profit": 104,
+        "position_size_pct": 1,
+        "confidence": 1,
+        "composite_score": 0,
+        "risk_reward_ratio": 2,
+        "strategy": "manual",
+        "reasoning": "T3 deterministic educational fixture c6d1764",
+        "agent_results": [],
+        "created_at": "${T0_MS}",
+        "observed_at": "${T0_MS}",
+        "price_source": "binance_aggTrades"
+      },
+      "open": {
+        "executed_price": "100.05000000",
+        "executed_quantity": "1.00000000",
+        "quote_amount": "100.05000000",
+        "fees": "0.10005000",
+        "slippage_pct": "0.05",
+        "stop_loss": "98",
+        "take_profit": "104",
+        "counts": {
+          "trades": 1,
+          "audits": 1,
+          "intents": 1,
+          "daily_trades_used": 1
+        }
+      },
+      "fixture_only_setup": {},
+      "observations": [
+        {
+          "price": "103.5",
+          "manual_close": false,
+          "stop_loss": "100.05",
+          "breakeven_activated": true,
+          "action": "move_breakeven",
+          "audit": "paper_monitor_updated"
+        }
+      ],
+      "close_input": {
+        "price": "100.05",
+        "observed_at": "${NEXT_FRESH_MS}",
+        "manual_close": false
+      },
+      "close": {
+        "exit_price": "100.05",
+        "pnl_basis": "gross",
+        "pnl": "0.00000000",
+        "entry_fee": "0.10005000",
+        "exit_fee": "0.10005000",
+        "fees": "0.20010000",
+        "net_pnl": "-0.20010000",
+        "pnl_pct_approx": "-0.200",
+        "pnl_pct_formula": "(pnl - fees) / (entry_price * quantity) * 100",
+        "result": "loss",
+        "close_reason": "stop_loss",
+        "action": "close_sl",
+        "counts": {
+          "trades": 1,
+          "audits": 3,
+          "intents": 1,
+          "daily_trades_used": 1
+        }
+      }
+    },
+    {
+      "id": "F08",
+      "operation_id": "c6d17640-0000-4000-8000-000000000008",
+      "input": {
+        "pair": "BTC/USDT",
+        "side": "buy",
+        "quoteAmount": 100.05,
+        "stopLossPct": 2,
+        "takeProfitPct": 4
+      },
+      "quote": {
+        "pair": "BTC/USDT",
+        "price": 100,
+        "observed_at": "${T0_MS}",
+        "source": "binance_aggTrades"
+      },
+      "sql_decision": {
+        "action": "buy",
+        "pair": "BTC/USDT",
+        "entry_price": 100,
+        "stop_loss": 98,
+        "take_profit": 104,
+        "position_size_pct": 1,
+        "confidence": 1,
+        "composite_score": 0,
+        "risk_reward_ratio": 2,
+        "strategy": "manual",
+        "reasoning": "T3 deterministic educational fixture c6d1764",
+        "agent_results": [],
+        "created_at": "${T0_MS}",
+        "observed_at": "${T0_MS}",
+        "price_source": "binance_aggTrades"
+      },
+      "open": {
+        "executed_price": "100.05000000",
+        "executed_quantity": "1.00000000",
+        "quote_amount": "100.05000000",
+        "fees": "0.10005000",
+        "slippage_pct": "0.05",
+        "stop_loss": "98",
+        "take_profit": "104",
+        "counts": {
+          "trades": 1,
+          "audits": 1,
+          "intents": 1,
+          "daily_trades_used": 1
+        }
+      },
+      "fixture_only_setup": {
+        "trailing_stop_pct": 2
+      },
+      "observations": [
+        {
+          "price": "103",
+          "manual_close": false,
+          "stop_loss": "100.94",
+          "trailing_stop_highest": "103",
+          "trailing_stop_activated": true,
+          "action": "update_trailing",
+          "audit": "paper_monitor_updated"
+        },
+        {
+          "price": "102",
+          "manual_close": false,
+          "stop_loss": "100.94",
+          "trailing_stop_highest": "103",
+          "trailing_stop_activated": true,
+          "action": null,
+          "audit": "paper_observed"
+        }
+      ],
+      "close_input": {
+        "price": "100",
+        "observed_at": "${NEXT_FRESH_MS}",
+        "manual_close": false
+      },
+      "close": {
+        "exit_price": "100",
+        "pnl_basis": "gross",
+        "pnl": "-0.05000000",
+        "entry_fee": "0.10005000",
+        "exit_fee": "0.10000000",
+        "fees": "0.20005000",
+        "net_pnl": "-0.25005000",
+        "pnl_pct_approx": "-0.249925037481259370314842578710644677661169415292",
+        "pnl_pct_formula": "(pnl - fees) / (entry_price * quantity) * 100",
+        "result": "loss",
+        "close_reason": "trailing_stop",
+        "action": "close_trailing",
+        "counts": {
+          "trades": 1,
+          "audits": 4,
+          "intents": 1,
+          "daily_trades_used": 1
+        }
+      }
+    },
+    {
+      "id": "F09",
+      "operation_id": "c6d17640-0000-4000-8000-000000000009",
+      "input": {
+        "pair": "XRP/USDT",
+        "side": "buy",
+        "quoteAmount": 100.1,
+        "stopLossPct": 2,
+        "takeProfitPct": 4
+      },
+      "quote": {
+        "pair": "XRP/USDT",
+        "price": 100,
+        "observed_at": "${T0_MS}",
+        "source": "binance_aggTrades"
+      },
+      "sql_decision": {
+        "action": "buy",
+        "pair": "XRP/USDT",
+        "entry_price": 100,
+        "stop_loss": 98,
+        "take_profit": 104,
+        "position_size_pct": 1,
+        "confidence": 1,
+        "composite_score": 0,
+        "risk_reward_ratio": 2,
+        "strategy": "manual",
+        "reasoning": "T3 deterministic educational fixture c6d1764",
+        "agent_results": [],
+        "created_at": "${T0_MS}",
+        "observed_at": "${T0_MS}",
+        "price_source": "binance_aggTrades"
+      },
+      "open": {
+        "executed_price": "100.10000000",
+        "executed_quantity": "1.00000000",
+        "quote_amount": "100.10000000",
+        "fees": "0.10010000",
+        "slippage_pct": "0.10",
+        "stop_loss": "98",
+        "take_profit": "104",
+        "counts": {
+          "trades": 1,
+          "audits": 1,
+          "intents": 1,
+          "daily_trades_used": 1
+        }
+      },
+      "fixture_only_setup": {},
+      "observations": [],
+      "close_input": {
+        "price": "110",
+        "observed_at": "${NEXT_FRESH_MS}",
+        "manual_close": true
+      },
+      "close": {
+        "exit_price": "110",
+        "pnl_basis": "gross",
+        "pnl": "9.90000000",
+        "entry_fee": "0.10010000",
+        "exit_fee": "0.11000000",
+        "fees": "0.21010000",
+        "net_pnl": "9.68990000",
+        "pnl_pct_approx": "9.68021978021978021978021978021978021978021978022",
+        "pnl_pct_formula": "(pnl - fees) / (entry_price * quantity) * 100",
+        "result": "win",
+        "close_reason": "manual",
+        "action": "close_manual",
+        "counts": {
+          "trades": 1,
+          "audits": 2,
+          "intents": 1,
+          "daily_trades_used": 1
+        }
+      }
+    },
+    {
+      "id": "F10",
+      "operation_id": "c6d17640-0000-4000-8000-000000000010",
+      "input": {
+        "pair": "BTC/USDT",
+        "side": "buy",
+        "quoteAmount": 100.0,
+        "stopLossPct": 2,
+        "takeProfitPct": 4
+      },
+      "quote": {
+        "pair": "BTC/USDT",
+        "price": 100,
+        "observed_at": "${T0_MS}",
+        "source": "binance_aggTrades"
+      },
+      "sql_decision": {
+        "action": "buy",
+        "pair": "BTC/USDT",
+        "entry_price": 100,
+        "stop_loss": 98,
+        "take_profit": 104,
+        "position_size_pct": 1,
+        "confidence": 1,
+        "composite_score": 0,
+        "risk_reward_ratio": 2,
+        "strategy": "manual",
+        "reasoning": "T3 deterministic educational fixture c6d1764",
+        "agent_results": [],
+        "created_at": "${T0_MS}",
+        "observed_at": "${T0_MS}",
+        "price_source": "binance_aggTrades"
+      },
+      "open": {
+        "executed_price": "100.05000000",
+        "executed_quantity": "0.99950024",
+        "quote_amount": "99.99999901",
+        "fees": "0.10000000",
+        "slippage_pct": "0.05",
+        "stop_loss": "98",
+        "take_profit": "104",
+        "counts": {
+          "trades": 1,
+          "audits": 1,
+          "intents": 1,
+          "daily_trades_used": 1
+        }
+      },
+      "fixture_only_setup": {},
+      "observations": [],
+      "close_input": {
+        "price": "110",
+        "observed_at": "${NEXT_FRESH_MS}",
+        "manual_close": true
+      },
+      "close": {
+        "exit_price": "110",
+        "pnl_basis": "gross",
+        "pnl": "9.94502739",
+        "entry_fee": "0.10000000",
+        "exit_fee": "0.10994503",
+        "fees": "0.20994503",
+        "net_pnl": "9.73508236",
+        "pnl_pct_approx": "9.73508245618261466708423291079222115862714504724",
+        "pnl_pct_formula": "(pnl - fees) / (entry_price * quantity) * 100",
+        "result": "win",
+        "close_reason": "manual",
+        "action": "close_manual",
+        "counts": {
+          "trades": 1,
+          "audits": 2,
+          "intents": 1,
+          "daily_trades_used": 1
+        }
+      }
+    }
+  ]
+}

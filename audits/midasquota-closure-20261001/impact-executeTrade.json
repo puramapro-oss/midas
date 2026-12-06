@@ -1,0 +1,177 @@
+{
+  "target": {
+    "id": "Function:src/lib/trading/trade-executor.ts:executeTrade",
+    "name": "executeTrade",
+    "type": "Function",
+    "filePath": "src/lib/trading/trade-executor.ts"
+  },
+  "direction": "upstream",
+  "impactedCount": 1,
+  "risk": "LOW",
+  "riskSharedAxes": "LOW",
+  "riskScale": {
+    "comparableAcrossKinds": true,
+    "unusedAxes": []
+  },
+  "epistemic": "exact",
+  "summary": {
+    "direct": 1,
+    "processes_affected": 1,
+    "modules_affected": 1
+  },
+  "byDepthCounts": {
+    "1": 1
+  },
+  "affected_processes": [
+    {
+      "name": "POST",
+      "type": "Function",
+      "filePath": "src/app/api/trade/execute/route.ts",
+      "affected_process_count": 19,
+      "total_hits": 19,
+      "earliest_broken_step": 1
+    }
+  ],
+  "affected_modules": [
+    {
+      "name": "Execute",
+      "hits": 1,
+      "impact": "direct"
+    }
+  ],
+  "byDepth": {
+    "1": [
+      {
+        "depth": 1,
+        "id": "Function:src/app/api/trade/execute/route.ts:POST",
+        "name": "POST",
+        "filePath": "src/app/api/trade/execute/route.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": [
+          {
+            "id": "proc_114_post",
+            "label": "POST → Level4CheckCircuitBreaker",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_116_post",
+            "label": "POST → Level6CheckDiversification",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_96_post",
+            "label": "POST → ParseBinanceKlines",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_11_post",
+            "label": "POST → FetchCoinGeckoOhlc",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_142_post",
+            "label": "POST → EstimateSlippage",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_113_post",
+            "label": "POST → Level3TrailingStopReady",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_140_post",
+            "label": "POST → RiskManager",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_194_post",
+            "label": "POST → FailResult",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_115_post",
+            "label": "POST → Level5CheckCrashProtection",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_697_post",
+            "label": "POST → CreateServiceClient",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_95_post",
+            "label": "POST → PairToSymbol",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_112_post",
+            "label": "POST → Level2ValidateStopLoss",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_139_post",
+            "label": "POST → SimulateSlippage",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_13_post",
+            "label": "POST → FetchKlinesWithSource",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_28_post",
+            "label": "POST → LogAudit",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_111_post",
+            "label": "POST → Level1PositionSizing",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_141_post",
+            "label": "POST → CheckDataQuality",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_914_post",
+            "label": "POST → From",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_97_post",
+            "label": "POST → SumLosses",
+            "processType": "cross_community",
+            "step": 1
+          }
+        ]
+      }
+    ]
+  },
+  "staleness": {
+    "status": "current",
+    "branch": "renfort/r4-midas-trade-quota-race",
+    "lastCommit": "52140baba319d773c2b73b88295069f20f5a3925",
+    "indexedAt": "2026-10-01T11:39:14.387Z",
+    "measuredAgainst": "HEAD"
+  }
+}

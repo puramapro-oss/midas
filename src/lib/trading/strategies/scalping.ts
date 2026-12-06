@@ -4,7 +4,7 @@
 // =============================================================================
 
 import type { Candle } from '@/types/trading';
-import { BaseStrategy, type StrategyConfig, type StrategySignal } from './base-strategy';
+import { BaseStrategy, type StrategyConfig, type StrategySignal } from './base-strategy.ts';
 
 interface ScalpingConfig extends StrategyConfig {
   rsi_period: number;
@@ -37,6 +37,13 @@ export class ScalpingStrategy extends BaseStrategy {
   constructor(config: StrategyConfig, overrides?: Partial<Omit<ScalpingConfig, keyof StrategyConfig>>) {
     super(config);
     this.scalpConfig = { ...config, ...DEFAULT_SCALP, ...overrides };
+    const c = this.scalpConfig;
+    if (![c.ema_fast, c.ema_medium, c.rsi_period].every(value => Number.isSafeInteger(value) && value > 0) ||
+        c.ema_fast >= c.ema_medium || !Number.isFinite(c.rsi_lower) || c.rsi_lower < 0 || c.rsi_lower > 50 ||
+        !Number.isFinite(c.rsi_upper) || c.rsi_upper < 50 || c.rsi_upper > 100 || c.rsi_lower >= c.rsi_upper ||
+        ![c.atr_sl_multiplier, c.atr_tp_multiplier, c.min_volume_ratio, c.max_spread_pct].every(value => Number.isFinite(value) && value > 0)) {
+      throw new RangeError('Invalid Scalping configuration');
+    }
   }
 
   async analyze(candles: Candle[], _indicators: Record<string, unknown>): Promise<StrategySignal> {
@@ -52,14 +59,14 @@ export class ScalpingStrategy extends BaseStrategy {
 
     const currentFast = fastEMA[fastEMA.length - 1] ?? 0;
     const currentMed = medEMA[medEMA.length - 1] ?? 0;
-    const prevFast = fastEMA[fastEMA.length - 2] ?? 0;
-    const prevMed = medEMA[medEMA.length - 2] ?? 0;
+    const prevFast = fastEMA[fastEMA.length - 2];
+    const prevMed = medEMA[medEMA.length - 2];
 
     // Volume filter
     const volumeRatio = avgVolume > 0 ? last.volume / avgVolume : 0;
     const volumeOk = volumeRatio >= this.scalpConfig.min_volume_ratio;
 
-    // Spread estimation from candle body
+    // Candle range proxy only; no executable bid/ask spread is available.
     const spread = last.high > 0 ? ((last.high - last.low) / last.high) * 100 : 0;
     const spreadOk = spread <= this.scalpConfig.max_spread_pct * 10; // Allow some range
 
@@ -77,8 +84,8 @@ export class ScalpingStrategy extends BaseStrategy {
     const lowerWickRatio = totalRange > 0 ? lowerWick / totalRange : 0;
 
     // EMA micro-crossover
-    const bullishMicro = prevFast <= prevMed && currentFast > currentMed;
-    const bearishMicro = prevFast >= prevMed && currentFast < currentMed;
+    const bullishMicro = prevFast !== undefined && prevMed !== undefined && prevFast <= prevMed && currentFast > currentMed;
+    const bearishMicro = prevFast !== undefined && prevMed !== undefined && prevFast >= prevMed && currentFast < currentMed;
     const fastAboveMed = currentFast > currentMed;
     const fastBelowMed = currentFast < currentMed;
 
@@ -152,13 +159,13 @@ export class ScalpingStrategy extends BaseStrategy {
     const slDistance = atr * this.scalpConfig.atr_sl_multiplier;
     const tpDistance = atr * this.scalpConfig.atr_tp_multiplier;
 
-    return {
+    return this.protectSignal({
       action,
       confidence,
       entry_price: price,
       stop_loss: action === 'buy' ? price - slDistance : action === 'sell' ? price + slDistance : 0,
       take_profit: action === 'buy' ? price + tpDistance : action === 'sell' ? price - tpDistance : 0,
       reasoning,
-    };
+    });
   }
 }

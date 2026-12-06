@@ -1,0 +1,23 @@
+LISTING CAPPED: the changed-symbol list was capped, so it does not name every changed symbol. The counts and risk level still cover all of them.
+
+Changes: 2170 files, 12036 symbols
+Affected processes: 423
+Risk level: critical
+
+Changed symbols:
+  Section This is NOT the Next.js you know → AGENTS.md
+  Section AUDIT M5 — CHEF MIDAS — CERTIFICATION FINALE → AUDIT-M5-FINAL.md
+  Section 1. CERTIFICATION — GATES RÉELS (preuves) → AUDIT-M5-FINAL.md
+  Section 2.1 — Bug bloquant build (CRITIQUE, root cause unique) → AUDIT-M5-FINAL.md
+  Section 2.2 — Erreurs tests mocks (mineur, non bloquant métier) → AUDIT-M5-FINAL.md
+... and 12031 more
+
+Affected execution flows:
+  • POST → AgentRequestInterrupted (5 steps) — changed: POST, AgentRequestInterrupted, onAbort, interrupt, agentRequestLifetime
+  • POST → IsAgent (4 steps) — changed: POST, publishHeartbeat, validHeartbeat, isAgent
+  • POST → IsRecord (4 steps) — changed: POST, publishHeartbeat, validHeartbeat, isRecord
+  • POST → IsTimestamp (4 steps) — changed: POST, publishHeartbeat, validHeartbeat, isTimestamp
+  • POST → KeysOnly (4 steps) — changed: POST, publishHeartbeat, validHeartbeat, keysOnly
+... and 418 more
+
+  GitNexus Detect Changes (1.6.12)

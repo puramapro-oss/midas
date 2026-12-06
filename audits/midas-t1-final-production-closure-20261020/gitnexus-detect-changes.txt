@@ -1,0 +1,11 @@
+GitNexus 1.6.12 — 2026-10-20 final closure
+
+Command: detect-changes --scope unstaged
+Result: Diff touched 7 file(s) but no indexed symbols overlap those hunks — not a clean tree.
+
+Final pre-commit command: detect-changes --scope staged
+Result: Diff touched 8 file(s) but no indexed symbols overlap those hunks — not a clean tree.
+
+Command: detect-changes --scope compare --base-ref main
+Result: CRITICAL — 2732 files, 14145 symbols, 580 affected processes.
+Interpretation: the compare result covers the complete historical MIDAS candidate branch against main; it is not evidence that the eight-file documentation/build-receipt closure delta changes product symbols. FINAL16 must review the complete candidate integration surface before deployment.

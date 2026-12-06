@@ -1,0 +1,131 @@
+{
+  "timestamp_utc": "2026-10-20T17:46:40.429587+00:00",
+  "kind": "additional_read_only_contract_analysis",
+  "provider_calls": 0,
+  "sql_or_ovh_mutations": 0,
+  "tests_reexecuted": 0,
+  "head_at_capture": "9ec02610c264480c052abce7704cbc5e1138bbc2",
+  "modification_symbol_search": {
+    "scope": [
+      "/Users/matissdornier/purama/midas/.worktrees/midas-t08-clients-api-cloud-20261020/src",
+      "/Users/matissdornier/purama/midas/.worktrees/midas-t08-clients-api-cloud-20261020/deploy",
+      "/Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src",
+      "/Users/matissdornier/purama/midas/.worktrees/memory-c5-audio-consumer/src",
+      "/Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/src",
+      "/Users/matissdornier/purama/midas/.worktrees/midas-t05-strategy-validation-20261020/src",
+      "/Users/matissdornier/purama/midas/.worktrees/midas-t05-strategy-validation-20261020/deploy",
+      "/Users/matissdornier/purama/midas/.worktrees/memory-c5-health-consumer/src",
+      "/Users/matissdornier/purama/midas/.worktrees/midas-t04-world-intelligence-20261020/src",
+      "/Users/matissdornier/purama/midas/.worktrees/midas-t04-world-intelligence-20261020/deploy",
+      "/Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src",
+      "/Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/src",
+      "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/src",
+      "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/deploy",
+      "/Users/matissdornier/purama/midas/.worktrees/w2-c2-finalize/src",
+      "/Users/matissdornier/purama/midas/.worktrees/midas-t02-osiris-global-20261020/src",
+      "/Users/matissdornier/purama/midas/.worktrees/midas-t02-osiris-global-20261020/deploy",
+      "/Users/matissdornier/purama/midas/.worktrees/midas-t2-identity-20261012/src",
+      "/Users/matissdornier/purama/midas/.worktrees/midas-t7-ui-20261012/src",
+      "/Users/matissdornier/purama/midas/.worktrees/midas-t7-ui-20261012/deploy",
+      "/Users/matissdornier/purama/midas/.worktrees/m4-dashboard-parcours-e2e/src",
+      "/Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012/src",
+      "/Users/matissdornier/purama/midas/.worktrees/midas-t06-supervision-20261020/src",
+      "/Users/matissdornier/purama/midas/.worktrees/midas-t06-supervision-20261020/deploy"
+    ],
+    "patterns": [
+      "POSITION_MODIFY",
+      "ORDER_MODIFY",
+      "modifyPosition",
+      "modifyOrder"
+    ],
+    "matches": [],
+    "exit_code": 1,
+    "stderr": ""
+  },
+  "source_hashes": [
+    {
+      "path": "audits/midas-t1-global-finalization-20261020/execution/REMAINING-CONTRACTS.md",
+      "sha256": "fd7613ae7035b8b516bada9238fb3d52a8b85828994f68100b423882cbbda562"
+    },
+    {
+      "path": "src/lib/live-execution/service.ts",
+      "sha256": "9decce4df4df16e50d6a24d8a709ccb1a1e2de517fe3ec1ad4b46ba0cc47c2ae"
+    },
+    {
+      "path": "src/lib/live-execution/types.ts",
+      "sha256": "7c974214936887cee5338dc2293000f58bcf40792da2f2f00a6000c4857e983f"
+    },
+    {
+      "path": "src/lib/live-execution/engine.ts",
+      "sha256": "d91c0d3bf2644dfc1828f7d8386caea31d02fe9d1ba392557a39c7872d8e76c4"
+    },
+    {
+      "path": "src/lib/live-execution/server-admission.ts",
+      "sha256": "cca457767901b7ab9dc280795fd44f9a783cbc8ed8aa2018b5b121a7437b1eb1"
+    },
+    {
+      "path": "src/lib/live-execution/metaapi-protection.ts",
+      "sha256": "75b5656550de742c1f61d20092c95f8f76cf9559215ed6bb00478080363a0a15"
+    },
+    {
+      "path": "src/lib/live-execution/provider-transports.ts",
+      "sha256": "b326471eea604720f321de5476be4440cee4d297640573892bcdf02b3aedb731"
+    },
+    {
+      "path": "src/lib/live-execution/adapters.ts",
+      "sha256": "f275666c43d1e03b991135aa6270abd74e838eaf12331bb11dd48691e3f262d5"
+    },
+    {
+      "path": "src/lib/live-execution/reconciliation.ts",
+      "sha256": "93156f457dd9b1ea29fdaf14aa71e2bf473c1f23e7bab8cd7c89145e87761d42"
+    },
+    {
+      "path": "src/lib/live-execution/read-only-reconciliation.ts",
+      "sha256": "7e8b724e7a34220267244fbea3bf4d6fd02d83b778a0ab38953437334e4ac3ea"
+    },
+    {
+      "path": "src/lib/data/mt-read-contract.ts",
+      "sha256": "0ef31c725df7a9073aaf144d6a43ec42d79a2f68ec75d2edd63407a20967d12d"
+    },
+    {
+      "path": "src/lib/brokers/metaapi/connector.ts",
+      "sha256": "7d39f187a803d05699e9dcb6417b6c24e7f826e7ae047bdb452eb0a9760733d2"
+    },
+    {
+      "path": "supabase/migrations/20261016050000_live_provider_position_ids.sql",
+      "sha256": "ddfdcf11804b8a21eba5e5261828ebe6c6a70bb5efeaeb9b84408b883ac4e6a3"
+    },
+    {
+      "path": "supabase/migrations/20261017101500_live_account_admission.sql",
+      "sha256": "8da2cf66cfdc025da0e61de3f13aa44fffba8bf823e9d161e7e4aa4a341fd713"
+    },
+    {
+      "path": "deploy/ovh/metaapi-demo-preflight.py",
+      "sha256": "79cdceb0438bcbb139e3b59ec313d415bf5748550b6e89ada6785d3a46f45f7a"
+    },
+    {
+      "path": "deploy/ovh/metaapi-demo-preflight.test.py",
+      "sha256": "437c065ea9166700ed734d511a7a6c84c5172cee4294004381a39623cb04982b"
+    },
+    {
+      "path": "deploy/ovh/METAAPI-DEMO-QUALIFICATION.md",
+      "sha256": "b046c094b9658a2517d713845698bfd53350566cb559c1e88614549735036c24"
+    },
+    {
+      "path": "audits/midas-t1-blockers-20261020/demo-config-presence.json",
+      "sha256": "e7c430131a28682fdeb55ac237b6da5f789367713219c87bdcd18feadcbf471f"
+    },
+    {
+      "path": "audits/midas-t1-postdeploy-blockers-20261020/runtime-current.json",
+      "sha256": "6c8050ebe71b022a78aaddb4a09f17f073052881df107c9bd7728b1b4e709c94"
+    },
+    {
+      "path": "audits/midas-t1-postdeploy-blockers-20261020/existing-config-names.json",
+      "sha256": "e44071bc35cd3390e932863bdfa66b674489158ae7d881d1428282b71549f1b2"
+    },
+    {
+      "path": "node_modules/ccxt/js/src/kraken.js",
+      "sha256": "0817ec5b162970fd4a52b0939f227bd286dac157a42579217aa0a1f5ef22bcba"
+    }
+  ]
+}

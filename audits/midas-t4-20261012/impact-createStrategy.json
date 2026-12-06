@@ -1,0 +1,104 @@
+{
+  "target": {
+    "id": "Function:src/app/api/backtest/run/route.ts:createStrategy",
+    "name": "createStrategy",
+    "type": "Function",
+    "filePath": "src/app/api/backtest/run/route.ts"
+  },
+  "direction": "upstream",
+  "impactedCount": 1,
+  "risk": "LOW",
+  "riskSharedAxes": "LOW",
+  "riskScale": {
+    "comparableAcrossKinds": true,
+    "unusedAxes": []
+  },
+  "epistemic": "exact",
+  "summary": {
+    "direct": 1,
+    "processes_affected": 1,
+    "modules_affected": 1
+  },
+  "byDepthCounts": {
+    "1": 1
+  },
+  "affected_processes": [
+    {
+      "name": "POST",
+      "type": "Function",
+      "filePath": "src/app/api/backtest/run/route.ts",
+      "affected_process_count": 8,
+      "total_hits": 8,
+      "earliest_broken_step": 1
+    }
+  ],
+  "affected_modules": [
+    {
+      "name": "Strategies",
+      "hits": 1,
+      "impact": "direct"
+    }
+  ],
+  "byDepth": {
+    "1": [
+      {
+        "depth": 1,
+        "id": "Function:src/app/api/backtest/run/route.ts:POST",
+        "name": "POST",
+        "filePath": "src/app/api/backtest/run/route.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": [
+          {
+            "id": "proc_182_post",
+            "label": "POST → PairToSymbol",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_57_post",
+            "label": "POST → MomentumStrategy",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_183_post",
+            "label": "POST → ParseBinanceKlines",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_56_post",
+            "label": "POST → MeanReversionStrategy",
+            "processType": "intra_community",
+            "step": 1
+          },
+          {
+            "id": "proc_133_post",
+            "label": "POST → GetRedis",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_55_post",
+            "label": "POST → GridStrategy",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_179_post",
+            "label": "POST → FetchCoinGeckoOhlc",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_58_post",
+            "label": "POST → ScalpingStrategy",
+            "processType": "intra_community",
+            "step": 1
+          }
+        ]
+      }
+    ]
+  }
+}

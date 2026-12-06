@@ -26,6 +26,8 @@ export interface Profile {
   notification_email: boolean;
   notification_push: boolean;
   notification_sms: boolean;
+  notifications_email_daily?: boolean;
+  notifications_push?: boolean;
   login_count: number;
   total_messages_sent: number;
   total_tokens_used: number;
@@ -424,7 +426,7 @@ export interface ReviewPrompt {
   shown_at: string;
 }
 
-export const SUPER_ADMIN_EMAIL = 'matiss.frasne@gmail.com';
+export const SUPER_ADMIN_EMAIL = 'purama.pro@gmail.com';
 
 export const PLAN_LIMITS: Record<Plan, {
   daily_questions: number;

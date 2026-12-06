@@ -1,0 +1,36 @@
+{
+  "status": "found",
+  "symbol": {
+    "uid": "Function:deploy/ovh/metaapi-token-maintenance.py:token_claims",
+    "name": "token_claims",
+    "kind": "Function",
+    "filePath": "deploy/ovh/metaapi-token-maintenance.py",
+    "startLine": 161,
+    "endLine": 166
+  },
+  "epistemic": "exact",
+  "incoming": {
+    "calls": [
+      {
+        "uid": "Function:deploy/ovh/metaapi-token-maintenance.py:qualify",
+        "name": "qualify",
+        "filePath": "deploy/ovh/metaapi-token-maintenance.py"
+      }
+    ]
+  },
+  "outgoing": {
+    "calls": [
+      {
+        "uid": "Function:deploy/ovh/metaapi-token-maintenance.py:candidate_diagnostic",
+        "name": "candidate_diagnostic",
+        "filePath": "deploy/ovh/metaapi-token-maintenance.py"
+      },
+      {
+        "uid": "Function:deploy/ovh/metaapi-token-maintenance.py:require",
+        "name": "require",
+        "filePath": "deploy/ovh/metaapi-token-maintenance.py"
+      }
+    ]
+  },
+  "processes": []
+}

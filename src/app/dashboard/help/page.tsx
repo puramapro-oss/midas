@@ -132,7 +132,7 @@ export default function HelpPage() {
         {/* Search */}
         <div className="relative mt-5">
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-white/30" />
-          <input
+          <input aria-label="Rechercher une question..."
             type="text"
             placeholder="Rechercher une question..."
             value={search}

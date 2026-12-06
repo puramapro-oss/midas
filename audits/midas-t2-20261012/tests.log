@@ -1,0 +1,93 @@
+✔ account A data is never cached or returned to B after logout/offline (53.357209ms)
+✔ activation purges every legacy MIDAS cache including private data and leaves other apps intact (1.356083ms)
+✔ only known same-origin public assets use Cache Storage (7.684416ms)
+✔ static responses marked private or no-store are not cached (1.004417ms)
+✔ offline navigation uses only the public shell; mutation requests are not intercepted (0.554916ms)
+(node:57523) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:57523) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+✔ GET /api/legal/my-data exporte les 7 tables manquantes + 2 trouvees en cours de route, sans secrets (78.416625ms)
+(node:57523) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t2-identity-20261012/src/app/api/legal/my-data/route.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t2-identity-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:57526) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:57526) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+(node:57526) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t2-identity-20261012/src/hooks/useAuth.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t2-identity-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ a late profile cannot restore admin permissions after signOut (88.776125ms)
+✔ a late A profile cannot replace B, including when B storage fails (9.734375ms)
+✔ refetch clears a revoked or expired local session and profile (5.881958ms)
+✔ a late initial session cannot undo logout (5.982375ms)
+✔ auth callback completes synchronously while its profile is loading (6.144458ms)
+✔ unavailable browser storage still settles anonymous auth without an unhandled rejection (5.013166ms)
+(node:57527) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:57527) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+(node:57527) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t2-identity-20261012/src/hooks/useRealtime.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t2-identity-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ logout cancels retries and ignores already queued callbacks from the closed channel (64.3705ms)
+✔ a delayed event from A cannot reach the callback for account B (6.672916ms)
+✔ unmount cancels the single pending retry, even after repeated channel errors (6.817291ms)
+✔ a successful subscription cancels an obsolete pending retry (5.268709ms)
+✔ synthetic credentials round-trip, have independent IVs, and reject a changed key or payload (1.079875ms)
+✔ rejects malformed encodings instead of silently truncating their bytes (0.225375ms)
+✔ invalid configuration fails without exposing its value (0.121208ms)
+✔ empty plaintext uses the same authenticated round-trip contract (0.098333ms)
+(node:57528) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t2-identity-20261012/src/lib/exchange/encryption.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t2-identity-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:57529) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:57529) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+✔ OAuth destinations stay same-origin and preserve session cookies on success (1.773709ms)
+✔ OAuth failure returns only a generic local error (0.1745ms)
+✔ two independent export identities ignore a forged user_id and scope all 16 reads (7.190917ms)
+✔ storage resolved errors never yield a successful empty export or raw error (0.534709ms)
+✔ legal writes hide resolved storage errors (1.092125ms)
+✔ storage rejected errors never yield a successful empty export or raw error (0.277375ms)
+✔ legal writes hide rejected storage errors (0.345666ms)
+✔ anonymous, expired and revoked sessions cannot read or mutate another account (0.917333ms)
+✔ authenticated legal/account writes derive identity and permissions on the server (0.616375ms)
+✔ invalid confirmation does not write and permission-denied storage errors stay generic (7.035667ms)
+(node:57529) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t2-identity-20261012/src/lib/security/identity-routes.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t2-identity-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:57530) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:57530) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+✔ unauthorized callers cannot enter admin API handlers or construct a service client (4.050167ms)
+✔ cron authorization rejects absent/mismatched secrets before work (0.523833ms)
+✔ expired-session deletion cookies survive protected-page and non-admin redirects (0.6425ms)
+(node:57530) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t2-identity-20261012/src/lib/security/server-boundaries.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t2-identity-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ every existing NIYAMA-disabled API remains HTTP 403 for anonymous and authenticated direct requests (79.4585ms)
+✔ asset-like dynamic parameters cannot bypass NIYAMA or protected route middleware (1.48425ms)
+(node:57531) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:57531) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+✔ public webhook rejects missing, forged and body-mismatched signatures before any handler (4.115333ms)
+✔ internal webhook requires both its bearer secret and a valid payload signature (0.746542ms)
+✔ correct synthetic signatures reach only the unknown-event acknowledgement (0.726875ms)
+✔ missing server configuration fails closed without leaking configured synthetic secrets (0.4275ms)
+(node:57531) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t2-identity-20261012/src/lib/security/webhook-boundaries.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t2-identity-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ℹ tests 39
+ℹ suites 0
+ℹ pass 39
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1422.605541

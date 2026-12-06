@@ -1,0 +1,1390 @@
+{
+  "summary": {
+    "changed_count": 114,
+    "affected_count": 42,
+    "changed_files": 57,
+    "risk_level": "critical"
+  },
+  "changed_symbols": [
+    {
+      "id": "Section:audits/midas-t6-20261012/FLOW.md:L1:T6 — raccordements existants, 2026-10-12",
+      "name": "T6 — raccordements existants, 2026-10-12",
+      "type": "Section",
+      "filePath": "audits/midas-t6-20261012/FLOW.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t6-20261012/FLOW.md:L14:Systèmes nommés et réalité locale",
+      "name": "Systèmes nommés et réalité locale",
+      "type": "Section",
+      "filePath": "audits/midas-t6-20261012/FLOW.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t6-20261012/FLOW.md:L21:Contrats acceptés / dépendances",
+      "name": "Contrats acceptés / dépendances",
+      "type": "Section",
+      "filePath": "audits/midas-t6-20261012/FLOW.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t6-20261012/FLOW.md:L29:Preuves préalables (pas certification intégrée)",
+      "name": "Preuves préalables (pas certification intégrée)",
+      "type": "Section",
+      "filePath": "audits/midas-t6-20261012/FLOW.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:audits/midas-t6-20261012/FLOW.md:L35:Validation restant à exécuter",
+      "name": "Validation restant à exécuter",
+      "type": "Section",
+      "filePath": "audits/midas-t6-20261012/FLOW.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t6-20261012/reproduce-chat.mjs:require",
+      "name": "require",
+      "type": "Const",
+      "filePath": "audits/midas-t6-20261012/reproduce-chat.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t6-20261012/reproduce-chat.mjs:ts",
+      "name": "ts",
+      "type": "Const",
+      "filePath": "audits/midas-t6-20261012/reproduce-chat.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t6-20261012/reproduce-chat.mjs:source",
+      "name": "source",
+      "type": "Const",
+      "filePath": "audits/midas-t6-20261012/reproduce-chat.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t6-20261012/reproduce-chat.mjs:state",
+      "name": "state",
+      "type": "Const",
+      "filePath": "audits/midas-t6-20261012/reproduce-chat.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t6-20261012/reproduce-chat.mjs:state.db",
+      "name": "db",
+      "type": "Property",
+      "filePath": "audits/midas-t6-20261012/reproduce-chat.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t6-20261012/reproduce-chat.mjs:state.model",
+      "name": "model",
+      "type": "Property",
+      "filePath": "audits/midas-t6-20261012/reproduce-chat.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t6-20261012/reproduce-chat.mjs:foreignId",
+      "name": "foreignId",
+      "type": "Const",
+      "filePath": "audits/midas-t6-20261012/reproduce-chat.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t6-20261012/reproduce-chat.mjs:profile",
+      "name": "profile",
+      "type": "Const",
+      "filePath": "audits/midas-t6-20261012/reproduce-chat.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t6-20261012/reproduce-chat.mjs:profile.daily_questions_used",
+      "name": "daily_questions_used",
+      "type": "Property",
+      "filePath": "audits/midas-t6-20261012/reproduce-chat.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t6-20261012/reproduce-chat.mjs:profile.id",
+      "name": "id",
+      "type": "Property",
+      "filePath": "audits/midas-t6-20261012/reproduce-chat.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t6-20261012/reproduce-chat.mjs:profile.plan",
+      "name": "plan",
+      "type": "Property",
+      "filePath": "audits/midas-t6-20261012/reproduce-chat.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t6-20261012/reproduce-chat.mjs:profile.role",
+      "name": "role",
+      "type": "Property",
+      "filePath": "audits/midas-t6-20261012/reproduce-chat.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t6-20261012/reproduce-chat.mjs:db",
+      "name": "db",
+      "type": "Const",
+      "filePath": "audits/midas-t6-20261012/reproduce-chat.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t6-20261012/reproduce-chat.mjs:getUser",
+      "name": "getUser",
+      "type": "Function",
+      "filePath": "audits/midas-t6-20261012/reproduce-chat.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:audits/midas-t6-20261012/reproduce-chat.mjs:db.from#1",
+      "name": "from",
+      "type": "Method",
+      "filePath": "audits/midas-t6-20261012/reproduce-chat.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t6-20261012/reproduce-chat.mjs:db.auth",
+      "name": "auth",
+      "type": "Property",
+      "filePath": "audits/midas-t6-20261012/reproduce-chat.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t6-20261012/reproduce-chat.mjs:db.from.filters@13:28",
+      "name": "filters",
+      "type": "Property",
+      "filePath": "audits/midas-t6-20261012/reproduce-chat.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t6-20261012/reproduce-chat.mjs:db.from.mode@13:40",
+      "name": "mode",
+      "type": "Property",
+      "filePath": "audits/midas-t6-20261012/reproduce-chat.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t6-20261012/reproduce-chat.mjs:db.from.table@13:21",
+      "name": "table",
+      "type": "Property",
+      "filePath": "audits/midas-t6-20261012/reproduce-chat.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t6-20261012/reproduce-chat.mjs:db.from.result@15:2",
+      "name": "result",
+      "type": "Function",
+      "filePath": "audits/midas-t6-20261012/reproduce-chat.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:audits/midas-t6-20261012/reproduce-chat.mjs:db.from.eq@16:32#2",
+      "name": "eq",
+      "type": "Method",
+      "filePath": "audits/midas-t6-20261012/reproduce-chat.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:audits/midas-t6-20261012/reproduce-chat.mjs:db.from.insert@16:135#0",
+      "name": "insert",
+      "type": "Method",
+      "filePath": "audits/midas-t6-20261012/reproduce-chat.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:audits/midas-t6-20261012/reproduce-chat.mjs:db.from.limit@16:98#0",
+      "name": "limit",
+      "type": "Method",
+      "filePath": "audits/midas-t6-20261012/reproduce-chat.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:audits/midas-t6-20261012/reproduce-chat.mjs:db.from.order@16:80#0",
+      "name": "order",
+      "type": "Method",
+      "filePath": "audits/midas-t6-20261012/reproduce-chat.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:audits/midas-t6-20261012/reproduce-chat.mjs:db.from.select@16:13#0",
+      "name": "select",
+      "type": "Method",
+      "filePath": "audits/midas-t6-20261012/reproduce-chat.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:audits/midas-t6-20261012/reproduce-chat.mjs:db.from.single@16:116#0",
+      "name": "single",
+      "type": "Method",
+      "filePath": "audits/midas-t6-20261012/reproduce-chat.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:audits/midas-t6-20261012/reproduce-chat.mjs:db.from.then@16:221#2",
+      "name": "then",
+      "type": "Method",
+      "filePath": "audits/midas-t6-20261012/reproduce-chat.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:audits/midas-t6-20261012/reproduce-chat.mjs:db.from.update@16:178#0",
+      "name": "update",
+      "type": "Method",
+      "filePath": "audits/midas-t6-20261012/reproduce-chat.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t6-20261012/reproduce-chat.mjs:imports",
+      "name": "imports",
+      "type": "Const",
+      "filePath": "audits/midas-t6-20261012/reproduce-chat.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t6-20261012/reproduce-chat.mjs:json",
+      "name": "json",
+      "type": "Function",
+      "filePath": "audits/midas-t6-20261012/reproduce-chat.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t6-20261012/reproduce-chat.mjs:cookies",
+      "name": "cookies",
+      "type": "Function",
+      "filePath": "audits/midas-t6-20261012/reproduce-chat.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t6-20261012/reproduce-chat.mjs:cookies.getAll@21:37",
+      "name": "getAll",
+      "type": "Function",
+      "filePath": "audits/midas-t6-20261012/reproduce-chat.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t6-20261012/reproduce-chat.mjs:createServerClient",
+      "name": "createServerClient",
+      "type": "Function",
+      "filePath": "audits/midas-t6-20261012/reproduce-chat.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t6-20261012/reproduce-chat.mjs:imports.zod",
+      "name": "zod",
+      "type": "Property",
+      "filePath": "audits/midas-t6-20261012/reproduce-chat.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t6-20261012/reproduce-chat.mjs:askClaudeWithHistory",
+      "name": "askClaudeWithHistory",
+      "type": "Function",
+      "filePath": "audits/midas-t6-20261012/reproduce-chat.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t6-20261012/reproduce-chat.mjs:buildLiveContext",
+      "name": "buildLiveContext",
+      "type": "Function",
+      "filePath": "audits/midas-t6-20261012/reproduce-chat.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t6-20261012/reproduce-chat.mjs:checkRouteRateLimit",
+      "name": "checkRouteRateLimit",
+      "type": "Function",
+      "filePath": "audits/midas-t6-20261012/reproduce-chat.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:audits/midas-t6-20261012/reproduce-chat.mjs:rateLimitHeaders",
+      "name": "rateLimitHeaders",
+      "type": "Function",
+      "filePath": "audits/midas-t6-20261012/reproduce-chat.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t6-20261012/reproduce-chat.mjs:exports",
+      "name": "exports",
+      "type": "Const",
+      "filePath": "audits/midas-t6-20261012/reproduce-chat.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t6-20261012/reproduce-chat.mjs:context",
+      "name": "context",
+      "type": "Const",
+      "filePath": "audits/midas-t6-20261012/reproduce-chat.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:audits/midas-t6-20261012/reproduce-chat.mjs:context.require#1",
+      "name": "require",
+      "type": "Method",
+      "filePath": "audits/midas-t6-20261012/reproduce-chat.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t6-20261012/reproduce-chat.mjs:controller",
+      "name": "controller",
+      "type": "Const",
+      "filePath": "audits/midas-t6-20261012/reproduce-chat.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t6-20261012/reproduce-chat.mjs:response",
+      "name": "response",
+      "type": "Const",
+      "filePath": "audits/midas-t6-20261012/reproduce-chat.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t6-20261012/reproduce-chat.mjs:findings",
+      "name": "findings",
+      "type": "Const",
+      "filePath": "audits/midas-t6-20261012/reproduce-chat.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t6-20261012/reproduce-chat.mjs:findings.provenance",
+      "name": "provenance",
+      "type": "Property",
+      "filePath": "audits/midas-t6-20261012/reproduce-chat.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t6-20261012/reproduce-chat.mjs:findings.noExplicitConversationOwnership",
+      "name": "noExplicitConversationOwnership",
+      "type": "Property",
+      "filePath": "audits/midas-t6-20261012/reproduce-chat.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t6-20261012/reproduce-chat.mjs:findings.foreignHistoryPassedToModel",
+      "name": "foreignHistoryPassedToModel",
+      "type": "Property",
+      "filePath": "audits/midas-t6-20261012/reproduce-chat.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t6-20261012/reproduce-chat.mjs:findings.retrievedDataRaisedToSystem",
+      "name": "retrievedDataRaisedToSystem",
+      "type": "Property",
+      "filePath": "audits/midas-t6-20261012/reproduce-chat.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t6-20261012/reproduce-chat.mjs:findings.abortedRequestStillCallsModel",
+      "name": "abortedRequestStillCallsModel",
+      "type": "Property",
+      "filePath": "audits/midas-t6-20261012/reproduce-chat.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t6-20261012/reproduce-chat.mjs:findings.responseStatus",
+      "name": "responseStatus",
+      "type": "Property",
+      "filePath": "audits/midas-t6-20261012/reproduce-chat.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/app/api/agents/run/route.ts:bodySchema",
+      "name": "bodySchema",
+      "type": "Const",
+      "filePath": "src/app/api/agents/run/route.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/api/agents/run/route.ts:POST",
+      "name": "POST",
+      "type": "Function",
+      "filePath": "src/app/api/agents/run/route.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Interface:src/app/api/agents/run/route.ts:Consensus",
+      "name": "Consensus",
+      "type": "Interface",
+      "filePath": "src/app/api/agents/run/route.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/api/agents/run/route.ts:Consensus.avg_confidence",
+      "name": "avg_confidence",
+      "type": "Property",
+      "filePath": "src/app/api/agents/run/route.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/api/agents/run/route.ts:Consensus.composite_score",
+      "name": "composite_score",
+      "type": "Property",
+      "filePath": "src/app/api/agents/run/route.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/api/chat/route.ts:POST",
+      "name": "POST",
+      "type": "Function",
+      "filePath": "src/app/api/chat/route.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/api/partner/coach/route.ts:POST",
+      "name": "POST",
+      "type": "Function",
+      "filePath": "src/app/api/partner/coach/route.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/agents/memory-agent.test.ts:fn@8:86.createServiceClient@11:6",
+      "name": "createServiceClient",
+      "type": "Function",
+      "filePath": "src/lib/agents/memory-agent.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/agents/memory-agent.test.ts:fn@8:86.createServiceClient@11:27.from@12:8",
+      "name": "from",
+      "type": "Function",
+      "filePath": "src/lib/agents/memory-agent.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/agents/memory-agent.test.ts:fn@8:86.createServiceClient@11:27.from@12:14.select@13:10",
+      "name": "select",
+      "type": "Function",
+      "filePath": "src/lib/agents/memory-agent.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/agents/memory-agent.test.ts:fn@8:86.createServiceClient@11:27.from@12:14.select@13:18.eq@14:12",
+      "name": "eq",
+      "type": "Function",
+      "filePath": "src/lib/agents/memory-agent.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/agents/memory-agent.test.ts:fn@8:86.createServiceClient@11:27.from@12:14.select@13:18.eq@14:16.eq@15:14",
+      "name": "eq",
+      "type": "Function",
+      "filePath": "src/lib/agents/memory-agent.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/agents/memory-agent.test.ts:fn@8:86.createServiceClient@11:27.from@12:14.select@13:18.eq@14:16.eq@15:18.gte@16:16",
+      "name": "gte",
+      "type": "Function",
+      "filePath": "src/lib/agents/memory-agent.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/agents/memory-agent.test.ts:fn@8:86.createServiceClient@11:27.from@12:14.select@13:18.eq@14:16.eq@15:18.gte@16:21.limit@17:18",
+      "name": "limit",
+      "type": "Function",
+      "filePath": "src/lib/agents/memory-agent.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Interface:src/lib/agents/memory-agent.ts:TradeRow",
+      "name": "TradeRow",
+      "type": "Interface",
+      "filePath": "src/lib/agents/memory-agent.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/agents/memory-agent.ts:TradeRow.id",
+      "name": "id",
+      "type": "Property",
+      "filePath": "src/lib/agents/memory-agent.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/agents/memory-agent.ts:TradeRow.pair",
+      "name": "pair",
+      "type": "Property",
+      "filePath": "src/lib/agents/memory-agent.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/agents/memory-agent.ts:TradeRow.strategy",
+      "name": "strategy",
+      "type": "Property",
+      "filePath": "src/lib/agents/memory-agent.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/agents/memory-agent.ts:TradeRow.pnl",
+      "name": "pnl",
+      "type": "Property",
+      "filePath": "src/lib/agents/memory-agent.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/agents/memory-agent.ts:TradeRow.status",
+      "name": "status",
+      "type": "Property",
+      "filePath": "src/lib/agents/memory-agent.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/agents/memory-agent.ts:TradeRow.created_at",
+      "name": "created_at",
+      "type": "Property",
+      "filePath": "src/lib/agents/memory-agent.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/agents/memory-agent.ts:TradeRow.is_paper_trade",
+      "name": "is_paper_trade",
+      "type": "Property",
+      "filePath": "src/lib/agents/memory-agent.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/agents/memory-agent.ts:analyzeMemory",
+      "name": "analyzeMemory",
+      "type": "Function",
+      "filePath": "src/lib/agents/memory-agent.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/lib/agents/sentiment-agent.ts:W_CLAUDE",
+      "name": "W_CLAUDE",
+      "type": "Const",
+      "filePath": "src/lib/agents/sentiment-agent.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/agents/sentiment-agent.ts:fearGreedContrarian",
+      "name": "fearGreedContrarian",
+      "type": "Function",
+      "filePath": "src/lib/agents/sentiment-agent.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/lib/agents/sentiment-agent.ts:SENTIMENT_SYSTEM_PROMPT",
+      "name": "SENTIMENT_SYSTEM_PROMPT",
+      "type": "Const",
+      "filePath": "src/lib/agents/sentiment-agent.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/agents/sentiment-agent.ts:analyzeSentiment",
+      "name": "analyzeSentiment",
+      "type": "Function",
+      "filePath": "src/lib/agents/sentiment-agent.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/agents/sentiment-agent.ts:analyzeSentiment.score@246:4",
+      "name": "score",
+      "type": "Property",
+      "filePath": "src/lib/agents/sentiment-agent.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/agents/sentiment-agent.ts:analyzeSentiment.confidence@247:4",
+      "name": "confidence",
+      "type": "Property",
+      "filePath": "src/lib/agents/sentiment-agent.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/agents/sentiment-agent.ts:analyzeSentiment.reasoning@248:4",
+      "name": "reasoning",
+      "type": "Property",
+      "filePath": "src/lib/agents/sentiment-agent.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/agents/sentiment-agent.ts:analyzeSentiment.data@249:4",
+      "name": "data",
+      "type": "Property",
+      "filePath": "src/lib/agents/sentiment-agent.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/agents/sentiment-agent.ts:analyzeSentiment.timestamp@250:4",
+      "name": "timestamp",
+      "type": "Property",
+      "filePath": "src/lib/agents/sentiment-agent.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/lib/ai/chat-context.ts:CONTEXT_TTL_SECONDS",
+      "name": "CONTEXT_TTL_SECONDS",
+      "type": "Const",
+      "filePath": "src/lib/ai/chat-context.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/lib/ai/chat-context.ts:USER_CONTEXT_TTL_SECONDS",
+      "name": "USER_CONTEXT_TTL_SECONDS",
+      "type": "Const",
+      "filePath": "src/lib/ai/chat-context.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Interface:src/lib/ai/chat-context.ts:MarketSnapshot",
+      "name": "MarketSnapshot",
+      "type": "Interface",
+      "filePath": "src/lib/ai/chat-context.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/ai/chat-context.ts:MarketSnapshot.fear_greed",
+      "name": "fear_greed",
+      "type": "Property",
+      "filePath": "src/lib/ai/chat-context.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/ai/chat-context.ts:MarketSnapshot.top_news",
+      "name": "top_news",
+      "type": "Property",
+      "filePath": "src/lib/ai/chat-context.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/ai/chat-context.ts:MarketSnapshot.upcoming_events",
+      "name": "upcoming_events",
+      "type": "Property",
+      "filePath": "src/lib/ai/chat-context.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Interface:src/lib/ai/chat-context.ts:UserSnapshot",
+      "name": "UserSnapshot",
+      "type": "Interface",
+      "filePath": "src/lib/ai/chat-context.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/ai/chat-context.ts:UserSnapshot.open_positions",
+      "name": "open_positions",
+      "type": "Property",
+      "filePath": "src/lib/ai/chat-context.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/ai/chat-context.ts:UserSnapshot.open_pairs",
+      "name": "open_pairs",
+      "type": "Property",
+      "filePath": "src/lib/ai/chat-context.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/ai/chat-context.ts:UserSnapshot.recent_trades",
+      "name": "recent_trades",
+      "type": "Property",
+      "filePath": "src/lib/ai/chat-context.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/ai/chat-context.ts:UserSnapshot.daily_drawdown_pct",
+      "name": "daily_drawdown_pct",
+      "type": "Property",
+      "filePath": "src/lib/ai/chat-context.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/ai/chat-context.ts:UserSnapshot.plan",
+      "name": "plan",
+      "type": "Property",
+      "filePath": "src/lib/ai/chat-context.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/ai/chat-context.ts:getMarketSnapshot",
+      "name": "getMarketSnapshot",
+      "type": "Function",
+      "filePath": "src/lib/ai/chat-context.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/ai/claude-client.ts:askClaude",
+      "name": "askClaude",
+      "type": "Function",
+      "filePath": "src/lib/ai/claude-client.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/ai/claude-client.ts:askClaudeJSON",
+      "name": "askClaudeJSON",
+      "type": "Function",
+      "filePath": "src/lib/ai/claude-client.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/ai/claude-client.ts:streamClaude",
+      "name": "streamClaude",
+      "type": "Function",
+      "filePath": "src/lib/ai/claude-client.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:src/lib/ai/claude-client.ts:streamClaude.start@85:4#1",
+      "name": "start",
+      "type": "Method",
+      "filePath": "src/lib/ai/claude-client.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/ai/claude-client.ts:askClaudeWithHistory",
+      "name": "askClaudeWithHistory",
+      "type": "Function",
+      "filePath": "src/lib/ai/claude-client.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Interface:src/lib/ai/coordinator.ts:ClaudeDecisionResponse",
+      "name": "ClaudeDecisionResponse",
+      "type": "Interface",
+      "filePath": "src/lib/ai/coordinator.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/ai/coordinator.ts:ClaudeDecisionResponse.take_profit",
+      "name": "take_profit",
+      "type": "Property",
+      "filePath": "src/lib/ai/coordinator.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/ai/coordinator.ts:ClaudeDecisionResponse.position_size_pct",
+      "name": "position_size_pct",
+      "type": "Property",
+      "filePath": "src/lib/ai/coordinator.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/ai/coordinator.ts:ClaudeDecisionResponse.strategy",
+      "name": "strategy",
+      "type": "Property",
+      "filePath": "src/lib/ai/coordinator.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/lib/ai/coordinator.ts:COORDINATOR_SYSTEM_PROMPT",
+      "name": "COORDINATOR_SYSTEM_PROMPT",
+      "type": "Const",
+      "filePath": "src/lib/ai/coordinator.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/ai/coordinator.ts:coordinate",
+      "name": "coordinate",
+      "type": "Function",
+      "filePath": "src/lib/ai/coordinator.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:task_plan.md:L1:MIDAS — Task Plan",
+      "name": "MIDAS — Task Plan",
+      "type": "Section",
+      "filePath": "task_plan.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:task_plan.md:L3:Goal",
+      "name": "Goal",
+      "type": "Section",
+      "filePath": "task_plan.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:task_plan.md:L6:NIYAMA — décisions Tissma (2026-09-05) ✅ local",
+      "name": "NIYAMA — décisions Tissma (2026-09-05) ✅ local",
+      "type": "Section",
+      "filePath": "task_plan.md",
+      "change_type": "touched"
+    }
+  ],
+  "affected_processes": [
+    {
+      "id": "proc_0_get",
+      "name": "GET → FetchFearGreed",
+      "process_type": "cross_community",
+      "step_count": 7,
+      "changed_steps": [
+        {
+          "symbol": "coordinate",
+          "step": 4
+        },
+        {
+          "symbol": "analyzeSentiment",
+          "step": 5
+        }
+      ]
+    },
+    {
+      "id": "proc_1_post",
+      "name": "POST → FetchReddit",
+      "process_type": "cross_community",
+      "step_count": 6,
+      "changed_steps": [
+        {
+          "symbol": "POST",
+          "step": 1
+        },
+        {
+          "symbol": "getMarketSnapshot",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_2_post",
+      "name": "POST → FetchCoinMarketCal",
+      "process_type": "cross_community",
+      "step_count": 5,
+      "changed_steps": [
+        {
+          "symbol": "POST",
+          "step": 1
+        },
+        {
+          "symbol": "getMarketSnapshot",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_3_post",
+      "name": "POST → FcnFetch",
+      "process_type": "cross_community",
+      "step_count": 5,
+      "changed_steps": [
+        {
+          "symbol": "POST",
+          "step": 1
+        },
+        {
+          "symbol": "getMarketSnapshot",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_10_post",
+      "name": "POST → FetchFearGreed",
+      "process_type": "intra_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "POST",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_11_post",
+      "name": "POST → FetchFredSeries",
+      "process_type": "intra_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "POST",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_12_post",
+      "name": "POST → GetUserSnapshot",
+      "process_type": "intra_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "POST",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_19_get",
+      "name": "GET → LastValue",
+      "process_type": "cross_community",
+      "step_count": 7,
+      "changed_steps": [
+        {
+          "symbol": "coordinate",
+          "step": 4
+        }
+      ]
+    },
+    {
+      "id": "proc_20_get",
+      "name": "GET → SecondToLast",
+      "process_type": "cross_community",
+      "step_count": 7,
+      "changed_steps": [
+        {
+          "symbol": "coordinate",
+          "step": 4
+        }
+      ]
+    },
+    {
+      "id": "proc_23_post",
+      "name": "POST → GetApiKey",
+      "process_type": "cross_community",
+      "step_count": 6,
+      "changed_steps": [
+        {
+          "symbol": "POST",
+          "step": 1
+        },
+        {
+          "symbol": "getMarketSnapshot",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_24_get",
+      "name": "GET → ExtractCoinSymbol",
+      "process_type": "cross_community",
+      "step_count": 6,
+      "changed_steps": [
+        {
+          "symbol": "coordinate",
+          "step": 4
+        },
+        {
+          "symbol": "analyzeSentiment",
+          "step": 5
+        }
+      ]
+    },
+    {
+      "id": "proc_25_get",
+      "name": "GET → CoinToNewsCategory",
+      "process_type": "cross_community",
+      "step_count": 6,
+      "changed_steps": [
+        {
+          "symbol": "coordinate",
+          "step": 4
+        },
+        {
+          "symbol": "analyzeSentiment",
+          "step": 5
+        }
+      ]
+    },
+    {
+      "id": "proc_26_get",
+      "name": "GET → ExtractPrices",
+      "process_type": "cross_community",
+      "step_count": 6,
+      "changed_steps": [
+        {
+          "symbol": "coordinate",
+          "step": 4
+        }
+      ]
+    },
+    {
+      "id": "proc_29_post",
+      "name": "POST → ParseEntry",
+      "process_type": "cross_community",
+      "step_count": 5,
+      "changed_steps": [
+        {
+          "symbol": "coordinate",
+          "step": 2
+        },
+        {
+          "symbol": "analyzeSentiment",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_30_post",
+      "name": "POST → GetRedis",
+      "process_type": "cross_community",
+      "step_count": 5,
+      "changed_steps": [
+        {
+          "symbol": "POST",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_36_post",
+      "name": "POST → HB_KEY",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "POST",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_53_post",
+      "name": "POST → CreateClient",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "POST",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_54_post",
+      "name": "POST → PublishSignal",
+      "process_type": "intra_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "POST",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_82_post",
+      "name": "POST → FetchFearGreed",
+      "process_type": "cross_community",
+      "step_count": 7,
+      "changed_steps": [
+        {
+          "symbol": "coordinate",
+          "step": 4
+        },
+        {
+          "symbol": "analyzeSentiment",
+          "step": 5
+        }
+      ]
+    },
+    {
+      "id": "proc_91_post",
+      "name": "POST → LastValue",
+      "process_type": "cross_community",
+      "step_count": 7,
+      "changed_steps": [
+        {
+          "symbol": "coordinate",
+          "step": 4
+        }
+      ]
+    },
+    {
+      "id": "proc_92_post",
+      "name": "POST → SecondToLast",
+      "process_type": "cross_community",
+      "step_count": 7,
+      "changed_steps": [
+        {
+          "symbol": "coordinate",
+          "step": 4
+        }
+      ]
+    },
+    {
+      "id": "proc_96_post",
+      "name": "POST → ExtractCoinSymbol",
+      "process_type": "cross_community",
+      "step_count": 6,
+      "changed_steps": [
+        {
+          "symbol": "coordinate",
+          "step": 4
+        },
+        {
+          "symbol": "analyzeSentiment",
+          "step": 5
+        }
+      ]
+    },
+    {
+      "id": "proc_97_post",
+      "name": "POST → CoinToNewsCategory",
+      "process_type": "cross_community",
+      "step_count": 6,
+      "changed_steps": [
+        {
+          "symbol": "coordinate",
+          "step": 4
+        },
+        {
+          "symbol": "analyzeSentiment",
+          "step": 5
+        }
+      ]
+    },
+    {
+      "id": "proc_98_post",
+      "name": "POST → ExtractPrices",
+      "process_type": "cross_community",
+      "step_count": 6,
+      "changed_steps": [
+        {
+          "symbol": "coordinate",
+          "step": 4
+        }
+      ]
+    },
+    {
+      "id": "proc_100_post",
+      "name": "POST → ParseEntry",
+      "process_type": "cross_community",
+      "step_count": 5,
+      "changed_steps": [
+        {
+          "symbol": "POST",
+          "step": 1
+        },
+        {
+          "symbol": "getMarketSnapshot",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_119_post",
+      "name": "POST → FetchFearGreed",
+      "process_type": "cross_community",
+      "step_count": 5,
+      "changed_steps": [
+        {
+          "symbol": "coordinate",
+          "step": 2
+        },
+        {
+          "symbol": "analyzeSentiment",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_124_post",
+      "name": "POST → LastValue",
+      "process_type": "cross_community",
+      "step_count": 5,
+      "changed_steps": [
+        {
+          "symbol": "coordinate",
+          "step": 2
+        }
+      ]
+    },
+    {
+      "id": "proc_125_post",
+      "name": "POST → SecondToLast",
+      "process_type": "cross_community",
+      "step_count": 5,
+      "changed_steps": [
+        {
+          "symbol": "coordinate",
+          "step": 2
+        }
+      ]
+    },
+    {
+      "id": "proc_128_post",
+      "name": "POST → ExtractCoinSymbol",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "coordinate",
+          "step": 2
+        },
+        {
+          "symbol": "analyzeSentiment",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_129_post",
+      "name": "POST → CoinToNewsCategory",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "coordinate",
+          "step": 2
+        },
+        {
+          "symbol": "analyzeSentiment",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_130_post",
+      "name": "POST → ExtractPrices",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "coordinate",
+          "step": 2
+        }
+      ]
+    },
+    {
+      "id": "proc_141_post",
+      "name": "POST → FetchFearGreed",
+      "process_type": "cross_community",
+      "step_count": 5,
+      "changed_steps": [
+        {
+          "symbol": "POST",
+          "step": 1
+        },
+        {
+          "symbol": "getMarketSnapshot",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_142_post",
+      "name": "POST → FetchCoinGeckoOhlc",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "POST",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_144_get",
+      "name": "GET → LastValue",
+      "process_type": "cross_community",
+      "step_count": 5,
+      "changed_steps": [
+        {
+          "symbol": "coordinate",
+          "step": 2
+        }
+      ]
+    },
+    {
+      "id": "proc_145_get",
+      "name": "GET → SecondToLast",
+      "process_type": "cross_community",
+      "step_count": 5,
+      "changed_steps": [
+        {
+          "symbol": "coordinate",
+          "step": 2
+        }
+      ]
+    },
+    {
+      "id": "proc_147_get",
+      "name": "GET → ExtractCoinSymbol",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "coordinate",
+          "step": 2
+        },
+        {
+          "symbol": "analyzeSentiment",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_148_get",
+      "name": "GET → CoinToNewsCategory",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "coordinate",
+          "step": 2
+        },
+        {
+          "symbol": "analyzeSentiment",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_149_get",
+      "name": "GET → ExtractPrices",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "coordinate",
+          "step": 2
+        }
+      ]
+    },
+    {
+      "id": "proc_152_post",
+      "name": "POST → PairToSymbol",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "POST",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_153_post",
+      "name": "POST → ParseBinanceKlines",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "POST",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_156_get",
+      "name": "GET → FetchFearGreed",
+      "process_type": "cross_community",
+      "step_count": 5,
+      "changed_steps": [
+        {
+          "symbol": "coordinate",
+          "step": 2
+        },
+        {
+          "symbol": "analyzeSentiment",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_204_post",
+      "name": "POST → From",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "POST",
+          "step": 1
+        }
+      ]
+    }
+  ]
+}

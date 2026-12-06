@@ -1,0 +1,11 @@
+{
+  "startedAt": "2026-10-13T22:22:15.554Z",
+  "sha": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+  "dirty": true,
+  "mode": "production",
+  "node": "v24.21.0",
+  "passed": true,
+  "sourcePath": "/private/tmp/midas-auth-local-Or9xM5/report.json",
+  "sourceSha256": "66a338ed5ce3d586e623782e968f4d22d7db2c06e9295b76971c780a030bff50",
+  "limit": "Selected nonsecret metadata only; no independent ACK; later paper edits not covered"
+}

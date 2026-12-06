@@ -6,6 +6,7 @@ import {
   adjustForVolatility,
   optimalPositionSize,
 } from './position-sizer.ts';
+import { makeLcg, randMaybeSpecial } from '@/lib/test-utils/lcg';
 
 test('fixed-fractional sizing risks exactly the requested amount at the stop', () => {
   // capital 10k, risque 1% = 100 USD ; entrée 100, stop 95 -> 5 USD par unité -> 20 unités
@@ -61,4 +62,35 @@ test('optimalPositionSize falls back to fixed-fractional when kelly has no edge'
   });
   assert.equal(result.size, 20); // kellySize=0 -> min(fixed, fixed) = fixed
   assert.equal(result.method, 'fixed-fractional');
+});
+
+test('property: NaN/Infinity/negative inputs never leak through sizing fns (fuzz, LCG seed=11, 3000 tirages)', () => {
+  const rng = makeLcg(11);
+  const ROUNDS = 3000;
+
+  for (let i = 0; i < ROUNDS; i++) {
+    const capital = randMaybeSpecial(rng, 1, 1_000_000);
+    const riskPct = randMaybeSpecial(rng, 0.1, 10);
+    const entryPrice = randMaybeSpecial(rng, 1, 100_000);
+    const stopLossPrice = randMaybeSpecial(rng, 1, 100_000);
+    const winRate = randMaybeSpecial(rng, 0.01, 0.99);
+    const ratio = randMaybeSpecial(rng, 0.1, 10);
+    const currentATR = randMaybeSpecial(rng, 0.01, 1000);
+    const avgATR = randMaybeSpecial(rng, 0.01, 1000);
+
+    const fixed = calculatePositionSize(capital, riskPct, entryPrice, stopLossPrice);
+    const kelly = kellySize(winRate, ratio);
+    const vol = adjustForVolatility(fixed, currentATR, avgATR);
+    const combined = optimalPositionSize({
+      capital, riskPct, entryPrice, stopLossPrice,
+      winRate, avgWinLossRatio: ratio, currentATR, avgATR,
+    });
+
+    assert.ok(Number.isFinite(fixed), `calculatePositionSize NaN/Inf at round ${i}: ${fixed}`);
+    assert.ok(Number.isFinite(kelly), `kellySize NaN/Inf at round ${i}: ${kelly}`);
+    assert.ok(Number.isFinite(vol), `adjustForVolatility NaN/Inf at round ${i}: ${vol}`);
+    assert.ok(Number.isFinite(combined.size), `optimalPositionSize.size NaN/Inf at round ${i}: ${combined.size}`);
+    assert.ok(Number.isFinite(combined.volatilityAdjustment), `optimalPositionSize.volatilityAdjustment NaN/Inf at round ${i}: ${combined.volatilityAdjustment}`);
+    assert.ok(Number.isFinite(combined.kellySuggestion), `optimalPositionSize.kellySuggestion NaN/Inf at round ${i}: ${combined.kellySuggestion}`);
+  }
 });

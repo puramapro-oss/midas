@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+    "/Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012/audits/midas-t6-20261012/consumer-c01-c02-verification-20261014/probe.mjs"
+  ],
+  "utc_start": "2026-10-13T23:39:02.593290+00:00",
+  "utc_end": "2026-10-13T23:39:02.830583+00:00",
+  "exit_code": 0,
+  "wall_time_seconds": 0.23689995799213648,
+  "environment": "only PATH/TMPDIR/LANG inherited; no dotenv, no secrets",
+  "node": "v24.21.0",
+  "typescript": "5.9.3",
+  "cases": 3,
+  "harness_errors": 0,
+  "passed_local_mock_cases": 3,
+  "runs": 1,
+  "product_gate_pass": false,
+  "provider_calls": 0,
+  "network_calls": 0
+}

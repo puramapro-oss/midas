@@ -1,0 +1,55 @@
+{
+  "observedHead": "0c68f2aa66b38b20d79078591ae371e168d5affe",
+  "subject": "T1 candidate source digest a597cada677085f6c7e17af5e8cabb0274a09ec264af8cc326971537d64ab803",
+  "command": "node node_modules/@playwright/test/cli.js test --reporter=dot,json --output=/private/tmp/midas-t1-public-auth-final-results",
+  "exitCode": 0,
+  "report": "audits/midas-t1-20261012/authenticated-final/public-e2e.json",
+  "sha256": "b5cb281f35defaba82b9db276f5a16d1eeafad766e185b6b90ee05f014f7a443",
+  "stats": {
+    "startTime": "2026-10-12T23:44:12.873Z",
+    "duration": 148210.741,
+    "expected": 498,
+    "skipped": 492,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "errors": [],
+  "projects": {
+    "Desktop Chrome": {
+      "expected": 249,
+      "skipped": 246
+    },
+    "iPhone 14": {
+      "expected": 249,
+      "skipped": 246
+    }
+  },
+  "skipGroups": {
+    "audit-100.spec.ts": 52,
+    "audit-buttons.spec.ts": 2,
+    "audit-live.spec.ts": 14,
+    "bloc-v7.spec.ts": 18,
+    "bloc1.spec.ts": 14,
+    "bloc2.spec.ts": 14,
+    "bloc3.spec.ts": 14,
+    "bloc4.spec.ts": 18,
+    "bugfixes.spec.ts": 8,
+    "checkout-redirect.spec.ts": 12,
+    "final-bugs.spec.ts": 20,
+    "full-audit.spec.ts": 16,
+    "legal-complete.spec.ts": 18,
+    "legal-compliance.spec.ts": 12,
+    "particles-everywhere.spec.ts": 8,
+    "particles.spec.ts": 2,
+    "perf.spec.ts": 4,
+    "phase14.spec.ts": 58,
+    "signout-critical.spec.ts": 12,
+    "signout-flow.spec.ts": 12,
+    "sim21.spec.ts": 96,
+    "three-bugs.spec.ts": 18,
+    "tutorial-guide.spec.ts": 10,
+    "verify-auth.spec.ts": 14,
+    "verify-buttons.spec.ts": 26
+  },
+  "limits": "492 skips inherited, not PASS and not all externally blocked; local emulated browsers only"
+}

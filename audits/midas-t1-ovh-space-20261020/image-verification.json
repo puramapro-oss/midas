@@ -1,0 +1,54 @@
+{
+  "checked_at": "2026-10-20T15:02:48.928754+00:00",
+  "images": {
+    "f630067fcbf7a4e51aa8a111da992094e26216e5": {
+      "id": "sha256:a348a758059fd5825c6bc58ca87981372a515cd29b74afb04ceb710f0c1ca91f",
+      "user": "nextjs",
+      "live_false": true
+    },
+    "813580358398ad2aea348d655d3ad9e9401e8010": {
+      "id": "sha256:e1a3692d273bf3c9e71f6c27ed872e37ac217c612453d62f3eb39b8d2fa0f5c2",
+      "user": "nextjs",
+      "live_false": true
+    }
+  },
+  "compose": [
+    {
+      "tag": "f630067fcbf7a4e51aa8a111da992094e26216e5",
+      "config_valid": true,
+      "four_target_services_present": true,
+      "rollback_script_syntax": "PASS"
+    },
+    {
+      "tag": "813580358398ad2aea348d655d3ad9e9401e8010",
+      "config_valid": true,
+      "four_target_services_present": true,
+      "rollback_script_syntax": "PASS"
+    }
+  ],
+  "offline_image_smoke": {
+    "status": "PASS_IMAGE_OFFLINE",
+    "scripts": 6,
+    "nonRoot": true,
+    "live": false,
+    "network": "none"
+  },
+  "existing_containers_unchanged": true,
+  "https": {
+    "http_status": 200,
+    "tls_verification_enabled": true,
+    "expected_host": true
+  },
+  "latest_backup": {
+    "path": "/opt/purama/apps/midas/backups/20261020T031113Z",
+    "encrypted_files": 5,
+    "checksums_valid": true
+  },
+  "demo_config_present": false,
+  "df_h": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda1       193G  186G  6.8G  97% /\n",
+  "du_h": "20K\t/opt/purama/apps/midas/ops\n27M\t/opt/purama/apps/midas/backups\n5.9G\t/opt/purama/apps/midas/releases\n108K\t/opt/purama/apps/midas/production\n4.2G\t/opt/purama/apps/midas/staging\n1.4M\t/opt/purama/apps/midas/runtime\n11G\t/opt/purama/apps/midas\n",
+  "free_bytes": 7248265216,
+  "deployed": false,
+  "rollback_executed": false,
+  "financial_requests": 0
+}

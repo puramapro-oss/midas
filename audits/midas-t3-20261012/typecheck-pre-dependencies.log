@@ -1,0 +1,9 @@
+src/lib/agents/execution-agent-invalid.test.ts(9,45): error TS2307: Cannot find module './execution-agent.ts?valid' or its corresponding type declarations.
+src/lib/agents/execution-agent-invalid.test.ts(17,45): error TS2307: Cannot find module './execution-agent.ts?invalid' or its corresponding type declarations.
+src/lib/trading/paper-manual.ts(2,10): error TS2305: Module '"@/lib/exchange/binance-public"' has no exported member 'fetchPaperQuote'.
+src/lib/trading/paper-position.ts(2,10): error TS2305: Module '"@/lib/exchange/binance-public"' has no exported member 'fetchPaperQuote'.
+src/lib/trading/paper-position.ts(2,32): error TS2305: Module '"@/lib/exchange/binance-public"' has no exported member 'PaperQuote'.
+src/lib/trading/paper-trading-engine-basic.test.ts(38,46): error TS2307: Cannot find module './paper-trading-engine.ts?case=database-error' or its corresponding type declarations.
+src/lib/trading/paper-trading-engine-edge-cases.test.ts(25,62): error TS2307: Cannot find module './paper-trading-engine.ts?edge=receipt' or its corresponding type declarations.
+src/lib/trading/trade-monitor.ts(3,10): error TS2305: Module '"@/lib/exchange/binance-public"' has no exported member 'fetchPaperQuote'.
+src/lib/trading/trade-monitor.ts(3,32): error TS2305: Module '"@/lib/exchange/binance-public"' has no exported member 'PaperQuote'.

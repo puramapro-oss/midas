@@ -1,0 +1,47 @@
+{
+  "node": "v24.21.0",
+  "playwright": "1.62.1",
+  "probe": "PACKAGE_LOAD_EXECUTABLE_PATH_AND_STAT_ONLY_NO_LAUNCH",
+  "engines": {
+    "chromium": {
+      "executablePath": "/private/tmp/midas-t1-node24-20261012.NRxe8k/playwright-browsers/chromium-1234/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+      "bytes": 52112,
+      "executable": true
+    },
+    "webkit": {
+      "executablePath": "/private/tmp/midas-t1-node24-20261012.NRxe8k/playwright-browsers/webkit-2336/pw_run.sh",
+      "bytes": 3049,
+      "executable": true
+    }
+  },
+  "recordedAt": "2026-10-13T00:59:36.845816+00:00",
+  "commandClass": "node package import + executablePath + stat + access(X_OK)",
+  "browserLaunched": false,
+  "serverStarted": false,
+  "privateWindowsAccessed": false,
+  "launchPermission": "NOT_TESTED_NO_SLOT",
+  "nativeZoom200": "NON_TESTE",
+  "method": "BROWSER-METHOD.md",
+  "metadata": [
+    {
+      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/playwright/package.json",
+      "bytes": 1416,
+      "sha256": "ca170ec143a88ed3043ac953eb3b2377b2b97304104f4e1e23316684ce2c35af"
+    },
+    {
+      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/playwright-core/browsers.json",
+      "bytes": 1780,
+      "sha256": "f306eed529599b1eaf2f8a85db9de2b23e1a3fe36c2b66434b7c9434fb627a99"
+    },
+    {
+      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/playwright-core/types/types.d.ts",
+      "bytes": 1110840,
+      "sha256": "6c688250f2b7061cec3a17ab8797671137b653f8c4e81a6df3190cb112a7579a"
+    },
+    {
+      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/playwright-core/lib/coreBundle.js",
+      "bytes": 3425603,
+      "sha256": "9393fa79e1c67c74edc26b610d65a4f7ed73d345a762465cc88340a33a2454ac"
+    }
+  ]
+}

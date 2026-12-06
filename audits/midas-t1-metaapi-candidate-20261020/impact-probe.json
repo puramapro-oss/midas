@@ -1,0 +1,40 @@
+{
+  "target": {
+    "id": "Function:audits/midas-t1-metaapi-candidate-20261020/qualify-traced.py:probe",
+    "name": "probe",
+    "type": "Function",
+    "filePath": "audits/midas-t1-metaapi-candidate-20261020/qualify-traced.py"
+  },
+  "direction": "upstream",
+  "impactedCount": 1,
+  "risk": "LOW",
+  "riskSharedAxes": "LOW",
+  "riskScale": {
+    "comparableAcrossKinds": true,
+    "unusedAxes": []
+  },
+  "epistemic": "exact",
+  "summary": {
+    "direct": 1,
+    "processes_affected": 0,
+    "modules_affected": 0
+  },
+  "byDepthCounts": {
+    "1": 1
+  },
+  "affected_processes": [],
+  "affected_modules": [],
+  "byDepth": {
+    "1": [
+      {
+        "depth": 1,
+        "id": "File:audits/midas-t1-metaapi-candidate-20261020/qualify-traced.py",
+        "name": "qualify-traced.py",
+        "filePath": "audits/midas-t1-metaapi-candidate-20261020/qualify-traced.py",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": []
+      }
+    ]
+  }
+}

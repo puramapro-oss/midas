@@ -1,0 +1,18 @@
+{
+  "audits/midas-t1-mt5-demo-scope-20261026/finalization/t08-reception-20261027/REPORT.md": "700caf5d8b282120fff011fabaa8588f4279b47847f7a1e4e1806bf0e29a1841",
+  "audits/midas-t1-mt5-demo-scope-20261026/finalization/t08-reception-20261027/delta-checks.json": "b38ea02cff7b07abe40afcd62b2d55b0873901d7023ae792447f0c6397b87942",
+  "audits/midas-t1-mt5-demo-scope-20261026/finalization/t08-reception-20261027/final-checks.json": "1894e6cadb9a1af9fe6e47f7f121e6b7ed784d39d9810b349eac95b1c2748793",
+  "audits/midas-t1-mt5-demo-scope-20261026/finalization/t08-reception-20261027/foreign-before.json": "af6c9f1c011a6e5d0942ece271d2869bdee0c2394bd78362e3f796c57bf9fcfe",
+  "audits/midas-t1-mt5-demo-scope-20261026/finalization/t08-reception-20261027/gitnexus-detect-staged.log": "c7b7f5d532af4ea34dc200571c13d9b7b68a2cc0694e24b7f784f3613471bc1a",
+  "audits/midas-t1-mt5-demo-scope-20261026/finalization/t08-reception-20261027/gitnexus-impact.log": "21105b58c742857881db2372f576806727af53b7e5b7ce28b1fcb1ef41deb9fa",
+  "audits/midas-t1-mt5-demo-scope-20261026/finalization/t08-reception-20261027/lint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "audits/midas-t1-mt5-demo-scope-20261026/finalization/t08-reception-20261027/modes-tests.json": "c1e131775ced5cb333d9e72c9d09d53e3c8bf82fe535da65db557be3531e2471",
+  "audits/midas-t1-mt5-demo-scope-20261026/finalization/t08-reception-20261027/modes-tests.log": "a00dd376bd80db5f5569a8397ed30dac967d6c9302f58ddb96450b6a3e710fe4",
+  "audits/midas-t1-mt5-demo-scope-20261026/finalization/t08-reception-20261027/owner-coordination.json": "982b29624ae74b7648209de5e4edc1b097257213e946e48170247bc9c675ddff",
+  "audits/midas-t1-mt5-demo-scope-20261026/finalization/t08-reception-20261027/preservation.json": "d7dfd4fb76c4a50e5482fdc91e8f8e0562b4cfd2ab9154f1baa4ec3cfecd76e9",
+  "audits/midas-t1-mt5-demo-scope-20261026/finalization/t08-reception-20261027/production-readonly.json": "00d94d0f5a25bf69be76b7cf317d6205b55e56917bd4c1419c592d7f7ad681bd",
+  "audits/midas-t1-mt5-demo-scope-20261026/finalization/t08-reception-20261027/remote-staging-verification.json": "89b4b2e915875869fbbdef19ce0b0a1b0a1662f74602030fce91a53de5a3acfc",
+  "audits/midas-t1-mt5-demo-scope-20261026/finalization/t08-reception-20261027/t08-local-verification.json": "76f32cff67839bbde0a93f56463eb0e239492aa1ad4e28c80f6ac4d129720936",
+  "audits/midas-t1-mt5-demo-scope-20261026/finalization/t08-reception-20261027/typecheck.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "src/components/ai/MidasModesPanel.test.tsx": "63483dbaf510ec2015a1f70c8291354f2b2bf22b16e229a167a52202369379ad"
+}

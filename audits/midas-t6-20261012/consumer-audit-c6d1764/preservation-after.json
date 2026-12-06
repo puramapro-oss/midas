@@ -1,0 +1,506 @@
+{
+  "captured_at": "2026-10-13T01:08:55.457219+00:00",
+  "audited_sha": "c6d17641ab3a8680028c93d9e83613cfe9a3ca65",
+  "own_head": "9cf7b1d5c349b2d8b1dc2da6463c01bdb217bded",
+  "own_branch": "codex/midas-t6-agents-20261012",
+  "staged_count": 76,
+  "staged_diff_sha256": "c610cad106761eb7f2b8eb0cdaf7bd28e052c397dbdb834494a75e77e56557ed",
+  "unstaged_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "checks": {
+    "own_head": true,
+    "own_branch": true,
+    "staged_count": true,
+    "staged_diff": true,
+    "unstaged_diff": true,
+    "each_index_blob_and_working_file": true,
+    "probe_harness_hash": true,
+    "probe_counts": true,
+    "manifest_counts": true,
+    "referenced_blob_hashes": true,
+    "prepared_case_count": true,
+    "report_and_current_handoff_links": true,
+    "only_seven_new_assigned_audit_files": true
+  },
+  "entries": [
+    {
+      "path": "BATON.md",
+      "index_blob": "ae462339aa8b42e4501043e1f2c35e5e4f83886e",
+      "working_sha256": "334d0e4e6167043fce8de7ff04ce54e5ba1e618a68a8f07c0be9d335e197c0a2"
+    },
+    {
+      "path": "audits/midas-t6-20261012/FLOW.md",
+      "index_blob": "e4b8cb73e6d2a8a573dc26c05823f4a8dac33f41",
+      "working_sha256": "62f2102a6f4e3778e14d62f5301e5cf2f9274c0c15e1edf8f3747675a6317789"
+    },
+    {
+      "path": "audits/midas-t6-20261012/VALIDATION.md",
+      "index_blob": "fef6db572392a1f82418f5f8d2bc58abc9ea1d5f",
+      "working_sha256": "a7a0396d0b5f090c20c25bf650b139f853ecd614f8cce2cae63d44e54de80302"
+    },
+    {
+      "path": "audits/midas-t6-20261012/baseline-tests.txt",
+      "index_blob": "fec74258c75189d9bf146d11acd99f38f85ee575",
+      "working_sha256": "6dd4ca5d3624bc90601e4af16b8e106238161ac409c9a2cc6cfdce79a647ed69"
+    },
+    {
+      "path": "audits/midas-t6-20261012/before/reproduce-integration.mjs",
+      "index_blob": "30dea0cdc8e854be95f0dbcdc66ad7e90ef3c1e8",
+      "working_sha256": "a836a39c0c5ffabb6a2a7c859b3381f4e25606d597cfe3705470765cbeda8635"
+    },
+    {
+      "path": "audits/midas-t6-20261012/before/reproduce-model.mjs",
+      "index_blob": "9257629c04915c3c95abffa3d9fc0d19fa84e2b4",
+      "working_sha256": "a1c0abf813e7fa22913f8249bba1d70cf67ec4e9e188bc22240a5cd9f432d011"
+    },
+    {
+      "path": "audits/midas-t6-20261012/before/snapshot.json",
+      "index_blob": "35a4b10fa4144e0f8087899ca7743863b7bb16be",
+      "working_sha256": "f3e697efaf5fe65800321f0f977ac36fde816877ea446dd2c845d70947874698"
+    },
+    {
+      "path": "audits/midas-t6-20261012/client-tests.txt",
+      "index_blob": "e8bc0b6b08b392eb78055216e9b92e367e3cd102",
+      "working_sha256": "985068c1557c7fd0afb05a967d533307db490e2f933738e3de277458db7e80b0"
+    },
+    {
+      "path": "audits/midas-t6-20261012/detect-changes-staged-stderr.txt",
+      "index_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "working_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audits/midas-t6-20261012/detect-changes-staged.json",
+      "index_blob": "c03c5084d3a6ab324e3304430931229d833f9af3",
+      "working_sha256": "608a856c12cea429b1ba2fee72fe0544aa42f28e57d348f762018ae4b387a20c"
+    },
+    {
+      "path": "audits/midas-t6-20261012/detect-changes-stderr.txt",
+      "index_blob": "c8066f4d6ac5fa7da40a5225d152a10d6046d4c8",
+      "working_sha256": "c6e2923433ea5d8bb0c0c11a879175a27403e9d312f90e770c94eb9ae50dda6c"
+    },
+    {
+      "path": "audits/midas-t6-20261012/detect-changes-unstaged.json",
+      "index_blob": "91f310106d8bb0a918d01bb193403f2051c45ffb",
+      "working_sha256": "232cf1b12511efc049025ea5e2d2b6b3402ae25b09b3cc8249ed9169924fcf5d"
+    },
+    {
+      "path": "audits/midas-t6-20261012/eof-normalization.json",
+      "index_blob": "2417e9c5f490cd6872a47dd5e13cd66c5692e309",
+      "working_sha256": "1e85445de828b025f1e89cdac83bc5179ec3a1639b3bc7f9ad25ce3bec5e4cce"
+    },
+    {
+      "path": "audits/midas-t6-20261012/final-ai-agents-tests.txt",
+      "index_blob": "a4ba6f91b315a14e001841f0c94a2381619ad400",
+      "working_sha256": "21d3ca5cfcf5406554cab55ce2517f2b450eb23c560c02fcafbb6a8ecc527ea3"
+    },
+    {
+      "path": "audits/midas-t6-20261012/final-delta-tests.txt",
+      "index_blob": "7b6096376013bd73495694a128ccc8acbaaa2dab",
+      "working_sha256": "f8f48757e5deed585f485122b18985f0597ae1fae74e062dc9d5eee7139ec184"
+    },
+    {
+      "path": "audits/midas-t6-20261012/final-sentiment-tests.txt",
+      "index_blob": "5eded3d8d01c9235eb0d342d76316153d2942c77",
+      "working_sha256": "ac0373ec85e0b51eee9dd92cd4780a379aec3d67af317c6fd1fc78bf51d75ac1"
+    },
+    {
+      "path": "audits/midas-t6-20261012/gitnexus-index.txt",
+      "index_blob": "04683b3620f7f25a1deb7fbe404a96b979da525c",
+      "working_sha256": "fc78d3c9ad37f60e478b135de46596bfd5456a9f4afc0d8c52c8c0bdf8b73e0b"
+    },
+    {
+      "path": "audits/midas-t6-20261012/impact-askClaude.json",
+      "index_blob": "b63dcc41e40992d4c83ad47353308a3e9d787211",
+      "working_sha256": "adba30e03fd918d08454a40d629dc5ab6ed3f9f8df84ce7cea0ce6d9d249bca2"
+    },
+    {
+      "path": "audits/midas-t6-20261012/impact-askClaudeJSON.json",
+      "index_blob": "08290abb0bedcff5df9317245a7c4edc6548baa3",
+      "working_sha256": "57c38d64247a968dd081435f6a9c2b87978855f3889575cc6bd26dbbdbcf7162"
+    },
+    {
+      "path": "audits/midas-t6-20261012/impact-chat.json",
+      "index_blob": "fd3352030a02836a521fdbcbc0ad55c5fb2c3544",
+      "working_sha256": "226349034829917c8f9ba91ec2b42f5815966eb8bfa7191fae6884ca34736942"
+    },
+    {
+      "path": "audits/midas-t6-20261012/impact-coach.json",
+      "index_blob": "420e06dcec1e8d5900cff363267a23b6e8369a9b",
+      "working_sha256": "d34f5a2995ef9a319cbde5715eabc602a9771fb7de6a3e56fdb55fcf02e14edd"
+    },
+    {
+      "path": "audits/midas-t6-20261012/impact-context.json",
+      "index_blob": "ab767263391df5bbae940e2110e48a60604a8f13",
+      "working_sha256": "d9fd29ba7306fa3d6675887a684600e4a0a6b5feac005fd1aff46c266dcdb9d4"
+    },
+    {
+      "path": "audits/midas-t6-20261012/impact-coordinate.json",
+      "index_blob": "ddcae898c56dd50d08076f7350c654688d195698",
+      "working_sha256": "9cee317dc2cdc0a7c6230d706c109f78d7d69359d63819440156eca675e0a80c"
+    },
+    {
+      "path": "audits/midas-t6-20261012/impact-dispatch.json",
+      "index_blob": "6199fcb9cff9638fe8305a889b9fc512e83b779e",
+      "working_sha256": "ec655e1f0d32d2d9ad3b5a51de267ff54a7c89c0373d56ea77cb665e332ad92d"
+    },
+    {
+      "path": "audits/midas-t6-20261012/impact-history.json",
+      "index_blob": "1ece17ce2ed92b4cc8564acfcf61cbdb07a75015",
+      "working_sha256": "348c264711cb9f4e2f75906fcfdddcdad6084012925cb93f6e1e26255235d0ba"
+    },
+    {
+      "path": "audits/midas-t6-20261012/impact-imported-runtime.json",
+      "index_blob": "4ad7d47b55693c375c343afc114c2aa1390f5cd1",
+      "working_sha256": "0bd4224ba67a2e66114c081941e805aad93a6c476a7e0c239779f78841eb6d86"
+    },
+    {
+      "path": "audits/midas-t6-20261012/impact-marketSnapshot.json",
+      "index_blob": "818363e0e8ec5f544f2b6d1b7d7b81c1800bd177",
+      "working_sha256": "67b8a8af45c8530ad7f4c553ba1cce13977769aa96c2a9ee65de1d38dc7641e2"
+    },
+    {
+      "path": "audits/midas-t6-20261012/impact-memory.json",
+      "index_blob": "91da794f9962fa48e2fe28cd1f0188c4cba422b9",
+      "working_sha256": "78296ecb55a01b6f4fe6674a8a7f4fb1f00af508db5a70ab6896bfda1e7bc0fe"
+    },
+    {
+      "path": "audits/midas-t6-20261012/impact-sentiment.json",
+      "index_blob": "b002980c621d53fc4f00d9ef957ce03e072a8252",
+      "working_sha256": "e5825ca23e93a6af09e49e9195ef3dafa6231c6fafabe1b5fbf5dd907acd884d"
+    },
+    {
+      "path": "audits/midas-t6-20261012/impact-stream.json",
+      "index_blob": "f852c771c908e959a0b8b1c584c26bdc0987cf64",
+      "working_sha256": "3043f0adb6b450c5b2e3bf7ce49c872a7a520720569a140bf1a5476cc9c2e98f"
+    },
+    {
+      "path": "audits/midas-t6-20261012/impact-userSnapshot.json",
+      "index_blob": "64e6b576eee80c8650b01cd40883043e27d6725a",
+      "working_sha256": "de0f618df532e6c81bec76498dfa573e9f3e1fecc3ec8267266fa020bbc52c3b"
+    },
+    {
+      "path": "audits/midas-t6-20261012/lint-delta.txt",
+      "index_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "working_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audits/midas-t6-20261012/lint-delta2.txt",
+      "index_blob": "2b4348f421658edb3de04d0b568fe91b16b22ebd",
+      "working_sha256": "16517adf45b2dd5346ac70682e9ef05ba0b12c18e5621f949c4259b09dbfbe01"
+    },
+    {
+      "path": "audits/midas-t6-20261012/lint-final.txt",
+      "index_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "working_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audits/midas-t6-20261012/lint-sentiment-tests.txt",
+      "index_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "working_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audits/midas-t6-20261012/reproduce-chat.mjs",
+      "index_blob": "bbf169bbd3c8f2d058300230fe9ece75f5529ce4",
+      "working_sha256": "eecc9c5d8915d18191c5df025c43714028c2639866e1f702ae0387cf5ea70241"
+    },
+    {
+      "path": "audits/midas-t6-20261012/resume-ai-agents-runtime-tests.txt",
+      "index_blob": "eb9ed428d0ab28c6b2ca189407acdeb064355663",
+      "working_sha256": "63abc01d10b5a698a1b1276bc4470b69cc372af51af21a2fef39b546601a59db"
+    },
+    {
+      "path": "audits/midas-t6-20261012/resume-build-loopback.txt",
+      "index_blob": "2bdcb4da0c6a05e73f34d1b470c103458cd1f7f3",
+      "working_sha256": "92493f81486fc1281f011b5c6035cc9f51443a83f9dde83d947df3f3b0f59b54"
+    },
+    {
+      "path": "audits/midas-t6-20261012/resume-build-network.txt",
+      "index_blob": "e3ae756a6651c00a1a6accb0c561ab6634e5a3b6",
+      "working_sha256": "657f66e59d1c1b5a4c73a287db7d323d24f86b2706c50d50c19df1bff44d7f34"
+    },
+    {
+      "path": "audits/midas-t6-20261012/resume-build.txt",
+      "index_blob": "a776c0f87cc7205138dee66ee057f1f44eeaba23",
+      "working_sha256": "2f8ce5a9ca3127b2f85e919438284d79ffc9e2cc70a5dba4e1e731026fa409cd"
+    },
+    {
+      "path": "audits/midas-t6-20261012/resume-detect-changes-stderr.txt",
+      "index_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "working_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audits/midas-t6-20261012/resume-detect-changes.json",
+      "index_blob": "0c6d2f88e3dbaf9cd54aebb1cb40fbbcb4be6920",
+      "working_sha256": "d55db57c04dac2e958dfff15a84e3a123cb39bb598755f212de38fa9551e05ac"
+    },
+    {
+      "path": "audits/midas-t6-20261012/resume-eof-normalization.json",
+      "index_blob": "6f8c87d9fe4646a7c29632ba1bbcfd6e7e1fc35c",
+      "working_sha256": "76314edefeed7923897c8b94ec40175da522f30271f95090de699241b1383074"
+    },
+    {
+      "path": "audits/midas-t6-20261012/resume-lint-runtime.txt",
+      "index_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "working_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audits/midas-t6-20261012/resume-niyama.txt",
+      "index_blob": "a939f1289547e69d306b54e9ab77b65fccd10c2c",
+      "working_sha256": "0b0d932b7c40b852e662df24bf00c462d6ad15f70a10b697928fb3b018c3ecc1"
+    },
+    {
+      "path": "audits/midas-t6-20261012/resume-typecheck.txt",
+      "index_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "working_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audits/midas-t6-20261012/resume-validation-inputs.json",
+      "index_blob": "68936857e3271b4aad87fd9336b824415ea89582",
+      "working_sha256": "e7f051bbbdb8c630ceb7e4257d91a1c5c4d7e9fcfe825e08f69361aee7ccf8dd"
+    },
+    {
+      "path": "audits/midas-t6-20261012/route-context-tests.txt",
+      "index_blob": "f474201504d5baa6669edde87f1e9137605e8a29",
+      "working_sha256": "3f79eba5f0c2f98f24aafd1d7fea8a500f625fb7e53cc4938add56702c5309df"
+    },
+    {
+      "path": "audits/midas-t6-20261012/runtime-import.json",
+      "index_blob": "aeec18a8050f61ba22519edf1e2927f18c208c7e",
+      "working_sha256": "bbcd9d71c3edda1013dbe5472ea6c64177c3c161ab41d2692d27ef5f58a54623"
+    },
+    {
+      "path": "audits/midas-t6-20261012/targeted-first.txt",
+      "index_blob": "1701345b192ee3ed075c4a5cab0ce4305b014c67",
+      "working_sha256": "76552e67f0a46ae3c0226f929ebc31192bbaeadcd1de85e81a6c05b1b3163f42"
+    },
+    {
+      "path": "audits/midas-t6-20261012/typecheck-final.txt",
+      "index_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "working_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audits/midas-t6-20261012/typecheck-first.txt",
+      "index_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "working_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audits/midas-t6-20261012/typecheck-node20-types.txt",
+      "index_blob": "60bb3571df4f02aac2e579667d3666765f9f9703",
+      "working_sha256": "470f848c3a7e89c829db18817214f826a10555cdbdb84b73d34cbf55a49a8cd7"
+    },
+    {
+      "path": "audits/midas-t6-20261012/validation-inputs.json",
+      "index_blob": "7c8895bcca604c03119bc861fe7f4498c4f71dc5",
+      "working_sha256": "6d872eca223fb4949b1cc364ecf23856cf53cd2e6c5b5a37338ad0d6eaf91a48"
+    },
+    {
+      "path": "src/app/api/agents/run/route.ts",
+      "index_blob": "e4ae228509776254d87d3f97497afee22ac9a259",
+      "working_sha256": "d66e6a82ba9698176991df4bf38279b103ddabb60924f35f09cd35989dd2ec86"
+    },
+    {
+      "path": "src/app/api/chat/route.ts",
+      "index_blob": "fb502beee5add2de688e2ed11043687da1b7b7e4",
+      "working_sha256": "b6f2cac9f0d1c1139ac34fbc59772474a46aeebd8e67d6a32a8816995410f1b7"
+    },
+    {
+      "path": "src/app/api/partner/coach/route.ts",
+      "index_blob": "1b3e3a08a6f97a3373f98a4269b9fdfe05b49f07",
+      "working_sha256": "013a59f93378ebe765c527c208146d6a6f1dbcb30ecae10becfb61fac85d0366"
+    },
+    {
+      "path": "src/lib/agents/memory-agent.test.ts",
+      "index_blob": "2641e87c411093e482144380585ee4bb79ccaeec",
+      "working_sha256": "94f789d216dec1caedd12348bba053b3ce5756f5a93f73642e32f5e522eeed87"
+    },
+    {
+      "path": "src/lib/agents/memory-agent.ts",
+      "index_blob": "5e6d09461f452965e4152e93795bbb027ef1a9ef",
+      "working_sha256": "842475eb365987138ed016b10fa2bf700bc2d8abbb9d02868f5210369c218a15"
+    },
+    {
+      "path": "src/lib/agents/memory-history.test.ts",
+      "index_blob": "91450799cf15300551c3a856994dca316fbb2659",
+      "working_sha256": "71e29c876d60ef02d662c3c73180786fc8a902933d170c3b767d559c4a700f2b"
+    },
+    {
+      "path": "src/lib/agents/memory-history.ts",
+      "index_blob": "e3605dd4d3d52a4c8937543c207a7b557225b0a8",
+      "working_sha256": "236fb92c1592a36e8ee9df2d1428ca5a792b042f60db6897552f02aa0e31bccc"
+    },
+    {
+      "path": "src/lib/agents/sentiment-agent.test.ts",
+      "index_blob": "c7022120464b68d6541384b46ff1df00ebfb1523",
+      "working_sha256": "841c54ff09de1af0012e288694f13cb2c0e57d56c2b3656c77c5ceea7f5c4dc6"
+    },
+    {
+      "path": "src/lib/agents/sentiment-agent.ts",
+      "index_blob": "2518d1bca32281796548ad7f8756c75738c1fa0a",
+      "working_sha256": "5d3e366da1671767c02df43424b0a538316bfbf02b2960a5a6798b497d71d523"
+    },
+    {
+      "path": "src/lib/agents/sentiment-source-boundary.test.ts",
+      "index_blob": "7b4d8fa1c5d9a13f6846e119e664bdf2d7baa7e3",
+      "working_sha256": "22819e56d4df29404e11e6afa314521c6f2727599b355e0c74943927a36c7cf0"
+    },
+    {
+      "path": "src/lib/ai/chat-context.test.ts",
+      "index_blob": "4aa0bfe9ad296e07d2f7f0d78ec0072e209c44a5",
+      "working_sha256": "ee78d5dd07996a23bb6e81704c295289a155787f6ed975111b44621aaf949f2b"
+    },
+    {
+      "path": "src/lib/ai/chat-context.ts",
+      "index_blob": "0118cbcae347dd51d7399829e8abae9894e65b14",
+      "working_sha256": "5f3856e74f379d1fb0796d23c5b0e9a0b672135ea0fa7636115b0fdc45cd3aae"
+    },
+    {
+      "path": "src/lib/ai/claude-client.test.ts",
+      "index_blob": "cfb1d84eb3bb3edebb364efaae6f6a9080a500e3",
+      "working_sha256": "9ec41983a9e974fa49b36352165a603a7c4d95377c830a16222bcaa93f9d0499"
+    },
+    {
+      "path": "src/lib/ai/claude-client.ts",
+      "index_blob": "6f5584730dea8a116db6d843a636503c5666c73f",
+      "working_sha256": "306d89a9eecf9e094446724037520665a6b0951f4b0546500d4c78a9127b157c"
+    },
+    {
+      "path": "src/lib/ai/conversation-boundaries.test.ts",
+      "index_blob": "d6dfb15b1e8ecba411fd173d794b122655608203",
+      "working_sha256": "6a61fa43857d75d68d7f169e96c390eabab8b63f5c6a60da6962eb36fb9a5fad"
+    },
+    {
+      "path": "src/lib/ai/coordinator.ts",
+      "index_blob": "24f95be37061659a6305e46824e1255d3734f875",
+      "working_sha256": "63f7bb7bbb3f24277f2a20d35768dc8af039cd8e34a798d119518ab30ef78bd6"
+    },
+    {
+      "path": "src/lib/ai/model-json.test.ts",
+      "index_blob": "8c07501877f0d7ecb9f8cde56bd49092cd9061bc",
+      "working_sha256": "04bacb85169aac902c97e9d10dedb613dd5567bf890cc0e43530e43532abd5f4"
+    },
+    {
+      "path": "src/lib/ai/model-json.ts",
+      "index_blob": "a5c2d0144b19d7f43f799bc93aadbfeffe4d3711",
+      "working_sha256": "71e10223e88e04668b1b4f0d589e9dc2ef614754f4ce3483789cceca79337b17"
+    },
+    {
+      "path": "task_plan.md",
+      "index_blob": "6ab3d46ec8eaefee74fb989867baa3cf63290789",
+      "working_sha256": "78e4b14768fa58fcaba6a7144013545852ba66a6ad3c699d178493b3bdd2f935"
+    },
+    {
+      "path": "test/register-test-loader.mjs",
+      "index_blob": "1be084a836268b9ca4f26dafb413926189828ffd",
+      "working_sha256": "09ea0605cc9819814dd18d61041d1c785dd6884f1d57c7b2e6f4e4103499a5fd"
+    },
+    {
+      "path": "tests/midasquota/local-runtime.mjs",
+      "index_blob": "c89188c0c52a5fe3bfedb0e836c0351a3bde37a3",
+      "working_sha256": "df39fdc3248f7b6cf21e5515894676562e4e38e3aab00ae1f31b9847c572e00b"
+    },
+    {
+      "path": "tests/midasquota/local-runtime.test.mjs",
+      "index_blob": "1a40c4ea9821f39acd23e6525e967b141159878b",
+      "working_sha256": "77df35d551df6c6f93d6a81d6d876502a116a66c0b711c1c1635f176a5473306"
+    }
+  ],
+  "status_porcelain": [
+    "M  BATON.md",
+    "A  audits/midas-t6-20261012/FLOW.md",
+    "A  audits/midas-t6-20261012/VALIDATION.md",
+    "A  audits/midas-t6-20261012/baseline-tests.txt",
+    "A  audits/midas-t6-20261012/before/reproduce-integration.mjs",
+    "A  audits/midas-t6-20261012/before/reproduce-model.mjs",
+    "A  audits/midas-t6-20261012/before/snapshot.json",
+    "A  audits/midas-t6-20261012/client-tests.txt",
+    "A  audits/midas-t6-20261012/detect-changes-staged-stderr.txt",
+    "A  audits/midas-t6-20261012/detect-changes-staged.json",
+    "A  audits/midas-t6-20261012/detect-changes-stderr.txt",
+    "A  audits/midas-t6-20261012/detect-changes-unstaged.json",
+    "A  audits/midas-t6-20261012/eof-normalization.json",
+    "A  audits/midas-t6-20261012/final-ai-agents-tests.txt",
+    "A  audits/midas-t6-20261012/final-delta-tests.txt",
+    "A  audits/midas-t6-20261012/final-sentiment-tests.txt",
+    "A  audits/midas-t6-20261012/gitnexus-index.txt",
+    "A  audits/midas-t6-20261012/impact-askClaude.json",
+    "A  audits/midas-t6-20261012/impact-askClaudeJSON.json",
+    "A  audits/midas-t6-20261012/impact-chat.json",
+    "A  audits/midas-t6-20261012/impact-coach.json",
+    "A  audits/midas-t6-20261012/impact-context.json",
+    "A  audits/midas-t6-20261012/impact-coordinate.json",
+    "A  audits/midas-t6-20261012/impact-dispatch.json",
+    "A  audits/midas-t6-20261012/impact-history.json",
+    "A  audits/midas-t6-20261012/impact-imported-runtime.json",
+    "A  audits/midas-t6-20261012/impact-marketSnapshot.json",
+    "A  audits/midas-t6-20261012/impact-memory.json",
+    "A  audits/midas-t6-20261012/impact-sentiment.json",
+    "A  audits/midas-t6-20261012/impact-stream.json",
+    "A  audits/midas-t6-20261012/impact-userSnapshot.json",
+    "A  audits/midas-t6-20261012/lint-delta.txt",
+    "A  audits/midas-t6-20261012/lint-delta2.txt",
+    "A  audits/midas-t6-20261012/lint-final.txt",
+    "A  audits/midas-t6-20261012/lint-sentiment-tests.txt",
+    "A  audits/midas-t6-20261012/reproduce-chat.mjs",
+    "A  audits/midas-t6-20261012/resume-ai-agents-runtime-tests.txt",
+    "A  audits/midas-t6-20261012/resume-build-loopback.txt",
+    "A  audits/midas-t6-20261012/resume-build-network.txt",
+    "A  audits/midas-t6-20261012/resume-build.txt",
+    "A  audits/midas-t6-20261012/resume-detect-changes-stderr.txt",
+    "A  audits/midas-t6-20261012/resume-detect-changes.json",
+    "A  audits/midas-t6-20261012/resume-eof-normalization.json",
+    "A  audits/midas-t6-20261012/resume-lint-runtime.txt",
+    "A  audits/midas-t6-20261012/resume-niyama.txt",
+    "A  audits/midas-t6-20261012/resume-typecheck.txt",
+    "A  audits/midas-t6-20261012/resume-validation-inputs.json",
+    "A  audits/midas-t6-20261012/route-context-tests.txt",
+    "A  audits/midas-t6-20261012/runtime-import.json",
+    "A  audits/midas-t6-20261012/targeted-first.txt",
+    "A  audits/midas-t6-20261012/typecheck-final.txt",
+    "A  audits/midas-t6-20261012/typecheck-first.txt",
+    "A  audits/midas-t6-20261012/typecheck-node20-types.txt",
+    "A  audits/midas-t6-20261012/validation-inputs.json",
+    "M  src/app/api/agents/run/route.ts",
+    "M  src/app/api/chat/route.ts",
+    "M  src/app/api/partner/coach/route.ts",
+    "M  src/lib/agents/memory-agent.test.ts",
+    "M  src/lib/agents/memory-agent.ts",
+    "A  src/lib/agents/memory-history.test.ts",
+    "A  src/lib/agents/memory-history.ts",
+    "M  src/lib/agents/sentiment-agent.test.ts",
+    "M  src/lib/agents/sentiment-agent.ts",
+    "A  src/lib/agents/sentiment-source-boundary.test.ts",
+    "A  src/lib/ai/chat-context.test.ts",
+    "M  src/lib/ai/chat-context.ts",
+    "A  src/lib/ai/claude-client.test.ts",
+    "M  src/lib/ai/claude-client.ts",
+    "A  src/lib/ai/conversation-boundaries.test.ts",
+    "M  src/lib/ai/coordinator.ts",
+    "A  src/lib/ai/model-json.test.ts",
+    "A  src/lib/ai/model-json.ts",
+    "M  task_plan.md",
+    "M  test/register-test-loader.mjs",
+    "A  tests/midasquota/local-runtime.mjs",
+    "A  tests/midasquota/local-runtime.test.mjs",
+    "?? audits/midas-t6-20261012/consumer-audit-c6d1764/REPORT.md",
+    "?? audits/midas-t6-20261012/consumer-audit-c6d1764/cases.json",
+    "?? audits/midas-t6-20261012/consumer-audit-c6d1764/preservation-after.json",
+    "?? audits/midas-t6-20261012/consumer-audit-c6d1764/preservation-before.json",
+    "?? audits/midas-t6-20261012/consumer-audit-c6d1764/probe-results.json",
+    "?? audits/midas-t6-20261012/consumer-audit-c6d1764/probe.mjs",
+    "?? audits/midas-t6-20261012/consumer-audit-c6d1764/source-manifest.json"
+  ],
+  "note": "Only the new assigned T6 audit folder is untracked; no staged entry or tracked worktree content changed. T6 handoff outside this worktree is delivered separately.",
+  "handoff": {
+    "path": "/Users/matissdornier/purama/.coord/handoffs/MIDAS-T1-20261012/T6.md",
+    "sha256": "81417011f1741619439e228cb94775746b5c8702c931975ec991fd019919b57b",
+    "delivery": "PUBLISHED_TO_ASSIGNED_T6_MAILBOX_FOR_T1",
+    "ack": "NOT_RECEIVED"
+  },
+  "artifact_sha256": {
+    "REPORT.md": "15ca9ab78d17230fac00272cd385bcf6d3c5fdd9fcf8d9a6e441f6c94c2d931e",
+    "cases.json": "c10d5214b903a1adbe0c3ae36696a5674f9be4e8634e45ea88fcd8d2592d2813",
+    "preservation-before.json": "6ef44e888b0eee55a49f56a26627dfc228f6abb056ac4a16fc5e4a7926861696",
+    "probe-results.json": "de9143c9cfe114b84e935fe55305eb0907341134695330516dea1d9fae5be34e",
+    "probe.mjs": "4625070efc9986150a640cc1f53542f153a3d5441719de0beafe9178fe7d2581",
+    "source-manifest.json": "6c70740118f9afbe4be2b107a601a5e0989abbd54c73305c64fa1bce941f590b"
+  }
+}

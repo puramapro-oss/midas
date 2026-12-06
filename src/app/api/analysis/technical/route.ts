@@ -1,9 +1,9 @@
 import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
-import { createServerClient } from '@supabase/ssr';
+import { createReadOnlyServerClient as createServerClient } from '@/lib/supabase/request-client';
 import { z } from 'zod';
 import { analyzeTechnical } from '@/lib/agents/technical-agent';
-import { fetchKlinesWithSource, MIN_CANDLES } from '@/lib/exchange/binance-public';
+import { fetchKlinesWithSource, MIN_CANDLES } from '@/lib/exchange/kraken-public';
 
 const bodySchema = z.object({
   pair: z.string().min(1).max(30),

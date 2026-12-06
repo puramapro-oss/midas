@@ -1,0 +1,246 @@
+diff --git a/src/app/subscribe/SubscribeClient.test.tsx b/src/app/subscribe/SubscribeClient.test.tsx
+deleted file mode 100644
+index 4e5b4a7..0000000
+--- a/src/app/subscribe/SubscribeClient.test.tsx
++++ /dev/null
+@@ -1,102 +0,0 @@
+-import { act } from 'react';
+-import { createRoot } from 'react-dom/client';
+-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+-
+-const mocks = vi.hoisted(() => ({ push: vi.fn() }));
+-
+-vi.mock('next/navigation', () => ({ useRouter: () => ({ push: mocks.push }) }));
+-vi.mock('@/lib/stripe/plans', () => ({
+-  PLANS: {
+-    pro: { name: 'Pro', price: { monthly: 39, yearly: 390 } },
+-    ultra: { name: 'Ultra', price: { monthly: 79, yearly: 790 } },
+-  },
+-}));
+-
+-import SubscribeClient from './SubscribeClient';
+-import SubscribePage from './page';
+-
+-let container: HTMLDivElement;
+-let root: ReturnType<typeof createRoot>;
+-
+-beforeEach(async () => {
+-  vi.clearAllMocks();
+-  vi.stubGlobal('fetch', vi.fn());
+-  vi.stubGlobal('crypto', { randomUUID: vi.fn(() => '0fca7502-bb33-4a30-a29f-c75148dbad1b') });
+-  container = document.createElement('div');
+-  document.body.appendChild(container);
+-  root = createRoot(container);
+-  await act(async () => root.render(<SubscribeClient plan="pro" period="monthly" />));
+-});
+-
+-afterEach(async () => {
+-  await act(async () => root.unmount());
+-  container.remove();
+-  vi.unstubAllGlobals();
+-});
+-
+-async function clickStart() {
+-  const button = container.querySelector('button');
+-  expect(button).not.toBeNull();
+-  await act(async () => button?.click());
+-  return button as HTMLButtonElement;
+-}
+-
+-describe('SubscribeClient checkout recovery', () => {
+-  it('recovers from an incomplete successful response and announces the error', async () => {
+-    vi.mocked(fetch).mockResolvedValue(new Response(JSON.stringify({}), {
+-      status: 200,
+-      headers: { 'Content-Type': 'application/json' },
+-    }));
+-
+-    const button = await clickStart();
+-
+-    expect(button.disabled).toBe(false);
+-    expect(container.querySelector('[role="alert"]')?.textContent).toContain('Réponse de paiement incomplète');
+-  });
+-
+-  it('keeps the same client attempt key for a safe retry after a network failure', async () => {
+-    vi.mocked(fetch)
+-      .mockRejectedValueOnce(new Error('network unavailable'))
+-      .mockRejectedValueOnce(new Error('network unavailable'));
+-
+-    await clickStart();
+-    await clickStart();
+-
+-    expect(fetch).toHaveBeenCalledTimes(2);
+-    const firstBody = JSON.parse(String(vi.mocked(fetch).mock.calls[0]?.[1]?.body));
+-    const secondBody = JSON.parse(String(vi.mocked(fetch).mock.calls[1]?.[1]?.body));
+-    expect(firstBody.idempotencyKey).toBe('0fca7502-bb33-4a30-a29f-c75148dbad1b');
+-    expect(secondBody.idempotencyKey).toBe(firstBody.idempotencyKey);
+-    expect(container.querySelector('[role="alert"]')).not.toBeNull();
+-  });
+-
+-  it('redirects an unauthenticated checkout request to login without leaving the button disabled', async () => {
+-    vi.mocked(fetch).mockResolvedValue(new Response(JSON.stringify({ error: 'Connexion requise' }), {
+-      status: 401,
+-      headers: { 'Content-Type': 'application/json' },
+-    }));
+-
+-    const button = await clickStart();
+-
+-    expect(mocks.push).toHaveBeenCalledWith('/login?next=/subscribe?plan=pro&period=monthly');
+-    expect(button.disabled).toBe(false);
+-  });
+-});
+-
+-describe('SubscribePage query validation', () => {
+-  it('falls back to the safe plan and period for untrusted query values', async () => {
+-    const page = await SubscribePage({
+-      searchParams: Promise.resolve({ plan: 'owner-secret', period: 'forever' }),
+-    });
+-
+-    expect(page.props).toMatchObject({ plan: 'pro', period: 'monthly' });
+-  });
+-
+-  it('accepts only the supported alternate values', async () => {
+-    const page = await SubscribePage({
+-      searchParams: Promise.resolve({ plan: 'ultra', period: 'yearly' }),
+-    });
+-
+-    expect(page.props).toMatchObject({ plan: 'ultra', period: 'yearly' });
+-  });
+-});
+diff --git a/src/app/subscribe/SubscribeClient.tsx b/src/app/subscribe/SubscribeClient.tsx
+index fb9c9e8..5cfaab6 100644
+--- a/src/app/subscribe/SubscribeClient.tsx
++++ b/src/app/subscribe/SubscribeClient.tsx
+@@ -4,6 +4,7 @@ import { useRef, useState } from 'react';
+ import { useRouter } from 'next/navigation';
+ import { Sparkles, Shield, Zap, ArrowRight } from 'lucide-react';
+ import { PLANS } from '@/lib/stripe/plans';
++import { useAuth } from '@/hooks/useAuth';
+ 
+ interface Props {
+   plan: 'pro' | 'ultra';
+@@ -14,20 +15,29 @@ export default function SubscribeClient({ plan, period }: Props) {
+   const router = useRouter();
+   const [loading, setLoading] = useState(false);
+   const [error, setError] = useState<string | null>(null);
+-  const checkoutAttemptRef = useRef<string | null>(null);
++  const checkoutAttemptRef = useRef<{ scope: string; key: string } | null>(null);
++  const { user, loading: authLoading } = useAuth();
+ 
+   const cfg = PLANS[plan];
+   const price = cfg.price[period];
+ 
+   async function handleStart() {
+-    checkoutAttemptRef.current ??= crypto.randomUUID();
++    if (authLoading) return;
++    if (!user) {
++      router.push(`/login?next=/subscribe?plan=${plan}&period=${period}`);
++      return;
++    }
++    const scope = `${user.id}:${plan}:${period}`;
++    if (checkoutAttemptRef.current?.scope !== scope) {
++      checkoutAttemptRef.current = { scope, key: crypto.randomUUID() };
++    }
+     setLoading(true);
+     setError(null);
+     try {
+       const res = await fetch('/api/stripe/checkout', {
+         method: 'POST',
+         headers: { 'Content-Type': 'application/json' },
+-        body: JSON.stringify({ plan, period, idempotencyKey: checkoutAttemptRef.current }),
++        body: JSON.stringify({ plan, period, idempotencyKey: checkoutAttemptRef.current.key }),
+       });
+       const data = await res.json();
+       if (!res.ok) {
+@@ -100,7 +110,7 @@ export default function SubscribeClient({ plan, period }: Props) {
+           <button
+             type="button"
+             onClick={handleStart}
+-            disabled={loading}
++            disabled={loading || authLoading}
+             className="w-full group rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 px-6 py-4 font-semibold text-[#0A0A0F] transition-all disabled:opacity-60 disabled:cursor-not-allowed shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2"
+           >
+             {loading ? (
+diff --git a/src/components/landing/Pricing.tsx b/src/components/landing/Pricing.tsx
+index 7181c49..59f7178 100644
+--- a/src/components/landing/Pricing.tsx
++++ b/src/components/landing/Pricing.tsx
+@@ -16,12 +16,12 @@ export function Pricing() {
+   const checkoutAttemptRef = useRef<{ scope: string; key: string } | null>(null)
+   const isInView = useInView(ref, { once: true, margin: '-80px' })
+   const router = useRouter()
+-  const { isAuthenticated, isSuperAdmin, plan: userPlan } = useAuth()
++  const { user, isAuthenticated, isSuperAdmin, plan: userPlan } = useAuth()
+ 
+   const isMaxPlan = isSuperAdmin || userPlan === 'ultra'
+ 
+   const handleCheckout = useCallback(async (planSlug: 'pro' | 'ultra') => {
+-    if (!isAuthenticated) {
++    if (!isAuthenticated || !user) {
+       router.push(`/register?plan=${planSlug}`)
+       return
+     }
+@@ -29,7 +29,7 @@ export function Pricing() {
+     if (isMaxPlan) return
+ 
+     const period = isYearly ? 'yearly' : 'monthly'
+-    const scope = `${planSlug}:${period}`
++    const scope = `${user.id}:${planSlug}:${period}`
+     if (checkoutAttemptRef.current?.scope !== scope) {
+       checkoutAttemptRef.current = { scope, key: crypto.randomUUID() }
+     }
+@@ -59,7 +59,7 @@ export function Pricing() {
+     } finally {
+       setLoadingPlan(null)
+     }
+-  }, [isAuthenticated, isMaxPlan, isYearly, router])
++  }, [isAuthenticated, isMaxPlan, isYearly, router, user])
+ 
+   const getCtaProps = (plan: Plan) => {
+     if (plan.slug === 'free') {
+diff --git a/src/components/shared/UpgradePrompt.tsx b/src/components/shared/UpgradePrompt.tsx
+index b784494..a24ac01 100644
+--- a/src/components/shared/UpgradePrompt.tsx
++++ b/src/components/shared/UpgradePrompt.tsx
+@@ -35,21 +35,28 @@ const planFeatures: Record<string, { label: string; price: string; features: { i
+ export default function UpgradePrompt({ requiredPlan, featureName }: UpgradePromptProps) {
+   const [loading, setLoading] = useState(false);
+   const [checkoutError, setCheckoutError] = useState<string | null>(null);
+-  const checkoutAttemptRef = useRef<string | null>(null);
+-  const { isSuperAdmin, plan: userPlan } = useAuth();
++  const checkoutAttemptRef = useRef<{ scope: string; key: string } | null>(null);
++  const { user, loading: authLoading, isSuperAdmin, plan: userPlan } = useAuth();
+   const planInfo = planFeatures[requiredPlan];
+   const isMaxPlan = isSuperAdmin || userPlan === 'ultra';
+ 
+   const handleCheckout = async () => {
+-    if (isMaxPlan) return;
+-    checkoutAttemptRef.current ??= crypto.randomUUID();
++    if (isMaxPlan || authLoading) return;
++    if (!user) {
++      setCheckoutError('Reconnecte-toi avant de démarrer la souscription.');
++      return;
++    }
++    const scope = `${user.id}:${requiredPlan}:monthly`;
++    if (checkoutAttemptRef.current?.scope !== scope) {
++      checkoutAttemptRef.current = { scope, key: crypto.randomUUID() };
++    }
+     setLoading(true);
+     setCheckoutError(null);
+     try {
+       const res = await fetch('/api/stripe/checkout', {
+         method: 'POST',
+         headers: { 'Content-Type': 'application/json' },
+-        body: JSON.stringify({ plan: requiredPlan, period: 'monthly', idempotencyKey: checkoutAttemptRef.current }),
++        body: JSON.stringify({ plan: requiredPlan, period: 'monthly', idempotencyKey: checkoutAttemptRef.current.key }),
+       });
+       const data = await res.json();
+       if (!res.ok) {
+@@ -112,7 +119,7 @@ export default function UpgradePrompt({ requiredPlan, featureName }: UpgradeProm
+       </div>
+       <button
+         type="button"
+-        disabled={loading}
++        disabled={loading || authLoading}
+         onClick={handleCheckout}
+         className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg bg-[var(--gold-primary)] text-[var(--bg-primary)] font-semibold text-sm hover:bg-[var(--gold-light)] transition-colors disabled:opacity-50"
+         data-testid="upgrade-button"

@@ -1,0 +1,37 @@
+{
+  "checked_at": "2026-10-26T22:18:06.360284+00:00",
+  "scope": "MT5_DEMO_EURUSD_READ_ONLY",
+  "provider_attempts": 3,
+  "trade_endpoint_calls": 0,
+  "real_account_requests": 0,
+  "writes": 0,
+  "retries": 0,
+  "broker_execution_verified": false,
+  "demo_execution_authorized": false,
+  "limits_scope": "existing conservative diagnostic limits, not demo authorization",
+  "market": {
+    "symbol": "EURUSD",
+    "quote_age_ms": 7544.442,
+    "min_volume": 0.01,
+    "min_notional_usd": 1117.51,
+    "spread_bps": 1.1633682194646133,
+    "limits": {
+      "max_order_notional": 100.0,
+      "max_data_age_ms": 5000.0,
+      "max_spread_bps": 25.0,
+      "max_slippage_bps": 20.0
+    },
+    "fresh": false,
+    "notional_within_limit": false,
+    "spread_within_limit": true,
+    "estimated_slippage_within_limit": true,
+    "market_orders_declared_supported": true,
+    "full_trading_mode_declared": true,
+    "sl_tp_declared_supported": true,
+    "minimum_stop_distance": 0.0,
+    "broker_execution_verified": false
+  },
+  "status": "BLOCKED_STALE_OR_INVALID_QUOTE",
+  "margin": "NOT_TESTED",
+  "reason": "staleness is demonstrated; market closure/subscription cause not inferred"
+}

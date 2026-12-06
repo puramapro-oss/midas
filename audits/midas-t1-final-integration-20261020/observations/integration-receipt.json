@@ -1,0 +1,69 @@
+{
+  "recordedAt": "2026-10-20T20:47:07.902537+00:00",
+  "authorization": "Parent T1 relays explicit new user mandate for local T04 integration and T05 fixes; no owner worktree changed; no deployment authorization implied.",
+  "t04_owner_release": "LOCKS last exact release17c26e9; 4b2cede receipt uses distinct explicit user authorization, not invented owner release",
+  "t05_owner_release": "4adf7c5 explicitly released2026-10-20T20:46:30Z in LOCKS",
+  "closure": "All T04 imports remain within src/lib/intelligence/world; no T02/T09 driver/branch imported",
+  "files": [
+    {
+      "path": "src/lib/intelligence/world/README.md",
+      "original_commit": "4b2cede4d7922a48d2068f28720a0e3db1aad37e",
+      "original_sha256": "c5259008c6d3d85be666dd995f20bc66811d2985c0d923652ccdd8ca88f9c8e3"
+    },
+    {
+      "path": "src/lib/intelligence/world/contracts.ts",
+      "original_commit": "4b2cede4d7922a48d2068f28720a0e3db1aad37e",
+      "original_sha256": "0f5360689fa8b52a179f58fa6c2336d998ae730b8a730289b9dc3deee84cb255"
+    },
+    {
+      "path": "src/lib/intelligence/world/osiris-boundary.test.ts",
+      "original_commit": "4b2cede4d7922a48d2068f28720a0e3db1aad37e",
+      "original_sha256": "95a387623248a2a63438cd672ad1d7989e55bc3b65b38dae9256953766a0d142"
+    },
+    {
+      "path": "src/lib/intelligence/world/osiris-boundary.ts",
+      "original_commit": "4b2cede4d7922a48d2068f28720a0e3db1aad37e",
+      "original_sha256": "138119363152de1e9e83679b30c8e232223ccccd8fa1caa58b0e1e471651a68e"
+    },
+    {
+      "path": "src/lib/intelligence/world/osiris-safety.ts",
+      "original_commit": "4b2cede4d7922a48d2068f28720a0e3db1aad37e",
+      "original_sha256": "d50d73b1416572e34836d72f045216d4e5979ca62aed55aaca70c08fc3f19d05"
+    },
+    {
+      "path": "src/lib/intelligence/world/world-contradictions.ts",
+      "original_commit": "4b2cede4d7922a48d2068f28720a0e3db1aad37e",
+      "original_sha256": "29f3794d08a91588bd02438f56bdf45954d7be2b28e780c7277e3ec1915ef065"
+    },
+    {
+      "path": "src/lib/intelligence/world/world-intelligence.test.ts",
+      "original_commit": "4b2cede4d7922a48d2068f28720a0e3db1aad37e",
+      "original_sha256": "253549510812ce34666219e03c1e6d78342627b2e24f61c44937aee6b0702537"
+    },
+    {
+      "path": "src/lib/intelligence/world/world-intelligence.ts",
+      "original_commit": "4b2cede4d7922a48d2068f28720a0e3db1aad37e",
+      "original_sha256": "9c4a9c64e239f9cc0ea8a6f2c84e7e52226fec41845825e43a4f2c1343b2d434"
+    },
+    {
+      "path": "src/lib/trading/strategy-research.ts",
+      "original_commit": "4adf7c5a793b8beabf133c75a3af14aca3222d5e",
+      "original_sha256": "b866a5e6a1b8c1b1170f26bebe979e3c86ce78c28c25b891249fb90426eab7f1"
+    },
+    {
+      "path": "src/lib/trading/strategy-research.test.ts",
+      "original_commit": "4adf7c5a793b8beabf133c75a3af14aca3222d5e",
+      "original_sha256": "de28b4425c6c8d82ddf4d5516e6da3fafb5221b09a050bc908827fdb441a45fb"
+    },
+    {
+      "path": "src/lib/trading/strategy-validation.ts",
+      "original_commit": "4adf7c5a793b8beabf133c75a3af14aca3222d5e",
+      "original_sha256": "e203a82e127f704bb482f9a4c8c0785f6a70ad5fee3bff3f63408889b418687c"
+    },
+    {
+      "path": "src/lib/trading/strategy-validation.test.ts",
+      "original_commit": "4adf7c5a793b8beabf133c75a3af14aca3222d5e",
+      "original_sha256": "0825508d16339992dfbc5cbfe86f0077951905f2cd779c12baeeaaa13e6773ab"
+    }
+  ]
+}

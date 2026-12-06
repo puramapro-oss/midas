@@ -1,18 +1,13 @@
 // =============================================================================
 // MIDAS — free-crypto-news Aggregator
 // Source: cryptocurrency.cv (agrégateur open source, 200+ sources). Sans clé.
-// Si l'endpoint est down → fallback automatique sur Reddit (déjà implémenté).
+// Une indisponibilité ne déclenche aucun relais ni changement de source.
 // =============================================================================
 
 import { cacheGetOrSet } from '@/lib/cache/upstash';
-import { getHotPosts } from '@/lib/data/reddit';
+import { readPublicJSON } from './read-transport.ts';
 
 const FCN_BASE = 'https://cryptocurrency.cv/api';
-const TIMEOUT_MS = 10000;
-// cryptocurrency.cv bloque les user-agents "bot" par défaut (curl, fetch sans UA) — nécessaire.
-const BROWSER_USER_AGENT =
-  'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36';
-
 export interface CryptoNewsItem {
   title: string;
   link: string;
@@ -30,20 +25,8 @@ interface FcnArticle {
 }
 
 async function fcnFetch<T>(path: string): Promise<T | null> {
-  const ctrl = new AbortController();
-  const t = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
-  try {
-    const res = await fetch(`${FCN_BASE}${path}`, {
-      headers: { Accept: 'application/json', 'User-Agent': BROWSER_USER_AGENT },
-      signal: ctrl.signal,
-    });
-    if (!res.ok) return null;
-    return (await res.json()) as T;
-  } catch {
-    return null;
-  } finally {
-    clearTimeout(t);
-  }
+  const result = await readPublicJSON(`${FCN_BASE}${path}`, { headers: { Accept: 'application/json' } });
+  return result.state === 'confirmed' ? result.body as T : null;
 }
 
 /**
@@ -53,13 +36,17 @@ async function fcnFetch<T>(path: string): Promise<T | null> {
  * servent uniquement de matiere premiere a l'analyse Claude en aval.
  */
 export async function fetchFreeCryptoNews(category?: string): Promise<CryptoNewsItem[]> {
-  const cacheKey = category ? `fcn:news:${category}` : 'fcn:news';
+  const cacheKey = category ? `fcn:source-v2:news:${category}` : 'fcn:source-v2:news';
   return cacheGetOrSet(
     cacheKey,
     async () => {
       const path = category ? `/news?category=${encodeURIComponent(category)}&limit=30` : '/news?limit=30';
       const data = await fcnFetch<{ articles?: FcnArticle[] }>(path);
-      if (data?.articles && data.articles.length > 0) {
+      if (Array.isArray(data?.articles) && data.articles.length > 0 && data.articles.length <= 30 &&
+          data.articles.every(a => a && typeof a.title === 'string' && a.title.trim() &&
+            typeof a.link === 'string' && /^https:\/\//.test(a.link) && typeof a.description === 'string' &&
+            typeof a.source === 'string' && a.source.trim() && typeof a.pubDate === 'string' &&
+            Number.isFinite(Date.parse(a.pubDate)) && Date.parse(a.pubDate) <= Date.now() + 5000)) {
         return data.articles.map((a) => ({
           title: a.title,
           link: a.link,
@@ -68,19 +55,7 @@ export async function fetchFreeCryptoNews(category?: string): Promise<CryptoNews
           publishedAt: a.pubDate,
         }));
       }
-      // Fallback : Reddit
-      try {
-        const posts = await getHotPosts('CryptoCurrency', 25);
-        return posts.map((p) => ({
-          title: p.title,
-          link: p.url,
-          description: '',
-          source: `r/${p.subreddit}`,
-          publishedAt: new Date(p.created_utc * 1000).toISOString(),
-        }));
-      } catch {
-        return [];
-      }
+      return [];
     },
     300,
   );

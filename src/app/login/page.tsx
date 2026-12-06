@@ -1,6 +1,7 @@
 'use client'
 
-import { useState, Suspense } from 'react'
+import { useEffect, useState, useSyncExternalStore, Suspense } from 'react'
+import type { AuthChangeEvent, Session } from '@supabase/supabase-js'
 import { useRouter, useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
@@ -8,16 +9,24 @@ import { Mail, Lock, Eye, EyeOff, Loader2 } from 'lucide-react'
 import { z } from 'zod/v4'
 import { toast } from 'sonner'
 import { useAuth } from '@/hooks/useAuth'
+import { createClient } from '@/lib/supabase/client'
+import { isLocalLogoutRequested, subscribeToLocalLogout } from '@/lib/supabase/logout'
 
 const loginSchema = z.object({
   email: z.email('Adresse email invalide'),
   password: z.string().min(6, 'Le mot de passe doit contenir au moins 6 caracteres'),
 })
 
+const subscribeToClient = () => () => {}
+const clientReady = () => true
+const serverReady = () => false
+
 function LoginContent() {
+  // SSR controls must stay disabled until React can retain their input events.
+  const ready = useSyncExternalStore(subscribeToClient, clientReady, serverReady)
   const router = useRouter()
   const searchParams = useSearchParams()
-  const { signIn, signInWithGoogle } = useAuth()
+  const { signIn, signInWithGoogle, user, session, loading: authLoading } = useAuth()
 
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -30,7 +39,39 @@ function LoginContent() {
   // Anti open-redirect : n'accepter qu'un chemin relatif interne (« /x », pas
   // « //evil.com » ni URL absolue).
   const rawNext = searchParams.get('next') ?? '/dashboard'
-  const nextUrl = rawNext.startsWith('/') && !rawNext.startsWith('//') ? rawNext : '/dashboard'
+  const nextUrl = rawNext.startsWith('/') && !rawNext.startsWith('//') && !/[\\\u0000-\u001f]/.test(rawNext) ? rawNext : '/dashboard'
+
+  const accessToken = session?.access_token
+  const userId = user?.id
+
+  // A cached user is not proof of a valid session. Verify without asking the
+  // shared SDK to clear a possibly newer session on a late session_not_found.
+  useEffect(() => {
+    if (authLoading || loading || !accessToken || !userId || isLocalLogoutRequested()) return
+    let current = true
+    const controller = new AbortController()
+    const cancel = () => { current = false; controller.abort() }
+    const { data: { subscription } } = createClient().auth.onAuthStateChange((event: AuthChangeEvent, nextSession: Session | null) => {
+      if (event === 'SIGNED_OUT' || nextSession?.access_token !== accessToken || nextSession?.user.id !== userId) cancel()
+    })
+    const unsubscribeLogout = subscribeToLocalLogout(cancel)
+
+    void fetch(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/auth/v1/user`, {
+      headers: {
+        apikey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+        Authorization: `Bearer ${accessToken}`,
+      },
+      credentials: 'omit', cache: 'no-store', redirect: 'error', signal: controller.signal,
+    }).then(async response => {
+      if (!response.ok) return
+      const verifiedUser = await response.json()
+      if (current && !isLocalLogoutRequested() && verifiedUser?.id === userId) router.replace(nextUrl)
+    }).catch(() => {
+      // Revoked, unavailable or aborted verification leaves the login form usable.
+    })
+
+    return () => { cancel(); subscription.unsubscribe(); unsubscribeLogout() }
+  }, [authLoading, accessToken, userId, loading, nextUrl, router])
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
@@ -142,7 +183,8 @@ function LoginContent() {
               </label>
               <div className="relative">
                 <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[var(--text-tertiary)]" />
-                <input
+                <input autoComplete="email" aria-label="votre@email.com"
+                  disabled={!ready}
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
@@ -163,7 +205,8 @@ function LoginContent() {
               </label>
               <div className="relative">
                 <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[var(--text-tertiary)]" />
-                <input
+                <input aria-label="Votre mot de passe"
+                  disabled={!ready}
                   type={showPassword ? 'text' : 'password'}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -175,6 +218,7 @@ function LoginContent() {
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
                   data-testid="toggle-password"
+                  disabled={!ready}
                   className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[var(--text-tertiary)] hover:text-[var(--text-secondary)] transition-colors"
                 >
                   {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -193,6 +237,7 @@ function LoginContent() {
                   checked={rememberMe}
                   onChange={(e) => setRememberMe(e.target.checked)}
                   data-testid="remember-me-checkbox"
+                  disabled={!ready}
                   className="w-4 h-4 rounded border-white/20 bg-white/[0.04] text-[#FFD700] focus:ring-[#FFD700]/30 focus:ring-offset-0 cursor-pointer accent-[#FFD700]"
                 />
                 <span className="text-xs text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] transition-colors select-none">
@@ -201,6 +246,7 @@ function LoginContent() {
               </label>
               <Link
                 href="/forgot-password"
+                prefetch={false}
                 data-testid="forgot-password-link"
                 className="text-xs text-[#FFD700]/70 hover:text-[#FFD700] transition-colors"
               >
@@ -211,7 +257,7 @@ function LoginContent() {
             {/* Submit */}
             <motion.button
               type="submit"
-              disabled={loading}
+              disabled={!ready || loading}
               whileTap={loading ? undefined : { scale: 0.97 }}
               whileHover={loading ? undefined : { scale: 1.02 }}
               transition={{ type: 'spring', stiffness: 400, damping: 17 }}
@@ -236,7 +282,7 @@ function LoginContent() {
           <motion.button
             type="button"
             onClick={handleGoogle}
-            disabled={googleLoading}
+            disabled={!ready || googleLoading}
             whileTap={googleLoading ? undefined : { scale: 0.97 }}
             whileHover={googleLoading ? undefined : { scale: 1.02 }}
             transition={{ type: 'spring', stiffness: 400, damping: 17 }}
@@ -261,6 +307,7 @@ function LoginContent() {
             Pas encore de compte ?{' '}
             <Link
               href="/register"
+              prefetch={false}
               data-testid="register-link"
               className="text-[#FFD700] hover:text-[#FFE44D] font-medium transition-colors"
             >

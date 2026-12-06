@@ -1,0 +1,13 @@
+# GitNexus — portée du lot T4-BT-626
+
+Contrôles avant modification des symboles, observés dans cette session : CLI existant, index `midas-t4-20261012`, sans réindexation. Racines temporaires préexistantes `GITNEXUS_HOME=/private/tmp/midas-t4-gitnexus-20261012/home`, `GITNEXUS_STORAGE_ROOT=/private/tmp/midas-t4-gitnexus-20261012/index`. Node24.21.0 existant et CLI `/Users/matissdornier/.npm/_npx/e46929201c1128dd/node_modules/gitnexus/dist/cli/index.js`.
+
+- `impact requestBacktest --repo midas-t4-20261012 --direction upstream --file src/lib/trading/backtest-client.ts --limit 30` : EXIT1, symbole absent de l'index. Risque UNKNOWN.
+- `impact POST --repo midas-t4-20261012 --direction upstream --file src/app/api/backtest/run/route.ts --limit 30` : EXIT0, aucun appelant résolu; index en retard d'un commit. Cela ne prouve pas un rayon nul. Risque UNKNOWN.
+- `query "backtest run history request" --repo midas-t4-20261012` : processus page Backtesting/Auth retrouvés, client récent non couvert.
+
+Résumé des observations, pas transcription brute reconstituée. Limite signalée avant édition. Lecture directe des blobs998 : `src/app/dashboard/backtesting/page.tsx` appelle `requestBacktest`, transmet son AbortSignal et possède déjà une échéance30s; route POST lit l'historique T5 puis appelle le moteur. La validation financière existante est conservée dans un helper privé, pas un second calcul. Nouveau helper de borne Retry-After et classe d'erreur dans les seuls fichiers attribués. Aucun type commun, React, calcul moteur ou T3/T7 édité.
+
+Détection des changements avant commit : voir `detect-changes.txt` et `detect-changes-meta.json` (produits après indexation ciblée). Leur résultat reste limité par la fraîcheur/couverture du graphe; contrôle Git explicite des trois sources et preuves en complément. Aucun graphe exhaustif certifié.
+
+Résultat précommit : EXIT0,21fichiers indexés,14symboles,8processus, risque **HIGH**. Avertissement utilisateur transmis avant commit. Flows annoncés : POST→GridStrategy/MeanReversionStrategy/MomentumStrategy/ScalpingStrategy/GetRedis/FetchCoinGeckoOhlc/PairToSymbol/ParseBinanceKlines. Le graphe cite aussi des champs de configuration à des positions anciennes; le diff Git montre ces champs inchangés. L'ancien chemin CoinGecko n'est pas une nouvelle dépendance du delta. Couverture client récent manquante : pas de certification exhaustive, tests22 ciblés et nouveau retest intégré nécessaires. Aucune réindexation/installation tentée; FTS indisponible signalé par le CLI. Seuls ces résultats et la documentation ont été ajoutés après cette détection, aucun nouveau changement de code.

@@ -1,0 +1,129 @@
+{
+  "prepared_at": "2026-10-20T18:49:48.488857+00:00",
+  "status": "BLOCKED_NOT_EXECUTED",
+  "candidate": "95347ef7ac4adf16f4b6f54d068584077798bd13",
+  "candidate_image_digest": null,
+  "candidate_image_built": false,
+  "approval_channel": ".coord/handoffs/FINAL16-20261012/T01/MIDAS-DEPLOYMENT-WINDOW-20261020/FROM-T1-POSTDEPLOY-DEPENDENCIES.md",
+  "new_ack_received": false,
+  "previous_ack_expired_at": "2026-10-20T17:06:00Z",
+  "services": [
+    "app",
+    "watchdog",
+    "live-worker",
+    "analysis-worker"
+  ],
+  "containers": [
+    "purama-midas",
+    "purama-midas-watchdog",
+    "purama-midas-live-worker",
+    "purama-midas-analysis-worker"
+  ],
+  "gates_before_apply": [
+    "Owner-confirmed capacity >=8589934592 bytes before build with runtime reserve maintained",
+    "No conflicting LOCKS/maintenance",
+    "Native PostgreSQL crash/concurrency qualification",
+    "Build exact source using secure existing config; freeze digest",
+    "Fresh encrypted backup and verified offsite recovery evidence",
+    "FINAL16 written UTC start/end, commit, digest, four services and migration",
+    "Record financial row hashes/guards/current token identity privately and other-container inventory"
+  ],
+  "migration": {
+    "path": "supabase/migrations/20261020190000_live_execution_identity_guards.sql",
+    "sha256": "539361fb69bd22ac81a8d91a59c3fe61661fda5beaf5ccd014c85e17277fadf1",
+    "transactional": true,
+    "financial_rows_modified_by_DDL": false,
+    "command_argv": [
+      "docker",
+      "exec",
+      "-i",
+      "purama-midas-supabase-db-production",
+      "psql",
+      "-X",
+      "-U",
+      "supabase_admin",
+      "-d",
+      "postgres",
+      "--single-transaction",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "--file=-"
+    ],
+    "stdin_from_approved_release": "/opt/purama/apps/midas/releases/95347ef7ac4adf16f4b6f54d068584077798bd13/source/supabase/migrations/20261020190000_live_execution_identity_guards.sql",
+    "executed": false
+  },
+  "forbidden": [
+    "Real/demo orders",
+    "Consent approval",
+    "Key rotation",
+    "Risk/stop changes",
+    "Other applications/staging/DNS/Vercel",
+    "Volume/backup/data deletion"
+  ],
+  "deploy": {
+    "target": "95347ef7ac4adf16f4b6f54d068584077798bd13",
+    "environment": {
+      "MIDAS_DEPLOY_ROOT": "/opt/purama/apps/midas/releases/95347ef7ac4adf16f4b6f54d068584077798bd13",
+      "MIDAS_IMAGE_TAG": "95347ef7ac4adf16f4b6f54d068584077798bd13",
+      "LIVE_TRADING_ENABLED": "false"
+    },
+    "argv": [
+      "docker",
+      "compose",
+      "--project-name",
+      "purama-midas",
+      "--env-file",
+      "/opt/purama/apps/midas/runtime/.env",
+      "-f",
+      "/opt/purama/apps/midas/releases/95347ef7ac4adf16f4b6f54d068584077798bd13/source/deploy/ovh/compose.yaml",
+      "up",
+      "-d",
+      "--no-build",
+      "--no-deps",
+      "app",
+      "watchdog",
+      "live-worker",
+      "analysis-worker"
+    ],
+    "executed": false
+  },
+  "rollback": {
+    "target": "f630067fcbf7a4e51aa8a111da992094e26216e5",
+    "environment": {
+      "MIDAS_DEPLOY_ROOT": "/opt/purama/apps/midas/releases/f630067fcbf7a4e51aa8a111da992094e26216e5",
+      "MIDAS_IMAGE_TAG": "f630067fcbf7a4e51aa8a111da992094e26216e5",
+      "LIVE_TRADING_ENABLED": "false"
+    },
+    "argv": [
+      "docker",
+      "compose",
+      "--project-name",
+      "purama-midas",
+      "--env-file",
+      "/opt/purama/apps/midas/runtime/.env",
+      "-f",
+      "/opt/purama/apps/midas/releases/f630067fcbf7a4e51aa8a111da992094e26216e5/source/deploy/ovh/compose.yaml",
+      "up",
+      "-d",
+      "--no-build",
+      "--no-deps",
+      "app",
+      "watchdog",
+      "live-worker",
+      "analysis-worker"
+    ],
+    "executed": false,
+    "image_digest": "sha256:a348a758059fd5825c6bc58ca87981372a515cd29b74afb04ceb710f0c1ca91f",
+    "keep_restrictive_migrations": true,
+    "keep_current_vault_and_protections": true,
+    "restore_financial_dump": false,
+    "prepared_configuration_verified": true
+  },
+  "postchecks": [
+    "Four targets healthy/exact image; other containers unchanged",
+    "HTTPS/TLS/login/status, REST/RPC, safe MetaApi reads",
+    "LIVE=false/D2=A/NIYAMA=DENIED/global halt and individual baseline unchanged",
+    "Pending consents and financial data unchanged, zero orders",
+    "Semantic watchdog/latency/alerts, anomalies/unknown counts, logs, bounded stability"
+  ]
+}

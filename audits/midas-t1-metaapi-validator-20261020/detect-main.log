@@ -1,0 +1,36 @@
+LISTING CAPPED: the changed-symbol list was capped, so it does not name every changed symbol. The counts and risk level still cover all of them.
+
+Changes: 2197 files, 10577 symbols
+Affected processes: 435
+Risk level: critical
+
+Changed symbols:
+  Section This is NOT the Next.js you know → AGENTS.md
+  Section AUDIT M5 — CHEF MIDAS — CERTIFICATION FINALE → AUDIT-M5-FINAL.md
+  Section 1. CERTIFICATION — GATES RÉELS (preuves) → AUDIT-M5-FINAL.md
+  Section 2.1 — Bug bloquant build (CRITIQUE, root cause unique) → AUDIT-M5-FINAL.md
+  Section 2.2 — Erreurs tests mocks (mineur, non bloquant métier) → AUDIT-M5-FINAL.md
+  Section 2.3 — Flake mobile (mineur) → AUDIT-M5-FINAL.md
+  Section 2.4 — Lint mineur → AUDIT-M5-FINAL.md
+  Section 2.5 — Script npm cassé (infra, pas un bug de test) → AUDIT-M5-FINAL.md
+  Section 2.6 — Risque CI transversal (CRITIQUE, bloque tout le repo sur GitHub) → AUDIT-M5-FINAL.md
+  Section 2. CARTOGRAPHIE PAR DOMAINE → AUDIT-M5-FINAL.md
+  Section Trading core + 6 agents → AUDIT-M5-FINAL.md
+  Section Binance / FundedNext / MetaApi → AUDIT-M5-FINAL.md
+  Section Sécurité / Auth / Supabase / RLS → AUDIT-M5-FINAL.md
+  Section Risk / Idempotence / Reconciliation → AUDIT-M5-FINAL.md
+  Section UI / Mobile / Observabilité / 24-7 / PURAMA → AUDIT-M5-FINAL.md
+... and 10562 more
+
+Affected execution flows:
+  • POST → BrokerReadError (9 steps) — changed: hash, POST, connect, validateCredentials, readAccount, request, BrokerReadError, confirmedBody, cancelAuthorizedLiveIntent
+  • POST → BrokerValidationError (8 steps) — changed: hash, POST, BrokerValidationError, connect, validateCredentials, readAccount, assertMtAccount, cancelAuthorizedLiveIntent
+  • POST → ReadJSON (8 steps) — changed: hash, POST, connect, validateCredentials, readAccount, request, readJSON, cancelAuthorizedLiveIntent
+  • GET → LastValue (7 steps) — changed: hash, hash, hash, analyzeTechnical
+  • GET → SecondToLast (7 steps) — changed: hash, hash, hash, analyzeTechnical
+  • POST → ProviderReadError (6 steps) — changed: hash, hash, analyzeOnChain, ProviderReadError, getTVL, fetchDeFiLlama
+  • POST → GetKey (6 steps) — changed: hash, analyzeOnChain, load, fetchEthPrice, esFetch
+  • GET → CandleObservation (6 steps) — changed: hash, hash, hash, candleObservation, analyzeTechnical
+  • GET → ExtractPrices (6 steps) — changed: hash, hash, hash, analyzeTechnical
+  • GET → Numeric (6 steps) — changed: hash, hash, hash, hash, hash
+... and 425 more

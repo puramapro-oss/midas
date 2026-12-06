@@ -99,16 +99,6 @@ function RegisterContent() {
         // storage unavailable
       }
 
-      for (const docType of ['cgu', 'cgv', 'confidentialite'] as const) {
-        fetch('/api/legal/accept', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ docType }),
-        }).catch(() => {
-          // best-effort : la creation de compte ne doit jamais echouer a cause de ca
-        })
-      }
-
       toast.success('Compte cree avec succes !')
       router.push('/onboarding')
     } catch {
@@ -133,7 +123,7 @@ function RegisterContent() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 py-8 bg-[var(--bg-primary)] bg-midas-gradient bg-grid relative overflow-hidden">
+    <main id="contenu-principal" tabIndex={-1} className="min-h-screen flex items-center justify-center px-4 py-8 bg-[var(--bg-primary)] bg-midas-gradient bg-grid relative overflow-hidden">
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[400px] rounded-full bg-[#FFD700]/[0.04] blur-[120px] pointer-events-none" />
 
       <motion.div
@@ -162,7 +152,7 @@ function RegisterContent() {
               <motion.p
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                className="text-xs text-[#FFD700]/80 mt-1"
+                className="text-xs text-[#FFD700]/80 mt-1 break-all"
               >
                 Code de parrainage : {referralCode}
               </motion.p>
@@ -173,7 +163,8 @@ function RegisterContent() {
             <motion.div
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
-              className="mb-4 p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm text-center"
+              role="alert"
+              className="mb-4 p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm text-center break-words"
               data-testid="register-error"
             >
               {errors.form}
@@ -207,6 +198,7 @@ function RegisterContent() {
             Deja un compte ?{' '}
             <Link
               href="/login"
+              prefetch={false}
               data-testid="login-link"
               className="text-[#FFD700] hover:text-[#FFE44D] font-medium transition-colors"
             >
@@ -215,7 +207,7 @@ function RegisterContent() {
           </p>
         </div>
       </motion.div>
-    </div>
+    </main>
   )
 }
 

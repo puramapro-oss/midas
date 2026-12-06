@@ -1,182 +1,93 @@
-// =============================================================================
-// MIDAS — Weekly Report PDF
-// Brief MIDAS-BRIEF-ULTIMATE.md : "Rapport PDF hebdo" (plan Ultra)
-// Génère un PDF récapitulant : trades de la semaine, win rate, P&L, top signaux,
-// régime marché, recommandations IA. Envoyé par Resend.
-// =============================================================================
-
-import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
+import { PDFDocument, StandardFonts, rgb, type PDFFont } from 'pdf-lib';
+import { buildRecordedReport, recordedPeriod, selectRecordedPeriod } from '../trading/recorded-report.ts';
+import type { RecordedTrade } from '../trading/recorded-performance.ts';
 
 export interface WeeklyReportData {
   user_email: string;
   user_name: string;
   period_start: string;
   period_end: string;
-  total_trades: number;
-  winning_trades: number;
-  losing_trades: number;
-  win_rate_pct: number;
-  total_pnl_eur: number;
-  best_trade: { pair: string; pnl: number } | null;
-  worst_trade: { pair: string; pnl: number } | null;
-  top_pairs: Array<{ pair: string; trades: number; pnl: number }>;
-  market_regime: string;
-  fear_greed_avg: number;
-  ai_summary: string;
+  asOf: number;
+  trades: RecordedTrade[];
 }
 
-export async function generateWeeklyReportPdf(data: WeeklyReportData): Promise<Uint8Array> {
-  const pdf = await PDFDocument.create();
-  const font = await pdf.embedFont(StandardFonts.Helvetica);
-  const fontBold = await pdf.embedFont(StandardFonts.HelveticaBold);
-
-  const PAGE_WIDTH = 595.28;
-  const PAGE_HEIGHT = 841.89;
-  const page = pdf.addPage([PAGE_WIDTH, PAGE_HEIGHT]);
-  const margin = 50;
-  let y = PAGE_HEIGHT - margin;
-
-  const gold = rgb(0.96, 0.62, 0.04);
-  const dark = rgb(0.07, 0.07, 0.1);
-  const grey = rgb(0.4, 0.4, 0.45);
-  const black = rgb(0, 0, 0);
-  const green = rgb(0.13, 0.7, 0.4);
-  const red = rgb(0.85, 0.2, 0.2);
-
-  // --- Header bar ---
-  page.drawRectangle({
-    x: 0,
-    y: PAGE_HEIGHT - 80,
-    width: PAGE_WIDTH,
-    height: 80,
-    color: dark,
-  });
-  page.drawText('MIDAS', { x: margin, y: PAGE_HEIGHT - 40, size: 26, font: fontBold, color: gold });
-  page.drawText('Rapport hebdomadaire', {
-    x: margin,
-    y: PAGE_HEIGHT - 60,
-    size: 12,
-    font,
-    color: rgb(1, 1, 1),
-  });
-  page.drawText(`${data.period_start} → ${data.period_end}`, {
-    x: PAGE_WIDTH - margin - 200,
-    y: PAGE_HEIGHT - 50,
-    size: 10,
-    font,
-    color: rgb(0.8, 0.8, 0.8),
-  });
-
-  y = PAGE_HEIGHT - 110;
-
-  // --- User ---
-  page.drawText(`Pour : ${data.user_name}`, { x: margin, y, size: 12, font: fontBold, color: black });
-  y -= 16;
-  page.drawText(data.user_email, { x: margin, y, size: 10, font, color: grey });
-  y -= 30;
-
-  // --- KPIs ---
-  page.drawText('Performance', { x: margin, y, size: 14, font: fontBold, color: dark });
-  y -= 20;
-  const kpis: Array<[string, string, ReturnType<typeof rgb>]> = [
-    ['Trades exécutés', String(data.total_trades), black],
-    ['Trades gagnants', String(data.winning_trades), green],
-    ['Trades perdants', String(data.losing_trades), red],
-    ['Win rate', `${data.win_rate_pct.toFixed(1)}%`, data.win_rate_pct >= 50 ? green : red],
-    ['P&L total', `${data.total_pnl_eur >= 0 ? '+' : ''}${data.total_pnl_eur.toFixed(2)} €`, data.total_pnl_eur >= 0 ? green : red],
-  ];
-  for (const [label, value, color] of kpis) {
-    page.drawText(label, { x: margin + 10, y, size: 11, font, color: grey });
-    page.drawText(value, { x: margin + 200, y, size: 11, font: fontBold, color });
-    y -= 16;
-  }
-  y -= 14;
-
-  // --- Best / Worst ---
-  if (data.best_trade) {
-    page.drawText(`Meilleur trade : ${data.best_trade.pair} (+${data.best_trade.pnl.toFixed(2)} €)`, {
-      x: margin,
-      y,
-      size: 11,
-      font,
-      color: green,
-    });
-    y -= 16;
-  }
-  if (data.worst_trade) {
-    page.drawText(`Pire trade : ${data.worst_trade.pair} (${data.worst_trade.pnl.toFixed(2)} €)`, {
-      x: margin,
-      y,
-      size: 11,
-      font,
-      color: red,
-    });
-    y -= 24;
-  }
-
-  // --- Top pairs ---
-  if (data.top_pairs.length > 0) {
-    page.drawText('Top paires', { x: margin, y, size: 14, font: fontBold, color: dark });
-    y -= 18;
-    for (const p of data.top_pairs.slice(0, 5)) {
-      page.drawText(`${p.pair} — ${p.trades} trades`, { x: margin + 10, y, size: 10, font, color: black });
-      page.drawText(
-        `${p.pnl >= 0 ? '+' : ''}${p.pnl.toFixed(2)} €`,
-        { x: margin + 250, y, size: 10, font: fontBold, color: p.pnl >= 0 ? green : red },
-      );
-      y -= 14;
-    }
-    y -= 14;
-  }
-
-  // --- Market context ---
-  page.drawText('Contexte marché', { x: margin, y, size: 14, font: fontBold, color: dark });
-  y -= 18;
-  page.drawText(`Régime : ${data.market_regime}`, { x: margin + 10, y, size: 11, font, color: black });
-  y -= 14;
-  page.drawText(`Fear & Greed moyen : ${data.fear_greed_avg.toFixed(0)}/100`, {
-    x: margin + 10,
-    y,
-    size: 11,
-    font,
-    color: black,
-  });
-  y -= 24;
-
-  // --- AI summary ---
-  page.drawText('Synthèse IA', { x: margin, y, size: 14, font: fontBold, color: dark });
-  y -= 18;
-  // Wrap simple à 80 caractères
-  const lines = wrapText(data.ai_summary, 90);
-  for (const line of lines.slice(0, 12)) {
-    page.drawText(line, { x: margin + 10, y, size: 10, font, color: black });
-    y -= 13;
-  }
-
-  // --- Footer ---
-  page.drawText('MIDAS — L\'IA de trading la plus puissante. midas.purama.dev', {
-    x: margin,
-    y: 30,
-    size: 8,
-    font,
-    color: grey,
-  });
-
-  return await pdf.save();
+/** Helvetica has finite character coverage. Unsupported codepoints are preserved
+ * as readable Unicode escapes instead of dropping or replacing user text. */
+function printable(text: string, font: PDFFont) {
+  return Array.from(text).map(char => {
+    if (char === '\n') return char;
+    if (/[\u0000-\u001f\u007f]/.test(char)) return `\\u{${char.codePointAt(0)!.toString(16)}}`;
+    try { font.encodeText(char); return char; }
+    catch { return `\\u{${char.codePointAt(0)!.toString(16)}}`; }
+  }).join('');
 }
-
-function wrapText(text: string, maxChars: number): string[] {
-  const words = text.split(/\s+/);
+function wrapText(text: string, font: PDFFont, size: number, width: number): string[] {
   const lines: string[] = [];
-  let current = '';
-  for (const w of words) {
-    if ((current + ' ' + w).trim().length > maxChars) {
-      if (current) lines.push(current);
-      current = w;
-    } else {
-      current = current ? `${current} ${w}` : w;
+  for (const paragraph of printable(text, font).split('\n')) {
+    let line = '';
+    for (const token of paragraph.match(/\S+\s*/g) ?? []) {
+      if (line && font.widthOfTextAtSize(line + token.trimEnd(), size) > width) {
+        lines.push(line.trimEnd()); line = '';
+      }
+      // Split only a token which cannot fit on a whole line (long names/URLs).
+      for (const char of token) {
+        if (line && font.widthOfTextAtSize(line + char, size) > width) {
+          lines.push(line.trimEnd()); line = '';
+        }
+        if (line || char.trim()) line += char;
+      }
     }
+    lines.push(line.trimEnd());
   }
-  if (current) lines.push(current);
   return lines;
+}
+export async function generateWeeklyReportPdf(data: WeeklyReportData): Promise<Uint8Array> {
+  const period = recordedPeriod(new URLSearchParams({ from: data.period_start, to: data.period_end }), data.asOf);
+  const report = buildRecordedReport(selectRecordedPeriod(data.trades, period), data.asOf);
+  const pdf = await PDFDocument.create();
+  pdf.setTitle('MIDAS - Rapport paper réalisé');
+  const font = await pdf.embedFont(StandardFonts.Helvetica), bold = await pdf.embedFont(StandardFonts.HelveticaBold);
+  const width = 595.28, height = 841.89, margin = 48;
+  let page = pdf.addPage([width, height]), y = height - margin;
+  const line = (text: string, size = 11, strong = false) => {
+    const face = strong ? bold : font;
+    // A heading must keep at least two body lines with it.
+    if (strong && size === 15 && y < 64 + size + 6 + 2 * 17) {
+      page = pdf.addPage([width, height]); y = height - margin;
+    }
+    for (const part of wrapText(text, face, size, width - 2 * margin)) {
+      if (y < 64) { page = pdf.addPage([width, height]); y = height - margin; }
+      page.drawText(part, { x: margin, y, size, font: face, color: rgb(0.12, 0.15, 0.2) });
+      y -= size + 6;
+    }
+  };
+  const money = (value: number) => `${value.toFixed(2)} USDT`;
+  const s = report.summary;
+  line('MIDAS', 26, true);
+  line('Rapport hebdomadaire - positions paper clôturées', 15, true);
+  line(`Pour : ${data.user_name}`); line(data.user_email);
+  line(`Début inclus : ${period.startInclusive}`);
+  line(`Fin exclue : ${period.endExclusive}`);
+  line(`Lecture : ${report.generatedAt} (UTC)`); line('');
+  line('Performance réalisée', 15, true);
+  line(`Positions clôturées : ${s.closedTrades}`);
+  line(`Gagnantes : ${s.winningTrades} | Perdantes : ${s.losingTrades} | Équilibre : ${s.breakevenTrades}`);
+  line(`Taux de réussite : ${s.winRate === null ? 'Indéfini (aucune clôture)' : s.winRate.toFixed(2) + ' %'}`);
+  line(`P&L brut : ${money(s.grossPnl)}`);
+  line(`Frais enregistrés : ${money(s.totalFees)}`);
+  line(`P&L net : ${money(s.netPnl)}`, 13, true);
+  line(`Drawdown réalisé en montant : ${money(s.maxDrawdown)}`);
+  line(`Profit factor : ${s.profitFactor === null ? 'Indéfini (aucune perte)' : s.profitFactor.toFixed(4)}`);
+  line(''); line('Toutes les paires clôturées', 15, true);
+  if (!report.pairBreakdown.length) line('Aucune position clôturée dans cette période.');
+  for (const pair of report.pairBreakdown) line(`${pair.pair} | ${pair.trades} positions | Net : ${money(pair.pnl)}`);
+  line(''); line('Périmètre et limites', 15, true);
+  line('Devise : USDT, sans conversion EUR ou USD. P&L net réalisé après frais enregistrés. Les positions ouvertes et leur P&L latent sont exclus.');
+  line('Lecture paginée contrôlée, au plus 10000 positions du compte ; absence de snapshot transactionnel atomique. Une mutation de même cardinalité antérieure à la borne peut ne pas être détectée.');
+  line('Drawdown calculé sur les clôtures regroupées par instant, sans capital de référence ni valorisation des positions ouvertes. Aucun ratio annualisé dérivé de cet historique réalisé.');
+  line('Les chiffres décrivent un historique paper. Ils ne garantissent aucun rendement futur et ne constituent pas une validation scientifique globale. Aucun diagnostic IA ou effet du SHIELD n’est déduit de ces chiffres.');
+  line('Les caractères hors police sont conservés sous forme \\u{codepoint}. Les lignes longues sont repliées et toutes les pages sont conservées.');
+  const pages = pdf.getPages();
+  pages.forEach((p, i) => p.drawText(`MIDAS | USDT | ${i + 1}/${pages.length}`, { x: margin, y: 30, size: 8, font }));
+  return pdf.save();
 }

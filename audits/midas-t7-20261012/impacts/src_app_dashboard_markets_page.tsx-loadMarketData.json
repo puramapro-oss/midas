@@ -1,0 +1,11 @@
+{
+  "error": "Target 'loadMarketData' not found",
+  "target": {
+    "name": "loadMarketData"
+  },
+  "direction": "upstream",
+  "impactedCount": null,
+  "risk": "UNKNOWN"
+}
+
+  GitNexus Impact (1.6.12)

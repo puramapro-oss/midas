@@ -1,0 +1,87 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.11 [39m[90m/Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025[39m
+
+ [31m❯[39m src/components/layout/NotificationBell.security.test.tsx [2m([22m[2m8 tests[22m[2m | [22m[31m6 failed[39m[2m)[22m[32m 60[2mms[22m[39m
+[31m   [31m×[31m [data-testid="notification-mark-all"] preserves unread state and reports http failure[39m[32m 30[2mms[22m[39m
+[31m   [31m×[31m [data-testid="notification-mark-all"] preserves unread state and reports network failure[39m[32m 8[2mms[22m[39m
+[31m   [31m×[31m [data-testid="notification-mark-all"] preserves unread state and reports unconfirmed failure[39m[32m 5[2mms[22m[39m
+[31m   [31m×[31m [aria-label="Marquer lu"] preserves unread state and reports http failure[39m[32m 4[2mms[22m[39m
+[31m   [31m×[31m [aria-label="Marquer lu"] preserves unread state and reports network failure[39m[32m 3[2mms[22m[39m
+[31m   [31m×[31m [aria-label="Marquer lu"] preserves unread state and reports unconfirmed failure[39m[32m 3[2mms[22m[39m
+   [32m✓[39m renders external notification title and body as text, never HTML[32m 4[2mms[22m[39m
+   [32m✓[39m changes unread state only after server confirmation[32m 3[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 6 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m src/components/layout/NotificationBell.security.test.tsx[2m > [22m[data-testid="notification-mark-all"] preserves unread state and reports http failure
+[41m[1m FAIL [22m[49m src/components/layout/NotificationBell.security.test.tsx[2m > [22m[data-testid="notification-mark-all"] preserves unread state and reports unconfirmed failure
+[41m[1m FAIL [22m[49m src/components/layout/NotificationBell.security.test.tsx[2m > [22m[aria-label="Marquer lu"] preserves unread state and reports http failure
+[41m[1m FAIL [22m[49m src/components/layout/NotificationBell.security.test.tsx[2m > [22m[aria-label="Marquer lu"] preserves unread state and reports unconfirmed failure
+[31m[1mAssertionError[22m: expected undefined to be '1' // Object.is equality[39m
+
+[32m- Expected:[39m
+"1"
+
+[31m+ Received:[39m
+undefined
+
+[36m [2m❯[22m src/components/layout/NotificationBell.security.test.tsx:[2m23:90[22m[39m
+    [90m 21|[39m       else vi.mocked(fetch).mockResolvedValueOnce(new Response(JSON.st…
+    [90m 22|[39m       await act(async () => container.querySelector<HTMLButtonElement>…
+    [90m 23|[39m       expect(container.querySelector('[data-testid="notification-badge…
+    [90m   |[39m                                                                                          [31m^[39m
+    [90m 24|[39m       [34mexpect[39m(container[33m.[39m[34mquerySelector[39m([32m'[role="alert"]'[39m))[33m.[39mnot[33m.[39m[34mtoBeNull[39m()[33m;[39m
+    [90m 25|[39m       expect(container.textContent).not.toContain('SYNTHETIC_PRIVATE_D…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/components/layout/NotificationBell.security.test.tsx[2m > [22m[data-testid="notification-mark-all"] preserves unread state and reports network failure
+[41m[1m FAIL [22m[49m src/components/layout/NotificationBell.security.test.tsx[2m > [22m[aria-label="Marquer lu"] preserves unread state and reports network failure
+[31m[1mAssertionError[22m: expected null not to be null[39m
+[36m [2m❯[22m src/components/layout/NotificationBell.security.test.tsx:[2m24:61[22m[39m
+    [90m 22|[39m       await act(async () => container.querySelector<HTMLButtonElement>…
+    [90m 23|[39m       expect(container.querySelector('[data-testid="notification-badge…
+    [90m 24|[39m       [34mexpect[39m(container[33m.[39m[34mquerySelector[39m([32m'[role="alert"]'[39m))[33m.[39mnot[33m.[39m[34mtoBeNull[39m()[33m;[39m
+    [90m   |[39m                                                             [31m^[39m
+    [90m 25|[39m       expect(container.textContent).not.toContain('SYNTHETIC_PRIVATE_D…
+    [90m 26|[39m       expect(container.querySelector<HTMLButtonElement>('[data-testid=…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Unhandled Errors [49m[22m[31m⎯⎯⎯⎯⎯⎯[39m
+[31m[1m
+Vitest caught 1 unhandled error during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.[22m[39m
+
+[31m⎯⎯⎯⎯[39m[1m[41m Unhandled Rejection [49m[22m[31m⎯⎯⎯⎯⎯[39m
+[31m[1mError[22m: SYNTHETIC_PRIVATE_DETAIL[39m
+[36m [2m❯[22m src/components/layout/NotificationBell.security.test.tsx:[2m20:70[22m[39m
+    [90m 18|[39m   [35mfor[39m ([35mconst[39m mode [35mof[39m [[32m'http'[39m[33m,[39m [32m'network'[39m[33m,[39m [32m'unconfirmed'[39m]) {
+    [90m 19|[39m     it(`${selector} preserves unread state and reports ${mode} failure…
+    [90m 20|[39m       if (mode === 'network') vi.mocked(fetch).mockRejectedValueOnce(n…
+    [90m   |[39m                                                                      [31m^[39m
+    [90m 21|[39m       else vi.mocked(fetch).mockResolvedValueOnce(new Response(JSON.st…
+    [90m 22|[39m       await act(async () => container.querySelector<HTMLButtonElement>…
+[90m [2m❯[22m node_modules/@vitest/runner/dist/chunk-artifact.js:[2m302:11[22m[39m
+[90m [2m❯[22m node_modules/@vitest/runner/dist/chunk-artifact.js:[2m1903:26[22m[39m
+[90m [2m❯[22m node_modules/@vitest/runner/dist/chunk-artifact.js:[2m2326:20[22m[39m
+[90m [2m❯[22m runWithCancel node_modules/@vitest/runner/dist/chunk-artifact.js:[2m2323:10[22m[39m
+[90m [2m❯[22m node_modules/@vitest/runner/dist/chunk-artifact.js:[2m2305:20[22m[39m
+[90m [2m❯[22m runWithTimeout node_modules/@vitest/runner/dist/chunk-artifact.js:[2m2272:10[22m[39m
+[90m [2m❯[22m node_modules/@vitest/runner/dist/chunk-artifact.js:[2m2956:64[22m[39m
+
+[31mThis error originated in "[1msrc/components/layout/NotificationBell.security.test.tsx[22m" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.[39m
+[31mThe latest test that might've caused the error is "[1m[data-testid="notification-mark-all"] preserves unread state and reports network failure[22m". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.[39m
+[31m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m6 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[90m (8)[39m
+[2m     Errors [22m [1m[31m1 error[39m[22m
+[2m   Start at [22m 10:46:17
+[2m   Duration [22m 913ms[2m (transform 27ms, setup 0ms, import 209ms, tests 60ms, environment 530ms)[22m

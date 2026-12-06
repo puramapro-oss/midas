@@ -46,7 +46,7 @@ async function run(request: NextRequest) {
     .eq('status', 'scheduled')
     .lte('scheduled_for', now)
     .limit(100);
-  if (rErr) return NextResponse.json({ error: rErr.message }, { status: 500 });
+  if (rErr) return NextResponse.json({ error: 'DELETION_STORAGE_UNAVAILABLE' }, { status: 503 });
 
   const list = (requests ?? []) as DeletionRow[];
   if (list.length === 0) {
@@ -56,26 +56,45 @@ async function run(request: NextRequest) {
   const results: Array<{ id: string; user_id: string; ok: boolean; error?: string }> = [];
 
   for (const req of list) {
-    await service.from('account_deletion_requests').update({ status: 'executing' }).eq('id', req.id);
+    // Claim atomique (C5-ASYNC-RESILIENCE) : guard .eq('status','scheduled') + verif ligne
+    // affectee - sans ca, 2 invocations concurrentes de ce cron reclament TOUTES DEUX la meme
+    // ligne et appellent deleteUser() 2x sur une action RGPD irreversible.
+    const { data: claimed, error: claimErr } = await service
+      .from('account_deletion_requests')
+      .update({ status: 'executing' })
+      .eq('id', req.id)
+      .eq('user_id', req.user_id)
+      .eq('status', 'scheduled')
+      // A new grace period may have been scheduled after the due-list read.
+      .eq('scheduled_for', req.scheduled_for)
+      .select('id')
+      .maybeSingle();
+    if (claimErr) {
+      results.push({ id: req.id, user_id: req.user_id, ok: false, error: 'DELETION_CLAIM_FAILED' });
+      continue;
+    }
+    if (!claimed) {
+      continue;
+    }
 
     try {
       const { error: authErr } = await auth.auth.admin.deleteUser(req.user_id);
       if (authErr) throw authErr;
 
-      await service
+      const { error: completionError } = await service
         .from('account_deletion_requests')
         .update({ status: 'completed', completed_at: new Date().toISOString() })
         .eq('id', req.id);
+      if (completionError) throw new Error('DELETION_COMPLETION_UNCONFIRMED');
 
       results.push({ id: req.id, user_id: req.user_id, ok: true });
-    } catch (err) {
-      const message = err instanceof Error ? err.message : String(err);
-      results.push({ id: req.id, user_id: req.user_id, ok: false, error: message });
+    } catch {
+      results.push({ id: req.id, user_id: req.user_id, ok: false, error: 'DELETION_UNCONFIRMED' });
     }
   }
 
   return NextResponse.json({
-    ok: true,
+    ok: results.every(result => result.ok),
     processed: results.length,
     succeeded: results.filter((r) => r.ok).length,
     failed: results.filter((r) => !r.ok).length,

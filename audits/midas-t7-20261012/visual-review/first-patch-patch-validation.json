@@ -1,0 +1,41 @@
+{
+  "candidate": "27b9e5aeaebc501324dcebbbda0fe57ac3f3a6de",
+  "patchSha256": "4cdc1b5f7454b4efccb71451ba33373dff84ad2072437d2343f89c9e79595d44",
+  "patchedInputs": {
+    "src/components/layout/BottomNav.tsx": "e40f64927a448e7a64022e6b1c5735728a9a7abd89cc6c6c427955dfc1f20ae5",
+    "src/app/dashboard/paper/PaperOpenForm.tsx": "b937314fed6268852ec4caf90e1a9b2d7811c623dff3691df05a455cfa0446bd"
+  },
+  "commands": [
+    [
+      "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+      "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/vitest/vitest.mjs",
+      "run",
+      "--config",
+      "/private/tmp/midas-t7-validation-vJCxKi/vitest.config.mjs",
+      "--reporter=json",
+      "--outputFile=/Users/matissdornier/purama/midas/.worktrees/midas-t7-ui-20261012/audits/midas-t7-20261012/visual-review/react-patch.json"
+    ]
+  ],
+  "typecheck": {
+    "diagnostics": []
+  },
+  "lint": [
+    {
+      "file": "src/components/layout/BottomNav.tsx",
+      "errorCount": 0,
+      "warningCount": 0,
+      "messages": []
+    },
+    {
+      "file": "src/app/dashboard/paper/PaperOpenForm.tsx",
+      "errorCount": 0,
+      "warningCount": 0,
+      "messages": []
+    }
+  ],
+  "react": {
+    "exitCode": 0
+  },
+  "sourceDrift": [],
+  "pass": true
+}

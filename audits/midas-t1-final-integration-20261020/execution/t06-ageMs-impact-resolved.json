@@ -1,0 +1,93 @@
+{
+  "target": {
+    "id": "Function:deploy/ovh/supervision-core.mjs:ageMs",
+    "name": "ageMs",
+    "type": "Function",
+    "filePath": "deploy/ovh/supervision-core.mjs"
+  },
+  "direction": "upstream",
+  "impactedCount": 5,
+  "risk": "LOW",
+  "riskSharedAxes": "LOW",
+  "riskScale": {
+    "comparableAcrossKinds": true,
+    "unusedAxes": []
+  },
+  "epistemic": "exact",
+  "summary": {
+    "direct": 3,
+    "processes_affected": 0,
+    "modules_affected": 1
+  },
+  "byDepthCounts": {
+    "1": 3,
+    "2": 1,
+    "3": 1
+  },
+  "affected_processes": [],
+  "affected_modules": [
+    {
+      "name": "Ovh",
+      "hits": 5,
+      "impact": "direct"
+    }
+  ],
+  "byDepth": {
+    "1": [
+      {
+        "depth": 1,
+        "id": "Function:deploy/ovh/supervision-core.mjs:evaluateAgents",
+        "name": "evaluateAgents",
+        "filePath": "deploy/ovh/supervision-core.mjs",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": []
+      },
+      {
+        "depth": 1,
+        "id": "Function:deploy/ovh/supervision-core.mjs:evaluateBackups",
+        "name": "evaluateBackups",
+        "filePath": "deploy/ovh/supervision-core.mjs",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": []
+      },
+      {
+        "depth": 1,
+        "id": "Function:deploy/ovh/supervision-core.mjs:evaluateProviders",
+        "name": "evaluateProviders",
+        "filePath": "deploy/ovh/supervision-core.mjs",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": []
+      }
+    ],
+    "2": [
+      {
+        "depth": 2,
+        "id": "Function:deploy/ovh/supervision-core.mjs:buildSupervisionSnapshot",
+        "name": "buildSupervisionSnapshot",
+        "filePath": "deploy/ovh/supervision-core.mjs",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": []
+      }
+    ],
+    "3": [
+      {
+        "depth": 3,
+        "id": "Function:deploy/ovh/watchdog-supervision.mjs:summarizeWatchdogChecks",
+        "name": "summarizeWatchdogChecks",
+        "filePath": "deploy/ovh/watchdog-supervision.mjs",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": []
+      }
+    ]
+  },
+  "staleness": {
+    "status": "behind",
+    "commitsBehind": 11,
+    "hint": "⚠️ Index is 11 commits behind HEAD. Run analyze tool to update."
+  }
+}

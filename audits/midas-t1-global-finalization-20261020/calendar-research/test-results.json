@@ -1,0 +1,21 @@
+{
+  "recorded_at": "2026-10-20T17:29:42.177304+00:00",
+  "runtime": "Node v24.21.0",
+  "test_command": "node node_modules/vitest/vitest.mjs run src/lib/data/bea-calendar.test.tsx",
+  "tests_passed": 29,
+  "tests_failed": 0,
+  "test_exit_code": 0,
+  "test_duration_ms": 621,
+  "lint_command": "node node_modules/eslint/bin/eslint.js src/lib/data/bea-calendar.ts src/lib/data/bea-calendar.test.tsx",
+  "lint_exit_code": 0,
+  "python_ast": "PASS",
+  "source_files": {
+    "src/lib/data/bea-calendar.ts": "d56af7ccea7c641058e6d6294272fdd10bf7e4e6dcb32e0884731cb5e2dfe08c",
+    "src/lib/data/bea-calendar.test.tsx": "48865f755ad50cc5c2cc8ea8a02d8c513f443a3521c7d060878a86b6505f01c7"
+  },
+  "limits": [
+    "Unit/transport tests use injected network mocks; actual public HTTP retrieval independently captured in bea-http-evidence.json.",
+    "No SSH, OVH integration, full build, deployment or financial order performed by this subtask."
+  ],
+  "provenance": "Summary of command results observed in this subtask; test output was returned directly by tools, not reconstructed as a raw test log."
+}

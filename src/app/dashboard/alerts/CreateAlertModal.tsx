@@ -3,6 +3,7 @@
 import { motion, AnimatePresence } from 'framer-motion'
 import { X } from 'lucide-react'
 import { typeConfig, AlertType, AlertCondition, PAIR_OPTIONS } from './alerts-config'
+import { useModalA11y } from '@/hooks/useModalA11y'
 
 interface NewAlertForm {
   pair: string
@@ -29,6 +30,12 @@ export function CreateAlertModal({
   onClose,
   onCreate,
 }: CreateAlertModalProps) {
+  // R6 a11y : 0 role="dialog", 0 piège de focus, 0 Échap avant ce commit — seul un clic
+  // (fond ou bouton X) fermait la boîte, formulaire réel (select/input) sans sortie clavier.
+  const dialogRef = useModalA11y(show, onClose)
+  const numericValue = Number(newAlert.value)
+  const isValueValid = newAlert.value.trim() !== '' && Number.isFinite(numericValue) && numericValue > 0
+
   return (
     <AnimatePresence>
       {show && (
@@ -40,33 +47,47 @@ export function CreateAlertModal({
           onClick={onClose}
         >
           <motion.div
+            ref={dialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="create-alert-title"
+            aria-describedby="create-alert-description"
+            tabIndex={-1}
             initial={{ scale: 0.95, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.95, opacity: 0 }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md rounded-2xl bg-[#111115] border border-white/[0.08] p-6 shadow-2xl"
+            className="w-full max-w-md rounded-2xl bg-[#111115] border border-white/[0.08] p-6 shadow-2xl outline-none"
           >
             <div className="flex items-center justify-between mb-6">
               <h2
+                id="create-alert-title"
                 className="text-lg font-bold text-[var(--text-primary)]"
                 style={{ fontFamily: 'var(--font-orbitron)' }}
               >
                 Nouvelle alerte
               </h2>
               <button
+                type="button"
+                aria-label="Fermer la création d’alerte fictive"
                 onClick={onClose}
-                className="p-1.5 rounded-lg hover:bg-white/[0.05] transition-colors"
+                className="flex min-h-11 min-w-11 items-center justify-center rounded-lg transition-colors hover:bg-white/[0.05] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD700]"
               >
                 <X className="h-4 w-4 text-white/40" />
               </button>
             </div>
 
+            <p id="create-alert-description" className="mb-5 text-xs leading-5 text-amber-100/70">
+              Simulation locale uniquement. Aucun fournisseur, serveur de notification ou ordre n’est contacté.
+            </p>
+
             <div className="space-y-4">
               <div>
-                <label className="text-xs text-white/40 uppercase tracking-wider mb-1.5 block">
+                <label htmlFor="alert-pair" className="text-xs text-white/50 uppercase tracking-wider mb-1.5 block">
                   Paire
                 </label>
                 <select
+                  id="alert-pair"
                   value={newAlert.pair}
                   onChange={(e) =>
                     setNewAlert((p) => ({ ...p, pair: e.target.value }))
@@ -83,16 +104,18 @@ export function CreateAlertModal({
               </div>
 
               <div>
-                <label className="text-xs text-white/40 uppercase tracking-wider mb-1.5 block">
+                <span id="alert-type-label" className="text-xs text-white/50 uppercase tracking-wider mb-1.5 block">
                   Type
-                </label>
-                <div className="grid grid-cols-4 gap-2">
+                </span>
+                <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" role="group" aria-labelledby="alert-type-label">
                   {(Object.keys(typeConfig) as AlertType[]).map((type) => {
                     const config = typeConfig[type]
                     return (
                       <button
+                        type="button"
                         key={type}
                         onClick={() => setNewAlert((p) => ({ ...p, type }))}
+                        aria-pressed={newAlert.type === type}
                         data-testid={`alert-type-${type}`}
                         className={`flex flex-col items-center gap-1 p-2.5 rounded-xl border transition-all ${
                           newAlert.type === type
@@ -111,11 +134,12 @@ export function CreateAlertModal({
               </div>
 
               <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="text-xs text-white/40 uppercase tracking-wider mb-1.5 block">
+                <div className="min-w-0">
+                  <label htmlFor="alert-condition" className="text-xs text-white/50 uppercase tracking-wider mb-1.5 block">
                     Condition
                   </label>
                   <select
+                    id="alert-condition"
                     value={newAlert.condition}
                     onChange={(e) =>
                       setNewAlert((p) => ({
@@ -130,12 +154,16 @@ export function CreateAlertModal({
                     <option value="below">En-dessous de</option>
                   </select>
                 </div>
-                <div>
-                  <label className="text-xs text-white/40 uppercase tracking-wider mb-1.5 block">
+                <div className="min-w-0">
+                  <label htmlFor="alert-value" className="text-xs text-white/50 uppercase tracking-wider mb-1.5 block">
                     Valeur
                   </label>
                   <input
+                    id="alert-value"
                     type="number"
+                    min="0"
+                    step="any"
+                    inputMode="decimal"
                     value={newAlert.value}
                     onChange={(e) =>
                       setNewAlert((p) => ({ ...p, value: e.target.value }))
@@ -154,12 +182,13 @@ export function CreateAlertModal({
               </div>
 
               <button
+                type="button"
                 onClick={onCreate}
-                disabled={!newAlert.value}
-                className="w-full py-3 rounded-xl bg-[#FFD700] text-[#0A0A0F] text-sm font-bold hover:bg-[#FFD700]/90 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+                disabled={!isValueValid}
+                className="min-h-11 w-full rounded-xl bg-[#FFD700] px-4 py-3 text-sm font-bold text-[#0A0A0F] transition-colors hover:bg-[#FFD700]/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD700] focus-visible:ring-offset-2 focus-visible:ring-offset-[#111115] disabled:cursor-not-allowed disabled:opacity-40"
                 data-testid="create-alert-submit"
               >
-                Creer l&apos;alerte
+                Créer l&apos;alerte fictive
               </button>
             </div>
           </motion.div>

@@ -1,0 +1,36 @@
+
+  GitNexus Detect Changes (1.6.12)
+Changes: 86 files, 203 symbols
+Affected processes: 37
+Risk level: critical
+
+Changed symbols:
+  Section Contrat T4 vers T7 — préparation, non livré → audits/midas-t4-20261012/CONTRACT-T7.md
+  Section GET /api/paper/trades → audits/midas-t4-20261012/CONTRACT-T7.md
+  Section Provenance des P&L → audits/midas-t4-20261012/CONTRACT-T7.md
+  Section Exports et PDF → audits/midas-t4-20261012/CONTRACT-T7.md
+  Section MIDAS T4 — preuves et limites → audits/midas-t4-20261012/EVIDENCE.md
+  Section Avant — reproduction locale synthétique → audits/midas-t4-20261012/EVIDENCE.md
+  Section Provenance à résoudre → audits/midas-t4-20261012/EVIDENCE.md
+  Section Frontières → audits/midas-t4-20261012/EVIDENCE.md
+  Section Référence locale fraîche Node24 → audits/midas-t4-20261012/EVIDENCE.md
+  Const root → audits/midas-t4-20261012/reproduce-before.mjs
+  Const sourceCommit → audits/midas-t4-20261012/reproduce-before.mjs
+  Const require → audits/midas-t4-20261012/reproduce-before.mjs
+  Const ts → audits/midas-t4-20261012/reproduce-before.mjs
+  Function compile → audits/midas-t4-20261012/reproduce-before.mjs
+  Const pnl → audits/midas-t4-20261012/reproduce-before.mjs
+... and 188 more
+
+Affected execution flows:
+  • GET → FetchCoinGeckoOhlc (5 steps) — changed: fetchCoinGeckoOhlc, fetchKlinesWithSource
+  • GET → FetchKlinesWithSource (4 steps) — changed: fetchKlinesWithSource
+  • GET → PairToSymbol (5 steps) — changed: fetchKlinesWithSource, pairToSymbol
+  • GET → ParseBinanceKlines (5 steps) — changed: fetchKlinesWithSource, parseBinanceKlines
+  • GET → WriteConsent (4 steps) — changed: GET, generateWeeklyReportPdf
+  • POST → GridStrategy (3 steps) — changed: POST, createStrategy
+  • POST → MeanReversionStrategy (3 steps) — changed: POST, createStrategy
+  • POST → MomentumStrategy (3 steps) — changed: POST, createStrategy
+  • POST → ScalpingStrategy (3 steps) — changed: POST, createStrategy
+  • GET → WrapText (3 steps) — changed: GET, generateWeeklyReportPdf
+... and 27 more

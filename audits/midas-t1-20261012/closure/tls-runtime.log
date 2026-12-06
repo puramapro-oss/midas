@@ -1,0 +1,20 @@
+✔ TLS fixture reuses its ephemeral public-key pin and never reaches the Next environment (122.242291ms)
+✔ TLS redirect translation changes only its exact upstream origin, preserving CSP (0.341042ms)
+✔ HTTPS proxy remains closed until its own Next child emits listening readiness (0.125833ms)
+✔ child failure, port collision and shutdown permanently revoke proxy readiness (0.109042ms)
+✔ local proof never inherits credentials or arbitrary preload settings (0.080458ms)
+✔ only the build launcher grants the narrowly scoped worker IPC flag (0.061625ms)
+✔ PostCSS worker can connect once to its explicit parent IPC port (0.690375ms)
+✔ worker IPC authorization never opens other addresses, ports, sockets or fetch (0.453709ms)
+✔ ordinary children and malformed or inherited IPC arguments fail closed (1.713666ms)
+✔ local proof binds to loopback with an explicit port and no shell (0.147667ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 167.712417
+
+STDERR

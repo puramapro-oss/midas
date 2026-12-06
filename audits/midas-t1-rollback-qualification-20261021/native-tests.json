@@ -1,0 +1,226 @@
+{
+  "status": "PASS",
+  "time": "2026-10-20T22:18:41.314499+00:00",
+  "postgres": "PostgreSQL 15.8 on x86_64-pc-linux-gnu, compiled by gcc (GCC) 13.2.0, 64-bit",
+  "tests": [
+    {
+      "name": "fixture-tmpfs-isolation",
+      "pass": true,
+      "details": {
+        "network": "none",
+        "no_volumes": true,
+        "tmpfs_df": "Filesystem     Type  1024-blocks  Used Available Capacity Mounted on\ntmpfs          tmpfs      524288 46476    477812       9% /tmp"
+      }
+    },
+    {
+      "name": "exact-migration",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "rls-enabled",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "anon-table-denied",
+      "pass": true,
+      "details": {
+        "sqlstate": "42501",
+        "returncode": 3
+      }
+    },
+    {
+      "name": "anon-claim-denied",
+      "pass": true,
+      "details": {
+        "sqlstate": "42501",
+        "returncode": 3
+      }
+    },
+    {
+      "name": "authenticated-table-denied",
+      "pass": true,
+      "details": {
+        "sqlstate": "42501",
+        "returncode": 3
+      }
+    },
+    {
+      "name": "authenticated-claim-denied",
+      "pass": true,
+      "details": {
+        "sqlstate": "42501",
+        "returncode": 3
+      }
+    },
+    {
+      "name": "16-concurrent-native-sessions-one-owner",
+      "pass": true,
+      "details": [
+        "processing",
+        "claimed",
+        "processing",
+        "processing",
+        "processing",
+        "processing",
+        "processing",
+        "processing",
+        "processing",
+        "processing",
+        "processing",
+        "processing",
+        "processing",
+        "processing",
+        "processing",
+        "processing"
+      ]
+    },
+    {
+      "name": "wrong-token-cannot-complete",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "owner-completes",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "16-completed-replays-no-dispatch",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "payload-conflict-no-dispatch",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "bad-payload-rejected",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "null-payload-fails-closed",
+      "pass": true,
+      "details": {
+        "sqlstate": "23502"
+      }
+    },
+    {
+      "name": "claim-before-crash",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "crash-restart-claim-before-effect",
+      "pass": true,
+      "details": {
+        "fsync": "on",
+        "full_page_writes": "on",
+        "synchronous_commit": "on"
+      }
+    },
+    {
+      "name": "claim-survives-crash-no-automatic-reexecution",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "stale-after-crash-quarantined",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "effect-before-crash-claim",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "crash-restart-effect-before-completion",
+      "pass": true,
+      "details": {
+        "fsync": "on",
+        "full_page_writes": "on",
+        "synchronous_commit": "on"
+      }
+    },
+    {
+      "name": "effect-survives-crash-one-row",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "ambiguous-effect-quarantined-never-replayed",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "completed-survives-two-crashes",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "uncommitted-connection-loss-rolls-back",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "retry-after-proven-rollback-can-claim",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "native-wal-recovery-observed",
+      "pass": true,
+      "details": [
+        "2026-10-20 22:16:44.627 UTC [40] LOG:  database system is ready to accept connections",
+        "2026-10-20 22:18:32.758 UTC [902] LOG:  database system was interrupted; last known up at 2026-10-20 22:16:44 UTC",
+        "2026-10-20 22:18:32.768 UTC [902] LOG:  database system was not properly shut down; automatic recovery in progress",
+        "2026-10-20 22:18:32.768 UTC [902] LOG:  redo starts at 0/1500980",
+        "2026-10-20 22:18:32.784 UTC [902] LOG:  redo done at 0/192E4D0 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.01 s",
+        "2026-10-20 22:18:32.785 UTC [900] LOG:  checkpoint starting: end-of-recovery immediate wait",
+        "2026-10-20 22:18:32.799 UTC [899] LOG:  database system is ready to accept connections",
+        "2026-10-20 22:18:39.115 UTC [1303] LOG:  database system was interrupted; last known up at 2026-10-20 22:18:32 UTC",
+        "2026-10-20 22:18:39.124 UTC [1303] LOG:  database system was not properly shut down; automatic recovery in progress",
+        "2026-10-20 22:18:39.125 UTC [1303] LOG:  redo starts at 0/192E570",
+        "2026-10-20 22:18:39.127 UTC [1303] LOG:  redo done at 0/196FD10 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s",
+        "2026-10-20 22:18:39.127 UTC [1301] LOG:  checkpoint starting: end-of-recovery immediate wait",
+        "2026-10-20 22:18:39.132 UTC [1300] LOG:  database system is ready to accept connections",
+        "2026-10-20 22:18:40.058 UTC [1381] LOG:  database system was interrupted; last known up at 2026-10-20 22:18:39 UTC",
+        "2026-10-20 22:18:40.074 UTC [1381] LOG:  database system was not properly shut down; automatic recovery in progress",
+        "2026-10-20 22:18:40.075 UTC [1381] LOG:  redo starts at 0/196FDB0",
+        "2026-10-20 22:18:40.075 UTC [1381] LOG:  redo done at 0/1971FC8 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s",
+        "2026-10-20 22:18:40.076 UTC [1379] LOG:  checkpoint starting: end-of-recovery immediate wait",
+        "2026-10-20 22:18:40.079 UTC [1378] LOG:  database system is ready to accept connections"
+      ]
+    }
+  ],
+  "count": 26,
+  "limits": [
+    "native PostgreSQL process crash in tmpfs; not physical host failure or disk power-loss proof",
+    "synthetic data only; no Stripe API, live orders, financial approval or production database"
+  ],
+  "wal_recovery": [
+    "2026-10-20 22:16:44.627 UTC [40] LOG:  database system is ready to accept connections",
+    "2026-10-20 22:18:32.758 UTC [902] LOG:  database system was interrupted; last known up at 2026-10-20 22:16:44 UTC",
+    "2026-10-20 22:18:32.768 UTC [902] LOG:  database system was not properly shut down; automatic recovery in progress",
+    "2026-10-20 22:18:32.768 UTC [902] LOG:  redo starts at 0/1500980",
+    "2026-10-20 22:18:32.784 UTC [902] LOG:  redo done at 0/192E4D0 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.01 s",
+    "2026-10-20 22:18:32.785 UTC [900] LOG:  checkpoint starting: end-of-recovery immediate wait",
+    "2026-10-20 22:18:32.799 UTC [899] LOG:  database system is ready to accept connections",
+    "2026-10-20 22:18:39.115 UTC [1303] LOG:  database system was interrupted; last known up at 2026-10-20 22:18:32 UTC",
+    "2026-10-20 22:18:39.124 UTC [1303] LOG:  database system was not properly shut down; automatic recovery in progress",
+    "2026-10-20 22:18:39.125 UTC [1303] LOG:  redo starts at 0/192E570",
+    "2026-10-20 22:18:39.127 UTC [1303] LOG:  redo done at 0/196FD10 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s",
+    "2026-10-20 22:18:39.127 UTC [1301] LOG:  checkpoint starting: end-of-recovery immediate wait",
+    "2026-10-20 22:18:39.132 UTC [1300] LOG:  database system is ready to accept connections",
+    "2026-10-20 22:18:40.058 UTC [1381] LOG:  database system was interrupted; last known up at 2026-10-20 22:18:39 UTC",
+    "2026-10-20 22:18:40.074 UTC [1381] LOG:  database system was not properly shut down; automatic recovery in progress",
+    "2026-10-20 22:18:40.075 UTC [1381] LOG:  redo starts at 0/196FDB0",
+    "2026-10-20 22:18:40.075 UTC [1381] LOG:  redo done at 0/1971FC8 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s",
+    "2026-10-20 22:18:40.076 UTC [1379] LOG:  checkpoint starting: end-of-recovery immediate wait",
+    "2026-10-20 22:18:40.079 UTC [1378] LOG:  database system is ready to accept connections"
+  ]
+}

@@ -1,0 +1,196 @@
+{
+  "status": "found",
+  "symbol": {
+    "uid": "Function:src/app/api/admin/vantage/route.ts:GET",
+    "name": "token_claims",
+    "kind": "Function",
+    "filePath": "deploy/ovh/metaapi-token-maintenance.py",
+    "startLine": 161,
+    "endLine": 166
+  },
+  "epistemic": "exact",
+  "incoming": {
+    "calls": [
+      {
+        "name": "qualify",
+        "filePath": "deploy/ovh/metaapi-token-maintenance.py"
+      }
+    ]
+  },
+  "outgoing": {
+    "calls": [
+      {
+        "name": "disconnect",
+        "filePath": "src/lib/brokers/connection-validation.test.tsx"
+      },
+      {
+        "uid": "Function:src/app/api/admin/vantage/route.ts:reply",
+        "name": "reply",
+        "filePath": "src/app/api/admin/vantage/route.ts"
+      },
+      {
+        "uid": "Function:src/app/api/admin/vantage/route.ts:reply",
+        "name": "reply",
+        "filePath": "src/app/api/admin/vantage/route.ts"
+      },
+      {
+        "uid": "Function:src/app/api/admin/vantage/route.ts:reply",
+        "name": "reply",
+        "filePath": "src/app/api/admin/vantage/route.ts"
+      },
+      {
+        "uid": "Function:src/app/api/admin/vantage/route.ts:reply",
+        "name": "reply",
+        "filePath": "src/app/api/admin/vantage/route.ts"
+      },
+      {
+        "uid": "Function:src/app/api/admin/vantage/route.ts:reply",
+        "name": "reply",
+        "filePath": "src/app/api/admin/vantage/route.ts"
+      },
+      {
+        "uid": "Function:src/app/api/admin/vantage/route.ts:reply",
+        "name": "candidate_diagnostic",
+        "filePath": "deploy/ovh/metaapi-token-maintenance.py"
+      },
+      {
+        "uid": "Function:src/lib/exchange/binance-advanced-fetchers.ts:getOrderBookWalls.processOrders@196:2",
+        "name": "createVantageMetaApiReadonlyConnector",
+        "filePath": "src/lib/brokers/metaapi/server-config.ts"
+      },
+      {
+        "uid": "Function:src/lib/exchange/binance-advanced-fetchers.ts:getWhaleTransactions",
+        "name": "assertVantageMetaApiIdentity",
+        "filePath": "src/lib/brokers/metaapi/server-config.ts"
+      },
+      {
+        "uid": "Function:src/lib/security/identity-routes.test.ts:from",
+        "name": "from",
+        "filePath": "src/lib/security/identity-routes.test.ts"
+      },
+      {
+        "uid": "Function:src/lib/supabase/request-client.ts:createReadOnlyServerClient",
+        "name": "createReadOnlyServerClient",
+        "filePath": "src/lib/supabase/request-client.ts"
+      },
+      {
+        "uid": "Function:src/lib/trading/trade-quota.stress.test.ts:makeFakeClient.from@24:2",
+        "name": "from",
+        "filePath": "src/lib/trading/trade-quota.stress.test.ts"
+      },
+      {
+        "uid": "Function:src/middleware.ts:isPublicRoute",
+        "name": "require",
+        "filePath": "deploy/ovh/metaapi-token-maintenance.py"
+      },
+      {
+        "uid": "Method:src/lib/brokers/metaapi/connector.ts:MetaApiConnector.connect#0",
+        "name": "connect",
+        "filePath": "src/lib/brokers/metaapi/connector.ts"
+      },
+      {
+        "uid": "Method:src/lib/brokers/metaapi/connector.ts:MetaApiConnector.getAccountDetails#0",
+        "name": "getAccountDetails",
+        "filePath": "src/lib/brokers/metaapi/connector.ts"
+      },
+      {
+        "uid": "Method:src/lib/brokers/metaapi/connector.ts:MetaApiConnector.getHistory#3",
+        "name": "getHistory",
+        "filePath": "src/lib/brokers/metaapi/connector.ts"
+      },
+      {
+        "uid": "Method:src/lib/brokers/metaapi/connector.ts:MetaApiConnector.getMarketSnapshot#1",
+        "name": "getMarketSnapshot",
+        "filePath": "src/lib/brokers/metaapi/connector.ts"
+      },
+      {
+        "uid": "Method:src/lib/brokers/metaapi/connector.ts:MetaApiConnector.getPositions#0",
+        "name": "getPositions",
+        "filePath": "src/lib/brokers/metaapi/connector.ts"
+      },
+      {
+        "uid": "Method:src/lib/brokers/metaapi/connector.ts:MetaApiConnector.getProvisioningStatus#0",
+        "name": "getProvisioningStatus",
+        "filePath": "src/lib/brokers/metaapi/connector.ts"
+      }
+    ],
+    "accesses": [
+      {
+        "uid": "Method:src/lib/brokers/metaapi/connector.ts:MetaApiConnector.getProvisioningStatus#0",
+        "name": "getProvisioningStatus",
+        "filePath": "src/lib/brokers/metaapi/connector.ts"
+      },
+      {
+        "uid": "Property:src/lib/brokers/metaapi/server-config.ts:VANTAGE_METAAPI_IDENTITY.server",
+        "name": "server",
+        "filePath": "src/lib/brokers/metaapi/server-config.ts"
+      },
+      {
+        "uid": "Property:src/lib/data/mt-read-contract.ts:MtAccountRead.balance",
+        "name": "balance",
+        "filePath": "src/lib/data/mt-read-contract.ts"
+      },
+      {
+        "uid": "Property:src/lib/data/mt-read-contract.ts:MtAccountRead.currency",
+        "name": "currency",
+        "filePath": "src/lib/data/mt-read-contract.ts"
+      },
+      {
+        "uid": "Property:src/lib/data/mt-read-contract.ts:MtAccountRead.equity",
+        "name": "equity",
+        "filePath": "src/lib/data/mt-read-contract.ts"
+      },
+      {
+        "uid": "Property:src/lib/data/mt-read-contract.ts:MtAccountRead.freeMargin",
+        "name": "freeMargin",
+        "filePath": "src/lib/data/mt-read-contract.ts"
+      },
+      {
+        "uid": "Property:src/lib/data/mt-read-contract.ts:MtAccountRead.margin",
+        "name": "margin",
+        "filePath": "src/lib/data/mt-read-contract.ts"
+      },
+      {
+        "uid": "Property:src/lib/data/mt-read-contract.ts:MtAccountRead.server",
+        "name": "server",
+        "filePath": "src/lib/data/mt-read-contract.ts"
+      },
+      {
+        "uid": "Property:src/lib/data/mt-read-contract.ts:MtAccountRead.server",
+        "name": "server",
+        "filePath": "src/lib/data/mt-read-contract.ts"
+      }
+    ]
+  },
+  "processes": [
+    {
+      "id": "proc_102_get",
+      "name": "GET → BrokerReadError",
+      "step_index": 1,
+      "step_count": 7
+    },
+    {
+      "id": "proc_103_get",
+      "name": "GET → BrokerValidationError",
+      "step_index": 1,
+      "step_count": 6
+    },
+    {
+      "id": "proc_104_get",
+      "name": "GET → ReadJSON",
+      "step_index": 1,
+      "step_count": 6
+    },
+    {
+      "id": "proc_126_get",
+      "name": "GET → BrokerConnectionError",
+      "step_index": 1,
+      "step_count": 3
+    }
+  ],
+  "staleness": {
+    "status": "behind",
+    "commitsBehind": 1,
+    "hint": "⚠️ Index is 1 commit behind HEAD. Run analyze tool to update."
+  }
+}

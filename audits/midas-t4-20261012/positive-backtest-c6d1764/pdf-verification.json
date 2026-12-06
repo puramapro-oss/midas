@@ -1,0 +1,7 @@
+{
+  "status": "PDF_TEXT_AND_VISUAL_PASS",
+  "pages": 1,
+  "text": "all expected amounts, USDT, UTC, undefined profit factor, escaped emoji and final long-name sentinel retained",
+  "visual": "page 1 PNG displayed and inspected: no clipping, overlap or missing footer",
+  "limitation": "one local synthetic report; no mail/cron/browser or all-document-layout proof"
+}

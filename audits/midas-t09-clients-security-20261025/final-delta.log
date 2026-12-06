@@ -1,0 +1,320 @@
+TAP version 13
+# (node:41260) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/security/api-mutation-origin.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:41260) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+# (node:41260) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+# Subtest: mutation refuses untrusted Origin https://attacker.invalid before session work
+ok 1 - mutation refuses untrusted Origin https://attacker.invalid before session work
+  ---
+  duration_ms: 3.660833
+  type: 'test'
+  ...
+# Subtest: mutation refuses untrusted Origin https://other.purama.dev before session work
+ok 2 - mutation refuses untrusted Origin https://other.purama.dev before session work
+  ---
+  duration_ms: 0.635417
+  type: 'test'
+  ...
+# Subtest: mutation refuses untrusted Origin null before session work
+ok 3 - mutation refuses untrusted Origin null before session work
+  ---
+  duration_ms: 0.337666
+  type: 'test'
+  ...
+# Subtest: mutation refuses untrusted Origin https://midas.test@attacker.invalid before session work
+ok 4 - mutation refuses untrusted Origin https://midas.test@attacker.invalid before session work
+  ---
+  duration_ms: 0.299375
+  type: 'test'
+  ...
+# Subtest: mutation refuses untrusted Origin https://midas.test/path before session work
+ok 5 - mutation refuses untrusted Origin https://midas.test/path before session work
+  ---
+  duration_ms: 0.292791
+  type: 'test'
+  ...
+# Subtest: cookie mutation without origin and originless cross-site browser mutation are refused
+ok 6 - cookie mutation without origin and originless cross-site browser mutation are refused
+  ---
+  duration_ms: 0.559333
+  type: 'test'
+  ...
+# Subtest: same-origin and configured public origin behind Docker remain usable
+ok 7 - same-origin and configured public origin behind Docker remain usable
+  ---
+  duration_ms: 0.442166
+  type: 'test'
+  ...
+# Subtest: configured origin does not trust a forged request host or invalid configuration
+ok 8 - configured origin does not trust a forged request host or invalid configuration
+  ---
+  duration_ms: 0.318083
+  type: 'test'
+  ...
+# Subtest: signed server transports without browser cookies and OAuth GET are not obstructed
+ok 9 - signed server transports without browser cookies and OAuth GET are not obstructed
+  ---
+  duration_ms: 0.2225
+  type: 'test'
+  ...
+# Subtest: valid origin never bypasses NIYAMA-disabled checkout
+ok 10 - valid origin never bypasses NIYAMA-disabled checkout
+  ---
+  duration_ms: 0.223083
+  type: 'test'
+  ...
+# (node:41261) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/security/checkout-customer-boundary.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: new checkout binds both billing profiles with server authority before payment session
+ok 11 - new checkout binds both billing profiles with server authority before payment session
+  ---
+  duration_ms: 88.693708
+  type: 'test'
+  ...
+# Subtest: existing customer reused without duplication cus_existing/null
+ok 12 - existing customer reused without duplication cus_existing/null
+  ---
+  duration_ms: 12.688792
+  type: 'test'
+  ...
+# Subtest: existing customer reused without duplication null/cus_existing
+ok 13 - existing customer reused without duplication null/cus_existing
+  ---
+  duration_ms: 11.674542
+  type: 'test'
+  ...
+# Subtest: existing customer reused without duplication cus_existing/cus_existing
+ok 14 - existing customer reused without duplication cus_existing/cus_existing
+  ---
+  duration_ms: 19.95275
+  type: 'test'
+  ...
+# Subtest: incomplete billing binding missing never proceeds to payment
+ok 15 - incomplete billing binding missing never proceeds to payment
+  ---
+  duration_ms: 10.415
+  type: 'test'
+  ...
+# Subtest: incomplete billing binding write-error never proceeds to payment
+ok 16 - incomplete billing binding write-error never proceeds to payment
+  ---
+  duration_ms: 10.109625
+  type: 'test'
+  ...
+# Subtest: incomplete billing binding conflict never proceeds to payment
+ok 17 - incomplete billing binding conflict never proceeds to payment
+  ---
+  duration_ms: 11.563417
+  type: 'test'
+  ...
+# Subtest: conflicting existing customer identities fail before any provider mutation
+ok 18 - conflicting existing customer identities fail before any provider mutation
+  ---
+  duration_ms: 11.601959
+  type: 'test'
+  ...
+# (node:41262) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/security/client-mutations.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: portal rejects stripe-error without exposing provider detail
+ok 19 - portal rejects stripe-error without exposing provider detail
+  ---
+  duration_ms: 27.495875
+  type: 'test'
+  ...
+# Subtest: portal rejects db-error without exposing provider detail
+ok 20 - portal rejects db-error without exposing provider detail
+  ---
+  duration_ms: 4.413667
+  type: 'test'
+  ...
+# Subtest: portal rejects db-throw without exposing provider detail
+ok 21 - portal rejects db-throw without exposing provider detail
+  ---
+  duration_ms: 3.287333
+  type: 'test'
+  ...
+# Subtest: portal rejects auth-error without exposing provider detail
+ok 22 - portal rejects auth-error without exposing provider detail
+  ---
+  duration_ms: 6.794834
+  type: 'test'
+  ...
+# Subtest: portal uses only the authenticated customer; anonymous requests never reach Stripe
+ok 23 - portal uses only the authenticated customer; anonymous requests never reach Stripe
+  ---
+  duration_ms: 10.454042
+  type: 'test'
+  ...
+# Subtest: notifications reject ambiguous selection {} without mutation
+ok 24 - notifications reject ambiguous selection {} without mutation
+  ---
+  duration_ms: 49.996458
+  type: 'test'
+  ...
+# Subtest: notifications reject ambiguous selection {"ids":[]} without mutation
+ok 25 - notifications reject ambiguous selection {"ids":[]} without mutation
+  ---
+  duration_ms: 7.206625
+  type: 'test'
+  ...
+# Subtest: notifications reject ambiguous selection {"all":false} without mutation
+ok 26 - notifications reject ambiguous selection {"all":false} without mutation
+  ---
+  duration_ms: 5.979083
+  type: 'test'
+  ...
+# Subtest: notifications reject ambiguous selection {"ids":["not-a-uuid"]} without mutation
+ok 27 - notifications reject ambiguous selection {"ids":["not-a-uuid"]} without mutation
+  ---
+  duration_ms: 3.591417
+  type: 'test'
+  ...
+# Subtest: notifications reject ambiguous selection {"all":true,"user_id":"other"} without mutation
+ok 28 - notifications reject ambiguous selection {"all":true,"user_id":"other"} without mutation
+  ---
+  duration_ms: 8.194875
+  type: 'test'
+  ...
+# Subtest: notifications malformed JSON never becomes mark-all
+ok 29 - notifications malformed JSON never becomes mark-all
+  ---
+  duration_ms: 3.380417
+  type: 'test'
+  ...
+# Subtest: notifications preserve owner filter for explicit selections and mark-all
+ok 30 - notifications preserve owner filter for explicit selections and mark-all
+  ---
+  duration_ms: 9.604083
+  type: 'test'
+  ...
+# Subtest: src/app/api/notifications/route.ts db-error fails closed without sensitive errors
+ok 31 - src/app/api/notifications/route.ts db-error fails closed without sensitive errors
+  ---
+  duration_ms: 6.041208
+  type: 'test'
+  ...
+# Subtest: src/app/api/notifications/route.ts db-throw fails closed without sensitive errors
+ok 32 - src/app/api/notifications/route.ts db-throw fails closed without sensitive errors
+  ---
+  duration_ms: 4.542792
+  type: 'test'
+  ...
+# Subtest: src/app/api/notifications/route.ts auth-error fails closed without sensitive errors
+ok 33 - src/app/api/notifications/route.ts auth-error fails closed without sensitive errors
+  ---
+  duration_ms: 9.850625
+  type: 'test'
+  ...
+# Subtest: src/app/api/notifications/preferences/route.ts db-error fails closed without sensitive errors
+ok 34 - src/app/api/notifications/preferences/route.ts db-error fails closed without sensitive errors
+  ---
+  duration_ms: 10.478458
+  type: 'test'
+  ...
+# Subtest: src/app/api/notifications/preferences/route.ts db-throw fails closed without sensitive errors
+ok 35 - src/app/api/notifications/preferences/route.ts db-throw fails closed without sensitive errors
+  ---
+  duration_ms: 5.886125
+  type: 'test'
+  ...
+# Subtest: src/app/api/notifications/preferences/route.ts auth-error fails closed without sensitive errors
+ok 36 - src/app/api/notifications/preferences/route.ts auth-error fails closed without sensitive errors
+  ---
+  duration_ms: 16.112458
+  type: 'test'
+  ...
+# Subtest: preferences do not acknowledge a failed write as success
+ok 37 - preferences do not acknowledge a failed write as success
+  ---
+  duration_ms: 3.270708
+  type: 'test'
+  ...
+# Subtest: preferences cannot overwrite another identity
+ok 38 - preferences cannot overwrite another identity
+  ---
+  duration_ms: 3.012667
+  type: 'test'
+  ...
+# (node:41263) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/security/deletion-race.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: a rescheduled deletion cannot be claimed from a stale due-list snapshot
+ok 39 - a rescheduled deletion cannot be claimed from a stale due-list snapshot
+  ---
+  duration_ms: 30.254583
+  type: 'test'
+  ...
+# (node:41264) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/security/rate-response-boundary.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: incoherent Redis count/expiry [-1,60] cannot grant a quota
+ok 40 - incoherent Redis count/expiry [-1,60] cannot grant a quota
+  ---
+  duration_ms: 30.421375
+  type: 'test'
+  ...
+# Subtest: incoherent Redis count/expiry [0,60] cannot grant a quota
+ok 41 - incoherent Redis count/expiry [0,60] cannot grant a quota
+  ---
+  duration_ms: 6.020042
+  type: 'test'
+  ...
+# Subtest: incoherent Redis count/expiry [1.5,60] cannot grant a quota
+ok 42 - incoherent Redis count/expiry [1.5,60] cannot grant a quota
+  ---
+  duration_ms: 7.916333
+  type: 'test'
+  ...
+# Subtest: incoherent Redis count/expiry [1,-1] cannot grant a quota
+ok 43 - incoherent Redis count/expiry [1,-1] cannot grant a quota
+  ---
+  duration_ms: 3.467625
+  type: 'test'
+  ...
+# Subtest: incoherent Redis count/expiry [1,-2] cannot grant a quota
+ok 44 - incoherent Redis count/expiry [1,-2] cannot grant a quota
+  ---
+  duration_ms: 6.830083
+  type: 'test'
+  ...
+# Subtest: incoherent Redis count/expiry [1,61] cannot grant a quota
+ok 45 - incoherent Redis count/expiry [1,61] cannot grant a quota
+  ---
+  duration_ms: 3.140166
+  type: 'test'
+  ...
+# Subtest: incoherent Redis count/expiry [1,1.5] cannot grant a quota
+ok 46 - incoherent Redis count/expiry [1,1.5] cannot grant a quota
+  ---
+  duration_ms: 5.394916
+  type: 'test'
+  ...
+# Subtest: incoherent Redis count/expiry [1,null] cannot grant a quota
+ok 47 - incoherent Redis count/expiry [1,null] cannot grant a quota
+  ---
+  duration_ms: 3.833
+  type: 'test'
+  ...
+# Subtest: an unavailable quota returns a finite nonnegative HTTP Retry-After
+ok 48 - an unavailable quota returns a finite nonnegative HTTP Retry-After
+  ---
+  duration_ms: 2.786
+  type: 'test'
+  ...
+1..48
+# tests 48
+# suites 0
+# pass 48
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 428.776583

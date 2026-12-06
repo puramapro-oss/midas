@@ -1,0 +1,66 @@
+MIDAS
+Rapport hebdomadaire - positions paper clôturées
+Pour : Élodie \u{2192} \u{6771}\u{4eac} \u{1f9ea}
+long_unbroken_identifier_long_unbroken_identifier_long_unbroken_identifier_long_unbroken_identifier
+_long_unbroken_identifier_long_unbroken_identifier_long_unbroken_identifier_long_unbroken_identifi
+er_long_unbroken_identifier_long_unbroken_identifier_long_unbroken_identifier_long_unbroken_ident
+ifier_long_unbroken_identifier_long_unbroken_identifier_long_unbroken_identifier_long_unbroken_ide
+ntifier_long_unbroken_identifier_long_unbroken_identifier_long_unbroken_identifier_long_unbroken_id
+entifier_long_unbroken_identifier_long_unbroken_identifier_long_unbroken_identifier_long_unbroken_i
+dentifier_long_unbroken_identifier_long_unbroken_identifier_long_unbroken_identifier_long_unbroken
+_identifier_long_unbroken_identifier_long_unbroken_identifier_long_unbroken_identifier_long_unbroke
+n_identifier_long_unbroken_identifier_long_unbroken_identifier_long_unbroken_identifier_long_unbro
+ken_identifier_long_unbroken_identifier_long_unbroken_identifier_long_unbroken_identifier_long_unbr
+oken_identifier_long_unbroken_identifier_long_unbroken_identifier_long_unbroken_identifier_long_un
+broken_identifier_long_unbroken_identifier_long_unbroken_identifier_long_unbroken_identifier_long_u
+nbroken_identifier_long_unbroken_identifier_long_unbroken_identifier_long_unbroken_identifier_long_
+unbroken_identifier_long_unbroken_identifier_long_unbroken_identifier_long_unbroken_identifier_long
+_unbroken_identifier_long_unbroken_identifier_long_unbroken_identifier_long_unbroken_identifier_lon
+g_unbroken_identifier_long_unbroken_identifier_long_unbroken_identifier_long_unbroken_identifier_lo
+ng_unbroken_identifier_long_unbroken_identifier_long_unbroken_identifier_long_unbroken_identifier_l
+ong_unbroken_identifier_long_unbroken_identifier_long_unbroken_identifier_long_unbroken_identifier
+_long_unbroken_identifier_long_unbroken_identifier_long_unbroken_identifier_long_unbroken_identifi
+er_long_unbroken_identifier_long_unbroken_identifier_long_unbroken_identifier_long_unbroken_ident
+ifier_long_unbroken_identifier_END_OF_NAME
+synthetic@example.test
+Début inclus : 2026-10-05T00:00:00.000Z
+Fin exclue : 2026-10-12T00:00:00.000Z
+Lecture : 2026-10-12T00:00:00.000Z (UTC)
+
+
+Performance réalisée
+Positions clôturées : 120
+Gagnantes : 120 | Perdantes : 0 | Équilibre : 0
+Taux de réussite : 100.00 %
+P&L brut : 1200.00 USDT
+Frais enregistrés : 240.00 USDT
+P&L net : 960.00 USDT
+Drawdown réalisé en montant : 0.00 USDT
+Profit factor : Indéfini (aucune perte)
+
+
+
+
+MIDAS | USDT | 1/2
+Toutes les paires clôturées
+BTC/USDT | 120 positions | Net : 960.00 USDT
+
+
+Périmètre et limites
+Devise : USDT, sans conversion EUR ou USD. P&L net réalisé après frais enregistrés. Les positions
+ouvertes et leur P&L latent sont exclus.
+Lecture paginée contrôlée, au plus 10000 positions du compte ; absence de snapshot transactionnel
+atomique. Une mutation de même cardinalité antérieure à la borne peut ne pas être détectée.
+Drawdown calculé sur les clôtures regroupées par instant, sans capital de référence ni valorisation des
+positions ouvertes. Aucun ratio annualisé dérivé de cet historique réalisé.
+Les chiffres décrivent un historique paper. Ils ne garantissent aucun rendement futur et ne constituent
+pas une validation scientifique globale. Aucun diagnostic IA ou effet du SHIELD n’est déduit de ces
+chiffres.
+Les caractères hors police sont conservés sous forme \u{codepoint}. Les lignes longues sont repliées
+et toutes les pages sont conservées.
+
+
+
+
+MIDAS | USDT | 2/2
+

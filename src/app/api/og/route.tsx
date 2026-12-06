@@ -8,7 +8,7 @@ export async function GET(req: NextRequest) {
   const title = searchParams.get("title") || "MIDAS";
   const description =
     searchParams.get("description") ||
-    "Trading IA — Signaux, analyses et strategies automatisees";
+    "Information générale et simulations pédagogiques, sans ordre réel ni conseil personnalisé";
 
   return new ImageResponse(
     (
@@ -136,6 +136,11 @@ export async function GET(req: NextRequest) {
     {
       width: 1200,
       height: 630,
+      headers: {
+        'cache-control': process.env.NODE_ENV === 'development'
+          ? 'no-cache, no-store'
+          : 'public, immutable, no-transform, max-age=31536000',
+      },
     },
   );
 }

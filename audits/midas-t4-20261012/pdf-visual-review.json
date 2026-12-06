@@ -1,0 +1,16 @@
+{
+  "review": "PASS_TWO_PAGES",
+  "method": "Visual inspection of both pdftoppm 100dpi PNG pages after final render",
+  "checks": [
+    "Legible complete text and totals",
+    "Long token wraps without clipping",
+    "Section headings kept with content",
+    "Margins and page footers 1/2 and 2/2",
+    "Unsupported Unicode characters preserved as explicit escapes"
+  ],
+  "artifacts": {
+    "synthetic-weekly.pdf": "4d08d337aa4e40ad993c862d30ed6ea6c20b4a69fe2598ef238ceb352417850a",
+    "synthetic-weekly-page-1.png": "1e6c59ce646da4ffcdc3ea26d01d85cf3d45fa2c79bc019072e065b70e9243b5",
+    "synthetic-weekly-page-2.png": "bc0761386675c9b1364cd7196f4e5d5c0385dbeadc5d6ef5c3e81d1b4de8f17a"
+  }
+}

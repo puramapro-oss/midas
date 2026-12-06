@@ -1,0 +1,33 @@
+{
+  "agents": [
+    { "name": "technical", "status": "healthy", "observedAt": "2026-10-20T12:00:00.000Z", "latencyMs": 12 },
+    { "name": "sentiment", "status": "healthy", "observedAt": "2026-10-20T12:00:00.000Z", "latencyMs": 12 },
+    { "name": "onchain", "status": "healthy", "observedAt": "2026-10-20T12:00:00.000Z", "latencyMs": 12 },
+    { "name": "pattern", "status": "healthy", "observedAt": "2026-10-20T12:00:00.000Z", "latencyMs": 12 },
+    { "name": "calendar", "status": "healthy", "observedAt": "2026-10-20T12:00:00.000Z", "latencyMs": 12 },
+    { "name": "risk", "status": "healthy", "observedAt": "2026-10-20T12:00:00.000Z", "latencyMs": 12 }
+  ],
+  "providers": [
+    { "name": "provider-read-only", "configured": true, "reachable": true, "authenticated": true,
+      "latencyMs": 40, "quoteObservedAt": "2026-10-20T12:00:00.000Z" }
+  ],
+  "positions": { "status": "healthy", "observedAt": "2026-10-20T12:00:00.000Z", "count": 0, "source": "paper-db" },
+  "orders": { "status": "healthy", "observedAt": "2026-10-20T12:00:00.000Z", "count": 0, "source": "paper-db" },
+  "reconciliation": { "status": "healthy", "observedAt": "2026-10-20T12:00:00.000Z",
+    "lastCompletedAt": "2026-10-20T12:00:00.000Z", "pendingCount": 0, "failedCount": 0, "source": "paper-db" },
+  "queues": [
+    { "name": "analysis", "observedAt": "2026-10-20T12:00:00.000Z", "depth": 0,
+      "oldestMessageAgeMs": 0, "deadLetterDepth": 0, "consumerCount": 1 }
+  ],
+  "circuitBreakers": [
+    { "name": "market-data", "state": "closed", "observedAt": "2026-10-20T12:00:00.000Z", "failureCount": 0 }
+  ],
+  "backups": [
+    { "name": "daily", "createdAt": "2026-10-20T12:00:00.000Z", "checksumVerified": true,
+      "restoreTestedAt": "2026-10-20T12:00:00.000Z" }
+  ],
+  "dependencies": [
+    { "name": "node", "expected": "24", "actual": "24", "ok": true }
+  ],
+  "tasks": []
+}

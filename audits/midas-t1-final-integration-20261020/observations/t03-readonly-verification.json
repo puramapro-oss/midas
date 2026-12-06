@@ -1,0 +1,76 @@
+{
+  "recorded_at": "2026-10-20T20:45:09.139257+00:00",
+  "review": "READ_ONLY_NO_TEST_REPLAY",
+  "worktree": "/Users/matissdornier/purama/.worktrees/osiris-t03-world-history-20261020",
+  "branch": "codex/osiris-t03-world-history-20261020",
+  "head": "7bc49a95c3ecd079ea43ea426a83f5d355ce9468",
+  "product_types_commit": "4f0c2065401ef4ec2b9c95a33aafbed8fbbea018",
+  "clean": true,
+  "pins": [
+    {
+      "path": "BATON.md",
+      "sha256": "2793757b664e6887c29f6c2b1c3211543b3beefdd2d1fd7a822cbb4f593b1129",
+      "matches_committed_blob": true
+    },
+    {
+      "path": "task_plan.md",
+      "sha256": "a9df56920e2a988659ea049dc1751ecee9c98257049dce1d51777585c5249c12",
+      "matches_committed_blob": true
+    },
+    {
+      "path": "docs/PURAMA-OSIRIS-T03-HANDOFF-2026-10-20.md",
+      "sha256": "e9a4489995140a5fa964b1262f9f15abb60feb8149dfc4faa635b48f669fba4b",
+      "matches_committed_blob": true
+    },
+    {
+      "path": "docs/PURAMA-OSIRIS-T03-PRODUCTION-READINESS-2026-10-20.md",
+      "sha256": "5630a0c99a7a529af2e5d5fa05f3d1eb96bd0516440bb6732e02121f6364f427",
+      "matches_committed_blob": true
+    },
+    {
+      "path": "src/worldHistory/index.d.ts",
+      "sha256": "0cd2aa33906c82c659cd05c424671c0b9b5ea48eb802b1b6df7db528df1bd59d",
+      "matches_committed_blob": true
+    },
+    {
+      "path": "src/worldHistory/worldHistory.types.test.ts",
+      "sha256": "fa329a26ad31298a18cf261ea1a5407a88dc760011d18f88ba021c45cd14e46e",
+      "matches_committed_blob": true
+    }
+  ],
+  "release_record": {
+    "path": "/Users/matissdornier/purama/LOCKS.md",
+    "section": "## OMEGA-T03-OSIRIS-WORLD-HISTORY-20261020:R5:FIN — 2026-10-20T19:25:00Z\nCommits locaux `4f0c2065401ef4ec2b9c95a33aafbed8fbbea018` (contrats TypeScript/tests) et `7bc49a95c3ecd079ea43ea426a83f5d355ce9468` (preuves/handoff), branche `codex/osiris-t03-world-history-20261020`; worktree propre conservé. Les onze exports publics auparavant opaques exposent désormais leurs structures runtime, et la comparaison de scénarios type ses deux côtés traçables. Gates fraîches : 44/44 tests PASS, 10 000 observations en 90,045 ms, TypeScript strict, format 1 465 fichiers, i18n 2 678/2 678 par locale, frontières 1 032 modules, build Vite 871 modules, scan sécurité/effets de bord et diff-check PASS. GitNexus isolé : 2 fichiers/26 symboles, zéro processus, risque LOW; arêtes de déclarations absentes conservées UNKNOWN et corroborées par recherche/compilation. Transmission FINAL16 additive `FROM-OSIRIS-T03-WORLD-HISTORY-20261020.md`. Index partagé 43/42, fournisseurs/sources, IAO/archive canonique, navigateur/runtime, intégration, production, push et déploiement restent BLOCKED et externes. Aucun secret, ordre, consentement, protection, migration ou fichier propriétaire tiers modifié. | DONE_LOCAL — INTEGRATION_READY — GLOBAL_BLOCKED — T03 R5 LIBÉRÉ |",
+    "section_sha256": "27ce8aa5bc0d1bc97bca9e44057ff7c4fde07e022157ae186d4137b8528cda0d"
+  },
+  "shared_handoff": {
+    "path": "/Users/matissdornier/purama/.coord/handoffs/FINAL16-20261012/T03/FROM-OSIRIS-T03-WORLD-HISTORY-20261020.md",
+    "sha256": "dd655543676987a74bd0d78b607acd40db09ba503c9326503a56aa5c16a80990"
+  },
+  "reported_evidence_not_rerun": {
+    "affected_tests": {
+      "pass": 44,
+      "fail": 0
+    },
+    "performance": {
+      "observations": 10000,
+      "local_query_ms": 90.045
+    },
+    "typescript": "5.9.3 strict/noEmit PASS",
+    "format_files": 1465,
+    "i18n_per_locale": "2678/2678",
+    "boundary_modules": 1032,
+    "vite_modules": 871,
+    "security_scan": "no secret/env/network/storage/process/order path reported",
+    "gitnexus": "isolated LOW; declaration edges UNKNOWN"
+  },
+  "readiness": "DONE_LOCAL / INTEGRATION_READY / GLOBAL_BLOCKED",
+  "limits": [
+    "No runtime adoption by MIDAS in this review",
+    "No provider/source authority qualification",
+    "No IAO/SMARANA/AKASHA runtime wiring qualification",
+    "No browser, production, deployment, restoration or rollback execution",
+    "Shared GitNexus storage43/runtime42 remains owner dependency"
+  ],
+  "new_delta": "Only public declarations and compile-time consumer tests changed since 0a177ac; final 7bc49a95 is documentation only."
+}

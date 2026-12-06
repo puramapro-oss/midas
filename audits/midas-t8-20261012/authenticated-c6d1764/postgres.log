@@ -1,0 +1,12 @@
+init 0
+start-5643 0
+create-paper 0
+paper 0
+stop-paper 0
+start-55439 0
+quota 0
+create-daily 0
+schema-daily 0
+daily 0
+stop-final 0
+{"passed":true,"report":"/private/tmp/midasquota-t1-final-lgiAPq/report.json"}

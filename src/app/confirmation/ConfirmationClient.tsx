@@ -23,7 +23,7 @@ export default function ConfirmationClient({ plan }: { plan: string }) {
   }, []);
 
   return (
-    <main className="min-h-screen flex items-center justify-center px-4 py-16 bg-[#0A0A0F] relative overflow-hidden">
+    <main id="contenu-principal" tabIndex={-1} className="min-h-screen flex items-center justify-center px-4 py-16 bg-[#0A0A0F] relative overflow-hidden outline-none">
       <Confetti active={showConfetti} />
 
       <div className="max-w-lg w-full text-center relative z-10">

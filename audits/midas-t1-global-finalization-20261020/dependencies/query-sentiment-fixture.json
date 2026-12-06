@@ -1,0 +1,150 @@
+{
+  "processes": [],
+  "process_symbols": [],
+  "definitions": [
+    {
+      "id": "Function:src/lib/agents/sentiment-source-boundary.test.ts:fn@4:93.coinToNewsCategory@15:4",
+      "name": "coinToNewsCategory",
+      "filePath": "src/lib/agents/sentiment-source-boundary.test.ts",
+      "startLine": 16,
+      "endLine": 16
+    },
+    {
+      "id": "Function:src/lib/agents/sentiment-source-boundary.test.ts:fn@4:93.fetchFreeCryptoNews@15:41",
+      "name": "fetchFreeCryptoNews",
+      "filePath": "src/lib/agents/sentiment-source-boundary.test.ts",
+      "startLine": 16,
+      "endLine": 16
+    },
+    {
+      "id": "File:src/lib/agents/sentiment-source-boundary.test.ts",
+      "name": "sentiment-source-boundary.test.ts",
+      "filePath": "src/lib/agents/sentiment-source-boundary.test.ts"
+    },
+    {
+      "id": "Function:audits/midas-t6-20261012/consumer-audit-c6d1764/probe.mjs:d.sentiment",
+      "name": "sentiment",
+      "filePath": "audits/midas-t6-20261012/consumer-audit-c6d1764/probe.mjs",
+      "startLine": 127,
+      "endLine": 127
+    },
+    {
+      "id": "Function:audits/midas-t6-20261012/consumer-audit-c6d1764/probe.mjs:fetchFreeCryptoNews",
+      "name": "fetchFreeCryptoNews",
+      "filePath": "audits/midas-t6-20261012/consumer-audit-c6d1764/probe.mjs",
+      "startLine": 234,
+      "endLine": 234
+    },
+    {
+      "id": "File:audits/midas-t6-20261012/consumer-audit-c6d1764/probe.mjs",
+      "name": "probe.mjs",
+      "filePath": "audits/midas-t6-20261012/consumer-audit-c6d1764/probe.mjs"
+    },
+    {
+      "id": "Function:src/lib/agents/legacy-sentiment-transport.test.ts:fn@3:93.coinToNewsCategory@8:131",
+      "name": "coinToNewsCategory",
+      "filePath": "src/lib/agents/legacy-sentiment-transport.test.ts",
+      "startLine": 9,
+      "endLine": 9
+    },
+    {
+      "id": "Function:src/lib/agents/legacy-sentiment-transport.test.ts:fn@3:93.fetchFreeCryptoNews@8:65",
+      "name": "fetchFreeCryptoNews",
+      "filePath": "src/lib/agents/legacy-sentiment-transport.test.ts",
+      "startLine": 9,
+      "endLine": 9
+    },
+    {
+      "id": "File:src/lib/agents/legacy-sentiment-transport.test.ts",
+      "name": "legacy-sentiment-transport.test.ts",
+      "filePath": "src/lib/agents/legacy-sentiment-transport.test.ts"
+    },
+    {
+      "id": "Function:src/lib/agents/sentiment-admission.test.ts:fn@4:102.coinToNewsCategory@19:65",
+      "name": "coinToNewsCategory",
+      "filePath": "src/lib/agents/sentiment-admission.test.ts",
+      "startLine": 20,
+      "endLine": 20
+    },
+    {
+      "id": "Function:src/lib/agents/sentiment-admission.test.ts:fn@4:102.fetchFreeCryptoNews@19:102",
+      "name": "fetchFreeCryptoNews",
+      "filePath": "src/lib/agents/sentiment-admission.test.ts",
+      "startLine": 20,
+      "endLine": 20
+    },
+    {
+      "id": "File:src/lib/agents/sentiment-admission.test.ts",
+      "name": "sentiment-admission.test.ts",
+      "filePath": "src/lib/agents/sentiment-admission.test.ts"
+    },
+    {
+      "id": "Function:src/lib/ai/chat-context.test.ts:fetchFreeCryptoNews",
+      "name": "fetchFreeCryptoNews",
+      "filePath": "src/lib/ai/chat-context.test.ts",
+      "startLine": 17,
+      "endLine": 19
+    },
+    {
+      "id": "File:src/lib/ai/chat-context.test.ts",
+      "name": "chat-context.test.ts",
+      "filePath": "src/lib/ai/chat-context.test.ts"
+    },
+    {
+      "id": "Function:src/lib/ai/conversation-boundaries.test.ts:dispatcherFixture",
+      "name": "dispatcherFixture",
+      "filePath": "src/lib/ai/conversation-boundaries.test.ts",
+      "startLine": 110,
+      "endLine": 134,
+      "module": "Ai"
+    },
+    {
+      "id": "Function:src/lib/ai/conversation-boundaries.test.ts:dispatcherFixture.fetchKlinesWithSource@121:38",
+      "name": "fetchKlinesWithSource",
+      "filePath": "src/lib/ai/conversation-boundaries.test.ts",
+      "startLine": 122,
+      "endLine": 122
+    },
+    {
+      "id": "File:src/lib/ai/conversation-boundaries.test.ts",
+      "name": "conversation-boundaries.test.ts",
+      "filePath": "src/lib/ai/conversation-boundaries.test.ts"
+    },
+    {
+      "id": "Property:src/lib/analysis/social-dominance.ts:SocialMetrics.news_articles_24h",
+      "name": "news_articles_24h",
+      "filePath": "src/lib/analysis/social-dominance.ts",
+      "startLine": 22,
+      "endLine": 22
+    },
+    {
+      "id": "Property:src/lib/analysis/social-dominance.ts:SocialMetrics.news_sentiment",
+      "name": "news_sentiment",
+      "filePath": "src/lib/analysis/social-dominance.ts",
+      "startLine": 23,
+      "endLine": 23
+    },
+    {
+      "id": "Function:src/lib/analysis/social-dominance.ts:analyzeSocialDominance",
+      "name": "analyzeSocialDominance",
+      "filePath": "src/lib/analysis/social-dominance.ts",
+      "startLine": 146,
+      "endLine": 219,
+      "module": "Analysis"
+    }
+  ],
+  "timing": {
+    "vector": 3.2,
+    "bm25": 176.1,
+    "merge": 0.1,
+    "symbol_lookup": 16.5,
+    "ranking": 0,
+    "formatting": 0,
+    "wall": 194.3
+  },
+  "staleness": {
+    "status": "behind",
+    "commitsBehind": 2,
+    "hint": "⚠️ Index is 2 commits behind HEAD. Run analyze tool to update."
+  }
+}

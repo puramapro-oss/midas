@@ -1,0 +1,14 @@
+[
+  {
+    "path": "src/app/dashboard/alerts/page.tsx",
+    "base_matches_t1": true,
+    "base_sha256": "905711fbc584c906a55e7f01d3438de97b5f869baf9e63f6960512157c99ac5c",
+    "t1_sha256": "905711fbc584c906a55e7f01d3438de97b5f869baf9e63f6960512157c99ac5c"
+  },
+  {
+    "path": "src/app/dashboard/alerts/CreateAlertModal.tsx",
+    "base_matches_t1": true,
+    "base_sha256": "5f77dac5fac37b900436624ca94f184b524465a02646e8451ed6864b5c1979a8",
+    "t1_sha256": "5f77dac5fac37b900436624ca94f184b524465a02646e8451ed6864b5c1979a8"
+  }
+]

@@ -1,0 +1,198 @@
+{
+  "processes": [
+    {
+      "id": "proc_66_post",
+      "summary": "POST → HasLiveEntitlement",
+      "priority": 0.096,
+      "symbol_count": 2,
+      "process_type": "intra_community",
+      "step_count": 4
+    },
+    {
+      "id": "proc_62_post",
+      "summary": "POST → ResolveLiveExecutionAuthority",
+      "priority": 0.08,
+      "symbol_count": 1,
+      "process_type": "cross_community",
+      "step_count": 4
+    },
+    {
+      "id": "proc_63_post",
+      "summary": "POST → LedgerKey",
+      "priority": 0.08,
+      "symbol_count": 1,
+      "process_type": "cross_community",
+      "step_count": 4
+    }
+  ],
+  "process_symbols": [
+    {
+      "id": "Function:src/lib/live-execution/service.ts:liveAdmissionRejection",
+      "name": "liveAdmissionRejection",
+      "filePath": "src/lib/live-execution/service.ts",
+      "startLine": 56,
+      "endLine": 71,
+      "module": "Live-execution",
+      "process_id": "proc_66_post",
+      "step_index": 3
+    },
+    {
+      "id": "Function:src/lib/live-execution/service.ts:executeAuthorizedLiveIntent",
+      "name": "executeAuthorizedLiveIntent",
+      "filePath": "src/lib/live-execution/service.ts",
+      "startLine": 73,
+      "endLine": 97,
+      "module": "Live-execution",
+      "process_id": "proc_66_post",
+      "step_index": 2
+    }
+  ],
+  "definitions": [
+    {
+      "id": "File:src/lib/live-execution/service.ts",
+      "name": "service.ts",
+      "filePath": "src/lib/live-execution/service.ts"
+    },
+    {
+      "id": "Const:src/lib/live-execution/service.test.tsx:env",
+      "name": "env",
+      "filePath": "src/lib/live-execution/service.test.tsx",
+      "startLine": 4,
+      "endLine": 9
+    },
+    {
+      "id": "Function:src/lib/live-execution/service.test.tsx:admission",
+      "name": "admission",
+      "filePath": "src/lib/live-execution/service.test.tsx",
+      "startLine": 13,
+      "endLine": 26
+    },
+    {
+      "id": "File:src/lib/live-execution/service.test.tsx",
+      "name": "service.test.tsx",
+      "filePath": "src/lib/live-execution/service.test.tsx"
+    },
+    {
+      "id": "Const:src/lib/live-execution/protection-regressions.test.tsx:environment",
+      "name": "environment",
+      "filePath": "src/lib/live-execution/protection-regressions.test.tsx",
+      "startLine": 17,
+      "endLine": 22
+    },
+    {
+      "id": "Function:src/lib/live-execution/protection-regressions.test.tsx:setup",
+      "name": "setup",
+      "filePath": "src/lib/live-execution/protection-regressions.test.tsx",
+      "startLine": 24,
+      "endLine": 43
+    },
+    {
+      "id": "File:src/lib/live-execution/protection-regressions.test.tsx",
+      "name": "protection-regressions.test.tsx",
+      "filePath": "src/lib/live-execution/protection-regressions.test.tsx"
+    },
+    {
+      "id": "TypeAlias:src/lib/live-execution/server-admission.ts:IntentRequest",
+      "name": "IntentRequest",
+      "filePath": "src/lib/live-execution/server-admission.ts",
+      "startLine": 14,
+      "endLine": 15
+    },
+    {
+      "id": "File:src/lib/live-execution/server-admission.ts",
+      "name": "server-admission.ts",
+      "filePath": "src/lib/live-execution/server-admission.ts"
+    },
+    {
+      "id": "Const:src/lib/brokers/metaapi/server-config.ts:VANTAGE_METAAPI_IDENTITY",
+      "name": "VANTAGE_METAAPI_IDENTITY",
+      "filePath": "src/lib/brokers/metaapi/server-config.ts",
+      "startLine": 5,
+      "endLine": 9
+    },
+    {
+      "id": "Function:src/lib/brokers/metaapi/server-config.ts:createVantageMetaApiReadonlyConnector",
+      "name": "createVantageMetaApiReadonlyConnector",
+      "filePath": "src/lib/brokers/metaapi/server-config.ts",
+      "startLine": 19,
+      "endLine": 36,
+      "module": "Metaapi"
+    },
+    {
+      "id": "Function:src/lib/brokers/metaapi/server-config.ts:assertVantageMetaApiIdentity",
+      "name": "assertVantageMetaApiIdentity",
+      "filePath": "src/lib/brokers/metaapi/server-config.ts",
+      "startLine": 38,
+      "endLine": 48,
+      "module": "Metaapi"
+    },
+    {
+      "id": "Function:deploy/ovh/metaapi-token-maintenance.py:provider_call",
+      "name": "provider_call",
+      "filePath": "deploy/ovh/metaapi-token-maintenance.py",
+      "startLine": 174,
+      "endLine": 191,
+      "module": "Ovh"
+    },
+    {
+      "id": "Function:deploy/ovh/metaapi-token-maintenance.py:main",
+      "name": "main",
+      "filePath": "deploy/ovh/metaapi-token-maintenance.py",
+      "startLine": 353,
+      "endLine": 390,
+      "module": "Ovh"
+    },
+    {
+      "id": "File:deploy/ovh/metaapi-token-maintenance.py",
+      "name": "metaapi-token-maintenance.py",
+      "filePath": "deploy/ovh/metaapi-token-maintenance.py"
+    },
+    {
+      "id": "TypeAlias:src/app/dashboard/settings/exchanges/page.tsx:Authorization",
+      "name": "Authorization",
+      "filePath": "src/app/dashboard/settings/exchanges/page.tsx",
+      "startLine": 21,
+      "endLine": 30
+    },
+    {
+      "id": "Property:src/app/dashboard/settings/exchanges/page.tsx:Authorization.approved_at",
+      "name": "approved_at",
+      "filePath": "src/app/dashboard/settings/exchanges/page.tsx",
+      "startLine": 29,
+      "endLine": 29
+    },
+    {
+      "id": "File:src/app/dashboard/settings/exchanges/page.tsx",
+      "name": "page.tsx",
+      "filePath": "src/app/dashboard/settings/exchanges/page.tsx"
+    },
+    {
+      "id": "Interface:src/lib/data/mt-read-contract.ts:MtAccountRead",
+      "name": "MtAccountRead",
+      "filePath": "src/lib/data/mt-read-contract.ts",
+      "startLine": 5,
+      "endLine": 15
+    },
+    {
+      "id": "Property:src/lib/data/mt-read-contract.ts:MtAccountRead.server",
+      "name": "server",
+      "filePath": "src/lib/data/mt-read-contract.ts",
+      "startLine": 12,
+      "endLine": 12
+    }
+  ],
+  "timing": {
+    "vector": 2.8,
+    "bm25": 155.5,
+    "merge": 0.1,
+    "symbol_lookup": 13.9,
+    "ranking": 0,
+    "formatting": 0,
+    "wall": 170.5
+  },
+  "staleness": {
+    "status": "behind",
+    "commitsBehind": 1,
+    "hint": "⚠️ Index is 1 commit behind HEAD. Run analyze tool to update."
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "recordedAt": "2026-10-20T20:47:23.236826+00:00",
+  "t1Base": "2f604d31cf6039a602da022ebc089adb30e04082",
+  "ownerRelease": "6a344f7975d45bba593c211232b2918d21f44c0f",
+  "newCrossContractTests": {
+    "pass": 8,
+    "fail": 0
+  },
+  "affectedConsumerRegressionTests": {
+    "pass": 5,
+    "fail": 0
+  },
+  "reusedOwnerTests": 37,
+  "reusedSQLTests": 42,
+  "newNativeTests": 0,
+  "providerRequests": 0,
+  "sshRequests": 0,
+  "financialOrders": 0,
+  "secretsChanged": 0,
+  "fullQualification": false,
+  "artifacts": [
+    {
+      "path": "audits/midas-t1-final-integration-20261020/execution/README.md",
+      "sha256": "48665f8786a58bedd59621c67cc81542a9e2de9244572ba264d4a229709b4403"
+    },
+    {
+      "path": "audits/midas-t1-final-integration-20261020/execution/gitnexus-supervision-query.json",
+      "sha256": "bbe9dcd03a9230da929619bc3df1046216135e741d0393a48ea987d7c51de169"
+    },
+    {
+      "path": "audits/midas-t1-final-integration-20261020/execution/inspect-t06-impact.mjs",
+      "sha256": "2cd7062952f906c48a59aa73abc0662404117b7cff9543dbd3eda5dc2bd82726"
+    },
+    {
+      "path": "audits/midas-t1-final-integration-20261020/execution/native-capacity.json",
+      "sha256": "fd9ad6d944605b6b4027bf83b513164c43952bc1027f7970360f881543b632e9"
+    },
+    {
+      "path": "audits/midas-t1-final-integration-20261020/execution/sql-proof-reuse.json",
+      "sha256": "cf4bbecef62b172d09412c4c8b33565d9f77a28efead6c71948367ab8019617a"
+    },
+    {
+      "path": "audits/midas-t1-final-integration-20261020/execution/t06-ageMs-impact-resolved.json",
+      "sha256": "fa1521f797fe4125d4890ab9097149f6da7625ca04dee8a830323f22f9ee863f"
+    },
+    {
+      "path": "audits/midas-t1-final-integration-20261020/execution/t06-consumer-regression.tap",
+      "sha256": "3de9e385e1daecd80f0a1ad0b1bdfa2289929d316c468cc31b72b50256ed5299"
+    },
+    {
+      "path": "audits/midas-t1-final-integration-20261020/execution/t06-cross-contract.tap",
+      "sha256": "758a49f95728e94d0de93f8b59093bee91f538b6edab917a9cd9fee34cab0a40"
+    },
+    {
+      "path": "audits/midas-t1-final-integration-20261020/execution/t06-cross-contract.test.mjs",
+      "sha256": "0d4a572ed4709cfed33e2c284bd2f3897819feed82abf627f3c456cd41efafc1"
+    },
+    {
+      "path": "audits/midas-t1-final-integration-20261020/execution/t06-delta-manifest.json",
+      "sha256": "59d2b51489e18bc9f57c2949ea8e2b649dbbf85544161a211ff4aaea0f9a4fe6"
+    },
+    {
+      "path": "audits/midas-t1-final-integration-20261020/execution/t06-export-callers.txt",
+      "sha256": "88aae37b23a30ff624c32329fd47d18238ef35e165476d6a1c84b80a891ad36b"
+    },
+    {
+      "path": "audits/midas-t1-final-integration-20261020/execution/t06-lint.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audits/midas-t1-final-integration-20261020/execution/t06-preimport-impact.json",
+      "sha256": "55612224fe59edf47cb0a150c6070af8d1ff7fb0ef076821dd3fa08bdf692052"
+    },
+    {
+      "path": "audits/midas-t1-final-integration-20261020/execution/t06-received-sources.json",
+      "sha256": "be70a823089b24c20a11e7b43597c8e226977ad26628acbf0b114a09f5382118"
+    },
+    {
+      "path": "Dockerfile",
+      "sha256": "ed9eb4384a309d37a66c4cbfa79f50a3e00a5fa3693854bc22eee5266b8e56a8"
+    },
+    {
+      "path": "deploy/ovh/watchdog-supervision.mjs",
+      "sha256": "3a637ade8af341490709a39a03e8aa63840cb5c256c8ce2bca6626e21df4aba6"
+    },
+    {
+      "path": "deploy/ovh/watchdog.mjs",
+      "sha256": "70d93bbdf213b5119b32d72de6d51ba721629bbf2ceb4e668da94531fcd3813f"
+    },
+    {
+      "path": "deploy/ovh/supervision-core.mjs",
+      "sha256": "3479344258b1f039f8b69d2e6b0b44423d4c14e9dcff3b324e57c2854217d6bc"
+    },
+    {
+      "path": "deploy/ovh/supervision-evaluators.mjs",
+      "sha256": "0d31160c964f482effa42ab8e089dbe16d3ce14f2623983b537f2d25a81b7baf"
+    },
+    {
+      "path": "deploy/ovh/supervision-core.test.mjs",
+      "sha256": "a2dbf4c4bc281346db6507a1d572b6d9e7291925f5e681343b99dc77c2b8177a"
+    },
+    {
+      "path": "deploy/ovh/supervision-state.schema.json",
+      "sha256": "d37531dfdb2680a975527ee9f80b22a54805c73343ee4ed305b93ccab444c3d0"
+    },
+    {
+      "path": "deploy/ovh/supervision-state.example.json",
+      "sha256": "162d7fee9684ab41f672bb5ce2da769c6a78ba2af005d90056ca4ee17692ff28"
+    },
+    {
+      "path": "src/lib/live-execution/service.ts",
+      "sha256": "9decce4df4df16e50d6a24d8a709ccb1a1e2de517fe3ec1ad4b46ba0cc47c2ae"
+    },
+    {
+      "path": "src/lib/live-execution/types.ts",
+      "sha256": "7c974214936887cee5338dc2293000f58bcf40792da2f2f00a6000c4857e983f"
+    },
+    {
+      "path": "src/lib/live-execution/adapters.ts",
+      "sha256": "f275666c43d1e03b991135aa6270abd74e838eaf12331bb11dd48691e3f262d5"
+    },
+    {
+      "path": "src/lib/live-execution/reconciliation.ts",
+      "sha256": "93156f457dd9b1ea29fdaf14aa71e2bf473c1f23e7bab8cd7c89145e87761d42"
+    },
+    {
+      "path": "src/lib/live-execution/order-discovery.ts",
+      "sha256": "e241862c28813044339dd24b3fda4486ea2d7684b5230ab0f298b145e11daf5b"
+    },
+    {
+      "path": "supabase/migrations/20261020190000_live_execution_identity_guards.sql",
+      "sha256": "539361fb69bd22ac81a8d91a59c3fe61661fda5beaf5ccd014c85e17277fadf1"
+    },
+    {
+      "path": "deploy/ovh/metaapi-demo-preflight.py",
+      "sha256": "79cdceb0438bcbb139e3b59ec313d415bf5748550b6e89ada6785d3a46f45f7a"
+    }
+  ]
+}

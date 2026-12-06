@@ -1,0 +1,33 @@
+{
+  "recordedAt": "2026-10-13T23:20:30.631043+00:00",
+  "status": "PASS_DOCUMENTARY_SCOPE_AND_EVIDENCE_ONLY",
+  "subject": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+  "sourceBlobsVerified": 17,
+  "t8CommittedEvidenceVerified": 9,
+  "screensDisplayedAndPreserved": 7,
+  "screensPreservationHashChecks": 7,
+  "historicalDocsPreserved": true,
+  "ownScopeOnly": true,
+  "jsonParse": "PASS",
+  "diffCheck": "PASS",
+  "runtimeTestsRun": 0,
+  "heavyTestsRun": 0,
+  "productFilesChanged": false,
+  "browserLaunched": false,
+  "serverStarted": false,
+  "keyboard": "NON_TESTE",
+  "nativeZoom200": "NON_TESTE",
+  "finalVisual": "NON_TESTE_NEW_IMMUTABLE_SHA_AND_ALLOCATION_REQUIRED",
+  "reservationHeld": false,
+  "command": "python3 inline: git show/hashlib/json/scoped-path assertions; git diff --check",
+  "precommitGraph": {
+    "command": "GITNEXUS_HOME=/private/tmp/midas-t7-gitnexus-20261012/home GITNEXUS_STORAGE_ROOT=/private/tmp/midas-t7-gitnexus-20261012/index /private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node /Users/matissdornier/.npm/_npx/e46929201c1128dd/node_modules/gitnexus/dist/cli/index.js detect-changes --scope staged --limit 300 --repo midas-t7-20261012",
+    "exitCode": 0,
+    "changedFilesBeforeLog": 14,
+    "changedSections": 4,
+    "affectedProcesses": 0,
+    "risk": "low",
+    "log": "detect-staged.log",
+    "limit": "Historical partial index; documentary scope only, not exhaustive current graph certification; log is the fifteenth path"
+  }
+}

@@ -1,0 +1,609 @@
+{
+  "ui": {
+    "processes": [
+      {
+        "id": "proc_58_get",
+        "summary": "GET → GetResend",
+        "priority": 0.092,
+        "symbol_count": 1,
+        "process_type": "cross_community",
+        "step_count": 4
+      }
+    ],
+    "process_symbols": [
+      {
+        "id": "Function:src/lib/notifications/email.ts:sendRetentionJ7Email",
+        "name": "sendRetentionJ7Email",
+        "filePath": "src/lib/notifications/email.ts",
+        "startLine": 153,
+        "endLine": 163,
+        "module": "Hooks",
+        "process_id": "proc_58_get",
+        "step_index": 2
+      }
+    ],
+    "definitions": [
+      {
+        "id": "Property:src/stores/alert-store.ts:AlertState.alerts",
+        "name": "alerts",
+        "filePath": "src/stores/alert-store.ts",
+        "startLine": 18,
+        "endLine": 18
+      },
+      {
+        "id": "Property:src/stores/alert-store.ts:AlertState.setAlerts",
+        "name": "setAlerts",
+        "filePath": "src/stores/alert-store.ts",
+        "startLine": 20,
+        "endLine": 20
+      },
+      {
+        "id": "Property:src/stores/alert-store.ts:AlertState.addAlert",
+        "name": "addAlert",
+        "filePath": "src/stores/alert-store.ts",
+        "startLine": 21,
+        "endLine": 21
+      },
+      {
+        "id": "Interface:src/hooks/useRealtime.ts:UseRealtimeParams",
+        "name": "UseRealtimeParams",
+        "filePath": "src/hooks/useRealtime.ts",
+        "startLine": 7,
+        "endLine": 16
+      },
+      {
+        "id": "Property:src/hooks/useRealtime.ts:UseRealtimeParams.schema",
+        "name": "schema",
+        "filePath": "src/hooks/useRealtime.ts",
+        "startLine": 9,
+        "endLine": 9
+      },
+      {
+        "id": "Property:src/hooks/useRealtime.ts:useRealtime.fn@43:12.schema@62:6",
+        "name": "schema",
+        "filePath": "src/hooks/useRealtime.ts",
+        "startLine": 63,
+        "endLine": 63
+      },
+      {
+        "id": "Function:src/lib/notifications/email.ts:sendShieldAlert",
+        "name": "sendShieldAlert",
+        "filePath": "src/lib/notifications/email.ts",
+        "startLine": 119,
+        "endLine": 147,
+        "module": "Notifications"
+      },
+      {
+        "id": "Function:src/lib/notifications/email.ts:sendRetentionJ30Email",
+        "name": "sendRetentionJ30Email",
+        "filePath": "src/lib/notifications/email.ts",
+        "startLine": 165,
+        "endLine": 178,
+        "module": "Notifications"
+      },
+      {
+        "id": "Function:tests/midasquota/execution.test.mjs:fn@95:67.simulate@97:51",
+        "name": "simulate",
+        "filePath": "tests/midasquota/execution.test.mjs",
+        "startLine": 98,
+        "endLine": 100
+      },
+      {
+        "id": "Function:tests/midasquota/execution.test.mjs:fn@104:115.simulate@108:34",
+        "name": "simulate",
+        "filePath": "tests/midasquota/execution.test.mjs",
+        "startLine": 109,
+        "endLine": 109
+      },
+      {
+        "id": "Function:tests/midasquota/execution.test.mjs:fn@171:86.simulate@182:34",
+        "name": "simulate",
+        "filePath": "tests/midasquota/execution.test.mjs",
+        "startLine": 183,
+        "endLine": 183
+      },
+      {
+        "id": "Const:deploy/ovh/watchdog.mjs:alertOptions",
+        "name": "alertOptions",
+        "filePath": "deploy/ovh/watchdog.mjs",
+        "startLine": 8,
+        "endLine": 13
+      },
+      {
+        "id": "Property:deploy/ovh/watchdog.mjs:alertOptions.destination",
+        "name": "destination",
+        "filePath": "deploy/ovh/watchdog.mjs",
+        "startLine": 9,
+        "endLine": 9
+      },
+      {
+        "id": "Function:deploy/ovh/watchdog.mjs:probe",
+        "name": "probe",
+        "filePath": "deploy/ovh/watchdog.mjs",
+        "startLine": 23,
+        "endLine": 36,
+        "module": "Ovh"
+      },
+      {
+        "id": "TypeAlias:src/app/dashboard/alerts/alerts-config.ts:AlertType",
+        "name": "AlertType",
+        "filePath": "src/app/dashboard/alerts/alerts-config.ts",
+        "startLine": 3,
+        "endLine": 3
+      },
+      {
+        "id": "Interface:src/app/dashboard/alerts/alerts-config.ts:Alert",
+        "name": "Alert",
+        "filePath": "src/app/dashboard/alerts/alerts-config.ts",
+        "startLine": 6,
+        "endLine": 15
+      },
+      {
+        "id": "Const:src/app/dashboard/alerts/alerts-config.ts:SAMPLE_ALERTS",
+        "name": "SAMPLE_ALERTS",
+        "filePath": "src/app/dashboard/alerts/alerts-config.ts",
+        "startLine": 27,
+        "endLine": 27
+      },
+      {
+        "id": "Property:src/app/dashboard/backtesting/page.tsx:metricWarnings.simulated_fees_and_slippage",
+        "name": "simulated_fees_and_slippage",
+        "filePath": "src/app/dashboard/backtesting/page.tsx",
+        "startLine": 22,
+        "endLine": 22
+      },
+      {
+        "id": "Property:src/app/dashboard/backtesting/page.tsx:metricWarnings.historical_simulation_not_future_guarantee",
+        "name": "historical_simulation_not_future_guarantee",
+        "filePath": "src/app/dashboard/backtesting/page.tsx",
+        "startLine": 26,
+        "endLine": 26
+      },
+      {
+        "id": "Function:src/app/dashboard/backtesting/page.tsx:BacktestingPage",
+        "name": "BacktestingPage",
+        "filePath": "src/app/dashboard/backtesting/page.tsx",
+        "startLine": 35,
+        "endLine": 242,
+        "module": "Ui"
+      }
+    ],
+    "timing": {
+      "vector": 2.7,
+      "bm25": 148,
+      "merge": 0.1,
+      "symbol_lookup": 12.8,
+      "ranking": 0,
+      "formatting": 0,
+      "wall": 161.8
+    },
+    "staleness": {
+      "status": "behind",
+      "commitsBehind": 2,
+      "hint": "⚠️ Index is 2 commits behind HEAD. Run analyze tool to update."
+    }
+  },
+  "clients": {
+    "processes": [
+      {
+        "id": "proc_141_post",
+        "summary": "POST → IsMidasStripeObject",
+        "priority": 0.101,
+        "symbol_count": 3,
+        "process_type": "cross_community",
+        "step_count": 4
+      },
+      {
+        "id": "proc_142_post",
+        "summary": "POST → StripeObjectId",
+        "priority": 0.101,
+        "symbol_count": 3,
+        "process_type": "cross_community",
+        "step_count": 4
+      },
+      {
+        "id": "proc_60_post",
+        "summary": "POST → IsMidasStripeObject",
+        "priority": 0.09,
+        "symbol_count": 2,
+        "process_type": "cross_community",
+        "step_count": 4
+      }
+    ],
+    "process_symbols": [
+      {
+        "id": "Function:src/app/api/stripe/webhook/route.ts:POST",
+        "name": "POST",
+        "filePath": "src/app/api/stripe/webhook/route.ts",
+        "startLine": 21,
+        "endLine": 110,
+        "module": "Webhook",
+        "process_id": "proc_141_post",
+        "step_index": 1
+      },
+      {
+        "id": "Function:src/app/api/stripe/webhook/handlers-payment.ts:handleCheckoutCompleted",
+        "name": "handleCheckoutCompleted",
+        "filePath": "src/app/api/stripe/webhook/handlers-payment.ts",
+        "startLine": 16,
+        "endLine": 116,
+        "module": "Stripe",
+        "process_id": "proc_141_post",
+        "step_index": 2
+      },
+      {
+        "id": "Function:src/lib/stripe/checkout-contract.ts:assertCheckoutSubscription",
+        "name": "assertCheckoutSubscription",
+        "filePath": "src/lib/stripe/checkout-contract.ts",
+        "startLine": 6,
+        "endLine": 11,
+        "module": "Stripe",
+        "process_id": "proc_141_post",
+        "step_index": 3
+      },
+      {
+        "id": "Function:src/app/api/internal/stripe-fulfillment/route.ts:POST",
+        "name": "POST",
+        "filePath": "src/app/api/internal/stripe-fulfillment/route.ts",
+        "startLine": 21,
+        "endLine": 113,
+        "module": "Webhook",
+        "process_id": "proc_60_post",
+        "step_index": 1
+      }
+    ],
+    "definitions": [
+      {
+        "id": "Class:src/lib/live-execution/postgres-ledger.ts:PostgresLiveExecutionLedger",
+        "name": "PostgresLiveExecutionLedger",
+        "filePath": "src/lib/live-execution/postgres-ledger.ts",
+        "startLine": 21,
+        "endLine": 52,
+        "module": "Live-execution"
+      },
+      {
+        "id": "Method:src/lib/live-execution/postgres-ledger.ts:PostgresLiveExecutionLedger.prepare#2",
+        "name": "prepare",
+        "filePath": "src/lib/live-execution/postgres-ledger.ts",
+        "startLine": 25,
+        "endLine": 40,
+        "module": "Authorizations"
+      },
+      {
+        "id": "File:src/lib/live-execution/postgres-ledger.ts",
+        "name": "postgres-ledger.ts",
+        "filePath": "src/lib/live-execution/postgres-ledger.ts"
+      },
+      {
+        "id": "Function:audits/midas-t3-20261012/pm-faults-626a02c/rollback-fixture.mjs:assertOpenOnce",
+        "name": "assertOpenOnce",
+        "filePath": "audits/midas-t3-20261012/pm-faults-626a02c/rollback-fixture.mjs",
+        "startLine": 157,
+        "endLine": 190,
+        "module": "Pm-faults-626a02c"
+      },
+      {
+        "id": "Const:audits/midas-t3-20261012/pm-faults-626a02c/rollback-fixture.mjs:assertOpenOnce.receipt@170:2",
+        "name": "receipt",
+        "filePath": "audits/midas-t3-20261012/pm-faults-626a02c/rollback-fixture.mjs",
+        "startLine": 171,
+        "endLine": 171
+      },
+      {
+        "id": "File:audits/midas-t3-20261012/pm-faults-626a02c/rollback-fixture.mjs",
+        "name": "rollback-fixture.mjs",
+        "filePath": "audits/midas-t3-20261012/pm-faults-626a02c/rollback-fixture.mjs"
+      },
+      {
+        "id": "Function:src/lib/karma/dispatch.ts:writeSkipLog",
+        "name": "writeSkipLog",
+        "filePath": "src/lib/karma/dispatch.ts",
+        "startLine": 60,
+        "endLine": 92,
+        "module": "Hooks"
+      },
+      {
+        "id": "Function:src/lib/karma/dispatch.ts:dispatchKarmaSplit",
+        "name": "dispatchKarmaSplit",
+        "filePath": "src/lib/karma/dispatch.ts",
+        "startLine": 100,
+        "endLine": 214,
+        "module": "Karma"
+      },
+      {
+        "id": "File:src/lib/karma/dispatch.ts",
+        "name": "dispatch.ts",
+        "filePath": "src/lib/karma/dispatch.ts"
+      },
+      {
+        "id": "Const:src/lib/security/webhook-boundaries.test.ts:stripe",
+        "name": "stripe",
+        "filePath": "src/lib/security/webhook-boundaries.test.ts",
+        "startLine": 10,
+        "endLine": 10
+      },
+      {
+        "id": "Const:src/lib/security/webhook-boundaries.test.ts:publicWebhook",
+        "name": "publicWebhook",
+        "filePath": "src/lib/security/webhook-boundaries.test.ts",
+        "startLine": 22,
+        "endLine": 22
+      },
+      {
+        "id": "Function:src/lib/security/webhook-boundaries.test.ts:request",
+        "name": "request",
+        "filePath": "src/lib/security/webhook-boundaries.test.ts",
+        "startLine": 25,
+        "endLine": 27
+      },
+      {
+        "id": "Property:audits/midas-t1-coordinated-deploy-20261020/recorded-cycle.test.ts:setup.adapter@74:12",
+        "name": "adapter",
+        "filePath": "audits/midas-t1-coordinated-deploy-20261020/recorded-cycle.test.ts",
+        "startLine": 75,
+        "endLine": 75
+      },
+      {
+        "id": "Property:audits/midas-t1-coordinated-deploy-20261020/recorded-cycle.test.ts:setup.ledger@74:4",
+        "name": "ledger",
+        "filePath": "audits/midas-t1-coordinated-deploy-20261020/recorded-cycle.test.ts",
+        "startLine": 75,
+        "endLine": 75
+      },
+      {
+        "id": "File:audits/midas-t1-coordinated-deploy-20261020/recorded-cycle.test.ts",
+        "name": "recorded-cycle.test.ts",
+        "filePath": "audits/midas-t1-coordinated-deploy-20261020/recorded-cycle.test.ts"
+      },
+      {
+        "id": "Function:src/lib/live-execution/engine.ts:reconcileOnly",
+        "name": "reconcileOnly",
+        "filePath": "src/lib/live-execution/engine.ts",
+        "startLine": 80,
+        "endLine": 89,
+        "module": "Live-execution"
+      },
+      {
+        "id": "File:src/lib/live-execution/engine.ts",
+        "name": "engine.ts",
+        "filePath": "src/lib/live-execution/engine.ts"
+      },
+      {
+        "id": "File:src/app/api/internal/stripe-fulfillment/route.ts",
+        "name": "route.ts",
+        "filePath": "src/app/api/internal/stripe-fulfillment/route.ts"
+      },
+      {
+        "id": "Const:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:ledgerFile",
+        "name": "ledgerFile",
+        "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+        "startLine": 17,
+        "endLine": 17
+      },
+      {
+        "id": "Const:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:ledger",
+        "name": "ledger",
+        "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+        "startLine": 75,
+        "endLine": 75
+      }
+    ],
+    "timing": {
+      "vector": 0.5,
+      "bm25": 108.8,
+      "merge": 0.1,
+      "symbol_lookup": 10.4,
+      "ranking": 0,
+      "formatting": 0,
+      "wall": 119.4
+    },
+    "staleness": {
+      "status": "behind",
+      "commitsBehind": 2,
+      "hint": "⚠️ Index is 2 commits behind HEAD. Run analyze tool to update."
+    }
+  },
+  "iao": {
+    "processes": [
+      {
+        "id": "proc_150_post",
+        "summary": "POST → AIUnavailableError",
+        "priority": 0.092,
+        "symbol_count": 1,
+        "process_type": "intra_community",
+        "step_count": 3
+      },
+      {
+        "id": "proc_82_post",
+        "summary": "POST → AIUnavailableError",
+        "priority": 0.092,
+        "symbol_count": 1,
+        "process_type": "intra_community",
+        "step_count": 3
+      },
+      {
+        "id": "proc_2_exchangessettingspag",
+        "summary": "ExchangesSettingsPage → Refresh",
+        "priority": 0.086,
+        "symbol_count": 1,
+        "process_type": "intra_community",
+        "step_count": 3
+      }
+    ],
+    "process_symbols": [
+      {
+        "id": "Function:src/lib/ai/claude-client.ts:assertPersonalMemoryAvailable",
+        "name": "assertPersonalMemoryAvailable",
+        "filePath": "src/lib/ai/claude-client.ts",
+        "startLine": 24,
+        "endLine": 28,
+        "module": "Ai",
+        "process_id": "proc_150_post",
+        "step_index": 2
+      },
+      {
+        "id": "Function:src/app/dashboard/settings/exchanges/page.tsx:ExchangesSettingsPage.requestAuthorization@134:2",
+        "name": "requestAuthorization",
+        "filePath": "src/app/dashboard/settings/exchanges/page.tsx",
+        "startLine": 135,
+        "endLine": 156,
+        "module": "Exchanges",
+        "process_id": "proc_2_exchangessettingspag",
+        "step_index": 2
+      }
+    ],
+    "definitions": [
+      {
+        "id": "Property:src/lib/ai/claude-client.ts:AIControls.budget",
+        "name": "budget",
+        "filePath": "src/lib/ai/claude-client.ts",
+        "startLine": 19,
+        "endLine": 19
+      },
+      {
+        "id": "File:src/lib/ai/claude-client.ts",
+        "name": "claude-client.ts",
+        "filePath": "src/lib/ai/claude-client.ts"
+      },
+      {
+        "id": "Function:src/lib/ai/claude-client.test.ts:fn@10:65.ask@20:64",
+        "name": "ask",
+        "filePath": "src/lib/ai/claude-client.test.ts",
+        "startLine": 21,
+        "endLine": 21
+      },
+      {
+        "id": "File:src/lib/ai/claude-client.test.ts",
+        "name": "claude-client.test.ts",
+        "filePath": "src/lib/ai/claude-client.test.ts"
+      },
+      {
+        "id": "Function:src/lib/ai/conversation-boundaries.test.ts:conversationFixture",
+        "name": "conversationFixture",
+        "filePath": "src/lib/ai/conversation-boundaries.test.ts",
+        "startLine": 40,
+        "endLine": 73,
+        "module": "Ai"
+      },
+      {
+        "id": "Method:src/lib/ai/conversation-boundaries.test.ts:conversationFixture.assertPersonalMemoryAvailable@63:6#1",
+        "name": "assertPersonalMemoryAvailable",
+        "filePath": "src/lib/ai/conversation-boundaries.test.ts",
+        "startLine": 64,
+        "endLine": 64,
+        "module": "Ai"
+      },
+      {
+        "id": "Function:src/lib/ai/conversation-boundaries.test.ts:dispatcherFixture",
+        "name": "dispatcherFixture",
+        "filePath": "src/lib/ai/conversation-boundaries.test.ts",
+        "startLine": 110,
+        "endLine": 134,
+        "module": "Ai"
+      },
+      {
+        "id": "File:audits/midas-t6-20261012/FLOW.md",
+        "name": "FLOW.md",
+        "filePath": "audits/midas-t6-20261012/FLOW.md"
+      },
+      {
+        "id": "Function:audits/midas-t6-20261012/consumer-audit-c6d1764/probe.mjs:d.macro",
+        "name": "macro",
+        "filePath": "audits/midas-t6-20261012/consumer-audit-c6d1764/probe.mjs",
+        "startLine": 127,
+        "endLine": 127,
+        "module": "Consumer-audit-c6d1764"
+      },
+      {
+        "id": "Function:audits/midas-t6-20261012/consumer-audit-c6d1764/probe.mjs:d.memory",
+        "name": "memory",
+        "filePath": "audits/midas-t6-20261012/consumer-audit-c6d1764/probe.mjs",
+        "startLine": 127,
+        "endLine": 127,
+        "module": "Consumer-audit-c6d1764"
+      },
+      {
+        "id": "Function:audits/midas-t6-20261012/consumer-audit-c6d1764/probe.mjs:d.sentiment",
+        "name": "sentiment",
+        "filePath": "audits/midas-t6-20261012/consumer-audit-c6d1764/probe.mjs",
+        "startLine": 127,
+        "endLine": 127
+      },
+      {
+        "id": "Const:audits/midas-t6-20261012/before/reproduce-integration.mjs:memory",
+        "name": "memory",
+        "filePath": "audits/midas-t6-20261012/before/reproduce-integration.mjs",
+        "startLine": 26,
+        "endLine": 26
+      },
+      {
+        "id": "Const:audits/midas-t6-20261012/before/reproduce-integration.mjs:result",
+        "name": "result",
+        "filePath": "audits/midas-t6-20261012/before/reproduce-integration.mjs",
+        "startLine": 36,
+        "endLine": 36
+      },
+      {
+        "id": "File:audits/midas-t6-20261012/before/reproduce-integration.mjs",
+        "name": "reproduce-integration.mjs",
+        "filePath": "audits/midas-t6-20261012/before/reproduce-integration.mjs"
+      },
+      {
+        "id": "Property:src/app/dashboard/settings/exchanges/page.tsx:Authorization.consent_version",
+        "name": "consent_version",
+        "filePath": "src/app/dashboard/settings/exchanges/page.tsx",
+        "startLine": 27,
+        "endLine": 27
+      },
+      {
+        "id": "Property:src/app/dashboard/settings/exchanges/page.tsx:Authorization.consented_at",
+        "name": "consented_at",
+        "filePath": "src/app/dashboard/settings/exchanges/page.tsx",
+        "startLine": 28,
+        "endLine": 28
+      },
+      {
+        "id": "File:audits/midas-t6-20261012/consumer-c01-c02-verification-20261014/T6-handoff-before.md",
+        "name": "T6-handoff-before.md",
+        "filePath": "audits/midas-t6-20261012/consumer-c01-c02-verification-20261014/T6-handoff-before.md"
+      },
+      {
+        "id": "Const:src/components/shared/CookieBanner.tsx:COOKIE_CONSENT_KEY",
+        "name": "COOKIE_CONSENT_KEY",
+        "filePath": "src/components/shared/CookieBanner.tsx",
+        "startLine": 14,
+        "endLine": 14
+      },
+      {
+        "id": "Function:src/components/shared/CookieBanner.tsx:setCookieConsent",
+        "name": "setCookieConsent",
+        "filePath": "src/components/shared/CookieBanner.tsx",
+        "startLine": 27,
+        "endLine": 33,
+        "module": "Cluster_405"
+      },
+      {
+        "id": "Function:src/components/shared/CookieBanner.tsx:syncCookieConsentToServer",
+        "name": "syncCookieConsentToServer",
+        "filePath": "src/components/shared/CookieBanner.tsx",
+        "startLine": 40,
+        "endLine": 48,
+        "module": "Cluster_405"
+      }
+    ],
+    "timing": {
+      "vector": 0.3,
+      "bm25": 104.6,
+      "merge": 0,
+      "symbol_lookup": 9.7,
+      "ranking": 0,
+      "formatting": 0,
+      "wall": 114.4
+    },
+    "staleness": {
+      "status": "behind",
+      "commitsBehind": 2,
+      "hint": "⚠️ Index is 2 commits behind HEAD. Run analyze tool to update."
+    }
+  }
+}

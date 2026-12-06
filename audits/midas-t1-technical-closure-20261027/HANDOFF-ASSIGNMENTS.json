@@ -1,0 +1,72 @@
+{
+  "recorded_at": "2026-10-27 21:46:24 UTC",
+  "status": "ATTRIBUE_ATTENTE_ACK",
+  "candidate": "760adaf0c8192256fbff002344f119253efcc7ef",
+  "claim_release_before_runtime_required": true,
+  "ownership_ack_invented": false,
+  "owners": [
+    {
+      "owner": "T02",
+      "thread": "01a17e78-e817-7f13-8f83-4ca47c002b3e",
+      "title": "Admission MT5 démo",
+      "mission": "Réutiliser les reçus MetaApi et distinguer devise, permission et protection. Identifier la référence non secrète d’un MT5 démo USD existant si elle est disponible; sinon documenter le blocage EUR/USD. Préparer la qualification marge/volume/SLTP/ouverture/modification/fermeture/réconciliation sous plafonds existants. Aucun ordre ni nouvelle clé/compte; aucun changement du contrat USD.",
+      "claim": ".coord/MIDAS-T02-FOLLOWUP-760ADAF-20261027.claim/CLAIM.md",
+      "write_path": ".coord/handoffs/MIDAS-20261027-760ADAF/T02/**",
+      "status": "ATTRIBUE_ATTENTE_ACK"
+    },
+    {
+      "owner": "T03",
+      "thread": "01a17e78-ebf9-74b2-8f68-e6ae41138b1e",
+      "title": "Risques et conditions financières",
+      "mission": "Revue différentielle du seul delta login et des preuves de refus/réarmement existantes. Restituer les conditions non satisfaites et leur propriétaire. Réutiliser les tests financiers inchangés, conserver le WIP paper historique; aucun code financier, consentement ou halt modifié.",
+      "claim": ".coord/MIDAS-T03-FOLLOWUP-760ADAF-20261027.claim/CLAIM.md",
+      "write_path": ".coord/handoffs/MIDAS-20261027-760ADAF/T03/**",
+      "status": "ATTRIBUE_ATTENTE_ACK"
+    },
+    {
+      "owner": "T04",
+      "thread": "01a17e78-f163-7c81-b0f7-280769f0d4aa",
+      "title": "Adoption PostgreSQL et sauvegardes",
+      "mission": "Examiner le pool privé, les grants et la restauration prouvés; livrer les conditions d’adoption liées au compte démo et la revue de fraîcheur du backup 20261027T205440Z. Échéance 22:54:40 UTC à recontrôler à la promotion. Pas de réexécution des huit tests SQL verts ni de restauration déjà réussie. Aucun accès en écriture aux bases; T05 seul opérateur du prochain runtime isolé.",
+      "claim": ".coord/MIDAS-T04-FOLLOWUP-760ADAF-20261027.claim/CLAIM.md",
+      "write_path": ".coord/handoffs/MIDAS-20261027-760ADAF/T04/**",
+      "status": "ATTRIBUE_ATTENTE_ACK"
+    },
+    {
+      "owner": "T05",
+      "thread": "01a17e79-226f-7fa2-b000-e5bc709f044b",
+      "title": "WebKit puis E2E de l’image exacte",
+      "mission": "Reprendre le contrôle minimal webkit-navigation-control et la gate E2E strictement FAIL, sans filtre ni suppression d’assertion. Démontrer une correction du moteur/version avant rejeu différentiel; qualifier ensuite l’OCI exacte 57770760...fc69c, dont seul le smoke est PASS. Réutiliser le runtime daemonless et les matériaux épinglés, sans nouvelle session ni nouveau moteur applicatif. Aucun accès broker.",
+      "claim": ".coord/MIDAS-T05-FOLLOWUP-760ADAF-20261027.claim/CLAIM.md",
+      "write_path": ".coord/handoffs/MIDAS-20261027-760ADAF/T05/**",
+      "status": "ATTRIBUE_ATTENTE_ACK"
+    },
+    {
+      "owner": "T06",
+      "thread": "01a17e79-1a35-75b0-8956-6e021d72dd41",
+      "title": "Delta stratégies déjà livré",
+      "mission": "Comparer les blobs et contrats du lot 598822cf au candidat 760adaf: l’absence d’ascendance ne prouve pas l’absence du code. Livrer uniquement les deltas réellement manquants et les preuves réutilisables. Ne pas reprendre les 76 fichiers WIP historiques, ne pas fusionner et ne pas refaire les audits verts.",
+      "claim": ".coord/MIDAS-T06-FOLLOWUP-760ADAF-20261027.claim/CLAIM.md",
+      "write_path": ".coord/handoffs/MIDAS-20261027-760ADAF/T06/**",
+      "status": "ATTRIBUE_ATTENTE_ACK"
+    },
+    {
+      "owner": "T07",
+      "thread": "01a17e79-1593-7c30-bf1e-977259b030b3",
+      "title": "Delta pont MIDAS–OSIRIS",
+      "mission": "Comparer la livraison 3ddffeb1 et ses preuves avec les blobs du candidat 760adaf. Identifier les écarts d’intégration démontrés; réutiliser la preuve login Chrome/WebKit et les contrôles UI inchangés. Aucun chantier UI neuf, source ou fusion autorisés.",
+      "claim": ".coord/MIDAS-T07-FOLLOWUP-760ADAF-20261027.claim/CLAIM.md",
+      "write_path": ".coord/handoffs/MIDAS-20261027-760ADAF/T07/**",
+      "status": "ATTRIBUE_ATTENTE_ACK"
+    },
+    {
+      "owner": "T08",
+      "thread": "01a17e79-1093-78e1-a1fb-5dabb5d64ee2",
+      "title": "Revue indépendante du candidat",
+      "mission": "Examiner la traçabilité SHA/source/image/rollback/backup et le manifeste T01; conserver FAIL WebKit, NOT_TESTED E2E OCI et broker. Attendre le delta T05 pour une nouvelle décision E2E. Aucun rerun des gates inchangées, aucune certification forcée ou autorisation de déploiement présumée.",
+      "claim": ".coord/MIDAS-T08-FOLLOWUP-760ADAF-20261027.claim/CLAIM.md",
+      "write_path": ".coord/handoffs/MIDAS-20261027-760ADAF/T08/**",
+      "status": "ATTRIBUE_ATTENTE_ACK"
+    }
+  ]
+}

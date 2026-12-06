@@ -1,0 +1,647 @@
+{
+  "kind": "TARGETED_PREPARATION_NOT_FULL_RECONCILIATION",
+  "at": "2026-10-13T23:22:12.997296+00:00",
+  "qaBase": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+  "subjectSha": null,
+  "historicalSkips": {
+    "total": 492,
+    "pertinent": 344,
+    "legacy": 82,
+    "niyamaIncompatible": 62,
+    "provider": 4,
+    "unchanged": true
+  },
+  "rows": [
+    {
+      "id": "PM04_open_stale_quote_recovery",
+      "owner": "T3",
+      "oracle": "before_execution_refusal_then_manual_positive",
+      "sourceCommit": "26f551a95ef820cefd25dbf02126b40115f7916e",
+      "subjectSha": null,
+      "status": "NOT_EXECUTED_WAITING_IMMUTABLE_SHA_AND_ALLOCATION",
+      "evidence": null,
+      "engines": [
+        "Desktop Chrome",
+        "iPhone 14"
+      ]
+    },
+    {
+      "id": "PM04_open_malformed_quote_recovery",
+      "owner": "T3",
+      "oracle": "before_execution_refusal_then_manual_positive",
+      "sourceCommit": "26f551a95ef820cefd25dbf02126b40115f7916e",
+      "subjectSha": null,
+      "status": "NOT_EXECUTED_WAITING_IMMUTABLE_SHA_AND_ALLOCATION",
+      "evidence": null,
+      "engines": [
+        "Desktop Chrome",
+        "iPhone 14"
+      ]
+    },
+    {
+      "id": "PM04_open_missing_crash_history_recovery",
+      "owner": "T3",
+      "oracle": "before_execution_refusal_then_manual_positive",
+      "sourceCommit": "26f551a95ef820cefd25dbf02126b40115f7916e",
+      "subjectSha": null,
+      "status": "NOT_EXECUTED_WAITING_IMMUTABLE_SHA_AND_ALLOCATION",
+      "evidence": null,
+      "engines": [
+        "Desktop Chrome",
+        "iPhone 14"
+      ]
+    },
+    {
+      "id": "PM04_open_401_committed_recovery",
+      "owner": "T3",
+      "oracle": "commit_then_unknown_then_same_identity_manual_replay_no_second_effect",
+      "sourceCommit": "26f551a95ef820cefd25dbf02126b40115f7916e",
+      "subjectSha": null,
+      "status": "NOT_EXECUTED_WAITING_IMMUTABLE_SHA_AND_ALLOCATION",
+      "evidence": null,
+      "engines": [
+        "Desktop Chrome",
+        "iPhone 14"
+      ]
+    },
+    {
+      "id": "PM04_open_403_committed_recovery",
+      "owner": "T3",
+      "oracle": "commit_then_unknown_then_same_identity_manual_replay_no_second_effect",
+      "sourceCommit": "26f551a95ef820cefd25dbf02126b40115f7916e",
+      "subjectSha": null,
+      "status": "NOT_EXECUTED_WAITING_IMMUTABLE_SHA_AND_ALLOCATION",
+      "evidence": null,
+      "engines": [
+        "Desktop Chrome",
+        "iPhone 14"
+      ]
+    },
+    {
+      "id": "PM04_open_429_committed_recovery",
+      "owner": "T3",
+      "oracle": "commit_then_unknown_then_same_identity_manual_replay_no_second_effect",
+      "sourceCommit": "26f551a95ef820cefd25dbf02126b40115f7916e",
+      "subjectSha": null,
+      "status": "NOT_EXECUTED_WAITING_IMMUTABLE_SHA_AND_ALLOCATION",
+      "evidence": null,
+      "engines": [
+        "Desktop Chrome",
+        "iPhone 14"
+      ]
+    },
+    {
+      "id": "PM04_open_500_committed_recovery",
+      "owner": "T3",
+      "oracle": "commit_then_unknown_then_same_identity_manual_replay_no_second_effect",
+      "sourceCommit": "26f551a95ef820cefd25dbf02126b40115f7916e",
+      "subjectSha": null,
+      "status": "NOT_EXECUTED_WAITING_IMMUTABLE_SHA_AND_ALLOCATION",
+      "evidence": null,
+      "engines": [
+        "Desktop Chrome",
+        "iPhone 14"
+      ]
+    },
+    {
+      "id": "PM04_open_timeout_committed_recovery",
+      "owner": "T3",
+      "oracle": "commit_then_unknown_then_same_identity_manual_replay_no_second_effect",
+      "sourceCommit": "26f551a95ef820cefd25dbf02126b40115f7916e",
+      "subjectSha": null,
+      "status": "NOT_EXECUTED_WAITING_IMMUTABLE_SHA_AND_ALLOCATION",
+      "evidence": null,
+      "engines": [
+        "Desktop Chrome",
+        "iPhone 14"
+      ]
+    },
+    {
+      "id": "PM04_open_malformed_committed_recovery",
+      "owner": "T3",
+      "oracle": "commit_then_unknown_then_same_identity_manual_replay_no_second_effect",
+      "sourceCommit": "26f551a95ef820cefd25dbf02126b40115f7916e",
+      "subjectSha": null,
+      "status": "NOT_EXECUTED_WAITING_IMMUTABLE_SHA_AND_ALLOCATION",
+      "evidence": null,
+      "engines": [
+        "Desktop Chrome",
+        "iPhone 14"
+      ]
+    },
+    {
+      "id": "PM04_close_401_committed_recovery",
+      "owner": "T3",
+      "oracle": "commit_then_unknown_then_same_identity_manual_replay_no_second_effect",
+      "sourceCommit": "26f551a95ef820cefd25dbf02126b40115f7916e",
+      "subjectSha": null,
+      "status": "NOT_EXECUTED_WAITING_IMMUTABLE_SHA_AND_ALLOCATION",
+      "evidence": null,
+      "engines": [
+        "Desktop Chrome",
+        "iPhone 14"
+      ]
+    },
+    {
+      "id": "PM04_close_403_committed_recovery",
+      "owner": "T3",
+      "oracle": "commit_then_unknown_then_same_identity_manual_replay_no_second_effect",
+      "sourceCommit": "26f551a95ef820cefd25dbf02126b40115f7916e",
+      "subjectSha": null,
+      "status": "NOT_EXECUTED_WAITING_IMMUTABLE_SHA_AND_ALLOCATION",
+      "evidence": null,
+      "engines": [
+        "Desktop Chrome",
+        "iPhone 14"
+      ]
+    },
+    {
+      "id": "PM04_close_429_committed_recovery",
+      "owner": "T3",
+      "oracle": "commit_then_unknown_then_same_identity_manual_replay_no_second_effect",
+      "sourceCommit": "26f551a95ef820cefd25dbf02126b40115f7916e",
+      "subjectSha": null,
+      "status": "NOT_EXECUTED_WAITING_IMMUTABLE_SHA_AND_ALLOCATION",
+      "evidence": null,
+      "engines": [
+        "Desktop Chrome",
+        "iPhone 14"
+      ]
+    },
+    {
+      "id": "PM04_close_500_committed_recovery",
+      "owner": "T3",
+      "oracle": "commit_then_unknown_then_same_identity_manual_replay_no_second_effect",
+      "sourceCommit": "26f551a95ef820cefd25dbf02126b40115f7916e",
+      "subjectSha": null,
+      "status": "NOT_EXECUTED_WAITING_IMMUTABLE_SHA_AND_ALLOCATION",
+      "evidence": null,
+      "engines": [
+        "Desktop Chrome",
+        "iPhone 14"
+      ]
+    },
+    {
+      "id": "PM04_close_timeout_committed_recovery",
+      "owner": "T3",
+      "oracle": "commit_then_unknown_then_same_identity_manual_replay_no_second_effect",
+      "sourceCommit": "26f551a95ef820cefd25dbf02126b40115f7916e",
+      "subjectSha": null,
+      "status": "NOT_EXECUTED_WAITING_IMMUTABLE_SHA_AND_ALLOCATION",
+      "evidence": null,
+      "engines": [
+        "Desktop Chrome",
+        "iPhone 14"
+      ]
+    },
+    {
+      "id": "PM04_close_malformed_committed_recovery",
+      "owner": "T3",
+      "oracle": "commit_then_unknown_then_same_identity_manual_replay_no_second_effect",
+      "sourceCommit": "26f551a95ef820cefd25dbf02126b40115f7916e",
+      "subjectSha": null,
+      "status": "NOT_EXECUTED_WAITING_IMMUTABLE_SHA_AND_ALLOCATION",
+      "evidence": null,
+      "engines": [
+        "Desktop Chrome",
+        "iPhone 14"
+      ]
+    },
+    {
+      "id": "PM04_open_429_retry_after_date",
+      "owner": "T3",
+      "oracle": "bounded_retry_after_no_automatic_post_manual_replay",
+      "sourceCommit": "26f551a95ef820cefd25dbf02126b40115f7916e",
+      "subjectSha": null,
+      "status": "NOT_EXECUTED_WAITING_IMMUTABLE_SHA_AND_ALLOCATION",
+      "evidence": null,
+      "engines": [
+        "Desktop Chrome",
+        "iPhone 14"
+      ]
+    },
+    {
+      "id": "PM04_open_429_retry_after_overflow",
+      "owner": "T3",
+      "oracle": "bounded_retry_after_no_automatic_post_manual_replay",
+      "sourceCommit": "26f551a95ef820cefd25dbf02126b40115f7916e",
+      "subjectSha": null,
+      "status": "NOT_EXECUTED_WAITING_IMMUTABLE_SHA_AND_ALLOCATION",
+      "evidence": null,
+      "engines": [
+        "Desktop Chrome",
+        "iPhone 14"
+      ]
+    },
+    {
+      "id": "PM04_open_429_retry_after_invalid",
+      "owner": "T3",
+      "oracle": "bounded_retry_after_no_automatic_post_manual_replay",
+      "sourceCommit": "26f551a95ef820cefd25dbf02126b40115f7916e",
+      "subjectSha": null,
+      "status": "NOT_EXECUTED_WAITING_IMMUTABLE_SHA_AND_ALLOCATION",
+      "evidence": null,
+      "engines": [
+        "Desktop Chrome",
+        "iPhone 14"
+      ]
+    },
+    {
+      "id": "PM05_open_switch_to_b_late_post",
+      "owner": "T3",
+      "oracle": "browser_received_terminal_body_after_identity_change_isolated_manual_recovery",
+      "sourceCommit": "26f551a95ef820cefd25dbf02126b40115f7916e",
+      "subjectSha": null,
+      "status": "NOT_EXECUTED_WAITING_IMMUTABLE_SHA_AND_ALLOCATION",
+      "evidence": null,
+      "engines": [
+        "Desktop Chrome",
+        "iPhone 14"
+      ]
+    },
+    {
+      "id": "PM05_open_expire_without_refresh_late_post",
+      "owner": "T3",
+      "oracle": "browser_received_terminal_body_after_identity_change_isolated_manual_recovery",
+      "sourceCommit": "26f551a95ef820cefd25dbf02126b40115f7916e",
+      "subjectSha": null,
+      "status": "NOT_EXECUTED_WAITING_IMMUTABLE_SHA_AND_ALLOCATION",
+      "evidence": null,
+      "engines": [
+        "Desktop Chrome",
+        "iPhone 14"
+      ],
+      "additionalAcceptance": "Also demonstrate actual expiry without explicit logout or artificial cookie deletion before late delivery; existing logout path is only partial coverage."
+    },
+    {
+      "id": "PM05_close_switch_to_b_late_post",
+      "owner": "T3",
+      "oracle": "browser_received_terminal_body_after_identity_change_isolated_manual_recovery",
+      "sourceCommit": "26f551a95ef820cefd25dbf02126b40115f7916e",
+      "subjectSha": null,
+      "status": "NOT_EXECUTED_WAITING_IMMUTABLE_SHA_AND_ALLOCATION",
+      "evidence": null,
+      "engines": [
+        "Desktop Chrome",
+        "iPhone 14"
+      ]
+    },
+    {
+      "id": "PM05_close_expire_without_refresh_late_post",
+      "owner": "T3",
+      "oracle": "browser_received_terminal_body_after_identity_change_isolated_manual_recovery",
+      "sourceCommit": "26f551a95ef820cefd25dbf02126b40115f7916e",
+      "subjectSha": null,
+      "status": "NOT_EXECUTED_WAITING_IMMUTABLE_SHA_AND_ALLOCATION",
+      "evidence": null,
+      "engines": [
+        "Desktop Chrome",
+        "iPhone 14"
+      ],
+      "additionalAcceptance": "Also demonstrate actual expiry without explicit logout or artificial cookie deletion before late delivery; existing logout path is only partial coverage."
+    },
+    {
+      "id": "SEC_P4_http_open_audit_rollback",
+      "owner": "T3",
+      "oracle": "real_http503_correlated_p0001_atomic_snapshot_cleanup_verified",
+      "sourceCommit": "26f551a95ef820cefd25dbf02126b40115f7916e",
+      "subjectSha": null,
+      "status": "NOT_EXECUTED_WAITING_IMMUTABLE_SHA_AND_ALLOCATION",
+      "evidence": null,
+      "engines": [
+        "Desktop Chrome",
+        "iPhone 14"
+      ]
+    },
+    {
+      "id": "SEC_P4_http_open_receipt_rollback",
+      "owner": "T3",
+      "oracle": "real_http503_correlated_p0001_atomic_snapshot_cleanup_verified",
+      "sourceCommit": "26f551a95ef820cefd25dbf02126b40115f7916e",
+      "subjectSha": null,
+      "status": "NOT_EXECUTED_WAITING_IMMUTABLE_SHA_AND_ALLOCATION",
+      "evidence": null,
+      "engines": [
+        "Desktop Chrome",
+        "iPhone 14"
+      ]
+    },
+    {
+      "id": "SEC_P4_http_close_audit_rollback",
+      "owner": "T3",
+      "oracle": "real_http503_correlated_p0001_atomic_snapshot_cleanup_verified",
+      "sourceCommit": "26f551a95ef820cefd25dbf02126b40115f7916e",
+      "subjectSha": null,
+      "status": "NOT_EXECUTED_WAITING_IMMUTABLE_SHA_AND_ALLOCATION",
+      "evidence": null,
+      "engines": [
+        "Desktop Chrome",
+        "iPhone 14"
+      ]
+    },
+    {
+      "id": "SEC-P1",
+      "owner": "T2",
+      "entrypoint": "crossAccountUuidCase",
+      "sourceCommit": "4bac75dde3c38eeee4ea67a348d7b0c4acc62fda",
+      "subjectSha": null,
+      "status": "NOT_EXECUTED_WAITING_IMMUTABLE_SHA_AND_ALLOCATION",
+      "evidence": null,
+      "engines": [
+        "Desktop Chrome",
+        "iPhone 14"
+      ]
+    },
+    {
+      "id": "SEC-P2",
+      "owner": "T2",
+      "entrypoint": "forgedBodyCase",
+      "sourceCommit": "4bac75dde3c38eeee4ea67a348d7b0c4acc62fda",
+      "subjectSha": null,
+      "status": "NOT_EXECUTED_WAITING_IMMUTABLE_SHA_AND_ALLOCATION",
+      "evidence": null,
+      "engines": [
+        "Desktop Chrome",
+        "iPhone 14"
+      ]
+    },
+    {
+      "id": "SEC-P3",
+      "owner": "T2",
+      "entrypoint": "realCloseCase",
+      "sourceCommit": "4bac75dde3c38eeee4ea67a348d7b0c4acc62fda",
+      "subjectSha": null,
+      "status": "NOT_EXECUTED_WAITING_IMMUTABLE_SHA_AND_ALLOCATION",
+      "evidence": null,
+      "engines": [
+        "Desktop Chrome",
+        "iPhone 14"
+      ]
+    },
+    {
+      "id": "SEC-A1",
+      "owner": "T2",
+      "entrypoint": "adminCase",
+      "sourceCommit": "4bac75dde3c38eeee4ea67a348d7b0c4acc62fda",
+      "subjectSha": null,
+      "status": "NOT_EXECUTED_WAITING_IMMUTABLE_SHA_AND_ALLOCATION",
+      "evidence": null,
+      "engines": [
+        "Desktop Chrome",
+        "iPhone 14"
+      ]
+    },
+    {
+      "id": "SEC-B2",
+      "owner": "T2",
+      "entrypoint": "interleavedBacktestCase",
+      "sourceCommit": "4bac75dde3c38eeee4ea67a348d7b0c4acc62fda",
+      "subjectSha": null,
+      "status": "NOT_EXECUTED_WAITING_IMMUTABLE_SHA_AND_ALLOCATION",
+      "evidence": null,
+      "engines": [
+        "Desktop Chrome",
+        "iPhone 14"
+      ]
+    },
+    {
+      "id": "SEC-B1",
+      "owner": "T2",
+      "entrypoint": "profileUnavailableCase",
+      "sourceCommit": "4bac75dde3c38eeee4ea67a348d7b0c4acc62fda",
+      "subjectSha": null,
+      "status": "NOT_EXECUTED_WAITING_IMMUTABLE_SHA_AND_ALLOCATION",
+      "evidence": null,
+      "engines": [
+        "Desktop Chrome",
+        "iPhone 14"
+      ]
+    },
+    {
+      "id": "SEC-C1",
+      "owner": "T2",
+      "entrypoint": "clientServiceMarkerCase",
+      "sourceCommit": "4bac75dde3c38eeee4ea67a348d7b0c4acc62fda",
+      "subjectSha": null,
+      "status": "NOT_EXECUTED_WAITING_IMMUTABLE_SHA_AND_ALLOCATION",
+      "evidence": null,
+      "engines": [],
+      "scope": "build artifact"
+    },
+    {
+      "id": "BT03/malformed",
+      "idOrigin": "T8 planned subcase of runBT03UpstreamRecovery; not a producer test id",
+      "owner": "T4",
+      "entrypoint": "runBT03UpstreamRecovery",
+      "sourceCommit": "8233aa731619ced62203127c7a1abc10d7f346fe",
+      "subjectSha": null,
+      "status": "NOT_EXECUTED_WAITING_IMMUTABLE_SHA_AND_ALLOCATION",
+      "evidence": null,
+      "engines": [
+        "Desktop Chrome",
+        "iPhone 14"
+      ]
+    },
+    {
+      "id": "BT03/incomplete",
+      "idOrigin": "T8 planned subcase of runBT03UpstreamRecovery; not a producer test id",
+      "owner": "T4",
+      "entrypoint": "runBT03UpstreamRecovery",
+      "sourceCommit": "8233aa731619ced62203127c7a1abc10d7f346fe",
+      "subjectSha": null,
+      "status": "NOT_EXECUTED_WAITING_IMMUTABLE_SHA_AND_ALLOCATION",
+      "evidence": null,
+      "engines": [
+        "Desktop Chrome",
+        "iPhone 14"
+      ]
+    },
+    {
+      "id": "BT03/stale",
+      "idOrigin": "T8 planned subcase of runBT03UpstreamRecovery; not a producer test id",
+      "owner": "T4",
+      "entrypoint": "runBT03UpstreamRecovery",
+      "sourceCommit": "8233aa731619ced62203127c7a1abc10d7f346fe",
+      "subjectSha": null,
+      "status": "NOT_EXECUTED_WAITING_IMMUTABLE_SHA_AND_ALLOCATION",
+      "evidence": null,
+      "engines": [
+        "Desktop Chrome",
+        "iPhone 14"
+      ]
+    },
+    {
+      "id": "BT03/401",
+      "idOrigin": "T8 planned subcase of runBT03UpstreamRecovery; not a producer test id",
+      "owner": "T4",
+      "entrypoint": "runBT03UpstreamRecovery",
+      "sourceCommit": "8233aa731619ced62203127c7a1abc10d7f346fe",
+      "subjectSha": null,
+      "status": "NOT_EXECUTED_WAITING_IMMUTABLE_SHA_AND_ALLOCATION",
+      "evidence": null,
+      "engines": [
+        "Desktop Chrome",
+        "iPhone 14"
+      ]
+    },
+    {
+      "id": "BT03/403",
+      "idOrigin": "T8 planned subcase of runBT03UpstreamRecovery; not a producer test id",
+      "owner": "T4",
+      "entrypoint": "runBT03UpstreamRecovery",
+      "sourceCommit": "8233aa731619ced62203127c7a1abc10d7f346fe",
+      "subjectSha": null,
+      "status": "NOT_EXECUTED_WAITING_IMMUTABLE_SHA_AND_ALLOCATION",
+      "evidence": null,
+      "engines": [
+        "Desktop Chrome",
+        "iPhone 14"
+      ]
+    },
+    {
+      "id": "BT03/429",
+      "idOrigin": "T8 planned subcase of runBT03UpstreamRecovery; not a producer test id",
+      "owner": "T4",
+      "entrypoint": "runBT03UpstreamRecovery",
+      "sourceCommit": "8233aa731619ced62203127c7a1abc10d7f346fe",
+      "subjectSha": null,
+      "status": "NOT_EXECUTED_WAITING_IMMUTABLE_SHA_AND_ALLOCATION",
+      "evidence": null,
+      "engines": [
+        "Desktop Chrome",
+        "iPhone 14"
+      ]
+    },
+    {
+      "id": "BT03/500",
+      "idOrigin": "T8 planned subcase of runBT03UpstreamRecovery; not a producer test id",
+      "owner": "T4",
+      "entrypoint": "runBT03UpstreamRecovery",
+      "sourceCommit": "8233aa731619ced62203127c7a1abc10d7f346fe",
+      "subjectSha": null,
+      "status": "NOT_EXECUTED_WAITING_IMMUTABLE_SHA_AND_ALLOCATION",
+      "evidence": null,
+      "engines": [
+        "Desktop Chrome",
+        "iPhone 14"
+      ]
+    },
+    {
+      "id": "BT03/timeout",
+      "idOrigin": "T8 planned subcase of runBT03UpstreamRecovery; not a producer test id",
+      "owner": "T4",
+      "entrypoint": "runBT03UpstreamRecovery",
+      "sourceCommit": "8233aa731619ced62203127c7a1abc10d7f346fe",
+      "subjectSha": null,
+      "status": "NOT_EXECUTED_WAITING_IMMUTABLE_SHA_AND_ALLOCATION",
+      "evidence": null,
+      "engines": [
+        "Desktop Chrome",
+        "iPhone 14"
+      ]
+    },
+    {
+      "id": "BT04",
+      "owner": "T4",
+      "entrypoint": "runBT04LateParameters",
+      "sourceCommit": "8233aa731619ced62203127c7a1abc10d7f346fe",
+      "subjectSha": null,
+      "status": "NOT_EXECUTED_WAITING_IMMUTABLE_SHA_AND_ALLOCATION",
+      "evidence": null,
+      "engines": [
+        "Desktop Chrome",
+        "iPhone 14"
+      ]
+    },
+    {
+      "id": "AUTH01",
+      "owner": "T8",
+      "oracle": "PAPER_TIMEOUT_REAL_EXPIRY_REFRESH_RECONCILE plus RSC/API rotation concurrency; WebKit repeat2, no relogin to close",
+      "sourceCommit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "subjectSha": null,
+      "status": "NOT_EXECUTED_WAITING_IMMUTABLE_SHA_AND_ALLOCATION",
+      "evidence": null,
+      "engines": [
+        "Desktop Chrome",
+        "iPhone 14"
+      ]
+    },
+    {
+      "id": "PAPER02",
+      "owner": "T8",
+      "oracle": "partial receipt unknown and complete receipt UI/API/SQL/CSV consistency",
+      "sourceCommit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "subjectSha": null,
+      "status": "NOT_EXECUTED_WAITING_IMMUTABLE_SHA_AND_ALLOCATION",
+      "evidence": null,
+      "engines": [
+        "Desktop Chrome",
+        "iPhone 14"
+      ]
+    },
+    {
+      "id": "RSC01",
+      "owner": "T8",
+      "oracle": "real register and forgot-password clicks no pageerrors",
+      "sourceCommit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "subjectSha": null,
+      "status": "NOT_EXECUTED_WAITING_IMMUTABLE_SHA_AND_ALLOCATION",
+      "evidence": null,
+      "engines": [
+        "Desktop Chrome",
+        "iPhone 14"
+      ]
+    },
+    {
+      "id": "OVERFLOW",
+      "owner": "T8",
+      "oracle": "320/390/1440 document width",
+      "sourceCommit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "subjectSha": null,
+      "status": "NOT_EXECUTED_WAITING_IMMUTABLE_SHA_AND_ALLOCATION",
+      "evidence": null,
+      "engines": [
+        "Desktop Chrome",
+        "iPhone 14"
+      ]
+    },
+    {
+      "id": "SW-ISOLATION",
+      "owner": "T8",
+      "oracle": "native controlling SW old GET and POST isolation with separate delivery guarantees",
+      "sourceCommit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "subjectSha": null,
+      "status": "NOT_EXECUTED_WAITING_IMMUTABLE_SHA_AND_ALLOCATION",
+      "evidence": null,
+      "engines": [
+        "Desktop Chrome",
+        "iPhone 14"
+      ]
+    },
+    {
+      "id": "PG-MULTISESSION",
+      "owner": "T8",
+      "oracle": "affected SQL invariants on exclusive disposable database",
+      "sourceCommit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "subjectSha": null,
+      "status": "NOT_EXECUTED_WAITING_IMMUTABLE_SHA_AND_ALLOCATION",
+      "evidence": null,
+      "engines": [],
+      "scope": "PostgreSQL multi-session"
+    },
+    {
+      "id": "PERFORMANCE",
+      "owner": "T8",
+      "oracle": "defined cold and warm samples with errors; resource baseline absent",
+      "sourceCommit": "cd589d82943d6751e27ceaccb862c44416ad6efa",
+      "subjectSha": null,
+      "status": "NOT_EXECUTED_WAITING_IMMUTABLE_SHA_AND_ALLOCATION",
+      "evidence": null,
+      "engines": [
+        "Desktop Chrome",
+        "iPhone 14"
+      ]
+    }
+  ],
+  "countsMeaning": "Planned requirements/subcases, not executed tests or historical skip closures; engine/tentative counts must be reported after execution."
+}

@@ -1,0 +1,98 @@
+TAP version 13
+# (node:7277) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:7277) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+# Subtest: T5 legacy readers: refusal, unknown, schema, freshness, identity and coverage
+    # Subtest: all active readers preserve HTTP 403
+    ok 1 - all active readers preserve HTTP 403
+      ---
+      duration_ms: 12.303458
+      type: 'test'
+      ...
+    # Subtest: all active readers preserve HTTP 202
+    ok 2 - all active readers preserve HTTP 202
+      ---
+      duration_ms: 0.799667
+      type: 'test'
+      ...
+    # Subtest: invalid JSON is never a successful empty sample
+    ok 3 - invalid JSON is never a successful empty sample
+      ---
+      duration_ms: 2.136792
+      type: 'test'
+      ...
+    # Subtest: retired calendar does not call a provider or claim no events
+    ok 4 - retired calendar does not call a provider or claim no events
+      ---
+      duration_ms: 0.112792
+      type: 'test'
+      ...
+    # Subtest: Paprika exact duplicate coalesces, conflict/stale/wrong association rejects
+    ok 5 - Paprika exact duplicate coalesces, conflict/stale/wrong association rejects
+      ---
+      duration_ms: 1.025416
+      type: 'test'
+      ...
+    # Subtest: Dune pending/partial/association/freshness are not completed full results
+    ok 6 - Dune pending/partial/association/freshness are not completed full results
+      ---
+      duration_ms: 0.593959
+      type: 'test'
+      ...
+    # Subtest: News: bounded sample, exact duplicates, no stale or provider error sentiment
+    ok 7 - News: bounded sample, exact duplicates, no stale or provider error sentiment
+      ---
+      duration_ms: 0.2955
+      type: 'test'
+      ...
+    # Subtest: Trends: XSSI decoding and one shared read, genuine absent sample vs unavailable
+    ok 8 - Trends: XSSI decoding and one shared read, genuine absent sample vs unavailable
+      ---
+      duration_ms: 0.363458
+      type: 'test'
+      ...
+    # Subtest: Reddit: bounded sample, identity collision, invalid ratio, no partial subreddit success
+    ok 9 - Reddit: bounded sample, identity collision, invalid ratio, no partial subreddit success
+      ---
+      duration_ms: 0.406292
+      type: 'test'
+      ...
+    # Subtest: YouTube: no missing-statistics zero, no incorrect video association or invalid count
+    ok 10 - YouTube: no missing-statistics zero, no incorrect video association or invalid count
+      ---
+      duration_ms: 1.37775
+      type: 'test'
+      ...
+    # Subtest: Whale: unqualified contract refuses with absent, placeholder or synthetic credentials
+    ok 11 - Whale: unqualified contract refuses with absent, placeholder or synthetic credentials
+      ---
+      duration_ms: 0.483042
+      type: 'test'
+      ...
+    # Subtest: Whale: local flow analysis still deduplicates and rejects invalid observations
+    ok 12 - Whale: local flow analysis still deduplicates and rejects invalid observations
+      ---
+      duration_ms: 0.120542
+      type: 'test'
+      ...
+    # Subtest: 429 cooldown is shared, never retried immediately or called success
+    ok 13 - 429 cooldown is shared, never retried immediately or called success
+      ---
+      duration_ms: 0.641
+      type: 'test'
+      ...
+    1..13
+ok 1 - T5 legacy readers: refusal, unknown, schema, freshness, identity and coverage
+  ---
+  duration_ms: 32.436375
+  type: 'test'
+  ...
+1..1
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 99.005667

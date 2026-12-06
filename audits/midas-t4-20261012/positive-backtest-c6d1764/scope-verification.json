@@ -1,0 +1,25 @@
+{
+  "checked_at_utc": "2026-10-13T01:06:23.347722+00:00",
+  "subject_sha": "c6d17641ab3a8680028c93d9e83613cfe9a3ca65",
+  "t4_head": "fee8c02f6f265bea819c5b1cd5a96ba02ba47f56",
+  "t4_branch": "codex/midas-t4-reports-20261012",
+  "product_diff": "EMPTY",
+  "staged_diff": "EMPTY",
+  "status": "?? audits/midas-t4-20261012/positive-backtest-c6d1764/",
+  "source_identities_verified": 37,
+  "product_configuration_shared_files_written": false,
+  "T1_assembly_written": false,
+  "new_commit": null,
+  "package_blobs": {
+    "package.json": "5656c883d1a3d12253c7db32b4d7558f00e5a837",
+    "package-lock.json": "1c73f07b6a0785e732fcb90f41cc3021e6c4dbc4"
+  },
+  "runtime": "No browser/server/DB/provider/email/order or heavy gate started",
+  "execution_notes": [
+    "Source probe exited 0 under Node24 with nine assertion groups.",
+    "Initial PDF token test matched NaN inside Gagnantes; bounded-token correction verified without regenerating PDF.",
+    "git confstr warning with stripped environment; successful exit.",
+    "Fontconfig cache directories not writable; PDF extraction/render succeeded and PNG displayed.",
+    "Fixed audit helper patch path after apply_patch path rejection; no shared file modified."
+  ]
+}

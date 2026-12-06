@@ -1,0 +1,67 @@
+{
+  "summary": {
+    "changed_count": 8,
+    "affected_count": 0,
+    "changed_files": 44,
+    "risk_level": "low"
+  },
+  "changed_symbols": [
+    {
+      "id": "Variable:audits/midas-t1-postdeploy-blockers-20261020/calendar-diagnostic.py:is_ovh",
+      "name": "is_ovh",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-postdeploy-blockers-20261020/calendar-diagnostic.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-postdeploy-blockers-20261020/calendar-diagnostic.py:path",
+      "name": "path",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-postdeploy-blockers-20261020/calendar-diagnostic.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-postdeploy-blockers-20261020/calendar-diagnostic.py:rows",
+      "name": "rows",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-postdeploy-blockers-20261020/calendar-diagnostic.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t1-postdeploy-blockers-20261020/calendar-diagnostic.py:result",
+      "name": "result",
+      "type": "Variable",
+      "filePath": "audits/midas-t1-postdeploy-blockers-20261020/calendar-diagnostic.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Class:audits/midas-t1-postdeploy-blockers-20261020/calendar-diagnostic.py:NoRedirect",
+      "name": "NoRedirect",
+      "type": "Class",
+      "filePath": "audits/midas-t1-postdeploy-blockers-20261020/calendar-diagnostic.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:audits/midas-t1-postdeploy-blockers-20261020/calendar-diagnostic.py:NoRedirect.redirect_request#6",
+      "name": "redirect_request",
+      "type": "Method",
+      "filePath": "audits/midas-t1-postdeploy-blockers-20261020/calendar-diagnostic.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:deploy/ovh/FINANCIAL-APPROVAL.md:L1:Approbation financière personnelle MIDAS",
+      "name": "Approbation financière personnelle MIDAS",
+      "type": "Section",
+      "filePath": "deploy/ovh/FINANCIAL-APPROVAL.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:deploy/ovh/FINANCIAL-APPROVAL.md:L40:Dossier de décision à obtenir, sans référence fictive",
+      "name": "Dossier de décision à obtenir, sans référence fictive",
+      "type": "Section",
+      "filePath": "deploy/ovh/FINANCIAL-APPROVAL.md",
+      "change_type": "touched"
+    }
+  ],
+  "affected_processes": []
+}

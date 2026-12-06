@@ -1,0 +1,13 @@
+Changes: 18 files, 59 symbols
+Affected processes: 0
+Risk level: low
+
+Changed symbols:
+  Section T1 — Nouveau token MetaApi : saisie et rotation préparées → audits/midas-t1-metaapi-rotation-20261020/README.md
+  Section État réel OVH → audits/midas-t1-metaapi-rotation-20261020/README.md
+  Section Saisie privée réutilisée → audits/midas-t1-metaapi-rotation-20261020/README.md
+  Section Outil de rotation livré et testé → audits/midas-t1-metaapi-rotation-20261020/README.md
+  Section Tests → audits/midas-t1-metaapi-rotation-20261020/README.md
+... and 54 more
+
+  GitNexus Detect Changes (1.6.12)

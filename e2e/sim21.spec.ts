@@ -227,11 +227,12 @@ test.describe('21 SIM — MIDAS Complete Human Simulation', () => {
   // ============================================
   // SIM 10: PUBLIC API (status) RETURNS 200
   // ============================================
-  test('SIM10: /api/status → 200 + JSON', async ({ request }) => {
+  test('SIM10: /api/status → contrat public', async ({ request }) => {
     const res = await request.get(`${BASE}/api/status`);
-    expect(res.status()).toBe(200);
     const json = await res.json();
-    expect(json).toHaveProperty('status');
+    expect(['operational', 'degraded']).toContain(json.services?.public_market_data);
+    expect(res.status()).toBe(json.services.public_market_data === 'operational' ? 200 : 503);
+    expect(json.status).toBe(json.services.public_market_data === 'operational' ? 'ok' : 'degraded');
   });
 
   // ============================================

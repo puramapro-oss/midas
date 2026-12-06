@@ -1,0 +1,29 @@
+[
+  {
+    "scope": "all staged raw evidence",
+    "command": [
+      "git",
+      "diff",
+      "--cached",
+      "--check"
+    ],
+    "exit": 2,
+    "diagnostic": "audits/midas-t8-20261012/integrated-27b9e5a/build-authorized.log:21: trailing whitespace.\n+  Generating static pages using 15 workers (44/176) \naudits/midas-t8-20261012/integrated-27b9e5a/build-authorized.log:22: trailing whitespace.\n+  Generating static pages using 15 workers (88/176) \naudits/midas-t8-20261012/integrated-27b9e5a/build-authorized.log:23: trailing whitespace.\n+  Generating static pages using 15 workers (132/176) \naudits/midas-t8-20261012/integrated-27b9e5a/build-authorized.log:287: new blank line at EOF.\naudits/midas-t8-20261012/integrated-27b9e5a/pg-init.log:23: new blank line at EOF.\n"
+  },
+  {
+    "scope": "authored sources/docs",
+    "command": [
+      "git",
+      "diff",
+      "--cached",
+      "--check",
+      "--",
+      "BATON.md",
+      "task_plan.md",
+      "audits/midas-t8-20261012",
+      ":(exclude)audits/midas-t8-20261012/integrated-27b9e5a/*.log"
+    ],
+    "exit": 0,
+    "diagnostic": ""
+  }
+]

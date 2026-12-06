@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { expectUnavailablePrices } from './local-provider-contracts';
 
 test.describe('V3 Features — Public Pages', () => {
   test('Landing page loads and displays hero', async ({ page }) => {
@@ -133,9 +134,9 @@ test.describe('V3 Features — API Routes Auth', () => {
     }
   });
 
-  test('GET /api/market/prices returns data', async ({ request }) => {
+  test('GET /api/market/prices reports unavailable in the isolated proof', async ({ request }) => {
     const res = await request.get('/api/market/prices');
-    expect([200, 307]).toContain(res.status());
+    await expectUnavailablePrices(res);
   });
 });
 
@@ -171,15 +172,7 @@ test.describe('V3 Features — No Console Errors', () => {
     });
     await page.goto('/');
     await page.waitForTimeout(2000);
-    // Filter out known non-critical errors (3rd party, hydration warnings)
-    const critical = errors.filter(
-      (e) =>
-        !e.includes('favicon') &&
-        !e.includes('Failed to load resource') &&
-        !e.includes('hydrat') &&
-        !e.includes('PostHog')
-    );
-    expect(critical.length).toBe(0);
+    expect(errors).toEqual([]);
   });
 });
 

@@ -1,0 +1,14 @@
+{
+  "manifests": [
+    {
+      "manifest": "audits/midas-t1-metaapi-catalog-20261020/SHA256SUMS.json",
+      "files_verified": 63
+    },
+    {
+      "manifest": "audits/midas-t1-blockers-20261020/SHA256SUMS.json",
+      "files_verified": 36
+    }
+  ],
+  "candidate_source_hashes_verified": 19,
+  "repeated_test_runs": 0
+}

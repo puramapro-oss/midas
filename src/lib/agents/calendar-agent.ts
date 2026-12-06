@@ -6,6 +6,8 @@
 
 import type { AgentResult } from '@/lib/agents/types';
 import { getUpcomingEvents, assessEventImpact, type CryptoEvent } from '@/lib/data/coinmarketcal';
+import { ProviderReadError } from '@/lib/data/provider-validation';
+import { analyzeEconomicCalendar } from './economic-calendar-agent';
 
 interface UpcomingEventOut {
   id: string;
@@ -48,10 +50,14 @@ function isStrongBullEvent(e: CryptoEvent): boolean {
 }
 
 export async function analyzeCalendar(pair: string): Promise<AgentResult> {
+  // Wrapper try/catch pour fail-closed : si l'analyse throw (donnee malformee
+  // de l'API, etc.), retourner neutral au lieu de propager l'erreur au
+  // coordinateur (Promise.all crash le batch entier sinon).
+  try {
   const coin = extractCoin(pair);
 
-  // Appel CoinMarketCal — fallback intégré dans le provider
-  const events = await getUpcomingEvents([coin]).catch(() => [] as CryptoEvent[]);
+  // A provider refusal must reach the explicit unavailable result below.
+  const events = await getUpcomingEvents([coin]);
 
   const enriched = events.map((e) => {
     const imp = assessEventImpact(e);
@@ -152,4 +158,22 @@ export async function analyzeCalendar(pair: string): Promise<AgentResult> {
     data: data as unknown as Record<string, unknown>,
     timestamp: new Date(),
   };
+  } catch (error) {
+    // This is a separately authorized public macro source, not a retry of
+    // a refused credential. Preserve the missing crypto coverage explicitly.
+    if (error instanceof ProviderReadError && error.message === 'Provider read failed: retired_endpoint') {
+      return analyzeEconomicCalendar(pair);
+    }
+    // Fail-closed sur erreur interne (donnee malformee, throw inattendu, etc.)
+    const state = error && typeof error === 'object' && 'state' in error ? error.state : 'unknown';
+    return {
+      agent_name: 'calendar',
+      signal: 'neutral',
+      score: 0,
+      confidence: 0,
+      reasoning: `Source calendrier indisponible pour ${pair}; absence d'événements non démontrée.`,
+      data: { available: false, availability: 'unavailable', unavailable_reason: 'source_unavailable', source: 'coinmarketcal', state, error: 'source_unavailable' },
+      timestamp: new Date(),
+    };
+  }
 }

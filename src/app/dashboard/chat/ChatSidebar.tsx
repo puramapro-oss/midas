@@ -17,9 +17,10 @@ interface ChatSidebarProps {
   sidebarOpen: boolean;
   conversations: ConversationItem[];
   activeConv: string | null;
-  questionsUsed: number;
-  questionsLimit: number;
+  questionsUsed: number | null;
+  questionsLimit: number | null;
   onSetActiveConv: (id: string) => void;
+  onNewConversation: () => void;
 }
 
 export default function ChatSidebar({
@@ -29,6 +30,7 @@ export default function ChatSidebar({
   questionsUsed,
   questionsLimit,
   onSetActiveConv,
+  onNewConversation,
 }: ChatSidebarProps) {
   return (
     <AnimatePresence>
@@ -48,6 +50,7 @@ export default function ChatSidebar({
               whileHover={{ scale: 1.01 }}
               className="w-full flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#FFD700]/30 text-[#FFD700] text-sm font-medium hover:bg-[#FFD700]/10 transition-all"
               data-testid="new-conversation-button"
+              onClick={onNewConversation}
             >
               <Plus className="h-4 w-4" />
               <span>Nouvelle conversation</span>
@@ -57,8 +60,8 @@ export default function ChatSidebar({
           {/* Conversations list */}
           <div className="flex-1 overflow-y-auto px-2 space-y-1">
             {conversations.length === 0 ? (
-              <p className="text-[11px] text-white/30 text-center py-6 px-2">
-                Aucune conversation. Commence à poser une question pour démarrer.
+              <p className="text-xs text-white/60 text-center py-6 px-2">
+                Historique des conversations indisponible. Seuls les échanges confirmés dans cet écran sont affichés.
               </p>
             ) : (
               conversations.map((conv) => (
@@ -86,7 +89,7 @@ export default function ChatSidebar({
                       {conv.date}
                     </span>
                   </div>
-                  <p className="text-[10px] text-white/30 truncate mt-0.5">
+                  <p className="text-[10px] text-white/60 truncate mt-0.5">
                     {conv.lastMessage}
                   </p>
                 </button>
@@ -97,17 +100,12 @@ export default function ChatSidebar({
           {/* Question counter */}
           <div className="p-3 border-t border-white/[0.06]">
             <div className="flex items-center justify-between text-xs">
-              <span className="text-white/40">Questions aujourd&apos;hui</span>
+              <span className="text-white/60">Questions aujourd&apos;hui</span>
               <Badge variant="gold" size="sm" data-testid="question-counter">
-                {questionsUsed}/{questionsLimit}
+                {questionsUsed === null || questionsLimit === null ? 'Non disponible' : `${questionsUsed}/${questionsLimit}`}
               </Badge>
             </div>
-            <div className="mt-2 h-1 rounded-full bg-white/[0.06]">
-              <div
-                className="h-full rounded-full bg-gradient-to-r from-[#FFD700] to-[#FFC000] transition-all duration-500"
-                style={{ width: `${(questionsUsed / questionsLimit) * 100}%` }}
-              />
-            </div>
+
           </div>
         </motion.aside>
       )}

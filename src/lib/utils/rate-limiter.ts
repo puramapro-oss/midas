@@ -3,18 +3,8 @@
 // Rate limiting par plan et par route utilisant Upstash Ratelimit
 // =============================================================================
 
-import { Ratelimit } from '@upstash/ratelimit';
-import { Redis } from '@upstash/redis';
 import type { MidasPlan } from '@/types/stripe';
-
-// --- Redis Client ---
-
-function getRedis() {
-  return new Redis({
-    url: process.env.UPSTASH_REDIS_REST_URL ?? '',
-    token: process.env.UPSTASH_REDIS_REST_TOKEN ?? '',
-  });
-}
+import { redis } from '@/lib/cache/upstash';
 
 // --- Rate Limit Configs par plan ---
 
@@ -71,24 +61,34 @@ const ROUTE_LIMITS: Record<string, RouteLimitConfig> = {
   },
 };
 
-// --- Instances Ratelimit cache ---
+const RATE_LIMIT = `-- midas-rate-limit-v1
+local count = redis.call('INCR', KEYS[1])
+if count == 1 then redis.call('EXPIRE', KEYS[1], ARGV[1]) end
+return {count, redis.call('TTL', KEYS[1])}`;
 
-const limiterCache = new Map<string, Ratelimit>();
+function windowSeconds(window: RateLimitConfig['window']): number {
+  const match = /^(\d+) ([smhd])$/.exec(window);
+  if (!match) throw new Error('Invalid rate limit window');
+  const amount = Number(match[1]);
+  return amount * ({ s: 1, m: 60, h: 3600, d: 86400 }[match[2]] ?? 0);
+}
 
-function getLimiter(prefix: string, config: RateLimitConfig): Ratelimit {
-  const key = `${prefix}:${config.requests}:${config.window}`;
-  const cached = limiterCache.get(key);
-  if (cached) return cached;
-
-  const limiter = new Ratelimit({
-    redis: getRedis(),
-    limiter: Ratelimit.slidingWindow(config.requests, config.window),
-    prefix,
-    analytics: true,
-  });
-
-  limiterCache.set(key, limiter);
-  return limiter;
+async function applyLimit(prefix: string, userId: string, config: RateLimitConfig): Promise<RateLimitResult> {
+  const seconds = windowSeconds(config.window);
+  try {
+    const result = await redis.eval<[number, number]>(RATE_LIMIT, [`${prefix}:${userId}`], [seconds]);
+    if (!Array.isArray(result) || result.length !== 2 || !result.every(Number.isSafeInteger) ||
+        result[0] < 1 || result[1] < 0 || result[1] > seconds) throw new Error('Invalid Redis response');
+    const [count, ttl] = result;
+    return {
+      allowed: count <= config.requests,
+      limit: config.requests,
+      remaining: Math.max(0, config.requests - count),
+      reset: Date.now() + Math.max(0, ttl) * 1000,
+    };
+  } catch {
+    return { allowed: false, limit: config.requests, remaining: 0, reset: 0 };
+  }
 }
 
 // --- Public API ---
@@ -108,23 +108,7 @@ export async function checkRateLimit(
   plan: MidasPlan
 ): Promise<RateLimitResult> {
   const config = PLAN_RATE_LIMITS[plan];
-  const limiter = getLimiter(`midas:rl:global:${plan}`, config);
-  let result;
-  try {
-    result = await limiter.limit(userId);
-  } catch (error) {
-    // Fail-open : une indisponibilité Upstash (URL/token absents, Redis down)
-    // ne doit pas transformer chaque requête en 500. Log + laisser passer.
-    console.error('[rate-limit] Upstash indisponible, requête autorisée —', error instanceof Error ? error.message : error);
-    return { allowed: true, limit: config.requests, remaining: config.requests, reset: 0 };
-  }
-
-  return {
-    allowed: result.success,
-    limit: result.limit,
-    remaining: result.remaining,
-    reset: result.reset,
-  };
+  return applyLimit(`midas:rl:global:${plan}`, userId, config);
 }
 
 /**
@@ -154,22 +138,7 @@ export async function checkRouteRateLimit(
     };
   }
 
-  const limiter = getLimiter(routeConfig.prefix, planConfig);
-  let result;
-  try {
-    result = await limiter.limit(userId);
-  } catch (error) {
-    // Fail-open — cf. checkRateLimit : indispo Upstash loggée, jamais 500.
-    console.error('[rate-limit] Upstash indisponible, requête autorisée —', error instanceof Error ? error.message : error);
-    return { allowed: true, limit: planConfig.requests, remaining: planConfig.requests, reset: 0 };
-  }
-
-  return {
-    allowed: result.success,
-    limit: result.limit,
-    remaining: result.remaining,
-    reset: result.reset,
-  };
+  return applyLimit(routeConfig.prefix, userId, planConfig);
 }
 
 /**
@@ -180,6 +149,6 @@ export function rateLimitHeaders(result: RateLimitResult): Record<string, string
     'X-RateLimit-Limit': String(result.limit),
     'X-RateLimit-Remaining': String(result.remaining),
     'X-RateLimit-Reset': String(result.reset),
-    ...(result.allowed ? {} : { 'Retry-After': String(Math.ceil((result.reset - Date.now()) / 1000)) }),
+    ...(result.allowed ? {} : { 'Retry-After': String(Math.max(1, Math.ceil((result.reset - Date.now()) / 1000))) }),
   };
 }

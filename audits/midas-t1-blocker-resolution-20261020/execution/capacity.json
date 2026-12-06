@@ -1,0 +1,75 @@
+{
+  "timestampUtc": "2026-10-20T18:22:29.732576+00:00",
+  "nativeStatus": "BLOCKED",
+  "nativeCause": "LOCAL_SYSV_SHARED_MEMORY_IDS_EXHAUSTED",
+  "allocatedSegments": 32,
+  "maxSegments": 32,
+  "nativeClusterAttempted": false,
+  "sharedResourcesChanged": false,
+  "kernelChanged": false,
+  "segmentsRemoved": false,
+  "servicesStopped": false,
+  "previousHarnessSha256": "16f5f47b53b177d1cc0e61b85f2fa507e524f0d265968fb13114ec5d37702aec",
+  "pgliteReuse": {
+    "path": "tests/paper/node_modules/@electric-sql/pglite/package.json",
+    "version": "0.5.8",
+    "packageSha256": "65dff2c93c707e526902eebfab246bcbf2df2eba1c6984a5b5e9a44177532b1c",
+    "installedThisTurn": false
+  },
+  "observations": {
+    "ipcs": {
+      "command": [
+        "ipcs",
+        "-m",
+        "-p"
+      ],
+      "exitCode": 0,
+      "stdout": "IPC status from <running system> as of Tue Oct 20 20:22:29 CEST 2026\nT     ID     KEY        MODE       OWNER    GROUP  CPID  LPID\nShared Memory:\nm 43188224 0x0f2d0a9c --rw------- matissdornier    staff  57760      0\nm 22085633 0x0f06b005 --rw------- matissdornier    staff  70752      0\nm 23003138 0x0fd54d0e --rw------- matissdornier    staff  36536      0\nm 6750211 0x0f2d0bfe --rw------- matissdornier    staff  58637      0\nm 7274500 0x0f30e2e5 --rw------- matissdornier    staff  76023      0\nm 6684677 0x0f30f081 --rw------- matissdornier    staff  76823      0\nm 3538950 0x0f33208c --rw------- matissdornier    staff  85750      0\nm 6946823 0x0f4587fc --rw------- matissdornier    staff  16537      0\nm 1048584 0x0f4591b7 --rw------- matissdornier    staff  17441      0\nm 5963785 0x0f54f20a --rw------- matissdornier    staff  71675      0\nm 458762 0x0f551233 --rw------- matissdornier    staff  72692      0\nm 786443 0x00000000 --rw------- matissdornier    staff  73628      0\nm 2162700 0x00000000 --rw------- matissdornier    staff  94428      0\nm 917517 0x0f60b799 --rw------- matissdornier    staff  97508      0\nm 5046286 0x0f631576 --rw------- matissdornier    staff  10226      0\nm 5701647 0x0f6344e1 --rw------- matissdornier    staff  16213      0\nm 4128784 0x00000000 --rw------- matissdornier    staff  19232      0\nm 4980753 0x0f72dd21 --rw------- matissdornier    staff  89244      0\nm 1900562 0x0f72deaa --rw------- matissdornier    staff  89651      0\nm 44826643 0x0f72e0ac --rw------- matissdornier    staff  89815      0\nm 9109524 0x00000000 --rw------- matissdornier    staff  93894      0\nm 8847381 0x0f9c26d5 --rw------- matissdornier    staff  97679      0\nm 38010902 0x0f9c2681 --rw------- matissdornier    staff  97560      0\nm 2228247 0x0f9eab54 --rw------- matissdornier    staff  66562      0\nm 27983896 0x0fa88734 --rw------- matissdornier    staff  85393      0\nm 2228249 0x0fdf5a6b --rw------- matissdornier    staff  76514      0\nm 3604506 0x004ef467 --rw------- matissdornier    staff  86968  20048\nm 6684699 0x0fdf5d8d --rw------- matissdornier    staff  76852      0\nm 7667740 0x0fee5179 --rw------- matissdornier    staff  22685      0\nm 38535197 0x0fee52e4 --rw------- matissdornier    staff  23663      0\nm 4915230 0x0fee6873 --rw------- matissdornier    staff  24601      0\nm 4390943 0x0f062fc5 --rw------- matissdornier    staff  65751      0\n\n",
+      "stderr": ""
+    },
+    "kernel": {
+      "command": [
+        "sysctl",
+        "kern.sysv.shmmni",
+        "kern.sysv.shmmax",
+        "kern.sysv.shmall"
+      ],
+      "exitCode": 0,
+      "stdout": "kern.sysv.shmmni: 32\nkern.sysv.shmmax: 4194304\nkern.sysv.shmall: 1024\n",
+      "stderr": ""
+    },
+    "disk": {
+      "command": [
+        "df",
+        "-h",
+        "/System/Volumes/Data"
+      ],
+      "exitCode": 0,
+      "stdout": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   926Gi   854Gi    37Gi    96%     39M  388M    9%   /System/Volumes/Data\n",
+      "stderr": ""
+    },
+    "postgresVersion": {
+      "command": [
+        "/opt/homebrew/bin/pg_config",
+        "--version"
+      ],
+      "exitCode": 0,
+      "stdout": "PostgreSQL 18.4 (Homebrew)\n",
+      "stderr": ""
+    },
+    "memoryDefaults": {
+      "command": [
+        "/opt/homebrew/bin/postgres",
+        "--describe-config"
+      ],
+      "exitCode": 0,
+      "stdout": "dynamic_shared_memory_type\tpostmaster\tResource Usage / Memory\tENUM\tposix\t\t\tSelects the dynamic shared memory implementation used.\t\nmin_dynamic_shared_memory\tpostmaster\tResource Usage / Memory\tINTEGER\t0\t0\t2147483647\tAmount of dynamic shared memory reserved at startup.\t\nshared_memory_type\tpostmaster\tResource Usage / Memory\tENUM\tmmap\t\t\tSelects the shared memory implementation used for the main shared memory region.\t",
+      "stderr": ""
+    }
+  },
+  "primaryReferences": [
+    "https://www.postgresql.org/docs/current/kernel-resources.html",
+    "https://pglite.dev/docs/",
+    "https://pglite.dev/docs/api"
+  ]
+}

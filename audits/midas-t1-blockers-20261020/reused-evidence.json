@@ -1,0 +1,9 @@
+{
+  "baseline": "7b6404c3e4c4054bfe9e2d4b77fdb9852ed320fd",
+  "manifest_entries": 63,
+  "mismatches": [],
+  "local_tests_reused": 249,
+  "build_reused": "PASS_WEBPACK",
+  "token_rotation_reused": "PASS",
+  "provider_calls_this_lot": 0
+}

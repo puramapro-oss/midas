@@ -1,0 +1,66 @@
+[
+  {
+    "args": {
+      "repo": "midas-t1-metaapi-20261020",
+      "target": "ledgerSqlCheck",
+      "direction": "upstream"
+    },
+    "result": {
+      "error": "Target 'ledgerSqlCheck' not found",
+      "target": {
+        "name": "ledgerSqlCheck"
+      },
+      "direction": "upstream",
+      "impactedCount": null,
+      "risk": "UNKNOWN"
+    }
+  },
+  {
+    "args": {
+      "repo": "midas-t1-metaapi-20261020",
+      "target": "ledgerSqlRpc",
+      "direction": "upstream"
+    },
+    "result": {
+      "error": "Target 'ledgerSqlRpc' not found",
+      "target": {
+        "name": "ledgerSqlRpc"
+      },
+      "direction": "upstream",
+      "impactedCount": null,
+      "risk": "UNKNOWN"
+    }
+  },
+  {
+    "args": {
+      "repo": "midas-t1-metaapi-20261020",
+      "target": "ledgerSqlLoad",
+      "direction": "upstream"
+    },
+    "result": {
+      "error": "Target 'ledgerSqlLoad' not found",
+      "target": {
+        "name": "ledgerSqlLoad"
+      },
+      "direction": "upstream",
+      "impactedCount": null,
+      "risk": "UNKNOWN"
+    }
+  },
+  {
+    "args": {
+      "repo": "midas-t1-metaapi-20261020",
+      "target": "ledgerSqlRequest",
+      "direction": "upstream"
+    },
+    "result": {
+      "error": "Target 'ledgerSqlRequest' not found",
+      "target": {
+        "name": "ledgerSqlRequest"
+      },
+      "direction": "upstream",
+      "impactedCount": null,
+      "risk": "UNKNOWN"
+    }
+  }
+]

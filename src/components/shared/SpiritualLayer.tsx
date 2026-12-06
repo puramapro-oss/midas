@@ -55,7 +55,7 @@ export default function SpiritualLayer({
   useEffect(() => {
     const key = 'midas_awakening_tracked';
     if (!sessionStorage.getItem(key)) {
-      sessionStorage.setItem(key, '1');
+      try { sessionStorage.setItem(key, '1') } catch { /* stockage refusé (navigation privée, quota 0, verrouillage iOS) : ne jamais bloquer l'UI */ }
     }
   }, []);
 

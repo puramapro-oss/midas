@@ -1,0 +1,227 @@
+{
+  "config": {
+    "argv": [
+      "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+      "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/node_modules/@playwright/test/cli.js",
+      "test",
+      "e2e/auth-links-rsc.spec.ts",
+      "--reporter=list,json"
+    ],
+    "configFile": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/playwright.config.ts",
+    "rootDir": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "Desktop Chrome",
+        "name": "Desktop Chrome",
+        "testDir": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "iPhone 14",
+        "name": "iPhone 14",
+        "testDir": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.62.1",
+    "workers": 1,
+    "webServer": {
+      "command": "node tests/midasquota/local-https.mjs",
+      "url": "https://127.0.0.1:4612",
+      "ignoreHTTPSErrors": true,
+      "reuseExistingServer": false,
+      "timeout": 120000
+    }
+  },
+  "suites": [
+    {
+      "title": "auth-links-rsc.spec.ts",
+      "file": "auth-links-rsc.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Auth links navigate by user intent without speculative login RSC requests or pageerrors",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Desktop Chrome",
+              "projectName": "Desktop Chrome",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 30050,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/e2e/auth-links-rsc.spec.ts",
+                        "column": 43,
+                        "line": 23
+                      },
+                      "message": "Error: locator.click: Test timeout of 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTestId('register-link')\u001b[22m\n\u001b[2m    - locator resolved to <a href=\"/register\" data-testid=\"register-link\" class=\"text-[#FFD700] hover:text-[#FFE44D] font-medium transition-colors\">S'inscrire</a>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not stable\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not stable\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is not stable\u001b[22m\n\u001b[2m  52 × retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\u001b[2m       - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div class=\"p-5 sm:p-6\">…</div> from <div data-testid=\"cookie-banner\" class=\"fixed bottom-0 left-0 right-0 z-[9998] p-4 sm:p-6\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n\n\n  21 |   await returning.click();\n  22 |   await expect(page.getByTestId('login-button')).toBeVisible();\n> 23 |   await page.getByTestId('register-link').click();\n     |                                           ^\n  24 |   await expect(page.getByTestId('register-button')).toBeVisible();\n  25 |   await page.locator('a[href=\"/login\"]').first().click();\n  26 |   await expect(page.getByTestId('login-button')).toBeVisible();\n    at /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/e2e/auth-links-rsc.spec.ts:23:43"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-14T02:12:57.128Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/test-results/auth-links-rsc-Auth-links--51aa7--RSC-requests-or-pageerrors-Desktop-Chrome/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/test-results/auth-links-rsc-Auth-links--51aa7--RSC-requests-or-pageerrors-Desktop-Chrome/error-context.md"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "32d1f929e3e55e2fe876-8edc82bf7156731877b1",
+          "file": "auth-links-rsc.spec.ts",
+          "line": 5,
+          "column": 5
+        },
+        {
+          "title": "Auth links navigate by user intent without speculative login RSC requests or pageerrors",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone 14",
+              "projectName": "iPhone 14",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 30074,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/e2e/auth-links-rsc.spec.ts",
+                        "column": 43,
+                        "line": 23
+                      },
+                      "message": "Error: locator.click: Test timeout of 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTestId('register-link')\u001b[22m\n\u001b[2m    - locator resolved to <a href=\"/register\" data-testid=\"register-link\" class=\"text-[#FFD700] hover:text-[#FFE44D] font-medium transition-colors\">S'inscrire</a>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not stable\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not stable\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is not stable\u001b[22m\n\u001b[2m  50 × retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\u001b[2m       - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <button type=\"button\" data-testid=\"cookie-refuse\" class=\"flex-1 py-2.5 px-4 rounded-xl border border-white/[0.08] bg-white/[0.03] text-white/60 text-xs font-medium hover:bg-white/[0.06] hover:text-white/80 transition-all\">Refuser</button> from <div data-testid=\"cookie-banner\" class=\"fixed bottom-0 left-0 right-0 z-[9998] p-4 sm:p-6\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n\n\n  21 |   await returning.click();\n  22 |   await expect(page.getByTestId('login-button')).toBeVisible();\n> 23 |   await page.getByTestId('register-link').click();\n     |                                           ^\n  24 |   await expect(page.getByTestId('register-button')).toBeVisible();\n  25 |   await page.locator('a[href=\"/login\"]').first().click();\n  26 |   await expect(page.getByTestId('login-button')).toBeVisible();\n    at /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/e2e/auth-links-rsc.spec.ts:23:43"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-14T02:13:27.595Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/test-results/auth-links-rsc-Auth-links--51aa7--RSC-requests-or-pageerrors-iPhone-14/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/test-results/auth-links-rsc-Auth-links--51aa7--RSC-requests-or-pageerrors-iPhone-14/error-context.md"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "32d1f929e3e55e2fe876-96ba94b8d3ad0021ddf1",
+          "file": "auth-links-rsc.spec.ts",
+          "line": 5,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-14T02:12:56.477Z",
+    "duration": 61510.172,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

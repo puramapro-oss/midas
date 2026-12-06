@@ -1,0 +1,120 @@
+{
+  "target": {
+    "id": "Method:src/lib/brokers/fundednext/connector.ts:FundedNextConnector.request#1",
+    "name": "request",
+    "type": "Method",
+    "filePath": "src/lib/brokers/fundednext/connector.ts"
+  },
+  "direction": "upstream",
+  "impactedCount": 8,
+  "risk": "LOW",
+  "riskSharedAxes": "LOW",
+  "riskScale": {
+    "comparableAcrossKinds": true,
+    "unusedAxes": []
+  },
+  "epistemic": "exact",
+  "summary": {
+    "direct": 4,
+    "processes_affected": 0,
+    "modules_affected": 2
+  },
+  "byDepthCounts": {
+    "1": 4,
+    "2": 3,
+    "3": 1
+  },
+  "affected_processes": [],
+  "affected_modules": [
+    {
+      "name": "Brokers",
+      "hits": 6,
+      "impact": "direct"
+    },
+    {
+      "name": "Metaapi",
+      "hits": 2,
+      "impact": "direct"
+    }
+  ],
+  "byDepth": {
+    "1": [
+      {
+        "depth": 1,
+        "id": "Method:src/lib/brokers/fundednext/connector.ts:FundedNextConnector.connect#0",
+        "name": "connect",
+        "filePath": "src/lib/brokers/fundednext/connector.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": []
+      },
+      {
+        "depth": 1,
+        "id": "Method:src/lib/brokers/fundednext/connector.ts:FundedNextConnector.getAccountSnapshot#0",
+        "name": "getAccountSnapshot",
+        "filePath": "src/lib/brokers/fundednext/connector.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": []
+      },
+      {
+        "depth": 1,
+        "id": "Method:src/lib/brokers/fundednext/connector.ts:FundedNextConnector.getMarketSnapshot#1",
+        "name": "getMarketSnapshot",
+        "filePath": "src/lib/brokers/fundednext/connector.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": []
+      },
+      {
+        "depth": 1,
+        "id": "Method:src/lib/brokers/fundednext/connector.ts:FundedNextConnector.validateCredentials#0",
+        "name": "validateCredentials",
+        "filePath": "src/lib/brokers/fundednext/connector.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": []
+      }
+    ],
+    "2": [
+      {
+        "depth": 2,
+        "id": "Method:src/lib/brokers/fundednext/connector.ts:FundedNextConnector.constructor#2",
+        "name": "constructor",
+        "filePath": "src/lib/brokers/fundednext/connector.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": []
+      },
+      {
+        "depth": 2,
+        "id": "Method:src/lib/brokers/fundednext/connector.ts:FundedNextConnector.getPositions#0",
+        "name": "getPositions",
+        "filePath": "src/lib/brokers/fundednext/connector.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": []
+      },
+      {
+        "depth": 2,
+        "id": "Method:src/lib/brokers/fundednext/connector.ts:FundedNextConnector.placeOrder#1",
+        "name": "placeOrder",
+        "filePath": "src/lib/brokers/fundednext/connector.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": []
+      }
+    ],
+    "3": [
+      {
+        "depth": 3,
+        "id": "Method:src/lib/brokers/fundednext/connector.ts:FundedNextConnector.closePosition#1",
+        "name": "closePosition",
+        "filePath": "src/lib/brokers/fundednext/connector.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": []
+      }
+    ]
+  }
+}

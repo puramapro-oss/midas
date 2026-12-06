@@ -1,0 +1,69 @@
+TAP version 13
+# Subtest: reproduces 008 missing billing column; additive correction preserves normal profile updates
+ok 1 - reproduces 008 missing billing column; additive correction preserves normal profile updates
+  ---
+  duration_ms: 1588.081584
+  type: 'test'
+  ...
+# Subtest: PostgreSQL oracle matches A/B mixed gross/net fixtures exactly
+ok 2 - PostgreSQL oracle matches A/B mixed gross/net fixtures exactly
+  ---
+  duration_ms: 0.573459
+  type: 'test'
+  ...
+# Subtest: real JWT and PostgREST RLS isolate A/B; anonymous access sees no private row
+ok 3 - real JWT and PostgREST RLS isolate A/B; anonymous access sees no private row
+  ---
+  duration_ms: 6.572791
+  type: 'test'
+  ...
+# Subtest: profile billing/role escalation denied; owner deletion and trade mutations have no effect
+ok 4 - profile billing/role escalation denied; owner deletion and trade mutations have no effect
+  ---
+  duration_ms: 7.416667
+  type: 'test'
+  ...
+# Subtest: mission creation and CAS preserve metadata and deny direct authenticated RPC
+not ok 5 - mission creation and CAS preserve metadata and deny direct authenticated RPC
+  ---
+  duration_ms: 1.363416
+  type: 'test'
+  location: '/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/tests/authenticated/backend.integration.mjs:69:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+
+    404 !== 403
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 403
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/tests/authenticated/backend.integration.mjs:73:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: mission transaction rolls back a forced participant insertion failure
+ok 6 - mission transaction rolls back a forced participant insertion failure
+  ---
+  duration_ms: 1.47875
+  type: 'test'
+  ...
+# Subtest: real expiry denies JWT, refresh restores access, then server logout invalidates refresh
+ok 7 - real expiry denies JWT, refresh restores access, then server logout invalidates refresh
+  ---
+  duration_ms: 151704.234416
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 6
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 153533.169792

@@ -1,0 +1,388 @@
+{
+  "target": {
+    "id": "Function:src/lib/utils/rate-limiter.ts:applyLimit",
+    "name": "applyLimit",
+    "type": "Function",
+    "filePath": "src/lib/utils/rate-limiter.ts"
+  },
+  "direction": "upstream",
+  "impactedCount": 9,
+  "risk": "CRITICAL",
+  "riskSharedAxes": "LOW",
+  "riskScale": {
+    "comparableAcrossKinds": true,
+    "unusedAxes": []
+  },
+  "epistemic": "exact",
+  "summary": {
+    "direct": 2,
+    "processes_affected": 7,
+    "modules_affected": 4
+  },
+  "byDepthCounts": {
+    "1": 2,
+    "2": 7
+  },
+  "affected_processes": [
+    {
+      "name": "POST",
+      "type": "Function",
+      "filePath": "src/app/api/paper/trades/route.ts",
+      "affected_process_count": 6,
+      "total_hits": 7,
+      "earliest_broken_step": 1
+    },
+    {
+      "name": "POST",
+      "type": "Function",
+      "filePath": "src/app/api/ai/text-to-speech/route.ts",
+      "affected_process_count": 5,
+      "total_hits": 6,
+      "earliest_broken_step": 1
+    },
+    {
+      "name": "POST",
+      "type": "Function",
+      "filePath": "src/app/api/chat/route.ts",
+      "affected_process_count": 4,
+      "total_hits": 6,
+      "earliest_broken_step": 1
+    },
+    {
+      "name": "POST",
+      "type": "Function",
+      "filePath": "src/app/api/ai/speech-to-text/route.ts",
+      "affected_process_count": 3,
+      "total_hits": 4,
+      "earliest_broken_step": 1
+    },
+    {
+      "name": "POST",
+      "type": "Function",
+      "filePath": "src/app/api/backtest/run/route.ts",
+      "affected_process_count": 3,
+      "total_hits": 4,
+      "earliest_broken_step": 1
+    },
+    {
+      "name": "POST",
+      "type": "Function",
+      "filePath": "src/app/api/contact/route.ts",
+      "affected_process_count": 1,
+      "total_hits": 2,
+      "earliest_broken_step": 1
+    },
+    {
+      "name": "PATCH",
+      "type": "Function",
+      "filePath": "src/app/api/faq/route.ts",
+      "affected_process_count": 1,
+      "total_hits": 2,
+      "earliest_broken_step": 1
+    }
+  ],
+  "affected_modules": [
+    {
+      "name": "Speech-to-text",
+      "hits": 5,
+      "impact": "direct"
+    },
+    {
+      "name": "Trading",
+      "hits": 2,
+      "impact": "indirect"
+    },
+    {
+      "name": "Ai",
+      "hits": 1,
+      "impact": "indirect"
+    },
+    {
+      "name": "Hooks",
+      "hits": 1,
+      "impact": "indirect"
+    }
+  ],
+  "byDepth": {
+    "1": [
+      {
+        "depth": 1,
+        "id": "Function:src/lib/utils/rate-limiter.ts:checkRateLimit",
+        "name": "checkRateLimit",
+        "filePath": "src/lib/utils/rate-limiter.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": [
+          {
+            "id": "proc_26_post",
+            "label": "POST → WindowSeconds",
+            "processType": "cross_community",
+            "step": 3
+          },
+          {
+            "id": "proc_166_post",
+            "label": "POST → WindowSeconds",
+            "processType": "cross_community",
+            "step": 2
+          },
+          {
+            "id": "proc_247_post",
+            "label": "POST → WindowSeconds",
+            "processType": "cross_community",
+            "step": 2
+          },
+          {
+            "id": "proc_122_post",
+            "label": "POST → WindowSeconds",
+            "processType": "intra_community",
+            "step": 2
+          },
+          {
+            "id": "proc_198_post",
+            "label": "POST → WindowSeconds",
+            "processType": "cross_community",
+            "step": 2
+          },
+          {
+            "id": "proc_219_post",
+            "label": "POST → WindowSeconds",
+            "processType": "intra_community",
+            "step": 2
+          },
+          {
+            "id": "proc_235_patch",
+            "label": "PATCH → WindowSeconds",
+            "processType": "intra_community",
+            "step": 2
+          }
+        ]
+      },
+      {
+        "depth": 1,
+        "id": "Function:src/lib/utils/rate-limiter.ts:checkRouteRateLimit",
+        "name": "checkRouteRateLimit",
+        "filePath": "src/lib/utils/rate-limiter.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": [
+          {
+            "id": "proc_26_post",
+            "label": "POST → WindowSeconds",
+            "processType": "cross_community",
+            "step": 2
+          }
+        ]
+      }
+    ],
+    "2": [
+      {
+        "depth": 2,
+        "id": "Function:src/app/api/ai/speech-to-text/route.ts:POST",
+        "name": "POST",
+        "filePath": "src/app/api/ai/speech-to-text/route.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": [
+          {
+            "id": "proc_289_post",
+            "label": "POST → GetSupabaseStorageKey",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_288_post",
+            "label": "POST → Getter",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_122_post",
+            "label": "POST → WindowSeconds",
+            "processType": "intra_community",
+            "step": 1
+          }
+        ]
+      },
+      {
+        "depth": 2,
+        "id": "Function:src/app/api/ai/text-to-speech/route.ts:POST",
+        "name": "POST",
+        "filePath": "src/app/api/ai/text-to-speech/route.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": [
+          {
+            "id": "proc_166_post",
+            "label": "POST → WindowSeconds",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_281_post",
+            "label": "POST → From",
+            "processType": "intra_community",
+            "step": 1
+          },
+          {
+            "id": "proc_293_post",
+            "label": "POST → Getter",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_294_post",
+            "label": "POST → GetSupabaseStorageKey",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_277_post",
+            "label": "POST → From",
+            "processType": "intra_community",
+            "step": 1
+          }
+        ]
+      },
+      {
+        "depth": 2,
+        "id": "Function:src/app/api/backtest/run/route.ts:POST",
+        "name": "POST",
+        "filePath": "src/app/api/backtest/run/route.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": [
+          {
+            "id": "proc_198_post",
+            "label": "POST → WindowSeconds",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_319_post",
+            "label": "POST → GetSupabaseStorageKey",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_318_post",
+            "label": "POST → Getter",
+            "processType": "cross_community",
+            "step": 1
+          }
+        ]
+      },
+      {
+        "depth": 2,
+        "id": "Function:src/app/api/chat/route.ts:POST",
+        "name": "POST",
+        "filePath": "src/app/api/chat/route.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": [
+          {
+            "id": "proc_347_post",
+            "label": "POST → Getter",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_348_post",
+            "label": "POST → GetSupabaseStorageKey",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_26_post",
+            "label": "POST → WindowSeconds",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_80_post",
+            "label": "POST → AIUnavailableError",
+            "processType": "intra_community",
+            "step": 1
+          }
+        ]
+      },
+      {
+        "depth": 2,
+        "id": "Function:src/app/api/contact/route.ts:POST",
+        "name": "POST",
+        "filePath": "src/app/api/contact/route.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": [
+          {
+            "id": "proc_219_post",
+            "label": "POST → WindowSeconds",
+            "processType": "intra_community",
+            "step": 1
+          }
+        ]
+      },
+      {
+        "depth": 2,
+        "id": "Function:src/app/api/faq/route.ts:PATCH",
+        "name": "PATCH",
+        "filePath": "src/app/api/faq/route.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": [
+          {
+            "id": "proc_235_patch",
+            "label": "PATCH → WindowSeconds",
+            "processType": "intra_community",
+            "step": 1
+          }
+        ]
+      },
+      {
+        "depth": 2,
+        "id": "Function:src/app/api/paper/trades/route.ts:POST",
+        "name": "POST",
+        "filePath": "src/app/api/paper/trades/route.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": [
+          {
+            "id": "proc_65_post",
+            "label": "POST → ValidateOperationId",
+            "processType": "intra_community",
+            "step": 1
+          },
+          {
+            "id": "proc_247_post",
+            "label": "POST → WindowSeconds",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_409_post",
+            "label": "POST → GetSupabaseStorageKey",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_408_post",
+            "label": "POST → Getter",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_227_post",
+            "label": "POST → CreateServiceClient",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_92_post",
+            "label": "POST → PaperFailure",
+            "processType": "intra_community",
+            "step": 1
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+src/app/api/entraide/matches/route.ts(23,49): error TS2345: Argument of type 'SupabaseClient<any, "public", string, any, any>' is not assignable to parameter of type 'SupabaseClient<any, "public", "public", any, any>'.
+  Type 'string' is not assignable to type '"public"'.
+src/app/api/entraide/matches/route.ts(42,60): error TS2345: Argument of type 'SupabaseClient<any, "public", string, any, any>' is not assignable to parameter of type 'SupabaseClient<any, "public", "public", any, any>'.
+  Type 'string' is not assignable to type '"public"'.
+src/app/api/export/report/route.ts(29,63): error TS2345: Argument of type 'SupabaseClient<any, "public", string, any, any>' is not assignable to parameter of type 'SupabaseClient<any, "public", "public", any, any>'.
+  Type 'string' is not assignable to type '"public"'.
+src/app/api/export/trades/route.ts(29,63): error TS2345: Argument of type 'SupabaseClient<any, "public", string, any, any>' is not assignable to parameter of type 'SupabaseClient<any, "public", "public", any, any>'.
+  Type 'string' is not assignable to type '"public"'.
+src/app/api/paper/trades/route.ts(40,42): error TS2345: Argument of type 'SupabaseClient<any, "public", string, any, any>' is not assignable to parameter of type 'SupabaseClient<any, "public", "public", any, any>'.
+  Type 'string' is not assignable to type '"public"'.
+
+STDERR

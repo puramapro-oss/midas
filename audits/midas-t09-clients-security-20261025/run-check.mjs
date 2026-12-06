@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+import {spawnSync} from 'node:child_process';
+const node='/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node';
+const dir='audits/midas-t09-clients-security-20261025';
+const name=process.argv[2]; const args=process.argv.slice(3);
+const env={PATH:process.env.PATH,HOME:process.env.HOME,TMPDIR:process.env.TMPDIR,LANG:'en_US.UTF-8',NODE_ENV:'test',LIVE_TRADING_ENABLED:'false',NEXT_TELEMETRY_DISABLED:'1'};
+const start=new Date().toISOString();const out=fs.openSync(`${dir}/${name}.log`,'w');
+const r=spawnSync(node,args,{env,stdio:['ignore',out,out]});fs.closeSync(out);
+const receipt={name,start,end:new Date().toISOString(),exitCode:r.status,signal:r.signal,error:r.error?.message,command:[node,...args],environment:'clean allowlist; no .env or real credentials; providers mocked'};
+fs.writeFileSync(`${dir}/${name}.json`,JSON.stringify(receipt,null,2)+'\n');console.log(JSON.stringify(receipt));process.exitCode=r.status??1;

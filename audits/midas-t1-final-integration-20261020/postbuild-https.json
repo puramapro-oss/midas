@@ -1,0 +1,21 @@
+{
+  "checked_at": "2026-10-20T21:00:46.409570+00:00",
+  "requests": [
+    {
+      "path": "/login",
+      "http_status": 200,
+      "final_host": "midas.purama.dev",
+      "ms": 455,
+      "tls_verified": true
+    },
+    {
+      "path": "/api/status",
+      "http_status": 200,
+      "final_host": "midas.purama.dev",
+      "ms": 501,
+      "tls_verified": true
+    }
+  ],
+  "production_candidate_deployed": false,
+  "authenticated_session_tested": false
+}

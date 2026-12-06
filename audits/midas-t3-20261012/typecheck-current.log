@@ -1,0 +1,5 @@
+src/lib/trading/paper-manual.ts(2,10): error TS2305: Module '"@/lib/exchange/binance-public"' has no exported member 'fetchPaperQuote'.
+src/lib/trading/paper-position.ts(2,10): error TS2305: Module '"@/lib/exchange/binance-public"' has no exported member 'fetchPaperQuote'.
+src/lib/trading/paper-position.ts(2,32): error TS2305: Module '"@/lib/exchange/binance-public"' has no exported member 'PaperQuote'.
+src/lib/trading/trade-monitor.ts(3,10): error TS2305: Module '"@/lib/exchange/binance-public"' has no exported member 'fetchPaperQuote'.
+src/lib/trading/trade-monitor.ts(3,32): error TS2305: Module '"@/lib/exchange/binance-public"' has no exported member 'PaperQuote'.

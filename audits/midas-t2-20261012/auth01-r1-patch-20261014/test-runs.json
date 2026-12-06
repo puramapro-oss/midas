@@ -1,0 +1,26 @@
+[
+  {
+    "variant": "base",
+    "command": [
+      "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+      "--test",
+      "--test-timeout=15000",
+      "audits/midas-t2-20261012/auth01-r1-patch-20261014/acceptance.test.mjs"
+    ],
+    "exit_code": 1,
+    "log": "red.log",
+    "expected_exit": 1
+  },
+  {
+    "variant": "patched",
+    "command": [
+      "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+      "--test",
+      "--test-timeout=15000",
+      "audits/midas-t2-20261012/auth01-r1-patch-20261014/acceptance.test.mjs"
+    ],
+    "exit_code": 0,
+    "log": "green.log",
+    "expected_exit": 0
+  }
+]

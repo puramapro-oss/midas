@@ -1,0 +1,149 @@
+{
+  "timestampUtc": "2026-10-20T18:33:52.667255+00:00",
+  "finalSqlTests": {
+    "passed": 42,
+    "failed": 0
+  },
+  "nativePostgresCrash": "BLOCKED_SYSV32_OF32",
+  "nativeMultiSession": "NOT_TESTED",
+  "deployed": false,
+  "financialOrders": 0,
+  "productionChanged": false,
+  "files": [
+    {
+      "path": "audits/midas-t1-blocker-resolution-20261020/execution/PROTECTION-MODIFICATION-TEST-PLAN.md",
+      "sha256": "871401f95954e195b8d7a3cf52243c59dca7c509204d563889e6a3ff8fdce02f",
+      "bytes": 3739
+    },
+    {
+      "path": "audits/midas-t1-blocker-resolution-20261020/execution/README.md",
+      "sha256": "3199b14f839f276335fb0d43f97e28507a2c401c3272b62faef06292c28ad1e0",
+      "bytes": 10573
+    },
+    {
+      "path": "audits/midas-t1-blocker-resolution-20261020/execution/baseline-evidence.json",
+      "sha256": "e60c3f112cd85027602c32cb39d9f821f01fb6faa34a8eacf304bceb64846091",
+      "bytes": 670
+    },
+    {
+      "path": "audits/midas-t1-blocker-resolution-20261020/execution/capacity.json",
+      "sha256": "0abb67448d06111fdffa4e7108a3569eafb3845857cb077ff121c3c2a03c4c9a",
+      "bytes": 4903
+    },
+    {
+      "path": "audits/midas-t1-blocker-resolution-20261020/execution/green-v1-evidence.json",
+      "sha256": "5feb0af715d02d082f0ba9f7f580e16d88fb5ff6b3c58d94235aec731a33baec",
+      "bytes": 836
+    },
+    {
+      "path": "audits/midas-t1-blocker-resolution-20261020/execution/impact-apply_live_execution_fill.json",
+      "sha256": "5558d994bbf33f7626e4fcaf40f1f1a9adc6ef6d082326422a90ebfa8dd24a82",
+      "bytes": 194
+    },
+    {
+      "path": "audits/midas-t1-blocker-resolution-20261020/execution/impact-mark_live_execution_intent.json",
+      "sha256": "007fef914651e4ab97175ffc9573cb8d98eb6facbe33d864437520555d418ac6",
+      "bytes": 196
+    },
+    {
+      "path": "audits/midas-t1-blocker-resolution-20261020/execution/impact-prepare_live_execution_intent_guarded.json",
+      "sha256": "88ffc766b169dce14a60589867b95bbbbb551f21d6d442bfbf59c1e3211091af",
+      "bytes": 218
+    },
+    {
+      "path": "audits/midas-t1-blocker-resolution-20261020/execution/migration-green-v1.sql",
+      "sha256": "caaf52e323d85070c0d47bec038a49ea5079b8d96b9f59a147cc06f6178056cf",
+      "bytes": 15530
+    },
+    {
+      "path": "audits/midas-t1-blocker-resolution-20261020/execution/numeric-red-evidence.json",
+      "sha256": "3324e66a5b154bb2047e0c3f4a1c1b9330875f0dd922c5a6320f71ed2df6839f",
+      "bytes": 845
+    },
+    {
+      "path": "audits/midas-t1-blocker-resolution-20261020/execution/postgres-ledger-context.json",
+      "sha256": "06ab23c9f6ad75c89948e97303587cbc51511d747d2141ac66d7102344f8179b",
+      "bytes": 4550
+    },
+    {
+      "path": "audits/midas-t1-blocker-resolution-20261020/execution/postgres-ledger-impact.json",
+      "sha256": "20fa433774687cdd44fe696cad123eb4a0ffe33254a5e4242d59942eb8bd9aeb",
+      "bytes": 11598
+    },
+    {
+      "path": "audits/midas-t1-blocker-resolution-20261020/execution/sql-qualification-baseline.mjs",
+      "sha256": "050682a6dd303c8b3a5ec7f9c81e282dbb6ed6d24fcc16337c2df118202f2cf3",
+      "bytes": 15004
+    },
+    {
+      "path": "audits/midas-t1-blocker-resolution-20261020/execution/sql-qualification-extra.json",
+      "sha256": "3669e1777d2b6999415e3acd0852bde3467144e837b19535b1baa9df672e663a",
+      "bytes": 9002
+    },
+    {
+      "path": "audits/midas-t1-blocker-resolution-20261020/execution/sql-qualification-extra.log",
+      "sha256": "3669e1777d2b6999415e3acd0852bde3467144e837b19535b1baa9df672e663a",
+      "bytes": 9002
+    },
+    {
+      "path": "audits/midas-t1-blocker-resolution-20261020/execution/sql-qualification-green-v1.json",
+      "sha256": "22b208edfbc2d7b4a3a5f53bdf630caa6ccdb03a2f7fb03d5499983201d6e666",
+      "bytes": 7976
+    },
+    {
+      "path": "audits/midas-t1-blocker-resolution-20261020/execution/sql-qualification-green-v1.log",
+      "sha256": "22b208edfbc2d7b4a3a5f53bdf630caa6ccdb03a2f7fb03d5499983201d6e666",
+      "bytes": 7976
+    },
+    {
+      "path": "audits/midas-t1-blocker-resolution-20261020/execution/sql-qualification-green-v1.mjs",
+      "sha256": "0ffa84269f58ee4bede28e6ff07fde9704914af28a5597135fe592a343a06ff5",
+      "bytes": 24197
+    },
+    {
+      "path": "audits/midas-t1-blocker-resolution-20261020/execution/sql-qualification-numeric-red.json",
+      "sha256": "d58e01cef5f32f03afae35b811e3a955fbded8bf39669b7a16f2c94b97723643",
+      "bytes": 8686
+    },
+    {
+      "path": "audits/midas-t1-blocker-resolution-20261020/execution/sql-qualification-numeric-red.log",
+      "sha256": "d58e01cef5f32f03afae35b811e3a955fbded8bf39669b7a16f2c94b97723643",
+      "bytes": 8686
+    },
+    {
+      "path": "audits/midas-t1-blocker-resolution-20261020/execution/sql-qualification-numeric-red.mjs",
+      "sha256": "d41f1e8cf921edc4e44bcf43adbb00b488efe76f7ac27ac9442217ed1af749d1",
+      "bytes": 26113
+    },
+    {
+      "path": "audits/midas-t1-blocker-resolution-20261020/execution/sql-qualification.json",
+      "sha256": "b9ac3d75f321bcfd09be7b5df9a37d54c66622697be7327c50572c70d75aa947",
+      "bytes": 6131
+    },
+    {
+      "path": "audits/midas-t1-blocker-resolution-20261020/execution/sql-qualification.log",
+      "sha256": "b9ac3d75f321bcfd09be7b5df9a37d54c66622697be7327c50572c70d75aa947",
+      "bytes": 6131
+    },
+    {
+      "path": "audits/midas-t1-blocker-resolution-20261020/execution/sql-qualification.mjs",
+      "sha256": "f795cbbd8a94fa3c1036c0b6ae7e49225f026eeeabe7fa6b4079e110eb5e85dd",
+      "bytes": 26660
+    },
+    {
+      "path": "audits/midas-t1-blocker-resolution-20261020/execution/sql-rpc-query.json",
+      "sha256": "36ce3cca268dd423bd6d3af3099ebbfe9a7f077bff53ebd91fa2259942cb5177",
+      "bytes": 7138
+    },
+    {
+      "path": "audits/midas-t1-blocker-resolution-20261020/execution/static-checks.json",
+      "sha256": "2db0a5d25f7d6c39dd36fce11a169f39dff98e1e49b12a2fee9bb3d11052df06",
+      "bytes": 1200
+    },
+    {
+      "path": "supabase/migrations/20261020190000_live_execution_identity_guards.sql",
+      "sha256": "539361fb69bd22ac81a8d91a59c3fe61661fda5beaf5ccd014c85e17277fadf1",
+      "bytes": 16483
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+[
+  {
+    "failed_assert_line": 59
+  },
+  {
+    "status": "BLOCKED",
+    "error_class": "AssertionError",
+    "private_details_withheld": true
+  }
+]

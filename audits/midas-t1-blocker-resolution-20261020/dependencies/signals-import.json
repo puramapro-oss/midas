@@ -1,0 +1,39 @@
+{
+  "at": "2026-10-20T18:44:55.577213+00:00",
+  "source_commit": "cfa43dd7f16a397549bf2f961fd98b8bebfab9d3",
+  "evidence_commit": "69a04381adc1a1152aa421ce3a6ea4a77d6b912e",
+  "t1_head": "2abbc0ea4f9114cdc9ffe43aff53754eece505c8",
+  "owner_worktree_clean": true,
+  "released_claim": "mission=MIDAS-T07-SIGNALS-TEMPORAL-20261020\nowner=Codex T07\ncreated_at=2026-10-20T18:29:32Z\nworktree=/Users/matissdornier/purama/midas/.worktrees/midas-t7-ui-20261012\nbranch=codex/midas-t07-personal-ui-20261020\nbase=cdb87c2301f2acfae87fb51dfaf8744274cfed6d\nscope=src/app/dashboard/signals/signal-contract.ts;src/app/dashboard/signals/signals-ui.test.tsx;audits/midas-t07-interface-final-20261020/**;BATON.md;task_plan.md;handoff T7 append\nexclusions=T1 files;routes;permissions;protections;APIs;brokers;orders;consents;secrets;production;deployments;other worktrees\nstatus=RELEASED\nreleased_at=2026-10-20T18:33:40Z\nproduct_commit=cfa43dd7f16a397549bf2f961fd98b8bebfab9d3\nevidence_commit=69a04381adc1a1152aa421ce3a6ea4a77d6b912e\nverdict=DONE_LOCAL; E2E_BLOCKED_ENVIRONMENT; T1_INTEGRATION_PENDING\n",
+  "owner_claim_sha256": "c9fd3a725faa49ef92b113808bd3865d506b98bbc95189935f833244bc16f562",
+  "base": "316a07070bafbc55a72fcd2745862595d73cbbb5",
+  "files": [
+    {
+      "path": "src/app/dashboard/signals/page.tsx",
+      "base_matches": true,
+      "new_file": false,
+      "old_sha256": "c1efd407094e11360bb5f6dce8a101906d5120eb2f3b322e6226c479d06c3a99",
+      "sha256": "31ee108f0e881dae7c8ac5240b5d0a2a1c3d3e618576fefb3e85ae1614575222",
+      "git_blob": "aefd488d05ecfe6bf27bbb9639148ae4a1faa6af",
+      "copied_exact": true
+    },
+    {
+      "path": "src/app/dashboard/signals/signal-contract.ts",
+      "base_matches": true,
+      "new_file": true,
+      "old_sha256": null,
+      "sha256": "beb6bff3afa63365871fff55456102aeefe9a8dfd57b39e81fd360598833bb6f",
+      "git_blob": "8752185dcbc530d6bf34e189dd631bea45d1aa72",
+      "copied_exact": true
+    },
+    {
+      "path": "src/app/dashboard/signals/signals-ui.test.tsx",
+      "base_matches": true,
+      "new_file": true,
+      "old_sha256": null,
+      "sha256": "5949f556a160e353bf0ff6986a2d59251a3c59e48ce8bc8bb877241966b4b73a",
+      "git_blob": "ddb721c62e704fe0dc08d19e09a91287c2dafef0",
+      "copied_exact": true
+    }
+  ]
+}

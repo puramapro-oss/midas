@@ -1,0 +1,20 @@
+(node:27789) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/paper-position.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:27789) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+✔ a previously closed position reconciles by stable trade ID without a new quote (11.120167ms)
+✔ an open position closes through the same atomic RPC with original quote evidence (3.228584ms)
+✔ a lost close response never becomes a confirmed successful result (2.035125ms)
+✔ closed reconciliation refuses foreign receipt (1.715792ms)
+✔ closed reconciliation refuses invalidMoney receipt (2.561958ms)
+✔ closed reconciliation refuses unknownPnl receipt (3.422583ms)
+✔ closed reconciliation refuses missingExit receipt (1.710083ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 157.693667

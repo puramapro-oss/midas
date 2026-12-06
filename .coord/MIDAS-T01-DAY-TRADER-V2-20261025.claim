@@ -1,0 +1,18 @@
+owner: T01/FINAL16
+date: 2026-10-25
+status: RELEASED
+product_commit: 3f49085de9c0d80ca1a537ce8681fff59781b3e7
+scope:
+  - src/lib/trading/day-trader-v2.ts
+  - src/lib/trading/day-trader-v2.test.ts
+  - docs/DAY-TRADER-V2-ADAPTATION.md
+  - audits/midas-t01-day-trader-v2-20261025/
+  - append-only evidence in BATON.md and task_plan.md
+excludes:
+  - .codex-worktrees/midas-final-max WIP Monte-Carlo/SEC files
+  - momentum radar files and commits
+  - provider, broker, order execution, production migration and deployment paths
+  - secrets and .env files
+notes:
+  - New isolated analysis-only ORB symbols; no existing symbol is modified.
+  - Vantage MT4/MetaApi and Kraken remain the only existing connectors.

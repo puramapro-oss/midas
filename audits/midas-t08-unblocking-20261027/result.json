@@ -1,0 +1,37 @@
+{
+  "checked_at_utc": "2026-10-27T10:05:21Z",
+  "candidate": {
+    "commit": "ce8939ed5e9d3425b142cf6076ff8e34b5c73e2b",
+    "tree": "17e522fd635dd8faba4fefa1d50c580c2d8eb8bf",
+    "source_archive_sha256": "156c603eb7f7fd07beb414619fff8127468b2313f2859741a442a3ba84d4394f",
+    "remote_receipt_sha256": "23867c6cfe1dac34c06eb6a49685853bca79d467bd899a2a9b9352c427a13ef5"
+  },
+  "status": "BLOCKED",
+  "passes": {
+    "exact_source_staged": true,
+    "existing_oci_artifacts_reused_by_verified_receipt": true,
+    "postgresql_native_evidence_reused": "8/8",
+    "demo_runtime_tests": "98/98",
+    "backup_rollback_contract_tests": "10/10",
+    "live_trading_disabled_on_four_running_services": true,
+    "existing_services_modified": false,
+    "historical_migrations_replayed": false,
+    "orders_sent": 0
+  },
+  "postgresql": {
+    "migration": "supabase/migrations/20261026210000_demo_account_isolation.sql",
+    "migration_sha256": "22c99a6689ec839758aeca93b6036f26fc78fd172d3cf35d61d17455551504a4",
+    "native_version": "PostgreSQL 15.8",
+    "native_image": "sha256:af083ef64d0408c8f098ee6f5c364a59b26f36fbc0f3a334a62c5c1d57362e9b",
+    "evidence_checked_at": "2026-10-26T21:57:46.570227+00:00",
+    "production_writes": 0,
+    "production_backup_restored": false,
+    "owner_ack": "NOT_FOUND"
+  },
+  "blockers": {
+    "e2e_runner": "No approved daemonless/rootless OCI runtime; shared Docker/containerd remains out of scope.",
+    "fresh_offsite_backup_restore": "Canonical offsite destination exists with mode 0700 but is not writable by this runtime.",
+    "production_schema_adoption": "No current PostgreSQL owner ACK or production migration authorization found.",
+    "broker_demo": "No demo instrument is currently qualified; prior GET-only evidence sent zero trade requests."
+  }
+}

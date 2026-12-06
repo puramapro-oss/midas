@@ -21,7 +21,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       <header className="border-b border-white/10 bg-[#0A0F1A]/80 backdrop-blur-xl sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
           <div className="flex items-center gap-4">
-            <Link href="/dashboard" className="text-white/50 hover:text-white transition-colors">
+            <Link aria-label="Retour" href="/dashboard" className="text-white/50 hover:text-white transition-colors">
               <ArrowLeft className="w-5 h-5" />
             </Link>
             <div className="flex items-center gap-2">
@@ -44,7 +44,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           </div>
         </div>
       </header>
-      <main className="max-w-7xl mx-auto px-4 py-6">
+      <main id="contenu-principal" tabIndex={-1} className="max-w-7xl mx-auto px-4 py-6 outline-none">
         {children}
       </main>
     </div>

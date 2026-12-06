@@ -1,0 +1,87 @@
+{
+  "state": "LOCAL_CANDIDATE_CONTENT_SHA_BOUND_BY_DELIVERY_RECEIPT",
+  "baseHead": "9cf7b1d5c349b2d8b1dc2da6463c01bdb217bded",
+  "branch": "codex/midas-t4-reports-20261012",
+  "sourceSha256": {
+    "src/app/api/backtest/run/route.ts": "8a9ff87b74b93cb1e41b096126a02ccc906ce3d016009cb41d49817bd4e7b0fc",
+    "src/app/api/cron/weekly-backtest/route.ts": "984f4d7884c7cd53800272e97b028fe158bcdb740fd826ace8201087c7765418",
+    "src/app/api/cron/weekly-pdf-report/route.ts": "4cf82ac5fadbc76c1787e99d7821f886e8b88296ef73f2dc82d7b94c8dcd2df8",
+    "src/app/api/export/report/route.ts": "762dd27d4c1e1f357d7ad6bf225856e3e9b1478d2c08b281535ada719c64a9e9",
+    "src/app/api/export/trades/route.ts": "45270fe9b215b3e6bd0047c4ea076d0eb311114037c8801c19875498e482db27",
+    "src/app/api/paper/trades/route.ts": "0ae3a0b4f796055b6fb0e8a0b577754d9a5e75ee7ffc2d1578107343be572b47",
+    "src/lib/reports/weekly-pdf.ts": "de2449009dbab8af0eaf3dc70781052c1cf067fdc9b5d5c80b36afb1cc8ffd28",
+    "src/lib/trading/backtest-api.test.ts": "74c072f5e98da219b3f931ede1a75b2f6c2a29284d1a095752a61806ca671f47",
+    "src/lib/trading/backtest-causality.test.ts": "2bccc22893426ce137e6163e6c94ca782f8d4bb812750c9bc6493d466169b7e1",
+    "src/lib/trading/backtest-client.ts": "59d1d00a3aeee61dc87625ee7dff66d5d555b654ae9a8353a6aca156860e42d6",
+    "src/lib/trading/backtest-contract.ts": "9c2b023e8b422d4df2749c900ed7088d4f27015096fd1e2a307c80f6544a531e",
+    "src/lib/trading/backtest-engine.test.ts": "78a82bd929805d36917c8f2415e9c02dc7f6db4e335c78835566d52890eceeb9",
+    "src/lib/trading/backtest-engine.ts": "a725cf57ad0f49ddf54bfceae4a1f2ee2a4df47806792ecc264220d288767f30",
+    "src/lib/trading/backtest-position-capital.test.ts": "9adf5077eea422fc1312c21e676089ef5050166a0f985ddbacd02c63858b5354",
+    "src/lib/trading/backtest-position-closing.test.ts": "d632de361550f3b9818a0fd5443646c36b16c2b172ba1a329404ec545360e079",
+    "src/lib/trading/backtest-position-opening.test.ts": "a15b3affb952ec58757c49ba3110b16bb731fd82c266871d9c3421b3bcaab4ee",
+    "src/lib/trading/backtest-position.ts": "a131ced3ced21394013447a65a9706105bb6f27ad370ba4f9ea77bfe35ceebb9",
+    "src/lib/trading/backtest-ratios.test.ts": "480db324a4e1ad03f0b08eb711e541609aad0535d8b75ca1fc2c08ec21b89f11",
+    "src/lib/trading/backtest-stats.test.ts": "40c2edfc37146aafc4b0b04819f4d6d45e73c1d16f382f212c95e258190bc0a7",
+    "src/lib/trading/backtest-stats.ts": "e2a44d71c2a37ea82b99c8a41b1b82638ed845117489c60812ab0c05eb0c3c7a",
+    "src/lib/trading/recorded-crons.test.ts": "41509c7e95e481134996af50b176ba326375ed1e801055589dbb934b77c799fc",
+    "src/lib/trading/recorded-performance.test.ts": "4d3944ad242c7e2170e967532c741f6d2fc587b40809cf957b4f97d7ccaa4c7c",
+    "src/lib/trading/recorded-performance.ts": "177cc0da3f9c84289b28b2a67d28337a9e9b930b2e626ac03beab76dbee7a8e7",
+    "src/lib/trading/recorded-pnl.ts": "0cf0a9fc3a79098e87485e33ee30ecb5ff7135bb66c6d5b116e21f941a95d120",
+    "src/lib/trading/recorded-report.test.ts": "2180352073ace27ad0b5bf25248d5ba10ce682e9e11704b5ab59c84887d86f42",
+    "src/lib/trading/recorded-report.ts": "41baf5846855f8466bb4f4839fbd9461a58738c8be9ba3e37a70d3af1f600c38",
+    "src/lib/trading/recorded-routes.test.ts": "6126c26dc9b55f5742c8934ef5688014fcfe2a5772f6568ffcbab8a7f3b66f5e",
+    "src/types/trading-backtest.ts": "030fd87fc2c33bf5c575c7250dee64998339f6cb2027083c65e5d7bd948e8b12"
+  },
+  "inputSha256": {
+    "package.json": "6edebf10bb31da8f8e85f81b7fb7cafcbcbb600bc69121f22ae7674d616df2c1",
+    "package-lock.json": "0a9a333deb78dd8fe607c00422b6c4f468aab071d31f1e4c22d997af5ed3ea0c",
+    "tsconfig.json": "db8d0e5727af2f626ba3c4fd899d630402dfcfe8db0334b67f07b923c2470f8c",
+    "test/register-test-loader.mjs": "09ea0605cc9819814dd18d61041d1c785dd6884f1d57c7b2e6f4e4103499a5fd"
+  },
+  "scopeAudit": "PASS_28_T4_SOURCE_TEST_PATHS_AND_9_EXACT_AUTHORIZED_DEPENDENCIES",
+  "diffCheck": "PASS_TRACKED_AND_NEW_SOURCE_FILES",
+  "externalDependencies": "T5_158ebe5_AND_T1_df14_LOADER_CONSUMED; T3_T7_AND_INTEGRATED_GATES_PENDING",
+  "tests": {
+    "pure": 64,
+    "handlers": 13,
+    "deliveredDependencies": 44,
+    "failed": 0,
+    "skipped": 0,
+    "boundary": "REAL_SOURCE_MODULES_WITH_CONTROLLED_HTTP_AUTH_DB_EMAIL; NOT_LIVE_OR_NEXT_RUNTIME",
+    "postRunProductDelta": "NONE",
+    "lintExit": 0,
+    "globalTypecheckExit": 2,
+    "globalTypecheckErrors": 8,
+    "globalTypecheckOwner": "T7 BacktestResults.tsx nullable handling",
+    "build": "NOT_RUN_NO_T4_SLOT"
+  },
+  "consumedDependencySha256": {
+    "src/lib/exchange/binance-public.ts": "0443d299405363a8adcc1da70d18603862cee5a68a571a2a0e309341ff1bfae5",
+    "src/lib/exchange/candle-contract.ts": "835f8a8bc2a54019f2916453e19cea0b60682e5a1b5c1a600f62a1ef4898fb0f",
+    "src/lib/data/read-transport.ts": "5c2c01868add41e4492428f7f2e6ae9899f52387c9d9f430970f80813944a936",
+    "src/lib/exchange/candle-contract.test.ts": "a3377198f5a42a8e0a271354eee7a4426e85aa6e67c6f2326b560f944e47bb4f",
+    "src/lib/exchange/binance-public-contract.test.ts": "45d28981713cd7075cfd734c0fb66c114bb56fc8aafd0c4397b082e60082af24",
+    "src/lib/exchange/binance-public-history.test.ts": "eb80fcf458eeb9af0429bf7cae010c6383cc3d4cf9d0d5a179eb4ed6b27ed6c5",
+    "src/lib/data/read-transport.test.ts": "03f4c1a0dfe49b6c84dfd704d08d2865917bb5c674c72bc4dd003cc2fcc9d074",
+    "test/register-test-loader.mjs": "09ea0605cc9819814dd18d61041d1c785dd6884f1d57c7b2e6f4e4103499a5fd",
+    "src/lib/exchange/binance-public.test.ts": "4dfabcf88ccbde191d077c6754e77621e794d00e38b7c205eeb7e359ef244d51"
+  },
+  "verificationHarnessSha256": {
+    "audits/midas-t4-20261012/parity-qa.mjs": "dc01c96ee3e5f2290a51f770e220c5056d0c7896acf7a4ef966e275d881dd3d4",
+    "audits/midas-t4-20261012/pdf-qa.mjs": "bdfc1bb3f8b8311ab1e4bd7750ad63a9a57fef6f139c85391def1f03547597ff",
+    "audits/midas-t4-20261012/pr24-candle-loader.mjs": "09aac4853656fdfda8f3a7b623fadc14b641cbb67a22c41c816120c7b5b3f45c",
+    "audits/midas-t4-20261012/pr24-candle-module.mjs": "a338caca13e3778e078803474d73759bd943d5ce34023d417ea1d87a0b6e4dc9",
+    "audits/midas-t4-20261012/reproduce-before.mjs": "5807bdccdc090fb33118f0dbc07293c2140653248a267926463db0e7cd4e8e84",
+    "audits/midas-t4-20261012/run-tests.mjs": "6a386548450a6c80ddb9fd2b3ac4178ece5867addac82c5d2b0248e931886a1f",
+    "audits/midas-t4-20261012/source-loader.mjs": "df0f493b20ae8f07bb9a03eeab84ab3e43dd1d0d6708a95b2963b9576499c555",
+    "audits/midas-t4-20261012/synthetic-history.mjs": "87482c9e8ecdd6c17690027811a6c89017db65ab7d6f03e107f3e69e16db9947"
+  },
+  "preservedChecks": {
+    "POST_from_openSchema": "BYTE_IDENTICAL_TO_BASE",
+    "pdfReview": "SHA256_IDENTICAL_TO_REVIEWED_ARTIFACTS",
+    "priorGateSourceDelta": [
+      "src/lib/trading/backtest-api.test.ts"
+    ],
+    "sourceOfUnpublishedRecordedPerformance": "NOT_RECOVERED"
+  }
+}

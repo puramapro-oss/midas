@@ -36,23 +36,19 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: "MIDAS - Trading IA | Analyse de marches en temps reel",
+    default: "MIDAS | Comprendre les marchés crypto",
     template: "%s | MIDAS",
   },
   description:
-    "MIDAS est votre assistant de trading propulse par l'intelligence artificielle. Analyse technique, signaux en temps reel, gestion de portefeuille et strategies automatisees pour trader plus intelligemment.",
+    "Information générale et simulations pédagogiques pour comprendre les marchés crypto, sans ordre réel ni conseil personnalisé.",
   keywords: [
-    "trading IA",
-    "analyse technique",
-    "signaux trading",
-    "intelligence artificielle",
+    "information générale",
+    "éducation",
+    "simulations pédagogiques",
     "crypto",
-    "bourse",
-    "portefeuille",
     "MIDAS",
     "Purama",
     "marches financiers",
-    "trading automatise",
   ],
   authors: [{ name: "Purama" }],
   creator: "Purama",
@@ -66,23 +62,23 @@ export const metadata: Metadata = {
     locale: "fr_FR",
     url: "https://midas.purama.dev",
     siteName: "MIDAS",
-    title: "MIDAS - Trading IA | Analyse de marches en temps reel",
+    title: "MIDAS | Comprendre les marchés crypto",
     description:
-      "Assistant de trading IA : analyse technique, signaux en temps reel, gestion de portefeuille et strategies automatisees.",
+      "Information générale et simulations pédagogiques pour comprendre les marchés crypto, sans ordre réel ni conseil personnalisé.",
     images: [
       {
         url: "/api/og",
         width: 1200,
         height: 630,
-        alt: "MIDAS - Trading IA",
+        alt: "MIDAS | Information générale et simulations pédagogiques",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "MIDAS - Trading IA",
+    title: "MIDAS | Comprendre les marchés crypto",
     description:
-      "Assistant de trading IA : analyse technique, signaux en temps reel et strategies automatisees.",
+      "Information générale et simulations pédagogiques pour comprendre les marchés crypto, sans ordre réel ni conseil personnalisé.",
     images: ["/api/og"],
   },
   robots: {
@@ -126,6 +122,14 @@ export default async function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col bg-[var(--bg-primary)] text-[var(--text-primary)]">
+        {/* R6 a11y : lien d'évitement clavier — pattern identique à sthana/soma/nada/vastu/paka/punar
+            (`#contenu-principal`, cible = le <main> du route-group actif). */}
+        <a
+          href="#contenu-principal"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-white focus:shadow-lg"
+        >
+          Aller au contenu principal
+        </a>
         <NextIntlClientProvider locale={locale} messages={messages}>
         {children}
         <CookieBanner />

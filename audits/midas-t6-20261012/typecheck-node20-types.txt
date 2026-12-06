@@ -1,0 +1,4 @@
+src/lib/ai/claude-client.test.ts(2,10): error TS2305: Module '"node:module"' has no exported member 'registerHooks'.
+src/lib/ai/claude-client.test.ts(12,41): error TS7006: Parameter 'specifier' implicitly has an 'any' type.
+src/lib/ai/claude-client.test.ts(12,52): error TS7006: Parameter 'context' implicitly has an 'any' type.
+src/lib/ai/claude-client.test.ts(12,61): error TS7006: Parameter 'next' implicitly has an 'any' type.

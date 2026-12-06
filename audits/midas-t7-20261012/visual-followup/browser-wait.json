@@ -1,0 +1,12 @@
+{
+  "at": "2026-10-12T19:06:46.474827+00:00",
+  "browserInventory": [],
+  "nativeApp": "com.apple.Safari",
+  "localPage": "http://127.0.0.1:4717/?page=form&scenario=confirmed&w=390",
+  "userSelectionRequested": true,
+  "userSelectionConfirmed": false,
+  "newScreensDisplayed": 0,
+  "previousBoundary": "AX access to private Safari conversation rejected; preserved without retry",
+  "listenerPid": 43225,
+  "port4717": "RESERVED_T7_LEFT_RUNNING"
+}

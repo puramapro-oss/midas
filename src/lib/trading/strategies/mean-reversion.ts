@@ -4,7 +4,7 @@
 // =============================================================================
 
 import type { Candle } from '@/types/trading';
-import { BaseStrategy, type StrategyConfig, type StrategySignal } from './base-strategy';
+import { BaseStrategy, type StrategyConfig, type StrategySignal } from './base-strategy.ts';
 
 interface MeanReversionConfig extends StrategyConfig {
   bb_period: number;
@@ -33,6 +33,13 @@ export class MeanReversionStrategy extends BaseStrategy {
   constructor(config: StrategyConfig, overrides?: Partial<Omit<MeanReversionConfig, keyof StrategyConfig>>) {
     super(config);
     this.mrConfig = { ...config, ...DEFAULT_MR, ...overrides };
+    const c = this.mrConfig;
+    if (!Number.isSafeInteger(c.bb_period) || c.bb_period < 2 || !Number.isSafeInteger(c.rsi_period) || c.rsi_period < 1 ||
+        ![c.bb_std_dev, c.atr_sl_multiplier, c.mean_target_pct].every(value => Number.isFinite(value) && value > 0) ||
+        c.mean_target_pct > 1 || !Number.isFinite(c.rsi_oversold) || c.rsi_oversold < 0 || c.rsi_oversold > 50 ||
+        !Number.isFinite(c.rsi_overbought) || c.rsi_overbought < 50 || c.rsi_overbought > 100 || c.rsi_oversold >= c.rsi_overbought) {
+      throw new RangeError('Invalid Mean Reversion configuration');
+    }
   }
 
   async analyze(candles: Candle[], _indicators: Record<string, unknown>): Promise<StrategySignal> {
@@ -118,6 +125,10 @@ export class MeanReversionStrategy extends BaseStrategy {
     confidence = Math.max(0.1, Math.min(0.95, confidence));
 
     // TP targets the mean (or fraction of distance to mean)
+    if ((action === 'buy' && price >= bb.middle) || (action === 'sell' && price <= bb.middle)) {
+      return { action: 'hold', confidence: 0.4, entry_price: price, stop_loss: 0, take_profit: 0,
+        reasoning: 'No directional return to the mean; no executable signal.' };
+    }
     const distanceToMean = Math.abs(price - bb.middle) * this.mrConfig.mean_target_pct;
     const slDistance = atr * this.mrConfig.atr_sl_multiplier;
 
@@ -133,13 +144,13 @@ export class MeanReversionStrategy extends BaseStrategy {
         ? price - distanceToMean
         : 0;
 
-    return {
+    return this.protectSignal({
       action,
       confidence,
       entry_price: price,
       stop_loss: stopLoss,
       take_profit: takeProfit,
       reasoning,
-    };
+    });
   }
 }

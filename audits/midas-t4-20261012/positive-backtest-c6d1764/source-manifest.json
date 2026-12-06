@@ -1,0 +1,190 @@
+{
+  "subject_sha": "c6d17641ab3a8680028c93d9e83613cfe9a3ca65",
+  "sources": [
+    {
+      "file": "src/lib/trading/backtest-client.ts",
+      "blob": "43737147ce851ab74198c22d84a11da84e2b3105",
+      "sha256": "59d1d00a3aeee61dc87625ee7dff66d5d555b654ae9a8353a6aca156860e42d6"
+    },
+    {
+      "file": "src/lib/exchange/candle-contract.ts",
+      "blob": "4f5a579e1882aeaff9a273ea5dbb9783ed4e98e5",
+      "sha256": "835f8a8bc2a54019f2916453e19cea0b60682e5a1b5c1a600f62a1ef4898fb0f"
+    },
+    {
+      "file": "src/lib/trading/backtest-contract.ts",
+      "blob": "fd6c3f09d10ccc34fbcc701a11f7bbb3c3e6f147",
+      "sha256": "9c2b023e8b422d4df2749c900ed7088d4f27015096fd1e2a307c80f6544a531e"
+    },
+    {
+      "file": "src/app/api/backtest/run/route.ts",
+      "blob": "c9747a00e5cce1dc4acc1b623420aa59489c1685",
+      "sha256": "8a9ff87b74b93cb1e41b096126a02ccc906ce3d016009cb41d49817bd4e7b0fc"
+    },
+    {
+      "file": "src/lib/trading/recorded-performance.ts",
+      "blob": "396c58d1d68312d7dea8e88fe0c43182d051a1d0",
+      "sha256": "177cc0da3f9c84289b28b2a67d28337a9e9b930b2e626ac03beab76dbee7a8e7"
+    },
+    {
+      "file": "src/lib/trading/recorded-pnl.ts",
+      "blob": "23930bbfa47949d6f38be3ba8fbfcb3a53427f4b",
+      "sha256": "0cf0a9fc3a79098e87485e33ee30ecb5ff7135bb66c6d5b116e21f941a95d120"
+    },
+    {
+      "file": "src/lib/trading/backtest-engine.ts",
+      "blob": "031d8039b9441fd3ea44aaaada16268e148f5bd8",
+      "sha256": "a725cf57ad0f49ddf54bfceae4a1f2ee2a4df47806792ecc264220d288767f30"
+    },
+    {
+      "file": "src/lib/trading/backtest-position.ts",
+      "blob": "ee35d92bf17a8f67f027f86dde173aff0dde9e9a",
+      "sha256": "a131ced3ced21394013447a65a9706105bb6f27ad370ba4f9ea77bfe35ceebb9"
+    },
+    {
+      "file": "src/lib/trading/backtest-stats.ts",
+      "blob": "0b54ffb9e889c6f151e22e9526a0a79a917042c6",
+      "sha256": "e2a44d71c2a37ea82b99c8a41b1b82638ed845117489c60812ab0c05eb0c3c7a"
+    },
+    {
+      "file": "src/lib/trading/strategies/momentum.ts",
+      "blob": "ba05b1b33334e64043f89315a5a7b5a3ce64faf3",
+      "sha256": "59956a8d81b5112d8686ba582cbf56b5f01dc07f96f8f2f348083aa5b929caad"
+    },
+    {
+      "file": "src/lib/trading/strategies/base-strategy.ts",
+      "blob": "6ecd7734c8ff8f098a11ea6f04f4498e2b7ba2a4",
+      "sha256": "d5f6009c02b0a11a51d29dc4f848809e9d04efcadc0a7d46eee888c9c95ac72f"
+    },
+    {
+      "file": "src/lib/trading/strategies/mean-reversion.ts",
+      "blob": "01af45453f9145915e4510ef36ba6e35bc5df047",
+      "sha256": "fa7d64b41fbc5cb7f917706cfa4b0979c815b6906f4c06cc127d24936f5eae97"
+    },
+    {
+      "file": "src/lib/trading/strategies/grid.ts",
+      "blob": "44aefd9ff58dca6b91fd588b9d09ae466abcda71",
+      "sha256": "3f6c2aa8a4aca80ce2a2bc5cb5a6855ca4d4df167e5d6cb12d5317a574368abb"
+    },
+    {
+      "file": "src/lib/trading/strategies/scalping.ts",
+      "blob": "a72ce2095d6ba7b946e187a6b48fc8271db402cd",
+      "sha256": "26a0d655b0d4119e10d0c090e87a2abdec56eaa5110e34a04a5b9dc68a616da9"
+    },
+    {
+      "file": "src/lib/trading/strategies/swing.ts",
+      "blob": "2ef5744e7cec6c9d59d1966c61231425103c2646",
+      "sha256": "06cf63fff98f73f2c09626f070fb23a55cb873d05f02e982713fbbef68b6a1db"
+    },
+    {
+      "file": "src/lib/trading/strategies/dca.ts",
+      "blob": "fa1fb02eddf1d2020165857f97a3a6d74be2199b",
+      "sha256": "015d76c8c9222a5c40a29399d88962dbda70ee11b2645016f756de0630e98ee8"
+    },
+    {
+      "file": "src/lib/trading/strategies/smart-entry.ts",
+      "blob": "076a202fb17df89a3b9dcd5042e12a798a3891ee",
+      "sha256": "73d90851fb531835f3f0c030d3d521cf5c14a8cc330bd2c8a9e3dcf5fc72b84b"
+    },
+    {
+      "file": "src/lib/utils/constants.ts",
+      "blob": "ae77b1ce67447f7bc8da62ac9f7655988a0fd46e",
+      "sha256": "8d1fdcd7f462c9eae1c06cd844614524c9bbfc462c556f8be022f59fc07e86cf"
+    },
+    {
+      "file": "src/lib/exchange/binance-public.ts",
+      "blob": "f7b9847cdf963bbfc1d3f0acd5443bebd510d4c1",
+      "sha256": "96be4d929e3e57c212733cba3c8f2a4928278dbd78ce35e0d747dc510d6d3240"
+    },
+    {
+      "file": "src/lib/data/read-transport.ts",
+      "blob": "d54cdcf3fed374849a49fcf8cfa9f207427a6c15",
+      "sha256": "de441d58137d257dcd5fa4645c057a6761808fe25c81b867659b6302be9b32ab"
+    },
+    {
+      "file": "src/lib/trading/recorded-report.ts",
+      "blob": "41aa1fe572bfc3ef675c0a2f1bddd1fad3d5b478",
+      "sha256": "41baf5846855f8466bb4f4839fbd9461a58738c8be9ba3e37a70d3af1f600c38"
+    },
+    {
+      "file": "src/app/api/paper/trades/route.ts",
+      "blob": "66f6218a0befb50083ba59a87ddc2e51450d0ca0",
+      "sha256": "1a9408cdb166f5d17b323970fdce422d2581731b878631e4565097811d3d29fb"
+    },
+    {
+      "file": "src/lib/trading/paper-outcome.ts",
+      "blob": "95d462b80285f6fa63e62c9e4acea6126be92abe",
+      "sha256": "c9df3ee5e4a18965a98a9caca2fbf910e701132a679a52ff2bdd994dcc4d2330"
+    },
+    {
+      "file": "src/lib/trading/paper-validation.ts",
+      "blob": "2cd0b8a928f87c32109e747490ade8c76d7b7f10",
+      "sha256": "170779a5f8246cc2c3daee2388d495ca023dbe5232458d5c3057ac9220731a7c"
+    },
+    {
+      "file": "src/app/api/export/report/route.ts",
+      "blob": "b501ad304b94e651178f91cb7d6119e1d941568d",
+      "sha256": "762dd27d4c1e1f357d7ad6bf225856e3e9b1478d2c08b281535ada719c64a9e9"
+    },
+    {
+      "file": "src/app/api/export/trades/route.ts",
+      "blob": "efca8dfd16bc317d4a7de4358454b68720e6d9db",
+      "sha256": "45270fe9b215b3e6bd0047c4ea076d0eb311114037c8801c19875498e482db27"
+    },
+    {
+      "file": "src/lib/reports/weekly-pdf.ts",
+      "blob": "fb637abfe37d6871d399e9a2c76849d0b922cf3a",
+      "sha256": "de2449009dbab8af0eaf3dc70781052c1cf067fdc9b5d5c80b36afb1cc8ffd28"
+    },
+    {
+      "file": "src/app/dashboard/backtesting/page.tsx",
+      "blob": "0667952b7266ba613e15536cf99cccbf596af9fe",
+      "sha256": "224fd4cb6595a538db1b1f7ce88a9828354d26b94ad973ca249ae4aabed832e1"
+    },
+    {
+      "file": "src/app/dashboard/backtesting/BacktestResults.tsx",
+      "blob": "6f52e33329b94a2f81191df93381c07141a7ed01",
+      "sha256": "5ef5901bc1f0c491a859027ee9012fe1414f96fc4cede24e5cbd36b76e712bf4"
+    },
+    {
+      "file": "src/app/dashboard/backtesting/constants.ts",
+      "blob": "2f6ea10297cbfb2cc0128001da5af96902eed19c",
+      "sha256": "31cc4974fc3c2076e67e2c7a03c9f1bf0118a99b6c166a08d08565f74f446f1c"
+    },
+    {
+      "file": "src/app/dashboard/paper/paper-view.ts",
+      "blob": "4904aed3f2bf0469e86309ecb2e4c9ce4ceab9f6",
+      "sha256": "c5ce47afada54b439a709942d0dfbf696058e91a6dd4ae52917f4084a4e18c99"
+    },
+    {
+      "file": "src/components/ui/Select.tsx",
+      "blob": "41a2b5276f5c738c6e9cea719ef2d8ec442870b1",
+      "sha256": "1dd4c7f8168908b7912387b9e25480874376f416d5348ce8987755ce8e1583f7"
+    },
+    {
+      "file": "src/middleware.ts",
+      "blob": "ffae9f7179c8e9a2c78267c5bf737f0e975bf5c9",
+      "sha256": "dac7c4a486947c1a2e3aaa83343d3d1706c09fed8ebf519bb6c2618d118a9a69"
+    },
+    {
+      "file": "src/app/api/cron/weekly-pdf-report/route.ts",
+      "blob": "fd5acea70565c6078c4cca27f3b3414e90579b11",
+      "sha256": "4cf82ac5fadbc76c1787e99d7821f886e8b88296ef73f2dc82d7b94c8dcd2df8"
+    },
+    {
+      "file": "tests/midasquota/build-guard.cjs",
+      "blob": "c8d161386edefb69b9377517e976640eaad88324",
+      "sha256": "c73f988bd065620067ef89d05232ff5163d4c011c15eee88acb51960212cdab5"
+    },
+    {
+      "file": "tests/authenticated/run-local.mjs",
+      "blob": "e41093b82272abe7ebdde4777e3bebbec9894d24",
+      "sha256": "f1b57653768fec428803f652ed5419db4dd6814537e20e812aeeb391e88114be"
+    },
+    {
+      "file": "tests/authenticated/browser-acceptance.mjs",
+      "blob": "097d9983c6a95ca0d7eaa5543699d1af0bcd220d",
+      "sha256": "39f8d12b16faf7def5527fe10a9cd064f2e5cf1b2d771ee15b14876d31ba24f5"
+    }
+  ]
+}

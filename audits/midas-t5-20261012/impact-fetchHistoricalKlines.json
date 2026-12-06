@@ -1,0 +1,9 @@
+{
+  "error": "Target 'fetchHistoricalKlines' not found",
+  "target": {
+    "name": "fetchHistoricalKlines"
+  },
+  "direction": "upstream",
+  "impactedCount": null,
+  "risk": "UNKNOWN"
+}

@@ -1,0 +1,8 @@
+{
+  "status": "PASS_STAGE",
+  "at": "2026-10-27T18:35:47.151268+00:00",
+  "ref": "index.docker.io/supabase/postgres@sha256:caae3d066f437332d593011e3e7ecf78ab005ce9b89378efd53f97f0410563ad",
+  "rootfs_sha256": "55270cc7090b7391c4298da57cef4fc9d068fe7de03556f6f87bc5ad762d1da3",
+  "bytes": 1896041984,
+  "shared_docker_mutated": false
+}

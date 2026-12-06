@@ -1,0 +1,185 @@
+{
+  "startedAt": "2026-10-13T00:17:54.795Z",
+  "sha": "c6d17641ab3a8680028c93d9e83613cfe9a3ca65",
+  "dirty": false,
+  "mode": "production",
+  "node": "v24.21.0",
+  "versions": {
+    "auth": "v2.197.0",
+    "postgres": "postgres (PostgreSQL) 18.4 (Homebrew)",
+    "postgrest": "PostgREST 16.2"
+  },
+  "migrations": [
+    "002_exchange_connections_midas_schema.sql",
+    "007_trade_execution_intents.sql",
+    "008_security_hardening.sql",
+    "010_paper_trade_atomic_quota.sql",
+    "011_midas_m3_risk_hardening.sql",
+    "20261011153000_atomic_paper_execution.sql",
+    "20261011194000_atomic_paper_observation.sql",
+    "20261012010000_paper_admission_guards.sql",
+    "migrations/v7.0-entraide.sql",
+    "20261013010000_authenticated_permissions.sql"
+  ],
+  "projects": [],
+  "buildId": "fdPgtS6hVGcatKAY2xbzt",
+  "independentT8": [
+    {
+      "name": "Desktop Chrome",
+      "checks": [
+        {
+          "id": "A_LATE_AFTER_B_LOGIN",
+          "status": "PASS",
+          "detail": {
+            "source": "real A response delayed at browser transport",
+            "A": 120,
+            "B": 2,
+            "delivery": "fulfilled"
+          },
+          "elapsedMs": 3683
+        },
+        {
+          "id": "B_UI_API_SQL_EXPORT",
+          "status": "PASS",
+          "detail": {
+            "sql": {
+              "count": 2,
+              "net": -24
+            },
+            "currency": "USDT",
+            "forgedAUserIgnored": true
+          },
+          "elapsedMs": 62
+        },
+        {
+          "id": "SQL_FAILURE_NO_FALSE_ZERO_AND_RECOVERY",
+          "status": "PASS",
+          "detail": {
+            "fault": "temporary least-privilege denial in exclusive disposable SQL",
+            "failed": {
+              "api": 503,
+              "export": 503,
+              "ui": "unavailable_not_zero"
+            },
+            "recovered": true
+          },
+          "elapsedMs": 294
+        },
+        {
+          "id": "REAL_TIME_BROWSER_SESSION_ROTATION",
+          "status": "PASS",
+          "detail": {
+            "waitedMs": 151101,
+            "oldToken": "expired_401",
+            "rotation": "confirmed",
+            "api": 200,
+            "B": 2,
+            "clockMocked": false
+          },
+          "elapsedMs": 151273
+        },
+        {
+          "id": "LAYOUT_KEYBOARD_CONSOLE",
+          "status": "PASS",
+          "detail": {
+            "dimensions": {
+              "width": 1280,
+              "scrollWidth": 1280
+            },
+            "keyboard": "named-control focus and Enter",
+            "consoleErrorsRecorded": 5
+          },
+          "elapsedMs": 112
+        }
+      ],
+      "pageErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+        "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+        "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+        "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+        "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+      ],
+      "externalRequests": [],
+      "failures": [],
+      "version": "151.0.7922.34",
+      "passed": true
+    },
+    {
+      "name": "iPhone 14",
+      "checks": [
+        {
+          "id": "A_LATE_AFTER_B_LOGIN",
+          "status": "FAIL",
+          "error": "No actual A pagination response captured",
+          "elapsedMs": 16472
+        },
+        {
+          "id": "B_UI_API_SQL_EXPORT",
+          "status": "PASS",
+          "detail": {
+            "sql": {
+              "count": 2,
+              "net": -24
+            },
+            "currency": "USDT",
+            "forgedAUserIgnored": true
+          },
+          "elapsedMs": 61
+        },
+        {
+          "id": "SQL_FAILURE_NO_FALSE_ZERO_AND_RECOVERY",
+          "status": "PASS",
+          "detail": {
+            "fault": "temporary least-privilege denial in exclusive disposable SQL",
+            "failed": {
+              "api": 503,
+              "export": 503,
+              "ui": "unavailable_not_zero"
+            },
+            "recovered": true
+          },
+          "elapsedMs": 326
+        },
+        {
+          "id": "REAL_TIME_BROWSER_SESSION_ROTATION",
+          "status": "PASS",
+          "detail": {
+            "waitedMs": 151497,
+            "oldToken": "expired_401",
+            "rotation": "confirmed",
+            "api": 200,
+            "B": 2,
+            "clockMocked": false
+          },
+          "elapsedMs": 151940
+        },
+        {
+          "id": "LAYOUT_KEYBOARD_CONSOLE",
+          "status": "FAIL",
+          "error": "Paper page horizontal overflow",
+          "elapsedMs": 2
+        }
+      ],
+      "pageErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+        "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+        "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+        "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+        "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+        "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+        "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+      ],
+      "externalRequests": [],
+      "failures": [
+        "A_LATE_AFTER_B_LOGIN",
+        "LAYOUT_KEYBOARD_CONSOLE"
+      ],
+      "version": "26.5",
+      "passed": false
+    }
+  ],
+  "passed": false,
+  "failure": "AssertionError [ERR_ASSERTION]: Independent T8 checks failed; see per-check evidence\n    at authenticatedExtension (file:///Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/authenticated-extension.mjs:178:10)\n    at async file:///Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/tests/authenticated/run-local.mjs:68:3"
+}

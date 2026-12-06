@@ -1,0 +1,1 @@
+{"status": "PASS_BACKUP", "path": "/opt/purama/apps/midas/backups/20261026T162628Z", "encrypted_files": 5, "checksums": true, "financial_state_unchanged": true, "containers_unchanged": true, "orders_sent": 0, "free_bytes": 8946651136}

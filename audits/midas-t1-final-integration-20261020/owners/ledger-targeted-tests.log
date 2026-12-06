@@ -1,0 +1,52 @@
+(node:6337) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/src/app/api/stripe/webhook/connect-persistence.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ a partial transfer reversal is quarantined and never marked complete (5.078041ms)
+(node:6338) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/src/app/api/stripe/webhook/payment-persistence.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:6338) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+(node:6338) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+✔ invoice.payment_failed quarantines a resolved SQL error and never completes (1.777875ms)
+✔ invoice.payment_failed quarantines a missing SQL result and never completes (0.106292ms)
+✔ invoice.payment_failed completes only after a confirmed mutation (0.092542ms)
+(node:6339) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/src/lib/security/webhook-boundaries.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:6339) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+(node:6339) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+✔ public webhook rejects missing, forged and body-mismatched signatures before any handler (3.679583ms)
+✔ internal webhook requires both its bearer secret and a valid payload signature (0.731583ms)
+✔ correct synthetic signatures reach only the unknown-event acknowledgement (0.7395ms)
+✔ missing server configuration fails closed without leaking configured synthetic secrets (0.304084ms)
+✔ signed events for another app or without attribution never reach MIDAS handlers (0.814916ms)
+✔ signed events with failing business handlers fail closed with 500 and no exception disclosure (0.482917ms)
+(node:6340) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/src/lib/stripe/persistence-result.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ accepts a confirmed Supabase result (0.38025ms)
+✔ rejects a resolved Supabase error without exposing provider details (0.212709ms)
+✔ rejects a missing or structurally indeterminate result (0.140125ms)
+(node:6341) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/src/lib/stripe/webhook-ledger.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ webhook ledger claims, runs and terminally completes one event (1.207125ms)
+✔ webhook ledger acknowledges a completed duplicate without running the handler (0.081459ms)
+✔ webhook ledger fails closed for state processing (0.202875ms)
+✔ webhook ledger fails closed for state manual_review (0.055208ms)
+✔ webhook ledger fails closed for state conflict (0.059791ms)
+✔ webhook ledger quarantines a failed handler and never marks it completed (0.116458ms)
+✔ webhook ledger quarantines an uncertain completion instead of rerunning automatically (0.092833ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 220.107042

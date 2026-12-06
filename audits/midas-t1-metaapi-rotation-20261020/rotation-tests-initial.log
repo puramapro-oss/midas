@@ -1,0 +1,22 @@
+test_account_scope_and_permissions (__main__.RotationTests.test_account_scope_and_permissions) ... ok
+test_atomic_failure_keeps_active_vault_and_private_backup (__main__.RotationTests.test_atomic_failure_keeps_active_vault_and_private_backup) ... ok
+test_bounded_read (__main__.RotationTests.test_bounded_read) ... ok
+test_changed_candidate_and_repeated_install_are_refused (__main__.RotationTests.test_changed_candidate_and_repeated_install_are_refused) ... ok
+test_concurrent_vault_change_is_not_overwritten (__main__.RotationTests.test_concurrent_vault_change_is_not_overwritten) ... ok
+test_duplicate_key_and_live_guard_refused (__main__.RotationTests.test_duplicate_key_and_live_guard_refused) ... ok
+test_format_and_none_algorithm_refused (__main__.RotationTests.test_format_and_none_algorithm_refused) ... ok
+test_http_error_never_contains_provider_body_or_token (__main__.RotationTests.test_http_error_never_contains_provider_body_or_token) ... /opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 403: 'private data'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+ok
+test_private_read_rejects_symlink_hardlink_and_loose_mode (__main__.RotationTests.test_private_read_rejects_symlink_hardlink_and_loose_mode) ... ok
+test_qualify_calls_margin_once_and_never_trade_or_updates_flags (__main__.RotationTests.test_qualify_calls_margin_once_and_never_trade_or_updates_flags) ... ok
+test_redirect_is_not_followed (__main__.RotationTests.test_redirect_is_not_followed) ... ok
+test_rollback_rejects_another_active_token_or_foreign_path (__main__.RotationTests.test_rollback_rejects_another_active_token_or_foreign_path) ... ok
+test_rollback_restores_only_the_token (__main__.RotationTests.test_rollback_restores_only_the_token) ... ok
+test_rotation_preserves_old_token_and_every_other_byte (__main__.RotationTests.test_rotation_preserves_old_token_and_every_other_byte) ... ok
+test_trade_and_mismatched_http_verbs_are_impossible (__main__.RotationTests.test_trade_and_mismatched_http_verbs_are_impossible) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.010s
+
+OK

@@ -1,0 +1,9 @@
+{
+  "error": "Target 'assertCmcQuote' not found",
+  "target": {
+    "name": "assertCmcQuote"
+  },
+  "direction": "upstream",
+  "impactedCount": null,
+  "risk": "UNKNOWN"
+}

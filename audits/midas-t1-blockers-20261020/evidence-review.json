@@ -1,0 +1,18 @@
+{
+  "status": "PASS_EVIDENCE_CONSISTENCY",
+  "candidate": "f630067fcbf7a4e51aa8a111da992094e26216e5",
+  "candidate_files_verified": 19,
+  "tests_new": 44,
+  "tests_reused": 249,
+  "new_provider_calls": 0,
+  "real_orders": 0,
+  "demo_orders": 0,
+  "runtime_consents_and_guards_unchanged": true,
+  "sql_fixture_schema_removed": true,
+  "migration_deployed": false,
+  "app_deployed": false,
+  "demo_config_present": false,
+  "disk_free_bytes": 8390381568,
+  "disk_deficit_bytes": 199553024,
+  "secret_pattern_scan": "PASS"
+}

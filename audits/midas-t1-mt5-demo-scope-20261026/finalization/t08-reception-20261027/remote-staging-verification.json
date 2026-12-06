@@ -1,0 +1,28 @@
+{
+  "checked_at": "2026-10-27T10:33:35.635460+00:00",
+  "receipt_sha256": "23867c6cfe1dac34c06eb6a49685853bca79d467bd899a2a9b9352c427a13ef5",
+  "archive_sha256": "156c603eb7f7fd07beb414619fff8127468b2313f2859741a442a3ba84d4394f",
+  "archive_bytes": 55629989,
+  "receipt": {
+    "status": "SOURCE_EXACT_PASS_RUNNER_NOT_RUN",
+    "timestamp_utc": "2026-10-27T10:04:47Z",
+    "candidate_commit": "ce8939ed5e9d3425b142cf6076ff8e34b5c73e2b",
+    "candidate_tree": "17e522fd635dd8faba4fefa1d50c580c2d8eb8bf",
+    "candidate_archive": "source/source-ce8939ed5e9d3425b142cf6076ff8e34b5c73e2b.tar.gz",
+    "candidate_archive_sha256": "156c603eb7f7fd07beb414619fff8127468b2313f2859741a442a3ba84d4394f",
+    "candidate_archive_bytes": 55629989,
+    "reused_oci_source": "/srv/purama-data/midas-e2e-runner/29cc62e0b30fe83b3f7026293e6b46457177d9a7",
+    "reused_oci_receipt_sha256": "17e5c499103f164d8bf2526546d53c7270feca33d9031cb2e18a33cf5c319af4",
+    "reused_oci_status": "ARTIFACTS_PASS_RUNNER_NOT_RUN",
+    "docker_daemon_used": false,
+    "container_started": false,
+    "build_started": false,
+    "production_touched": false,
+    "execution_blocker": "No approved daemonless/rootless OCI runtime: podman, rootlesskit, nerdctl and slirp4netns absent. runc alone does not provide the approved isolated network/runtime contract. Shared Docker/containerd use remains forbidden."
+  },
+  "capacity": {
+    "/": 8712183808,
+    "/srv/purama-data": 491370758144
+  },
+  "result": "PASS_HASH_MATCH"
+}

@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+    "--experimental-strip-types",
+    "--test",
+    "audits/midas-t4-20261012/bt-faults-626a02c/cases.test.mjs",
+    "src/lib/trading/backtest-api.test.ts"
+  ],
+  "exitCode": 0,
+  "elapsedSeconds": 0.9040675000287592,
+  "sources": {
+    "src/lib/trading/backtest-client.ts": "c2a7cf24c11cf23212826ec74af1022e8009f72f6a6ccd505c87a6889dbc423e",
+    "src/lib/trading/backtest-contract.ts": "ca57a8a20a966871edeadb9c12c2cbae95f7564f120a76238f8cde1436303cca",
+    "src/app/api/backtest/run/route.ts": "e97e1fc24e8be759730d39c4056954a97e10e2c4ae7e9dc34960b348b317e3dc"
+  }
+}

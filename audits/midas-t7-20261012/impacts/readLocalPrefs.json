@@ -1,0 +1,86 @@
+{
+  "target": {
+    "id": "Function:src/app/dashboard/settings/page.tsx:readLocalPrefs",
+    "name": "readLocalPrefs",
+    "type": "Function",
+    "filePath": "src/app/dashboard/settings/page.tsx"
+  },
+  "direction": "upstream",
+  "impactedCount": 1,
+  "risk": "LOW",
+  "riskSharedAxes": "LOW",
+  "riskScale": {
+    "comparableAcrossKinds": true,
+    "unusedAxes": []
+  },
+  "epistemic": "exact",
+  "summary": {
+    "direct": 1,
+    "processes_affected": 1,
+    "modules_affected": 1
+  },
+  "byDepthCounts": {
+    "1": 1
+  },
+  "affected_processes": [
+    {
+      "name": "SettingsPage",
+      "type": "Function",
+      "filePath": "src/app/dashboard/settings/page.tsx",
+      "affected_process_count": 5,
+      "total_hits": 5,
+      "earliest_broken_step": 1
+    }
+  ],
+  "affected_modules": [
+    {
+      "name": "Settings",
+      "hits": 1,
+      "impact": "direct"
+    }
+  ],
+  "byDepth": {
+    "1": [
+      {
+        "depth": 1,
+        "id": "Function:src/app/dashboard/settings/page.tsx:SettingsPage",
+        "name": "SettingsPage",
+        "filePath": "src/app/dashboard/settings/page.tsx",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": [
+          {
+            "id": "proc_196_settingspage",
+            "label": "SettingsPage → From",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_160_settingspage",
+            "label": "SettingsPage → SyncPendingLegalAcceptance",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_169_settingspage",
+            "label": "SettingsPage → SignOut",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_213_settingspage",
+            "label": "SettingsPage → Cn",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_78_settingspage",
+            "label": "SettingsPage → HandleChange",
+            "processType": "intra_community",
+            "step": 1
+          }
+        ]
+      }
+    ]
+  }
+}

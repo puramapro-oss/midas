@@ -1,0 +1,26 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.11 [39m[90m/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012[39m
+
+ [32m✓[39m src/app/dashboard/backtesting/BacktestResults.test.tsx [2m([22m[2m1 test[22m[2m)[22m[32m 36[2mms[22m[39m
+ [32m✓[39m src/app/dashboard/paper/paper-ui.test.tsx [2m([22m[2m42 tests[22m[2m)[22m[33m 431[2mms[22m[39m
+ [32m✓[39m src/app/dashboard/dashboard-ux.test.tsx [2m([22m[2m25 tests[22m[2m)[22m[32m 219[2mms[22m[39m
+ [32m✓[39m src/app/dashboard/backtesting/page.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 67[2mms[22m[39m
+ [32m✓[39m src/app/dashboard/agents/agents-ui.test.tsx [2m([22m[2m7 tests[22m[2m)[22m[32m 59[2mms[22m[39m
+ [32m✓[39m src/components/settings/PasswordChangeForm.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 38[2mms[22m[39m
+ [32m✓[39m src/components/ui/Select.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 34[2mms[22m[39m
+ [32m✓[39m src/app/register/RegisterForm.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 27[2mms[22m[39m
+ [32m✓[39m src/components/layout/logout-navigation.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 26[2mms[22m[39m
+ [32m✓[39m src/app/forgot-password/page.test.tsx [2m([22m[2m1 test[22m[2m)[22m[32m 23[2mms[22m[39m
+ [32m✓[39m src/app/dashboard/DashboardShell.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 23[2mms[22m[39m
+ [32m✓[39m src/components/shared/DisclaimerBanner.test.tsx [2m([22m[2m1 test[22m[2m)[22m[32m 18[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m12 passed[39m[22m[90m (12)[39m
+[2m      Tests [22m [1m[32m95 passed[39m[22m[90m (95)[39m
+[2m   Start at [22m 04:09:49
+[2m   Duration [22m 5.65s[2m (transform 202ms, setup 0ms, import 1.37s, tests 1.00s, environment 2.59s)[22m
+
+
+STDERR
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.

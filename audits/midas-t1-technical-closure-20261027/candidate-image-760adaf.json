@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "exit_code": 0,
+  "candidate": "760adaf0c8192256fbff002344f119253efcc7ef",
+  "checked_at": "2026-10-27T20:56:00.356302+00:00",
+  "production_mutations": 0,
+  "source_tree": "d543d08e257ac086a0f4b659665dea23bdf0d80a",
+  "source_archive_sha256": "0c829746964780a0dc4b7c3b55b335493f47c7f24bbfbeeb823e586bb5e732ae",
+  "secrets_persisted": false,
+  "metadata": {
+    "containerimage.config.digest": "sha256:00c9eb2306bf63333780a7f4e2ba0645aecc1a118a8abcd768979a9fdffaa3bd",
+    "containerimage.descriptor": {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:577707603f0d439856251a6a317b51a2b48d3137f89b1d28f4e2d29f7cbfc69c",
+      "size": 3894,
+      "annotations": {
+        "org.opencontainers.image.created": "2026-10-27T20:55:58Z"
+      },
+      "platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      }
+    },
+    "containerimage.digest": "sha256:577707603f0d439856251a6a317b51a2b48d3137f89b1d28f4e2d29f7cbfc69c",
+    "image.name": "docker.io/library/purama-midas:760adaf0c8192256fbff002344f119253efcc7ef"
+  },
+  "archive_sha256": "4e15e7ac634b34b080ea80f478f683ab7bbcfec66cda437be5699d344e5e1326",
+  "archive_bytes": 95777280
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "source": "/private/tmp/midas-auth-local-xXLMcs/chromium-complete-receipt.png",
+    "file": "extension-initial-chromium-complete-receipt.png",
+    "sha256": "9ef8a6736bd376d33a903421fecfbc8edbfa09b6728e79b5c16e0436fac5f1c7"
+  },
+  {
+    "source": "/private/tmp/midas-auth-local-xXLMcs/chromium-missing-fees.png",
+    "file": "extension-initial-chromium-missing-fees.png",
+    "sha256": "ae0a3d2dbb95a751f1dd53e6bc7785120942354c3c6a0f4a8b05be27ccf63f63"
+  },
+  {
+    "source": "/private/tmp/midas-auth-local-xXLMcs/chromium-missing-quote_amount.png",
+    "file": "extension-initial-chromium-missing-quote_amount.png",
+    "sha256": "b8a9caeb3fd920af0cb82baa0a47623bac8220ae13eb7424f0c5d5f06c6d636c"
+  },
+  {
+    "source": "/private/tmp/midas-auth-local-xXLMcs/chromium-missing-user_id.png",
+    "file": "extension-initial-chromium-missing-user_id.png",
+    "sha256": "8c477c3cae4fc902d28ab62566b8c0319d8a0abdd6ba675d1d796b8d6877fb33"
+  },
+  {
+    "source": "/private/tmp/midas-auth-local-xXLMcs/next.log",
+    "file": "extension-initial-next.log",
+    "sha256": "eccd120109e5aff8b3798b66a0176c8cd19b07ea18bda2ba35ad85d99af5b494"
+  },
+  {
+    "source": "/private/tmp/midas-auth-local-xXLMcs/report.json",
+    "file": "extension-initial-report.json",
+    "sha256": "885bd916a6831c9940e2f428f9ba2780a7b81aa2ca3afd9e8b9ae3fc62faaa5d"
+  },
+  {
+    "source": "/private/tmp/midas-auth-local-xXLMcs/webkit-PAPER_CLOSE_COMPLETE_RECEIPT_UI_API_SQL_EXPORT-failure.png",
+    "file": "extension-initial-webkit-PAPER_CLOSE_COMPLETE_RECEIPT_UI_API_SQL_EXPORT-failure.png",
+    "sha256": "7eb187039171b1a8b624305edf8878923fa3881dca78b3918349e70fb6f6aa69"
+  },
+  {
+    "source": "/private/tmp/midas-auth-local-xXLMcs/webkit-PAPER_CLOSE_INCOMPLETE_RECEIPT_MUST_REMAIN_UNKNOWN-failure.png",
+    "file": "extension-initial-webkit-PAPER_CLOSE_INCOMPLETE_RECEIPT_MUST_REMAIN_UNKNOWN-failure.png",
+    "sha256": "dd966fd967336961aa4d4785aa925bdf22fe2d2b7e3f19c701d1b356950bddb1"
+  },
+  {
+    "source": "/private/tmp/midas-auth-local-xXLMcs/webkit-PAPER_CLOSE_RECEIPT_MISSING_FEES-failure.png",
+    "file": "extension-initial-webkit-PAPER_CLOSE_RECEIPT_MISSING_FEES-failure.png",
+    "sha256": "dd732d0bc548c6b22b145080997b1e666433168534d9a5f4270a1946d853625e"
+  },
+  {
+    "source": "/private/tmp/midas-auth-local-xXLMcs/webkit-PAPER_CLOSE_RECEIPT_MISSING_QUOTE_AMOUNT-failure.png",
+    "file": "extension-initial-webkit-PAPER_CLOSE_RECEIPT_MISSING_QUOTE_AMOUNT-failure.png",
+    "sha256": "81c5c500e346a0e58d226ad7655068b71d187938134b91021d909a3dd61c3b00"
+  },
+  {
+    "source": "/private/tmp/midas-auth-local-xXLMcs/webkit-PAPER_CLOSE_RECEIPT_MISSING_USER_ID-failure.png",
+    "file": "extension-initial-webkit-PAPER_CLOSE_RECEIPT_MISSING_USER_ID-failure.png",
+    "sha256": "d167dc0a11ffe65d85ca8129733bf313bb39ca5aa2222d75aed7edbc4fb07bca"
+  },
+  {
+    "source": "/private/tmp/midas-auth-local-xXLMcs/webkit-PAPER_TIMEOUT_REAL_EXPIRY_REFRESH_RECONCILE-failure.png",
+    "file": "extension-initial-webkit-PAPER_TIMEOUT_REAL_EXPIRY_REFRESH_RECONCILE-failure.png",
+    "sha256": "3d6485872670f1245343059b6ff52050fcd6122f80213546de2eea76745517fb"
+  }
+]

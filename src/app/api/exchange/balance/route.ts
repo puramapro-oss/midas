@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
-import { createServerClient } from '@supabase/ssr';
+import { createReadOnlyServerClient as createServerClient } from '@/lib/supabase/request-client';
 import { z } from 'zod';
 import { decrypt } from '@/lib/exchange/encryption';
 import { createExchangeClient, isSupportedExchange } from '@/lib/exchange/ccxt-client';
@@ -61,7 +61,7 @@ export async function GET(request: Request) {
 
     // Decrypt keys and fetch real balance via ccxt
     const exchangeName = connection.exchange as string;
-    if (!isSupportedExchange(exchangeName)) {
+    if (exchangeName !== 'kraken' || !isSupportedExchange(exchangeName)) {
       return NextResponse.json({ error: `Exchange non supporte: ${exchangeName}` }, { status: 400 });
     }
 

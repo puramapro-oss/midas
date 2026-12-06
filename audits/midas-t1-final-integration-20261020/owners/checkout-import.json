@@ -1,0 +1,117 @@
+{
+  "at": "2026-10-20T20:44:16.565616+00:00",
+  "owner_head": "b2e623e3c1591b8d12a82a793ef91e1c2d35bbac",
+  "source_base": "316a07070bafbc55a72fcd2745862595d73cbbb5",
+  "t1_head_before_import": "2f604d31cf6039a602da022ebc089adb30e04082",
+  "scope": "Checkout/UI only; ledger, handlers, migration, global docs excluded",
+  "files": [
+    {
+      "path": "src/app/api/stripe/checkout/availability.test.tsx",
+      "base_sha256": "4f6bbceb5157089ea1eb1fc230279e9833ac910a819244eff1d6ffdf00bd5b60",
+      "owner_sha256": "ecaa08c98e572302a5574b27bd9bf48647f7fd6ad14c8f20b2b0ac97e2c18f64",
+      "t1_sha256": "4f6bbceb5157089ea1eb1fc230279e9833ac910a819244eff1d6ffdf00bd5b60",
+      "owner_git_blob": "c5fe43f2dc03943b78bf5177117cf1d9b62f7bb2",
+      "t1_matches_base": true,
+      "t1_matches_owner": false,
+      "t1_worktree_matches_head": true,
+      "status": "direct_copy_candidate",
+      "copied_exact": true
+    },
+    {
+      "path": "src/app/api/stripe/checkout/route.ts",
+      "base_sha256": "5469ed11fb3099e962ede9ef5f7298ff674d26d1f9855f3a2ac29f5c7b1f0444",
+      "owner_sha256": "a08cad7c441796b1cd53c6d337b690fe1f7a226eba4a200962bfae72de193cfe",
+      "t1_sha256": "5469ed11fb3099e962ede9ef5f7298ff674d26d1f9855f3a2ac29f5c7b1f0444",
+      "owner_git_blob": "e379b23d0a4ece94b9f9a0131cb09537e0e0ad1b",
+      "t1_matches_base": true,
+      "t1_matches_owner": false,
+      "t1_worktree_matches_head": true,
+      "status": "direct_copy_candidate",
+      "copied_exact": true
+    },
+    {
+      "path": "src/app/subscribe/SubscribeClient.test.tsx",
+      "base_sha256": null,
+      "owner_sha256": "365061c85f68270c1388850c9452e6a8e1afbea8f2ae79a12abacc8ad4539c3a",
+      "t1_sha256": null,
+      "owner_git_blob": "4e5b4a75f8d76ef14ea1b75ec066cfb206b083bb",
+      "t1_matches_base": true,
+      "t1_matches_owner": false,
+      "t1_worktree_matches_head": true,
+      "status": "direct_copy_candidate",
+      "copied_exact": true
+    },
+    {
+      "path": "src/app/subscribe/SubscribeClient.tsx",
+      "base_sha256": "f36d7c67aa34cb6faa0e69867772a5d34b457c1e80d31f7d9f7366dbafb9d0e8",
+      "owner_sha256": "fe4749f8878551807da01b634ba87b04b491b7b783c8cb4de2b2a528575fb559",
+      "t1_sha256": "f36d7c67aa34cb6faa0e69867772a5d34b457c1e80d31f7d9f7366dbafb9d0e8",
+      "owner_git_blob": "fb9c9e874c3ee540cce76833b1d83726ba0a6d95",
+      "t1_matches_base": true,
+      "t1_matches_owner": false,
+      "t1_worktree_matches_head": true,
+      "status": "direct_copy_candidate",
+      "copied_exact": true
+    },
+    {
+      "path": "src/app/subscribe/page.tsx",
+      "base_sha256": "f1978e390b15a1b71276f19d52f1a50a3a7e4a693ca2b0d24d1f8f0d09c6d017",
+      "owner_sha256": "6cf8fe405bdc34607b60d2e480d4f35b41dffd6e1ab1fc17cf5a88e7ca8aad9d",
+      "t1_sha256": "f1978e390b15a1b71276f19d52f1a50a3a7e4a693ca2b0d24d1f8f0d09c6d017",
+      "owner_git_blob": "e3bfc0b44b54d7d5012a503e009c86657b3eaecb",
+      "t1_matches_base": true,
+      "t1_matches_owner": false,
+      "t1_worktree_matches_head": true,
+      "status": "direct_copy_candidate",
+      "copied_exact": true
+    },
+    {
+      "path": "src/components/landing/Pricing.tsx",
+      "base_sha256": "7788b265a4defc9baa0ab46a6c3c4a2cfc931d9ef4cdbab1b02d81191735adc6",
+      "owner_sha256": "41efb999877e54907c22e9b33a8373b5f656a54e5b119c2b09914c836508b6c0",
+      "t1_sha256": "7788b265a4defc9baa0ab46a6c3c4a2cfc931d9ef4cdbab1b02d81191735adc6",
+      "owner_git_blob": "7181c49bc86a2da8de9689e03b78727d4d42048b",
+      "t1_matches_base": true,
+      "t1_matches_owner": false,
+      "t1_worktree_matches_head": true,
+      "status": "direct_copy_candidate",
+      "copied_exact": true
+    },
+    {
+      "path": "src/components/shared/UpgradePrompt.tsx",
+      "base_sha256": "7c3a87c40f7b474d4931d4ba7b4c37ceebd0ee2234ee2edafd2195d1ed1c34a4",
+      "owner_sha256": "d7af602a432545c48a0e17e2c1d91286f43bdf8c17415bc22107c20c2ddc2c6f",
+      "t1_sha256": "7c3a87c40f7b474d4931d4ba7b4c37ceebd0ee2234ee2edafd2195d1ed1c34a4",
+      "owner_git_blob": "b784494a49a856ee80e6b085df4cc7b808b7db74",
+      "t1_matches_base": true,
+      "t1_matches_owner": false,
+      "t1_worktree_matches_head": true,
+      "status": "direct_copy_candidate",
+      "copied_exact": true
+    },
+    {
+      "path": "src/lib/stripe/checkout-idempotency.test.ts",
+      "base_sha256": null,
+      "owner_sha256": "20d2c6683f628317471f5a06fed29065a90f10857254878c527d9b39b739d3b4",
+      "t1_sha256": null,
+      "owner_git_blob": "6679c3f3683c16d2f3adb4aa4b50cd23409e510b",
+      "t1_matches_base": true,
+      "t1_matches_owner": false,
+      "t1_worktree_matches_head": true,
+      "status": "direct_copy_candidate",
+      "copied_exact": true
+    },
+    {
+      "path": "src/lib/stripe/checkout-idempotency.ts",
+      "base_sha256": null,
+      "owner_sha256": "750da93c7c1a54a1bd9b0afd45879d163466cfd7e9b398165ea053f28133666e",
+      "t1_sha256": null,
+      "owner_git_blob": "cf547c605d053643929f3e2bcc26db74d18a2165",
+      "t1_matches_base": true,
+      "t1_matches_owner": false,
+      "t1_worktree_matches_head": true,
+      "status": "direct_copy_candidate",
+      "copied_exact": true
+    }
+  ]
+}

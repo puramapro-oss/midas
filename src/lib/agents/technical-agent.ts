@@ -7,6 +7,7 @@
 import { EMA, ATR } from 'technicalindicators';
 
 import type { AgentResult, Candle, MarketRegime } from '@/lib/agents/types';
+import { candleObservation } from './candle-observation';
 import {
   ATR_PERIOD,
   INDICATOR_WEIGHTS,
@@ -97,12 +98,15 @@ export async function analyzeTechnical(
       score: 0,
       confidence: 0,
       reasoning: `Donnees insuffisantes: ${candles.length} candles fournies, minimum 200 requises`,
-      data: { error: 'insufficient_data', candle_count: candles.length },
+      data: { ...candleObservation(candles, 200), error: 'insufficient_data' },
       timestamp: new Date(),
     };
   }
 
-  const { close, high, low, volume } = extractPrices(candles);
+  // Wrapper try/catch pour fail-closed : si un scorer throw (prix plats, NaN, etc.),
+  // retourner neutral au lieu de propager l'erreur au coordinateur (Promise.all crash)
+  try {
+    const { close, high, low, volume } = extractPrices(candles);
 
   // Calcul de tous les indicateurs (15 indicateurs)
   const indicators: IndicatorScore[] = [
@@ -204,9 +208,22 @@ export async function analyzeTechnical(
     score: compositeScore,
     confidence,
     reasoning,
-    data: technicalData as unknown as Record<string, unknown>,
+    data: { ...technicalData, ...candleObservation(candles, 200) },
     timestamp: new Date(),
   };
+  } catch (error) {
+    // Fail-closed sur erreur interne (division par zero, NaN, scorer throw, etc.)
+    const errorMsg = error instanceof Error ? error.message : String(error);
+    return {
+      agent_name: 'technical',
+      signal: 'neutral',
+      score: 0,
+      confidence: 0,
+      reasoning: `Erreur interne analyse technique ${pair}: ${errorMsg}`,
+      data: { available: false, availability: 'unavailable', unavailable_reason: 'internal_error', error: 'internal_error', message: errorMsg },
+      timestamp: new Date(),
+    };
+  }
 }
 
 // =============================================================================
@@ -215,7 +232,7 @@ export async function analyzeTechnical(
 //  si 3+ timeframes sont alignés."
 // =============================================================================
 
-import { fetchKlines } from '@/lib/exchange/binance-public';
+import { fetchKlines } from '@/lib/exchange/kraken-public';
 import type { MultiTimeframeResult } from '@/lib/agents/types';
 
 /**

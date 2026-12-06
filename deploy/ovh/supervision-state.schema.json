@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://purama.dev/schemas/midas-supervision-state-v2.json",
+  "title": "MIDAS supervision state input v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["agents", "providers", "positions", "orders", "reconciliation", "queues", "circuitBreakers", "backups", "dependencies", "tasks"],
+  "properties": {
+    "agents": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": { "$ref": "#/$defs/agent" }
+    },
+    "providers": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/provider" } },
+    "positions": { "$ref": "#/$defs/positions" },
+    "orders": { "$ref": "#/$defs/orders" },
+    "reconciliation": { "$ref": "#/$defs/reconciliation" },
+    "queues": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/queue" } },
+    "circuitBreakers": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/circuit" } },
+    "backups": { "type": "array", "items": { "$ref": "#/$defs/backup" } },
+    "dependencies": { "type": "array", "items": { "$ref": "#/$defs/dependency" } },
+    "tasks": { "type": "array", "items": { "$ref": "#/$defs/task" } }
+  },
+  "$defs": {
+    "timestamp": { "type": "string", "format": "date-time" },
+    "status": { "enum": ["healthy", "degraded", "down", "unknown"] },
+    "agent": {
+      "type": "object", "additionalProperties": false,
+      "required": ["name", "status", "observedAt", "latencyMs"],
+      "properties": {
+        "name": { "enum": ["technical", "sentiment", "onchain", "pattern", "calendar", "risk"] },
+        "status": { "$ref": "#/$defs/status" }, "observedAt": { "$ref": "#/$defs/timestamp" },
+        "latencyMs": { "type": "number", "minimum": 0 }
+      }
+    },
+    "provider": {
+      "type": "object", "additionalProperties": false,
+      "required": ["name", "configured", "reachable", "authenticated", "latencyMs", "quoteObservedAt"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 }, "configured": { "type": "boolean" },
+        "reachable": { "type": "boolean" }, "authenticated": { "type": "boolean" },
+        "latencyMs": { "type": "number", "minimum": 0 }, "quoteObservedAt": { "$ref": "#/$defs/timestamp" },
+        "quota": { "$ref": "#/$defs/usage" }, "cost": { "$ref": "#/$defs/cost" }
+      }
+    },
+    "usage": { "type": "object", "additionalProperties": false, "required": ["used", "limit"],
+      "properties": { "used": { "type": "number", "minimum": 0 }, "limit": { "type": "number", "exclusiveMinimum": 0 } } },
+    "cost": { "type": "object", "additionalProperties": false, "required": ["spentMicros", "budgetMicros"],
+      "properties": { "spentMicros": { "type": "number", "minimum": 0 }, "budgetMicros": { "type": "number", "exclusiveMinimum": 0 } } },
+    "positions": {
+      "type": "object", "additionalProperties": false, "required": ["status", "observedAt", "count", "source"],
+      "properties": { "status": { "$ref": "#/$defs/status" }, "observedAt": { "$ref": "#/$defs/timestamp" },
+        "count": { "type": "integer", "minimum": 0 }, "source": { "type": "string", "minLength": 1 } }
+    },
+    "orders": {
+      "type": "object", "additionalProperties": false, "required": ["status", "observedAt", "count", "source"],
+      "properties": { "status": { "$ref": "#/$defs/status" }, "observedAt": { "$ref": "#/$defs/timestamp" },
+        "count": { "type": "integer", "minimum": 0 }, "source": { "type": "string", "minLength": 1 } }
+    },
+    "reconciliation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status", "observedAt", "lastCompletedAt", "pendingCount", "failedCount", "source"],
+      "properties": { "status": { "$ref": "#/$defs/status" }, "observedAt": { "$ref": "#/$defs/timestamp" },
+        "lastCompletedAt": { "$ref": "#/$defs/timestamp" }, "pendingCount": { "type": "integer", "minimum": 0 },
+        "failedCount": { "type": "integer", "minimum": 0 }, "source": { "type": "string", "minLength": 1 } }
+    },
+    "queue": {
+      "type": "object", "additionalProperties": false,
+      "required": ["name", "observedAt", "depth", "oldestMessageAgeMs", "deadLetterDepth", "consumerCount"],
+      "properties": { "name": { "type": "string", "minLength": 1 }, "observedAt": { "$ref": "#/$defs/timestamp" },
+        "depth": { "type": "integer", "minimum": 0 }, "oldestMessageAgeMs": { "type": "number", "minimum": 0 },
+        "deadLetterDepth": { "type": "integer", "minimum": 0 }, "consumerCount": { "type": "integer", "minimum": 0 } }
+    },
+    "circuit": {
+      "type": "object", "additionalProperties": false, "required": ["name", "state", "observedAt", "failureCount"],
+      "properties": { "name": { "type": "string", "minLength": 1 }, "state": { "enum": ["closed", "half_open", "open"] },
+        "observedAt": { "$ref": "#/$defs/timestamp" }, "failureCount": { "type": "integer", "minimum": 0 } }
+    },
+    "backup": {
+      "type": "object", "additionalProperties": false, "required": ["name", "createdAt", "checksumVerified", "restoreTestedAt"],
+      "properties": { "name": { "type": "string", "minLength": 1 }, "createdAt": { "$ref": "#/$defs/timestamp" },
+        "checksumVerified": { "type": "boolean" }, "restoreTestedAt": { "$ref": "#/$defs/timestamp" } }
+    },
+    "dependency": {
+      "type": "object", "additionalProperties": false, "required": ["name", "expected", "actual", "ok"],
+      "properties": { "name": { "type": "string", "minLength": 1 }, "expected": { "type": "string" },
+        "actual": { "type": "string" }, "ok": { "type": "boolean" } }
+    },
+    "task": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "financial", "state", "attempts", "maxAttempts", "idempotencyKey"],
+      "properties": { "id": { "type": "string", "minLength": 1 }, "financial": { "type": "boolean" },
+        "state": { "type": "string" }, "attempts": { "type": "integer", "minimum": 0 },
+        "maxAttempts": { "type": "integer", "minimum": 0 }, "idempotencyKey": { "type": "string", "minLength": 1 } }
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "at": "2026-10-12T22:54:18.716779+00:00",
+  "kind": "Documentation closure gate; no product/runtime test",
+  "result": "PASS",
+  "checks": {
+    "json_parse": "3/3",
+    "candidate_and_patch_identity": "PASS",
+    "bench_drift_explicit": "PASS_2_PATHS",
+    "owned_server_stop": "PASS",
+    "no_other_process_signaled": "PASS",
+    "visual_checks_not_tested": "EXPLICIT",
+    "changed_tracked_paths": [
+      "BATON.md",
+      "task_plan.md"
+    ],
+    "new_paths": [
+      "audits/midas-t7-20261012/visual-closure-0c68f2a/REVIEW.md",
+      "audits/midas-t7-20261012/visual-closure-0c68f2a/candidate-identity.json",
+      "audits/midas-t7-20261012/visual-closure-0c68f2a/server-stop.json",
+      "audits/midas-t7-20261012/visual-closure-0c68f2a/visual-access.json"
+    ],
+    "historical_evidence_diff": "EMPTY",
+    "git_diff_check": "PASS"
+  },
+  "input_hashes": {
+    "REVIEW.md": "19749efb0b0d50cc572b3414d727a636e124a7eca2ee2e7c014529337045d6d8",
+    "candidate-identity.json": "b7e101d733e3669c5fb11314ab3aff2f2b3afd11832991466c702f15a7703ea1",
+    "server-stop.json": "2f7ae207b6ce2a6dd6ea45ee6af0b4ef33ea694cc442de2af259f0035c031e28",
+    "visual-access.json": "e94b4f9d856f276224c3146010aca6dae1d16cfe4966ca9e20de6ba5870e5637"
+  },
+  "product_tests": "NOT_RERUN_NO_PRODUCT_CHANGE",
+  "graph_result": "See detect-staged.log produced before commit; historical partial index, no exhaustive graph certification"
+}

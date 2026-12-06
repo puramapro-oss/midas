@@ -1,0 +1,53 @@
+{
+  "status": "found",
+  "symbol": {
+    "uid": "Function:src/lib/data/coinmarketcal.ts:getUpcomingEvents",
+    "name": "getUpcomingEvents",
+    "kind": "Function",
+    "filePath": "src/lib/data/coinmarketcal.ts",
+    "startLine": 21,
+    "endLine": 23
+  },
+  "epistemic": "exact",
+  "incoming": {
+    "calls": [
+      {
+        "uid": "Function:src/app/api/cron/events-sync/route.ts:GET",
+        "name": "GET",
+        "filePath": "src/app/api/cron/events-sync/route.ts"
+      },
+      {
+        "uid": "Function:src/lib/agents/calendar-agent.ts:analyzeCalendar",
+        "name": "analyzeCalendar",
+        "filePath": "src/lib/agents/calendar-agent.ts"
+      },
+      {
+        "uid": "Function:src/lib/ai/chat-context.ts:getMarketSnapshot",
+        "name": "getMarketSnapshot",
+        "filePath": "src/lib/ai/chat-context.ts"
+      }
+    ]
+  },
+  "outgoing": {
+    "calls": [
+      {
+        "uid": "Function:src/lib/data/provider-validation.ts:unavailableRead",
+        "name": "unavailableRead",
+        "filePath": "src/lib/data/provider-validation.ts"
+      }
+    ]
+  },
+  "processes": [
+    {
+      "id": "proc_215_get",
+      "name": "GET → ProviderReadError",
+      "step_index": 2,
+      "step_count": 4
+    }
+  ],
+  "staleness": {
+    "status": "behind",
+    "commitsBehind": 2,
+    "hint": "⚠️ Index is 2 commits behind HEAD. Run analyze tool to update."
+  }
+}

@@ -1,0 +1,356 @@
+{
+  "base": "9cf7b1d5c349b2d8b1dc2da6463c01bdb217bded",
+  "method": "Static extraction of EDUCATION_ONLY_PAGE_PREFIXES plus existing page.tsx paths; not an entitlement or runtime proof. Per-page guards and APIs require separate verification.",
+  "routes": [
+    {
+      "route": "/dashboard/achievements",
+      "file": "src/app/dashboard/achievements/page.tsx",
+      "middleware": "AUTH_REQUIRED_NOT_NIYAMA_BLOCKED",
+      "matchedPrefix": null,
+      "browser": "NOT_TESTED"
+    },
+    {
+      "route": "/dashboard/agents",
+      "file": "src/app/dashboard/agents/page.tsx",
+      "middleware": "NIYAMA_REDIRECT_HELP",
+      "matchedPrefix": "/dashboard/agents",
+      "browser": "NOT_TESTED"
+    },
+    {
+      "route": "/dashboard/alerts",
+      "file": "src/app/dashboard/alerts/page.tsx",
+      "middleware": "AUTH_REQUIRED_NOT_NIYAMA_BLOCKED",
+      "matchedPrefix": null,
+      "browser": "NOT_TESTED"
+    },
+    {
+      "route": "/dashboard/analysis/[pair]",
+      "file": "src/app/dashboard/analysis/[pair]/page.tsx",
+      "middleware": "NIYAMA_REDIRECT_HELP",
+      "matchedPrefix": "/dashboard/analysis",
+      "browser": "NOT_TESTED"
+    },
+    {
+      "route": "/dashboard/backtesting",
+      "file": "src/app/dashboard/backtesting/page.tsx",
+      "middleware": "AUTH_REQUIRED_NOT_NIYAMA_BLOCKED",
+      "matchedPrefix": null,
+      "browser": "NOT_TESTED"
+    },
+    {
+      "route": "/dashboard/bots/[id]",
+      "file": "src/app/dashboard/bots/[id]/page.tsx",
+      "middleware": "NIYAMA_REDIRECT_HELP",
+      "matchedPrefix": "/dashboard/bots",
+      "browser": "NOT_TESTED"
+    },
+    {
+      "route": "/dashboard/bots",
+      "file": "src/app/dashboard/bots/page.tsx",
+      "middleware": "NIYAMA_REDIRECT_HELP",
+      "matchedPrefix": "/dashboard/bots",
+      "browser": "NOT_TESTED"
+    },
+    {
+      "route": "/dashboard/boutique",
+      "file": "src/app/dashboard/boutique/page.tsx",
+      "middleware": "NIYAMA_REDIRECT_HELP",
+      "matchedPrefix": "/dashboard/boutique",
+      "browser": "NOT_TESTED"
+    },
+    {
+      "route": "/dashboard/breathing",
+      "file": "src/app/dashboard/breathing/page.tsx",
+      "middleware": "AUTH_REQUIRED_NOT_NIYAMA_BLOCKED",
+      "matchedPrefix": null,
+      "browser": "NOT_TESTED"
+    },
+    {
+      "route": "/dashboard/buddies",
+      "file": "src/app/dashboard/buddies/page.tsx",
+      "middleware": "AUTH_REQUIRED_NOT_NIYAMA_BLOCKED",
+      "matchedPrefix": null,
+      "browser": "NOT_TESTED"
+    },
+    {
+      "route": "/dashboard/challenges",
+      "file": "src/app/dashboard/challenges/page.tsx",
+      "middleware": "AUTH_REQUIRED_NOT_NIYAMA_BLOCKED",
+      "matchedPrefix": null,
+      "browser": "NOT_TESTED"
+    },
+    {
+      "route": "/dashboard/chat",
+      "file": "src/app/dashboard/chat/page.tsx",
+      "middleware": "AUTH_REQUIRED_NOT_NIYAMA_BLOCKED",
+      "matchedPrefix": null,
+      "browser": "NOT_TESTED"
+    },
+    {
+      "route": "/dashboard/chat/voice",
+      "file": "src/app/dashboard/chat/voice/page.tsx",
+      "middleware": "AUTH_REQUIRED_NOT_NIYAMA_BLOCKED",
+      "matchedPrefix": null,
+      "browser": "NOT_TESTED"
+    },
+    {
+      "route": "/dashboard/classement",
+      "file": "src/app/dashboard/classement/page.tsx",
+      "middleware": "AUTH_REQUIRED_NOT_NIYAMA_BLOCKED",
+      "matchedPrefix": null,
+      "browser": "NOT_TESTED"
+    },
+    {
+      "route": "/dashboard/community",
+      "file": "src/app/dashboard/community/page.tsx",
+      "middleware": "AUTH_REQUIRED_NOT_NIYAMA_BLOCKED",
+      "matchedPrefix": null,
+      "browser": "NOT_TESTED"
+    },
+    {
+      "route": "/dashboard/contest",
+      "file": "src/app/dashboard/contest/page.tsx",
+      "middleware": "AUTH_REQUIRED_NOT_NIYAMA_BLOCKED",
+      "matchedPrefix": null,
+      "browser": "NOT_TESTED"
+    },
+    {
+      "route": "/dashboard/copy-trading",
+      "file": "src/app/dashboard/copy-trading/page.tsx",
+      "middleware": "NIYAMA_REDIRECT_HELP",
+      "matchedPrefix": "/dashboard/copy-trading",
+      "browser": "NOT_TESTED"
+    },
+    {
+      "route": "/dashboard/earn",
+      "file": "src/app/dashboard/earn/page.tsx",
+      "middleware": "NIYAMA_REDIRECT_HELP",
+      "matchedPrefix": "/dashboard/earn",
+      "browser": "NOT_TESTED"
+    },
+    {
+      "route": "/dashboard/gratitude",
+      "file": "src/app/dashboard/gratitude/page.tsx",
+      "middleware": "AUTH_REQUIRED_NOT_NIYAMA_BLOCKED",
+      "matchedPrefix": null,
+      "browser": "NOT_TESTED"
+    },
+    {
+      "route": "/dashboard/guide",
+      "file": "src/app/dashboard/guide/page.tsx",
+      "middleware": "NIYAMA_REDIRECT_HELP",
+      "matchedPrefix": "/dashboard/guide",
+      "browser": "NOT_TESTED"
+    },
+    {
+      "route": "/dashboard/help/connect-binance",
+      "file": "src/app/dashboard/help/connect-binance/page.tsx",
+      "middleware": "NIYAMA_REDIRECT_HELP",
+      "matchedPrefix": "/dashboard/help/connect-binance",
+      "browser": "NOT_TESTED"
+    },
+    {
+      "route": "/dashboard/help/faq",
+      "file": "src/app/dashboard/help/faq/page.tsx",
+      "middleware": "AUTH_REQUIRED_NOT_NIYAMA_BLOCKED",
+      "matchedPrefix": null,
+      "browser": "NOT_TESTED"
+    },
+    {
+      "route": "/dashboard/help",
+      "file": "src/app/dashboard/help/page.tsx",
+      "middleware": "AUTH_REQUIRED_NOT_NIYAMA_BLOCKED",
+      "matchedPrefix": null,
+      "browser": "NOT_TESTED"
+    },
+    {
+      "route": "/dashboard/help/referral-wallet",
+      "file": "src/app/dashboard/help/referral-wallet/page.tsx",
+      "middleware": "NIYAMA_REDIRECT_HELP",
+      "matchedPrefix": "/dashboard/help/referral-wallet",
+      "browser": "NOT_TESTED"
+    },
+    {
+      "route": "/dashboard/help/shield",
+      "file": "src/app/dashboard/help/shield/page.tsx",
+      "middleware": "NIYAMA_REDIRECT_HELP",
+      "matchedPrefix": "/dashboard/help/shield",
+      "browser": "NOT_TESTED"
+    },
+    {
+      "route": "/dashboard/help/strategies",
+      "file": "src/app/dashboard/help/strategies/page.tsx",
+      "middleware": "NIYAMA_REDIRECT_HELP",
+      "matchedPrefix": "/dashboard/help/strategies",
+      "browser": "NOT_TESTED"
+    },
+    {
+      "route": "/dashboard/kyc",
+      "file": "src/app/dashboard/kyc/page.tsx",
+      "middleware": "NIYAMA_REDIRECT_HELP",
+      "matchedPrefix": "/dashboard/kyc",
+      "browser": "NOT_TESTED"
+    },
+    {
+      "route": "/dashboard/lottery",
+      "file": "src/app/dashboard/lottery/page.tsx",
+      "middleware": "AUTH_REQUIRED_NOT_NIYAMA_BLOCKED",
+      "matchedPrefix": null,
+      "browser": "NOT_TESTED"
+    },
+    {
+      "route": "/dashboard/ma-memoire",
+      "file": "src/app/dashboard/ma-memoire/page.tsx",
+      "middleware": "AUTH_REQUIRED_NOT_NIYAMA_BLOCKED",
+      "matchedPrefix": null,
+      "browser": "NOT_TESTED"
+    },
+    {
+      "route": "/dashboard/markets",
+      "file": "src/app/dashboard/markets/page.tsx",
+      "middleware": "AUTH_REQUIRED_NOT_NIYAMA_BLOCKED",
+      "matchedPrefix": null,
+      "browser": "NOT_TESTED"
+    },
+    {
+      "route": "/dashboard",
+      "file": "src/app/dashboard/page.tsx",
+      "middleware": "AUTH_REQUIRED_NOT_NIYAMA_BLOCKED",
+      "matchedPrefix": null,
+      "browser": "NOT_TESTED"
+    },
+    {
+      "route": "/dashboard/paper",
+      "file": "src/app/dashboard/paper/page.tsx",
+      "middleware": "AUTH_REQUIRED_NOT_NIYAMA_BLOCKED",
+      "matchedPrefix": null,
+      "browser": "NOT_TESTED"
+    },
+    {
+      "route": "/dashboard/partenaire/coach",
+      "file": "src/app/dashboard/partenaire/coach/page.tsx",
+      "middleware": "NIYAMA_REDIRECT_HELP",
+      "matchedPrefix": "/dashboard/partenaire",
+      "browser": "NOT_TESTED"
+    },
+    {
+      "route": "/dashboard/partenaire/commissions",
+      "file": "src/app/dashboard/partenaire/commissions/page.tsx",
+      "middleware": "NIYAMA_REDIRECT_HELP",
+      "matchedPrefix": "/dashboard/partenaire",
+      "browser": "NOT_TESTED"
+    },
+    {
+      "route": "/dashboard/partenaire/filleuls",
+      "file": "src/app/dashboard/partenaire/filleuls/page.tsx",
+      "middleware": "NIYAMA_REDIRECT_HELP",
+      "matchedPrefix": "/dashboard/partenaire",
+      "browser": "NOT_TESTED"
+    },
+    {
+      "route": "/dashboard/partenaire/outils",
+      "file": "src/app/dashboard/partenaire/outils/page.tsx",
+      "middleware": "NIYAMA_REDIRECT_HELP",
+      "matchedPrefix": "/dashboard/partenaire",
+      "browser": "NOT_TESTED"
+    },
+    {
+      "route": "/dashboard/partenaire",
+      "file": "src/app/dashboard/partenaire/page.tsx",
+      "middleware": "NIYAMA_REDIRECT_HELP",
+      "matchedPrefix": "/dashboard/partenaire",
+      "browser": "NOT_TESTED"
+    },
+    {
+      "route": "/dashboard/portfolio",
+      "file": "src/app/dashboard/portfolio/page.tsx",
+      "middleware": "NIYAMA_REDIRECT_HELP",
+      "matchedPrefix": "/dashboard/portfolio",
+      "browser": "NOT_TESTED"
+    },
+    {
+      "route": "/dashboard/referral",
+      "file": "src/app/dashboard/referral/page.tsx",
+      "middleware": "NIYAMA_REDIRECT_HELP",
+      "matchedPrefix": "/dashboard/referral",
+      "browser": "NOT_TESTED"
+    },
+    {
+      "route": "/dashboard/settings/abonnement",
+      "file": "src/app/dashboard/settings/abonnement/page.tsx",
+      "middleware": "NIYAMA_REDIRECT_HELP",
+      "matchedPrefix": "/dashboard/settings/abonnement",
+      "browser": "NOT_TESTED"
+    },
+    {
+      "route": "/dashboard/settings/exchanges",
+      "file": "src/app/dashboard/settings/exchanges/page.tsx",
+      "middleware": "NIYAMA_REDIRECT_HELP",
+      "matchedPrefix": "/dashboard/settings/exchanges",
+      "browser": "NOT_TESTED"
+    },
+    {
+      "route": "/dashboard/settings",
+      "file": "src/app/dashboard/settings/page.tsx",
+      "middleware": "AUTH_REQUIRED_NOT_NIYAMA_BLOCKED",
+      "matchedPrefix": null,
+      "browser": "NOT_TESTED"
+    },
+    {
+      "route": "/dashboard/share",
+      "file": "src/app/dashboard/share/page.tsx",
+      "middleware": "AUTH_REQUIRED_NOT_NIYAMA_BLOCKED",
+      "matchedPrefix": null,
+      "browser": "NOT_TESTED"
+    },
+    {
+      "route": "/dashboard/signals",
+      "file": "src/app/dashboard/signals/page.tsx",
+      "middleware": "NIYAMA_REDIRECT_HELP",
+      "matchedPrefix": "/dashboard/signals",
+      "browser": "NOT_TESTED"
+    },
+    {
+      "route": "/dashboard/stories",
+      "file": "src/app/dashboard/stories/page.tsx",
+      "middleware": "AUTH_REQUIRED_NOT_NIYAMA_BLOCKED",
+      "matchedPrefix": null,
+      "browser": "NOT_TESTED"
+    },
+    {
+      "route": "/dashboard/tax",
+      "file": "src/app/dashboard/tax/page.tsx",
+      "middleware": "NIYAMA_REDIRECT_HELP",
+      "matchedPrefix": "/dashboard/tax",
+      "browser": "NOT_TESTED"
+    },
+    {
+      "route": "/dashboard/trading",
+      "file": "src/app/dashboard/trading/page.tsx",
+      "middleware": "NIYAMA_REDIRECT_HELP",
+      "matchedPrefix": "/dashboard/trading",
+      "browser": "NOT_TESTED"
+    },
+    {
+      "route": "/dashboard/wallet",
+      "file": "src/app/dashboard/wallet/page.tsx",
+      "middleware": "NIYAMA_REDIRECT_HELP",
+      "matchedPrefix": "/dashboard/wallet",
+      "browser": "NOT_TESTED"
+    },
+    {
+      "route": "/dashboard/wealth",
+      "file": "src/app/dashboard/wealth/page.tsx",
+      "middleware": "NIYAMA_REDIRECT_HELP",
+      "matchedPrefix": "/dashboard/wealth",
+      "browser": "NOT_TESTED"
+    },
+    {
+      "route": "/dashboard/wrapped",
+      "file": "src/app/dashboard/wrapped/page.tsx",
+      "middleware": "AUTH_REQUIRED_NOT_NIYAMA_BLOCKED",
+      "matchedPrefix": null,
+      "browser": "NOT_TESTED"
+    }
+  ]
+}

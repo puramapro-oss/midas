@@ -1,0 +1,135 @@
+TAP version 13
+# (node:17336) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t04-world-intelligence-20261020/src/lib/intelligence/world/contracts.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t04-world-intelligence-20261020/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: PASS composition: partial BEA evidence never becomes complete world coverage or an order
+ok 1 - PASS composition: partial BEA evidence never becomes complete world coverage or an order
+  ---
+  duration_ms: 2.204667
+  type: 'test'
+  ...
+# Subtest: FAIL T04-D1: semantically identical conflicting polarity must be retained or rejected
+not ok 2 - FAIL T04-D1: semantically identical conflicting polarity must be retained or rejected
+  ---
+  duration_ms: 11.46375
+  type: 'test'
+  location: '/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t1-blocker-resolution-20261020/calendar/t04-differential.test.mjs:84:1'
+  failureType: 'testCodeFailure'
+  error: 'Contradiction silently discarded; duplicateIds=["zz-conflicting-copy"]'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t1-blocker-resolution-20261020/calendar/t04-differential.test.mjs:90:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: FAIL T04-D2: semantic deduplication must not discard a changed blocking event
+not ok 3 - FAIL T04-D2: semantic deduplication must not discard a changed blocking event
+  ---
+  duration_ms: 0.46325
+  type: 'test'
+  location: '/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t1-blocker-resolution-20261020/calendar/t04-differential.test.mjs:94:1'
+  failureType: 'testCodeFailure'
+  error: 'Blocking metadata discarded; score=0; blockers=[]'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t1-blocker-resolution-20261020/calendar/t04-differential.test.mjs:101:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: FAIL T04-D3: synthetic source must not project into usable reviewed real evidence
+not ok 4 - FAIL T04-D3: synthetic source must not project into usable reviewed real evidence
+  ---
+  duration_ms: 0.417292
+  type: 'test'
+  location: '/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t1-blocker-resolution-20261020/calendar/t04-differential.test.mjs:105:1'
+  failureType: 'testCodeFailure'
+  error: 'synthetic=true was dropped and projected source became usable=true'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t1-blocker-resolution-20261020/calendar/t04-differential.test.mjs:110:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: FAIL T04-D4: expired source alert must not project into currently usable observation
+not ok 5 - FAIL T04-D4: expired source alert must not project into currently usable observation
+  ---
+  duration_ms: 0.116042
+  type: 'test'
+  location: '/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t1-blocker-resolution-20261020/calendar/t04-differential.test.mjs:114:1'
+  failureType: 'testCodeFailure'
+  error: 'expires_at is earlier than policy.now but was discarded, source usable=true'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t1-blocker-resolution-20261020/calendar/t04-differential.test.mjs:118:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: FAIL T04-D5: event blocking marker must be a mandatory strict boolean at runtime boundary
+not ok 6 - FAIL T04-D5: event blocking marker must be a mandatory strict boolean at runtime boundary
+  ---
+  duration_ms: 0.411709
+  type: 'test'
+  location: '/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t1-blocker-resolution-20261020/calendar/t04-differential.test.mjs:122:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception: Missing blocking was accepted and permitted REVIEW despite unclassified event'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t1-blocker-resolution-20261020/calendar/t04-differential.test.mjs:126:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: PASS preservation: source projection alone cannot create an executable order
+ok 7 - PASS preservation: source projection alone cannot create an executable order
+  ---
+  duration_ms: 0.106667
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 2
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 172.107417

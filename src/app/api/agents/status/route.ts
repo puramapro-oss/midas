@@ -26,7 +26,9 @@ export async function GET() {
     const enriched = agents.map((a) => ({
       ...a,
       status:
-        a.last_beat_ms === 0
+        a.status === 'error'
+          ? 'error'
+          : a.last_beat_ms === 0
           ? 'stopped'
           : now - a.last_beat_ms > 90_000
             ? 'stopped'
@@ -41,8 +43,7 @@ export async function GET() {
       running: enriched.filter((a) => a.status === 'running').length,
       ts: now,
     });
-  } catch (error) {
-    const msg = error instanceof Error ? error.message : 'Unknown error';
-    return NextResponse.json({ error: msg }, { status: 500 });
+  } catch {
+    return NextResponse.json({ error: 'AGENT_STATUS_UNAVAILABLE', available: false }, { status: 503, headers: { 'Cache-Control': 'private, no-store' } });
   }
 }

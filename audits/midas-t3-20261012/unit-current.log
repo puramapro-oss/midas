@@ -1,0 +1,337 @@
+(node:10535) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/agents/execution-agent-invalid.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:10535) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+✔ the execution agent publishes a simulation without executable price, route or invented rebate (11.47025ms)
+✔ invalid market or numeric evidence does not yield an execution-ready signal (2.759875ms)
+(node:10536) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/agents/risk-agent-invalid.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ valid input still runs all nine existing shield levels (0.914042ms)
+✔ invalid numeric, direction, counts and candles never approve or compute a fictitious risk (0.664375ms)
+(node:10537) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/advanced-orders.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ scale-in plan percentages always sum to 100 regardless of level count (0.522208ms)
+✔ scale-in prices are strictly decreasing (averaging down) across levels (0.069166ms)
+✔ scale-in fails closed on invalid input (zero/negative price, levels, or spread) (0.666375ms)
+✔ scale-in clamps levels above 10 and spread above 20%, never throwing (0.096417ms)
+✔ a single-level scale-in plan is one market order at the full entry price (0.067125ms)
+✔ scale-out plan percentages always sum to 100 regardless of level count (0.126583ms)
+✔ scale-out prices are strictly increasing (securing profit progressively) (0.050625ms)
+✔ scale-out fails closed on invalid input (0.053917ms)
+✔ scale-out clamps take-profit above 100% without throwing (1.718125ms)
+✔ pyramiding requires an increasing profit threshold for each additional level (0.15375ms)
+✔ pyramiding stops once maxPyramids is reached, regardless of profit (0.060042ms)
+✔ pyramiding is disabled (false) when thresholds are zero or negative (0.055083ms)
+✔ pyramid add-size decays with each additional level and never exceeds the base (0.062125ms)
+✔ pyramid size fails closed at or beyond maxPyramids, and on a non-positive base (0.038417ms)
+✔ breakeven stop loss is the size-weighted average entry across all pyramid adds (0.088709ms)
+✔ a single entry has no breakeven to compute: stop stays at that entry price (0.043458ms)
+✔ with moveStopToBreakeven disabled, the stop stays at the original entry (0.0305ms)
+✔ an empty entries list fails closed to zero rather than throwing (0.026125ms)
+✔ property: NaN/Infinity/negative inputs never leak through advanced-orders fns (fuzz, LCG seed=29, 3000 tirages) (33.709625ms)
+(node:10538) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/drawdown.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ no closed trades -> no drawdown, peak equals base capital (0.391792ms)
+✔ a single win moves the peak up and keeps drawdown at zero (0.071208ms)
+✔ a loss after a win produces a real drawdown from the peak, not from base capital (0.110958ms)
+✔ daily drawdown ignores losses older than 24h (0.067292ms)
+✔ weekly drawdown captures a loss from 3 days ago (0.057916ms)
+✔ drawdown is never negative when equity recovers above the prior checkpoint (0.04825ms)
+(node:10539) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/execution-gates-invalid.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ decision time and clock must both be finite positive millisecond timestamps (0.468875ms)
+✔ price time and clock must both be finite positive millisecond timestamps (0.093625ms)
+✔ future market observations cannot certify freshness (0.054959ms)
+✔ existing age thresholds stay inclusive without enlarging the freshness window (0.051334ms)
+✔ kill-switch requires an explicit boolean false, not missing or malformed state (0.064708ms)
+(node:10540) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/execution-gates.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ kill-switch: null settings (unavailable/error) fails closed (0.447834ms)
+✔ kill-switch: halted=true blocks with the admin reason (0.062459ms)
+✔ kill-switch: halted=false passes (0.0455ms)
+✔ decision latency: fresh decision passes (0.333375ms)
+✔ decision latency: older than the max threshold is rejected (0.173667ms)
+✔ decision latency: a decision timestamped in the future is rejected (clock skew / tampering) (0.120625ms)
+✔ price staleness: recent candle passes (0.142875ms)
+✔ price staleness: candle older than the max threshold is rejected (0.187083ms)
+✔ idempotency: no duplicate detected passes (0.109375ms)
+✔ idempotency: duplicate or unknown (Redis error) is rejected — fail-closed (0.108166ms)
+(node:10541) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/execution-safety.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ buy sizing never exceeds the available quote balance (0.641667ms)
+✔ sell sizing never exceeds the available base balance (0.068625ms)
+✔ an explicit quote budget is kept separate from percentage and price (0.053667ms)
+✔ invalid or excessive percentages fail closed (0.158375ms)
+✔ an unconfirmed exchange fill is never invented (0.074625ms)
+✔ confirmed exchange fill uses only reported quantity and price (0.053291ms)
+✔ a partial fill is sent to reconciliation instead of treated as complete (0.650458ms)
+(node:10542) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/idempotency.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:10542) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+✔ first submission for a (user, pair, side) is never a duplicate (11.976667ms)
+✔ a second concurrent submission for the same triple is blocked atomically (2.883333ms)
+✔ different pairs for the same user never collide (0.982041ms)
+✔ different sides on the same pair never collide (0.92ms)
+✔ a resubmission after the lock is cleared is treated as a fresh attempt, not a duplicate (0.78425ms)
+✔ the lock sets an expiry so it cannot become a permanent block (0.708792ms)
+✔ acquireUserDecisionLock: the first caller gets the lock, a concurrent second caller for the SAME user is rejected (0.664458ms)
+✔ acquireUserDecisionLock: two DIFFERENT users never collide on the same lock (6.687208ms)
+✔ releaseUserDecisionLock frees the lock for an immediate next decision of the same user (1.181125ms)
+(node:10543) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/kelly-sizing.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ kellyFraction computes the textbook formula on a known edge (0.407208ms)
+✔ kellyFraction returns zero without an edge or with invalid stats (0.072125ms)
+✔ half and quarter Kelly are capped at 5% of capital (0.293917ms)
+✔ optimalSize never risks more than 5% of capital, for every profile (0.448667ms)
+✔ optimalSize ordering respects risk aversion (0.13375ms)
+✔ optimalSize returns zero on invalid statistics (0.07075ms)
+✔ kellyMetrics reports no edge and zero growth for a losing system (0.130708ms)
+✔ property: kelly outputs stay within [0, 0.05] for any valid statistics (4.637208ms)
+✔ property: NaN/Infinity/negative inputs never leak through kelly fns (fuzz, LCG seed=7, 3000 tirages) (15.643542ms)
+(node:10544) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/market-regime.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ fewer than 10 candles fails safe to a low-confidence ranging regime (0.442458ms)
+✔ the brief crash rule fires: F&G < 10 and -15% over the window (0.113625ms)
+✔ a -10% move over 5 candles is classified as a crash (0.577041ms)
+✔ an orderly uptrend above EMA200 with ADX>25 is a strong bull (0.128291ms)
+✔ a mild uptrend without trend strength stays a weak bull (0.095042ms)
+✔ an orderly downtrend below EMA200 with ADX>25 is a strong bear (0.062833ms)
+✔ ATR spikes without trend direction classify as high volatility (0.048791ms)
+✔ allowed strategies are consistent with the strategy map (0.059584ms)
+(node:10545) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/paper-trading-engine-basic.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:10545) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+✔ executePaperTrade rejects hold before persistence (27.558875ms)
+✔ executePaperTrade rejects zero before persistence (1.443208ms)
+✔ executePaperTrade rejects negative before persistence (1.058958ms)
+✔ executePaperTrade forwards buy intent and preserves the atomic receipt (1.154417ms)
+✔ executePaperTrade forwards sell intent and preserves the atomic receipt (0.987833ms)
+✔ a database or transport failure reports an unknown outcome without a fictitious fill (0.994584ms)
+(node:10546) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/paper-trading-engine-edge-cases.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:10546) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+✔ executePaperTrade rejects NaN price without persistence (22.999792ms)
+✔ executePaperTrade rejects infinite amount without persistence (2.857042ms)
+✔ executePaperTrade rejects negative amount without persistence (3.639625ms)
+✔ executePaperTrade rejects oversized percentage without persistence (3.307042ms)
+✔ malformed receipt fees are unknown rather than an apparent successful fill (8.509459ms)
+(node:10547) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/paper-trading.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ computePaperOpen: quantité = montant / prix d'entrée (3.041667ms)
+✔ computePaperOpen: SL/TP absents si pourcentages non fournis (0.094083ms)
+✔ computePaperOpen: LONG — stop loss sous le prix d'entrée, take profit au-dessus (0.09275ms)
+✔ computePaperOpen: SHORT — stop loss au-dessus du prix d'entrée, take profit sous (0.05ms)
+✔ computePaperClose: LONG gagnant — pnl positif net des frais simulés (0.119667ms)
+✔ computePaperClose: LONG perdant — pnl négatif (0.059417ms)
+✔ computePaperClose: SHORT — direction inversée (prix baisse = gain) (0.050333ms)
+✔ computePaperClose: SHORT perdant — prix monte (0.053792ms)
+✔ computePaperClose: quoteAmount nul — pnlPct ne divise jamais par zéro (0.065458ms)
+(node:10548) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/pnl-consistency.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ buy trade: pnl matches (exit - entry) * quantity (0.353458ms)
+✔ sell trade: pnl matches (entry - exit) * quantity (0.056292ms)
+✔ flags a pnl that does not match the stored formula beyond tolerance (0.0475ms)
+✔ tolerates small rounding differences (<=1%) (0.043833ms)
+✔ non-evaluable rows (zero/missing price or quantity) are not flagged (0.047459ms)
+(node:10549) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/portfolio-rebalancer.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ calculateRebalance: empty positions and signals returns empty array (1.064208ms)
+✔ calculateRebalance: all negative scores returns all holds (0.130875ms)
+✔ calculateRebalance: build from signals with positive scores (0.174792ms)
+✔ calculateRebalance: single position + signal rebalancing (0.169708ms)
+✔ calculateRebalance: max single asset constraint enforced (0.075584ms)
+✔ calculateRebalance: correlated pairs get penalties (0.065083ms)
+✔ calculateRebalance: determinism — same inputs produce same outputs (0.11125ms)
+✔ calculateRebalance: total target percentages sum to ~100% (0.096375ms)
+✔ calculateRebalance: zero total portfolio value delegates to buildFromSignals (0.089333ms)
+✔ calculateRebalance: negative position values are handled (0.09325ms)
+✔ calculateRebalance: very small positive scores do not cause extreme allocations (0.067ms)
+(node:10551) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/position-sizer.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ fixed-fractional sizing risks exactly the requested amount at the stop (0.566ms)
+✔ sizing fails closed on invalid inputs (0.083167ms)
+✔ kellySize is clamped between 0 and 25 percent (0.070166ms)
+✔ volatility adjustment shrinks size when ATR spikes and caps the extremes (0.575ms)
+✔ optimalPositionSize picks the more conservative of fixed and kelly (0.104333ms)
+✔ optimalPositionSize falls back to fixed-fractional when kelly has no edge (0.053583ms)
+✔ property: NaN/Infinity/negative inputs never leak through sizing fns (fuzz, LCG seed=11, 3000 tirages) (6.217875ms)
+(node:10552) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/pre-trade-simulation-checks.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:10552) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+✔ checkDataQuality: missing pair fails (13.924208ms)
+✔ checkDataQuality: zero entry_price fails (2.684167ms)
+✔ estimateSlippage: major pairs get low slippage (2.372208ms)
+(node:10553) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/pre-trade-simulation-confidence-action.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:10553) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+✔ simulate: low confidence fails simulation (13.827583ms)
+✔ simulate: hold action fails simulation (3.287625ms)
+(node:10554) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/pre-trade-simulation-klines-success.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:10554) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+✔ simulate: fetchKlines throwing is caught and fails simulation (28.1735ms)
+✔ simulate: fully valid decision passes simulation (4.049916ms)
+(node:10555) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/pre-trade-simulation-profile-exchange.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:10555) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+✔ simulate: missing profile fails simulation (11.199708ms)
+✔ simulate: paper does not require an exchange connection (4.344209ms)
+(node:10556) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/risk-levels.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ L1 rejects a position size above the configured max (0.530125ms)
+✔ L1 implied-loss stays within the capital-based max risk for any valid size (0.134958ms)
+✔ L1 always lets hold decisions through (0.056084ms)
+✔ L2 rejects a missing or zero stop loss (0.06575ms)
+✔ L2 rejects a stop loss that is too tight (noise) or too wide (0.056416ms)
+✔ L2 enforces stop-loss direction relative to entry (0.053ms)
+✔ L3 rejects a risk/reward below the configured minimum (0.063166ms)
+✔ L3 recomputes RRR from prices and rejects an inflated claimed ratio (0.053333ms)
+✔ L4 pauses trading after N consecutive losses inside the cooldown (0.100084ms)
+✔ L4 lets trading resume once the cooldown has elapsed (0.086625ms)
+✔ L4 ignores a streak broken by a win (0.052292ms)
+✔ L5 triggers the emergency stop on a -5% BTC move within one hour (0.089875ms)
+✔ L5 stays quiet on a moderate dip and when data is missing (0.034333ms)
+✔ L5 can be disabled by configuration (0.038417ms)
+✔ L6 caps concurrent positions at the stricter of config and profile (0.08375ms)
+✔ L6 caps exposure per token at 20 percent (0.041791ms)
+✔ L6 rejects blacklisted symbols unconditionally (0.041375ms)
+✔ L7 blocks trading once the daily loss limit is reached (0.086792ms)
+✔ L7 enforces weekly and monthly loss limits independently (0.056083ms)
+✔ L7 rejects a decision below the minimum confidence (0.033125ms)
+✔ L7 ignores losses older than the monthly window (0.02675ms)
+✔ a fully valid decision passes every level (0.082458ms)
+✔ L8 passes when no existing exposure and within config cap (0.021791ms)
+✔ L8 blocks a new position once total portfolio exposure exceeds the cap (0.045417ms)
+✔ L8 ignores hold decisions (0.025458ms)
+✔ L9 blocks once total drawdown reaches the platform limit (0.027125ms)
+✔ L9 blocks once daily drawdown reaches the platform limit (0.023667ms)
+✔ L9 blocks once weekly drawdown reaches the platform limit (0.024416ms)
+✔ L9 passes when equity is at or above its peak (0.020125ms)
+(node:10557) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/risk-manager.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ a valid decision with no history passes all 9 levels (default config) (0.883ms)
+✔ checkAllLevels aggregates failures from several levels at once (0.121083ms)
+✔ every failing level contributes its own message — none is swallowed (0.068792ms)
+✔ a custom shield config override is actually applied, not ignored (0.090584ms)
+✔ L4 circuit breaker (consecutive losses) blocks via the orchestrator (0.104208ms)
+✔ L5 crash protection blocks via the orchestrator when BTC drops hard (0.075416ms)
+✔ open positions are threaded into diversification (L6) (0.077167ms)
+✔ L8 total exposure blocks via the orchestrator when the portfolio is already saturated (0.073584ms)
+✔ L9 drawdown blocks via the orchestrator once the account is down from its peak (0.09475ms)
+✔ hold decisions are never blocked by the directional levels (L1/L3/L6/L8) (0.096625ms)
+(node:10558) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/slippage-estimator.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ slippage is tiered by pair liquidity (0.416916ms)
+✔ slippage grows with the order-to-volume ratio and is capped at 5% (0.613ms)
+✔ missing volume data assumes high slippage, not zero (0.088334ms)
+✔ taker fees are computed on the notional and round-trip doubles them (0.108792ms)
+✔ profitability check compares expected profit to round-trip costs (0.104417ms)
+✔ execution method escalates with relative order size (0.229833ms)
+✔ invalid order data yields a zero-cost estimate, never a negative one (0.082041ms)
+✔ property: NaN/Infinity/negative inputs never leak through slippage fns (fuzz, LCG seed=23, 3000 tirages) (13.110375ms)
+(node:10559) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/strategy-selector.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ selectStrategy: deterministic (same inputs → same output) (0.428583ms)
+✔ selectStrategy: invalid regime returns fallback smart-entry (0.051375ms)
+✔ selectStrategy: extreme volatility/trend values handled (0.068541ms)
+✔ selectStrategy: volatility classification boundaries (0.061625ms)
+✔ selectStrategy: trend classification boundaries (0.056125ms)
+✔ selectStrategy: all valid regimes produce valid strategies (0.047541ms)
+✔ getStrategyRecommendations: returns array of recommendations (0.065083ms)
+✔ getStrategyRecommendations: sorted by score descending (0.040083ms)
+✔ getStrategyRecommendations: invalid regime returns fallback (0.058709ms)
+✔ getStrategyRecommendations: top recommendation matches selectStrategy (0.0885ms)
+(node:10560) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/trade-executor.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:10560) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+✔ a decision blocked by simulation never reaches paper execution, and clears the lock (14.9825ms)
+✔ a passing simulation executes the paper trade and leaves the successful audit to atomic persistence (3.52775ms)
+✔ a duplicate submission is rejected before simulation runs, and never double-executes (3.2955ms)
+✔ a hold decision is never subject to the idempotency gate (nothing to deduplicate) (2.400709ms)
+✔ a thrown error from the simulation pipeline clears the lock and returns a safe failure result (5.639084ms)
+✔ an unconfirmed persistence result retains the pair guard for reconciliation (5.661792ms)
+✔ checkIdempotency throwing (store outage) fails closed — never executes a trade (2.816542ms)
+✔ a concurrent decision for the SAME user (different pair) is rejected before simulation runs, and releases the idempotency slot (2.19475ms)
+✔ the decision lock is released exactly once after a successful execution (no permanent hold) (1.942ms)
+(node:10561) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/trade-monitor.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:10561) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+✔ fresh observed price and owner are passed to the atomic RPC wrapper (42.046208ms)
+✔ two positions on one market share one observed quote (3.229917ms)
+✔ live rows cannot reach paper persistence (2.447083ms)
+✔ a cross-account row fails the inventory before fetching quotes (3.058084ms)
+✔ a truncated inventory cannot be reported as completely checked (2.031667ms)
+✔ unconfirmed persistence for one position does not stop its neighbour (2.539792ms)
+✔ reconciled closes add no new action and missing account is rejected (1.970167ms)
+(node:10565) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/trade-quota.stress.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+▶ midas trade-quota — stress concurrence
+  ✔ claimDailyTradeUse — N=2 tentatives concurrentes, limite=3 : jamais plus de 3 autorisees (1.153667ms)
+  ✔ claimDailyTradeUse — N=5 tentatives concurrentes, limite=3 : jamais plus de 3 autorisees (0.190917ms)
+  ✔ claimDailyTradeUse — N=10 tentatives concurrentes, limite=3 : jamais plus de 3 autorisees (6.229625ms)
+  ✔ claimDailyTradeUse — N=25 tentatives concurrentes, limite=3 : jamais plus de 3 autorisees (0.367209ms)
+  ✔ enforceMaxPositions — N=2 positions concurrentes, max=3 : jamais plus de 3 gardees ouvertes (0.239208ms)
+  ✔ enforceMaxPositions — N=5 positions concurrentes, max=3 : jamais plus de 3 gardees ouvertes (0.116042ms)
+  ✔ enforceMaxPositions — N=10 positions concurrentes, max=3 : jamais plus de 3 gardees ouvertes (0.153792ms)
+✔ midas trade-quota — stress concurrence (9.075291ms)
+ℹ tests 209
+ℹ suites 1
+ℹ pass 209
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 340.145541

@@ -1,0 +1,16 @@
+{
+  "checked_at": "2026-10-20T17:34:14.616Z",
+  "elapsed_ms": 539,
+  "source": "bea",
+  "macro_available": true,
+  "overall_available": false,
+  "coverage_complete": false,
+  "reason": "crypto_calendar_coverage_missing",
+  "upcoming_count": 0,
+  "signal": "neutral",
+  "score": 0,
+  "confidence": 0,
+  "orders_sent": 0,
+  "credentials_loaded": false,
+  "tls_verification_disabled": false
+}

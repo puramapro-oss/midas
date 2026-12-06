@@ -1,0 +1,60 @@
+{
+  "checked_at": "2026-10-20T17:26:40.285848+00:00",
+  "t06_blob": {
+    "commit": "fea032ca649b403aa8ccc255fbdbfd2c5c143558",
+    "path": "deploy/ovh/supervision-core.mjs",
+    "sha256": "df563cd1a02c41be55123da189a4bc0d41ec802a194270571ab5f47c934351e5",
+    "unchanged_since_previous_cross_tests": true,
+    "old_tests_repeated": false
+  },
+  "t1_sources": [
+    {
+      "path": "src/lib/ai/claude-client.ts",
+      "sha256": "306d89a9eecf9e094446724037520665a6b0951f4b0546500d4c78a9127b157c",
+      "unchanged_since_deployed_product": true
+    },
+    {
+      "path": "src/lib/ai/coordinator.ts",
+      "sha256": "50fd4a9861bfd3b0dca923240912111b39b636b4c919ac8389f00fdf72f7c841",
+      "unchanged_since_deployed_product": true
+    },
+    {
+      "path": "src/lib/agents/technical-agent.ts",
+      "sha256": "4c4dd399ee619bb6ddcd0da5bcf5d51b01f2a8808f67fbef5f6816b20574f4fb",
+      "unchanged_since_deployed_product": true
+    },
+    {
+      "path": "src/lib/agents/pattern-agent.ts",
+      "sha256": "f2f809ae326ad0d5e3a40197c8ec36a63d5245614246684485db821320879c43",
+      "unchanged_since_deployed_product": true
+    },
+    {
+      "path": "src/lib/agents/sentiment-agent.ts",
+      "sha256": "8fbe20c3e0797e55a4d1e7fb77df28e8204e0af1e63c6fc8ce4174552f53e447",
+      "unchanged_since_deployed_product": true
+    },
+    {
+      "path": "src/lib/agents/onchain-agent.ts",
+      "sha256": "f43af4d88809aa0526a9e1db3a8efcac3d51096246e0c3860e6d04b87ad8e078",
+      "unchanged_since_deployed_product": true
+    },
+    {
+      "path": "src/lib/agents/calendar-agent.ts",
+      "sha256": "433b065c8d6d33b8e9035f152678b935afc1ef25cd4265a56a37c8c1612b7784",
+      "unchanged_since_deployed_product": true
+    },
+    {
+      "path": "src/lib/agents/risk-agent.ts",
+      "sha256": "e64b732e1ffaa906ef46eda7ce2fba0beca0bb79008633b2480ac3b01e8fde34",
+      "unchanged_since_deployed_product": true
+    },
+    {
+      "path": "src/lib/agents/agent-bus.ts",
+      "sha256": "7314a3cb413ff0ec425849b7cfbd88640229435a159b5d0a63243ff5397da395",
+      "unchanged_since_deployed_product": true
+    }
+  ],
+  "new_model_calls": 0,
+  "new_provider_calls": 0,
+  "owner_changes": 0
+}

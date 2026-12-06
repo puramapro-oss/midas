@@ -1,0 +1,24 @@
+{
+  "observedHead": "0c68f2aa66b38b20d79078591ae371e168d5affe",
+  "dirty": true,
+  "startedAt": "2026-10-12T23:39:24Z",
+  "execSession": 30792,
+  "command": "env PATH=/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin:/opt/homebrew/bin:/usr/bin:/bin MIDAS_AUTH_DIRECTORY=/private/tmp/midas-t1-auth-20261013.DRRYpD node --test --test-reporter=tap tests/authenticated/backend.integration.mjs",
+  "exitCode": 0,
+  "tests": 7,
+  "pass": 7,
+  "fail": 0,
+  "skip": 0,
+  "durationMs": 153145.009375,
+  "coverage": [
+    "reproduced SQL 42703 then correction normal profile PATCH",
+    "PostgreSQL A/B gross/net oracle",
+    "real JWT PostgREST RLS isolation A/B/anonymous",
+    "billing/role escalation and private mutation denial",
+    "service-only mission CAS concurrent true/false",
+    "atomic rollback on forced participant insert failure",
+    "actual JWT expiry plus PostgREST 30s leeway, refresh, logout and revoked refresh"
+  ],
+  "sourceDigest": "a597cada677085f6c7e17af5e8cabb0274a09ec264af8cc326971537d64ab803",
+  "evidenceType": "summary of observed exec TAP output; not a reconstructed raw log"
+}

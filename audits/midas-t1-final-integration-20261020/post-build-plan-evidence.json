@@ -1,0 +1,37 @@
+{
+  "recordedAt": "2026-10-20T20:55:27.566157+00:00",
+  "status": "PREPARED_ONLY",
+  "fixtureTests": {
+    "pass": 8,
+    "fail": 0
+  },
+  "dockerCommands": 0,
+  "sshCommands": 0,
+  "builds": 0,
+  "deployments": 0,
+  "migrations": 0,
+  "orders": 0,
+  "businessRollback": "BLOCKED_PENDING_LEDGER_AWARE_FALLBACK",
+  "artifacts": [
+    {
+      "path": "audits/midas-t1-final-integration-20261020/POST-BUILD-ROLLBACK-PLAN.md",
+      "sha256": "9a6a96ce396b122334adc10f58876b453c8b70723caee53ec6e835ae912cd849"
+    },
+    {
+      "path": "audits/midas-t1-final-integration-20261020/verify-candidate-offline.py",
+      "sha256": "0273d2b584231da9afddae2db03309350cf05d3fac92a942735a91f60a7df80b"
+    },
+    {
+      "path": "audits/midas-t1-final-integration-20261020/verify-candidate-offline.test.py",
+      "sha256": "f62093c0b144f17659cfd22e3fdb4dceb27d59d7c6a444d872294db6060c404b"
+    },
+    {
+      "path": "audits/midas-t1-final-integration-20261020/offline-verifier-tests.log",
+      "sha256": "1e7ed41c7a78beb7c7410df65bca906443c6609d3ef23f14eb926bfa099e09ce"
+    },
+    {
+      "path": "audits/midas-t1-final-integration-20261020/offline-verifier-syntax.json",
+      "sha256": "fdb1acea1b5d775a778ccdef37693d848fe4a11e776f7d70e8d43cc98fde0654"
+    }
+  ]
+}

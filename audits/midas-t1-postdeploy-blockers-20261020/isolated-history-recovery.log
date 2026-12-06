@@ -1,0 +1,8 @@
+
+ RUN  v4.1.11 /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  18:34:33
+   Duration  444ms (transform 38ms, setup 0ms, import 352ms, tests 17ms, environment 0ms)

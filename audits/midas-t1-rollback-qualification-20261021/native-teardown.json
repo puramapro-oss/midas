@@ -1,0 +1,1090 @@
+{
+  "time": "2026-10-20T22:27:03.706938+00:00",
+  "fixture_removed": true,
+  "removed_id": "ca0cde9b99841a6ba749c67d690f78a117709c458a6d848cb3111cbd35a3effa",
+  "other_containers_unchanged": true,
+  "volumes_unchanged": true,
+  "services": [
+    {
+      "name": "/purama-midas-watchdog",
+      "health": "healthy",
+      "image_id": "sha256:a348a758059fd5825c6bc58ca87981372a515cd29b74afb04ceb710f0c1ca91f",
+      "restart_count": 0,
+      "guards": {
+        "LIVE_TRADING_ENABLED": "false",
+        "MIDAS_D2_DECISION": "A",
+        "NIYAMA_LIVE_EXECUTION": "DENIED"
+      }
+    },
+    {
+      "name": "/purama-midas-analysis-worker",
+      "health": "healthy",
+      "image_id": "sha256:a348a758059fd5825c6bc58ca87981372a515cd29b74afb04ceb710f0c1ca91f",
+      "restart_count": 0,
+      "guards": {
+        "LIVE_TRADING_ENABLED": "false",
+        "MIDAS_D2_DECISION": "A",
+        "NIYAMA_LIVE_EXECUTION": "DENIED"
+      }
+    },
+    {
+      "name": "/purama-midas-live-worker",
+      "health": "healthy",
+      "image_id": "sha256:a348a758059fd5825c6bc58ca87981372a515cd29b74afb04ceb710f0c1ca91f",
+      "restart_count": 0,
+      "guards": {
+        "LIVE_TRADING_ENABLED": "false",
+        "MIDAS_D2_DECISION": "A",
+        "NIYAMA_LIVE_EXECUTION": "DENIED"
+      }
+    },
+    {
+      "name": "/purama-midas",
+      "health": "healthy",
+      "image_id": "sha256:a348a758059fd5825c6bc58ca87981372a515cd29b74afb04ceb710f0c1ca91f",
+      "restart_count": 0,
+      "guards": {
+        "LIVE_TRADING_ENABLED": "false",
+        "MIDAS_D2_DECISION": "A",
+        "NIYAMA_LIVE_EXECUTION": "DENIED"
+      }
+    }
+  ],
+  "guards_pass": true,
+  "free_bytes": 10603732992,
+  "build_required_bytes": 10970698665,
+  "build_deficit_bytes": 366965673,
+  "deployed": false,
+  "real_orders_or_payments": 0,
+  "production_sql_executed": false,
+  "protected_images_preserved": {
+    "production": "sha256:a348a758059fd5825c6bc58ca87981372a515cd29b74afb04ceb710f0c1ca91f",
+    "integrated_candidate": "sha256:8a67b8de49baab1887cb7d0b58ca2bf14f1f7d7e98e577e982a61bf6e67c524c"
+  },
+  "after_containers": [
+    {
+      "id": "e048015a8cb67e39de079e608ab7d25bfd3ab4c29ec73e3f43c31c792c616c72",
+      "name": "/aether-app",
+      "status": "exited",
+      "image": "sha256:27e6ca2b60fa0d89ebfc964b83be01f1750a9348a6120e63675f7b898fb31d35",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.934659913Z"
+    },
+    {
+      "id": "27df3da42d50df319bc35bb73eb1cd72b01e9304b4c2eaa02c6c047c7498de02",
+      "name": "/docuseal",
+      "status": "exited",
+      "image": "sha256:6b12e739c3c7c0e824d5e7b08697f724f3fcad848d1a866dc1b6f88ba54e3a02",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.940688906Z"
+    },
+    {
+      "id": "a4275a47af2716d5b0361da55a5d351a1c0313d8ee46f7a4c81a6d629b475221",
+      "name": "/dona-app",
+      "status": "exited",
+      "image": "sha256:6f985d1e46cd9e3e0cba3eb531d2bf9b35c1e76d5525a38fc19c8ddc657e437e",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.551177719Z"
+    },
+    {
+      "id": "371e73c22aa34fd6e7b2f47917c4c80d611dece5be9c6c366105413eef5917f9",
+      "name": "/entreprise-pilot-app",
+      "status": "exited",
+      "image": "sha256:548d5c0a19de88d000122958d086982e814ad39480ee4bd8819c8770e7f96477",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.498630096Z"
+    },
+    {
+      "id": "c6fa737fd39aa489ba713556bf0edcf4ce79dd791b851812a48766005e5cc5b6",
+      "name": "/exodus-app",
+      "status": "exited",
+      "image": "sha256:adc8688e5eccdf07292a7a28a38c10ae5e50e27cdfff98397b4d8b5934cb7152",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.763420472Z"
+    },
+    {
+      "id": "ffdf5471e6b48c062807cc156920b9da1bbf6e20ed566de530c399252a117a13",
+      "name": "/glitchtip-postgres",
+      "status": "exited",
+      "image": "sha256:724292da1f2e50bdccfc3302ce75bbba7f4a6076701b588cc795fcac65683550",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.932655896Z"
+    },
+    {
+      "id": "f9c042c46a7fb3fc1e5f832b1a4655831a59c62cdf585c40daf72eabbbef5d77",
+      "name": "/glitchtip-redis",
+      "status": "exited",
+      "image": "sha256:858f009f9709ce576febc734aa78b8f6d624b82571f9ddb6bda4377c833b3499",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.886057998Z"
+    },
+    {
+      "id": "76f8dc6076ca3493f6b3c03d26509ae4e04222afb53311140aabf6fdd897a05c",
+      "name": "/glitchtip-web",
+      "status": "exited",
+      "image": "sha256:a3d8eb1b36c1e1603d55ab32711ea3dd8115874742a781a57391a62a16e0dff6",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.936660071Z"
+    },
+    {
+      "id": "39debf3b56729820dd2d19e5a1dc5c542870ea63cce013e5cce7b555ffa003f9",
+      "name": "/glitchtip-worker",
+      "status": "exited",
+      "image": "sha256:a3d8eb1b36c1e1603d55ab32711ea3dd8115874742a781a57391a62a16e0dff6",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.931185283Z"
+    },
+    {
+      "id": "23d986216298195a2112346706fbafb24023044b057fadba066254aa4c81e423",
+      "name": "/karta-engine",
+      "status": "exited",
+      "image": "sha256:ced456d9b90525a4d86a9a265a79e5e60028353eb3a9ea41b3c26e205042aa40",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.444905684Z"
+    },
+    {
+      "id": "01080731ab4aa08cf69bc176751e2f88a93d65fdb5a1d45e3a7e323d355dcb50",
+      "name": "/karta-redis",
+      "status": "exited",
+      "image": "sha256:858f009f9709ce576febc734aa78b8f6d624b82571f9ddb6bda4377c833b3499",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.779508189Z"
+    },
+    {
+      "id": "9d2db0840aaae1c83b877904d5e762d368c3085ccf8980a5bbe5031a51b119c6",
+      "name": "/kash-app",
+      "status": "exited",
+      "image": "sha256:8ae059b54110f6df804c78ec0ae5437b937760d5d981b9d266fae14d05cebb3f",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.936127864Z"
+    },
+    {
+      "id": "8f4b4bef1b9dbf03438295e46f3e68fafbff0efab79126b76e7dfdea279b6e96",
+      "name": "/livekit",
+      "status": "exited",
+      "image": "sha256:6fd3b7088874c4d119160dd688798dfec852bc014786d392caad15f6f63912a3",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.813158342Z"
+    },
+    {
+      "id": "7c1949752bca7c35e49ed55996d24ff03e5796756b67ecf1f3e9da0c4be5146a",
+      "name": "/n8n-traefik-1",
+      "status": "running",
+      "image": "sha256:24841fe2de7304c149343d877d2923b4c8800a38ba015dea9174c23b20e344a0",
+      "restart": 0,
+      "started": "2026-10-17T08:25:47.119517876Z"
+    },
+    {
+      "id": "cadfe8be4afa2e8c845d80018f13163a1ffd7921682ff56e49c6516db1a530d1",
+      "name": "/pashu-redis",
+      "status": "exited",
+      "image": "sha256:5c42c320c0ddcf7192c1512b241364cd95a2a272af98222978a4a77292426634",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.554627501Z"
+    },
+    {
+      "id": "92b3a56ed963544b8afbbc68cf16d442b414088515049ba94cd3587c13b804f8",
+      "name": "/purama-adya",
+      "status": "exited",
+      "image": "sha256:2f0b19bf1ccb1fbc30eaf3ced732bc14f5dd1d420751980cf1941ef518ea8488",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.677580311Z"
+    },
+    {
+      "id": "299e69bbbb62a1257c515ea38a6029b5567ef9dd29250057fe8de840d0c49327",
+      "name": "/purama-akasha-ai",
+      "status": "exited",
+      "image": "sha256:8e835eb1fa00dba96135ade57bb49bb2595486ffbc252f41ed38e63fc41565fe",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.518599442Z"
+    },
+    {
+      "id": "75cb7aa25fd2bfb8b87132610ff62e2f250021344950c16e67473d8d865a7356",
+      "name": "/purama-arogya",
+      "status": "exited",
+      "image": "sha256:33a324c7c4eabf7f70da6a66f9ca1eac70d8ad7021478579a933d835c79cc8a7",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.534944277Z"
+    },
+    {
+      "id": "1382148f664bd5df739537d47b024d442183b6a5a790b720bcf1a11c1316f02f",
+      "name": "/purama-compta-app",
+      "status": "exited",
+      "image": "sha256:1c316b8f16173e665a4b8d41842aeeaa18533943d9281f26296f2c9a6e9dc7c3",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.801038797Z"
+    },
+    {
+      "id": "2098ce1c59625c4ee01aa12a69dfa02855346de47c36f89222dc67645adb199e",
+      "name": "/purama-dhara",
+      "status": "exited",
+      "image": "sha256:2e2c0f9e9f3643ba8ebe5b4b98ba7a88d5d1fe8a03324f22b3d5a89b416eb174",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.792340138Z"
+    },
+    {
+      "id": "a5eff4e2fba7d3aa8177841547335651695553c54df2bef276024f8e7de80862",
+      "name": "/purama-dharma",
+      "status": "exited",
+      "image": "sha256:8c013e7b015f4271bb885b543c7dfeb070a3b38e7256e1fbee4d8ae40158bb27",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.906180993Z"
+    },
+    {
+      "id": "fc2c77f8dd5146aa75573c31877146fa5eb22dfefda00b2a12909d9bb39cb33f",
+      "name": "/purama-kala",
+      "status": "exited",
+      "image": "sha256:d93c1333d0183248f4e61e4ca3719a8447cd02000d06dc155915946e8cbe8b41",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.450260927Z"
+    },
+    {
+      "id": "889a9c24febd51e27f4579acdc7b41995f8fda955162a1e10a41af5cdb4bc7b7",
+      "name": "/purama-karma",
+      "status": "exited",
+      "image": "sha256:d56aec7912cd9ccadccdb80fcfcac3a1c36a6cfc9a54aa05a17f08f8291ada06",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.787698944Z"
+    },
+    {
+      "id": "a43fa27e317d80357156149d0f1f63d1a7ab129514b72d95d4c94167586e3fea",
+      "name": "/purama-lakshmi",
+      "status": "exited",
+      "image": "sha256:12a1cf8630c3a7558af5ef02adb3bb7c1432e73b3d99bc44e53b874a5ededa93",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.818952678Z"
+    },
+    {
+      "id": "141551be7934b304f6b5f5e2ab729ec5d402358da76751f211e2055905a09b9e",
+      "name": "/purama-mana",
+      "status": "exited",
+      "image": "sha256:c36b6b5e72754549a9c102531bb9d3c79784d092d012df8f5d75e157ff14d552",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.80694786Z"
+    },
+    {
+      "id": "d56503effe9825189c15a67974cf16435a9daaec3cf7dae1be8bbfba1bc40cdb",
+      "name": "/purama-midas",
+      "status": "running",
+      "image": "sha256:a348a758059fd5825c6bc58ca87981372a515cd29b74afb04ceb710f0c1ca91f",
+      "restart": 0,
+      "started": "2026-10-20T15:41:28.365516229Z"
+    },
+    {
+      "id": "f23fb784aab8badf8124f302c2da1e30b72eba2804a3fc5e4e9b456bd01d2650",
+      "name": "/purama-midas-analysis-worker",
+      "status": "running",
+      "image": "sha256:a348a758059fd5825c6bc58ca87981372a515cd29b74afb04ceb710f0c1ca91f",
+      "restart": 0,
+      "started": "2026-10-20T15:41:34.703605694Z"
+    },
+    {
+      "id": "895628b32676a79c3eb19b19feb9fd8cc10be34149f19817ab371db5f4dd7e27",
+      "name": "/purama-midas-live-worker",
+      "status": "running",
+      "image": "sha256:a348a758059fd5825c6bc58ca87981372a515cd29b74afb04ceb710f0c1ca91f",
+      "restart": 0,
+      "started": "2026-10-20T15:41:34.704111239Z"
+    },
+    {
+      "id": "24a432d2b8ddfcc4f4adc6e7f0baff3d633d3f8b7bbcf66be0bb41b5a0c745b5",
+      "name": "/purama-midas-staging",
+      "status": "exited",
+      "image": "sha256:4edeb04de29e36f1d058a2193c27d19d8690fe6afd532fd5792b7a638503c47c",
+      "restart": 0,
+      "started": "2026-10-15T23:51:03.278047122Z"
+    },
+    {
+      "id": "9fb4f269077ac88640cbba94467d602992487335489c1d666b3b3fc879a6e7fd",
+      "name": "/purama-midas-staging-valkey",
+      "status": "exited",
+      "image": "sha256:858f009f9709ce576febc734aa78b8f6d624b82571f9ddb6bda4377c833b3499",
+      "restart": 0,
+      "started": "2026-10-15T17:53:55.993196782Z"
+    },
+    {
+      "id": "2c1851568a1f785ba13472767fbfecf1f9b0b2e06e9c741f489ef7789cc46228",
+      "name": "/purama-midas-staging-watchdog",
+      "status": "exited",
+      "image": "sha256:20a188fdbffc8f4b41282780c9871c9d2d87c1047e5c809b251d044779f71b4f",
+      "restart": 186,
+      "started": "2026-10-17T07:19:52.427471298Z"
+    },
+    {
+      "id": "cad227d43796485fccfa198fa9bd292611376e0c5d741f5d4c3c1c8fef362345",
+      "name": "/purama-midas-supabase-auth-production",
+      "status": "running",
+      "image": "sha256:f2112b9289422f205df4ea15b8b550d425ae42528ea54521faa32cc7b62490de",
+      "restart": 0,
+      "started": "2026-10-17T07:45:52.37638188Z"
+    },
+    {
+      "id": "f0faabd66cc5e4b60a68424b189555621646d5e5b3f81f796f3e47c970ff935d",
+      "name": "/purama-midas-supabase-auth-staging",
+      "status": "exited",
+      "image": "sha256:f2112b9289422f205df4ea15b8b550d425ae42528ea54521faa32cc7b62490de",
+      "restart": 0,
+      "started": "2026-10-15T18:49:25.511169033Z"
+    },
+    {
+      "id": "c9043fa71d2d1cf8962e0f52a2370d093e0e9112a5358948000234f725579653",
+      "name": "/purama-midas-supabase-db-production",
+      "status": "running",
+      "image": "sha256:af083ef64d0408c8f098ee6f5c364a59b26f36fbc0f3a334a62c5c1d57362e9b",
+      "restart": 0,
+      "started": "2026-10-17T07:45:39.826964965Z"
+    },
+    {
+      "id": "12d880e03312402ba33ccf7c97b68d76732276215c613ebf8f8343c7987b12b1",
+      "name": "/purama-midas-supabase-db-staging",
+      "status": "exited",
+      "image": "sha256:af083ef64d0408c8f098ee6f5c364a59b26f36fbc0f3a334a62c5c1d57362e9b",
+      "restart": 0,
+      "started": "2026-10-14T23:47:40.94352853Z"
+    },
+    {
+      "id": "5b4c360fdf1579ed4f2e11dcedde17d210f31f4017a9bd51801d9001af865f6c",
+      "name": "/purama-midas-supabase-kong-production",
+      "status": "running",
+      "image": "sha256:6addf50e6bd8d578314cb9ce4f2d2d1e3781d2edecef59f707e00c6e05d384f5",
+      "restart": 0,
+      "started": "2026-10-17T07:46:11.269723703Z"
+    },
+    {
+      "id": "7e27a205bc51182d343c2bec1435fdc403ed0cc8116bebad66c17585f60a600e",
+      "name": "/purama-midas-supabase-kong-staging",
+      "status": "exited",
+      "image": "sha256:6addf50e6bd8d578314cb9ce4f2d2d1e3781d2edecef59f707e00c6e05d384f5",
+      "restart": 0,
+      "started": "2026-10-14T23:47:57.439830786Z"
+    },
+    {
+      "id": "6fe8d5a54f74b9fadae1fb29af8eeae7176a1bf7396de4c0fc88c9a71492baa9",
+      "name": "/purama-midas-supabase-rest-production",
+      "status": "running",
+      "image": "sha256:7afcb0447b7849f6875bba4a0c603d79b1e2e44aec97af123bf9a0a2ccfeae52",
+      "restart": 0,
+      "started": "2026-10-17T07:45:58.661073293Z"
+    },
+    {
+      "id": "5eef77718fc6e4fca61417c97d68d432974a799d860a501a442c7184b6d79106",
+      "name": "/purama-midas-supabase-rest-staging",
+      "status": "exited",
+      "image": "sha256:7afcb0447b7849f6875bba4a0c603d79b1e2e44aec97af123bf9a0a2ccfeae52",
+      "restart": 0,
+      "started": "2026-10-14T23:47:46.660163317Z"
+    },
+    {
+      "id": "fb984089e6e01d1da6ada391821a22c723574975b05590f16d57db843daae55f",
+      "name": "/purama-midas-valkey",
+      "status": "running",
+      "image": "sha256:858f009f9709ce576febc734aa78b8f6d624b82571f9ddb6bda4377c833b3499",
+      "restart": 0,
+      "started": "2026-10-17T07:45:46.0926172Z"
+    },
+    {
+      "id": "f7d27549175bb1346f1bd0bb21e5be8245eaa0c989720764e68ac5e022206ef9",
+      "name": "/purama-midas-watchdog",
+      "status": "running",
+      "image": "sha256:a348a758059fd5825c6bc58ca87981372a515cd29b74afb04ceb710f0c1ca91f",
+      "restart": 0,
+      "started": "2026-10-20T15:41:34.705185829Z"
+    },
+    {
+      "id": "8c83d130d1f99ac5ccf9728ac00573394401fce19bbce3bc2ebe875d58ad6828",
+      "name": "/purama-moksha",
+      "status": "exited",
+      "image": "sha256:318d328bb5c4f89e26ad305edb600572c98b5d201d5815faa877e0cbaa890d87",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.906174679Z"
+    },
+    {
+      "id": "4dc89ad331534fa1ad2c7628b09a0c8fd215e99aa697a78dee093859cf01863c",
+      "name": "/purama-mukti",
+      "status": "exited",
+      "image": "sha256:136c6c63f50fc9b79235e977f4a899c5f47ea3c93106c4bfb693dd6f71aad6c8",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.883389226Z"
+    },
+    {
+      "id": "b4cc69a23fbdd80b7a7ae897f71c67394af6adaf406aa6d6d5be99c5190ded9e",
+      "name": "/purama-nada",
+      "status": "exited",
+      "image": "sha256:4b86b37e9b8af10a021ef987e96c9df5f4762f52f55f9d285adc6e5c855f9876",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.817320536Z"
+    },
+    {
+      "id": "56ea6ad31b2ede82c049abfa06d69002b546aca5c6cd93ea11e34aefb8bf59d5",
+      "name": "/purama-nidra",
+      "status": "exited",
+      "image": "sha256:3cc849b11b4cb711ba66556acc001b221c766059f9a46896e13381878dc749ab",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.818254803Z"
+    },
+    {
+      "id": "d9cca7e1ab38928d16cb5a1635345e600a0db5f408fb79f01ff0b6f55410d804",
+      "name": "/purama-prakriti",
+      "status": "exited",
+      "image": "sha256:b0d13408f6cb27e11cb1ca617342518042e86cd428515a695e4de460b1a21baf",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.795490197Z"
+    },
+    {
+      "id": "48898175d8650bd96bfbc94b022b7b5668b3a5ad3d8cba1861490853a343774f",
+      "name": "/purama-prema",
+      "status": "exited",
+      "image": "sha256:c01c2a1776207fc8984561f755794d39303513a4794e5b9a92b4b78176695ba2",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.936306585Z"
+    },
+    {
+      "id": "d34fce3beb1be0cf1c05cbd5583c8aa9b04c8bc0f99dd859e31c73233b0aeb4c",
+      "name": "/purama-purama-ai",
+      "status": "exited",
+      "image": "sha256:55182842f6de616e3751594418f2b434c43b597f56c70ddb4aa3d1f67244cd1f",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.841708678Z"
+    },
+    {
+      "id": "367f9393d1929f02e28e89b682e9ef4d3a2d48a663b5459fe0643544a4dbe308",
+      "name": "/purama-purama-origin",
+      "status": "exited",
+      "image": "sha256:832be400f55c2b812f6d4e47fd2f939b5275b9d0834df20044fe03bebc9c601b",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.883491566Z"
+    },
+    {
+      "id": "9ce8f245ade8a967f0614c5c8a3660ca3c012bbe50fa4b3bac2315b618496903",
+      "name": "/purama-purama-pay",
+      "status": "exited",
+      "image": "sha256:f2791e801301980adf15395f4dd3a010b138f616af8b1a2c696c8edb52ab2525",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.696536952Z"
+    },
+    {
+      "id": "7303180c3cff5ee0ab7fcff70607789f99c8275fdadcf86036779c1c81129f90",
+      "name": "/purama-purusha",
+      "status": "exited",
+      "image": "sha256:8a9c687246c012fc808898bdfda42617f706101f2ec0542fed68c1db28735511",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.862680756Z"
+    },
+    {
+      "id": "279c72baf39f8d38c8ff20e6163f13eda1455f350451e5d5d593cb84501ef424",
+      "name": "/purama-raksha",
+      "status": "exited",
+      "image": "sha256:a75655eae78706f9a213459c66f9ee2b42ee9f364aab045cce5c19fa73ab0c81",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.908587134Z"
+    },
+    {
+      "id": "4c9cc8d0a9d0f06ff7fddf1ee72f1c8cf5fe40de3a10512e84ebafc90c7f29e8",
+      "name": "/purama-rakshak",
+      "status": "exited",
+      "image": "sha256:bca35b0d85bccee3cbf560af9bb87a1349296ffeed9ac50ca14048d6e71303b0",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.54209715Z"
+    },
+    {
+      "id": "2bde41a15196454fa2b7aed18fc279f0d9c0e1977dcebef93d66e1008edb4070",
+      "name": "/purama-ratelimit-http",
+      "status": "exited",
+      "image": "sha256:01d66211581ebd552e07292e3b73f1f475e52c48aa725049809aa09a7ba23238",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.883344162Z"
+    },
+    {
+      "id": "e8b4941a02b069b986670e2046d48e4e9790dd39df8a11683077d96bc6fb9250",
+      "name": "/purama-ratelimit-redis",
+      "status": "exited",
+      "image": "sha256:858f009f9709ce576febc734aa78b8f6d624b82571f9ddb6bda4377c833b3499",
+      "restart": 0,
+      "started": "2026-10-12T21:08:21.011704283Z"
+    },
+    {
+      "id": "4633854a19b68c953d4ac1eab5e9e66386953ceef4d78ba59fd0fa51c90f0a44",
+      "name": "/purama-redis",
+      "status": "exited",
+      "image": "sha256:858f009f9709ce576febc734aa78b8f6d624b82571f9ddb6bda4377c833b3499",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.917834972Z"
+    },
+    {
+      "id": "c7df1553c664831eac92c2fcf689d8fb610dabaf5528ca172676dcc4eb87dac9",
+      "name": "/purama-remix",
+      "status": "exited",
+      "image": "sha256:27cd82f0716196d7f9aac30522841ef4ae9ceafcec73f58bde73a77dd3fe3a97",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.934205206Z"
+    },
+    {
+      "id": "b80e63a16a4fd482aec4e1c300de015d0a87f5dfb4fe60760aba981e43c30b63",
+      "name": "/purama-rishi",
+      "status": "exited",
+      "image": "sha256:cbce0183dbd28f901140b60921ae301b93345018809f4fe73cb4bc54545adbbd",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.813409133Z"
+    },
+    {
+      "id": "e8e5e9e6c4d66d06b85dd07e2f5c6c0eaf8a956959241fa1b1c59f1af299fc11",
+      "name": "/purama-rita",
+      "status": "exited",
+      "image": "sha256:4051a92bd9e645fbdb64a94936fb85f3c83734287182dbd0df011df84fa7aa23",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.623777124Z"
+    },
+    {
+      "id": "165200a8b88a09783dba5f2314c9e004b82b2fc896640a1fcb43bdc89b1a6019",
+      "name": "/purama-ritu",
+      "status": "exited",
+      "image": "sha256:3bd2a8d16eb48524dffd3e4777e76355eeaf2ca6ae210d911e1ceb2efef6dd62",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.915604229Z"
+    },
+    {
+      "id": "0cad037ea39a8d0a8a76a524efdf6c2f2d52d2aa151f29b31970ef300634629d",
+      "name": "/purama-samaya",
+      "status": "exited",
+      "image": "sha256:fe5daca66fbc600d6a256d54d3297ac294d4d8adab2be658ec3dbe04f58be187",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.884831629Z"
+    },
+    {
+      "id": "bb927bf3f74cb19a9097a10558fe2c8ba6369300e4bc3a0664e3fe2ab9b46d4b",
+      "name": "/purama-sanchaya",
+      "status": "exited",
+      "image": "sha256:7366460728029d3937de924d5c063df07212490ee361b119f75f2de12cf29317",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.632060053Z"
+    },
+    {
+      "id": "50a8ffdfe1877593c796447556087b6f3889b3ad22e79047ff876252f7185a04",
+      "name": "/purama-sanchita",
+      "status": "exited",
+      "image": "sha256:66c4bc7ad096037c90bb62bf30a6c786a6e8cdb159d74966734ef3fb09461313",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.807870638Z"
+    },
+    {
+      "id": "e087c5d68d82856ab99b4a9c3118fb3077fa83675f22c7530a8470c95ecce538",
+      "name": "/purama-sangha",
+      "status": "exited",
+      "image": "sha256:5e078327309f6c632bfa83957d769f057300e69a26ab396529ada1897c81e65a",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.787625437Z"
+    },
+    {
+      "id": "a25c8c39cb5bcad0cfe4b72463759f8c9302e30a26e33b187df689d259f46db1",
+      "name": "/purama-satya",
+      "status": "exited",
+      "image": "sha256:635ed7a288f79156287b9079421fcac6de09d43e8f5ce184bcf44a87c16aebbd",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.845838053Z"
+    },
+    {
+      "id": "523b8e0f44a600763fa7e7dc9208a945f91a1fa3b33c270906f3527404c0409a",
+      "name": "/purama-seva",
+      "status": "exited",
+      "image": "sha256:27dee2fec0543f3c8cf660e4ce1d0538a1331ec5039b8a379f6c42fc86352aaf",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.557196242Z"
+    },
+    {
+      "id": "09003d10165c3465c51e1037a3db43c25e9249340e38b00df003a49ab9b05825",
+      "name": "/purama-soma",
+      "status": "exited",
+      "image": "sha256:488fd19974d10181ffb6b6682e19d1ca7ce101a41da8016777dde44a2ce78776",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.931867946Z"
+    },
+    {
+      "id": "54d15daad82b8a695bc0c29bdb9d5d5b418f2423aecd20133f81f13685bbe491",
+      "name": "/purama-srishti",
+      "status": "exited",
+      "image": "sha256:ce8c2ff518936732fe0fca3fa5dc8508f3285e7235cbe57f4fce629c44cce484",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.85923813Z"
+    },
+    {
+      "id": "835e9300db1cd34b6b18eebeb6cd6f740e892b6695ea0c1610103f6ba41da89f",
+      "name": "/purama-sutra",
+      "status": "exited",
+      "image": "sha256:a6f8c93f40fdf5ac9e21b4a62269da9b6bc795001f93f6ff9b7e41ae208a9ff5",
+      "restart": 0,
+      "started": "2026-10-16T00:44:46.625959927Z"
+    },
+    {
+      "id": "6f9ae224f0412ddf64e7bc6cb96561ab51ce049b8d6dbcbb00a043409165f4a4",
+      "name": "/purama-tejas",
+      "status": "exited",
+      "image": "sha256:3d45c187a8e0eace12c341da0e1cc32c4699d83ad109e6d32aa3686d02656e84",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.469285607Z"
+    },
+    {
+      "id": "8ba67021708ccc7ca3a1577e19fd50b0c38a6d632b04d795e15fd8b5082ad448",
+      "name": "/purama-tyaga",
+      "status": "exited",
+      "image": "sha256:0763a163ff6ee3805dbe7429b24dac1b5d895a0c56cbf6a7be300144c7d41c1a",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.491782265Z"
+    },
+    {
+      "id": "45819fa092cc500fed896b910db066c2097b653330603a26e72a1e6c699c57a4",
+      "name": "/purama-vida-grow-origine",
+      "status": "exited",
+      "image": "sha256:8e29008136ac76c6ce1bcc621a5da85c22d05c9caf4ded62ffa58a0fea0752c1",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.486225907Z"
+    },
+    {
+      "id": "f797ddc43ff25cb9d119af41b8b728e80734e075bcd93357ab244547e60ee7e7",
+      "name": "/purama-vida-langue",
+      "status": "exited",
+      "image": "sha256:d2e32d9ed7462c13a87fb69ea271d8ea07f922c17d4a37f6f1dd4d65c62bb4a3",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.686019782Z"
+    },
+    {
+      "id": "01ddb667af029ac4afa4c13c87a662501e3769031a6c34fbc1550499ffec4aee",
+      "name": "/purama-yana",
+      "status": "exited",
+      "image": "sha256:346211ff356002fde9e1b3e21883deb3c0e8dfb225a50d07063c72f58cba91ef",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.932827477Z"
+    },
+    {
+      "id": "52ccdac18fa43684f01f5b42cdc885f122051707c04355c68abe2be9e267397c",
+      "name": "/realtime-dev.supabase-realtime",
+      "status": "exited",
+      "image": "sha256:ec6607368a2b41f54fb6edffbb821984522d0ba47399937aeeba75673c36a6f8",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.708211421Z"
+    },
+    {
+      "id": "623fc753dc988171085280468d70118fb1c0197f37c2893dc0af1bd1a9ca6556",
+      "name": "/realtime-dev.supabase-realtime-midas-production",
+      "status": "running",
+      "image": "sha256:ec6607368a2b41f54fb6edffbb821984522d0ba47399937aeeba75673c36a6f8",
+      "restart": 0,
+      "started": "2026-10-17T07:45:58.875974727Z"
+    },
+    {
+      "id": "7b981e7530ec9d60ea33a7ee3f28e05faba868cfcf6244fd1201541989a60f29",
+      "name": "/realtime-dev.supabase-realtime-midas-staging",
+      "status": "exited",
+      "image": "sha256:ec6607368a2b41f54fb6edffbb821984522d0ba47399937aeeba75673c36a6f8",
+      "restart": 0,
+      "started": "2026-10-14T23:47:46.660767002Z"
+    },
+    {
+      "id": "a8192f1d22f41904915131bb074759c81e59d218a79bcfef0e4b98ba4d4d973b",
+      "name": "/supabase-analytics",
+      "status": "exited",
+      "image": "sha256:100a142653f9d78a6724cca716f3e68e84e8d8cf0ccbf868b82e8d29ebfad549",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.587992234Z"
+    },
+    {
+      "id": "a0829b0c20ee2db9bb86098eedd4907d935ab5166aa583c32d3b14a60280bfb7",
+      "name": "/supabase-auth",
+      "status": "exited",
+      "image": "sha256:f2112b9289422f205df4ea15b8b550d425ae42528ea54521faa32cc7b62490de",
+      "restart": 1,
+      "started": "2026-10-12T10:39:13.697660324Z"
+    },
+    {
+      "id": "2fae6f9d7f8949ffc3d4137f9077af6ce70f60d85648a1b569c775cd76830105",
+      "name": "/supabase-db",
+      "status": "exited",
+      "image": "sha256:af083ef64d0408c8f098ee6f5c364a59b26f36fbc0f3a334a62c5c1d57362e9b",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.951613038Z"
+    },
+    {
+      "id": "17484a8099673e4dc95e472ec10efdb362ce6c11667cbcba0b252d104127f9d4",
+      "name": "/supabase-edge-functions",
+      "status": "exited",
+      "image": "sha256:2c0994891f47466d8791b714bac9a05842dec637feba050fc736e4fdedae0a43",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.735923423Z"
+    },
+    {
+      "id": "c133573749ccc7ed42bd71d5c72cc4d174e1b3ff7a14bb0498f5e13c0aa2f002",
+      "name": "/supabase-imgproxy",
+      "status": "exited",
+      "image": "sha256:3b709e4a0e5e8e0e959b556b7031229202b4b8e7e7d955c517ea7abed68ee34d",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.917745653Z"
+    },
+    {
+      "id": "a23e199e43f8046726bca3dd5b1a866ab0b74e71294e0472dd0c43dee1431704",
+      "name": "/supabase-kong",
+      "status": "exited",
+      "image": "sha256:6addf50e6bd8d578314cb9ce4f2d2d1e3781d2edecef59f707e00c6e05d384f5",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.777995431Z"
+    },
+    {
+      "id": "f131629b99bef04c73aca874b93e3cfe6fe8ac2c64356b674349907e8136c085",
+      "name": "/supabase-meta",
+      "status": "exited",
+      "image": "sha256:fd819ee65489a69e71f8811f447aeb9a796234f435c86173cbcce5e4c32b036e",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.932667729Z"
+    },
+    {
+      "id": "c84c52f39850e8ab1d482ab9aac404cc0c11514f0ad55e3cc7f72af5679a9e1e",
+      "name": "/supabase-pooler",
+      "status": "exited",
+      "image": "sha256:466297ba00956e2d1cbd56a4362fbd5dbc9c2a47ad83e8ca9bdb877f743315ee",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.911778422Z"
+    },
+    {
+      "id": "b4371ddc4606e26c55f44a7e69b27325e1733576adbbc56de05af34da59ee97a",
+      "name": "/supabase-rest",
+      "status": "exited",
+      "image": "sha256:7afcb0447b7849f6875bba4a0c603d79b1e2e44aec97af123bf9a0a2ccfeae52",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.705666358Z"
+    },
+    {
+      "id": "d3de828528edbc1138e2eac4c8a7e79f029978cd8034ee64516ce4d29a479fe0",
+      "name": "/supabase-storage",
+      "status": "exited",
+      "image": "sha256:4f0eb90b935c676914ed0609c2c7d47cddb3f336155726bb2d5542617d4afdfa",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.920440225Z"
+    },
+    {
+      "id": "8d964960db5f8dbe290518f66a1f58750fd41c066b21b6f2ebdfdc8f826da220",
+      "name": "/supabase-studio",
+      "status": "exited",
+      "image": "sha256:cc7ed5e523225464a0f57e2ec14db7363b7fde0b59b70682b1d0587060115734",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.916793326Z"
+    },
+    {
+      "id": "87aea7261b7c260f5f9785b1fee53869ff3132798f5f559484157b262cce6959",
+      "name": "/supabase-vector",
+      "status": "exited",
+      "image": "sha256:ca92d617e905953c3f852e7e88061f7039460e733522e3f0c21bc6ae946b2558",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.861218022Z"
+    },
+    {
+      "id": "8f98f49119106bb1bb1b28365b6c43242257a526c0a4031d900319e33bc95fb9",
+      "name": "/sutra-candidate-111c1345ad5909c4619f6c7bd0718e50741e3cd9-1791939342075913000",
+      "status": "exited",
+      "image": "sha256:e0e59e8c5311cc406e1fa53a0c0a0efa985d774bf7dcbcc503867ca6e17f115a",
+      "restart": 0,
+      "started": "2026-10-14T00:58:19.257137169Z"
+    },
+    {
+      "id": "de57a57009d215e169e857a38869aea9fbadb7ac81cfc7cf1efc42bde40b07a1",
+      "name": "/sutra-candidate-3591818d336316715285bccee8fa6022d03e9df0-1791846237855291000",
+      "status": "exited",
+      "image": "sha256:1be4429a632b635e5788e42bb0b7956eebf7098f713976399b8b73cf84f4210c",
+      "restart": 0,
+      "started": "2026-10-12T23:06:32.904991702Z"
+    },
+    {
+      "id": "19ec34aab946c674566ebb61a449e6dc0940dceeb9016f71778a962f4f915269",
+      "name": "/sutra-candidate-3855665fa79e3cc2171124d864a834214d6ac617-1791995387901345000",
+      "status": "exited",
+      "image": "sha256:4d8f5358f6eaa2785028cf6cce20122e7225060a66ff89f777b24da3b2a76407",
+      "restart": 0,
+      "started": "2026-10-14T16:32:36.912348985Z"
+    },
+    {
+      "id": "b74e2f10afa4dba7a81a6739328ac9b50572bb3d8ebff82a81d255357deef56d",
+      "name": "/sutra-candidate-3e5596ea287f36427f687d3f3882d35c3f7c407b-1791848117681544000",
+      "status": "exited",
+      "image": "sha256:4c773d0275baf2260b341901775c7b0f47a64bea5c4c711a686ed4643393e6b3",
+      "restart": 0,
+      "started": "2026-10-12T23:37:51.597771675Z"
+    },
+    {
+      "id": "569cb908693e8192c768e75c0adecc646ba5839c00a86ee1dbfd60feda40cd91",
+      "name": "/sutra-candidate-44cdcd53e52633a149cef98f73aa1980ff1a8c25-1791841529830979000",
+      "status": "exited",
+      "image": "sha256:2cef328a5af4781d608853c0f814813cb997addda016b2f32129ac66283e417f",
+      "restart": 0,
+      "started": "2026-10-12T21:51:51.582212319Z"
+    },
+    {
+      "id": "1ffbe32b8840d48f69cc255fab80dec7ed1446e1b15229fb39b4facb190cb1cb",
+      "name": "/sutra-candidate-479801794ab2924ed41414886440daad5d3d045e-1792091817354904000",
+      "status": "exited",
+      "image": "sha256:ab67b3c13341daf1f3eed3089106e6151e70ff079388167fb89577a183459031",
+      "restart": 0,
+      "started": "2026-10-15T19:19:51.881665945Z"
+    },
+    {
+      "id": "a80ede8fbb375bb01711de807e6cded394ddd90c2dd85ebbc19f8d0e15bc045b",
+      "name": "/sutra-candidate-4ce8f5c2308a252545b119af96b9b780dbc48b2a-1792105091995971000",
+      "status": "exited",
+      "image": "sha256:587b2c4989c5a029366933cc94ddb4716dc90ce868ec7691344cd377b55c3477",
+      "restart": 0,
+      "started": "2026-10-15T23:01:29.854945692Z"
+    },
+    {
+      "id": "714cb29629077051e49d2e1926a0e2316e7354433cb13980b07958ab4ad31430",
+      "name": "/sutra-candidate-62d9c3ff46f8980981264274ac9d634209c6f3e8-1792030555032121000",
+      "status": "exited",
+      "image": "sha256:73f509dbd4c930e7a72188a03f6d56577b229f5a51b051e1bfadd22ae136048a",
+      "restart": 0,
+      "started": "2026-10-15T02:19:58.37062127Z"
+    },
+    {
+      "id": "a0bf965b77c666d3335e855b8638ba4abdd190edb71b08acf54d9d4489f7f3d5",
+      "name": "/sutra-candidate-72f406b940b7e3cdfb27873751a4059375646f25-1792071899854852000",
+      "status": "exited",
+      "image": "sha256:dc58eb67480fe355291184730e09fada29b42dcb36a55c4c29a8d4c76b36b83e",
+      "restart": 0,
+      "started": "2026-10-15T13:47:45.498894981Z"
+    },
+    {
+      "id": "c68393d96efdca2f1c295d0a0f3e7400ad32c573455c149121bccd5682cf1210",
+      "name": "/sutra-candidate-7aab3e2977a9035a79ae231c70585f9407c00952-1791948965999507000",
+      "status": "exited",
+      "image": "sha256:d73fd6b71dfa0571db1a7729cd584f558417875cceb6f08723412b0dcc5431ed",
+      "restart": 0,
+      "started": "2026-10-14T03:38:49.317285438Z"
+    },
+    {
+      "id": "55d257b7be1e03adcb49ae1a9b1d4e548d005ba14f46d7d2e801d88e488c38d0",
+      "name": "/sutra-candidate-7be5789def5a1e3b0e3a51dc157b6cf494b424af-1791990323756100000",
+      "status": "exited",
+      "image": "sha256:47bbc78eb2a8ed51ae5d291708632e5a3797326b1d1e508174a4b1c7c063505d",
+      "restart": 0,
+      "started": "2026-10-14T15:08:10.076971586Z"
+    },
+    {
+      "id": "84dc2c20d1713da2fa72bf7515f7bdc655493d63fe928c3745d884b615891587",
+      "name": "/sutra-candidate-7d96b38092c56497045c6d7905060c6f130ffe8f-1792108219783515000",
+      "status": "exited",
+      "image": "sha256:65fbb74aeabcfbdbf54fb81e40e5aeeb3424a0fc1437020bc279680b1c6baf72",
+      "restart": 0,
+      "started": "2026-10-15T23:53:32.614435601Z"
+    },
+    {
+      "id": "add82f6c1654319d712f06aa475880eed965ebf78e13ed103128f415e5e649c6",
+      "name": "/sutra-candidate-86d04c85bdb19cbe7f59fbd1d9c29fe4c536f164-1791949892578760000",
+      "status": "exited",
+      "image": "sha256:d1c8e9ee93fd7c647a92461acb192f934e6ddac6e9976459457e0fef693541fc",
+      "restart": 0,
+      "started": "2026-10-14T03:54:12.980972208Z"
+    },
+    {
+      "id": "6e43ea8fe9dfbc5aeb0d66895f6865dfa4241a18313fa951e2714282791047af",
+      "name": "/sutra-candidate-99dd4c16b7b15bb7f38cd4f73529d5dea4497005-1792104359577359000",
+      "status": "exited",
+      "image": "sha256:251bc857ace2e27d739b36bb67529e06924c6f0bd858d1836b2429fed2c46df2",
+      "restart": 0,
+      "started": "2026-10-15T22:49:21.855796813Z"
+    },
+    {
+      "id": "dfa6376cd8d71cd81ac84df92c590824a12d35beaa99728793d9d8cf293457c3",
+      "name": "/sutra-candidate-a10cbdabfeef2474e371b0af2f4ec5c2d2688f98-1791993844599212000",
+      "status": "exited",
+      "image": "sha256:ff3b84e20760a598b6e42358e447b7b69dbf19930a984bd23da2f7b4076e4082",
+      "restart": 0,
+      "started": "2026-10-14T16:06:48.464604376Z"
+    },
+    {
+      "id": "f77975787b106dd0714d868d0a077bf2373a1d0c4ba1f893ac6b37b3a7446614",
+      "name": "/sutra-candidate-a5201148c99ce1d7383a0162f32e75a346ae90f9-1792033471938746000",
+      "status": "exited",
+      "image": "sha256:1bd794a135601331081dd210a648913bcab812d386c4e377990b26f60787aae3",
+      "restart": 0,
+      "started": "2026-10-15T03:07:31.766867219Z"
+    },
+    {
+      "id": "0bdcf4a10b4ff84d0c347689bb48a6db468f8ce376e54565118da31f579f79a2",
+      "name": "/sutra-candidate-aaa94f2e3409c060d24d301d1eff065ef7b1be20-1791847930652327000",
+      "status": "exited",
+      "image": "sha256:760de888619d508b9879596cf4d935a34102bee91a02fa3945271b99203f439c",
+      "restart": 0,
+      "started": "2026-10-12T23:34:48.569716276Z"
+    },
+    {
+      "id": "2ebb05f4c7f37a7d3fe89a37e6cc5e7696f04ca56ebd355e93453d3d7db477c7",
+      "name": "/sutra-candidate-ab935e59ca4e39776630f05b2ba6c0422c74ec62-1792109010822846000",
+      "status": "exited",
+      "image": "sha256:a6f8c93f40fdf5ac9e21b4a62269da9b6bc795001f93f6ff9b7e41ae208a9ff5",
+      "restart": 0,
+      "started": "2026-10-16T00:07:05.189341701Z"
+    },
+    {
+      "id": "8b1e7097d5d994d11d88ff30705ed7a671f1c9af94e8bea7f66521bc6dcef263",
+      "name": "/sutra-candidate-c7a7ebd876d36c521b1c30f6d487b7bb07f000a8-1792074239892622000",
+      "status": "exited",
+      "image": "sha256:18409ecf323fddcf5ed40396de86c8330c4d9561bd09056776bd4b54f42036da",
+      "restart": 0,
+      "started": "2026-10-15T14:26:43.074863476Z"
+    },
+    {
+      "id": "af326d69ccb7fae7f3c5f74fbd7caf5318994f0f3d5318db21495b9eb7287216",
+      "name": "/sutra-candidate-cb3f893c35599a6c9c50a4d23c82013c10c5f3ae-1792094189801021000",
+      "status": "exited",
+      "image": "sha256:d9584096f63593c0885eb2ddda13964a9bd6b1a62c4aee0b256045859685c226",
+      "restart": 0,
+      "started": "2026-10-15T19:59:18.760115393Z"
+    },
+    {
+      "id": "d7520ca9d2e06c8a58cd94134ece112faeef32ea608498f7b751b0ebcdd8fe13",
+      "name": "/sutra-candidate-d21b7b4cdaf4d0a7699560af78cdd38cfb20d2b2-1792035356601650000",
+      "status": "exited",
+      "image": "sha256:57474bc6221abe05455c3103530daa1582db162fa4acd94239063e328ad95d55",
+      "restart": 0,
+      "started": "2026-10-15T03:38:58.89848206Z"
+    },
+    {
+      "id": "843677db89cb45533b405b20eca55c6ce0294dbf2e2d6019e4490a74c7bb10e9",
+      "name": "/sutra-candidate-d8691d8ac6cf885f8e5522f361f45ebe229ec20d-1791940267557012000",
+      "status": "exited",
+      "image": "sha256:e3af7bb4083450d3c8f0ecd723d9ef824721f3df9470df1be7c26f9e9d43f13c",
+      "restart": 0,
+      "started": "2026-10-14T01:13:56.793790204Z"
+    },
+    {
+      "id": "faa2b9f0767e3636532ab21af06fc3c6b05b686a883425160a420dac5bf6bed4",
+      "name": "/sutra-candidate-dd1eec5fd6a0afd5a2fd742642b7587d3ecf1477-1791947628677216000",
+      "status": "exited",
+      "image": "sha256:4b90bafd17de54e75f450bda7101cd0617209d9db938b8252e07653c35ad049b",
+      "restart": 0,
+      "started": "2026-10-14T03:16:32.645794622Z"
+    },
+    {
+      "id": "d52943fdb56408138b83e20f909096ea2ddf171bf410ea6568475c66c90f51f2",
+      "name": "/sutra-candidate-e3b17117256269e281304cd4ab83bc722a6f7894-1791928971340914000",
+      "status": "exited",
+      "image": "sha256:b0750d6f7552940017a0fcd06422304cafdde0d49aead7bc6e11af98b7d65a16",
+      "restart": 0,
+      "started": "2026-10-13T22:05:28.813045452Z"
+    },
+    {
+      "id": "40281110206dcd6e57cb05b84eaf92e2a07f70a02e4b9939b65b5d5c457406a9",
+      "name": "/sutra-candidate-e67998be01fe119f070af7071cadc63f8ff326e2-1792098356561538000",
+      "status": "exited",
+      "image": "sha256:026d0f3b7dbd9c067801843a30147ce17923d0cfd8ecfb1c1c322fc8ff1290e1",
+      "restart": 0,
+      "started": "2026-10-15T21:09:02.797881317Z"
+    },
+    {
+      "id": "60f7261e2d4fc3cbcda0394f0b87717cad1ee63123da38e239601f0c690e05f4",
+      "name": "/sutra-candidate-ed12d9c4cfd012cf9c8b99e7aa74245f3fdc1719-1792031683068738000",
+      "status": "exited",
+      "image": "sha256:84b3241ff107bfeb451887ebc83825abc63508ecc4dc6bfb670d5f71d2dd15df",
+      "restart": 0,
+      "started": "2026-10-15T02:37:33.089058162Z"
+    },
+    {
+      "id": "265a59cf785ec4aec1a27382a94cb0274b0f6daa37becc3bd11a56d7ab96920b",
+      "name": "/sutra-candidate-f1849c04e662096449cfe86da56c1db2c4e71ef7-1792097969562002000",
+      "status": "exited",
+      "image": "sha256:3a3ea511ac354ad4bc43a3fc1ee09a1ad781b63c1d67fca0aa127d271bc4a051",
+      "restart": 0,
+      "started": "2026-10-15T21:02:18.103725458Z"
+    },
+    {
+      "id": "f318301af09bab5188afeade40f8a9702ca37f0e09fa3941bcd822017e6bfda1",
+      "name": "/sutra-candidate-f29bce581e5e98253210c044590f9fd0c7bfe9e4-1792090217129074000",
+      "status": "exited",
+      "image": "sha256:6a27bd0d8b8dfbabe4f2236d78c9336bf09bd5006af5799f58ee575ff40b5eb2",
+      "restart": 0,
+      "started": "2026-10-15T18:53:01.843858442Z"
+    },
+    {
+      "id": "ea66231eedfe840dd05f6de31f38528a841444b781de97f06d37287c027268d7",
+      "name": "/sutra-candidate-f36013ae8b3bd7d9a702f7aebfdff1ac430c05f5-1792099536040248000",
+      "status": "exited",
+      "image": "sha256:9af2630fc4afb2e60654e47dbf25d7babe4f3477aa531ccd867fc7baf51bdf30",
+      "restart": 0,
+      "started": "2026-10-15T21:28:38.371355936Z"
+    },
+    {
+      "id": "e7d373333df2203aad4ff6ccf3bfeffb496cec137405218316eef982f3dbfb2a",
+      "name": "/sutra-candidate-f770e272d2d8e3bb3dde5b523fe7aa37f122399d-1791853843381843000",
+      "status": "exited",
+      "image": "sha256:956b477deb4b7049914db5f51d934cf15fb0c3ea5fe289d6029c23b4c599e417",
+      "restart": 0,
+      "started": "2026-10-13T01:15:16.577211705Z"
+    },
+    {
+      "id": "f624f942e42ea34a8e0c5f2bf8c92dd129a3d3ca303eaacd62506bd44b7a349f",
+      "name": "/sutra-candidate-runtime-e3b171172562",
+      "status": "exited",
+      "image": "sha256:b0750d6f7552940017a0fcd06422304cafdde0d49aead7bc6e11af98b7d65a16",
+      "restart": 0,
+      "started": "2026-10-13T22:19:20.134102007Z"
+    },
+    {
+      "id": "09eb8b9a17ba2feaf167461d64c7b89d9f7a0848b82ba5ec51f7e03ba4460334",
+      "name": "/sutra-media-ci-diagnostic-111c134",
+      "status": "exited",
+      "image": "sha256:e0e59e8c5311cc406e1fa53a0c0a0efa985d774bf7dcbcc503867ca6e17f115a",
+      "restart": 0,
+      "started": "2026-10-14T00:59:27.617114782Z"
+    },
+    {
+      "id": "b551a24b0008e672f29e20bc45e661746d64e3e6023e205df252ac1c59737195",
+      "name": "/sutra-permission-test-1791847854207379000",
+      "status": "exited",
+      "image": "sha256:724292da1f2e50bdccfc3302ce75bbba7f4a6076701b588cc795fcac65683550",
+      "restart": 0,
+      "started": "2026-10-12T23:30:58.078615809Z"
+    },
+    {
+      "id": "a4764a298accde54b7747d534587bff7b3bcb835d479b203ea67ce636ed9abf4",
+      "name": "/sutra-permission-test-1791848035845102000",
+      "status": "exited",
+      "image": "sha256:724292da1f2e50bdccfc3302ce75bbba7f4a6076701b588cc795fcac65683550",
+      "restart": 0,
+      "started": "2026-10-12T23:33:59.801883669Z"
+    },
+    {
+      "id": "26a0afd334bf57512f048aac9b07ef6da6b3dd94ef753dc58c3f0347552c0789",
+      "name": "/sutra-rollback-runtime-e3b171172562",
+      "status": "exited",
+      "image": "sha256:956b477deb4b7049914db5f51d934cf15fb0c3ea5fe289d6029c23b4c599e417",
+      "restart": 0,
+      "started": "2026-10-13T22:19:25.152063431Z"
+    },
+    {
+      "id": "e85df7a8be0f5b779405d65e569d58cd7c6d0924317b480fcfb2e3232697228f",
+      "name": "/sutra-rollback-salad-86d04c85bdb1",
+      "status": "exited",
+      "image": "sha256:e3af7bb4083450d3c8f0ecd723d9ef824721f3df9470df1be7c26f9e9d43f13c",
+      "restart": 0,
+      "started": "2026-10-14T04:13:31.212271591Z"
+    },
+    {
+      "id": "940e613cabe6c18256bf58bd5b6c38c3050fd0d788158e795e916d079cbd83b4",
+      "name": "/sutra-rollback-salad-ab935e59ca4e",
+      "status": "exited",
+      "image": "sha256:d1c8e9ee93fd7c647a92461acb192f934e6ddac6e9976459457e0fef693541fc",
+      "restart": 0,
+      "started": "2026-10-16T00:44:37.143920612Z"
+    },
+    {
+      "id": "015d89913c7563b20244f34c5245b6c080d141537fc9ad2ef17fb80011841d4f",
+      "name": "/sutra-rollback-salad-d8691d8ac6cf",
+      "status": "exited",
+      "image": "sha256:b0750d6f7552940017a0fcd06422304cafdde0d49aead7bc6e11af98b7d65a16",
+      "restart": 0,
+      "started": "2026-10-14T01:43:13.950821172Z"
+    },
+    {
+      "id": "c832f9e266ba12a17f9425441a3b656a91ef42fb42e7abeda34808978e261397",
+      "name": "/voya-app",
+      "status": "exited",
+      "image": "sha256:0d0c715703e5e75dfed210217ac4bbc6818b41ec71e6499b36e30c444733d7a1",
+      "restart": 0,
+      "started": "2026-10-12T10:38:54.853981727Z"
+    }
+  ]
+}

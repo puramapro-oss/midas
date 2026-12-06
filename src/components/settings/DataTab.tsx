@@ -12,14 +12,14 @@ export default function DataTab() {
           <Download className="h-5 w-5 text-[#FFD700]/60" />
           <h3 className="text-sm font-semibold text-white">Ma mémoire</h3>
         </div>
-        <p className="text-xs text-white/40 mb-4">
+        <p className="text-xs text-white/60 mb-4">
           Consulte tes acceptations légales, exporte l&apos;ensemble de tes données (profil, trades,
           conversations) au format JSON, ou programme la suppression de ton compte (RGPD art. 15/17/20).
         </p>
-        <Link href="/dashboard/ma-memoire" data-testid="ma-memoire-link">
-          <Button variant="secondary" size="sm" icon={<Download className="h-4 w-4" />}>
-            Accéder à Ma mémoire
-          </Button>
+        <Link href="/dashboard/ma-memoire" data-testid="ma-memoire-link"
+          className="inline-flex items-center gap-2 rounded-xl border border-white/10 px-4 py-2 text-sm text-white hover:bg-white/5">
+          <Download className="h-4 w-4" aria-hidden="true" />
+          Accéder à Ma mémoire
         </Link>
       </div>
 
@@ -28,11 +28,11 @@ export default function DataTab() {
           <Trash2 className="h-5 w-5 text-red-400/60" />
           <h3 className="text-sm font-semibold text-white">Supprimer l&apos;historique</h3>
         </div>
-        <p className="text-xs text-white/40 mb-4">
-          Supprime définitivement l&apos;historique de tes conversations IA. Tes trades et paramètres sont conservés.
+        <p className="text-xs text-white/60 mb-4">
+          La suppression séparée des conversations n&apos;est pas disponible. Les demandes concernant tes données sont accessibles dans Ma mémoire.
         </p>
-        <Button variant="danger" size="sm" icon={<Trash2 className="h-4 w-4" />}>
-          Supprimer l&apos;historique
+        <Button variant="danger" size="sm" disabled icon={<Trash2 className="h-4 w-4" />}>
+          Suppression indisponible
         </Button>
       </div>
     </div>

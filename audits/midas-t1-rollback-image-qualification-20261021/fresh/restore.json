@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "source_database": "qualification",
+  "restored_database": "restored",
+  "format": "pg_dump custom",
+  "dump_bytes": 12360,
+  "dump_sha256": "7801d6af50cab6cd9c65a29531e039afc26453bbb0306b8afa5bb06528690fd1",
+  "source_snapshot_sha256": "fc4e7476a260f0720a8c780db1bbbbc1c6ca827490b28783c5bf931796600b7f",
+  "restored_snapshot_sha256": "fc4e7476a260f0720a8c780db1bbbbc1c6ca827490b28783c5bf931796600b7f",
+  "restored_snapshot_equal": true,
+  "schema": "midas",
+  "ledger_rows": 16,
+  "synthetic_effect_rows": 16,
+  "scope": "disposable native PostgreSQL only; no production data"
+}

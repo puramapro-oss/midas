@@ -1,0 +1,113 @@
+{
+  "sha": "c6d17641ab3a8680028c93d9e83613cfe9a3ca65",
+  "requirements": [
+    {
+      "requirement": "Identité installation/serveur",
+      "journeyAndTest": "snapshots authenticated-validation.py ; public-server-provenance",
+      "result": "PASS local ; installation neuve non rejouée",
+      "sha": "c6d17641ab3a8680028c93d9e83613cfe9a3ca65"
+    },
+    {
+      "requirement": "Build/TS/lint",
+      "journeyAndTest": "build/typecheck T8 ; lint T1 lié aux blobs",
+      "result": "PASS, warnings explicités",
+      "sha": "c6d17641ab3a8680028c93d9e83613cfe9a3ca65"
+    },
+    {
+      "requirement": "Auth valide, anon, expiration",
+      "journeyAndTest": "backend.integration.mjs + vraie attente JWT ; REAL_TIME_BROWSER_SESSION_ROTATION",
+      "result": "PASS Auth réel local et Chrome/WebKit",
+      "sha": "c6d17641ab3a8680028c93d9e83613cfe9a3ca65"
+    },
+    {
+      "requirement": "Déconnexion normale et panne Auth",
+      "journeyAndTest": "browser-acceptance.mjs : UI204/API401/refresh400 ; transport logout indisponible puis reconnexion",
+      "result": "Parcours exécutés ; révocation serveur jamais affirmée lors de panne réseau",
+      "sha": "c6d17641ab3a8680028c93d9e83613cfe9a3ca65"
+    },
+    {
+      "requirement": "Isolation A/B, droits",
+      "journeyAndTest": "RLS anonyme/A/B ; billing/rôle/kill-switch/RPC refusés ; missions start/cancel403, join200",
+      "result": "PASS backend + parcours locaux ; gate global WebKit FAIL RSC",
+      "sha": "c6d17641ab3a8680028c93d9e83613cfe9a3ca65"
+    },
+    {
+      "requirement": "Concordance UI/API/SQL/export",
+      "journeyAndTest": "B_UI_API_SQL_EXPORT : B2/net−24USDT, SQL direct, API, UI et export ; A120/net960, export/pagination T1",
+      "result": "PASS deux navigateurs ; dataset fermé synthétique",
+      "sha": "c6d17641ab3a8680028c93d9e83613cfe9a3ca65"
+    },
+    {
+      "requirement": "Pagination historique",
+      "journeyAndTest": "50/50/20,120 IDs distincts, aucune substitution de devise",
+      "result": "PASS deux navigateurs, données stockées synthétiques",
+      "sha": "c6d17641ab3a8680028c93d9e83613cfe9a3ca65"
+    },
+    {
+      "requirement": "Erreur DB/reprise",
+      "journeyAndTest": "REVOKE SELECT temporaire dans DB exclusive, UI «—»/alert, API503/export503 ; GRANT puis B2/−24",
+      "result": "PASS deux navigateurs, pas panne infrastructure distante",
+      "sha": "c6d17641ab3a8680028c93d9e83613cfe9a3ca65"
+    },
+    {
+      "requirement": "Réponse tardive après changement de compte",
+      "journeyAndTest": "A_LATE_AFTER_B_LOGIN réel A retardé, B conserve2/−24",
+      "result": "Chrome PASS ; WebKit PASS uniquement SW bloqué ; natif NON VALIDÉ",
+      "sha": "c6d17641ab3a8680028c93d9e83613cfe9a3ca65"
+    },
+    {
+      "requirement": "Doubles actions, inconnu/reprise",
+      "journeyAndTest": "PG multi-session verrou/replay/rollback, perte connexion, commit confirmé après réponse perdue, observation monotone",
+      "result": "29 PASS SQL ; pas preuve de mutation paper UI complète",
+      "sha": "c6d17641ab3a8680028c93d9e83613cfe9a3ca65"
+    },
+    {
+      "requirement": "Mobile/clavier/focus/console",
+      "journeyAndTest": "LAYOUT_KEYBOARD_CONSOLE ; dimensions et captures ; navigations Auth rapides",
+      "result": "Chrome PASS ; WebKit P2 overflow + P2 RSC ; clavier ciblé réussi dans diagnostic, revue exhaustive T7 restante",
+      "sha": "c6d17641ab3a8680028c93d9e83613cfe9a3ca65"
+    },
+    {
+      "requirement": "NIYAMA",
+      "journeyAndTest": "garde statique + routes de refus actives + export/trade history403",
+      "result": "PASS ; aucune restriction retirée",
+      "sha": "c6d17641ab3a8680028c93d9e83613cfe9a3ca65"
+    },
+    {
+      "requirement": "Performance froid/chaud",
+      "journeyAndTest": "protocole Auth1+10 par moteur, baseline T1 identifiée",
+      "result": "MESURÉ, n faible ; pas certification générale/performance production",
+      "sha": "c6d17641ab3a8680028c93d9e83613cfe9a3ca65"
+    },
+    {
+      "requirement": "Marchés/fournisseurs",
+      "journeyAndTest": "tests locaux contrats/mocks ; refus réseau de l'environnement",
+      "result": "Fournisseur réel NON EXÉCUTÉ ; dettes T5 reçues par T1 restent ouvertes",
+      "sha": "c6d17641ab3a8680028c93d9e83613cfe9a3ca65"
+    },
+    {
+      "requirement": "Ouverture/clôture paper de bout en bout",
+      "journeyAndTest": "contrôles unitaires/PGlite/PG présents ; pas de source quotes contrôlée reliée à ce runtime UI/API/SQL",
+      "result": "NON EXÉCUTÉ sur chaîne complète ; entrée de données synthétique à livrer par T1/T3/T5",
+      "sha": "c6d17641ab3a8680028c93d9e83613cfe9a3ca65"
+    },
+    {
+      "requirement": "Backtest positif UI/API/stockage",
+      "journeyAndTest": "compte autorisé + historique contrôlé requis ; fixtures A/B free et refus NIYAMA conservés",
+      "result": "NON EXÉCUTÉ intégré ; aucune élévation de droit/connexion fournisseur pour contourner",
+      "sha": "c6d17641ab3a8680028c93d9e83613cfe9a3ca65"
+    },
+    {
+      "requirement": "Analyse éducative/historique/export",
+      "journeyAndTest": "lecture paper/export confirmée ; unités analyses sous mocks",
+      "result": "PARTIEL ; analyses générales complètes non qualifiées ; conseil personnalisé volontairement refusé",
+      "sha": "c6d17641ab3a8680028c93d9e83613cfe9a3ca65"
+    },
+    {
+      "requirement": "Production/device réel/release",
+      "journeyAndTest": "aucune action autorisée ni effectuée",
+      "result": "NON EXÉCUTÉ, NON DÉPLOYÉ",
+      "sha": "c6d17641ab3a8680028c93d9e83613cfe9a3ca65"
+    }
+  ]
+}

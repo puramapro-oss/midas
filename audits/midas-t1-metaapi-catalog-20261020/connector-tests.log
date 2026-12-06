@@ -1,0 +1,45 @@
+(node:98695) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/src/lib/brokers/metaapi/connector.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ MetaApi retains broker stop, tick, trading and valuation constraints without inventing missing ones (22.706292ms)
+✔ metaapi: compte valide préserve devise, marge et fonds disponibles (0.471ms)
+✔ metaapi: 200 malformé ne valide pas des identifiants (0.676834ms)
+✔ metaapi: prix exact, fraîcheur, horodatage fournisseur, OHLC non inventé (1.965208ms)
+✔ metaapi: refus 401 une seule demande (0.410541ms)
+✔ metaapi: refus 403 une seule demande (0.146417ms)
+✔ metaapi: refus 429 une seule demande (0.125709ms)
+✔ metaapi: refus 451 une seule demande (0.104833ms)
+✔ metaapi: déconnexion invalide une connexion tardive (2.25375ms)
+✔ metaapi: timeout JSON, résultat inconnu sans fuite d’erreur brute (6.12775ms)
+✔ metaapi: 202 accepté ne confirme ni résultat ni authentification (0.244709ms)
+✔ metaapi: compte coalescé, ancienne lecture rejetée après une demande plus récente (0.485167ms)
+✔ metaapi: prix tardif après déconnexion ne devient pas un snapshot (0.332042ms)
+✔ fundednext: compte valide préserve devise, marge et fonds disponibles (0.415458ms)
+✔ fundednext: 200 malformé ne valide pas des identifiants (0.44425ms)
+✔ fundednext: prix exact, fraîcheur, horodatage fournisseur, OHLC non inventé (0.37ms)
+✔ fundednext: refus 401 une seule demande (0.100458ms)
+✔ fundednext: refus 403 une seule demande (0.08275ms)
+✔ fundednext: refus 429 une seule demande (0.076292ms)
+✔ fundednext: refus 451 une seule demande (0.083458ms)
+✔ fundednext: déconnexion invalide une connexion tardive (0.789542ms)
+✔ fundednext: timeout JSON, résultat inconnu sans fuite d’erreur brute (6.098084ms)
+✔ fundednext: 202 accepté ne confirme ni résultat ni authentification (0.255917ms)
+✔ fundednext: compte coalescé, ancienne lecture rejetée après une demande plus récente (0.511958ms)
+✔ fundednext: prix tardif après déconnexion ne devient pas un snapshot (0.368958ms)
+✔ FundedNext sans bridge authentifié ne tente aucun réseau réel (0.28825ms)
+✔ MetaApi lit les positions fournisseur sans les confondre avec le moteur paper (0.399375ms)
+✔ MetaApi préserve séparément solde, équité et marge du compte fournisseur (0.185875ms)
+✔ MetaApi lit et valide la taille de contrat réelle utilisée par le risque live (0.396084ms)
+✔ MetaApi valide identité, serveur, état de connexion et historique borné (0.543041ms)
+✔ MetaApi se reconnecte avec une nouvelle génération après coupure (0.171958ms)
+✔ MetaApi rejects contradictory contract volume bounds before risk sizing (0.260458ms)
+✔ MetaApi cannot reuse a specification returned after disconnect (0.655667ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 206.204041

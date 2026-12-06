@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "phase": "seed",
+  "transport": "public",
+  "release": "fallback",
+  "image_tag": "purama-midas:5cad23907f92c1321b2aedb5781a5c4fb79f830f",
+  "image_id": "sha256:3226cbfff30847c18d5fff3305ea0e1f537bfe333c1e4b5c8ffd832875b06e16",
+  "route_path": "/app/source/.next/server/app/api/stripe/webhook/route.js",
+  "route_sha256": "beaa8b2d8585e001dac930df78358df85d8411a22d76ec8837ace704377e23db",
+  "requests": 16,
+  "duplicate_responses": 0,
+  "ledger_before": 0,
+  "ledger_after": 16,
+  "effects_before": 0,
+  "effects_after": 16,
+  "duplicate_effects": 0,
+  "claim_results": {
+    "claimed": 16
+  },
+  "complete_results": {
+    "true": 16
+  },
+  "provider_network_calls": 0,
+  "real_payments_or_orders": 0
+}

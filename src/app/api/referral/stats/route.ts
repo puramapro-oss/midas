@@ -3,7 +3,7 @@
 
 import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
-import { createServerClient } from '@supabase/ssr';
+import { createReadOnlyServerClient as createServerClient } from '@/lib/supabase/request-client';
 
 async function getAuthUser() {
   const cookieStore = await cookies();

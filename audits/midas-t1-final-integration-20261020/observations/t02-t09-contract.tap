@@ -1,0 +1,58 @@
+TAP version 13
+# (node:96710) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t02-osiris-global-20261020/src/lib/osiris/global-observation.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t02-osiris-global-20261020/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: CONTRACT T02 noaa-alerts output accepted by delivered T09 profile
+not ok 1 - CONTRACT T02 noaa-alerts output accepted by delivered T09 profile
+  ---
+  duration_ms: 5.914083
+  type: 'test'
+  location: '/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t1-final-integration-20261020/observations/t02-t09-contract.test.mjs:47:37'
+  failureType: 'testCodeFailure'
+  error: |-
+    Delivered profile rejects actual T02 output: [{"keyword":"additionalProperties","dataPath":"/events/0","schemaPath":"#/properties/events/items/additionalProperties","params":{"additionalProperty":"effective_at"},"message":"should NOT have additional properties"},{"keyword":"additionalProperties","dataPath":"/events/0","schemaPath":"#/properties/events/items/additionalProperties","params":{"additionalProperty":"expires_at"},"message":"should NOT have additional properties"},{"keyword":"additionalProperties","dataPath":"/events/0","schemaPath":"#/properties/events/items/additionalProperties","params":{"additionalProperty":"modified_at"},"message":"should NOT have additional properties"},{"keyword":"enum","dataPath":"/events/0/confidence/basis","schemaPath":"#/properties/events/items/properties/confidence/properties/basis/enum","params":{"allowedValues":["source_asserted","uncalibrated"]},"message":"should be equal to one of the allowed values"}]
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t1-final-integration-20261020/observations/t02-t09-contract.test.mjs:60:10)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: CONTRACT T02 openalex-works-catalog output accepted by delivered T09 profile
+not ok 2 - CONTRACT T02 openalex-works-catalog output accepted by delivered T09 profile
+  ---
+  duration_ms: 0.5535
+  type: 'test'
+  location: '/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t1-final-integration-20261020/observations/t02-t09-contract.test.mjs:47:37'
+  failureType: 'testCodeFailure'
+  error: |-
+    Delivered profile rejects actual T02 output: [{"keyword":"enum","dataPath":"/source_id","schemaPath":"#/properties/source_id/enum","params":{"allowedValues":["nasa-eonet","noaa-alerts","usgs-earthquakes","data-gouv-catalog","insee-melodi-catalog"]},"message":"should be equal to one of the allowed values"},{"keyword":"additionalProperties","dataPath":"/events/0","schemaPath":"#/properties/events/items/additionalProperties","params":{"additionalProperty":"effective_at"},"message":"should NOT have additional properties"},{"keyword":"additionalProperties","dataPath":"/events/0","schemaPath":"#/properties/events/items/additionalProperties","params":{"additionalProperty":"expires_at"},"message":"should NOT have additional properties"},{"keyword":"additionalProperties","dataPath":"/events/0","schemaPath":"#/properties/events/items/additionalProperties","params":{"additionalProperty":"modified_at"},"message":"should NOT have additional properties"},{"keyword":"enum","dataPath":"/events/0/provenance/source_id","schemaPath":"#/properties/events/items/properties/provenance/properties/source_id/enum","params":{"allowedValues":["nasa-eonet","noaa-alerts","usgs-earthquakes","data-gouv-catalog","insee-melodi-catalog"]},"message":"should be equal to one of the allowed values"},{"keyword":"enum","dataPath":"/events/0/provenance/redistribution","schemaPath":"#/properties/events/items/properties/provenance/properties/redistribution/enum","params":{"allowedValues":["permitted_with_attribution","record_license_required"]},"message":"should be equal to one of the allowed values"},{"keyword":"enum","dataPath":"/events/0/confidence/basis","schemaPath":"#/properties/events/items/properties/confidence/properties/basis/enum","params":{"allowedValues":["source_asserted","uncalibrated"]},"message":"should be equal to one of the allowed values"}]
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t1-final-integration-20261020/observations/t02-t09-contract.test.mjs:60:10)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 274.994833

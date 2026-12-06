@@ -1,0 +1,59 @@
+{
+  "authorization": "T1.md: Reprise prioritaire; helpers/historique158ebe5 et loaderdf14 exacts; aucun WIP",
+  "files": [
+    {
+      "path": "src/lib/exchange/binance-public.ts",
+      "commit": "158ebe5a836c6e970b181292b8e55ef0f7c49f20",
+      "sha256": "0443d299405363a8adcc1da70d18603862cee5a68a571a2a0e309341ff1bfae5",
+      "gitBlob": "efca42508a537b3d068cb671a642171820bbb3aa"
+    },
+    {
+      "path": "src/lib/exchange/candle-contract.ts",
+      "commit": "158ebe5a836c6e970b181292b8e55ef0f7c49f20",
+      "sha256": "835f8a8bc2a54019f2916453e19cea0b60682e5a1b5c1a600f62a1ef4898fb0f",
+      "gitBlob": "4f5a579e1882aeaff9a273ea5dbb9783ed4e98e5"
+    },
+    {
+      "path": "src/lib/data/read-transport.ts",
+      "commit": "158ebe5a836c6e970b181292b8e55ef0f7c49f20",
+      "sha256": "5c2c01868add41e4492428f7f2e6ae9899f52387c9d9f430970f80813944a936",
+      "gitBlob": "638c8ab16fe522bb3bcaa7f9a07311a5f35eca9f"
+    },
+    {
+      "path": "src/lib/exchange/candle-contract.test.ts",
+      "commit": "158ebe5a836c6e970b181292b8e55ef0f7c49f20",
+      "sha256": "a3377198f5a42a8e0a271354eee7a4426e85aa6e67c6f2326b560f944e47bb4f",
+      "gitBlob": "fb0d1c47b34bb4dd47d2d49bfd9c3a1bcd98bd8c"
+    },
+    {
+      "path": "src/lib/exchange/binance-public-contract.test.ts",
+      "commit": "158ebe5a836c6e970b181292b8e55ef0f7c49f20",
+      "sha256": "45d28981713cd7075cfd734c0fb66c114bb56fc8aafd0c4397b082e60082af24",
+      "gitBlob": "fe9bbe6636a473a855ef33b187f8bd7e484423a6"
+    },
+    {
+      "path": "src/lib/exchange/binance-public-history.test.ts",
+      "commit": "158ebe5a836c6e970b181292b8e55ef0f7c49f20",
+      "sha256": "eb80fcf458eeb9af0429bf7cae010c6383cc3d4cf9d0d5a179eb4ed6b27ed6c5",
+      "gitBlob": "6c3dc6c6e0b279958b9d94b00f17ccf91fd0bbfd"
+    },
+    {
+      "path": "src/lib/data/read-transport.test.ts",
+      "commit": "158ebe5a836c6e970b181292b8e55ef0f7c49f20",
+      "sha256": "03f4c1a0dfe49b6c84dfd704d08d2865917bb5c674c72bc4dd003cc2fcc9d074",
+      "gitBlob": "4bf148c3782594e4c62a9fc1adae118d581e83ae"
+    },
+    {
+      "path": "test/register-test-loader.mjs",
+      "commit": "df14d1f2f3064f4673a76aaa8fa679bc10dcefb9",
+      "sha256": "09ea0605cc9819814dd18d61041d1c785dd6884f1d57c7b2e6f4e4103499a5fd",
+      "gitBlob": "1be084a836268b9ca4f26dafb413926189828ffd"
+    },
+    {
+      "path": "src/lib/exchange/binance-public.test.ts",
+      "commit": "158ebe5a836c6e970b181292b8e55ef0f7c49f20",
+      "sha256": "4dfabcf88ccbde191d077c6754e77621e794d00e38b7c205eeb7e359ef244d51",
+      "gitBlob": "95f17959a9bc32ff25db0ca5ab453431b4d4402f"
+    }
+  ]
+}

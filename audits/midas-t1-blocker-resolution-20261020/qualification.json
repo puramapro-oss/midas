@@ -1,0 +1,120 @@
+{
+  "at": "2026-10-20T18:49:48.488857+00:00",
+  "product_candidate": "95347ef7ac4adf16f4b6f54d068584077798bd13",
+  "core_commit": "2abbc0ea4f9114cdc9ffe43aff53754eece505c8",
+  "previous_candidate": "234e77b66cd1b019d172928030334357d83eb27f",
+  "previous_evidence": "877371a4058aa26de3dcfba7595ebf5ddbebc97a",
+  "production": "f630067fcbf7a4e51aa8a111da992094e26216e5",
+  "deployed_new_candidate": false,
+  "candidate_tests_pass": 82,
+  "candidate_tests_fail": 0,
+  "candidate_test_suites": [
+    {
+      "name": "SQL PL/pgSQL in PGlite",
+      "pass": 42,
+      "evidence": "execution/sql-qualification-extra.json"
+    },
+    {
+      "name": "Watchdog probes and alerts",
+      "pass": 21,
+      "evidence": "supervision/watchdog-green.tap"
+    },
+    {
+      "name": "T06 integration",
+      "pass": 4,
+      "evidence": "supervision/T06-integration-green.tap"
+    },
+    {
+      "name": "Docker imports",
+      "pass": 1,
+      "evidence": "supervision/packaging-green.tap"
+    },
+    {
+      "name": "T07 alerts",
+      "pass": 4,
+      "evidence": "dependencies/alerts-tests.log"
+    },
+    {
+      "name": "T07 signals UI",
+      "pass": 7,
+      "evidence": "dependencies/signals-ui-tests.log"
+    },
+    {
+      "name": "T07 temporal regressions",
+      "pass": 3,
+      "evidence": "dependencies/signals-temporal-regression.json"
+    }
+  ],
+  "prior_362_tests_repeated": false,
+  "checkout_diagnostic_tests": {
+    "pass": 14,
+    "functional_rollback": "FAIL",
+    "included": false
+  },
+  "T04_differential_tests": {
+    "pass": 2,
+    "fail": 5,
+    "typescript_diagnostics": 3,
+    "included": false
+  },
+  "native_crash_and_multisession_SQL": "BLOCKED_SYSV_32_OF_32",
+  "SLTP_modification_end_to_end": "BLOCKED",
+  "broker_order_protections_qualified": false,
+  "unknown_order_automatic_adoption": false,
+  "typescript": "PASS",
+  "lint_targeted": "PASS",
+  "build": "PASS_LOCAL_SYNTHETIC_NOT_DEPLOYABLE",
+  "build_time": "2026-10-20T18:46:54.405109+00:00",
+  "static_pages": 184,
+  "ovh_image_build": "BLOCKED_CAPACITY",
+  "free_bytes_at_18_26_UTC": 7239663616,
+  "prebuild_threshold_bytes": 8589934592,
+  "capacity_deficit_before_margin_bytes": 1350270976,
+  "new_FINAL16_ack": "NOT_RECEIVED",
+  "backup_reused": "20261020T174322Z",
+  "new_backup_this_lot": false,
+  "backup_offsite_decryption": "PASS_PRIOR_PROOF",
+  "rollback_target": "f630067fcbf7a4e51aa8a111da992094e26216e5",
+  "rollback_executed": false,
+  "financial_orders_sent": 0,
+  "demo_orders_sent": 0,
+  "new_keys": 0,
+  "consent_approvals": 0,
+  "shared_service_changes": 0,
+  "guards": {
+    "LIVE_TRADING_ENABLED": false,
+    "D2": "A",
+    "NIYAMA": "DENIED",
+    "global_halt": true,
+    "individual_halts_unchanged": {
+      "kraken": false,
+      "metaapi": true
+    }
+  },
+  "consents": {
+    "kraken": "pending",
+    "metaapi": "pending",
+    "approval_reference_present": false
+  },
+  "overall": "BLOCKED",
+  "personal": "BLOCKED",
+  "clients": "BLOCKED",
+  "kraken_live": "BLOCKED",
+  "vantage_live": "BLOCKED",
+  "open_source_inference": "BLOCKED",
+  "autonomy_24h": "BLOCKED",
+  "https": "PASS",
+  "metaapi_read_margin": "PASS_PUNCTUAL",
+  "six_agents": "BLOCKED_MODEL_AND_CALENDAR_WITH_HOLD",
+  "T06": "PASS_LOCAL_ENDPOINT_INTEGRATION_ONLY",
+  "T07": "PASS_LOCAL_ALERTS_AND_SIGNALS",
+  "T08": "FAIL_CONTRACTS_EXCLUDED",
+  "IAO_SMARANA": "BLOCKED_OWNER_ARTIFACT_AND_RUNTIME",
+  "limits": [
+    "No real/demo orders; embedded SQL and mock orders are not broker proof.",
+    "PGlite fsync=off, exclusive connection; no native WAL/crash/multi-session qualification.",
+    "No new 24h endurance, restore or rollback execution.",
+    "GitNexus main comparison CRITICAL/truncated; process extraction capped; scoped analysis not exhaustive.",
+    "No new image/ACK/deployment. Quote admissible only at read time."
+  ]
+}

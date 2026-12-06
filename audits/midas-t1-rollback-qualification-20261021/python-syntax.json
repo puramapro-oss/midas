@@ -1,0 +1,38 @@
+[
+  {
+    "file": "build-image.py",
+    "syntax": "PASS"
+  },
+  {
+    "file": "native-restore.py",
+    "syntax": "PASS"
+  },
+  {
+    "file": "native-setup.py",
+    "syntax": "PASS"
+  },
+  {
+    "file": "native-teardown.py",
+    "syntax": "PASS"
+  },
+  {
+    "file": "native-tests.py",
+    "syntax": "PASS"
+  },
+  {
+    "file": "resource-read.py",
+    "syntax": "PASS"
+  },
+  {
+    "file": "run-build.py",
+    "syntax": "PASS"
+  },
+  {
+    "file": "stage-release.py",
+    "syntax": "PASS"
+  },
+  {
+    "file": "verify-evidence.py",
+    "syntax": "PASS"
+  }
+]

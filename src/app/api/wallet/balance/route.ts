@@ -10,7 +10,7 @@
 
 import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
-import { createServerClient } from '@supabase/ssr';
+import { createReadOnlyServerClient as createServerClient } from '@/lib/supabase/request-client';
 import { createClient as createServiceSupabase } from '@supabase/supabase-js';
 
 export const dynamic = 'force-dynamic';
@@ -62,9 +62,10 @@ export async function GET() {
     }
 
     return NextResponse.json({
+      user_id: user.id,
       balance_eur: Number(data ?? 0),
       currency: 'EUR',
-    });
+    }, { headers: { 'Cache-Control': 'no-store' } });
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Erreur serveur';
     return NextResponse.json({ error: message }, { status: 500 });

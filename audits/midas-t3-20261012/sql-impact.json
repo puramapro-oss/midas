@@ -1,0 +1,16 @@
+[
+  {
+    "file": "supabase/migrations/20261011153000_atomic_paper_execution.sql",
+    "symbol": "midas_execute_paper_trade",
+    "exit": 1,
+    "stdout": "{\n  \"error\": \"Target 'midas_execute_paper_trade' not found\",\n  \"target\": {\n    \"name\": \"midas_execute_paper_trade\"\n  },\n  \"direction\": \"upstream\",\n  \"impactedCount\": null,\n  \"risk\": \"UNKNOWN\"\n}\n",
+    "stderr": "\n  GitNexus Impact (1.6.12)\n"
+  },
+  {
+    "file": "supabase/migrations/20261011194000_atomic_paper_observation.sql",
+    "symbol": "midas_apply_paper_observation",
+    "exit": 1,
+    "stdout": "{\n  \"error\": \"Target 'midas_apply_paper_observation' not found\",\n  \"target\": {\n    \"name\": \"midas_apply_paper_observation\"\n  },\n  \"direction\": \"upstream\",\n  \"impactedCount\": null,\n  \"risk\": \"UNKNOWN\"\n}\n",
+    "stderr": "\n  GitNexus Impact (1.6.12)\n"
+  }
+]

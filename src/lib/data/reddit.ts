@@ -3,8 +3,10 @@
 // Recupere les posts populaires de subreddits crypto pour analyse de sentiment
 // =============================================================================
 
+import { providerJSON, assertText, assertFinite, assertFreshTimestamp, unavailableRead, uniqueObservations } from './provider-validation';
+
 const REDDIT_BASE = 'https://www.reddit.com';
-const REQUEST_TIMEOUT_MS = 15000;
+
 const DEFAULT_LIMIT = 25;
 
 const CRYPTO_SUBREDDITS = [
@@ -75,36 +77,7 @@ function mapPost(raw: RedditRawPost): RedditPost {
 }
 
 async function fetchReddit<T>(path: string): Promise<T> {
-  const url = `${REDDIT_BASE}${path}`;
-
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
-
-  try {
-    const response = await fetch(url, {
-      headers: {
-        Accept: 'application/json',
-        'User-Agent': 'MIDAS-Trading-Bot/1.0',
-      },
-      signal: controller.signal,
-    });
-
-    if (!response.ok) {
-      const body = await response.text().catch(() => 'unknown');
-      throw new Error(
-        `[MIDAS:Reddit] HTTP ${response.status} sur ${path}: ${body.slice(0, 200)}`
-      );
-    }
-
-    return (await response.json()) as T;
-  } catch (error) {
-    if (error instanceof Error && error.name === 'AbortError') {
-      throw new Error(`[MIDAS:Reddit] Timeout sur ${path} apres ${REQUEST_TIMEOUT_MS}ms`);
-    }
-    throw error;
-  } finally {
-    clearTimeout(timeout);
-  }
+  return await providerJSON(REDDIT_BASE + path, { headers: { Accept: 'application/json', 'User-Agent': 'MIDAS-Educational-Reader/1.0' } }) as T;
 }
 
 /**
@@ -112,26 +85,22 @@ async function fetchReddit<T>(path: string): Promise<T> {
  * @param subreddit - Nom du subreddit (sans le r/)
  * @param limit - Nombre de posts (defaut: 25, max: 100)
  */
-export async function getHotPosts(
-  subreddit: string,
-  limit: number = DEFAULT_LIMIT
-): Promise<RedditPost[]> {
-  try {
-    const clampedLimit = Math.min(100, Math.max(1, limit));
-    const data = await fetchReddit<RedditListingResponse>(
-      `/r/${subreddit}/hot.json?limit=${clampedLimit}&raw_json=1`
-    );
-
-    if (!data.data?.children) {
-      return [];
-    }
-
-    return data.data.children
-      .map(mapPost)
-      .filter((post) => !post.is_stickied);
-  } catch {
-    return [];
-  }
+export async function getHotPosts(subreddit: string, limit: number = DEFAULT_LIMIT): Promise<RedditPost[]> {
+  if (!/^[a-zA-Z0-9_]{1,50}$/.test(subreddit) || !Number.isInteger(limit) || limit < 1 || limit > 100) unavailableRead('invalid_payload');
+  const data = await fetchReddit<RedditListingResponse>('/r/' + subreddit + '/hot.json?limit=' + limit + '&raw_json=1');
+  if (!Array.isArray(data?.data?.children) || data.data.children.length > limit ||
+      !(data.data.after === null || typeof data.data.after === 'string')) unavailableRead('invalid_payload');
+  // Deliberately one bounded hot-list sample, NOT a complete subreddit history.
+  const posts = data.data.children.filter(item => !item?.data?.stickied).map(item => {
+    const raw = item.data;
+    assertText(raw?.id); assertText(raw.title); assertText(raw.subreddit);
+    if (raw.subreddit.toLowerCase() !== subreddit.toLowerCase() || typeof raw.selftext !== 'string') unavailableRead('invalid_payload');
+    assertFinite(raw.score); assertFinite(raw.upvote_ratio, 0); assertFinite(raw.num_comments, 0);
+    if (raw.upvote_ratio > 1 || !Number.isSafeInteger(raw.score) || !Number.isSafeInteger(raw.num_comments)) unavailableRead('invalid_payload');
+    assertFreshTimestamp(raw.created_utc * 1000, 7 * 86400_000);
+    return mapPost(item);
+  });
+  return uniqueObservations(posts, post => post.id);
 }
 
 /**
@@ -141,18 +110,12 @@ export async function getCryptoSubredditPosts(
   subreddits: string[] = [...CRYPTO_SUBREDDITS],
   limitPerSub: number = 15
 ): Promise<RedditPost[]> {
-  const results = await Promise.allSettled(
-    subreddits.map((sub) => getHotPosts(sub, limitPerSub))
+  if (!subreddits.length || subreddits.length > 10) unavailableRead('invalid_payload');
+  const results = await Promise.all(
+    [...new Set(subreddits.map(sub => sub.toLowerCase()))].map(sub => getHotPosts(sub, limitPerSub))
   );
-
-  const allPosts: RedditPost[] = [];
-  for (const result of results) {
-    if (result.status === 'fulfilled') {
-      allPosts.push(...result.value);
-    }
-  }
-
-  return allPosts.sort((a, b) => b.score - a.score);
+  // A failed constituent is explicit; never silently present a partial set as complete.
+  return uniqueObservations(results.flat(), post => post.id).sort((a, b) => b.score - a.score);
 }
 
 /**

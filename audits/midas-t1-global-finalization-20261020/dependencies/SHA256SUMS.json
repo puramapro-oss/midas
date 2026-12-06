@@ -1,0 +1,88 @@
+{
+  "files": [
+    {
+      "path": "OWNER-REQUESTS.md",
+      "sha256": "31dcc5879d3be016d283d9d2095c068f5860ba809fd9614d04fa966b31f33d7c"
+    },
+    {
+      "path": "README.md",
+      "sha256": "4afb35291756b0d1689f3bd4e2975548078da40a37186f2c0fe2f65d78e4a7c5"
+    },
+    {
+      "path": "T06-proposal-green.log",
+      "sha256": "638fef57b3f4ef06a078960bdb54bde00a6ad89a722fcf8ec9c85c6e8fab1467"
+    },
+    {
+      "path": "T06-proposal.json",
+      "sha256": "3834660c2695c5078d4fd83f08a24e387be360718546597e89103fd9d6cde94a"
+    },
+    {
+      "path": "T06-proposal.patch",
+      "sha256": "12e18f75bc32c9dea395d2e2991642901cc079b7b09edfc140d1f06485d4b56f"
+    },
+    {
+      "path": "T06-proposal.test.mjs",
+      "sha256": "d0acd89667483304f8cbbdf8beb4152fae5ab836bbc9aca2d0d28c1f2643042b"
+    },
+    {
+      "path": "consumed-client.js.txt",
+      "sha256": "d26a15e61bd24bfc401b7c4607fdbdef48fe1fc644fa6ecf3a1315542c96a114"
+    },
+    {
+      "path": "consumed-contracts.json",
+      "sha256": "2d21ad8265e0c7bc04a0b5f83fd403215bb4485deda196d67d551aebb5fc697a"
+    },
+    {
+      "path": "consumed-types.d.ts.txt",
+      "sha256": "5e1d9618a919e86f172a9b9d1c9d8355236e1788f0a8b270e5d7e093575277cb"
+    },
+    {
+      "path": "coordination-receipts.json",
+      "sha256": "17fac7431de782aff1e1f103cbcd59aeae5351c910352dc25db299e7e7c6b6d8"
+    },
+    {
+      "path": "gitnexus-query.json",
+      "sha256": "2e26b44ff60d382f2a441901c852d7d82ef50f189040e7c8cd96d211cb2b6385"
+    },
+    {
+      "path": "impact-before-edits.json",
+      "sha256": "0167c174d8d18259d60ca99744ebb9c907ddba1751a619d1eda7cffc043097f7"
+    },
+    {
+      "path": "impact-sentiment-resolved.json",
+      "sha256": "a08b7721826b6f1df66c3488b68d0790893a934b74fcf02d85b4f6e5a31b0ece"
+    },
+    {
+      "path": "lint.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "owner-documents.json",
+      "sha256": "6ad56f7acfeeb356e1d6973966d01c56affbd83b4dc89f73d1c74c1888d55648"
+    },
+    {
+      "path": "owners-current.json",
+      "sha256": "b5180ed3b8e6e52c688e4708173069ad97cdf65b730b8ddd3ce099563c3cc498"
+    },
+    {
+      "path": "query-sentiment-fixture.json",
+      "sha256": "7f28508251b84ff9a76f0f1a9f45ce3eb690019454ca513ce1a86ebd1330c48d"
+    },
+    {
+      "path": "sentiment-boundary-green.log",
+      "sha256": "b7addf10d2a54d83f544ca79dd553e425bfc10eab7c53a92c340134a1a07c69c"
+    },
+    {
+      "path": "sentiment-boundary-red.log",
+      "sha256": "f5e5244f55dce5f9c8cc229282d00943ed4d41ee43ae13b0504aef43d45ce6d8"
+    },
+    {
+      "path": "supervision-core.proposed.mjs",
+      "sha256": "de17ae1d155efe55531d18ae0ef2365abad1a12a5b62ba122cf88e845d84e7b7"
+    }
+  ],
+  "source": {
+    "path": "src/lib/agents/sentiment-source-boundary.test.ts",
+    "sha256": "9ed921f35f5eedadcbec2c6254db3b4358dc6699931f73bc24ecda8806942b28"
+  }
+}

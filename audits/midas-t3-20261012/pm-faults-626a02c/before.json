@@ -1,0 +1,375 @@
+{
+  "time": "2026-10-13T20:08:38.206163+00:00",
+  "head": "9b2220591a67b30aebf5dd8df01cef9b1123fed6",
+  "wip": [
+    {
+      "path": "src/app/api/cron/check-positions/route.ts",
+      "status": " M",
+      "sha256": "8ddc2793ae9bbc5fc5f7c32c195f83e118387c06896126c18103a85d5e1db6d5"
+    },
+    {
+      "path": "src/app/api/cron/monitor-crash/route.ts",
+      "status": " M",
+      "sha256": "82cb738b403aeadbdeea6a4b5bacab81be7edfe312e493705f7a20f26ebb9935"
+    },
+    {
+      "path": "src/app/api/paper/trades/[id]/close/route.ts",
+      "status": " M",
+      "sha256": "a7dcd0e05e5911c52e3025f6774bb4b6b5287edbd14df71be477af26fb08e936"
+    },
+    {
+      "path": "src/app/api/trade/close/route.ts",
+      "status": " M",
+      "sha256": "57986a07ffedd22b45211d55f44bdec837104fc6926066c490ad249dd7170f7a"
+    },
+    {
+      "path": "src/app/api/trade/execute/route.ts",
+      "status": " M",
+      "sha256": "57986a07ffedd22b45211d55f44bdec837104fc6926066c490ad249dd7170f7a"
+    },
+    {
+      "path": "src/lib/agents/execution-agent-scoring.test.ts",
+      "status": " M",
+      "sha256": "07ecb7a0e834a594371dd5ec6bfc7caa79c171d2c0aa4d1a850a88e92a7ff3e3"
+    },
+    {
+      "path": "src/lib/agents/execution-agent.ts",
+      "status": " M",
+      "sha256": "162029894776e397dce129a58414eec3511b1a255f8d48b43e250e2ec0a542f9"
+    },
+    {
+      "path": "src/lib/agents/risk-agent-shield-l1-l4.test.ts",
+      "status": " M",
+      "sha256": "9842a5dec857455395c96f75c1f4092a2017947867dc41caf2ee6f4656d52033"
+    },
+    {
+      "path": "src/lib/agents/risk-agent-shield-l5-l9.test.ts",
+      "status": " M",
+      "sha256": "f230579b65340a2074bf532159b0232caed4e71305203738a06ab8385f932ea3"
+    },
+    {
+      "path": "src/lib/agents/risk-agent.ts",
+      "status": " M",
+      "sha256": "e64b732e1ffaa906ef46eda7ce2fba0beca0bb79008633b2480ac3b01e8fde34"
+    },
+    {
+      "path": "src/lib/trading/execution-gates.ts",
+      "status": " M",
+      "sha256": "adc0b6cc0a6f361f1f98b2ad0d4aae2efc819987b68f663c34878169b6fe2911"
+    },
+    {
+      "path": "src/lib/trading/paper-trading-engine-basic.test.ts",
+      "status": " M",
+      "sha256": "c5f2320a0887db81c9998e8eea9b8e3998beb22e374301ae56e4c12ba862248f"
+    },
+    {
+      "path": "src/lib/trading/paper-trading-engine-edge-cases.test.ts",
+      "status": " M",
+      "sha256": "1d3158b4344953f8622557d6813f982037e7ba9b04c1492a36d019a98e16cdc3"
+    },
+    {
+      "path": "src/lib/trading/paper-trading-engine.ts",
+      "status": " M",
+      "sha256": "cb4989b523d047690baecc33e14cf57041d4c39ea359b463d566c26c3d5eb3e3"
+    },
+    {
+      "path": "src/lib/trading/pre-trade-simulation-checks.test.ts",
+      "status": " M",
+      "sha256": "99392ec3667865154baec8d1e2383c91a11dfa06d084d6f865c316febe0a8b03"
+    },
+    {
+      "path": "src/lib/trading/pre-trade-simulation-confidence-action.test.ts",
+      "status": " M",
+      "sha256": "cda606d2b28aeb512ef88f26213d52477d3ba37bdd5fb2beb961348f4986886d"
+    },
+    {
+      "path": "src/lib/trading/pre-trade-simulation-klines-success.test.ts",
+      "status": " M",
+      "sha256": "9f23c311e1f1200c4d639b949d3aabcd072907e2714ddc92951d047537d4eac0"
+    },
+    {
+      "path": "src/lib/trading/pre-trade-simulation-profile-exchange.test.ts",
+      "status": " M",
+      "sha256": "f20761d83916005f00a361aefd4f60365d0bf5520ad3d714dd64dad4e759d885"
+    },
+    {
+      "path": "src/lib/trading/pre-trade-simulation.ts",
+      "status": " M",
+      "sha256": "25f6166a1bd7fd0a5366f8ed803cc2bbf898aeca02fa41db25c5e93c9733b543"
+    },
+    {
+      "path": "src/lib/trading/trade-executor.test.ts",
+      "status": " M",
+      "sha256": "ea4f927d55be9329de72171ef4c94ec7fb3351f4c6f269b0c3e047126fef2f3d"
+    },
+    {
+      "path": "src/lib/trading/trade-executor.ts",
+      "status": " M",
+      "sha256": "3a4ad70f8b5762e6b73c1a36be52019865259baed222e30c88df400e7474fd5e"
+    },
+    {
+      "path": "src/lib/trading/trade-monitor.test.ts",
+      "status": " M",
+      "sha256": "e24bafa3f6982ff870e8a872c1a6946f132dce5bf9d41bb07c7184f7176615b4"
+    },
+    {
+      "path": "src/lib/trading/trade-monitor.ts",
+      "status": " M",
+      "sha256": "36f9a0d12631e2ca397b8fd58d57bc16681d484d8eacbf741b3a0af7ef19d716"
+    },
+    {
+      "path": "audits/midas-t3-20261012/REPORT.md",
+      "status": "??",
+      "sha256": "b864e3fe475cfb6caad3d1e9294001b46eda8e285cefeb45bf7a9dab229729bf"
+    },
+    {
+      "path": "audits/midas-t3-20261012/agents-existing-current.log",
+      "status": "??",
+      "sha256": "fc3ba5733826de4787dc7faaad8604bdb2736679cfd2172a40dcd3a79b06f4ec"
+    },
+    {
+      "path": "audits/midas-t3-20261012/agents-existing.log",
+      "status": "??",
+      "sha256": "90bef1dede431d081f2fda29c22bd7ae951c64f546c3e251a5cc5e35f3113535"
+    },
+    {
+      "path": "audits/midas-t3-20261012/agents-monitor-executor.log",
+      "status": "??",
+      "sha256": "a82c3bf0662884f146b7cd1ff8452cc20b76900a2dd1eecfc0ed370495298e4f"
+    },
+    {
+      "path": "audits/midas-t3-20261012/detect-changes-current.log",
+      "status": "??",
+      "sha256": "14977b42f2022081180f0126f490e5705da633c0193bb9644af4bff6ec282e14"
+    },
+    {
+      "path": "audits/midas-t3-20261012/detect-changes-current.stderr.log",
+      "status": "??",
+      "sha256": "c6e2923433ea5d8bb0c0c11a879175a27403e9d312f90e770c94eb9ae50dda6c"
+    },
+    {
+      "path": "audits/midas-t3-20261012/detect-changes.log",
+      "status": "??",
+      "sha256": "025ae0d9d7c1149793d711facab00d719de23391919d890ad78a310cc427f0e3"
+    },
+    {
+      "path": "audits/midas-t3-20261012/detect-changes.stderr.log",
+      "status": "??",
+      "sha256": "c6e2923433ea5d8bb0c0c11a879175a27403e9d312f90e770c94eb9ae50dda6c"
+    },
+    {
+      "path": "audits/midas-t3-20261012/fixtures-c6d1764/README.md",
+      "status": "??",
+      "sha256": "ada5dfe4c043008182b408784602d9330ee18ed1fe1706318f240e45f03e8d5c"
+    },
+    {
+      "path": "audits/midas-t3-20261012/fixtures-c6d1764/assertions.sql",
+      "status": "??",
+      "sha256": "4a80017f76f6a0d04bf57d6e5479094213a2f43162ab44c0149c5f382685320e"
+    },
+    {
+      "path": "audits/midas-t3-20261012/fixtures-c6d1764/fixtures.json",
+      "status": "??",
+      "sha256": "50e4e63c98493b17acd0107cc165cb9dd656989f73c74fa71b80a75241472461"
+    },
+    {
+      "path": "audits/midas-t3-20261012/fixtures-c6d1764/preparation-check.json",
+      "status": "??",
+      "sha256": "64cc94d4b87c22bcb797f08da7e9364a52778f409af4af894c6d920ce5abc617"
+    },
+    {
+      "path": "audits/midas-t3-20261012/fixtures-c6d1764/source-manifest.json",
+      "status": "??",
+      "sha256": "be83477c9a0568a40f00198465e4fc326a490ebd4c1c7dda97bc01cdf8faa10f"
+    },
+    {
+      "path": "audits/midas-t3-20261012/fixtures-c6d1764/wip-before.json",
+      "status": "??",
+      "sha256": "0fff09c4d5874d8af44323895fe532252cbb6b8f9770aefbf50a2a9bc6b19030"
+    },
+    {
+      "path": "audits/midas-t3-20261012/impacts-new.json",
+      "status": "??",
+      "sha256": "c732794df6249863c729633715741ed3492d260dc73d73f0caa6944488a94181"
+    },
+    {
+      "path": "audits/midas-t3-20261012/impacts.json",
+      "status": "??",
+      "sha256": "efc969c56b0190cb3b7c781db4894e238f743a9df26052864219202d4ef58dcb"
+    },
+    {
+      "path": "audits/midas-t3-20261012/index.log",
+      "status": "??",
+      "sha256": "b4197cd2bc95b1e9046f622da34b55aa4ec4e05bcad6b6ff99133183ed8d14b0"
+    },
+    {
+      "path": "audits/midas-t3-20261012/lint-agents-tests.log",
+      "status": "??",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audits/midas-t3-20261012/lint-position.log",
+      "status": "??",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audits/midas-t3-20261012/lint.log",
+      "status": "??",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audits/midas-t3-20261012/manual.log",
+      "status": "??",
+      "sha256": "61af9be5b88a4465c125e5c91fe2fbfb6b2eec6a2b4da8d6fa061a17a6b359a8"
+    },
+    {
+      "path": "audits/midas-t3-20261012/monitor-current.log",
+      "status": "??",
+      "sha256": "75d60212c084ee8f521696d6bf8d761feeaadf815edfac58dd2e6015e33a5136"
+    },
+    {
+      "path": "audits/midas-t3-20261012/niyama.log",
+      "status": "??",
+      "sha256": "0b0d932b7c40b852e662df24bf00c462d6ad15f70a10b697928fb3b018c3ecc1"
+    },
+    {
+      "path": "audits/midas-t3-20261012/paper-current.log",
+      "status": "??",
+      "sha256": "d48b4a987fdb3a57b86ad5663188d12faac93e4e321957fec60edc45d2b82e88"
+    },
+    {
+      "path": "audits/midas-t3-20261012/paper-first.log",
+      "status": "??",
+      "sha256": "14695e2a077f7521d4653ce9b7b412e38c43a41d609e7b2cd945fae3f870a4d2"
+    },
+    {
+      "path": "audits/midas-t3-20261012/position.log",
+      "status": "??",
+      "sha256": "31b927aad1dca64d969bba4261b74892f53fb3ec97e58db1fc0ea6437d23e072"
+    },
+    {
+      "path": "audits/midas-t3-20261012/postgres-first.log",
+      "status": "??",
+      "sha256": "d423d4f15a64ec9acdf40fdb9aa07514f0bb3f8b1f58c5237ee601df4d4e4fde"
+    },
+    {
+      "path": "audits/midas-t3-20261012/reconciliation.md",
+      "status": "??",
+      "sha256": "1c658158cdbbd4896aa1cc8971a7b069c13c39b93d2f987b33f24a0425775b53"
+    },
+    {
+      "path": "audits/midas-t3-20261012/reproduce-commands.json",
+      "status": "??",
+      "sha256": "a8a2df5cb7338a4411646ad2ad2b5ee1ed23cf900530ed87c29945afc557ee09"
+    },
+    {
+      "path": "audits/midas-t3-20261012/typecheck-current.log",
+      "status": "??",
+      "sha256": "c3754a910dc2e3546dfb49ef9583e984ec5be9882f14d67ab09a221f922bce47"
+    },
+    {
+      "path": "audits/midas-t3-20261012/typecheck-pre-dependencies.log",
+      "status": "??",
+      "sha256": "2a5a6190a0e9aa458e0f834dba343637a30072611b43451a79c160a861d829a8"
+    },
+    {
+      "path": "audits/midas-t3-20261012/unit-adapted.log",
+      "status": "??",
+      "sha256": "a3f72e7d301a2ac30feda8602e9cd8d3f4a9ff695a5ae01c7dcd630711a494a5"
+    },
+    {
+      "path": "audits/midas-t3-20261012/unit-current.log",
+      "status": "??",
+      "sha256": "90a7393115b45c1f6bb1bf12b9984ccb5673467dab49a3743041ee999112ff9b"
+    },
+    {
+      "path": "audits/midas-t3-20261012/unit-first.log",
+      "status": "??",
+      "sha256": "d0578848c295b03eeecd77ebe068949fdf3003b848294a5334223de9413a3e06"
+    },
+    {
+      "path": "src/lib/agents/execution-agent-invalid.test.ts",
+      "status": "??",
+      "sha256": "7da39f1f6e7d2c6caf5990ad04b69f0b0b987a8d60552f74b4db5a023654825a"
+    },
+    {
+      "path": "src/lib/agents/risk-agent-invalid.test.ts",
+      "status": "??",
+      "sha256": "f0cb6b45b79c2631775adf2ee7c01c0d2dfae110482b0cc0230cec8b8e182d2b"
+    },
+    {
+      "path": "src/lib/trading/execution-gates-invalid.test.ts",
+      "status": "??",
+      "sha256": "59fc84bf47d67b091b376f8691842352d0879b82c0353f5f7492beb84aab0be2"
+    },
+    {
+      "path": "src/lib/trading/paper-manual.test.ts",
+      "status": "??",
+      "sha256": "de0c5f9c3b3039197aa249b3f26333e24ecb280ad9919928a752d8fd57e4f243"
+    },
+    {
+      "path": "src/lib/trading/paper-manual.ts",
+      "status": "??",
+      "sha256": "49ba395769c765a96635fb9c322dd8de24b512fc77ef1f664bc709f9fda2c064"
+    },
+    {
+      "path": "src/lib/trading/paper-outcome.ts",
+      "status": "??",
+      "sha256": "c9df3ee5e4a18965a98a9caca2fbf910e701132a679a52ff2bdd994dcc4d2330"
+    },
+    {
+      "path": "src/lib/trading/paper-position.test.ts",
+      "status": "??",
+      "sha256": "5ea5efd1ffbb6c298e30e3fd734c6d814e88dd8be9fdf7b614dc5915037d2ce5"
+    },
+    {
+      "path": "src/lib/trading/paper-position.ts",
+      "status": "??",
+      "sha256": "275138011ef4795735574f0622e41070308aebb826f88abc36fc2e9bd8b307d5"
+    },
+    {
+      "path": "src/lib/trading/paper-validation.ts",
+      "status": "??",
+      "sha256": "170779a5f8246cc2c3daee2388d495ca023dbe5232458d5c3057ac9220731a7c"
+    },
+    {
+      "path": "tests/paper/executor.test.mjs",
+      "status": "??",
+      "sha256": "96ef8ba695de8679060341cb57af96bf1cf75dc7adeb957aedbf1b4102c941c6"
+    },
+    {
+      "path": "tests/paper/monitor.test.mjs",
+      "status": "??",
+      "sha256": "cb5cf8f709548ac5b8d8ab0e5b4355ab0266221e1355dc4aa8cc03424aebd7a7"
+    },
+    {
+      "path": "tests/paper/simulation.test.mjs",
+      "status": "??",
+      "sha256": "f921aac62090152369b89611b4ff4fbbb209f82089f73f52155fbe8c5f41ef50"
+    }
+  ],
+  "sources": [
+    {
+      "path": "src/lib/trading/paper-manual.ts",
+      "sha256": "49ba395769c765a96635fb9c322dd8de24b512fc77ef1f664bc709f9fda2c064"
+    },
+    {
+      "path": "src/lib/trading/paper-outcome.ts",
+      "sha256": "c9df3ee5e4a18965a98a9caca2fbf910e701132a679a52ff2bdd994dcc4d2330"
+    },
+    {
+      "path": "src/lib/trading/paper-validation.ts",
+      "sha256": "170779a5f8246cc2c3daee2388d495ca023dbe5232458d5c3057ac9220731a7c"
+    },
+    {
+      "path": "src/lib/trading/trade-executor.ts",
+      "sha256": "3a4ad70f8b5762e6b73c1a36be52019865259baed222e30c88df400e7474fd5e"
+    },
+    {
+      "path": "src/app/api/paper/trades/[id]/close/route.ts",
+      "sha256": "a7dcd0e05e5911c52e3025f6774bb4b6b5287edbd14df71be477af26fb08e936"
+    }
+  ],
+  "base": "626a02c065a9d675130a9075d64363fb38e76d90",
+  "candidate": "998299f5281983dd3bdddce44a983eabb6bbf4c1"
+}

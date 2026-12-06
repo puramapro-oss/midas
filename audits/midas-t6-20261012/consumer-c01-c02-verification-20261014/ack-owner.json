@@ -1,0 +1,9 @@
+{
+  "utc": "2026-10-13T23:38:49.593544+00:00",
+  "author": "T6",
+  "product_author": "T1",
+  "scope": "new QA evidence only",
+  "handoff_before_sha256": "39aeb9a8e406ae2fd59b4ed8048e59e7470b7f4ba22ad717e5e02f2cb23dbe11",
+  "handoff_after_ack_sha256": "911a887065bc8db9953853fd62341b1921d8f3ef7f90dcfca653e24a9a888ec3",
+  "previous_body_preserved": true
+}

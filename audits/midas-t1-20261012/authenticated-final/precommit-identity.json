@@ -1,0 +1,165 @@
+{
+  "at": "2026-10-12T23:52:07.156Z",
+  "observedHead": "0c68f2aa66b38b20d79078591ae371e168d5affe",
+  "checks": 1159,
+  "errors": [],
+  "sourceDigest": "a597cada677085f6c7e17af5e8cabb0274a09ec264af8cc326971537d64ab803",
+  "inputCount": 1030,
+  "documentationDelta": [
+    {
+      "file": "tests/authenticated/README.md",
+      "testedSha256": "756cdccecc540c10d9eb5300d2a6fba95e45e877b47a1956efe77c1dcfdf8f47",
+      "currentSha256": "f1df2790d15b869e85ffd7ebd6893ea9d3dde7d374fa6afb1e940d6915510bf6",
+      "kind": "documentation only; no executed input changed"
+    }
+  ],
+  "schemaSha256": "83747b0d335d0340b027bb0f68ac53a7a5eb0cdecd6a20c1a7f7a4f02f231704",
+  "owners": [
+    {
+      "role": "T2",
+      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t2-identity-20261012",
+      "branch": "codex/midas-t2-identity-20261012",
+      "head": "e4b24a1cf66a5a759ab6f9bbc361c1b67a8d86e7",
+      "statusCount": 0,
+      "headDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "indexDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "handoffSha256": "30f02956aa37158053034633fedc3ac81641d25ece50bc32aee82842129a4941",
+      "packages": [
+        "/Users/matissdornier/purama/packages/purama-antifraud",
+        "/Users/matissdornier/purama/packages/purama-entraide",
+        "/Users/matissdornier/purama/packages/purama-retention",
+        "/Users/matissdornier/purama/packages/eslint-config-purama"
+      ]
+    },
+    {
+      "role": "T3",
+      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012",
+      "branch": "codex/midas-t3-paper-20261012",
+      "head": "9b2220591a67b30aebf5dd8df01cef9b1123fed6",
+      "statusCount": 63,
+      "headDiffSha256": "bdf56986f5dec819980af43222ffb101be72689f67e251bbfbda28147c57a72e",
+      "indexDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "handoffSha256": "ebe5da39cc9436931ae6120e3a48c8ff429dc8ac562a9cdddf60a8816b75d4bb",
+      "packages": [
+        "/Users/matissdornier/purama/packages/purama-antifraud",
+        "/Users/matissdornier/purama/packages/purama-entraide",
+        "/Users/matissdornier/purama/packages/purama-retention",
+        "/Users/matissdornier/purama/packages/eslint-config-purama"
+      ]
+    },
+    {
+      "role": "T4",
+      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012",
+      "branch": "codex/midas-t4-reports-20261012",
+      "head": "fee8c02f6f265bea819c5b1cd5a96ba02ba47f56",
+      "statusCount": 0,
+      "headDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "indexDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "handoffSha256": "69da2813b89afa953bf0614d79a7c2aa4a7358dff3b43eb1a8480ca6fab13acd",
+      "packages": [
+        "/Users/matissdornier/purama/packages/purama-antifraud",
+        "/Users/matissdornier/purama/packages/purama-entraide",
+        "/Users/matissdornier/purama/packages/purama-retention",
+        "/Users/matissdornier/purama/packages/eslint-config-purama"
+      ]
+    },
+    {
+      "role": "T5",
+      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012",
+      "branch": "codex/midas-t5-data-20261012",
+      "head": "21848e540e29f273cd2ad61221b2cbb7f3de40cd",
+      "statusCount": 0,
+      "headDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "indexDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "handoffSha256": "575119a9fc26911d6f26fdb7a0f1c9f9a0ee04aca3f95923f62540fd80c1a4bc",
+      "packages": [
+        "/Users/matissdornier/purama/packages/purama-antifraud",
+        "/Users/matissdornier/purama/packages/purama-entraide",
+        "/Users/matissdornier/purama/packages/purama-retention",
+        "/Users/matissdornier/purama/packages/eslint-config-purama"
+      ]
+    },
+    {
+      "role": "T6",
+      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012",
+      "branch": "codex/midas-t6-agents-20261012",
+      "head": "9cf7b1d5c349b2d8b1dc2da6463c01bdb217bded",
+      "statusCount": 76,
+      "headDiffSha256": "c610cad106761eb7f2b8eb0cdaf7bd28e052c397dbdb834494a75e77e56557ed",
+      "indexDiffSha256": "c610cad106761eb7f2b8eb0cdaf7bd28e052c397dbdb834494a75e77e56557ed",
+      "handoffSha256": "83b024ded02816c881eb03655775481a1e815a337579a41dc6d701c1f8dc5001",
+      "packages": [
+        "/Users/matissdornier/purama/packages/purama-antifraud",
+        "/Users/matissdornier/purama/packages/purama-entraide",
+        "/Users/matissdornier/purama/packages/purama-retention",
+        "/Users/matissdornier/purama/packages/eslint-config-purama"
+      ]
+    },
+    {
+      "role": "T7",
+      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t7-ui-20261012",
+      "branch": "codex/midas-t7-ui-20261012",
+      "head": "66035b48e7b10f7e31118560b360e739c5314847",
+      "statusCount": 0,
+      "headDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "indexDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "handoffSha256": "efccff1e40f3d888db706a85a12e39ebdfeacdffc8db64f5e2b20b7c86d6932f",
+      "packages": [
+        "/Users/matissdornier/purama/packages/purama-antifraud",
+        "/Users/matissdornier/purama/packages/purama-entraide",
+        "/Users/matissdornier/purama/packages/purama-retention",
+        "/Users/matissdornier/purama/packages/eslint-config-purama"
+      ]
+    },
+    {
+      "role": "T8",
+      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012",
+      "branch": "codex/midas-t8-qa-20261012",
+      "head": "512c1988df79436faef1d871c4585434567908e9",
+      "statusCount": 0,
+      "headDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "indexDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "handoffSha256": "326631353830095c440e41facfc836bf34cbe78fec0e5073b293fd843b982da5",
+      "packages": [
+        "/Users/matissdornier/purama/packages/purama-antifraud",
+        "/Users/matissdornier/purama/packages/purama-entraide",
+        "/Users/matissdornier/purama/packages/purama-retention",
+        "/Users/matissdornier/purama/packages/eslint-config-purama"
+      ]
+    }
+  ],
+  "t7": [
+    {
+      "file": "audits/midas-t7-20261012/visual-closure-0c68f2a/REVIEW.md",
+      "sha256": "19749efb0b0d50cc572b3414d727a636e124a7eca2ee2e7c014529337045d6d8",
+      "producerSha256": "19749efb0b0d50cc572b3414d727a636e124a7eca2ee2e7c014529337045d6d8"
+    },
+    {
+      "file": "audits/midas-t7-20261012/visual-closure-0c68f2a/candidate-identity.json",
+      "sha256": "b7e101d733e3669c5fb11314ab3aff2f2b3afd11832991466c702f15a7703ea1",
+      "producerSha256": "b7e101d733e3669c5fb11314ab3aff2f2b3afd11832991466c702f15a7703ea1"
+    },
+    {
+      "file": "audits/midas-t7-20261012/visual-closure-0c68f2a/detect-staged.log",
+      "sha256": "7f210bbfd3f1fb12727856d2dade73213748a203638486ec867aa7993e60d948",
+      "producerSha256": "7f210bbfd3f1fb12727856d2dade73213748a203638486ec867aa7993e60d948"
+    },
+    {
+      "file": "audits/midas-t7-20261012/visual-closure-0c68f2a/server-stop.json",
+      "sha256": "2f7ae207b6ce2a6dd6ea45ee6af0b4ef33ea694cc442de2af259f0035c031e28",
+      "producerSha256": "2f7ae207b6ce2a6dd6ea45ee6af0b4ef33ea694cc442de2af259f0035c031e28"
+    },
+    {
+      "file": "audits/midas-t7-20261012/visual-closure-0c68f2a/validation.json",
+      "sha256": "deddb2aeb0bb64f3f41e2630d485c98b5346192eae4b53305720f0bc0e9820ce",
+      "producerSha256": "deddb2aeb0bb64f3f41e2630d485c98b5346192eae4b53305720f0bc0e9820ce"
+    },
+    {
+      "file": "audits/midas-t7-20261012/visual-closure-0c68f2a/visual-access.json",
+      "sha256": "e94b4f9d856f276224c3146010aca6dae1d16cfe4966ca9e20de6ba5870e5637",
+      "producerSha256": "e94b4f9d856f276224c3146010aca6dae1d16cfe4966ca9e20de6ba5870e5637"
+    }
+  ],
+  "changedCount": 65,
+  "secretLikeFiles": []
+}

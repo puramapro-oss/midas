@@ -4,11 +4,6 @@
  */
 
 export const exchangeOptions = [
-  { value: 'binance', label: 'Binance' },
-  { value: 'bybit', label: 'Bybit' },
-  { value: 'okx', label: 'OKX' },
-  { value: 'bitget', label: 'Bitget' },
-  { value: 'kucoin', label: 'KuCoin' },
   { value: 'kraken', label: 'Kraken' },
 ]
 

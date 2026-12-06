@@ -1,0 +1,37 @@
+✔ paper operation needs no exchange account and records an atomic audited receipt (750.49175ms)
+✔ retry after a lost response returns exactly the original receipt even after quota exhaustion (3.279083ms)
+✔ a reused identifier cannot change the request or expose another account receipt (4.336084ms)
+✔ an audit insert failure rolls back both the trade and execution ledger (3.147708ms)
+✔ parallel submissions on this embedded engine preserve one receipt per operation (6.417584ms)
+✔ receipt insertion failure rolls back the operation, audit and account counter (3.548209ms)
+✔ distinct operations cannot exceed the atomic daily quota (1.956084ms)
+✔ the quote override cannot exceed risk limits and invalid prices do not persist (1.451ms)
+✔ untrusted database roles cannot call the service-only execution function (1.31425ms)
+✔ the migration can be reapplied without losing stored receipts (6.028458ms)
+✔ recorded closing fees reduce available paper capital (4.972583ms)
+✔ closing is atomic, includes both fees and replays without a second closing fee (7.617417ms)
+✔ a failed close audit rolls back the close and its fees (2.962084ms)
+✔ a stop crossed by a price gap closes at the observed price, not a fictitious stop fill (2.189834ms)
+✔ stale, future, negative and foreign observations cannot mutate a position (3.383667ms)
+✔ reordered prices cannot lower a trailing stop or repeat an audited action (4.242958ms)
+✔ live positions and untrusted roles cannot use paper observation persistence (2.33075ms)
+✔ buy and sell slippage and rounded fees are calculated by the real SQL (3.400667ms)
+✔ sell stop gaps and both take-profit directions use the observation, never a fictitious level fill (4.721542ms)
+✔ exact USDT, finite amounts and storage minimums fail atomically (4.521917ms)
+✔ missing settings, stale decisions and the global halt fail closed at admission (2.896084ms)
+✔ gross and net historical representations consume the same realized loss budgets once (6.409ms)
+✔ three recent net losses activate cooldown; expiry permits a new operation (3.294417ms)
+✔ unknown PNL provenance and incoherent history block a new admission (8.650458ms)
+✔ pair exposure, total exposure and plan caps are checked inside the transaction (4.861083ms)
+✔ ordinary observations are audited and roll back their price on audit failure (2.943292ms)
+✔ same-time conflicting observations and inconsistent closed history never return success (2.174208ms)
+✔ the service-only legacy admission function is revoked after all three migrations (0.319833ms)
+✔ real RLS policies isolate accounts and block direct writes, role and quota escalation (4.610083ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 961.480959

@@ -1,0 +1,295 @@
+{
+  "startedAt": "2026-10-13T00:25:27.607Z",
+  "sha": "c6d17641ab3a8680028c93d9e83613cfe9a3ca65",
+  "dirty": false,
+  "mode": "production",
+  "node": "v24.21.0",
+  "versions": {
+    "auth": "v2.197.0",
+    "postgres": "postgres (PostgreSQL) 18.4 (Homebrew)",
+    "postgrest": "PostgREST 16.2"
+  },
+  "migrations": [
+    "002_exchange_connections_midas_schema.sql",
+    "007_trade_execution_intents.sql",
+    "008_security_hardening.sql",
+    "010_paper_trade_atomic_quota.sql",
+    "011_midas_m3_risk_hardening.sql",
+    "20261011153000_atomic_paper_execution.sql",
+    "20261011194000_atomic_paper_observation.sql",
+    "20261012010000_paper_admission_guards.sql",
+    "migrations/v7.0-entraide.sql",
+    "20261013010000_authenticated_permissions.sql"
+  ],
+  "projects": [],
+  "buildId": "LdYLcSPY_tvGQrJHGPKAU",
+  "independentT8": [
+    {
+      "name": "iPhone 14",
+      "checks": [
+        {
+          "id": "A_LATE_AFTER_B_LOGIN",
+          "status": "FAIL",
+          "error": "No actual A pagination response captured",
+          "elapsedMs": 15012
+        },
+        {
+          "id": "B_UI_API_SQL_EXPORT",
+          "status": "NOT_RERUN",
+          "reason": "Unchanged PASS in independent-corrected-report.json"
+        },
+        {
+          "id": "SQL_FAILURE_NO_FALSE_ZERO_AND_RECOVERY",
+          "status": "NOT_RERUN",
+          "reason": "Unchanged PASS in independent-corrected-report.json"
+        },
+        {
+          "id": "REAL_TIME_BROWSER_SESSION_ROTATION",
+          "status": "NOT_RERUN",
+          "reason": "Unchanged PASS in independent-corrected-report.json"
+        },
+        {
+          "id": "LAYOUT_KEYBOARD_CONSOLE",
+          "status": "FAIL",
+          "error": "Paper page horizontal overflow: {\"width\":390,\"scrollWidth\":1002}",
+          "elapsedMs": 138
+        }
+      ],
+      "pageErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+      ],
+      "externalRequests": [],
+      "failures": [
+        "A_LATE_AFTER_B_LOGIN",
+        "LAYOUT_KEYBOARD_CONSOLE"
+      ],
+      "version": "26.5",
+      "paperRequests": [
+        "/api/paper/trades?offset=0&limit=50",
+        "/api/paper/trades?offset=50&limit=50",
+        "/api/paper/trades",
+        "/api/paper/trades?offset=0&limit=50"
+      ],
+      "layout": {
+        "width": 390,
+        "scrollWidth": 1002,
+        "overflowing": [
+          {
+            "tag": "TABLE",
+            "testId": "paper-table",
+            "class": "w-full text-sm",
+            "right": 1018,
+            "width": 1001
+          },
+          {
+            "tag": "THEAD",
+            "testId": null,
+            "class": "border-b border-white/10 text-left text-xs uppercase tracking-wide text-white/60",
+            "right": 1018,
+            "width": 1001
+          },
+          {
+            "tag": "TR",
+            "testId": null,
+            "class": "",
+            "right": 1018,
+            "width": 1001
+          },
+          {
+            "tag": "TH",
+            "testId": null,
+            "class": "px-4 py-3 text-right",
+            "right": 460,
+            "width": 81
+          },
+          {
+            "tag": "TH",
+            "testId": null,
+            "class": "px-4 py-3 text-right",
+            "right": 553,
+            "width": 94
+          },
+          {
+            "tag": "TH",
+            "testId": null,
+            "class": "px-4 py-3 text-right",
+            "right": 657,
+            "width": 104
+          },
+          {
+            "tag": "TH",
+            "testId": null,
+            "class": "px-4 py-3 text-right",
+            "right": 731,
+            "width": 74
+          },
+          {
+            "tag": "TH",
+            "testId": null,
+            "class": "px-4 py-3",
+            "right": 829,
+            "width": 98
+          },
+          {
+            "tag": "TH",
+            "testId": null,
+            "class": "px-4 py-3",
+            "right": 919,
+            "width": 89
+          },
+          {
+            "tag": "TH",
+            "testId": null,
+            "class": "px-4 py-3",
+            "right": 986,
+            "width": 67
+          },
+          {
+            "tag": "TH",
+            "testId": null,
+            "class": "px-4 py-3",
+            "right": 1018,
+            "width": 32
+          },
+          {
+            "tag": "SPAN",
+            "testId": null,
+            "class": "sr-only",
+            "right": 1002,
+            "width": 1
+          },
+          {
+            "tag": "TBODY",
+            "testId": null,
+            "class": "divide-y divide-white/5",
+            "right": 1018,
+            "width": 1001
+          },
+          {
+            "tag": "TR",
+            "testId": "paper-row-b0000000-0000-4000-8000-000000000001",
+            "class": "hover:bg-white/[0.02] transition",
+            "right": 1018,
+            "width": 1001
+          },
+          {
+            "tag": "TD",
+            "testId": null,
+            "class": "px-4 py-3 text-right font-medium text-red-400",
+            "right": 460,
+            "width": 81
+          },
+          {
+            "tag": "TD",
+            "testId": null,
+            "class": "px-4 py-3 text-right text-white/70",
+            "right": 553,
+            "width": 94
+          },
+          {
+            "tag": "TD",
+            "testId": null,
+            "class": "px-4 py-3 text-right text-white/70",
+            "right": 657,
+            "width": 104
+          },
+          {
+            "tag": "TD",
+            "testId": null,
+            "class": "px-4 py-3 text-right text-white/70",
+            "right": 731,
+            "width": 74
+          },
+          {
+            "tag": "TD",
+            "testId": null,
+            "class": "px-4 py-3 text-white/60 text-xs max-w-64 break-words",
+            "right": 829,
+            "width": 98
+          },
+          {
+            "tag": "TD",
+            "testId": null,
+            "class": "px-4 py-3",
+            "right": 919,
+            "width": 89
+          },
+          {
+            "tag": "SPAN",
+            "testId": null,
+            "class": "inline-flex items-center font-medium rounded-full border whitespace-nowrap bg-white/[0.06] text-white/70 border-white/[0.08] px-2.5 py-1 text-xs gap-1.5",
+            "right": 903,
+            "width": 57
+          },
+          {
+            "tag": "TD",
+            "testId": null,
+            "class": "px-4 py-3 text-white/60 text-xs",
+            "right": 986,
+            "width": 67
+          },
+          {
+            "tag": "TD",
+            "testId": null,
+            "class": "px-4 py-3 text-right",
+            "right": 1018,
+            "width": 32
+          },
+          {
+            "tag": "TR",
+            "testId": "paper-row-b0000000-0000-4000-8000-000000000002",
+            "class": "hover:bg-white/[0.02] transition",
+            "right": 1018,
+            "width": 1001
+          },
+          {
+            "tag": "TD",
+            "testId": null,
+            "class": "px-4 py-3 text-right font-medium text-red-400",
+            "right": 460,
+            "width": 81
+          },
+          {
+            "tag": "TD",
+            "testId": null,
+            "class": "px-4 py-3 text-right text-white/70",
+            "right": 553,
+            "width": 94
+          },
+          {
+            "tag": "TD",
+            "testId": null,
+            "class": "px-4 py-3 text-right text-white/70",
+            "right": 657,
+            "width": 104
+          },
+          {
+            "tag": "TD",
+            "testId": null,
+            "class": "px-4 py-3 text-right text-white/70",
+            "right": 731,
+            "width": 74
+          },
+          {
+            "tag": "TD",
+            "testId": null,
+            "class": "px-4 py-3 text-white/60 text-xs max-w-64 break-words",
+            "right": 829,
+            "width": 98
+          },
+          {
+            "tag": "TD",
+            "testId": null,
+            "class": "px-4 py-3",
+            "right": 919,
+            "width": 89
+          }
+        ]
+      },
+      "passed": false
+    }
+  ],
+  "passed": false,
+  "failure": "AssertionError [ERR_ASSERTION]: Independent T8 checks failed; see per-check evidence\n    at authenticatedExtension (file:///Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/authenticated-extension.mjs:195:10)\n    at async file:///Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/tests/authenticated/run-local.mjs:68:3"
+}

@@ -1,0 +1,41 @@
+{
+  "detect_changes_command": "node /Users/matissdornier/purama/.worktrees/gitnexus-expo-router-source/gitnexus/dist/cli/index.js detect-changes --scope staged --repo midas-t3-20261012 --limit 200",
+  "detect_changes_exit": 0,
+  "detect_changes_result": {
+    "files": 25,
+    "symbols": 3,
+    "processes": 0,
+    "risk": "low"
+  },
+  "graph_limit": "historical index, 3 Markdown sections only; new code symbols absent; no fresh graph certification",
+  "staged_paths_at_analysis": [
+    "BATON.md",
+    "audits/midas-t3-20261012/pm-faults-626a02c/README.md",
+    "audits/midas-t3-20261012/pm-faults-626a02c/before.json",
+    "audits/midas-t3-20261012/pm-faults-626a02c/cases.mjs",
+    "audits/midas-t3-20261012/pm-faults-626a02c/cases.test.mjs",
+    "audits/midas-t3-20261012/pm-faults-626a02c/handoff-before.sha256",
+    "audits/midas-t3-20261012/pm-faults-626a02c/impact-cases.log",
+    "audits/midas-t3-20261012/pm-faults-626a02c/impact-model.log",
+    "audits/midas-t3-20261012/pm-faults-626a02c/impact-receipt.log",
+    "audits/midas-t3-20261012/pm-faults-626a02c/impact-rollback.log",
+    "audits/midas-t3-20261012/pm-faults-626a02c/light-current.json",
+    "audits/midas-t3-20261012/pm-faults-626a02c/light-current.log",
+    "audits/midas-t3-20261012/pm-faults-626a02c/light-final.json",
+    "audits/midas-t3-20261012/pm-faults-626a02c/light-final.log",
+    "audits/midas-t3-20261012/pm-faults-626a02c/light-red.log",
+    "audits/midas-t3-20261012/pm-faults-626a02c/lint-first.json",
+    "audits/midas-t3-20261012/pm-faults-626a02c/lint-first.log",
+    "audits/midas-t3-20261012/pm-faults-626a02c/lint.json",
+    "audits/midas-t3-20261012/pm-faults-626a02c/lint.log",
+    "audits/midas-t3-20261012/pm-faults-626a02c/preservation.json",
+    "audits/midas-t3-20261012/pm-faults-626a02c/rollback-fixture.mjs",
+    "audits/midas-t3-20261012/pm-faults-626a02c/schema-trigger-red.json",
+    "audits/midas-t3-20261012/pm-faults-626a02c/schema-trigger-red.log",
+    "audits/midas-t3-20261012/pm-faults-626a02c/source-manifest.json",
+    "task_plan.md"
+  ],
+  "first_diff_check_exit": 2,
+  "first_diff_check_reason": "raw tool log whitespace only, now normalized with raw hashes recorded",
+  "scope": "3 new modules, their evidence, own continuity; no old WIP or product edits"
+}

@@ -1,0 +1,8 @@
+{
+  "auth_archive": "/private/tmp/midas-t01-auth-v2.197.0-20261027.tar.gz",
+  "sha256": "3fb7998e7061e2c14f3f9555b1d94d447358c965395728e0d81eac82e0e5868b",
+  "verified": true,
+  "version": "2.197.0",
+  "download": "PASS_AFTER_TARGETED_ESCALATION",
+  "used_for_auth_tests": false
+}

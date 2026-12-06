@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { createServerClient } from '@supabase/ssr';
+import { createReadOnlyServerClient as createServerClient } from '@/lib/supabase/request-client';
 import { cookies } from 'next/headers';
 import { computeFrTaxReport, type TaxTradeRow } from '@/lib/tax/fr-2086';
 import { generateTaxPdf } from '@/lib/tax/pdf-2086';

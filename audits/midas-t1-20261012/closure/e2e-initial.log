@@ -1,0 +1,1611 @@
+
+Running 972 tests using 1 worker
+
+  ✘    1 [Desktop Chrome] › e2e/api.spec.ts:4:7 › API routes › GET /api/market/prices returns data (23ms)
+  ✓    2 [Desktop Chrome] › e2e/api.spec.ts:9:7 › API routes › POST /api/chat without auth does not return success data (160ms)
+  ✓    3 [Desktop Chrome] › e2e/api.spec.ts:22:7 › API routes › POST /api/trade/execute without auth does not return trade (5ms)
+  ✓    4 [Desktop Chrome] › e2e/api.spec.ts:33:7 › API routes › POST /api/signals/generate requires valid auth (3ms)
+  ✓    5 [Desktop Chrome] › e2e/api.spec.ts:45:7 › API routes › Security headers are present on API (5ms)
+  -    6 [Desktop Chrome] › e2e/audit-100.spec.ts:48:9 › AUDIT 100% — Pages publiques › page / → 200, content, 0 console error
+  -    7 [Desktop Chrome] › e2e/audit-100.spec.ts:48:9 › AUDIT 100% — Pages publiques › page /pricing → 200, content, 0 console error
+  -    8 [Desktop Chrome] › e2e/audit-100.spec.ts:48:9 › AUDIT 100% — Pages publiques › page /login → 200, content, 0 console error
+  -    9 [Desktop Chrome] › e2e/audit-100.spec.ts:48:9 › AUDIT 100% — Pages publiques › page /register → 200, content, 0 console error
+  -   10 [Desktop Chrome] › e2e/audit-100.spec.ts:48:9 › AUDIT 100% — Pages publiques › page /forgot-password → 200, content, 0 console error
+  -   11 [Desktop Chrome] › e2e/audit-100.spec.ts:48:9 › AUDIT 100% — Pages publiques › page /onboarding → 200, content, 0 console error
+  -   12 [Desktop Chrome] › e2e/audit-100.spec.ts:48:9 › AUDIT 100% — Pages publiques › page /status → 200, content, 0 console error
+  -   13 [Desktop Chrome] › e2e/audit-100.spec.ts:48:9 › AUDIT 100% — Pages publiques › page /changelog → 200, content, 0 console error
+  -   14 [Desktop Chrome] › e2e/audit-100.spec.ts:48:9 › AUDIT 100% — Pages publiques › page /offline → 200, content, 0 console error
+  -   15 [Desktop Chrome] › e2e/audit-100.spec.ts:48:9 › AUDIT 100% — Pages publiques › page /partenariat → 200, content, 0 console error
+  -   16 [Desktop Chrome] › e2e/audit-100.spec.ts:48:9 › AUDIT 100% — Pages publiques › page /legal/cgu → 200, content, 0 console error
+  -   17 [Desktop Chrome] › e2e/audit-100.spec.ts:48:9 › AUDIT 100% — Pages publiques › page /legal/cgv → 200, content, 0 console error
+  -   18 [Desktop Chrome] › e2e/audit-100.spec.ts:48:9 › AUDIT 100% — Pages publiques › page /legal/cookies → 200, content, 0 console error
+  -   19 [Desktop Chrome] › e2e/audit-100.spec.ts:48:9 › AUDIT 100% — Pages publiques › page /legal/disclaimer → 200, content, 0 console error
+  -   20 [Desktop Chrome] › e2e/audit-100.spec.ts:48:9 › AUDIT 100% — Pages publiques › page /legal/mentions → 200, content, 0 console error
+  -   21 [Desktop Chrome] › e2e/audit-100.spec.ts:48:9 › AUDIT 100% — Pages publiques › page /legal/privacy → 200, content, 0 console error
+  -   22 [Desktop Chrome] › e2e/audit-100.spec.ts:68:7 › AUDIT 100% — Responsive › Landing 375px (mobile) — pas d'overflow horizontal
+  -   23 [Desktop Chrome] › e2e/audit-100.spec.ts:79:7 › AUDIT 100% — Responsive › Landing 1920px (desktop) — affiche correctement
+  -   24 [Desktop Chrome] › e2e/audit-100.spec.ts:90:7 › AUDIT 100% — Boutons & liens landing › Landing — tous les liens internes répondent < 400
+  -   25 [Desktop Chrome] › e2e/audit-100.spec.ts:108:7 › AUDIT 100% — Boutons & liens landing › Landing — CTA "Commencer gratuitement" pointe vers /register ou /signup
+  -   26 [Desktop Chrome] › e2e/audit-100.spec.ts:116:7 › AUDIT 100% — Auth flow › /login → champ email + champ password + bouton submit
+  -   27 [Desktop Chrome] › e2e/audit-100.spec.ts:123:7 › AUDIT 100% — Auth flow › /register → form complet
+  -   28 [Desktop Chrome] › e2e/audit-100.spec.ts:129:7 › AUDIT 100% — Auth flow › Dashboard sans auth → redirect /login
+  -   29 [Desktop Chrome] › e2e/audit-100.spec.ts:136:7 › AUDIT 100% — APIs publiques › /api/status → JSON ok
+  -   30 [Desktop Chrome] › e2e/audit-100.spec.ts:144:7 › AUDIT 100% — APIs publiques › /api/wallet sans auth → 401
+  -   31 [Desktop Chrome] › e2e/audit-100.spec.ts:149:7 › AUDIT 100% — APIs publiques › /api/market/candles?pair=BTC/USDT → 200 candles réelles
+  -   32 [Desktop Chrome] › e2e/audit-buttons.spec.ts:28:5 › Audit all buttons and links on public pages
+  -   33 [Desktop Chrome] › e2e/audit-live.spec.ts:11:7 › MIDAS Live Audit › Landing page — loads, no JS errors, all sections visible
+  -   34 [Desktop Chrome] › e2e/audit-live.spec.ts:33:7 › MIDAS Live Audit › Landing page — all links and buttons audit
+  -   35 [Desktop Chrome] › e2e/audit-live.spec.ts:75:7 › MIDAS Live Audit › Landing page — click each CTA button
+  -   36 [Desktop Chrome] › e2e/audit-live.spec.ts:104:7 › MIDAS Live Audit › Login page — form works
+  -   37 [Desktop Chrome] › e2e/audit-live.spec.ts:165:7 › MIDAS Live Audit › Pricing page — all plan buttons
+  -   38 [Desktop Chrome] › e2e/audit-live.spec.ts:192:7 › MIDAS Live Audit › Register page — form works
+  -   39 [Desktop Chrome] › e2e/audit-live.spec.ts:227:7 › MIDAS Live Audit › Status + Changelog + Offline pages — load without JS errors
+  ✓   40 [Desktop Chrome] › e2e/auth-session.spec.ts:14:7 › Auth Session Security › login page shows "Rester connecte" checkbox (350ms)
+  ✓   41 [Desktop Chrome] › e2e/auth-session.spec.ts:21:7 › Auth Session Security › remember-me checkbox toggles correctly (1.0s)
+  ✓   42 [Desktop Chrome] › e2e/auth-session.spec.ts:30:7 › Auth Session Security › remember-me checkbox is near login button and Google button (153ms)
+  ✓   43 [Desktop Chrome] › e2e/auth-session.spec.ts:37:7 › Auth Session Security › login stores remember-me preference in localStorage (1.0s)
+  ✓   44 [Desktop Chrome] › e2e/auth-session.spec.ts:56:7 › Auth Session Security › login without remember-me stores false preference (996ms)
+  ✓   45 [Desktop Chrome] › e2e/auth-session.spec.ts:65:7 › Auth Session Security › signout button sets forced logout flag and redirects to /login (204ms)
+  ✓   46 [Desktop Chrome] › e2e/auth-session.spec.ts:88:7 › Auth Session Security › forced logout flag prevents auto-reconnection on page reload (246ms)
+  ✓   47 [Desktop Chrome] › e2e/auth-session.spec.ts:102:7 › Auth Session Security › session without remember-me is cleared when midas_session_valid is missing (686ms)
+  ✓   48 [Desktop Chrome] › e2e/auth-session.spec.ts:118:7 › Auth Session Security › session with remember-me survives page reload (688ms)
+  ✓   49 [Desktop Chrome] › e2e/auth.spec.ts:8:7 › Authentication - Login › login page loads with email and password inputs (128ms)
+  ✓   50 [Desktop Chrome] › e2e/auth.spec.ts:14:7 › Authentication - Login › empty form submission shows validation errors (956ms)
+  ✓   51 [Desktop Chrome] › e2e/auth.spec.ts:22:7 › Authentication - Login › Google OAuth button exists (128ms)
+  ✓   52 [Desktop Chrome] › e2e/auth.spec.ts:26:7 › Authentication - Login › "Pas encore de compte" link goes to /register (989ms)
+  ✓   53 [Desktop Chrome] › e2e/auth.spec.ts:40:7 › Authentication - Register › register page loads with name, email, password fields (139ms)
+  ✓   54 [Desktop Chrome] › e2e/auth.spec.ts:48:7 › Authentication - Register › empty form submission shows validation errors (974ms)
+  ✓   55 [Desktop Chrome] › e2e/auth.spec.ts:56:7 › Authentication - Register › Google OAuth button exists on register page (128ms)
+  ✓   56 [Desktop Chrome] › e2e/auth.spec.ts:60:7 › Authentication - Register › "Deja un compte" link goes to /login (978ms)
+  -   57 [Desktop Chrome] › e2e/bloc-v7.spec.ts:17:7 › V7 §15 — /go/[slug] + cookie purama_promo › /go/midas?coupon=WELCOME50 pose cookie purama_promo et redirige /register?ref=midas
+  -   58 [Desktop Chrome] › e2e/bloc-v7.spec.ts:46:7 › V7 §15 — /go/[slug] + cookie purama_promo › /go/midas sans coupon redirige mais ne pose PAS de cookie purama_promo
+  -   59 [Desktop Chrome] › e2e/bloc-v7.spec.ts:60:7 › V7 §15 — /go/[slug] + cookie purama_promo › /go/midas?coupon=INVALIDE ignore le coupon invalide (pas de cookie)
+  -   60 [Desktop Chrome] › e2e/bloc-v7.spec.ts:76:7 › V7 §15 — API endpoints V7 (auth protection) › GET /api/referral/stats sans auth → 401
+  -   61 [Desktop Chrome] › e2e/bloc-v7.spec.ts:81:7 › V7 §15 — API endpoints V7 (auth protection) › POST /api/cross-promo/click sans auth → 401
+  -   62 [Desktop Chrome] › e2e/bloc-v7.spec.ts:88:7 › V7 §15 — API endpoints V7 (auth protection) › GET /api/cross-promo sans auth → 401
+  -   63 [Desktop Chrome] › e2e/bloc-v7.spec.ts:95:7 › V7 §15 — Dashboard 3 blocs (auth-protected) › /dashboard non authentifié → redirect /login
+  -   64 [Desktop Chrome] › e2e/bloc-v7.spec.ts:101:7 › V7 §15 — Dashboard 3 blocs (auth-protected) › /register?ref=midas charge 200 et mentionne le parrainage
+  -   65 [Desktop Chrome] › e2e/bloc-v7.spec.ts:111:7 › V7 §15 — /ecosystem affiche wording WELCOME50 › /ecosystem mentionne WELCOME50 ou prime et -50%
+  -   66 [Desktop Chrome] › e2e/bloc1.spec.ts:11:7 › 1. Settings signout button › Settings page has signout button with data-testid
+  -   67 [Desktop Chrome] › e2e/bloc1.spec.ts:21:7 › 1. Settings signout button › Signout infrastructure: cookies cleared → /login loads
+  -   68 [Desktop Chrome] › e2e/bloc1.spec.ts:38:7 › 2. Referral page › /dashboard/referral exists (auth-protected)
+  -   69 [Desktop Chrome] › e2e/bloc1.spec.ts:50:7 › 3. Navigation has Parrainage › Sidebar has Parrainage link
+  -   70 [Desktop Chrome] › e2e/bloc1.spec.ts:60:7 › 4. All pages still work › Public pages return 200
+  -   71 [Desktop Chrome] › e2e/bloc1.spec.ts:69:7 › 4. All pages still work › All landing page links resolve
+  -   72 [Desktop Chrome] › e2e/bloc1.spec.ts:87:7 › 4. All pages still work › Binance referral link is correct
+  -   73 [Desktop Chrome] › e2e/bloc2.spec.ts:13:7 › Wallet › /dashboard/wallet exists (auth-protected)
+  -   74 [Desktop Chrome] › e2e/bloc2.spec.ts:23:7 › Contest › /dashboard/contest exists (auth-protected)
+  -   75 [Desktop Chrome] › e2e/bloc2.spec.ts:33:7 › CRON API routes › /api/cron/contest-weekly returns 401 without auth
+  -   76 [Desktop Chrome] › e2e/bloc2.spec.ts:40:7 › CRON API routes › /api/cron/contest-monthly returns 401 without auth
+  -   77 [Desktop Chrome] › e2e/bloc2.spec.ts:48:7 › Navigation › All new dashboard pages are accessible
+  -   78 [Desktop Chrome] › e2e/bloc2.spec.ts:59:7 › Navigation › All public pages still work
+  -   79 [Desktop Chrome] › e2e/bloc2.spec.ts:68:7 › Navigation › All landing page links resolve (0 dead)
+  -   80 [Desktop Chrome] › e2e/bloc3.spec.ts:22:7 › Onboarding Wizard › Step 1: Bienvenue sur MIDAS
+  -   81 [Desktop Chrome] › e2e/bloc3.spec.ts:32:7 › Onboarding Wizard › Step 2: Binance referral link
+  -   82 [Desktop Chrome] › e2e/bloc3.spec.ts:45:7 › Onboarding Wizard › Step 3: API guide + red alert
+  -   83 [Desktop Chrome] › e2e/bloc3.spec.ts:59:7 › Onboarding Wizard › Step 4: API key inputs + AES-256
+  -   84 [Desktop Chrome] › e2e/bloc3.spec.ts:75:7 › Onboarding Wizard › Step 5: Risk profiles
+  -   85 [Desktop Chrome] › e2e/bloc3.spec.ts:95:7 › Onboarding Wizard › Step 6: MIDAS est pret
+  -   86 [Desktop Chrome] › e2e/bloc3.spec.ts:115:7 › Onboarding Wizard › API /api/keys/save returns 401 without auth
+  -   87 [Desktop Chrome] › e2e/bloc4.spec.ts:13:7 › Admin pages › Admin pages exist (auth-protected, not 404)
+  -   88 [Desktop Chrome] › e2e/bloc4.spec.ts:25:7 › Help guides › All 4 guide pages exist (auth-protected)
+  -   89 [Desktop Chrome] › e2e/bloc4.spec.ts:42:7 › FULL AUDIT — All pages and links › All public pages return 200
+  -   90 [Desktop Chrome] › e2e/bloc4.spec.ts:56:7 › FULL AUDIT — All pages and links › All dashboard pages are auth-protected (not 404)
+  -   91 [Desktop Chrome] › e2e/bloc4.spec.ts:72:7 › FULL AUDIT — All pages and links › Landing page: 0 dead links
+  -   92 [Desktop Chrome] › e2e/bloc4.spec.ts:91:7 › FULL AUDIT — All pages and links › Pricing page: 0 dead links
+  -   93 [Desktop Chrome] › e2e/bloc4.spec.ts:109:7 › FULL AUDIT — All pages and links › Login + Register: 0 dead links
+  -   94 [Desktop Chrome] › e2e/bloc4.spec.ts:132:7 › FULL AUDIT — All pages and links › Redirects work: /cgv /cgu /signup
+  -   95 [Desktop Chrome] › e2e/bloc4.spec.ts:145:7 › FULL AUDIT — All pages and links › API routes return proper status (not 404)
+  -   96 [Desktop Chrome] › e2e/bugfixes.spec.ts:13:7 › Bug fixes verification › Particles canvas only on landing page, not on other pages
+  -   97 [Desktop Chrome] › e2e/bugfixes.spec.ts:46:7 › Bug fixes verification › Language selector removed from settings (app is French only)
+  -   98 [Desktop Chrome] › e2e/bugfixes.spec.ts:62:7 › Bug fixes verification › Theme CSS variables exist for oled and light modes
+  -   99 [Desktop Chrome] › e2e/bugfixes.spec.ts:94:7 › Bug fixes verification › SignOut button exists with proper handler in UserMenu
+  -  100 [Desktop Chrome] › e2e/checkout-redirect.spec.ts:13:7 › Stripe Checkout redirection › Pro button on pricing page sends POST to /api/stripe/checkout for authenticated user
+  -  101 [Desktop Chrome] › e2e/checkout-redirect.spec.ts:25:7 › Stripe Checkout redirection › API returns valid Stripe checkout URL with correct price ID when authenticated
+  -  102 [Desktop Chrome] › e2e/checkout-redirect.spec.ts:37:7 › Stripe Checkout redirection › Pricing page Pro button is a clickable button (not just a link to /register) for unauthenticated user
+  -  103 [Desktop Chrome] › e2e/checkout-redirect.spec.ts:59:7 › Stripe Checkout redirection › Landing page Pro button works correctly
+  -  104 [Desktop Chrome] › e2e/checkout-redirect.spec.ts:77:7 › Stripe Checkout redirection › Ultra button exists and works
+  -  105 [Desktop Chrome] › e2e/checkout-redirect.spec.ts:88:7 › Stripe Checkout redirection › Free button links to /register
+  ✓  106 [Desktop Chrome] › e2e/commission-engine.spec.ts:37:7 › Commission Engine — V2 (legacy) › V2 L1 seul, first payment → first_month 50% (0ms)
+  ✓  107 [Desktop Chrome] › e2e/commission-engine.spec.ts:49:7 › Commission Engine — V2 (legacy) › V2 L1 seul, recurring → 10% (0ms)
+  ✓  108 [Desktop Chrome] › e2e/commission-engine.spec.ts:60:7 › Commission Engine — V2 (legacy) › V2 L1+L2 → first_month + level2 15% (0ms)
+  ✓  109 [Desktop Chrome] › e2e/commission-engine.spec.ts:71:7 › Commission Engine — V2 (legacy) › V2 : PAS de level3 même si chain.l3 existe (0ms)
+  ✓  110 [Desktop Chrome] › e2e/commission-engine.spec.ts:87:7 › Commission Engine — V3 (lifetime 3 niveaux) › V3 L1 seul, first payment → 50% lifetime (0ms)
+  ✓  111 [Desktop Chrome] › e2e/commission-engine.spec.ts:99:7 › Commission Engine — V3 (lifetime 3 niveaux) › V3 L1 recurring → 50% lifetime (pas dégressif comme v2) (0ms)
+  ✓  112 [Desktop Chrome] › e2e/commission-engine.spec.ts:109:7 › Commission Engine — V3 (lifetime 3 niveaux) › V3 chaîne complète L1+L2+L3 → 50% + 15% + 7% (0ms)
+  ✓  113 [Desktop Chrome] › e2e/commission-engine.spec.ts:125:7 › Commission Engine — V3 (lifetime 3 niveaux) › V3 L2 inactive → skip L2, L3 toujours crédité si actif (0ms)
+  ✓  114 [Desktop Chrome] › e2e/commission-engine.spec.ts:143:7 › Commission Engine — edge cases › paidAmountEur = 0 → aucune commission (0ms)
+  ✓  115 [Desktop Chrome] › e2e/commission-engine.spec.ts:152:7 › Commission Engine — edge cases › paidAmountEur négatif → aucune commission (0ms)
+  ✓  116 [Desktop Chrome] › e2e/commission-engine.spec.ts:161:7 › Commission Engine — edge cases › arrondi à 2 décimales (0ms)
+  ✓  117 [Desktop Chrome] › e2e/connect-withdraw.spec.ts:14:7 › /api/connect/withdraw — bloqué NIYAMA D1=C (403 avant route) › POST sans auth → 403 éducation-only (5ms)
+  ✓  118 [Desktop Chrome] › e2e/connect-withdraw.spec.ts:24:7 › /api/connect/withdraw — bloqué NIYAMA D1=C (403 avant route) › GET → 403 éducation-only (garde avant route) (2ms)
+  ✓  119 [Desktop Chrome] › e2e/connect-withdraw.spec.ts:29:7 › /api/connect/withdraw — bloqué NIYAMA D1=C (403 avant route) › PUT → 403 éducation-only (garde avant route) (2ms)
+  ✓  120 [Desktop Chrome] › e2e/connect-withdraw.spec.ts:34:7 › /api/connect/withdraw — bloqué NIYAMA D1=C (403 avant route) › DELETE → 403 éducation-only (garde avant route) (2ms)
+  ✓  121 [Desktop Chrome] › e2e/connect-withdraw.spec.ts:39:7 › /api/connect/withdraw — bloqué NIYAMA D1=C (403 avant route) › POST amount_eur négatif sans auth → 403 (garde NIYAMA avant Zod) (2ms)
+  ✓  122 [Desktop Chrome] › e2e/connect-withdraw.spec.ts:51:7 › /api/wallet/balance — auth + méthodes › GET sans auth → 401 + message FR (5ms)
+  ✓  123 [Desktop Chrome] › e2e/connect-withdraw.spec.ts:58:7 › /api/wallet/balance — auth + méthodes › POST → 405 (méthode non supportée) (2ms)
+  ✓  124 [Desktop Chrome] › e2e/connect-withdraw.spec.ts:65:7 › /compte/connect — hub neutralisé NIYAMA D1=C › GET /compte/connect anonyme → neutralisé, atterrit sur /login (next=/dashboard/help) (127ms)
+  ✓  125 [Desktop Chrome] › e2e/dashboard.spec.ts:4:7 › Dashboard › /dashboard redirects to /login when not authenticated (120ms)
+  ✓  126 [Desktop Chrome] › e2e/dashboard.spec.ts:10:7 › Dashboard › /dashboard/chat redirects to /login when not authenticated (117ms)
+  ✓  127 [Desktop Chrome] › e2e/dashboard.spec.ts:16:7 › Dashboard › /admin redirects to /login when not authenticated (122ms)
+  ✓  128 [Desktop Chrome] › e2e/dispatch-stripe-invoice.spec.ts:233:7 › dispatchCommissionsFromStripeInvoice — edge cases › skip si invoice sans user_id metadata (1ms)
+  ✓  129 [Desktop Chrome] › e2e/dispatch-stripe-invoice.spec.ts:246:7 › dispatchCommissionsFromStripeInvoice — edge cases › skip si amount_paid = 0 (trial / crédit) (0ms)
+  ✓  130 [Desktop Chrome] › e2e/dispatch-stripe-invoice.spec.ts:255:7 › dispatchCommissionsFromStripeInvoice — edge cases › skip si user sans partner_referral (0ms)
+  ✓  131 [Desktop Chrome] › e2e/dispatch-stripe-invoice.spec.ts:265:7 › dispatchCommissionsFromStripeInvoice — edge cases › idempotence : second appel même invoice_id → already_processed (0ms)
+  ✓  132 [Desktop Chrome] › e2e/dispatch-stripe-invoice.spec.ts:286:7 › dispatchCommissionsFromStripeInvoice — edge cases › first payment V3 L1 seul → 50% (1ms)
+[antifraud] detectCollusionClusters: lecture des signaux impossible, détection ignorée — unknown table identity_fingerprints
+  ✓  133 [Desktop Chrome] › e2e/dispatch-stripe-invoice.spec.ts:316:7 › dispatchCommissionsFromStripeInvoice — edge cases › recurring payment V3 chaîne L1+L2+L3 → 50% + 15% + 7% (1ms)
+  ✓  134 [Desktop Chrome] › e2e/dispatch-stripe-invoice.spec.ts:347:7 › dispatchCommissionsFromStripeInvoice — edge cases › partner inactif → skipped:partner_inactive (pas failed) (0ms)
+  -  135 [Desktop Chrome] › e2e/final-bugs.spec.ts:13:7 › Bug 1 — SignOut button uses window.location.href › SignOut button exists with correct data-testid
+  -  136 [Desktop Chrome] › e2e/final-bugs.spec.ts:24:7 › Bug 1 — SignOut button uses window.location.href › SignOut clears session — API confirms 401 without auth
+  -  137 [Desktop Chrome] › e2e/final-bugs.spec.ts:33:7 › Bug 1 — SignOut button uses window.location.href › UserMenu button navigates to /login via window.location.href
+  -  138 [Desktop Chrome] › e2e/final-bugs.spec.ts:46:7 › Bug 2 — /signup route › /signup redirects to /register (308)
+  -  139 [Desktop Chrome] › e2e/final-bugs.spec.ts:54:7 › Bug 2 — /signup route › /signup resolves to register page (follow redirect)
+  -  140 [Desktop Chrome] › e2e/final-bugs.spec.ts:67:7 › Bug 2 — /signup route › /signup is in middleware public routes — not redirected to /login
+  -  141 [Desktop Chrome] › e2e/final-bugs.spec.ts:77:7 › Bug 2 — /signup route › Login page "S'inscrire" link points to /register
+  -  142 [Desktop Chrome] › e2e/final-bugs.spec.ts:91:7 › All buttons audit › All public pages return 200
+  -  143 [Desktop Chrome] › e2e/final-bugs.spec.ts:103:7 › All buttons audit › All links on landing page resolve
+  -  144 [Desktop Chrome] › e2e/final-bugs.spec.ts:127:7 › All buttons audit › All links on /login and /register resolve
+  -  145 [Desktop Chrome] › e2e/full-audit.spec.ts:8:7 › FULL MIDAS AUDIT — Every button, every page › Landing — every interactive element
+  -  146 [Desktop Chrome] › e2e/full-audit.spec.ts:85:7 › FULL MIDAS AUDIT — Every button, every page › Login page — every element
+  -  147 [Desktop Chrome] › e2e/full-audit.spec.ts:121:7 › FULL MIDAS AUDIT — Every button, every page › Register page — every element
+  -  148 [Desktop Chrome] › e2e/full-audit.spec.ts:139:7 › FULL MIDAS AUDIT — Every button, every page › Pricing page — Stripe CTAs
+  -  149 [Desktop Chrome] › e2e/full-audit.spec.ts:166:7 › FULL MIDAS AUDIT — Every button, every page › Dashboard — header buttons audit
+  -  150 [Desktop Chrome] › e2e/full-audit.spec.ts:194:7 › FULL MIDAS AUDIT — Every button, every page › Static pages — no errors
+  -  151 [Desktop Chrome] › e2e/full-audit.spec.ts:216:7 › FULL MIDAS AUDIT — Every button, every page › Encoding check — no \u escapes in rendered text
+  -  152 [Desktop Chrome] › e2e/full-audit.spec.ts:234:7 › FULL MIDAS AUDIT — Every button, every page › Footer links — all resolve
+  ✓  153 [Desktop Chrome] › e2e/full-final-audit.spec.ts:9:9 › Public pages load correctly › Landing (/) loads with HTTP 200 (86ms)
+  ✓  154 [Desktop Chrome] › e2e/full-final-audit.spec.ts:9:9 › Public pages load correctly › Login (/login) loads with HTTP 200 (99ms)
+  ✓  155 [Desktop Chrome] › e2e/full-final-audit.spec.ts:9:9 › Public pages load correctly › Register (/register) loads with HTTP 200 (110ms)
+  ✓  156 [Desktop Chrome] › e2e/full-final-audit.spec.ts:9:9 › Public pages load correctly › Pricing (/pricing) loads with HTTP 200 (78ms)
+  ✓  157 [Desktop Chrome] › e2e/full-final-audit.spec.ts:9:9 › Public pages load correctly › Status (/status) loads with HTTP 200 (85ms)
+  ✓  158 [Desktop Chrome] › e2e/full-final-audit.spec.ts:9:9 › Public pages load correctly › Changelog (/changelog) loads with HTTP 200 (83ms)
+  ✓  159 [Desktop Chrome] › e2e/full-final-audit.spec.ts:9:9 › Public pages load correctly › Offline (/offline) loads with HTTP 200 (80ms)
+  ✓  160 [Desktop Chrome] › e2e/full-final-audit.spec.ts:9:9 › Public pages load correctly › Onboarding (/onboarding) loads with HTTP 200 (99ms)
+  ✓  161 [Desktop Chrome] › e2e/full-final-audit.spec.ts:9:9 › Public pages load correctly › Forgot Password (/forgot-password) loads with HTTP 200 (82ms)
+  ✓  162 [Desktop Chrome] › e2e/full-final-audit.spec.ts:9:9 › Public pages load correctly › Mentions Legales (/legal/mentions) loads with HTTP 200 (87ms)
+  ✓  163 [Desktop Chrome] › e2e/full-final-audit.spec.ts:9:9 › Public pages load correctly › Politique Confidentialite (/legal/privacy) loads with HTTP 200 (93ms)
+  ✓  164 [Desktop Chrome] › e2e/full-final-audit.spec.ts:9:9 › Public pages load correctly › CGU (/legal/cgu) loads with HTTP 200 (95ms)
+  ✓  165 [Desktop Chrome] › e2e/full-final-audit.spec.ts:9:9 › Public pages load correctly › CGV (/legal/cgv) loads with HTTP 200 (91ms)
+  ✓  166 [Desktop Chrome] › e2e/full-final-audit.spec.ts:9:9 › Public pages load correctly › Cookies (/legal/cookies) loads with HTTP 200 (99ms)
+  ✓  167 [Desktop Chrome] › e2e/full-final-audit.spec.ts:9:9 › Public pages load correctly › Disclaimer (/legal/disclaimer) loads with HTTP 200 (84ms)
+  ✓  168 [Desktop Chrome] › e2e/full-final-audit.spec.ts:26:7 › Auth protection › dashboard redirects to /login without session (120ms)
+  ✓  169 [Desktop Chrome] › e2e/full-final-audit.spec.ts:32:7 › Auth protection › admin redirects to /login without session (122ms)
+  ✓  170 [Desktop Chrome] › e2e/full-final-audit.spec.ts:38:7 › Auth protection › dashboard/chat redirects to /login without session (122ms)
+  ✓  171 [Desktop Chrome] › e2e/full-final-audit.spec.ts:44:7 › Auth protection › dashboard/wallet redirects to /login without session (122ms)
+  ✓  172 [Desktop Chrome] › e2e/full-final-audit.spec.ts:50:7 › Auth protection › dashboard/settings redirects to /login without session (122ms)
+  ✓  173 [Desktop Chrome] › e2e/full-final-audit.spec.ts:61:7 › Login page elements › all login elements are present (155ms)
+  ✓  174 [Desktop Chrome] › e2e/full-final-audit.spec.ts:75:7 › Login page elements › register link navigates to /register (1.0s)
+  ✓  175 [Desktop Chrome] › e2e/full-final-audit.spec.ts:83:7 › Login page elements › forgot password link navigates correctly (990ms)
+  ✓  176 [Desktop Chrome] › e2e/full-final-audit.spec.ts:91:7 › Login page elements › Google button triggers OAuth flow (10.4s)
+  ✓  177 [Desktop Chrome] › e2e/full-final-audit.spec.ts:112:7 › Register page elements › register form has all fields (164ms)
+  ✓  178 [Desktop Chrome] › e2e/full-final-audit.spec.ts:123:7 › Register page elements › login link navigates back to /login (995ms)
+  ✓  179 [Desktop Chrome] › e2e/full-final-audit.spec.ts:136:7 › Pricing page › displays plan cards with prices (126ms)
+  ✓  180 [Desktop Chrome] › e2e/full-final-audit.spec.ts:152:7 › Pricing page › Pricing NIYAMA : aucun CTA d’achat, lien retour accueil présent (121ms)
+  ✓  181 [Desktop Chrome] › e2e/full-final-audit.spec.ts:178:9 › Legal pages have content › /legal/mentions has real content (>=500 chars, contains "purama") (109ms)
+  ✓  182 [Desktop Chrome] › e2e/full-final-audit.spec.ts:178:9 › Legal pages have content › /legal/privacy has real content (>=500 chars, contains "confidentialit") (108ms)
+  ✓  183 [Desktop Chrome] › e2e/full-final-audit.spec.ts:178:9 › Legal pages have content › /legal/cgu has real content (>=500 chars, contains "utilisat") (114ms)
+  ✓  184 [Desktop Chrome] › e2e/full-final-audit.spec.ts:178:9 › Legal pages have content › /legal/cgv has real content (>=300 chars, contains "vente") (104ms)
+  ✓  185 [Desktop Chrome] › e2e/full-final-audit.spec.ts:178:9 › Legal pages have content › /legal/cookies has real content (>=300 chars, contains "cookie") (120ms)
+  ✓  186 [Desktop Chrome] › e2e/full-final-audit.spec.ts:178:9 › Legal pages have content › /legal/disclaimer has real content (>=200 chars, contains "risque") (107ms)
+  ✓  187 [Desktop Chrome] › e2e/full-final-audit.spec.ts:191:7 › Landing page › has hero section with CTA (138ms)
+  ✓  188 [Desktop Chrome] › e2e/full-final-audit.spec.ts:200:7 › Landing page › footer has legal links (629ms)
+  ✓  189 [Desktop Chrome] › e2e/full-final-audit.spec.ts:223:7 › Landing page › pricing section has plans (631ms)
+  ✘  190 [Desktop Chrome] › e2e/full-final-audit.spec.ts:241:7 › API routes › /api/status returns JSON with status:ok (8ms)
+  ✓  191 [Desktop Chrome] › e2e/full-final-audit.spec.ts:249:7 › API routes › /api/chat requires auth (401) (13ms)
+  ✓  192 [Desktop Chrome] › e2e/full-final-audit.spec.ts:256:7 › API routes › /api/admin/stats requires auth (401) (5ms)
+  ✓  193 [Desktop Chrome] › e2e/full-final-audit.spec.ts:261:7 › API routes › /api/wallet requires auth (401) (4ms)
+  ✓  194 [Desktop Chrome] › e2e/full-final-audit.spec.ts:266:7 › API routes › /api/stripe/checkout bloqué NIYAMA D2=A (403 éducation-only) (5ms)
+  ✓  195 [Desktop Chrome] › e2e/full-final-audit.spec.ts:273:7 › API routes › /api/keys/save n’existe plus (404 — suppression NIYAMA, aucune clé exchange collectée) (7ms)
+  ✘  196 [Desktop Chrome] › e2e/full-final-audit.spec.ts:280:7 › API routes › /api/market/prices returns data (4ms)
+  ✓  197 [Desktop Chrome] › e2e/full-final-audit.spec.ts:293:7 › Mobile responsive (375px) › landing page renders on mobile (131ms)
+  ✓  198 [Desktop Chrome] › e2e/full-final-audit.spec.ts:300:7 › Mobile responsive (375px) › login page renders on mobile (146ms)
+  ✓  199 [Desktop Chrome] › e2e/full-final-audit.spec.ts:308:7 › Mobile responsive (375px) › pricing page renders on mobile (135ms)
+  ✓  200 [Desktop Chrome] › e2e/full-final-audit.spec.ts:315:7 › Mobile responsive (375px) › legal pages render on mobile (108ms)
+  ✓  201 [Desktop Chrome] › e2e/full-final-audit.spec.ts:329:9 › SEO meta tags › / has meta title and description (118ms)
+  ✓  202 [Desktop Chrome] › e2e/full-final-audit.spec.ts:329:9 › SEO meta tags › /pricing has meta title and description (109ms)
+  ✓  203 [Desktop Chrome] › e2e/full-final-audit.spec.ts:329:9 › SEO meta tags › /login has meta title and description (126ms)
+  ✓  204 [Desktop Chrome] › e2e/full-final-audit.spec.ts:329:9 › SEO meta tags › /legal/mentions has meta title and description (112ms)
+  ✓  205 [Desktop Chrome] › e2e/full-final-audit.spec.ts:329:9 › SEO meta tags › /legal/privacy has meta title and description (115ms)
+  ✓  206 [Desktop Chrome] › e2e/full-final-audit.spec.ts:348:7 › Cookie banner › cookie banner appears on first visit (1.4s)
+  ✓  207 [Desktop Chrome] › e2e/full-final-audit.spec.ts:354:7 › Cookie banner › cookie banner can be accepted (2.7s)
+  ✓  208 [Desktop Chrome] › e2e/full-final-audit.spec.ts:369:7 › Sitemap › sitemap.xml exists (8ms)
+  ✓  209 [Desktop Chrome] › e2e/karma-split-dispatch.spec.ts:118:7 › dispatchKarmaSplit — skips sans appel RPC › skip no_invoice_id si invoice.id=null (0ms)
+  ✓  210 [Desktop Chrome] › e2e/karma-split-dispatch.spec.ts:129:7 › dispatchKarmaSplit — skips sans appel RPC › skip no_invoice_id si invoice.id="" (0ms)
+  ✓  211 [Desktop Chrome] › e2e/karma-split-dispatch.spec.ts:139:7 › dispatchKarmaSplit — skips sans appel RPC › skip zero_amount si amount_paid=0 (écrit quand même un log audit) (1ms)
+  ✓  212 [Desktop Chrome] › e2e/karma-split-dispatch.spec.ts:153:7 › dispatchKarmaSplit — skips sans appel RPC › skip zero_amount si amount_paid=undefined (0ms)
+  ✓  213 [Desktop Chrome] › e2e/karma-split-dispatch.spec.ts:164:7 › dispatchKarmaSplit — nominal (RPC appelée) › abo 9,99 € → status=ok, breakdown correct, RPC args corrects (1ms)
+  ✓  214 [Desktop Chrome] › e2e/karma-split-dispatch.spec.ts:202:7 › dispatchKarmaSplit — nominal (RPC appelée) › abo 39 € → split 19,50 / 0,00 / 11,70 / 7,80 (1ms)
+  ✓  215 [Desktop Chrome] › e2e/karma-split-dispatch.spec.ts:217:7 › dispatchKarmaSplit — nominal (RPC appelée) › user_id null si aucune metadata présente (0ms)
+  ✓  216 [Desktop Chrome] › e2e/karma-split-dispatch.spec.ts:226:7 › dispatchKarmaSplit — idempotence › RPC retourne already_processed=true → status=skipped (0ms)
+  ✓  217 [Desktop Chrome] › e2e/karma-split-dispatch.spec.ts:248:7 › dispatchKarmaSplit — erreurs › RPC renvoie error → status=failed + log failed écrit (1ms)
+  ✓  218 [Desktop Chrome] › e2e/karma-split-dispatch.spec.ts:271:7 › dispatchKarmaSplit — extractUserId fallbacks › prend user_id depuis subscription_details.metadata en priorité (0ms)
+  ✓  219 [Desktop Chrome] › e2e/karma-split.spec.ts:13:7 › computeKarmaSplit — cas nominaux › abo 9,99 € → 5,00 / 0,00 / 3,00 / 1,99 (SASU absorbe le reliquat) (1ms)
+  ✓  220 [Desktop Chrome] › e2e/karma-split.spec.ts:26:7 › computeKarmaSplit — cas nominaux › abo 39 € (plan pro) → 19,50 / 0,00 / 11,70 / 7,80 (1ms)
+  ✓  221 [Desktop Chrome] › e2e/karma-split.spec.ts:35:7 › computeKarmaSplit — cas nominaux › abo 79 € (plan expert) → 39,50 / 0,00 / 23,70 / 15,80 (0ms)
+  ✓  222 [Desktop Chrome] › e2e/karma-split.spec.ts:44:7 › computeKarmaSplit — cas nominaux › abo annuel 390 € → 195 / 0 / 117 / 78 (0ms)
+  ✓  223 [Desktop Chrome] › e2e/karma-split.spec.ts:55:7 › computeKarmaSplit — bornes › 0 cent → tous à zéro (0ms)
+  ✓  224 [Desktop Chrome] › e2e/karma-split.spec.ts:64:7 › computeKarmaSplit — bornes › 1 cent → 1 cent entier va au reward (arrondi absorbé) (0ms)
+  ✓  225 [Desktop Chrome] › e2e/karma-split.spec.ts:74:7 › computeKarmaSplit — bornes › 100 cents (1 €) → 0,50 / 0,00 / 0,30 / 0,20 (0ms)
+  ✓  226 [Desktop Chrome] › e2e/karma-split.spec.ts:83:7 › computeKarmaSplit — bornes › montant très élevé 100 000 € → split correct (0ms)
+  ✓  227 [Desktop Chrome] › e2e/karma-split.spec.ts:94:7 › computeKarmaSplit — invariants › invariant somme=total_eur pour 1000 montants aléatoires (241ms)
+  ✓  228 [Desktop Chrome] › e2e/karma-split.spec.ts:115:7 › computeKarmaSplit — invariants › ratios individuels dans [pct-0,01€, pct+0,01€] (borne arrondi) (0ms)
+  ✓  229 [Desktop Chrome] › e2e/karma-split.spec.ts:126:7 › computeKarmaSplit — invariants › KARMA_SPLIT_RATES somme à 1.00 pile (0ms)
+  ✓  230 [Desktop Chrome] › e2e/karma-split.spec.ts:137:7 › computeKarmaSplit — entrées invalides › montant négatif → throw (1ms)
+  ✓  231 [Desktop Chrome] › e2e/karma-split.spec.ts:142:7 › computeKarmaSplit — entrées invalides › NaN → throw (0ms)
+  ✓  232 [Desktop Chrome] › e2e/karma-split.spec.ts:146:7 › computeKarmaSplit — entrées invalides › Infinity → throw (0ms)
+  ✓  233 [Desktop Chrome] › e2e/karma-split.spec.ts:151:7 › computeKarmaSplit — entrées invalides › montant non-entier 999.7 → arrondi à 1000 avant split (0ms)
+  ✓  234 [Desktop Chrome] › e2e/landing.spec.ts:13:7 › Landing page (NIYAMA D2=A) › H1 annonce éducation sans ordre réel (116ms)
+  ✓  235 [Desktop Chrome] › e2e/landing.spec.ts:19:7 › Landing page (NIYAMA D2=A) › page has correct meta title (104ms)
+  ✓  236 [Desktop Chrome] › e2e/landing.spec.ts:24:7 › Landing page (NIYAMA D2=A) › badge Information générale · Éducation visible (105ms)
+  ✓  237 [Desktop Chrome] › e2e/landing.spec.ts:28:7 › Landing page (NIYAMA D2=A) › mention aucune clé API collectée (113ms)
+  ✓  238 [Desktop Chrome] › e2e/landing.spec.ts:32:7 › Landing page (NIYAMA D2=A) › 2 cartes : Apprentissage général + Limites explicites (113ms)
+  ✓  239 [Desktop Chrome] › e2e/landing.spec.ts:37:7 › Landing page (NIYAMA D2=A) › CTA register + lien disclaimer existent (113ms)
+  ✓  240 [Desktop Chrome] › e2e/landing.spec.ts:42:7 › Landing page (NIYAMA D2=A) › footer légal : CGU, CGV, Confidentialité, Mentions légales (113ms)
+  ✓  241 [Desktop Chrome] › e2e/landing.spec.ts:48:7 › Landing page (NIYAMA D2=A) › responsive: mobile 375px affiche le H1 sans overflow (125ms)
+  ✓  242 [Desktop Chrome] › e2e/landing.spec.ts:58:7 › Landing page (NIYAMA D2=A) › responsive: desktop 1440px sans sidebar (137ms)
+  ✓  243 [Desktop Chrome] › e2e/landing.spec.ts:65:7 › Landing page (NIYAMA D2=A) › page scrolls to bottom without error (410ms)
+  -  244 [Desktop Chrome] › e2e/legal-complete.spec.ts:14:7 › Legal compliance complete › French slug URLs redirect to /legal/* and return 200
+  -  245 [Desktop Chrome] › e2e/legal-complete.spec.ts:30:7 › Legal compliance complete › All /legal/* pages return 200
+  -  246 [Desktop Chrome] › e2e/legal-complete.spec.ts:39:7 › Legal compliance complete › Mentions legales has all required info
+  -  247 [Desktop Chrome] › e2e/legal-complete.spec.ts:49:7 › Legal compliance complete › Privacy has RGPD, DPO, rights, and transfers
+  -  248 [Desktop Chrome] › e2e/legal-complete.spec.ts:59:7 › Legal compliance complete › CGV has prices, retractation 14 days, Stripe
+  -  249 [Desktop Chrome] › e2e/legal-complete.spec.ts:69:7 › Legal compliance complete › CGU has PURAMA SASU and responsibilities
+  -  250 [Desktop Chrome] › e2e/legal-complete.spec.ts:77:7 › Legal compliance complete › Cookie banner appears with Accept/Refuse/Customize
+  -  251 [Desktop Chrome] › e2e/legal-complete.spec.ts:91:7 › Legal compliance complete › Footer on landing has all legal links
+  -  252 [Desktop Chrome] › e2e/legal-complete.spec.ts:119:7 › Legal compliance complete › Footer on /pricing has legal links
+  -  253 [Desktop Chrome] › e2e/legal-compliance.spec.ts:13:7 › Legal compliance › All legal pages return 200 and have correct content
+  -  254 [Desktop Chrome] › e2e/legal-compliance.spec.ts:32:7 › Legal compliance › Cookie banner appears on first visit
+  -  255 [Desktop Chrome] › e2e/legal-compliance.spec.ts:61:7 › Legal compliance › Cookie banner disappears after accepting
+  -  256 [Desktop Chrome] › e2e/legal-compliance.spec.ts:75:7 › Legal compliance › Registration form has CGU, CGV and Privacy links
+  -  257 [Desktop Chrome] › e2e/legal-compliance.spec.ts:94:7 › Legal compliance › Footer has all 6 legal links
+  -  258 [Desktop Chrome] › e2e/legal-compliance.spec.ts:108:7 › Legal compliance › Mentions legales has PURAMA SASU details
+LOCAL_PERFORMANCE {"project":"Desktop Chrome","samples":[{"run":0,"visibleContentMs":49,"domContentLoadedMs":15,"ttfbMs":5,"transferBytes":11482,"overflowPx":0},{"run":1,"visibleContentMs":24,"domContentLoadedMs":13,"ttfbMs":4,"transferBytes":34661,"overflowPx":0},{"run":2,"visibleContentMs":26,"domContentLoadedMs":9,"ttfbMs":6,"transferBytes":34661,"overflowPx":0}]}
+  ✓  259 [Desktop Chrome] › e2e/local-performance.spec.ts:5:5 › local NIYAMA landing: navigation and visible-content performance (162ms)
+  ✓  260 [Desktop Chrome] › e2e/m4-dashboard-parcours.spec.ts:26:7 › M4 — Onboarding → compte simulé → dashboard (contrat auth) › onboarding est public et affiche le CTA d'activation (111ms)
+  ✓  261 [Desktop Chrome] › e2e/m4-dashboard-parcours.spec.ts:37:9 › M4 — Onboarding → compte simulé → dashboard (contrat auth) › /dashboard/markets redirige vers /login?next=... quand non-authentifié (131ms)
+  ✓  262 [Desktop Chrome] › e2e/m4-dashboard-parcours.spec.ts:37:9 › M4 — Onboarding → compte simulé → dashboard (contrat auth) › /dashboard/backtesting redirige vers /login?next=... quand non-authentifié (130ms)
+  ✓  263 [Desktop Chrome] › e2e/m4-dashboard-parcours.spec.ts:37:9 › M4 — Onboarding → compte simulé → dashboard (contrat auth) › /dashboard/paper redirige vers /login?next=... quand non-authentifié (130ms)
+  ✓  264 [Desktop Chrome] › e2e/m4-dashboard-parcours.spec.ts:37:9 › M4 — Onboarding → compte simulé → dashboard (contrat auth) › /dashboard/settings redirige vers /login?next=... quand non-authentifié (122ms)
+  ✓  265 [Desktop Chrome] › e2e/m4-dashboard-parcours.spec.ts:43:7 › M4 — Onboarding → compte simulé → dashboard (contrat auth) › settings/exchanges est neutralisé (NIYAMA) vers /dashboard/help, qui redemande l'auth (130ms)
+  ✓  266 [Desktop Chrome] › e2e/m4-dashboard-parcours.spec.ts:53:7 › M4 — API paper trading (ouverture/clôture) : contrat auth + méthodes › GET /api/paper/trades sans auth → 401 (6ms)
+  ✓  267 [Desktop Chrome] › e2e/m4-dashboard-parcours.spec.ts:58:7 › M4 — API paper trading (ouverture/clôture) : contrat auth + méthodes › POST /api/paper/trades sans auth → 401 (avant toute validation Zod) (3ms)
+  ✓  268 [Desktop Chrome] › e2e/m4-dashboard-parcours.spec.ts:67:7 › M4 — API paper trading (ouverture/clôture) : contrat auth + méthodes › POST /api/paper/trades avec body invalide sans auth → reste 401 (auth avant Zod) (3ms)
+  ✓  269 [Desktop Chrome] › e2e/m4-dashboard-parcours.spec.ts:74:7 › M4 — API paper trading (ouverture/clôture) : contrat auth + méthodes › POST /api/paper/trades/:id/close sans auth → 401 (4ms)
+  ✓  270 [Desktop Chrome] › e2e/m4-dashboard-parcours.spec.ts:79:7 › M4 — API paper trading (ouverture/clôture) : contrat auth + méthodes › GET /api/paper/trades/:id/close (méthode non supportée) → 405 (2ms)
+  ✓  271 [Desktop Chrome] › e2e/m4-dashboard-parcours.spec.ts:86:7 › M4 — API backtesting : contrat auth › POST /api/backtest/run sans auth → 401 (4ms)
+  ✘  272 [Desktop Chrome] › e2e/m4-dashboard-parcours.spec.ts:100:7 › M4 — API données marché (publiques, pédagogiques — providers réels gratuits sans clé) › GET /api/market/prices → 200 avec objet prices (3ms)
+  ✓  273 [Desktop Chrome] › e2e/m4-dashboard-parcours.spec.ts:112:7 › M4 — API données marché (publiques, pédagogiques — providers réels gratuits sans clé) › GET /api/market/pairs → 200 avec paires Binance statiques (12ms)
+  ✓  274 [Desktop Chrome] › e2e/m4-dashboard-parcours.spec.ts:119:7 › M4 — API données marché (publiques, pédagogiques — providers réels gratuits sans clé) › GET /api/market/candles sans paramètre pair → 400 (4ms)
+  ✓  275 [Desktop Chrome] › e2e/m4-dashboard-parcours.spec.ts:124:7 › M4 — API données marché (publiques, pédagogiques — providers réels gratuits sans clé) › GET /api/market/candles avec paire valide → 200 ou 503 (jamais de donnée inventée) (3ms)
+  ✓  276 [Desktop Chrome] › e2e/p4-p5.spec.ts:4:7 › P4 — Admin Pages › /admin redirects to /login when not authenticated (129ms)
+  ✓  277 [Desktop Chrome] › e2e/p4-p5.spec.ts:10:7 › P4 — Admin Pages › /admin/monitoring redirects to /login (120ms)
+  ✓  278 [Desktop Chrome] › e2e/p4-p5.spec.ts:16:7 › P4 — Admin Pages › /admin/financement redirects to /login (123ms)
+  ✓  279 [Desktop Chrome] › e2e/p4-p5.spec.ts:24:7 › P4 — Contact Page › /contact loads and shows form (135ms)
+  ✓  280 [Desktop Chrome] › e2e/p4-p5.spec.ts:31:7 › P4 — Contact Page › /contact form has required fields (122ms)
+  ✓  281 [Desktop Chrome] › e2e/p4-p5.spec.ts:36:7 › P4 — Contact Page › /contact responsive at 375px (107ms)
+  ✓  282 [Desktop Chrome] › e2e/p4-p5.spec.ts:45:7 › P4 — FAQ Page › /dashboard/help/faq redirects to /login (119ms)
+[WebServer] [rate-limit] Upstash indisponible, requête autorisée — External fetch disabled for local proof
+  ✓  283 [Desktop Chrome] › e2e/p4-p5.spec.ts:53:7 › P4 — API Routes › POST /api/contact with valid data returns success (4.3s)
+[WebServer] [rate-limit] Upstash indisponible, requête autorisée — External fetch disabled for local proof
+  ✓  284 [Desktop Chrome] › e2e/p4-p5.spec.ts:70:7 › P4 — API Routes › POST /api/contact with invalid data returns 400 (4.3s)
+  ✓  285 [Desktop Chrome] › e2e/p4-p5.spec.ts:81:7 › P4 — API Routes › GET /api/faq returns articles (7.0s)
+  ✓  286 [Desktop Chrome] › e2e/p4-p5.spec.ts:90:7 › P4 — API Routes › GET /api/admin/monitoring without auth returns error (12ms)
+  ✓  287 [Desktop Chrome] › e2e/p4-p5.spec.ts:99:7 › P4 — API Routes › GET /api/admin/financement without auth returns error (10ms)
+  ✓  288 [Desktop Chrome] › e2e/p4-p5.spec.ts:110:7 › P5 — Design & Animations › Landing page has cursor glow wrapper (443ms)
+  ✓  289 [Desktop Chrome] › e2e/p4-p5.spec.ts:115:7 › P5 — Design & Animations › Landing page all sections render (1.3s)
+  ✓  290 [Desktop Chrome] › e2e/p4-p5.spec.ts:129:7 › P5 — Design & Animations › No horizontal overflow on landing at 375px (589ms)
+  ✓  291 [Desktop Chrome] › e2e/p4-p5.spec.ts:137:7 › P5 — Design & Animations › No horizontal overflow on landing at 1920px (111ms)
+  ✓  292 [Desktop Chrome] › e2e/p4-p5.spec.ts:146:7 › P5 — i18n › Landing has lang attribute (112ms)
+  -  293 [Desktop Chrome] › e2e/particles-everywhere.spec.ts:10:5 › Landing has particles (variant=landing)
+  -  294 [Desktop Chrome] › e2e/particles-everywhere.spec.ts:20:5 › Dashboard has particles (variant=dashboard)
+  -  295 [Desktop Chrome] › e2e/particles-everywhere.spec.ts:39:5 › Landing page still loads under 2s with particles
+  -  296 [Desktop Chrome] › e2e/particles-everywhere.spec.ts:57:5 › No particles leak to non-particle pages
+  -  297 [Desktop Chrome] › e2e/particles.spec.ts:8:5 › Particles canvas renders on landing page
+  -  298 [Desktop Chrome] › e2e/perf.spec.ts:12:5 › Landing page loads under 2 seconds
+  -  299 [Desktop Chrome] › e2e/perf.spec.ts:44:5 › Particles: 30 on desktop, links disabled on mobile
+  -  300 [Desktop Chrome] › e2e/phase14.spec.ts:14:7 › Phase 14 — New Pages & APIs › GET /ecosystem → 200
+  -  301 [Desktop Chrome] › e2e/phase14.spec.ts:19:7 › Phase 14 — New Pages & APIs › GET /how-it-works → 200
+  -  302 [Desktop Chrome] › e2e/phase14.spec.ts:25:7 › Phase 14 — New Pages & APIs › GET /dashboard/challenges → auth redirect
+  -  303 [Desktop Chrome] › e2e/phase14.spec.ts:30:7 › Phase 14 — New Pages & APIs › GET /dashboard/share → auth redirect
+  -  304 [Desktop Chrome] › e2e/phase14.spec.ts:35:7 › Phase 14 — New Pages & APIs › GET /dashboard/gratitude → auth redirect
+  -  305 [Desktop Chrome] › e2e/phase14.spec.ts:40:7 › Phase 14 — New Pages & APIs › GET /dashboard/breathing → auth redirect
+  -  306 [Desktop Chrome] › e2e/phase14.spec.ts:45:7 › Phase 14 — New Pages & APIs › GET /dashboard/buddies → auth redirect
+  -  307 [Desktop Chrome] › e2e/phase14.spec.ts:50:7 › Phase 14 — New Pages & APIs › GET /dashboard/stories → auth redirect
+  -  308 [Desktop Chrome] › e2e/phase14.spec.ts:55:7 › Phase 14 — New Pages & APIs › GET /dashboard/kyc → auth redirect
+  -  309 [Desktop Chrome] › e2e/phase14.spec.ts:60:7 › Phase 14 — New Pages & APIs › GET /dashboard/copy-trading → auth redirect
+  -  310 [Desktop Chrome] › e2e/phase14.spec.ts:66:7 › Phase 14 — New Pages & APIs › GET /api/gratitude → 401
+  -  311 [Desktop Chrome] › e2e/phase14.spec.ts:71:7 › Phase 14 — New Pages & APIs › GET /api/breathing → 401
+  -  312 [Desktop Chrome] › e2e/phase14.spec.ts:76:7 › Phase 14 — New Pages & APIs › GET /api/community/buddy → 401
+  -  313 [Desktop Chrome] › e2e/phase14.spec.ts:81:7 › Phase 14 — New Pages & APIs › GET /api/golden-hour → 401
+  -  314 [Desktop Chrome] › e2e/phase14.spec.ts:86:7 › Phase 14 — New Pages & APIs › GET /api/mentorship → 401
+  -  315 [Desktop Chrome] › e2e/phase14.spec.ts:91:7 › Phase 14 — New Pages & APIs › GET /api/community-goals → 401
+  -  316 [Desktop Chrome] › e2e/phase14.spec.ts:96:7 › Phase 14 — New Pages & APIs › GET /api/review-prompt → 401
+  -  317 [Desktop Chrome] › e2e/phase14.spec.ts:101:7 › Phase 14 — New Pages & APIs › GET /api/collaborative-missions → 401
+  -  318 [Desktop Chrome] › e2e/phase14.spec.ts:106:7 › Phase 14 — New Pages & APIs › GET /api/ceremonies → 401
+  -  319 [Desktop Chrome] › e2e/phase14.spec.ts:111:7 › Phase 14 — New Pages & APIs › GET /api/kyc → 401
+  -  320 [Desktop Chrome] › e2e/phase14.spec.ts:116:7 › Phase 14 — New Pages & APIs › GET /api/copy-trading → 401
+  -  321 [Desktop Chrome] › e2e/phase14.spec.ts:121:7 › Phase 14 — New Pages & APIs › GET /api/earn/positions → 401
+  -  322 [Desktop Chrome] › e2e/phase14.spec.ts:127:7 › Phase 14 — New Pages & APIs › POST /api/gratitude → 401
+  -  323 [Desktop Chrome] › e2e/phase14.spec.ts:132:7 › Phase 14 — New Pages & APIs › POST /api/breathing → 401
+  -  324 [Desktop Chrome] › e2e/phase14.spec.ts:137:7 › Phase 14 — New Pages & APIs › POST /api/review-prompt → 401
+  -  325 [Desktop Chrome] › e2e/phase14.spec.ts:143:7 › Phase 14 — New Pages & APIs › Ecosystem page has app grid
+  -  326 [Desktop Chrome] › e2e/phase14.spec.ts:150:7 › Phase 14 — New Pages & APIs › How it works page has steps
+  -  327 [Desktop Chrome] › e2e/phase14.spec.ts:158:7 › Phase 14 — New Pages & APIs › Ecosystem responsive 375px
+  -  328 [Desktop Chrome] › e2e/phase14.spec.ts:169:7 › Phase 14 — New Pages & APIs › How it works responsive 375px
+  ✓  329 [Desktop Chrome] › e2e/pwa.spec.ts:4:7 › PWA › manifest.json is accessible and has correct name (112ms)
+  ✓  330 [Desktop Chrome] › e2e/pwa.spec.ts:11:7 › PWA › page has viewport meta tag (105ms)
+  ✓  331 [Desktop Chrome] › e2e/pwa.spec.ts:17:7 › PWA › page has theme-color meta tag (113ms)
+  ✓  332 [Desktop Chrome] › e2e/security.spec.ts:4:7 › Security › XSS in search params is escaped (2.1s)
+  ✓  333 [Desktop Chrome] › e2e/security.spec.ts:18:7 › Security › SQL injection in query params does not cause 500 (101ms)
+  ✓  334 [Desktop Chrome] › e2e/security.spec.ts:24:7 › Security › security headers are present (105ms)
+  ✓  335 [Desktop Chrome] › e2e/security.spec.ts:40:7 › Security › API endpoints reject malformed JSON gracefully (3ms)
+  -  336 [Desktop Chrome] › e2e/signout-critical.spec.ts:14:7 › Critical: SignOut button flow › 1. Verify signout button HTML is in the deployed build
+  -  337 [Desktop Chrome] › e2e/signout-critical.spec.ts:25:7 › Critical: SignOut button flow › 2. Verify handleLogout function exists in deployed JS bundle
+  -  338 [Desktop Chrome] › e2e/signout-critical.spec.ts:40:7 › Critical: SignOut button flow › 3. Simulate the exact handleLogout function behavior
+  -  339 [Desktop Chrome] › e2e/signout-critical.spec.ts:81:7 › Critical: SignOut button flow › 4. Verify the signout button onClick does NOT call setOpen(false) first
+  -  340 [Desktop Chrome] › e2e/signout-critical.spec.ts:95:7 › Critical: SignOut button flow › 5. Full auth flow: /login → API 401 confirms no session
+  -  341 [Desktop Chrome] › e2e/signout-critical.spec.ts:107:7 › Critical: SignOut button flow › 6. /login page is functional after signout
+  -  342 [Desktop Chrome] › e2e/signout-flow.spec.ts:13:7 › SignOut button flow › UserMenu signout button exists and has correct handler
+  -  343 [Desktop Chrome] › e2e/signout-flow.spec.ts:24:7 › SignOut button flow › SignOut button in UserMenu code has async onClick with try/catch
+  -  344 [Desktop Chrome] › e2e/signout-flow.spec.ts:34:7 › SignOut button flow › Login page → register link → works correctly
+  -  345 [Desktop Chrome] › e2e/signout-flow.spec.ts:61:7 › SignOut button flow › Simulate signout: clear auth then verify middleware redirects
+  -  346 [Desktop Chrome] › e2e/signout-flow.spec.ts:77:7 › SignOut button flow › Settings page has signout button in profil tab
+  -  347 [Desktop Chrome] › e2e/signout-flow.spec.ts:94:7 › SignOut button flow › SignOut clears cookies — verified via API
+  -  348 [Desktop Chrome] › e2e/sim21.spec.ts:24:9 › 21 SIM — MIDAS Complete Human Simulation › SIM1: / → 200
+  -  349 [Desktop Chrome] › e2e/sim21.spec.ts:24:9 › 21 SIM — MIDAS Complete Human Simulation › SIM1: /pricing → 200
+  -  350 [Desktop Chrome] › e2e/sim21.spec.ts:24:9 › 21 SIM — MIDAS Complete Human Simulation › SIM1: /ecosystem → 200
+  -  351 [Desktop Chrome] › e2e/sim21.spec.ts:24:9 › 21 SIM — MIDAS Complete Human Simulation › SIM1: /how-it-works → 200
+  -  352 [Desktop Chrome] › e2e/sim21.spec.ts:24:9 › 21 SIM — MIDAS Complete Human Simulation › SIM1: /contact → 200
+  -  353 [Desktop Chrome] › e2e/sim21.spec.ts:24:9 › 21 SIM — MIDAS Complete Human Simulation › SIM1: /financer → 200
+  -  354 [Desktop Chrome] › e2e/sim21.spec.ts:24:9 › 21 SIM — MIDAS Complete Human Simulation › SIM1: /status → 200
+  -  355 [Desktop Chrome] › e2e/sim21.spec.ts:24:9 › 21 SIM — MIDAS Complete Human Simulation › SIM1: /changelog → 200
+  -  356 [Desktop Chrome] › e2e/sim21.spec.ts:24:9 › 21 SIM — MIDAS Complete Human Simulation › SIM1: /login → 200
+  -  357 [Desktop Chrome] › e2e/sim21.spec.ts:24:9 › 21 SIM — MIDAS Complete Human Simulation › SIM1: /register → 200
+  -  358 [Desktop Chrome] › e2e/sim21.spec.ts:24:9 › 21 SIM — MIDAS Complete Human Simulation › SIM1: /legal/privacy → 200
+  -  359 [Desktop Chrome] › e2e/sim21.spec.ts:24:9 › 21 SIM — MIDAS Complete Human Simulation › SIM1: /legal/cgu → 200
+  -  360 [Desktop Chrome] › e2e/sim21.spec.ts:24:9 › 21 SIM — MIDAS Complete Human Simulation › SIM1: /legal/cgv → 200
+  -  361 [Desktop Chrome] › e2e/sim21.spec.ts:24:9 › 21 SIM — MIDAS Complete Human Simulation › SIM1: /legal/cookies → 200
+  -  362 [Desktop Chrome] › e2e/sim21.spec.ts:24:9 › 21 SIM — MIDAS Complete Human Simulation › SIM1: /legal/mentions → 200
+  -  363 [Desktop Chrome] › e2e/sim21.spec.ts:24:9 › 21 SIM — MIDAS Complete Human Simulation › SIM1: /legal/disclaimer → 200
+  -  364 [Desktop Chrome] › e2e/sim21.spec.ts:24:9 › 21 SIM — MIDAS Complete Human Simulation › SIM1: /onboarding → 200
+  -  365 [Desktop Chrome] › e2e/sim21.spec.ts:46:7 › 21 SIM — MIDAS Complete Human Simulation › SIM1: All dashboard pages respond (200 or 307)
+  -  366 [Desktop Chrome] › e2e/sim21.spec.ts:59:7 › 21 SIM — MIDAS Complete Human Simulation › SIM2: Landing — 0 dead buttons
+  -  367 [Desktop Chrome] › e2e/sim21.spec.ts:78:7 › 21 SIM — MIDAS Complete Human Simulation › SIM3: Contact form validates in French
+  -  368 [Desktop Chrome] › e2e/sim21.spec.ts:94:7 › 21 SIM — MIDAS Complete Human Simulation › SIM4: Login page has email + password fields
+  -  369 [Desktop Chrome] › e2e/sim21.spec.ts:100:7 › 21 SIM — MIDAS Complete Human Simulation › SIM4: Register page has signup form
+  -  370 [Desktop Chrome] › e2e/sim21.spec.ts:105:7 › 21 SIM — MIDAS Complete Human Simulation › SIM4: Login with wrong creds shows error
+  -  371 [Desktop Chrome] › e2e/sim21.spec.ts:128:7 › 21 SIM — MIDAS Complete Human Simulation › SIM5: Landing 375px no horizontal overflow
+  -  372 [Desktop Chrome] › e2e/sim21.spec.ts:138:7 › 21 SIM — MIDAS Complete Human Simulation › SIM5: Pricing 375px no overflow
+  -  373 [Desktop Chrome] › e2e/sim21.spec.ts:148:7 › 21 SIM — MIDAS Complete Human Simulation › SIM5: Ecosystem 375px no overflow
+  -  374 [Desktop Chrome] › e2e/sim21.spec.ts:161:7 › 21 SIM — MIDAS Complete Human Simulation › SIM6: Landing 768px no overflow
+  -  375 [Desktop Chrome] › e2e/sim21.spec.ts:174:7 › 21 SIM — MIDAS Complete Human Simulation › SIM7: Landing 1920px renders correctly
+  -  376 [Desktop Chrome] › e2e/sim21.spec.ts:187:7 › 21 SIM — MIDAS Complete Human Simulation › SIM8: Landing — no fake content
+  -  377 [Desktop Chrome] › e2e/sim21.spec.ts:196:7 › 21 SIM — MIDAS Complete Human Simulation › SIM8: Pricing — no fake testimonials
+  -  378 [Desktop Chrome] › e2e/sim21.spec.ts:217:7 › 21 SIM — MIDAS Complete Human Simulation › SIM9: All protected APIs return 401
+  -  379 [Desktop Chrome] › e2e/sim21.spec.ts:230:7 › 21 SIM — MIDAS Complete Human Simulation › SIM10: /api/status → 200 + JSON
+  -  380 [Desktop Chrome] › e2e/sim21.spec.ts:240:7 › 21 SIM — MIDAS Complete Human Simulation › SIM11: Privacy page has RGPD + DPO info
+  -  381 [Desktop Chrome] › e2e/sim21.spec.ts:246:7 › 21 SIM — MIDAS Complete Human Simulation › SIM11: CGU page has terms
+  -  382 [Desktop Chrome] › e2e/sim21.spec.ts:252:7 › 21 SIM — MIDAS Complete Human Simulation › SIM11: Mentions legales has SASU info
+  -  383 [Desktop Chrome] › e2e/sim21.spec.ts:261:7 › 21 SIM — MIDAS Complete Human Simulation › SIM12: Landing — 0 console errors
+  -  384 [Desktop Chrome] › e2e/sim21.spec.ts:275:7 › 21 SIM — MIDAS Complete Human Simulation › SIM12: Pricing — 0 console errors
+  -  385 [Desktop Chrome] › e2e/sim21.spec.ts:291:7 › 21 SIM — MIDAS Complete Human Simulation › SIM13: Login page has link to register
+  -  386 [Desktop Chrome] › e2e/sim21.spec.ts:297:7 › 21 SIM — MIDAS Complete Human Simulation › SIM13: Register page has link to login
+  -  387 [Desktop Chrome] › e2e/sim21.spec.ts:306:7 › 21 SIM — MIDAS Complete Human Simulation › SIM14: Pricing page shows plans
+  -  388 [Desktop Chrome] › e2e/sim21.spec.ts:318:7 › 21 SIM — MIDAS Complete Human Simulation › SIM15: Financer page loads
+  -  389 [Desktop Chrome] › e2e/sim21.spec.ts:327:7 › 21 SIM — MIDAS Complete Human Simulation › SIM16: Landing has title + description meta
+  -  390 [Desktop Chrome] › e2e/sim21.spec.ts:338:7 › 21 SIM — MIDAS Complete Human Simulation › SIM17: Landing loads under 5s
+  -  391 [Desktop Chrome] › e2e/sim21.spec.ts:345:7 › 21 SIM — MIDAS Complete Human Simulation › SIM17: Pricing loads under 5s
+  -  392 [Desktop Chrome] › e2e/sim21.spec.ts:355:7 › 21 SIM — MIDAS Complete Human Simulation › SIM18: Landing uses dark background
+  -  393 [Desktop Chrome] › e2e/sim21.spec.ts:369:7 › 21 SIM — MIDAS Complete Human Simulation › SIM19: Ecosystem shows all 19 apps
+  -  394 [Desktop Chrome] › e2e/sim21.spec.ts:379:7 › 21 SIM — MIDAS Complete Human Simulation › SIM20: How it works has 6 steps
+  -  395 [Desktop Chrome] › e2e/sim21.spec.ts:389:7 › 21 SIM — MIDAS Complete Human Simulation › SIM21: Contact form has all fields
+  ✓  396 [Desktop Chrome] › e2e/stripe-connect-api.spec.ts:14:7 › /api/connect/onboard — bloqué NIYAMA D1=C › POST sans auth → 403 éducation-only (4ms)
+  ✓  397 [Desktop Chrome] › e2e/stripe-connect-api.spec.ts:24:7 › /api/connect/onboard — bloqué NIYAMA D1=C › GET → 403 éducation-only (garde avant route) (2ms)
+  ✓  398 [Desktop Chrome] › e2e/stripe-connect-api.spec.ts:31:7 › /api/connect/account-session — bloqué NIYAMA D1=C › POST sans auth → 403 éducation-only (2ms)
+  ✓  399 [Desktop Chrome] › e2e/stripe-connect-api.spec.ts:41:7 › /api/connect/account-session — bloqué NIYAMA D1=C › GET → 403 éducation-only (garde avant route) (2ms)
+  ✓  400 [Desktop Chrome] › e2e/stripe-connect-api.spec.ts:48:7 › /api/connect/status — bloqué NIYAMA D1=C › GET sans auth → 403 éducation-only (2ms)
+  ✓  401 [Desktop Chrome] › e2e/stripe-connect-api.spec.ts:55:7 › /api/connect/status — bloqué NIYAMA D1=C › POST → 403 éducation-only (garde avant route) (2ms)
+  ✓  402 [Desktop Chrome] › e2e/stripe-connect-api.spec.ts:62:7 › /api/connect/withdraw — bloqué NIYAMA D1=C › POST → 403 éducation-only avant tout débit (2ms)
+  ✓  403 [Desktop Chrome] › e2e/stripe-connect-lib.spec.ts:98:7 › deriveOnboardingStage › not_started when nothing submitted (0ms)
+  ✓  404 [Desktop Chrome] › e2e/stripe-connect-lib.spec.ts:106:7 › deriveOnboardingStage › in_progress when details submitted but not verified (0ms)
+  ✓  405 [Desktop Chrome] › e2e/stripe-connect-lib.spec.ts:114:7 › deriveOnboardingStage › requirements_due when currently_due has entries (0ms)
+  ✓  406 [Desktop Chrome] › e2e/stripe-connect-lib.spec.ts:122:7 › deriveOnboardingStage › requirements_due when past_due has entries (0ms)
+  ✓  407 [Desktop Chrome] › e2e/stripe-connect-lib.spec.ts:130:7 › deriveOnboardingStage › verified when onboarding_completed and payouts_enabled (0ms)
+  ✓  408 [Desktop Chrome] › e2e/stripe-connect-lib.spec.ts:144:7 › getConnectAccountRow › returns null when no row (0ms)
+  ✓  409 [Desktop Chrome] › e2e/stripe-connect-lib.spec.ts:150:7 › getConnectAccountRow › returns the row when present (0ms)
+  ✓  410 [Desktop Chrome] › e2e/stripe-connect-lib.spec.ts:158:7 › getConnectAccountRow › filters by user_id (never returns another user row) (0ms)
+  ✓  411 [Desktop Chrome] › e2e/stripe-connect-lib.spec.ts:171:7 › syncConnectAccount › calls upsert_connect_account RPC with mapped fields (1ms)
+  ✓  412 [Desktop Chrome] › e2e/stripe-connect-lib.spec.ts:206:7 › syncConnectAccount › defaults disabled_reason to null when missing in Stripe response (0ms)
+  ✓  413 [Desktop Chrome] › e2e/stripe-connect-lib.spec.ts:233:7 › getConnectAccountSummary — user sans compte › returns not_started when no row exists (0ms)
+  ✓  414 [Desktop Chrome] › e2e/stripe-connect-pages.spec.ts:23:7 › GET /compte/configuration anonyme → neutralisé, atterrit sur /login (next=/dashboard/help) (125ms)
+  ✓  415 [Desktop Chrome] › e2e/stripe-connect-pages.spec.ts:23:7 › GET /compte/gestion anonyme → neutralisé, atterrit sur /login (next=/dashboard/help) (130ms)
+  ✓  416 [Desktop Chrome] › e2e/stripe-connect-pages.spec.ts:23:7 › GET /compte/virements anonyme → neutralisé, atterrit sur /login (next=/dashboard/help) (131ms)
+  ✓  417 [Desktop Chrome] › e2e/stripe-connect-pages.spec.ts:23:7 › GET /compte/paiements anonyme → neutralisé, atterrit sur /login (next=/dashboard/help) (129ms)
+  ✓  418 [Desktop Chrome] › e2e/stripe-connect-pages.spec.ts:23:7 › GET /compte/soldes anonyme → neutralisé, atterrit sur /login (next=/dashboard/help) (130ms)
+  ✓  419 [Desktop Chrome] › e2e/stripe-connect-pages.spec.ts:23:7 › GET /compte/documents anonyme → neutralisé, atterrit sur /login (next=/dashboard/help) (130ms)
+  ✓  420 [Desktop Chrome] › e2e/stripe-connect-pages.spec.ts:23:7 › GET /compte/notifications anonyme → neutralisé, atterrit sur /login (next=/dashboard/help) (130ms)
+  ✓  421 [Desktop Chrome] › e2e/stripe-webhook-security.spec.ts:11:7 › /api/stripe/webhook — sécurité signature › POST sans header stripe-signature → 400 "Signature manquante" (8ms)
+  ✘  422 [Desktop Chrome] › e2e/stripe-webhook-security.spec.ts:23:7 › /api/stripe/webhook — sécurité signature › POST avec signature invalide → 400 "Signature invalide" (3ms)
+  -  423 [Desktop Chrome] › e2e/three-bugs.spec.ts:13:7 › Bug 1 — /register not redirected when logged in › Register link on /login points to /register
+  -  424 [Desktop Chrome] › e2e/three-bugs.spec.ts:24:7 › Bug 1 — /register not redirected when logged in › /register page loads (HTTP 200), not redirected
+  -  425 [Desktop Chrome] › e2e/three-bugs.spec.ts:32:7 › Bug 2 — Settings signout button › Settings page has a signout button
+  -  426 [Desktop Chrome] › e2e/three-bugs.spec.ts:55:7 › Bug 2 — Settings signout button › UserMenu signout button exists on dashboard
+  -  427 [Desktop Chrome] › e2e/three-bugs.spec.ts:81:7 › Bug 3 — All buttons and links audit › All public pages return HTTP 200
+  -  428 [Desktop Chrome] › e2e/three-bugs.spec.ts:90:7 › Bug 3 — All buttons and links audit › All links on landing page resolve to valid pages
+  -  429 [Desktop Chrome] › e2e/three-bugs.spec.ts:131:7 › Bug 3 — All buttons and links audit › All links on /pricing resolve
+  -  430 [Desktop Chrome] › e2e/three-bugs.spec.ts:160:7 › Bug 3 — All buttons and links audit › All links on /login and /register resolve
+  -  431 [Desktop Chrome] › e2e/three-bugs.spec.ts:182:7 › Bug 3 — All buttons and links audit › All buttons on landing page are functional (not dead)
+  -  432 [Desktop Chrome] › e2e/tutorial-guide.spec.ts:11:7 › Tutorial & Guide › page /dashboard/guide loads with correct content
+  -  433 [Desktop Chrome] › e2e/tutorial-guide.spec.ts:19:7 › Tutorial & Guide › guide page renders correctly when accessed
+  -  434 [Desktop Chrome] › e2e/tutorial-guide.spec.ts:25:7 › Tutorial & Guide › tutorial overlay component has correct structure
+  -  435 [Desktop Chrome] › e2e/tutorial-guide.spec.ts:33:7 › Tutorial & Guide › help page includes guide link
+  -  436 [Desktop Chrome] › e2e/tutorial-guide.spec.ts:39:7 › Tutorial & Guide › sidebar includes guide link
+  ✓  437 [Desktop Chrome] › e2e/v3-features.spec.ts:4:7 › V3 Features — Public Pages › Landing page loads and displays hero (120ms)
+  ✓  438 [Desktop Chrome] › e2e/v3-features.spec.ts:11:7 › V3 Features — Public Pages › /pricing loads with plan cards (2.1s)
+  ✓  439 [Desktop Chrome] › e2e/v3-features.spec.ts:20:7 › V3 Features — Public Pages › /login page loads (122ms)
+  ✓  440 [Desktop Chrome] › e2e/v3-features.spec.ts:25:7 › V3 Features — Public Pages › /register page loads (131ms)
+  ✓  441 [Desktop Chrome] › e2e/v3-features.spec.ts:31:7 › V3 Features — Public Pages › /legal/cgu loads (106ms)
+  ✓  442 [Desktop Chrome] › e2e/v3-features.spec.ts:36:7 › V3 Features — Public Pages › /legal/privacy loads (103ms)
+  ✓  443 [Desktop Chrome] › e2e/v3-features.spec.ts:41:7 › V3 Features — Public Pages › /legal/mentions loads (103ms)
+  ✓  444 [Desktop Chrome] › e2e/v3-features.spec.ts:61:9 › V3 Features — Dashboard Auth Guard › /dashboard redirects to /login when not authenticated (123ms)
+  ✓  445 [Desktop Chrome] › e2e/v3-features.spec.ts:61:9 › V3 Features — Dashboard Auth Guard › /dashboard/trading redirects to /login when not authenticated (123ms)
+  ✓  446 [Desktop Chrome] › e2e/v3-features.spec.ts:61:9 › V3 Features — Dashboard Auth Guard › /dashboard/chat redirects to /login when not authenticated (120ms)
+  ✓  447 [Desktop Chrome] › e2e/v3-features.spec.ts:61:9 › V3 Features — Dashboard Auth Guard › /dashboard/settings redirects to /login when not authenticated (121ms)
+  ✓  448 [Desktop Chrome] › e2e/v3-features.spec.ts:61:9 › V3 Features — Dashboard Auth Guard › /dashboard/boutique redirects to /login when not authenticated (121ms)
+  ✓  449 [Desktop Chrome] › e2e/v3-features.spec.ts:61:9 › V3 Features — Dashboard Auth Guard › /dashboard/achievements redirects to /login when not authenticated (119ms)
+  ✓  450 [Desktop Chrome] › e2e/v3-features.spec.ts:61:9 › V3 Features — Dashboard Auth Guard › /dashboard/community redirects to /login when not authenticated (120ms)
+  ✓  451 [Desktop Chrome] › e2e/v3-features.spec.ts:61:9 › V3 Features — Dashboard Auth Guard › /dashboard/lottery redirects to /login when not authenticated (123ms)
+  ✓  452 [Desktop Chrome] › e2e/v3-features.spec.ts:61:9 › V3 Features — Dashboard Auth Guard › /dashboard/wallet redirects to /login when not authenticated (122ms)
+  ✓  453 [Desktop Chrome] › e2e/v3-features.spec.ts:70:7 › V3 Features — API Routes Auth › GET /api/points without auth returns 401 (8ms)
+  ✓  454 [Desktop Chrome] › e2e/v3-features.spec.ts:79:7 › V3 Features — API Routes Auth › GET /api/daily-gift without auth returns 401 (4ms)
+  ✓  455 [Desktop Chrome] › e2e/v3-features.spec.ts:88:7 › V3 Features — API Routes Auth › GET /api/boutique returns items (public) (3ms)
+  ✓  456 [Desktop Chrome] › e2e/v3-features.spec.ts:98:7 › V3 Features — API Routes Auth › GET /api/achievements returns data (3ms)
+  ✓  457 [Desktop Chrome] › e2e/v3-features.spec.ts:107:7 › V3 Features — API Routes Auth › GET /api/lottery returns data (3ms)
+  ✓  458 [Desktop Chrome] › e2e/v3-features.spec.ts:116:7 › V3 Features — API Routes Auth › GET /api/cross-promo returns apps (3ms)
+  ✓  459 [Desktop Chrome] › e2e/v3-features.spec.ts:125:7 › V3 Features — API Routes Auth › POST /api/feedback without auth returns error (4ms)
+  ✘  460 [Desktop Chrome] › e2e/v3-features.spec.ts:136:7 › V3 Features — API Routes Auth › GET /api/market/prices returns data (4ms)
+  ✓  461 [Desktop Chrome] › e2e/v3-features.spec.ts:143:7 › V3 Features — Responsive › Landing page responsive at 375px (397ms)
+  ✓  462 [Desktop Chrome] › e2e/v3-features.spec.ts:152:7 › V3 Features — Responsive › Landing page responsive at 768px (102ms)
+  ✓  463 [Desktop Chrome] › e2e/v3-features.spec.ts:158:7 › V3 Features — Responsive › Pricing responsive at 375px (95ms)
+  ✓  464 [Desktop Chrome] › e2e/v3-features.spec.ts:167:7 › V3 Features — No Console Errors › Landing has no critical console errors (2.1s)
+  ✓  465 [Desktop Chrome] › e2e/v3-features.spec.ts:187:7 › V3 Features — SEO Basics › Landing has meta description (107ms)
+  ✓  466 [Desktop Chrome] › e2e/v3-features.spec.ts:194:7 › V3 Features — SEO Basics › Login page has title (116ms)
+  -  467 [Desktop Chrome] › e2e/verify-auth.spec.ts:8:7 › Auth & Layout Verification › Auth callback route is accessible (not blocked by middleware)
+  -  468 [Desktop Chrome] › e2e/verify-auth.spec.ts:21:7 › Auth & Layout Verification › Google OAuth button triggers Supabase auth flow
+  -  469 [Desktop Chrome] › e2e/verify-auth.spec.ts:43:7 › Auth & Layout Verification › Login form — email/password submit works
+  -  470 [Desktop Chrome] › e2e/verify-auth.spec.ts:59:7 › Auth & Layout Verification › Dashboard layout — sidebar visible on desktop
+  -  471 [Desktop Chrome] › e2e/verify-auth.spec.ts:71:7 › Auth & Layout Verification › Public routes are not blocked by middleware
+  -  472 [Desktop Chrome] › e2e/verify-auth.spec.ts:88:7 › Auth & Layout Verification › Protected routes redirect to /login
+  -  473 [Desktop Chrome] › e2e/verify-auth.spec.ts:100:7 › Auth & Layout Verification › API status returns healthy
+  -  474 [Desktop Chrome] › e2e/verify-buttons.spec.ts:8:7 › MIDAS Button Verification › Hero CTA — "Commencer gratuitement" navigates to /register
+  -  475 [Desktop Chrome] › e2e/verify-buttons.spec.ts:20:7 › MIDAS Button Verification › Hero CTA — "Voir la demo" navigates to /login
+  -  476 [Desktop Chrome] › e2e/verify-buttons.spec.ts:32:7 › MIDAS Button Verification › Pricing — Free CTA navigates to /register
+  -  477 [Desktop Chrome] › e2e/verify-buttons.spec.ts:54:7 › MIDAS Button Verification › Pricing — Pro CTA has correct href
+  -  478 [Desktop Chrome] › e2e/verify-buttons.spec.ts:71:7 › MIDAS Button Verification › Pricing — Ultra CTA has correct href
+  -  479 [Desktop Chrome] › e2e/verify-buttons.spec.ts:88:7 › MIDAS Button Verification › FAQ — all accordion buttons toggle
+  -  480 [Desktop Chrome] › e2e/verify-buttons.spec.ts:108:7 › MIDAS Button Verification › Footer links — all point to existing pages
+  -  481 [Desktop Chrome] › e2e/verify-buttons.spec.ts:139:7 › MIDAS Button Verification › Login — "Mot de passe oublie" navigates to /forgot-password
+  -  482 [Desktop Chrome] › e2e/verify-buttons.spec.ts:151:7 › MIDAS Button Verification › Login — form submits (shows error for bad credentials)
+  -  483 [Desktop Chrome] › e2e/verify-buttons.spec.ts:168:7 › MIDAS Button Verification › Register — form has all inputs
+  -  484 [Desktop Chrome] › e2e/verify-buttons.spec.ts:187:7 › MIDAS Button Verification › Forgot password — page loads and form works
+  -  485 [Desktop Chrome] › e2e/verify-buttons.spec.ts:203:7 › MIDAS Button Verification › All public pages — no 404, no 500
+  -  486 [Desktop Chrome] › e2e/verify-buttons.spec.ts:218:7 › MIDAS Button Verification › 0 JS errors on all public pages
+  ✘  487 [iPhone 14] › e2e/api.spec.ts:4:7 › API routes › GET /api/market/prices returns data (11ms)
+  ✓  488 [iPhone 14] › e2e/api.spec.ts:9:7 › API routes › POST /api/chat without auth does not return success data (11ms)
+  ✓  489 [iPhone 14] › e2e/api.spec.ts:22:7 › API routes › POST /api/trade/execute without auth does not return trade (4ms)
+  ✓  490 [iPhone 14] › e2e/api.spec.ts:33:7 › API routes › POST /api/signals/generate requires valid auth (2ms)
+  ✓  491 [iPhone 14] › e2e/api.spec.ts:45:7 › API routes › Security headers are present on API (4ms)
+  -  492 [iPhone 14] › e2e/audit-100.spec.ts:48:9 › AUDIT 100% — Pages publiques › page / → 200, content, 0 console error
+  -  493 [iPhone 14] › e2e/audit-100.spec.ts:48:9 › AUDIT 100% — Pages publiques › page /pricing → 200, content, 0 console error
+  -  494 [iPhone 14] › e2e/audit-100.spec.ts:48:9 › AUDIT 100% — Pages publiques › page /login → 200, content, 0 console error
+  -  495 [iPhone 14] › e2e/audit-100.spec.ts:48:9 › AUDIT 100% — Pages publiques › page /register → 200, content, 0 console error
+  -  496 [iPhone 14] › e2e/audit-100.spec.ts:48:9 › AUDIT 100% — Pages publiques › page /forgot-password → 200, content, 0 console error
+  -  497 [iPhone 14] › e2e/audit-100.spec.ts:48:9 › AUDIT 100% — Pages publiques › page /onboarding → 200, content, 0 console error
+  -  498 [iPhone 14] › e2e/audit-100.spec.ts:48:9 › AUDIT 100% — Pages publiques › page /status → 200, content, 0 console error
+  -  499 [iPhone 14] › e2e/audit-100.spec.ts:48:9 › AUDIT 100% — Pages publiques › page /changelog → 200, content, 0 console error
+  -  500 [iPhone 14] › e2e/audit-100.spec.ts:48:9 › AUDIT 100% — Pages publiques › page /offline → 200, content, 0 console error
+  -  501 [iPhone 14] › e2e/audit-100.spec.ts:48:9 › AUDIT 100% — Pages publiques › page /partenariat → 200, content, 0 console error
+  -  502 [iPhone 14] › e2e/audit-100.spec.ts:48:9 › AUDIT 100% — Pages publiques › page /legal/cgu → 200, content, 0 console error
+  -  503 [iPhone 14] › e2e/audit-100.spec.ts:48:9 › AUDIT 100% — Pages publiques › page /legal/cgv → 200, content, 0 console error
+  -  504 [iPhone 14] › e2e/audit-100.spec.ts:48:9 › AUDIT 100% — Pages publiques › page /legal/cookies → 200, content, 0 console error
+  -  505 [iPhone 14] › e2e/audit-100.spec.ts:48:9 › AUDIT 100% — Pages publiques › page /legal/disclaimer → 200, content, 0 console error
+  -  506 [iPhone 14] › e2e/audit-100.spec.ts:48:9 › AUDIT 100% — Pages publiques › page /legal/mentions → 200, content, 0 console error
+  -  507 [iPhone 14] › e2e/audit-100.spec.ts:48:9 › AUDIT 100% — Pages publiques › page /legal/privacy → 200, content, 0 console error
+  -  508 [iPhone 14] › e2e/audit-100.spec.ts:68:7 › AUDIT 100% — Responsive › Landing 375px (mobile) — pas d'overflow horizontal
+  -  509 [iPhone 14] › e2e/audit-100.spec.ts:79:7 › AUDIT 100% — Responsive › Landing 1920px (desktop) — affiche correctement
+  -  510 [iPhone 14] › e2e/audit-100.spec.ts:90:7 › AUDIT 100% — Boutons & liens landing › Landing — tous les liens internes répondent < 400
+  -  511 [iPhone 14] › e2e/audit-100.spec.ts:108:7 › AUDIT 100% — Boutons & liens landing › Landing — CTA "Commencer gratuitement" pointe vers /register ou /signup
+  -  512 [iPhone 14] › e2e/audit-100.spec.ts:116:7 › AUDIT 100% — Auth flow › /login → champ email + champ password + bouton submit
+  -  513 [iPhone 14] › e2e/audit-100.spec.ts:123:7 › AUDIT 100% — Auth flow › /register → form complet
+  -  514 [iPhone 14] › e2e/audit-100.spec.ts:129:7 › AUDIT 100% — Auth flow › Dashboard sans auth → redirect /login
+  -  515 [iPhone 14] › e2e/audit-100.spec.ts:136:7 › AUDIT 100% — APIs publiques › /api/status → JSON ok
+  -  516 [iPhone 14] › e2e/audit-100.spec.ts:144:7 › AUDIT 100% — APIs publiques › /api/wallet sans auth → 401
+  -  517 [iPhone 14] › e2e/audit-100.spec.ts:149:7 › AUDIT 100% — APIs publiques › /api/market/candles?pair=BTC/USDT → 200 candles réelles
+  -  518 [iPhone 14] › e2e/audit-buttons.spec.ts:28:5 › Audit all buttons and links on public pages
+  -  519 [iPhone 14] › e2e/audit-live.spec.ts:11:7 › MIDAS Live Audit › Landing page — loads, no JS errors, all sections visible
+  -  520 [iPhone 14] › e2e/audit-live.spec.ts:33:7 › MIDAS Live Audit › Landing page — all links and buttons audit
+  -  521 [iPhone 14] › e2e/audit-live.spec.ts:75:7 › MIDAS Live Audit › Landing page — click each CTA button
+  -  522 [iPhone 14] › e2e/audit-live.spec.ts:104:7 › MIDAS Live Audit › Login page — form works
+  -  523 [iPhone 14] › e2e/audit-live.spec.ts:165:7 › MIDAS Live Audit › Pricing page — all plan buttons
+  -  524 [iPhone 14] › e2e/audit-live.spec.ts:192:7 › MIDAS Live Audit › Register page — form works
+  -  525 [iPhone 14] › e2e/audit-live.spec.ts:227:7 › MIDAS Live Audit › Status + Changelog + Offline pages — load without JS errors
+  ✓  526 [iPhone 14] › e2e/auth-session.spec.ts:14:7 › Auth Session Security › login page shows "Rester connecte" checkbox (585ms)
+  ✓  527 [iPhone 14] › e2e/auth-session.spec.ts:21:7 › Auth Session Security › remember-me checkbox toggles correctly (265ms)
+  ✓  528 [iPhone 14] › e2e/auth-session.spec.ts:30:7 › Auth Session Security › remember-me checkbox is near login button and Google button (205ms)
+  ✘  529 [iPhone 14] › e2e/auth-session.spec.ts:37:7 › Auth Session Security › login stores remember-me preference in localStorage (10.2s)
+  ✘  530 [iPhone 14] › e2e/auth-session.spec.ts:56:7 › Auth Session Security › login without remember-me stores false preference (10.3s)
+  ✓  531 [iPhone 14] › e2e/auth-session.spec.ts:65:7 › Auth Session Security › signout button sets forced logout flag and redirects to /login (362ms)
+  ✓  532 [iPhone 14] › e2e/auth-session.spec.ts:88:7 › Auth Session Security › forced logout flag prevents auto-reconnection on page reload (238ms)
+  ✘  533 [iPhone 14] › e2e/auth-session.spec.ts:102:7 › Auth Session Security › session without remember-me is cleared when midas_session_valid is missing (755ms)
+  ✓  534 [iPhone 14] › e2e/auth-session.spec.ts:118:7 › Auth Session Security › session with remember-me survives page reload (820ms)
+  ✓  535 [iPhone 14] › e2e/auth.spec.ts:8:7 › Authentication - Login › login page loads with email and password inputs (184ms)
+  ✘  536 [iPhone 14] › e2e/auth.spec.ts:14:7 › Authentication - Login › empty form submission shows validation errors (10.2s)
+  ✓  537 [iPhone 14] › e2e/auth.spec.ts:22:7 › Authentication - Login › Google OAuth button exists (285ms)
+  ✘  538 [iPhone 14] › e2e/auth.spec.ts:26:7 › Authentication - Login › "Pas encore de compte" link goes to /register (30.0s)
+  ✓  539 [iPhone 14] › e2e/auth.spec.ts:40:7 › Authentication - Register › register page loads with name, email, password fields (311ms)
+  ✘  540 [iPhone 14] › e2e/auth.spec.ts:48:7 › Authentication - Register › empty form submission shows validation errors (10.2s)
+  ✓  541 [iPhone 14] › e2e/auth.spec.ts:56:7 › Authentication - Register › Google OAuth button exists on register page (282ms)
+  ✘  542 [iPhone 14] › e2e/auth.spec.ts:60:7 › Authentication - Register › "Deja un compte" link goes to /login (30.0s)
+  -  543 [iPhone 14] › e2e/bloc-v7.spec.ts:17:7 › V7 §15 — /go/[slug] + cookie purama_promo › /go/midas?coupon=WELCOME50 pose cookie purama_promo et redirige /register?ref=midas
+  -  544 [iPhone 14] › e2e/bloc-v7.spec.ts:46:7 › V7 §15 — /go/[slug] + cookie purama_promo › /go/midas sans coupon redirige mais ne pose PAS de cookie purama_promo
+  -  545 [iPhone 14] › e2e/bloc-v7.spec.ts:60:7 › V7 §15 — /go/[slug] + cookie purama_promo › /go/midas?coupon=INVALIDE ignore le coupon invalide (pas de cookie)
+  -  546 [iPhone 14] › e2e/bloc-v7.spec.ts:76:7 › V7 §15 — API endpoints V7 (auth protection) › GET /api/referral/stats sans auth → 401
+  -  547 [iPhone 14] › e2e/bloc-v7.spec.ts:81:7 › V7 §15 — API endpoints V7 (auth protection) › POST /api/cross-promo/click sans auth → 401
+  -  548 [iPhone 14] › e2e/bloc-v7.spec.ts:88:7 › V7 §15 — API endpoints V7 (auth protection) › GET /api/cross-promo sans auth → 401
+  -  549 [iPhone 14] › e2e/bloc-v7.spec.ts:95:7 › V7 §15 — Dashboard 3 blocs (auth-protected) › /dashboard non authentifié → redirect /login
+  -  550 [iPhone 14] › e2e/bloc-v7.spec.ts:101:7 › V7 §15 — Dashboard 3 blocs (auth-protected) › /register?ref=midas charge 200 et mentionne le parrainage
+  -  551 [iPhone 14] › e2e/bloc-v7.spec.ts:111:7 › V7 §15 — /ecosystem affiche wording WELCOME50 › /ecosystem mentionne WELCOME50 ou prime et -50%
+  -  552 [iPhone 14] › e2e/bloc1.spec.ts:11:7 › 1. Settings signout button › Settings page has signout button with data-testid
+  -  553 [iPhone 14] › e2e/bloc1.spec.ts:21:7 › 1. Settings signout button › Signout infrastructure: cookies cleared → /login loads
+  -  554 [iPhone 14] › e2e/bloc1.spec.ts:38:7 › 2. Referral page › /dashboard/referral exists (auth-protected)
+  -  555 [iPhone 14] › e2e/bloc1.spec.ts:50:7 › 3. Navigation has Parrainage › Sidebar has Parrainage link
+  -  556 [iPhone 14] › e2e/bloc1.spec.ts:60:7 › 4. All pages still work › Public pages return 200
+  -  557 [iPhone 14] › e2e/bloc1.spec.ts:69:7 › 4. All pages still work › All landing page links resolve
+  -  558 [iPhone 14] › e2e/bloc1.spec.ts:87:7 › 4. All pages still work › Binance referral link is correct
+  -  559 [iPhone 14] › e2e/bloc2.spec.ts:13:7 › Wallet › /dashboard/wallet exists (auth-protected)
+  -  560 [iPhone 14] › e2e/bloc2.spec.ts:23:7 › Contest › /dashboard/contest exists (auth-protected)
+  -  561 [iPhone 14] › e2e/bloc2.spec.ts:33:7 › CRON API routes › /api/cron/contest-weekly returns 401 without auth
+  -  562 [iPhone 14] › e2e/bloc2.spec.ts:40:7 › CRON API routes › /api/cron/contest-monthly returns 401 without auth
+  -  563 [iPhone 14] › e2e/bloc2.spec.ts:48:7 › Navigation › All new dashboard pages are accessible
+  -  564 [iPhone 14] › e2e/bloc2.spec.ts:59:7 › Navigation › All public pages still work
+  -  565 [iPhone 14] › e2e/bloc2.spec.ts:68:7 › Navigation › All landing page links resolve (0 dead)
+  -  566 [iPhone 14] › e2e/bloc3.spec.ts:22:7 › Onboarding Wizard › Step 1: Bienvenue sur MIDAS
+  -  567 [iPhone 14] › e2e/bloc3.spec.ts:32:7 › Onboarding Wizard › Step 2: Binance referral link
+  -  568 [iPhone 14] › e2e/bloc3.spec.ts:45:7 › Onboarding Wizard › Step 3: API guide + red alert
+  -  569 [iPhone 14] › e2e/bloc3.spec.ts:59:7 › Onboarding Wizard › Step 4: API key inputs + AES-256
+  -  570 [iPhone 14] › e2e/bloc3.spec.ts:75:7 › Onboarding Wizard › Step 5: Risk profiles
+  -  571 [iPhone 14] › e2e/bloc3.spec.ts:95:7 › Onboarding Wizard › Step 6: MIDAS est pret
+  -  572 [iPhone 14] › e2e/bloc3.spec.ts:115:7 › Onboarding Wizard › API /api/keys/save returns 401 without auth
+  -  573 [iPhone 14] › e2e/bloc4.spec.ts:13:7 › Admin pages › Admin pages exist (auth-protected, not 404)
+  -  574 [iPhone 14] › e2e/bloc4.spec.ts:25:7 › Help guides › All 4 guide pages exist (auth-protected)
+  -  575 [iPhone 14] › e2e/bloc4.spec.ts:42:7 › FULL AUDIT — All pages and links › All public pages return 200
+  -  576 [iPhone 14] › e2e/bloc4.spec.ts:56:7 › FULL AUDIT — All pages and links › All dashboard pages are auth-protected (not 404)
+  -  577 [iPhone 14] › e2e/bloc4.spec.ts:72:7 › FULL AUDIT — All pages and links › Landing page: 0 dead links
+  -  578 [iPhone 14] › e2e/bloc4.spec.ts:91:7 › FULL AUDIT — All pages and links › Pricing page: 0 dead links
+  -  579 [iPhone 14] › e2e/bloc4.spec.ts:109:7 › FULL AUDIT — All pages and links › Login + Register: 0 dead links
+  -  580 [iPhone 14] › e2e/bloc4.spec.ts:132:7 › FULL AUDIT — All pages and links › Redirects work: /cgv /cgu /signup
+  -  581 [iPhone 14] › e2e/bloc4.spec.ts:145:7 › FULL AUDIT — All pages and links › API routes return proper status (not 404)
+  -  582 [iPhone 14] › e2e/bugfixes.spec.ts:13:7 › Bug fixes verification › Particles canvas only on landing page, not on other pages
+  -  583 [iPhone 14] › e2e/bugfixes.spec.ts:46:7 › Bug fixes verification › Language selector removed from settings (app is French only)
+  -  584 [iPhone 14] › e2e/bugfixes.spec.ts:62:7 › Bug fixes verification › Theme CSS variables exist for oled and light modes
+  -  585 [iPhone 14] › e2e/bugfixes.spec.ts:94:7 › Bug fixes verification › SignOut button exists with proper handler in UserMenu
+  -  586 [iPhone 14] › e2e/checkout-redirect.spec.ts:13:7 › Stripe Checkout redirection › Pro button on pricing page sends POST to /api/stripe/checkout for authenticated user
+  -  587 [iPhone 14] › e2e/checkout-redirect.spec.ts:25:7 › Stripe Checkout redirection › API returns valid Stripe checkout URL with correct price ID when authenticated
+  -  588 [iPhone 14] › e2e/checkout-redirect.spec.ts:37:7 › Stripe Checkout redirection › Pricing page Pro button is a clickable button (not just a link to /register) for unauthenticated user
+  -  589 [iPhone 14] › e2e/checkout-redirect.spec.ts:59:7 › Stripe Checkout redirection › Landing page Pro button works correctly
+  -  590 [iPhone 14] › e2e/checkout-redirect.spec.ts:77:7 › Stripe Checkout redirection › Ultra button exists and works
+  -  591 [iPhone 14] › e2e/checkout-redirect.spec.ts:88:7 › Stripe Checkout redirection › Free button links to /register
+  ✓  592 [iPhone 14] › e2e/commission-engine.spec.ts:37:7 › Commission Engine — V2 (legacy) › V2 L1 seul, first payment → first_month 50% (3ms)
+  ✓  593 [iPhone 14] › e2e/commission-engine.spec.ts:49:7 › Commission Engine — V2 (legacy) › V2 L1 seul, recurring → 10% (0ms)
+  ✓  594 [iPhone 14] › e2e/commission-engine.spec.ts:60:7 › Commission Engine — V2 (legacy) › V2 L1+L2 → first_month + level2 15% (0ms)
+  ✓  595 [iPhone 14] › e2e/commission-engine.spec.ts:71:7 › Commission Engine — V2 (legacy) › V2 : PAS de level3 même si chain.l3 existe (0ms)
+  ✓  596 [iPhone 14] › e2e/commission-engine.spec.ts:87:7 › Commission Engine — V3 (lifetime 3 niveaux) › V3 L1 seul, first payment → 50% lifetime (0ms)
+  ✓  597 [iPhone 14] › e2e/commission-engine.spec.ts:99:7 › Commission Engine — V3 (lifetime 3 niveaux) › V3 L1 recurring → 50% lifetime (pas dégressif comme v2) (0ms)
+  ✓  598 [iPhone 14] › e2e/commission-engine.spec.ts:109:7 › Commission Engine — V3 (lifetime 3 niveaux) › V3 chaîne complète L1+L2+L3 → 50% + 15% + 7% (0ms)
+  ✓  599 [iPhone 14] › e2e/commission-engine.spec.ts:125:7 › Commission Engine — V3 (lifetime 3 niveaux) › V3 L2 inactive → skip L2, L3 toujours crédité si actif (0ms)
+  ✓  600 [iPhone 14] › e2e/commission-engine.spec.ts:143:7 › Commission Engine — edge cases › paidAmountEur = 0 → aucune commission (0ms)
+  ✓  601 [iPhone 14] › e2e/commission-engine.spec.ts:152:7 › Commission Engine — edge cases › paidAmountEur négatif → aucune commission (0ms)
+  ✓  602 [iPhone 14] › e2e/commission-engine.spec.ts:161:7 › Commission Engine — edge cases › arrondi à 2 décimales (0ms)
+  ✓  603 [iPhone 14] › e2e/connect-withdraw.spec.ts:14:7 › /api/connect/withdraw — bloqué NIYAMA D1=C (403 avant route) › POST sans auth → 403 éducation-only (10ms)
+  ✓  604 [iPhone 14] › e2e/connect-withdraw.spec.ts:24:7 › /api/connect/withdraw — bloqué NIYAMA D1=C (403 avant route) › GET → 403 éducation-only (garde avant route) (3ms)
+  ✓  605 [iPhone 14] › e2e/connect-withdraw.spec.ts:29:7 › /api/connect/withdraw — bloqué NIYAMA D1=C (403 avant route) › PUT → 403 éducation-only (garde avant route) (2ms)
+  ✓  606 [iPhone 14] › e2e/connect-withdraw.spec.ts:34:7 › /api/connect/withdraw — bloqué NIYAMA D1=C (403 avant route) › DELETE → 403 éducation-only (garde avant route) (2ms)
+  ✓  607 [iPhone 14] › e2e/connect-withdraw.spec.ts:39:7 › /api/connect/withdraw — bloqué NIYAMA D1=C (403 avant route) › POST amount_eur négatif sans auth → 403 (garde NIYAMA avant Zod) (2ms)
+  ✓  608 [iPhone 14] › e2e/connect-withdraw.spec.ts:51:7 › /api/wallet/balance — auth + méthodes › GET sans auth → 401 + message FR (3ms)
+  ✓  609 [iPhone 14] › e2e/connect-withdraw.spec.ts:58:7 › /api/wallet/balance — auth + méthodes › POST → 405 (méthode non supportée) (2ms)
+  ✓  610 [iPhone 14] › e2e/connect-withdraw.spec.ts:65:7 › /compte/connect — hub neutralisé NIYAMA D1=C › GET /compte/connect anonyme → neutralisé, atterrit sur /login (next=/dashboard/help) (303ms)
+  ✓  611 [iPhone 14] › e2e/dashboard.spec.ts:4:7 › Dashboard › /dashboard redirects to /login when not authenticated (174ms)
+  ✓  612 [iPhone 14] › e2e/dashboard.spec.ts:10:7 › Dashboard › /dashboard/chat redirects to /login when not authenticated (164ms)
+  ✓  613 [iPhone 14] › e2e/dashboard.spec.ts:16:7 › Dashboard › /admin redirects to /login when not authenticated (168ms)
+  ✓  614 [iPhone 14] › e2e/dispatch-stripe-invoice.spec.ts:233:7 › dispatchCommissionsFromStripeInvoice — edge cases › skip si invoice sans user_id metadata (1ms)
+  ✓  615 [iPhone 14] › e2e/dispatch-stripe-invoice.spec.ts:246:7 › dispatchCommissionsFromStripeInvoice — edge cases › skip si amount_paid = 0 (trial / crédit) (0ms)
+  ✓  616 [iPhone 14] › e2e/dispatch-stripe-invoice.spec.ts:255:7 › dispatchCommissionsFromStripeInvoice — edge cases › skip si user sans partner_referral (0ms)
+  ✓  617 [iPhone 14] › e2e/dispatch-stripe-invoice.spec.ts:265:7 › dispatchCommissionsFromStripeInvoice — edge cases › idempotence : second appel même invoice_id → already_processed (1ms)
+  ✓  618 [iPhone 14] › e2e/dispatch-stripe-invoice.spec.ts:286:7 › dispatchCommissionsFromStripeInvoice — edge cases › first payment V3 L1 seul → 50% (1ms)
+[antifraud] detectCollusionClusters: lecture des signaux impossible, détection ignorée — unknown table identity_fingerprints
+  ✓  619 [iPhone 14] › e2e/dispatch-stripe-invoice.spec.ts:316:7 › dispatchCommissionsFromStripeInvoice — edge cases › recurring payment V3 chaîne L1+L2+L3 → 50% + 15% + 7% (1ms)
+  ✓  620 [iPhone 14] › e2e/dispatch-stripe-invoice.spec.ts:347:7 › dispatchCommissionsFromStripeInvoice — edge cases › partner inactif → skipped:partner_inactive (pas failed) (0ms)
+  -  621 [iPhone 14] › e2e/final-bugs.spec.ts:13:7 › Bug 1 — SignOut button uses window.location.href › SignOut button exists with correct data-testid
+  -  622 [iPhone 14] › e2e/final-bugs.spec.ts:24:7 › Bug 1 — SignOut button uses window.location.href › SignOut clears session — API confirms 401 without auth
+  -  623 [iPhone 14] › e2e/final-bugs.spec.ts:33:7 › Bug 1 — SignOut button uses window.location.href › UserMenu button navigates to /login via window.location.href
+  -  624 [iPhone 14] › e2e/final-bugs.spec.ts:46:7 › Bug 2 — /signup route › /signup redirects to /register (308)
+  -  625 [iPhone 14] › e2e/final-bugs.spec.ts:54:7 › Bug 2 — /signup route › /signup resolves to register page (follow redirect)
+  -  626 [iPhone 14] › e2e/final-bugs.spec.ts:67:7 › Bug 2 — /signup route › /signup is in middleware public routes — not redirected to /login
+  -  627 [iPhone 14] › e2e/final-bugs.spec.ts:77:7 › Bug 2 — /signup route › Login page "S'inscrire" link points to /register
+  -  628 [iPhone 14] › e2e/final-bugs.spec.ts:91:7 › All buttons audit › All public pages return 200
+  -  629 [iPhone 14] › e2e/final-bugs.spec.ts:103:7 › All buttons audit › All links on landing page resolve
+  -  630 [iPhone 14] › e2e/final-bugs.spec.ts:127:7 › All buttons audit › All links on /login and /register resolve
+  -  631 [iPhone 14] › e2e/full-audit.spec.ts:8:7 › FULL MIDAS AUDIT — Every button, every page › Landing — every interactive element
+  -  632 [iPhone 14] › e2e/full-audit.spec.ts:85:7 › FULL MIDAS AUDIT — Every button, every page › Login page — every element
+  -  633 [iPhone 14] › e2e/full-audit.spec.ts:121:7 › FULL MIDAS AUDIT — Every button, every page › Register page — every element
+  -  634 [iPhone 14] › e2e/full-audit.spec.ts:139:7 › FULL MIDAS AUDIT — Every button, every page › Pricing page — Stripe CTAs
+  -  635 [iPhone 14] › e2e/full-audit.spec.ts:166:7 › FULL MIDAS AUDIT — Every button, every page › Dashboard — header buttons audit
+  -  636 [iPhone 14] › e2e/full-audit.spec.ts:194:7 › FULL MIDAS AUDIT — Every button, every page › Static pages — no errors
+  -  637 [iPhone 14] › e2e/full-audit.spec.ts:216:7 › FULL MIDAS AUDIT — Every button, every page › Encoding check — no \u escapes in rendered text
+  -  638 [iPhone 14] › e2e/full-audit.spec.ts:234:7 › FULL MIDAS AUDIT — Every button, every page › Footer links — all resolve
+  ✓  639 [iPhone 14] › e2e/full-final-audit.spec.ts:9:9 › Public pages load correctly › Landing (/) loads with HTTP 200 (163ms)
+  ✓  640 [iPhone 14] › e2e/full-final-audit.spec.ts:9:9 › Public pages load correctly › Login (/login) loads with HTTP 200 (160ms)
+  ✓  641 [iPhone 14] › e2e/full-final-audit.spec.ts:9:9 › Public pages load correctly › Register (/register) loads with HTTP 200 (164ms)
+  ✓  642 [iPhone 14] › e2e/full-final-audit.spec.ts:9:9 › Public pages load correctly › Pricing (/pricing) loads with HTTP 200 (156ms)
+  ✓  643 [iPhone 14] › e2e/full-final-audit.spec.ts:9:9 › Public pages load correctly › Status (/status) loads with HTTP 200 (158ms)
+  ✓  644 [iPhone 14] › e2e/full-final-audit.spec.ts:9:9 › Public pages load correctly › Changelog (/changelog) loads with HTTP 200 (158ms)
+  ✓  645 [iPhone 14] › e2e/full-final-audit.spec.ts:9:9 › Public pages load correctly › Offline (/offline) loads with HTTP 200 (157ms)
+  ✓  646 [iPhone 14] › e2e/full-final-audit.spec.ts:9:9 › Public pages load correctly › Onboarding (/onboarding) loads with HTTP 200 (159ms)
+  ✓  647 [iPhone 14] › e2e/full-final-audit.spec.ts:9:9 › Public pages load correctly › Forgot Password (/forgot-password) loads with HTTP 200 (161ms)
+  ✓  648 [iPhone 14] › e2e/full-final-audit.spec.ts:9:9 › Public pages load correctly › Mentions Legales (/legal/mentions) loads with HTTP 200 (160ms)
+  ✓  649 [iPhone 14] › e2e/full-final-audit.spec.ts:9:9 › Public pages load correctly › Politique Confidentialite (/legal/privacy) loads with HTTP 200 (159ms)
+  ✓  650 [iPhone 14] › e2e/full-final-audit.spec.ts:9:9 › Public pages load correctly › CGU (/legal/cgu) loads with HTTP 200 (160ms)
+  ✓  651 [iPhone 14] › e2e/full-final-audit.spec.ts:9:9 › Public pages load correctly › CGV (/legal/cgv) loads with HTTP 200 (159ms)
+  ✓  652 [iPhone 14] › e2e/full-final-audit.spec.ts:9:9 › Public pages load correctly › Cookies (/legal/cookies) loads with HTTP 200 (160ms)
+  ✓  653 [iPhone 14] › e2e/full-final-audit.spec.ts:9:9 › Public pages load correctly › Disclaimer (/legal/disclaimer) loads with HTTP 200 (162ms)
+  ✓  654 [iPhone 14] › e2e/full-final-audit.spec.ts:26:7 › Auth protection › dashboard redirects to /login without session (166ms)
+  ✓  655 [iPhone 14] › e2e/full-final-audit.spec.ts:32:7 › Auth protection › admin redirects to /login without session (164ms)
+  ✓  656 [iPhone 14] › e2e/full-final-audit.spec.ts:38:7 › Auth protection › dashboard/chat redirects to /login without session (164ms)
+  ✓  657 [iPhone 14] › e2e/full-final-audit.spec.ts:44:7 › Auth protection › dashboard/wallet redirects to /login without session (164ms)
+  ✓  658 [iPhone 14] › e2e/full-final-audit.spec.ts:50:7 › Auth protection › dashboard/settings redirects to /login without session (163ms)
+  ✓  659 [iPhone 14] › e2e/full-final-audit.spec.ts:61:7 › Login page elements › all login elements are present (193ms)
+  ✘  660 [iPhone 14] › e2e/full-final-audit.spec.ts:75:7 › Login page elements › register link navigates to /register (30.0s)
+  ✘  661 [iPhone 14] › e2e/full-final-audit.spec.ts:83:7 › Login page elements › forgot password link navigates correctly (30.0s)
+  ✓  662 [iPhone 14] › e2e/full-final-audit.spec.ts:91:7 › Login page elements › Google button triggers OAuth flow (10.3s)
+  ✓  663 [iPhone 14] › e2e/full-final-audit.spec.ts:112:7 › Register page elements › register form has all fields (205ms)
+  ✘  664 [iPhone 14] › e2e/full-final-audit.spec.ts:123:7 › Register page elements › login link navigates back to /login (30.0s)
+  ✓  665 [iPhone 14] › e2e/full-final-audit.spec.ts:136:7 › Pricing page › displays plan cards with prices (311ms)
+  ✓  666 [iPhone 14] › e2e/full-final-audit.spec.ts:152:7 › Pricing page › Pricing NIYAMA : aucun CTA d’achat, lien retour accueil présent (194ms)
+  ✓  667 [iPhone 14] › e2e/full-final-audit.spec.ts:178:9 › Legal pages have content › /legal/mentions has real content (>=500 chars, contains "purama") (169ms)
+  ✓  668 [iPhone 14] › e2e/full-final-audit.spec.ts:178:9 › Legal pages have content › /legal/privacy has real content (>=500 chars, contains "confidentialit") (169ms)
+  ✓  669 [iPhone 14] › e2e/full-final-audit.spec.ts:178:9 › Legal pages have content › /legal/cgu has real content (>=500 chars, contains "utilisat") (171ms)
+  ✓  670 [iPhone 14] › e2e/full-final-audit.spec.ts:178:9 › Legal pages have content › /legal/cgv has real content (>=300 chars, contains "vente") (178ms)
+  ✓  671 [iPhone 14] › e2e/full-final-audit.spec.ts:178:9 › Legal pages have content › /legal/cookies has real content (>=300 chars, contains "cookie") (174ms)
+  ✓  672 [iPhone 14] › e2e/full-final-audit.spec.ts:178:9 › Legal pages have content › /legal/disclaimer has real content (>=200 chars, contains "risque") (171ms)
+  ✓  673 [iPhone 14] › e2e/full-final-audit.spec.ts:191:7 › Landing page › has hero section with CTA (186ms)
+  ✓  674 [iPhone 14] › e2e/full-final-audit.spec.ts:200:7 › Landing page › footer has legal links (691ms)
+  ✓  675 [iPhone 14] › e2e/full-final-audit.spec.ts:223:7 › Landing page › pricing section has plans (690ms)
+  ✘  676 [iPhone 14] › e2e/full-final-audit.spec.ts:241:7 › API routes › /api/status returns JSON with status:ok (11ms)
+  ✓  677 [iPhone 14] › e2e/full-final-audit.spec.ts:249:7 › API routes › /api/chat requires auth (401) (12ms)
+  ✓  678 [iPhone 14] › e2e/full-final-audit.spec.ts:256:7 › API routes › /api/admin/stats requires auth (401) (3ms)
+  ✓  679 [iPhone 14] › e2e/full-final-audit.spec.ts:261:7 › API routes › /api/wallet requires auth (401) (3ms)
+  ✓  680 [iPhone 14] › e2e/full-final-audit.spec.ts:266:7 › API routes › /api/stripe/checkout bloqué NIYAMA D2=A (403 éducation-only) (5ms)
+  ✓  681 [iPhone 14] › e2e/full-final-audit.spec.ts:273:7 › API routes › /api/keys/save n’existe plus (404 — suppression NIYAMA, aucune clé exchange collectée) (6ms)
+  ✘  682 [iPhone 14] › e2e/full-final-audit.spec.ts:280:7 › API routes › /api/market/prices returns data (4ms)
+  ✓  683 [iPhone 14] › e2e/full-final-audit.spec.ts:293:7 › Mobile responsive (375px) › landing page renders on mobile (295ms)
+  ✓  684 [iPhone 14] › e2e/full-final-audit.spec.ts:300:7 › Mobile responsive (375px) › login page renders on mobile (201ms)
+  ✓  685 [iPhone 14] › e2e/full-final-audit.spec.ts:308:7 › Mobile responsive (375px) › pricing page renders on mobile (185ms)
+  ✓  686 [iPhone 14] › e2e/full-final-audit.spec.ts:315:7 › Mobile responsive (375px) › legal pages render on mobile (176ms)
+  ✓  687 [iPhone 14] › e2e/full-final-audit.spec.ts:329:9 › SEO meta tags › / has meta title and description (170ms)
+  ✓  688 [iPhone 14] › e2e/full-final-audit.spec.ts:329:9 › SEO meta tags › /pricing has meta title and description (171ms)
+  ✓  689 [iPhone 14] › e2e/full-final-audit.spec.ts:329:9 › SEO meta tags › /login has meta title and description (171ms)
+  ✓  690 [iPhone 14] › e2e/full-final-audit.spec.ts:329:9 › SEO meta tags › /legal/mentions has meta title and description (173ms)
+  ✓  691 [iPhone 14] › e2e/full-final-audit.spec.ts:329:9 › SEO meta tags › /legal/privacy has meta title and description (177ms)
+  ✘  692 [iPhone 14] › e2e/full-final-audit.spec.ts:348:7 › Cookie banner › cookie banner appears on first visit (5.2s)
+  ✘  693 [iPhone 14] › e2e/full-final-audit.spec.ts:354:7 › Cookie banner › cookie banner can be accepted (5.3s)
+  ✓  694 [iPhone 14] › e2e/full-final-audit.spec.ts:369:7 › Sitemap › sitemap.xml exists (14ms)
+  ✓  695 [iPhone 14] › e2e/karma-split-dispatch.spec.ts:118:7 › dispatchKarmaSplit — skips sans appel RPC › skip no_invoice_id si invoice.id=null (1ms)
+  ✓  696 [iPhone 14] › e2e/karma-split-dispatch.spec.ts:129:7 › dispatchKarmaSplit — skips sans appel RPC › skip no_invoice_id si invoice.id="" (0ms)
+  ✓  697 [iPhone 14] › e2e/karma-split-dispatch.spec.ts:139:7 › dispatchKarmaSplit — skips sans appel RPC › skip zero_amount si amount_paid=0 (écrit quand même un log audit) (1ms)
+  ✓  698 [iPhone 14] › e2e/karma-split-dispatch.spec.ts:153:7 › dispatchKarmaSplit — skips sans appel RPC › skip zero_amount si amount_paid=undefined (0ms)
+  ✓  699 [iPhone 14] › e2e/karma-split-dispatch.spec.ts:164:7 › dispatchKarmaSplit — nominal (RPC appelée) › abo 9,99 € → status=ok, breakdown correct, RPC args corrects (1ms)
+  ✓  700 [iPhone 14] › e2e/karma-split-dispatch.spec.ts:202:7 › dispatchKarmaSplit — nominal (RPC appelée) › abo 39 € → split 19,50 / 0,00 / 11,70 / 7,80 (1ms)
+  ✓  701 [iPhone 14] › e2e/karma-split-dispatch.spec.ts:217:7 › dispatchKarmaSplit — nominal (RPC appelée) › user_id null si aucune metadata présente (0ms)
+  ✓  702 [iPhone 14] › e2e/karma-split-dispatch.spec.ts:226:7 › dispatchKarmaSplit — idempotence › RPC retourne already_processed=true → status=skipped (0ms)
+  ✓  703 [iPhone 14] › e2e/karma-split-dispatch.spec.ts:248:7 › dispatchKarmaSplit — erreurs › RPC renvoie error → status=failed + log failed écrit (1ms)
+  ✓  704 [iPhone 14] › e2e/karma-split-dispatch.spec.ts:271:7 › dispatchKarmaSplit — extractUserId fallbacks › prend user_id depuis subscription_details.metadata en priorité (0ms)
+  ✓  705 [iPhone 14] › e2e/karma-split.spec.ts:13:7 › computeKarmaSplit — cas nominaux › abo 9,99 € → 5,00 / 0,00 / 3,00 / 1,99 (SASU absorbe le reliquat) (0ms)
+  ✓  706 [iPhone 14] › e2e/karma-split.spec.ts:26:7 › computeKarmaSplit — cas nominaux › abo 39 € (plan pro) → 19,50 / 0,00 / 11,70 / 7,80 (0ms)
+  ✓  707 [iPhone 14] › e2e/karma-split.spec.ts:35:7 › computeKarmaSplit — cas nominaux › abo 79 € (plan expert) → 39,50 / 0,00 / 23,70 / 15,80 (0ms)
+  ✓  708 [iPhone 14] › e2e/karma-split.spec.ts:44:7 › computeKarmaSplit — cas nominaux › abo annuel 390 € → 195 / 0 / 117 / 78 (0ms)
+  ✓  709 [iPhone 14] › e2e/karma-split.spec.ts:55:7 › computeKarmaSplit — bornes › 0 cent → tous à zéro (0ms)
+  ✓  710 [iPhone 14] › e2e/karma-split.spec.ts:64:7 › computeKarmaSplit — bornes › 1 cent → 1 cent entier va au reward (arrondi absorbé) (0ms)
+  ✓  711 [iPhone 14] › e2e/karma-split.spec.ts:74:7 › computeKarmaSplit — bornes › 100 cents (1 €) → 0,50 / 0,00 / 0,30 / 0,20 (0ms)
+  ✓  712 [iPhone 14] › e2e/karma-split.spec.ts:83:7 › computeKarmaSplit — bornes › montant très élevé 100 000 € → split correct (0ms)
+  ✓  713 [iPhone 14] › e2e/karma-split.spec.ts:94:7 › computeKarmaSplit — invariants › invariant somme=total_eur pour 1000 montants aléatoires (239ms)
+  ✓  714 [iPhone 14] › e2e/karma-split.spec.ts:115:7 › computeKarmaSplit — invariants › ratios individuels dans [pct-0,01€, pct+0,01€] (borne arrondi) (0ms)
+  ✓  715 [iPhone 14] › e2e/karma-split.spec.ts:126:7 › computeKarmaSplit — invariants › KARMA_SPLIT_RATES somme à 1.00 pile (0ms)
+  ✓  716 [iPhone 14] › e2e/karma-split.spec.ts:137:7 › computeKarmaSplit — entrées invalides › montant négatif → throw (1ms)
+  ✓  717 [iPhone 14] › e2e/karma-split.spec.ts:142:7 › computeKarmaSplit — entrées invalides › NaN → throw (0ms)
+  ✓  718 [iPhone 14] › e2e/karma-split.spec.ts:146:7 › computeKarmaSplit — entrées invalides › Infinity → throw (0ms)
+  ✓  719 [iPhone 14] › e2e/karma-split.spec.ts:151:7 › computeKarmaSplit — entrées invalides › montant non-entier 999.7 → arrondi à 1000 avant split (0ms)
+  ✓  720 [iPhone 14] › e2e/landing.spec.ts:13:7 › Landing page (NIYAMA D2=A) › H1 annonce éducation sans ordre réel (291ms)
+  ✓  721 [iPhone 14] › e2e/landing.spec.ts:19:7 › Landing page (NIYAMA D2=A) › page has correct meta title (169ms)
+  ✓  722 [iPhone 14] › e2e/landing.spec.ts:24:7 › Landing page (NIYAMA D2=A) › badge Information générale · Éducation visible (179ms)
+  ✓  723 [iPhone 14] › e2e/landing.spec.ts:28:7 › Landing page (NIYAMA D2=A) › mention aucune clé API collectée (176ms)
+  ✓  724 [iPhone 14] › e2e/landing.spec.ts:32:7 › Landing page (NIYAMA D2=A) › 2 cartes : Apprentissage général + Limites explicites (171ms)
+  ✓  725 [iPhone 14] › e2e/landing.spec.ts:37:7 › Landing page (NIYAMA D2=A) › CTA register + lien disclaimer existent (174ms)
+  ✓  726 [iPhone 14] › e2e/landing.spec.ts:42:7 › Landing page (NIYAMA D2=A) › footer légal : CGU, CGV, Confidentialité, Mentions légales (174ms)
+  ✓  727 [iPhone 14] › e2e/landing.spec.ts:48:7 › Landing page (NIYAMA D2=A) › responsive: mobile 375px affiche le H1 sans overflow (248ms)
+  ✓  728 [iPhone 14] › e2e/landing.spec.ts:58:7 › Landing page (NIYAMA D2=A) › responsive: desktop 1440px sans sidebar (244ms)
+  ✘  729 [iPhone 14] › e2e/landing.spec.ts:65:7 › Landing page (NIYAMA D2=A) › page scrolls to bottom without error (478ms)
+  -  730 [iPhone 14] › e2e/legal-complete.spec.ts:14:7 › Legal compliance complete › French slug URLs redirect to /legal/* and return 200
+  -  731 [iPhone 14] › e2e/legal-complete.spec.ts:30:7 › Legal compliance complete › All /legal/* pages return 200
+  -  732 [iPhone 14] › e2e/legal-complete.spec.ts:39:7 › Legal compliance complete › Mentions legales has all required info
+  -  733 [iPhone 14] › e2e/legal-complete.spec.ts:49:7 › Legal compliance complete › Privacy has RGPD, DPO, rights, and transfers
+  -  734 [iPhone 14] › e2e/legal-complete.spec.ts:59:7 › Legal compliance complete › CGV has prices, retractation 14 days, Stripe
+  -  735 [iPhone 14] › e2e/legal-complete.spec.ts:69:7 › Legal compliance complete › CGU has PURAMA SASU and responsibilities
+  -  736 [iPhone 14] › e2e/legal-complete.spec.ts:77:7 › Legal compliance complete › Cookie banner appears with Accept/Refuse/Customize
+  -  737 [iPhone 14] › e2e/legal-complete.spec.ts:91:7 › Legal compliance complete › Footer on landing has all legal links
+  -  738 [iPhone 14] › e2e/legal-complete.spec.ts:119:7 › Legal compliance complete › Footer on /pricing has legal links
+  -  739 [iPhone 14] › e2e/legal-compliance.spec.ts:13:7 › Legal compliance › All legal pages return 200 and have correct content
+  -  740 [iPhone 14] › e2e/legal-compliance.spec.ts:32:7 › Legal compliance › Cookie banner appears on first visit
+  -  741 [iPhone 14] › e2e/legal-compliance.spec.ts:61:7 › Legal compliance › Cookie banner disappears after accepting
+  -  742 [iPhone 14] › e2e/legal-compliance.spec.ts:75:7 › Legal compliance › Registration form has CGU, CGV and Privacy links
+  -  743 [iPhone 14] › e2e/legal-compliance.spec.ts:94:7 › Legal compliance › Footer has all 6 legal links
+  -  744 [iPhone 14] › e2e/legal-compliance.spec.ts:108:7 › Legal compliance › Mentions legales has PURAMA SASU details
+LOCAL_PERFORMANCE {"project":"iPhone 14","samples":[{"run":0,"visibleContentMs":45,"domContentLoadedMs":21,"ttfbMs":6,"transferBytes":11511,"overflowPx":0},{"run":1,"visibleContentMs":25,"domContentLoadedMs":10,"ttfbMs":3,"transferBytes":11511,"overflowPx":0},{"run":2,"visibleContentMs":26,"domContentLoadedMs":11,"ttfbMs":3,"transferBytes":11511,"overflowPx":0}]}
+  ✓  745 [iPhone 14] › e2e/local-performance.spec.ts:5:5 › local NIYAMA landing: navigation and visible-content performance (340ms)
+  ✘  746 [iPhone 14] › e2e/m4-dashboard-parcours.spec.ts:26:7 › M4 — Onboarding → compte simulé → dashboard (contrat auth) › onboarding est public et affiche le CTA d'activation (812ms)
+  ✓  747 [iPhone 14] › e2e/m4-dashboard-parcours.spec.ts:37:9 › M4 — Onboarding → compte simulé → dashboard (contrat auth) › /dashboard/markets redirige vers /login?next=... quand non-authentifié (282ms)
+  ✓  748 [iPhone 14] › e2e/m4-dashboard-parcours.spec.ts:37:9 › M4 — Onboarding → compte simulé → dashboard (contrat auth) › /dashboard/backtesting redirige vers /login?next=... quand non-authentifié (179ms)
+  ✓  749 [iPhone 14] › e2e/m4-dashboard-parcours.spec.ts:37:9 › M4 — Onboarding → compte simulé → dashboard (contrat auth) › /dashboard/paper redirige vers /login?next=... quand non-authentifié (169ms)
+  ✓  750 [iPhone 14] › e2e/m4-dashboard-parcours.spec.ts:37:9 › M4 — Onboarding → compte simulé → dashboard (contrat auth) › /dashboard/settings redirige vers /login?next=... quand non-authentifié (169ms)
+  ✓  751 [iPhone 14] › e2e/m4-dashboard-parcours.spec.ts:43:7 › M4 — Onboarding → compte simulé → dashboard (contrat auth) › settings/exchanges est neutralisé (NIYAMA) vers /dashboard/help, qui redemande l'auth (174ms)
+  ✓  752 [iPhone 14] › e2e/m4-dashboard-parcours.spec.ts:53:7 › M4 — API paper trading (ouverture/clôture) : contrat auth + méthodes › GET /api/paper/trades sans auth → 401 (7ms)
+  ✓  753 [iPhone 14] › e2e/m4-dashboard-parcours.spec.ts:58:7 › M4 — API paper trading (ouverture/clôture) : contrat auth + méthodes › POST /api/paper/trades sans auth → 401 (avant toute validation Zod) (7ms)
+  ✓  754 [iPhone 14] › e2e/m4-dashboard-parcours.spec.ts:67:7 › M4 — API paper trading (ouverture/clôture) : contrat auth + méthodes › POST /api/paper/trades avec body invalide sans auth → reste 401 (auth avant Zod) (5ms)
+  ✓  755 [iPhone 14] › e2e/m4-dashboard-parcours.spec.ts:74:7 › M4 — API paper trading (ouverture/clôture) : contrat auth + méthodes › POST /api/paper/trades/:id/close sans auth → 401 (3ms)
+  ✓  756 [iPhone 14] › e2e/m4-dashboard-parcours.spec.ts:79:7 › M4 — API paper trading (ouverture/clôture) : contrat auth + méthodes › GET /api/paper/trades/:id/close (méthode non supportée) → 405 (2ms)
+  ✓  757 [iPhone 14] › e2e/m4-dashboard-parcours.spec.ts:86:7 › M4 — API backtesting : contrat auth › POST /api/backtest/run sans auth → 401 (2ms)
+  ✘  758 [iPhone 14] › e2e/m4-dashboard-parcours.spec.ts:100:7 › M4 — API données marché (publiques, pédagogiques — providers réels gratuits sans clé) › GET /api/market/prices → 200 avec objet prices (3ms)
+  ✓  759 [iPhone 14] › e2e/m4-dashboard-parcours.spec.ts:112:7 › M4 — API données marché (publiques, pédagogiques — providers réels gratuits sans clé) › GET /api/market/pairs → 200 avec paires Binance statiques (12ms)
+  ✓  760 [iPhone 14] › e2e/m4-dashboard-parcours.spec.ts:119:7 › M4 — API données marché (publiques, pédagogiques — providers réels gratuits sans clé) › GET /api/market/candles sans paramètre pair → 400 (3ms)
+  ✓  761 [iPhone 14] › e2e/m4-dashboard-parcours.spec.ts:124:7 › M4 — API données marché (publiques, pédagogiques — providers réels gratuits sans clé) › GET /api/market/candles avec paire valide → 200 ou 503 (jamais de donnée inventée) (3ms)
+  ✓  762 [iPhone 14] › e2e/p4-p5.spec.ts:4:7 › P4 — Admin Pages › /admin redirects to /login when not authenticated (269ms)
+  ✓  763 [iPhone 14] › e2e/p4-p5.spec.ts:10:7 › P4 — Admin Pages › /admin/monitoring redirects to /login (175ms)
+  ✓  764 [iPhone 14] › e2e/p4-p5.spec.ts:16:7 › P4 — Admin Pages › /admin/financement redirects to /login (167ms)
+  ✓  765 [iPhone 14] › e2e/p4-p5.spec.ts:24:7 › P4 — Contact Page › /contact loads and shows form (174ms)
+  ✓  766 [iPhone 14] › e2e/p4-p5.spec.ts:31:7 › P4 — Contact Page › /contact form has required fields (175ms)
+  ✓  767 [iPhone 14] › e2e/p4-p5.spec.ts:36:7 › P4 — Contact Page › /contact responsive at 375px (174ms)
+  ✓  768 [iPhone 14] › e2e/p4-p5.spec.ts:45:7 › P4 — FAQ Page › /dashboard/help/faq redirects to /login (165ms)
+[WebServer] [rate-limit] Upstash indisponible, requête autorisée — External fetch disabled for local proof
+  ✓  769 [iPhone 14] › e2e/p4-p5.spec.ts:53:7 › P4 — API Routes › POST /api/contact with valid data returns success (4.3s)
+[WebServer] [rate-limit] Upstash indisponible, requête autorisée — External fetch disabled for local proof
+  ✓  770 [iPhone 14] › e2e/p4-p5.spec.ts:70:7 › P4 — API Routes › POST /api/contact with invalid data returns 400 (4.3s)
+  ✓  771 [iPhone 14] › e2e/p4-p5.spec.ts:81:7 › P4 — API Routes › GET /api/faq returns articles (7.0s)
+  ✓  772 [iPhone 14] › e2e/p4-p5.spec.ts:90:7 › P4 — API Routes › GET /api/admin/monitoring without auth returns error (7ms)
+  ✓  773 [iPhone 14] › e2e/p4-p5.spec.ts:99:7 › P4 — API Routes › GET /api/admin/financement without auth returns error (2ms)
+  ✓  774 [iPhone 14] › e2e/p4-p5.spec.ts:110:7 › P5 — Design & Animations › Landing page has cursor glow wrapper (172ms)
+  ✓  775 [iPhone 14] › e2e/p4-p5.spec.ts:115:7 › P5 — Design & Animations › Landing page all sections render (1.2s)
+  ✓  776 [iPhone 14] › e2e/p4-p5.spec.ts:129:7 › P5 — Design & Animations › No horizontal overflow on landing at 375px (666ms)
+  ✓  777 [iPhone 14] › e2e/p4-p5.spec.ts:137:7 › P5 — Design & Animations › No horizontal overflow on landing at 1920px (257ms)
+  ✓  778 [iPhone 14] › e2e/p4-p5.spec.ts:146:7 › P5 — i18n › Landing has lang attribute (172ms)
+  -  779 [iPhone 14] › e2e/particles-everywhere.spec.ts:10:5 › Landing has particles (variant=landing)
+  -  780 [iPhone 14] › e2e/particles-everywhere.spec.ts:20:5 › Dashboard has particles (variant=dashboard)
+  -  781 [iPhone 14] › e2e/particles-everywhere.spec.ts:39:5 › Landing page still loads under 2s with particles
+  -  782 [iPhone 14] › e2e/particles-everywhere.spec.ts:57:5 › No particles leak to non-particle pages
+  -  783 [iPhone 14] › e2e/particles.spec.ts:8:5 › Particles canvas renders on landing page
+  -  784 [iPhone 14] › e2e/perf.spec.ts:12:5 › Landing page loads under 2 seconds
+  -  785 [iPhone 14] › e2e/perf.spec.ts:44:5 › Particles: 30 on desktop, links disabled on mobile
+  -  786 [iPhone 14] › e2e/phase14.spec.ts:14:7 › Phase 14 — New Pages & APIs › GET /ecosystem → 200
+  -  787 [iPhone 14] › e2e/phase14.spec.ts:19:7 › Phase 14 — New Pages & APIs › GET /how-it-works → 200
+  -  788 [iPhone 14] › e2e/phase14.spec.ts:25:7 › Phase 14 — New Pages & APIs › GET /dashboard/challenges → auth redirect
+  -  789 [iPhone 14] › e2e/phase14.spec.ts:30:7 › Phase 14 — New Pages & APIs › GET /dashboard/share → auth redirect
+  -  790 [iPhone 14] › e2e/phase14.spec.ts:35:7 › Phase 14 — New Pages & APIs › GET /dashboard/gratitude → auth redirect
+  -  791 [iPhone 14] › e2e/phase14.spec.ts:40:7 › Phase 14 — New Pages & APIs › GET /dashboard/breathing → auth redirect
+  -  792 [iPhone 14] › e2e/phase14.spec.ts:45:7 › Phase 14 — New Pages & APIs › GET /dashboard/buddies → auth redirect
+  -  793 [iPhone 14] › e2e/phase14.spec.ts:50:7 › Phase 14 — New Pages & APIs › GET /dashboard/stories → auth redirect
+  -  794 [iPhone 14] › e2e/phase14.spec.ts:55:7 › Phase 14 — New Pages & APIs › GET /dashboard/kyc → auth redirect
+  -  795 [iPhone 14] › e2e/phase14.spec.ts:60:7 › Phase 14 — New Pages & APIs › GET /dashboard/copy-trading → auth redirect
+  -  796 [iPhone 14] › e2e/phase14.spec.ts:66:7 › Phase 14 — New Pages & APIs › GET /api/gratitude → 401
+  -  797 [iPhone 14] › e2e/phase14.spec.ts:71:7 › Phase 14 — New Pages & APIs › GET /api/breathing → 401
+  -  798 [iPhone 14] › e2e/phase14.spec.ts:76:7 › Phase 14 — New Pages & APIs › GET /api/community/buddy → 401
+  -  799 [iPhone 14] › e2e/phase14.spec.ts:81:7 › Phase 14 — New Pages & APIs › GET /api/golden-hour → 401
+  -  800 [iPhone 14] › e2e/phase14.spec.ts:86:7 › Phase 14 — New Pages & APIs › GET /api/mentorship → 401
+  -  801 [iPhone 14] › e2e/phase14.spec.ts:91:7 › Phase 14 — New Pages & APIs › GET /api/community-goals → 401
+  -  802 [iPhone 14] › e2e/phase14.spec.ts:96:7 › Phase 14 — New Pages & APIs › GET /api/review-prompt → 401
+  -  803 [iPhone 14] › e2e/phase14.spec.ts:101:7 › Phase 14 — New Pages & APIs › GET /api/collaborative-missions → 401
+  -  804 [iPhone 14] › e2e/phase14.spec.ts:106:7 › Phase 14 — New Pages & APIs › GET /api/ceremonies → 401
+  -  805 [iPhone 14] › e2e/phase14.spec.ts:111:7 › Phase 14 — New Pages & APIs › GET /api/kyc → 401
+  -  806 [iPhone 14] › e2e/phase14.spec.ts:116:7 › Phase 14 — New Pages & APIs › GET /api/copy-trading → 401
+  -  807 [iPhone 14] › e2e/phase14.spec.ts:121:7 › Phase 14 — New Pages & APIs › GET /api/earn/positions → 401
+  -  808 [iPhone 14] › e2e/phase14.spec.ts:127:7 › Phase 14 — New Pages & APIs › POST /api/gratitude → 401
+  -  809 [iPhone 14] › e2e/phase14.spec.ts:132:7 › Phase 14 — New Pages & APIs › POST /api/breathing → 401
+  -  810 [iPhone 14] › e2e/phase14.spec.ts:137:7 › Phase 14 — New Pages & APIs › POST /api/review-prompt → 401
+  -  811 [iPhone 14] › e2e/phase14.spec.ts:143:7 › Phase 14 — New Pages & APIs › Ecosystem page has app grid
+  -  812 [iPhone 14] › e2e/phase14.spec.ts:150:7 › Phase 14 — New Pages & APIs › How it works page has steps
+  -  813 [iPhone 14] › e2e/phase14.spec.ts:158:7 › Phase 14 — New Pages & APIs › Ecosystem responsive 375px
+  -  814 [iPhone 14] › e2e/phase14.spec.ts:169:7 › Phase 14 — New Pages & APIs › How it works responsive 375px
+  ✓  815 [iPhone 14] › e2e/pwa.spec.ts:4:7 › PWA › manifest.json is accessible and has correct name (170ms)
+  ✓  816 [iPhone 14] › e2e/pwa.spec.ts:11:7 › PWA › page has viewport meta tag (171ms)
+  ✓  817 [iPhone 14] › e2e/pwa.spec.ts:17:7 › PWA › page has theme-color meta tag (171ms)
+  ✓  818 [iPhone 14] › e2e/security.spec.ts:4:7 › Security › XSS in search params is escaped (2.2s)
+  ✓  819 [iPhone 14] › e2e/security.spec.ts:18:7 › Security › SQL injection in query params does not cause 500 (164ms)
+  ✓  820 [iPhone 14] › e2e/security.spec.ts:24:7 › Security › security headers are present (161ms)
+  ✓  821 [iPhone 14] › e2e/security.spec.ts:40:7 › Security › API endpoints reject malformed JSON gracefully (3ms)
+  -  822 [iPhone 14] › e2e/signout-critical.spec.ts:14:7 › Critical: SignOut button flow › 1. Verify signout button HTML is in the deployed build
+  -  823 [iPhone 14] › e2e/signout-critical.spec.ts:25:7 › Critical: SignOut button flow › 2. Verify handleLogout function exists in deployed JS bundle
+  -  824 [iPhone 14] › e2e/signout-critical.spec.ts:40:7 › Critical: SignOut button flow › 3. Simulate the exact handleLogout function behavior
+  -  825 [iPhone 14] › e2e/signout-critical.spec.ts:81:7 › Critical: SignOut button flow › 4. Verify the signout button onClick does NOT call setOpen(false) first
+  -  826 [iPhone 14] › e2e/signout-critical.spec.ts:95:7 › Critical: SignOut button flow › 5. Full auth flow: /login → API 401 confirms no session
+  -  827 [iPhone 14] › e2e/signout-critical.spec.ts:107:7 › Critical: SignOut button flow › 6. /login page is functional after signout
+  -  828 [iPhone 14] › e2e/signout-flow.spec.ts:13:7 › SignOut button flow › UserMenu signout button exists and has correct handler
+  -  829 [iPhone 14] › e2e/signout-flow.spec.ts:24:7 › SignOut button flow › SignOut button in UserMenu code has async onClick with try/catch
+  -  830 [iPhone 14] › e2e/signout-flow.spec.ts:34:7 › SignOut button flow › Login page → register link → works correctly
+  -  831 [iPhone 14] › e2e/signout-flow.spec.ts:61:7 › SignOut button flow › Simulate signout: clear auth then verify middleware redirects
+  -  832 [iPhone 14] › e2e/signout-flow.spec.ts:77:7 › SignOut button flow › Settings page has signout button in profil tab
+  -  833 [iPhone 14] › e2e/signout-flow.spec.ts:94:7 › SignOut button flow › SignOut clears cookies — verified via API
+  -  834 [iPhone 14] › e2e/sim21.spec.ts:24:9 › 21 SIM — MIDAS Complete Human Simulation › SIM1: / → 200
+  -  835 [iPhone 14] › e2e/sim21.spec.ts:24:9 › 21 SIM — MIDAS Complete Human Simulation › SIM1: /pricing → 200
+  -  836 [iPhone 14] › e2e/sim21.spec.ts:24:9 › 21 SIM — MIDAS Complete Human Simulation › SIM1: /ecosystem → 200
+  -  837 [iPhone 14] › e2e/sim21.spec.ts:24:9 › 21 SIM — MIDAS Complete Human Simulation › SIM1: /how-it-works → 200
+  -  838 [iPhone 14] › e2e/sim21.spec.ts:24:9 › 21 SIM — MIDAS Complete Human Simulation › SIM1: /contact → 200
+  -  839 [iPhone 14] › e2e/sim21.spec.ts:24:9 › 21 SIM — MIDAS Complete Human Simulation › SIM1: /financer → 200
+  -  840 [iPhone 14] › e2e/sim21.spec.ts:24:9 › 21 SIM — MIDAS Complete Human Simulation › SIM1: /status → 200
+  -  841 [iPhone 14] › e2e/sim21.spec.ts:24:9 › 21 SIM — MIDAS Complete Human Simulation › SIM1: /changelog → 200
+  -  842 [iPhone 14] › e2e/sim21.spec.ts:24:9 › 21 SIM — MIDAS Complete Human Simulation › SIM1: /login → 200
+  -  843 [iPhone 14] › e2e/sim21.spec.ts:24:9 › 21 SIM — MIDAS Complete Human Simulation › SIM1: /register → 200
+  -  844 [iPhone 14] › e2e/sim21.spec.ts:24:9 › 21 SIM — MIDAS Complete Human Simulation › SIM1: /legal/privacy → 200
+  -  845 [iPhone 14] › e2e/sim21.spec.ts:24:9 › 21 SIM — MIDAS Complete Human Simulation › SIM1: /legal/cgu → 200
+  -  846 [iPhone 14] › e2e/sim21.spec.ts:24:9 › 21 SIM — MIDAS Complete Human Simulation › SIM1: /legal/cgv → 200
+  -  847 [iPhone 14] › e2e/sim21.spec.ts:24:9 › 21 SIM — MIDAS Complete Human Simulation › SIM1: /legal/cookies → 200
+  -  848 [iPhone 14] › e2e/sim21.spec.ts:24:9 › 21 SIM — MIDAS Complete Human Simulation › SIM1: /legal/mentions → 200
+  -  849 [iPhone 14] › e2e/sim21.spec.ts:24:9 › 21 SIM — MIDAS Complete Human Simulation › SIM1: /legal/disclaimer → 200
+  -  850 [iPhone 14] › e2e/sim21.spec.ts:24:9 › 21 SIM — MIDAS Complete Human Simulation › SIM1: /onboarding → 200
+  -  851 [iPhone 14] › e2e/sim21.spec.ts:46:7 › 21 SIM — MIDAS Complete Human Simulation › SIM1: All dashboard pages respond (200 or 307)
+  -  852 [iPhone 14] › e2e/sim21.spec.ts:59:7 › 21 SIM — MIDAS Complete Human Simulation › SIM2: Landing — 0 dead buttons
+  -  853 [iPhone 14] › e2e/sim21.spec.ts:78:7 › 21 SIM — MIDAS Complete Human Simulation › SIM3: Contact form validates in French
+  -  854 [iPhone 14] › e2e/sim21.spec.ts:94:7 › 21 SIM — MIDAS Complete Human Simulation › SIM4: Login page has email + password fields
+  -  855 [iPhone 14] › e2e/sim21.spec.ts:100:7 › 21 SIM — MIDAS Complete Human Simulation › SIM4: Register page has signup form
+  -  856 [iPhone 14] › e2e/sim21.spec.ts:105:7 › 21 SIM — MIDAS Complete Human Simulation › SIM4: Login with wrong creds shows error
+  -  857 [iPhone 14] › e2e/sim21.spec.ts:128:7 › 21 SIM — MIDAS Complete Human Simulation › SIM5: Landing 375px no horizontal overflow
+  -  858 [iPhone 14] › e2e/sim21.spec.ts:138:7 › 21 SIM — MIDAS Complete Human Simulation › SIM5: Pricing 375px no overflow
+  -  859 [iPhone 14] › e2e/sim21.spec.ts:148:7 › 21 SIM — MIDAS Complete Human Simulation › SIM5: Ecosystem 375px no overflow
+  -  860 [iPhone 14] › e2e/sim21.spec.ts:161:7 › 21 SIM — MIDAS Complete Human Simulation › SIM6: Landing 768px no overflow
+  -  861 [iPhone 14] › e2e/sim21.spec.ts:174:7 › 21 SIM — MIDAS Complete Human Simulation › SIM7: Landing 1920px renders correctly
+  -  862 [iPhone 14] › e2e/sim21.spec.ts:187:7 › 21 SIM — MIDAS Complete Human Simulation › SIM8: Landing — no fake content
+  -  863 [iPhone 14] › e2e/sim21.spec.ts:196:7 › 21 SIM — MIDAS Complete Human Simulation › SIM8: Pricing — no fake testimonials
+  -  864 [iPhone 14] › e2e/sim21.spec.ts:217:7 › 21 SIM — MIDAS Complete Human Simulation › SIM9: All protected APIs return 401
+  -  865 [iPhone 14] › e2e/sim21.spec.ts:230:7 › 21 SIM — MIDAS Complete Human Simulation › SIM10: /api/status → 200 + JSON
+  -  866 [iPhone 14] › e2e/sim21.spec.ts:240:7 › 21 SIM — MIDAS Complete Human Simulation › SIM11: Privacy page has RGPD + DPO info
+  -  867 [iPhone 14] › e2e/sim21.spec.ts:246:7 › 21 SIM — MIDAS Complete Human Simulation › SIM11: CGU page has terms
+  -  868 [iPhone 14] › e2e/sim21.spec.ts:252:7 › 21 SIM — MIDAS Complete Human Simulation › SIM11: Mentions legales has SASU info
+  -  869 [iPhone 14] › e2e/sim21.spec.ts:261:7 › 21 SIM — MIDAS Complete Human Simulation › SIM12: Landing — 0 console errors
+  -  870 [iPhone 14] › e2e/sim21.spec.ts:275:7 › 21 SIM — MIDAS Complete Human Simulation › SIM12: Pricing — 0 console errors
+  -  871 [iPhone 14] › e2e/sim21.spec.ts:291:7 › 21 SIM — MIDAS Complete Human Simulation › SIM13: Login page has link to register
+  -  872 [iPhone 14] › e2e/sim21.spec.ts:297:7 › 21 SIM — MIDAS Complete Human Simulation › SIM13: Register page has link to login
+  -  873 [iPhone 14] › e2e/sim21.spec.ts:306:7 › 21 SIM — MIDAS Complete Human Simulation › SIM14: Pricing page shows plans
+  -  874 [iPhone 14] › e2e/sim21.spec.ts:318:7 › 21 SIM — MIDAS Complete Human Simulation › SIM15: Financer page loads
+  -  875 [iPhone 14] › e2e/sim21.spec.ts:327:7 › 21 SIM — MIDAS Complete Human Simulation › SIM16: Landing has title + description meta
+  -  876 [iPhone 14] › e2e/sim21.spec.ts:338:7 › 21 SIM — MIDAS Complete Human Simulation › SIM17: Landing loads under 5s
+  -  877 [iPhone 14] › e2e/sim21.spec.ts:345:7 › 21 SIM — MIDAS Complete Human Simulation › SIM17: Pricing loads under 5s
+  -  878 [iPhone 14] › e2e/sim21.spec.ts:355:7 › 21 SIM — MIDAS Complete Human Simulation › SIM18: Landing uses dark background
+  -  879 [iPhone 14] › e2e/sim21.spec.ts:369:7 › 21 SIM — MIDAS Complete Human Simulation › SIM19: Ecosystem shows all 19 apps
+  -  880 [iPhone 14] › e2e/sim21.spec.ts:379:7 › 21 SIM — MIDAS Complete Human Simulation › SIM20: How it works has 6 steps
+  -  881 [iPhone 14] › e2e/sim21.spec.ts:389:7 › 21 SIM — MIDAS Complete Human Simulation › SIM21: Contact form has all fields
+  ✓  882 [iPhone 14] › e2e/stripe-connect-api.spec.ts:14:7 › /api/connect/onboard — bloqué NIYAMA D1=C › POST sans auth → 403 éducation-only (4ms)
+  ✓  883 [iPhone 14] › e2e/stripe-connect-api.spec.ts:24:7 › /api/connect/onboard — bloqué NIYAMA D1=C › GET → 403 éducation-only (garde avant route) (2ms)
+  ✓  884 [iPhone 14] › e2e/stripe-connect-api.spec.ts:31:7 › /api/connect/account-session — bloqué NIYAMA D1=C › POST sans auth → 403 éducation-only (2ms)
+  ✓  885 [iPhone 14] › e2e/stripe-connect-api.spec.ts:41:7 › /api/connect/account-session — bloqué NIYAMA D1=C › GET → 403 éducation-only (garde avant route) (2ms)
+  ✓  886 [iPhone 14] › e2e/stripe-connect-api.spec.ts:48:7 › /api/connect/status — bloqué NIYAMA D1=C › GET sans auth → 403 éducation-only (2ms)
+  ✓  887 [iPhone 14] › e2e/stripe-connect-api.spec.ts:55:7 › /api/connect/status — bloqué NIYAMA D1=C › POST → 403 éducation-only (garde avant route) (2ms)
+  ✓  888 [iPhone 14] › e2e/stripe-connect-api.spec.ts:62:7 › /api/connect/withdraw — bloqué NIYAMA D1=C › POST → 403 éducation-only avant tout débit (2ms)
+  ✓  889 [iPhone 14] › e2e/stripe-connect-lib.spec.ts:98:7 › deriveOnboardingStage › not_started when nothing submitted (0ms)
+  ✓  890 [iPhone 14] › e2e/stripe-connect-lib.spec.ts:106:7 › deriveOnboardingStage › in_progress when details submitted but not verified (0ms)
+  ✓  891 [iPhone 14] › e2e/stripe-connect-lib.spec.ts:114:7 › deriveOnboardingStage › requirements_due when currently_due has entries (0ms)
+  ✓  892 [iPhone 14] › e2e/stripe-connect-lib.spec.ts:122:7 › deriveOnboardingStage › requirements_due when past_due has entries (0ms)
+  ✓  893 [iPhone 14] › e2e/stripe-connect-lib.spec.ts:130:7 › deriveOnboardingStage › verified when onboarding_completed and payouts_enabled (0ms)
+  ✓  894 [iPhone 14] › e2e/stripe-connect-lib.spec.ts:144:7 › getConnectAccountRow › returns null when no row (0ms)
+  ✓  895 [iPhone 14] › e2e/stripe-connect-lib.spec.ts:150:7 › getConnectAccountRow › returns the row when present (0ms)
+  ✓  896 [iPhone 14] › e2e/stripe-connect-lib.spec.ts:158:7 › getConnectAccountRow › filters by user_id (never returns another user row) (0ms)
+  ✓  897 [iPhone 14] › e2e/stripe-connect-lib.spec.ts:171:7 › syncConnectAccount › calls upsert_connect_account RPC with mapped fields (1ms)
+  ✓  898 [iPhone 14] › e2e/stripe-connect-lib.spec.ts:206:7 › syncConnectAccount › defaults disabled_reason to null when missing in Stripe response (0ms)
+  ✓  899 [iPhone 14] › e2e/stripe-connect-lib.spec.ts:233:7 › getConnectAccountSummary — user sans compte › returns not_started when no row exists (0ms)
+  ✓  900 [iPhone 14] › e2e/stripe-connect-pages.spec.ts:23:7 › GET /compte/configuration anonyme → neutralisé, atterrit sur /login (next=/dashboard/help) (175ms)
+  ✓  901 [iPhone 14] › e2e/stripe-connect-pages.spec.ts:23:7 › GET /compte/gestion anonyme → neutralisé, atterrit sur /login (next=/dashboard/help) (175ms)
+  ✓  902 [iPhone 14] › e2e/stripe-connect-pages.spec.ts:23:7 › GET /compte/virements anonyme → neutralisé, atterrit sur /login (next=/dashboard/help) (171ms)
+  ✓  903 [iPhone 14] › e2e/stripe-connect-pages.spec.ts:23:7 › GET /compte/paiements anonyme → neutralisé, atterrit sur /login (next=/dashboard/help) (173ms)
+  ✓  904 [iPhone 14] › e2e/stripe-connect-pages.spec.ts:23:7 › GET /compte/soldes anonyme → neutralisé, atterrit sur /login (next=/dashboard/help) (173ms)
+  ✓  905 [iPhone 14] › e2e/stripe-connect-pages.spec.ts:23:7 › GET /compte/documents anonyme → neutralisé, atterrit sur /login (next=/dashboard/help) (177ms)
+  ✓  906 [iPhone 14] › e2e/stripe-connect-pages.spec.ts:23:7 › GET /compte/notifications anonyme → neutralisé, atterrit sur /login (next=/dashboard/help) (172ms)
+  ✓  907 [iPhone 14] › e2e/stripe-webhook-security.spec.ts:11:7 › /api/stripe/webhook — sécurité signature › POST sans header stripe-signature → 400 "Signature manquante" (3ms)
+  ✘  908 [iPhone 14] › e2e/stripe-webhook-security.spec.ts:23:7 › /api/stripe/webhook — sécurité signature › POST avec signature invalide → 400 "Signature invalide" (3ms)
+  -  909 [iPhone 14] › e2e/three-bugs.spec.ts:13:7 › Bug 1 — /register not redirected when logged in › Register link on /login points to /register
+  -  910 [iPhone 14] › e2e/three-bugs.spec.ts:24:7 › Bug 1 — /register not redirected when logged in › /register page loads (HTTP 200), not redirected
+  -  911 [iPhone 14] › e2e/three-bugs.spec.ts:32:7 › Bug 2 — Settings signout button › Settings page has a signout button
+  -  912 [iPhone 14] › e2e/three-bugs.spec.ts:55:7 › Bug 2 — Settings signout button › UserMenu signout button exists on dashboard
+  -  913 [iPhone 14] › e2e/three-bugs.spec.ts:81:7 › Bug 3 — All buttons and links audit › All public pages return HTTP 200
+  -  914 [iPhone 14] › e2e/three-bugs.spec.ts:90:7 › Bug 3 — All buttons and links audit › All links on landing page resolve to valid pages
+  -  915 [iPhone 14] › e2e/three-bugs.spec.ts:131:7 › Bug 3 — All buttons and links audit › All links on /pricing resolve
+  -  916 [iPhone 14] › e2e/three-bugs.spec.ts:160:7 › Bug 3 — All buttons and links audit › All links on /login and /register resolve
+  -  917 [iPhone 14] › e2e/three-bugs.spec.ts:182:7 › Bug 3 — All buttons and links audit › All buttons on landing page are functional (not dead)
+  -  918 [iPhone 14] › e2e/tutorial-guide.spec.ts:11:7 › Tutorial & Guide › page /dashboard/guide loads with correct content
+  -  919 [iPhone 14] › e2e/tutorial-guide.spec.ts:19:7 › Tutorial & Guide › guide page renders correctly when accessed
+  -  920 [iPhone 14] › e2e/tutorial-guide.spec.ts:25:7 › Tutorial & Guide › tutorial overlay component has correct structure
+  -  921 [iPhone 14] › e2e/tutorial-guide.spec.ts:33:7 › Tutorial & Guide › help page includes guide link
+  -  922 [iPhone 14] › e2e/tutorial-guide.spec.ts:39:7 › Tutorial & Guide › sidebar includes guide link
+  ✓  923 [iPhone 14] › e2e/v3-features.spec.ts:4:7 › V3 Features — Public Pages › Landing page loads and displays hero (287ms)
+  ✓  924 [iPhone 14] › e2e/v3-features.spec.ts:11:7 › V3 Features — Public Pages › /pricing loads with plan cards (2.2s)
+  ✓  925 [iPhone 14] › e2e/v3-features.spec.ts:20:7 › V3 Features — Public Pages › /login page loads (165ms)
+  ✓  926 [iPhone 14] › e2e/v3-features.spec.ts:25:7 › V3 Features — Public Pages › /register page loads (170ms)
+  ✓  927 [iPhone 14] › e2e/v3-features.spec.ts:31:7 › V3 Features — Public Pages › /legal/cgu loads (165ms)
+  ✓  928 [iPhone 14] › e2e/v3-features.spec.ts:36:7 › V3 Features — Public Pages › /legal/privacy loads (164ms)
+  ✓  929 [iPhone 14] › e2e/v3-features.spec.ts:41:7 › V3 Features — Public Pages › /legal/mentions loads (168ms)
+  ✓  930 [iPhone 14] › e2e/v3-features.spec.ts:61:9 › V3 Features — Dashboard Auth Guard › /dashboard redirects to /login when not authenticated (170ms)
+  ✓  931 [iPhone 14] › e2e/v3-features.spec.ts:61:9 › V3 Features — Dashboard Auth Guard › /dashboard/trading redirects to /login when not authenticated (167ms)
+  ✓  932 [iPhone 14] › e2e/v3-features.spec.ts:61:9 › V3 Features — Dashboard Auth Guard › /dashboard/chat redirects to /login when not authenticated (163ms)
+  ✓  933 [iPhone 14] › e2e/v3-features.spec.ts:61:9 › V3 Features — Dashboard Auth Guard › /dashboard/settings redirects to /login when not authenticated (165ms)
+  ✓  934 [iPhone 14] › e2e/v3-features.spec.ts:61:9 › V3 Features — Dashboard Auth Guard › /dashboard/boutique redirects to /login when not authenticated (163ms)
+  ✓  935 [iPhone 14] › e2e/v3-features.spec.ts:61:9 › V3 Features — Dashboard Auth Guard › /dashboard/achievements redirects to /login when not authenticated (163ms)
+  ✓  936 [iPhone 14] › e2e/v3-features.spec.ts:61:9 › V3 Features — Dashboard Auth Guard › /dashboard/community redirects to /login when not authenticated (164ms)
+  ✓  937 [iPhone 14] › e2e/v3-features.spec.ts:61:9 › V3 Features — Dashboard Auth Guard › /dashboard/lottery redirects to /login when not authenticated (161ms)
+  ✓  938 [iPhone 14] › e2e/v3-features.spec.ts:61:9 › V3 Features — Dashboard Auth Guard › /dashboard/wallet redirects to /login when not authenticated (165ms)
+  ✓  939 [iPhone 14] › e2e/v3-features.spec.ts:70:7 › V3 Features — API Routes Auth › GET /api/points without auth returns 401 (8ms)
+  ✓  940 [iPhone 14] › e2e/v3-features.spec.ts:79:7 › V3 Features — API Routes Auth › GET /api/daily-gift without auth returns 401 (4ms)
+  ✓  941 [iPhone 14] › e2e/v3-features.spec.ts:88:7 › V3 Features — API Routes Auth › GET /api/boutique returns items (public) (2ms)
+  ✓  942 [iPhone 14] › e2e/v3-features.spec.ts:98:7 › V3 Features — API Routes Auth › GET /api/achievements returns data (2ms)
+  ✓  943 [iPhone 14] › e2e/v3-features.spec.ts:107:7 › V3 Features — API Routes Auth › GET /api/lottery returns data (2ms)
+  ✓  944 [iPhone 14] › e2e/v3-features.spec.ts:116:7 › V3 Features — API Routes Auth › GET /api/cross-promo returns apps (2ms)
+  ✓  945 [iPhone 14] › e2e/v3-features.spec.ts:125:7 › V3 Features — API Routes Auth › POST /api/feedback without auth returns error (2ms)
+  ✘  946 [iPhone 14] › e2e/v3-features.spec.ts:136:7 › V3 Features — API Routes Auth › GET /api/market/prices returns data (3ms)
+  ✓  947 [iPhone 14] › e2e/v3-features.spec.ts:143:7 › V3 Features — Responsive › Landing page responsive at 375px (283ms)
+  ✓  948 [iPhone 14] › e2e/v3-features.spec.ts:152:7 › V3 Features — Responsive › Landing page responsive at 768px (211ms)
+  ✓  949 [iPhone 14] › e2e/v3-features.spec.ts:158:7 › V3 Features — Responsive › Pricing responsive at 375px (222ms)
+  ✘  950 [iPhone 14] › e2e/v3-features.spec.ts:167:7 › V3 Features — No Console Errors › Landing has no critical console errors (2.2s)
+  ✓  951 [iPhone 14] › e2e/v3-features.spec.ts:187:7 › V3 Features — SEO Basics › Landing has meta description (281ms)
+  ✓  952 [iPhone 14] › e2e/v3-features.spec.ts:194:7 › V3 Features — SEO Basics › Login page has title (172ms)
+  -  953 [iPhone 14] › e2e/verify-auth.spec.ts:8:7 › Auth & Layout Verification › Auth callback route is accessible (not blocked by middleware)
+  -  954 [iPhone 14] › e2e/verify-auth.spec.ts:21:7 › Auth & Layout Verification › Google OAuth button triggers Supabase auth flow
+  -  955 [iPhone 14] › e2e/verify-auth.spec.ts:43:7 › Auth & Layout Verification › Login form — email/password submit works
+  -  956 [iPhone 14] › e2e/verify-auth.spec.ts:59:7 › Auth & Layout Verification › Dashboard layout — sidebar visible on desktop
+  -  957 [iPhone 14] › e2e/verify-auth.spec.ts:71:7 › Auth & Layout Verification › Public routes are not blocked by middleware
+  -  958 [iPhone 14] › e2e/verify-auth.spec.ts:88:7 › Auth & Layout Verification › Protected routes redirect to /login
+  -  959 [iPhone 14] › e2e/verify-auth.spec.ts:100:7 › Auth & Layout Verification › API status returns healthy
+  -  960 [iPhone 14] › e2e/verify-buttons.spec.ts:8:7 › MIDAS Button Verification › Hero CTA — "Commencer gratuitement" navigates to /register
+  -  961 [iPhone 14] › e2e/verify-buttons.spec.ts:20:7 › MIDAS Button Verification › Hero CTA — "Voir la demo" navigates to /login
+  -  962 [iPhone 14] › e2e/verify-buttons.spec.ts:32:7 › MIDAS Button Verification › Pricing — Free CTA navigates to /register
+  -  963 [iPhone 14] › e2e/verify-buttons.spec.ts:54:7 › MIDAS Button Verification › Pricing — Pro CTA has correct href
+  -  964 [iPhone 14] › e2e/verify-buttons.spec.ts:71:7 › MIDAS Button Verification › Pricing — Ultra CTA has correct href
+  -  965 [iPhone 14] › e2e/verify-buttons.spec.ts:88:7 › MIDAS Button Verification › FAQ — all accordion buttons toggle
+  -  966 [iPhone 14] › e2e/verify-buttons.spec.ts:108:7 › MIDAS Button Verification › Footer links — all point to existing pages
+  -  967 [iPhone 14] › e2e/verify-buttons.spec.ts:139:7 › MIDAS Button Verification › Login — "Mot de passe oublie" navigates to /forgot-password
+  -  968 [iPhone 14] › e2e/verify-buttons.spec.ts:151:7 › MIDAS Button Verification › Login — form submits (shows error for bad credentials)
+  -  969 [iPhone 14] › e2e/verify-buttons.spec.ts:168:7 › MIDAS Button Verification › Register — form has all inputs
+  -  970 [iPhone 14] › e2e/verify-buttons.spec.ts:187:7 › MIDAS Button Verification › Forgot password — page loads and form works
+  -  971 [iPhone 14] › e2e/verify-buttons.spec.ts:203:7 › MIDAS Button Verification › All public pages — no 404, no 500
+  -  972 [iPhone 14] › e2e/verify-buttons.spec.ts:218:7 › MIDAS Button Verification › 0 JS errors on all public pages
+
+
+  1) [Desktop Chrome] › e2e/api.spec.ts:4:7 › API routes › GET /api/market/prices returns data ─────
+
+    Error: expect(received).toContain(expected) // indexOf
+
+    Expected value: 503
+    Received array: [200, 307]
+
+      4 |   test('GET /api/market/prices returns data', async ({ request }) => {
+      5 |     const response = await request.get('/api/market/prices');
+    > 6 |     expect([200, 307]).toContain(response.status());
+        |                        ^
+      7 |   });
+      8 |
+      9 |   test('POST /api/chat without auth does not return success data', async ({ request }) => {
+        at /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/e2e/api.spec.ts:6:24
+
+    Error Context: test-results/api-API-routes-GET-api-market-prices-returns-data-Desktop-Chrome/error-context.md
+
+  2) [Desktop Chrome] › e2e/full-final-audit.spec.ts:241:7 › API routes › /api/status returns JSON with status:ok 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "ok"
+    Received: "degraded"
+
+      243 |     expect(response.status()).toBe(200);
+      244 |     const json = await response.json();
+    > 245 |     expect(json.status).toBe('ok');
+          |                         ^
+      246 |     expect(json.app).toBeTruthy();
+      247 |   });
+      248 |
+        at /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/e2e/full-final-audit.spec.ts:245:25
+
+    Error Context: test-results/full-final-audit-API-route-4c315-returns-JSON-with-status-ok-Desktop-Chrome/error-context.md
+
+  3) [Desktop Chrome] › e2e/full-final-audit.spec.ts:280:7 › API routes › /api/market/prices returns data 
+
+    Error: expect(received).toContain(expected) // indexOf
+
+    Expected value: 503
+    Received array: [200, 500]
+
+      281 |     const response = await request.get('/api/market/prices');
+      282 |     // Should return 200 with price data or empty array
+    > 283 |     expect([200, 500]).toContain(response.status()); // 500 if Binance API is down
+          |                        ^
+      284 |   });
+      285 | });
+      286 |
+        at /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/e2e/full-final-audit.spec.ts:283:24
+
+    Error Context: test-results/full-final-audit-API-routes-api-market-prices-returns-data-Desktop-Chrome/error-context.md
+
+  4) [Desktop Chrome] › e2e/m4-dashboard-parcours.spec.ts:100:7 › M4 — API données marché (publiques, pédagogiques — providers réels gratuits sans clé) › GET /api/market/prices → 200 avec objet prices 
+
+    Error: expect(received).toContain(expected) // indexOf
+
+    Expected value: 503
+    Received array: [200, 502, 504]
+
+      103 |     // (502/504 déjà gérés explicitement par la route) sans faire échouer le
+      104 |     // contrat de forme, mais le succès doit avoir la forme attendue.
+    > 105 |     expect([200, 502, 504]).toContain(res.status());
+          |                             ^
+      106 |     if (res.status() === 200) {
+      107 |       const body = await res.json();
+      108 |       expect(typeof body.prices).toBe('object');
+        at /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/e2e/m4-dashboard-parcours.spec.ts:105:29
+
+    Error Context: test-results/m4-dashboard-parcours-M4-—-ee562-ces-→-200-avec-objet-prices-Desktop-Chrome/error-context.md
+
+  5) [Desktop Chrome] › e2e/stripe-webhook-security.spec.ts:23:7 › /api/stripe/webhook — sécurité signature › POST avec signature invalide → 400 "Signature invalide" 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 500
+
+      31 |       },
+      32 |     });
+    > 33 |     expect(response.status()).toBe(400);
+         |                               ^
+      34 |     const body = await response.json();
+      35 |     expect(body.error).toBe('Signature invalide');
+      36 |   });
+        at /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/e2e/stripe-webhook-security.spec.ts:33:31
+
+    Error Context: test-results/stripe-webhook-security--a-8a0eb-e-→-400-Signature-invalide--Desktop-Chrome/error-context.md
+
+  6) [Desktop Chrome] › e2e/v3-features.spec.ts:136:7 › V3 Features — API Routes Auth › GET /api/market/prices returns data 
+
+    Error: expect(received).toContain(expected) // indexOf
+
+    Expected value: 503
+    Received array: [200, 307]
+
+      136 |   test('GET /api/market/prices returns data', async ({ request }) => {
+      137 |     const res = await request.get('/api/market/prices');
+    > 138 |     expect([200, 307]).toContain(res.status());
+          |                        ^
+      139 |   });
+      140 | });
+      141 |
+        at /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/e2e/v3-features.spec.ts:138:24
+
+    Error Context: test-results/v3-features-V3-Features-—--5fc9d--market-prices-returns-data-Desktop-Chrome/error-context.md
+
+  7) [iPhone 14] › e2e/api.spec.ts:4:7 › API routes › GET /api/market/prices returns data ──────────
+
+    Error: expect(received).toContain(expected) // indexOf
+
+    Expected value: 503
+    Received array: [200, 307]
+
+      4 |   test('GET /api/market/prices returns data', async ({ request }) => {
+      5 |     const response = await request.get('/api/market/prices');
+    > 6 |     expect([200, 307]).toContain(response.status());
+        |                        ^
+      7 |   });
+      8 |
+      9 |   test('POST /api/chat without auth does not return success data', async ({ request }) => {
+        at /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/e2e/api.spec.ts:6:24
+
+    Error Context: test-results/api-API-routes-GET-api-market-prices-returns-data-iPhone-14/error-context.md
+
+  8) [iPhone 14] › e2e/auth-session.spec.ts:37:7 › Auth Session Security › login stores remember-me preference in localStorage 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "true"
+    Received: null
+
+    Call Log:
+    - Timeout 10000ms exceeded while waiting on the predicate
+
+      45 |
+      46 |     // Verify localStorage was set
+    > 47 |     await expect.poll(() => page.evaluate(() => localStorage.getItem('midas_remember'))).toBe('true');
+         |                                                                                          ^
+      48 |
+      49 |     await expect.poll(() => page.evaluate(() => sessionStorage.getItem('midas_session_valid'))).toBe('true');
+      50 |
+        at /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/e2e/auth-session.spec.ts:47:90
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/auth-session-Auth-Session--ab281--preference-in-localStorage-iPhone-14/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/auth-session-Auth-Session--ab281--preference-in-localStorage-iPhone-14/error-context.md
+
+  9) [iPhone 14] › e2e/auth-session.spec.ts:56:7 › Auth Session Security › login without remember-me stores false preference 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "false"
+    Received: null
+
+    Call Log:
+    - Timeout 10000ms exceeded while waiting on the predicate
+
+      60 |     await page.locator('[data-testid="login-button"]').click();
+      61 |
+    > 62 |     await expect.poll(() => page.evaluate(() => localStorage.getItem('midas_remember'))).toBe('false');
+         |                                                                                          ^
+      63 |   });
+      64 |
+      65 |   test('signout button sets forced logout flag and redirects to /login', async ({ page }) => {
+        at /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/e2e/auth-session.spec.ts:62:90
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/auth-session-Auth-Session--efe8f--me-stores-false-preference-iPhone-14/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/auth-session-Auth-Session--efe8f--me-stores-false-preference-iPhone-14/error-context.md
+
+  10) [iPhone 14] › e2e/auth-session.spec.ts:102:7 › Auth Session Security › session without remember-me is cleared when midas_session_valid is missing 
+
+    Error: expect(received).toBeNull()
+
+    Received: "false"
+
+      113 |     // The remember flag should be cleared after session expiry
+      114 |     const remember = await page.evaluate(() => localStorage.getItem('midas_remember'));
+    > 115 |     expect(remember).toBeNull();
+          |                      ^
+      116 |   });
+      117 |
+      118 |   test('session with remember-me survives page reload', async ({ page }) => {
+        at /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/e2e/auth-session.spec.ts:115:22
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/auth-session-Auth-Session--729b0-as-session-valid-is-missing-iPhone-14/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/auth-session-Auth-Session--729b0-as-session-valid-is-missing-iPhone-14/error-context.md
+
+  11) [iPhone 14] › e2e/auth.spec.ts:14:7 › Authentication - Login › empty form submission shows validation errors 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-testid="email-error"]')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 10000ms
+      - waiting for locator('[data-testid="email-error"]')
+
+
+      16 |
+      17 |     // Validation errors should appear for empty fields
+    > 18 |     await expect(page.locator('[data-testid="email-error"]')).toBeVisible();
+         |                                                               ^
+      19 |     await expect(page.locator('[data-testid="password-error"]')).toBeVisible();
+      20 |   });
+      21 |
+        at /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/e2e/auth.spec.ts:18:63
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/auth-Authentication---Logi-e4f73-ion-shows-validation-errors-iPhone-14/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/auth-Authentication---Logi-e4f73-ion-shows-validation-errors-iPhone-14/error-context.md
+
+  12) [iPhone 14] › e2e/auth.spec.ts:26:7 › Authentication - Login › "Pas encore de compte" link goes to /register 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: page.waitForURL: Test timeout of 30000ms exceeded.
+    =========================== logs ===========================
+    waiting for navigation to "**/register" until "load"
+    ============================================================
+
+      28 |     await expect(registerLink).toBeVisible();
+      29 |     await registerLink.click();
+    > 30 |     await page.waitForURL('**/register');
+         |                ^
+      31 |     expect(page.url()).toContain('/register');
+      32 |   });
+      33 | });
+        at /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/e2e/auth.spec.ts:30:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/auth-Authentication---Logi-ae77c-ompte-link-goes-to-register-iPhone-14/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/auth-Authentication---Logi-ae77c-ompte-link-goes-to-register-iPhone-14/error-context.md
+
+  13) [iPhone 14] › e2e/auth.spec.ts:48:7 › Authentication - Register › empty form submission shows validation errors 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-testid="fullname-error"]')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 10000ms
+      - waiting for locator('[data-testid="fullname-error"]')
+
+
+      50 |
+      51 |     // At least the name and email errors should appear
+    > 52 |     await expect(page.locator('[data-testid="fullname-error"]')).toBeVisible();
+         |                                                                  ^
+      53 |     await expect(page.locator('[data-testid="email-error"]')).toBeVisible();
+      54 |   });
+      55 |
+        at /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/e2e/auth.spec.ts:52:66
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/auth-Authentication---Regi-3b226-ion-shows-validation-errors-iPhone-14/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/auth-Authentication---Regi-3b226-ion-shows-validation-errors-iPhone-14/error-context.md
+
+  14) [iPhone 14] › e2e/auth.spec.ts:60:7 › Authentication - Register › "Deja un compte" link goes to /login 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: page.waitForURL: Test timeout of 30000ms exceeded.
+    =========================== logs ===========================
+    waiting for navigation to "**/login" until "load"
+    ============================================================
+
+      62 |     await expect(loginLink).toBeVisible();
+      63 |     await loginLink.click();
+    > 64 |     await page.waitForURL('**/login');
+         |                ^
+      65 |     expect(page.url()).toContain('/login');
+      66 |   });
+      67 | });
+        at /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/e2e/auth.spec.ts:64:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/auth-Authentication---Regi-43307-n-compte-link-goes-to-login-iPhone-14/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/auth-Authentication---Regi-43307-n-compte-link-goes-to-login-iPhone-14/error-context.md
+
+  15) [iPhone 14] › e2e/full-final-audit.spec.ts:75:7 › Login page elements › register link navigates to /register 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: page.waitForURL: Test timeout of 30000ms exceeded.
+    =========================== logs ===========================
+    waiting for navigation to "**/register" until "load"
+    ============================================================
+
+      77 |     await dismissCookies(page);
+      78 |     await page.locator('[data-testid="register-link"]').click();
+    > 79 |     await page.waitForURL('**/register');
+         |                ^
+      80 |     expect(page.url()).toContain('/register');
+      81 |   });
+      82 |
+        at /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/e2e/full-final-audit.spec.ts:79:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/full-final-audit-Login-pag-7c26e--link-navigates-to-register-iPhone-14/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/full-final-audit-Login-pag-7c26e--link-navigates-to-register-iPhone-14/error-context.md
+
+  16) [iPhone 14] › e2e/full-final-audit.spec.ts:83:7 › Login page elements › forgot password link navigates correctly 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: page.waitForURL: Test timeout of 30000ms exceeded.
+    =========================== logs ===========================
+    waiting for navigation to "**/forgot-password" until "load"
+    ============================================================
+
+      85 |     await dismissCookies(page);
+      86 |     await page.locator('[data-testid="forgot-password-link"]').click();
+    > 87 |     await page.waitForURL('**/forgot-password');
+         |                ^
+      88 |     expect(page.url()).toContain('/forgot-password');
+      89 |   });
+      90 |
+        at /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/e2e/full-final-audit.spec.ts:87:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/full-final-audit-Login-pag-783a7-rd-link-navigates-correctly-iPhone-14/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/full-final-audit-Login-pag-783a7-rd-link-navigates-correctly-iPhone-14/error-context.md
+
+  17) [iPhone 14] › e2e/full-final-audit.spec.ts:123:7 › Register page elements › login link navigates back to /login 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: page.waitForURL: Test timeout of 30000ms exceeded.
+    =========================== logs ===========================
+    waiting for navigation to "**/login" until "load"
+    ============================================================
+
+      125 |     await dismissCookies(page);
+      126 |     await page.locator('[data-testid="login-link"]').click();
+    > 127 |     await page.waitForURL('**/login');
+          |                ^
+      128 |     expect(page.url()).toContain('/login');
+      129 |   });
+      130 | });
+        at /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/e2e/full-final-audit.spec.ts:127:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/full-final-audit-Register--c288d-ink-navigates-back-to-login-iPhone-14/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/full-final-audit-Register--c288d-ink-navigates-back-to-login-iPhone-14/error-context.md
+
+  18) [iPhone 14] › e2e/full-final-audit.spec.ts:241:7 › API routes › /api/status returns JSON with status:ok 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "ok"
+    Received: "degraded"
+
+      243 |     expect(response.status()).toBe(200);
+      244 |     const json = await response.json();
+    > 245 |     expect(json.status).toBe('ok');
+          |                         ^
+      246 |     expect(json.app).toBeTruthy();
+      247 |   });
+      248 |
+        at /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/e2e/full-final-audit.spec.ts:245:25
+
+    Error Context: test-results/full-final-audit-API-route-4c315-returns-JSON-with-status-ok-iPhone-14/error-context.md
+
+  19) [iPhone 14] › e2e/full-final-audit.spec.ts:280:7 › API routes › /api/market/prices returns data 
+
+    Error: expect(received).toContain(expected) // indexOf
+
+    Expected value: 503
+    Received array: [200, 500]
+
+      281 |     const response = await request.get('/api/market/prices');
+      282 |     // Should return 200 with price data or empty array
+    > 283 |     expect([200, 500]).toContain(response.status()); // 500 if Binance API is down
+          |                        ^
+      284 |   });
+      285 | });
+      286 |
+        at /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/e2e/full-final-audit.spec.ts:283:24
+
+    Error Context: test-results/full-final-audit-API-routes-api-market-prices-returns-data-iPhone-14/error-context.md
+
+  20) [iPhone 14] › e2e/full-final-audit.spec.ts:348:7 › Cookie banner › cookie banner appears on first visit 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-testid="cookie-banner"]')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for locator('[data-testid="cookie-banner"]')
+
+
+      349 |     await page.goto('/');
+      350 |     const banner = page.locator('[data-testid="cookie-banner"]');
+    > 351 |     await expect(banner).toBeVisible({ timeout: 5000 });
+          |                          ^
+      352 |   });
+      353 |
+      354 |   test('cookie banner can be accepted', async ({ page }) => {
+        at /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/e2e/full-final-audit.spec.ts:351:26
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/full-final-audit-Cookie-ba-4a449-nner-appears-on-first-visit-iPhone-14/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/full-final-audit-Cookie-ba-4a449-nner-appears-on-first-visit-iPhone-14/error-context.md
+
+  21) [iPhone 14] › e2e/full-final-audit.spec.ts:354:7 › Cookie banner › cookie banner can be accepted 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-testid="cookie-banner"]')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for locator('[data-testid="cookie-banner"]')
+
+
+      355 |     await page.goto('/');
+      356 |     const banner = page.locator('[data-testid="cookie-banner"]');
+    > 357 |     await expect(banner).toBeVisible({ timeout: 5000 });
+          |                          ^
+      358 |
+      359 |     const acceptBtn = page.locator('[data-testid="cookie-accept"]');
+      360 |     await acceptBtn.click();
+        at /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/e2e/full-final-audit.spec.ts:357:26
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/full-final-audit-Cookie-banner-cookie-banner-can-be-accepted-iPhone-14/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/full-final-audit-Cookie-banner-cookie-banner-can-be-accepted-iPhone-14/error-context.md
+
+  22) [iPhone 14] › e2e/landing.spec.ts:65:7 › Landing page (NIYAMA D2=A) › page scrolls to bottom without error 
+
+    Error: expect(received).toBeGreaterThan(expected)
+
+    Expected: > 50
+    Received:   14
+
+      67 |     await page.waitForTimeout(300);
+      68 |     const scrollTop = await page.evaluate(() => window.scrollY);
+    > 69 |     expect(scrollTop).toBeGreaterThan(50);
+         |                       ^
+      70 |   });
+      71 | });
+      72 |
+        at /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/e2e/landing.spec.ts:69:23
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/landing-Landing-page-NIYAM-91002-lls-to-bottom-without-error-iPhone-14/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/landing-Landing-page-NIYAM-91002-lls-to-bottom-without-error-iPhone-14/error-context.md
+
+  23) [iPhone 14] › e2e/m4-dashboard-parcours.spec.ts:26:7 › M4 — Onboarding → compte simulé → dashboard (contrat auth) › onboarding est public et affiche le CTA d'activation 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "/127.0.0.1:4611/sw.js due to access control checks.",
+    + ]
+
+      31 |     expect(res?.status()).toBeLessThan(400);
+      32 |     await expect(page.locator('[data-testid="activate-midas"]')).toBeVisible();
+    > 33 |     expect(errors).toEqual([]);
+         |                    ^
+      34 |   });
+      35 |
+      36 |   for (const path of PROTECTED_PAGES) {
+        at /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/e2e/m4-dashboard-parcours.spec.ts:33:20
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/m4-dashboard-parcours-M4-—-19bce-affiche-le-CTA-d-activation-iPhone-14/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/m4-dashboard-parcours-M4-—-19bce-affiche-le-CTA-d-activation-iPhone-14/error-context.md
+
+  24) [iPhone 14] › e2e/m4-dashboard-parcours.spec.ts:100:7 › M4 — API données marché (publiques, pédagogiques — providers réels gratuits sans clé) › GET /api/market/prices → 200 avec objet prices 
+
+    Error: expect(received).toContain(expected) // indexOf
+
+    Expected value: 503
+    Received array: [200, 502, 504]
+
+      103 |     // (502/504 déjà gérés explicitement par la route) sans faire échouer le
+      104 |     // contrat de forme, mais le succès doit avoir la forme attendue.
+    > 105 |     expect([200, 502, 504]).toContain(res.status());
+          |                             ^
+      106 |     if (res.status() === 200) {
+      107 |       const body = await res.json();
+      108 |       expect(typeof body.prices).toBe('object');
+        at /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/e2e/m4-dashboard-parcours.spec.ts:105:29
+
+    Error Context: test-results/m4-dashboard-parcours-M4-—-ee562-ces-→-200-avec-objet-prices-iPhone-14/error-context.md
+
+  25) [iPhone 14] › e2e/stripe-webhook-security.spec.ts:23:7 › /api/stripe/webhook — sécurité signature › POST avec signature invalide → 400 "Signature invalide" 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 500
+
+      31 |       },
+      32 |     });
+    > 33 |     expect(response.status()).toBe(400);
+         |                               ^
+      34 |     const body = await response.json();
+      35 |     expect(body.error).toBe('Signature invalide');
+      36 |   });
+        at /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/e2e/stripe-webhook-security.spec.ts:33:31
+
+    Error Context: test-results/stripe-webhook-security--a-8a0eb-e-→-400-Signature-invalide--iPhone-14/error-context.md
+
+  26) [iPhone 14] › e2e/v3-features.spec.ts:136:7 › V3 Features — API Routes Auth › GET /api/market/prices returns data 
+
+    Error: expect(received).toContain(expected) // indexOf
+
+    Expected value: 503
+    Received array: [200, 307]
+
+      136 |   test('GET /api/market/prices returns data', async ({ request }) => {
+      137 |     const res = await request.get('/api/market/prices');
+    > 138 |     expect([200, 307]).toContain(res.status());
+          |                        ^
+      139 |   });
+      140 | });
+      141 |
+        at /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/e2e/v3-features.spec.ts:138:24
+
+    Error Context: test-results/v3-features-V3-Features-—--5fc9d--market-prices-returns-data-iPhone-14/error-context.md
+
+  27) [iPhone 14] › e2e/v3-features.spec.ts:167:7 › V3 Features — No Console Errors › Landing has no critical console errors 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 2
+
+      180 |         !e.includes('PostHog')
+      181 |     );
+    > 182 |     expect(critical.length).toBe(0);
+          |                             ^
+      183 |   });
+      184 | });
+      185 |
+        at /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/e2e/v3-features.spec.ts:182:29
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/v3-features-V3-Features-—--41059--no-critical-console-errors-iPhone-14/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/v3-features-V3-Features-—--41059--no-critical-console-errors-iPhone-14/error-context.md
+
+  27 failed
+    [Desktop Chrome] › e2e/api.spec.ts:4:7 › API routes › GET /api/market/prices returns data ──────
+    [Desktop Chrome] › e2e/full-final-audit.spec.ts:241:7 › API routes › /api/status returns JSON with status:ok 
+    [Desktop Chrome] › e2e/full-final-audit.spec.ts:280:7 › API routes › /api/market/prices returns data 
+    [Desktop Chrome] › e2e/m4-dashboard-parcours.spec.ts:100:7 › M4 — API données marché (publiques, pédagogiques — providers réels gratuits sans clé) › GET /api/market/prices → 200 avec objet prices 
+    [Desktop Chrome] › e2e/stripe-webhook-security.spec.ts:23:7 › /api/stripe/webhook — sécurité signature › POST avec signature invalide → 400 "Signature invalide" 
+    [Desktop Chrome] › e2e/v3-features.spec.ts:136:7 › V3 Features — API Routes Auth › GET /api/market/prices returns data 
+    [iPhone 14] › e2e/api.spec.ts:4:7 › API routes › GET /api/market/prices returns data ───────────
+    [iPhone 14] › e2e/auth-session.spec.ts:37:7 › Auth Session Security › login stores remember-me preference in localStorage 
+    [iPhone 14] › e2e/auth-session.spec.ts:56:7 › Auth Session Security › login without remember-me stores false preference 
+    [iPhone 14] › e2e/auth-session.spec.ts:102:7 › Auth Session Security › session without remember-me is cleared when midas_session_valid is missing 
+    [iPhone 14] › e2e/auth.spec.ts:14:7 › Authentication - Login › empty form submission shows validation errors 
+    [iPhone 14] › e2e/auth.spec.ts:26:7 › Authentication - Login › "Pas encore de compte" link goes to /register 
+    [iPhone 14] › e2e/auth.spec.ts:48:7 › Authentication - Register › empty form submission shows validation errors 
+    [iPhone 14] › e2e/auth.spec.ts:60:7 › Authentication - Register › "Deja un compte" link goes to /login 
+    [iPhone 14] › e2e/full-final-audit.spec.ts:75:7 › Login page elements › register link navigates to /register 
+    [iPhone 14] › e2e/full-final-audit.spec.ts:83:7 › Login page elements › forgot password link navigates correctly 
+    [iPhone 14] › e2e/full-final-audit.spec.ts:123:7 › Register page elements › login link navigates back to /login 
+    [iPhone 14] › e2e/full-final-audit.spec.ts:241:7 › API routes › /api/status returns JSON with status:ok 
+    [iPhone 14] › e2e/full-final-audit.spec.ts:280:7 › API routes › /api/market/prices returns data 
+    [iPhone 14] › e2e/full-final-audit.spec.ts:348:7 › Cookie banner › cookie banner appears on first visit 
+    [iPhone 14] › e2e/full-final-audit.spec.ts:354:7 › Cookie banner › cookie banner can be accepted 
+    [iPhone 14] › e2e/landing.spec.ts:65:7 › Landing page (NIYAMA D2=A) › page scrolls to bottom without error 
+    [iPhone 14] › e2e/m4-dashboard-parcours.spec.ts:26:7 › M4 — Onboarding → compte simulé → dashboard (contrat auth) › onboarding est public et affiche le CTA d'activation 
+    [iPhone 14] › e2e/m4-dashboard-parcours.spec.ts:100:7 › M4 — API données marché (publiques, pédagogiques — providers réels gratuits sans clé) › GET /api/market/prices → 200 avec objet prices 
+    [iPhone 14] › e2e/stripe-webhook-security.spec.ts:23:7 › /api/stripe/webhook — sécurité signature › POST avec signature invalide → 400 "Signature invalide" 
+    [iPhone 14] › e2e/v3-features.spec.ts:136:7 › V3 Features — API Routes Auth › GET /api/market/prices returns data 
+    [iPhone 14] › e2e/v3-features.spec.ts:167:7 › V3 Features — No Console Errors › Landing has no critical console errors 
+  492 skipped
+  453 passed (5.7m)
+
+EXIT=1

@@ -1,0 +1,26 @@
+{
+  "recorded_at": "2026-10-20T20:49:09.326905+00:00",
+  "files": {
+    "COORDINATION-REQUEST.md": "f5ff4b0efadcd21d196101a2306cd6d724a4f02d453a09fea2196d85decc80c6",
+    "LOCAL-INTEGRATION.md": "747d2d78b8a6665436a6af2c0a4eaee4253bfe67617a3e03a46233c416f8ff26",
+    "README.md": "7554cfd5e50c366cea46d0ec5c279c9e0a6a5b739c07e8a390e1c4a59ec4a3ea",
+    "check-type-compatibility.mjs": "9e6cce9f0bcf5114b0473b4c014fe56d38ddf5ce22b4efe517351a0a847ad25a",
+    "integration-preedit-impact.json": "02d1703828a33a442216adf5dea6591b7266b4b0a7c048be5a1e75b28f8a885c",
+    "integration-receipt.json": "77447bf4bb797ba09349a7a851baa09c2217d0dc485df5934f22b6e5ff5f5b2f",
+    "local-integration-verification.json": "d635d17d074dc0c65d0221a913991c90ea21d77b74f59d9c1fe45ac34b542a98",
+    "source-pins.json": "3b46391eeb3f1965c4476cd3ead4f6f5794426f66efe1be2cc5afad4914dd3eb",
+    "t02-t09-contract.tap": "11fb377abb2b8d9ef62a6af72ee57e839795fd79f54a77fe9d63c85f9f746dc9",
+    "t02-t09-contract.test.mjs": "c6ea47ee177a38fb52135e0ebd7ca43f6276a50560335c225afea495f142c38d",
+    "t02-t09-source-pins.json": "f439cf259b1af75865ce9605b7080a4933b6e80685f25fa8327c2ddb3f2cbc16",
+    "t03-readonly-verification.json": "b9fe5c819d70061e56411870ffd9c6b890d5cfbbae97b86acb77a1f17c8b9275",
+    "t04-changed-boundaries.tap": "a7abca53223a32928c08c1a50e0b05a013788bbc865935544d1a02643d1c74a7",
+    "t04-changed-boundaries.test.mjs": "1f4bc3e6c6838e640fec42322de8124768b3c44f71b2aa8bbf23683688f6ebeb",
+    "t04-local-before-fix.tap": "fe4360b4e69129f557529b94a3c7c74e14c3257088f55c02673d12cc0274e287",
+    "t04-local-typecheck.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "t04-t05-local-integration.tap": "720b0666ac94edc056604995c30392e3286fb35cc2e3e29b60cc507196129ccb",
+    "t04-t05-local-lint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "t09-noaa-alerts-compatibility.json": "7e78c1b1d975bb25844ab42845357b26a96ac41d77218bee1766dcd018e734f0",
+    "t09-openalex-works-catalog-compatibility.json": "87a0453dd8742604edf4f9c196cf6ef886610e4f8788013ee2f1e11f340bd9e2",
+    "type-compatibility.json": "0d92405783058ae2f4affd42f30576790493a725f53994454bc84103b7d56e7e"
+  }
+}

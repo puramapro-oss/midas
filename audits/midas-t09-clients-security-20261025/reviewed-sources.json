@@ -1,0 +1,99 @@
+{
+  "base": "e020582db6a4157cef0d1320df4e2401bcd36199",
+  "directClientPrivateEnvReferences": [],
+  "scope": "Direct client directives only; not proof of transitive bundle/data-flow absence",
+  "reviewed": [
+    {
+      "path": "src/middleware.ts",
+      "sha256": "c865f7e285c7808d006b918197b4ddfef3d961fa02561e81324eb51a21d0669f"
+    },
+    {
+      "path": "src/lib/supabase/request-client.ts",
+      "sha256": "4f3c57ed0f9d90035efcf61484bfc4c2a6b9b00b4d5d593aaa267cda9bd690b6"
+    },
+    {
+      "path": "src/lib/supabase/logout.ts",
+      "sha256": "05e4fe212d31e0ef4adca273576e1a643718ebd398f43aacc38739ca12afa4d7"
+    },
+    {
+      "path": "src/hooks/useAuth.ts",
+      "sha256": "e54f944c2bbf23a47cb3f67798e49c7d2c05da185638b25ead85f8793e411b32"
+    },
+    {
+      "path": "src/app/api/auth/callback/route.ts",
+      "sha256": "3889361f848e0381ef7ec18252aa4afa15e05aa2e55cbe7075446e1351c7cd4a"
+    },
+    {
+      "path": "src/app/api/broker-connections/route.ts",
+      "sha256": "441f56b05f02b84773d915b7925251d20eda6f5ff4f5351afaacabff1f8bde97"
+    },
+    {
+      "path": "src/lib/brokers/connection-validation.ts",
+      "sha256": "f3bb67671465826b8ce52e542e28c9a50ada1bc3459ee8b1cd79d81876d415c9"
+    },
+    {
+      "path": "src/lib/live-execution/authority.ts",
+      "sha256": "8389298d8fad3e2d7978143b832cceae199b3a3e1f719137d53115934a58a493"
+    },
+    {
+      "path": "src/app/api/live/authorizations/route.ts",
+      "sha256": "71d219f0286404f78dff297ee55d5cbc1a0ff56615ec7a0f79cdc507b5b1f24e"
+    },
+    {
+      "path": "src/lib/trading/trade-quota.ts",
+      "sha256": "1a13e1d127310a09e48ec488c6b22d4dcf44aeed71c904b743fec1588badcd61"
+    },
+    {
+      "path": "src/lib/utils/rate-limiter.ts",
+      "sha256": "f3a52a75b9abc2cf2d686cb699789f45c7577135cdf04df6f2593288b735f4f3"
+    },
+    {
+      "path": "src/app/api/legal/my-data/route.ts",
+      "sha256": "d731b31b874822559f91aa3adcef8bd92d63f84fd3dccac4686968d86aac0771"
+    },
+    {
+      "path": "src/app/api/account/delete/route.ts",
+      "sha256": "335890f1d283ba82bb9df2b2a6ed7905b8607a1cb835d2c44489ad12d479f564"
+    },
+    {
+      "path": "src/app/api/cron/account-deletion/route.ts",
+      "sha256": "ed0bfef35da7f0c509e7f77d163542c5a4c3636be70293f15e30489c36a92b28"
+    },
+    {
+      "path": "src/lib/stripe/subscription-owner.ts",
+      "sha256": "45a54c2edd04fba8163644bc45ac598e72248ad913656c8b6ee9a9d66f10ec04"
+    },
+    {
+      "path": "src/lib/stripe/webhook-ledger.ts",
+      "sha256": "e5d877033a0c87fda1355df54e281ac3b6d2d8fc5280faf6231e1c734b1c282f"
+    },
+    {
+      "path": "src/lib/stripe/event-scope.ts",
+      "sha256": "6634fce5dd52df1fae86c56763eab8e8ac8894084796682edb13c36ff6e581d3"
+    },
+    {
+      "path": "src/app/api/stripe/webhook/route.ts",
+      "sha256": "95a0ce2cd4e7ad6182a6d32d51dfcba3e3f62d311e6b78661a4b6964fa73d4a5"
+    },
+    {
+      "path": "src/app/api/internal/stripe-fulfillment/route.ts",
+      "sha256": "fa7d4ad9a27979113ffd173945edc1719e5782b342fc9b436feb513cdafdd0a9"
+    },
+    {
+      "path": "supabase/migrations/003_legal_core.sql",
+      "sha256": "708328cec66880cfb505a5f8deb0b05a2392bef8eb4736927d3de852cd6e7571"
+    },
+    {
+      "path": "supabase/migrations/20261013010000_authenticated_permissions.sql",
+      "sha256": "e48b7722578c41ff0faa8b514d4b8ea5d5176db56b8cc8b4651f2c5548f7c285"
+    },
+    {
+      "path": "supabase/migrations/20261014180000_broker_connections_readonly.sql",
+      "sha256": "571d8e5d5fd463768cdf4db3259a5d4ffcae6d9e36c68674af26b0fffbc3bcd1"
+    },
+    {
+      "path": "supabase/migrations/20261016020000_live_execution_foundation.sql",
+      "sha256": "97d09e95c5dba17aa0d9cb3c8e8ff489b4bcd08daf68e5dec4f4edd3ecd81911"
+    }
+  ]
+}

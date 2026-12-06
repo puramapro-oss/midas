@@ -1,0 +1,56 @@
+{
+  "status": "PASS",
+  "checks": 6,
+  "identity": {
+    "database": "midas_demo_qualification",
+    "role": "midas_demo_pool_t01"
+  },
+  "tables": [
+    {
+      "relname": "demo_execution_accounts",
+      "relrowsecurity": true
+    },
+    {
+      "relname": "demo_execution_commands",
+      "relrowsecurity": true
+    },
+    {
+      "relname": "demo_execution_events",
+      "relrowsecurity": true
+    },
+    {
+      "relname": "demo_execution_intents",
+      "relrowsecurity": true
+    },
+    {
+      "relname": "demo_execution_losses",
+      "relrowsecurity": true
+    },
+    {
+      "relname": "demo_execution_positions",
+      "relrowsecurity": true
+    }
+  ],
+  "rights": {
+    "event_update": false,
+    "event_delete": false,
+    "halt_update": false,
+    "position_delete": true,
+    "event_insert": true
+  },
+  "global_halt": true,
+  "accounts": 0,
+  "broker_credentials": false,
+  "orders": 0,
+  "ledger_unprovisioned_account": "DEMO_ACCOUNT_NOT_PROVISIONED",
+  "transport": "private Unix socket; no TCP/TLS endpoint",
+  "scope": "Actual f6 ledger connected to a least-privilege private PostgreSQL pool; no broker account or scheduler provisioned.",
+  "checked_at": "2026-10-27T19:49:55.373965+00:00",
+  "candidate": "f6d3c37e00dd9fc3da1f4f09fbb593782f4299c5",
+  "migration_sha256": "22c99a6689ec839758aeca93b6036f26fc78fd172d3cf35d61d17455551504a4",
+  "runtime_config_sha256": "57b467c5a7cbea82df8c109c31a80cbf36acc4fc9af70071a0c7f333ab80e220",
+  "postgres_config_sha256": "7b079e5bc9956dbfb5af9a31f4856ed63e1c16549b33ea2d8b97003a67dd6864",
+  "production_mutations": 0,
+  "restored_database_modified": false,
+  "initial_failure": "proc-root cross-namespace mount rejected; use a named Unix socket under the existing private data bind."
+}

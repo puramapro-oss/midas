@@ -1,0 +1,13 @@
+{
+  "checked_at": "2026-10-20T16:16:01.186293+00:00",
+  "origin": "OVH",
+  "credential_source": "existing_production_vault",
+  "variable": "COINMARKETCAL_API_KEY",
+  "matches": 0,
+  "method": "GET",
+  "endpoint": "https://api.coinmarketcal.com/v2/usage",
+  "writes": 0,
+  "orders": 0,
+  "credential_displayed": false,
+  "status": "MISSING_OR_DUPLICATE_CONFIGURATION"
+}

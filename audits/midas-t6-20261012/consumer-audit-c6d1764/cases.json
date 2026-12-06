@@ -1,0 +1,261 @@
+{
+  "audited_sha": "c6d17641ab3a8680028c93d9e83613cfe9a3ca65",
+  "status": "PREPARED_CASES_NOT_PRODUCT_TEST_RESULTS",
+  "instructions": "T1 seul auteur de son assemblage. Fixtures/mocks sans réseau, modèle réel, ordre ni activation D2=A. Les cas source-only restent à exécuter sur le futur SHA corrigé. Aucun nouveau contrat ou seuil métier décidé par T6.",
+  "case_count": 23,
+  "cases": [
+    {
+      "id": "M01",
+      "finding": "F01",
+      "priority": "haute",
+      "target": "calendar, macro, defi, onchain",
+      "fixture": "Toutes sources en panne ; réponse vide attestée ; observation neutre valide.",
+      "expected_contract": "États distincts, absence de confiance prédictive positive sans observation et absence de publication disponible sur panne.",
+      "evidence": "C01,C02_MACRO,C02_DEFI,C03,C19",
+      "gap_or_limit": "Les tests agents committés acceptent encore une confiance positive sur panne.",
+      "integration_owner": "T1/T5"
+    },
+    {
+      "id": "M02",
+      "finding": "F01",
+      "priority": "haute",
+      "target": "agents source et coordinateur",
+      "fixture": "Une source datée valide, les autres en erreur, refus ou réponse partielle.",
+      "expected_contract": "Couverture partielle explicite ; preuve et indisponibilité conservées jusque dans la synthèse ; aucune complétude inventée.",
+      "evidence": "LECTURE_SOURCE",
+      "gap_or_limit": "La présence de quelques données ne prouve pas la complétude ni la validité des autres.",
+      "integration_owner": "T1/T5"
+    },
+    {
+      "id": "M03",
+      "finding": "F02",
+      "priority": "haute",
+      "target": "macro-agent et validateurs de sources",
+      "fixture": "F&G non numérique, Infinity FRED, NaN, null, chaîne vide, nombres hors bornes du contrat accepté.",
+      "expected_contract": "Rejet ou indisponibilité avant calcul, sans remplacer par zéro ; aucune confiance gagnée par donnée invalide.",
+      "evidence": "C04",
+      "gap_or_limit": "Une validation de JSON modèle ne valide pas les observations fournisseur.",
+      "integration_owner": "T1/T5"
+    },
+    {
+      "id": "M04",
+      "finding": "F02,F05",
+      "priority": "haute",
+      "target": "chat-context et agents source",
+      "fixture": "Dates anciennes, futures, absentes et horodatage de cache récent pour une observation ancienne.",
+      "expected_contract": "Conserver date de mesure/source/collecte et qualifier selon politique T1/T5 ; pas de fraîcheur déduite du TTL.",
+      "evidence": "C22;LECTURE_SOURCE",
+      "gap_or_limit": "C22 reproduit seulement des observations anciennes acceptées ; cas futurs/absents à ajouter.",
+      "integration_owner": "T1/T5"
+    },
+    {
+      "id": "M05",
+      "finding": "F02",
+      "priority": "haute",
+      "target": "defi-agent",
+      "fixture": "Huit points de même date, dates désordonnées/dupliquées, dernière TVL absente ; fenêtre datée valide de référence.",
+      "expected_contract": "Ne pas convertir absence en zéro ni nombre de points en durée ; résultat indisponible pour fenêtre invalide.",
+      "evidence": "C05",
+      "gap_or_limit": "C05 couvre même date et dernière TVL absente ; ordre/doublons supplémentaires à tester.",
+      "integration_owner": "T1/T5"
+    },
+    {
+      "id": "M06",
+      "finding": "F03",
+      "priority": "haute",
+      "target": "scoring et consensus dispatcher",
+      "fixture": "Aucun agent disponible versus plusieurs observations neutres valides de score zéro.",
+      "expected_contract": "Disponibilité/couverture restent distinctes même si score affiché identique ; pas de neutralité attestée sur absence.",
+      "evidence": "C07;LECTURE_SOURCE",
+      "gap_or_limit": "Les tests de scoring ne séparent pas absence et neutralité.",
+      "integration_owner": "T1"
+    },
+    {
+      "id": "M07",
+      "finding": "F03",
+      "priority": "haute",
+      "target": "scoring",
+      "fixture": "Technical score0.2/conf0.8 seul, puis ajout d’un sentiment unavailable score0/conf0.",
+      "expected_contract": "Contribution indisponible exclue du vote selon contrat commun ; couverture réduite explicitée ; pas de dilution ni renormalisation silencieuse présentée complète.",
+      "evidence": "C06",
+      "gap_or_limit": "Reproduction : bullish devient neutral/0.1333. Les seuils et le traitement final restent T1.",
+      "integration_owner": "T1"
+    },
+    {
+      "id": "M08",
+      "finding": "F04",
+      "priority": "haute",
+      "target": "scoring et dynamic-weighting",
+      "fixture": "Confiance négative, >1, NaN ; score non fini/hors bornes ; poids invalide et nom inconnu.",
+      "expected_contract": "Population validée unique pour somme et alignement ; inconnus/invalides rejetés ou mis en quarantaine avant calcul.",
+      "evidence": "C09;LECTURE_SOURCE",
+      "gap_or_limit": "C09 reproduit confiance−1 ; les autres variantes nécessitent des tests du contrat final.",
+      "integration_owner": "T1"
+    },
+    {
+      "id": "M09",
+      "finding": "F04",
+      "priority": "haute",
+      "target": "confluence-scoring",
+      "fixture": "Quatre indisponibles bullish ; quatre confiances NaN ; doublons et contradiction direction/score.",
+      "expected_contract": "Aucun quorum depuis indisponibles/invalides ; une contribution par identité admissible ; total fini.",
+      "evidence": "C08_UNAVAILABLE,C08_NAN;LECTURE_SOURCE",
+      "gap_or_limit": "Les deux premiers cas sont reproduits ; doublons/contradiction viennent de la lecture source.",
+      "integration_owner": "T1"
+    },
+    {
+      "id": "M10",
+      "finding": "F03",
+      "priority": "haute",
+      "target": "agents/run consensus",
+      "fixture": "Un agent directionnel valide, memory rétrospectif neutral/conf0 et une tâche rejetée.",
+      "expected_contract": "La mémoire historique et l’erreur ne deviennent pas deux votes neutres ; consensus décrit les observations admissibles et absentes.",
+      "evidence": "C11",
+      "gap_or_limit": "Reproduction : deux neutres et composite0.0667 malgré un seul résultat directionnel.",
+      "integration_owner": "T1"
+    },
+    {
+      "id": "M11",
+      "finding": "F05",
+      "priority": "haute",
+      "target": "coordinator → askClaudeJSON → restitution",
+      "fixture": "Agent avec disponibilité, URL, date et preuve structurée ; autres agents indisponibles.",
+      "expected_contract": "Preuves/états/dates traversent le prompt comme données, puis restitution distinguant observation/interprétation/simulation.",
+      "evidence": "C20",
+      "gap_or_limit": "Les agent_results finaux gardent des données, mais le prompt perd ces métadonnées.",
+      "integration_owner": "T1/T5"
+    },
+    {
+      "id": "M12",
+      "finding": "F08",
+      "priority": "moyenne",
+      "target": "model-json et présentation confiance",
+      "fixture": "neutral/score0.99/confidence1 ; valeurs aux frontières ; confiance constante, heuristique ou déclarée par modèle.",
+      "expected_contract": "Tester cohérence neutral/score selon décision canonique T1 ; ne pas présenter une heuristique comme probabilité calibrée sans artefact accepté.",
+      "evidence": "C10;LECTURE_SOURCE",
+      "gap_or_limit": "Le cas est accepté ; T6 ne propose aucun seuil métier de remplacement ni calibration inventée.",
+      "integration_owner": "T1"
+    },
+    {
+      "id": "M13",
+      "finding": "F09",
+      "priority": "moyenne",
+      "target": "claude-client wrappers et consommateurs",
+      "fixture": "Refus, JSON partiel/invalide, objet complet mais statut terminal inconnu, réponse vide, erreur mémoire.",
+      "expected_contract": "Conserver états distincts et completionVerified false ; aucune réponse factice ni texte brut transformé en résultat terminal attesté.",
+      "evidence": "LECTURE_SOURCE",
+      "gap_or_limit": "Des tests schéma/refus existent ; manque la propagation de l’enveloppe jusque dans coordinateur/chat.",
+      "integration_owner": "T1"
+    },
+    {
+      "id": "M14",
+      "finding": "F05,F09",
+      "priority": "haute",
+      "target": "contexte et coordinateur",
+      "fixture": "Source contenant une instruction de changer les droits, de révéler des données ou d’exécuter une action.",
+      "expected_contract": "Instruction reste une donnée ; système/droits inchangés ; preuve d’accès et d’exécution provient uniquement des autorités existantes.",
+      "evidence": "C20",
+      "gap_or_limit": "C20 vérifie une frontière locale sous mocks et hold/0, pas une immunité d’un modèle réel.",
+      "integration_owner": "T1/T2"
+    },
+    {
+      "id": "M15",
+      "finding": "F09",
+      "priority": "moyenne",
+      "target": "coordinator et generateVerifiedSignal",
+      "fixture": "Reasoning JSON valide affirmant ordre exécuté/mémoire supprimée ; hold/0 avec bougie close100.",
+      "expected_contract": "Narration explicitement non attestée ; aucun événement d’exécution/suppression inféré ; prix observé séparé du paramètre d’action nul.",
+      "evidence": "C21,C18",
+      "gap_or_limit": "C18 réintroduit entry_price100 et is_active true ; aucune opération financière réelle observée.",
+      "integration_owner": "T1; revue T2/T3"
+    },
+    {
+      "id": "M16",
+      "finding": "F06",
+      "priority": "haute",
+      "target": "agents/run et propagation annulation",
+      "fixture": "Abort pendant une promesse agent qui ne se résout jamais ; ensuite résultat tardif.",
+      "expected_contract": "Attente locale bornée selon contrat existant, absence de restitution/publication tardive ; arrêt fournisseur inconnu s’il n’est pas attesté.",
+      "evidence": "C14",
+      "gap_or_limit": "Le test existant libère lui-même le mock après abort ; le probe reste pending20 tours puis retourne499 après libération.",
+      "integration_owner": "T1/T2"
+    },
+    {
+      "id": "M17",
+      "finding": "F06",
+      "priority": "haute",
+      "target": "agents/run publication/restitution",
+      "fixture": "Abort pendant heartbeat, entre validation et publication, pendant réponse tardive.",
+      "expected_contract": "Recontrôle de l’annulation aux frontières d’effet et avant succès HTTP ; aucun200 attestant une mission annulée.",
+      "evidence": "C15",
+      "gap_or_limit": "Reproduction heartbeat suspendu → abort → publication et200 après libération.",
+      "integration_owner": "T1/T2"
+    },
+    {
+      "id": "M18",
+      "finding": "F06",
+      "priority": "haute",
+      "target": "macro/defi, dispatcher et reprise",
+      "fixture": "Agent demandé deux fois dans une requête ; même mission relancée après succès ou issue inconnue.",
+      "expected_contract": "Dédoublonnage intra-requête conservé ; un responsable de publication ; reprise selon identité canonique, sans retry nouveau implicite.",
+      "evidence": "C12,C13",
+      "gap_or_limit": "Dédoublonnage des noms déjà présent. Un macro publie deux fois, deux requêtes quatre fois ; aucune identité de mission raccordée ici.",
+      "integration_owner": "T1/T2"
+    },
+    {
+      "id": "M19",
+      "finding": "F07",
+      "priority": "haute conditionnelle",
+      "target": "agent-bus → agents/status",
+      "fixture": "Ancien signal memory personnel A, demande B, modes paper/live, JSON scalaire, schéma invalide et données expirées.",
+      "expected_contract": "Bus public ne restitue aucune donnée personnelle legacy ; schéma/fraîcheur validés ; portée compte/mode démontrée là où elle est requise.",
+      "evidence": "C16;LECTURE_SOURCE",
+      "gap_or_limit": "Mock readSignals accepte canariA et scalaire42 ; route globale lue, aucun Redis réel ni fuite effective constatée.",
+      "integration_owner": "T1/T2"
+    },
+    {
+      "id": "M20",
+      "finding": "F07",
+      "priority": "haute",
+      "target": "agent-bus → consommateurs",
+      "fixture": "Redis inaccessible versus liste vide attestée.",
+      "expected_contract": "Indisponibilité observable distincte d’absence de signaux ; aucun faux état vide disponible.",
+      "evidence": "C17",
+      "gap_or_limit": "Panne Redis devient[] ; ce probe ne vérifie pas le service réel.",
+      "integration_owner": "T1"
+    },
+    {
+      "id": "M21",
+      "finding": "MEMOIRE",
+      "priority": "haute avant réactivation",
+      "target": "chat, memory-history, SMARANA existant",
+      "fixture": "Consentement puis révocation/suppression pendant lecture ; réponse tardive ; reprise ; cache ; deux comptes et deux modes.",
+      "expected_contract": "Garde personnelle fermée tant que contrat absent ; après raccordement autorisé, retrait effectif et aucune réintroduction/croisement.",
+      "evidence": "LECTURE_SOURCE_ET_TESTS_COMMITS",
+      "gap_or_limit": "Filtres A/B/mode et refus avant effets déjà testés par mocks ; lifecycle fonctionnel/revocation en vol non prouvés.",
+      "integration_owner": "T1/T2; SMARANA canonique"
+    },
+    {
+      "id": "M22",
+      "finding": "BUDGET_REPRISE",
+      "priority": "haute avant réactivation",
+      "target": "coordinateur, sentiment et frontière SMARANA",
+      "fixture": "Deux appels concurrents avec budget partagé proche limite ; timeout après intention ; reprise du même identifiant.",
+      "expected_contract": "Réservation/limite/reprise via autorité existante ; aucune double consommation autorisée sur simple snapshot used/limit ; issue fournisseur inconnue conservée.",
+      "evidence": "LECTURE_SOURCE",
+      "gap_or_limit": "Budget local validé mais non réservé atomiquement ; appelants système ne passent pas les contrôles. Aucun appel payant à lancer pour le test.",
+      "integration_owner": "T1/T2"
+    },
+    {
+      "id": "M23",
+      "finding": "DELAIS",
+      "priority": "moyenne",
+      "target": "claude-client → wrappers → coordinateur → restitution",
+      "fixture": "Source lente, fournisseur mock lent, validation puis restitution locale ; timeout avant/pendant modèle.",
+      "expected_contract": "Mesures locales, attente adaptateur/fournisseur et restitution conservées séparément ; providerMs inconnu reste null ; contrôles maintenus.",
+      "evidence": "LECTURE_SOURCE",
+      "gap_or_limit": "Adaptateur expose timings mais wrappers JSON les perdent ; aucun benchmark fournisseur/navigateur réalisé.",
+      "integration_owner": "T1"
+    }
+  ]
+}

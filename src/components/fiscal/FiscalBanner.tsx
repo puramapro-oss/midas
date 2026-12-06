@@ -69,7 +69,7 @@ export default function FiscalBanner() {
           </p>
           <div className="flex gap-2 mt-2">
             <Link
-              href="/dashboard/fiscal"
+              href="/fiscal"
               className="text-xs rounded-md bg-amber-500/20 border border-amber-500/40 text-amber-200 px-3 py-1 hover:bg-amber-500/30 transition"
             >
               En savoir plus

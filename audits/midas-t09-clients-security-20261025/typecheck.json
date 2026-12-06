@@ -1,0 +1,13 @@
+{
+  "name": "typecheck",
+  "start": "2026-10-25T09:40:57.478Z",
+  "end": "2026-10-25T09:41:06.140Z",
+  "exitCode": 2,
+  "signal": null,
+  "command": [
+    "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+    "node_modules/typescript/bin/tsc",
+    "--noEmit"
+  ],
+  "environment": "clean allowlist; no .env or real credentials; providers mocked"
+}

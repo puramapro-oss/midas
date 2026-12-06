@@ -1,0 +1,74 @@
+{
+  "startedAt": "2026-10-27T17:52:38.382Z",
+  "scope": "ACTUAL_MIDAS_ANONYMOUS_ONLY",
+  "sha": "45909aff7f36989f0f4dfea999cd839013a304a8",
+  "buildId": "F67i3Yie4q1WgO9tUl7Vc",
+  "node": "v24.21.0",
+  "authenticated": "NOT_TESTED_NATIVE_POSTGRES_IPC_BLOCKED",
+  "broker": "NOT_TESTED",
+  "projects": [
+    {
+      "name": "chromium",
+      "executable": "/Users/matissdornier/Library/Caches/ms-playwright/chromium-1234/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+      "pageErrors": [],
+      "externalRequests": [],
+      "checks": [
+        "anonymous modes route redirects to actual login",
+        "owner query cannot authenticate; API 401 no-store; POST 405",
+        "login controls respond without an Auth request",
+        "320/390/1440 responsive login and keyboard focus"
+      ],
+      "layouts": [
+        {
+          "viewport": 320,
+          "document": 320
+        },
+        {
+          "viewport": 390,
+          "document": 390
+        },
+        {
+          "viewport": 1440,
+          "document": 1440
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "webkit",
+      "executable": "/Users/matissdornier/Library/Caches/ms-playwright/webkit-2336/pw_run.sh",
+      "pageErrors": [],
+      "externalRequests": [],
+      "checks": [
+        "anonymous modes route redirects to actual login",
+        "owner query cannot authenticate; API 401 no-store; POST 405",
+        "login controls respond without an Auth request",
+        "320/390/1440 responsive login and keyboard focus"
+      ],
+      "layouts": [
+        {
+          "viewport": 320,
+          "document": 320
+        },
+        {
+          "viewport": 390,
+          "document": 390
+        },
+        {
+          "viewport": 1440,
+          "document": 1440
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "inputs": {
+    "src/components/ai/MidasModesPanel.tsx": "43d3d1495697f4aa44db152613326f8ea9fc0a6594455b9cab700727ba0dae66",
+    "src/lib/ai/midas-mode-adapters.ts": "4ad815603893465f1a07e85ec63aa73a2dae5bcefd969d2b2be694f7a36acbce",
+    "package-lock.json": "5622af39e2fbb5ce7998af0cb86ee398ce5b64353afc50a2b0ec74a51b7604a9",
+    "audits/midas-t1-mt5-demo-scope-20261026/finalization/reprise-20261027-1808/anonymous-browser.mjs": "a8642fabc7d8e41e97ae84651089316283d85c83cb5d1c481557b3e5137171bc",
+    "audits/midas-t1-mt5-demo-scope-20261026/finalization/browser-launch-options.mjs": "7d3d4405857d1f1e2ea7a02bbac0f706c7ca67420e18fe9f671eaabef1604d8e"
+  },
+  "passed": true,
+  "endedAt": "2026-10-27T17:52:42.896Z"
+}

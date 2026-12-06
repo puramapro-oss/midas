@@ -1,0 +1,77 @@
+(node:87073) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/mission-t5-robots-20261105/src/lib/brokers/kraken/readonly-connector.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/mission-t5-robots-20261105/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ Kraken reader synchronizes balances as spot positions without zero holdings (8.546792ms)
+✔ Kraken reader sends bounded offset pagination and exposes the next offset (0.536167ms)
+✔ Kraken reader synchronizes paginated trade history and preserves provider timestamps (0.214959ms)
+✔ Kraken reader returns loaded symbol precision and rejects inactive markets (0.285959ms)
+✔ Kraken reader rejects future timestamps and oversized pages (0.231125ms)
+✔ Kraken reader maps provider failures without leaking messages and retries network reads (0.28275ms)
+✔ Kraken timeout invalidates the client and requires explicit reconnection (7.700834ms)
+✔ Kraken credentials and pagination fail closed before provider construction (0.164083ms)
+✔ Kraken rejects open order filled=2 (0.162041ms)
+✔ Kraken rejects open order filled=-1 (0.11975ms)
+✔ Kraken rejects open order filled=NaN (0.075ms)
+✔ Kraken rejects open order filled=Infinity (0.054833ms)
+✔ Kraken rejects open order amount=0 (0.044166ms)
+✔ Kraken rejects open order amount=-1 (0.043333ms)
+✔ Kraken rejects open order amount=NaN (0.04675ms)
+✔ Kraken rejects open order amount=Infinity (0.039583ms)
+✔ Kraken rejects open order price=0 (0.043917ms)
+✔ Kraken rejects open order price=-1 (0.04525ms)
+✔ Kraken rejects open order price=NaN (0.0525ms)
+✔ Kraken rejects open order price=Infinity (0.047208ms)
+✔ Kraken rejects closed order filled=2 (0.047166ms)
+✔ Kraken rejects closed order filled=-1 (0.034084ms)
+✔ Kraken rejects closed order filled=NaN (0.03225ms)
+✔ Kraken rejects closed order filled=Infinity (0.032291ms)
+✔ Kraken rejects closed order amount=0 (0.03125ms)
+✔ Kraken rejects closed order amount=-1 (0.030667ms)
+✔ Kraken rejects closed order amount=NaN (0.030833ms)
+✔ Kraken rejects closed order amount=Infinity (0.032666ms)
+✔ Kraken rejects closed order price=0 (0.031458ms)
+✔ Kraken rejects closed order price=-1 (0.035042ms)
+✔ Kraken rejects closed order price=NaN (0.041792ms)
+✔ Kraken rejects closed order price=Infinity (0.031458ms)
+✔ Kraken rejects trade amount=-1 (0.073125ms)
+✔ Kraken rejects trade amount=NaN (0.036041ms)
+✔ Kraken rejects trade amount=Infinity (0.032875ms)
+✔ Kraken rejects trade amount=-Infinity (0.036208ms)
+✔ Kraken rejects trade amount=0 (0.037709ms)
+✔ Kraken rejects trade price=-1 (0.040041ms)
+✔ Kraken rejects trade price=NaN (0.033334ms)
+✔ Kraken rejects trade price=Infinity (0.039542ms)
+✔ Kraken rejects trade price=-Infinity (0.03675ms)
+✔ Kraken rejects trade price=0 (0.03875ms)
+✔ Kraken rejects trade cost=-1 (0.036292ms)
+✔ Kraken rejects trade cost=NaN (0.036208ms)
+✔ Kraken rejects trade cost=Infinity (0.034708ms)
+✔ Kraken rejects trade cost=-Infinity (0.032417ms)
+✔ Kraken rejects invalid provider timestamp -1 on every read (0.143084ms)
+✔ Kraken rejects invalid provider timestamp 0.5 on every read (0.075917ms)
+✔ Kraken rejects invalid provider timestamp 9007199254740992 on every read (0.079625ms)
+✔ Kraken rejects invalid provider timestamp 1800000060001 on every read (0.133584ms)
+✔ Kraken rejects invalid provider timestamp NaN on every read (0.078459ms)
+✔ Kraken rejects invalid provider timestamp Infinity on every read (0.073959ms)
+✔ Kraken preserves partial, exact tiny and canceled zero fills with optional market prices (0.117875ms)
+✔ Kraken accepts epoch and skew boundary timestamps, rounded zero cost and fee rebates (0.132375ms)
+(node:87074) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/mission-t5-robots-20261105/src/lib/brokers/kraken/readonly-lifecycle.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/mission-t5-robots-20261105/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ disconnect fences a pending market load and closes its obsolete client (2.351125ms)
+✔ a slow older connect cannot replace a newer connected client (0.929583ms)
+✔ a successful balance from before reconnect is rejected rather than returned (0.251125ms)
+✔ three old timeouts neither disconnect nor trip the new connection circuit (0.3465ms)
+✔ reconnect during retry backoff prevents another request on the old client (0.223083ms)
+✔ a stalled provider close cannot indefinitely block reconnect (6.499833ms)
+✔ invalid Kraken balances fail closed rather than omitting unknown exposure (0.303875ms)
+ℹ tests 61
+ℹ suites 0
+ℹ pass 61
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1059.339084

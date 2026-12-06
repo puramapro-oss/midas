@@ -1,0 +1,59 @@
+{
+  "checked_at": "2026-10-27T10:36:10.000286+00:00",
+  "services": [
+    {
+      "name": "purama-midas",
+      "image_id": "sha256:b9c754fb5c5fbe1ca6217967f33a5285f69512d48c9704be60a208a216165ab3",
+      "running": true,
+      "health": "healthy",
+      "restart_count": 0,
+      "guards": {
+        "LIVE_TRADING_ENABLED": "false",
+        "MIDAS_D2_DECISION": "A",
+        "NIYAMA_LIVE_EXECUTION": "DENIED"
+      }
+    },
+    {
+      "name": "purama-midas-watchdog",
+      "image_id": "sha256:b9c754fb5c5fbe1ca6217967f33a5285f69512d48c9704be60a208a216165ab3",
+      "running": true,
+      "health": "healthy",
+      "restart_count": 0,
+      "guards": {
+        "LIVE_TRADING_ENABLED": "false",
+        "MIDAS_D2_DECISION": "A",
+        "NIYAMA_LIVE_EXECUTION": "DENIED"
+      }
+    },
+    {
+      "name": "purama-midas-live-worker",
+      "image_id": "sha256:b9c754fb5c5fbe1ca6217967f33a5285f69512d48c9704be60a208a216165ab3",
+      "running": true,
+      "health": "healthy",
+      "restart_count": 0,
+      "guards": {
+        "LIVE_TRADING_ENABLED": "false",
+        "MIDAS_D2_DECISION": "A",
+        "NIYAMA_LIVE_EXECUTION": "DENIED"
+      }
+    },
+    {
+      "name": "purama-midas-analysis-worker",
+      "image_id": "sha256:b9c754fb5c5fbe1ca6217967f33a5285f69512d48c9704be60a208a216165ab3",
+      "running": true,
+      "health": "healthy",
+      "restart_count": 0,
+      "guards": {
+        "LIVE_TRADING_ENABLED": "false",
+        "MIDAS_D2_DECISION": "A",
+        "NIYAMA_LIVE_EXECUTION": "DENIED"
+      }
+    }
+  ],
+  "rollback_id": "sha256:c187ea3ddb3cfcbd5ff6393bf9d06b94cf207c339ab0a494d0d6f69049f0407f",
+  "rollback_present": true,
+  "rollback_executed": false,
+  "source_commit_from_image_labels": null,
+  "production_mutations": 0,
+  "orders": 0
+}

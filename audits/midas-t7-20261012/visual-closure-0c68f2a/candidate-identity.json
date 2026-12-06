@@ -1,0 +1,429 @@
+{
+  "at": "2026-10-12T22:52:20.655579+00:00",
+  "candidate": "0c68f2aa66b38b20d79078591ae371e168d5affe",
+  "reference_product": "7cd76ee00b0c8bac36b9ac4848794d048717affd",
+  "t1_head": "0c68f2aa66b38b20d79078591ae371e168d5affe",
+  "t1_status_porcelain": "",
+  "reference_product_object_identity": {
+    "src": {
+      "reference": "bcc3a083dd400132574d09434af604f46dc0bd08",
+      "candidate": "bcc3a083dd400132574d09434af604f46dc0bd08"
+    },
+    "package.json": {
+      "reference": "5656c883d1a3d12253c7db32b4d7558f00e5a837",
+      "candidate": "5656c883d1a3d12253c7db32b4d7558f00e5a837"
+    },
+    "package-lock.json": {
+      "reference": "1c73f07b6a0785e732fcb90f41cc3021e6c4dbc4",
+      "candidate": "1c73f07b6a0785e732fcb90f41cc3021e6c4dbc4"
+    }
+  },
+  "product_patch_sha256": "39eb926b9bf8f99dbb4adb9be70e528e327b64020a7a53b53ae6c0018078c1b6",
+  "manifest_source": "audits/midas-t7-20261012/visual-followup/render-inputs-patched.json",
+  "manifest_sha256": "86904bace96c92eac4eaddba077598178c636eb9bdfaeb2a7aa5c5186af185b4",
+  "previous_bench_base": "27b9e5aeaebc501324dcebbbda0fe57ac3f3a6de",
+  "checked_modules": 49,
+  "candidate_disk_matches": 49,
+  "previous_bench_matches": 47,
+  "previous_bench_drift_paths": [
+    "src/components/settings/ProfilTab.tsx",
+    "src/components/layout/UserMenu.tsx"
+  ],
+  "patched_files_identity": "PASS_2_OF_2",
+  "checks": [
+    {
+      "path": "src/app/dashboard/backtesting/page.tsx",
+      "previous_bench_sha256": "224fd4cb6595a538db1b1f7ce88a9828354d26b94ad973ca249ae4aabed832e1",
+      "candidate_sha256": "224fd4cb6595a538db1b1f7ce88a9828354d26b94ad973ca249ae4aabed832e1",
+      "disk_sha256": "224fd4cb6595a538db1b1f7ce88a9828354d26b94ad973ca249ae4aabed832e1",
+      "matches_previous_bench": true,
+      "disk_matches_candidate": true
+    },
+    {
+      "path": "src/app/dashboard/settings/page.tsx",
+      "previous_bench_sha256": "ebdb2bc8cef9d53ba7be6b0a3db9b8178511b986e5283407fb34f1e102fd080b",
+      "candidate_sha256": "ebdb2bc8cef9d53ba7be6b0a3db9b8178511b986e5283407fb34f1e102fd080b",
+      "disk_sha256": "ebdb2bc8cef9d53ba7be6b0a3db9b8178511b986e5283407fb34f1e102fd080b",
+      "matches_previous_bench": true,
+      "disk_matches_candidate": true
+    },
+    {
+      "path": "src/app/dashboard/chat/page.tsx",
+      "previous_bench_sha256": "6a6126a5b7878c0f775f00d6de3f253f484cc5d60ba2ee7980e09b6a1e05a914",
+      "candidate_sha256": "6a6126a5b7878c0f775f00d6de3f253f484cc5d60ba2ee7980e09b6a1e05a914",
+      "disk_sha256": "6a6126a5b7878c0f775f00d6de3f253f484cc5d60ba2ee7980e09b6a1e05a914",
+      "matches_previous_bench": true,
+      "disk_matches_candidate": true
+    },
+    {
+      "path": "src/components/layout/Sidebar.tsx",
+      "previous_bench_sha256": "bd6fe3c5fbbb89f2b2ec2f1be560bbdd3503c67f1cd2276c7bba4373217f2483",
+      "candidate_sha256": "bd6fe3c5fbbb89f2b2ec2f1be560bbdd3503c67f1cd2276c7bba4373217f2483",
+      "disk_sha256": "bd6fe3c5fbbb89f2b2ec2f1be560bbdd3503c67f1cd2276c7bba4373217f2483",
+      "matches_previous_bench": true,
+      "disk_matches_candidate": true
+    },
+    {
+      "path": "src/components/layout/Header.tsx",
+      "previous_bench_sha256": "7d1c7b4a158eea95144e4cd4af9b882c9f6dd4f483e3b9db7ed0697760511813",
+      "candidate_sha256": "7d1c7b4a158eea95144e4cd4af9b882c9f6dd4f483e3b9db7ed0697760511813",
+      "disk_sha256": "7d1c7b4a158eea95144e4cd4af9b882c9f6dd4f483e3b9db7ed0697760511813",
+      "matches_previous_bench": true,
+      "disk_matches_candidate": true
+    },
+    {
+      "path": "src/app/dashboard/markets/constants.ts",
+      "previous_bench_sha256": "25ed22d4792b40e3f00234f9aa2783cfe1ec3d8052bc68a7e6b4ed61a265d9ae",
+      "candidate_sha256": "25ed22d4792b40e3f00234f9aa2783cfe1ec3d8052bc68a7e6b4ed61a265d9ae",
+      "disk_sha256": "25ed22d4792b40e3f00234f9aa2783cfe1ec3d8052bc68a7e6b4ed61a265d9ae",
+      "matches_previous_bench": true,
+      "disk_matches_candidate": true
+    },
+    {
+      "path": "src/components/layout/BottomNav.tsx",
+      "previous_bench_sha256": "e40f64927a448e7a64022e6b1c5735728a9a7abd89cc6c6c427955dfc1f20ae5",
+      "candidate_sha256": "e40f64927a448e7a64022e6b1c5735728a9a7abd89cc6c6c427955dfc1f20ae5",
+      "disk_sha256": "e40f64927a448e7a64022e6b1c5735728a9a7abd89cc6c6c427955dfc1f20ae5",
+      "matches_previous_bench": true,
+      "disk_matches_candidate": true
+    },
+    {
+      "path": "src/app/dashboard/paper/page.tsx",
+      "previous_bench_sha256": "31a00f968f95384899a3b274d3b284b634c13ca66efb67ddb6dbad0c15fa2576",
+      "candidate_sha256": "31a00f968f95384899a3b274d3b284b634c13ca66efb67ddb6dbad0c15fa2576",
+      "disk_sha256": "31a00f968f95384899a3b274d3b284b634c13ca66efb67ddb6dbad0c15fa2576",
+      "matches_previous_bench": true,
+      "disk_matches_candidate": true
+    },
+    {
+      "path": "src/app/dashboard/paper/PaperOpenForm.tsx",
+      "previous_bench_sha256": "dcf46630387fea441e9006d45f847ceaf9cab4029dda285b4c24fedb66895cba",
+      "candidate_sha256": "dcf46630387fea441e9006d45f847ceaf9cab4029dda285b4c24fedb66895cba",
+      "disk_sha256": "dcf46630387fea441e9006d45f847ceaf9cab4029dda285b4c24fedb66895cba",
+      "matches_previous_bench": true,
+      "disk_matches_candidate": true
+    },
+    {
+      "path": "src/app/dashboard/markets/page.tsx",
+      "previous_bench_sha256": "aafbcc7db081022277d43058c95da1a556c423029180a7f14e8195c20a59451f",
+      "candidate_sha256": "aafbcc7db081022277d43058c95da1a556c423029180a7f14e8195c20a59451f",
+      "disk_sha256": "aafbcc7db081022277d43058c95da1a556c423029180a7f14e8195c20a59451f",
+      "matches_previous_bench": true,
+      "disk_matches_candidate": true
+    },
+    {
+      "path": "src/app/dashboard/backtesting/constants.ts",
+      "previous_bench_sha256": "31cc4974fc3c2076e67e2c7a03c9f1bf0118a99b6c166a08d08565f74f446f1c",
+      "candidate_sha256": "31cc4974fc3c2076e67e2c7a03c9f1bf0118a99b6c166a08d08565f74f446f1c",
+      "disk_sha256": "31cc4974fc3c2076e67e2c7a03c9f1bf0118a99b6c166a08d08565f74f446f1c",
+      "matches_previous_bench": true,
+      "disk_matches_candidate": true
+    },
+    {
+      "path": "src/app/dashboard/backtesting/BacktestResults.tsx",
+      "previous_bench_sha256": "5ef5901bc1f0c491a859027ee9012fe1414f96fc4cede24e5cbd36b76e712bf4",
+      "candidate_sha256": "5ef5901bc1f0c491a859027ee9012fe1414f96fc4cede24e5cbd36b76e712bf4",
+      "disk_sha256": "5ef5901bc1f0c491a859027ee9012fe1414f96fc4cede24e5cbd36b76e712bf4",
+      "matches_previous_bench": true,
+      "disk_matches_candidate": true
+    },
+    {
+      "path": "src/lib/trading/backtest-client.ts",
+      "previous_bench_sha256": "59d1d00a3aeee61dc87625ee7dff66d5d555b654ae9a8353a6aca156860e42d6",
+      "candidate_sha256": "59d1d00a3aeee61dc87625ee7dff66d5d555b654ae9a8353a6aca156860e42d6",
+      "disk_sha256": "59d1d00a3aeee61dc87625ee7dff66d5d555b654ae9a8353a6aca156860e42d6",
+      "matches_previous_bench": true,
+      "disk_matches_candidate": true
+    },
+    {
+      "path": "src/components/ui/Button.tsx",
+      "previous_bench_sha256": "add12ea9a3d0b1a3d3543375993892c413f82190ae01a601914738bf1d22aae6",
+      "candidate_sha256": "add12ea9a3d0b1a3d3543375993892c413f82190ae01a601914738bf1d22aae6",
+      "disk_sha256": "add12ea9a3d0b1a3d3543375993892c413f82190ae01a601914738bf1d22aae6",
+      "matches_previous_bench": true,
+      "disk_matches_candidate": true
+    },
+    {
+      "path": "src/components/ui/Select.tsx",
+      "previous_bench_sha256": "1dd4c7f8168908b7912387b9e25480874376f416d5348ce8987755ce8e1583f7",
+      "candidate_sha256": "1dd4c7f8168908b7912387b9e25480874376f416d5348ce8987755ce8e1583f7",
+      "disk_sha256": "1dd4c7f8168908b7912387b9e25480874376f416d5348ce8987755ce8e1583f7",
+      "matches_previous_bench": true,
+      "disk_matches_candidate": true
+    },
+    {
+      "path": "src/components/ui/Tabs.tsx",
+      "previous_bench_sha256": "f05b63a13ef93fd106f533dd2050d22c8cde8751e26079894c92098a567aab05",
+      "candidate_sha256": "f05b63a13ef93fd106f533dd2050d22c8cde8751e26079894c92098a567aab05",
+      "disk_sha256": "f05b63a13ef93fd106f533dd2050d22c8cde8751e26079894c92098a567aab05",
+      "matches_previous_bench": true,
+      "disk_matches_candidate": true
+    },
+    {
+      "path": "src/components/settings/TradingTab.tsx",
+      "previous_bench_sha256": "bb60f928a4aed8135c267e2fabf1d6f17d0c4e22b78b01018c49770c734db5ca",
+      "candidate_sha256": "bb60f928a4aed8135c267e2fabf1d6f17d0c4e22b78b01018c49770c734db5ca",
+      "disk_sha256": "bb60f928a4aed8135c267e2fabf1d6f17d0c4e22b78b01018c49770c734db5ca",
+      "matches_previous_bench": true,
+      "disk_matches_candidate": true
+    },
+    {
+      "path": "src/components/settings/DataTab.tsx",
+      "previous_bench_sha256": "176d7cb804e843c50d5dde0dbb90e269c07b44893f580d13ae130c71580224d3",
+      "candidate_sha256": "176d7cb804e843c50d5dde0dbb90e269c07b44893f580d13ae130c71580224d3",
+      "disk_sha256": "176d7cb804e843c50d5dde0dbb90e269c07b44893f580d13ae130c71580224d3",
+      "matches_previous_bench": true,
+      "disk_matches_candidate": true
+    },
+    {
+      "path": "src/components/settings/ProfilTab.tsx",
+      "previous_bench_sha256": "ab9f9aaccbc321f49a672358da6a86ebad43f5d8797497f886cf6426826ddb16",
+      "candidate_sha256": "d22fb8204cf8c7171c193c3cad03a5269e1065f78673b5bb4d0985c43c63173d",
+      "disk_sha256": "d22fb8204cf8c7171c193c3cad03a5269e1065f78673b5bb4d0985c43c63173d",
+      "matches_previous_bench": false,
+      "disk_matches_candidate": true
+    },
+    {
+      "path": "src/components/settings/NotificationsTab.tsx",
+      "previous_bench_sha256": "c0e16269a2ceb8c5b65ea19a1fc2933b1be88281d754e254041d95ca4bf1e78f",
+      "candidate_sha256": "c0e16269a2ceb8c5b65ea19a1fc2933b1be88281d754e254041d95ca4bf1e78f",
+      "disk_sha256": "c0e16269a2ceb8c5b65ea19a1fc2933b1be88281d754e254041d95ca4bf1e78f",
+      "matches_previous_bench": true,
+      "disk_matches_candidate": true
+    },
+    {
+      "path": "src/components/settings/VoiceSettings.tsx",
+      "previous_bench_sha256": "d70a04656ec98ae32489747257bc58a61cca889eee9fd83fafaac6cb4bd40873",
+      "candidate_sha256": "d70a04656ec98ae32489747257bc58a61cca889eee9fd83fafaac6cb4bd40873",
+      "disk_sha256": "d70a04656ec98ae32489747257bc58a61cca889eee9fd83fafaac6cb4bd40873",
+      "matches_previous_bench": true,
+      "disk_matches_candidate": true
+    },
+    {
+      "path": "src/components/settings/InterfaceTab.tsx",
+      "previous_bench_sha256": "1f969aca2081a7e76dc286b4fb7fbfd5e7b89aee55cb18ffd35ff2f06c3b8d55",
+      "candidate_sha256": "1f969aca2081a7e76dc286b4fb7fbfd5e7b89aee55cb18ffd35ff2f06c3b8d55",
+      "disk_sha256": "1f969aca2081a7e76dc286b4fb7fbfd5e7b89aee55cb18ffd35ff2f06c3b8d55",
+      "matches_previous_bench": true,
+      "disk_matches_candidate": true
+    },
+    {
+      "path": "src/app/dashboard/chat/ChatInput.tsx",
+      "previous_bench_sha256": "7019106f1c15d983c6957d8b9177c6e5557a001b5e3d58850cd4517d8475dd51",
+      "candidate_sha256": "7019106f1c15d983c6957d8b9177c6e5557a001b5e3d58850cd4517d8475dd51",
+      "disk_sha256": "7019106f1c15d983c6957d8b9177c6e5557a001b5e3d58850cd4517d8475dd51",
+      "matches_previous_bench": true,
+      "disk_matches_candidate": true
+    },
+    {
+      "path": "src/app/dashboard/chat/ChatSidebar.tsx",
+      "previous_bench_sha256": "295a5114802777d8f6327eb396864c5cde4073b68d8eb81b5514cdfe94840c7e",
+      "candidate_sha256": "295a5114802777d8f6327eb396864c5cde4073b68d8eb81b5514cdfe94840c7e",
+      "disk_sha256": "295a5114802777d8f6327eb396864c5cde4073b68d8eb81b5514cdfe94840c7e",
+      "matches_previous_bench": true,
+      "disk_matches_candidate": true
+    },
+    {
+      "path": "src/lib/legal/components/AIDisclosure.tsx",
+      "previous_bench_sha256": "4c143f56cab5033365ea7aab5f7788eba34abe899ed4a053df78ba228e5d5375",
+      "candidate_sha256": "4c143f56cab5033365ea7aab5f7788eba34abe899ed4a053df78ba228e5d5375",
+      "disk_sha256": "4c143f56cab5033365ea7aab5f7788eba34abe899ed4a053df78ba228e5d5375",
+      "matches_previous_bench": true,
+      "disk_matches_candidate": true
+    },
+    {
+      "path": "src/lib/utils/formatters.ts",
+      "previous_bench_sha256": "bf215908541eae4743fb834bc5f80833de72ab0962dfd8dbafb848e2b15c4089",
+      "candidate_sha256": "bf215908541eae4743fb834bc5f80833de72ab0962dfd8dbafb848e2b15c4089",
+      "disk_sha256": "bf215908541eae4743fb834bc5f80833de72ab0962dfd8dbafb848e2b15c4089",
+      "matches_previous_bench": true,
+      "disk_matches_candidate": true
+    },
+    {
+      "path": "src/components/layout/MidasLogo.tsx",
+      "previous_bench_sha256": "5dfaed992b5d31b93a3f1c5cf9557f8352f3dc516ac965f562a300c422ebffd4",
+      "candidate_sha256": "5dfaed992b5d31b93a3f1c5cf9557f8352f3dc516ac965f562a300c422ebffd4",
+      "disk_sha256": "5dfaed992b5d31b93a3f1c5cf9557f8352f3dc516ac965f562a300c422ebffd4",
+      "matches_previous_bench": true,
+      "disk_matches_candidate": true
+    },
+    {
+      "path": "src/components/layout/NotificationBell.tsx",
+      "previous_bench_sha256": "891fa8575824e3d7c4481d650b53aeed559ce58d61c0936e23ee2fcf2661164c",
+      "candidate_sha256": "891fa8575824e3d7c4481d650b53aeed559ce58d61c0936e23ee2fcf2661164c",
+      "disk_sha256": "891fa8575824e3d7c4481d650b53aeed559ce58d61c0936e23ee2fcf2661164c",
+      "matches_previous_bench": true,
+      "disk_matches_candidate": true
+    },
+    {
+      "path": "src/components/layout/UserMenu.tsx",
+      "previous_bench_sha256": "981130d70a98e7158413387c94bd6648ac0483fbf4c9736a98118bdab3ea3f46",
+      "candidate_sha256": "f0ffb7c29bb6f127f0d9945fa6c107cc02cbe52927495c27e906640c937149b0",
+      "disk_sha256": "f0ffb7c29bb6f127f0d9945fa6c107cc02cbe52927495c27e906640c937149b0",
+      "matches_previous_bench": false,
+      "disk_matches_candidate": true
+    },
+    {
+      "path": "src/app/dashboard/paper/paper-view.ts",
+      "previous_bench_sha256": "c5ce47afada54b439a709942d0dfbf696058e91a6dd4ae52917f4084a4e18c99",
+      "candidate_sha256": "c5ce47afada54b439a709942d0dfbf696058e91a6dd4ae52917f4084a4e18c99",
+      "disk_sha256": "c5ce47afada54b439a709942d0dfbf696058e91a6dd4ae52917f4084a4e18c99",
+      "matches_previous_bench": true,
+      "disk_matches_candidate": true
+    },
+    {
+      "path": "src/components/ui/Card.tsx",
+      "previous_bench_sha256": "27024922bae690804921e46ee2c839d0b4d14c753e271c3b8db6cf1452736773",
+      "candidate_sha256": "27024922bae690804921e46ee2c839d0b4d14c753e271c3b8db6cf1452736773",
+      "disk_sha256": "27024922bae690804921e46ee2c839d0b4d14c753e271c3b8db6cf1452736773",
+      "matches_previous_bench": true,
+      "disk_matches_candidate": true
+    },
+    {
+      "path": "src/components/ui/Badge.tsx",
+      "previous_bench_sha256": "aa8753b00672324b5410c372765ec54fa201e3c8de8fe77ae894a92bed36a6e2",
+      "candidate_sha256": "aa8753b00672324b5410c372765ec54fa201e3c8de8fe77ae894a92bed36a6e2",
+      "disk_sha256": "aa8753b00672324b5410c372765ec54fa201e3c8de8fe77ae894a92bed36a6e2",
+      "matches_previous_bench": true,
+      "disk_matches_candidate": true
+    },
+    {
+      "path": "src/app/dashboard/paper/PaperTradesTable.tsx",
+      "previous_bench_sha256": "27fbb195035a5acea94fd1cc1ad3c207a91bad05e498455a1d811afc909ae1ee",
+      "candidate_sha256": "27fbb195035a5acea94fd1cc1ad3c207a91bad05e498455a1d811afc909ae1ee",
+      "disk_sha256": "27fbb195035a5acea94fd1cc1ad3c207a91bad05e498455a1d811afc909ae1ee",
+      "matches_previous_bench": true,
+      "disk_matches_candidate": true
+    },
+    {
+      "path": "src/lib/trading/paper-outcome.ts",
+      "previous_bench_sha256": "c9df3ee5e4a18965a98a9caca2fbf910e701132a679a52ff2bdd994dcc4d2330",
+      "candidate_sha256": "c9df3ee5e4a18965a98a9caca2fbf910e701132a679a52ff2bdd994dcc4d2330",
+      "disk_sha256": "c9df3ee5e4a18965a98a9caca2fbf910e701132a679a52ff2bdd994dcc4d2330",
+      "matches_previous_bench": true,
+      "disk_matches_candidate": true
+    },
+    {
+      "path": "src/app/dashboard/markets/MarketsTable.tsx",
+      "previous_bench_sha256": "14e4f0caf60a6dfbdc08308762da1d89be69b1e7557d861085ec9c45e5cd16ce",
+      "candidate_sha256": "14e4f0caf60a6dfbdc08308762da1d89be69b1e7557d861085ec9c45e5cd16ce",
+      "disk_sha256": "14e4f0caf60a6dfbdc08308762da1d89be69b1e7557d861085ec9c45e5cd16ce",
+      "matches_previous_bench": true,
+      "disk_matches_candidate": true
+    },
+    {
+      "path": "src/lib/trading/backtest-contract.ts",
+      "previous_bench_sha256": "9c2b023e8b422d4df2749c900ed7088d4f27015096fd1e2a307c80f6544a531e",
+      "candidate_sha256": "9c2b023e8b422d4df2749c900ed7088d4f27015096fd1e2a307c80f6544a531e",
+      "disk_sha256": "9c2b023e8b422d4df2749c900ed7088d4f27015096fd1e2a307c80f6544a531e",
+      "matches_previous_bench": true,
+      "disk_matches_candidate": true
+    },
+    {
+      "path": "src/lib/exchange/candle-contract.ts",
+      "previous_bench_sha256": "835f8a8bc2a54019f2916453e19cea0b60682e5a1b5c1a600f62a1ef4898fb0f",
+      "candidate_sha256": "835f8a8bc2a54019f2916453e19cea0b60682e5a1b5c1a600f62a1ef4898fb0f",
+      "disk_sha256": "835f8a8bc2a54019f2916453e19cea0b60682e5a1b5c1a600f62a1ef4898fb0f",
+      "matches_previous_bench": true,
+      "disk_matches_candidate": true
+    },
+    {
+      "path": "src/components/ui/Toggle.tsx",
+      "previous_bench_sha256": "cfca84c0fa18f915ebc6b294401e277eae9caf2a09c0dfd838a143fde23f142e",
+      "candidate_sha256": "cfca84c0fa18f915ebc6b294401e277eae9caf2a09c0dfd838a143fde23f142e",
+      "disk_sha256": "cfca84c0fa18f915ebc6b294401e277eae9caf2a09c0dfd838a143fde23f142e",
+      "matches_previous_bench": true,
+      "disk_matches_candidate": true
+    },
+    {
+      "path": "src/components/ui/Slider.tsx",
+      "previous_bench_sha256": "83e807250a229e8a8505c7798f20dc836301ad3cd89c04c8362200be138716f7",
+      "candidate_sha256": "83e807250a229e8a8505c7798f20dc836301ad3cd89c04c8362200be138716f7",
+      "disk_sha256": "83e807250a229e8a8505c7798f20dc836301ad3cd89c04c8362200be138716f7",
+      "matches_previous_bench": true,
+      "disk_matches_candidate": true
+    },
+    {
+      "path": "src/components/settings/PasswordChangeForm.tsx",
+      "previous_bench_sha256": "395d894a7d49571052f012d2a0ef368b7053f362a627ac09dc033fbf811ffea6",
+      "candidate_sha256": "395d894a7d49571052f012d2a0ef368b7053f362a627ac09dc033fbf811ffea6",
+      "disk_sha256": "395d894a7d49571052f012d2a0ef368b7053f362a627ac09dc033fbf811ffea6",
+      "matches_previous_bench": true,
+      "disk_matches_candidate": true
+    },
+    {
+      "path": "src/components/ui/Input.tsx",
+      "previous_bench_sha256": "9c517534492bb2adb27b303625ce0991b254a29dbfec051a3a1077de39c78a44",
+      "candidate_sha256": "9c517534492bb2adb27b303625ce0991b254a29dbfec051a3a1077de39c78a44",
+      "disk_sha256": "9c517534492bb2adb27b303625ce0991b254a29dbfec051a3a1077de39c78a44",
+      "matches_previous_bench": true,
+      "disk_matches_candidate": true
+    },
+    {
+      "path": "src/hooks/useVoice.ts",
+      "previous_bench_sha256": "b8977caaec3b3d0d7e7938a8f97607012d4466c252a70ac6fa11548ffa04d2f6",
+      "candidate_sha256": "b8977caaec3b3d0d7e7938a8f97607012d4466c252a70ac6fa11548ffa04d2f6",
+      "disk_sha256": "b8977caaec3b3d0d7e7938a8f97607012d4466c252a70ac6fa11548ffa04d2f6",
+      "matches_previous_bench": true,
+      "disk_matches_candidate": true
+    },
+    {
+      "path": "src/lib/voice/constants.ts",
+      "previous_bench_sha256": "dab2f7cf3979969bf7086e0e0ab4fc0ed687ebb1ef245791194be8a6a85b6b56",
+      "candidate_sha256": "dab2f7cf3979969bf7086e0e0ab4fc0ed687ebb1ef245791194be8a6a85b6b56",
+      "disk_sha256": "dab2f7cf3979969bf7086e0e0ab4fc0ed687ebb1ef245791194be8a6a85b6b56",
+      "matches_previous_bench": true,
+      "disk_matches_candidate": true
+    },
+    {
+      "path": "src/components/settings/LanguageSelector.tsx",
+      "previous_bench_sha256": "bb1da0c378e637a53669507230cbf587a3b83a7b12c5e09a995d37a508939dbf",
+      "candidate_sha256": "bb1da0c378e637a53669507230cbf587a3b83a7b12c5e09a995d37a508939dbf",
+      "disk_sha256": "bb1da0c378e637a53669507230cbf587a3b83a7b12c5e09a995d37a508939dbf",
+      "matches_previous_bench": true,
+      "disk_matches_candidate": true
+    },
+    {
+      "path": "src/hooks/useTheme.ts",
+      "previous_bench_sha256": "a2e0940c6ef71e852453d1f949f49d3ac5a2ae5549ac62e22d7f4cb57d1c1d7d",
+      "candidate_sha256": "a2e0940c6ef71e852453d1f949f49d3ac5a2ae5549ac62e22d7f4cb57d1c1d7d",
+      "disk_sha256": "a2e0940c6ef71e852453d1f949f49d3ac5a2ae5549ac62e22d7f4cb57d1c1d7d",
+      "matches_previous_bench": true,
+      "disk_matches_candidate": true
+    },
+    {
+      "path": "src/lib/trading/paper-validation.ts",
+      "previous_bench_sha256": "170779a5f8246cc2c3daee2388d495ca023dbe5232458d5c3057ac9220731a7c",
+      "candidate_sha256": "170779a5f8246cc2c3daee2388d495ca023dbe5232458d5c3057ac9220731a7c",
+      "disk_sha256": "170779a5f8246cc2c3daee2388d495ca023dbe5232458d5c3057ac9220731a7c",
+      "matches_previous_bench": true,
+      "disk_matches_candidate": true
+    },
+    {
+      "path": "src/hooks/useVoice-tts.ts",
+      "previous_bench_sha256": "4160d30b36e052af59e88b5d331ac1c63a23adf3979b267e6ab51c6e4a21ff9d",
+      "candidate_sha256": "4160d30b36e052af59e88b5d331ac1c63a23adf3979b267e6ab51c6e4a21ff9d",
+      "disk_sha256": "4160d30b36e052af59e88b5d331ac1c63a23adf3979b267e6ab51c6e4a21ff9d",
+      "matches_previous_bench": true,
+      "disk_matches_candidate": true
+    },
+    {
+      "path": "src/hooks/useVoice-helpers.ts",
+      "previous_bench_sha256": "64e6c191ac4e43162b9dcd614f0903ee35a86f8a33a75deef76aeb3bf016b78c",
+      "candidate_sha256": "64e6c191ac4e43162b9dcd614f0903ee35a86f8a33a75deef76aeb3bf016b78c",
+      "disk_sha256": "64e6c191ac4e43162b9dcd614f0903ee35a86f8a33a75deef76aeb3bf016b78c",
+      "matches_previous_bench": true,
+      "disk_matches_candidate": true
+    },
+    {
+      "path": "src/hooks/useVoice-stt.ts",
+      "previous_bench_sha256": "05334cc2c8b4ace382939b9a408782b232e096c8fd9b9196900e99677d191647",
+      "candidate_sha256": "05334cc2c8b4ace382939b9a408782b232e096c8fd9b9196900e99677d191647",
+      "disk_sha256": "05334cc2c8b4ace382939b9a408782b232e096c8fd9b9196900e99677d191647",
+      "matches_previous_bench": true,
+      "disk_matches_candidate": true
+    }
+  ],
+  "ack_scope": "SOURCE_IDENTITY_ONLY_NOT_RUNTIME_OR_VISUAL",
+  "boundary": "No external dependency/package runtime or compiled CSS validation; prior bench is not the full current candidate."
+}

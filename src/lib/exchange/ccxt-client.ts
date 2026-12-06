@@ -17,12 +17,25 @@ interface ExchangeOptions {
   testnet?: boolean;
 }
 
+let lastKrakenNonce = 0;
+
+function nextKrakenNonce(): number {
+  const wallClockMicroseconds = Date.now() * 1_000;
+  lastKrakenNonce = Math.max(wallClockMicroseconds, lastKrakenNonce + 1);
+  return lastKrakenNonce;
+}
+
 export function createExchangeClient(
   exchangeName: SupportedExchange,
   options: ExchangeOptions,
 ): Exchange {
   if (!isSupportedExchange(exchangeName)) {
     throw new Error(`Unsupported exchange: ${exchangeName}. Supported: ${SUPPORTED_EXCHANGES.join(', ')}`);
+  }
+  // These adapters do not configure a spot sandbox here. Never silently fall
+  // through to a live endpoint when the caller explicitly requested testnet.
+  if (options.testnet && (exchangeName === 'kraken' || exchangeName === 'coinbase')) {
+    throw new Error('Sandbox unavailable for this exchange');
   }
 
   const baseConfig: Record<string, unknown> = {
@@ -50,6 +63,11 @@ export function createExchangeClient(
     case 'kraken': {
       return new ccxt.kraken({
         ...baseConfig,
+        // Kraken requires a strictly increasing nonce for every private call.
+        // Keep microsecond precision consistent across all clients in this
+        // process so a newly created readiness client cannot regress behind a
+        // previous private request made during the same millisecond.
+        nonce: nextKrakenNonce,
         options: {
           defaultType: 'spot',
         },

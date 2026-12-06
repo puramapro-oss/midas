@@ -1,0 +1,19 @@
+{
+  "mode": "before_restrictive_migration",
+  "passed": 18,
+  "failed": 3,
+  "files": [
+    {
+      "path": "audits/midas-t1-blocker-resolution-20261020/execution/sql-qualification-baseline.mjs",
+      "sha256": "050682a6dd303c8b3a5ec7f9c81e282dbb6ed6d24fcc16337c2df118202f2cf3"
+    },
+    {
+      "path": "audits/midas-t1-blocker-resolution-20261020/execution/sql-qualification.json",
+      "sha256": "b9ac3d75f321bcfd09be7b5df9a37d54c66622697be7327c50572c70d75aa947"
+    },
+    {
+      "path": "audits/midas-t1-blocker-resolution-20261020/execution/sql-qualification.log",
+      "sha256": "b9ac3d75f321bcfd09be7b5df9a37d54c66622697be7327c50572c70d75aa947"
+    }
+  ]
+}

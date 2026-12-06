@@ -1,0 +1,413 @@
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 3.56kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1.7
+#2 DONE 0.4s
+
+#3 docker-image://docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
+#3 resolve docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
+#3 resolve docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e 0.2s done
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/library/node:24.22.0-bookworm-slim@sha256:91acba91b842bec0bf7ea6f5e09c644c7ccad72c4996ed9616d861d1c7cd60d4
+#4 DONE 0.2s
+
+#5 [internal] load build context
+#5 DONE 0.0s
+
+#6 [dependencies 1/6] FROM docker.io/library/node:24.22.0-bookworm-slim@sha256:91acba91b842bec0bf7ea6f5e09c644c7ccad72c4996ed9616d861d1c7cd60d4
+#6 resolve docker.io/library/node:24.22.0-bookworm-slim@sha256:91acba91b842bec0bf7ea6f5e09c644c7ccad72c4996ed9616d861d1c7cd60d4
+#6 resolve docker.io/library/node:24.22.0-bookworm-slim@sha256:91acba91b842bec0bf7ea6f5e09c644c7ccad72c4996ed9616d861d1c7cd60d4 0.2s done
+#6 DONE 0.2s
+
+#5 [internal] load build context
+#5 transferring context: 5.86MB 0.1s
+#5 transferring context: 139.00MB 1.4s done
+#5 DONE 1.5s
+
+#7 [dependencies 2/6] WORKDIR /workspace/source
+#7 CACHED
+
+#8 [dependencies 3/6] COPY source/package.json source/package-lock.json ./
+#8 CACHED
+
+#9 [dependencies 4/6] COPY source/vendor/purama-smarana-0.1.0.tgz ./vendor/purama-smarana-0.1.0.tgz
+#9 CACHED
+
+#10 [dependencies 5/6] COPY packages /workspace/packages
+#10 CACHED
+
+#11 [dependencies 6/6] RUN --mount=type=cache,target=/root/.npm,sharing=locked npm ci
+#11 CACHED
+
+#12 [builder 3/6] COPY --from=dependencies /workspace/source/node_modules ./node_modules
+#12 CACHED
+
+#13 [builder 4/6] COPY --from=dependencies /workspace/packages /workspace/packages
+#13 CACHED
+
+#14 [builder 5/6] COPY source/ ./
+#14 DONE 7.0s
+
+#15 [builder 6/6] RUN --mount=type=secret,id=midas_env,target=/run/secrets/midas_env,required=true     NEXT_PUBLIC_SUPABASE_URL="$(sed -n 's/^NEXT_PUBLIC_SUPABASE_URL=//p' /run/secrets/midas_env | tail -n 1)";     NEXT_PUBLIC_SUPABASE_ANON_KEY="$(sed -n 's/^NEXT_PUBLIC_SUPABASE_ANON_KEY=//p' /run/secrets/midas_env | tail -n 1)";     test -n "$NEXT_PUBLIC_SUPABASE_URL";     test -n "$NEXT_PUBLIC_SUPABASE_ANON_KEY";     export NEXT_PUBLIC_SUPABASE_URL NEXT_PUBLIC_SUPABASE_ANON_KEY;     LIVE_TRADING_ENABLED=false NEXT_PRIVATE_STANDALONE=true npm run build
+#15 0.776 
+#15 0.776 > midas@0.1.0 build
+#15 0.776 > next build
+#15 0.776 
+#15 1.319 ▲ Next.js 16.4.1 (Turbopack)
+#15 1.408 ✓ Running next.config.ts took 88ms
+#15 1.426 - Experiments (use with caution):
+#15 1.426   ✓ externalDir
+#15 1.426 
+#15 1.429 ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+#15 1.429 
+#15 1.429   To migrate automatically, run:
+#15 1.429   npx @next/codemod@canary middleware-to-proxy .
+#15 1.429 
+#15 1.429   Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+#15 1.503   Creating an optimized production build ...
+#15 19.99 ✓ Compiled successfully in 18.5s
+#15 20.01   Running TypeScript ...
+#15 55.49   Finished TypeScript in 35.5s ...
+#15 55.49   Collecting page data using 7 workers ...
+#15 55.73 ⚠ The Edge Runtime is deprecated. You can use the "nodejs" runtime instead. Learn more: https://nextjs.org/docs/messages/edge-runtime-deprecated
+#15 57.94 ⚠ Using edge runtime on a page currently disables static generation for that page
+#15 58.53   Generating static pages using 7 workers (0/184) ...
+#15 58.59   Generating static pages using 7 workers (46/184) 
+#15 58.65   Generating static pages using 7 workers (92/184) 
+#15 58.86   Generating static pages using 7 workers (138/184) 
+#15 59.34 ✓ Generating static pages using 7 workers (184/184) in 815ms
+#15 59.35   Finalizing page optimization ...
+#15 81.11 
+#15 81.12 Route (app)
+#15 81.12 ┌ ƒ /
+#15 81.12 ├ ƒ /_not-found
+#15 81.12 ├ ƒ /admin
+#15 81.12 ├ ƒ /admin/contests
+#15 81.12 ├ ƒ /admin/financement
+#15 81.12 ├ ƒ /admin/monitoring
+#15 81.12 ├ ƒ /admin/partenaires
+#15 81.12 ├ ƒ /admin/partenaires/[id]
+#15 81.12 ├ ƒ /admin/users
+#15 81.12 ├ ƒ /admin/withdrawals
+#15 81.12 ├ ƒ /api/account/delete
+#15 81.12 ├ ƒ /api/achievements
+#15 81.12 ├ ƒ /api/admin/contests
+#15 81.12 ├ ƒ /api/admin/financement
+#15 81.12 ├ ƒ /api/admin/integrations
+#15 81.12 ├ ƒ /api/admin/kill-switch
+#15 81.12 ├ ƒ /api/admin/monitoring
+#15 81.12 ├ ƒ /api/admin/stats
+#15 81.12 ├ ƒ /api/admin/users
+#15 81.12 ├ ƒ /api/admin/vantage
+#15 81.12 ├ ƒ /api/admin/withdrawals
+#15 81.12 ├ ƒ /api/agents/run
+#15 81.12 ├ ƒ /api/agents/status
+#15 81.12 ├ ƒ /api/ai/speech-to-text
+#15 81.12 ├ ƒ /api/ai/text-to-speech
+#15 81.12 ├ ƒ /api/alerts
+#15 81.12 ├ ƒ /api/analysis/calendar
+#15 81.12 ├ ƒ /api/analysis/coordinator
+#15 81.12 ├ ƒ /api/analysis/onchain
+#15 81.12 ├ ƒ /api/analysis/sentiment
+#15 81.12 ├ ƒ /api/analysis/technical
+#15 81.12 ├ ƒ /api/auth/callback
+#15 81.12 ├ ƒ /api/automation/policy-preview
+#15 81.12 ├ ƒ /api/backtest/run
+#15 81.12 ├ ƒ /api/bot/create
+#15 81.12 ├ ƒ /api/bot/delete
+#15 81.12 ├ ƒ /api/bot/toggle
+#15 81.12 ├ ƒ /api/bot/update
+#15 81.12 ├ ƒ /api/boutique
+#15 81.12 ├ ƒ /api/breathing
+#15 81.12 ├ ƒ /api/broker-connections
+#15 81.12 ├ ƒ /api/broker-connections/personal
+#15 81.12 ├ ƒ /api/ceremonies
+#15 81.12 ├ ƒ /api/challenges
+#15 81.12 ├ ƒ /api/chat
+#15 81.12 ├ ƒ /api/collaborative-missions
+#15 81.12 ├ ƒ /api/collective
+#15 81.12 ├ ƒ /api/community-goals
+#15 81.12 ├ ƒ /api/community/buddy
+#15 81.12 ├ ƒ /api/community/circles
+#15 81.12 ├ ƒ /api/community/wall
+#15 81.12 ├ ƒ /api/connect/account-session
+#15 81.12 ├ ƒ /api/connect/onboard
+#15 81.12 ├ ƒ /api/connect/status
+#15 81.12 ├ ƒ /api/connect/withdraw
+#15 81.12 ├ ƒ /api/contact
+#15 81.12 ├ ƒ /api/contest
+#15 81.12 ├ ƒ /api/copy-trading
+#15 81.12 ├ ƒ /api/cron/account-deletion
+#15 81.12 ├ ƒ /api/cron/analyze-markets
+#15 81.12 ├ ƒ /api/cron/broker-readiness
+#15 81.12 ├ ƒ /api/cron/check-news
+#15 81.12 ├ ƒ /api/cron/check-positions
+#15 81.12 ├ ƒ /api/cron/check-whales
+#15 81.12 ├ ƒ /api/cron/cleanup-cache
+#15 81.12 ├ ƒ /api/cron/contest-monthly
+#15 81.12 ├ ƒ /api/cron/contest-weekly
+#15 81.12 ├ ƒ /api/cron/daily-report
+#15 81.12 ├ ƒ /api/cron/deep-analysis
+#15 81.12 ├ ƒ /api/cron/educational-analysis
+#15 81.12 ├ ƒ /api/cron/email-sequence
+#15 81.12 ├ ƒ /api/cron/events-sync
+#15 81.12 ├ ƒ /api/cron/fiscal-annual-pdf
+#15 81.12 ├ ƒ /api/cron/fiscal-das2
+#15 81.12 ├ ƒ /api/cron/fiscal-paliers
+#15 81.12 ├ ƒ /api/cron/generate-signals
+#15 81.12 ├ ƒ /api/cron/health-check
+#15 81.12 ├ ƒ /api/cron/live-reconciliation
+#15 81.12 ├ ƒ /api/cron/monitor-crash
+#15 81.12 ├ ƒ /api/cron/nightly-learn
+#15 81.12 ├ ƒ /api/cron/prime-tranches
+#15 81.12 ├ ƒ /api/cron/ranking-monthly
+#15 81.12 ├ ƒ /api/cron/reconciliation
+#15 81.12 ├ ƒ /api/cron/reset-counters
+#15 81.12 ├ ƒ /api/cron/retention-followup
+#15 81.12 ├ ƒ /api/cron/sync-balances
+#15 81.12 ├ ƒ /api/cron/update-fear-greed
+#15 81.12 ├ ƒ /api/cron/weekly-backtest
+#15 81.12 ├ ƒ /api/cron/weekly-pdf-report
+#15 81.12 ├ ƒ /api/cross-promo
+#15 81.12 ├ ƒ /api/cross-promo/click
+#15 81.12 ├ ƒ /api/daily-gift
+#15 81.12 ├ ƒ /api/earn/opportunities
+#15 81.12 ├ ƒ /api/earn/positions
+#15 81.12 ├ ƒ /api/entraide/contacts
+#15 81.12 ├ ƒ /api/entraide/contacts/[id]/respond
+#15 81.12 ├ ƒ /api/entraide/matches
+#15 81.12 ├ ƒ /api/entraide/missions
+#15 81.12 ├ ƒ /api/entraide/missions/[id]/actions
+#15 81.12 ├ ƒ /api/entraide/profil
+#15 81.12 ├ ƒ /api/exchange/balance
+#15 81.12 ├ ƒ /api/exchange/connect
+#15 81.12 ├ ƒ /api/exchange/disconnect
+#15 81.12 ├ ƒ /api/exchange/test
+#15 81.12 ├ ƒ /api/export/report
+#15 81.12 ├ ƒ /api/export/trades
+#15 81.12 ├ ƒ /api/faq
+#15 81.12 ├ ƒ /api/feedback
+#15 81.12 ├ ƒ /api/financer
+#15 81.12 ├ ƒ /api/financer/dossiers
+#15 81.12 ├ ƒ /api/financer/pdf
+#15 81.12 ├ ƒ /api/golden-hour
+#15 81.12 ├ ƒ /api/gratitude
+#15 81.12 ├ ƒ /api/internal/stripe-fulfillment
+#15 81.12 ├ ƒ /api/kyc
+#15 81.12 ├ ƒ /api/legal/accept
+#15 81.12 ├ ƒ /api/legal/cookie-consent
+#15 81.12 ├ ƒ /api/legal/my-data
+#15 81.12 ├ ƒ /api/live/authorizations
+#15 81.12 ├ ƒ /api/live/intents
+#15 81.12 ├ ƒ /api/live/intents/[key]/cancel
+#15 81.12 ├ ƒ /api/locale
+#15 81.12 ├ ƒ /api/lottery
+#15 81.12 ├ ƒ /api/market/candles
+#15 81.12 ├ ƒ /api/market/pairs
+#15 81.12 ├ ƒ /api/market/prices
+#15 81.12 ├ ƒ /api/mentorship
+#15 81.12 ├ ƒ /api/midas-modes
+#15 81.12 ├ ƒ /api/notifications
+#15 81.12 ├ ƒ /api/notifications/email
+#15 81.12 ├ ƒ /api/notifications/preferences
+#15 81.12 ├ ƒ /api/og
+#15 81.12 ├ ƒ /api/onboarding/complete
+#15 81.12 ├ ƒ /api/paper/trades
+#15 81.12 ├ ƒ /api/paper/trades/[id]/close
+#15 81.12 ├ ƒ /api/partner/coach
+#15 81.12 ├ ƒ /api/partner/commissions
+#15 81.12 ├ ƒ /api/partner/payouts
+#15 81.12 ├ ƒ /api/partner/qr/[code]
+#15 81.12 ├ ƒ /api/partner/register
+#15 81.12 ├ ƒ /api/partner/scan
+#15 81.12 ├ ƒ /api/partner/stats
+#15 81.12 ├ ƒ /api/phase
+#15 81.12 ├ ƒ /api/points
+#15 81.12 ├ ƒ /api/ranking
+#15 81.12 ├ ƒ /api/referral/reward
+#15 81.12 ├ ƒ /api/referral/stats
+#15 81.12 ├ ƒ /api/referral/track
+#15 81.12 ├ ƒ /api/review-prompt
+#15 81.12 ├ ƒ /api/risk-settings
+#15 81.12 ├ ƒ /api/setup
+#15 81.12 ├ ƒ /api/share
+#15 81.12 ├ ƒ /api/signals
+#15 81.12 ├ ƒ /api/signals/generate
+#15 81.12 ├ ƒ /api/status
+#15 81.12 ├ ƒ /api/story
+#15 81.12 ├ ƒ /api/stripe/checkout
+#15 81.12 ├ ƒ /api/stripe/portal
+#15 81.12 ├ ƒ /api/stripe/retention/annual
+#15 81.12 ├ ƒ /api/stripe/retention/cancel
+#15 81.12 ├ ƒ /api/stripe/retention/discount50
+#15 81.12 ├ ƒ /api/stripe/retention/eligibility
+#15 81.12 ├ ƒ /api/stripe/retention/palier
+#15 81.12 ├ ƒ /api/stripe/retention/pause
+#15 81.12 ├ ƒ /api/stripe/webhook
+#15 81.12 ├ ƒ /api/tax/[year]
+#15 81.12 ├ ƒ /api/tax/[year]/pdf
+#15 81.12 ├ ƒ /api/trade/close
+#15 81.12 ├ ƒ /api/trade/execute
+#15 81.12 ├ ƒ /api/trade/history
+#15 81.12 ├ ƒ /api/trust
+#15 81.12 ├ ƒ /api/wallet
+#15 81.12 ├ ƒ /api/wallet/balance
+#15 81.12 ├ ƒ /api/wallet/card-waitlist
+#15 81.12 ├ ƒ /api/wallet/prime
+#15 81.12 ├ ƒ /api/wallet/withdraw
+#15 81.12 ├ ƒ /api/wealth
+#15 81.12 ├ ƒ /api/wealth/card
+#15 81.12 ├ ƒ /api/wealth/nature
+#15 81.12 ├ ƒ /api/wealth/split
+#15 81.12 ├ ƒ /api/wrapped
+#15 81.12 ├ ƒ /changelog
+#15 81.12 ├ ƒ /compte/configuration
+#15 81.12 ├ ƒ /compte/connect
+#15 81.12 ├ ƒ /compte/documents
+#15 81.12 ├ ƒ /compte/gestion
+#15 81.12 ├ ƒ /compte/notifications
+#15 81.12 ├ ƒ /compte/paiements
+#15 81.12 ├ ƒ /compte/soldes
+#15 81.12 ├ ƒ /compte/virements
+#15 81.12 ├ ƒ /confirmation
+#15 81.12 ├ ƒ /contact
+#15 81.12 ├ ƒ /dashboard
+#15 81.12 ├ ƒ /dashboard/achievements
+#15 81.12 ├ ƒ /dashboard/agents
+#15 81.12 ├ ƒ /dashboard/alerts
+#15 81.12 ├ ƒ /dashboard/analysis/[pair]
+#15 81.12 ├ ƒ /dashboard/backtesting
+#15 81.12 ├ ƒ /dashboard/bots
+#15 81.12 ├ ƒ /dashboard/bots/[id]
+#15 81.12 ├ ƒ /dashboard/boutique
+#15 81.12 ├ ƒ /dashboard/breathing
+#15 81.12 ├ ƒ /dashboard/buddies
+#15 81.12 ├ ƒ /dashboard/challenges
+#15 81.12 ├ ƒ /dashboard/chat
+#15 81.12 ├ ƒ /dashboard/chat/voice
+#15 81.12 ├ ƒ /dashboard/classement
+#15 81.12 ├ ƒ /dashboard/community
+#15 81.12 ├ ƒ /dashboard/contest
+#15 81.12 ├ ƒ /dashboard/copy-trading
+#15 81.12 ├ ƒ /dashboard/earn
+#15 81.12 ├ ƒ /dashboard/entraide
+#15 81.12 ├ ƒ /dashboard/gratitude
+#15 81.12 ├ ƒ /dashboard/guide
+#15 81.12 ├ ƒ /dashboard/help
+#15 81.12 ├ ƒ /dashboard/help/connect-binance
+#15 81.12 ├ ƒ /dashboard/help/faq
+#15 81.12 ├ ƒ /dashboard/help/referral-wallet
+#15 81.12 ├ ƒ /dashboard/help/shield
+#15 81.12 ├ ƒ /dashboard/help/strategies
+#15 81.12 ├ ƒ /dashboard/kyc
+#15 81.12 ├ ƒ /dashboard/lottery
+#15 81.12 ├ ƒ /dashboard/ma-memoire
+#15 81.12 ├ ƒ /dashboard/markets
+#15 81.12 ├ ƒ /dashboard/modes
+#15 81.12 ├ ƒ /dashboard/paper
+#15 81.12 ├ ƒ /dashboard/partenaire
+#15 81.12 ├ ƒ /dashboard/partenaire/coach
+#15 81.12 ├ ƒ /dashboard/partenaire/commissions
+#15 81.12 ├ ƒ /dashboard/partenaire/filleuls
+#15 81.12 ├ ƒ /dashboard/partenaire/outils
+#15 81.12 ├ ƒ /dashboard/portfolio
+#15 81.12 ├ ƒ /dashboard/referral
+#15 81.12 ├ ƒ /dashboard/settings
+#15 81.12 ├ ƒ /dashboard/settings/abonnement
+#15 81.12 ├ ƒ /dashboard/settings/exchanges
+#15 81.12 ├ ƒ /dashboard/share
+#15 81.12 ├ ƒ /dashboard/signals
+#15 81.12 ├ ƒ /dashboard/stories
+#15 81.12 ├ ƒ /dashboard/tax
+#15 81.12 ├ ƒ /dashboard/trading
+#15 81.12 ├ ƒ /dashboard/wallet
+#15 81.12 ├ ƒ /dashboard/wealth
+#15 81.12 ├ ƒ /dashboard/wrapped
+#15 81.12 ├ ƒ /ecosystem
+#15 81.12 ├ ƒ /financer
+#15 81.12 ├ ƒ /fiscal
+#15 81.12 ├ ƒ /forgot-password
+#15 81.12 ├ ƒ /go/[slug]
+#15 81.12 ├ ƒ /how-it-works
+#15 81.12 ├ ƒ /legal/cgu
+#15 81.12 ├ ƒ /legal/cgv
+#15 81.12 ├ ƒ /legal/cookies
+#15 81.12 ├ ƒ /legal/disclaimer
+#15 81.12 ├ ƒ /legal/mentions
+#15 81.12 ├ ƒ /legal/privacy
+#15 81.12 ├ ƒ /login
+#15 81.12 ├ ƒ /offline
+#15 81.12 ├ ƒ /onboarding
+#15 81.12 ├ ƒ /p/[slug]
+#15 81.12 ├ ƒ /partenariat
+#15 81.12 ├ ƒ /partenariat/[canal]
+#15 81.12 ├ ƒ /pricing
+#15 81.12 ├ ƒ /register
+#15 81.12 ├ ƒ /scan/[code]
+#15 81.12 ├ ƒ /status
+#15 81.12 └ ƒ /subscribe
+#15 81.12 
+#15 81.12 
+#15 81.12 ƒ Proxy (Middleware)
+#15 81.12 
+#15 81.12 ƒ  (Dynamic)  server-rendered on demand
+#15 81.12 
+#15 81.22 npm notice
+#15 81.22 npm notice New major version of npm available! 11.19.1 -> 12.2.1
+#15 81.22 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.1
+#15 81.22 npm notice To update run: npm install -g npm@12.2.1
+#15 81.22 npm notice
+#15 DONE 82.0s
+
+#16 [runtime  2/15] WORKDIR /app/source
+#16 CACHED
+
+#17 [runtime  3/15] RUN groupadd --system --gid 1001 nodejs     && useradd --system --uid 1001 --gid nodejs nextjs
+#17 CACHED
+
+#18 [runtime  4/15] COPY --from=builder --chown=nextjs:nodejs /workspace/source/.next/standalone /app/
+#18 DONE 3.5s
+
+#19 [runtime  5/15] COPY --from=builder --chown=nextjs:nodejs /workspace/source/.next/static /app/source/.next/static
+#19 DONE 1.6s
+
+#20 [runtime  6/15] COPY --from=builder --chown=nextjs:nodejs /workspace/source/public /app/source/public
+#20 DONE 1.3s
+
+#21 [runtime  7/15] COPY --from=builder --chown=nextjs:nodejs /workspace/source/deploy/ovh/watchdog.mjs /app/watchdog.mjs
+#21 DONE 1.1s
+
+#22 [runtime  8/15] COPY --from=builder --chown=nextjs:nodejs /workspace/source/deploy/ovh/watchdog-alerts.mjs /app/watchdog-alerts.mjs
+#22 DONE 1.2s
+
+#23 [runtime  9/15] COPY --from=builder --chown=nextjs:nodejs /workspace/source/deploy/ovh/watchdog-probe.mjs /app/watchdog-probe.mjs
+#23 DONE 1.1s
+
+#24 [runtime 10/15] COPY --from=builder --chown=nextjs:nodejs /workspace/source/deploy/ovh/watchdog-supervision.mjs /app/watchdog-supervision.mjs
+#24 DONE 1.3s
+
+#25 [runtime 11/15] COPY --from=builder --chown=nextjs:nodejs /workspace/source/deploy/ovh/supervision-core.mjs /app/supervision-core.mjs
+#25 DONE 1.2s
+
+#26 [runtime 12/15] COPY --from=builder --chown=nextjs:nodejs /workspace/source/deploy/ovh/supervision-evaluators.mjs /app/supervision-evaluators.mjs
+#26 DONE 1.1s
+
+#27 [runtime 13/15] COPY --from=builder --chown=nextjs:nodejs /workspace/source/deploy/ovh/live-worker.mjs /app/live-worker.mjs
+#27 DONE 1.1s
+
+#28 [runtime 14/15] COPY --from=builder --chown=nextjs:nodejs /workspace/source/deploy/ovh/analysis-worker.mjs /app/analysis-worker.mjs
+#28 DONE 1.4s
+
+#29 [runtime 15/15] COPY --from=builder --chown=nextjs:nodejs /workspace/source/deploy/ovh/analysis-cycle-evidence.mjs /app/analysis-cycle-evidence.mjs
+#29 DONE 1.8s
+
+#30 exporting to oci image format
+#30 exporting layers
+#30 exporting layers 4.7s done
+#30 exporting manifest sha256:577707603f0d439856251a6a317b51a2b48d3137f89b1d28f4e2d29f7cbfc69c 0.1s done
+#30 exporting config sha256:00c9eb2306bf63333780a7f4e2ba0645aecc1a118a8abcd768979a9fdffaa3bd 0.1s done
+#30 sending tarball
+#30 sending tarball 1.0s done
+#30 DONE 5.9s

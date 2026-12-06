@@ -3,6 +3,9 @@
 // Recupere TVL, protocoles et donnees DeFi depuis DeFiLlama API (gratuit)
 // =============================================================================
 
+import { providerJSON, assertRecord, assertFinite, assertFreshTimestamp } from './provider-validation.ts';
+import type { ReadOptions } from './read-transport.ts';
+
 const DEFILLAMA_BASE = 'https://api.llama.fi';
 const REQUEST_TIMEOUT_MS = 15000;
 
@@ -39,99 +42,79 @@ export interface ChainTVL {
   totalLiquidityUSD: number;
 }
 
-async function fetchDeFiLlama<T>(endpoint: string): Promise<T> {
-  const url = `${DEFILLAMA_BASE}${endpoint}`;
+async function fetchDeFiLlama(endpoint: string, options: ReadOptions = {}): Promise<unknown> {
+  return providerJSON(`${DEFILLAMA_BASE}${endpoint}`, {
+    ...options, timeoutMs: options.timeoutMs ?? REQUEST_TIMEOUT_MS, headers: { Accept: 'application/json' },
+  });
+}
 
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
-
-  try {
-    const response = await fetch(url, {
-      headers: { Accept: 'application/json' },
-      signal: controller.signal,
-    });
-
-    if (!response.ok) {
-      const body = await response.text().catch(() => 'unknown');
-      throw new Error(
-        `[MIDAS:DeFiLlama] HTTP ${response.status} sur ${endpoint}: ${body.slice(0, 200)}`
-      );
-    }
-
-    return (await response.json()) as T;
-  } catch (error) {
-    if (error instanceof Error && error.name === 'AbortError') {
-      throw new Error(
-        `[MIDAS:DeFiLlama] Timeout sur ${endpoint} apres ${REQUEST_TIMEOUT_MS}ms`
-      );
-    }
-    throw error;
-  } finally {
-    clearTimeout(timeout);
+function validateTvlHistory(value: unknown): asserts value is ChainTVL[] {
+  if (!Array.isArray(value) || !value.length) throw Error('TVL history unavailable');
+  let previous = 0;
+  for (const row of value) {
+    assertRecord(row); assertFinite(row.date, 1); assertFinite(row.totalLiquidityUSD, 0);
+    if (!Number.isSafeInteger(row.date) || row.date <= previous || row.date * 1000 > Date.now() + 5000) throw Error('Invalid TVL chronology');
+    previous = row.date;
   }
+  assertFreshTimestamp(previous * 1000, 36 * 3600000);
+}
+
+/** Locate the actual UTC reference day; missing/zero baselines are not zero change. */
+function tvlChange(history: ChainTVL[], days: number): number {
+  const latest = history[history.length - 1];
+  const day = Math.floor(latest.date / 86400) - days;
+  const reference = history.findLast(row => Math.floor(row.date / 86400) === day);
+  if (!reference || reference.totalLiquidityUSD <= 0) throw Error('TVL reference day unavailable');
+  const change = (latest.totalLiquidityUSD - reference.totalLiquidityUSD) / reference.totalLiquidityUSD * 100;
+  assertFinite(change);
+  return change;
 }
 
 /**
  * Recupere la TVL actuelle d'un protocole specifique.
  * @param protocol - Slug du protocole (ex: 'aave', 'uniswap', 'lido')
  */
-export async function getTVL(protocol: string): Promise<{
-  name: string;
-  tvl: number;
-  chainTvls: Record<string, number>;
-  history: Array<{ date: number; totalLiquidityUSD: number }>;
+export async function getTVL(protocol: string, options: ReadOptions = {}): Promise<{
+  name: string; tvl: number; chainTvls: Record<string, number>; history: ChainTVL[];
 }> {
-  const data = await fetchDeFiLlama<ProtocolDetail>(`/protocol/${protocol}`);
-
-  const latestTvl =
-    data.tvl.length > 0 ? data.tvl[data.tvl.length - 1].totalLiquidityUSD : 0;
-
-  return {
-    name: data.name,
-    tvl: latestTvl,
-    chainTvls: data.currentChainTvls ?? {},
-    history: data.tvl,
-  };
+  if (!/^[a-z0-9-]{1,128}$/.test(protocol)) throw Error('Invalid protocol');
+  const data = await fetchDeFiLlama(`/protocol/${protocol}`, options);
+  assertRecord(data); validateTvlHistory(data.tvl); assertRecord(data.currentChainTvls);
+  if (typeof data.name !== 'string' || !data.name) throw Error('Invalid protocol identity');
+  for (const amount of Object.values(data.currentChainTvls)) assertFinite(amount, 0);
+  return { name: data.name, tvl: data.tvl[data.tvl.length - 1].totalLiquidityUSD,
+    chainTvls: data.currentChainTvls as Record<string, number>, history: data.tvl };
 }
 
 /**
  * Liste tous les protocoles DeFi avec leurs TVL.
  * @param limit - Nombre max de protocoles a retourner (defaut: 100)
  */
-export async function getProtocols(limit: number = 100): Promise<ProtocolTVL[]> {
-  const data = await fetchDeFiLlama<ProtocolTVL[]>('/protocols');
-
-  return data
-    .filter((p) => p.tvl > 0)
-    .sort((a, b) => b.tvl - a.tvl)
-    .slice(0, limit);
+export async function getProtocols(limit: number = 100, options: ReadOptions = {}): Promise<ProtocolTVL[]> {
+  if (!Number.isInteger(limit) || limit < 1 || limit > 5000) throw Error('Invalid protocol limit');
+  const data = await fetchDeFiLlama('/protocols', options);
+  if (!Array.isArray(data)) throw Error('Invalid protocols');
+  const seen = new Set<string>();
+  for (const row of data) {
+    assertRecord(row); assertFinite(row.tvl, 0);
+    if (typeof row.id !== 'string' || !row.id || seen.has(row.id) || typeof row.name !== 'string' || !Array.isArray(row.chains) || row.chains.some(chain => typeof chain !== 'string')) throw Error('Invalid protocol identity');
+    for (const key of ['change_1h', 'change_1d', 'change_7d', 'mcap']) if (row[key] != null) assertFinite(row[key]);
+    seen.add(row.id);
+  }
+  return (data as unknown as ProtocolTVL[]).filter(p => p.tvl > 0).sort((a, b) => b.tvl - a.tvl).slice(0, limit);
 }
 
 /**
  * Recupere la TVL historique d'une blockchain specifique.
  * @param chain - Nom de la chain (ex: 'Ethereum', 'Solana', 'Arbitrum')
  */
-export async function getChainTVL(chain: string): Promise<{
-  chain: string;
-  currentTvl: number;
-  history: ChainTVL[];
-  change7d: number;
+export async function getChainTVL(chain: string, options: ReadOptions = {}): Promise<{
+  chain: string; currentTvl: number; history: ChainTVL[]; change7d: number;
 }> {
-  const data = await fetchDeFiLlama<ChainTVL[]>(`/v2/historicalChainTvl/${chain}`);
-
-  const currentTvl = data.length > 0 ? data[data.length - 1].totalLiquidityUSD : 0;
-  const sevenDaysAgo =
-    data.length >= 7 ? data[data.length - 7].totalLiquidityUSD : currentTvl;
-
-  const change7d =
-    sevenDaysAgo > 0 ? ((currentTvl - sevenDaysAgo) / sevenDaysAgo) * 100 : 0;
-
-  return {
-    chain,
-    currentTvl,
-    history: data,
-    change7d,
-  };
+  if (!/^[A-Za-z0-9 _-]{1,128}$/.test(chain)) throw Error('Invalid chain');
+  const data = await fetchDeFiLlama(`/v2/historicalChainTvl/${encodeURIComponent(chain)}`, options);
+  validateTvlHistory(data);
+  return { chain, currentTvl: data[data.length - 1].totalLiquidityUSD, history: data, change7d: tvlChange(data, 7) };
 }
 
 /**
@@ -139,9 +122,11 @@ export async function getChainTVL(chain: string): Promise<{
  */
 export async function getTopProtocolsByChain(
   chain: string,
-  limit: number = 20
+  limit: number = 20,
+  options: ReadOptions = {}
 ): Promise<ProtocolTVL[]> {
-  const protocols = await getProtocols(500);
+  if (!chain || !Number.isInteger(limit) || limit < 1 || limit > 500) throw Error('Invalid protocol filter');
+  const protocols = await getProtocols(500, options);
 
   return protocols
     .filter((p) => p.chains.includes(chain))
@@ -160,20 +145,10 @@ export function analyzeTVLTrend(
   change7d: number;
   change30d: number;
 } {
-  if (history.length < 2) {
-    return { trend: 'neutral', change24h: 0, change7d: 0, change30d: 0 };
-  }
-
-  const latest = history[history.length - 1].totalLiquidityUSD;
-  const oneDayAgo = history.length >= 2 ? history[history.length - 2].totalLiquidityUSD : latest;
-  const sevenDaysAgo =
-    history.length >= 7 ? history[history.length - 7].totalLiquidityUSD : latest;
-  const thirtyDaysAgo =
-    history.length >= 30 ? history[history.length - 30].totalLiquidityUSD : latest;
-
-  const change24h = oneDayAgo > 0 ? ((latest - oneDayAgo) / oneDayAgo) * 100 : 0;
-  const change7d = sevenDaysAgo > 0 ? ((latest - sevenDaysAgo) / sevenDaysAgo) * 100 : 0;
-  const change30d = thirtyDaysAgo > 0 ? ((latest - thirtyDaysAgo) / thirtyDaysAgo) * 100 : 0;
+  validateTvlHistory(history);
+  const change24h = tvlChange(history, 1);
+  const change7d = tvlChange(history, 7);
+  const change30d = tvlChange(history, 30);
 
   let trend: 'bullish' | 'bearish' | 'neutral' = 'neutral';
   if (change7d > 5 && change24h > 0) {

@@ -15,7 +15,7 @@ export async function GET(request: NextRequest) {
 
   try {
     const supabase = createClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
+      process.env.SUPABASE_URL?.trim() || process.env.NEXT_PUBLIC_SUPABASE_URL!,
       process.env.SUPABASE_SERVICE_ROLE_KEY!,
       { db: { schema: 'public' } }
     );
@@ -30,12 +30,13 @@ export async function GET(request: NextRequest) {
     const now = new Date().toISOString();
     const expiresAt = new Date(Date.now() + 10 * 60 * 1000).toISOString();
     let analyzed = 0;
+    let failures = 0;
 
     for (const pair of TOP_PAIRS) {
       const priceData = prices[pair.id];
       const market = marketData.find((m) => m.id === pair.id);
 
-      if (!priceData) continue;
+      if (!priceData) { failures++; continue; }
 
       const change24h = priceData.usd_24h_change ?? 0;
       let signal: 'bullish' | 'bearish' | 'neutral' = 'neutral';
@@ -43,8 +44,9 @@ export async function GET(request: NextRequest) {
       else if (change24h < -3) signal = 'bearish';
 
       const cacheEntry = {
-        key: `market_analysis_${pair.symbol}`,
-        type: 'market_analysis',
+        pair: `${pair.symbol}/USD`,
+        exchange: 'coingecko',
+        data_type: 'market_analysis',
         data: {
           symbol: pair.symbol,
           coin_id: pair.id,
@@ -59,17 +61,18 @@ export async function GET(request: NextRequest) {
           analyzed_at: now,
         },
         expires_at: expiresAt,
-        updated_at: now,
       };
 
       const { error } = await supabase
         .from('market_cache')
-        .upsert(cacheEntry, { onConflict: 'key' });
+        .insert(cacheEntry);
 
-      if (!error) analyzed++;
+      if (error) failures++;
+      else analyzed++;
     }
 
-    return NextResponse.json({ success: true, analyzed, timestamp: now });
+    return NextResponse.json({ success: failures === 0, analyzed, failures, timestamp: now },
+      { status: failures === 0 ? 200 : 503 });
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Erreur interne';
     return NextResponse.json({ error: message }, { status: 500 });

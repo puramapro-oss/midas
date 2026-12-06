@@ -1,0 +1,2 @@
+
+{"scope":["src/lib/trading/backtest-client.ts","src/lib/trading/backtest-contract.ts","src/app/api/backtest/run/route.ts"],"diagnostics":0,"globalProjectChecked":false}

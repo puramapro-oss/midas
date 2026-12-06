@@ -1,0 +1,291 @@
+{
+  "summary": {
+    "changed_count": 40,
+    "affected_count": 0,
+    "changed_files": 85,
+    "risk_level": "low"
+  },
+  "changed_symbols": [
+    {
+      "id": "Const:next.config.ts:nextConfig",
+      "name": "nextConfig",
+      "type": "Const",
+      "filePath": "next.config.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:next.config.ts:nextConfig.experimental",
+      "name": "experimental",
+      "type": "Property",
+      "filePath": "next.config.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:next.config.ts:nextConfig.outputFileTracingRoot",
+      "name": "outputFileTracingRoot",
+      "type": "Property",
+      "filePath": "next.config.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:next.config.ts:nextConfig.turbopack",
+      "name": "turbopack",
+      "type": "Property",
+      "filePath": "next.config.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/api/og/route.tsx:GET",
+      "name": "GET",
+      "type": "Function",
+      "filePath": "src/app/api/og/route.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/app/layout.tsx:metadata",
+      "name": "metadata",
+      "type": "Const",
+      "filePath": "src/app/layout.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/layout.tsx:metadata.title",
+      "name": "title",
+      "type": "Property",
+      "filePath": "src/app/layout.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/layout.tsx:metadata.description",
+      "name": "description",
+      "type": "Property",
+      "filePath": "src/app/layout.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/layout.tsx:metadata.keywords",
+      "name": "keywords",
+      "type": "Property",
+      "filePath": "src/app/layout.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/layout.tsx:metadata.openGraph",
+      "name": "openGraph",
+      "type": "Property",
+      "filePath": "src/app/layout.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/layout.tsx:metadata.twitter",
+      "name": "twitter",
+      "type": "Property",
+      "filePath": "src/app/layout.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:task_plan.md:L1:MIDAS — Task Plan",
+      "name": "MIDAS — Task Plan",
+      "type": "Section",
+      "filePath": "task_plan.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:task_plan.md:L3:Goal",
+      "name": "Goal",
+      "type": "Section",
+      "filePath": "task_plan.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:task_plan.md:L6:NIYAMA — décisions Tissma (2026-09-05) ✅ local",
+      "name": "NIYAMA — décisions Tissma (2026-09-05) ✅ local",
+      "type": "Section",
+      "filePath": "task_plan.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:task_plan.md:L20:Phase 9 — CLAUDE.md V3 Features Manquantes",
+      "name": "Phase 9 — CLAUDE.md V3 Features Manquantes",
+      "type": "Section",
+      "filePath": "task_plan.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Section:task_plan.md:L27:9.B Purama Points + Daily Gift + Boutique ✅",
+      "name": "9.B Purama Points + Daily Gift + Boutique ✅",
+      "type": "Section",
+      "filePath": "task_plan.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:tests/midasquota/atomic-quota.test.mjs:fn@143:96.from@146:4#1",
+      "name": "from",
+      "type": "Method",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:tests/midasquota/atomic-quota.test.mjs:fn@143:96.from@146:4.user@147:46",
+      "name": "user",
+      "type": "Const",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:tests/midasquota/atomic-quota.test.mjs:fn@143:96.from@146:4.eq@148:54#2",
+      "name": "eq",
+      "type": "Method",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:tests/midasquota/atomic-quota.test.mjs:fn@143:96.from@146:4.select@148:15#1",
+      "name": "select",
+      "type": "Method",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:tests/midasquota/atomic-quota.test.mjs:fn@143:96.from@146:4.single@149:8#0",
+      "name": "single",
+      "type": "Method",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/atomic-quota.test.mjs:fn@143:96.from@146:4.single@149:8.data@149:31",
+      "name": "data",
+      "type": "Property",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:tests/midasquota/atomic-quota.test.mjs:fn@143:96.rpc@152:4#2",
+      "name": "rpc",
+      "type": "Method",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:tests/midasquota/atomic-quota.test.mjs:fn@143:96.rpc@152:4.single@154:14#0",
+      "name": "single",
+      "type": "Method",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/atomic-quota.test.mjs:fn@143:96.rpc@152:4.single@154:14.data@155:22",
+      "name": "data",
+      "type": "Property",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/atomic-quota.test.mjs:fn@143:96.rpc@152:4.single@154:14.error@155:76",
+      "name": "error",
+      "type": "Property",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/atomic-quota.test.mjs:fn@143:96.rpc@152:4.single@154:14.data@156:30",
+      "name": "data",
+      "type": "Property",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/atomic-quota.test.mjs:fn@143:96.rpc@152:4.single@154:14.error@156:40",
+      "name": "error",
+      "type": "Property",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/atomic-quota.test.mjs:fn@143:96.action@164:18",
+      "name": "action",
+      "type": "Property",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/atomic-quota.test.mjs:fn@143:96.entry_price@164:47",
+      "name": "entry_price",
+      "type": "Property",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/atomic-quota.test.mjs:fn@143:96.pair@164:31",
+      "name": "pair",
+      "type": "Property",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/atomic-quota.test.mjs:fn@143:96.position_size_pct@164:92",
+      "name": "position_size_pct",
+      "type": "Property",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/atomic-quota.test.mjs:fn@143:96.stop_loss@164:63",
+      "name": "stop_loss",
+      "type": "Property",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/atomic-quota.test.mjs:fn@143:96.take_profit@164:76",
+      "name": "take_profit",
+      "type": "Property",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/atomic-quota.test.mjs:fn@143:96.agent_results@165:92",
+      "name": "agent_results",
+      "type": "Property",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/atomic-quota.test.mjs:fn@143:96.composite_score@165:53",
+      "name": "composite_score",
+      "type": "Property",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/atomic-quota.test.mjs:fn@143:96.confidence@165:20",
+      "name": "confidence",
+      "type": "Property",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/atomic-quota.test.mjs:fn@143:96.reasoning@165:35",
+      "name": "reasoning",
+      "type": "Property",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/atomic-quota.test.mjs:fn@143:96.risk_reward_ratio@165:72",
+      "name": "risk_reward_ratio",
+      "type": "Property",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:tests/midasquota/atomic-quota.test.mjs:fn@143:96.strategy@165:4",
+      "name": "strategy",
+      "type": "Property",
+      "filePath": "tests/midasquota/atomic-quota.test.mjs",
+      "change_type": "touched"
+    }
+  ],
+  "affected_processes": []
+}

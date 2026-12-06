@@ -1,0 +1,67 @@
+{
+  "target": {
+    "id": "Function:src/lib/live-execution/metaapi-symbol.ts:isMetaApiBrokerSymbol",
+    "name": "isMetaApiBrokerSymbol",
+    "type": "Function",
+    "filePath": "src/lib/live-execution/metaapi-symbol.ts"
+  },
+  "direction": "upstream",
+  "impactedCount": 3,
+  "risk": "LOW",
+  "riskSharedAxes": "LOW",
+  "riskScale": {
+    "comparableAcrossKinds": true,
+    "unusedAxes": []
+  },
+  "epistemic": "exact",
+  "summary": {
+    "direct": 2,
+    "processes_affected": 0,
+    "modules_affected": 1
+  },
+  "byDepthCounts": {
+    "1": 2,
+    "2": 1
+  },
+  "affected_processes": [],
+  "affected_modules": [
+    {
+      "name": "Live-execution",
+      "hits": 3,
+      "impact": "direct"
+    }
+  ],
+  "byDepth": {
+    "1": [
+      {
+        "depth": 1,
+        "id": "Function:src/lib/live-execution/metaapi-symbol.ts:isMetaApiIntentSymbol",
+        "name": "isMetaApiIntentSymbol",
+        "filePath": "src/lib/live-execution/metaapi-symbol.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": []
+      },
+      {
+        "depth": 1,
+        "id": "Method:src/lib/live-execution/provider-transports.ts:createMetaApiTradeTransport.calculateMargin@67:4#1",
+        "name": "calculateMargin",
+        "filePath": "src/lib/live-execution/provider-transports.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": []
+      }
+    ],
+    "2": [
+      {
+        "depth": 2,
+        "id": "Function:src/lib/live-execution/service.ts:liveIntentSchema",
+        "name": "liveIntentSchema",
+        "filePath": "src/lib/live-execution/service.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "at": "2026-10-20T17:59:33.797131+00:00",
+  "product_candidate": "234e77b66cd1b019d172928030334357d83eb27f",
+  "previous_delta": "fdbb2a32644e2cbca8608fee3edaad4bade4b8c1",
+  "main_correction": "9ec02610c264480c052abce7704cbc5e1138bbc2",
+  "production": "f630067fcbf7a4e51aa8a111da992094e26216e5",
+  "deployed_new_candidate": false,
+  "t1_tests_pass": 362,
+  "t1_tests_fail_after_corrections": 0,
+  "t1_suites": [
+    {
+      "suite": "execution_and_economic_agent",
+      "pass": 228,
+      "evidence": "final-execution-regressions.log"
+    },
+    {
+      "suite": "bea_reader",
+      "pass": 29,
+      "evidence": "calendar-research/test-results.json"
+    },
+    {
+      "suite": "calendar_node",
+      "pass": 5,
+      "evidence": "calendar-node.log"
+    },
+    {
+      "suite": "sentiment_freshness",
+      "pass": 1,
+      "evidence": "dependencies/sentiment-boundary-green.log"
+    },
+    {
+      "suite": "position_boundaries",
+      "pass": 12,
+      "evidence": "execution/final-boundaries-green.log"
+    },
+    {
+      "suite": "process_sigkill",
+      "pass": 2,
+      "evidence": "execution/process-recovery-results.json"
+    },
+    {
+      "suite": "read_only_discovery",
+      "pass": 85,
+      "evidence": "execution/discovery/evidence.json"
+    }
+  ],
+  "t06_proposal_pass": 2,
+  "t06_owner_previous_fail_unresolved": 2,
+  "total_distinct_tests_pass_this_lot": 364,
+  "postgres_new_tests_executed": 0,
+  "postgres_new_tests_status": "BLOCKED_SYSV_LIMIT",
+  "typescript": "PASS",
+  "lint_targeted": "PASS",
+  "build": "PASS_LOCAL_SYNTHETIC_NOT_DEPLOYABLE",
+  "no_production_import_of_discovery": true,
+  "discovery_adoption": false,
+  "full_broker_execution_qualified": false,
+  "backup": "20261020T174322Z",
+  "backup_offsite_decryption": "PASS",
+  "rollback_target": "f630067fcbf7a4e51aa8a111da992094e26216e5",
+  "rollback_executed": false,
+  "financial_orders_sent": 0,
+  "demo_orders_sent": 0,
+  "new_keys": 0,
+  "consent_approvals": 0,
+  "guards": {
+    "LIVE_TRADING_ENABLED": false,
+    "D2": "A",
+    "NIYAMA": "DENIED",
+    "global_halt": true
+  },
+  "overall": "BLOCKED",
+  "personal": "BLOCKED",
+  "clients": "BLOCKED",
+  "kraken_live": "BLOCKED",
+  "vantage_live": "BLOCKED",
+  "open_source_inference": "BLOCKED",
+  "autonomy_24h": "BLOCKED",
+  "https": "PASS",
+  "limitations": [
+    "Source probes are real public reads, not a deployed new release.",
+    "Mock orders and process crashes do not demonstrate broker execution or PostgreSQL durability.",
+    "No 24h endurance or new SQL restore.",
+    "Order/protection modification missing; uncertain-ticket automatic adoption incomplete.",
+    "No new FINAL16 ACK or deployable OVH image."
+  ],
+  "product_files_changed_since_previous_proof": [
+    "ERRORS.md",
+    "src/lib/agents/calendar-agent.ts",
+    "src/lib/agents/economic-calendar-agent.test.tsx",
+    "src/lib/agents/economic-calendar-agent.ts",
+    "src/lib/agents/sentiment-source-boundary.test.ts",
+    "src/lib/data/bea-calendar.test.tsx",
+    "src/lib/data/bea-calendar.ts",
+    "src/lib/live-execution/adapters.ts",
+    "src/lib/live-execution/engine.ts",
+    "src/lib/live-execution/metaapi-receipts.test.tsx",
+    "src/lib/live-execution/order-discovery.test.tsx",
+    "src/lib/live-execution/order-discovery.ts",
+    "src/lib/live-execution/risk.ts",
+    "task_plan.md"
+  ],
+  "source_files_in_manifest": 48
+}

@@ -1,0 +1,8 @@
+{
+  "directory": "/private/tmp/midas-t3-pg-20261012-8fr0ke14",
+  "port": 5643,
+  "database": "midas_ci",
+  "host": "127.0.0.1",
+  "owner": "T3",
+  "stopped": true
+}

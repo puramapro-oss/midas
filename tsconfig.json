@@ -41,6 +41,10 @@
     "node_modules",
     "mobile",
     ".eas",
-    "e2e"
+    "e2e",
+    "audits/midas-t2-20261012/auth01-r1-patch-20261014/apply-check",
+    "audits/midas-t2-20261012/auth01-r1-patch-20261014/patched",
+    "audits/midas-t6-20261012/consumer-c01-c02-verification-20261014/patch-replay",
+    "audits/midas-t6-20261012/consumer-c01-c02-verification-20261014/snapshot"
   ]
 }

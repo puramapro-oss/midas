@@ -1,0 +1,483 @@
+{
+  "sha": "27b9e5aeaebc501324dcebbbda0fe57ac3f3a6de",
+  "scope": "public loopback production; cold browser context then 10 warm navigations; no OS cache flush or physical device",
+  "projects": [
+    {
+      "name": "Desktop Chrome",
+      "browser": "chromium",
+      "samples": [
+        {
+          "run": 0,
+          "visibleContentMs": 108,
+          "domContentLoadedMs": 57,
+          "ttfbMs": 17,
+          "transferBytes": 11214,
+          "overflowPx": 0,
+          "resources": 15
+        },
+        {
+          "run": 1,
+          "visibleContentMs": 36,
+          "domContentLoadedMs": 24,
+          "ttfbMs": 15,
+          "transferBytes": 11214,
+          "overflowPx": 0,
+          "resources": 15
+        },
+        {
+          "run": 2,
+          "visibleContentMs": 29,
+          "domContentLoadedMs": 16,
+          "ttfbMs": 6,
+          "transferBytes": 34570,
+          "overflowPx": 0,
+          "resources": 15
+        },
+        {
+          "run": 3,
+          "visibleContentMs": 25,
+          "domContentLoadedMs": 10,
+          "ttfbMs": 6,
+          "transferBytes": 34570,
+          "overflowPx": 0,
+          "resources": 15
+        },
+        {
+          "run": 4,
+          "visibleContentMs": 24,
+          "domContentLoadedMs": 10,
+          "ttfbMs": 7,
+          "transferBytes": 34570,
+          "overflowPx": 0,
+          "resources": 15
+        },
+        {
+          "run": 5,
+          "visibleContentMs": 24,
+          "domContentLoadedMs": 10,
+          "ttfbMs": 6,
+          "transferBytes": 34570,
+          "overflowPx": 0,
+          "resources": 15
+        },
+        {
+          "run": 6,
+          "visibleContentMs": 25,
+          "domContentLoadedMs": 12,
+          "ttfbMs": 8,
+          "transferBytes": 34570,
+          "overflowPx": 0,
+          "resources": 15
+        },
+        {
+          "run": 7,
+          "visibleContentMs": 24,
+          "domContentLoadedMs": 10,
+          "ttfbMs": 7,
+          "transferBytes": 34570,
+          "overflowPx": 0,
+          "resources": 15
+        },
+        {
+          "run": 8,
+          "visibleContentMs": 23,
+          "domContentLoadedMs": 10,
+          "ttfbMs": 6,
+          "transferBytes": 34570,
+          "overflowPx": 0,
+          "resources": 15
+        },
+        {
+          "run": 9,
+          "visibleContentMs": 24,
+          "domContentLoadedMs": 10,
+          "ttfbMs": 7,
+          "transferBytes": 34570,
+          "overflowPx": 0,
+          "resources": 15
+        },
+        {
+          "run": 10,
+          "visibleContentMs": 22,
+          "domContentLoadedMs": 9,
+          "ttfbMs": 5,
+          "transferBytes": 34570,
+          "overflowPx": 0,
+          "resources": 15
+        }
+      ],
+      "focus": [
+        {
+          "tag": "A",
+          "label": "Aller au contenu principal",
+          "testId": null
+        },
+        {
+          "tag": "A",
+          "label": "Accéder à l’espace éducatif",
+          "testId": null
+        },
+        {
+          "tag": "A",
+          "label": "Lire l’avertissement",
+          "testId": null
+        },
+        {
+          "tag": "A",
+          "label": "CGU",
+          "testId": null
+        },
+        {
+          "tag": "A",
+          "label": "CGV",
+          "testId": null
+        },
+        {
+          "tag": "A",
+          "label": "Confidentialité",
+          "testId": null
+        },
+        {
+          "tag": "A",
+          "label": "Mentions légales",
+          "testId": null
+        },
+        {
+          "tag": "A",
+          "label": "En savoir plus",
+          "testId": null
+        },
+        {
+          "tag": "BUTTON",
+          "label": "",
+          "testId": null
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Personnaliser",
+          "testId": "cookie-customize-toggle"
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Refuser",
+          "testId": "cookie-refuse"
+        },
+        {
+          "tag": "BODY",
+          "label": "Aller au contenu principalInformation générale · ÉducationComprendre les marchés crypto sans ordre r",
+          "testId": null
+        },
+        {
+          "tag": "A",
+          "label": "Aller au contenu principal",
+          "testId": null
+        },
+        {
+          "tag": "A",
+          "label": "Accéder à l’espace éducatif",
+          "testId": null
+        },
+        {
+          "tag": "A",
+          "label": "Lire l’avertissement",
+          "testId": null
+        }
+      ],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "externalRequests": [],
+      "passed": true
+    },
+    {
+      "name": "iPhone 14",
+      "browser": "webkit",
+      "samples": [
+        {
+          "run": 0,
+          "visibleContentMs": 131,
+          "domContentLoadedMs": 50,
+          "ttfbMs": 12,
+          "transferBytes": 11243,
+          "overflowPx": 0,
+          "resources": 17
+        },
+        {
+          "run": 1,
+          "visibleContentMs": 42,
+          "domContentLoadedMs": 14,
+          "ttfbMs": 4,
+          "transferBytes": 11243,
+          "overflowPx": 0,
+          "resources": 16
+        },
+        {
+          "run": 2,
+          "visibleContentMs": 45,
+          "domContentLoadedMs": 23,
+          "ttfbMs": 4,
+          "transferBytes": 11243,
+          "overflowPx": 0,
+          "resources": 16
+        },
+        {
+          "run": 3,
+          "visibleContentMs": 36,
+          "domContentLoadedMs": 14,
+          "ttfbMs": 4,
+          "transferBytes": 11243,
+          "overflowPx": 0,
+          "resources": 16
+        },
+        {
+          "run": 4,
+          "visibleContentMs": 29,
+          "domContentLoadedMs": 10,
+          "ttfbMs": 4,
+          "transferBytes": 11243,
+          "overflowPx": 0,
+          "resources": 16
+        },
+        {
+          "run": 5,
+          "visibleContentMs": 31,
+          "domContentLoadedMs": 11,
+          "ttfbMs": 4,
+          "transferBytes": 11243,
+          "overflowPx": 0,
+          "resources": 17
+        },
+        {
+          "run": 6,
+          "visibleContentMs": 38,
+          "domContentLoadedMs": 12,
+          "ttfbMs": 4,
+          "transferBytes": 11243,
+          "overflowPx": 0,
+          "resources": 16
+        },
+        {
+          "run": 7,
+          "visibleContentMs": 30,
+          "domContentLoadedMs": 10,
+          "ttfbMs": 4,
+          "transferBytes": 11243,
+          "overflowPx": 0,
+          "resources": 16
+        },
+        {
+          "run": 8,
+          "visibleContentMs": 31,
+          "domContentLoadedMs": 9,
+          "ttfbMs": 4,
+          "transferBytes": 11243,
+          "overflowPx": 0,
+          "resources": 16
+        },
+        {
+          "run": 9,
+          "visibleContentMs": 32,
+          "domContentLoadedMs": 10,
+          "ttfbMs": 5,
+          "transferBytes": 11243,
+          "overflowPx": 0,
+          "resources": 16
+        },
+        {
+          "run": 10,
+          "visibleContentMs": 32,
+          "domContentLoadedMs": 10,
+          "ttfbMs": 4,
+          "transferBytes": 11243,
+          "overflowPx": 0,
+          "resources": 16
+        }
+      ],
+      "focus": [
+        {
+          "tag": "BODY",
+          "label": "Aller au contenu principalInformation générale · ÉducationComprendre les marchés crypto sans ordre r",
+          "testId": null
+        },
+        {
+          "tag": "BODY",
+          "label": "Aller au contenu principalInformation générale · ÉducationComprendre les marchés crypto sans ordre r",
+          "testId": null
+        },
+        {
+          "tag": "BODY",
+          "label": "Aller au contenu principalInformation générale · ÉducationComprendre les marchés crypto sans ordre r",
+          "testId": null
+        },
+        {
+          "tag": "BODY",
+          "label": "Aller au contenu principalInformation générale · ÉducationComprendre les marchés crypto sans ordre r",
+          "testId": null
+        },
+        {
+          "tag": "BODY",
+          "label": "Aller au contenu principalInformation générale · ÉducationComprendre les marchés crypto sans ordre r",
+          "testId": null
+        },
+        {
+          "tag": "BODY",
+          "label": "Aller au contenu principalInformation générale · ÉducationComprendre les marchés crypto sans ordre r",
+          "testId": null
+        },
+        {
+          "tag": "BODY",
+          "label": "Aller au contenu principalInformation générale · ÉducationComprendre les marchés crypto sans ordre r",
+          "testId": null
+        },
+        {
+          "tag": "BODY",
+          "label": "Aller au contenu principalInformation générale · ÉducationComprendre les marchés crypto sans ordre r",
+          "testId": null
+        },
+        {
+          "tag": "BODY",
+          "label": "Aller au contenu principalInformation générale · ÉducationComprendre les marchés crypto sans ordre r",
+          "testId": null
+        },
+        {
+          "tag": "BODY",
+          "label": "Aller au contenu principalInformation générale · ÉducationComprendre les marchés crypto sans ordre r",
+          "testId": null
+        },
+        {
+          "tag": "BODY",
+          "label": "Aller au contenu principalInformation générale · ÉducationComprendre les marchés crypto sans ordre r",
+          "testId": null
+        },
+        {
+          "tag": "BODY",
+          "label": "Aller au contenu principalInformation générale · ÉducationComprendre les marchés crypto sans ordre r",
+          "testId": null
+        },
+        {
+          "tag": "BODY",
+          "label": "Aller au contenu principalInformation générale · ÉducationComprendre les marchés crypto sans ordre r",
+          "testId": null
+        },
+        {
+          "tag": "BODY",
+          "label": "Aller au contenu principalInformation générale · ÉducationComprendre les marchés crypto sans ordre r",
+          "testId": null
+        },
+        {
+          "tag": "BODY",
+          "label": "Aller au contenu principalInformation générale · ÉducationComprendre les marchés crypto sans ordre r",
+          "testId": null
+        },
+        {
+          "tag": "BODY",
+          "label": "Aller au contenu principalInformation générale · ÉducationComprendre les marchés crypto sans ordre r",
+          "testId": null
+        },
+        {
+          "tag": "BODY",
+          "label": "Aller au contenu principalInformation générale · ÉducationComprendre les marchés crypto sans ordre r",
+          "testId": null
+        },
+        {
+          "tag": "BODY",
+          "label": "Aller au contenu principalInformation générale · ÉducationComprendre les marchés crypto sans ordre r",
+          "testId": null
+        },
+        {
+          "tag": "BODY",
+          "label": "Aller au contenu principalInformation générale · ÉducationComprendre les marchés crypto sans ordre r",
+          "testId": null
+        },
+        {
+          "tag": "BODY",
+          "label": "Aller au contenu principalInformation générale · ÉducationComprendre les marchés crypto sans ordre r",
+          "testId": null
+        },
+        {
+          "tag": "BODY",
+          "label": "Aller au contenu principalInformation générale · ÉducationComprendre les marchés crypto sans ordre r",
+          "testId": null
+        },
+        {
+          "tag": "BODY",
+          "label": "Aller au contenu principalInformation générale · ÉducationComprendre les marchés crypto sans ordre r",
+          "testId": null
+        },
+        {
+          "tag": "BODY",
+          "label": "Aller au contenu principalInformation générale · ÉducationComprendre les marchés crypto sans ordre r",
+          "testId": null
+        },
+        {
+          "tag": "BODY",
+          "label": "Aller au contenu principalInformation générale · ÉducationComprendre les marchés crypto sans ordre r",
+          "testId": null
+        },
+        {
+          "tag": "BODY",
+          "label": "Aller au contenu principalInformation générale · ÉducationComprendre les marchés crypto sans ordre r",
+          "testId": null
+        },
+        {
+          "tag": "BODY",
+          "label": "Aller au contenu principalInformation générale · ÉducationComprendre les marchés crypto sans ordre r",
+          "testId": null
+        },
+        {
+          "tag": "BODY",
+          "label": "Aller au contenu principalInformation générale · ÉducationComprendre les marchés crypto sans ordre r",
+          "testId": null
+        },
+        {
+          "tag": "BODY",
+          "label": "Aller au contenu principalInformation générale · ÉducationComprendre les marchés crypto sans ordre r",
+          "testId": null
+        },
+        {
+          "tag": "BODY",
+          "label": "Aller au contenu principalInformation générale · ÉducationComprendre les marchés crypto sans ordre r",
+          "testId": null
+        },
+        {
+          "tag": "BODY",
+          "label": "Aller au contenu principalInformation générale · ÉducationComprendre les marchés crypto sans ordre r",
+          "testId": null
+        },
+        {
+          "tag": "BODY",
+          "label": "Aller au contenu principalInformation générale · ÉducationComprendre les marchés crypto sans ordre r",
+          "testId": null
+        },
+        {
+          "tag": "BODY",
+          "label": "Aller au contenu principalInformation générale · ÉducationComprendre les marchés crypto sans ordre r",
+          "testId": null
+        },
+        {
+          "tag": "BODY",
+          "label": "Aller au contenu principalInformation générale · ÉducationComprendre les marchés crypto sans ordre r",
+          "testId": null
+        },
+        {
+          "tag": "BODY",
+          "label": "Aller au contenu principalInformation générale · ÉducationComprendre les marchés crypto sans ordre r",
+          "testId": null
+        },
+        {
+          "tag": "BODY",
+          "label": "Aller au contenu principalInformation générale · ÉducationComprendre les marchés crypto sans ordre r",
+          "testId": null
+        }
+      ],
+      "consoleErrors": [],
+      "pageErrors": [
+        "/127.0.0.1:4612/register?_rsc=5CB68i4pnAekjehf due to access control checks.",
+        "/127.0.0.1:4612/legal/disclaimer?_rsc=5CB68i4pnAekjehf due to access control checks.",
+        "/127.0.0.1:4612/register?_rsc=tXyZJ52UQVBCVsD3 due to access control checks.",
+        "/127.0.0.1:4612/legal/disclaimer?_rsc=tXyZJ52UQVBCVsD3 due to access control checks."
+      ],
+      "externalRequests": []
+    }
+  ],
+  "serverReadyMs": 709
+}

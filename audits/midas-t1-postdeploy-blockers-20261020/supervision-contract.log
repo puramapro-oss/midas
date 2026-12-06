@@ -1,0 +1,64 @@
+✔ accepts the recorded six-agent contract without certifying unavailable agents or finance (6.448166ms)
+✖ must not classify future agent/quote timestamps as fresh healthy observations (0.49325ms)
+✖ recovery must require an explicit non-financial classification, not an omitted flag (0.89ms)
+✔ replaying the same unavailable evidence does not produce repeated transition alerts (0.184917ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 2
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 108.299917
+
+✖ failing tests:
+
+test at audits/midas-t1-postdeploy-blockers-20261020/supervision-contract.test.mjs:36:1
+✖ must not classify future agent/quote timestamps as fresh healthy observations (0.49325ms)
+  AssertionError [ERR_ASSERTION]: future agent times must be unknown or degraded
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t1-postdeploy-blockers-20261020/supervision-contract.test.mjs:42:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at audits/midas-t1-postdeploy-blockers-20261020/supervision-contract.test.mjs:46:1
+✖ recovery must require an explicit non-financial classification, not an omitted flag (0.89ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+  + [
+  +   {
+  +     action: 'retry_non_financial',
+  +     automaticExecution: false,
+  +     financial: false,
+  +     idempotencyKey: 'synthetic-only',
+  +     nextAttempt: 1,
+  +     taskId: 'unclassified'
+  +   }
+  + ]
+  - []
+
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t1-postdeploy-blockers-20261020/supervision-contract.test.mjs:50:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { taskId: 'unclassified', idempotencyKey: 'synthetic-only', nextAttempt: 1, financial: false, action: 'retry_non_financial', automaticExecution: false } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

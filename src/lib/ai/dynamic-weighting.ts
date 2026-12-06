@@ -94,7 +94,9 @@ const REGIME_ADJUSTMENTS: Record<MarketRegime, Partial<AgentWeights>> = {
 export function normalizeWeights(weights: AgentWeights): AgentWeights {
   const total = Object.values(weights).reduce((sum, w) => sum + w, 0);
 
-  if (total === 0) {
+  // `total === 0` ne rattrape pas NaN (un poids corrompu en amont rendrait
+  // la somme NaN, puis chaque poids normalise NaN/NaN = NaN).
+  if (!Number.isFinite(total) || total === 0) {
     return { ...DEFAULT_WEIGHTS };
   }
 
@@ -150,9 +152,13 @@ export function adjustWeightsForPerformance(
 
   for (const name of agentNames) {
     const perf = performances[name];
-    if (perf !== undefined) {
+    if (perf !== undefined && Number.isFinite(perf)) {
+      // perf doit rester un taux de reussite dans [0,1] ; sans ce clamp, une
+      // valeur hors domaine (bug upstream) se propage dans perfWeight puis
+      // dans normalizeWeights (total NaN ou negatif -> tous les poids corrompus).
+      const clampedPerf = Math.max(0, Math.min(1, perf));
       // Blend between base weight and performance-adjusted weight
-      const perfWeight = perf * baseWeights[name] * 2; // Performance multiplie le poids de base
+      const perfWeight = clampedPerf * baseWeights[name] * 2; // Performance multiplie le poids de base
       adjusted[name] = baseWeights[name] * (1 - clampedBlend) + perfWeight * clampedBlend;
     }
   }

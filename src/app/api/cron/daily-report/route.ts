@@ -24,14 +24,20 @@ export async function GET(request: NextRequest) {
       .gt('login_count', 0);
 
     if (profilesError) {
-      return NextResponse.json({ error: 'Erreur récupération profils', details: profilesError.message }, { status: 500 });
+      return NextResponse.json({ error: 'Erreur récupération profils' }, {
+        status: 500,
+        headers: { 'Cache-Control': 'no-store' },
+      });
     }
 
     if (!profiles || profiles.length === 0) {
-      return NextResponse.json({ success: true, processed: 0 });
+      return NextResponse.json({ success: true, processed: 0, failed: 0 }, {
+        headers: { 'Cache-Control': 'no-store' },
+      });
     }
 
     let processed = 0;
+    let failed = 0;
 
     for (const profile of profiles) {
       const { data: trades } = await supabase
@@ -45,40 +51,55 @@ export async function GET(request: NextRequest) {
       const totalPnl = closedTrades.reduce((sum, t) => sum + (t.pnl ?? 0), 0);
       const winningTrades = closedTrades.filter((t) => (t.pnl ?? 0) > 0).length;
       const losingTrades = closedTrades.filter((t) => (t.pnl ?? 0) < 0).length;
-      const winRate = closedTrades.length > 0
-        ? Math.round((winningTrades / closedTrades.length) * 100)
-        : 0;
-
       if ((trades?.length ?? 0) === 0) continue;
 
+      const bestTradePnl = closedTrades.length > 0
+        ? Math.max(...closedTrades.map((t) => t.pnl ?? 0))
+        : null;
+      const worstTradePnl = closedTrades.length > 0
+        ? Math.min(...closedTrades.map((t) => t.pnl ?? 0))
+        : null;
+      // pnl_pct stays null until a measured opening balance exists. An average
+      // trade pnl is not a return. Columns are those of 001_initial_schema.sql.
       const { error: insertError } = await supabase
         .from('daily_performance')
         .upsert(
           {
             user_id: profile.id,
             date: todayStart.toISOString().split('T')[0],
-            total_trades: trades?.length ?? 0,
-            closed_trades: closedTrades.length,
+            trades_count: trades?.length ?? 0,
             winning_trades: winningTrades,
             losing_trades: losingTrades,
-            total_pnl: Math.round(totalPnl * 100) / 100,
-            win_rate: winRate,
-            updated_at: new Date().toISOString(),
+            pnl: Math.round(totalPnl * 100) / 100,
+            pnl_pct: null,
+            best_trade_pnl: bestTradePnl,
+            worst_trade_pnl: worstTradePnl,
           },
           { onConflict: 'user_id,date' }
         );
 
-      if (!insertError) processed++;
+      if (!insertError) {
+        processed++;
+      } else {
+        failed++;
+        console.error('[cron/daily-report] upsert daily_performance échoué');
+      }
     }
 
     return NextResponse.json({
-      success: true,
+      success: failed === 0,
       processed,
+      failed,
       date: todayStart.toISOString().split('T')[0],
       timestamp: new Date().toISOString(),
+    }, {
+      status: failed === 0 ? 200 : 503,
+      headers: { 'Cache-Control': 'no-store' },
     });
-  } catch (error) {
-    const message = error instanceof Error ? error.message : 'Erreur interne';
-    return NextResponse.json({ error: message }, { status: 500 });
+  } catch {
+    return NextResponse.json({ error: 'Rapport journalier indisponible' }, {
+      status: 500,
+      headers: { 'Cache-Control': 'no-store' },
+    });
   }
 }

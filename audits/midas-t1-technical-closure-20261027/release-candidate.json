@@ -1,0 +1,176 @@
+{
+  "candidate": "760adaf0c8192256fbff002344f119253efcc7ef",
+  "tree": "d543d08e257ac086a0f4b659665dea23bdf0d80a",
+  "qualification_scope": "Login hydration readiness correction only; explicit Linux/Kraken/CSRF adapters; real isolated Auth/PG; synthetic market, no broker execution",
+  "release_status": "BLOCKED",
+  "product_files_changed": [
+    "src/app/login/page.tsx"
+  ],
+  "candidate_image": {
+    "manifest": "sha256:577707603f0d439856251a6a317b51a2b48d3137f89b1d28f4e2d29f7cbfc69c",
+    "config": "sha256:00c9eb2306bf63333780a7f4e2ba0645aecc1a118a8abcd768979a9fdffaa3bd",
+    "platform": "linux/amd64",
+    "archive": "/srv/purama-data/midas-technical-closure-f6d3c37-20261027/candidate-760adaf.oci.tar",
+    "archive_sha256": "4e15e7ac634b34b080ea80f478f683ab7bbcfec66cda437be5699d344e5e1326",
+    "archive_bytes": 95777280,
+    "build_id": "W3Xj0M4Y056RZ7nDM2bvH",
+    "provenance": [
+      "candidate-image-760adaf.json",
+      "candidate-image-760adaf-metadata.json",
+      "image-rollback-760adaf.json",
+      "login-candidate-staging.json",
+      "packages-snapshot.json",
+      "buildkit-provenance.json"
+    ]
+  },
+  "rollback": {
+    "manifest": "sha256:b9c754fb5c5fbe1ca6217967f33a5285f69512d48c9704be60a208a216165ab3",
+    "source": "6356c2b9478bc730523c72c98f6a9f53a164e825",
+    "build_id": "UwFJ8nzykmT6PmEYkcnCo",
+    "private_sequential_boot": "PASS",
+    "production_cutover": "NOT_TESTED",
+    "database_overwrite_authorized": false,
+    "provenance": [
+      "rollback-stage.json",
+      "image-rollback-runtime.json",
+      "image-rollback-760adaf.json"
+    ]
+  },
+  "backup": {
+    "id": "20261027T205440Z",
+    "encrypted_objects": 5,
+    "offsite": "/Users/matissdornier/.local/share/midas/recovery/20261027T205440Z",
+    "restore": "PASS",
+    "production_risk_hash": "be527422faa473d33777e905426641f4",
+    "provenance": [
+      "renewal-760adaf/backup.json",
+      "renewal-760adaf/offsite.json",
+      "renewal-760adaf/restore.json",
+      "renewal-760adaf/redis-restore.json"
+    ],
+    "freshness_must_be_rechecked_at_promotion": true,
+    "freshness_deadline_utc": "2026-10-27T22:54:40Z"
+  },
+  "technical_gates": {
+    "private_postgres": "PASS",
+    "demo_schema_pool": "PASS_BOUNDED",
+    "database_isolation": "PASS",
+    "image_build": "PASS",
+    "image_rollback": "PASS_PRIVATE",
+    "backup_offsite_restore": "PASS",
+    "desktop_chrome_e2e": "PASS",
+    "webkit_e2e": "FAIL_STRICT_PAGEERROR_ENGINE_MECHANISM_REPRODUCED",
+    "gitnexus": "UNKNOWN_STORAGE_VERSION_43_42",
+    "login_hydration_regression": "PASS_BOTH_BROWSERS_40_FILLS_EACH",
+    "targeted_unit_typescript_eslint": "PASS_NODE24",
+    "production_mode_build": "PASS_NEW_SHA",
+    "exact_oci_full_e2e": "NOT_TESTED",
+    "private_runtime_shutdown": "PASS"
+  },
+  "broker": {
+    "provider": "MetaApi/Vantage",
+    "identity": "MT5_DEMO_VERIFIED_DISTINCT",
+    "currency_actual": "EUR",
+    "currency_required": "USD",
+    "currency_admission": "BLOCKED",
+    "instrument_observation": "SOME_WITHIN_MARKET_CAPS",
+    "margin": "NOT_TESTED",
+    "open_fill_sltp_modify_close_reconciliation": "NOT_TESTED",
+    "orders": 0,
+    "real_account_substituted": false,
+    "evidence": [
+      "demo-currency-check.json",
+      "demo-liquid-stock-search.json"
+    ]
+  },
+  "production": {
+    "image": "sha256:b9c754fb5c5fbe1ca6217967f33a5285f69512d48c9704be60a208a216165ab3",
+    "guards": {
+      "LIVE_TRADING_ENABLED": "false",
+      "MIDAS_D2_DECISION": "A",
+      "NIYAMA_LIVE_EXECUTION": "DENIED",
+      "trading_halted": true
+    },
+    "changed": false,
+    "deployment": "NOT_RUN",
+    "approval": "BLOCKED_MANDATE_AND_REFERENCE_MISSING",
+    "rearm": "NOT_RUN",
+    "evidence": [
+      "final-production-readonly.json",
+      "renewal-760adaf/backup.json",
+      "renewal-760adaf/restore.json"
+    ]
+  },
+  "required_next_actions": [
+    "Resolve WebKit navigation error with demonstrated engine fix and differential validation; complete exact-image E2E, then independent T08 review",
+    "Identify existing compatible USD MT5 demo account or qualify currency conversion in a new candidate",
+    "Qualify actual demo broker lifecycle with applicable bounded authorization and limits",
+    "Provide nominative NIYAMA approver mandate and decision reference",
+    "Obtain independent exact-candidate review and targeted SHA/image/services/window deployment authorization",
+    "Perform separately authorized controlled rearm only after reconciliation and financial conditions"
+  ],
+  "broader_product_limits": [
+    "MT4 real lifecycle and prolonged supervision not qualified",
+    "Kraken native atomic dual SL/TP unsupported by current integration contract",
+    "Server observations for modes and Jev version/rights/method remain separately unqualified"
+  ],
+  "approval_procedure": "APPROVAL-AND-REARM.md",
+  "prior_candidate": {
+    "candidate": "f6d3c37e00dd9fc3da1f4f09fbb593782f4299c5",
+    "tree": "7495304825927a2e70248df2fb6e4f2fef58c391",
+    "candidate_image": {
+      "manifest": "sha256:b34e530afa003c0f80176071882989896e89ee92a64fe8f552166a7cbcf81a1f",
+      "config": "sha256:de4deda22a8e526814419041d9e2e4a1fc2e56fcbd518a47a3ac889e8df7ff5c",
+      "platform": "linux/amd64",
+      "archive": "/srv/purama-data/midas-technical-closure-f6d3c37-20261027/candidate-f6-overlay.oci.tar",
+      "archive_sha256": "422901312429aa0c5f5e763f9686ce14122e8a5d6be2c7a03822eda921a66044",
+      "archive_bytes": 95777792,
+      "build_id": "VBivCfiwk-K0hNuZNbpxa",
+      "provenance": [
+        "candidate-image-overlay.json",
+        "candidate-image-overlay-metadata.json",
+        "packages-snapshot.json",
+        "buildkit-provenance.json",
+        "image-rollback-runtime.json"
+      ]
+    }
+  },
+  "source_hashes": {
+    "src/app/login/page.tsx": "05a61b7c1420b92f11f7169accf7ab295d1d24458a779366b90b1296760a56bf",
+    "src/app/login/page.test.tsx": "063f924bf864189670ba80741135aa5055f79c4815671c96e50167bfd3f889da"
+  },
+  "prior_backup": {
+    "id": "20261027T185607Z",
+    "encrypted_objects": 5,
+    "offsite": "/Users/matissdornier/.local/share/midas/recovery/20261027T185607Z",
+    "restore": "PASS",
+    "production_risk_hash": "be527422faa473d33777e905426641f4",
+    "provenance": [
+      "backup.json",
+      "offsite.json",
+      "restore.json",
+      "restore-additional-checks.json",
+      "redis-restore.json"
+    ],
+    "freshness_must_be_rechecked_at_promotion": true
+  },
+  "e2e": {
+    "evidence": "e2e-final-760adaf.json",
+    "sha": "760adaf0c8192256fbff002344f119253efcc7ef",
+    "source_clean": true,
+    "build_id": "ASX3V96jZ35YimZWhxZbH",
+    "same_image_as_oci": false,
+    "strict_passed": false,
+    "command_exit": 1,
+    "per_browser_recorded_scenarios": {
+      "critical": 17,
+      "security": 7,
+      "paper_faults": 25
+    },
+    "chrome_page_errors": 0,
+    "webkit_page_errors": 2,
+    "broker_orders": 0,
+    "engine_mechanism": "webkit-navigation-control.json",
+    "diagnosis": "WEBKIT-NAVIGATION.md"
+  }
+}

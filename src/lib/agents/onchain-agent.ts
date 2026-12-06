@@ -1,49 +1,9 @@
-// =============================================================================
-// MIDAS — On-Chain Analysis Agent
-// Sources: Binance Futures (OI, funding, long/short, whales), DefiLlama (TVL),
-//          Etherscan (gas oracle, ETH price), Dune (queries) — conforme brief.
-// Whales > 100K$, liquidations cascade, funding extreme, TVL momentum.
-// =============================================================================
-
+// Existing on-chain adapters and weights; availability is source evidence, not a permission.
 import type { AgentResult } from '@/lib/agents/types';
-import { getAdvancedData, analyzeFuturesSentiment, type BinanceAdvancedData } from '@/lib/exchange/binance-advanced';
-import { getTVL, analyzeTVLTrend } from '@/lib/data/defillama';
+import type { BinanceAdvancedData } from '@/lib/exchange/binance-advanced';
+import { getTVL } from '@/lib/data/defillama';
 import { fetchEthPrice, fetchGasOracle } from '@/lib/data/etherscan';
-import { fetchWhaleTrades } from '@/lib/data/binance';
-
-interface OnChainSignal {
-  name: string;
-  signal: 'bullish' | 'bearish' | 'neutral';
-  weight: number;
-  description: string;
-}
-
-interface OnChainData {
-  futures: {
-    openInterest: number | null;
-    fundingRate: number | null;
-    topLongShortRatio: number | null;
-    globalLongShortRatio: number | null;
-    sentiment: { signal: string; confidence: number; reasons: string[] };
-  };
-  whales: {
-    count: number;
-    buy_volume_usd: number;
-    sell_volume_usd: number;
-    net_flow_usd: number;
-  };
-  defi: {
-    tvl_change_7d_pct: number;
-    tvl_trend: 'bullish' | 'bearish' | 'neutral';
-    protocol_name: string | null;
-  };
-  ethereum: {
-    eth_price_usd: number | null;
-    gas_gwei: number | null;
-    activity_level: 'low' | 'medium' | 'high';
-  };
-  signals: OnChainSignal[];
-}
+import { buildSignals, observationTime, sevenDayChange } from './onchain-agent-signals';
 
 const TVL_PROTOCOL_MAP: Record<string, string> = {
   ETH: 'lido',
@@ -60,292 +20,129 @@ function extractCoinSymbol(pair: string): string {
   return slash > 0 ? pair.substring(0, slash) : pair;
 }
 
-function pairToBinanceSymbol(pair: string): string {
-  return pair.replace('/', '').toUpperCase();
-}
-
 function classifyGas(gwei: number): 'low' | 'medium' | 'high' {
   if (gwei < 20) return 'low';
   if (gwei < 60) return 'medium';
   return 'high';
 }
 
-function buildSignals(
-  futures: BinanceAdvancedData,
-  whaleNet: number,
-  whaleCount: number,
-  tvl: { trend: 'bullish' | 'bearish' | 'neutral'; change7d: number },
-  ethActivity: 'low' | 'medium' | 'high',
-): OnChainSignal[] {
-  const signals: OnChainSignal[] = [];
+const finite = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
+const record = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
+const positive = (v: unknown): v is number => finite(v) && v > 0;
+const decimal = (v: unknown): number | null => typeof v === 'string' && /^\d+(?:\.\d+)?$/.test(v) && Number.isFinite(Number(v)) ? Number(v) : null;
 
-  // Funding rate (brief : >0.001 = danger, <-0.0005 = opportunité)
-  if (futures.fundingRate) {
-    const fr = futures.fundingRate.fundingRate;
-    if (fr > 0.001) {
-      signals.push({
-        name: 'funding_extreme_long',
-        signal: 'bearish',
-        weight: 0.20,
-        description: `Funding rate +${(fr * 100).toFixed(3)}% — marché trop bullish, danger de squeeze`,
-      });
-    } else if (fr < -0.0005) {
-      signals.push({
-        name: 'funding_extreme_short',
-        signal: 'bullish',
-        weight: 0.20,
-        description: `Funding rate ${(fr * 100).toFixed(3)}% — opportunité contrarian`,
-      });
+function validatedFutures(input: unknown, symbol: string): BinanceAdvancedData {
+  const data: BinanceAdvancedData = { openInterest: null, fundingRate: null, topLongShortRatio: null,
+    takerRatio: null, globalRatio: null, orderBookWalls: { bids: [], asks: [] }, whaleTransactions: [], ticker24h: null };
+  if (!record(input)) return data;
+  const dated = (row: unknown, key: string): row is Record<string, unknown> =>
+    record(row) && row.symbol === symbol && observationTime(row[key]) !== null;
+  const oi = input.openInterest;
+  if (dated(oi, 'time') && finite(oi.openInterest) && oi.openInterest >= 0) data.openInterest = oi as unknown as NonNullable<BinanceAdvancedData['openInterest']>;
+  const funding = input.fundingRate;
+  if (dated(funding, 'fundingTime') && finite(funding.fundingRate) && positive(funding.markPrice)) data.fundingRate = funding as unknown as NonNullable<BinanceAdvancedData['fundingRate']>;
+  for (const key of ['topLongShortRatio', 'globalRatio'] as const) {
+    const row = input[key];
+    if (dated(row, 'timestamp') && finite(row.longAccount) && row.longAccount >= 0 && row.longAccount <= 1 &&
+        finite(row.shortAccount) && row.shortAccount > 0 && row.shortAccount <= 1 && finite(row.longShortRatio) && row.longShortRatio >= 0 &&
+        Math.abs(row.longAccount + row.shortAccount - 1) <= .001 && Math.abs(row.longAccount / row.shortAccount - row.longShortRatio) <= .001) {
+      data[key] = row as unknown as NonNullable<BinanceAdvancedData[typeof key]>;
     }
   }
+  // Current ticker/walls adapters discard observation dates. They remain unknown,
+  // and cannot supply a dated signal by substituting the collection time.
+  return data;
+}
 
-  // Open Interest signal (qualité de tendance)
-  if (futures.openInterest && futures.ticker24h) {
-    const priceChange = futures.ticker24h.priceChangePercent;
-    if (priceChange > 1 && futures.openInterest.openInterest > 0) {
-      signals.push({
-        name: 'oi_price_alignment',
-        signal: 'bullish',
-        weight: 0.10,
-        description: `OI + prix montent ensemble — tendance saine (+${priceChange.toFixed(1)}%)`,
-      });
-    } else if (priceChange < -1 && futures.openInterest.openInterest > 0) {
-      signals.push({
-        name: 'oi_price_divergence',
-        signal: 'bullish',
-        weight: 0.10,
-        description: `OI monte avec prix qui baisse — short squeeze potentiel`,
-      });
-    }
+function validatedWhales(input: unknown) {
+  if (!Array.isArray(input) || input.length === 0) return null; // Adapter also returns [] on outage.
+  let previous = 0, buy = 0, sell = 0;
+  for (const row of input) {
+    if (!record(row)) return null;
+    const time = observationTime(row.time);
+    if (time === null || time < previous || !positive(row.price) || !positive(row.qty) || !positive(row.quoteQty) || row.quoteQty < 100_000 ||
+        typeof row.isBuyerMaker !== 'boolean' || !Number.isFinite(row.price * row.qty) ||
+        Math.abs(row.price * row.qty - row.quoteQty) > Math.max(1, row.quoteQty) * 1e-8) return null;
+    previous = time;
+    if (row.isBuyerMaker) sell += row.quoteQty; else buy += row.quoteQty;
   }
-
-  // Long/Short ratio top traders (suiveur de smart money)
-  if (futures.topLongShortRatio) {
-    const longPct = futures.topLongShortRatio.longAccount;
-    if (longPct > 0.65) {
-      signals.push({
-        name: 'top_traders_long',
-        signal: 'bullish',
-        weight: 0.10,
-        description: `${(longPct * 100).toFixed(0)}% des top traders long`,
-      });
-    } else if (longPct < 0.35) {
-      signals.push({
-        name: 'top_traders_short',
-        signal: 'bearish',
-        weight: 0.10,
-        description: `${((1 - longPct) * 100).toFixed(0)}% des top traders short`,
-      });
-    }
-  }
-
-  // Global retail (contrarian)
-  if (futures.globalRatio) {
-    const retailLong = futures.globalRatio.longAccount;
-    if (retailLong > 0.7) {
-      signals.push({
-        name: 'retail_overlong',
-        signal: 'bearish',
-        weight: 0.08,
-        description: 'Retail massivement long — contrarian bearish',
-      });
-    } else if (retailLong < 0.3) {
-      signals.push({
-        name: 'retail_overshort',
-        signal: 'bullish',
-        weight: 0.08,
-        description: 'Retail massivement short — contrarian bullish',
-      });
-    }
-  }
-
-  // Whales (>100K$ par trade)
-  if (whaleCount > 0) {
-    if (whaleNet > 0) {
-      signals.push({
-        name: 'whale_accumulation',
-        signal: 'bullish',
-        weight: 0.15,
-        description: `${whaleCount} whales — accumulation nette $${whaleNet.toLocaleString()}`,
-      });
-    } else if (whaleNet < 0) {
-      signals.push({
-        name: 'whale_distribution',
-        signal: 'bearish',
-        weight: 0.15,
-        description: `${whaleCount} whales — distribution nette $${Math.abs(whaleNet).toLocaleString()}`,
-      });
-    }
-  }
-
-  // TVL DeFi
-  if (tvl.change7d > 20) {
-    signals.push({
-      name: 'tvl_explosion',
-      signal: 'bullish',
-      weight: 0.12,
-      description: `TVL DeFi +${tvl.change7d.toFixed(1)}% sur 7j — adoption forte`,
-    });
-  } else if (tvl.change7d < -20) {
-    signals.push({
-      name: 'tvl_drain',
-      signal: 'bearish',
-      weight: 0.12,
-      description: `TVL DeFi ${tvl.change7d.toFixed(1)}% sur 7j — exit massif`,
-    });
-  }
-
-  // Ethereum gas (proxy d'activité)
-  if (ethActivity === 'high') {
-    signals.push({
-      name: 'eth_high_activity',
-      signal: 'bullish',
-      weight: 0.05,
-      description: 'Gas Ethereum élevé — forte activité on-chain',
-    });
-  }
-
-  return signals;
+  if (!Number.isFinite(buy) || !Number.isFinite(sell) || !Number.isFinite(buy - sell)) return null;
+  return { count: input.length, buy, sell, net: buy - sell, observed_at: new Date(previous).toISOString() };
 }
 
 export async function analyzeOnChain(pair: string): Promise<AgentResult> {
-  const symbol = extractCoinSymbol(pair);
-  const binanceSymbol = pairToBinanceSymbol(pair);
-
-  // 4 sources en parallèle (résilient)
-  const [futuresRes, whalesRes, tvlRes, ethPriceRes, gasRes] = await Promise.allSettled([
-    getAdvancedData(pair),
-    fetchWhaleTrades(binanceSymbol, 100_000),
-    (async () => {
-      const protocolSlug = TVL_PROTOCOL_MAP[symbol.toUpperCase()];
-      if (!protocolSlug) return null;
-      return getTVL(protocolSlug);
-    })(),
-    fetchEthPrice(),
-    fetchGasOracle(),
-  ]);
-
-  // Futures
-  const futures: BinanceAdvancedData =
-    futuresRes.status === 'fulfilled'
-      ? futuresRes.value
-      : {
-          openInterest: null,
-          fundingRate: null,
-          topLongShortRatio: null,
-          takerRatio: null,
-          globalRatio: null,
-          orderBookWalls: { bids: [], asks: [] },
-          whaleTransactions: [],
-          ticker24h: null,
-        };
-
-  const futuresSentiment = analyzeFuturesSentiment(futures);
-
-  // Whales
-  const whales = whalesRes.status === 'fulfilled' ? whalesRes.value : [];
-  const buyWhales = whales.filter((w) => !w.isBuyerMaker);
-  const sellWhales = whales.filter((w) => w.isBuyerMaker);
-  const buyVolume = buyWhales.reduce((s, w) => s + w.quoteQty, 0);
-  const sellVolume = sellWhales.reduce((s, w) => s + w.quoteQty, 0);
-  const whaleNet = buyVolume - sellVolume;
-
-  // DeFi TVL
-  const tvlData = tvlRes.status === 'fulfilled' ? tvlRes.value : null;
-  const tvlAnalysis = tvlData?.history
-    ? analyzeTVLTrend(
-        tvlData.history.map((h) => ({
-          date: h.date,
-          totalLiquidityUSD: h.totalLiquidityUSD,
-        })),
-      )
-    : { trend: 'neutral' as const, change24h: 0, change7d: 0, change30d: 0 };
-
-  // Ethereum
-  const ethPrice = ethPriceRes.status === 'fulfilled' && ethPriceRes.value ? Number(ethPriceRes.value.ethusd) : null;
-  const gas = gasRes.status === 'fulfilled' && gasRes.value ? Number(gasRes.value.ProposeGasPrice) : null;
-  const ethActivity = gas !== null ? classifyGas(gas) : 'medium';
-
-  // Build signals
-  const signals = buildSignals(futures, whaleNet, whales.length, tvlAnalysis, ethActivity);
-
-  // Composite score
-  let bullWeight = 0;
-  let bearWeight = 0;
-  let totalWeight = 0;
-  for (const s of signals) {
-    totalWeight += s.weight;
-    if (s.signal === 'bullish') bullWeight += s.weight;
-    else if (s.signal === 'bearish') bearWeight += s.weight;
+  try {
+    const symbol = extractCoinSymbol(pair);
+    const protocol = TVL_PROTOCOL_MAP[symbol.toUpperCase()];
+    const [futuresRes, whalesRes, tvlRes, ethPriceRes, gasRes] = await Promise.allSettled([
+      Promise.resolve(null), Promise.resolve(null),
+      protocol ? getTVL(protocol) : Promise.resolve(null), fetchEthPrice(), fetchGasOracle(),
+    ]);
+    const futures = validatedFutures(futuresRes.status === 'fulfilled' ? futuresRes.value : null, 'binance_disabled');
+    const futureDates = [futures.openInterest?.time, futures.fundingRate?.fundingTime,
+      futures.topLongShortRatio?.timestamp, futures.globalRatio?.timestamp].map(v => observationTime(v)).filter((v): v is number => v !== null);
+    const futuresAvailable = futureDates.length > 0;
+    const futuresSentiment = null;
+    const whales = validatedWhales(whalesRes.status === 'fulfilled' ? whalesRes.value : null);
+    const tvlData = tvlRes.status === 'fulfilled' ? tvlRes.value : null;
+    const tvl = sevenDayChange(tvlData?.history, row => row.totalLiquidityUSD);
+    const tvlAnalysis = tvl ? { change7d: tvl.delta_pct, trend: tvl.delta_pct > 5 ? 'bullish' as const : tvl.delta_pct < -5 ? 'bearish' as const : 'neutral' as const } : null;
+    const priceData = ethPriceRes.status === 'fulfilled' ? ethPriceRes.value : null;
+    const priceTime = observationTime(priceData?.ethusd_timestamp);
+    const rawPrice = decimal(priceData?.ethusd);
+    const ethPrice = priceTime !== null && rawPrice !== null && rawPrice > 0 ? rawPrice : null;
+    const gasData = gasRes.status === 'fulfilled' ? gasRes.value : null;
+    // The current gas adapter has no observation time: retain absence explicitly.
+    const gasTime = record(gasData) ? observationTime(gasData.observed_at) : null;
+    const gasValue = decimal(gasData?.ProposeGasPrice);
+    const gas = gasTime !== null ? gasValue : null;
+    const ethActivity = gas !== null ? classifyGas(gas) : null;
+    const sourceCount = Number(futuresAvailable) + Number(!!whales) + Number(!!tvl) + Number(ethPrice !== null);
+    const signals = buildSignals(futures, whales?.net ?? null, whales?.count ?? null, tvlAnalysis, sourceCount ? ethActivity : null);
+    let bullWeight = 0, bearWeight = 0, totalWeight = 0;
+    for (const s of signals) {
+      totalWeight += s.weight;
+      if (s.signal === 'bullish') bullWeight += s.weight;
+      else if (s.signal === 'bearish') bearWeight += s.weight;
+    }
+    const score = totalWeight > 0 ? (bullWeight - bearWeight) / totalWeight : 0;
+    const signal = score > .15 ? 'bullish' : score < -.15 ? 'bearish' : 'neutral';
+    // Original four-source heuristic and cap retained. It is not calibrated probability.
+    const confidence = sourceCount ? Math.min(.9, .3 + sourceCount * .15 + signals.length * .03) : 0;
+    const source = (url: string, available: boolean, observed: string | null) => ({ source: url, available, observed_at: observed, freshness: 'unknown' });
+    const sources = [
+      { ...source('binance_disabled', futuresAvailable, futureDates.length ? new Date(Math.min(...futureDates)).toISOString() : null),
+        observations: [
+          ['openInterest', futures.openInterest?.time], ['fundingRate', futures.fundingRate?.fundingTime],
+          ['topLongShortRatio', futures.topLongShortRatio?.timestamp], ['globalRatio', futures.globalRatio?.timestamp],
+        ].map(([metric, date]) => ({ metric, observed_at: observationTime(date) === null ? null : new Date(observationTime(date)!).toISOString() })) },
+      source('binance_disabled', !!whales, whales?.observed_at ?? null),
+      { ...source(`https://api.llama.fi/protocol/${protocol ?? 'unknown'}`, !!tvl, tvl?.observed_at ?? null), period_start: tvl?.period_start ?? null },
+      source('https://api.etherscan.io/api?module=stats&action=ethprice', ethPrice !== null, ethPrice !== null ? new Date(priceTime!).toISOString() : null),
+      source('https://api.etherscan.io/api?module=gastracker&action=gasoracle', gas !== null, gas !== null ? new Date(gasTime!).toISOString() : null),
+    ];
+    const reasons = [
+      `On-chain ${pair} — ${sourceCount ? 'observations partielles, fraîcheur inconnue' : 'sources indisponibles'}`,
+      'Futures Binance désactivés',
+      whales ? `Whales: ${whales.count} trades — net $${whales.net}` : 'Whales indisponibles (vide ou invalide)',
+      tvl ? `TVL ${tvlData?.name}: ${tvl.delta_pct.toFixed(1)}% sur 7j` : 'TVL indisponible',
+      ethPrice !== null ? `ETH: $${ethPrice}` : 'Prix ETH indisponible',
+      gas !== null ? `Gas: ${gas} gwei (${ethActivity})` : 'Gas daté indisponible',
+      ...signals.map(s => s.description),
+    ];
+    return { agent_name: 'onchain', signal, score, confidence, reasoning: reasons.join('\n'), timestamp: new Date(), data: {
+      available: sourceCount > 0,
+      availability: sourceCount === 4 && gas !== null ? 'available' : sourceCount ? 'partial' : 'unavailable',
+      unavailable_reason: sourceCount ? null : 'no_valid_source_observation', confidence_kind: 'heuristic_uncalibrated', sources,
+      futures: { openInterest: futures.openInterest?.openInterest ?? null, fundingRate: futures.fundingRate?.fundingRate ?? null,
+        topLongShortRatio: futures.topLongShortRatio?.longShortRatio ?? null, globalLongShortRatio: futures.globalRatio?.longShortRatio ?? null, sentiment: futuresSentiment },
+      whales: { count: whales?.count ?? null, buy_volume_usd: whales?.buy ?? null, sell_volume_usd: whales?.sell ?? null, net_flow_usd: whales?.net ?? null },
+      defi: { tvl_change_7d_pct: tvl?.delta_pct ?? null, tvl_trend: tvlAnalysis?.trend ?? null, protocol_name: tvl ? tvlData?.name ?? null : null },
+      ethereum: { eth_price_usd: ethPrice, gas_gwei: gas, activity_level: ethActivity }, signals,
+    } };
+  } catch {
+    return { agent_name: 'onchain', signal: 'neutral', score: 0, confidence: 0,
+      reasoning: 'Analyse on-chain indisponible : erreur interne',
+      data: { available: false, availability: 'unavailable', unavailable_reason: 'internal_error', error: 'internal_error' }, timestamp: new Date() };
   }
-  const compositeScore = totalWeight > 0 ? (bullWeight - bearWeight) / totalWeight : 0;
-
-  let signal: AgentResult['signal'] = 'neutral';
-  if (compositeScore > 0.15) signal = 'bullish';
-  else if (compositeScore < -0.15) signal = 'bearish';
-
-  // Confidence
-  const sourceCount =
-    (futuresRes.status === 'fulfilled' ? 1 : 0) +
-    (whales.length > 0 ? 1 : 0) +
-    (tvlData ? 1 : 0) +
-    (ethPrice !== null ? 1 : 0);
-  const confidence = Math.min(0.9, 0.3 + sourceCount * 0.15 + signals.length * 0.03);
-
-  // Reasoning
-  const reasoningParts = [
-    `On-chain ${pair} — Futures: ${futuresSentiment.signal} (${(futuresSentiment.confidence * 100).toFixed(0)}%)`,
-    `Whales: ${whales.length} trades >100K$ — net $${whaleNet.toLocaleString()}`,
-  ];
-  if (tvlData) {
-    reasoningParts.push(`TVL ${tvlData.name}: ${tvlAnalysis.change7d.toFixed(1)}% sur 7j (${tvlAnalysis.trend})`);
-  }
-  if (gas !== null) {
-    reasoningParts.push(`ETH gas: ${gas} gwei (${ethActivity}) | ETH: $${ethPrice ?? 'n/a'}`);
-  }
-  if (futuresSentiment.reasons.length > 0) {
-    reasoningParts.push(...futuresSentiment.reasons.slice(0, 3));
-  }
-  reasoningParts.push(`Score: ${compositeScore.toFixed(3)} | Signal: ${signal.toUpperCase()}`);
-
-  const data: OnChainData = {
-    futures: {
-      openInterest: futures.openInterest?.openInterest ?? null,
-      fundingRate: futures.fundingRate?.fundingRate ?? null,
-      topLongShortRatio: futures.topLongShortRatio?.longShortRatio ?? null,
-      globalLongShortRatio: futures.globalRatio?.longShortRatio ?? null,
-      sentiment: {
-        signal: futuresSentiment.signal,
-        confidence: futuresSentiment.confidence,
-        reasons: futuresSentiment.reasons,
-      },
-    },
-    whales: {
-      count: whales.length,
-      buy_volume_usd: buyVolume,
-      sell_volume_usd: sellVolume,
-      net_flow_usd: whaleNet,
-    },
-    defi: {
-      tvl_change_7d_pct: tvlAnalysis.change7d,
-      tvl_trend: tvlAnalysis.trend,
-      protocol_name: tvlData?.name ?? null,
-    },
-    ethereum: {
-      eth_price_usd: ethPrice,
-      gas_gwei: gas,
-      activity_level: ethActivity,
-    },
-    signals,
-  };
-
-  return {
-    agent_name: 'onchain',
-    signal,
-    score: compositeScore,
-    confidence,
-    reasoning: reasoningParts.join('\n'),
-    data: data as unknown as Record<string, unknown>,
-    timestamp: new Date(),
-  };
 }

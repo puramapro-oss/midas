@@ -3,11 +3,15 @@ import { createClient } from '@supabase/supabase-js';
 import { type NextRequest } from 'next/server';
 import { assertCronAuth } from '@/lib/cron-auth';
 
-const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.SUPABASE_SERVICE_ROLE_KEY!,
-  { db: { schema: 'midas' } }
-);
+function getServiceClient() {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
+  if (!url || !key) return null;
+  return createClient(url, key, {
+    db: { schema: 'midas' },
+    auth: { autoRefreshToken: false, persistSession: false },
+  });
+}
 
 // Prize distribution: Top 10 gets 25/18/14/10/8/7/6/5/4/3%
 const PRIZE_DISTRIBUTION = [25, 18, 14, 10, 8, 7, 6, 5, 4, 3];
@@ -97,6 +101,11 @@ function calculateLoyaltyScore(profile: Record<string, unknown>): number {
 export async function GET(request: Request) {
   const unauthorized = assertCronAuth(request as unknown as NextRequest);
   if (unauthorized) return unauthorized;
+
+  const supabase = getServiceClient();
+  if (!supabase) {
+    return NextResponse.json({ error: 'service unavailable' }, { status: 503 });
+  }
 
   try {
     const now = new Date();

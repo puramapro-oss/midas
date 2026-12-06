@@ -1,0 +1,202 @@
+[
+  {
+    "target": {
+      "id": "Function:src/lib/trading/backtest-engine.test.ts:generateCandles",
+      "name": "generateCandles",
+      "type": "Function",
+      "filePath": "src/lib/trading/backtest-engine.test.ts"
+    },
+    "direction": "upstream",
+    "impactedCount": 1,
+    "risk": "LOW",
+    "riskSharedAxes": "LOW",
+    "riskScale": {
+      "comparableAcrossKinds": true,
+      "unusedAxes": []
+    },
+    "epistemic": "exact",
+    "summary": {
+      "direct": 1,
+      "processes_affected": 0,
+      "modules_affected": 0
+    },
+    "byDepthCounts": {
+      "1": 1
+    },
+    "affected_processes": [],
+    "affected_modules": [],
+    "byDepth": {
+      "1": [
+        {
+          "depth": 1,
+          "id": "File:src/lib/trading/backtest-engine.test.ts",
+          "name": "backtest-engine.test.ts",
+          "filePath": "src/lib/trading/backtest-engine.test.ts",
+          "relationType": "CALLS",
+          "confidence": 0.85,
+          "processes": []
+        }
+      ]
+    }
+  },
+  {
+    "target": {
+      "id": "Function:src/lib/trading/backtest-stats.test.ts:createTrade",
+      "name": "createTrade",
+      "type": "Function",
+      "filePath": "src/lib/trading/backtest-stats.test.ts"
+    },
+    "direction": "upstream",
+    "impactedCount": 1,
+    "risk": "LOW",
+    "riskSharedAxes": "LOW",
+    "riskScale": {
+      "comparableAcrossKinds": true,
+      "unusedAxes": []
+    },
+    "epistemic": "exact",
+    "summary": {
+      "direct": 1,
+      "processes_affected": 0,
+      "modules_affected": 0
+    },
+    "byDepthCounts": {
+      "1": 1
+    },
+    "affected_processes": [],
+    "affected_modules": [],
+    "byDepth": {
+      "1": [
+        {
+          "depth": 1,
+          "id": "File:src/lib/trading/backtest-stats.test.ts",
+          "name": "backtest-stats.test.ts",
+          "filePath": "src/lib/trading/backtest-stats.test.ts",
+          "relationType": "CALLS",
+          "confidence": 0.85,
+          "processes": []
+        }
+      ]
+    }
+  },
+  {
+    "target": {
+      "id": "Function:src/lib/trading/backtest-position-opening.test.ts:createState",
+      "name": "createState",
+      "type": "Function",
+      "filePath": "src/lib/trading/backtest-position-opening.test.ts"
+    },
+    "direction": "upstream",
+    "impactedCount": 1,
+    "risk": "LOW",
+    "riskSharedAxes": "LOW",
+    "riskScale": {
+      "comparableAcrossKinds": true,
+      "unusedAxes": []
+    },
+    "epistemic": "exact",
+    "summary": {
+      "direct": 1,
+      "processes_affected": 0,
+      "modules_affected": 0
+    },
+    "byDepthCounts": {
+      "1": 1
+    },
+    "affected_processes": [],
+    "affected_modules": [],
+    "byDepth": {
+      "1": [
+        {
+          "depth": 1,
+          "id": "File:src/lib/trading/backtest-position-opening.test.ts",
+          "name": "backtest-position-opening.test.ts",
+          "filePath": "src/lib/trading/backtest-position-opening.test.ts",
+          "relationType": "CALLS",
+          "confidence": 0.85,
+          "processes": []
+        }
+      ]
+    }
+  },
+  {
+    "target": {
+      "id": "Function:src/lib/trading/backtest-position-closing.test.ts:createState",
+      "name": "createState",
+      "type": "Function",
+      "filePath": "src/lib/trading/backtest-position-closing.test.ts"
+    },
+    "direction": "upstream",
+    "impactedCount": 1,
+    "risk": "LOW",
+    "riskSharedAxes": "LOW",
+    "riskScale": {
+      "comparableAcrossKinds": true,
+      "unusedAxes": []
+    },
+    "epistemic": "exact",
+    "summary": {
+      "direct": 1,
+      "processes_affected": 0,
+      "modules_affected": 0
+    },
+    "byDepthCounts": {
+      "1": 1
+    },
+    "affected_processes": [],
+    "affected_modules": [],
+    "byDepth": {
+      "1": [
+        {
+          "depth": 1,
+          "id": "File:src/lib/trading/backtest-position-closing.test.ts",
+          "name": "backtest-position-closing.test.ts",
+          "filePath": "src/lib/trading/backtest-position-closing.test.ts",
+          "relationType": "CALLS",
+          "confidence": 0.85,
+          "processes": []
+        }
+      ]
+    }
+  },
+  {
+    "target": {
+      "id": "Function:src/lib/trading/backtest-position-closing.test.ts:createCandle",
+      "name": "createCandle",
+      "type": "Function",
+      "filePath": "src/lib/trading/backtest-position-closing.test.ts"
+    },
+    "direction": "upstream",
+    "impactedCount": 1,
+    "risk": "LOW",
+    "riskSharedAxes": "LOW",
+    "riskScale": {
+      "comparableAcrossKinds": true,
+      "unusedAxes": []
+    },
+    "epistemic": "exact",
+    "summary": {
+      "direct": 1,
+      "processes_affected": 0,
+      "modules_affected": 0
+    },
+    "byDepthCounts": {
+      "1": 1
+    },
+    "affected_processes": [],
+    "affected_modules": [],
+    "byDepth": {
+      "1": [
+        {
+          "depth": 1,
+          "id": "File:src/lib/trading/backtest-position-closing.test.ts",
+          "name": "backtest-position-closing.test.ts",
+          "filePath": "src/lib/trading/backtest-position-closing.test.ts",
+          "relationType": "CALLS",
+          "confidence": 0.85,
+          "processes": []
+        }
+      ]
+    }
+  }
+]

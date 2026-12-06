@@ -1,0 +1,207 @@
+{
+  "cluster": "/private/tmp/midasquota-t8-20261012-76lgbh_h",
+  "ports": [
+    5643,
+    55439
+  ],
+  "steps": [
+    {
+      "name": "pg-init",
+      "command": [
+        "/opt/homebrew/opt/postgresql@18/bin/initdb",
+        "-D",
+        "/private/tmp/midasquota-t8-20261012-76lgbh_h/data",
+        "--auth=trust",
+        "--encoding=UTF8",
+        "--locale=C",
+        "-U",
+        "matissdornier"
+      ],
+      "startedAt": "2026-10-12T16:42:27.249242+00:00",
+      "exitCode": 0
+    },
+    {
+      "name": "pg-start-5643",
+      "command": [
+        "/opt/homebrew/opt/postgresql@18/bin/pg_ctl",
+        "-D",
+        "/private/tmp/midasquota-t8-20261012-76lgbh_h/data",
+        "-l",
+        "/private/tmp/midasquota-t8-20261012-76lgbh_h/5643.log",
+        "-o",
+        "-h 127.0.0.1 -p 5643 -k /private/tmp/midasquota-t8-20261012-76lgbh_h",
+        "-w",
+        "start"
+      ],
+      "startedAt": "2026-10-12T16:42:27.633983+00:00",
+      "exitCode": 0
+    },
+    {
+      "name": "pg-identity-paper",
+      "command": [
+        "/opt/homebrew/opt/postgresql@18/bin/psql",
+        "-X",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "127.0.0.1",
+        "-p",
+        "5643",
+        "-d",
+        "postgres",
+        "-At"
+      ],
+      "startedAt": "2026-10-12T16:42:27.757451+00:00",
+      "exitCode": 0
+    },
+    {
+      "name": "pg-create-paper",
+      "command": [
+        "/opt/homebrew/opt/postgresql@18/bin/psql",
+        "-X",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "127.0.0.1",
+        "-p",
+        "5643",
+        "-d",
+        "postgres",
+        "-At"
+      ],
+      "startedAt": "2026-10-12T16:42:27.785807+00:00",
+      "exitCode": 0
+    },
+    {
+      "name": "pg-paper-command",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "/Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/integrated-validation.py",
+        "paper-postgres"
+      ],
+      "startedAt": "2026-10-12T16:42:27.838783+00:00",
+      "exitCode": 0
+    },
+    {
+      "name": "pg-stop-paper",
+      "command": [
+        "/opt/homebrew/opt/postgresql@18/bin/pg_ctl",
+        "-D",
+        "/private/tmp/midasquota-t8-20261012-76lgbh_h/data",
+        "-m",
+        "fast",
+        "-w",
+        "stop"
+      ],
+      "startedAt": "2026-10-12T16:42:30.870110+00:00",
+      "exitCode": 0
+    },
+    {
+      "name": "pg-start-55439",
+      "command": [
+        "/opt/homebrew/opt/postgresql@18/bin/pg_ctl",
+        "-D",
+        "/private/tmp/midasquota-t8-20261012-76lgbh_h/data",
+        "-l",
+        "/private/tmp/midasquota-t8-20261012-76lgbh_h/55439.log",
+        "-o",
+        "-h 127.0.0.1 -p 55439 -k /private/tmp/midasquota-t8-20261012-76lgbh_h",
+        "-w",
+        "start"
+      ],
+      "startedAt": "2026-10-12T16:42:30.978813+00:00",
+      "exitCode": 0
+    },
+    {
+      "name": "pg-identity-quota",
+      "command": [
+        "/opt/homebrew/opt/postgresql@18/bin/psql",
+        "-X",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "127.0.0.1",
+        "-p",
+        "55439",
+        "-d",
+        "postgres",
+        "-At"
+      ],
+      "startedAt": "2026-10-12T16:42:31.099773+00:00",
+      "exitCode": 0
+    },
+    {
+      "name": "pg-quota-command",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "/Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/integrated-validation.py",
+        "quota-postgres",
+        "/private/tmp/midasquota-t8-20261012-76lgbh_h"
+      ],
+      "startedAt": "2026-10-12T16:42:31.118914+00:00",
+      "exitCode": 0
+    },
+    {
+      "name": "pg-create-daily",
+      "command": [
+        "/opt/homebrew/opt/postgresql@18/bin/psql",
+        "-X",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "127.0.0.1",
+        "-p",
+        "55439",
+        "-d",
+        "postgres",
+        "-At"
+      ],
+      "startedAt": "2026-10-12T16:42:31.697558+00:00",
+      "exitCode": 0
+    },
+    {
+      "name": "pg-schema-daily",
+      "command": [
+        "/opt/homebrew/opt/postgresql@18/bin/psql",
+        "-X",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "127.0.0.1",
+        "-p",
+        "55439",
+        "-d",
+        "midas_daily_t8",
+        "-At"
+      ],
+      "startedAt": "2026-10-12T16:42:31.742474+00:00",
+      "exitCode": 0
+    },
+    {
+      "name": "pg-daily-command",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "/Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/integrated-validation.py",
+        "daily-postgres"
+      ],
+      "startedAt": "2026-10-12T16:42:31.775940+00:00",
+      "exitCode": 0
+    },
+    {
+      "name": "pg-stop-final",
+      "command": [
+        "/opt/homebrew/opt/postgresql@18/bin/pg_ctl",
+        "-D",
+        "/private/tmp/midasquota-t8-20261012-76lgbh_h/data",
+        "-m",
+        "fast",
+        "-w",
+        "stop"
+      ],
+      "startedAt": "2026-10-12T16:42:32.300328+00:00",
+      "exitCode": 0
+    }
+  ],
+  "stopped": true,
+  "finishedAt": "2026-10-12T16:42:32.410726+00:00"
+}

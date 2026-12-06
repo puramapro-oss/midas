@@ -1,0 +1,8 @@
+{
+  ".flex-col": true,
+  ".justify-end": true,
+  ".gap-2": true,
+  ".sm\\:flex-row": true,
+  ".break-words": true,
+  ".text-\\[var\\(--text-secondary\\)\\]": true
+}

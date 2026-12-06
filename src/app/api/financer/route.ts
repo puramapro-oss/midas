@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
-import { createServerClient } from '@supabase/ssr';
+import { createReadOnlyServerClient as createServerClient } from '@/lib/supabase/request-client';
 import { createClient } from '@supabase/supabase-js';
 import { z } from 'zod';
 
@@ -86,9 +86,8 @@ export async function GET(request: Request) {
     }
 
     return NextResponse.json({ aides, count: aides?.length ?? 0 });
-  } catch (error) {
-    const msg = error instanceof Error ? error.message : 'Erreur interne';
-    return NextResponse.json({ error: msg }, { status: 500 });
+  } catch {
+    return NextResponse.json({ error: 'Erreur interne' }, { status: 500 });
   }
 }
 
@@ -124,8 +123,7 @@ export async function POST(request: Request) {
     }
 
     return NextResponse.json({ ok: true });
-  } catch (error) {
-    const msg = error instanceof Error ? error.message : 'Erreur interne';
-    return NextResponse.json({ error: msg }, { status: 500 });
+  } catch {
+    return NextResponse.json({ error: 'Erreur interne' }, { status: 500 });
   }
 }

@@ -1,10 +1,14 @@
 import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
-import { createServerClient } from '@supabase/ssr';
+import { createReadOnlyServerClient as createServerClient } from '@/lib/supabase/request-client';
 import { z } from 'zod';
 import Stripe from 'stripe';
 import { PLANS } from '@/lib/stripe/plans';
 import type { MidasPlan, BillingPeriod } from '@/types/stripe';
+import { getAdminSupabase } from '@/lib/stripe/helpers';
+import { assertBillingStorageAvailable } from '@/lib/stripe/billing-storage';
+import { checkoutIdempotencyKey } from '@/lib/stripe/checkout-idempotency';
+import { ensureCheckoutCustomer } from '@/lib/stripe/checkout-customer';
 
 function getStripe() {
   return new Stripe(process.env.STRIPE_SECRET_KEY!, { typescript: true });
@@ -13,7 +17,7 @@ function getStripe() {
 const bodySchema = z.object({
   plan: z.enum(['pro', 'ultra']),
   period: z.enum(['monthly', 'yearly']),
-  idempotencyKey: z.string().uuid().optional(),
+  idempotencyKey: z.string().uuid(),
 });
 
 const PROMO_COOKIE = 'purama_promo';
@@ -53,8 +57,8 @@ async function getAuthUser() {
       },
     }
   );
-  const { data: { user } } = await supabase.auth.getUser();
-  return { user, supabase };
+  const { data: { user }, error } = await supabase.auth.getUser();
+  return { user: error ? null : user, supabase };
 }
 
 export async function POST(request: Request) {
@@ -64,8 +68,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Non autorise' }, { status: 401 });
     }
 
-    const stripe = getStripe();
-    const body = await request.json();
+    const body = await request.json().catch(() => null);
     const parsed = bodySchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json({ error: 'Donnees invalides', details: parsed.error.flatten() }, { status: 400 });
@@ -79,37 +82,25 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: `Aucun price ID configure pour ${plan} ${period}` }, { status: 400 });
     }
 
+    // Do not collect payment when this deployment cannot persist fulfillment.
+    // This read-only prerequisite cannot provision a wallet or grant access.
+    try { await assertBillingStorageAvailable(getAdminSupabase()); }
+    catch { return NextResponse.json({ error: 'Abonnements temporairement indisponibles',
+      code: 'BILLING_STORAGE_UNAVAILABLE' }, { status: 503 }); }
+    const stripe = getStripe();
+
     // Fetch profile to get or create Stripe customer
-    const { data: profile } = await supabase
+    const { data: profile, error: profileError } = await supabase
       .from('profiles')
       .select('id, email, stripe_customer_id, referral_code')
       .eq('id', user.id)
       .single();
 
-    if (!profile) {
+    if (profileError || !profile) {
       return NextResponse.json({ error: 'Profil introuvable' }, { status: 404 });
     }
 
-    let customerId = profile.stripe_customer_id;
-
-    if (!customerId) {
-      // Create Stripe customer
-      const customer = await stripe.customers.create({
-        email: profile.email ?? user.email ?? '',
-        metadata: {
-          user_id: user.id,
-          app: 'midas',
-        },
-      }, { idempotencyKey: `midas-customer-${user.id}` });
-
-      customerId = customer.id;
-
-      // Save customer ID to profile
-      await supabase
-        .from('profiles')
-        .update({ stripe_customer_id: customerId })
-        .eq('id', user.id);
-    }
+    const customerId = await ensureCheckoutCustomer(user, profile, getAdminSupabase(), stripe);
 
     const cookieStore = await cookies();
     const promo = readPromoCookie(cookieStore.get(PROMO_COOKIE)?.value);
@@ -149,7 +140,7 @@ export async function POST(request: Request) {
     }
 
     const session = await stripe.checkout.sessions.create(sessionParams, {
-      idempotencyKey: idempotencyKey ?? crypto.randomUUID(),
+      idempotencyKey: checkoutIdempotencyKey(user.id, plan, period, idempotencyKey),
     });
 
     if (promo) {
@@ -178,8 +169,7 @@ export async function POST(request: Request) {
     }
 
     return NextResponse.json({ url: session.url, coupon: promo?.coupon ?? null });
-  } catch (error) {
-    const message = error instanceof Error ? error.message : 'Erreur interne';
-    return NextResponse.json({ error: message }, { status: 500 });
+  } catch {
+    return NextResponse.json({ error: 'Erreur interne' }, { status: 500 });
   }
 }

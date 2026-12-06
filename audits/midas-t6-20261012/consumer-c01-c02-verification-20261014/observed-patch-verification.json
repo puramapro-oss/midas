@@ -1,0 +1,35 @@
+{
+  "utc": "2026-10-13T23:39:39.437131+00:00",
+  "author": "T1",
+  "purpose": "Observed diff only, already present in T1; do not apply again to current candidate",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "apply",
+        "--directory=audits/midas-t6-20261012/consumer-c01-c02-verification-20261014/patch-replay",
+        "--check",
+        "audits/midas-t6-20261012/consumer-c01-c02-verification-20261014/observed-T1-C01-C02.patch"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "apply",
+        "--directory=audits/midas-t6-20261012/consumer-c01-c02-verification-20261014/patch-replay",
+        "audits/midas-t6-20261012/consumer-c01-c02-verification-20261014/observed-T1-C01-C02.patch"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "target_hashes_exact": {
+    "src/lib/agents/public-observation.ts": "11af4b9aa8415001f315724899688e6fce2a3362f7d3a09ac342fb7a39d960f6",
+    "src/lib/agents/request-lifetime.ts": "1539e905fbf00840a34791b9a470ab73baf0894948949bab7ad812007fe26852"
+  },
+  "product_writes": 0
+}

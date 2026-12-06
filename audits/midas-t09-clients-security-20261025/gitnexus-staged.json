@@ -1,0 +1,2533 @@
+{
+  "summary": {
+    "changed_count": 219,
+    "affected_count": 81,
+    "changed_files": 113,
+    "risk_level": "critical"
+  },
+  "changed_symbols": [
+    {
+      "id": "Section:audits/midas-t09-clients-security-20261025/RESERVATION.md:L1:T09 — clients, ONE ID, VAJRA, facturation et sécurité",
+      "name": "T09 — clients, ONE ID, VAJRA, facturation et sécurité",
+      "type": "Section",
+      "filePath": "audits/midas-t09-clients-security-20261025/RESERVATION.md",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t09-clients-security-20261025/legal-acl-qualification.mjs:checks",
+      "name": "checks",
+      "type": "Const",
+      "filePath": "audits/midas-t09-clients-security-20261025/legal-acl-qualification.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t09-clients-security-20261025/legal-acl-qualification.mjs:db",
+      "name": "db",
+      "type": "Const",
+      "filePath": "audits/midas-t09-clients-security-20261025/legal-acl-qualification.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t09-clients-security-20261025/legal-acl-qualification.mjs:A",
+      "name": "A",
+      "type": "Const",
+      "filePath": "audits/midas-t09-clients-security-20261025/legal-acl-qualification.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t09-clients-security-20261025/legal-acl-qualification.mjs:B",
+      "name": "B",
+      "type": "Const",
+      "filePath": "audits/midas-t09-clients-security-20261025/legal-acl-qualification.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t09-clients-security-20261025/legal-acl-qualification.mjs:before",
+      "name": "before",
+      "type": "Const",
+      "filePath": "audits/midas-t09-clients-security-20261025/legal-acl-qualification.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t09-clients-security-20261025/legal-acl-qualification.mjs:rows",
+      "name": "rows",
+      "type": "Const",
+      "filePath": "audits/midas-t09-clients-security-20261025/legal-acl-qualification.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t09-clients-security-20261025/legal-acl-qualification.mjs:denied",
+      "name": "denied",
+      "type": "Const",
+      "filePath": "audits/midas-t09-clients-security-20261025/legal-acl-qualification.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t09-clients-security-20261025/legal-acl-qualification.mjs:scheduled",
+      "name": "scheduled",
+      "type": "Const",
+      "filePath": "audits/midas-t09-clients-security-20261025/legal-acl-qualification.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t09-clients-security-20261025/local-browser.mjs:dir",
+      "name": "dir",
+      "type": "Const",
+      "filePath": "audits/midas-t09-clients-security-20261025/local-browser.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t09-clients-security-20261025/local-browser.mjs:socket",
+      "name": "socket",
+      "type": "Const",
+      "filePath": "audits/midas-t09-clients-security-20261025/local-browser.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t09-clients-security-20261025/local-browser.mjs:port",
+      "name": "port",
+      "type": "Const",
+      "filePath": "audits/midas-t09-clients-security-20261025/local-browser.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t09-clients-security-20261025/local-browser.mjs:origin",
+      "name": "origin",
+      "type": "Const",
+      "filePath": "audits/midas-t09-clients-security-20261025/local-browser.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t09-clients-security-20261025/local-browser.mjs:logs",
+      "name": "logs",
+      "type": "Const",
+      "filePath": "audits/midas-t09-clients-security-20261025/local-browser.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t09-clients-security-20261025/local-browser.mjs:server",
+      "name": "server",
+      "type": "Const",
+      "filePath": "audits/midas-t09-clients-security-20261025/local-browser.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t09-clients-security-20261025/local-browser.mjs:browser",
+      "name": "browser",
+      "type": "Const",
+      "filePath": "audits/midas-t09-clients-security-20261025/local-browser.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t09-clients-security-20261025/local-browser.mjs:checks",
+      "name": "checks",
+      "type": "Const",
+      "filePath": "audits/midas-t09-clients-security-20261025/local-browser.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t09-clients-security-20261025/local-browser.mjs:errors",
+      "name": "errors",
+      "type": "Const",
+      "filePath": "audits/midas-t09-clients-security-20261025/local-browser.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t09-clients-security-20261025/local-browser.mjs:ready",
+      "name": "ready",
+      "type": "Const",
+      "filePath": "audits/midas-t09-clients-security-20261025/local-browser.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t09-clients-security-20261025/local-browser.mjs:i",
+      "name": "i",
+      "type": "Const",
+      "filePath": "audits/midas-t09-clients-security-20261025/local-browser.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t09-clients-security-20261025/local-browser.mjs:r",
+      "name": "r",
+      "type": "Const",
+      "filePath": "audits/midas-t09-clients-security-20261025/local-browser.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t09-clients-security-20261025/local-browser.mjs:callback",
+      "name": "callback",
+      "type": "Const",
+      "filePath": "audits/midas-t09-clients-security-20261025/local-browser.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t09-clients-security-20261025/local-browser.mjs:context",
+      "name": "context",
+      "type": "Const",
+      "filePath": "audits/midas-t09-clients-security-20261025/local-browser.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t09-clients-security-20261025/local-browser.mjs:page",
+      "name": "page",
+      "type": "Const",
+      "filePath": "audits/midas-t09-clients-security-20261025/local-browser.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t09-clients-security-20261025/local-browser.mjs:pageErrors",
+      "name": "pageErrors",
+      "type": "Const",
+      "filePath": "audits/midas-t09-clients-security-20261025/local-browser.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t09-clients-security-20261025/local-build.py:base",
+      "name": "base",
+      "type": "Variable",
+      "filePath": "audits/midas-t09-clients-security-20261025/local-build.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t09-clients-security-20261025/local-build.py:worktree",
+      "name": "worktree",
+      "type": "Variable",
+      "filePath": "audits/midas-t09-clients-security-20261025/local-build.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t09-clients-security-20261025/local-build.py:node",
+      "name": "node",
+      "type": "Variable",
+      "filePath": "audits/midas-t09-clients-security-20261025/local-build.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t09-clients-security-20261025/local-build.py:gate",
+      "name": "gate",
+      "type": "Variable",
+      "filePath": "audits/midas-t09-clients-security-20261025/local-build.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t09-clients-security-20261025/local-build.py:task",
+      "name": "task",
+      "type": "Variable",
+      "filePath": "audits/midas-t09-clients-security-20261025/local-build.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t09-clients-security-20261025/local-build.py:holder",
+      "name": "holder",
+      "type": "Variable",
+      "filePath": "audits/midas-t09-clients-security-20261025/local-build.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t09-clients-security-20261025/local-e2e.py:base",
+      "name": "base",
+      "type": "Variable",
+      "filePath": "audits/midas-t09-clients-security-20261025/local-e2e.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t09-clients-security-20261025/local-e2e.py:worktree",
+      "name": "worktree",
+      "type": "Variable",
+      "filePath": "audits/midas-t09-clients-security-20261025/local-e2e.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t09-clients-security-20261025/local-e2e.py:node",
+      "name": "node",
+      "type": "Variable",
+      "filePath": "audits/midas-t09-clients-security-20261025/local-e2e.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t09-clients-security-20261025/local-e2e.py:gate",
+      "name": "gate",
+      "type": "Variable",
+      "filePath": "audits/midas-t09-clients-security-20261025/local-e2e.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t09-clients-security-20261025/local-e2e.py:task",
+      "name": "task",
+      "type": "Variable",
+      "filePath": "audits/midas-t09-clients-security-20261025/local-e2e.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Variable:audits/midas-t09-clients-security-20261025/local-e2e.py:holder",
+      "name": "holder",
+      "type": "Variable",
+      "filePath": "audits/midas-t09-clients-security-20261025/local-e2e.py",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t09-clients-security-20261025/run-check.mjs:node",
+      "name": "node",
+      "type": "Const",
+      "filePath": "audits/midas-t09-clients-security-20261025/run-check.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t09-clients-security-20261025/run-check.mjs:dir",
+      "name": "dir",
+      "type": "Const",
+      "filePath": "audits/midas-t09-clients-security-20261025/run-check.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t09-clients-security-20261025/run-check.mjs:args",
+      "name": "args",
+      "type": "Const",
+      "filePath": "audits/midas-t09-clients-security-20261025/run-check.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t09-clients-security-20261025/run-check.mjs:name",
+      "name": "name",
+      "type": "Const",
+      "filePath": "audits/midas-t09-clients-security-20261025/run-check.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t09-clients-security-20261025/run-check.mjs:env",
+      "name": "env",
+      "type": "Const",
+      "filePath": "audits/midas-t09-clients-security-20261025/run-check.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t09-clients-security-20261025/run-check.mjs:env.HOME",
+      "name": "HOME",
+      "type": "Property",
+      "filePath": "audits/midas-t09-clients-security-20261025/run-check.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t09-clients-security-20261025/run-check.mjs:env.LANG",
+      "name": "LANG",
+      "type": "Property",
+      "filePath": "audits/midas-t09-clients-security-20261025/run-check.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t09-clients-security-20261025/run-check.mjs:env.LIVE_TRADING_ENABLED",
+      "name": "LIVE_TRADING_ENABLED",
+      "type": "Property",
+      "filePath": "audits/midas-t09-clients-security-20261025/run-check.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t09-clients-security-20261025/run-check.mjs:env.NEXT_TELEMETRY_DISABLED",
+      "name": "NEXT_TELEMETRY_DISABLED",
+      "type": "Property",
+      "filePath": "audits/midas-t09-clients-security-20261025/run-check.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t09-clients-security-20261025/run-check.mjs:env.NODE_ENV",
+      "name": "NODE_ENV",
+      "type": "Property",
+      "filePath": "audits/midas-t09-clients-security-20261025/run-check.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t09-clients-security-20261025/run-check.mjs:env.PATH",
+      "name": "PATH",
+      "type": "Property",
+      "filePath": "audits/midas-t09-clients-security-20261025/run-check.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t09-clients-security-20261025/run-check.mjs:env.TMPDIR",
+      "name": "TMPDIR",
+      "type": "Property",
+      "filePath": "audits/midas-t09-clients-security-20261025/run-check.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t09-clients-security-20261025/run-check.mjs:out",
+      "name": "out",
+      "type": "Const",
+      "filePath": "audits/midas-t09-clients-security-20261025/run-check.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t09-clients-security-20261025/run-check.mjs:start",
+      "name": "start",
+      "type": "Const",
+      "filePath": "audits/midas-t09-clients-security-20261025/run-check.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t09-clients-security-20261025/run-check.mjs:r",
+      "name": "r",
+      "type": "Const",
+      "filePath": "audits/midas-t09-clients-security-20261025/run-check.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:audits/midas-t09-clients-security-20261025/run-check.mjs:receipt",
+      "name": "receipt",
+      "type": "Const",
+      "filePath": "audits/midas-t09-clients-security-20261025/run-check.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t09-clients-security-20261025/run-check.mjs:receipt.command",
+      "name": "command",
+      "type": "Property",
+      "filePath": "audits/midas-t09-clients-security-20261025/run-check.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t09-clients-security-20261025/run-check.mjs:receipt.end",
+      "name": "end",
+      "type": "Property",
+      "filePath": "audits/midas-t09-clients-security-20261025/run-check.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t09-clients-security-20261025/run-check.mjs:receipt.environment",
+      "name": "environment",
+      "type": "Property",
+      "filePath": "audits/midas-t09-clients-security-20261025/run-check.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t09-clients-security-20261025/run-check.mjs:receipt.error",
+      "name": "error",
+      "type": "Property",
+      "filePath": "audits/midas-t09-clients-security-20261025/run-check.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t09-clients-security-20261025/run-check.mjs:receipt.exitCode",
+      "name": "exitCode",
+      "type": "Property",
+      "filePath": "audits/midas-t09-clients-security-20261025/run-check.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t09-clients-security-20261025/run-check.mjs:receipt.name",
+      "name": "name",
+      "type": "Property",
+      "filePath": "audits/midas-t09-clients-security-20261025/run-check.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t09-clients-security-20261025/run-check.mjs:receipt.signal",
+      "name": "signal",
+      "type": "Property",
+      "filePath": "audits/midas-t09-clients-security-20261025/run-check.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:audits/midas-t09-clients-security-20261025/run-check.mjs:receipt.start",
+      "name": "start",
+      "type": "Property",
+      "filePath": "audits/midas-t09-clients-security-20261025/run-check.mjs",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/api/account/delete/route.ts:POST",
+      "name": "POST",
+      "type": "Function",
+      "filePath": "src/app/api/account/delete/route.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/api/account/delete/route.ts:DELETE",
+      "name": "DELETE",
+      "type": "Function",
+      "filePath": "src/app/api/account/delete/route.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/api/cron/account-deletion/route.ts:run",
+      "name": "run",
+      "type": "Function",
+      "filePath": "src/app/api/cron/account-deletion/route.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/api/legal/my-data/route.ts:GET",
+      "name": "GET",
+      "type": "Function",
+      "filePath": "src/app/api/legal/my-data/route.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/api/legal/my-data/route.ts:GET.connexionsCourtiers@136:6",
+      "name": "connexionsCourtiers",
+      "type": "Property",
+      "filePath": "src/app/api/legal/my-data/route.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/api/legal/my-data/route.ts:GET.autorisationsTrading@137:6",
+      "name": "autorisationsTrading",
+      "type": "Property",
+      "filePath": "src/app/api/legal/my-data/route.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/app/api/notifications/preferences/route.ts:headers",
+      "name": "headers",
+      "type": "Const",
+      "filePath": "src/app/api/notifications/preferences/route.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/api/notifications/preferences/route.ts:GET",
+      "name": "GET",
+      "type": "Function",
+      "filePath": "src/app/api/notifications/preferences/route.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/api/notifications/preferences/route.ts:updateSchema",
+      "name": "updateSchema",
+      "type": "Function",
+      "filePath": "src/app/api/notifications/preferences/route.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/api/notifications/preferences/route.ts:PATCH",
+      "name": "PATCH",
+      "type": "Function",
+      "filePath": "src/app/api/notifications/preferences/route.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/app/api/notifications/route.ts:headers",
+      "name": "headers",
+      "type": "Const",
+      "filePath": "src/app/api/notifications/route.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/api/notifications/route.ts:GET",
+      "name": "GET",
+      "type": "Function",
+      "filePath": "src/app/api/notifications/route.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/api/notifications/route.ts:patchSchema",
+      "name": "patchSchema",
+      "type": "Function",
+      "filePath": "src/app/api/notifications/route.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/api/notifications/route.ts:PATCH",
+      "name": "PATCH",
+      "type": "Function",
+      "filePath": "src/app/api/notifications/route.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/api/stripe/checkout/route.ts:getAuthUser",
+      "name": "getAuthUser",
+      "type": "Function",
+      "filePath": "src/app/api/stripe/checkout/route.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/api/stripe/checkout/route.ts:getAuthUser.supabase@60:38",
+      "name": "supabase",
+      "type": "Property",
+      "filePath": "src/app/api/stripe/checkout/route.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/api/stripe/checkout/route.ts:getAuthUser.user@60:11",
+      "name": "user",
+      "type": "Property",
+      "filePath": "src/app/api/stripe/checkout/route.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/api/stripe/checkout/route.ts:POST",
+      "name": "POST",
+      "type": "Function",
+      "filePath": "src/app/api/stripe/checkout/route.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/app/api/stripe/portal/route.ts:headers",
+      "name": "headers",
+      "type": "Const",
+      "filePath": "src/app/api/stripe/portal/route.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/api/stripe/portal/route.ts:getAuthUser",
+      "name": "getAuthUser",
+      "type": "Function",
+      "filePath": "src/app/api/stripe/portal/route.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/api/stripe/portal/route.ts:getAuthUser.supabase@24:38",
+      "name": "supabase",
+      "type": "Property",
+      "filePath": "src/app/api/stripe/portal/route.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/app/api/stripe/portal/route.ts:getAuthUser.user@24:11",
+      "name": "user",
+      "type": "Property",
+      "filePath": "src/app/api/stripe/portal/route.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/app/api/stripe/portal/route.ts:POST",
+      "name": "POST",
+      "type": "Function",
+      "filePath": "src/app/api/stripe/portal/route.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/components/layout/NotificationBell.security.test.tsx:container",
+      "name": "container",
+      "type": "Const",
+      "filePath": "src/components/layout/NotificationBell.security.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/components/layout/NotificationBell.security.test.tsx:root",
+      "name": "root",
+      "type": "Const",
+      "filePath": "src/components/layout/NotificationBell.security.test.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/layout/NotificationBell.tsx:NotificationBell",
+      "name": "NotificationBell",
+      "type": "Function",
+      "filePath": "src/components/layout/NotificationBell.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/layout/NotificationBell.tsx:NotificationBell.fetchNotifs@36:2",
+      "name": "fetchNotifs",
+      "type": "Function",
+      "filePath": "src/components/layout/NotificationBell.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/layout/NotificationBell.tsx:NotificationBell.markAllRead@49:2",
+      "name": "markAllRead",
+      "type": "Function",
+      "filePath": "src/components/layout/NotificationBell.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/components/layout/NotificationBell.tsx:NotificationBell.markOneRead@71:2",
+      "name": "markOneRead",
+      "type": "Function",
+      "filePath": "src/components/layout/NotificationBell.tsx",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/lib/security/api-mutation-origin.test.ts:sessionCalls",
+      "name": "sessionCalls",
+      "type": "Const",
+      "filePath": "src/lib/security/api-mutation-origin.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/security/api-mutation-origin.test.ts:updateSession",
+      "name": "updateSession",
+      "type": "Function",
+      "filePath": "src/lib/security/api-mutation-origin.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/security/api-mutation-origin.test.ts:updateSession.supabaseResponse@5:27",
+      "name": "supabaseResponse",
+      "type": "Property",
+      "filePath": "src/lib/security/api-mutation-origin.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/security/api-mutation-origin.test.ts:updateSession.user@5:66",
+      "name": "user",
+      "type": "Property",
+      "filePath": "src/lib/security/api-mutation-origin.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/lib/security/api-mutation-origin.ts:PUBLIC_URL_VARIABLES",
+      "name": "PUBLIC_URL_VARIABLES",
+      "type": "Const",
+      "filePath": "src/lib/security/api-mutation-origin.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/security/api-mutation-origin.ts:isAllowedApiMutation",
+      "name": "isAllowedApiMutation",
+      "type": "Function",
+      "filePath": "src/lib/security/api-mutation-origin.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/security/checkout-customer-boundary.test.ts:checkout",
+      "name": "checkout",
+      "type": "Function",
+      "filePath": "src/lib/security/checkout-customer-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/security/checkout-customer-boundary.test.ts:checkout.checkout@4:31",
+      "name": "checkout",
+      "type": "Property",
+      "filePath": "src/lib/security/checkout-customer-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/security/checkout-customer-boundary.test.ts:checkout.customer@4:18",
+      "name": "customer",
+      "type": "Property",
+      "filePath": "src/lib/security/checkout-customer-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/security/checkout-customer-boundary.test.ts:checkout.userWrites@4:44",
+      "name": "userWrites",
+      "type": "Property",
+      "filePath": "src/lib/security/checkout-customer-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/security/checkout-customer-boundary.test.ts:checkout.writes@4:59",
+      "name": "writes",
+      "type": "Property",
+      "filePath": "src/lib/security/checkout-customer-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/security/checkout-customer-boundary.test.ts:checkout.midas@5:67",
+      "name": "midas",
+      "type": "Property",
+      "filePath": "src/lib/security/checkout-customer-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/security/checkout-customer-boundary.test.ts:checkout.public@5:49",
+      "name": "public",
+      "type": "Property",
+      "filePath": "src/lib/security/checkout-customer-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/security/checkout-customer-boundary.test.ts:checkout.builder@6:2",
+      "name": "builder",
+      "type": "Function",
+      "filePath": "src/lib/security/checkout-customer-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/security/checkout-customer-boundary.test.ts:checkout.builder@6:18.resolve@8:4",
+      "name": "resolve",
+      "type": "Function",
+      "filePath": "src/lib/security/checkout-customer-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:src/lib/security/checkout-customer-boundary.test.ts:checkout.builder@6:18.eq@18:40#2",
+      "name": "eq",
+      "type": "Method",
+      "filePath": "src/lib/security/checkout-customer-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:src/lib/security/checkout-customer-boundary.test.ts:checkout.builder@6:18.select@18:16#0",
+      "name": "select",
+      "type": "Method",
+      "filePath": "src/lib/security/checkout-customer-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:src/lib/security/checkout-customer-boundary.test.ts:checkout.builder@6:18.is@19:6#2",
+      "name": "is",
+      "type": "Method",
+      "filePath": "src/lib/security/checkout-customer-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:src/lib/security/checkout-customer-boundary.test.ts:checkout.builder@6:18.update@20:6#1",
+      "name": "update",
+      "type": "Method",
+      "filePath": "src/lib/security/checkout-customer-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/security/checkout-customer-boundary.test.ts:checkout.builder@6:18.maybeSingle@20:89",
+      "name": "maybeSingle",
+      "type": "Property",
+      "filePath": "src/lib/security/checkout-customer-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/security/checkout-customer-boundary.test.ts:checkout.builder@6:18.single@20:73",
+      "name": "single",
+      "type": "Property",
+      "filePath": "src/lib/security/checkout-customer-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:src/lib/security/checkout-customer-boundary.test.ts:checkout.builder@6:18.then@21:6#1",
+      "name": "then",
+      "type": "Method",
+      "filePath": "src/lib/security/checkout-customer-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/security/checkout-customer-boundary.test.ts:checkout.from@24:66",
+      "name": "from",
+      "type": "Function",
+      "filePath": "src/lib/security/checkout-customer-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/security/checkout-customer-boundary.test.ts:checkout.rpc@24:18",
+      "name": "rpc",
+      "type": "Function",
+      "filePath": "src/lib/security/checkout-customer-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/security/checkout-customer-boundary.test.ts:checkout.schema@24:101",
+      "name": "schema",
+      "type": "Function",
+      "filePath": "src/lib/security/checkout-customer-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/security/checkout-customer-boundary.test.ts:checkout.schema@24:109.from@24:126",
+      "name": "from",
+      "type": "Function",
+      "filePath": "src/lib/security/checkout-customer-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/security/checkout-customer-boundary.test.ts:checkout.cookies@26:63",
+      "name": "cookies",
+      "type": "Function",
+      "filePath": "src/lib/security/checkout-customer-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/security/checkout-customer-boundary.test.ts:checkout.cookies@26:71.get@26:96",
+      "name": "get",
+      "type": "Function",
+      "filePath": "src/lib/security/checkout-customer-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/security/checkout-customer-boundary.test.ts:checkout.cookies@26:71.getAll@26:82",
+      "name": "getAll",
+      "type": "Function",
+      "filePath": "src/lib/security/checkout-customer-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/security/checkout-customer-boundary.test.ts:checkout.createReadOnlyServerClient@27:37",
+      "name": "createReadOnlyServerClient",
+      "type": "Function",
+      "filePath": "src/lib/security/checkout-customer-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/security/checkout-customer-boundary.test.ts:checkout.createReadOnlyServerClient@27:64.from@27:170",
+      "name": "from",
+      "type": "Function",
+      "filePath": "src/lib/security/checkout-customer-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/security/checkout-customer-boundary.test.ts:checkout.createReadOnlyServerClient@27:64.getUser@27:76",
+      "name": "getUser",
+      "type": "Function",
+      "filePath": "src/lib/security/checkout-customer-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/security/checkout-customer-boundary.test.ts:checkout.getAdminSupabase@28:28",
+      "name": "getAdminSupabase",
+      "type": "Function",
+      "filePath": "src/lib/security/checkout-customer-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/security/checkout-customer-boundary.test.ts:create",
+      "name": "create",
+      "type": "Function",
+      "filePath": "src/lib/security/checkout-customer-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/security/checkout-customer-boundary.test.ts:checkout",
+      "name": "checkout",
+      "type": "Property",
+      "filePath": "src/lib/security/checkout-customer-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/security/checkout-customer-boundary.test.ts:create.id@30:79",
+      "name": "id",
+      "type": "Property",
+      "filePath": "src/lib/security/checkout-customer-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/security/checkout-customer-boundary.test.ts:create.url@30:273",
+      "name": "url",
+      "type": "Property",
+      "filePath": "src/lib/security/checkout-customer-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/security/checkout-customer-boundary.test.ts:customers",
+      "name": "customers",
+      "type": "Property",
+      "filePath": "src/lib/security/checkout-customer-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/security/checkout-customer-boundary.test.ts:checkout.run@32:22",
+      "name": "run",
+      "type": "Function",
+      "filePath": "src/lib/security/checkout-customer-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/security/checkout-customer-boundary.test.ts:checkout.calls@32:10",
+      "name": "calls",
+      "type": "Property",
+      "filePath": "src/lib/security/checkout-customer-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/security/checkout-customer-boundary.test.ts:checkout.state@32:16",
+      "name": "state",
+      "type": "Property",
+      "filePath": "src/lib/security/checkout-customer-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/lib/security/client-mutations.test.ts:secret",
+      "name": "secret",
+      "type": "Const",
+      "filePath": "src/lib/security/client-mutations.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/lib/security/client-mutations.test.ts:userA",
+      "name": "userA",
+      "type": "Const",
+      "filePath": "src/lib/security/client-mutations.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Const:src/lib/security/client-mutations.test.ts:notificationId",
+      "name": "notificationId",
+      "type": "Const",
+      "filePath": "src/lib/security/client-mutations.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/security/client-mutations.test.ts:Call.filters",
+      "name": "filters",
+      "type": "Property",
+      "filePath": "src/lib/security/client-mutations.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/security/client-mutations.test.ts:Call.mutation",
+      "name": "mutation",
+      "type": "Property",
+      "filePath": "src/lib/security/client-mutations.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/security/client-mutations.test.ts:Call.table",
+      "name": "table",
+      "type": "Property",
+      "filePath": "src/lib/security/client-mutations.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "TypeAlias:src/lib/security/client-mutations.test.ts:Call",
+      "name": "Call",
+      "type": "TypeAlias",
+      "filePath": "src/lib/security/client-mutations.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/security/client-mutations.test.ts:harness",
+      "name": "harness",
+      "type": "Function",
+      "filePath": "src/lib/security/client-mutations.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/security/client-mutations.test.ts:harness.from@10:2",
+      "name": "from",
+      "type": "Function",
+      "filePath": "src/lib/security/client-mutations.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/security/client-mutations.test.ts:harness.from@10:15.filters@11:32",
+      "name": "filters",
+      "type": "Property",
+      "filePath": "src/lib/security/client-mutations.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/security/client-mutations.test.ts:harness.from@10:15.table@11:25",
+      "name": "table",
+      "type": "Property",
+      "filePath": "src/lib/security/client-mutations.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/security/client-mutations.test.ts:harness.from@10:15.result@12:4",
+      "name": "result",
+      "type": "Function",
+      "filePath": "src/lib/security/client-mutations.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:src/lib/security/client-mutations.test.ts:harness.from@10:15.eq@20:30#2",
+      "name": "eq",
+      "type": "Method",
+      "filePath": "src/lib/security/client-mutations.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:src/lib/security/client-mutations.test.ts:harness.from@10:15.select@20:6#0",
+      "name": "select",
+      "type": "Method",
+      "filePath": "src/lib/security/client-mutations.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:src/lib/security/client-mutations.test.ts:harness.from@10:15.in@21:6#2",
+      "name": "in",
+      "type": "Method",
+      "filePath": "src/lib/security/client-mutations.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:src/lib/security/client-mutations.test.ts:harness.from@10:15.limit@21:97#0",
+      "name": "limit",
+      "type": "Method",
+      "filePath": "src/lib/security/client-mutations.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:src/lib/security/client-mutations.test.ts:harness.from@10:15.order@21:74#0",
+      "name": "order",
+      "type": "Method",
+      "filePath": "src/lib/security/client-mutations.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:src/lib/security/client-mutations.test.ts:harness.from@10:15.update@22:6#1",
+      "name": "update",
+      "type": "Method",
+      "filePath": "src/lib/security/client-mutations.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:src/lib/security/client-mutations.test.ts:harness.from@10:15.insert@23:6#1",
+      "name": "insert",
+      "type": "Method",
+      "filePath": "src/lib/security/client-mutations.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:src/lib/security/client-mutations.test.ts:harness.from@10:15.upsert@24:6#1",
+      "name": "upsert",
+      "type": "Method",
+      "filePath": "src/lib/security/client-mutations.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/security/client-mutations.test.ts:harness.from@10:15.maybeSingle@25:22",
+      "name": "maybeSingle",
+      "type": "Property",
+      "filePath": "src/lib/security/client-mutations.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/security/client-mutations.test.ts:harness.from@10:15.single@25:6",
+      "name": "single",
+      "type": "Property",
+      "filePath": "src/lib/security/client-mutations.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:src/lib/security/client-mutations.test.ts:harness.from@10:15.then@26:6#2",
+      "name": "then",
+      "type": "Method",
+      "filePath": "src/lib/security/client-mutations.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/security/client-mutations.test.ts:harness.getUser@29:59",
+      "name": "getUser",
+      "type": "Function",
+      "filePath": "src/lib/security/client-mutations.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/security/client-mutations.test.ts:harness.schema@29:25",
+      "name": "schema",
+      "type": "Function",
+      "filePath": "src/lib/security/client-mutations.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/security/client-mutations.test.ts:harness.auth@29:51",
+      "name": "auth",
+      "type": "Property",
+      "filePath": "src/lib/security/client-mutations.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/security/client-mutations.test.ts:harness.from@29:19",
+      "name": "from",
+      "type": "Property",
+      "filePath": "src/lib/security/client-mutations.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/security/client-mutations.test.ts:harness.cookies@33:22",
+      "name": "cookies",
+      "type": "Function",
+      "filePath": "src/lib/security/client-mutations.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/security/client-mutations.test.ts:harness.cookies@33:31.getAll@33:46",
+      "name": "getAll",
+      "type": "Function",
+      "filePath": "src/lib/security/client-mutations.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/security/client-mutations.test.ts:harness.createReadOnlyServerClient@34:39",
+      "name": "createReadOnlyServerClient",
+      "type": "Function",
+      "filePath": "src/lib/security/client-mutations.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/security/client-mutations.test.ts:harness.createClient@35:31",
+      "name": "createClient",
+      "type": "Function",
+      "filePath": "src/lib/security/client-mutations.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/security/client-mutations.test.ts:create",
+      "name": "create",
+      "type": "Function",
+      "filePath": "src/lib/security/client-mutations.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/security/client-mutations.test.ts:billingPortal",
+      "name": "billingPortal",
+      "type": "Property",
+      "filePath": "src/lib/security/client-mutations.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/security/client-mutations.test.ts:create.url@38:15",
+      "name": "url",
+      "type": "Property",
+      "filePath": "src/lib/security/client-mutations.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/security/client-mutations.test.ts:harness.calls@41:17",
+      "name": "calls",
+      "type": "Property",
+      "filePath": "src/lib/security/client-mutations.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/security/client-mutations.test.ts:harness.load@41:11",
+      "name": "load",
+      "type": "Property",
+      "filePath": "src/lib/security/client-mutations.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/security/client-mutations.test.ts:harness.stripeCalls@41:24",
+      "name": "stripeCalls",
+      "type": "Property",
+      "filePath": "src/lib/security/client-mutations.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/security/client-mutations.test.ts:request",
+      "name": "request",
+      "type": "Function",
+      "filePath": "src/lib/security/client-mutations.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/security/current-data-export.test.ts:fn@4:99.from@6:1",
+      "name": "from",
+      "type": "Function",
+      "filePath": "src/lib/security/current-data-export.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/security/current-data-export.test.ts:fn@4:99.from@6:12.table@7:60",
+      "name": "table",
+      "type": "Property",
+      "filePath": "src/lib/security/current-data-export.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/security/current-data-export.test.ts:fn@4:99.from@6:12.result@8:2",
+      "name": "result",
+      "type": "Function",
+      "filePath": "src/lib/security/current-data-export.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:src/lib/security/current-data-export.test.ts:fn@4:99.from@6:12.eq@15:54#2",
+      "name": "eq",
+      "type": "Method",
+      "filePath": "src/lib/security/current-data-export.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:src/lib/security/current-data-export.test.ts:fn@4:99.from@6:12.select@15:11#1",
+      "name": "select",
+      "type": "Method",
+      "filePath": "src/lib/security/current-data-export.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:src/lib/security/current-data-export.test.ts:fn@4:99.from@6:12.then@15:121#1",
+      "name": "then",
+      "type": "Method",
+      "filePath": "src/lib/security/current-data-export.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/security/current-data-export.test.ts:fn@4:99.from@6:12.maybeSingle@15:102",
+      "name": "maybeSingle",
+      "type": "Property",
+      "filePath": "src/lib/security/current-data-export.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/security/current-data-export.test.ts:fn@4:99.createClient@17:107.getUser@17:124",
+      "name": "getUser",
+      "type": "Function",
+      "filePath": "src/lib/security/current-data-export.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/security/current-data-export.test.ts:fn@4:99.createClient@17:94",
+      "name": "createClient",
+      "type": "Function",
+      "filePath": "src/lib/security/current-data-export.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/security/current-data-export.test.ts:fn@4:99.getLegalServiceClient@17:210",
+      "name": "getLegalServiceClient",
+      "type": "Function",
+      "filePath": "src/lib/security/current-data-export.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/security/deletion-race.test.ts:fn@4:80.id@6:21",
+      "name": "id",
+      "type": "Property",
+      "filePath": "src/lib/security/deletion-race.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/security/deletion-race.test.ts:fn@4:80.scheduled_for@6:74",
+      "name": "scheduled_for",
+      "type": "Property",
+      "filePath": "src/lib/security/deletion-race.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/security/deletion-race.test.ts:fn@4:80.user_id@6:46",
+      "name": "user_id",
+      "type": "Property",
+      "filePath": "src/lib/security/deletion-race.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/security/deletion-race.test.ts:fn@4:80.from@8:2",
+      "name": "from",
+      "type": "Function",
+      "filePath": "src/lib/security/deletion-race.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:src/lib/security/deletion-race.test.ts:fn@4:80.from@8:15.select@11:6#0",
+      "name": "select",
+      "type": "Method",
+      "filePath": "src/lib/security/deletion-race.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:src/lib/security/deletion-race.test.ts:fn@4:80.from@8:15.update@11:30#0",
+      "name": "update",
+      "type": "Method",
+      "filePath": "src/lib/security/deletion-race.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:src/lib/security/deletion-race.test.ts:fn@4:80.from@8:15.eq@12:6#2",
+      "name": "eq",
+      "type": "Method",
+      "filePath": "src/lib/security/deletion-race.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:src/lib/security/deletion-race.test.ts:fn@4:80.from@8:15.lte@12:63#0",
+      "name": "lte",
+      "type": "Method",
+      "filePath": "src/lib/security/deletion-race.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/security/deletion-race.test.ts:fn@4:80.from@8:15.limit@13:6",
+      "name": "limit",
+      "type": "Function",
+      "filePath": "src/lib/security/deletion-race.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/security/deletion-race.test.ts:fn@4:80.from@8:15.maybeSingle@14:6",
+      "name": "maybeSingle",
+      "type": "Function",
+      "filePath": "src/lib/security/deletion-race.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/security/deletion-race.test.ts:fn@4:80.from@8:15.maybeSingle@14:19.data@16:17",
+      "name": "data",
+      "type": "Property",
+      "filePath": "src/lib/security/deletion-race.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/security/deletion-race.test.ts:fn@4:80.from@8:15.maybeSingle@14:19.error@16:113",
+      "name": "error",
+      "type": "Property",
+      "filePath": "src/lib/security/deletion-race.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Method:src/lib/security/deletion-race.test.ts:fn@4:80.from@8:15.then@18:6#1",
+      "name": "then",
+      "type": "Method",
+      "filePath": "src/lib/security/deletion-race.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/security/deletion-race.test.ts:fn@4:80.assertCronAuth@22:25",
+      "name": "assertCronAuth",
+      "type": "Function",
+      "filePath": "src/lib/security/deletion-race.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/security/deletion-race.test.ts:fn@4:80.getLegalServiceClient@23:24",
+      "name": "getLegalServiceClient",
+      "type": "Function",
+      "filePath": "src/lib/security/deletion-race.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/security/deletion-race.test.ts:fn@4:80.createServiceClient@24:31",
+      "name": "createServiceClient",
+      "type": "Function",
+      "filePath": "src/lib/security/deletion-race.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/security/deletion-race.test.ts:fn@4:80.createServiceClient@24:52.deleteUser@24:78",
+      "name": "deleteUser",
+      "type": "Function",
+      "filePath": "src/lib/security/deletion-race.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/security/deletion-race.test.ts:fn@4:80.createServiceClient@24:52.deleteUser@24:90.error@25:28",
+      "name": "error",
+      "type": "Property",
+      "filePath": "src/lib/security/deletion-race.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/security/deletion-race.test.ts:fn@32:91.createClient@35:31",
+      "name": "createClient",
+      "type": "Function",
+      "filePath": "src/lib/security/deletion-race.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/security/deletion-race.test.ts:fn@32:91.createClient@35:45.getUser@35:68",
+      "name": "getUser",
+      "type": "Function",
+      "filePath": "src/lib/security/deletion-race.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/security/deletion-race.test.ts:fn@32:91.getLegalServiceClient@36:24",
+      "name": "getLegalServiceClient",
+      "type": "Function",
+      "filePath": "src/lib/security/deletion-race.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/security/deletion-race.test.ts:fn@32:91.getLegalServiceClient@36:47.rpc@36:56",
+      "name": "rpc",
+      "type": "Function",
+      "filePath": "src/lib/security/deletion-race.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/security/deletion-race.test.ts:fn@32:91.getLegalServiceClient@36:47.rpc@36:61.data@38:15",
+      "name": "data",
+      "type": "Property",
+      "filePath": "src/lib/security/deletion-race.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/security/deletion-race.test.ts:fn@32:91.getLegalServiceClient@36:47.rpc@36:61.error@38:27",
+      "name": "error",
+      "type": "Property",
+      "filePath": "src/lib/security/deletion-race.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/security/identity-routes.test.ts:getLegalServiceClient",
+      "name": "getLegalServiceClient",
+      "type": "Function",
+      "filePath": "src/lib/security/identity-routes.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/security/identity-routes.test.ts:getLegalServiceClient.rpc@42:64",
+      "name": "rpc",
+      "type": "Function",
+      "filePath": "src/lib/security/identity-routes.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/security/identity-routes.test.ts:getLegalServiceClient.from@42:58",
+      "name": "from",
+      "type": "Property",
+      "filePath": "src/lib/security/identity-routes.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/security/identity-routes.test.ts:getLegalServiceClient.rpc@42:69.data@46:13",
+      "name": "data",
+      "type": "Property",
+      "filePath": "src/lib/security/identity-routes.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/security/identity-routes.test.ts:getLegalServiceClient.rpc@42:69.error@46:71",
+      "name": "error",
+      "type": "Property",
+      "filePath": "src/lib/security/identity-routes.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/security/rate-response-boundary.test.ts:fn@4:88.eval@5:67",
+      "name": "eval",
+      "type": "Function",
+      "filePath": "src/lib/security/rate-response-boundary.test.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/stripe/checkout-customer.ts:Profile.email",
+      "name": "email",
+      "type": "Property",
+      "filePath": "src/lib/stripe/checkout-customer.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/stripe/checkout-customer.ts:Profile.id",
+      "name": "id",
+      "type": "Property",
+      "filePath": "src/lib/stripe/checkout-customer.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/stripe/checkout-customer.ts:Profile.stripe_customer_id",
+      "name": "stripe_customer_id",
+      "type": "Property",
+      "filePath": "src/lib/stripe/checkout-customer.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "TypeAlias:src/lib/stripe/checkout-customer.ts:Profile",
+      "name": "Profile",
+      "type": "TypeAlias",
+      "filePath": "src/lib/stripe/checkout-customer.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/stripe/checkout-customer.ts:ensureCheckoutCustomer",
+      "name": "ensureCheckoutCustomer",
+      "type": "Function",
+      "filePath": "src/lib/stripe/checkout-customer.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/stripe/checkout-customer.ts:ensureCheckoutCustomer.midas@14:40",
+      "name": "midas",
+      "type": "Property",
+      "filePath": "src/lib/stripe/checkout-customer.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Property:src/lib/stripe/checkout-customer.ts:ensureCheckoutCustomer.public@14:4",
+      "name": "public",
+      "type": "Property",
+      "filePath": "src/lib/stripe/checkout-customer.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/utils/rate-limiter.ts:applyLimit",
+      "name": "applyLimit",
+      "type": "Function",
+      "filePath": "src/lib/utils/rate-limiter.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/lib/utils/rate-limiter.ts:rateLimitHeaders",
+      "name": "rateLimitHeaders",
+      "type": "Function",
+      "filePath": "src/lib/utils/rate-limiter.ts",
+      "change_type": "touched"
+    },
+    {
+      "id": "Function:src/middleware.ts:middleware",
+      "name": "middleware",
+      "type": "Function",
+      "filePath": "src/middleware.ts",
+      "change_type": "touched"
+    }
+  ],
+  "affected_processes": [
+    {
+      "id": "proc_20_post",
+      "name": "POST → WindowSeconds",
+      "process_type": "cross_community",
+      "step_count": 5,
+      "changed_steps": [
+        {
+          "symbol": "applyLimit",
+          "step": 4
+        }
+      ]
+    },
+    {
+      "id": "proc_37_post",
+      "name": "POST → From",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "from",
+          "step": 4
+        }
+      ]
+    },
+    {
+      "id": "proc_38_post",
+      "name": "POST → From",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "from",
+          "step": 4
+        }
+      ]
+    },
+    {
+      "id": "proc_39_post",
+      "name": "POST → From",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "from",
+          "step": 4
+        }
+      ]
+    },
+    {
+      "id": "proc_85_post",
+      "name": "POST → ServiceRpc",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "POST",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_86_post",
+      "name": "POST → UserRpc",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "POST",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_87_post",
+      "name": "POST → Rpc",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "POST",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_113_post",
+      "name": "POST → WindowSeconds",
+      "process_type": "intra_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "applyLimit",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_126_post",
+      "name": "POST → From",
+      "process_type": "intra_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "from",
+          "step": 4
+        }
+      ]
+    },
+    {
+      "id": "proc_127_post",
+      "name": "POST → From",
+      "process_type": "intra_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "from",
+          "step": 4
+        }
+      ]
+    },
+    {
+      "id": "proc_128_post",
+      "name": "POST → From",
+      "process_type": "intra_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "from",
+          "step": 4
+        }
+      ]
+    },
+    {
+      "id": "proc_157_post",
+      "name": "POST → WindowSeconds",
+      "process_type": "intra_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "applyLimit",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_164_post",
+      "name": "POST → From",
+      "process_type": "intra_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "from",
+          "step": 4
+        }
+      ]
+    },
+    {
+      "id": "proc_165_post",
+      "name": "POST → From",
+      "process_type": "intra_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "from",
+          "step": 4
+        }
+      ]
+    },
+    {
+      "id": "proc_166_post",
+      "name": "POST → From",
+      "process_type": "intra_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "from",
+          "step": 4
+        }
+      ]
+    },
+    {
+      "id": "proc_181_post",
+      "name": "POST → WindowSeconds",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "applyLimit",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_188_get",
+      "name": "GET → From",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "from",
+          "step": 4
+        }
+      ]
+    },
+    {
+      "id": "proc_189_get",
+      "name": "GET → From",
+      "process_type": "intra_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "from",
+          "step": 4
+        }
+      ]
+    },
+    {
+      "id": "proc_190_get",
+      "name": "GET → From",
+      "process_type": "intra_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "from",
+          "step": 4
+        }
+      ]
+    },
+    {
+      "id": "proc_203_post",
+      "name": "POST → WindowSeconds",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "applyLimit",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_208_get",
+      "name": "GET → From",
+      "process_type": "intra_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "from",
+          "step": 4
+        }
+      ]
+    },
+    {
+      "id": "proc_209_post",
+      "name": "POST → From",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "from",
+          "step": 4
+        }
+      ]
+    },
+    {
+      "id": "proc_210_post",
+      "name": "POST → From",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "from",
+          "step": 4
+        }
+      ]
+    },
+    {
+      "id": "proc_219_patch",
+      "name": "PATCH → WindowSeconds",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "applyLimit",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_224_post",
+      "name": "POST → From",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "from",
+          "step": 4
+        }
+      ]
+    },
+    {
+      "id": "proc_225_post",
+      "name": "POST → From",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "from",
+          "step": 4
+        }
+      ]
+    },
+    {
+      "id": "proc_226_post",
+      "name": "POST → From",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "from",
+          "step": 4
+        }
+      ]
+    },
+    {
+      "id": "proc_232_post",
+      "name": "POST → WindowSeconds",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "applyLimit",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_237_post",
+      "name": "POST → From",
+      "process_type": "cross_community",
+      "step_count": 4,
+      "changed_steps": [
+        {
+          "symbol": "from",
+          "step": 4
+        }
+      ]
+    },
+    {
+      "id": "proc_238_get",
+      "name": "GET → From",
+      "process_type": "intra_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "from",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_239_get",
+      "name": "GET → From",
+      "process_type": "intra_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "from",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_249_get",
+      "name": "GET → From",
+      "process_type": "intra_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "from",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_250_patch",
+      "name": "PATCH → From",
+      "process_type": "intra_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "from",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_251_patch",
+      "name": "PATCH → From",
+      "process_type": "intra_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "from",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_260_patch",
+      "name": "PATCH → From",
+      "process_type": "intra_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "from",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_261_post",
+      "name": "POST → From",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "from",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_262_post",
+      "name": "POST → From",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "from",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_267_post",
+      "name": "POST → From",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "from",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_268_post",
+      "name": "POST → From",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "from",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_269_post",
+      "name": "POST → From",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "from",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_274_post",
+      "name": "POST → From",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "from",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_275_get",
+      "name": "GET → From",
+      "process_type": "intra_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "from",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_276_get",
+      "name": "GET → From",
+      "process_type": "intra_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "from",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_281_get",
+      "name": "GET → From",
+      "process_type": "intra_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "from",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_282_get",
+      "name": "GET → From",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "from",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_283_post",
+      "name": "POST → From",
+      "process_type": "intra_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "from",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_288_get",
+      "name": "GET → From",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "from",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_289_post",
+      "name": "POST → From",
+      "process_type": "intra_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "from",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_290_post",
+      "name": "POST → From",
+      "process_type": "intra_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "from",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_294_post",
+      "name": "POST → From",
+      "process_type": "intra_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "from",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_295_post",
+      "name": "POST → From",
+      "process_type": "intra_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "from",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_296_get",
+      "name": "GET → From",
+      "process_type": "intra_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "from",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_300_post",
+      "name": "POST → From",
+      "process_type": "intra_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "from",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_301_get",
+      "name": "GET → From",
+      "process_type": "intra_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "from",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_305_get",
+      "name": "GET → From",
+      "process_type": "intra_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "from",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_306_handlecheckoutcomple",
+      "name": "HandleCheckoutCompletedFulfillment → From",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "from",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_310_handlecheckoutcomple",
+      "name": "HandleCheckoutCompletedFulfillment → From",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "from",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_311_get",
+      "name": "GET → From",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "from",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_315_get",
+      "name": "GET → From",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "from",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_316_handlecheckoutcomple",
+      "name": "HandleCheckoutCompleted → From",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "from",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_320_handlecheckoutcomple",
+      "name": "HandleCheckoutCompleted → From",
+      "process_type": "cross_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "from",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_324_get",
+      "name": "GET → From",
+      "process_type": "intra_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "from",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_328_get",
+      "name": "GET → From",
+      "process_type": "intra_community",
+      "step_count": 3,
+      "changed_steps": [
+        {
+          "symbol": "from",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "proc_391_get",
+      "name": "GET → Getter",
+      "process_type": "cross_community",
+      "step_count": 6,
+      "changed_steps": [
+        {
+          "symbol": "GET",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_392_get",
+      "name": "GET → GetSupabaseStorageKey",
+      "process_type": "cross_community",
+      "step_count": 6,
+      "changed_steps": [
+        {
+          "symbol": "GET",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_393_patch",
+      "name": "PATCH → Getter",
+      "process_type": "cross_community",
+      "step_count": 6,
+      "changed_steps": [
+        {
+          "symbol": "PATCH",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_394_patch",
+      "name": "PATCH → GetSupabaseStorageKey",
+      "process_type": "cross_community",
+      "step_count": 6,
+      "changed_steps": [
+        {
+          "symbol": "PATCH",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_415_post",
+      "name": "POST → Getter",
+      "process_type": "cross_community",
+      "step_count": 6,
+      "changed_steps": [
+        {
+          "symbol": "POST",
+          "step": 1
+        },
+        {
+          "symbol": "getAuthUser",
+          "step": 2
+        }
+      ]
+    },
+    {
+      "id": "proc_416_post",
+      "name": "POST → GetSupabaseStorageKey",
+      "process_type": "cross_community",
+      "step_count": 6,
+      "changed_steps": [
+        {
+          "symbol": "POST",
+          "step": 1
+        },
+        {
+          "symbol": "getAuthUser",
+          "step": 2
+        }
+      ]
+    },
+    {
+      "id": "proc_417_post",
+      "name": "POST → Getter",
+      "process_type": "cross_community",
+      "step_count": 6,
+      "changed_steps": [
+        {
+          "symbol": "POST",
+          "step": 1
+        },
+        {
+          "symbol": "getAuthUser",
+          "step": 2
+        }
+      ]
+    },
+    {
+      "id": "proc_418_post",
+      "name": "POST → GetSupabaseStorageKey",
+      "process_type": "cross_community",
+      "step_count": 6,
+      "changed_steps": [
+        {
+          "symbol": "POST",
+          "step": 1
+        },
+        {
+          "symbol": "getAuthUser",
+          "step": 2
+        }
+      ]
+    },
+    {
+      "id": "proc_451_delete",
+      "name": "DELETE → Getter",
+      "process_type": "cross_community",
+      "step_count": 5,
+      "changed_steps": [
+        {
+          "symbol": "DELETE",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_452_delete",
+      "name": "DELETE → GetSupabaseStorageKey",
+      "process_type": "cross_community",
+      "step_count": 5,
+      "changed_steps": [
+        {
+          "symbol": "DELETE",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_453_post",
+      "name": "POST → Getter",
+      "process_type": "cross_community",
+      "step_count": 5,
+      "changed_steps": [
+        {
+          "symbol": "POST",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_454_post",
+      "name": "POST → GetSupabaseStorageKey",
+      "process_type": "cross_community",
+      "step_count": 5,
+      "changed_steps": [
+        {
+          "symbol": "POST",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_527_get",
+      "name": "GET → Getter",
+      "process_type": "cross_community",
+      "step_count": 5,
+      "changed_steps": [
+        {
+          "symbol": "GET",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_528_get",
+      "name": "GET → GetSupabaseStorageKey",
+      "process_type": "cross_community",
+      "step_count": 5,
+      "changed_steps": [
+        {
+          "symbol": "GET",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_537_get",
+      "name": "GET → Getter",
+      "process_type": "cross_community",
+      "step_count": 5,
+      "changed_steps": [
+        {
+          "symbol": "GET",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_538_get",
+      "name": "GET → GetSupabaseStorageKey",
+      "process_type": "cross_community",
+      "step_count": 5,
+      "changed_steps": [
+        {
+          "symbol": "GET",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_539_patch",
+      "name": "PATCH → Getter",
+      "process_type": "cross_community",
+      "step_count": 5,
+      "changed_steps": [
+        {
+          "symbol": "PATCH",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "proc_540_patch",
+      "name": "PATCH → GetSupabaseStorageKey",
+      "process_type": "cross_community",
+      "step_count": 5,
+      "changed_steps": [
+        {
+          "symbol": "PATCH",
+          "step": 1
+        }
+      ]
+    }
+  ]
+}

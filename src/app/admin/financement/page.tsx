@@ -97,6 +97,7 @@ export default function AdminFinancementPage() {
         <div className="flex items-center gap-3">
           <button
             onClick={fetchData}
+            aria-label="Actualiser"
             className="p-2 rounded-lg border border-white/10 hover:border-[#FFD700]/30 text-white/40 hover:text-[#FFD700] transition-colors"
           >
             <RefreshCw className="w-4 h-4" />

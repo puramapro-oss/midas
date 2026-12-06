@@ -1,0 +1,204 @@
+{
+  "at": "2026-10-13T20:22:53.982184+00:00",
+  "sha": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+  "id": "T8-998-AUTH-01",
+  "severity": "P1_LOCAL_ACCEPTANCE_BLOCKER",
+  "owner": "T1 triage with T2 Auth and T3 paper; no T8 product edit",
+  "initialEvidence": "extension-initial-report.json#independentT8/iPhone 14",
+  "observed": [
+    "Real open HTTP201 committed and receipt withheld",
+    "UI unknown state before access expiry",
+    "Old access token probe returns401",
+    "Browser has no parsable Auth cookie after wait until exp+32s",
+    "Screenshot displays Session expired",
+    "Next emits twice refresh_token_already_used",
+    "Five later close tests fail because their signed-in precondition is lost"
+  ],
+  "expected": "Automatic refresh and same-intent recovery, or explicit product-supported recovery with no lost/duplicate economic operation",
+  "boundary": "Local GoTrue120s JWT and refresh reuse interval0; not production/provider proof. Root cause not inferred from error alone. Chrome same test passes.",
+  "initialSourceSha256": "de6b021ef9bf6fb9394e6381fbcb90cc534aa3bce9b49fb89f7e7444ed4e2403",
+  "diagnosticRetest": "WebKit only; safe auth status/path/time and failure state; explicit UI login after failure isolates later close assertions; no retry until green",
+  "status": "REPRODUCED_2_OF_2_WEBKIT_LOCAL_RUNS",
+  "diagnosticEvidence": "extension-diagnostic-report.json#independentT8/iPhone 14",
+  "diagnosticBuildId": "b9tjmeGBoJtm5qabzgEw2",
+  "diagnosticBrowserState": {
+    "path": "/dashboard/paper",
+    "authCookieCount": 0,
+    "expiredMessage": 1,
+    "visibility": "visible"
+  },
+  "diagnosticAuthTimeline": [
+    {
+      "at": "2026-10-13T20:22:09.472Z",
+      "path": "/auth/v1/token",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "at": "2026-10-13T20:22:13.748Z",
+      "path": "/auth/v1/logout",
+      "method": "POST",
+      "status": 204
+    },
+    {
+      "at": "2026-10-13T20:22:14.824Z",
+      "path": "/auth/v1/token",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "at": "2026-10-13T20:22:19.227Z",
+      "path": "/auth/v1/logout",
+      "method": "POST",
+      "status": 204
+    },
+    {
+      "at": "2026-10-13T20:22:20.375Z",
+      "path": "/auth/v1/token",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "at": "2026-10-13T20:22:20.589Z",
+      "path": "/auth/v1/token",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "at": "2026-10-13T20:22:20.893Z",
+      "path": "/auth/v1/logout",
+      "method": "POST",
+      "status": 204
+    },
+    {
+      "at": "2026-10-13T20:22:21.972Z",
+      "path": "/auth/v1/token",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "at": "2026-10-13T20:22:26.603Z",
+      "path": "/auth/v1/logout",
+      "method": "POST",
+      "status": 204
+    },
+    {
+      "at": "2026-10-13T20:22:27.688Z",
+      "path": "/auth/v1/token",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "at": "2026-10-13T20:22:28.675Z",
+      "path": "/auth/v1/token",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "at": "2026-10-13T20:22:28.887Z",
+      "path": "/auth/v1/logout",
+      "method": "POST",
+      "status": 204
+    },
+    {
+      "at": "2026-10-13T20:22:29.973Z",
+      "path": "/auth/v1/token",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "at": "2026-10-13T20:22:34.572Z",
+      "path": "/auth/v1/logout",
+      "method": "POST",
+      "status": 204
+    },
+    {
+      "at": "2026-10-13T20:22:35.663Z",
+      "path": "/auth/v1/token",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "at": "2026-10-13T20:22:35.861Z",
+      "path": "/auth/v1/token",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "at": "2026-10-13T20:23:05.861Z",
+      "path": "/auth/v1/token",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "at": "2026-10-13T20:23:05.885Z",
+      "path": "/auth/v1/token",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "at": "2026-10-13T20:23:35.864Z",
+      "path": "/auth/v1/token",
+      "method": "POST",
+      "status": 400
+    },
+    {
+      "at": "2026-10-13T20:25:05.869Z",
+      "path": "/auth/v1/token",
+      "method": "POST",
+      "status": 400
+    },
+    {
+      "at": "2026-10-13T20:25:05.895Z",
+      "path": "/api/notifications",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "at": "2026-10-13T20:25:08.095Z",
+      "path": "/auth/v1/token",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "at": "2026-10-13T20:25:08.293Z",
+      "path": "/auth/v1/token",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "at": "2026-10-13T20:25:08.848Z",
+      "path": "/auth/v1/token",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "at": "2026-10-13T20:25:09.573Z",
+      "path": "/auth/v1/token",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "at": "2026-10-13T20:25:10.283Z",
+      "path": "/auth/v1/token",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "at": "2026-10-13T20:25:11.268Z",
+      "path": "/auth/v1/token",
+      "method": "POST",
+      "status": 200
+    }
+  ],
+  "recovery": "EXPLICIT_UI_LOGIN_BEFORE_INDEPENDENT_CLOSE_ASSERTIONS",
+  "outcome": "Following five close assertions PASS after explicit UI login. This does not satisfy same-form/same-UUID refresh recovery.",
+  "rootCause": "UNCONFIRMED: consecutive token200 responses24ms apart then400; no token values captured. Must distinguish client/server rotation race and strict local backend policy; no production inference.",
+  "retestAfterOwnerFix": [
+    "T1 triage with T2/T3; preserve failing proof and accepted NIYAMA/Auth restrictions",
+    "Deliver immutable new SHA and changed input manifest, stop writer and grant slot",
+    "T8 rerun real-expiry WebKit with pending committed POST, old token401, session rotation, original UUID replay200 and one SQL intent/audit",
+    "Recheck Chrome if Auth/backend/shared flow changes; recheck PAPER02 only if affected",
+    "Keep492publicSKIP and pending producer lots separate"
+  ]
+}

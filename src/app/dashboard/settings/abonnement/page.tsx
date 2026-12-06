@@ -19,9 +19,9 @@
 
 import type { Metadata } from 'next';
 import { cookies } from 'next/headers';
-import { createServerClient } from '@supabase/ssr';
+import { createReadOnlyServerClient as createServerClient } from '@/lib/supabase/request-client';
 import { redirect } from 'next/navigation';
-import { stripe } from '@/lib/stripe/client';
+import { getStripe } from '@/lib/stripe/client';
 import AbonnementClient from './AbonnementClient';
 
 export const metadata: Metadata = {
@@ -55,7 +55,7 @@ async function getData() {
 
   if (profile?.stripe_subscription_id) {
     try {
-      const sub = await stripe.subscriptions.retrieve(profile.stripe_subscription_id);
+      const sub = await getStripe().subscriptions.retrieve(profile.stripe_subscription_id);
       subscriptionStatus = sub.status;
       const subAny = sub as unknown as { cancel_at_period_end?: boolean; current_period_end?: number };
       cancelAtPeriodEnd = subAny.cancel_at_period_end ?? false;

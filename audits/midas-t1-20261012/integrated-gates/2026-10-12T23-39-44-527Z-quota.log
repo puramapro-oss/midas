@@ -1,0 +1,409 @@
+TAP version 13
+# (node:88903) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/src/lib/trading/paper-outcome.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: control: atomic paper execution returns its persisted ID and recorded audit
+ok 1 - control: atomic paper execution returns its persisted ID and recorded audit
+  ---
+  duration_ms: 37.557458
+  type: 'test'
+  ...
+# Subtest: atomic persistence fails closed without fallback on no-row
+ok 2 - atomic persistence fails closed without fallback on no-row
+  ---
+  duration_ms: 8.815166
+  type: 'test'
+  ...
+# Subtest: atomic persistence fails closed without fallback on missing-id
+ok 3 - atomic persistence fails closed without fallback on missing-id
+  ---
+  duration_ms: 5.849042
+  type: 'test'
+  ...
+# Subtest: atomic persistence fails closed without fallback on missing-audit
+ok 4 - atomic persistence fails closed without fallback on missing-audit
+  ---
+  duration_ms: 6.057042
+  type: 'test'
+  ...
+# Subtest: atomic persistence fails closed without fallback on capital-unavailable
+ok 5 - atomic persistence fails closed without fallback on capital-unavailable
+  ---
+  duration_ms: 4.4275
+  type: 'test'
+  ...
+# Subtest: atomic persistence fails closed without fallback on quota
+ok 6 - atomic persistence fails closed without fallback on quota
+  ---
+  duration_ms: 8.381667
+  type: 'test'
+  ...
+# Subtest: atomic persistence fails closed without fallback on missing-rpc
+ok 7 - atomic persistence fails closed without fallback on missing-rpc
+  ---
+  duration_ms: 3.9515
+  type: 'test'
+  ...
+# Subtest: paper rejects a missing operation UUID and NaN quote before persistence
+ok 8 - paper rejects a missing operation UUID and NaN quote before persistence
+  ---
+  duration_ms: 3.84775
+  type: 'test'
+  ...
+# Subtest: control: fresh complete evidence passes the real Shield
+ok 9 - control: fresh complete evidence passes the real Shield
+  ---
+  duration_ms: 24.030166
+  type: 'test'
+  ...
+# Subtest: simulation fails closed on unavailable trading_settings
+ok 10 - simulation fails closed on unavailable trading_settings
+  ---
+  duration_ms: 16.68225
+  type: 'test'
+  ...
+# Subtest: simulation fails closed on unavailable open
+ok 11 - simulation fails closed on unavailable open
+  ---
+  duration_ms: 11.780333
+  type: 'test'
+  ...
+# Subtest: simulation fails closed on unavailable closed
+ok 12 - simulation fails closed on unavailable closed
+  ---
+  duration_ms: 12.448292
+  type: 'test'
+  ...
+# Subtest: Shield rejects count-error risk evidence for the expected reason
+ok 13 - Shield rejects count-error risk evidence for the expected reason
+  ---
+  duration_ms: 12.649542
+  type: 'test'
+  ...
+# Subtest: Shield rejects count-null risk evidence for the expected reason
+ok 14 - Shield rejects count-null risk evidence for the expected reason
+  ---
+  duration_ms: 10.313334
+  type: 'test'
+  ...
+# Subtest: Shield rejects truncated risk evidence for the expected reason
+ok 15 - Shield rejects truncated risk evidence for the expected reason
+  ---
+  duration_ms: 9.768375
+  type: 'test'
+  ...
+# Subtest: Shield rejects invalid-pnl risk evidence for the expected reason
+ok 16 - Shield rejects invalid-pnl risk evidence for the expected reason
+  ---
+  duration_ms: 13.626625
+  type: 'test'
+  ...
+# Subtest: Shield rejects invalid-limit risk evidence for the expected reason
+ok 17 - Shield rejects invalid-limit risk evidence for the expected reason
+  ---
+  duration_ms: 9.422917
+  type: 'test'
+  ...
+# Subtest: executor presents explicit quote amount to risk validation
+ok 18 - executor presents explicit quote amount to risk validation
+  ---
+  duration_ms: 4.28425
+  type: 'test'
+  ...
+# Subtest: executor preserves original 90 quote intent for SQL admission and replay
+ok 19 - executor preserves original 90 quote intent for SQL admission and replay
+  ---
+  duration_ms: 3.255083
+  type: 'test'
+  ...
+# Subtest: executor preserves original omitted quote intent for SQL admission and replay
+ok 20 - executor preserves original omitted quote intent for SQL admission and replay
+  ---
+  duration_ms: 2.872083
+  type: 'test'
+  ...
+# Subtest: executor never logs paper_executed or releases pair protection for an unknown commit
+ok 21 - executor never logs paper_executed or releases pair protection for an unknown commit
+  ---
+  duration_ms: 3.213583
+  type: 'test'
+  ...
+# Subtest: atomic recorded receipt survives without a second client-side audit write
+ok 22 - atomic recorded receipt survives without a second client-side audit write
+  ---
+  duration_ms: 3.10125
+  type: 'test'
+  ...
+# Subtest: full real Shield and paper pipeline rejects oversized quote before any RPC and records its block
+ok 23 - full real Shield and paper pipeline rejects oversized quote before any RPC and records its block
+  ---
+  duration_ms: 16.240709
+  type: 'test'
+  ...
+# Subtest: durable replay confirmed never re-enters admission or consumes quota
+ok 24 - durable replay confirmed never re-enters admission or consumes quota
+  ---
+  duration_ms: 5.475458
+  type: 'test'
+  ...
+# Subtest: durable replay different-request never re-enters admission or consumes quota
+ok 25 - durable replay different-request never re-enters admission or consumes quota
+  ---
+  duration_ms: 6.474875
+  type: 'test'
+  ...
+# Subtest: durable replay pending never re-enters admission or consumes quota
+ok 26 - durable replay pending never re-enters admission or consumes quota
+  ---
+  duration_ms: 11.279375
+  type: 'test'
+  ...
+# Subtest: durable replay lookup-error never re-enters admission or consumes quota
+ok 27 - durable replay lookup-error never re-enters admission or consumes quota
+  ---
+  duration_ms: 5.424125
+  type: 'test'
+  ...
+# Subtest: legacy execution boundary remains NIYAMA 403 for isPaperTrade=true
+ok 28 - legacy execution boundary remains NIYAMA 403 for isPaperTrade=true
+  ---
+  duration_ms: 2.40475
+  type: 'test'
+  ...
+# Subtest: legacy execution boundary remains NIYAMA 403 for isPaperTrade=false
+ok 29 - legacy execution boundary remains NIYAMA 403 for isPaperTrade=false
+  ---
+  duration_ms: 0.56975
+  type: 'test'
+  ...
+# Subtest: canonical paper HTTP boundary: unauthenticated
+ok 30 - canonical paper HTTP boundary: unauthenticated
+  ---
+  duration_ms: 30.546458
+  type: 'test'
+  ...
+# Subtest: canonical paper HTTP boundary: real-order
+ok 31 - canonical paper HTTP boundary: real-order
+  ---
+  duration_ms: 11.759084
+  type: 'test'
+  ...
+# Subtest: canonical paper HTTP boundary: profile-error
+ok 32 - canonical paper HTTP boundary: profile-error
+  ---
+  duration_ms: 10.825166
+  type: 'test'
+  ...
+# Subtest: canonical paper HTTP boundary: rate-limit
+ok 33 - canonical paper HTTP boundary: rate-limit
+  ---
+  duration_ms: 15.630041
+  type: 'test'
+  ...
+# Subtest: canonical paper HTTP boundary: quota
+ok 34 - canonical paper HTTP boundary: quota
+  ---
+  duration_ms: 8.775167
+  type: 'test'
+  ...
+# Subtest: canonical paper HTTP boundary: no-id
+ok 35 - canonical paper HTTP boundary: no-id
+  ---
+  duration_ms: 8.612791
+  type: 'test'
+  ...
+# Subtest: canonical paper HTTP boundary: audit-unknown
+ok 36 - canonical paper HTTP boundary: audit-unknown
+  ---
+  duration_ms: 8.244666
+  type: 'test'
+  ...
+# Subtest: canonical paper HTTP boundary: success
+ok 37 - canonical paper HTTP boundary: success
+  ---
+  duration_ms: 8.242042
+  type: 'test'
+  ...
+# Subtest: canonical paper HTTP boundary: replay
+ok 38 - canonical paper HTTP boundary: replay
+  ---
+  duration_ms: 12.882583
+  type: 'test'
+  ...
+# Subtest: control: reset rejects missing credentials without database access
+ok 39 - control: reset rejects missing credentials without database access
+  ---
+  duration_ms: 1.322167
+  type: 'test'
+  ...
+# Subtest: reset never reopens unexpired trade quota after filtered reset failure
+ok 40 - reset never reopens unexpired trade quota after filtered reset failure
+  ---
+  duration_ms: 1.035
+  type: 'test'
+  ...
+# Subtest: cron uses independent expiry predicates for questions and trades
+ok 41 - cron uses independent expiry predicates for questions and trades
+  ---
+  duration_ms: 0.881792
+  type: 'test'
+  ...
+# (node:88928) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/src/lib/trading/trade-quota.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: control: known count below limit keeps the position
+ok 42 - control: known count below limit keeps the position
+  ---
+  duration_ms: 0.707875
+  type: 'test'
+  ...
+# Subtest: control: exhausted daily quota makes no write
+ok 43 - control: exhausted daily quota makes no write
+  ---
+  duration_ms: 0.122417
+  type: 'test'
+  ...
+# Subtest: count error must never authorize a position
+ok 44 - count error must never authorize a position
+  ---
+  duration_ms: 0.058167
+  type: 'test'
+  ...
+# Subtest: unknown count must never be interpreted as zero positions
+ok 45 - unknown count must never be interpreted as zero positions
+  ---
+  duration_ms: 0.063
+  type: 'test'
+  ...
+# Subtest: failed cancellation must be reported as an error, not a completed cancellation
+ok 46 - failed cancellation must be reported as an error, not a completed cancellation
+  ---
+  duration_ms: 0.144083
+  type: 'test'
+  ...
+# Subtest: concurrent close must not be overwritten by cancellation
+ok 47 - concurrent close must not be overwritten by cancellation
+  ---
+  duration_ms: 0.439834
+  type: 'test'
+  ...
+# Subtest: cancellation must explicitly constrain the owning user
+ok 48 - cancellation must explicitly constrain the owning user
+  ---
+  duration_ms: 0.096875
+  type: 'test'
+  ...
+# Subtest: negative persisted daily counter must fail closed without mutation
+ok 49 - negative persisted daily counter must fail closed without mutation
+  ---
+  duration_ms: 0.052167
+  type: 'test'
+  ...
+# Subtest: invalid daily limit must fail closed without mutation
+ok 50 - invalid daily limit must fail closed without mutation
+  ---
+  duration_ms: 0.0545
+  type: 'test'
+  ...
+# Subtest: a definitive SQL write error must not be retried as CAS contention
+ok 51 - a definitive SQL write error must not be retried as CAS contention
+  ---
+  duration_ms: 0.099833
+  type: 'test'
+  ...
+# Subtest: nullable schema counter must support its documented zero default
+ok 52 - nullable schema counter must support its documented zero default
+  ---
+  duration_ms: 0.073208
+  type: 'test'
+  ...
+# Subtest: TLS fixture reuses its ephemeral public-key pin and never reaches the Next environment
+not ok 53 - TLS fixture reuses its ephemeral public-key pin and never reaches the Next environment
+  ---
+  duration_ms: 56.038833
+  type: 'test'
+  location: '/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/tests/midasquota/local-runtime.test.mjs:11:1'
+  failureType: 'testCodeFailure'
+  error: 'Invalid synthetic local TLS fixture'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    localTlsFixture (file:///Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/tests/midasquota/local-tls-fixture.mjs:30:19)
+    TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/tests/midasquota/local-runtime.test.mjs:13:17)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.start (node:internal/test_runner/test:1262:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+  ...
+# Subtest: TLS redirect translation changes only its exact upstream origin, preserving CSP
+ok 54 - TLS redirect translation changes only its exact upstream origin, preserving CSP
+  ---
+  duration_ms: 0.769667
+  type: 'test'
+  ...
+# Subtest: HTTPS proxy remains closed until its own Next child emits listening readiness
+ok 55 - HTTPS proxy remains closed until its own Next child emits listening readiness
+  ---
+  duration_ms: 0.161541
+  type: 'test'
+  ...
+# Subtest: child failure, port collision and shutdown permanently revoke proxy readiness
+ok 56 - child failure, port collision and shutdown permanently revoke proxy readiness
+  ---
+  duration_ms: 0.113709
+  type: 'test'
+  ...
+# Subtest: local proof never inherits credentials or arbitrary preload settings
+ok 57 - local proof never inherits credentials or arbitrary preload settings
+  ---
+  duration_ms: 0.152166
+  type: 'test'
+  ...
+# Subtest: only build/dev launchers grant their distinct narrowly scoped worker IPC flag
+ok 58 - only build/dev launchers grant their distinct narrowly scoped worker IPC flag
+  ---
+  duration_ms: 0.062083
+  type: 'test'
+  ...
+# Subtest: PostCSS worker can connect once to its explicit parent IPC port
+ok 59 - PostCSS worker can connect once to its explicit parent IPC port
+  ---
+  duration_ms: 0.824542
+  type: 'test'
+  ...
+# Subtest: dev IPC is one-shot and limited to the dev PostCSS worker, never the build worker
+ok 60 - dev IPC is one-shot and limited to the dev PostCSS worker, never the build worker
+  ---
+  duration_ms: 0.878
+  type: 'test'
+  ...
+# Subtest: worker IPC authorization never opens other addresses, ports, sockets or fetch
+ok 61 - worker IPC authorization never opens other addresses, ports, sockets or fetch
+  ---
+  duration_ms: 0.431792
+  type: 'test'
+  ...
+# Subtest: ordinary children and malformed or inherited IPC arguments fail closed
+ok 62 - ordinary children and malformed or inherited IPC arguments fail closed
+  ---
+  duration_ms: 1.897833
+  type: 'test'
+  ...
+# Subtest: local proof binds to loopback with an explicit port and no shell
+ok 63 - local proof binds to loopback with an explicit port and no shell
+  ---
+  duration_ms: 0.136375
+  type: 'test'
+  ...
+1..63
+# tests 63
+# suites 0
+# pass 62
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 716.989625
+
+STDERR

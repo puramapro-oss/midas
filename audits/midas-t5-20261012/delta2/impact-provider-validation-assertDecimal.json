@@ -1,0 +1,9 @@
+{
+  "error": "Target 'assertDecimal' not found",
+  "target": {
+    "name": "assertDecimal"
+  },
+  "direction": "upstream",
+  "impactedCount": null,
+  "risk": "UNKNOWN"
+}

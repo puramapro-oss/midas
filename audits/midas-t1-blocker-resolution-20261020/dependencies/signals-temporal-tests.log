@@ -1,0 +1,11 @@
+✔ previously reproduced future_creation now fails closed without changing dates (3.397292ms)
+✔ previously reproduced reversed_validity_interval now fails closed without changing dates (0.089209ms)
+✔ a valid active interval remains active as a positive control (0.081208ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 179.3235

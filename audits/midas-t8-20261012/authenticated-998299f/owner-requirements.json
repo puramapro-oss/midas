@@ -1,0 +1,547 @@
+{
+  "sha": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+  "rows": [
+    {
+      "requirement": "real_wrong_password_refused",
+      "journey": "Desktop Chrome Auth/paper/backtest",
+      "test": "real_wrong_password_refused",
+      "result": "PASS",
+      "evidence": "owner-report.json#projects/Desktop Chrome/critical",
+      "sha": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "provenance": "Independently executed by T8; T1-authored test with real local Auth/PG and synthetic market"
+    },
+    {
+      "requirement": "anonymous_extra_routes_exact_401_and_protected_redirects_no_cron_execution",
+      "journey": "Desktop Chrome Auth/paper/backtest",
+      "test": "anonymous_extra_routes_exact_401_and_protected_redirects_no_cron_execution",
+      "result": "PASS",
+      "evidence": "owner-report.json#projects/Desktop Chrome/critical",
+      "sha": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "provenance": "Independently executed by T8; T1-authored test with real local Auth/PG and synthetic market"
+    },
+    {
+      "requirement": "paper_ui_http_sql_audit_receipt_independent_amounts",
+      "journey": "Desktop Chrome Auth/paper/backtest",
+      "test": "paper_ui_http_sql_audit_receipt_independent_amounts",
+      "result": "PASS",
+      "evidence": "owner-report.json#projects/Desktop Chrome/critical",
+      "sha": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "provenance": "Independently executed by T8; T1-authored test with real local Auth/PG and synthetic market"
+    },
+    {
+      "requirement": "duplicate_uuid_replay_without_quote_no_duplicate",
+      "journey": "Desktop Chrome Auth/paper/backtest",
+      "test": "duplicate_uuid_replay_without_quote_no_duplicate",
+      "result": "PASS",
+      "evidence": "owner-report.json#projects/Desktop Chrome/critical",
+      "sha": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "provenance": "Independently executed by T8; T1-authored test with real local Auth/PG and synthetic market"
+    },
+    {
+      "requirement": "incomplete_http200_close_unknown_no_toast_sql_open_authenticated_reread",
+      "journey": "Desktop Chrome Auth/paper/backtest",
+      "test": "incomplete_http200_close_unknown_no_toast_sql_open_authenticated_reread",
+      "result": "PASS",
+      "evidence": "owner-report.json#projects/Desktop Chrome/critical",
+      "sha": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "provenance": "Independently executed by T8; T1-authored test with real local Auth/PG and synthetic market"
+    },
+    {
+      "requirement": "close_ui_sql_net_export_once_and_replay",
+      "journey": "Desktop Chrome Auth/paper/backtest",
+      "test": "close_ui_sql_net_export_once_and_replay",
+      "result": "PASS",
+      "evidence": "owner-report.json#projects/Desktop Chrome/critical",
+      "sha": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "provenance": "Independently executed by T8; T1-authored test with real local Auth/PG and synthetic market"
+    },
+    {
+      "requirement": "stale_quote_outage_incomplete_crash_history_no_sql_mutation",
+      "journey": "Desktop Chrome Auth/paper/backtest",
+      "test": "stale_quote_outage_incomplete_crash_history_no_sql_mutation",
+      "result": "PASS",
+      "evidence": "owner-report.json#projects/Desktop Chrome/critical",
+      "sha": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "provenance": "Independently executed by T8; T1-authored test with real local Auth/PG and synthetic market"
+    },
+    {
+      "requirement": "kill_switch_risk_limit_account_lock_refuse_without_trade",
+      "journey": "Desktop Chrome Auth/paper/backtest",
+      "test": "kill_switch_risk_limit_account_lock_refuse_without_trade",
+      "result": "PASS",
+      "evidence": "owner-report.json#projects/Desktop Chrome/critical",
+      "sha": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "provenance": "Independently executed by T8; T1-authored test with real local Auth/PG and synthetic market"
+    },
+    {
+      "requirement": "lost_open_response_after_commit_ui_stable_uuid_recovery",
+      "journey": "Desktop Chrome Auth/paper/backtest",
+      "test": "lost_open_response_after_commit_ui_stable_uuid_recovery",
+      "result": "PASS",
+      "evidence": "owner-report.json#projects/Desktop Chrome/critical",
+      "sha": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "provenance": "Independently executed by T8; T1-authored test with real local Auth/PG and synthetic market"
+    },
+    {
+      "requirement": "lost_close_response_after_commit_sql_once_recovery",
+      "journey": "Desktop Chrome Auth/paper/backtest",
+      "test": "lost_close_response_after_commit_sql_once_recovery",
+      "result": "PASS",
+      "evidence": "owner-report.json#projects/Desktop Chrome/critical",
+      "sha": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "provenance": "Independently executed by T8; T1-authored test with real local Auth/PG and synthetic market"
+    },
+    {
+      "requirement": "real_valkey_set_nx_ttl_compare_delete",
+      "journey": "Desktop Chrome Auth/paper/backtest",
+      "test": "real_valkey_set_nx_ttl_compare_delete",
+      "result": "PASS",
+      "evidence": "owner-report.json#projects/Desktop Chrome/critical",
+      "sha": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "provenance": "Independently executed by T8; T1-authored test with real local Auth/PG and synthetic market"
+    },
+    {
+      "requirement": "ordinary_pro_ui_backtest_three_pages_zero_trade_oracle_no_sql_mutation",
+      "journey": "Desktop Chrome Auth/paper/backtest",
+      "test": "ordinary_pro_ui_backtest_three_pages_zero_trade_oracle_no_sql_mutation",
+      "result": "PASS",
+      "evidence": "owner-report.json#projects/Desktop Chrome/critical",
+      "sha": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "provenance": "Independently executed by T8; T1-authored test with real local Auth/PG and synthetic market"
+    },
+    {
+      "requirement": "backtest_partial_history_refused",
+      "journey": "Desktop Chrome Auth/paper/backtest",
+      "test": "backtest_partial_history_refused",
+      "result": "PASS",
+      "evidence": "owner-report.json#projects/Desktop Chrome/critical",
+      "sha": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "provenance": "Independently executed by T8; T1-authored test with real local Auth/PG and synthetic market"
+    },
+    {
+      "requirement": "backtest_native_timeout_parameters_preserved_disabled_double_action_recovery",
+      "journey": "Desktop Chrome Auth/paper/backtest",
+      "test": "backtest_native_timeout_parameters_preserved_disabled_double_action_recovery",
+      "result": "PASS",
+      "evidence": "owner-report.json#projects/Desktop Chrome/critical",
+      "sha": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "provenance": "Independently executed by T8; T1-authored test with real local Auth/PG and synthetic market"
+    },
+    {
+      "requirement": "positive_dca_ui_real_api_independent_t4_oracle_316_17016667_no_paper_mutation",
+      "journey": "Desktop Chrome Auth/paper/backtest",
+      "test": "positive_dca_ui_real_api_independent_t4_oracle_316_17016667_no_paper_mutation",
+      "result": "PASS",
+      "evidence": "owner-report.json#projects/Desktop Chrome/critical",
+      "sha": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "provenance": "Independently executed by T8; T1-authored test with real local Auth/PG and synthetic market"
+    },
+    {
+      "requirement": "backtest_old_pro_response_not_displayed_after_free_login",
+      "journey": "Desktop Chrome Auth/paper/backtest",
+      "test": "backtest_old_pro_response_not_displayed_after_free_login",
+      "result": "PASS",
+      "evidence": "owner-report.json#projects/Desktop Chrome/critical",
+      "sha": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "provenance": "Independently executed by T8; T1-authored test with real local Auth/PG and synthetic market"
+    },
+    {
+      "requirement": "foreign_paper_refused_free_backtest_403_niyama_403",
+      "journey": "Desktop Chrome Auth/paper/backtest",
+      "test": "foreign_paper_refused_free_backtest_403_niyama_403",
+      "result": "PASS",
+      "evidence": "owner-report.json#projects/Desktop Chrome/critical",
+      "sha": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "provenance": "Independently executed by T8; T1-authored test with real local Auth/PG and synthetic market"
+    },
+    {
+      "requirement": "nativeServiceWorker",
+      "journey": "Desktop Chrome",
+      "test": "browser-acceptance.mjs:nativeServiceWorker",
+      "result": "PASS_BOUNDED",
+      "evidence": "owner-report.json#projects/Desktop Chrome/nativeServiceWorker",
+      "sha": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "detail": {
+        "controller": "https://127.0.0.1:4612/sw.js",
+        "lateAOutcome": "DELIVERED_AFTER_RELEASE",
+        "privateCache": []
+      }
+    },
+    {
+      "requirement": "uiLogoutRevoked",
+      "journey": "Desktop Chrome",
+      "test": "browser-acceptance.mjs:uiLogoutRevoked",
+      "result": "PASS_BOUNDED",
+      "evidence": "owner-report.json#projects/Desktop Chrome/uiLogoutRevoked",
+      "sha": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "detail": true
+    },
+    {
+      "requirement": "missionPermissions",
+      "journey": "Desktop Chrome",
+      "test": "browser-acceptance.mjs:missionPermissions",
+      "result": "PASS_BOUNDED",
+      "evidence": "owner-report.json#projects/Desktop Chrome/missionPermissions",
+      "sha": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "detail": {
+        "cookieOrganizer": true,
+        "anonymous": 401,
+        "foreignOrganizer": 403,
+        "join": 200,
+        "list": 200
+      }
+    },
+    {
+      "requirement": "profileLogoutDuringAuthOutage",
+      "journey": "Desktop Chrome",
+      "test": "browser-acceptance.mjs:profileLogoutDuringAuthOutage",
+      "result": "PASS_BOUNDED",
+      "evidence": "owner-report.json#projects/Desktop Chrome/profileLogoutDuringAuthOutage",
+      "sha": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "detail": {
+        "localAccessDenied": true,
+        "recoveredByRealLogin": true,
+        "serverRevocation": "NOT_PROVEN_OFFLINE"
+      }
+    },
+    {
+      "requirement": "shellNavigation",
+      "journey": "Desktop Chrome",
+      "test": "browser-acceptance.mjs:shellNavigation",
+      "result": "PASS_BOUNDED",
+      "evidence": "owner-report.json#projects/Desktop Chrome/shellNavigation",
+      "sha": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "detail": [
+        "/dashboard/alerts",
+        "/dashboard/backtesting",
+        "/dashboard/settings",
+        "/dashboard/paper"
+      ]
+    },
+    {
+      "requirement": "paperLayout",
+      "journey": "Desktop Chrome",
+      "test": "browser-acceptance.mjs:paperLayout",
+      "result": "PASS_BOUNDED",
+      "evidence": "owner-report.json#projects/Desktop Chrome/paperLayout",
+      "sha": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "detail": [
+        {
+          "viewport": 320,
+          "document": 320
+        },
+        {
+          "viewport": 390,
+          "document": 390
+        },
+        {
+          "viewport": 1440,
+          "document": 1440
+        }
+      ]
+    },
+    {
+      "requirement": "loginNavigation",
+      "journey": "Desktop Chrome",
+      "test": "browser-acceptance.mjs:loginNavigation",
+      "result": "PASS_BOUNDED",
+      "evidence": "owner-report.json#projects/Desktop Chrome/loginNavigation",
+      "sha": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "detail": [
+        "/register",
+        "/forgot-password"
+      ]
+    },
+    {
+      "requirement": "authenticatedApi",
+      "journey": "Desktop Chrome",
+      "test": "browser-acceptance.mjs:authenticatedApi",
+      "result": "PASS_BOUNDED",
+      "evidence": "owner-report.json#projects/Desktop Chrome/authenticatedApi",
+      "sha": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "detail": {
+        "A": 120,
+        "net": 960,
+        "forgedUserIgnored": true,
+        "niyama": 403,
+        "B": 2
+      }
+    },
+    {
+      "requirement": "real_wrong_password_refused",
+      "journey": "iPhone 14 Auth/paper/backtest",
+      "test": "real_wrong_password_refused",
+      "result": "PASS",
+      "evidence": "owner-report.json#projects/iPhone 14/critical",
+      "sha": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "provenance": "Independently executed by T8; T1-authored test with real local Auth/PG and synthetic market"
+    },
+    {
+      "requirement": "anonymous_extra_routes_exact_401_and_protected_redirects_no_cron_execution",
+      "journey": "iPhone 14 Auth/paper/backtest",
+      "test": "anonymous_extra_routes_exact_401_and_protected_redirects_no_cron_execution",
+      "result": "PASS",
+      "evidence": "owner-report.json#projects/iPhone 14/critical",
+      "sha": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "provenance": "Independently executed by T8; T1-authored test with real local Auth/PG and synthetic market"
+    },
+    {
+      "requirement": "paper_ui_http_sql_audit_receipt_independent_amounts",
+      "journey": "iPhone 14 Auth/paper/backtest",
+      "test": "paper_ui_http_sql_audit_receipt_independent_amounts",
+      "result": "PASS",
+      "evidence": "owner-report.json#projects/iPhone 14/critical",
+      "sha": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "provenance": "Independently executed by T8; T1-authored test with real local Auth/PG and synthetic market"
+    },
+    {
+      "requirement": "duplicate_uuid_replay_without_quote_no_duplicate",
+      "journey": "iPhone 14 Auth/paper/backtest",
+      "test": "duplicate_uuid_replay_without_quote_no_duplicate",
+      "result": "PASS",
+      "evidence": "owner-report.json#projects/iPhone 14/critical",
+      "sha": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "provenance": "Independently executed by T8; T1-authored test with real local Auth/PG and synthetic market"
+    },
+    {
+      "requirement": "incomplete_http200_close_unknown_no_toast_sql_open_authenticated_reread",
+      "journey": "iPhone 14 Auth/paper/backtest",
+      "test": "incomplete_http200_close_unknown_no_toast_sql_open_authenticated_reread",
+      "result": "PASS",
+      "evidence": "owner-report.json#projects/iPhone 14/critical",
+      "sha": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "provenance": "Independently executed by T8; T1-authored test with real local Auth/PG and synthetic market"
+    },
+    {
+      "requirement": "close_ui_sql_net_export_once_and_replay",
+      "journey": "iPhone 14 Auth/paper/backtest",
+      "test": "close_ui_sql_net_export_once_and_replay",
+      "result": "PASS",
+      "evidence": "owner-report.json#projects/iPhone 14/critical",
+      "sha": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "provenance": "Independently executed by T8; T1-authored test with real local Auth/PG and synthetic market"
+    },
+    {
+      "requirement": "stale_quote_outage_incomplete_crash_history_no_sql_mutation",
+      "journey": "iPhone 14 Auth/paper/backtest",
+      "test": "stale_quote_outage_incomplete_crash_history_no_sql_mutation",
+      "result": "PASS",
+      "evidence": "owner-report.json#projects/iPhone 14/critical",
+      "sha": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "provenance": "Independently executed by T8; T1-authored test with real local Auth/PG and synthetic market"
+    },
+    {
+      "requirement": "kill_switch_risk_limit_account_lock_refuse_without_trade",
+      "journey": "iPhone 14 Auth/paper/backtest",
+      "test": "kill_switch_risk_limit_account_lock_refuse_without_trade",
+      "result": "PASS",
+      "evidence": "owner-report.json#projects/iPhone 14/critical",
+      "sha": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "provenance": "Independently executed by T8; T1-authored test with real local Auth/PG and synthetic market"
+    },
+    {
+      "requirement": "lost_open_response_after_commit_ui_stable_uuid_recovery",
+      "journey": "iPhone 14 Auth/paper/backtest",
+      "test": "lost_open_response_after_commit_ui_stable_uuid_recovery",
+      "result": "PASS",
+      "evidence": "owner-report.json#projects/iPhone 14/critical",
+      "sha": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "provenance": "Independently executed by T8; T1-authored test with real local Auth/PG and synthetic market"
+    },
+    {
+      "requirement": "lost_close_response_after_commit_sql_once_recovery",
+      "journey": "iPhone 14 Auth/paper/backtest",
+      "test": "lost_close_response_after_commit_sql_once_recovery",
+      "result": "PASS",
+      "evidence": "owner-report.json#projects/iPhone 14/critical",
+      "sha": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "provenance": "Independently executed by T8; T1-authored test with real local Auth/PG and synthetic market"
+    },
+    {
+      "requirement": "real_valkey_set_nx_ttl_compare_delete",
+      "journey": "iPhone 14 Auth/paper/backtest",
+      "test": "real_valkey_set_nx_ttl_compare_delete",
+      "result": "PASS",
+      "evidence": "owner-report.json#projects/iPhone 14/critical",
+      "sha": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "provenance": "Independently executed by T8; T1-authored test with real local Auth/PG and synthetic market"
+    },
+    {
+      "requirement": "ordinary_pro_ui_backtest_three_pages_zero_trade_oracle_no_sql_mutation",
+      "journey": "iPhone 14 Auth/paper/backtest",
+      "test": "ordinary_pro_ui_backtest_three_pages_zero_trade_oracle_no_sql_mutation",
+      "result": "PASS",
+      "evidence": "owner-report.json#projects/iPhone 14/critical",
+      "sha": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "provenance": "Independently executed by T8; T1-authored test with real local Auth/PG and synthetic market"
+    },
+    {
+      "requirement": "backtest_partial_history_refused",
+      "journey": "iPhone 14 Auth/paper/backtest",
+      "test": "backtest_partial_history_refused",
+      "result": "PASS",
+      "evidence": "owner-report.json#projects/iPhone 14/critical",
+      "sha": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "provenance": "Independently executed by T8; T1-authored test with real local Auth/PG and synthetic market"
+    },
+    {
+      "requirement": "backtest_native_timeout_parameters_preserved_disabled_double_action_recovery",
+      "journey": "iPhone 14 Auth/paper/backtest",
+      "test": "backtest_native_timeout_parameters_preserved_disabled_double_action_recovery",
+      "result": "PASS",
+      "evidence": "owner-report.json#projects/iPhone 14/critical",
+      "sha": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "provenance": "Independently executed by T8; T1-authored test with real local Auth/PG and synthetic market"
+    },
+    {
+      "requirement": "positive_dca_ui_real_api_independent_t4_oracle_316_17016667_no_paper_mutation",
+      "journey": "iPhone 14 Auth/paper/backtest",
+      "test": "positive_dca_ui_real_api_independent_t4_oracle_316_17016667_no_paper_mutation",
+      "result": "PASS",
+      "evidence": "owner-report.json#projects/iPhone 14/critical",
+      "sha": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "provenance": "Independently executed by T8; T1-authored test with real local Auth/PG and synthetic market"
+    },
+    {
+      "requirement": "backtest_old_pro_response_not_displayed_after_free_login",
+      "journey": "iPhone 14 Auth/paper/backtest",
+      "test": "backtest_old_pro_response_not_displayed_after_free_login",
+      "result": "PASS",
+      "evidence": "owner-report.json#projects/iPhone 14/critical",
+      "sha": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "provenance": "Independently executed by T8; T1-authored test with real local Auth/PG and synthetic market"
+    },
+    {
+      "requirement": "foreign_paper_refused_free_backtest_403_niyama_403",
+      "journey": "iPhone 14 Auth/paper/backtest",
+      "test": "foreign_paper_refused_free_backtest_403_niyama_403",
+      "result": "PASS",
+      "evidence": "owner-report.json#projects/iPhone 14/critical",
+      "sha": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "provenance": "Independently executed by T8; T1-authored test with real local Auth/PG and synthetic market"
+    },
+    {
+      "requirement": "nativeServiceWorker",
+      "journey": "iPhone 14",
+      "test": "browser-acceptance.mjs:nativeServiceWorker",
+      "result": "PASS_BOUNDED",
+      "evidence": "owner-report.json#projects/iPhone 14/nativeServiceWorker",
+      "sha": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "detail": {
+        "controller": "https://127.0.0.1:4612/sw.js",
+        "lateAOutcome": "DELIVERED_AFTER_RELEASE",
+        "privateCache": []
+      }
+    },
+    {
+      "requirement": "uiLogoutRevoked",
+      "journey": "iPhone 14",
+      "test": "browser-acceptance.mjs:uiLogoutRevoked",
+      "result": "PASS_BOUNDED",
+      "evidence": "owner-report.json#projects/iPhone 14/uiLogoutRevoked",
+      "sha": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "detail": true
+    },
+    {
+      "requirement": "missionPermissions",
+      "journey": "iPhone 14",
+      "test": "browser-acceptance.mjs:missionPermissions",
+      "result": "PASS_BOUNDED",
+      "evidence": "owner-report.json#projects/iPhone 14/missionPermissions",
+      "sha": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "detail": {
+        "cookieOrganizer": true,
+        "anonymous": 401,
+        "foreignOrganizer": 403,
+        "join": 200,
+        "list": 200
+      }
+    },
+    {
+      "requirement": "profileLogoutDuringAuthOutage",
+      "journey": "iPhone 14",
+      "test": "browser-acceptance.mjs:profileLogoutDuringAuthOutage",
+      "result": "PASS_BOUNDED",
+      "evidence": "owner-report.json#projects/iPhone 14/profileLogoutDuringAuthOutage",
+      "sha": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "detail": {
+        "localAccessDenied": true,
+        "recoveredByRealLogin": true,
+        "serverRevocation": "NOT_PROVEN_OFFLINE"
+      }
+    },
+    {
+      "requirement": "shellNavigation",
+      "journey": "iPhone 14",
+      "test": "browser-acceptance.mjs:shellNavigation",
+      "result": "PASS_BOUNDED",
+      "evidence": "owner-report.json#projects/iPhone 14/shellNavigation",
+      "sha": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "detail": [
+        "/dashboard/alerts",
+        "/dashboard/backtesting",
+        "/dashboard/settings",
+        "/dashboard/paper"
+      ]
+    },
+    {
+      "requirement": "paperLayout",
+      "journey": "iPhone 14",
+      "test": "browser-acceptance.mjs:paperLayout",
+      "result": "PASS_BOUNDED",
+      "evidence": "owner-report.json#projects/iPhone 14/paperLayout",
+      "sha": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "detail": [
+        {
+          "viewport": 320,
+          "document": 320
+        },
+        {
+          "viewport": 390,
+          "document": 390
+        },
+        {
+          "viewport": 1440,
+          "document": 1440
+        }
+      ]
+    },
+    {
+      "requirement": "loginNavigation",
+      "journey": "iPhone 14",
+      "test": "browser-acceptance.mjs:loginNavigation",
+      "result": "PASS_BOUNDED",
+      "evidence": "owner-report.json#projects/iPhone 14/loginNavigation",
+      "sha": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "detail": [
+        "/register",
+        "/forgot-password"
+      ]
+    },
+    {
+      "requirement": "authenticatedApi",
+      "journey": "iPhone 14",
+      "test": "browser-acceptance.mjs:authenticatedApi",
+      "result": "PASS_BOUNDED",
+      "evidence": "owner-report.json#projects/iPhone 14/authenticatedApi",
+      "sha": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "detail": {
+        "A": 120,
+        "net": 960,
+        "forgedUserIgnored": true,
+        "niyama": 403,
+        "B": 2
+      }
+    },
+    {
+      "requirement": "Production build and exclusive server identity",
+      "journey": "local Auth runner",
+      "test": "candidate-998299f.py authenticated initial",
+      "result": "PASS",
+      "sha": "998299f5281983dd3bdddce44a983eabb6bbf4c1",
+      "evidence": "authenticated-initial.json",
+      "buildId": "AFccBa6247lVdsrjRsjiV"
+    }
+  ],
+  "boundary": "No totals summed across overlapping checks. Separate independent extension matrix follows."
+}

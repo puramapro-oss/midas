@@ -4,6 +4,7 @@
 // =============================================================================
 
 import type { AgentResult, ConfluenceAnalysis } from '@/lib/agents/types';
+import { admitObservations } from './scoring';
 
 // --- Constants ---
 
@@ -26,18 +27,16 @@ const AGENT_CONFLUENCE_WEIGHTS: Record<string, number> = {
  */
 export function analyzeConfluences(
   agentResults: AgentResult[],
-  minConfidence = 0.3
-): ConfluenceAnalysis {
+  minConfidence = 0.3,
+  observationWeights?: Record<string, number>
+): ConfluenceAnalysis & { available: boolean; unavailable_reason: string | null; confidence_kind: 'heuristic_uncalibrated' } {
   const points: ConfluenceAnalysis['points'] = [];
 
-  for (const result of agentResults) {
-    // Skip risk agent (not directional)
-    if (result.agent_name === 'risk') continue;
-
-    // Only count if agent has a directional signal with sufficient confidence
+  const admitted = Number.isFinite(minConfidence) && minConfidence >= 0 && minConfidence <= 1
+    ? admitObservations(agentResults, observationWeights) : [];
+  for (const result of admitted) {
     if (result.signal === 'neutral' || result.confidence < minConfidence) continue;
-
-    const weight = AGENT_CONFLUENCE_WEIGHTS[result.agent_name] ?? 1.0;
+    const weight = AGENT_CONFLUENCE_WEIGHTS[result.agent_name];
 
     // Adjust weight by confidence
     const adjustedWeight = weight * result.confidence;
@@ -66,6 +65,9 @@ export function analyzeConfluences(
   const met = dominantCount >= MIN_CONFLUENCES_REQUIRED;
 
   return {
+    available: admitted.length > 0,
+    unavailable_reason: admitted.length > 0 ? null : 'no_admissible_observations',
+    confidence_kind: 'heuristic_uncalibrated',
     points,
     total_bullish: totalBullish,
     total_bearish: totalBearish,
@@ -80,6 +82,7 @@ export function analyzeConfluences(
 export function getDominantDirection(
   confluence: ConfluenceAnalysis
 ): 'bullish' | 'bearish' | 'neutral' {
+  if (![confluence.total_bullish, confluence.total_bearish].every(v => Number.isFinite(v) && v >= 0)) return 'neutral';
   const diff = confluence.total_bullish - confluence.total_bearish;
 
   if (diff > 0.5) return 'bullish';
@@ -92,10 +95,10 @@ export function getDominantDirection(
  * Plus les agents sont alignes, plus le multiplicateur est haut.
  */
 export function getConfluenceMultiplier(confluence: ConfluenceAnalysis): number {
-  if (!confluence.met) return 0;
+  if (!confluence.met || ![confluence.total_bullish, confluence.total_bearish].every(v => Number.isFinite(v) && v >= 0)) return 0;
 
   const total = confluence.total_bullish + confluence.total_bearish;
-  if (total === 0) return 0;
+  if (!Number.isFinite(total) || total === 0) return 0;
 
   const dominant = Math.max(confluence.total_bullish, confluence.total_bearish);
   const ratio = dominant / total;

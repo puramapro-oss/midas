@@ -1,0 +1,143 @@
+{
+  "source_commit": "c6d17641ab3a8680028c93d9e83613cfe9a3ca65",
+  "worktree_head": "9b2220591a67b30aebf5dd8df01cef9b1123fed6",
+  "created_at_utc": "2026-10-13T00:56:06.681301+00:00",
+  "read_method": "git show <source_commit>:<path>; product WIP not used",
+  "files": [
+    {
+      "path": "src/lib/exchange/binance-public.ts",
+      "blob": "f7b9847cdf963bbfc1d3f0acd5443bebd510d4c1",
+      "sha256": "96be4d929e3e57c212733cba3c8f2a4928278dbd78ce35e0d747dc510d6d3240"
+    },
+    {
+      "path": "src/lib/trading/paper-manual.ts",
+      "blob": "ec094082b64451cc228eddca930599d7035a2da8",
+      "sha256": "49ba395769c765a96635fb9c322dd8de24b512fc77ef1f664bc709f9fda2c064"
+    },
+    {
+      "path": "src/lib/trading/paper-position.ts",
+      "blob": "b74673e7773f7a1679f03e2dfdb17cd6cafbbb33",
+      "sha256": "275138011ef4795735574f0622e41070308aebb826f88abc36fc2e9bd8b307d5"
+    },
+    {
+      "path": "src/lib/trading/paper-trading-engine.ts",
+      "blob": "2028cd26d0ebb9e925f2afe12bc74e3ed483bd58",
+      "sha256": "cb4989b523d047690baecc33e14cf57041d4c39ea359b463d566c26c3d5eb3e3"
+    },
+    {
+      "path": "src/lib/trading/paper-validation.ts",
+      "blob": "2cd0b8a928f87c32109e747490ade8c76d7b7f10",
+      "sha256": "170779a5f8246cc2c3daee2388d495ca023dbe5232458d5c3057ac9220731a7c"
+    },
+    {
+      "path": "src/lib/trading/paper-outcome.ts",
+      "blob": "95d462b80285f6fa63e62c9e4acea6126be92abe",
+      "sha256": "c9df3ee5e4a18965a98a9caca2fbf910e701132a679a52ff2bdd994dcc4d2330"
+    },
+    {
+      "path": "src/lib/trading/trade-executor.ts",
+      "blob": "435909103c591ee2d49c18eef7440c556a2888b6",
+      "sha256": "3a4ad70f8b5762e6b73c1a36be52019865259baed222e30c88df400e7474fd5e"
+    },
+    {
+      "path": "src/lib/trading/pre-trade-simulation.ts",
+      "blob": "8aee9227cd9bad4b49323a9c073d825515628c2d",
+      "sha256": "25f6166a1bd7fd0a5366f8ed803cc2bbf898aeca02fa41db25c5e93c9733b543"
+    },
+    {
+      "path": "src/lib/trading/risk-manager.ts",
+      "blob": "6cbad61adc1e94581337c5141b9579a76cda4f06",
+      "sha256": "65d8902936c5c5e1a6b0135be6bd1aeac0ad29330426104212fc3f877cfdc769"
+    },
+    {
+      "path": "src/lib/trading/risk-levels.ts",
+      "blob": "bc518da5a019afd91dce866a9d1c31ee54d4bc89",
+      "sha256": "de444e4f41bf9e834a7e8f68682ef7f18758aee62a6b1ba9af110540ba3770cb"
+    },
+    {
+      "path": "src/lib/trading/execution-gates.ts",
+      "blob": "dc07cebd1da4f0cbba658215d19b7ecec58f5ad1",
+      "sha256": "adc0b6cc0a6f361f1f98b2ad0d4aae2efc819987b68f663c34878169b6fe2911"
+    },
+    {
+      "path": "src/lib/constants/risk.ts",
+      "blob": "1b203d70ab3e9558db47a569fd0974c8337d9bf3",
+      "sha256": "985d93b19ac22127d9243b188de76bc028af8901d2c556392e5bce50668c1e6c"
+    },
+    {
+      "path": "src/app/api/paper/trades/route.ts",
+      "blob": "66f6218a0befb50083ba59a87ddc2e51450d0ca0",
+      "sha256": "1a9408cdb166f5d17b323970fdce422d2581731b878631e4565097811d3d29fb"
+    },
+    {
+      "path": "src/app/api/paper/trades/[id]/close/route.ts",
+      "blob": "edd48bd7950a04b4325bcf1c7cd7c87ec62a3d52",
+      "sha256": "a7dcd0e05e5911c52e3025f6774bb4b6b5287edbd14df71be477af26fb08e936"
+    },
+    {
+      "path": "supabase/migrations/001_initial_schema.sql",
+      "blob": "1a8d35177bcd47ac94b43dcd20a48bd639ad79c6",
+      "sha256": "63f2b89281a54a675ff0817be578cf30dafb9b73ce494e8e8242d13ca8cc9da6"
+    },
+    {
+      "path": "supabase/migrations/007_trade_execution_intents.sql",
+      "blob": "845424e2e0b9949ebeab0ef8e3d8e9c1e01bb449",
+      "sha256": "346c03c849d0f2cf5f7a42fc2771a8ec490530cc14295f87eb69eace39e54502"
+    },
+    {
+      "path": "supabase/migrations/010_paper_trade_atomic_quota.sql",
+      "blob": "35641e984df2c408a983fe86628d42f6ca3140eb",
+      "sha256": "03c65cc8ece90d711a2fbad157572c1fe5690b99254a4192124e3ce3af25e88e"
+    },
+    {
+      "path": "supabase/migrations/011_midas_m3_risk_hardening.sql",
+      "blob": "247a2c16348fb0791c72855c1ae1e40751981f90",
+      "sha256": "b2d1afa7b63d3482cc9230dd684fdbb97fc8b081862a7eb599a88517119145a3"
+    },
+    {
+      "path": "supabase/migrations/20261011153000_atomic_paper_execution.sql",
+      "blob": "b44d168a3366396ec834cbcc86176599b18c98ad",
+      "sha256": "f574051f7001cca04385d499be93612de0b8a2290555b165c8045d2069eacefe"
+    },
+    {
+      "path": "supabase/migrations/20261011194000_atomic_paper_observation.sql",
+      "blob": "9a56058322b0cb5c7cd8ad23e60e445fd403a10f",
+      "sha256": "3874fd09107cfa8dbb3421a7d3549c35bdb629e36c3a2228101e0a27a98e11db"
+    },
+    {
+      "path": "supabase/migrations/20261012010000_paper_admission_guards.sql",
+      "blob": "cb168016142bc17f6d99c718a26acf57dc8c2960",
+      "sha256": "11b089fe9e26375a6e7a4d53d807f21da5d21c0f1173f33dc81180ea2ee5f5e9"
+    },
+    {
+      "path": "tests/paper/schema.mjs",
+      "blob": "0f70841a13789eed40611eb47c09a9dab069a405",
+      "sha256": "c383879c21dfba595f8d53df502f8507cac85d90acc340efb6c4f6feb305c5a6"
+    },
+    {
+      "path": "tests/paper/atomic.test.mjs",
+      "blob": "d2de89864c1bb63d5fd3092d1abaff2e6cf2f837",
+      "sha256": "68685bc35e193d62e88a87e2ee40dd764bd528c7a747b994037e4fa0975c36c8"
+    },
+    {
+      "path": "tests/paper/postgres.integration.mjs",
+      "blob": "6e581f4e7651b1d88b42d654b6b05298d07051a7",
+      "sha256": "2839bfca3513c683209806b19a902c4108d62f7ca8a183f97a6138182ecc2045"
+    },
+    {
+      "path": "tests/authenticated/backend.mjs",
+      "blob": "277ba52a078537c8b889187cefa34203b5ba05f6",
+      "sha256": "d255a43be6e0bae9fb5863686e2f8d2d8a8dcab75789a9b315f3d2aa1359c52d"
+    },
+    {
+      "path": "tests/authenticated/history-fixture.mjs",
+      "blob": "3d39d5f988d369b637ca8d5c8573b0893dda3c1d",
+      "sha256": "e253fdbcc6fca5d4055a9a20e1cd08f59faccf8cb7cf9030f084fe688a0e48ab"
+    },
+    {
+      "path": "tests/authenticated/run-postgres.mjs",
+      "blob": "7ef4413118b4f7475cec7790ba76341627642fd5",
+      "sha256": "775e9fe55f2287d1beb29fab82860eb2b268849d6f6d79bba2dcd71e65d73cf1"
+    }
+  ]
+}

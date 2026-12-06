@@ -1,0 +1,536 @@
+{
+  "at": "2026-10-14T00:42:01.173Z",
+  "provenance": "PRECOMMIT_INPUT_IDENTITY_NOT_INDEPENDENT_ACCEPTANCE",
+  "broad": {
+    "source": "audits/midas-t1-20261012/finalization-20261014/midas-auth-local-GDu7fT/report.json",
+    "sha256": "a18f578b441f95f1d5b11956da0e54a4c5f32beb8fd80a936f4d7396ee428004",
+    "identity": {
+      "comparisons": 976,
+      "mismatches": [
+        "tests/authenticated/README.md",
+        "tests/authenticated/paper-identity.mjs",
+        "tests/authenticated/paper-runtime.mjs"
+      ],
+      "reviewedAllowed": [
+        "tests/authenticated/README.md",
+        "tests/authenticated/paper-identity.mjs",
+        "tests/authenticated/paper-runtime.mjs"
+      ]
+    },
+    "review": "Only PM05 fetch-binding/clock and README changed. The 18 PM04, critical, BT and security paths are unchanged; affected PM05 and rollback cases rerun on both engines. New TSX warning test covered by current React gate."
+  },
+  "focused": {
+    "source": "audits/midas-t1-20261012/finalization-20261014/midas-auth-local-ghgcwO/report.json",
+    "sha256": "3c72222fd1b7d485d68b97b228a600457b60df8aeece2e2b255d943e30cd8970",
+    "identity": {
+      "comparisons": 977,
+      "mismatches": [],
+      "reviewedAllowed": []
+    }
+  },
+  "runtime": [
+    {
+      "name": "Desktop Chrome",
+      "sourceGlobalStatus": "BROAD_REPORT_FAILED_HARNESS_TIMEOUT_NOT_RENAMED_PASS",
+      "critical": [
+        "real_wrong_password_refused",
+        "anonymous_extra_routes_exact_401_and_protected_redirects_no_cron_execution",
+        "paper_ui_http_sql_audit_receipt_independent_amounts",
+        "duplicate_uuid_replay_without_quote_no_duplicate",
+        "incomplete_http200_close_unknown_no_toast_sql_open_authenticated_reread",
+        "close_ui_sql_net_export_once_and_replay",
+        "stale_quote_outage_incomplete_crash_history_no_sql_mutation",
+        "kill_switch_risk_limit_account_lock_refuse_without_trade",
+        "lost_open_response_after_commit_ui_stable_uuid_recovery",
+        "lost_close_response_after_commit_sql_once_recovery",
+        "real_valkey_set_nx_ttl_compare_delete",
+        "ordinary_pro_ui_backtest_three_pages_zero_trade_oracle_no_sql_mutation",
+        "backtest_partial_history_refused",
+        "backtest_native_timeout_parameters_preserved_disabled_double_action_recovery",
+        "positive_dca_ui_real_api_independent_t4_oracle_316_17016667_no_paper_mutation",
+        "backtest_old_pro_response_not_displayed_after_free_login",
+        "foreign_paper_refused_free_backtest_403_niyama_403"
+      ],
+      "bt03": "PASS",
+      "bt03Cases": 8,
+      "bt04": "PASS",
+      "security": [
+        {
+          "id": "SEC-P1_UUID_AB",
+          "status": "PASS"
+        },
+        {
+          "id": "SEC-P2_FORGED_BODY",
+          "status": "PASS"
+        },
+        {
+          "id": "SEC-P3_REAL_CLOSE",
+          "status": "PASS"
+        },
+        {
+          "id": "SEC-A1_ADMIN_RLS",
+          "status": "PASS"
+        },
+        {
+          "id": "SEC-B2_INTERLEAVED_PRO",
+          "status": "PASS"
+        },
+        {
+          "id": "SEC-B1_PROFILE_STORAGE",
+          "status": "PASS"
+        }
+      ],
+      "clientBuild": "NOT_TESTED_UNCOMMITTED_INPUTS",
+      "pm04Reused": [
+        "PM04_open_stale_quote_recovery",
+        "PM04_open_malformed_quote_recovery",
+        "PM04_open_missing_crash_history_recovery",
+        "PM04_open_401_committed_recovery",
+        "PM04_open_403_committed_recovery",
+        "PM04_open_429_committed_recovery",
+        "PM04_open_500_committed_recovery",
+        "PM04_open_timeout_committed_recovery",
+        "PM04_open_malformed_committed_recovery",
+        "PM04_close_401_committed_recovery",
+        "PM04_close_403_committed_recovery",
+        "PM04_close_429_committed_recovery",
+        "PM04_close_500_committed_recovery",
+        "PM04_close_timeout_committed_recovery",
+        "PM04_close_malformed_committed_recovery",
+        "PM04_open_429_retry_after_date",
+        "PM04_open_429_retry_after_overflow",
+        "PM04_open_429_retry_after_invalid"
+      ],
+      "focusedPassed": [
+        "PM05_open_switch_to_b_late_post",
+        "PM05_open_expire_without_refresh_late_post",
+        "PM05_close_switch_to_b_late_post",
+        "PM05_close_expire_without_refresh_late_post",
+        "SEC_P4_http_open_audit_rollback",
+        "SEC_P4_http_open_receipt_rollback",
+        "SEC_P4_http_close_audit_rollback"
+      ],
+      "pageErrors": [],
+      "focusedPageErrors": [],
+      "layout": [
+        {
+          "viewport": 320,
+          "document": 320
+        },
+        {
+          "viewport": 390,
+          "document": 390
+        },
+        {
+          "viewport": 1440,
+          "document": 1440
+        }
+      ],
+      "loginNavigation": [
+        "/register",
+        "/forgot-password"
+      ],
+      "navigation": {
+        "scope": "same-process navigation after login, HTTP cache disabled, not cold-start or device proof",
+        "samples": [
+          128,
+          131,
+          131,
+          132,
+          131,
+          132,
+          136,
+          132,
+          133,
+          130,
+          129
+        ],
+        "firstMs": 128,
+        "n": 10,
+        "p50": 131,
+        "p95": 136,
+        "p99": 136
+      }
+    },
+    {
+      "name": "iPhone 14",
+      "sourceGlobalStatus": "BROAD_REPORT_FAILED_HARNESS_TIMEOUT_NOT_RENAMED_PASS",
+      "critical": [
+        "real_wrong_password_refused",
+        "anonymous_extra_routes_exact_401_and_protected_redirects_no_cron_execution",
+        "paper_ui_http_sql_audit_receipt_independent_amounts",
+        "duplicate_uuid_replay_without_quote_no_duplicate",
+        "incomplete_http200_close_unknown_no_toast_sql_open_authenticated_reread",
+        "close_ui_sql_net_export_once_and_replay",
+        "stale_quote_outage_incomplete_crash_history_no_sql_mutation",
+        "kill_switch_risk_limit_account_lock_refuse_without_trade",
+        "lost_open_response_after_commit_ui_stable_uuid_recovery",
+        "lost_close_response_after_commit_sql_once_recovery",
+        "real_valkey_set_nx_ttl_compare_delete",
+        "ordinary_pro_ui_backtest_three_pages_zero_trade_oracle_no_sql_mutation",
+        "backtest_partial_history_refused",
+        "backtest_native_timeout_parameters_preserved_disabled_double_action_recovery",
+        "positive_dca_ui_real_api_independent_t4_oracle_316_17016667_no_paper_mutation",
+        "backtest_old_pro_response_not_displayed_after_free_login",
+        "foreign_paper_refused_free_backtest_403_niyama_403"
+      ],
+      "bt03": "PASS",
+      "bt03Cases": 8,
+      "bt04": "PASS",
+      "security": [
+        {
+          "id": "SEC-P1_UUID_AB",
+          "status": "PASS"
+        },
+        {
+          "id": "SEC-P2_FORGED_BODY",
+          "status": "PASS"
+        },
+        {
+          "id": "SEC-P3_REAL_CLOSE",
+          "status": "PASS"
+        },
+        {
+          "id": "SEC-A1_ADMIN_RLS",
+          "status": "PASS"
+        },
+        {
+          "id": "SEC-B2_INTERLEAVED_PRO",
+          "status": "PASS"
+        },
+        {
+          "id": "SEC-B1_PROFILE_STORAGE",
+          "status": "PASS"
+        }
+      ],
+      "clientBuild": "NOT_TESTED_UNCOMMITTED_INPUTS",
+      "pm04Reused": [
+        "PM04_open_stale_quote_recovery",
+        "PM04_open_malformed_quote_recovery",
+        "PM04_open_missing_crash_history_recovery",
+        "PM04_open_401_committed_recovery",
+        "PM04_open_403_committed_recovery",
+        "PM04_open_429_committed_recovery",
+        "PM04_open_500_committed_recovery",
+        "PM04_open_timeout_committed_recovery",
+        "PM04_open_malformed_committed_recovery",
+        "PM04_close_401_committed_recovery",
+        "PM04_close_403_committed_recovery",
+        "PM04_close_429_committed_recovery",
+        "PM04_close_500_committed_recovery",
+        "PM04_close_timeout_committed_recovery",
+        "PM04_close_malformed_committed_recovery",
+        "PM04_open_429_retry_after_date",
+        "PM04_open_429_retry_after_overflow",
+        "PM04_open_429_retry_after_invalid"
+      ],
+      "focusedPassed": [
+        "PM05_open_switch_to_b_late_post",
+        "PM05_open_expire_without_refresh_late_post",
+        "PM05_close_switch_to_b_late_post",
+        "PM05_close_expire_without_refresh_late_post",
+        "SEC_P4_http_open_audit_rollback",
+        "SEC_P4_http_open_receipt_rollback",
+        "SEC_P4_http_close_audit_rollback"
+      ],
+      "pageErrors": [],
+      "focusedPageErrors": [],
+      "layout": [
+        {
+          "viewport": 320,
+          "document": 320
+        },
+        {
+          "viewport": 390,
+          "document": 390
+        },
+        {
+          "viewport": 1440,
+          "document": 1440
+        }
+      ],
+      "loginNavigation": "NOT_REACHED_REQUIRES_T8",
+      "navigation": {
+        "scope": "same-process navigation after login, HTTP cache disabled, not cold-start or device proof",
+        "samples": [
+          165,
+          146,
+          234,
+          144,
+          144,
+          133,
+          159,
+          138,
+          247,
+          235,
+          145
+        ],
+        "firstMs": 165,
+        "n": 10,
+        "p50": 145,
+        "p95": 247,
+        "p99": 247
+      }
+    }
+  ],
+  "gates": [
+    {
+      "file": "audits/midas-t1-20261012/integrated-gates/2026-10-14T00-18-01-689Z-react.json",
+      "sha256": "ac230d461f8191610cd62c83370b177f8c6307ddd94ef06f50a0bcfa44f291ae",
+      "command": [
+        "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--maxWorkers=1"
+      ],
+      "status": 0,
+      "identity": {
+        "comparisons": 1029,
+        "mismatches": [
+          "tests/authenticated/paper-identity.mjs"
+        ],
+        "reviewedAllowed": [
+          "tests/authenticated/paper-identity.mjs"
+        ]
+      },
+      "review": "Browser-only paper-identity is outside Vitest src/**/*.test.tsx closure; reuse-proof also verifies all 896 React inputs exactly."
+    },
+    {
+      "file": "audits/midas-t1-20261012/integrated-gates/2026-10-14T00-21-56-672Z-lint.json",
+      "sha256": "a1232691aa5e806088805fc2de3ce6b6f1b06fdfdf3f65fba8b2180ce10bccd9",
+      "command": [
+        "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+        "node_modules/eslint/bin/eslint.js"
+      ],
+      "status": 0,
+      "identity": {
+        "comparisons": 1029,
+        "mismatches": [],
+        "reviewedAllowed": []
+      }
+    },
+    {
+      "file": "audits/midas-t1-20261012/integrated-gates/2026-10-14T00-22-33-874Z-typecheck.json",
+      "sha256": "76406dd8d8612374ecfa9f723011b8bc647e2d2c7d2e479b2eb0900f51135db6",
+      "command": [
+        "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--incremental",
+        "false"
+      ],
+      "status": 0,
+      "identity": {
+        "comparisons": 1029,
+        "mismatches": [],
+        "reviewedAllowed": []
+      }
+    },
+    {
+      "file": "audits/midas-t1-20261012/integrated-gates/2026-10-14T00-35-41-698Z-publicBuild.json",
+      "sha256": "2bd139e11154ea982525724f36dc9bcc9c3f1c7228e1bd8dda14fddcabd48229",
+      "command": [
+        "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+        "tests/midasquota/local-runtime.mjs",
+        "build"
+      ],
+      "status": 0,
+      "identity": {
+        "comparisons": 1029,
+        "mismatches": [],
+        "reviewedAllowed": []
+      }
+    },
+    {
+      "file": "audits/midas-t1-20261012/integrated-gates/2026-10-14T00-36-23-310Z-publicE2E.json",
+      "sha256": "dbee1caecc82ef166398bbf376fa9788d8b54f86b8fbeb13a8eae1db3f689890",
+      "command": [
+        "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+        "node_modules/@playwright/test/cli.js",
+        "test",
+        "--reporter=dot,json"
+      ],
+      "status": 0,
+      "identity": {
+        "comparisons": 1029,
+        "mismatches": [],
+        "reviewedAllowed": []
+      }
+    },
+    {
+      "file": "audits/midas-t1-20261012/finalization-20261014/2026-10-14T00-31-27-458Z-backend.json",
+      "sha256": "f126ed0e810b7e6fde4064288a8c3b479222e5b0418b179e9ba2469ccf1417dd",
+      "command": [
+        "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+        "--test",
+        "--test-reporter=tap",
+        "tests/authenticated/backend.integration.mjs"
+      ],
+      "status": 0,
+      "identity": {
+        "comparisons": 1101,
+        "mismatches": [],
+        "reviewedAllowed": []
+      }
+    },
+    {
+      "file": "audits/midas-t1-20261012/finalization-20261014/2026-10-14T00-35-15-034Z-postgres.json",
+      "sha256": "baa5a4606507e13bb519894edf77e037149035ba91349197502e5d52087fa511",
+      "command": [
+        "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+        "tests/authenticated/run-postgres.mjs"
+      ],
+      "status": 0,
+      "identity": {
+        "comparisons": 1101,
+        "mismatches": [],
+        "reviewedAllowed": []
+      }
+    }
+  ],
+  "reused": [
+    {
+      "label": "unit",
+      "proof": "audits/midas-t1-20261012/integrated-gates/2026-10-13T23-50-26-229Z-unit.json",
+      "comparisons": 600,
+      "status": "REUSED_BY_INPUT_IDENTITY_NOT_RERUN"
+    },
+    {
+      "label": "react",
+      "proof": "audits/midas-t1-20261012/integrated-gates/2026-10-14T00-18-01-689Z-react.json",
+      "comparisons": 896,
+      "status": "REUSED_BY_INPUT_IDENTITY_NOT_RERUN"
+    },
+    {
+      "label": "paper",
+      "proof": "audits/midas-t1-20261012/integrated-gates/2026-10-13T23-07-31-981Z-paper.json",
+      "comparisons": 149,
+      "status": "REUSED_BY_INPUT_IDENTITY_NOT_RERUN"
+    },
+    {
+      "label": "quota",
+      "proof": "audits/midas-t1-20261012/integrated-gates/2026-10-13T23-09-30-901Z-quota.json",
+      "comparisons": 149,
+      "status": "REUSED_BY_INPUT_IDENTITY_NOT_RERUN"
+    },
+    {
+      "label": "historical",
+      "proof": "audits/midas-t1-20261012/integrated-gates/2026-10-13T23-09-32-036Z-historical.json",
+      "comparisons": 22,
+      "status": "REUSED_BY_INPUT_IDENTITY_NOT_RERUN"
+    },
+    {
+      "label": "serviceWorker",
+      "proof": "audits/midas-t1-20261012/integrated-gates/2026-10-13T23-09-32-572Z-serviceWorker.json",
+      "comparisons": 4,
+      "status": "REUSED_BY_INPUT_IDENTITY_NOT_RERUN"
+    },
+    {
+      "label": "authFixtures",
+      "proof": "audits/midas-t1-20261012/integrated-gates/2026-10-13T23-09-32-843Z-authFixtures.json",
+      "comparisons": 6,
+      "status": "REUSED_BY_INPUT_IDENTITY_NOT_RERUN"
+    }
+  ],
+  "owners": [
+    {
+      "role": "T2",
+      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t2-identity-20261012",
+      "head": "4bac75dde3c38eeee4ea67a348d7b0c4acc62fda",
+      "branch": "codex/midas-t2-identity-20261012",
+      "gitDir": "/Users/matissdornier/purama/midas/.git/worktrees/midas-t2-identity-20261012",
+      "commonDir": "/Users/matissdornier/purama/midas/.git",
+      "statusEntries": 5,
+      "stagedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "unstagedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originalStagedUnchanged": true,
+      "originalUnstagedUnchanged": true
+    },
+    {
+      "role": "T3",
+      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012",
+      "head": "26f551a95ef820cefd25dbf02126b40115f7916e",
+      "branch": "codex/midas-t3-paper-20261012",
+      "gitDir": "/Users/matissdornier/purama/midas/.git/worktrees/midas-t3-paper-20261012",
+      "commonDir": "/Users/matissdornier/purama/midas/.git",
+      "statusEntries": 67,
+      "stagedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "unstagedSha256": "bdf56986f5dec819980af43222ffb101be72689f67e251bbfbda28147c57a72e",
+      "originalStagedUnchanged": true,
+      "originalUnstagedUnchanged": true
+    },
+    {
+      "role": "T4",
+      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t4-reports-20261012",
+      "head": "8233aa731619ced62203127c7a1abc10d7f346fe",
+      "branch": "codex/midas-t4-reports-20261012",
+      "gitDir": "/Users/matissdornier/purama/midas/.git/worktrees/midas-t4-reports-20261012",
+      "commonDir": "/Users/matissdornier/purama/midas/.git",
+      "statusEntries": 3,
+      "stagedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "unstagedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originalStagedUnchanged": true,
+      "originalUnstagedUnchanged": true
+    },
+    {
+      "role": "T5",
+      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012",
+      "head": "21848e540e29f273cd2ad61221b2cbb7f3de40cd",
+      "branch": "codex/midas-t5-data-20261012",
+      "gitDir": "/Users/matissdornier/purama/midas/.git/worktrees/midas-t5-data-20261012",
+      "commonDir": "/Users/matissdornier/purama/midas/.git",
+      "statusEntries": 1,
+      "stagedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "unstagedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originalStagedUnchanged": true,
+      "originalUnstagedUnchanged": true
+    },
+    {
+      "role": "T6",
+      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t6-agents-20261012",
+      "head": "9cf7b1d5c349b2d8b1dc2da6463c01bdb217bded",
+      "branch": "codex/midas-t6-agents-20261012",
+      "gitDir": "/Users/matissdornier/purama/midas/.git/worktrees/midas-t6-agents-20261012",
+      "commonDir": "/Users/matissdornier/purama/midas/.git",
+      "statusEntries": 93,
+      "stagedSha256": "c610cad106761eb7f2b8eb0cdaf7bd28e052c397dbdb834494a75e77e56557ed",
+      "unstagedSha256": "77851df370b2e2cac993304f8a3dcac24b433d253b961bbc84473975606c5726",
+      "originalStagedUnchanged": true,
+      "originalUnstagedUnchanged": true
+    },
+    {
+      "role": "T7",
+      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t7-ui-20261012",
+      "head": "8820fae9260adb731ebcf8e328939ea2f96aff92",
+      "branch": "codex/midas-t7-ui-20261012",
+      "gitDir": "/Users/matissdornier/purama/midas/.git/worktrees/midas-t7-ui-20261012",
+      "commonDir": "/Users/matissdornier/purama/midas/.git",
+      "statusEntries": 0,
+      "stagedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "unstagedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originalStagedUnchanged": true,
+      "originalUnstagedUnchanged": true
+    },
+    {
+      "role": "T8",
+      "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012",
+      "head": "4b738844284389bad4f88ed9ce19303c05fcd0fc",
+      "branch": "codex/midas-t8-qa-20261012",
+      "gitDir": "/Users/matissdornier/purama/midas/.git/worktrees/midas-t8-qa-20261012",
+      "commonDir": "/Users/matissdornier/purama/midas/.git",
+      "statusEntries": 0,
+      "stagedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "unstagedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originalStagedUnchanged": true,
+      "originalUnstagedUnchanged": true
+    }
+  ],
+  "limitations": [
+    "No T8 independent ACK",
+    "SEC-C1 marked clean-SHA build pending",
+    "WebKit register/forgot after authenticated sequence pending",
+    "T7 displayed visual and native zoom pending",
+    "492 public skipped remain skipped; one Node test skipped",
+    "No provider or production validation"
+  ]
+}

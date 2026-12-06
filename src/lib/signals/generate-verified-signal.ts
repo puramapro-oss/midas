@@ -1,5 +1,5 @@
 import { coordinate } from '@/lib/ai/coordinator';
-import { fetchKlinesWithSource, MIN_CANDLES } from '@/lib/exchange/binance-public';
+import { fetchKlinesWithSource, MIN_CANDLES } from '@/lib/exchange/kraken-public';
 import type { CoordinatorDecision } from '@/lib/agents/types';
 
 

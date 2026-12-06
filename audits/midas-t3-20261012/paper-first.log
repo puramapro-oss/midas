@@ -1,0 +1,247 @@
+
+> test
+> node --experimental-test-module-mocks --test *.test.mjs
+
+✔ paper operation needs no exchange account and records an atomic audited receipt (702.992167ms)
+✔ retry after a lost response returns exactly the original receipt even after quota exhaustion (3.541958ms)
+✔ a reused identifier cannot change the request or expose another account receipt (4.236416ms)
+✔ an audit insert failure rolls back both the trade and execution ledger (3.251542ms)
+✔ parallel submissions on this embedded engine preserve one receipt per operation (6.476583ms)
+✔ receipt insertion failure rolls back the operation, audit and account counter (4.26025ms)
+✔ distinct operations cannot exceed the atomic daily quota (2.281042ms)
+✔ the quote override cannot exceed risk limits and invalid prices do not persist (1.631291ms)
+✔ untrusted database roles cannot call the service-only execution function (1.707542ms)
+✔ the migration can be reapplied without losing stored receipts (6.294458ms)
+✔ recorded closing fees reduce available paper capital (4.696375ms)
+✔ closing is atomic, includes both fees and replays without a second closing fee (5.3415ms)
+✔ a failed close audit rolls back the close and its fees (3.000833ms)
+✔ a stop crossed by a price gap closes at the observed price, not a fictitious stop fill (2.190791ms)
+✔ stale, future, negative and foreign observations cannot mutate a position (4.129625ms)
+✔ reordered prices cannot lower a trailing stop or repeat an audited action (3.334291ms)
+✔ live positions and untrusted roles cannot use paper observation persistence (2.052042ms)
+✔ buy and sell slippage and rounded fees are calculated by the real SQL (3.798167ms)
+✔ sell stop gaps and both take-profit directions use the observation, never a fictitious level fill (4.951ms)
+✔ exact USDT, finite amounts and storage minimums fail atomically (4.968333ms)
+✔ missing settings, stale decisions and the global halt fail closed at admission (2.105667ms)
+✖ gross and net historical representations consume the same realized loss budgets once (1.467792ms)
+✖ three recent net losses activate cooldown; expiry permits a new operation (1.229667ms)
+✖ unknown PNL provenance and incoherent history block a new admission (0.834209ms)
+✖ pair exposure, total exposure and plan caps are checked inside the transaction (1.345083ms)
+✔ ordinary observations are audited and roll back their price on audit failure (3.128125ms)
+✔ same-time conflicting observations and inconsistent closed history never return success (2.605ms)
+✔ the service-only legacy admission function is revoked after all three migrations (0.369208ms)
+✖ real RLS policies isolate accounts and block direct writes, role and quota escalation (6.754125ms)
+(node:41054) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:41054) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+(node:41054) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/trade-executor.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+✔ actual executor recovers a committed receipt before re-running changing risk checks (0.92725ms)
+✔ unavailable receipt lookup never starts a second execution (0.079167ms)
+✔ a blocked simulation never reaches atomic persistence (0.640458ms)
+✔ an invalid operation identifier fails before service-role access (0.082459ms)
+✔ uppercase UUIDs reconcile the same canonical operation without a second execution (0.134208ms)
+(node:41055) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:41055) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+(node:41055) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/trade-monitor.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+✔ the actual monitor uses fresh market data instead of the stored price (2.510542ms)
+✔ missing or stale observations never write or announce successful actions (0.247417ms)
+✔ a persistence error is reported and never counted as an action taken (0.144875ms)
+✔ the paper observation wrapper recovers a close committed before connection loss (0.264833ms)
+✔ a cross-account receipt or position is rejected (0.186625ms)
+✔ the scheduled monitoring path uses the same atomic close and reports persistence failures (0.228625ms)
+✔ the scheduled monitoring path rejects truncated inventories and live rows (0.116625ms)
+(node:41056) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:41056) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+(node:41056) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/src/lib/trading/pre-trade-simulation.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/package.json.
+✔ actual simulation uses paper capital and works without an exchange account (1.633041ms)
+✔ an oversized quote override cannot bypass the original percentage risk check (0.289667ms)
+✔ stale crash data blocks the actual pre-execution path (0.141334ms)
+✔ a database failure cannot masquerade as an empty safe account (0.12625ms)
+✔ invalid numeric decisions are rejected before any database reads (0.071542ms)
+✔ recorded fees count toward paper loss limits (0.202208ms)
+✔ invalid paper history is rejected instead of being treated as zero profit (0.325083ms)
+ℹ tests 48
+ℹ suites 0
+ℹ pass 43
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 883.49925
+
+✖ failing tests:
+
+test at atomic.test.mjs:229:1
+✖ gross and net historical representations consume the same realized loss budgets once (1.467792ms)
+  error: null value in column "strategy" of relation "trades" violates not-null constraint
+      at pe.Ue (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/tests/paper/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:17959)
+      at pe.tt (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/tests/paper/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:15347)
+      at pe.parse (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/tests/paper/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:14021)
+      at N.qe (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/tests/paper/node_modules/@electric-sql/pglite/dist/index.js:5:1762)
+      at file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/tests/paper/node_modules/@electric-sql/pglite/dist/index.js:5:1155
+      at wasm://wasm/0267bb86:wasm-function[10930]:0x5a5ccf
+      at wasm://wasm/0267bb86:wasm-function[3585]:0x27eaeb
+      at wasm://wasm/0267bb86:wasm-function[3627]:0x2869d1
+      at wasm://wasm/0267bb86:wasm-function[3637]:0x286c2d
+      at wasm://wasm/0267bb86:wasm-function[9914]:0x54fd4d {
+    length: 636,
+    severity: 'ERROR',
+    code: '23502',
+    detail: 'Failing row contains (1d7f3de1-7107-4f9c-857e-123cfc9aef88, 2ad3d11f-9f57-4e14-9384-ab8ca82b25db, null, null, paper, BTC/USDT, buy, market, null, t, 100, null, 100, 1, 100, null, null, null, f, -99, null, 1, closed, null, null, null, null, null, null, null, null, null, null, null, null, null, 2026-10-12 02:20:12.368+01, 2026-10-12 01:20:12.368+01, 2026-10-12 00:20:12.368+01, 2026-10-12 02:20:12.368+01, null, null, null, null, null, f, null, gross).',
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: 'public',
+    table: 'trades',
+    column: 'strategy',
+    dataType: undefined,
+    constraint: undefined,
+    file: 'execMain.c',
+    line: '2219',
+    routine: 'ReportNotNullViolationError',
+    query: "INSERT INTO public.trades(user_id,exchange,pair,side,type,status,entry_price,exit_price,quantity,quote_amount,\n    fees,pnl,pnl_basis,created_at,closed_at,is_paper_trade)\n    VALUES($1,'paper','BTC/USDT','buy','market','closed',100,100,1,100,1,$2,$3,now()-($4::numeric+1)*interval '1 hour',now()-$4::numeric*interval '1 hour',true)",
+    params: [ '2ad3d11f-9f57-4e14-9384-ab8ca82b25db', -99, 'gross', 1 ],
+    queryOptions: undefined
+  }
+
+test at atomic.test.mjs:237:1
+✖ three recent net losses activate cooldown; expiry permits a new operation (1.229667ms)
+  error: null value in column "strategy" of relation "trades" violates not-null constraint
+      at pe.Ue (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/tests/paper/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:17959)
+      at pe.tt (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/tests/paper/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:15347)
+      at pe.parse (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/tests/paper/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:14021)
+      at N.qe (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/tests/paper/node_modules/@electric-sql/pglite/dist/index.js:5:1762)
+      at file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/tests/paper/node_modules/@electric-sql/pglite/dist/index.js:5:1155
+      at wasm://wasm/0267bb86:wasm-function[10930]:0x5a5ccf
+      at wasm://wasm/0267bb86:wasm-function[3585]:0x27eaeb
+      at wasm://wasm/0267bb86:wasm-function[3627]:0x2869d1
+      at wasm://wasm/0267bb86:wasm-function[3637]:0x286c2d
+      at wasm://wasm/0267bb86:wasm-function[9914]:0x54fd4d {
+    length: 634,
+    severity: 'ERROR',
+    code: '23502',
+    detail: 'Failing row contains (6ebb9e73-8bec-482a-8b49-f4d4404d4c6d, 26ca5635-3b1e-4cb0-a49f-3f72984eb199, null, null, paper, BTC/USDT, buy, market, null, t, 100, null, 100, 1, 100, null, null, null, f, 0, null, 1, closed, null, null, null, null, null, null, null, null, null, null, null, null, null, 2026-10-12 02:20:12.369+01, 2026-10-12 02:14:12.369+01, 2026-10-12 01:14:12.369+01, 2026-10-12 02:20:12.369+01, null, null, null, null, null, f, null, gross).',
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: 'public',
+    table: 'trades',
+    column: 'strategy',
+    dataType: undefined,
+    constraint: undefined,
+    file: 'execMain.c',
+    line: '2219',
+    routine: 'ReportNotNullViolationError',
+    query: "INSERT INTO public.trades(user_id,exchange,pair,side,type,status,entry_price,exit_price,quantity,quote_amount,\n    fees,pnl,pnl_basis,created_at,closed_at,is_paper_trade)\n    VALUES($1,'paper','BTC/USDT','buy','market','closed',100,100,1,100,1,$2,$3,now()-($4::numeric+1)*interval '1 hour',now()-$4::numeric*interval '1 hour',true)",
+    params: [ '26ca5635-3b1e-4cb0-a49f-3f72984eb199', 0, 'gross', 0.1 ],
+    queryOptions: undefined
+  }
+
+test at atomic.test.mjs:244:1
+✖ unknown PNL provenance and incoherent history block a new admission (0.834209ms)
+  error: null value in column "strategy" of relation "trades" violates not-null constraint
+      at pe.Ue (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/tests/paper/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:17959)
+      at pe.tt (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/tests/paper/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:15347)
+      at pe.parse (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/tests/paper/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:14021)
+      at N.qe (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/tests/paper/node_modules/@electric-sql/pglite/dist/index.js:5:1762)
+      at file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/tests/paper/node_modules/@electric-sql/pglite/dist/index.js:5:1155
+      at wasm://wasm/0267bb86:wasm-function[10930]:0x5a5ccf
+      at wasm://wasm/0267bb86:wasm-function[3585]:0x27eaeb
+      at wasm://wasm/0267bb86:wasm-function[3627]:0x2869d1
+      at wasm://wasm/0267bb86:wasm-function[3637]:0x286c2d
+      at wasm://wasm/0267bb86:wasm-function[9914]:0x54fd4d {
+    length: 630,
+    severity: 'ERROR',
+    code: '23502',
+    detail: 'Failing row contains (a2d9ecec-46a9-496b-9c5e-c06beb6781d1, c5b7feeb-0468-4845-95dd-68d98ea0433f, null, null, paper, BTC/USDT, buy, market, null, t, 100, null, 100, 1, 100, null, null, null, f, 2, null, 1, closed, null, null, null, null, null, null, null, null, null, null, null, null, null, 2026-10-12 02:20:12.37+01, 2026-10-12 01:20:12.37+01, 2026-10-12 00:20:12.37+01, 2026-10-12 02:20:12.37+01, null, null, null, null, null, f, null, gross).',
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: 'public',
+    table: 'trades',
+    column: 'strategy',
+    dataType: undefined,
+    constraint: undefined,
+    file: 'execMain.c',
+    line: '2219',
+    routine: 'ReportNotNullViolationError',
+    query: "INSERT INTO public.trades(user_id,exchange,pair,side,type,status,entry_price,exit_price,quantity,quote_amount,\n    fees,pnl,pnl_basis,created_at,closed_at,is_paper_trade)\n    VALUES($1,'paper','BTC/USDT','buy','market','closed',100,100,1,100,1,$2,$3,now()-($4::numeric+1)*interval '1 hour',now()-$4::numeric*interval '1 hour',true)",
+    params: [ 'c5b7feeb-0468-4845-95dd-68d98ea0433f', 2, 'gross', 1 ],
+    queryOptions: undefined
+  }
+
+test at atomic.test.mjs:251:1
+✖ pair exposure, total exposure and plan caps are checked inside the transaction (1.345083ms)
+  error: null value in column "strategy" of relation "trades" violates not-null constraint
+      at pe.Ue (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/tests/paper/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:17959)
+      at pe.tt (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/tests/paper/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:15347)
+      at pe.parse (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/tests/paper/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:14021)
+      at N.qe (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/tests/paper/node_modules/@electric-sql/pglite/dist/index.js:5:1762)
+      at file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/tests/paper/node_modules/@electric-sql/pglite/dist/index.js:5:1155
+      at wasm://wasm/0267bb86:wasm-function[10930]:0x5a5ccf
+      at wasm://wasm/0267bb86:wasm-function[3585]:0x27eaeb
+      at wasm://wasm/0267bb86:wasm-function[3627]:0x2869d1
+      at wasm://wasm/0267bb86:wasm-function[3637]:0x286c2d
+      at wasm://wasm/0267bb86:wasm-function[9914]:0x54fd4d {
+    length: 615,
+    severity: 'ERROR',
+    code: '23502',
+    detail: 'Failing row contains (e19340dc-02c5-487e-b430-c20f951ff9e3, 3ff8a134-81ff-49fa-8dd3-4612d07bef7a, null, null, paper, BTC/USDT, buy, market, null, t, 100, null, null, 19, 1950, null, null, null, f, null, null, 0, open, null, null, null, null, null, null, null, null, null, null, null, null, null, 2026-10-12 02:20:12.372+01, null, 2026-10-12 02:20:12.372+01, 2026-10-12 02:20:12.372+01, null, null, null, null, null, f, null, null).',
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: 'public',
+    table: 'trades',
+    column: 'strategy',
+    dataType: undefined,
+    constraint: undefined,
+    file: 'execMain.c',
+    line: '2219',
+    routine: 'ReportNotNullViolationError',
+    query: "INSERT INTO public.trades(user_id,exchange,pair,side,type,status,entry_price,quantity,quote_amount,fees,is_paper_trade)\n      VALUES($1,'paper',$2,'buy','market','open',100,$3/100,$3,0,true)",
+    params: [ '3ff8a134-81ff-49fa-8dd3-4612d07bef7a', 'BTC/USDT', 1950 ],
+    queryOptions: undefined
+  }
+
+test at atomic.test.mjs:290:1
+✖ real RLS policies isolate accounts and block direct writes, role and quota escalation (6.754125ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /role|privilege/i. Input:
+  
+  'error: Trade quota fields are service-owned'
+  
+      at async TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/tests/paper/atomic.test.mjs:301:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: error: Trade quota fields are service-owned
+        at pe.Ue (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/tests/paper/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:17959)
+        at pe.tt (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/tests/paper/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:15347)
+        at pe.parse (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/tests/paper/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:14021)
+        at N.qe (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/tests/paper/node_modules/@electric-sql/pglite/dist/index.js:5:1762)
+        at file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/tests/paper/node_modules/@electric-sql/pglite/dist/index.js:5:1155
+        at wasm://wasm/0267bb86:wasm-function[10930]:0x5a5ccf
+        at wasm://wasm/0267bb86:wasm-function[3585]:0x27eaeb
+        at wasm://wasm/0267bb86:wasm-function[3627]:0x2869d1
+        at wasm://wasm/0267bb86:wasm-function[3637]:0x286c2d
+        at wasm://wasm/0267bb86:wasm-function[9914]:0x54fd4d,
+    expected: /role|privilege/i,
+    operator: 'rejects',
+    diff: 'simple'
+  }

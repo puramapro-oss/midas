@@ -1,0 +1,32 @@
+{
+  "recordedAt": "2026-10-12T18:19:38.561257+00:00",
+  "receivedHead": "f6da3a2ca4dc43725530d808eca72c1a40ec223f",
+  "testedBase": "27b9e5aeaebc501324dcebbbda0fe57ac3f3a6de",
+  "headClean": true,
+  "srcAndPackageDiff": [],
+  "patchBases": {
+    "src/components/layout/BottomNav.tsx": "2e753151abaa741863cbfe05e4fbe354eacaedecb225c62972e1f9c97b78ef79",
+    "src/app/dashboard/paper/PaperOpenForm.tsx": "3187a69df3050778d4a3ccaec34c7bc4a1feafe0157f3572113283cd791c7809"
+  },
+  "patchSha256": "39eb926b9bf8f99dbb4adb9be70e528e327b64020a7a53b53ae6c0018078c1b6",
+  "patchValidationAndRenderHashesMatch": true,
+  "T1ProofsRead": {
+    "T1-f6da3a2-postcommit.json": {
+      "sha256": "39f1691605469553150946f1acbc3b311070638a192aa03562837bd7ec4bd4a6",
+      "producer": "T1",
+      "readBy": "T7",
+      "reexecutedByT7": false
+    },
+    "T1-f6da3a2-t8-regressions.json": {
+      "sha256": "6657080931dbbce876eb07a8a56c127ffe50b9d2b9a5a4530838f3c8b1d7a8b9",
+      "producer": "T1",
+      "readBy": "T7",
+      "reexecutedByT7": false
+    }
+  },
+  "conclusion": "ACK_PRODUCT_SOURCE_IDENTITY_ONLY_VISUAL_PARTIAL_PATCH_NOT_INTEGRATED",
+  "notReexecuted": [
+    "T1 19 regressions",
+    "T8 integrated browser/build/PG checks"
+  ]
+}

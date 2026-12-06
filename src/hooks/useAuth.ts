@@ -1,7 +1,8 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
+import { beginLocalAuthentication, isLocalLogoutRequested, signOutAndClearLocalSession, subscribeToLocalLogout } from '@/lib/supabase/logout';
 import { SUPER_ADMIN_EMAIL } from '@/types/database';
 import type { Profile } from '@/types/database';
 import type { AuthChangeEvent, Session, User } from '@supabase/supabase-js';
@@ -19,6 +20,8 @@ interface UseAuthReturn {
   signUp: (email: string, password: string, fullName: string) => Promise<{ error: string | null }>;
   signInWithGoogle: () => Promise<{ error: string | null }>;
   signOut: () => Promise<void>;
+  resetPassword: (email: string) => Promise<{ error: string | null }>;
+  updatePassword: (password: string) => Promise<{ error: string | null }>;
   refetch: () => Promise<void>;
 }
 
@@ -28,7 +31,11 @@ export function useAuth(): UseAuthReturn {
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(true);
 
-   
+  const generation = useRef(0);
+  const activeUserId = useRef<string | null>(null);
+  const mounted = useRef(false);
+  const legalAcceptanceSync = useRef<Promise<void> | null>(null);
+
   const supabase = useMemo(() => createClient(), []);
 
   /**
@@ -42,59 +49,93 @@ export function useAuth(): UseAuthReturn {
   const syncPendingLegalAcceptance = useCallback(() => {
     try {
       if (localStorage.getItem('midas_pending_legal_accept') !== 'true') return;
-      localStorage.removeItem('midas_pending_legal_accept');
     } catch {
       return;
     }
 
-    for (const docType of ['cgu', 'cgv', 'confidentialite'] as const) {
-      fetch('/api/legal/accept', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ docType }),
-      }).catch(() => {
-        // best-effort, comme l'appel initial dans register/page.tsx — la table upsert
-        // sur (user_id, doc_type) rend un futur POST manuel sans risque de doublon
+    if (legalAcceptanceSync.current) return;
+
+    const pending = Promise.all(
+      (['cgu', 'cgv', 'confidentialite'] as const).map(async (docType) => {
+        const response = await fetch('/api/legal/accept', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ docType }),
+        });
+        if (!response.ok) throw new Error('legal_acceptance_sync_failed');
+      })
+    )
+      .then(() => {
+        try {
+          localStorage.removeItem('midas_pending_legal_accept');
+        } catch {
+          // Une prochaine session retentera si le stockage redevient disponible.
+        }
+      })
+      .catch(() => {
+        // Conserver le flag : un prochain événement de session retentera la série complète.
+      })
+      .finally(() => {
+        if (legalAcceptanceSync.current === pending) legalAcceptanceSync.current = null;
       });
-    }
+
+    legalAcceptanceSync.current = pending;
   }, []);
 
   const fetchProfile = useCallback(
-    async (userId: string) => {
-      const { data, error } = await supabase
-        .from('profiles')
-        .select('*')
-        .eq('id', userId)
-        .single();
-
-      if (!error && data) {
-        setProfile(data as Profile);
+    async (userId: string, revision: number) => {
+      try {
+        const { data, error } = await supabase
+          .from('profiles').select('*').eq('id', userId).single();
+        if (mounted.current && generation.current === revision && activeUserId.current === userId && !isLocalLogoutRequested()) {
+          setProfile(!error && data?.id === userId ? data as Profile : null);
+        }
+      } catch {
+        if (mounted.current && generation.current === revision) setProfile(null);
       }
     },
     [supabase]
   );
 
-  const refetch = useCallback(async () => {
-    const {
-      data: { session: currentSession },
-    } = await supabase.auth.getSession();
-
-    if (currentSession?.user) {
-      setSession(currentSession);
-      setUser(currentSession.user);
-      await fetchProfile(currentSession.user.id);
+  const applySession = useCallback((currentSession: Session | null) => {
+    if (isLocalLogoutRequested()) currentSession = null;
+    const revision = ++generation.current;
+    const id = currentSession?.user.id ?? null;
+    if (activeUserId.current !== id || !id) setProfile(null);
+    activeUserId.current = id;
+    setSession(currentSession);
+    setUser(currentSession?.user ?? null);
+    setLoading(false);
+    if (id) {
+      syncPendingLegalAcceptance();
+      return fetchProfile(id, revision);
     }
-  }, [supabase, fetchProfile]);
+    return Promise.resolve();
+  }, [fetchProfile, syncPendingLegalAcceptance]);
+
+  const refetch = useCallback(async () => {
+    const revision = ++generation.current;
+    try {
+      const { data: { session: currentSession }, error } = await supabase.auth.getSession();
+      if (mounted.current && generation.current === revision) {
+        await applySession(error ? null : currentSession);
+      }
+    } catch {
+      if (mounted.current && generation.current === revision) await applySession(null);
+    }
+  }, [supabase, applySession]);
 
   useEffect(() => {
+    mounted.current = true;
+    const authGeneration = generation;
+    const unsubscribeLogout = subscribeToLocalLogout(() => { void applySession(null); });
     const initAuth = async () => {
       try {
         // Check if user explicitly logged out
-        const forcedLogout = localStorage.getItem('midas_forced_logout');
-        if (forcedLogout === 'true') {
+        if (isLocalLogoutRequested()) {
           // User explicitly signed out — do not restore session
           try {
-            await supabase.auth.signOut({ scope: 'local' });
+            await signOutAndClearLocalSession();
           } catch { /* ignore */ }
           setLoading(false);
           return;
@@ -106,34 +147,21 @@ export function useAuth(): UseAuthReturn {
         if (rememberMe === 'false' && !sessionValid) {
           // Browser was closed and user didn't check "remember me" — clear session
           try {
-            const keys = Object.keys(localStorage);
-            for (const key of keys) {
-              if (key.startsWith('sb-') || key.startsWith('supabase')) {
-                localStorage.removeItem(key);
-              }
-            }
-            localStorage.removeItem('midas_remember');
-            await supabase.auth.signOut({ scope: 'local' });
+            await signOutAndClearLocalSession();
           } catch { /* ignore */ }
           setLoading(false);
           return;
         }
 
-        const {
-          data: { session: currentSession },
-        } = await supabase.auth.getSession();
-
-        setSession(currentSession);
-        setUser(currentSession?.user ?? null);
-
-        if (currentSession?.user) {
-          // Re-mark session as valid for this browser session
-          sessionStorage.setItem('midas_session_valid', 'true');
-          await fetchProfile(currentSession.user.id);
-          syncPendingLegalAcceptance();
+        await refetch();
+        if (activeUserId.current) {
+          try { sessionStorage.setItem('midas_session_valid', 'true'); } catch { /* storage unavailable */ }
         }
+      } catch {
+        // Storage restrictions must not leave stale identity or an unhandled rejection.
+        if (mounted.current) await applySession(null);
       } finally {
-        setLoading(false);
+        if (mounted.current) setLoading(false);
       }
     };
 
@@ -141,33 +169,31 @@ export function useAuth(): UseAuthReturn {
 
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange(async (event: AuthChangeEvent, newSession: Session | null) => {
-      setSession(newSession);
-      setUser(newSession?.user ?? null);
-
-      if (newSession?.user) {
-        await fetchProfile(newSession.user.id);
-        syncPendingLegalAcceptance();
-      } else {
-        setProfile(null);
-      }
-
-      if (event === 'SIGNED_OUT') {
-        setProfile(null);
-      }
+    } = supabase.auth.onAuthStateChange((event: AuthChangeEvent, newSession: Session | null) => {
+      // Do not await Supabase queries while its auth callback holds the auth lock.
+      if (mounted.current) void applySession(event === 'SIGNED_OUT' ? null : newSession);
     });
 
     return () => {
+      mounted.current = false;
+      unsubscribeLogout();
+      authGeneration.current++;
       subscription.unsubscribe();
     };
-  }, [supabase, fetchProfile, syncPendingLegalAcceptance]);
+  }, [supabase, refetch, applySession]);
 
   const signIn = useCallback(
     async (email: string, password: string): Promise<{ error: string | null }> => {
+      if (!(await beginLocalAuthentication()) || isLocalLogoutRequested()) return { error: 'Connexion annulée par une déconnexion.' };
       const { error } = await supabase.auth.signInWithPassword({
         email,
         password,
       });
+
+      if (isLocalLogoutRequested()) {
+        await signOutAndClearLocalSession();
+        return { error: 'Connexion annulée par une déconnexion.' };
+      }
 
       if (error) {
         return { error: error.message };
@@ -183,6 +209,7 @@ export function useAuth(): UseAuthReturn {
       password: string,
       fullName: string
     ): Promise<{ error: string | null }> => {
+      if (!(await beginLocalAuthentication()) || isLocalLogoutRequested()) return { error: 'Connexion annulée par une déconnexion.' };
       const { error } = await supabase.auth.signUp({
         email,
         password,
@@ -190,6 +217,11 @@ export function useAuth(): UseAuthReturn {
           data: { full_name: fullName },
         },
       });
+
+      if (isLocalLogoutRequested()) {
+        await signOutAndClearLocalSession();
+        return { error: 'Connexion annulée par une déconnexion.' };
+      }
 
       if (error) {
         return { error: error.message };
@@ -200,12 +232,18 @@ export function useAuth(): UseAuthReturn {
   );
 
   const signInWithGoogle = useCallback(async (): Promise<{ error: string | null }> => {
+    if (!(await beginLocalAuthentication()) || isLocalLogoutRequested()) return { error: 'Connexion annulée par une déconnexion.' };
     const { error } = await supabase.auth.signInWithOAuth({
       provider: 'google',
       options: {
-        redirectTo: `${window.location.origin}/api/auth/callback`,
+        redirectTo: `${window.location.origin}/api/auth/callback?next=/dashboard/settings`,
       },
     });
+
+    if (isLocalLogoutRequested()) {
+      await signOutAndClearLocalSession();
+      return { error: 'Connexion annulée par une déconnexion.' };
+    }
 
     if (error) {
       return { error: error.message };
@@ -214,44 +252,35 @@ export function useAuth(): UseAuthReturn {
   }, [supabase]);
 
   const signOut = useCallback(async () => {
+    generation.current++;
+    activeUserId.current = null;
+    setLoading(false);
     // Clear state immediately — don't wait for the network call
     setUser(null);
     setProfile(null);
     setSession(null);
 
-    // Set forced logout flag BEFORE clearing storage
-    try {
-      localStorage.setItem('midas_forced_logout', 'true');
-    } catch { /* ignore */ }
+    await signOutAndClearLocalSession();
+  }, []);
 
-    // Clear all auth data from storage
-    try {
-      const keys = Object.keys(localStorage);
-      for (const key of keys) {
-        if (key.startsWith('sb-') || key.startsWith('supabase')) {
-          localStorage.removeItem(key);
-        }
-      }
-      localStorage.removeItem('midas_remember');
-      sessionStorage.removeItem('midas_session_valid');
-    } catch {
-      // storage unavailable
+  const resetPassword = useCallback(async (email: string): Promise<{ error: string | null }> => {
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: `${window.location.origin}/api/auth/callback?next=/dashboard/settings`,
+    });
+
+    if (error) {
+      return { error: error.message };
     }
+    return { error: null };
+  }, [supabase]);
 
-    // Clear all cookies
-    try {
-      document.cookie.split(';').forEach((c) => {
-        const name = c.trim().split('=')[0];
-        document.cookie = `${name}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/`;
-      });
-    } catch { /* ignore */ }
+  const updatePassword = useCallback(async (password: string): Promise<{ error: string | null }> => {
+    const { error } = await supabase.auth.updateUser({ password });
 
-    // Then call Supabase signOut — wrapped in try/catch so it never blocks navigation
-    try {
-      await supabase.auth.signOut({ scope: 'local' });
-    } catch {
-      // signOut can fail if session is already expired — that's fine
+    if (error) {
+      return { error: error.message };
     }
+    return { error: null };
   }, [supabase]);
 
   const isSuperAdmin = user?.email === SUPER_ADMIN_EMAIL;
@@ -271,6 +300,8 @@ export function useAuth(): UseAuthReturn {
     signUp,
     signInWithGoogle,
     signOut,
+    resetPassword,
+    updatePassword,
     refetch,
   };
 }

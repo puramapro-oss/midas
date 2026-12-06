@@ -1,0 +1,32 @@
+
+  GitNexus Analyzer (1.6.12)
+
+  GitNexus Analyzer (1.6.12)
+Warning: npm 11.x can crash while installing gitnexus via npx (npm/arborist "node.target is null"). Prefer: pnpm --allow-build=@ladybugdb/core --allow-build=gitnexus --allow-build=tree-sitter dlx gitnexus@latest analyze or npm install -g gitnexus@latest. See https://github.com/abhigyanpatwari/GitNexus/issues/1939
+[2K
+  Skipped 28 large files (>512KB, likely generated/vendored)
+[2K
+  - audits/midas-t1-20261012/authenticated-final/public-e2e.json
+[2K
+  - audits/midas-t1-20261012/closure/e2e-closure.json
+[2K
+  - audits/midas-t1-20261012/closure/e2e-final.json
+[2K
+  - audits/midas-t1-20261012/corrections-20261013/crosswalk-344-overlay.json
+[2K
+  - audits/midas-t1-20261012/corrections-20261013/midas-auth-local-5H7MKu/report.json
+[2K
+  ...and 23 more (set GITNEXUS_VERBOSE=1 to list them all)
+[2K
+  Set GITNEXUS_MAX_FILE_SIZE=<KB> to include files above the default cap.
+{"level":40,"time":1792500425620,"name":"gitnexus","language":"typescript","context":"binding:e2e/karma-split-dispatch.spec.ts\u0000scope:e2e/karma-split-dispatch.spec.ts#47:6-65:7:Function\u0000select","candidateCount":33,"cap":32,"msg":"callable-value-flow: candidate set exceeded the cap; no partial CALLS emitted"}
+{"level":40,"time":1792500426089,"name":"gitnexus","msg":"[scope-resolution] 1433 property read/write site(s) name a field that IS defined in this workspace, but only in another language, so per-language inference declined to link them. Queries for these fields return an empty result that does NOT mean \"unused\" — it means the definition anchor is in a different language. Affected: body (javascript/typescript), credits (typescript), env (typescript), new (typescript), original (javascript), quote (typescript), risk (typescript), rotation (javascript/typescript), rule (typescript), runtime (javascript), …"}
+{"level":40,"time":1792500426196,"name":"gitnexus","truncation":{"truncated":true,"entryPointCandidatesDropped":1346,"entryPointsUnexplored":0,"walksCutByBudget":18,"tracesDepthCapped":0,"calleesDropped":2360,"processesDropped":0},"msg":"[processes] 449 flows reported, but whole flows are MISSING: 1346 of 1546 candidate entry point(s) never ranked in, 0 ranked entry point(s) never traced, 0 deduplicated flow(s) dropped at maxProcesses, 0 trace(s) cut at maxTraceDepth, 2360 callee(s) skipped at maxBranching, 18 walk(s) cut by the per-entry trace budget. An absent flow does NOT mean the code path does not exist."}
+[2K
+Rebuilt the graph and FTS while reusing cached parser output for 1272 file(s) (parse cache 99+1.6.12). For same-version capture/query development changes, increment SCHEMA_BUMP in src/storage/parse-cache.ts to invalidate parser output.
+{"level":30,"time":1792500437366,"name":"gitnexus","msg":"name-fallback resolution: 104 call sites (46 distinct caller-file/name pairs), 53 refused as impossible (guessed/refused by language: javascript 104/53)"}
+
+  Repository indexed successfully (14.8s)
+
+  26,633 nodes | 53,528 edges | 665 clusters | 449 flows
+  /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012

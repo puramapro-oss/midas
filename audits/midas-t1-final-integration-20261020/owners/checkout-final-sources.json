@@ -1,0 +1,61 @@
+{
+  "at": "2026-10-20T20:49:05.911533+00:00",
+  "received_from": "b2e623e3c1591b8d12a82a793ef91e1c2d35bbac",
+  "equivalent_new_owner": "efef067c8f1108f06c198e444b340c4411a41d7a",
+  "files": [
+    {
+      "path": "src/app/api/stripe/checkout/availability.test.tsx",
+      "owner_sha256": "ecaa08c98e572302a5574b27bd9bf48647f7fd6ad14c8f20b2b0ac97e2c18f64",
+      "final_t1_sha256": "ecaa08c98e572302a5574b27bd9bf48647f7fd6ad14c8f20b2b0ac97e2c18f64",
+      "exact_owner_blob": true
+    },
+    {
+      "path": "src/app/api/stripe/checkout/route.ts",
+      "owner_sha256": "a08cad7c441796b1cd53c6d337b690fe1f7a226eba4a200962bfae72de193cfe",
+      "final_t1_sha256": "a08cad7c441796b1cd53c6d337b690fe1f7a226eba4a200962bfae72de193cfe",
+      "exact_owner_blob": true
+    },
+    {
+      "path": "src/app/subscribe/SubscribeClient.test.tsx",
+      "owner_sha256": "365061c85f68270c1388850c9452e6a8e1afbea8f2ae79a12abacc8ad4539c3a",
+      "final_t1_sha256": "e6fa0916e3ddfbb39e14f78d0c100b7b20904d72e33f5fe80325ec846f2bdb98",
+      "exact_owner_blob": false
+    },
+    {
+      "path": "src/app/subscribe/SubscribeClient.tsx",
+      "owner_sha256": "fe4749f8878551807da01b634ba87b04b491b7b783c8cb4de2b2a528575fb559",
+      "final_t1_sha256": "985dbdb0432d4282144870badc8e0d8337e1d1b58dfc11762cbe1a98a27d9604",
+      "exact_owner_blob": false
+    },
+    {
+      "path": "src/app/subscribe/page.tsx",
+      "owner_sha256": "6cf8fe405bdc34607b60d2e480d4f35b41dffd6e1ab1fc17cf5a88e7ca8aad9d",
+      "final_t1_sha256": "6cf8fe405bdc34607b60d2e480d4f35b41dffd6e1ab1fc17cf5a88e7ca8aad9d",
+      "exact_owner_blob": true
+    },
+    {
+      "path": "src/components/landing/Pricing.tsx",
+      "owner_sha256": "41efb999877e54907c22e9b33a8373b5f656a54e5b119c2b09914c836508b6c0",
+      "final_t1_sha256": "16e505382e512d781f728e86b0883ab78fbcf43a8faf8b64d6dcca26a8e7ab34",
+      "exact_owner_blob": false
+    },
+    {
+      "path": "src/components/shared/UpgradePrompt.tsx",
+      "owner_sha256": "d7af602a432545c48a0e17e2c1d91286f43bdf8c17415bc22107c20c2ddc2c6f",
+      "final_t1_sha256": "c71fafc2b5a4d218dd4f23f8be311dd3f6cedc7ddb09f1a2e1ea2bbf727c2aaa",
+      "exact_owner_blob": false
+    },
+    {
+      "path": "src/lib/stripe/checkout-idempotency.test.ts",
+      "owner_sha256": "20d2c6683f628317471f5a06fed29065a90f10857254878c527d9b39b739d3b4",
+      "final_t1_sha256": "20d2c6683f628317471f5a06fed29065a90f10857254878c527d9b39b739d3b4",
+      "exact_owner_blob": true
+    },
+    {
+      "path": "src/lib/stripe/checkout-idempotency.ts",
+      "owner_sha256": "750da93c7c1a54a1bd9b0afd45879d163466cfd7e9b398165ea053f28133666e",
+      "final_t1_sha256": "750da93c7c1a54a1bd9b0afd45879d163466cfd7e9b398165ea053f28133666e",
+      "exact_owner_blob": true
+    }
+  ]
+}

@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Gift, Coins, Tag, Ticket, Sparkles, X } from 'lucide-react';
+import { useModalA11y } from '@/hooks/useModalA11y';
 
 interface GiftResult {
   type: string;
@@ -29,7 +30,7 @@ export default function DailyGiftModal() {
 
   const checkGift = useCallback(async () => {
     try {
-      const res = await fetch('/api/daily-gift');
+      const res = await fetch('/api/daily-gift', { keepalive: true });
       if (!res.ok) return;
       const data = await res.json();
       setAvailable(data.available);
@@ -59,6 +60,10 @@ export default function DailyGiftModal() {
     }
   };
 
+  // Échap ferme comme le bouton X (toujours disponible) — le clic sur le fond, lui, reste
+  // volontairement bloqué avant réclamation (évite un dismiss accidentel du cadeau du jour).
+  const dialogRef = useModalA11y(open, () => setOpen(false));
+
   if (!available && !open) return null;
 
   const GiftIcon = gift ? (GIFT_ICONS[gift.type] ?? Gift) : Gift;
@@ -74,11 +79,16 @@ export default function DailyGiftModal() {
           onClick={() => gift && setOpen(false)}
         >
           <motion.div
+            ref={dialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="daily-gift-title"
+            tabIndex={-1}
             initial={{ scale: 0.8, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.8, opacity: 0 }}
             onClick={e => e.stopPropagation()}
-            className="glass rounded-2xl p-6 w-full max-w-sm border border-amber-500/20 relative"
+            className="glass rounded-2xl p-6 w-full max-w-sm border border-amber-500/20 relative outline-none"
           >
             <button
               onClick={() => setOpen(false)}
@@ -97,7 +107,7 @@ export default function DailyGiftModal() {
                   >
                     <Gift className="w-16 h-16 text-amber-400 mx-auto" />
                   </motion.div>
-                  <h2 className="text-xl font-bold text-white mt-4">Cadeau quotidien</h2>
+                  <h2 id="daily-gift-title" className="text-xl font-bold text-white mt-4">Cadeau quotidien</h2>
                   <p className="text-white/50 text-sm mt-1">
                     Streak : {streak} jour{streak > 1 ? 's' : ''} 🔥
                   </p>
@@ -118,7 +128,7 @@ export default function DailyGiftModal() {
                       transition={{ type: 'spring', stiffness: 200 }}
                     >
                       <GiftIcon className="w-16 h-16 text-amber-400 mx-auto" />
-                      <h2 className="text-xl font-bold text-white mt-4">Félicitations !</h2>
+                      <h2 id="daily-gift-title" className="text-xl font-bold text-white mt-4">Félicitations !</h2>
                       <p className="text-amber-400 font-bold text-lg mt-2">{gift.label}</p>
                       <p className="text-white/50 text-sm mt-1">
                         Streak : {streak} jour{streak > 1 ? 's' : ''} 🔥

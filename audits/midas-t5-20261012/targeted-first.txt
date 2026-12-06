@@ -1,0 +1,55 @@
+(node:3077) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/brokers/metaapi/connector.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ metaapi: compte valide préserve devise, marge et fonds disponibles (10.957458ms)
+✔ metaapi: 200 malformé ne valide pas des identifiants (1.971917ms)
+✔ metaapi: prix exact, fraîcheur, horodatage fournisseur, OHLC non inventé (6.166042ms)
+✔ metaapi: refus 401 une seule demande (0.616959ms)
+✔ metaapi: refus 403 une seule demande (0.174ms)
+✔ metaapi: refus 429 une seule demande (0.122291ms)
+✔ metaapi: refus 451 une seule demande (0.123875ms)
+✔ metaapi: déconnexion invalide une connexion tardive (2.252375ms)
+✔ metaapi: timeout JSON, résultat inconnu sans fuite d’erreur brute (6.735167ms)
+✔ fundednext: compte valide préserve devise, marge et fonds disponibles (0.679125ms)
+✔ fundednext: 200 malformé ne valide pas des identifiants (0.390208ms)
+✔ fundednext: prix exact, fraîcheur, horodatage fournisseur, OHLC non inventé (0.386042ms)
+✔ fundednext: refus 401 une seule demande (0.111459ms)
+✔ fundednext: refus 403 une seule demande (0.087209ms)
+✔ fundednext: refus 429 une seule demande (0.090417ms)
+✔ fundednext: refus 451 une seule demande (0.093125ms)
+✔ fundednext: déconnexion invalide une connexion tardive (0.827791ms)
+✔ fundednext: timeout JSON, résultat inconnu sans fuite d’erreur brute (5.834708ms)
+✔ FundedNext sans bridge authentifié ne tente aucun réseau réel (0.422125ms)
+(node:3078) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/data/market-prices.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ USD explicite et horodatage observé, sans conversion implicite (11.395667ms)
+✔ aucun prix partiel, négatif, sans volume ou périmé (2.499ms)
+✔ identifiants invalides rejetés avant requête (0.176917ms)
+(node:3079) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/exchange/binance-public-contract.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ refus 401: aucune autre origine et aucun résultat de substitution (11.677959ms)
+✔ refus 403: aucune autre origine et aucun résultat de substitution (0.384083ms)
+✔ refus 418: aucune autre origine et aucun résultat de substitution (0.256833ms)
+✔ refus 429: aucune autre origine et aucun résultat de substitution (0.629834ms)
+✔ refus 451: aucune autre origine et aucun résultat de substitution (0.917833ms)
+✔ bougies rejetées intégralement: volume invalide (0.796375ms)
+✔ bougies rejetées intégralement: timestamp invalide (0.233625ms)
+✔ bougies rejetées intégralement: doublon (0.199834ms)
+✔ bougies rejetées intégralement: trou (0.243875ms)
+✔ bougies rejetées intégralement: désordre (0.258458ms)
+✔ bougies rejetées intégralement: bougie incomplète (0.215958ms)
+✔ bougies rejetées intégralement: OHLC incohérent (0.188375ms)
+✔ bougie valide: préserver OHLC, volume nul et timestamp fournisseur (1.781875ms)
+ℹ tests 35
+ℹ suites 0
+ℹ pass 35
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 202.689541

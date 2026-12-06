@@ -1,0 +1,362 @@
+{
+  "target": {
+    "id": "Function:src/lib/data/etherscan.ts:esFetch",
+    "name": "esFetch",
+    "type": "Function",
+    "filePath": "src/lib/data/etherscan.ts"
+  },
+  "direction": "upstream",
+  "impactedCount": 7,
+  "risk": "CRITICAL",
+  "riskSharedAxes": "LOW",
+  "riskScale": {
+    "comparableAcrossKinds": true,
+    "unusedAxes": []
+  },
+  "epistemic": "exact",
+  "summary": {
+    "direct": 3,
+    "processes_affected": 5,
+    "modules_affected": 3
+  },
+  "byDepthCounts": {
+    "1": 3,
+    "2": 1,
+    "3": 3
+  },
+  "affected_processes": [
+    {
+      "name": "POST",
+      "type": "Function",
+      "filePath": "src/app/api/agents/run/route.ts",
+      "affected_process_count": 8,
+      "total_hits": 8,
+      "earliest_broken_step": 1
+    },
+    {
+      "name": "POST",
+      "type": "Function",
+      "filePath": "src/app/api/analysis/coordinator/route.ts",
+      "affected_process_count": 7,
+      "total_hits": 7,
+      "earliest_broken_step": 2
+    },
+    {
+      "name": "GET",
+      "type": "Function",
+      "filePath": "src/app/api/cron/deep-analysis/route.ts",
+      "affected_process_count": 6,
+      "total_hits": 6,
+      "earliest_broken_step": 2
+    },
+    {
+      "name": "GET",
+      "type": "Function",
+      "filePath": "src/app/api/cron/generate-signals/route.ts",
+      "affected_process_count": 6,
+      "total_hits": 6,
+      "earliest_broken_step": 4
+    },
+    {
+      "name": "POST",
+      "type": "Function",
+      "filePath": "src/app/api/signals/generate/route.ts",
+      "affected_process_count": 6,
+      "total_hits": 6,
+      "earliest_broken_step": 4
+    }
+  ],
+  "affected_modules": [
+    {
+      "name": "Agents",
+      "hits": 3,
+      "impact": "indirect"
+    },
+    {
+      "name": "Data",
+      "hits": 3,
+      "impact": "direct"
+    },
+    {
+      "name": "Ai",
+      "hits": 1,
+      "impact": "indirect"
+    }
+  ],
+  "byDepth": {
+    "1": [
+      {
+        "depth": 1,
+        "id": "Function:src/lib/data/etherscan.ts:fetchEthPrice",
+        "name": "fetchEthPrice",
+        "filePath": "src/lib/data/etherscan.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": []
+      },
+      {
+        "depth": 1,
+        "id": "Function:src/lib/data/etherscan.ts:fetchGasOracle",
+        "name": "fetchGasOracle",
+        "filePath": "src/lib/data/etherscan.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": []
+      },
+      {
+        "depth": 1,
+        "id": "Function:src/lib/data/etherscan.ts:fetchWhaleTxs",
+        "name": "fetchWhaleTxs",
+        "filePath": "src/lib/data/etherscan.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": []
+      }
+    ],
+    "2": [
+      {
+        "depth": 2,
+        "id": "Function:src/lib/agents/onchain-agent.ts:analyzeOnChain",
+        "name": "analyzeOnChain",
+        "filePath": "src/lib/agents/onchain-agent.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": []
+      }
+    ],
+    "3": [
+      {
+        "depth": 3,
+        "id": "Function:src/app/api/agents/run/route.ts:POST",
+        "name": "POST",
+        "filePath": "src/app/api/agents/run/route.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": [
+          {
+            "id": "proc_152_post",
+            "label": "POST → PairToSymbol",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_53_post",
+            "label": "POST → CreateClient",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_153_post",
+            "label": "POST → ParseBinanceKlines",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_10_post",
+            "label": "POST → FetchFearGreed",
+            "processType": "intra_community",
+            "step": 1
+          },
+          {
+            "id": "proc_11_post",
+            "label": "POST → FetchFredSeries",
+            "processType": "intra_community",
+            "step": 1
+          },
+          {
+            "id": "proc_36_post",
+            "label": "POST → HB_KEY",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_54_post",
+            "label": "POST → PublishSignal",
+            "processType": "intra_community",
+            "step": 1
+          },
+          {
+            "id": "proc_142_post",
+            "label": "POST → FetchCoinGeckoOhlc",
+            "processType": "cross_community",
+            "step": 1
+          }
+        ]
+      },
+      {
+        "depth": 3,
+        "id": "Function:src/app/api/analysis/onchain/route.ts:POST",
+        "name": "POST",
+        "filePath": "src/app/api/analysis/onchain/route.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": []
+      },
+      {
+        "depth": 3,
+        "id": "Function:src/lib/ai/coordinator.ts:coordinate",
+        "name": "coordinate",
+        "filePath": "src/lib/ai/coordinator.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": [
+          {
+            "id": "proc_24_get",
+            "label": "GET → ExtractCoinSymbol",
+            "processType": "cross_community",
+            "step": 4
+          },
+          {
+            "id": "proc_91_post",
+            "label": "POST → LastValue",
+            "processType": "cross_community",
+            "step": 4
+          },
+          {
+            "id": "proc_97_post",
+            "label": "POST → CoinToNewsCategory",
+            "processType": "cross_community",
+            "step": 4
+          },
+          {
+            "id": "proc_124_post",
+            "label": "POST → LastValue",
+            "processType": "cross_community",
+            "step": 2
+          },
+          {
+            "id": "proc_144_get",
+            "label": "GET → LastValue",
+            "processType": "cross_community",
+            "step": 2
+          },
+          {
+            "id": "proc_128_post",
+            "label": "POST → ExtractCoinSymbol",
+            "processType": "cross_community",
+            "step": 2
+          },
+          {
+            "id": "proc_0_get",
+            "label": "GET → FetchFearGreed",
+            "processType": "cross_community",
+            "step": 4
+          },
+          {
+            "id": "proc_119_post",
+            "label": "POST → FetchFearGreed",
+            "processType": "cross_community",
+            "step": 2
+          },
+          {
+            "id": "proc_149_get",
+            "label": "GET → ExtractPrices",
+            "processType": "cross_community",
+            "step": 2
+          },
+          {
+            "id": "proc_20_get",
+            "label": "GET → SecondToLast",
+            "processType": "cross_community",
+            "step": 4
+          },
+          {
+            "id": "proc_148_get",
+            "label": "GET → CoinToNewsCategory",
+            "processType": "cross_community",
+            "step": 2
+          },
+          {
+            "id": "proc_19_get",
+            "label": "GET → LastValue",
+            "processType": "cross_community",
+            "step": 4
+          },
+          {
+            "id": "proc_130_post",
+            "label": "POST → ExtractPrices",
+            "processType": "cross_community",
+            "step": 2
+          },
+          {
+            "id": "proc_156_get",
+            "label": "GET → FetchFearGreed",
+            "processType": "cross_community",
+            "step": 2
+          },
+          {
+            "id": "proc_82_post",
+            "label": "POST → FetchFearGreed",
+            "processType": "cross_community",
+            "step": 4
+          },
+          {
+            "id": "proc_145_get",
+            "label": "GET → SecondToLast",
+            "processType": "cross_community",
+            "step": 2
+          },
+          {
+            "id": "proc_29_post",
+            "label": "POST → ParseEntry",
+            "processType": "cross_community",
+            "step": 2
+          },
+          {
+            "id": "proc_92_post",
+            "label": "POST → SecondToLast",
+            "processType": "cross_community",
+            "step": 4
+          },
+          {
+            "id": "proc_129_post",
+            "label": "POST → CoinToNewsCategory",
+            "processType": "cross_community",
+            "step": 2
+          },
+          {
+            "id": "proc_98_post",
+            "label": "POST → ExtractPrices",
+            "processType": "cross_community",
+            "step": 4
+          },
+          {
+            "id": "proc_125_post",
+            "label": "POST → SecondToLast",
+            "processType": "cross_community",
+            "step": 2
+          },
+          {
+            "id": "proc_25_get",
+            "label": "GET → CoinToNewsCategory",
+            "processType": "cross_community",
+            "step": 4
+          },
+          {
+            "id": "proc_96_post",
+            "label": "POST → ExtractCoinSymbol",
+            "processType": "cross_community",
+            "step": 4
+          },
+          {
+            "id": "proc_147_get",
+            "label": "GET → ExtractCoinSymbol",
+            "processType": "cross_community",
+            "step": 2
+          },
+          {
+            "id": "proc_26_get",
+            "label": "GET → ExtractPrices",
+            "processType": "cross_community",
+            "step": 4
+          }
+        ]
+      }
+    ]
+  },
+  "staleness": {
+    "status": "behind",
+    "commitsBehind": 1,
+    "hint": "⚠️ Index is 1 commit behind HEAD. Run analyze tool to update."
+  }
+}

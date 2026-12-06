@@ -39,9 +39,6 @@ interface LlamaPool {
 }
 
 const TRUSTED_PROTOCOLS = new Set([
-  'binance-staked-eth',
-  'binance-launchpool',
-  'binance-earn',
   'aave-v3',
   'lido',
   'compound-v3',
@@ -63,7 +60,9 @@ export async function GET() {
       return NextResponse.json({ opportunities: cache.data, cached: true });
     }
 
-    const res = await fetch(YIELDS_URL, { next: { revalidate: 300 } });
+    // R3 chaos : sans AbortSignal, un hang DefiLlama retardait indefiniment
+    // le fallback seed list (deja present mais jamais declenche a temps).
+    const res = await fetch(YIELDS_URL, { next: { revalidate: 300 }, signal: AbortSignal.timeout(10_000) });
     if (!res.ok) throw new Error(`DefiLlama HTTP ${res.status}`);
     const json = (await res.json()) as { data: LlamaPool[] };
 
@@ -103,7 +102,6 @@ export async function GET() {
       { id: 'fallback-usdc-aave', asset: 'USDC', symbol: 'USDC', protocol: 'aave-v3', chain: 'Ethereum', apy: 4.8, apyBase: 4.8, apyReward: null, tvlUsd: 1_500_000_000, category: 'stablecoin', ilRisk: 'no', exposure: 'single', url: 'https://app.aave.com' },
       { id: 'fallback-usdt-aave', asset: 'USDT', symbol: 'USDT', protocol: 'aave-v3', chain: 'Ethereum', apy: 5.2, apyBase: 5.2, apyReward: null, tvlUsd: 900_000_000, category: 'stablecoin', ilRisk: 'no', exposure: 'single', url: 'https://app.aave.com' },
       { id: 'fallback-eth-lido', asset: 'stETH', symbol: 'stETH', protocol: 'lido', chain: 'Ethereum', apy: 3.4, apyBase: 3.4, apyReward: null, tvlUsd: 25_000_000_000, category: 'crypto', ilRisk: 'no', exposure: 'single', url: 'https://stake.lido.fi' },
-      { id: 'fallback-bnb-binance', asset: 'BNB', symbol: 'BNB Vault', protocol: 'binance-earn', chain: 'BSC', apy: 2.1, apyBase: 2.1, apyReward: null, tvlUsd: 800_000_000, category: 'crypto', ilRisk: 'no', exposure: 'single', url: 'https://www.binance.com/en/bnb-vault' },
     ];
     return NextResponse.json({ opportunities: fallback, fallback: true, error: msg });
   }

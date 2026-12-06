@@ -5,9 +5,9 @@
 // =============================================================================
 
 import { cacheGetOrSet } from '@/lib/cache/upstash';
+import { providerJSON, assertFreshTimestamp, assertText, unavailableRead, uniqueObservations } from './provider-validation';
 
 const NEWS_BASE = 'https://newsapi.org/v2';
-const TIMEOUT_MS = 15000;
 
 function getKey(): string | null {
   return process.env.NEWSAPI_API_KEY?.trim() || null;
@@ -41,25 +41,15 @@ export interface NewsScored {
   sentimentScore: number; // -100..+100
   bullishCount: number;
   bearishCount: number;
+  coverage: 'bounded_sample';
+  totalResults: number;
+  observedAt: string;
 }
 
-async function fetchJson<T>(url: string): Promise<T | null> {
+async function fetchJson<T>(url: string, signal?: AbortSignal): Promise<T> {
   const key = getKey();
-  if (!key) return null;
-  const ctrl = new AbortController();
-  const t = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
-  try {
-    const res = await fetch(url, {
-      headers: { 'X-Api-Key': key, Accept: 'application/json' },
-      signal: ctrl.signal,
-    });
-    if (!res.ok) return null;
-    return (await res.json()) as T;
-  } catch {
-    return null;
-  } finally {
-    clearTimeout(t);
-  }
+  if (!key) unavailableRead('not_configured');
+  return await providerJSON(url, { signal, headers: { 'X-Api-Key': key, Accept: 'application/json' } }) as T;
 }
 
 function scoreText(text: string): { bull: number; bear: number } {
@@ -72,12 +62,14 @@ function scoreText(text: string): { bull: number; bear: number } {
 }
 
 export async function fetchCryptoNews(query = 'bitcoin OR crypto', pageSize = 50): Promise<NewsScored> {
-  return cacheGetOrSet(
-    `newsapi:${query}:${pageSize}`,
-    async () => {
+  if (!Number.isInteger(pageSize) || pageSize < 1 || pageSize > 100) unavailableRead('invalid_payload');
+  const result = await cacheGetOrSet(
+    `newsapi:v2:${query}:${pageSize}`,
+    async (signal) => {
       const url = `${NEWS_BASE}/everything?q=${encodeURIComponent(query)}&language=en&sortBy=publishedAt&pageSize=${pageSize}`;
-      const data = await fetchJson<{ status: string; articles?: NewsArticle[] }>(url);
-      const articles = data?.articles ?? [];
+      const data = await fetchJson<{ status: string; articles: NewsArticle[]; totalResults: number }>(url, signal);
+      if (data?.status !== 'ok' || !Array.isArray(data.articles) || !Number.isSafeInteger(data.totalResults) || data.totalResults < data.articles.length || data.articles.length > pageSize) unavailableRead('invalid_payload');
+      const articles = validateArticles(data.articles);
       let bull = 0;
       let bear = 0;
       for (const a of articles) {
@@ -88,8 +80,21 @@ export async function fetchCryptoNews(query = 'bitcoin OR crypto', pageSize = 50
       }
       const total = bull + bear;
       const sentimentScore = total === 0 ? 0 : Math.round(((bull - bear) / total) * 100);
-      return { articles, sentimentScore, bullishCount: bull, bearishCount: bear };
+      return { articles, sentimentScore, bullishCount: bull, bearishCount: bear, coverage: 'bounded_sample' as const, totalResults: data.totalResults, observedAt: new Date().toISOString() };
     },
     300,
   );
+  validateArticles(result.articles);
+  assertFreshTimestamp(Date.parse(result.observedAt), 300_000);
+  return result;
+}
+
+function validateArticles(articles: NewsArticle[]): NewsArticle[] {
+  if (!Array.isArray(articles)) unavailableRead('invalid_payload');
+  for (const article of articles) {
+    assertText(article?.title); assertText(article.url); assertText(article.source?.name);
+    if (!/^https?:\/\//.test(article.url)) unavailableRead('invalid_payload');
+    assertFreshTimestamp(Date.parse(article.publishedAt), 7 * 86400_000);
+  }
+  return uniqueObservations(articles, article => article.url);
 }

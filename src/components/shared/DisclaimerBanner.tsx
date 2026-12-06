@@ -10,7 +10,7 @@ export default function DisclaimerBanner() {
 
   return (
     <div
-      className="fixed bottom-0 left-0 right-0 z-40 bg-[var(--bg-secondary)]/95 backdrop-blur-md border-t border-[var(--border-subtle)] px-4 py-2 md:py-2.5 flex items-center justify-center gap-2 text-xs text-[var(--text-tertiary)]"
+      className="fixed bottom-[calc(3.5rem+env(safe-area-inset-bottom))] md:bottom-0 left-0 right-0 z-40 bg-[var(--bg-secondary)]/95 backdrop-blur-md border-t border-[var(--border-subtle)] px-4 py-2 md:py-2.5 flex items-center justify-center gap-2 text-xs text-[var(--text-primary)]"
       data-testid="disclaimer-banner"
     >
       <AlertTriangle className="w-3.5 h-3.5 text-[var(--warning)] shrink-0" />

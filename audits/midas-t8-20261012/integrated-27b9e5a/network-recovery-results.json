@@ -1,0 +1,69 @@
+{
+  "sha": "27b9e5aeaebc501324dcebbbda0fe57ac3f3a6de",
+  "control": {
+    "online": {
+      "status": 503,
+      "text": "synthetic-service-worker"
+    },
+    "offlineEmulation": {
+      "error": "Load failed"
+    },
+    "scope": "diagnostic only; no application assertion relaxed"
+  },
+  "projects": [
+    {
+      "name": "Desktop Chrome",
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 503 ()",
+        "Failed to load resource: the server responded with a status of 503 ()"
+      ],
+      "pageErrors": [],
+      "externalRequests": [],
+      "offlineApi": {
+        "status": 503,
+        "body": {
+          "error": "offline",
+          "cached": false
+        }
+      },
+      "offlineContent": "Aller au contenu principal\nHors ligne\n\nMIDAS a besoin d'une connexion internet pour fonctionner. Verifie ta connexion et reessaie.\n\nReessayer",
+      "recovered": true,
+      "passed": true
+    },
+    {
+      "name": "iPhone 14",
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 503 ()",
+        "Failed to load resource: the server responded with a status of 503 ()",
+        "Failed to load resource: the server responded with a status of 503 ()",
+        "Failed to load resource: the server responded with a status of 503 ()",
+        "Failed to load resource: the server responded with a status of 503 ()",
+        "Failed to load resource: the server responded with a status of 503 ()",
+        "Failed to load resource: the server responded with a status of 503 ()",
+        "Failed to load resource: the server responded with a status of 503 ()",
+        "Failed to load resource: the server responded with a status of 503 ()",
+        "Failed to load resource: the server responded with a status of 503 ()",
+        "Failed to load resource: the server responded with a status of 503 ()",
+        "Failed to load resource: the server responded with a status of 503 ()",
+        "Failed to load resource: the server responded with a status of 503 ()",
+        "Failed to load resource: the server responded with a status of 503 ()",
+        "Failed to load resource: the server responded with a status of 503 ()",
+        "Failed to load resource: the server responded with a status of 503 ()",
+        "Failed to load resource: the server responded with a status of 503 ()",
+        "Failed to load resource: the server responded with a status of 503 ()"
+      ],
+      "pageErrors": [],
+      "externalRequests": [],
+      "offlineApi": {
+        "status": 503,
+        "body": {
+          "error": "offline",
+          "cached": false
+        }
+      },
+      "offlineContent": "Aller au contenu principal\nHors ligne\n\nMIDAS a besoin d'une connexion internet pour fonctionner. Verifie ta connexion et reessaie.\n\nReessayer",
+      "recovered": true,
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "recordedAt": "2026-10-12T01:25:00.085368+00:00",
+  "baseHead": "9cf7b1d5c349b2d8b1dc2da6463c01bdb217bded",
+  "branch": "codex/midas-t2-identity-20261012",
+  "qualification": "LOCAL_SYNTHETIC_DELTA_TESTED_NOT_INTEGRATED",
+  "runtime": "Node v24.21.0",
+  "testResult": {
+    "tests": 43,
+    "pass": 43,
+    "fail": 0,
+    "skipped": 0
+  },
+  "typecheckExit": 0,
+  "lintExit": 0,
+  "niyama": "PASS",
+  "build": "NOT_RUN_T1_SLOT_NOT_GRANTED",
+  "inputs": [
+    {
+      "path": "eslint.config.mjs",
+      "sha256": "f2e7f081efb9a35c30102aa14fee9fd444eea0eab18d863873ca5cf7d938caaa"
+    },
+    {
+      "path": "next.config.ts",
+      "sha256": "ad82404c30d786b530e691b5ce1ff7033c0568bfcd30fa494ed3c946f372cc1b"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "0a9a333deb78dd8fe607c00422b6c4f468aab071d31f1e4c22d997af5ed3ea0c"
+    },
+    {
+      "path": "package.json",
+      "sha256": "6edebf10bb31da8f8e85f81b7fb7cafcbcbb600bc69121f22ae7674d616df2c1"
+    },
+    {
+      "path": "public/sw.js",
+      "sha256": "9536ab203984a49e3d1a3c6d0cc221d9291c55c0d09ece641d65804e3e6f9d0b"
+    },
+    {
+      "path": "public/sw.test.cjs",
+      "sha256": "096215a8da164c0e21511e820d08faae9861c6f0b369657730f040a70d9ce055"
+    },
+    {
+      "path": "scripts/check-niyama-decisions.mjs",
+      "sha256": "e5d0d9f4a7f5625a1892d9626c7f3404318fdd4a1b135ebcb60c8c5302ce5b84"
+    },
+    {
+      "path": "src/app/api/account/delete/route.ts",
+      "sha256": "4b62b7a67c4f0c3cfb7a78c38f2f032b0bd76b80507723e56356b78f7eb5ff56"
+    },
+    {
+      "path": "src/app/api/auth/callback/route.ts",
+      "sha256": "9710fc92427153e0d9462c7e97c02e5e766f77ebb7093cb18797d570c78219b0"
+    },
+    {
+      "path": "src/app/api/legal/accept/route.ts",
+      "sha256": "a26a379baf4330a73f8d576247f99f16e6758268e154745673bb1d220a8bc692"
+    },
+    {
+      "path": "src/app/api/legal/cookie-consent/route.ts",
+      "sha256": "bc2abc4a0eda85540284d0ab0b3d71f4cc3b48eeb068ee530941c8855166a75b"
+    },
+    {
+      "path": "src/app/api/legal/my-data/route.test.ts",
+      "sha256": "af2c8bb035b59369e20018fb4cca176463667a72a654442bf7cdb888b4903532"
+    },
+    {
+      "path": "src/app/api/legal/my-data/route.ts",
+      "sha256": "2721e6b5b1f65770c403f49fc3df1ed39c57cf3ba0c3ad9505908de737d9225f"
+    },
+    {
+      "path": "src/hooks/useAuth.test.ts",
+      "sha256": "a15daa1da4eda8e0057f65337b7149d4790973afabe31fa3ecd474c8d059363e"
+    },
+    {
+      "path": "src/hooks/useAuth.ts",
+      "sha256": "9f663feeb3cc0c5c58b445b2538b796e1de84ba5355fa1176b289e2b9b34da24"
+    },
+    {
+      "path": "src/hooks/useRealtime.test.ts",
+      "sha256": "95dac7626030bae9a0ce2b76ba52ea1d47c46b8a503eb039087e1c6deae3868c"
+    },
+    {
+      "path": "src/hooks/useRealtime.ts",
+      "sha256": "1a50b76d2971d44262d3c857128d0ad112501cf5792cfcd6ddba0fc9fa793ca4"
+    },
+    {
+      "path": "src/lib/exchange/encryption.test.ts",
+      "sha256": "a15ecbf940818cba334363e46feb5d3bb2a86771f14f3bb5c4526a28d0f38056"
+    },
+    {
+      "path": "src/lib/exchange/encryption.ts",
+      "sha256": "ba001637e37e877c89b9350643a7fc7621ff35bf46a06d2834b5aa24fa3d37d0"
+    },
+    {
+      "path": "src/lib/security/identity-routes.test.ts",
+      "sha256": "720ed55ec5ced2325d5de5c9a5bc99f596b57796fb341b907e7e83f1f623712f"
+    },
+    {
+      "path": "src/lib/security/server-boundaries.test.ts",
+      "sha256": "2f399db77a94796bd83c9654b1ed7a8041aa18de37fc62b0015df9d5327acd9b"
+    },
+    {
+      "path": "src/lib/security/test-loader.mjs",
+      "sha256": "acb20320e90a741424d56c444c8badb27b82653b9456a4a0336e4294518cf960"
+    },
+    {
+      "path": "src/lib/security/test-resolver.mjs",
+      "sha256": "004b57fa2415a06fa0be7f3b7147baba9a6db1e26dd0a3d0c3fc2ccd1e93b386"
+    },
+    {
+      "path": "src/lib/security/webhook-boundaries.test.ts",
+      "sha256": "d93dea06f39f2e69dc013100dfee11d162b7870543500e12574a548a90b2102e"
+    },
+    {
+      "path": "src/middleware.ts",
+      "sha256": "dac7c4a486947c1a2e3aaa83343d3d1706c09fed8ebf519bb6c2618d118a9a69"
+    },
+    {
+      "path": "test/register-test-loader.mjs",
+      "sha256": "5dbcadef377a6983967d773fd854173ca9fb2a8d4c44675fd4d2417129b7a78e"
+    },
+    {
+      "path": "tsconfig.json",
+      "sha256": "db8d0e5727af2f626ba3c4fd899d630402dfcfe8db0334b67f07b923c2470f8c"
+    }
+  ],
+  "limits": [
+    "Supabase/storage/provider are synthetic; no remote or real credentials",
+    "GitNexus base graph partial; no exhaustive coverage",
+    "No browser, remote DB, deployment or Store evidence",
+    "Cross-owner review inputs remain source observations, not integrated code",
+    "Installed external package provenance not independently certified"
+  ]
+}

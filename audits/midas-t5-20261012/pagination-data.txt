@@ -1,0 +1,47 @@
+(node:30969) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/data/binance-contract.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ ticker: symbol/timestamps/unités et validation intégrale (14.066417ms)
+✔ order book: niveaux exacts, absence de filtre partiel, doublons/désordre/croisement rejetés (1.599208ms)
+✔ trades/whales: seuil en BTC, ordre et IDs, aucune fausse équivalence USD (1.686ms)
+(node:30970) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/data/binance.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ binance data: fetchAggTrades returns empty array on network error (1.05875ms)
+✔ binance data: fetchOrderBook returns null on network error (1.327834ms)
+✖ binance data: fetchTicker24h returns null on error (0.4805ms)
+✔ binance data: fetchWhaleTrades filters correctly (0.282125ms)
+(node:30971) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/exchange/binance-public-history.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ 1001 bougies: deux pages bornées, ordre, provenance et limites exclusives (19.226875ms)
+✔ pagination partielle, hors bornes ou doublon rejetés; reprise explicite complète (9.467667ms)
+✔ annulation entre pages: aucune lecture de la page suivante (0.51575ms)
+✔ bornes impossibles et symboles injectés rejetés avant réseau (0.224209ms)
+✔ dernière bougie périmée rejetée, requête ferme endTime avant la bougie courante (0.326083ms)
+✔ cotations paper gardent heure exchange, rejettent stale et ne sont pas des fills (0.491708ms)
+✔ CoinGecko seulement explicite: USD, intervalle réel, volume absent et temps converti (0.324833ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 13
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 114.548334
+
+✖ failing tests:
+
+test at src/lib/data/binance.test.ts:40:1
+✖ binance data: fetchTicker24h returns null on error (0.4805ms)
+  Error: Invalid market pair
+      at pairToSymbol (file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/exchange/binance-public.ts:26:67)
+      at symbolQuery (file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/data/binance.ts:9:77)
+      at fetchTicker24h (file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/data/binance.ts:17:17)
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/data/binance.test.ts:42:24)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)

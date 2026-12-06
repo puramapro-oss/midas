@@ -37,7 +37,7 @@ function getServerSnapshot(): CookieConsent | null | undefined {
 function subscribe(onStoreChange: () => void): () => void {
   listeners.add(onStoreChange);
   const onStorage = (e: StorageEvent) => {
-    if (e.key === STORAGE_KEY) {
+    if (e.key === STORAGE_KEY || e.key === null) {
       cachedSnapshot = readStoredConsent();
       onStoreChange();
     }
@@ -50,7 +50,7 @@ function subscribe(onStoreChange: () => void): () => void {
 }
 
 function writeConsent(next: CookieConsent) {
-  window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+  try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next)) } catch { /* stockage refusé (navigation privée, quota 0, verrouillage iOS) : ne jamais bloquer l'UI */ }
   cachedSnapshot = next;
   listeners.forEach((l) => l());
 }

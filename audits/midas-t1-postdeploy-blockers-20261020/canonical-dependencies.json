@@ -1,0 +1,24 @@
+{
+  "checked_at": "2026-10-20T16:27:55.533337+00:00",
+  "canonical_repositories": [
+    {
+      "owner": "IAO_KARTA",
+      "path": "/Users/matissdornier/purama/purama-ai",
+      "head": "108291708a3d6858d26519704eb793d29b67cee6",
+      "uncommitted_path_count": 17,
+      "writes": 0
+    },
+    {
+      "owner": "SMARANA",
+      "path": "/Users/matissdornier/purama/packages/smarana",
+      "head": "ee62f1b67c54aa1e72a1ded618b42c4423ffddec",
+      "uncommitted_path_count": 7,
+      "writes": 0
+    }
+  ],
+  "consumed_vendor_sha256": "7753de5ffba994ee028a4a077c8c42950b041774a10dd9726e58d2ec63c1cfec",
+  "vendor_unchanged_since_deployment": true,
+  "new_owner_receipts_since_last_handoff": [],
+  "owner_files_modified": false,
+  "inference_verified": false
+}

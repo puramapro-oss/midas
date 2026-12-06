@@ -1,0 +1,74 @@
+2026-10-14 02:35:15.638 CEST [74200] LOG:  starting PostgreSQL 18.4 (Homebrew) on aarch64-apple-darwin25.4.0, compiled by Apple clang version 21.0.0 (clang-2100.0.123.102), 64-bit
+2026-10-14 02:35:15.638 CEST [74200] LOG:  listening on IPv4 address "127.0.0.1", port 5643
+2026-10-14 02:35:15.638 CEST [74200] LOG:  listening on Unix socket "/private/tmp/midasquota-t1-final-1VnZZI/.s.PGSQL.5643"
+2026-10-14 02:35:15.641 CEST [74206] LOG:  database system was shut down at 2026-10-14 02:35:15 CEST
+2026-10-14 02:35:15.642 CEST [74200] LOG:  database system is ready to accept connections
+2026-10-14 02:35:15.930 CEST [74216] WARNING:  there is no transaction in progress
+2026-10-14 02:35:15.952 CEST [74219] ERROR:  Paper daily limit reached
+2026-10-14 02:35:15.952 CEST [74219] CONTEXT:  PL/pgSQL function public.midas_execute_paper_trade(uuid,uuid,jsonb,numeric,integer,integer) line 122 at RAISE
+2026-10-14 02:35:15.952 CEST [74219] STATEMENT:  SELECT public.midas_execute_paper_trade($1, $2, $3, 100, $4, 3) AS receipt
+2026-10-14 02:35:15.953 CEST [74218] WARNING:  there is no transaction in progress
+2026-10-14 02:35:15.976 CEST [74220] WARNING:  there is no transaction in progress
+2026-10-14 02:35:15.998 CEST [74223] ERROR:  Insufficient paper capital
+2026-10-14 02:35:15.998 CEST [74223] CONTEXT:  PL/pgSQL function public.midas_execute_paper_trade(uuid,uuid,jsonb,numeric,integer,integer) line 202 at RAISE
+2026-10-14 02:35:15.998 CEST [74223] STATEMENT:  SELECT public.midas_execute_paper_trade($1,$2,$3,$4,5,3) AS receipt
+2026-10-14 02:35:15.999 CEST [74222] WARNING:  there is no transaction in progress
+2026-10-14 02:35:16.023 CEST [74225] ERROR:  Paper position or pair exposure limit reached
+2026-10-14 02:35:16.023 CEST [74225] CONTEXT:  PL/pgSQL function public.midas_execute_paper_trade(uuid,uuid,jsonb,numeric,integer,integer) line 153 at RAISE
+2026-10-14 02:35:16.023 CEST [74225] STATEMENT:  SELECT public.midas_execute_paper_trade($1,$2,$3,$4,5,3) AS receipt
+2026-10-14 02:35:16.023 CEST [74224] WARNING:  there is no transaction in progress
+2026-10-14 02:35:16.045 CEST [74227] ERROR:  Paper realized loss budget reached
+2026-10-14 02:35:16.045 CEST [74227] CONTEXT:  PL/pgSQL function public.midas_execute_paper_trade(uuid,uuid,jsonb,numeric,integer,integer) line 166 at RAISE
+2026-10-14 02:35:16.045 CEST [74227] STATEMENT:  SELECT public.midas_execute_paper_trade($1,$2,$3,$4,5,3) AS receipt
+2026-10-14 02:35:16.045 CEST [74226] WARNING:  there is no transaction in progress
+2026-10-14 02:35:16.051 CEST [74228] ERROR:  could not serialize access due to concurrent update
+2026-10-14 02:35:16.051 CEST [74228] CONTEXT:  SQL statement "SELECT *                FROM public.profiles WHERE id = p_user_id FOR UPDATE"
+	PL/pgSQL function public.midas_execute_paper_trade(uuid,uuid,jsonb,numeric,integer,integer) line 40 at SQL statement
+2026-10-14 02:35:16.051 CEST [74228] STATEMENT:  SELECT public.midas_execute_paper_trade($1,$2,$3,$4,5,3) AS receipt
+2026-10-14 02:35:17.175 CEST [74230] ERROR:  Invalid or stale paper decision
+2026-10-14 02:35:17.175 CEST [74230] CONTEXT:  PL/pgSQL function public.midas_execute_paper_trade(uuid,uuid,jsonb,numeric,integer,integer) line 87 at RAISE
+2026-10-14 02:35:17.175 CEST [74230] STATEMENT:  SELECT public.midas_execute_paper_trade($1,$2,$3,$4,5,3) AS receipt
+2026-10-14 02:35:17.177 CEST [74229] WARNING:  there is no transaction in progress
+2026-10-14 02:35:18.307 CEST [74250] ERROR:  Invalid or stale paper price evidence
+2026-10-14 02:35:18.307 CEST [74250] CONTEXT:  PL/pgSQL function public.midas_execute_paper_trade(uuid,uuid,jsonb,numeric,integer,integer) line 92 at RAISE
+2026-10-14 02:35:18.307 CEST [74250] STATEMENT:  SELECT public.midas_execute_paper_trade($1,$2,$3,$4,5,3) AS receipt
+2026-10-14 02:35:18.308 CEST [74249] WARNING:  there is no transaction in progress
+2026-10-14 02:35:18.378 CEST [74259] ERROR:  Out-of-order paper observation
+2026-10-14 02:35:18.378 CEST [74259] CONTEXT:  PL/pgSQL function public.midas_apply_paper_observation(uuid,uuid,numeric,timestamp with time zone,boolean) line 44 at RAISE
+2026-10-14 02:35:18.378 CEST [74259] STATEMENT:  SELECT public.midas_apply_paper_observation($1,$2,104,$3,false) AS receipt
+2026-10-14 02:35:18.379 CEST [74258] WARNING:  there is no transaction in progress
+2026-10-14 02:35:18.382 CEST [74215] ERROR:  injected audit failure
+2026-10-14 02:35:18.382 CEST [74215] CONTEXT:  PL/pgSQL function public.reject_pg_audit() line 1 at RAISE
+	SQL statement "INSERT INTO public.trade_audit_logs (user_id, action, symbol, side, confidence, entry_price, stop_loss,
+	    take_profit, position_size_pct, strategy, details)
+	  VALUES (p_user_id, 'paper_executed', p_decision->>'pair', p_decision->>'action',
+	    (p_decision->>'confidence')::NUMERIC, v_price, (p_decision->>'stop_loss')::NUMERIC,
+	    (p_decision->>'take_profit')::NUMERIC, v_quote / v_capital * 100, p_decision->>'strategy',
+	    jsonb_build_object('operation_id', p_operation_id, 'trade_id', v_trade_id, 'reasoning', p_decision->>'reasoning', 'simulated_slippage', true))"
+	PL/pgSQL function public.midas_execute_paper_trade(uuid,uuid,jsonb,numeric,integer,integer) line 222 at SQL statement
+2026-10-14 02:35:18.382 CEST [74215] STATEMENT:  SELECT public.midas_execute_paper_trade($1,$2,$3,$4,5,3) AS receipt
+2026-10-14 02:35:18.386 CEST [74215] ERROR:  Paper position unavailable
+2026-10-14 02:35:18.386 CEST [74215] CONTEXT:  PL/pgSQL function public.midas_apply_paper_observation(uuid,uuid,numeric,timestamp with time zone,boolean) line 20 at RAISE
+2026-10-14 02:35:18.386 CEST [74215] STATEMENT:  SELECT public.midas_apply_paper_observation($1,$2,100,clock_timestamp(),true)
+2026-10-14 02:35:18.387 CEST [74215] ERROR:  Trade quota fields are service-owned
+2026-10-14 02:35:18.387 CEST [74215] CONTEXT:  PL/pgSQL function protect_trade_quota_columns() line 9 at RAISE
+2026-10-14 02:35:18.387 CEST [74215] STATEMENT:  UPDATE public.profiles SET role='super_admin' WHERE id=$1
+2026-10-14 02:35:18.387 CEST [74215] ERROR:  Trade quota fields are service-owned
+2026-10-14 02:35:18.387 CEST [74215] CONTEXT:  PL/pgSQL function protect_trade_quota_columns() line 9 at RAISE
+2026-10-14 02:35:18.387 CEST [74215] STATEMENT:  UPDATE public.profiles SET plan='ultra' WHERE id=$1
+2026-10-14 02:35:18.387 CEST [74215] ERROR:  Trade quota fields are service-owned
+2026-10-14 02:35:18.387 CEST [74215] CONTEXT:  PL/pgSQL function protect_trade_quota_columns() line 9 at RAISE
+2026-10-14 02:35:18.387 CEST [74215] STATEMENT:  UPDATE public.profiles SET daily_trades_used=0 WHERE id=$1
+2026-10-14 02:35:18.387 CEST [74215] ERROR:  permission denied for function midas_execute_paper_trade
+2026-10-14 02:35:18.387 CEST [74215] STATEMENT:  SELECT public.midas_execute_paper_trade($1,$2,$3,$4,5,3) AS receipt
+2026-10-14 02:35:18.387 CEST [74215] ERROR:  permission denied for function midas_apply_paper_observation
+2026-10-14 02:35:18.387 CEST [74215] STATEMENT:  SELECT public.midas_apply_paper_observation($1,$2,100,clock_timestamp(),true)
+2026-10-14 02:35:18.388 CEST [74215] ERROR:  permission denied for function midas_execute_paper_trade
+2026-10-14 02:35:18.388 CEST [74215] STATEMENT:  SELECT public.midas_execute_paper_trade($1,$2,$3,$4,5,3) AS receipt
+2026-10-14 02:35:18.403 CEST [74200] LOG:  received fast shutdown request
+2026-10-14 02:35:18.403 CEST [74200] LOG:  aborting any active transactions
+2026-10-14 02:35:18.404 CEST [74200] LOG:  background worker "logical replication launcher" (PID 74209) exited with exit code 1
+2026-10-14 02:35:18.404 CEST [74204] LOG:  shutting down
+2026-10-14 02:35:18.404 CEST [74204] LOG:  checkpoint starting: shutdown immediate
+2026-10-14 02:35:18.442 CEST [74204] LOG:  checkpoint complete: wrote 1043 buffers (6.4%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.031 s, sync=0.007 s, total=0.039 s; sync files=355, longest=0.001 s, average=0.001 s; distance=5083 kB, estimate=5083 kB; lsn=0/1C81B50, redo lsn=0/1C81B50
+2026-10-14 02:35:18.445 CEST [74200] LOG:  database system is shut down

@@ -1,8 +1,11 @@
 import Stripe from 'stripe';
 import { syncConnectAccount } from '@/lib/stripe/connect';
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { assertPersistenceResult } from '@/lib/stripe/persistence-result';
 
-type AdminSupabase = SupabaseClient;
+// Legacy tables are untyped; the factory pins the runtime schema to MIDAS.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type AdminSupabase = SupabaseClient<any, any, any>;
 
 export async function handleAccountUpdated(
   account: Stripe.Account,
@@ -11,29 +14,22 @@ export async function handleAccountUpdated(
   const userId = account.metadata?.user_id ?? null;
   if (!userId) return;
 
-  let previousPayoutsEnabled = false;
-  try {
-    const { data: prevRow } = await adminSupabase
-      .from('connect_accounts')
-      .select('payouts_enabled')
-      .eq('user_id', userId)
-      .maybeSingle();
-    previousPayoutsEnabled = Boolean(prevRow?.payouts_enabled);
-  } catch {
-    // Best-effort
-  }
+  const previousResult = await adminSupabase
+    .from('connect_accounts')
+    .select('payouts_enabled')
+    .eq('user_id', userId)
+    .maybeSingle();
+  assertPersistenceResult(previousResult);
+  const previousPayoutsEnabled = Boolean(
+    (previousResult.data as { payouts_enabled?: boolean } | null)?.payouts_enabled,
+  );
 
-  try {
-    await syncConnectAccount(adminSupabase, userId, account);
-  } catch {
-    // Safety net
-  }
+  await syncConnectAccount(adminSupabase, userId, account);
 
   const nowPayoutsEnabled = Boolean(account.payouts_enabled);
 
   if (!previousPayoutsEnabled && nowPayoutsEnabled) {
-    try {
-      await adminSupabase.from('notifications').insert({
+    const notificationResult = await adminSupabase.from('notifications').insert({
         user_id: userId,
         type: 'connect_payouts_enabled',
         title: 'Ton compte Purama est prêt 🎉',
@@ -45,14 +41,11 @@ export async function handleAccountUpdated(
           new_state: 'payouts_enabled',
         },
       });
-    } catch {
-      // Best-effort
-    }
+    assertPersistenceResult(notificationResult);
   }
 
   if (previousPayoutsEnabled && !nowPayoutsEnabled) {
-    try {
-      await adminSupabase.from('notifications').insert({
+    const notificationResult = await adminSupabase.from('notifications').insert({
         user_id: userId,
         type: 'connect_payouts_disabled',
         title: 'Action requise sur ton compte',
@@ -65,9 +58,7 @@ export async function handleAccountUpdated(
           disabled_reason: account.requirements?.disabled_reason ?? null,
         },
       });
-    } catch {
-      /* best-effort */
-    }
+    assertPersistenceResult(notificationResult);
   }
 }
 
@@ -80,10 +71,11 @@ export async function handleTransferCreated(
     : transfer.destination?.id ?? null;
   if (!destinationAccountId) return;
 
-  await adminSupabase
+  const updateResult = await adminSupabase
     .from('connect_accounts')
     .update({ last_synced_at: new Date().toISOString() })
     .eq('stripe_account_id', destinationAccountId);
+  assertPersistenceResult(updateResult);
 }
 
 export async function handleTransferReversed(
@@ -94,44 +86,45 @@ export async function handleTransferReversed(
   const userId = transfer.metadata?.user_id ?? null;
   if (!transferId || !userId) return;
 
-  try {
-    const { data: withdrawal } = await adminSupabase
-      .from('connect_withdrawals')
-      .select('id, amount_eur, status')
-      .eq('stripe_transfer_id', transferId)
-      .maybeSingle();
+  const withdrawalResult = await adminSupabase
+    .from('connect_withdrawals')
+    .select('id, amount_eur, status')
+    .eq('stripe_transfer_id', transferId)
+    .maybeSingle();
+  assertPersistenceResult(withdrawalResult);
+  const withdrawal = withdrawalResult.data as { id: string; amount_eur: number; status: string } | null;
 
-    if (!withdrawal || withdrawal.status === 'reversed') {
-      return;
-    }
-
-    await adminSupabase
-      .from('connect_withdrawals')
-      .update({
-        status: 'reversed',
-        completed_at: new Date().toISOString(),
-        error: 'transfer_reversed_by_stripe',
-      })
-      .eq('id', withdrawal.id);
-
-    await adminSupabase.rpc('credit_wallet_on_withdrawal_failure', {
-      p_user_id: userId,
-      p_amount: Number(withdrawal.amount_eur),
-    });
-
-    await adminSupabase.from('notifications').insert({
-      user_id: userId,
-      type: 'connect_withdrawal_reversed',
-      title: 'Retrait annulé par la banque',
-      body: `Ton retrait de ${Number(withdrawal.amount_eur).toFixed(2)}€ a été reversé par Stripe. Ton solde a été rétabli. Vérifie ton IBAN sur /compte/gestion.`,
-      data: {
-        transfer_id: transferId,
-        amount_eur: Number(withdrawal.amount_eur),
-      },
-    });
-  } catch {
-    /* best-effort */
+  if (!withdrawal || withdrawal.status === 'reversed') {
+    return;
   }
+
+  const withdrawalUpdateResult = await adminSupabase
+    .from('connect_withdrawals')
+    .update({
+      status: 'reversed',
+      completed_at: new Date().toISOString(),
+      error: 'transfer_reversed_by_stripe',
+    })
+    .eq('id', withdrawal.id);
+  assertPersistenceResult(withdrawalUpdateResult);
+
+  const walletResult = await adminSupabase.rpc('credit_wallet_on_withdrawal_failure', {
+    p_user_id: userId,
+    p_amount: Number(withdrawal.amount_eur),
+  });
+  assertPersistenceResult(walletResult);
+
+  const notificationResult = await adminSupabase.from('notifications').insert({
+    user_id: userId,
+    type: 'connect_withdrawal_reversed',
+    title: 'Retrait annulé par la banque',
+    body: `Ton retrait de ${Number(withdrawal.amount_eur).toFixed(2)}€ a été reversé par Stripe. Ton solde a été rétabli. Vérifie ton IBAN sur /compte/gestion.`,
+    data: {
+      transfer_id: transferId,
+      amount_eur: Number(withdrawal.amount_eur),
+    },
+  });
+  assertPersistenceResult(notificationResult);
 }
 
 export async function handlePayoutEvent(
@@ -145,20 +138,22 @@ export async function handlePayoutEvent(
       : null;
   if (!accountIdOnEvent) return;
 
-  await adminSupabase
+  const updateResult = await adminSupabase
     .from('connect_accounts')
     .update({ last_synced_at: new Date().toISOString() })
     .eq('stripe_account_id', accountIdOnEvent);
+  assertPersistenceResult(updateResult);
 
   if (event.type === 'payout.failed') {
-    try {
-      const { data: connectRow } = await adminSupabase
-        .from('connect_accounts')
-        .select('user_id')
-        .eq('stripe_account_id', accountIdOnEvent)
-        .maybeSingle();
-      if (connectRow?.user_id) {
-        await adminSupabase.from('notifications').insert({
+    const connectResult = await adminSupabase
+      .from('connect_accounts')
+      .select('user_id')
+      .eq('stripe_account_id', accountIdOnEvent)
+      .maybeSingle();
+    assertPersistenceResult(connectResult);
+    const connectRow = connectResult.data as { user_id?: string } | null;
+    if (connectRow?.user_id) {
+      const notificationResult = await adminSupabase.from('notifications').insert({
           user_id: connectRow.user_id,
           type: 'connect_payout_failed',
           title: 'Virement Stripe échoué',
@@ -169,10 +164,8 @@ export async function handlePayoutEvent(
             failure_code: payout.failure_code ?? null,
             failure_message: payout.failure_message ?? null,
           },
-        });
-      }
-    } catch {
-      /* best-effort */
+      });
+      assertPersistenceResult(notificationResult);
     }
   }
 }

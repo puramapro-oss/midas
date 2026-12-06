@@ -1,0 +1,138 @@
+TAP version 13
+# (node:49594) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/agents/onchain-agent.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:49594) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+# Subtest: onchain-agent: all data sources fail returns neutral + low confidence
+ok 1 - onchain-agent: all data sources fail returns neutral + low confidence
+  ---
+  duration_ms: 34.631959
+  type: 'test'
+  ...
+# Subtest: onchain-agent: partial data available produces valid result
+ok 2 - onchain-agent: partial data available produces valid result
+  ---
+  duration_ms: 3.744875
+  type: 'test'
+  ...
+# Subtest: onchain-agent: extreme funding rate produces bearish signal
+ok 3 - onchain-agent: extreme funding rate produces bearish signal
+  ---
+  duration_ms: 3.385708
+  type: 'test'
+  ...
+# Subtest: onchain-agent: whale accumulation produces bullish signal
+ok 4 - onchain-agent: whale accumulation produces bullish signal
+  ---
+  duration_ms: 2.749292
+  type: 'test'
+  ...
+# Subtest: onchain-agent: malformed whale data does not crash
+ok 5 - onchain-agent: malformed whale data does not crash
+  ---
+  duration_ms: 3.11775
+  type: 'test'
+  ...
+# (node:49595) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/agents/sentiment-agent.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:49595) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+# Subtest: sentiment-agent: all data sources fail returns neutral + low confidence
+ok 6 - sentiment-agent: all data sources fail returns neutral + low confidence
+  ---
+  duration_ms: 10.491625
+  type: 'test'
+  ...
+# Subtest: sentiment-agent: Fear & Greed extreme fear returns bullish
+ok 7 - sentiment-agent: Fear & Greed extreme fear returns bullish
+  ---
+  duration_ms: 6.143292
+  type: 'test'
+  ...
+# Subtest: sentiment-agent: Claude analysis enhances signal
+ok 8 - sentiment-agent: Claude analysis enhances signal
+  ---
+  duration_ms: 7.6725
+  type: 'test'
+  ...
+# Subtest: sentiment-agent: Claude unavailable still produces result from other sources
+ok 9 - sentiment-agent: Claude unavailable still produces result from other sources
+  ---
+  duration_ms: 3.750417
+  type: 'test'
+  ...
+# Subtest: sentiment-agent: malformed news data does not crash
+ok 10 - sentiment-agent: malformed news data does not crash
+  ---
+  duration_ms: 3.350459
+  type: 'test'
+  ...
+# Subtest: sentiment-agent: high FOMO index produces bearish contrarian signal
+ok 11 - sentiment-agent: high FOMO index produces bearish contrarian signal
+  ---
+  duration_ms: 3.829875
+  type: 'test'
+  ...
+# (node:49596) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/trading/market-regime.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: fewer than 10 candles fails safe to a low-confidence ranging regime
+ok 12 - fewer than 10 candles fails safe to a low-confidence ranging regime
+  ---
+  duration_ms: 0.826875
+  type: 'test'
+  ...
+# Subtest: the brief crash rule fires: F&G < 10 and -15% over the window
+ok 13 - the brief crash rule fires: F&G < 10 and -15% over the window
+  ---
+  duration_ms: 0.106
+  type: 'test'
+  ...
+# Subtest: a -10% move over 5 candles is classified as a crash
+ok 14 - a -10% move over 5 candles is classified as a crash
+  ---
+  duration_ms: 0.048667
+  type: 'test'
+  ...
+# Subtest: an orderly uptrend above EMA200 with ADX>25 is a strong bull
+ok 15 - an orderly uptrend above EMA200 with ADX>25 is a strong bull
+  ---
+  duration_ms: 0.119417
+  type: 'test'
+  ...
+# Subtest: a mild uptrend without trend strength stays a weak bull
+ok 16 - a mild uptrend without trend strength stays a weak bull
+  ---
+  duration_ms: 0.073667
+  type: 'test'
+  ...
+# Subtest: an orderly downtrend below EMA200 with ADX>25 is a strong bear
+ok 17 - an orderly downtrend below EMA200 with ADX>25 is a strong bear
+  ---
+  duration_ms: 0.061
+  type: 'test'
+  ...
+# Subtest: ATR spikes without trend direction classify as high volatility
+ok 18 - ATR spikes without trend direction classify as high volatility
+  ---
+  duration_ms: 0.043084
+  type: 'test'
+  ...
+# Subtest: allowed strategies are consistent with the strategy map
+ok 19 - allowed strategies are consistent with the strategy map
+  ---
+  duration_ms: 0.054
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 117.587041

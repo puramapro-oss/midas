@@ -25,7 +25,7 @@ export default function CinematicIntro({ onComplete }: { onComplete: () => void 
   }, []);
 
   function finish() {
-    localStorage.setItem(STORAGE_KEY, '1');
+    try { localStorage.setItem(STORAGE_KEY, '1') } catch { /* stockage refusé (navigation privée, quota 0, verrouillage iOS) : ne jamais bloquer l'UI */ }
     setVisible(false);
     onComplete();
   }

@@ -8,7 +8,7 @@ import type { MidasPlan, PlanConfig } from '@/types/stripe';
 
 // --- Super Admin ---
 
-export const SUPER_ADMIN_EMAIL = 'matiss.frasne@gmail.com';
+export { SUPER_ADMIN_EMAIL } from '@/types/database';
 
 // --- Domain ---
 

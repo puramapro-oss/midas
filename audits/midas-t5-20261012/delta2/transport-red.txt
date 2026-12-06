@@ -1,0 +1,135 @@
+(node:42536) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/data/read-transport-delta.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✖ 202 Retry-After conserve acceptation inconnue et interdit une nouvelle lecture immédiate (9.839875ms)
+✖ un refus concurrent interrompt aussi les retries 5xx déjà en attente (101.072875ms)
+✖ des délais concurrents ne raccourcissent pas le refus déjà reçu (5.140458ms)
+✖ la limite des origines ne laisse pas perdre un nouveau cooldown (0.497875ms)
+✖ les options envoyées sont figées au moment de la lecture (0.996958ms)
+✖ Retry-After négatif ou date non HTTP ne devient pas un délai écoulé valide (0.599167ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 0
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 187.807292
+
+✖ failing tests:
+
+test at src/lib/data/read-transport-delta.test.ts:5:1
+✖ 202 Retry-After conserve acceptation inconnue et interdit une nouvelle lecture immédiate (9.839875ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 5000
+  
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/data/read-transport-delta.test.ts:9:49)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 5000,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at src/lib/data/read-transport-delta.test.ts:13:1
+✖ un refus concurrent interrompt aussi les retries 5xx déjà en attente (101.072875ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'provider_http_503'
+  - 'provider_cooldown'
+              ^
+  
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/data/read-transport-delta.test.ts:22:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'provider_http_503',
+    expected: 'provider_cooldown',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at src/lib/data/read-transport-delta.test.ts:24:1
+✖ des délais concurrents ne raccourcissent pas le refus déjà reçu (5.140458ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok((await read('https://delay.test/next')).retry_after_ms  > 50_000)
+  
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/data/read-transport-delta.test.ts:28:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at src/lib/data/read-transport-delta.test.ts:30:1
+✖ la limite des origines ne laisse pas perdre un nouveau cooldown (0.497875ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/data/read-transport-delta.test.ts:35:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at src/lib/data/read-transport-delta.test.ts:37:1
+✖ les options envoyées sont figées au moment de la lecture (0.996958ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'synthetic-second'
+  - 'synthetic-first'
+               ^
+  
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/data/read-transport-delta.test.ts:43:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'synthetic-second',
+    expected: 'synthetic-first',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at src/lib/data/read-transport-delta.test.ts:45:1
+✖ Retry-After négatif ou date non HTTP ne devient pas un délai écoulé valide (0.599167ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== undefined
+  
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t5-data-20261012/src/lib/data/read-transport-delta.test.ts:46:79)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

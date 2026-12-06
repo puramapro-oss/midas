@@ -1,0 +1,61 @@
+{
+  "checked_at": "2026-10-20T20:59:31.147854+00:00",
+  "status": "PASS_OFFLINE_IMAGE_ONLY",
+  "candidate": "ec8f1526d9c0a4673dc6836bd8135b24aa3348c3",
+  "baseline": "f630067fcbf7a4e51aa8a111da992094e26216e5",
+  "images": {
+    "ec8f1526d9c0a4673dc6836bd8135b24aa3348c3": {
+      "id": "sha256:8a67b8de49baab1887cb7d0b58ca2bf14f1f7d7e98e577e982a61bf6e67c524c",
+      "user": "nextjs",
+      "live_false": true
+    },
+    "f630067fcbf7a4e51aa8a111da992094e26216e5": {
+      "id": "sha256:a348a758059fd5825c6bc58ca87981372a515cd29b74afb04ceb710f0c1ca91f",
+      "user": "nextjs",
+      "live_false": true
+    }
+  },
+  "compose": [
+    {
+      "tag": "ec8f1526d9c0a4673dc6836bd8135b24aa3348c3",
+      "config_valid": true,
+      "four_target_services_present": true,
+      "rollback_script_syntax": "PASS",
+      "business_rollback_qualified": false
+    },
+    {
+      "tag": "f630067fcbf7a4e51aa8a111da992094e26216e5",
+      "config_valid": true,
+      "four_target_services_present": true,
+      "rollback_script_syntax": "PASS",
+      "business_rollback_qualified": false
+    }
+  ],
+  "offline_smoke": {
+    "status": "PASS_IMAGE_OFFLINE",
+    "entrypoints": 4,
+    "syntaxCheckedFiles": 10,
+    "sourceHashesVerified": 9,
+    "pureSupervisionImport": "PASS",
+    "workersStarted": 0,
+    "financialRequests": 0,
+    "fetchCalls": 0,
+    "uid": 1001,
+    "live": false,
+    "network": "none",
+    "readOnly": true,
+    "fullQualification": false
+  },
+  "containers_volumes_vault_unchanged": true,
+  "business_rollback": {
+    "status": "BLOCKED",
+    "reason": "LEDGER_AWARE_FALLBACK_NOT_QUALIFIED",
+    "baseline_retained_only": true
+  },
+  "deployment_ready": false,
+  "deployed": false,
+  "rollback_executed": false,
+  "migration_executed": false,
+  "financial_requests": 0,
+  "https_oauth_not_tested_offline": true
+}

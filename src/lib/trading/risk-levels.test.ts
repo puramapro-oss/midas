@@ -8,10 +8,13 @@ import {
   level5CheckCrashProtection,
   level6CheckDiversification,
   level7CheckUserLimits,
+  level8CheckTotalExposure,
+  level9CheckDrawdown,
 } from './risk-levels.ts';
 import type { ShieldConfig } from '@/types/trading';
 import type { CoordinatorDecision } from '@/lib/agents/types';
 import type { UserProfile, OpenPosition, TradeHistory } from './risk-manager.ts';
+import type { DrawdownSnapshot } from './drawdown.ts';
 
 const CONFIG: ShieldConfig = {
   max_daily_loss_pct: 5,
@@ -19,6 +22,7 @@ const CONFIG: ShieldConfig = {
   max_position_size_pct: 2,
   max_leverage: 10,
   max_concurrent_positions: 5,
+  max_total_exposure_pct: 60,
   max_correlation: 0.8,
   min_risk_reward: 1.5,
   min_confidence: 0.5,
@@ -57,6 +61,18 @@ function decision(overrides: Partial<CoordinatorDecision> = {}): CoordinatorDeci
     agent_results: [],
     risk_reward_ratio: 2.4,
     approved_by_shield: true,
+    created_at: Date.now(),
+    ...overrides,
+  };
+}
+
+function snapshot(overrides: Partial<DrawdownSnapshot> = {}): DrawdownSnapshot {
+  return {
+    peak_capital_usd: 10_000,
+    current_capital_usd: 10_000,
+    total_drawdown_pct: 0,
+    daily_drawdown_pct: 0,
+    weekly_drawdown_pct: 0,
     ...overrides,
   };
 }
@@ -67,6 +83,48 @@ test('L1 rejects a position size above the configured max', () => {
   const result = level1PositionSizing(decision({ position_size_pct: 3 }), PROFILE, CONFIG);
   assert.equal(result.passed, false);
   assert.match(result.message, /L1 Position Sizing/);
+});
+
+test('L1 enforces the user maximum when it is stricter than the global maximum', () => {
+  const profile = { ...PROFILE, max_position_size_pct: 1 };
+  assert.equal(level1PositionSizing(decision({ position_size_pct: 1.5 }), profile, CONFIG).passed, false);
+  assert.equal(level1PositionSizing(decision({ position_size_pct: 1 }), profile, CONFIG).passed, true);
+});
+
+test('L1 fails closed when the user risk cap is absent or invalid at runtime', () => {
+  const missing = { ...PROFILE };
+  delete (missing as Partial<UserProfile>).max_position_size_pct;
+  assert.equal(level1PositionSizing(decision({ position_size_pct: 1 }), missing, CONFIG).passed, false);
+  for (const value of [undefined, null, NaN, Infinity, -Infinity, '1', 0, -1, 101]) {
+    const profile = { ...PROFILE, max_position_size_pct: value } as unknown as UserProfile;
+    assert.equal(level1PositionSizing(decision({ position_size_pct: 1 }), profile, CONFIG).passed, false, `user cap ${String(value)}`);
+  }
+});
+
+test('L1 fails closed when the global risk cap is absent or invalid at runtime', () => {
+  const missing = { ...CONFIG };
+  delete (missing as Partial<ShieldConfig>).max_position_size_pct;
+  assert.equal(level1PositionSizing(decision({ position_size_pct: 1 }), PROFILE, missing).passed, false);
+  for (const value of [undefined, null, NaN, Infinity, -Infinity, '1', 0, -1, 101]) {
+    const config = { ...CONFIG, max_position_size_pct: value } as unknown as ShieldConfig;
+    assert.equal(level1PositionSizing(decision({ position_size_pct: 1 }), PROFILE, config).passed, false, `global cap ${String(value)}`);
+  }
+});
+
+test('L1 refuses invalid requested sizes and preserves the stricter finite cap', () => {
+  for (const value of [undefined, null, NaN, Infinity, -Infinity, '1', 0, -1]) {
+    const d = decision({ position_size_pct: value as number });
+    assert.equal(level1PositionSizing(d, PROFILE, CONFIG).passed, false, `size ${String(value)}`);
+  }
+  for (const userCap of [0.5, 1, 2, 100]) {
+    for (const globalCap of [0.5, 1, 2, 100]) {
+      const cap = Math.min(userCap, globalCap);
+      const profile = { ...PROFILE, max_position_size_pct: userCap };
+      const config = { ...CONFIG, max_position_size_pct: globalCap };
+      assert.equal(level1PositionSizing(decision({ position_size_pct: cap }), profile, config).passed, true);
+      assert.equal(level1PositionSizing(decision({ position_size_pct: cap + 0.01 }), profile, config).passed, false);
+    }
+  }
 });
 
 test('L1 implied-loss stays within the capital-based max risk for any valid size', () => {
@@ -122,6 +180,36 @@ test('L3 recomputes RRR from prices and rejects an inflated claimed ratio', () =
   const result = level3TrailingStopReady(d, CONFIG);
   assert.equal(result.passed, false);
   assert.match(result.message, /Computed RRR/);
+});
+
+test('L3 rejects a buy target on the loss side despite a positive claimed ratio', () => {
+  const d = decision({ entry_price: 100, stop_loss: 95, take_profit: 88, risk_reward_ratio: 2.4 });
+  assert.equal(level3TrailingStopReady(d, CONFIG).passed, false);
+});
+
+test('L3 enforces profitable direction for a sell target', () => {
+  const d = decision({ action: 'sell', entry_price: 100, stop_loss: 105, take_profit: 112, risk_reward_ratio: 2.4 });
+  assert.equal(level3TrailingStopReady(d, CONFIG).passed, false);
+  assert.equal(level3TrailingStopReady({ ...d, take_profit: 88 }, CONFIG).passed, true);
+});
+
+test('L3 refuses missing or invalid prices instead of accepting an unverifiable reward', () => {
+  for (const field of ['take_profit', 'stop_loss', 'entry_price'] as const) {
+    for (const value of [undefined, null, NaN, Infinity, -Infinity, '100', 0, -1]) {
+      const d = decision({ [field]: value } as unknown as Partial<CoordinatorDecision>);
+      assert.equal(level3TrailingStopReady(d, CONFIG).passed, false, `${field} ${String(value)}`);
+    }
+  }
+});
+
+test('L3 refuses invalid declared ratios or thresholds and an undefined price-based ratio', () => {
+  for (const value of [undefined, null, NaN, Infinity, -Infinity, '1.5', 0, -1]) {
+    assert.equal(level3TrailingStopReady(decision({ risk_reward_ratio: value as number }), CONFIG).passed, false, `ratio ${String(value)}`);
+    const config = { ...CONFIG, min_risk_reward: value } as unknown as ShieldConfig;
+    assert.equal(level3TrailingStopReady(decision(), config).passed, false, `minimum ${String(value)}`);
+  }
+  assert.equal(level3TrailingStopReady(decision({ stop_loss: 100 }), CONFIG).passed, false);
+  assert.equal(level3TrailingStopReady(decision({ entry_price: Number.MIN_VALUE * 2, stop_loss: Number.MIN_VALUE, take_profit: Number.MAX_VALUE }), CONFIG).passed, false);
 });
 
 // --- L4 Circuit Breaker ---
@@ -196,7 +284,7 @@ test('L5 can be disabled by configuration', () => {
 test('L6 caps concurrent positions at the stricter of config and profile', () => {
   const positions: OpenPosition[] = Array.from({ length: 5 }, (_, i) => ({
     id: `p${i}`, symbol: `ALT${i}/USDT`, side: 'buy', entry_price: 10, current_price: 10,
-    quantity: 1, unrealized_pnl: 0, leverage: 1, allocation_pct: 1, opened_at: Date.now(),
+    quantity: 1, quote_amount: 10, stop_loss: 9, fees: 0.01, unrealized_pnl: 0, leverage: 1, allocation_pct: 1, opened_at: Date.now(),
   }));
   const result = level6CheckDiversification(decision(), positions, PROFILE, CONFIG);
   assert.equal(result.passed, false);
@@ -206,7 +294,7 @@ test('L6 caps concurrent positions at the stricter of config and profile', () =>
 test('L6 caps exposure per token at 20 percent', () => {
   const positions: OpenPosition[] = [
     { id: 'p1', symbol: 'BTC/USDT', side: 'buy', entry_price: 100, current_price: 100,
-      quantity: 1, unrealized_pnl: 0, leverage: 1, allocation_pct: 19, opened_at: Date.now() },
+      quantity: 1, quote_amount: 100, stop_loss: 95, fees: 0.1, unrealized_pnl: 0, leverage: 1, allocation_pct: 19, opened_at: Date.now() },
   ];
   const result = level6CheckDiversification(decision({ position_size_pct: 2 }), positions, PROFILE, CONFIG);
   assert.equal(result.passed, false);
@@ -265,8 +353,59 @@ test('a fully valid decision passes every level', () => {
     level5CheckCrashProtection(btc, CONFIG),
     level6CheckDiversification(decision(), [], PROFILE, CONFIG),
     level7CheckUserLimits(decision(), PROFILE, [], CONFIG),
+    level8CheckTotalExposure(decision(), [], CONFIG),
+    level9CheckDrawdown(snapshot()),
   ];
   for (const check of checks) {
     assert.equal(check.passed, true, check.message);
   }
+});
+
+// --- L8 Total Exposure ---
+
+test('L8 passes when no existing exposure and within config cap', () => {
+  const result = level8CheckTotalExposure(decision({ position_size_pct: 10 }), [], CONFIG);
+  assert.equal(result.passed, true, result.message);
+});
+
+test('L8 blocks a new position once total portfolio exposure exceeds the cap', () => {
+  // 5 positions a 19% sur 5 tokens differents = 95% deja ouvert : le trou
+  // que L6 (par-symbole) ne voyait pas.
+  const positions: OpenPosition[] = Array.from({ length: 5 }, (_, i) => ({
+    id: `p${i}`, symbol: `ALT${i}/USDT`, side: 'buy', entry_price: 10, current_price: 10,
+    quantity: 1, unrealized_pnl: 0, leverage: 1, allocation_pct: 19, opened_at: Date.now(),
+  }));
+  const result = level8CheckTotalExposure(decision({ pair: 'NEW/USDT', position_size_pct: 2 }), positions, CONFIG);
+  assert.equal(result.passed, false);
+  assert.match(result.message, /L8 Total Exposure/);
+});
+
+test('L8 ignores hold decisions', () => {
+  const result = level8CheckTotalExposure(decision({ action: 'hold' }), [], { ...CONFIG, max_total_exposure_pct: 0 });
+  assert.equal(result.passed, true);
+});
+
+// --- L9 Drawdown ---
+
+test('L9 blocks once total drawdown reaches the platform limit', () => {
+  const result = level9CheckDrawdown(snapshot({ total_drawdown_pct: 15 }));
+  assert.equal(result.passed, false);
+  assert.match(result.message, /Total drawdown/);
+});
+
+test('L9 blocks once daily drawdown reaches the platform limit', () => {
+  const result = level9CheckDrawdown(snapshot({ daily_drawdown_pct: 3 }));
+  assert.equal(result.passed, false);
+  assert.match(result.message, /Daily drawdown/);
+});
+
+test('L9 blocks once weekly drawdown reaches the platform limit', () => {
+  const result = level9CheckDrawdown(snapshot({ weekly_drawdown_pct: 7 }));
+  assert.equal(result.passed, false);
+  assert.match(result.message, /Weekly drawdown/);
+});
+
+test('L9 passes when equity is at or above its peak', () => {
+  const result = level9CheckDrawdown(snapshot());
+  assert.equal(result.passed, true);
 });

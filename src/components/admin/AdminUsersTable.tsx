@@ -48,7 +48,7 @@ export default function AdminUsersTable({ users, onSearch }: AdminUsersTableProp
       {/* Search */}
       <div className="relative">
         <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/40" />
-        <input
+        <input aria-label="Rechercher par email ou nom..."
           data-testid="admin-users-search"
           type="text"
           placeholder="Rechercher par email ou nom..."

@@ -1,0 +1,371 @@
+{
+  "status": "PASS_RUNTIME_GUARDS",
+  "checked_at": "2026-10-20T17:34:34.389713+00:00",
+  "services": [
+    {
+      "name": "/purama-midas",
+      "health": "healthy",
+      "restart_count": 0,
+      "started_at": "2026-10-20T15:41:28.365516229Z",
+      "restart_policy": "unless-stopped"
+    },
+    {
+      "name": "/purama-midas-watchdog",
+      "health": "healthy",
+      "restart_count": 0,
+      "started_at": "2026-10-20T15:41:34.705185829Z",
+      "restart_policy": "unless-stopped"
+    },
+    {
+      "name": "/purama-midas-live-worker",
+      "health": "healthy",
+      "restart_count": 0,
+      "started_at": "2026-10-20T15:41:34.704111239Z",
+      "restart_policy": "unless-stopped"
+    },
+    {
+      "name": "/purama-midas-analysis-worker",
+      "health": "healthy",
+      "restart_count": 0,
+      "started_at": "2026-10-20T15:41:34.703605694Z",
+      "restart_policy": "unless-stopped"
+    }
+  ],
+  "database": {
+    "halt": true,
+    "personal_halts": [
+      {
+        "provider": "kraken",
+        "emergency_stop": false
+      },
+      {
+        "provider": "metaapi",
+        "emergency_stop": true
+      }
+    ],
+    "consents": [
+      {
+        "status": "pending",
+        "revoked": false,
+        "provider": "kraken",
+        "approved_at": null,
+        "consented_at": "2026-10-17T07:04:21.042544+00:00",
+        "approval_ref_present": false
+      },
+      {
+        "status": "pending",
+        "revoked": false,
+        "provider": "metaapi",
+        "approved_at": null,
+        "consented_at": "2026-10-17T07:04:31.702552+00:00",
+        "approval_ref_present": false
+      }
+    ],
+    "legal_count": 3,
+    "intents": 0,
+    "positions": 0,
+    "rpc": {
+      "definition_matches_candidate": true,
+      "service_role_only": true,
+      "existing_pending_locked_and_compared": true,
+      "invoked": false
+    },
+    "rpc_service_role": true,
+    "rpc_authenticated": false,
+    "rpc_anon": false,
+    "personal_halts_match_predeployment_backup": true
+  },
+  "latest_analysis": [
+    {
+      "pair": "BTC/USDT",
+      "created_at": "2026-10-20T17:26:56.224349+00:00",
+      "action": "hold",
+      "available": true,
+      "model_status": "unavailable_fallback",
+      "completion_verified": false,
+      "local_total_ms": 2317.3463789997622,
+      "agents": [
+        {
+          "name": "technical",
+          "admitted": true,
+          "role": "observation",
+          "reason": null
+        },
+        {
+          "name": "sentiment",
+          "admitted": true,
+          "role": "observation",
+          "reason": null
+        },
+        {
+          "name": "onchain",
+          "admitted": true,
+          "role": "observation",
+          "reason": null
+        },
+        {
+          "name": "pattern",
+          "admitted": true,
+          "role": "observation",
+          "reason": null
+        },
+        {
+          "name": "calendar",
+          "admitted": false,
+          "role": "observation",
+          "reason": "source_unavailable"
+        },
+        {
+          "name": "risk",
+          "admitted": false,
+          "role": "risk_control",
+          "reason": "independent_risk_control"
+        }
+      ]
+    },
+    {
+      "pair": "ETH/USDT",
+      "created_at": "2026-10-20T17:26:57.793519+00:00",
+      "action": "hold",
+      "available": true,
+      "model_status": "unavailable_fallback",
+      "completion_verified": false,
+      "local_total_ms": 1388.4017820004374,
+      "agents": [
+        {
+          "name": "technical",
+          "admitted": true,
+          "role": "observation",
+          "reason": null
+        },
+        {
+          "name": "sentiment",
+          "admitted": true,
+          "role": "observation",
+          "reason": null
+        },
+        {
+          "name": "onchain",
+          "admitted": true,
+          "role": "observation",
+          "reason": null
+        },
+        {
+          "name": "pattern",
+          "admitted": true,
+          "role": "observation",
+          "reason": null
+        },
+        {
+          "name": "calendar",
+          "admitted": false,
+          "role": "observation",
+          "reason": "source_unavailable"
+        },
+        {
+          "name": "risk",
+          "admitted": false,
+          "role": "risk_control",
+          "reason": "independent_risk_control"
+        }
+      ]
+    },
+    {
+      "pair": "SOL/USDT",
+      "created_at": "2026-10-20T17:26:58.904547+00:00",
+      "action": "hold",
+      "available": true,
+      "model_status": "unavailable_fallback",
+      "completion_verified": false,
+      "local_total_ms": 968.9290199996904,
+      "agents": [
+        {
+          "name": "technical",
+          "admitted": true,
+          "role": "observation",
+          "reason": null
+        },
+        {
+          "name": "sentiment",
+          "admitted": true,
+          "role": "observation",
+          "reason": null
+        },
+        {
+          "name": "onchain",
+          "admitted": true,
+          "role": "observation",
+          "reason": null
+        },
+        {
+          "name": "pattern",
+          "admitted": true,
+          "role": "observation",
+          "reason": null
+        },
+        {
+          "name": "calendar",
+          "admitted": false,
+          "role": "observation",
+          "reason": "source_unavailable"
+        },
+        {
+          "name": "risk",
+          "admitted": false,
+          "role": "risk_control",
+          "reason": "independent_risk_control"
+        }
+      ]
+    }
+  ],
+  "logs": [
+    {
+      "name": "purama-midas",
+      "lines_reviewed": 5,
+      "fatal_marker_count": 0,
+      "recent_structured_events": []
+    },
+    {
+      "name": "purama-midas-watchdog",
+      "lines_reviewed": 22,
+      "fatal_marker_count": 0,
+      "recent_structured_events": [
+        {
+          "component": "midas-watchdog",
+          "state": "healthy",
+          "observedAt": "2026-10-20T17:15:22.231Z",
+          "consecutiveFailures": 0,
+          "docker_time": "2026-10-20T17:15:22.232235399Z"
+        },
+        {
+          "component": "midas-watchdog",
+          "state": "healthy",
+          "observedAt": "2026-10-20T17:20:34.147Z",
+          "consecutiveFailures": 0,
+          "docker_time": "2026-10-20T17:20:34.147337510Z"
+        },
+        {
+          "component": "midas-watchdog",
+          "state": "healthy",
+          "observedAt": "2026-10-20T17:25:46.057Z",
+          "consecutiveFailures": 0,
+          "docker_time": "2026-10-20T17:25:46.057427606Z"
+        },
+        {
+          "component": "midas-watchdog",
+          "state": "healthy",
+          "observedAt": "2026-10-20T17:30:57.877Z",
+          "consecutiveFailures": 0,
+          "docker_time": "2026-10-20T17:30:57.878318654Z"
+        }
+      ]
+    },
+    {
+      "name": "purama-midas-live-worker",
+      "lines_reviewed": 100,
+      "fatal_marker_count": 0,
+      "recent_structured_events": [
+        {
+          "component": "midas-live-worker",
+          "observedAt": "2026-10-20T17:33:38.910Z",
+          "ok": true,
+          "status": 200,
+          "liveTradingEnabled": false,
+          "docker_time": "2026-10-20T17:33:38.910424146Z"
+        },
+        {
+          "component": "midas-live-worker",
+          "observedAt": "2026-10-20T17:33:53.953Z",
+          "ok": true,
+          "status": 200,
+          "liveTradingEnabled": false,
+          "docker_time": "2026-10-20T17:33:53.954146631Z"
+        },
+        {
+          "component": "midas-live-worker",
+          "observedAt": "2026-10-20T17:34:08.996Z",
+          "ok": true,
+          "status": 200,
+          "liveTradingEnabled": false,
+          "docker_time": "2026-10-20T17:34:08.996663882Z"
+        },
+        {
+          "component": "midas-live-worker",
+          "observedAt": "2026-10-20T17:34:24.044Z",
+          "ok": true,
+          "status": 200,
+          "liveTradingEnabled": false,
+          "docker_time": "2026-10-20T17:34:24.044577141Z"
+        }
+      ]
+    },
+    {
+      "name": "purama-midas-analysis-worker",
+      "lines_reviewed": 8,
+      "fatal_marker_count": 0,
+      "recent_structured_events": [
+        {
+          "component": "midas-analysis-worker",
+          "state": "degraded",
+          "mode": "education_only",
+          "decisions": 3,
+          "availableMarkets": 3,
+          "fullObservationCoverage": false,
+          "modelReturnedMarkets": 0,
+          "inferenceVerified": false,
+          "errors": 0,
+          "marketsAnalyzed": 3,
+          "observedAt": "2026-10-20T16:41:49.638Z",
+          "docker_time": "2026-10-20T16:41:49.639020432Z"
+        },
+        {
+          "component": "midas-analysis-worker",
+          "state": "degraded",
+          "mode": "education_only",
+          "decisions": 3,
+          "availableMarkets": 3,
+          "fullObservationCoverage": false,
+          "modelReturnedMarkets": 0,
+          "inferenceVerified": false,
+          "errors": 0,
+          "marketsAnalyzed": 3,
+          "observedAt": "2026-10-20T16:56:51.710Z",
+          "docker_time": "2026-10-20T16:56:51.711635993Z"
+        },
+        {
+          "component": "midas-analysis-worker",
+          "state": "degraded",
+          "mode": "education_only",
+          "decisions": 3,
+          "availableMarkets": 3,
+          "fullObservationCoverage": false,
+          "modelReturnedMarkets": 0,
+          "inferenceVerified": false,
+          "errors": 0,
+          "marketsAnalyzed": 3,
+          "observedAt": "2026-10-20T17:11:53.529Z",
+          "docker_time": "2026-10-20T17:11:53.530675939Z"
+        },
+        {
+          "component": "midas-analysis-worker",
+          "state": "degraded",
+          "mode": "education_only",
+          "decisions": 3,
+          "availableMarkets": 3,
+          "fullObservationCoverage": false,
+          "modelReturnedMarkets": 0,
+          "inferenceVerified": false,
+          "errors": 0,
+          "marketsAnalyzed": 3,
+          "observedAt": "2026-10-20T17:26:58.909Z",
+          "docker_time": "2026-10-20T17:26:58.910019421Z"
+        }
+      ]
+    }
+  ],
+  "free_bytes": 7242371072,
+  "demo_configuration_present": false,
+  "metaapi_trading_permission_flag": "UNSET",
+  "mutations": 0,
+  "financial_orders": 0
+}

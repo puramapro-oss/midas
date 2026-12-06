@@ -1,0 +1,196 @@
+{
+  "processes": [
+    {
+      "id": "proc_215_get",
+      "summary": "GET → ProviderReadError",
+      "priority": 0.115,
+      "symbol_count": 2,
+      "process_type": "intra_community",
+      "step_count": 4
+    },
+    {
+      "id": "proc_164_get",
+      "summary": "GET → AssertFinite",
+      "priority": 0.101,
+      "symbol_count": 1,
+      "process_type": "intra_community",
+      "step_count": 3
+    },
+    {
+      "id": "proc_228_get",
+      "summary": "GET → From",
+      "priority": 0.101,
+      "symbol_count": 1,
+      "process_type": "cross_community",
+      "step_count": 4
+    }
+  ],
+  "process_symbols": [
+    {
+      "id": "Function:src/lib/data/coinmarketcal.ts:getUpcomingEvents",
+      "name": "getUpcomingEvents",
+      "filePath": "src/lib/data/coinmarketcal.ts",
+      "startLine": 21,
+      "endLine": 23,
+      "module": "Data",
+      "process_id": "proc_215_get",
+      "step_index": 2
+    },
+    {
+      "id": "Function:src/app/api/cron/events-sync/route.ts:GET",
+      "name": "GET",
+      "filePath": "src/app/api/cron/events-sync/route.ts",
+      "startLine": 13,
+      "endLine": 63,
+      "module": "Data",
+      "process_id": "proc_215_get",
+      "step_index": 1
+    }
+  ],
+  "definitions": [
+    {
+      "id": "Function:audits/midas-t6-20261012/consumer-audit-c6d1764/probe.mjs:calendar",
+      "name": "calendar",
+      "filePath": "audits/midas-t6-20261012/consumer-audit-c6d1764/probe.mjs",
+      "startLine": 51,
+      "endLine": 51,
+      "module": "Consumer-audit-c6d1764"
+    },
+    {
+      "id": "Function:audits/midas-t6-20261012/consumer-audit-c6d1764/probe.mjs:getUpcomingEvents",
+      "name": "getUpcomingEvents",
+      "filePath": "audits/midas-t6-20261012/consumer-audit-c6d1764/probe.mjs",
+      "startLine": 235,
+      "endLine": 235
+    },
+    {
+      "id": "File:audits/midas-t6-20261012/consumer-audit-c6d1764/probe.mjs",
+      "name": "probe.mjs",
+      "filePath": "audits/midas-t6-20261012/consumer-audit-c6d1764/probe.mjs"
+    },
+    {
+      "id": "Property:src/lib/agents/calendar-agent.ts:CalendarData.source",
+      "name": "source",
+      "filePath": "src/lib/agents/calendar-agent.ts",
+      "startLine": 29,
+      "endLine": 29
+    },
+    {
+      "id": "Function:src/lib/agents/calendar-agent.ts:analyzeCalendar",
+      "name": "analyzeCalendar",
+      "filePath": "src/lib/agents/calendar-agent.ts",
+      "startLine": 50,
+      "endLine": 172,
+      "module": "Agents"
+    },
+    {
+      "id": "File:src/lib/agents/calendar-agent.ts",
+      "name": "calendar-agent.ts",
+      "filePath": "src/lib/agents/calendar-agent.ts"
+    },
+    {
+      "id": "Function:src/lib/agents/calendar-agent.test.ts:fn@71:83.getUpcomingEvents@76:6",
+      "name": "getUpcomingEvents",
+      "filePath": "src/lib/agents/calendar-agent.test.ts",
+      "startLine": 77,
+      "endLine": 91
+    },
+    {
+      "id": "Function:src/lib/agents/calendar-agent.test.ts:fn@103:68.getUpcomingEvents@108:6",
+      "name": "getUpcomingEvents",
+      "filePath": "src/lib/agents/calendar-agent.test.ts",
+      "startLine": 109,
+      "endLine": 123
+    },
+    {
+      "id": "File:src/lib/agents/calendar-agent.test.ts",
+      "name": "calendar-agent.test.ts",
+      "filePath": "src/lib/agents/calendar-agent.test.ts"
+    },
+    {
+      "id": "Function:src/lib/ai/chat-context.test.ts:getUpcomingEvents",
+      "name": "getUpcomingEvents",
+      "filePath": "src/lib/ai/chat-context.test.ts",
+      "startLine": 20,
+      "endLine": 23
+    },
+    {
+      "id": "File:src/lib/ai/chat-context.test.ts",
+      "name": "chat-context.test.ts",
+      "filePath": "src/lib/ai/chat-context.test.ts"
+    },
+    {
+      "id": "Property:src/lib/data/coinmarketcal.ts:CryptoEvent.source",
+      "name": "source",
+      "filePath": "src/lib/data/coinmarketcal.ts",
+      "startLine": 12,
+      "endLine": 12
+    },
+    {
+      "id": "File:src/lib/data/coinmarketcal.ts",
+      "name": "coinmarketcal.ts",
+      "filePath": "src/lib/data/coinmarketcal.ts"
+    },
+    {
+      "id": "Property:src/lib/data/api-manager.ts:API_QUOTAS.coinmarketcal",
+      "name": "coinmarketcal",
+      "filePath": "src/lib/data/api-manager.ts",
+      "startLine": 19,
+      "endLine": 19
+    },
+    {
+      "id": "Property:src/lib/data/api-manager.ts:FALLBACK_MAP.coinmarketcal",
+      "name": "coinmarketcal",
+      "filePath": "src/lib/data/api-manager.ts",
+      "startLine": 37,
+      "endLine": 37
+    },
+    {
+      "id": "Function:src/lib/data/api-manager.ts:fetchWithFallback",
+      "name": "fetchWithFallback",
+      "filePath": "src/lib/data/api-manager.ts",
+      "startLine": 213,
+      "endLine": 226,
+      "module": "Data"
+    },
+    {
+      "id": "Function:src/lib/ai/chat-context.ts:getMarketSnapshot",
+      "name": "getMarketSnapshot",
+      "filePath": "src/lib/ai/chat-context.ts",
+      "startLine": 8,
+      "endLine": 32,
+      "module": "Data"
+    },
+    {
+      "id": "File:src/lib/ai/chat-context.ts",
+      "name": "chat-context.ts",
+      "filePath": "src/lib/ai/chat-context.ts"
+    },
+    {
+      "id": "File:src/app/api/cron/events-sync/route.ts",
+      "name": "route.ts",
+      "filePath": "src/app/api/cron/events-sync/route.ts"
+    },
+    {
+      "id": "Property:src/lib/ai/dynamic-weighting.ts:AgentWeights.calendar",
+      "name": "calendar",
+      "filePath": "src/lib/ai/dynamic-weighting.ts",
+      "startLine": 15,
+      "endLine": 15
+    }
+  ],
+  "timing": {
+    "vector": 3,
+    "bm25": 154.6,
+    "merge": 0.1,
+    "symbol_lookup": 15.4,
+    "ranking": 0.1,
+    "formatting": 0.1,
+    "wall": 171.1
+  },
+  "staleness": {
+    "status": "behind",
+    "commitsBehind": 5,
+    "hint": "⚠️ Index is 5 commits behind HEAD. Run analyze tool to update."
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "checked_at": "2026-10-20T18:22:05.031984+00:00",
+  "repos": [
+    {
+      "owner": "FINAL16_T03",
+      "path": "/Users/matissdornier/purama-worktrees/claude7-karta-integration-20261005",
+      "head": "3941b7ef984d7f016034df68ade46d1e8130c6b2",
+      "uncommitted_paths": 0
+    },
+    {
+      "owner": "FINAL16_T04",
+      "path": "/Users/matissdornier/purama-worktrees/final16-t04-smarana",
+      "head": "3e495cdc112e1e22b7867add74dba2bd94e41ea0",
+      "uncommitted_paths": 0
+    },
+    {
+      "owner": "IAO_CANONICAL",
+      "path": "/Users/matissdornier/purama/purama-ai",
+      "head": "108291708a3d6858d26519704eb793d29b67cee6",
+      "uncommitted_paths": 17
+    },
+    {
+      "owner": "SMARANA_CANONICAL",
+      "path": "/Users/matissdornier/purama/packages/smarana",
+      "head": "ee62f1b67c54aa1e72a1ded618b42c4423ffddec",
+      "uncommitted_paths": 7
+    }
+  ],
+  "consumed_archive_sha256": "7753de5ffba994ee028a4a077c8c42950b041774a10dd9726e58d2ec63c1cfec",
+  "owner_edits": false
+}

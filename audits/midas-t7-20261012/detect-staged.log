@@ -1,0 +1,36 @@
+
+  GitNexus Detect Changes (1.6.12)
+Changes: 97 files, 166 symbols
+Affected processes: 19
+Risk level: critical
+
+Changed symbols:
+  Section T7 — reprise du 2026-10-12 → BATON.md
+  Section Handoff M4 historique conservé (déjà intégré dans la base T7) → BATON.md
+  Section T7 — préparation UI et preuves de défauts → audits/midas-t7-20261012/PREPARATION.md
+  Section Statut et portée → audits/midas-t7-20261012/PREPARATION.md
+  Section Inventaire des parcours → audits/midas-t7-20261012/PREPARATION.md
+  Section Reproductions exécutées → audits/midas-t7-20261012/PREPARATION.md
+  Section Contrats et décisions à conserver → audits/midas-t7-20261012/PREPARATION.md
+  Section Matrice de recette préparée, NON EXÉCUTÉE → audits/midas-t7-20261012/PREPARATION.md
+  Section Dépendance de reprise → audits/midas-t7-20261012/PREPARATION.md
+  Const root → audits/midas-t7-20261012/reproduce-baseline.mjs
+  Function read → audits/midas-t7-20261012/reproduce-baseline.mjs
+  Const page → audits/midas-t7-20261012/reproduce-baseline.mjs
+  Const form → audits/midas-t7-20261012/reproduce-baseline.mjs
+  Const calculator → audits/midas-t7-20261012/reproduce-baseline.mjs
+  Const files → audits/midas-t7-20261012/reproduce-baseline.mjs
+... and 151 more
+
+Affected execution flows:
+  • BacktestingPage → HandleSelect (3 steps) — changed: BacktestingPage, handleSelect, Select
+  • SettingsPage → HandleChange (3 steps) — changed: SettingsPage
+  • DashboardShell → SyncPendingLegalAcceptance (4 steps) — changed: DashboardShell
+  • DashboardShell → SignOut (4 steps) — changed: DashboardShell
+  • PaperOpenForm → HandleSelect (3 steps) — changed: PaperOpenForm, handleSelect, Select
+  • BacktestingPage → SyncPendingLegalAcceptance (4 steps) — changed: BacktestingPage
+  • BacktestingPage → SignOut (4 steps) — changed: BacktestingPage
+  • BotCreator → HandleSelect (3 steps) — changed: handleSelect, Select
+  • SettingsPage → SyncPendingLegalAcceptance (4 steps) — changed: SettingsPage
+  • SettingsPage → SignOut (4 steps) — changed: SettingsPage
+... and 9 more

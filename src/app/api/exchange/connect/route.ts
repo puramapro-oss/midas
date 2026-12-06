@@ -1,13 +1,13 @@
 import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
-import { createServerClient } from '@supabase/ssr';
+import { createReadOnlyServerClient as createServerClient } from '@/lib/supabase/request-client';
 import { z } from 'zod';
 import { encrypt } from '@/lib/exchange/encryption';
 import { PLAN_LIMITS } from '@/lib/utils/constants';
 import type { MidasPlan } from '@/types/stripe';
 
 const bodySchema = z.object({
-  exchange: z.enum(['binance', 'bybit', 'okx', 'bitget', 'kucoin', 'gate', 'mexc', 'htx', 'coinbase', 'kraken']),
+  exchange: z.literal('kraken'),
   apiKey: z.string().min(10).max(500),
   apiSecret: z.string().min(10).max(500),
   label: z.string().min(1).max(50).optional(),
@@ -44,6 +44,9 @@ export async function POST(request: Request) {
     }
 
     const { exchange, apiKey, apiSecret, label, isTestnet } = parsed.data;
+    if (isTestnet) {
+      return NextResponse.json({ error: 'Sandbox indisponible', verification: 'unavailable' }, { status: 422 });
+    }
 
     // Fetch profile to check exchange limits
     const { data: profile } = await supabase
@@ -61,11 +64,13 @@ export async function POST(request: Request) {
       const plan = (profile.plan as MidasPlan) ?? 'free';
       const maxExchanges = PLAN_LIMITS[plan]?.limits.max_exchanges ?? 1;
 
-      const { count: currentCount } = await supabase
+      const { count: currentCount, error: countError } = await supabase
         .from('exchange_connections')
         .select('id', { count: 'exact', head: true })
         .eq('user_id', user.id)
         .eq('is_active', true);
+
+      if (countError || currentCount === null) return NextResponse.json({ error: 'Limite inconnue', verification: 'unknown' }, { status: 503 });
 
       if ((currentCount ?? 0) >= maxExchanges) {
         return NextResponse.json(
@@ -92,8 +97,8 @@ export async function POST(request: Request) {
           api_secret_encrypted: encryptedSecret.encrypted,
           api_secret_iv: encryptedSecret.iv,
           is_testnet: isTestnet,
-          is_active: true,
-          permissions: ['read', 'spot_trade'],
+          is_active: false,
+          permissions: [],
           error_message: null,
           last_sync_at: null,
           updated_at: new Date().toISOString(),
@@ -105,35 +110,12 @@ export async function POST(request: Request) {
       .select('id, exchange, label, is_testnet, is_active, permissions')
       .single();
 
-    if (connError) {
-      // If upsert with onConflict fails, try insert directly
-      const { data: insertedConn, error: insertError } = await supabase
-        .from('exchange_connections')
-        .insert({
-          user_id: user.id,
-          exchange,
-          label: label ?? `${exchange} ${isTestnet ? '(testnet)' : ''}`.trim(),
-          api_key_encrypted: encryptedKey.encrypted,
-          api_key_iv: encryptedKey.iv,
-          api_secret_encrypted: encryptedSecret.encrypted,
-          api_secret_iv: encryptedSecret.iv,
-          is_testnet: isTestnet,
-          is_active: true,
-          permissions: ['read', 'spot_trade'],
-        })
-        .select('id, exchange, label, is_testnet, is_active, permissions')
-        .single();
-
-      if (insertError) {
-        return NextResponse.json({ error: 'Erreur connexion exchange', details: insertError.message }, { status: 500 });
-      }
-
-      return NextResponse.json({ success: true, connection: insertedConn }, { status: 201 });
+    if (connError || !connection) {
+      // Unknown write outcome: no second insertion or provider activation.
+      return NextResponse.json({ error: 'Enregistrement non confirmé', verification: 'unknown' }, { status: 503 });
     }
-
-    return NextResponse.json({ success: true, connection });
-  } catch (error) {
-    const message = error instanceof Error ? error.message : 'Erreur interne';
-    return NextResponse.json({ error: message }, { status: 500 });
+    return NextResponse.json({ success: true, connection, verification: 'unverified', tradingPermission: 'unknown' });
+  } catch {
+    return NextResponse.json({ error: 'Erreur interne', verification: 'unknown' }, { status: 500 });
   }
 }

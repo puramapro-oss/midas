@@ -1,0 +1,9 @@
+{
+  "error": "Target 'assertRecord' not found",
+  "target": {
+    "name": "assertRecord"
+  },
+  "direction": "upstream",
+  "impactedCount": null,
+  "risk": "UNKNOWN"
+}

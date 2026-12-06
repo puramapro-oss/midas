@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
-import { createServerClient } from '@supabase/ssr';
+import { createReadOnlyServerClient as createServerClient } from '@/lib/supabase/request-client';
 import { createClient } from '@supabase/supabase-js';
 
-const SUPER_ADMIN_EMAIL = 'matiss.frasne@gmail.com';
+import { SUPER_ADMIN_EMAIL } from '@/types/database';
 
 async function getAuthUser() {
   const cookieStore = await cookies();

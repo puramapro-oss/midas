@@ -1,0 +1,35 @@
+{
+  "checks": [
+    {
+      "path": "audits/midas-t8-20261012/disposable-postgres.py",
+      "check": "Python AST parse",
+      "status": 0
+    },
+    {
+      "path": "audits/midas-t8-20261012/integrated-validation.py",
+      "check": "Python AST parse",
+      "status": 0
+    },
+    {
+      "path": "audits/midas-t8-20261012/browser-acceptance.mjs",
+      "check": "Node24 --check",
+      "status": 0
+    },
+    {
+      "path": "audits/midas-t8-20261012/browser-followup.mjs",
+      "check": "Node24 --check",
+      "status": 0
+    },
+    {
+      "path": "audits/midas-t8-20261012/network-recovery.mjs",
+      "check": "Node24 --check",
+      "status": 0
+    },
+    {
+      "path": "audits/midas-t8-20261012/webkit-keyboard-control.mjs",
+      "check": "Node24 --check",
+      "status": 0
+    }
+  ],
+  "privateTlsMaterialPersisted": false
+}

@@ -1,0 +1,50 @@
+{
+  "timestamp": "2026-10-26T21:06:15.400531+00:00",
+  "services": [
+    {
+      "name": "purama-midas",
+      "image": "sha256:b9c754fb5c5fbe1ca6217967f33a5285f69512d48c9704be60a208a216165ab3",
+      "state": "running",
+      "health": "healthy",
+      "restarts": 0,
+      "protectionsMatch": true
+    },
+    {
+      "name": "purama-midas-watchdog",
+      "image": "sha256:b9c754fb5c5fbe1ca6217967f33a5285f69512d48c9704be60a208a216165ab3",
+      "state": "running",
+      "health": "healthy",
+      "restarts": 0,
+      "protectionsMatch": true
+    },
+    {
+      "name": "purama-midas-live-worker",
+      "image": "sha256:b9c754fb5c5fbe1ca6217967f33a5285f69512d48c9704be60a208a216165ab3",
+      "state": "running",
+      "health": "healthy",
+      "restarts": 0,
+      "protectionsMatch": true
+    },
+    {
+      "name": "purama-midas-analysis-worker",
+      "image": "sha256:b9c754fb5c5fbe1ca6217967f33a5285f69512d48c9704be60a208a216165ab3",
+      "state": "running",
+      "health": "healthy",
+      "restarts": 0,
+      "protectionsMatch": true
+    }
+  ],
+  "database": {
+    "globalHalt": true,
+    "metaapiRiskRows": 2,
+    "metaapiPersonalStopsActive": true,
+    "demoTablesPresent": 0
+  },
+  "rollbackPresent": true,
+  "rollbackImage": "sha256:c187ea3ddb3cfcbd5ff6393bf9d06b94cf207c339ab0a494d0d6f69049f0407f",
+  "disk": "Filesystem        1B-blocks         Used    Available Use% Mounted on\n/dev/sda1      206900281344 198162558976   8720945152  96% /\n/dev/sdb       527295578112  33635540992 493643259904   7% /srv/purama-data",
+  "https": "200",
+  "healthApi": "404",
+  "productionWrites": 0,
+  "brokerOrders": 0
+}

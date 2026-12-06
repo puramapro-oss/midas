@@ -1,0 +1,51 @@
+{
+  "recordedAt": "2026-10-20T17:57:04.351831+00:00",
+  "scope": "pure order discovery planning and injected observation validation; not connected to durable adoption or provider reads",
+  "result": {
+    "tests": 85,
+    "passed": 85,
+    "failed": 0,
+    "lintExit": 0,
+    "targetedTypecheckExit": 0
+  },
+  "networkCalls": 0,
+  "providerOrders": 0,
+  "existingSourceSymbolsChanged": 0,
+  "artifacts": [
+    {
+      "path": "src/lib/live-execution/order-discovery.ts",
+      "sha256": "e241862c28813044339dd24b3fda4486ea2d7684b5230ab0f298b145e11daf5b",
+      "bytes": 11249
+    },
+    {
+      "path": "src/lib/live-execution/order-discovery.test.tsx",
+      "sha256": "ff7f820e056729c4cfef32c27ef861eae3f2db43eb337a22f7208075a3a42446",
+      "bytes": 12320
+    },
+    {
+      "path": "audits/midas-t1-global-finalization-20261020/execution/discovery/README.md",
+      "sha256": "74f3cf6516489c0dda166c2e625a15e0daa72f1b4c61c667b9ce004135bfce81",
+      "bytes": 5918
+    },
+    {
+      "path": "audits/midas-t1-global-finalization-20261020/execution/discovery/tests.log",
+      "sha256": "5ba32f2d87c50817ee058a247ec491aece229ef679444f7228aca389a56da03e",
+      "bytes": 635
+    },
+    {
+      "path": "audits/midas-t1-global-finalization-20261020/execution/discovery/tests-initial.log",
+      "sha256": "59212e6311017b1d623d8467631941ec75902f9cafd31c35b71b0f40ca5f102b",
+      "bytes": 23227
+    },
+    {
+      "path": "audits/midas-t1-global-finalization-20261020/execution/discovery/lint.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "audits/midas-t1-global-finalization-20261020/execution/discovery/typecheck.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  ]
+}

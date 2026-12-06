@@ -1,0 +1,186 @@
+{"label":"paper","status":0,"signal":null,"sourceDigest":"a597cada677085f6c7e17af5e8cabb0274a09ec264af8cc326971537d64ab803","evidence":"2026-10-12T23-43-12-600Z-paper"}
+simulation.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/package.json.
+# Subtest: actual simulation uses paper capital and works without an exchange account
+ok 42 - actual simulation uses paper capital and works without an exchange account
+  ---
+  duration_ms: 1.733959
+  type: 'test'
+  ...
+# Subtest: an oversized quote override cannot bypass the original percentage risk check
+ok 43 - an oversized quote override cannot bypass the original percentage risk check
+  ---
+  duration_ms: 0.199833
+  type: 'test'
+  ...
+# Subtest: stale crash data blocks the actual pre-execution path
+ok 44 - stale crash data blocks the actual pre-execution path
+  ---
+  duration_ms: 0.120791
+  type: 'test'
+  ...
+# Subtest: a database failure cannot masquerade as an empty safe account
+ok 45 - a database failure cannot masquerade as an empty safe account
+  ---
+  duration_ms: 0.143917
+  type: 'test'
+  ...
+# Subtest: invalid numeric decisions are rejected before any database reads
+ok 46 - invalid numeric decisions are rejected before any database reads
+  ---
+  duration_ms: 0.0635
+  type: 'test'
+  ...
+# Subtest: recorded fees count toward paper loss limits
+ok 47 - recorded fees count toward paper loss limits
+  ---
+  duration_ms: 0.195708
+  type: 'test'
+  ...
+# Subtest: invalid paper history is rejected instead of being treated as zero profit
+ok 48 - invalid paper history is rejected instead of being treated as zero profit
+  ---
+  duration_ms: 0.316
+  type: 'test'
+  ...
+1..48
+# tests 48
+# suites 0
+# pass 48
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1140.41575
+
+
+{"label":"niyama","status":0,"signal":null,"sourceDigest":"a597cada677085f6c7e17af5e8cabb0274a09ec264af8cc326971537d64ab803","evidence":"2026-10-12T23-43-13-914Z-niyama"}
+NIYAMA MIDAS D1=C D2=A: PASS
+
+
+{"label":"historical","status":0,"signal":null,"sourceDigest":"a597cada677085f6c7e17af5e8cabb0274a09ec264af8cc326971537d64ab803","evidence":"2026-10-12T23-43-14-070Z-historical"}
+ R3: body timeout stays unknown and becomes 504
+  ---
+  duration_ms: 36.492292
+  type: 'test'
+  ...
+# Subtest: R3: upstream 401 is unavailable without body details or fallback
+ok 4 - R3: upstream 401 is unavailable without body details or fallback
+  ---
+  duration_ms: 12.667542
+  type: 'test'
+  ...
+# Subtest: R3: upstream 403 is unavailable without body details or fallback
+ok 5 - R3: upstream 403 is unavailable without body details or fallback
+  ---
+  duration_ms: 9.143583
+  type: 'test'
+  ...
+# Subtest: R3: upstream 500 is unavailable without body details or fallback
+ok 6 - R3: upstream 500 is unavailable without body details or fallback
+  ---
+  duration_ms: 11.705375
+  type: 'test'
+  ...
+# Subtest: R3: upstream 503 is unavailable without body details or fallback
+ok 7 - R3: upstream 503 is unavailable without body details or fallback
+  ---
+  duration_ms: 7.595917
+  type: 'test'
+  ...
+# Subtest: R3: malformed JSON and network failure cannot become a price or a timeout
+ok 8 - R3: malformed JSON and network failure cannot become a price or a timeout
+  ---
+  duration_ms: 15.157834
+  type: 'test'
+  ...
+# Subtest: R3: Retry-After is preserved and suppresses immediate retries
+ok 9 - R3: Retry-After is preserved and suppresses immediate retries
+  ---
+  duration_ms: 5.834792
+  type: 'test'
+  ...
+# Subtest: R3: pre-cancelled request makes no IO and returns 499, not 504
+ok 10 - R3: pre-cancelled request makes no IO and returns 499, not 504
+  ---
+  duration_ms: 6.2935
+  type: 'test'
+  ...
+# Subtest: R3: complete fresh observations alone succeed with no-store
+ok 11 - R3: complete fresh observations alone succeed with no-store
+  ---
+  duration_ms: 9.248417
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 327.273791
+
+
+{"label":"serviceWorker","status":0,"signal":null,"sourceDigest":"a597cada677085f6c7e17af5e8cabb0274a09ec264af8cc326971537d64ab803","evidence":"2026-10-12T23-43-14-573Z-serviceWorker"}
+TAP version 13
+# Subtest: account A data is never cached or returned to B after logout/offline
+ok 1 - account A data is never cached or returned to B after logout/offline
+  ---
+  duration_ms: 11.805209
+  type: 'test'
+  ...
+# Subtest: activation purges every legacy MIDAS cache including private data and leaves other apps intact
+ok 2 - activation purges every legacy MIDAS cache including private data and leaves other apps intact
+  ---
+  duration_ms: 1.312458
+  type: 'test'
+  ...
+# Subtest: only known same-origin public assets use Cache Storage
+ok 3 - only known same-origin public assets use Cache Storage
+  ---
+  duration_ms: 1.535833
+  type: 'test'
+  ...
+# Subtest: static responses marked private or no-store are not cached
+ok 4 - static responses marked private or no-store are not cached
+  ---
+  duration_ms: 1.151083
+  type: 'test'
+  ...
+# Subtest: offline navigation uses only the public shell; mutation requests are not intercepted
+ok 5 - offline navigation uses only the public shell; mutation requests are not intercepted
+  ---
+  duration_ms: 0.583959
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 54.22325
+
+
+✔ Auth opt-in opens only the reserved same-origin TLS endpoint (1.672417ms)
+(node:90827) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/src/lib/trading/recorded-performance.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ fixture reuses T4 with 122 unique paper rows and separate Auth-owned identities (2.3255ms)
+✔ A: independent arithmetic oracle matches actual product summary without double fees (6.926417ms)
+✔ B: independent arithmetic oracle matches actual product summary without double fees (0.144375ms)
+✔ invalid, identical or case-variant owners are refused; no SQL value interpolation (0.188ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 86.093959

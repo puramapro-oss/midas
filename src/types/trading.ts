@@ -277,6 +277,7 @@ export interface ShieldConfig {
   max_position_size_pct: number;
   max_leverage: number;
   max_concurrent_positions: number;
+  max_total_exposure_pct: number;
   max_correlation: number;
   min_risk_reward: number;
   min_confidence: number;

@@ -1,0 +1,15 @@
+src/app/api/stripe/checkout/route.ts exit=0
+
+src/lib/stripe/checkout-idempotency.ts exit=0
+
+src/app/subscribe/SubscribeClient.tsx exit=0
+
+src/components/landing/Pricing.tsx exit=0
+
+src/components/shared/UpgradePrompt.tsx exit=0
+
+src/app/api/stripe/checkout/availability.test.tsx exit=0
+
+src/lib/stripe/checkout-idempotency.test.ts exit=0
+
+isolated harness exit=0

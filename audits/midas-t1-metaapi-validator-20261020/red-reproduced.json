@@ -1,0 +1,36 @@
+{
+  "synthetic_only": true,
+  "provider_calls": 0,
+  "cases": [
+    {
+      "fixture": "valid",
+      "stage": "PASS",
+      "rotation": "PASS"
+    },
+    {
+      "fixture": "wildcard_trade",
+      "stage": "ACCOUNT_SCOPED_READER_WRITER_AND_MARGIN_TRADE_REQUIRED",
+      "rotation": "TOKEN_REST_PERMISSIONS"
+    },
+    {
+      "fixture": "wildcard_groups",
+      "stage": "ACCOUNT_SCOPED_READER_WRITER_AND_MARGIN_TRADE_REQUIRED",
+      "rotation": "TOKEN_REST_PERMISSIONS"
+    },
+    {
+      "fixture": "missing_writer",
+      "stage": "ACCOUNT_SCOPED_READER_WRITER_AND_MARGIN_TRADE_REQUIRED",
+      "rotation": "TOKEN_REST_PERMISSIONS"
+    },
+    {
+      "fixture": "missing_margin",
+      "stage": "ACCOUNT_SCOPED_READER_WRITER_AND_MARGIN_TRADE_REQUIRED",
+      "rotation": "TOKEN_REST_PERMISSIONS"
+    },
+    {
+      "fixture": "wrong_account",
+      "stage": "ACCOUNT_SCOPED_READER_WRITER_AND_MARGIN_TRADE_REQUIRED",
+      "rotation": "TOKEN_SCOPE"
+    }
+  ]
+}

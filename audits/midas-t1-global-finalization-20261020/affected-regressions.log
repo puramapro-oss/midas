@@ -1,0 +1,134 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.11 /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012
+
+ ❯ src/lib/live-execution/metaapi-receipts.test.tsx (15 tests | 7 failed) 8ms
+     × computes the explicit volume difference for ORDER_STATE_PARTIAL 2ms
+     × computes the explicit volume difference for ORDER_STATE_CANCELED 0ms
+     × rereads after a cancellation timeout rather than losing a concurrent fill 2ms
+     × preserves partial execution for TRADE_RETCODE_DONE_PARTIAL 0ms
+     × preserves partial execution for ORDER_STATE_PARTIAL 0ms
+     × rereads an acknowledged cancellation and retains its cumulative partial fill 0ms
+     × does not claim cancellation when the order filled during the race 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/live-execution/metaapi-receipts.test.tsx > MetaApi order lifecycle receipts > computes the explicit volume difference for ORDER_STATE_PARTIAL
+ FAIL  src/lib/live-execution/metaapi-receipts.test.tsx > MetaApi order lifecycle receipts > computes the explicit volume difference for ORDER_STATE_CANCELED
+AssertionError: expected undefined to be close to 0.004, received difference is NaN, but expected 0.005
+ ❯ src/lib/live-execution/metaapi-receipts.test.tsx:17:62
+     15|       id: 'order-42', state, volume: 0.01, currentVolume: 0.006, openP…
+     16|     }) });
+     17|     expect((await adapter.reconcile(record)).filledQuantity).toBeClose…
+       |                                                              ^
+     18|   });
+     19|   it.each([-1, 0.02, NaN])('never derives a fill from invalid remainin…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  src/lib/live-execution/metaapi-receipts.test.tsx > MetaApi order lifecycle receipts > rereads after a cancellation timeout rather than losing a concurrent fill
+AssertionError: expected { providerOrderId: 'order-42', …(7) } to match object { status: 'filled', …(1) }
+(6 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "filledQuantity": 0.01,
+-   "status": "filled",
++   "filledQuantity": undefined,
++   "status": "unknown",
+  }
+
+ ❯ src/lib/live-execution/metaapi-receipts.test.tsx:29:42
+     27|       readOrder: vi.fn().mockResolvedValue({ id: 'order-42', state: 'O…
+     28|         volume: 0.01, currentVolume: 0, openPrice: 1.12 }) });
+     29|     expect(await adapter.cancel(record)).toMatchObject({ status: 'fill…
+       |                                          ^
+     30|   });
+     31|   it.each(['TRADE_RETCODE_DONE_PARTIAL', 'ORDER_STATE_PARTIAL'])('pres…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  src/lib/live-execution/metaapi-receipts.test.tsx > MetaApi order lifecycle receipts > preserves partial execution for TRADE_RETCODE_DONE_PARTIAL
+ FAIL  src/lib/live-execution/metaapi-receipts.test.tsx > MetaApi order lifecycle receipts > preserves partial execution for ORDER_STATE_PARTIAL
+AssertionError: expected { providerOrderId: 'order-42', …(7) } to match object { status: 'partially_filled', …(1) }
+(6 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "filledQuantity": 0.004,
+-   "status": "partially_filled",
++   "filledQuantity": undefined,
++   "status": "unknown",
+  }
+
+ ❯ src/lib/live-execution/metaapi-receipts.test.tsx:35:45
+     33|       id: 'order-42', state: code, filledVolume: 0.004, openPrice: 1.1…
+     34|     }) });
+     35|     expect(await adapter.reconcile(record)).toMatchObject({ status: 'p…
+       |                                             ^
+     36|   });
+     37|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  src/lib/live-execution/metaapi-receipts.test.tsx > MetaApi order lifecycle receipts > rereads an acknowledged cancellation and retains its cumulative partial fill
+AssertionError: expected { providerOrderId: 'order-42', …(7) } to match object { status: 'canceled', …(2) }
+(5 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "fees": 0.1,
+-   "filledQuantity": 0.004,
+-   "status": "canceled",
++   "filledQuantity": undefined,
++   "status": "unknown",
+  }
+
+ ❯ src/lib/live-execution/metaapi-receipts.test.tsx:58:42
+     56|       filledVolume: 0.004, openPrice: 1.12, commission: -0.1 });
+     57|     const adapter = new MetaApiExecutionAdapter({ trade, readOrder });
+     58|     expect(await adapter.cancel(record)).toMatchObject({ status: 'canc…
+       |                                          ^
+     59|     expect(readOrder).toHaveBeenCalledWith('order-42');
+     60|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  src/lib/live-execution/metaapi-receipts.test.tsx > MetaApi order lifecycle receipts > does not claim cancellation when the order filled during the race
+AssertionError: expected { providerOrderId: 'order-42', …(7) } to match object { status: 'filled', …(1) }
+(6 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "filledQuantity": 0.01,
+-   "status": "filled",
++   "filledQuantity": undefined,
++   "status": "unknown",
+  }
+
+ ❯ src/lib/live-execution/metaapi-receipts.test.tsx:68:42
+     66|         filledVolume: 0.01, openPrice: 1.12, commission: -0.2 }),
+     67|     });
+     68|     expect(await adapter.cancel(record)).toMatchObject({ status: 'fill…
+       |                                          ^
+     69|   });
+     70|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+
+ Test Files  1 failed | 6 passed (7)
+      Tests  7 failed | 99 passed (106)
+   Start at  19:30:41
+   Duration  914ms (transform 340ms, setup 0ms, import 452ms, tests 90ms, environment 4.55s)
+

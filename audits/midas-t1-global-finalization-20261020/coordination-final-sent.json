@@ -1,0 +1,26 @@
+{
+  "at": "2026-10-20T18:00:48.775540+00:00",
+  "candidate": "234e77b66cd1b019d172928030334357d83eb27f",
+  "request_count": 1,
+  "ack_received": false,
+  "receipts": [
+    {
+      "path": ".coord/handoffs/FINAL16-20261012/T01/MIDAS-DEPLOYMENT-WINDOW-20261020/FROM-T1-POSTDEPLOY-DEPENDENCIES.md",
+      "before_sha256": "b3c67d27cafac03eaca6a73f9b444fc6d7abd8ac90ed6b5f45038c5a8bd83f24",
+      "append_sha256": "51d1fa34a0782c4e423ba37c141ecbe75e6d6a6f61cb11f395c6c9b9a433e17c",
+      "after_sha256": "186bf8bbea2db0c33ecc1c6a1637ce5c2503d534be4c9d51a5dec22b637927e9"
+    },
+    {
+      "path": ".coord/handoffs/FINAL16-20261012/T01/FROM-MIDAS-T1-DEPLOYMENT-20261020.md",
+      "before_sha256": "cfac826dd88e6649cdea1477a90b78e2880f5839252987dc302dc3602e38e2ee",
+      "append_sha256": "ec90bedf951b2e06feed64afe0d2f7ef377a0b08770db26b7e1ca84b667bc39d",
+      "after_sha256": "c19e3d773eb3c1d9d07f59de0cc630e9d2b569a9168ab08da442e6a7dc688c77"
+    },
+    {
+      "path": ".coord/handoffs/FINAL16-20261012/T08/FROM-MIDAS-T1-POST-HTTPS-20261017.md",
+      "before_sha256": "7cf2addc7945ae658725ff029464447b45726e2b610f33d796f6f27b734b0b29",
+      "append_sha256": "ec90bedf951b2e06feed64afe0d2f7ef377a0b08770db26b7e1ca84b667bc39d",
+      "after_sha256": "e51be758036474520c397226f3df88534196e2446613423236efe32de87f0982"
+    }
+  ]
+}

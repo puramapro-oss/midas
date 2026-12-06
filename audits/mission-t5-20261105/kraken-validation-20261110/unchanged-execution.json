@@ -1,0 +1,17 @@
+{
+  "parent": "949b308243f3465f0319bd70a4cc9ed896826766",
+  "sha256Matches": {
+    "src/lib/live-execution/engine.ts": true,
+    "src/lib/live-execution/engine.test.tsx": true,
+    "src/lib/live-execution/receipt-integrity.test.tsx": true,
+    "src/lib/live-execution/reconciliation.test.tsx": true,
+    "package.json": true,
+    "package-lock.json": true,
+    "vitest.config.ts": true,
+    "test/register-test-loader.mjs": true
+  },
+  "executionGitDiffExit": 0,
+  "historicalProof": "../receipt-quantity-evidence.json",
+  "historicalResult": "179 distinct cases; reused, not rerun; independent T8 exact-parent QA retained",
+  "newExecutionQualification": false
+}

@@ -1,0 +1,64 @@
+{
+  "label": "build",
+  "before": {
+    "sha": "c6d17641ab3a8680028c93d9e83613cfe9a3ca65",
+    "worktree": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012",
+    "clean": true,
+    "verifiedInputs": 1031,
+    "inputsDigest": "cae2ee5d6788ab991164218cce473b3294159f68f30e453792b3ee54736ac363",
+    "dependencies": {
+      "purama-antifraud": "08af52147ff8245cc1925da48d7aef7f512e44bb8a2019965e638e4e3456a880",
+      "purama-entraide": "a639d64f5b06ba0bcdcd3f740fd7dea80143000be28cdcb2f36044594f3d5cf8",
+      "purama-retention": "6b426460981c10e8bea0bfae40f57ffb62410cb26094f9d9c395cd2d93f38318",
+      "eslint-config-purama": "2274791553aab1839e0820e79d451d0b7c5702f5d73442c824545f52f7b694a0"
+    },
+    "installedLockSha256": "ef6f03ce37d94d3735a2f01fc25219684ca27b9ab24276f653193db408ad2c93",
+    "freeBytes": 44423307264
+  },
+  "qaInputs": {
+    "authenticated-validation.py": "36fb040d1279fad0597db8c0dfa50d145bbded8c7b92c90e3d39791c52bedc4d",
+    "authenticated-independent-loader.mjs": "be4019c5f3702ae1a37014129984fd56213569580979d5fa3046dce2cc629273",
+    "authenticated-independent-entry.mjs": "a4f01e6064f142e7f8acdcf05625c6327fd2dd391549cc2b7a758c68dc988d9e",
+    "authenticated-extension-loader.mjs": "d75f6d00bf2c9493af064e3d88dac288727cb96f3ef2754bccd125a46944213a",
+    "authenticated-extension.mjs": "89ea318d491e3d98c95973148acad4bbded147f19b4c79cbd970317b450c8181"
+  },
+  "startedAt": "2026-10-13T00:26:10.865964+00:00",
+  "finishedAt": "2026-10-13T00:26:17.618034+00:00",
+  "command": [
+    "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+    "tests/midasquota/local-runtime.mjs",
+    "build"
+  ],
+  "environment": {
+    "PATH": "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin:/opt/homebrew/bin:/usr/bin:/bin",
+    "NEXT_TELEMETRY_DISABLED": "1",
+    "MIDAS_AUTH_DIRECTORY": "/private/tmp/midas-t1-auth-20261013.DRRYpD",
+    "PLAYWRIGHT_BROWSERS_PATH": "/private/tmp/midas-t1-node24-20261012.NRxe8k/playwright-browsers",
+    "MIDAS_QA_SOURCE_SHA": "c6d17641ab3a8680028c93d9e83613cfe9a3ca65",
+    "PLAYWRIGHT_JSON_OUTPUT_FILE": "/Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012/audits/midas-t8-20261012/authenticated-c6d1764/public-e2e.json"
+  },
+  "exitCode": 0,
+  "elapsedSeconds": 6.751839167205617,
+  "resources": {
+    "userSeconds": 34.462465,
+    "systemSeconds": 8.823978,
+    "maxRssBytesDarwin": 2266185728,
+    "scope": "getrusage waited children; not simultaneous process-tree RSS"
+  },
+  "logSha256": "162dd1f1b661de443e83222b9db58c4881703e95c07d9253a664c976ca52a35d",
+  "after": {
+    "sha": "c6d17641ab3a8680028c93d9e83613cfe9a3ca65",
+    "worktree": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012",
+    "clean": true,
+    "verifiedInputs": 1031,
+    "inputsDigest": "cae2ee5d6788ab991164218cce473b3294159f68f30e453792b3ee54736ac363",
+    "dependencies": {
+      "purama-antifraud": "08af52147ff8245cc1925da48d7aef7f512e44bb8a2019965e638e4e3456a880",
+      "purama-entraide": "a639d64f5b06ba0bcdcd3f740fd7dea80143000be28cdcb2f36044594f3d5cf8",
+      "purama-retention": "6b426460981c10e8bea0bfae40f57ffb62410cb26094f9d9c395cd2d93f38318",
+      "eslint-config-purama": "2274791553aab1839e0820e79d451d0b7c5702f5d73442c824545f52f7b694a0"
+    },
+    "installedLockSha256": "ef6f03ce37d94d3735a2f01fc25219684ca27b9ab24276f653193db408ad2c93",
+    "freeBytes": 44422041600
+  }
+}

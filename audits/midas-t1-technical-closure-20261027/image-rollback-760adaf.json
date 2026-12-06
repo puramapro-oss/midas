@@ -1,0 +1,126 @@
+{
+  "status": "PASS",
+  "checked_at": "2026-10-27T20:57:47.968231+00:00",
+  "candidate": "760adaf0c8192256fbff002344f119253efcc7ef",
+  "candidate_manifest": "sha256:577707603f0d439856251a6a317b51a2b48d3137f89b1d28f4e2d29f7cbfc69c",
+  "candidate_config": "sha256:00c9eb2306bf63333780a7f4e2ba0645aecc1a118a8abcd768979a9fdffaa3bd",
+  "candidate_layer_diff_ids_verified": 19,
+  "sequence": [
+    {
+      "status": "PASS",
+      "stage": "candidate",
+      "source_commit": "760adaf0c8192256fbff002344f119253efcc7ef",
+      "manifest_digest": "sha256:577707603f0d439856251a6a317b51a2b48d3137f89b1d28f4e2d29f7cbfc69c",
+      "checks": [
+        {
+          "path": "/api/status",
+          "status": 200,
+          "app": "midas",
+          "serviceStatus": "degraded",
+          "services": {
+            "kraken_public_market_data": "degraded",
+            "binance": "disabled"
+          }
+        },
+        {
+          "path": "/login",
+          "status": 200
+        },
+        {
+          "path": "/dashboard",
+          "status": 307,
+          "location": "/login"
+        }
+      ],
+      "namespaces": {
+        "pid": {
+          "host": "pid:[4026531836]",
+          "private": "pid:[4026533222]"
+        },
+        "net": {
+          "host": "net:[4026531840]",
+          "private": "net:[4026533224]"
+        },
+        "ipc": {
+          "host": "ipc:[4026531839]",
+          "private": "ipc:[4026533221]"
+        },
+        "mnt": {
+          "host": "mnt:[4026531841]",
+          "private": "mnt:[4026533219]"
+        },
+        "uts": {
+          "host": "uts:[4026531838]",
+          "private": "uts:[4026533220]"
+        },
+        "cgroup": {
+          "host": "cgroup:[4026531835]",
+          "private": "cgroup:[4026533223]"
+        }
+      },
+      "runtime_config_sha256": "43bd4799c21d508d5ad91179d6a9164cae5b3e15cc68f9e931071fcc0e61efe8",
+      "build_id": "W3Xj0M4Y056RZ7nDM2bvH"
+    },
+    {
+      "status": "PASS",
+      "stage": "rollback",
+      "source_commit": "6356c2b9478bc730523c72c98f6a9f53a164e825",
+      "manifest_digest": "sha256:b9c754fb5c5fbe1ca6217967f33a5285f69512d48c9704be60a208a216165ab3",
+      "checks": [
+        {
+          "path": "/api/status",
+          "status": 200,
+          "app": "midas",
+          "serviceStatus": "degraded",
+          "services": {
+            "kraken_public_market_data": "degraded",
+            "binance": "disabled"
+          }
+        },
+        {
+          "path": "/login",
+          "status": 200
+        },
+        {
+          "path": "/dashboard",
+          "status": 307,
+          "location": "/login"
+        }
+      ],
+      "namespaces": {
+        "pid": {
+          "host": "pid:[4026531836]",
+          "private": "pid:[4026533222]"
+        },
+        "net": {
+          "host": "net:[4026531840]",
+          "private": "net:[4026533224]"
+        },
+        "ipc": {
+          "host": "ipc:[4026531839]",
+          "private": "ipc:[4026533221]"
+        },
+        "mnt": {
+          "host": "mnt:[4026531841]",
+          "private": "mnt:[4026533219]"
+        },
+        "uts": {
+          "host": "uts:[4026531838]",
+          "private": "uts:[4026533220]"
+        },
+        "cgroup": {
+          "host": "cgroup:[4026531835]",
+          "private": "cgroup:[4026533223]"
+        }
+      },
+      "runtime_config_sha256": "e1c7dfa0261ac2a6536f0505b732fc56e1532c302cc731d17eed5bc69d014621",
+      "build_id": "UwFJ8nzykmT6PmEYkcnCo"
+    }
+  ],
+  "scope": "Sequential immutable candidate and rollback boot/HTTP proof in private namespaces; no production cutover or database overwrite.",
+  "external_market_status": "degraded expected: private network has loopback only",
+  "production_mutations": 0,
+  "host_ports": [],
+  "broker_credentials": false,
+  "live_execution": false
+}

@@ -1,0 +1,110 @@
+{
+  "subjectSha": "626a02c065a9d675130a9075d64363fb38e76d90",
+  "buildId": "jmsqXxFf7xrn5h4n-1hSB",
+  "baseline": {
+    "path": "audits/midas-t8-20261012/authenticated-c6d1764/auth-performance-comparison.json",
+    "sha256": "88b69fe62012021d09d497dd8cb7e9ae506a59b401afba214b5b7cdb46e49288",
+    "executedSha": "c6d17641ab3a8680028c93d9e83613cfe9a3ca65"
+  },
+  "projects": [
+    {
+      "name": "Desktop Chrome",
+      "browserVersion": "151.0.7922.34",
+      "samplesMs": [
+        123,
+        125,
+        122,
+        124,
+        120,
+        123,
+        126,
+        123,
+        123,
+        128,
+        121
+      ],
+      "current": {
+        "scope": "same process; HTTP cache disabled by safety routing; emulated device",
+        "n": 10,
+        "coldMs": 123,
+        "p50": 123,
+        "p95": 128,
+        "p99": 128
+      },
+      "baselineC6": {
+        "scope": "same process; HTTP cache disabled by safety routing; emulated device",
+        "n": 10,
+        "coldMs": 125,
+        "p50": 121,
+        "p95": 125,
+        "p99": 125
+      },
+      "deltaMs": {
+        "coldMs": -2,
+        "p50": 2,
+        "p95": 3,
+        "p99": 3
+      },
+      "pageErrors": []
+    },
+    {
+      "name": "iPhone 14",
+      "browserVersion": "26.5",
+      "samplesMs": [
+        138,
+        140,
+        139,
+        135,
+        137,
+        137,
+        149,
+        138,
+        132,
+        133,
+        131
+      ],
+      "current": {
+        "scope": "same process; HTTP cache disabled by safety routing; emulated device",
+        "n": 10,
+        "coldMs": 138,
+        "p50": 137,
+        "p95": 149,
+        "p99": 149
+      },
+      "baselineC6": {
+        "scope": "same process; HTTP cache disabled by safety routing; emulated device",
+        "n": 10,
+        "coldMs": 152,
+        "p50": 135,
+        "p95": 145,
+        "p99": 145
+      },
+      "deltaMs": {
+        "coldMs": -14,
+        "p50": 2,
+        "p95": 4,
+        "p99": 4
+      },
+      "pageErrors": [
+        "/127.0.0.1:4612/register?_rsc=sW2A7HEmFQnSVIMx due to access control checks.",
+        "/127.0.0.1:4612/forgot-password?_rsc=sW2A7HEmFQnSVIMx due to access control checks."
+      ]
+    }
+  ],
+  "currentResources": {
+    "userSeconds": 92.278626,
+    "systemSeconds": 18.454039,
+    "maxRssBytesDarwin": 2245705728,
+    "scope": "waited children; not simultaneous process-tree RSS"
+  },
+  "resourceComparison": "NOT_AVAILABLE: no equivalent authenticated process-tree CPU/RSS baseline",
+  "environment": "environment.json; hardware Apple M4 Max/48GiB previously observed same host in authenticated-c6d1764/environment.json, not refreshed under sandbox",
+  "scope": "goto dashboard/paper until total positions=2; local real Auth/SQL; 1 first measured sample plus 10 repeats; HTTP cache disabled",
+  "limitations": [
+    "coldMs is the historical harness label for first measured navigation AFTER login and layout checks. This is NOT a cold browser/server startup measurement.",
+    "True cold-start and mutation/backtest latency distributions NOT MEASURED; scenario durations include intentional fault/expiry waits and are not latency percentiles.",
+    "Machine shared; no causal optimization claim. iPhone14 is WebKit emulation, not a physical device.",
+    "WebKit gate FAIL despite recorded timing.",
+    "RUSAGE_CHILDREN RSS is maximum waited child, not sum of concurrent process-tree RSS."
+  ]
+}

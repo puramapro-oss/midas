@@ -1,0 +1,8 @@
+{
+  "command": "node tests/midasquota/local-runtime.mjs build",
+  "node": "v24.21.0",
+  "exit": 0,
+  "diskBefore": 26824290304,
+  "diskAfter": 26828374016,
+  "watchdogStopped": false
+}

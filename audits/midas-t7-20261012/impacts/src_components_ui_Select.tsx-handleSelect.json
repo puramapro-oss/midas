@@ -1,0 +1,202 @@
+{
+  "target": {
+    "id": "Function:src/components/ui/Select.tsx:Select.handleSelect@46:2",
+    "name": "handleSelect",
+    "type": "Function",
+    "filePath": "src/components/ui/Select.tsx"
+  },
+  "direction": "upstream",
+  "impactedCount": 6,
+  "risk": "HIGH",
+  "riskSharedAxes": "LOW",
+  "riskScale": {
+    "comparableAcrossKinds": true,
+    "unusedAxes": []
+  },
+  "epistemic": "exact",
+  "summary": {
+    "direct": 1,
+    "processes_affected": 3,
+    "modules_affected": 2
+  },
+  "byDepthCounts": {
+    "1": 1,
+    "2": 5
+  },
+  "affected_processes": [
+    {
+      "name": "BacktestingPage",
+      "type": "Function",
+      "filePath": "src/app/dashboard/backtesting/page.tsx",
+      "affected_process_count": 5,
+      "total_hits": 6,
+      "earliest_broken_step": 1
+    },
+    {
+      "name": "PaperOpenForm",
+      "type": "Function",
+      "filePath": "src/app/dashboard/paper/PaperOpenForm.tsx",
+      "affected_process_count": 2,
+      "total_hits": 3,
+      "earliest_broken_step": 1
+    },
+    {
+      "name": "BotCreator",
+      "type": "Function",
+      "filePath": "src/components/trading/BotCreator.tsx",
+      "affected_process_count": 2,
+      "total_hits": 3,
+      "earliest_broken_step": 1
+    }
+  ],
+  "affected_modules": [
+    {
+      "name": "Ui",
+      "hits": 5,
+      "impact": "direct"
+    },
+    {
+      "name": "Kyc",
+      "hits": 1,
+      "impact": "indirect"
+    }
+  ],
+  "byDepth": {
+    "1": [
+      {
+        "depth": 1,
+        "id": "Function:src/components/ui/Select.tsx:Select",
+        "name": "Select",
+        "filePath": "src/components/ui/Select.tsx",
+        "relationType": "CALLS",
+        "confidence": 0.8,
+        "processes": [
+          {
+            "id": "proc_140_botcreator",
+            "label": "BotCreator → HandleSelect",
+            "processType": "intra_community",
+            "step": 2
+          },
+          {
+            "id": "proc_76_backtestingpage",
+            "label": "BacktestingPage → HandleSelect",
+            "processType": "intra_community",
+            "step": 2
+          },
+          {
+            "id": "proc_117_paperopenform",
+            "label": "PaperOpenForm → HandleSelect",
+            "processType": "cross_community",
+            "step": 2
+          }
+        ]
+      }
+    ],
+    "2": [
+      {
+        "depth": 2,
+        "id": "Function:src/app/dashboard/backtesting/page.tsx:BacktestingPage",
+        "name": "BacktestingPage",
+        "filePath": "src/app/dashboard/backtesting/page.tsx",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": [
+          {
+            "id": "proc_76_backtestingpage",
+            "label": "BacktestingPage → HandleSelect",
+            "processType": "intra_community",
+            "step": 1
+          },
+          {
+            "id": "proc_181_backtestingpage",
+            "label": "BacktestingPage → From",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_122_backtestingpage",
+            "label": "BacktestingPage → SyncPendingLegalAcceptance",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_137_backtestingpage",
+            "label": "BacktestingPage → SignOut",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_185_backtestingpage",
+            "label": "BacktestingPage → Cn",
+            "processType": "cross_community",
+            "step": 1
+          }
+        ]
+      },
+      {
+        "depth": 2,
+        "id": "Function:src/app/dashboard/paper/PaperOpenForm.tsx:PaperOpenForm",
+        "name": "PaperOpenForm",
+        "filePath": "src/app/dashboard/paper/PaperOpenForm.tsx",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": [
+          {
+            "id": "proc_205_paperopenform",
+            "label": "PaperOpenForm → Cn",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_117_paperopenform",
+            "label": "PaperOpenForm → HandleSelect",
+            "processType": "cross_community",
+            "step": 1
+          }
+        ]
+      },
+      {
+        "depth": 2,
+        "id": "Function:src/components/settings/InterfaceTab.tsx:InterfaceTab",
+        "name": "InterfaceTab",
+        "filePath": "src/components/settings/InterfaceTab.tsx",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": []
+      },
+      {
+        "depth": 2,
+        "id": "Function:src/components/settings/TradingTab.tsx:TradingTab",
+        "name": "TradingTab",
+        "filePath": "src/components/settings/TradingTab.tsx",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": []
+      },
+      {
+        "depth": 2,
+        "id": "Function:src/components/trading/BotCreator.tsx:BotCreator",
+        "name": "BotCreator",
+        "filePath": "src/components/trading/BotCreator.tsx",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": [
+          {
+            "id": "proc_219_botcreator",
+            "label": "BotCreator → Cn",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_140_botcreator",
+            "label": "BotCreator → HandleSelect",
+            "processType": "intra_community",
+            "step": 1
+          }
+        ]
+      }
+    ]
+  }
+}
+
+  GitNexus Impact (1.6.12)

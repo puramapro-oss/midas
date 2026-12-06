@@ -1,0 +1,475 @@
+(node:27223) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/security/api-mutation-origin.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:27223) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+(node:27223) DeprecationWarning: mock.module(): options.namedExports is deprecated. Use options.exports instead.
+✖ mutation refuses untrusted Origin https://attacker.invalid before session work (4.059ms)
+✖ mutation refuses untrusted Origin https://other.purama.dev before session work (0.613208ms)
+✖ mutation refuses untrusted Origin null before session work (0.285917ms)
+✖ mutation refuses untrusted Origin https://midas.test@attacker.invalid before session work (0.248834ms)
+✖ mutation refuses untrusted Origin https://midas.test/path before session work (0.26775ms)
+✖ cookie mutation without origin and originless cross-site browser mutation are refused (0.261834ms)
+✔ same-origin and configured public origin behind Docker remain usable (0.236083ms)
+✖ configured origin does not trust a forged request host or invalid configuration (0.6015ms)
+✔ signed server transports without browser cookies and OAuth GET are not obstructed (2.337083ms)
+✔ valid origin never bypasses NIYAMA-disabled checkout (2.776042ms)
+(node:27224) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/security/client-mutations.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✖ portal rejects stripe-error without exposing provider detail (33.807125ms)
+✖ portal rejects db-error without exposing provider detail (4.331792ms)
+✖ portal rejects db-throw without exposing provider detail (3.031541ms)
+✖ portal rejects auth-error without exposing provider detail (5.273542ms)
+✖ portal uses only the authenticated customer; anonymous requests never reach Stripe (2.741083ms)
+✖ notifications reject ambiguous selection {} without mutation (56.123791ms)
+✖ notifications reject ambiguous selection {"ids":[]} without mutation (4.312417ms)
+✖ notifications reject ambiguous selection {"all":false} without mutation (3.817875ms)
+✔ notifications reject ambiguous selection {"ids":["not-a-uuid"]} without mutation (6.33825ms)
+✖ notifications reject ambiguous selection {"all":true,"user_id":"other"} without mutation (3.482458ms)
+✖ notifications malformed JSON never becomes mark-all (2.760792ms)
+✔ notifications preserve owner filter for explicit selections and mark-all (11.102833ms)
+✖ src/app/api/notifications/route.ts db-error fails closed without sensitive errors (6.607125ms)
+✖ src/app/api/notifications/route.ts db-throw fails closed without sensitive errors (3.058417ms)
+✖ src/app/api/notifications/route.ts auth-error fails closed without sensitive errors (2.478667ms)
+✖ src/app/api/notifications/preferences/route.ts db-error fails closed without sensitive errors (3.843042ms)
+✖ src/app/api/notifications/preferences/route.ts db-throw fails closed without sensitive errors (3.166875ms)
+✖ src/app/api/notifications/preferences/route.ts auth-error fails closed without sensitive errors (2.341583ms)
+✖ preferences do not acknowledge a failed write as success (2.593875ms)
+✖ preferences cannot overwrite another identity (5.927875ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 5
+ℹ fail 25
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 575.669875
+
+✖ failing tests:
+
+test at src/lib/security/api-mutation-origin.test.ts:14:3
+✖ mutation refuses untrusted Origin https://attacker.invalid before session work (4.059ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  200 !== 403
+
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/security/api-mutation-origin.test.ts:17:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 403,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at src/lib/security/api-mutation-origin.test.ts:14:3
+✖ mutation refuses untrusted Origin https://other.purama.dev before session work (0.613208ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  200 !== 403
+
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/security/api-mutation-origin.test.ts:17:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 403,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at src/lib/security/api-mutation-origin.test.ts:14:3
+✖ mutation refuses untrusted Origin null before session work (0.285917ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  200 !== 403
+
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/security/api-mutation-origin.test.ts:17:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 403,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at src/lib/security/api-mutation-origin.test.ts:14:3
+✖ mutation refuses untrusted Origin https://midas.test@attacker.invalid before session work (0.248834ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  200 !== 403
+
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/security/api-mutation-origin.test.ts:17:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 403,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at src/lib/security/api-mutation-origin.test.ts:14:3
+✖ mutation refuses untrusted Origin https://midas.test/path before session work (0.26775ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  200 !== 403
+
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/security/api-mutation-origin.test.ts:17:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 403,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at src/lib/security/api-mutation-origin.test.ts:20:1
+✖ cookie mutation without origin and originless cross-site browser mutation are refused (0.261834ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  200 !== 403
+
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/security/api-mutation-origin.test.ts:23:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 403,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at src/lib/security/api-mutation-origin.test.ts:33:1
+✖ configured origin does not trust a forged request host or invalid configuration (0.6015ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  200 !== 403
+
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/security/api-mutation-origin.test.ts:37:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 403,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at src/lib/security/client-mutations.test.ts:48:3
+✖ portal rejects stripe-error without exposing provider detail (33.807125ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /private.*no-store/. Input:
+
+  ''
+
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/security/client-mutations.test.ts:52:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: /private.*no-store/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at src/lib/security/client-mutations.test.ts:48:3
+✖ portal rejects db-error without exposing provider detail (4.331792ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /private.*no-store/. Input:
+
+  ''
+
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/security/client-mutations.test.ts:52:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: /private.*no-store/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at src/lib/security/client-mutations.test.ts:48:3
+✖ portal rejects db-throw without exposing provider detail (3.031541ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /private.*no-store/. Input:
+
+  ''
+
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/security/client-mutations.test.ts:52:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: /private.*no-store/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at src/lib/security/client-mutations.test.ts:48:3
+✖ portal rejects auth-error without exposing provider detail (5.273542ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /private.*no-store/. Input:
+
+  ''
+
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/security/client-mutations.test.ts:52:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: /private.*no-store/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at src/lib/security/client-mutations.test.ts:56:1
+✖ portal uses only the authenticated customer; anonymous requests never reach Stripe (2.741083ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  500 !== 200
+
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/security/client-mutations.test.ts:59:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 500,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at src/lib/security/client-mutations.test.ts:65:3
+✖ notifications reject ambiguous selection {} without mutation (56.123791ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  200 !== 400
+
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/security/client-mutations.test.ts:67:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at src/lib/security/client-mutations.test.ts:65:3
+✖ notifications reject ambiguous selection {"ids":[]} without mutation (4.312417ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  200 !== 400
+
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/security/client-mutations.test.ts:67:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at src/lib/security/client-mutations.test.ts:65:3
+✖ notifications reject ambiguous selection {"all":false} without mutation (3.817875ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  200 !== 400
+
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/security/client-mutations.test.ts:67:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at src/lib/security/client-mutations.test.ts:65:3
+✖ notifications reject ambiguous selection {"all":true,"user_id":"other"} without mutation (3.482458ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  200 !== 400
+
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/security/client-mutations.test.ts:67:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at src/lib/security/client-mutations.test.ts:70:1
+✖ notifications malformed JSON never becomes mark-all (2.760792ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  200 !== 400
+
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/security/client-mutations.test.ts:72:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at src/lib/security/client-mutations.test.ts:83:5
+✖ src/app/api/notifications/route.ts db-error fails closed without sensitive errors (6.607125ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+    assert.ok(r.status >= 400)
+
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/security/client-mutations.test.ts:86:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at src/lib/security/client-mutations.test.ts:83:5
+✖ src/app/api/notifications/route.ts db-throw fails closed without sensitive errors (3.058417ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /SYNTHETIC_PROVIDER_PRIVATE_DETAIL/. Input:
+
+  '{"error":"SYNTHETIC_PROVIDER_PRIVATE_DETAIL"}'
+
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/security/client-mutations.test.ts:86:44)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '{"error":"SYNTHETIC_PROVIDER_PRIVATE_DETAIL"}',
+    expected: /SYNTHETIC_PROVIDER_PRIVATE_DETAIL/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }
+
+test at src/lib/security/client-mutations.test.ts:83:5
+✖ src/app/api/notifications/route.ts auth-error fails closed without sensitive errors (2.478667ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+    assert.ok(r.status >= 400)
+
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/security/client-mutations.test.ts:86:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at src/lib/security/client-mutations.test.ts:83:5
+✖ src/app/api/notifications/preferences/route.ts db-error fails closed without sensitive errors (3.843042ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+    assert.ok(r.status >= 400)
+
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/security/client-mutations.test.ts:86:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at src/lib/security/client-mutations.test.ts:83:5
+✖ src/app/api/notifications/preferences/route.ts db-throw fails closed without sensitive errors (3.166875ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /private.*no-store/. Input:
+
+  ''
+
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/security/client-mutations.test.ts:87:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: /private.*no-store/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at src/lib/security/client-mutations.test.ts:83:5
+✖ src/app/api/notifications/preferences/route.ts auth-error fails closed without sensitive errors (2.341583ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+    assert.ok(r.status >= 400)
+
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/security/client-mutations.test.ts:86:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at src/lib/security/client-mutations.test.ts:93:1
+✖ preferences do not acknowledge a failed write as success (2.593875ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  200 !== 503
+
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/security/client-mutations.test.ts:95:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 503,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at src/lib/security/client-mutations.test.ts:97:1
+✖ preferences cannot overwrite another identity (5.927875ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  200 !== 400
+
+      at TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/security/client-mutations.test.ts:99:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

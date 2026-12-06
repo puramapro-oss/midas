@@ -1,0 +1,341 @@
+{
+  "target": {
+    "id": "Function:src/lib/live-execution/engine.ts:persistObservation",
+    "name": "persistObservation",
+    "type": "Function",
+    "filePath": "src/lib/live-execution/engine.ts"
+  },
+  "direction": "upstream",
+  "impactedCount": 9,
+  "risk": "HIGH",
+  "riskSharedAxes": "LOW",
+  "riskScale": {
+    "comparableAcrossKinds": true,
+    "unusedAxes": []
+  },
+  "epistemic": "exact",
+  "summary": {
+    "direct": 4,
+    "processes_affected": 2,
+    "modules_affected": 3
+  },
+  "byDepthCounts": {
+    "1": 4,
+    "2": 3,
+    "3": 2
+  },
+  "affected_processes": [
+    {
+      "name": "POST",
+      "type": "Function",
+      "filePath": "src/app/api/live/intents/route.ts",
+      "affected_process_count": 7,
+      "total_hits": 17,
+      "earliest_broken_step": 1
+    },
+    {
+      "name": "POST",
+      "type": "Function",
+      "filePath": "src/app/api/live/intents/[key]/cancel/route.ts",
+      "affected_process_count": 7,
+      "total_hits": 13,
+      "earliest_broken_step": 1
+    }
+  ],
+  "affected_modules": [
+    {
+      "name": "Hooks",
+      "hits": 4,
+      "impact": "direct"
+    },
+    {
+      "name": "Live-execution",
+      "hits": 4,
+      "impact": "direct"
+    },
+    {
+      "name": "Stats",
+      "hits": 1,
+      "impact": "indirect"
+    }
+  ],
+  "byDepth": {
+    "1": [
+      {
+        "depth": 1,
+        "id": "Function:src/lib/live-execution/cancel.ts:cancelAuthorizedLiveIntent",
+        "name": "cancelAuthorizedLiveIntent",
+        "filePath": "src/lib/live-execution/cancel.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": [
+          {
+            "id": "proc_145_post",
+            "label": "POST → CreateServiceClient",
+            "processType": "cross_community",
+            "step": 2
+          },
+          {
+            "id": "proc_32_post",
+            "label": "POST → BrokerConnectionError",
+            "processType": "cross_community",
+            "step": 2
+          },
+          {
+            "id": "proc_5_post",
+            "label": "POST → BrokerValidationError",
+            "processType": "cross_community",
+            "step": 2
+          },
+          {
+            "id": "proc_4_post",
+            "label": "POST → BrokerReadError",
+            "processType": "cross_community",
+            "step": 2
+          },
+          {
+            "id": "proc_142_post",
+            "label": "POST → ResolveLiveExecutionAuthority",
+            "processType": "cross_community",
+            "step": 2
+          },
+          {
+            "id": "proc_6_post",
+            "label": "POST → ReadJSON",
+            "processType": "cross_community",
+            "step": 2
+          }
+        ]
+      },
+      {
+        "depth": 1,
+        "id": "Function:src/lib/live-execution/engine.ts:executeLiveIntent",
+        "name": "executeLiveIntent",
+        "filePath": "src/lib/live-execution/engine.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": [
+          {
+            "id": "proc_64_post",
+            "label": "POST → ResolveProviderRiskLimits",
+            "processType": "cross_community",
+            "step": 3
+          },
+          {
+            "id": "proc_63_post",
+            "label": "POST → LedgerKey",
+            "processType": "cross_community",
+            "step": 3
+          },
+          {
+            "id": "proc_65_post",
+            "label": "POST → AssertLiveRisk",
+            "processType": "cross_community",
+            "step": 3
+          },
+          {
+            "id": "proc_62_post",
+            "label": "POST → ResolveLiveExecutionAuthority",
+            "processType": "cross_community",
+            "step": 3
+          }
+        ]
+      },
+      {
+        "depth": 1,
+        "id": "Function:src/lib/live-execution/engine.ts:reconcileOnly",
+        "name": "reconcileOnly",
+        "filePath": "src/lib/live-execution/engine.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": []
+      },
+      {
+        "depth": 1,
+        "id": "Function:src/lib/live-execution/reconciliation.ts:observePendingLiveIntents",
+        "name": "observePendingLiveIntents",
+        "filePath": "src/lib/live-execution/reconciliation.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": []
+      }
+    ],
+    "2": [
+      {
+        "depth": 2,
+        "id": "Function:src/app/api/live/intents/[key]/cancel/route.ts:POST",
+        "name": "POST",
+        "filePath": "src/app/api/live/intents/[key]/cancel/route.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": [
+          {
+            "id": "proc_6_post",
+            "label": "POST → ReadJSON",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_142_post",
+            "label": "POST → ResolveLiveExecutionAuthority",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_32_post",
+            "label": "POST → BrokerConnectionError",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_427_post",
+            "label": "POST → GetSupabaseStorageKey",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_145_post",
+            "label": "POST → CreateServiceClient",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_4_post",
+            "label": "POST → BrokerReadError",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_5_post",
+            "label": "POST → BrokerValidationError",
+            "processType": "cross_community",
+            "step": 1
+          }
+        ]
+      },
+      {
+        "depth": 2,
+        "id": "Function:src/lib/live-execution/reconciliation.ts:reconcilePendingLiveIntents",
+        "name": "reconcilePendingLiveIntents",
+        "filePath": "src/lib/live-execution/reconciliation.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": []
+      },
+      {
+        "depth": 2,
+        "id": "Function:src/lib/live-execution/service.ts:executeAuthorizedLiveIntent",
+        "name": "executeAuthorizedLiveIntent",
+        "filePath": "src/lib/live-execution/service.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": [
+          {
+            "id": "proc_62_post",
+            "label": "POST → ResolveLiveExecutionAuthority",
+            "processType": "cross_community",
+            "step": 2
+          },
+          {
+            "id": "proc_66_post",
+            "label": "POST → HasLiveEntitlement",
+            "processType": "intra_community",
+            "step": 2
+          },
+          {
+            "id": "proc_65_post",
+            "label": "POST → AssertLiveRisk",
+            "processType": "cross_community",
+            "step": 2
+          },
+          {
+            "id": "proc_89_post",
+            "label": "POST → Rejected",
+            "processType": "intra_community",
+            "step": 2
+          },
+          {
+            "id": "proc_63_post",
+            "label": "POST → LedgerKey",
+            "processType": "cross_community",
+            "step": 2
+          },
+          {
+            "id": "proc_64_post",
+            "label": "POST → ResolveProviderRiskLimits",
+            "processType": "cross_community",
+            "step": 2
+          }
+        ]
+      }
+    ],
+    "3": [
+      {
+        "depth": 3,
+        "id": "Function:src/app/api/cron/live-reconciliation/route.ts:GET",
+        "name": "GET",
+        "filePath": "src/app/api/cron/live-reconciliation/route.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": []
+      },
+      {
+        "depth": 3,
+        "id": "Function:src/app/api/live/intents/route.ts:POST",
+        "name": "POST",
+        "filePath": "src/app/api/live/intents/route.ts",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": [
+          {
+            "id": "proc_64_post",
+            "label": "POST → ResolveProviderRiskLimits",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_63_post",
+            "label": "POST → LedgerKey",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_89_post",
+            "label": "POST → Rejected",
+            "processType": "intra_community",
+            "step": 1
+          },
+          {
+            "id": "proc_428_post",
+            "label": "POST → GetSupabaseStorageKey",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_66_post",
+            "label": "POST → HasLiveEntitlement",
+            "processType": "intra_community",
+            "step": 1
+          },
+          {
+            "id": "proc_65_post",
+            "label": "POST → AssertLiveRisk",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_62_post",
+            "label": "POST → ResolveLiveExecutionAuthority",
+            "processType": "cross_community",
+            "step": 1
+          }
+        ]
+      }
+    ]
+  },
+  "staleness": {
+    "status": "behind",
+    "commitsBehind": 2,
+    "hint": "⚠️ Index is 2 commits behind HEAD. Run analyze tool to update."
+  }
+}

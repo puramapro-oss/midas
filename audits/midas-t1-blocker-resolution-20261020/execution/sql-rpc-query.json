@@ -1,0 +1,215 @@
+{
+  "processes": [
+    {
+      "id": "proc_62_post",
+      "summary": "POST → ResolveLiveExecutionAuthority",
+      "priority": 0.045,
+      "symbol_count": 1,
+      "process_type": "cross_community",
+      "step_count": 4
+    },
+    {
+      "id": "proc_63_post",
+      "summary": "POST → LedgerKey",
+      "priority": 0.045,
+      "symbol_count": 1,
+      "process_type": "cross_community",
+      "step_count": 4
+    },
+    {
+      "id": "proc_64_post",
+      "summary": "POST → ResolveProviderRiskLimits",
+      "priority": 0.045,
+      "symbol_count": 1,
+      "process_type": "cross_community",
+      "step_count": 4
+    },
+    {
+      "id": "proc_65_post",
+      "summary": "POST → AssertLiveRisk",
+      "priority": 0.045,
+      "symbol_count": 1,
+      "process_type": "cross_community",
+      "step_count": 4
+    },
+    {
+      "id": "proc_143_post",
+      "summary": "POST → ResolveLiveExecutionAuthority",
+      "priority": 0.037,
+      "symbol_count": 1,
+      "process_type": "cross_community",
+      "step_count": 3
+    }
+  ],
+  "process_symbols": [
+    {
+      "id": "Function:src/lib/live-execution/engine.ts:executeLiveIntent",
+      "name": "executeLiveIntent",
+      "filePath": "src/lib/live-execution/engine.ts",
+      "startLine": 91,
+      "endLine": 138,
+      "module": "Live-execution",
+      "process_id": "proc_62_post",
+      "step_index": 3
+    },
+    {
+      "id": "Function:src/lib/live-execution/cancel.ts:cancelAuthorizedLiveIntent",
+      "name": "cancelAuthorizedLiveIntent",
+      "filePath": "src/lib/live-execution/cancel.ts",
+      "startLine": 8,
+      "endLine": 36,
+      "module": "Live-execution",
+      "process_id": "proc_143_post",
+      "step_index": 2
+    }
+  ],
+  "definitions": [
+    {
+      "id": "Class:src/lib/live-execution/postgres-ledger.ts:PostgresLiveExecutionLedger",
+      "name": "PostgresLiveExecutionLedger",
+      "filePath": "src/lib/live-execution/postgres-ledger.ts",
+      "startLine": 21,
+      "endLine": 52,
+      "module": "Live-execution"
+    },
+    {
+      "id": "Method:src/lib/live-execution/postgres-ledger.ts:PostgresLiveExecutionLedger.mark#3",
+      "name": "mark",
+      "filePath": "src/lib/live-execution/postgres-ledger.ts",
+      "startLine": 42,
+      "endLine": 51,
+      "module": "Authorizations"
+    },
+    {
+      "id": "File:src/lib/live-execution/postgres-ledger.ts",
+      "name": "postgres-ledger.ts",
+      "filePath": "src/lib/live-execution/postgres-ledger.ts"
+    },
+    {
+      "id": "Function:audits/midas-t1-coordinated-deploy-20261020/recorded-cycle.test.ts:fileRpc",
+      "name": "fileRpc",
+      "filePath": "audits/midas-t1-coordinated-deploy-20261020/recorded-cycle.test.ts",
+      "startLine": 34,
+      "endLine": 54,
+      "module": "Live-execution"
+    },
+    {
+      "id": "Method:audits/midas-t1-coordinated-deploy-20261020/recorded-cycle.test.ts:fileRpc.rpc@34:11#2",
+      "name": "rpc",
+      "filePath": "audits/midas-t1-coordinated-deploy-20261020/recorded-cycle.test.ts",
+      "startLine": 35,
+      "endLine": 53
+    },
+    {
+      "id": "File:audits/midas-t1-coordinated-deploy-20261020/recorded-cycle.test.ts",
+      "name": "recorded-cycle.test.ts",
+      "filePath": "audits/midas-t1-coordinated-deploy-20261020/recorded-cycle.test.ts"
+    },
+    {
+      "id": "Function:audits/midas-t1-global-finalization-20261020/execution/postgres-recovery.py:main.prepare@77:4",
+      "name": "prepare",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/postgres-recovery.py",
+      "startLine": 78,
+      "endLine": 84,
+      "module": "Execution"
+    },
+    {
+      "id": "Function:audits/midas-t1-global-finalization-20261020/execution/postgres-recovery.py:main.mark@85:4",
+      "name": "mark",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/postgres-recovery.py",
+      "startLine": 86,
+      "endLine": 87,
+      "module": "Execution"
+    },
+    {
+      "id": "File:audits/midas-t1-global-finalization-20261020/execution/postgres-recovery.py",
+      "name": "postgres-recovery.py",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/postgres-recovery.py"
+    },
+    {
+      "id": "Const:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:rpc",
+      "name": "rpc",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "startLine": 37,
+      "endLine": 58
+    },
+    {
+      "id": "Method:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts:rpc.rpc#2",
+      "name": "rpc",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "startLine": 37,
+      "endLine": 58,
+      "module": "Live-execution"
+    },
+    {
+      "id": "File:audits/midas-t1-global-finalization-20261020/execution/process-worker.ts",
+      "name": "process-worker.ts",
+      "filePath": "audits/midas-t1-global-finalization-20261020/execution/process-worker.ts"
+    },
+    {
+      "id": "Property:src/lib/live-execution/receipt-integrity.test.tsx:fn@13:47.fn@40:44.mark@42:60",
+      "name": "mark",
+      "filePath": "src/lib/live-execution/receipt-integrity.test.tsx",
+      "startLine": 43,
+      "endLine": 43
+    },
+    {
+      "id": "Property:src/lib/live-execution/receipt-integrity.test.tsx:fn@13:47.fn@40:44.prepare@42:42",
+      "name": "prepare",
+      "filePath": "src/lib/live-execution/receipt-integrity.test.tsx",
+      "startLine": 43,
+      "endLine": 43
+    },
+    {
+      "id": "File:src/lib/live-execution/receipt-integrity.test.tsx",
+      "name": "receipt-integrity.test.tsx",
+      "filePath": "src/lib/live-execution/receipt-integrity.test.tsx"
+    },
+    {
+      "id": "Method:src/lib/live-execution/postgres-ledger.test.tsx:fn@8:33.fn@9:65.rpc@12:21#2",
+      "name": "rpc",
+      "filePath": "src/lib/live-execution/postgres-ledger.test.tsx",
+      "startLine": 13,
+      "endLine": 16
+    },
+    {
+      "id": "Method:src/lib/live-execution/postgres-ledger.test.tsx:fn@8:33.fn@26:68.rpc@27:53#0",
+      "name": "rpc",
+      "filePath": "src/lib/live-execution/postgres-ledger.test.tsx",
+      "startLine": 28,
+      "endLine": 28
+    },
+    {
+      "id": "File:src/lib/live-execution/postgres-ledger.test.tsx",
+      "name": "postgres-ledger.test.tsx",
+      "filePath": "src/lib/live-execution/postgres-ledger.test.tsx"
+    },
+    {
+      "id": "Function:src/lib/live-execution/reconciliation.ts:observePendingLiveIntents",
+      "name": "observePendingLiveIntents",
+      "filePath": "src/lib/live-execution/reconciliation.ts",
+      "startLine": 23,
+      "endLine": 66,
+      "module": "Live-execution"
+    },
+    {
+      "id": "File:src/lib/live-execution/reconciliation.ts",
+      "name": "reconciliation.ts",
+      "filePath": "src/lib/live-execution/reconciliation.ts"
+    }
+  ],
+  "timing": {
+    "vector": 3.1,
+    "bm25": 220,
+    "merge": 0.2,
+    "symbol_lookup": 17.5,
+    "ranking": 0,
+    "formatting": 0.1,
+    "wall": 238.7
+  },
+  "staleness": {
+    "status": "behind",
+    "commitsBehind": 2,
+    "hint": "⚠️ Index is 2 commits behind HEAD. Run analyze tool to update."
+  }
+}

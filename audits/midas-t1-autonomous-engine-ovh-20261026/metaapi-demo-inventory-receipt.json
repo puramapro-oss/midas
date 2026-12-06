@@ -1,0 +1,36 @@
+{
+  "accounts": [
+    {
+      "accountType": "ACCOUNT_TRADE_MODE_REAL",
+      "configured": true,
+      "connectionStatus": "CONNECTED",
+      "investorMode": false,
+      "platform": "mt4",
+      "server": "VantageMarkets-Live 6",
+      "state": "DEPLOYED",
+      "status": "READ_OK",
+      "tradeAllowed": true
+    }
+  ],
+  "accountRecords": 1,
+  "checkedAt": "2026-10-26T17:57:27.495Z",
+  "configuredAccountFound": true,
+  "distinctAuthorizedDemoAvailable": false,
+  "guards": {
+    "liveTradingEnabled": false,
+    "niyamaLiveExecution": "DENIED"
+  },
+  "requests": [
+    {
+      "elapsedMs": 343,
+      "http": 200
+    },
+    {
+      "elapsedMs": 284,
+      "http": 200
+    }
+  ],
+  "status": "PASS_READ_ONLY_INVENTORY",
+  "tradeEndpointCalls": 0,
+  "vantageMt4Records": 1
+}

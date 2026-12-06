@@ -1,0 +1,38 @@
+
+ RUN  v4.1.11 /Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012
+
+ ❯ audits/midas-t1-coordinated-deploy-20261020/recorded-cycle.test.ts (6 tests | 1 failed) 86ms
+   × qualifies recorded broker SL/TP constraints, partial fill, restart, idempotence and reducing close 83ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  17:52:17
+   Duration  293ms (transform 43ms, setup 0ms, import 95ms, tests 86ms, environment 0ms)
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (audits/midas-t1-coordinated-deploy-20261020/vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  audits/midas-t1-coordinated-deploy-20261020/recorded-cycle.test.ts > qualifies recorded broker SL/TP constraints, partial fill, restart, idempotence and reducing close
+AssertionError: expected { state: 'rejected', …(2) } to match object { state: 'confirmed' }
+(2 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "state": "confirmed",
++   "state": "rejected",
+  }
+
+ ❯ audits/midas-t1-coordinated-deploy-20261020/recorded-cycle.test.ts:106:32
+    104|   const close = { ...request, idempotencyKey: 'isolated-close-0001', s…
+    105|     closeMode: 'full', providerPositionId: 'fixture-position', stopLos…
+    106|   expect(await execute(close)).toMatchObject({ state: 'confirmed' });
+       |                                ^
+    107|   expect(await execute(close)).toMatchObject({ state: 'confirmed', rep…
+    108|   expect(fixture.trade).toHaveBeenCalledTimes(2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯

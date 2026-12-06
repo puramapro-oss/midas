@@ -1,0 +1,53 @@
+TAP version 13
+# Subtest: F01 committed open and close preserve ledger and charge each fee once
+not ok 1 - F01 committed open and close preserve ledger and charge each fee once
+  ---
+  duration_ms: 2.390375
+  type: 'test'
+  location: '/Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/audits/midas-t3-20261012/pm-faults-626a02c/cases.test.mjs:52:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Close consumes no extra daily quota
+    + actual - expected
+
+      {
+        daily_trades_reset_at: '2026-10-15T00:00:00Z',
+        daily_trades_used: 2,
+        id: 'a0000000-0000-4000-8000-000000000001',
+        plan: 'pro',
+    +   updated_at: '2026-10-14T12:00:00Z'
+    -   updated_at: '2026-10-14T11:59:59Z'
+      }
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    id: 'a0000000-0000-4000-8000-000000000001'
+    plan: 'pro'
+    daily_trades_used: 2
+    daily_trades_reset_at: '2026-10-15T00:00:00Z'
+    updated_at: '2026-10-14T11:59:59Z'
+  actual:
+    id: 'a0000000-0000-4000-8000-000000000001'
+    plan: 'pro'
+    daily_trades_used: 2
+    daily_trades_reset_at: '2026-10-15T00:00:00Z'
+    updated_at: '2026-10-14T12:00:00Z'
+  operator: 'deepStrictEqual'
+  stack: |-
+    assertCloseOnce (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/audits/midas-t3-20261012/pm-faults-626a02c/rollback-fixture.mjs:193:10)
+    TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t3-paper-20261012/audits/midas-t3-20261012/pm-faults-626a02c/cases.test.mjs:54:16)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.start (node:internal/test_runner/test:1262:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 64.447417

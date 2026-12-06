@@ -1,0 +1,15 @@
+{
+  "operation": "Trailing whitespace/newline normalization only; no result or diagnostic removed",
+  "files": [
+    {
+      "path": "audits/midas-t1-mt5-demo-scope-20261026/finalization/followup/unblocking/build-final.log",
+      "raw_sha256": "98948d7d91402f702d085bafcbec13a7d7a0e97e5e36746426a37d15878f8cb9",
+      "normalized_sha256": "2884241ffe77e32e253e8c7564a73e95d4a52282bfce2ea0b72f427f7113b29b"
+    },
+    {
+      "path": "audits/midas-t1-mt5-demo-scope-20261026/finalization/followup/unblocking/build-ipc-final.log",
+      "raw_sha256": "55102070d278f5ac3be93677e6cedb595ceb17e1a2658699260092d01bd194af",
+      "normalized_sha256": "f2034137b547d008d9dfa8f43218c67ade762f85ca8b388b53fc6f3194764dbe"
+    }
+  ]
+}

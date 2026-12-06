@@ -1,0 +1,19 @@
+LOCAL_AUTH_BACKEND_READY
+LOCAL_AUTH_BUILD_START
+LOCAL_AUTH_BUILD_PASS
+LOCAL_AUTH_BROWSER_START Desktop Chrome
+LOCAL_AUTH_LOGIN_A_PASS Desktop Chrome
+LOCAL_AUTH_LOGIN_B_PASS Desktop Chrome
+LOCAL_AUTH_BROWSER_START iPhone 14
+LOCAL_AUTH_LOGIN_A_PASS iPhone 14
+LOCAL_AUTH_LOGIN_B_PASS iPhone 14
+Uncaught browser errors
++ actual - expected
+
++ [
++   '/127.0.0.1:4612/register?_rsc=sW2A7HEmFQnSVIMx due to access control checks.',
++   '/127.0.0.1:4612/forgot-password?_rsc=sW2A7HEmFQnSVIMx due to access control checks.'
++ ]
+- []
+
+{"passed":false,"report":"/tmp/midas-auth-local-6MIHtF/report.json","log":"/tmp/midas-auth-local-6MIHtF/next.log"}

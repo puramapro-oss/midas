@@ -1,0 +1,22 @@
+[
+  {
+    "path": "src/lib/trading/backtest-client.ts",
+    "sha": "fee8c02f6f265bea819c5b1cd5a96ba02ba47f56",
+    "sha256": "59d1d00a3aeee61dc87625ee7dff66d5d555b654ae9a8353a6aca156860e42d6"
+  },
+  {
+    "path": "src/lib/trading/backtest-contract.ts",
+    "sha": "fee8c02f6f265bea819c5b1cd5a96ba02ba47f56",
+    "sha256": "9c2b023e8b422d4df2749c900ed7088d4f27015096fd1e2a307c80f6544a531e"
+  },
+  {
+    "path": "src/types/trading-backtest.ts",
+    "sha": "fee8c02f6f265bea819c5b1cd5a96ba02ba47f56",
+    "sha256": "030fd87fc2c33bf5c575c7250dee64998339f6cb2027083c65e5d7bd948e8b12"
+  },
+  {
+    "path": "src/lib/exchange/candle-contract.ts",
+    "sha": "fee8c02f6f265bea819c5b1cd5a96ba02ba47f56",
+    "sha256": "835f8a8bc2a54019f2916453e19cea0b60682e5a1b5c1a600f62a1ef4898fb0f"
+  }
+]

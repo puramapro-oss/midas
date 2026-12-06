@@ -1,0 +1,54 @@
+{
+  "subject_sha": "df14d1f2f3064f4673a76aaa8fa679bc10dcefb9",
+  "runner_base_sha": "9cf7b1d5c349b2d8b1dc2da6463c01bdb217bded",
+  "timestamp_utc": "2026-10-12T01:23:18Z",
+  "node": "v24.21.0",
+  "platform": "macOS-26.7-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "cwd": "/Users/matissdornier/purama/midas/.worktrees/midas-t8-qa-20261012",
+  "argv": [
+    "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+    "--test",
+    "--test-concurrency=1",
+    "--test-reporter=tap",
+    "audits/midas-t8-20261012/runtime-isolation.test.mjs",
+    "audits/midas-t8-20261012/reconciliation-regressions.test.mjs"
+  ],
+  "environment": {
+    "PATH": "/usr/bin:/bin:/opt/homebrew/bin",
+    "MIDAS_QA_SOURCE_SHA": "df14d1f2f3064f4673a76aaa8fa679bc10dcefb9"
+  },
+  "syntax_checks": [
+    {
+      "file": "committed-source.mjs",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "runtime-isolation.test.mjs",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "reconciliation-regressions.test.mjs",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "exit_code": 1,
+  "elapsed_wall_ms": 200.088458,
+  "source_sha256": {
+    "committed-source.mjs": "04e8697772773cb57962e60d7aeb1e7bbf3bf1a64a97ce446947473b0b01b6ff",
+    "runtime-isolation.test.mjs": "08a191c33b36b8b55326000294f8d052b81bebb69681ab73dee15c3c9cc12183",
+    "reconciliation-regressions.test.mjs": "d8b2e6a72069b74f3728a4a43721fc1a9e05b553ec4bdb159272da110c1fa105"
+  },
+  "io": "guard filesystem/network primitives inert; reconciliation pure; git committed objects only",
+  "tap_output": {
+    "normalization": "trim trailing spaces/tabs only for git diff --check; statuses, messages and timings unchanged",
+    "raw_sha256": "0cfb2dcc50d91d956a82e88f50cd9f9c0bfbe80da8978740847c5b94f002babc",
+    "retained_sha256": "fa846bbb3d8d1955bed524be5906b5d385c19b7b633116981e144551eaeb2215"
+  }
+}

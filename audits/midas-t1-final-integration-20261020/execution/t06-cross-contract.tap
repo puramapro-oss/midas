@@ -1,0 +1,16 @@
+✔ exact owner product blobs match released head; imported schema is v2 (110.190458ms)
+✔ missing, duplicate, failed and slow endpoint probes remain degraded under v2 (0.398083ms)
+✔ malformed latency and timestamp cannot become healthy with the new dependency (0.395709ms)
+✔ four healthy probes do not manufacture orders or reconciliation evidence (0.43875ms)
+✔ future evidence remains unknown and old evidence degraded, without fabricated completion (0.184875ms)
+✔ reported reconciliation failure is critical and cannot authorize financial recovery (0.140625ms)
+✔ schema requires new evidence; baseline packaging lacks the evaluator and must be updated before import (56.24575ms)
+✔ all cross-contract scenarios perform zero fetch calls; source identities are deterministic (0.126292ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 274.320417

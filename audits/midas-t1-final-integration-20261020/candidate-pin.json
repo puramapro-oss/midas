@@ -1,0 +1,8 @@
+{
+  "candidate": "ec8f1526d9c0a4673dc6836bd8135b24aa3348c3",
+  "baseline": "f630067fcbf7a4e51aa8a111da992094e26216e5",
+  "frozen_at": "2026-10-20T20:56:31.909947+00:00",
+  "live": false,
+  "deploy_authorized": false,
+  "build_authority": "User PRIORITE FINALE requests construction, deployment remains FINAL16 gated"
+}

@@ -1,0 +1,7 @@
+{
+  "scope": "real synthetic port collision, no third-party process",
+  "exit": 1,
+  "https503": 17,
+  "upstreamRequests": 0,
+  "passed": true
+}

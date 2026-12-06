@@ -1,0 +1,225 @@
+{
+  "processes": [
+    {
+      "id": "proc_21_post",
+      "summary": "POST → AgentRequestInterrupted",
+      "priority": 0.063,
+      "symbol_count": 2,
+      "process_type": "cross_community",
+      "step_count": 5
+    },
+    {
+      "id": "proc_116_post",
+      "summary": "POST → AgentRequestInterrupted",
+      "priority": 0.063,
+      "symbol_count": 2,
+      "process_type": "cross_community",
+      "step_count": 5
+    },
+    {
+      "id": "proc_34_post",
+      "summary": "POST → IsAgent",
+      "priority": 0.053,
+      "symbol_count": 1,
+      "process_type": "cross_community",
+      "step_count": 4
+    },
+    {
+      "id": "proc_35_post",
+      "summary": "POST → IsRecord",
+      "priority": 0.053,
+      "symbol_count": 1,
+      "process_type": "cross_community",
+      "step_count": 4
+    },
+    {
+      "id": "proc_36_post",
+      "summary": "POST → IsTimestamp",
+      "priority": 0.053,
+      "symbol_count": 1,
+      "process_type": "cross_community",
+      "step_count": 4
+    }
+  ],
+  "process_symbols": [
+    {
+      "id": "Function:audits/midas-t6-20261012/consumer-c01-c02-verification-20261014/snapshot/src/app/api/agents/run/route.ts:POST",
+      "name": "POST",
+      "filePath": "audits/midas-t6-20261012/consumer-c01-c02-verification-20261014/snapshot/src/app/api/agents/run/route.ts",
+      "startLine": 53,
+      "endLine": 247,
+      "module": "Agents",
+      "process_id": "proc_21_post",
+      "step_index": 1
+    },
+    {
+      "id": "Function:src/lib/agents/request-lifetime.ts:agentRequestLifetime",
+      "name": "agentRequestLifetime",
+      "filePath": "src/lib/agents/request-lifetime.ts",
+      "startLine": 7,
+      "endLine": 38,
+      "module": "Agents",
+      "process_id": "proc_21_post",
+      "step_index": 2
+    },
+    {
+      "id": "Function:src/app/api/agents/run/route.ts:POST",
+      "name": "POST",
+      "filePath": "src/app/api/agents/run/route.ts",
+      "startLine": 53,
+      "endLine": 247,
+      "module": "Agents",
+      "process_id": "proc_116_post",
+      "step_index": 1
+    }
+  ],
+  "definitions": [
+    {
+      "id": "Function:src/lib/agents/calendar-agent.ts:analyzeCalendar",
+      "name": "analyzeCalendar",
+      "filePath": "src/lib/agents/calendar-agent.ts",
+      "startLine": 50,
+      "endLine": 172,
+      "module": "Agents"
+    },
+    {
+      "id": "Property:src/lib/agents/calendar-agent.ts:analyzeCalendar.source@146:4",
+      "name": "source",
+      "filePath": "src/lib/agents/calendar-agent.ts",
+      "startLine": 147,
+      "endLine": 147
+    },
+    {
+      "id": "File:src/lib/agents/calendar-agent.ts",
+      "name": "calendar-agent.ts",
+      "filePath": "src/lib/agents/calendar-agent.ts"
+    },
+    {
+      "id": "Function:audits/midas-t6-20261012/consumer-c01-c02-verification-20261014/probe.mjs:observation",
+      "name": "observation",
+      "filePath": "audits/midas-t6-20261012/consumer-c01-c02-verification-20261014/probe.mjs",
+      "startLine": 54,
+      "endLine": 65
+    },
+    {
+      "id": "Function:audits/midas-t6-20261012/consumer-c01-c02-verification-20261014/probe.mjs:fixture",
+      "name": "fixture",
+      "filePath": "audits/midas-t6-20261012/consumer-c01-c02-verification-20261014/probe.mjs",
+      "startLine": 66,
+      "endLine": 110,
+      "module": "Consumer-c01-c02-verification-20261014"
+    },
+    {
+      "id": "File:audits/midas-t6-20261012/consumer-c01-c02-verification-20261014/probe.mjs",
+      "name": "probe.mjs",
+      "filePath": "audits/midas-t6-20261012/consumer-c01-c02-verification-20261014/probe.mjs"
+    },
+    {
+      "id": "Function:audits/midas-t6-20261012/consumer-c01-c02-verification-20261014/snapshot/src/lib/agents/agent-bus.ts:publicSignal",
+      "name": "publicSignal",
+      "filePath": "audits/midas-t6-20261012/consumer-c01-c02-verification-20261014/snapshot/src/lib/agents/agent-bus.ts",
+      "startLine": 83,
+      "endLine": 113,
+      "module": "Agents"
+    },
+    {
+      "id": "Function:audits/midas-t6-20261012/consumer-c01-c02-verification-20261014/snapshot/src/lib/agents/agent-bus.ts:readRecentSignals",
+      "name": "readRecentSignals",
+      "filePath": "audits/midas-t6-20261012/consumer-c01-c02-verification-20261014/snapshot/src/lib/agents/agent-bus.ts",
+      "startLine": 147,
+      "endLine": 160,
+      "module": "Agents"
+    },
+    {
+      "id": "File:audits/midas-t6-20261012/consumer-c01-c02-verification-20261014/snapshot/src/lib/agents/agent-bus.ts",
+      "name": "agent-bus.ts",
+      "filePath": "audits/midas-t6-20261012/consumer-c01-c02-verification-20261014/snapshot/src/lib/agents/agent-bus.ts"
+    },
+    {
+      "id": "Function:src/lib/agents/agent-bus.ts:publicSignal",
+      "name": "publicSignal",
+      "filePath": "src/lib/agents/agent-bus.ts",
+      "startLine": 83,
+      "endLine": 113,
+      "module": "Agents"
+    },
+    {
+      "id": "Function:src/lib/agents/agent-bus.ts:readRecentSignals",
+      "name": "readRecentSignals",
+      "filePath": "src/lib/agents/agent-bus.ts",
+      "startLine": 147,
+      "endLine": 160,
+      "module": "Agents"
+    },
+    {
+      "id": "File:src/lib/agents/agent-bus.ts",
+      "name": "agent-bus.ts",
+      "filePath": "src/lib/agents/agent-bus.ts"
+    },
+    {
+      "id": "Const:audits/midas-t6-20261012/consumer-audit-c6d1764/probe.mjs:calendarPath",
+      "name": "calendarPath",
+      "filePath": "audits/midas-t6-20261012/consumer-audit-c6d1764/probe.mjs",
+      "startLine": 50,
+      "endLine": 50
+    },
+    {
+      "id": "Function:audits/midas-t6-20261012/consumer-audit-c6d1764/probe.mjs:dispatcher",
+      "name": "dispatcher",
+      "filePath": "audits/midas-t6-20261012/consumer-audit-c6d1764/probe.mjs",
+      "startLine": 110,
+      "endLine": 122,
+      "module": "Consumer-audit-c6d1764"
+    },
+    {
+      "id": "File:audits/midas-t6-20261012/consumer-audit-c6d1764/probe.mjs",
+      "name": "probe.mjs",
+      "filePath": "audits/midas-t6-20261012/consumer-audit-c6d1764/probe.mjs"
+    },
+    {
+      "id": "Function:src/lib/agents/calendar-agent.test.ts:fn@71:83.getUpcomingEvents@76:6",
+      "name": "getUpcomingEvents",
+      "filePath": "src/lib/agents/calendar-agent.test.ts",
+      "startLine": 77,
+      "endLine": 91
+    },
+    {
+      "id": "Function:src/lib/agents/calendar-agent.test.ts:fn@103:68.getUpcomingEvents@108:6",
+      "name": "getUpcomingEvents",
+      "filePath": "src/lib/agents/calendar-agent.test.ts",
+      "startLine": 109,
+      "endLine": 123
+    },
+    {
+      "id": "File:src/lib/agents/calendar-agent.test.ts",
+      "name": "calendar-agent.test.ts",
+      "filePath": "src/lib/agents/calendar-agent.test.ts"
+    },
+    {
+      "id": "Const:audits/midas-t6-20261012/consumer-c01-c02-verification-20261014/snapshot/src/app/api/agents/run/route.ts:ALL_AGENTS",
+      "name": "ALL_AGENTS",
+      "filePath": "audits/midas-t6-20261012/consumer-c01-c02-verification-20261014/snapshot/src/app/api/agents/run/route.ts",
+      "startLine": 21,
+      "endLine": 32
+    },
+    {
+      "id": "File:audits/midas-t6-20261012/consumer-c01-c02-verification-20261014/snapshot/src/app/api/agents/run/route.ts",
+      "name": "route.ts",
+      "filePath": "audits/midas-t6-20261012/consumer-c01-c02-verification-20261014/snapshot/src/app/api/agents/run/route.ts"
+    }
+  ],
+  "timing": {
+    "vector": 2.8,
+    "bm25": 196.8,
+    "merge": 0.1,
+    "symbol_lookup": 13,
+    "ranking": 0,
+    "formatting": 0.1,
+    "wall": 210.9
+  },
+  "staleness": {
+    "status": "behind",
+    "commitsBehind": 2,
+    "hint": "⚠️ Index is 2 commits behind HEAD. Run analyze tool to update."
+  }
+}

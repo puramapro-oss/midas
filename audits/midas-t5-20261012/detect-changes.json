@@ -1,0 +1,20 @@
+{
+  "command": [
+    "/opt/homebrew/bin/node",
+    "/Users/matissdornier/.npm/_npx/e46929201c1128dd/node_modules/gitnexus/dist/cli/index.js",
+    "detect-changes",
+    "--scope",
+    "staged",
+    "--repo",
+    "midas-t5-20261012",
+    "--limit",
+    "1000"
+  ],
+  "exit_code": 0,
+  "duration_s": 0.702,
+  "stderr": "\n  GitNexus Detect Changes (1.6.12)\n",
+  "result": {
+    "stdout": "Changes: 102 files, 252 symbols\nAffected processes: 35\nRisk level: critical\n\nChanged symbols:\n  Const ALLOWED_TIMEFRAMES \u2192 src/app/api/market/candles/route.ts\n  Const querySchema \u2192 src/app/api/market/candles/route.ts\n  Function GET \u2192 src/app/api/market/candles/route.ts\n  Function GET \u2192 src/app/api/market/pairs/route.ts\n  Const COIN_IDS \u2192 src/app/api/market/prices/route.ts\n  Const CACHE_MAX_AGE \u2192 src/app/api/market/prices/route.ts\n  Function GET \u2192 src/app/api/market/prices/route.ts\n  Function timeout \u2192 src/app/api/market/prices/route.ts\n  Function mapCcxtError \u2192 src/lib/brokers/binance/ccxt-errors.ts\n  Function withBinanceRetry \u2192 src/lib/brokers/binance/connector.ts\n  Interface BinanceConnectorOptions \u2192 src/lib/brokers/binance/connector.ts\n  Property userId \u2192 src/lib/brokers/binance/connector.ts\n  Property auditSink \u2192 src/lib/brokers/binance/connector.ts\n  Property idempotencyStore \u2192 src/lib/brokers/binance/connector.ts\n  Property fillPlanner \u2192 src/lib/brokers/binance/connector.ts\n... and 237 more\n\nAffected execution flows:\n  \u2022 POST \u2192 FetchReddit (6 steps) \u2014 changed: fetchFreeCryptoNews\n  \u2022 POST \u2192 FcnFetch (5 steps) \u2014 changed: fetchFreeCryptoNews, fcnFetch\n  \u2022 GET \u2192 FetchCoinGeckoOhlc (5 steps) \u2014 changed: fetchCoinGeckoOhlc, fetchKlinesWithSource\n  \u2022 GET \u2192 FetchKlinesWithSource (4 steps) \u2014 changed: fetchKlinesWithSource\n  \u2022 GET \u2192 PairToSymbol (5 steps) \u2014 changed: fetchKlinesWithSource, pairToSymbol\n  \u2022 GET \u2192 ParseBinanceKlines (5 steps) \u2014 changed: fetchKlinesWithSource, parseBinanceKlines\n  \u2022 GET \u2192 GetResend (4 steps) \u2014 changed: sendQuotaAlert\n  \u2022 GET \u2192 FetchReddit (4 steps) \u2014 changed: fetchFreeCryptoNews\n  \u2022 GET \u2192 FcnFetch (3 steps) \u2014 changed: fetchFreeCryptoNews, fcnFetch\n  \u2022 POST \u2192 FetchCoinGeckoOhlc (5 steps) \u2014 changed: fetchCoinGeckoOhlc, fetchKlinesWithSource\n... and 25 more\n"
+  },
+  "limits": "Base index truncated; recovered helpers absent from graph, no exhaustive impact claim."
+}

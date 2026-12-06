@@ -1,0 +1,30 @@
+{
+  "at": "2026-10-13T20:13:23.375560+00:00",
+  "uname": {
+    "system": "Darwin",
+    "node": "mac.home",
+    "release": "25.6.0",
+    "version": "Darwin Kernel Version 25.6.0: Tue Aug 18 17:48:46 PDT 2026; root:xnu-12377.161.15.700.19~2/RELEASE_ARM64_T6041",
+    "machine": "arm64",
+    "processor": "arm"
+  },
+  "macVersion": "26.7",
+  "versions": {
+    "auth": "v2.197.0",
+    "postgres": "postgres (PostgreSQL) 18.4 (Homebrew)",
+    "postgrest": "PostgREST 16.2",
+    "valkey": "Valkey server v=8.1.10 sha=00000000:1 malloc=libc bits=64 build=6d54e0846fb4b277"
+  },
+  "node": "v24.21.0",
+  "runnerEnvironment": {
+    "PATH": "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin:/opt/homebrew/bin:/usr/bin:/bin",
+    "NEXT_TELEMETRY_DISABLED": "1",
+    "MIDAS_AUTH_DIRECTORY": "/private/tmp/midas-t1-auth-20261013.DRRYpD",
+    "MIDAS_VALKEY_DIRECTORY": "/private/tmp/midas-t1-valkey-20261013.0pGK2c/valkey-8.1.10/src",
+    "PLAYWRIGHT_BROWSERS_PATH": "/private/tmp/midas-t1-node24-20261012.NRxe8k/playwright-browsers",
+    "MIDAS_QA_SOURCE_SHA": "998299f5281983dd3bdddce44a983eabb6bbf4c1"
+  },
+  "diskFreeBytes": 26499473408,
+  "cpuRamReference": "authenticated-c6d1764/environment.json; Apple M4 Max /48GiB historical same host, not refreshed",
+  "scope": "Fresh local synthetic Auth/PG/PostgREST/Valkey; isolated child teardown, no external DB/provider; package binaries preexisting."
+}

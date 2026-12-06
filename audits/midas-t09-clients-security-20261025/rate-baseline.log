@@ -1,0 +1,319 @@
+TAP version 13
+# (node:39201) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/security/rate-response-boundary.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: incoherent Redis count/expiry [-1,60] cannot grant a quota
+not ok 1 - incoherent Redis count/expiry [-1,60] cannot grant a quota
+  ---
+  duration_ms: 28.849958
+  type: 'test'
+  location: '/Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/security/rate-response-boundary.test.ts:5:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+
+      {
+    +   allowed: true,
+    -   allowed: false,
+        limit: 30,
+    +   remaining: 31,
+    +   reset: 1792921860425
+    -   remaining: 0,
+    -   reset: 0
+      }
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    allowed: false
+    limit: 30
+    remaining: 0
+    reset: 0
+  actual:
+    allowed: true
+    limit: 30
+    remaining: 31
+    reset: 1792921860425
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/security/rate-response-boundary.test.ts:7:12)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: incoherent Redis count/expiry [0,60] cannot grant a quota
+not ok 2 - incoherent Redis count/expiry [0,60] cannot grant a quota
+  ---
+  duration_ms: 5.065875
+  type: 'test'
+  location: '/Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/security/rate-response-boundary.test.ts:5:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+
+      {
+    +   allowed: true,
+    -   allowed: false,
+        limit: 30,
+    +   remaining: 30,
+    +   reset: 1792921860432
+    -   remaining: 0,
+    -   reset: 0
+      }
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    allowed: false
+    limit: 30
+    remaining: 0
+    reset: 0
+  actual:
+    allowed: true
+    limit: 30
+    remaining: 30
+    reset: 1792921860432
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/security/rate-response-boundary.test.ts:7:12)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: incoherent Redis count/expiry [1.5,60] cannot grant a quota
+not ok 3 - incoherent Redis count/expiry [1.5,60] cannot grant a quota
+  ---
+  duration_ms: 4.802375
+  type: 'test'
+  location: '/Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/security/rate-response-boundary.test.ts:5:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+
+      {
+    +   allowed: true,
+    -   allowed: false,
+        limit: 30,
+    +   remaining: 28.5,
+    +   reset: 1792921860436
+    -   remaining: 0,
+    -   reset: 0
+      }
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    allowed: false
+    limit: 30
+    remaining: 0
+    reset: 0
+  actual:
+    allowed: true
+    limit: 30
+    remaining: 28.5
+    reset: 1792921860436
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/security/rate-response-boundary.test.ts:7:12)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: incoherent Redis count/expiry [1,-1] cannot grant a quota
+not ok 4 - incoherent Redis count/expiry [1,-1] cannot grant a quota
+  ---
+  duration_ms: 4.882458
+  type: 'test'
+  location: '/Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/security/rate-response-boundary.test.ts:5:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+
+      {
+    +   allowed: true,
+    -   allowed: false,
+        limit: 30,
+    +   remaining: 29,
+    +   reset: 1792921800441
+    -   remaining: 0,
+    -   reset: 0
+      }
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    allowed: false
+    limit: 30
+    remaining: 0
+    reset: 0
+  actual:
+    allowed: true
+    limit: 30
+    remaining: 29
+    reset: 1792921800441
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/security/rate-response-boundary.test.ts:7:12)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: incoherent Redis count/expiry [1,-2] cannot grant a quota
+not ok 5 - incoherent Redis count/expiry [1,-2] cannot grant a quota
+  ---
+  duration_ms: 2.946209
+  type: 'test'
+  location: '/Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/security/rate-response-boundary.test.ts:5:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+
+      {
+    +   allowed: true,
+    -   allowed: false,
+        limit: 30,
+    +   remaining: 29,
+    +   reset: 1792921800444
+    -   remaining: 0,
+    -   reset: 0
+      }
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    allowed: false
+    limit: 30
+    remaining: 0
+    reset: 0
+  actual:
+    allowed: true
+    limit: 30
+    remaining: 29
+    reset: 1792921800444
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/security/rate-response-boundary.test.ts:7:12)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: incoherent Redis count/expiry [1,61] cannot grant a quota
+not ok 6 - incoherent Redis count/expiry [1,61] cannot grant a quota
+  ---
+  duration_ms: 2.447375
+  type: 'test'
+  location: '/Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/security/rate-response-boundary.test.ts:5:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+
+      {
+    +   allowed: true,
+    -   allowed: false,
+        limit: 30,
+    +   remaining: 29,
+    +   reset: 1792921861447
+    -   remaining: 0,
+    -   reset: 0
+      }
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    allowed: false
+    limit: 30
+    remaining: 0
+    reset: 0
+  actual:
+    allowed: true
+    limit: 30
+    remaining: 29
+    reset: 1792921861447
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/security/rate-response-boundary.test.ts:7:12)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: incoherent Redis count/expiry [1,1.5] cannot grant a quota
+not ok 7 - incoherent Redis count/expiry [1,1.5] cannot grant a quota
+  ---
+  duration_ms: 2.670834
+  type: 'test'
+  location: '/Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/security/rate-response-boundary.test.ts:5:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+
+      {
+    +   allowed: true,
+    -   allowed: false,
+        limit: 30,
+    +   remaining: 29,
+    +   reset: 1792921801950
+    -   remaining: 0,
+    -   reset: 0
+      }
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    allowed: false
+    limit: 30
+    remaining: 0
+    reset: 0
+  actual:
+    allowed: true
+    limit: 30
+    remaining: 29
+    reset: 1792921801950
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/security/rate-response-boundary.test.ts:7:12)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: incoherent Redis count/expiry [1,null] cannot grant a quota
+ok 8 - incoherent Redis count/expiry [1,null] cannot grant a quota
+  ---
+  duration_ms: 2.555584
+  type: 'test'
+  ...
+# Subtest: an unavailable quota returns a finite nonnegative HTTP Retry-After
+not ok 9 - an unavailable quota returns a finite nonnegative HTTP Retry-After
+  ---
+  duration_ms: 5.705583
+  type: 'test'
+  location: '/Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/security/rate-response-boundary.test.ts:10:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+
+      assert.ok(Number.isSafeInteger(seconds) && seconds >= 0)
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///Users/matissdornier/purama/midas/.worktrees/midas-t09-clients-security-20261025/src/lib/security/rate-response-boundary.test.ts:13:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 1
+# fail 8
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 226.163917

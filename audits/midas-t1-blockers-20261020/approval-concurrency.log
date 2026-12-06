@@ -1,0 +1,1 @@
+{"status": "PASS_ISOLATED_CONCURRENCY", "tests": 2, "results": [{"case": "revocation-first", "lock_wait_observed": true, "revocation_preserved": true}, {"case": "approval-first", "lock_wait_observed": true, "revocation_preserved": true}], "fixture_schema_removed": true, "real_consents_unchanged": true, "production_function_modified": false}

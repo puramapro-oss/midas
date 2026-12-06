@@ -1,0 +1,21 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.11 [39m[90m/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012[39m
+
+ [32m✓[39m src/app/dashboard/paper/paper-ui.test.tsx [2m([22m[2m26 tests[22m[2m)[22m[32m 292[2mms[22m[39m
+ [32m✓[39m src/app/dashboard/dashboard-ux.test.tsx [2m([22m[2m25 tests[22m[2m)[22m[32m 226[2mms[22m[39m
+ [32m✓[39m src/components/settings/PasswordChangeForm.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 38[2mms[22m[39m
+ [32m✓[39m src/components/ui/Select.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 38[2mms[22m[39m
+ [32m✓[39m src/app/register/RegisterForm.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 33[2mms[22m[39m
+ [32m✓[39m src/components/layout/logout-navigation.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 31[2mms[22m[39m
+ [32m✓[39m src/app/dashboard/DashboardShell.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 24[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m7 passed[39m[22m[90m (7)[39m
+[2m      Tests [22m [1m[32m65 passed[39m[22m[90m (65)[39m
+[2m   Start at [22m 04:13:21
+[2m   Duration [22m 3.63s[2m (transform 142ms, setup 0ms, import 910ms, tests 682ms, environment 1.57s)[22m
+
+
+STDERR
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.

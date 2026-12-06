@@ -1,0 +1,11 @@
+
+  GitNexus Detect Changes (1.6.12)
+Changes: 20 files, 4 symbols
+Affected processes: 0
+Risk level: low
+
+Changed symbols:
+  Section T7 — reprise du 2026-10-12 → BATON.md
+  Section Handoff M4 historique conservé (déjà intégré dans la base T7) → BATON.md
+  Section MIDAS — Task Plan → task_plan.md
+  Section T7 — interface, reprise 2026-10-12 → task_plan.md

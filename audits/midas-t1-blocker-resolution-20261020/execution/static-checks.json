@@ -1,0 +1,43 @@
+{
+  "timestampUtc": "2026-10-20T18:33:52.653971+00:00",
+  "checks": [
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/private/tmp/midas-t1-node24-20261012.NRxe8k/node-v24.21.0-darwin-arm64/bin/node",
+        "--check",
+        "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012/audits/midas-t1-blocker-resolution-20261020/execution/sql-qualification.mjs"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "untrackedWhitespaceChecks": [
+    {
+      "path": "supabase/migrations/20261020190000_live_execution_identity_guards.sql",
+      "trailingWhitespaceLines": []
+    },
+    {
+      "path": "audits/midas-t1-blocker-resolution-20261020/execution/sql-qualification.mjs",
+      "trailingWhitespaceLines": []
+    },
+    {
+      "path": "audits/midas-t1-blocker-resolution-20261020/execution/README.md",
+      "trailingWhitespaceLines": []
+    },
+    {
+      "path": "audits/midas-t1-blocker-resolution-20261020/execution/PROTECTION-MODIFICATION-TEST-PLAN.md",
+      "trailingWhitespaceLines": []
+    }
+  ]
+}

@@ -1,0 +1,1920 @@
+{
+  "at": "2026-10-13T22:01:25.464Z",
+  "results": [
+    {
+      "target": "updateSession",
+      "result": {
+        "status": "ambiguous",
+        "message": "Found 2 symbols matching 'updateSession'. Blast radius differs per candidate (max 1 impacted at risk UNKNOWN; LOW among the candidates that resolved, and at least one could not be walked). Disambiguate with target_uid (or file_path/kind) for a single authoritative result.",
+        "target": {
+          "name": "updateSession"
+        },
+        "direction": "upstream",
+        "totalCandidates": 2,
+        "impactedCount": null,
+        "risk": "UNKNOWN",
+        "maxImpactedCount": 1,
+        "maxRisk": "UNKNOWN",
+        "knownMaxRisk": "LOW",
+        "candidates": [
+          {
+            "uid": "Function:src/lib/supabase/middleware.ts:updateSession",
+            "name": "updateSession",
+            "kind": "Function",
+            "filePath": "src/lib/supabase/middleware.ts",
+            "line": 4,
+            "score": 0.56,
+            "impactedCount": 1,
+            "risk": "LOW",
+            "riskSharedAxes": "LOW",
+            "riskScale": {
+              "comparableAcrossKinds": false,
+              "unusedAxes": [
+                {
+                  "axis": "processes",
+                  "reason": "enrichment-skipped"
+                },
+                {
+                  "axis": "modules",
+                  "reason": "enrichment-skipped"
+                }
+              ]
+            },
+            "direct": 1
+          },
+          {
+            "uid": "Function:src/lib/security/server-boundaries.test.ts:updateSession",
+            "name": "updateSession",
+            "kind": "Function",
+            "filePath": "src/lib/security/server-boundaries.test.ts",
+            "line": 10,
+            "score": 0.56,
+            "impactedCount": 0,
+            "risk": "UNKNOWN",
+            "riskSharedAxes": "UNKNOWN",
+            "riskScale": {
+              "comparableAcrossKinds": false,
+              "unusedAxes": [
+                {
+                  "axis": "processes",
+                  "reason": "enrichment-skipped"
+                },
+                {
+                  "axis": "modules",
+                  "reason": "enrichment-skipped"
+                }
+              ]
+            },
+            "direct": 0,
+            "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe."
+          }
+        ],
+        "staleness": {
+          "status": "behind",
+          "commitsBehind": 1,
+          "hint": "⚠️ Index is 1 commit behind HEAD. Run analyze tool to update."
+        }
+      }
+    },
+    {
+      "target": "createClient",
+      "result": {
+        "status": "ambiguous",
+        "message": "Found 26 symbols matching 'createClient' (showing 6 of 26). Blast radius differs per candidate (max 29 impacted at risk UNKNOWN; MEDIUM among the candidates that resolved, and at least one could not be walked). Disambiguate with target_uid (or file_path/kind) for a single authoritative result.",
+        "target": {
+          "name": "createClient"
+        },
+        "direction": "upstream",
+        "totalCandidates": 26,
+        "candidatesTruncated": true,
+        "impactedCount": null,
+        "risk": "UNKNOWN",
+        "maxImpactedCount": 29,
+        "maxRisk": "UNKNOWN",
+        "knownMaxRisk": "MEDIUM",
+        "candidates": [
+          {
+            "uid": "Function:src/lib/supabase/client.ts:createClient",
+            "name": "createClient",
+            "kind": "Function",
+            "filePath": "src/lib/supabase/client.ts",
+            "line": 5,
+            "score": 0.56,
+            "impactedCount": 29,
+            "risk": "MEDIUM",
+            "riskSharedAxes": "MEDIUM",
+            "riskScale": {
+              "comparableAcrossKinds": false,
+              "unusedAxes": [
+                {
+                  "axis": "processes",
+                  "reason": "enrichment-skipped"
+                },
+                {
+                  "axis": "modules",
+                  "reason": "enrichment-skipped"
+                }
+              ]
+            },
+            "direct": 13
+          },
+          {
+            "uid": "Function:src/hooks/useAuth.test.ts:createClient",
+            "name": "createClient",
+            "kind": "Function",
+            "filePath": "src/hooks/useAuth.test.ts",
+            "line": 36,
+            "score": 0.56,
+            "impactedCount": 0,
+            "risk": "UNKNOWN",
+            "riskSharedAxes": "UNKNOWN",
+            "riskScale": {
+              "comparableAcrossKinds": false,
+              "unusedAxes": [
+                {
+                  "axis": "processes",
+                  "reason": "enrichment-skipped"
+                },
+                {
+                  "axis": "modules",
+                  "reason": "enrichment-skipped"
+                }
+              ]
+            },
+            "direct": 0,
+            "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe."
+          },
+          {
+            "uid": "Function:src/hooks/useRealtime.test.ts:createClient",
+            "name": "createClient",
+            "kind": "Function",
+            "filePath": "src/hooks/useRealtime.test.ts",
+            "line": 21,
+            "score": 0.56,
+            "impactedCount": 0,
+            "risk": "UNKNOWN",
+            "riskSharedAxes": "UNKNOWN",
+            "riskScale": {
+              "comparableAcrossKinds": false,
+              "unusedAxes": [
+                {
+                  "axis": "processes",
+                  "reason": "enrichment-skipped"
+                },
+                {
+                  "axis": "modules",
+                  "reason": "enrichment-skipped"
+                }
+              ]
+            },
+            "direct": 0,
+            "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe."
+          },
+          {
+            "uid": "Function:src/lib/supabase/logout.test.ts:createClient",
+            "name": "createClient",
+            "kind": "Function",
+            "filePath": "src/lib/supabase/logout.test.ts",
+            "line": 7,
+            "score": 0.56,
+            "impactedCount": 0,
+            "risk": "UNKNOWN",
+            "riskSharedAxes": "UNKNOWN",
+            "riskScale": {
+              "comparableAcrossKinds": false,
+              "unusedAxes": [
+                {
+                  "axis": "processes",
+                  "reason": "enrichment-skipped"
+                },
+                {
+                  "axis": "modules",
+                  "reason": "enrichment-skipped"
+                }
+              ]
+            },
+            "direct": 0,
+            "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe."
+          },
+          {
+            "uid": "Function:src/lib/data/no-fallback.test.ts:createClient",
+            "name": "createClient",
+            "kind": "Function",
+            "filePath": "src/lib/data/no-fallback.test.ts",
+            "line": 11,
+            "score": 0.56,
+            "impactedCount": 0,
+            "risk": "UNKNOWN",
+            "riskSharedAxes": "UNKNOWN",
+            "riskScale": {
+              "comparableAcrossKinds": false,
+              "unusedAxes": [
+                {
+                  "axis": "processes",
+                  "reason": "enrichment-skipped"
+                },
+                {
+                  "axis": "modules",
+                  "reason": "enrichment-skipped"
+                }
+              ]
+            },
+            "direct": 0,
+            "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe."
+          },
+          {
+            "uid": "Function:src/app/api/legal/my-data/route.test.ts:fn@65:108.createClient@189:6",
+            "name": "createClient",
+            "kind": "Function",
+            "filePath": "src/app/api/legal/my-data/route.test.ts",
+            "line": 190,
+            "score": 0.56,
+            "impactedCount": 0,
+            "risk": "UNKNOWN",
+            "riskSharedAxes": "UNKNOWN",
+            "riskScale": {
+              "comparableAcrossKinds": false,
+              "unusedAxes": [
+                {
+                  "axis": "processes",
+                  "reason": "enrichment-skipped"
+                },
+                {
+                  "axis": "modules",
+                  "reason": "enrichment-skipped"
+                }
+              ]
+            },
+            "direct": 0,
+            "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe."
+          }
+        ],
+        "staleness": {
+          "status": "behind",
+          "commitsBehind": 1,
+          "hint": "⚠️ Index is 1 commit behind HEAD. Run analyze tool to update."
+        }
+      }
+    },
+    {
+      "target": "runBacktest",
+      "result": {
+        "target": {
+          "id": "Function:src/lib/trading/backtest-engine.ts:runBacktest",
+          "name": "runBacktest",
+          "type": "Function",
+          "filePath": "src/lib/trading/backtest-engine.ts"
+        },
+        "direction": "upstream",
+        "impactedCount": 1,
+        "risk": "LOW",
+        "riskSharedAxes": "LOW",
+        "riskScale": {
+          "comparableAcrossKinds": true,
+          "unusedAxes": []
+        },
+        "epistemic": "exact",
+        "summary": {
+          "direct": 1,
+          "processes_affected": 1,
+          "modules_affected": 1
+        },
+        "byDepthCounts": {
+          "1": 1
+        },
+        "affected_processes": [
+          {
+            "name": "POST",
+            "type": "Function",
+            "filePath": "src/app/api/backtest/run/route.ts",
+            "affected_process_count": 6,
+            "total_hits": 6,
+            "earliest_broken_step": 1
+          }
+        ],
+        "affected_modules": [
+          {
+            "name": "Run",
+            "hits": 1,
+            "impact": "direct"
+          }
+        ],
+        "byDepth": {
+          "1": [
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/backtest/run/route.ts:POST",
+              "name": "POST",
+              "filePath": "src/app/api/backtest/run/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": [
+                {
+                  "id": "proc_52_post",
+                  "label": "POST → HistoricalWindow",
+                  "processType": "intra_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_134_post",
+                  "label": "POST → PairToSymbol",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_125_post",
+                  "label": "POST → Numeric",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_133_post",
+                  "label": "POST → Empty",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_131_post",
+                  "label": "POST → GetRedis",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_126_post",
+                  "label": "POST → ValidCandle",
+                  "processType": "cross_community",
+                  "step": 1
+                }
+              ]
+            }
+          ]
+        },
+        "staleness": {
+          "status": "behind",
+          "commitsBehind": 1,
+          "hint": "⚠️ Index is 1 commit behind HEAD. Run analyze tool to update."
+        }
+      }
+    },
+    {
+      "target": "parseBacktestResponse",
+      "result": {
+        "error": "Target 'parseBacktestResponse' not found",
+        "target": {
+          "name": "parseBacktestResponse"
+        },
+        "direction": "upstream",
+        "impactedCount": null,
+        "risk": "UNKNOWN"
+      }
+    },
+    {
+      "target": "analyzeMacro",
+      "result": {
+        "target": {
+          "id": "Function:src/lib/agents/macro-agent.ts:analyzeMacro",
+          "name": "analyzeMacro",
+          "type": "Function",
+          "filePath": "src/lib/agents/macro-agent.ts"
+        },
+        "direction": "upstream",
+        "impactedCount": 1,
+        "risk": "LOW",
+        "riskSharedAxes": "LOW",
+        "riskScale": {
+          "comparableAcrossKinds": true,
+          "unusedAxes": []
+        },
+        "epistemic": "exact",
+        "summary": {
+          "direct": 1,
+          "processes_affected": 1,
+          "modules_affected": 1
+        },
+        "byDepthCounts": {
+          "1": 1
+        },
+        "affected_processes": [
+          {
+            "name": "POST",
+            "type": "Function",
+            "filePath": "src/app/api/agents/run/route.ts",
+            "affected_process_count": 9,
+            "total_hits": 9,
+            "earliest_broken_step": 1
+          }
+        ],
+        "affected_modules": [
+          {
+            "name": "Agents",
+            "hits": 1,
+            "impact": "direct"
+          }
+        ],
+        "byDepth": {
+          "1": [
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/agents/run/route.ts:POST",
+              "name": "POST",
+              "filePath": "src/app/api/agents/run/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": [
+                {
+                  "id": "proc_169_post",
+                  "label": "POST → Empty",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_50_post",
+                  "label": "POST → CreateClient",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_179_post",
+                  "label": "POST → PairToSymbol",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_4_post",
+                  "label": "POST → FetchFredSeries",
+                  "processType": "intra_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_31_post",
+                  "label": "POST → HB_KEY",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_51_post",
+                  "label": "POST → PublishSignal",
+                  "processType": "intra_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_164_post",
+                  "label": "POST → ValidCandle",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_3_post",
+                  "label": "POST → FetchFearGreed",
+                  "processType": "intra_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_163_post",
+                  "label": "POST → Numeric",
+                  "processType": "cross_community",
+                  "step": 1
+                }
+              ]
+            }
+          ]
+        },
+        "staleness": {
+          "status": "behind",
+          "commitsBehind": 1,
+          "hint": "⚠️ Index is 1 commit behind HEAD. Run analyze tool to update."
+        }
+      }
+    },
+    {
+      "target": "analyzeDefi",
+      "result": {
+        "target": {
+          "id": "Function:src/lib/agents/defi-agent.ts:analyzeDefi",
+          "name": "analyzeDefi",
+          "type": "Function",
+          "filePath": "src/lib/agents/defi-agent.ts"
+        },
+        "direction": "upstream",
+        "impactedCount": 1,
+        "risk": "LOW",
+        "riskSharedAxes": "LOW",
+        "riskScale": {
+          "comparableAcrossKinds": true,
+          "unusedAxes": []
+        },
+        "epistemic": "exact",
+        "summary": {
+          "direct": 1,
+          "processes_affected": 1,
+          "modules_affected": 1
+        },
+        "byDepthCounts": {
+          "1": 1
+        },
+        "affected_processes": [
+          {
+            "name": "POST",
+            "type": "Function",
+            "filePath": "src/app/api/agents/run/route.ts",
+            "affected_process_count": 9,
+            "total_hits": 9,
+            "earliest_broken_step": 1
+          }
+        ],
+        "affected_modules": [
+          {
+            "name": "Agents",
+            "hits": 1,
+            "impact": "direct"
+          }
+        ],
+        "byDepth": {
+          "1": [
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/agents/run/route.ts:POST",
+              "name": "POST",
+              "filePath": "src/app/api/agents/run/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": [
+                {
+                  "id": "proc_31_post",
+                  "label": "POST → HB_KEY",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_169_post",
+                  "label": "POST → Empty",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_163_post",
+                  "label": "POST → Numeric",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_50_post",
+                  "label": "POST → CreateClient",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_179_post",
+                  "label": "POST → PairToSymbol",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_4_post",
+                  "label": "POST → FetchFredSeries",
+                  "processType": "intra_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_51_post",
+                  "label": "POST → PublishSignal",
+                  "processType": "intra_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_164_post",
+                  "label": "POST → ValidCandle",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_3_post",
+                  "label": "POST → FetchFearGreed",
+                  "processType": "intra_community",
+                  "step": 1
+                }
+              ]
+            }
+          ]
+        },
+        "staleness": {
+          "status": "behind",
+          "commitsBehind": 1,
+          "hint": "⚠️ Index is 1 commit behind HEAD. Run analyze tool to update."
+        }
+      }
+    },
+    {
+      "target": "analyzeOnChain",
+      "result": {
+        "status": "ambiguous",
+        "message": "Found 14 symbols matching 'analyzeOnChain' (showing 6 of 14). Blast radius differs per candidate (max 7 impacted at risk UNKNOWN; LOW among the candidates that resolved, and at least one could not be walked). Disambiguate with target_uid (or file_path/kind) for a single authoritative result.",
+        "target": {
+          "name": "analyzeOnChain"
+        },
+        "direction": "upstream",
+        "totalCandidates": 14,
+        "candidatesTruncated": true,
+        "impactedCount": null,
+        "risk": "UNKNOWN",
+        "maxImpactedCount": 7,
+        "maxRisk": "UNKNOWN",
+        "knownMaxRisk": "LOW",
+        "candidates": [
+          {
+            "uid": "Function:src/lib/agents/onchain-agent.ts:analyzeOnChain",
+            "name": "analyzeOnChain",
+            "kind": "Function",
+            "filePath": "src/lib/agents/onchain-agent.ts",
+            "line": 67,
+            "score": 0.56,
+            "impactedCount": 7,
+            "risk": "LOW",
+            "riskSharedAxes": "LOW",
+            "riskScale": {
+              "comparableAcrossKinds": false,
+              "unusedAxes": [
+                {
+                  "axis": "processes",
+                  "reason": "enrichment-skipped"
+                },
+                {
+                  "axis": "modules",
+                  "reason": "enrichment-skipped"
+                }
+              ]
+            },
+            "direct": 3
+          },
+          {
+            "uid": "Function:src/lib/ai/coordinator-d2a-guard.test.ts:fn@170:59.analyzeOnChain@178:15",
+            "name": "analyzeOnChain",
+            "kind": "Function",
+            "filePath": "src/lib/ai/coordinator-d2a-guard.test.ts",
+            "line": 179,
+            "score": 0.56,
+            "impactedCount": 0,
+            "risk": "UNKNOWN",
+            "riskSharedAxes": "UNKNOWN",
+            "riskScale": {
+              "comparableAcrossKinds": false,
+              "unusedAxes": [
+                {
+                  "axis": "processes",
+                  "reason": "enrichment-skipped"
+                },
+                {
+                  "axis": "modules",
+                  "reason": "enrichment-skipped"
+                }
+              ]
+            },
+            "direct": 0,
+            "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe."
+          },
+          {
+            "uid": "Function:src/lib/ai/coordinator-d2a-guard.test.ts:fn@247:53.analyzeOnChain@255:15",
+            "name": "analyzeOnChain",
+            "kind": "Function",
+            "filePath": "src/lib/ai/coordinator-d2a-guard.test.ts",
+            "line": 256,
+            "score": 0.56,
+            "impactedCount": 0,
+            "risk": "UNKNOWN",
+            "riskSharedAxes": "UNKNOWN",
+            "riskScale": {
+              "comparableAcrossKinds": false,
+              "unusedAxes": [
+                {
+                  "axis": "processes",
+                  "reason": "enrichment-skipped"
+                },
+                {
+                  "axis": "modules",
+                  "reason": "enrichment-skipped"
+                }
+              ]
+            },
+            "direct": 0,
+            "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe."
+          },
+          {
+            "uid": "Function:src/lib/ai/coordinator-d2a-guard.test.ts:fn@54:95.analyzeOnChain@68:6",
+            "name": "analyzeOnChain",
+            "kind": "Function",
+            "filePath": "src/lib/ai/coordinator-d2a-guard.test.ts",
+            "line": 69,
+            "score": 0.56,
+            "impactedCount": 0,
+            "risk": "UNKNOWN",
+            "riskSharedAxes": "UNKNOWN",
+            "riskScale": {
+              "comparableAcrossKinds": false,
+              "unusedAxes": [
+                {
+                  "axis": "processes",
+                  "reason": "enrichment-skipped"
+                },
+                {
+                  "axis": "modules",
+                  "reason": "enrichment-skipped"
+                }
+              ]
+            },
+            "direct": 0,
+            "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe."
+          },
+          {
+            "uid": "Function:src/lib/ai/coordinator-claude-fallback.test.ts:fn@122:73.analyzeOnChain@130:15",
+            "name": "analyzeOnChain",
+            "kind": "Function",
+            "filePath": "src/lib/ai/coordinator-claude-fallback.test.ts",
+            "line": 131,
+            "score": 0.56,
+            "impactedCount": 0,
+            "risk": "UNKNOWN",
+            "riskSharedAxes": "UNKNOWN",
+            "riskScale": {
+              "comparableAcrossKinds": false,
+              "unusedAxes": [
+                {
+                  "axis": "processes",
+                  "reason": "enrichment-skipped"
+                },
+                {
+                  "axis": "modules",
+                  "reason": "enrichment-skipped"
+                }
+              ]
+            },
+            "direct": 0,
+            "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe."
+          },
+          {
+            "uid": "Function:src/lib/ai/coordinator-claude-fallback.test.ts:fn@54:58.analyzeOnChain@62:15",
+            "name": "analyzeOnChain",
+            "kind": "Function",
+            "filePath": "src/lib/ai/coordinator-claude-fallback.test.ts",
+            "line": 63,
+            "score": 0.56,
+            "impactedCount": 0,
+            "risk": "UNKNOWN",
+            "riskSharedAxes": "UNKNOWN",
+            "riskScale": {
+              "comparableAcrossKinds": false,
+              "unusedAxes": [
+                {
+                  "axis": "processes",
+                  "reason": "enrichment-skipped"
+                },
+                {
+                  "axis": "modules",
+                  "reason": "enrichment-skipped"
+                }
+              ]
+            },
+            "direct": 0,
+            "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe."
+          }
+        ],
+        "staleness": {
+          "status": "behind",
+          "commitsBehind": 1,
+          "hint": "⚠️ Index is 1 commit behind HEAD. Run analyze tool to update."
+        }
+      }
+    },
+    {
+      "target": "calculateCompositeScore",
+      "result": {
+        "status": "ambiguous",
+        "message": "Found 14 symbols matching 'calculateCompositeScore' (showing 6 of 14). Blast radius differs per candidate (max 6 impacted at risk UNKNOWN; LOW among the candidates that resolved, and at least one could not be walked). Disambiguate with target_uid (or file_path/kind) for a single authoritative result.",
+        "target": {
+          "name": "calculateCompositeScore"
+        },
+        "direction": "upstream",
+        "totalCandidates": 14,
+        "candidatesTruncated": true,
+        "impactedCount": null,
+        "risk": "UNKNOWN",
+        "maxImpactedCount": 6,
+        "maxRisk": "UNKNOWN",
+        "knownMaxRisk": "LOW",
+        "candidates": [
+          {
+            "uid": "Function:src/lib/ai/scoring.ts:calculateCompositeScore",
+            "name": "calculateCompositeScore",
+            "kind": "Function",
+            "filePath": "src/lib/ai/scoring.ts",
+            "line": 52,
+            "score": 0.56,
+            "impactedCount": 6,
+            "risk": "LOW",
+            "riskSharedAxes": "LOW",
+            "riskScale": {
+              "comparableAcrossKinds": false,
+              "unusedAxes": [
+                {
+                  "axis": "processes",
+                  "reason": "enrichment-skipped"
+                },
+                {
+                  "axis": "modules",
+                  "reason": "enrichment-skipped"
+                }
+              ]
+            },
+            "direct": 2
+          },
+          {
+            "uid": "Function:src/lib/ai/coordinator-d2a-guard.test.ts:fn@170:59.calculateCompositeScore@205:15",
+            "name": "calculateCompositeScore",
+            "kind": "Function",
+            "filePath": "src/lib/ai/coordinator-d2a-guard.test.ts",
+            "line": 206,
+            "score": 0.56,
+            "impactedCount": 0,
+            "risk": "UNKNOWN",
+            "riskSharedAxes": "UNKNOWN",
+            "riskScale": {
+              "comparableAcrossKinds": false,
+              "unusedAxes": [
+                {
+                  "axis": "processes",
+                  "reason": "enrichment-skipped"
+                },
+                {
+                  "axis": "modules",
+                  "reason": "enrichment-skipped"
+                }
+              ]
+            },
+            "direct": 0,
+            "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe."
+          },
+          {
+            "uid": "Function:src/lib/ai/coordinator-d2a-guard.test.ts:fn@247:53.calculateCompositeScore@282:15",
+            "name": "calculateCompositeScore",
+            "kind": "Function",
+            "filePath": "src/lib/ai/coordinator-d2a-guard.test.ts",
+            "line": 283,
+            "score": 0.56,
+            "impactedCount": 0,
+            "risk": "UNKNOWN",
+            "riskSharedAxes": "UNKNOWN",
+            "riskScale": {
+              "comparableAcrossKinds": false,
+              "unusedAxes": [
+                {
+                  "axis": "processes",
+                  "reason": "enrichment-skipped"
+                },
+                {
+                  "axis": "modules",
+                  "reason": "enrichment-skipped"
+                }
+              ]
+            },
+            "direct": 0,
+            "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe."
+          },
+          {
+            "uid": "Function:src/lib/ai/coordinator-d2a-guard.test.ts:fn@54:95.calculateCompositeScore@101:6",
+            "name": "calculateCompositeScore",
+            "kind": "Function",
+            "filePath": "src/lib/ai/coordinator-d2a-guard.test.ts",
+            "line": 102,
+            "score": 0.56,
+            "impactedCount": 0,
+            "risk": "UNKNOWN",
+            "riskSharedAxes": "UNKNOWN",
+            "riskScale": {
+              "comparableAcrossKinds": false,
+              "unusedAxes": [
+                {
+                  "axis": "processes",
+                  "reason": "enrichment-skipped"
+                },
+                {
+                  "axis": "modules",
+                  "reason": "enrichment-skipped"
+                }
+              ]
+            },
+            "direct": 0,
+            "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe."
+          },
+          {
+            "uid": "Function:src/lib/ai/coordinator-claude-fallback.test.ts:fn@122:73.calculateCompositeScore@157:15",
+            "name": "calculateCompositeScore",
+            "kind": "Function",
+            "filePath": "src/lib/ai/coordinator-claude-fallback.test.ts",
+            "line": 158,
+            "score": 0.56,
+            "impactedCount": 0,
+            "risk": "UNKNOWN",
+            "riskSharedAxes": "UNKNOWN",
+            "riskScale": {
+              "comparableAcrossKinds": false,
+              "unusedAxes": [
+                {
+                  "axis": "processes",
+                  "reason": "enrichment-skipped"
+                },
+                {
+                  "axis": "modules",
+                  "reason": "enrichment-skipped"
+                }
+              ]
+            },
+            "direct": 0,
+            "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe."
+          },
+          {
+            "uid": "Function:src/lib/ai/coordinator-claude-fallback.test.ts:fn@54:58.calculateCompositeScore@89:15",
+            "name": "calculateCompositeScore",
+            "kind": "Function",
+            "filePath": "src/lib/ai/coordinator-claude-fallback.test.ts",
+            "line": 90,
+            "score": 0.56,
+            "impactedCount": 0,
+            "risk": "UNKNOWN",
+            "riskSharedAxes": "UNKNOWN",
+            "riskScale": {
+              "comparableAcrossKinds": false,
+              "unusedAxes": [
+                {
+                  "axis": "processes",
+                  "reason": "enrichment-skipped"
+                },
+                {
+                  "axis": "modules",
+                  "reason": "enrichment-skipped"
+                }
+              ]
+            },
+            "direct": 0,
+            "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe."
+          }
+        ],
+        "staleness": {
+          "status": "behind",
+          "commitsBehind": 1,
+          "hint": "⚠️ Index is 1 commit behind HEAD. Run analyze tool to update."
+        }
+      }
+    },
+    {
+      "target": "analyzeConfluences",
+      "result": {
+        "status": "ambiguous",
+        "message": "Found 14 symbols matching 'analyzeConfluences' (showing 6 of 14). Blast radius differs per candidate (max 5 impacted at risk UNKNOWN; LOW among the candidates that resolved, and at least one could not be walked). Disambiguate with target_uid (or file_path/kind) for a single authoritative result.",
+        "target": {
+          "name": "analyzeConfluences"
+        },
+        "direction": "upstream",
+        "totalCandidates": 14,
+        "candidatesTruncated": true,
+        "impactedCount": null,
+        "risk": "UNKNOWN",
+        "maxImpactedCount": 5,
+        "maxRisk": "UNKNOWN",
+        "knownMaxRisk": "LOW",
+        "candidates": [
+          {
+            "uid": "Function:src/lib/ai/confluence-scoring.ts:analyzeConfluences",
+            "name": "analyzeConfluences",
+            "kind": "Function",
+            "filePath": "src/lib/ai/confluence-scoring.ts",
+            "line": 27,
+            "score": 0.56,
+            "impactedCount": 5,
+            "risk": "LOW",
+            "riskSharedAxes": "LOW",
+            "riskScale": {
+              "comparableAcrossKinds": false,
+              "unusedAxes": [
+                {
+                  "axis": "processes",
+                  "reason": "enrichment-skipped"
+                },
+                {
+                  "axis": "modules",
+                  "reason": "enrichment-skipped"
+                }
+              ]
+            },
+            "direct": 1
+          },
+          {
+            "uid": "Function:src/lib/ai/coordinator-d2a-guard.test.ts:fn@170:59.analyzeConfluences@209:6",
+            "name": "analyzeConfluences",
+            "kind": "Function",
+            "filePath": "src/lib/ai/coordinator-d2a-guard.test.ts",
+            "line": 210,
+            "score": 0.56,
+            "impactedCount": 0,
+            "risk": "UNKNOWN",
+            "riskSharedAxes": "UNKNOWN",
+            "riskScale": {
+              "comparableAcrossKinds": false,
+              "unusedAxes": [
+                {
+                  "axis": "processes",
+                  "reason": "enrichment-skipped"
+                },
+                {
+                  "axis": "modules",
+                  "reason": "enrichment-skipped"
+                }
+              ]
+            },
+            "direct": 0,
+            "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe."
+          },
+          {
+            "uid": "Function:src/lib/ai/coordinator-d2a-guard.test.ts:fn@247:53.analyzeConfluences@286:6",
+            "name": "analyzeConfluences",
+            "kind": "Function",
+            "filePath": "src/lib/ai/coordinator-d2a-guard.test.ts",
+            "line": 287,
+            "score": 0.56,
+            "impactedCount": 0,
+            "risk": "UNKNOWN",
+            "riskSharedAxes": "UNKNOWN",
+            "riskScale": {
+              "comparableAcrossKinds": false,
+              "unusedAxes": [
+                {
+                  "axis": "processes",
+                  "reason": "enrichment-skipped"
+                },
+                {
+                  "axis": "modules",
+                  "reason": "enrichment-skipped"
+                }
+              ]
+            },
+            "direct": 0,
+            "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe."
+          },
+          {
+            "uid": "Function:src/lib/ai/coordinator-d2a-guard.test.ts:fn@54:95.analyzeConfluences@106:6",
+            "name": "analyzeConfluences",
+            "kind": "Function",
+            "filePath": "src/lib/ai/coordinator-d2a-guard.test.ts",
+            "line": 107,
+            "score": 0.56,
+            "impactedCount": 0,
+            "risk": "UNKNOWN",
+            "riskSharedAxes": "UNKNOWN",
+            "riskScale": {
+              "comparableAcrossKinds": false,
+              "unusedAxes": [
+                {
+                  "axis": "processes",
+                  "reason": "enrichment-skipped"
+                },
+                {
+                  "axis": "modules",
+                  "reason": "enrichment-skipped"
+                }
+              ]
+            },
+            "direct": 0,
+            "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe."
+          },
+          {
+            "uid": "Function:src/lib/ai/coordinator-claude-fallback.test.ts:fn@122:73.analyzeConfluences@161:6",
+            "name": "analyzeConfluences",
+            "kind": "Function",
+            "filePath": "src/lib/ai/coordinator-claude-fallback.test.ts",
+            "line": 162,
+            "score": 0.56,
+            "impactedCount": 0,
+            "risk": "UNKNOWN",
+            "riskSharedAxes": "UNKNOWN",
+            "riskScale": {
+              "comparableAcrossKinds": false,
+              "unusedAxes": [
+                {
+                  "axis": "processes",
+                  "reason": "enrichment-skipped"
+                },
+                {
+                  "axis": "modules",
+                  "reason": "enrichment-skipped"
+                }
+              ]
+            },
+            "direct": 0,
+            "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe."
+          },
+          {
+            "uid": "Function:src/lib/ai/coordinator-claude-fallback.test.ts:fn@54:58.analyzeConfluences@93:6",
+            "name": "analyzeConfluences",
+            "kind": "Function",
+            "filePath": "src/lib/ai/coordinator-claude-fallback.test.ts",
+            "line": 94,
+            "score": 0.56,
+            "impactedCount": 0,
+            "risk": "UNKNOWN",
+            "riskSharedAxes": "UNKNOWN",
+            "riskScale": {
+              "comparableAcrossKinds": false,
+              "unusedAxes": [
+                {
+                  "axis": "processes",
+                  "reason": "enrichment-skipped"
+                },
+                {
+                  "axis": "modules",
+                  "reason": "enrichment-skipped"
+                }
+              ]
+            },
+            "direct": 0,
+            "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe."
+          }
+        ],
+        "staleness": {
+          "status": "behind",
+          "commitsBehind": 1,
+          "hint": "⚠️ Index is 1 commit behind HEAD. Run analyze tool to update."
+        }
+      }
+    },
+    {
+      "target": "publishSignal",
+      "result": {
+        "status": "ambiguous",
+        "message": "Found 20 symbols matching 'publishSignal' (showing 6 of 20). Blast radius differs per candidate (max 4 impacted at risk UNKNOWN; LOW among the candidates that resolved, and at least one could not be walked). Disambiguate with target_uid (or file_path/kind) for a single authoritative result.",
+        "target": {
+          "name": "publishSignal"
+        },
+        "direction": "upstream",
+        "totalCandidates": 20,
+        "candidatesTruncated": true,
+        "impactedCount": null,
+        "risk": "UNKNOWN",
+        "maxImpactedCount": 4,
+        "maxRisk": "UNKNOWN",
+        "knownMaxRisk": "LOW",
+        "candidates": [
+          {
+            "uid": "Function:src/lib/agents/agent-bus.ts:publishSignal",
+            "name": "publishSignal",
+            "kind": "Function",
+            "filePath": "src/lib/agents/agent-bus.ts",
+            "line": 93,
+            "score": 0.56,
+            "impactedCount": 4,
+            "risk": "LOW",
+            "riskSharedAxes": "LOW",
+            "riskScale": {
+              "comparableAcrossKinds": false,
+              "unusedAxes": [
+                {
+                  "axis": "processes",
+                  "reason": "enrichment-skipped"
+                },
+                {
+                  "axis": "modules",
+                  "reason": "enrichment-skipped"
+                }
+              ]
+            },
+            "direct": 4
+          },
+          {
+            "uid": "Function:src/lib/agents/memory-agent.test.ts:fn@15:41.publishSignal@17:46",
+            "name": "publishSignal",
+            "kind": "Function",
+            "filePath": "src/lib/agents/memory-agent.test.ts",
+            "line": 18,
+            "score": 0.56,
+            "impactedCount": 0,
+            "risk": "UNKNOWN",
+            "riskSharedAxes": "UNKNOWN",
+            "riskScale": {
+              "comparableAcrossKinds": false,
+              "unusedAxes": [
+                {
+                  "axis": "processes",
+                  "reason": "enrichment-skipped"
+                },
+                {
+                  "axis": "modules",
+                  "reason": "enrichment-skipped"
+                }
+              ]
+            },
+            "direct": 0,
+            "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe."
+          },
+          {
+            "uid": "Function:src/lib/ai/conversation-boundaries.test.ts:dispatcherFixture.publishSignal@114:113",
+            "name": "publishSignal",
+            "kind": "Function",
+            "filePath": "src/lib/ai/conversation-boundaries.test.ts",
+            "line": 115,
+            "score": 0.56,
+            "impactedCount": 0,
+            "risk": "UNKNOWN",
+            "riskSharedAxes": "UNKNOWN",
+            "riskScale": {
+              "comparableAcrossKinds": false,
+              "unusedAxes": [
+                {
+                  "axis": "processes",
+                  "reason": "enrichment-skipped"
+                },
+                {
+                  "axis": "modules",
+                  "reason": "enrichment-skipped"
+                }
+              ]
+            },
+            "direct": 0,
+            "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe."
+          },
+          {
+            "uid": "Function:src/lib/agents/execution-agent-invalid.test.ts:fn@14:84.publishSignal@15:78",
+            "name": "publishSignal",
+            "kind": "Function",
+            "filePath": "src/lib/agents/execution-agent-invalid.test.ts",
+            "line": 16,
+            "score": 0.56,
+            "impactedCount": 0,
+            "risk": "UNKNOWN",
+            "riskSharedAxes": "UNKNOWN",
+            "riskScale": {
+              "comparableAcrossKinds": false,
+              "unusedAxes": [
+                {
+                  "axis": "processes",
+                  "reason": "enrichment-skipped"
+                },
+                {
+                  "axis": "modules",
+                  "reason": "enrichment-skipped"
+                }
+              ]
+            },
+            "direct": 0,
+            "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe."
+          },
+          {
+            "uid": "Function:src/lib/agents/execution-agent-invalid.test.ts:fn@5:102.publishSignal@7:78",
+            "name": "publishSignal",
+            "kind": "Function",
+            "filePath": "src/lib/agents/execution-agent-invalid.test.ts",
+            "line": 8,
+            "score": 0.56,
+            "impactedCount": 0,
+            "risk": "UNKNOWN",
+            "riskSharedAxes": "UNKNOWN",
+            "riskScale": {
+              "comparableAcrossKinds": false,
+              "unusedAxes": [
+                {
+                  "axis": "processes",
+                  "reason": "enrichment-skipped"
+                },
+                {
+                  "axis": "modules",
+                  "reason": "enrichment-skipped"
+                }
+              ]
+            },
+            "direct": 0,
+            "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe."
+          },
+          {
+            "uid": "Function:src/lib/agents/execution-agent-scoring.test.ts:fn@102:64.publishSignal@106:6",
+            "name": "publishSignal",
+            "kind": "Function",
+            "filePath": "src/lib/agents/execution-agent-scoring.test.ts",
+            "line": 107,
+            "score": 0.56,
+            "impactedCount": 0,
+            "risk": "UNKNOWN",
+            "riskSharedAxes": "UNKNOWN",
+            "riskScale": {
+              "comparableAcrossKinds": false,
+              "unusedAxes": [
+                {
+                  "axis": "processes",
+                  "reason": "enrichment-skipped"
+                },
+                {
+                  "axis": "modules",
+                  "reason": "enrichment-skipped"
+                }
+              ]
+            },
+            "direct": 0,
+            "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe."
+          }
+        ],
+        "staleness": {
+          "status": "behind",
+          "commitsBehind": 1,
+          "hint": "⚠️ Index is 1 commit behind HEAD. Run analyze tool to update."
+        }
+      }
+    },
+    {
+      "target": "readRecentSignals",
+      "result": {
+        "target": {
+          "id": "Function:src/lib/agents/agent-bus.ts:readRecentSignals",
+          "name": "readRecentSignals",
+          "type": "Function",
+          "filePath": "src/lib/agents/agent-bus.ts"
+        },
+        "direction": "upstream",
+        "impactedCount": 1,
+        "risk": "LOW",
+        "riskSharedAxes": "LOW",
+        "riskScale": {
+          "comparableAcrossKinds": true,
+          "unusedAxes": []
+        },
+        "epistemic": "exact",
+        "summary": {
+          "direct": 1,
+          "processes_affected": 1,
+          "modules_affected": 1
+        },
+        "byDepthCounts": {
+          "1": 1
+        },
+        "affected_processes": [
+          {
+            "name": "GET",
+            "type": "Function",
+            "filePath": "src/app/api/agents/status/route.ts",
+            "affected_process_count": 2,
+            "total_hits": 2,
+            "earliest_broken_step": 1
+          }
+        ],
+        "affected_modules": [
+          {
+            "name": "Agents",
+            "hits": 1,
+            "impact": "direct"
+          }
+        ],
+        "byDepth": {
+          "1": [
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/agents/status/route.ts:GET",
+              "name": "GET",
+              "filePath": "src/app/api/agents/status/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": [
+                {
+                  "id": "proc_107_get",
+                  "label": "GET → CreateClient",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_99_get",
+                  "label": "GET → HB_KEY",
+                  "processType": "intra_community",
+                  "step": 1
+                }
+              ]
+            }
+          ]
+        },
+        "staleness": {
+          "status": "behind",
+          "commitsBehind": 1,
+          "hint": "⚠️ Index is 1 commit behind HEAD. Run analyze tool to update."
+        }
+      }
+    },
+    {
+      "target": "readAllHeartbeats",
+      "result": {
+        "target": {
+          "id": "Function:src/lib/agents/agent-bus.ts:readAllHeartbeats",
+          "name": "readAllHeartbeats",
+          "type": "Function",
+          "filePath": "src/lib/agents/agent-bus.ts"
+        },
+        "direction": "upstream",
+        "impactedCount": 1,
+        "risk": "LOW",
+        "riskSharedAxes": "LOW",
+        "riskScale": {
+          "comparableAcrossKinds": true,
+          "unusedAxes": []
+        },
+        "epistemic": "exact",
+        "summary": {
+          "direct": 1,
+          "processes_affected": 1,
+          "modules_affected": 1
+        },
+        "byDepthCounts": {
+          "1": 1
+        },
+        "affected_processes": [
+          {
+            "name": "GET",
+            "type": "Function",
+            "filePath": "src/app/api/agents/status/route.ts",
+            "affected_process_count": 2,
+            "total_hits": 2,
+            "earliest_broken_step": 1
+          }
+        ],
+        "affected_modules": [
+          {
+            "name": "Agents",
+            "hits": 1,
+            "impact": "direct"
+          }
+        ],
+        "byDepth": {
+          "1": [
+            {
+              "depth": 1,
+              "id": "Function:src/app/api/agents/status/route.ts:GET",
+              "name": "GET",
+              "filePath": "src/app/api/agents/status/route.ts",
+              "relationType": "CALLS",
+              "confidence": 0.85,
+              "processes": [
+                {
+                  "id": "proc_107_get",
+                  "label": "GET → CreateClient",
+                  "processType": "cross_community",
+                  "step": 1
+                },
+                {
+                  "id": "proc_99_get",
+                  "label": "GET → HB_KEY",
+                  "processType": "intra_community",
+                  "step": 1
+                }
+              ]
+            }
+          ]
+        },
+        "staleness": {
+          "status": "behind",
+          "commitsBehind": 1,
+          "hint": "⚠️ Index is 1 commit behind HEAD. Run analyze tool to update."
+        }
+      }
+    },
+    {
+      "target": "runAnalysis",
+      "result": {
+        "error": "Target 'runAnalysis' not found",
+        "target": {
+          "name": "runAnalysis"
+        },
+        "direction": "upstream",
+        "impactedCount": null,
+        "risk": "UNKNOWN"
+      }
+    },
+    {
+      "target": "publishHeartbeat",
+      "result": {
+        "status": "ambiguous",
+        "message": "Found 20 symbols matching 'publishHeartbeat' (showing 6 of 20). Blast radius differs per candidate (max 4 impacted at risk UNKNOWN; LOW among the candidates that resolved, and at least one could not be walked). Disambiguate with target_uid (or file_path/kind) for a single authoritative result.",
+        "target": {
+          "name": "publishHeartbeat"
+        },
+        "direction": "upstream",
+        "totalCandidates": 20,
+        "candidatesTruncated": true,
+        "impactedCount": null,
+        "risk": "UNKNOWN",
+        "maxImpactedCount": 4,
+        "maxRisk": "UNKNOWN",
+        "knownMaxRisk": "LOW",
+        "candidates": [
+          {
+            "uid": "Function:src/lib/agents/agent-bus.ts:publishHeartbeat",
+            "name": "publishHeartbeat",
+            "kind": "Function",
+            "filePath": "src/lib/agents/agent-bus.ts",
+            "line": 52,
+            "score": 0.56,
+            "impactedCount": 4,
+            "risk": "LOW",
+            "riskSharedAxes": "LOW",
+            "riskScale": {
+              "comparableAcrossKinds": false,
+              "unusedAxes": [
+                {
+                  "axis": "processes",
+                  "reason": "enrichment-skipped"
+                },
+                {
+                  "axis": "modules",
+                  "reason": "enrichment-skipped"
+                }
+              ]
+            },
+            "direct": 4
+          },
+          {
+            "uid": "Function:src/lib/agents/memory-agent.test.ts:fn@15:41.publishHeartbeat@17:90",
+            "name": "publishHeartbeat",
+            "kind": "Function",
+            "filePath": "src/lib/agents/memory-agent.test.ts",
+            "line": 18,
+            "score": 0.56,
+            "impactedCount": 0,
+            "risk": "UNKNOWN",
+            "riskSharedAxes": "UNKNOWN",
+            "riskScale": {
+              "comparableAcrossKinds": false,
+              "unusedAxes": [
+                {
+                  "axis": "processes",
+                  "reason": "enrichment-skipped"
+                },
+                {
+                  "axis": "modules",
+                  "reason": "enrichment-skipped"
+                }
+              ]
+            },
+            "direct": 0,
+            "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe."
+          },
+          {
+            "uid": "Function:src/lib/ai/conversation-boundaries.test.ts:dispatcherFixture.publishHeartbeat@114:32",
+            "name": "publishHeartbeat",
+            "kind": "Function",
+            "filePath": "src/lib/ai/conversation-boundaries.test.ts",
+            "line": 115,
+            "score": 0.56,
+            "impactedCount": 0,
+            "risk": "UNKNOWN",
+            "riskSharedAxes": "UNKNOWN",
+            "riskScale": {
+              "comparableAcrossKinds": false,
+              "unusedAxes": [
+                {
+                  "axis": "processes",
+                  "reason": "enrichment-skipped"
+                },
+                {
+                  "axis": "modules",
+                  "reason": "enrichment-skipped"
+                }
+              ]
+            },
+            "direct": 0,
+            "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe."
+          },
+          {
+            "uid": "Function:src/lib/agents/execution-agent-invalid.test.ts:fn@14:84.publishHeartbeat@15:44",
+            "name": "publishHeartbeat",
+            "kind": "Function",
+            "filePath": "src/lib/agents/execution-agent-invalid.test.ts",
+            "line": 16,
+            "score": 0.56,
+            "impactedCount": 0,
+            "risk": "UNKNOWN",
+            "riskSharedAxes": "UNKNOWN",
+            "riskScale": {
+              "comparableAcrossKinds": false,
+              "unusedAxes": [
+                {
+                  "axis": "processes",
+                  "reason": "enrichment-skipped"
+                },
+                {
+                  "axis": "modules",
+                  "reason": "enrichment-skipped"
+                }
+              ]
+            },
+            "direct": 0,
+            "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe."
+          },
+          {
+            "uid": "Function:src/lib/agents/execution-agent-invalid.test.ts:fn@5:102.publishHeartbeat@7:44",
+            "name": "publishHeartbeat",
+            "kind": "Function",
+            "filePath": "src/lib/agents/execution-agent-invalid.test.ts",
+            "line": 8,
+            "score": 0.56,
+            "impactedCount": 0,
+            "risk": "UNKNOWN",
+            "riskSharedAxes": "UNKNOWN",
+            "riskScale": {
+              "comparableAcrossKinds": false,
+              "unusedAxes": [
+                {
+                  "axis": "processes",
+                  "reason": "enrichment-skipped"
+                },
+                {
+                  "axis": "modules",
+                  "reason": "enrichment-skipped"
+                }
+              ]
+            },
+            "direct": 0,
+            "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe."
+          },
+          {
+            "uid": "Function:src/lib/agents/execution-agent-scoring.test.ts:fn@102:64.publishHeartbeat@105:6",
+            "name": "publishHeartbeat",
+            "kind": "Function",
+            "filePath": "src/lib/agents/execution-agent-scoring.test.ts",
+            "line": 106,
+            "score": 0.56,
+            "impactedCount": 0,
+            "risk": "UNKNOWN",
+            "riskSharedAxes": "UNKNOWN",
+            "riskScale": {
+              "comparableAcrossKinds": false,
+              "unusedAxes": [
+                {
+                  "axis": "processes",
+                  "reason": "enrichment-skipped"
+                },
+                {
+                  "axis": "modules",
+                  "reason": "enrichment-skipped"
+                }
+              ]
+            },
+            "direct": 0,
+            "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe."
+          }
+        ],
+        "staleness": {
+          "status": "behind",
+          "commitsBehind": 1,
+          "hint": "⚠️ Index is 1 commit behind HEAD. Run analyze tool to update."
+        }
+      }
+    },
+    {
+      "target": "executeAgent",
+      "result": {
+        "error": "Target 'executeAgent' not found",
+        "target": {
+          "name": "executeAgent"
+        },
+        "direction": "upstream",
+        "impactedCount": null,
+        "risk": "UNKNOWN"
+      }
+    },
+    {
+      "target": "browserAcceptance",
+      "result": {
+        "status": "ambiguous",
+        "message": "Found 5 symbols matching 'browserAcceptance'. Blast radius differs per candidate (max 0 impacted at risk UNKNOWN). Disambiguate with target_uid (or file_path/kind) for a single authoritative result.",
+        "target": {
+          "name": "browserAcceptance"
+        },
+        "direction": "upstream",
+        "totalCandidates": 5,
+        "impactedCount": null,
+        "risk": "UNKNOWN",
+        "maxImpactedCount": 0,
+        "maxRisk": "UNKNOWN",
+        "candidates": [
+          {
+            "uid": "Function:tests/authenticated/browser-acceptance.mjs:browserAcceptance",
+            "name": "browserAcceptance",
+            "kind": "Function",
+            "filePath": "tests/authenticated/browser-acceptance.mjs",
+            "line": 7,
+            "score": 0.56,
+            "impactedCount": 0,
+            "risk": "UNKNOWN",
+            "riskSharedAxes": "UNKNOWN",
+            "riskScale": {
+              "comparableAcrossKinds": false,
+              "unusedAxes": [
+                {
+                  "axis": "processes",
+                  "reason": "enrichment-skipped"
+                },
+                {
+                  "axis": "modules",
+                  "reason": "enrichment-skipped"
+                }
+              ]
+            },
+            "direct": 0,
+            "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe."
+          },
+          {
+            "uid": "Function:audits/midas-t8-20261012/authenticated-extension.mjs:browserAcceptance",
+            "name": "browserAcceptance",
+            "kind": "Function",
+            "filePath": "audits/midas-t8-20261012/authenticated-extension.mjs",
+            "line": 10,
+            "score": 0.56,
+            "impactedCount": 0,
+            "risk": "UNKNOWN",
+            "riskSharedAxes": "UNKNOWN",
+            "riskScale": {
+              "comparableAcrossKinds": false,
+              "unusedAxes": [
+                {
+                  "axis": "processes",
+                  "reason": "enrichment-skipped"
+                },
+                {
+                  "axis": "modules",
+                  "reason": "enrichment-skipped"
+                }
+              ]
+            },
+            "direct": 0,
+            "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe."
+          },
+          {
+            "uid": "Function:audits/midas-t8-20261012/authenticated-c6d1764/independent-initial-source.mjs:browserAcceptance",
+            "name": "browserAcceptance",
+            "kind": "Function",
+            "filePath": "audits/midas-t8-20261012/authenticated-c6d1764/independent-initial-source.mjs",
+            "line": 10,
+            "score": 0.56,
+            "impactedCount": 0,
+            "risk": "UNKNOWN",
+            "riskSharedAxes": "UNKNOWN",
+            "riskScale": {
+              "comparableAcrossKinds": false,
+              "unusedAxes": [
+                {
+                  "axis": "processes",
+                  "reason": "enrichment-skipped"
+                },
+                {
+                  "axis": "modules",
+                  "reason": "enrichment-skipped"
+                }
+              ]
+            },
+            "direct": 0,
+            "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe."
+          },
+          {
+            "uid": "Function:audits/midas-t8-20261012/authenticated-c6d1764/independent-corrected-source.mjs:browserAcceptance",
+            "name": "browserAcceptance",
+            "kind": "Function",
+            "filePath": "audits/midas-t8-20261012/authenticated-c6d1764/independent-corrected-source.mjs",
+            "line": 10,
+            "score": 0.56,
+            "impactedCount": 0,
+            "risk": "UNKNOWN",
+            "riskSharedAxes": "UNKNOWN",
+            "riskScale": {
+              "comparableAcrossKinds": false,
+              "unusedAxes": [
+                {
+                  "axis": "processes",
+                  "reason": "enrichment-skipped"
+                },
+                {
+                  "axis": "modules",
+                  "reason": "enrichment-skipped"
+                }
+              ]
+            },
+            "direct": 0,
+            "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe."
+          },
+          {
+            "uid": "Function:audits/midas-t8-20261012/authenticated-c6d1764/independent-webkit-diagnostic-source.mjs:browserAcceptance",
+            "name": "browserAcceptance",
+            "kind": "Function",
+            "filePath": "audits/midas-t8-20261012/authenticated-c6d1764/independent-webkit-diagnostic-source.mjs",
+            "line": 10,
+            "score": 0.56,
+            "impactedCount": 0,
+            "risk": "UNKNOWN",
+            "riskSharedAxes": "UNKNOWN",
+            "riskScale": {
+              "comparableAcrossKinds": false,
+              "unusedAxes": [
+                {
+                  "axis": "processes",
+                  "reason": "enrichment-skipped"
+                },
+                {
+                  "axis": "modules",
+                  "reason": "enrichment-skipped"
+                }
+              ]
+            },
+            "direct": 0,
+            "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe."
+          }
+        ],
+        "staleness": {
+          "status": "behind",
+          "commitsBehind": 1,
+          "hint": "⚠️ Index is 1 commit behind HEAD. Run analyze tool to update."
+        }
+      }
+    },
+    {
+      "target": "criticalJourneys",
+      "result": {
+        "target": {
+          "id": "Function:tests/authenticated/critical-journeys.mjs:criticalJourneys",
+          "name": "criticalJourneys",
+          "type": "Function",
+          "filePath": "tests/authenticated/critical-journeys.mjs"
+        },
+        "direction": "upstream",
+        "impactedCount": 0,
+        "risk": "UNKNOWN",
+        "riskSharedAxes": "UNKNOWN",
+        "riskScale": {
+          "comparableAcrossKinds": true,
+          "unusedAxes": []
+        },
+        "riskNote": "No callers resolved. Absence of edges is not evidence the symbol is unused: a caller reaching it through a reference class this index does not record — plain-object property access, a bare-identifier read of a module-scope const — produces no edge to find. Confirm with a text search before treating the change as safe.",
+        "epistemic": "exact",
+        "summary": {
+          "direct": 0,
+          "processes_affected": 0,
+          "modules_affected": 0
+        },
+        "byDepthCounts": {},
+        "affected_processes": [],
+        "affected_modules": [],
+        "byDepth": {},
+        "staleness": {
+          "status": "behind",
+          "commitsBehind": 1,
+          "hint": "⚠️ Index is 1 commit behind HEAD. Run analyze tool to update."
+        }
+      }
+    },
+    {
+      "target": "runBT03UpstreamRecovery",
+      "result": {
+        "error": "Target 'runBT03UpstreamRecovery' not found",
+        "target": {
+          "name": "runBT03UpstreamRecovery"
+        },
+        "direction": "upstream",
+        "impactedCount": null,
+        "risk": "UNKNOWN"
+      }
+    }
+  ],
+  "limitation": "Index 626a02c; direct source/diff review required for newer symbols.",
+  "repos": {
+    "repositories": [
+      {
+        "name": "midas-t1-20261012",
+        "path": "/Users/matissdornier/purama/midas/.worktrees/midas-t1-integration-20261012",
+        "indexedAt": "2026-10-13T17:33:44.051Z",
+        "lastCommit": "626a02c065a9d675130a9075d64363fb38e76d90",
+        "remoteUrl": "https://github.com/puramapro-oss/midas",
+        "stats": {
+          "files": 1987,
+          "nodes": 21253,
+          "edges": 38800,
+          "communities": 536,
+          "processes": 238,
+          "embeddings": 0
+        },
+        "staleness": {
+          "status": "behind",
+          "commitsBehind": 1,
+          "hint": "⚠️ Index is 1 commit behind HEAD. Run analyze tool to update."
+        },
+        "branch": "codex/midas-t1-integration-20261012",
+        "storagePath": "/private/tmp/midas-t1-node24-20261012.NRxe8k/gitnexus-indexes/midas-t1-integration-20261012-d91ad47f0842",
+        "contentRetention": "full",
+        "sourceAvailable": true
+      }
+    ],
+    "pagination": {
+      "total": 1,
+      "limit": 50,
+      "offset": 0,
+      "returned": 1,
+      "hasMore": false
+    }
+  }
+}

@@ -1,0 +1,214 @@
+{
+  "processes": [
+    {
+      "id": "proc_66_post",
+      "summary": "POST → HasLiveEntitlement",
+      "priority": 0.101,
+      "symbol_count": 2,
+      "process_type": "intra_community",
+      "step_count": 4
+    },
+    {
+      "id": "proc_62_post",
+      "summary": "POST → ResolveLiveExecutionAuthority",
+      "priority": 0.085,
+      "symbol_count": 1,
+      "process_type": "cross_community",
+      "step_count": 4
+    },
+    {
+      "id": "proc_63_post",
+      "summary": "POST → LedgerKey",
+      "priority": 0.085,
+      "symbol_count": 1,
+      "process_type": "cross_community",
+      "step_count": 4
+    },
+    {
+      "id": "proc_64_post",
+      "summary": "POST → ResolveProviderRiskLimits",
+      "priority": 0.085,
+      "symbol_count": 1,
+      "process_type": "cross_community",
+      "step_count": 4
+    },
+    {
+      "id": "proc_65_post",
+      "summary": "POST → AssertLiveRisk",
+      "priority": 0.085,
+      "symbol_count": 1,
+      "process_type": "cross_community",
+      "step_count": 4
+    }
+  ],
+  "process_symbols": [
+    {
+      "id": "Function:src/lib/live-execution/service.ts:liveAdmissionRejection",
+      "name": "liveAdmissionRejection",
+      "filePath": "src/lib/live-execution/service.ts",
+      "startLine": 56,
+      "endLine": 71,
+      "module": "Live-execution",
+      "process_id": "proc_66_post",
+      "step_index": 3
+    },
+    {
+      "id": "Function:src/lib/live-execution/service.ts:executeAuthorizedLiveIntent",
+      "name": "executeAuthorizedLiveIntent",
+      "filePath": "src/lib/live-execution/service.ts",
+      "startLine": 73,
+      "endLine": 97,
+      "module": "Live-execution",
+      "process_id": "proc_66_post",
+      "step_index": 2
+    }
+  ],
+  "definitions": [
+    {
+      "id": "Function:deploy/ovh/analysis-cycle-evidence.test.mjs:fixture",
+      "name": "fixture",
+      "filePath": "deploy/ovh/analysis-cycle-evidence.test.mjs",
+      "startLine": 5,
+      "endLine": 10
+    },
+    {
+      "id": "File:deploy/ovh/analysis-cycle-evidence.test.mjs",
+      "name": "analysis-cycle-evidence.test.mjs",
+      "filePath": "deploy/ovh/analysis-cycle-evidence.test.mjs"
+    },
+    {
+      "id": "Property:src/lib/live-execution/service.ts:LiveAdmission.connectionState",
+      "name": "connectionState",
+      "filePath": "src/lib/live-execution/service.ts",
+      "startLine": 42,
+      "endLine": 42
+    },
+    {
+      "id": "Function:audits/midas-t6-20261012/consumer-c01-c02-verification-20261014/snapshot/src/lib/ai/scoring.ts:admitObservations",
+      "name": "admitObservations",
+      "filePath": "audits/midas-t6-20261012/consumer-c01-c02-verification-20261014/snapshot/src/lib/ai/scoring.ts",
+      "startLine": 23,
+      "endLine": 43,
+      "module": "Ai"
+    },
+    {
+      "id": "Property:audits/midas-t6-20261012/consumer-c01-c02-verification-20261014/snapshot/src/lib/ai/scoring.ts:CompositeScoreResult.unavailable_reason",
+      "name": "unavailable_reason",
+      "filePath": "audits/midas-t6-20261012/consumer-c01-c02-verification-20261014/snapshot/src/lib/ai/scoring.ts",
+      "startLine": 73,
+      "endLine": 73
+    },
+    {
+      "id": "File:audits/midas-t6-20261012/consumer-c01-c02-verification-20261014/snapshot/src/lib/ai/scoring.ts",
+      "name": "scoring.ts",
+      "filePath": "audits/midas-t6-20261012/consumer-c01-c02-verification-20261014/snapshot/src/lib/ai/scoring.ts"
+    },
+    {
+      "id": "Function:src/lib/ai/scoring.ts:admitObservations",
+      "name": "admitObservations",
+      "filePath": "src/lib/ai/scoring.ts",
+      "startLine": 23,
+      "endLine": 43,
+      "module": "Ai"
+    },
+    {
+      "id": "Property:src/lib/ai/scoring.ts:CompositeScoreResult.unavailable_reason",
+      "name": "unavailable_reason",
+      "filePath": "src/lib/ai/scoring.ts",
+      "startLine": 73,
+      "endLine": 73
+    },
+    {
+      "id": "File:src/lib/ai/scoring.ts",
+      "name": "scoring.ts",
+      "filePath": "src/lib/ai/scoring.ts"
+    },
+    {
+      "id": "Function:deploy/ovh/analysis-cycle-evidence.mjs:summarizeAnalysisCycle",
+      "name": "summarizeAnalysisCycle",
+      "filePath": "deploy/ovh/analysis-cycle-evidence.mjs",
+      "startLine": 2,
+      "endLine": 28,
+      "module": "Ovh"
+    },
+    {
+      "id": "File:deploy/ovh/analysis-cycle-evidence.mjs",
+      "name": "analysis-cycle-evidence.mjs",
+      "filePath": "deploy/ovh/analysis-cycle-evidence.mjs"
+    },
+    {
+      "id": "Const:src/lib/ai/confluence-scoring.ts:AGENT_CONFLUENCE_WEIGHTS",
+      "name": "AGENT_CONFLUENCE_WEIGHTS",
+      "filePath": "src/lib/ai/confluence-scoring.ts",
+      "startLine": 13,
+      "endLine": 19
+    },
+    {
+      "id": "Function:src/lib/ai/confluence-scoring.ts:analyzeConfluences",
+      "name": "analyzeConfluences",
+      "filePath": "src/lib/ai/confluence-scoring.ts",
+      "startLine": 28,
+      "endLine": 77,
+      "module": "Ai"
+    },
+    {
+      "id": "File:src/lib/ai/confluence-scoring.ts",
+      "name": "confluence-scoring.ts",
+      "filePath": "src/lib/ai/confluence-scoring.ts"
+    },
+    {
+      "id": "Function:src/lib/exchange/binance-public.ts:fetchHistoricalKlines",
+      "name": "fetchHistoricalKlines",
+      "filePath": "src/lib/exchange/binance-public.ts",
+      "startLine": 87,
+      "endLine": 106,
+      "module": "Exchange"
+    },
+    {
+      "id": "File:src/lib/exchange/binance-public.ts",
+      "name": "binance-public.ts",
+      "filePath": "src/lib/exchange/binance-public.ts"
+    },
+    {
+      "id": "Const:audits/midas-t6-20261012/consumer-audit-c6d1764/probe.mjs:absent",
+      "name": "absent",
+      "filePath": "audits/midas-t6-20261012/consumer-audit-c6d1764/probe.mjs",
+      "startLine": 90,
+      "endLine": 90
+    },
+    {
+      "id": "Const:audits/midas-t6-20261012/consumer-audit-c6d1764/probe.mjs:d",
+      "name": "d",
+      "filePath": "audits/midas-t6-20261012/consumer-audit-c6d1764/probe.mjs",
+      "startLine": 127,
+      "endLine": 127
+    },
+    {
+      "id": "File:audits/midas-t6-20261012/consumer-audit-c6d1764/probe.mjs",
+      "name": "probe.mjs",
+      "filePath": "audits/midas-t6-20261012/consumer-audit-c6d1764/probe.mjs"
+    },
+    {
+      "id": "Function:src/lib/exchange/kraken-public.ts:fetchKlinesWithSource.empty@104:2",
+      "name": "empty",
+      "filePath": "src/lib/exchange/kraken-public.ts",
+      "startLine": 105,
+      "endLine": 105,
+      "module": "Exchange"
+    }
+  ],
+  "timing": {
+    "vector": 0.8,
+    "bm25": 249.4,
+    "merge": 0.3,
+    "symbol_lookup": 25.7,
+    "ranking": 0.1,
+    "formatting": 0.1,
+    "wall": 276.4
+  },
+  "staleness": {
+    "status": "behind",
+    "commitsBehind": 2,
+    "hint": "⚠️ Index is 2 commits behind HEAD. Run analyze tool to update."
+  }
+}

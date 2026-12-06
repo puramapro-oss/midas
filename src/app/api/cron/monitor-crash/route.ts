@@ -19,7 +19,7 @@ export async function GET(request: NextRequest) {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 15000);
 
-    let btcChange1h = 0;
+    let btcChange1h: number | null = null;
 
     try {
       const url = `${COINGECKO_BASE}/coins/markets?vs_currency=usd&ids=bitcoin&price_change_percentage=1h`;
@@ -30,7 +30,10 @@ export async function GET(request: NextRequest) {
 
       if (response.ok) {
         const data = await response.json();
-        if (data?.[0]?.price_change_percentage_1h_in_currency != null) {
+        if (data?.[0]?.id === 'bitcoin' && typeof data[0].price_change_percentage_1h_in_currency === 'number' &&
+            Number.isFinite(data[0].price_change_percentage_1h_in_currency) &&
+            Number.isFinite(Date.parse(data[0].last_updated)) &&
+            Date.parse(data[0].last_updated) >= Date.now() - 120000 && Date.parse(data[0].last_updated) <= Date.now() + 5000) {
           btcChange1h = data[0].price_change_percentage_1h_in_currency;
         }
       }
@@ -38,10 +41,13 @@ export async function GET(request: NextRequest) {
       clearTimeout(timeout);
     }
 
+    if (btcChange1h === null) return NextResponse.json({ success: false, status: 'unknown',
+      error: 'Observation BTC indisponible ou périmée' }, { status: 503, headers: { 'Cache-Control': 'no-store' } });
+
     const isCrash = btcChange1h <= CRASH_THRESHOLD_PERCENT;
 
     if (isCrash) {
-      const { data: affected } = await supabase
+      const { data: affected, error: pauseError } = await supabase
         .from('profiles')
         .update({
           auto_trade_enabled: false,
@@ -50,7 +56,8 @@ export async function GET(request: NextRequest) {
         .eq('auto_trade_enabled', true)
         .select('id');
 
-      await supabase.from('market_cache').upsert(
+      if (pauseError || !Array.isArray(affected)) throw new Error('Pause unavailable');
+      const { error: cacheError } = await supabase.from('market_cache').upsert(
         {
           key: 'crash_alert',
           type: 'crash_alert',
@@ -65,6 +72,7 @@ export async function GET(request: NextRequest) {
         { onConflict: 'key' }
       );
 
+      if (cacheError) throw new Error('Crash receipt unavailable');
       return NextResponse.json({
         success: true,
         status: 'crash_detected',
@@ -80,8 +88,8 @@ export async function GET(request: NextRequest) {
       btcChange1h,
       timestamp: new Date().toISOString(),
     });
-  } catch (error) {
-    const message = error instanceof Error ? error.message : 'Erreur interne';
-    return NextResponse.json({ error: message }, { status: 500 });
+  } catch {
+    return NextResponse.json({ success: false, status: 'unknown', error: 'Surveillance périodique indisponible' },
+      { status: 503, headers: { 'Cache-Control': 'no-store' } });
   }
 }

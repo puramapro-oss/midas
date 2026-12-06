@@ -7,7 +7,7 @@
 
 import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
-import { createServerClient } from '@supabase/ssr';
+import { createReadOnlyServerClient as createServerClient } from '@/lib/supabase/request-client';
 import { createClient as createServiceSupabase } from '@supabase/supabase-js';
 import { ensureConnectAccount, getConnectAccountRow } from '@/lib/stripe/connect';
 import type { ConnectOnboardResponse } from '@/types/stripe';

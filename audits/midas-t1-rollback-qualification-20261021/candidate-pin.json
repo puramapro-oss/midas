@@ -1,0 +1,110 @@
+{
+  "status": "PASS_SOURCE_IDENTITY_IMAGE_BLOCKED_CAPACITY",
+  "candidate": "5cad23907f92c1321b2aedb5781a5c4fb79f830f",
+  "parent": "2f604d31cf6039a602da022ebc089adb30e04082",
+  "source_tree": "d7f78a5c79d415a764471bb22f1794a4382d8fe4",
+  "baseline": "f630067fcbf7a4e51aa8a111da992094e26216e5",
+  "current_candidate": "ec8f1526d9c0a4673dc6836bd8135b24aa3348c3",
+  "frozen_preexisting": true,
+  "source_rewritten": false,
+  "time": "2026-10-20T22:19:23.969590+00:00",
+  "ledger_files": [
+    {
+      "path": "src/app/api/internal/stripe-fulfillment/route.ts",
+      "sha256": "fa7d4ad9a27979113ffd173945edc1719e5782b342fc9b436feb513cdafdd0a9",
+      "matches_validated_T08": true
+    },
+    {
+      "path": "src/app/api/stripe/webhook/connect-persistence.test.ts",
+      "sha256": "1154b060c3c4a7274daf1ddeb5d2eb01bef1a820538e210322549b05ffd405d7",
+      "matches_validated_T08": true
+    },
+    {
+      "path": "src/app/api/stripe/webhook/handlers-connect.ts",
+      "sha256": "6b212af8729582f65560f390fff8bd6d0a0cab330c607fdc82871a3986e3240b",
+      "matches_validated_T08": true
+    },
+    {
+      "path": "src/app/api/stripe/webhook/handlers-payment.ts",
+      "sha256": "cec12635df30ef4f40424d6f2fe3ce8cf6d1fd83f5aa7db04e8b42fc943f1099",
+      "matches_validated_T08": true
+    },
+    {
+      "path": "src/app/api/stripe/webhook/payment-persistence.test.ts",
+      "sha256": "d1d35f37ff96e1f608798d459fded01015e9f4c37c6876902542cc91be0e0d22",
+      "matches_validated_T08": true
+    },
+    {
+      "path": "src/app/api/stripe/webhook/route.ts",
+      "sha256": "95a0ce2cd4e7ad6182a6d32d51dfcba3e3f62d311e6b78661a4b6964fa73d4a5",
+      "matches_validated_T08": true
+    },
+    {
+      "path": "src/lib/security/webhook-boundaries.test.ts",
+      "sha256": "564cf734fda26d0c69ee038aa9922b383c23dd7ad4aee9b4311823599892489b",
+      "matches_validated_T08": true
+    },
+    {
+      "path": "src/lib/stripe/persistence-result.test.ts",
+      "sha256": "4e789537fedd3801bc6ab50ac34c983d9a0bcfe71d918b0fba80a8970640f7e7",
+      "matches_validated_T08": true
+    },
+    {
+      "path": "src/lib/stripe/persistence-result.ts",
+      "sha256": "5392e71c7cca7cdc2bfa77f1353e7f40959710d0d808c7a702226979c83ef307",
+      "matches_validated_T08": true
+    },
+    {
+      "path": "src/lib/stripe/webhook-ledger.test.ts",
+      "sha256": "b6390952d04af823e1314cd3fac69e40e7ecfe3978356d2867afff3956c0dca6",
+      "matches_validated_T08": true
+    },
+    {
+      "path": "src/lib/stripe/webhook-ledger.ts",
+      "sha256": "e5d877033a0c87fda1355df54e281ac3b6d2d8fc5280faf6231e1c734b1c282f",
+      "matches_validated_T08": true
+    },
+    {
+      "path": "supabase/migrations/20261020170000_stripe_webhook_ledger.sql",
+      "sha256": "a069c872885098168f24ea78fd6e582819062393126451eee41f78e2b602d09f",
+      "matches_validated_T08": true
+    }
+  ],
+  "shared_dependencies_identical": [
+    {
+      "path": "src/lib/stripe/helpers.ts",
+      "sha256": "f367f272d4b28687212205a6a058422b7d1745e40dbdd539c43ad7e4c5e8adea",
+      "identical_base_candidate": true
+    },
+    {
+      "path": "src/lib/stripe/event-scope.ts",
+      "sha256": "6634fce5dd52df1fae86c56763eab8e8ac8894084796682edb13c36ff6e581d3",
+      "identical_base_candidate": true
+    },
+    {
+      "path": "src/lib/stripe/plans.ts",
+      "sha256": "10a7ee358804343976d9744dfd0463860cec3510e102d3cd7e55270967457eb1",
+      "identical_base_candidate": true
+    },
+    {
+      "path": "src/lib/stripe/subscription-owner.ts",
+      "sha256": "45a54c2edd04fba8163644bc45ac598e72248ad913656c8b6ee9a9d66f10ec04",
+      "identical_base_candidate": true
+    },
+    {
+      "path": "src/app/api/stripe/webhook/handlers-subscription.ts",
+      "sha256": "6e2cb7ab8885e8b5eb8670d5e7237730385df260632146752659b14f9892e7a5",
+      "identical_base_candidate": true
+    },
+    {
+      "path": "src/lib/stripe/connect.ts",
+      "sha256": "c3018d2276738ffff4573f06ab7428581e9261dc0074846ee00959e7648a1c12",
+      "identical_base_candidate": true
+    }
+  ],
+  "image_digest": null,
+  "image_digest_status": "NOT_BUILT",
+  "live": false,
+  "deployed": false,
+  "orders": 0
+}
