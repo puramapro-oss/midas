@@ -268,4 +268,18 @@ test('each frozen registration has its own exclusion reason', () => {
   assert.match(niyama, /\/dashboard\/leaderboard/);
   assert.match(niyama, /\/dashboard\/alerts/);
   assert.match(niyama, /\/admin\/contests/);
+  const local = fs.readFileSync(path.join(e2e, 'local-public-contracts.spec.ts'), 'utf8');
+  assert.match(local, /href', '\/register'/);
+  assert.match(local, /lang', 'fr'/);
+  assert.match(local, /\/legal\/mentions'/);
+  assert.match(local, /never leaves the loopback/);
+  assert.equal(local.includes('https://auth.purama.dev'), false);
+  assert.equal(local.includes('https://midas.purama.dev'), false);
+  const dashboard = fs.readFileSync(path.join(e2e, 'isolated-dashboard.spec.ts'), 'utf8');
+  assert.match(dashboard, /getByTestId\('sidebar'\)/);
+  assert.match(dashboard, /signout-button'\)\)\.toHaveCount\(0\)/);
+  const responsive = fs.readFileSync(path.join(e2e, 'v3-features.spec.ts'), 'utf8');
+  assert.match(responsive, /Landing page responsive at 768px/);
+  assert.match(responsive, /toBeLessThanOrEqual\(769\)/);
+  assert.match(responsive, /Pricing responsive at 375px/);
 });

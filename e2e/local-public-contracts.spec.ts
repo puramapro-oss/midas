@@ -60,6 +60,46 @@ test.describe('Current public links and actual CTA navigation', () => {
     });
   }
 
+  test('landing keeps the educational account, French document, and four legal paths', async ({ page, baseURL }) => {
+    const hosts = new Set<string>();
+    page.on('request', request => hosts.add(new URL(request.url()).host));
+    await openPublic(page, '/');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
+    await expect(page.getByRole('link', { name: 'Créer un compte éducatif', exact: true })).toHaveAttribute('href', '/register');
+    const legal = page.getByRole('navigation', { name: 'Liens légaux' });
+    await expect(legal.locator('a')).toHaveCount(4);
+    await expect(legal.locator('a').nth(0)).toHaveAttribute('href', '/legal/cgu');
+    await expect(legal.locator('a').nth(1)).toHaveAttribute('href', '/legal/cgv');
+    await expect(legal.locator('a').nth(2)).toHaveAttribute('href', '/legal/privacy');
+    await expect(legal.locator('a').nth(3)).toHaveAttribute('href', '/legal/mentions');
+    expect([...hosts]).toEqual([new URL(baseURL!).host]);
+  });
+
+  test('a rejected fixture password stays on login and never leaves the loopback', async ({ page, baseURL }) => {
+    const hosts = new Set<string>();
+    let tokenPosts = 0;
+    page.on('request', request => hosts.add(new URL(request.url()).host));
+    await page.route('**/auth/v1/token**', async (route) => {
+      const url = new URL(route.request().url());
+      expect(url.host).toBe(new URL(baseURL!).host);
+      expect(route.request().method()).toBe('POST');
+      tokenPosts += 1;
+      await route.fulfill({
+        status: 400,
+        contentType: 'application/json',
+        body: JSON.stringify({ error: 'invalid_grant', error_description: 'Invalid login credentials' }),
+      });
+    });
+    await openPublic(page, '/login');
+    await page.getByTestId('email-input').fill('synthetic-fixture@example.invalid');
+    await page.getByTestId('password-input').fill('fixture-only-secret');
+    await page.getByTestId('login-button').click();
+    await expect(page.getByTestId('login-error')).toHaveText('Email ou mot de passe incorrect');
+    await expect(page).toHaveURL(`${baseURL}/login`);
+    expect(tokenPosts).toBe(1);
+    expect([...hosts]).toEqual([new URL(baseURL!).host]);
+  });
+
   test('registration keeps its three current legal destinations', async ({ page }) => {
     await openPublic(page, '/register');
     for (const [id, href] of [['cgu-link', '/legal/cgu'], ['cgv-link', '/legal/cgv'], ['privacy-link', '/legal/privacy']]) {

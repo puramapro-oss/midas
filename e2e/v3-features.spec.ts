@@ -106,6 +106,8 @@ test.describe('V3 Features — Responsive', () => {
     await page.setViewportSize({ width: 768, height: 1024 });
     await page.goto('/');
     await expect(page.locator('h1')).toBeVisible();
+    const bodyWidth = await page.evaluate(() => document.body.scrollWidth);
+    expect(bodyWidth).toBeLessThanOrEqual(769);
   });
 
   test('Pricing responsive at 375px', async ({ page }) => {

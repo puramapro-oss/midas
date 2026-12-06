@@ -49,6 +49,15 @@ test('the synthetic session opens the education dashboard without a financial ac
   expect(financial).toEqual([]);
 });
 
+test('the synthetic desktop session shows the sidebar and does not sign out', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  const financial = await openAuthenticated(page, '/dashboard');
+  await expect(page.getByTestId('sidebar')).toBeVisible();
+  await expect(page.getByTestId('signout-button')).toHaveCount(0);
+  await expect(page.getByTestId('settings-signout-button')).toHaveCount(0);
+  expect(financial).toEqual([]);
+});
+
 for (const [path, heading] of AUTHENTICATED) {
   test(`synthetic session keeps ${path} on the isolated origin`, async ({ page }) => {
     const financial = await openAuthenticated(page, path);
