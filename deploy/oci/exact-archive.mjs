@@ -43,7 +43,10 @@ export function ociArchive(configBytes, manifestBytes, blobs, tag) {
       digest: manifestDigest,
       size: manifestBytes.length,
       platform: { architecture: 'amd64', os: 'linux' },
-      annotations: { 'org.opencontainers.image.ref.name': tag },
+      annotations: {
+        'io.containerd.image.name': `docker.io/library/${tag}`,
+        'org.opencontainers.image.ref.name': tag.slice(tag.indexOf(':') + 1),
+      },
     }],
   };
   const entries = [

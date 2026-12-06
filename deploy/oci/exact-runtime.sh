@@ -39,8 +39,32 @@ if [ ! -s "$ARCHIVE" ]; then
   printf '%s\n' 'EXACT_ARCHIVE_MISSING'
   exit 1
 fi
-if ! docker load -i "$ARCHIVE" --platform linux/amd64 >/dev/null; then
-  docker load -i "$ARCHIVE" >/dev/null
+load_out="$(mktemp)"
+adopt_tag() {
+  if docker image inspect "$TAG" >/dev/null 2>&1; then
+    return 0
+  fi
+  loaded_id="$(awk '/^Loaded image ID: sha256:[0-9a-f]{64}$/ { print $4; exit }' "$load_out")"
+  if printf '%s' "$loaded_id" | grep -Eq '^sha256:[0-9a-f]{64}$'; then
+    docker tag "$loaded_id" "$TAG"
+  fi
+  docker image inspect "$TAG" >/dev/null 2>&1
+}
+if ! docker load -i "$ARCHIVE" --platform linux/amd64 >"$load_out" 2>&1; then
+  :
 fi
+if ! adopt_tag; then
+  if ! docker load -i "$ARCHIVE" >"$load_out" 2>&1; then
+    printf '%s\n' 'EXACT_LOAD_FAILED'
+    rm -f "$load_out"
+    exit 1
+  fi
+  if ! adopt_tag; then
+    printf '%s\n' 'EXACT_LOAD_UNTAGGED'
+    rm -f "$load_out"
+    exit 1
+  fi
+fi
+rm -f "$load_out"
 export MIDAS_OCI_EXACT_IMAGE="$TAG"
 bash "$ROOT/deploy/oci/candidate-runtime.sh"
