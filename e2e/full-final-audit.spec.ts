@@ -93,7 +93,9 @@ test.describe('Login page elements', () => {
     await dismissCookies(page);
     const [popup] = await Promise.all([
       page.waitForEvent('popup', { timeout: 5000 }).catch(() => null),
-      page.locator('[data-testid="google-button"]').click(),
+      // The synthetic Supabase URL does not complete a Google redirect. Do not
+      // let click() wait out the test timeout on that navigation.
+      page.locator('[data-testid="google-button"]').click({ noWaitAfter: true }),
     ]);
     // Either redirects to Google or opens popup
     if (popup) {
