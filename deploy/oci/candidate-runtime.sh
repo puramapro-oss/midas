@@ -61,10 +61,8 @@ restore_public_schema() {
   # A fresh database has no auth schema. Public policies and foreign keys
   # reference it, so the probe must clone the migrated database and then
   # replace only public. The creating session stays on template1.
-  if ! docker exec "$NAME" psql -U postgres -d template1 -v ON_ERROR_STOP=1 -c "SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = 'postgres' AND pid <> pg_backend_pid();" >/dev/null; then
-    printf '%s\n' 'CANDIDATE_RESTORE_FAILED'
-    return 1
-  fi
+  # postgres is not a superuser here. pg_terminate_backend on a superuser
+  # backend aborts the statement, so the server closes autovacuum itself.
   if ! docker exec "$NAME" psql -U postgres -d template1 -v ON_ERROR_STOP=1 -c 'CREATE DATABASE midas_restore_probe TEMPLATE postgres;' >/dev/null; then
     printf '%s\n' 'CANDIDATE_RESTORE_FAILED'
     return 1
