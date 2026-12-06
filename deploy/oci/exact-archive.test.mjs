@@ -73,6 +73,9 @@ test('gzip blobs become the pinned diff and the docker archive keeps the derived
   };
   return buildExactArchive(fetchImpl, pins, added, 'midas-oci-exact:unit').then((result) => {
     assert.equal(result.derivedConfig, pins.derivedConfig);
+    assert.equal(result.archive.includes(documents.manifestBytes), true);
+    assert.equal(result.archive.includes(documents.configBytes), true);
+    assert.equal(result.archive.includes(Buffer.from('{"imageLayoutVersion":"1.0.0"}')), true);
     assert.equal(result.satya, false);
     assert.equal(JSON.stringify(result).includes('synthetic-registry-token'), false);
     assert.equal(calls.some((url) => url.includes('synthetic-registry-token')), false);

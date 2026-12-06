@@ -39,6 +39,8 @@ if [ ! -s "$ARCHIVE" ]; then
   printf '%s\n' 'EXACT_ARCHIVE_MISSING'
   exit 1
 fi
-docker load -i "$ARCHIVE" >/dev/null
+if ! docker load -i "$ARCHIVE" --platform linux/amd64 >/dev/null; then
+  docker load -i "$ARCHIVE" >/dev/null
+fi
 export MIDAS_OCI_EXACT_IMAGE="$TAG"
 bash "$ROOT/deploy/oci/candidate-runtime.sh"

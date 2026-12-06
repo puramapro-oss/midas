@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 import { writeFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
-import { derivedDocumentBytes, publishedLayer } from './derive-candidate.mjs';
+import { canonicalJson, derivedDocumentBytes, publishedLayer } from './derive-candidate.mjs';
 import { loadPins } from './qualify-pins.mjs';
 
 const MAX_UNCOMPRESSED = 7_000_000_000;
@@ -28,6 +28,34 @@ export function diffBytes(blob, expected) {
   }
   if (sha256(raw) !== expected) throw new Error(`DIFF_MISMATCH:${expected}`);
   return raw;
+}
+
+export function ociArchive(configBytes, manifestBytes, blobs, tag) {
+  if (!/^midas-oci-exact:[A-Za-z0-9._:-]{1,120}$/.test(tag)) throw new Error('REFUSED_EXACT_TAG');
+  if (tag.includes('purama-midas') || tag.includes('6356c2b9')) throw new Error('REFUSED_EXACT_TAG');
+  const manifestDigest = sha256(manifestBytes);
+  const configDigest = sha256(configBytes);
+  const index = {
+    schemaVersion: 2,
+    mediaType: 'application/vnd.oci.image.index.v1+json',
+    manifests: [{
+      mediaType: 'application/vnd.oci.image.manifest.v1+json',
+      digest: manifestDigest,
+      size: manifestBytes.length,
+      platform: { architecture: 'amd64', os: 'linux' },
+      annotations: { 'org.opencontainers.image.ref.name': tag },
+    }],
+  };
+  const entries = [
+    { name: 'oci-layout', bytes: Buffer.from('{"imageLayoutVersion":"1.0.0"}') },
+    { name: 'index.json', bytes: Buffer.from(canonicalJson(index)) },
+    { name: `blobs/sha256/${manifestDigest.slice(7)}`, bytes: manifestBytes },
+    { name: `blobs/sha256/${configDigest.slice(7)}`, bytes: configBytes },
+    ...blobs.map((blob) => ({ name: `blobs/sha256/${blob.digest.slice(7)}`, bytes: blob.bytes })),
+  ];
+  const total = entries.reduce((sum, entry) => sum + entry.bytes.length, 0);
+  if (total <= 0 || total > MAX_UNCOMPRESSED) throw new Error('EXACT_ARCHIVE_SIZE');
+  return ustar(entries);
 }
 
 export function dockerArchive(configBytes, layers, tag) {
@@ -109,17 +137,18 @@ export async function buildExactArchive(fetchImpl, pins, layerBytes, tag, timeou
   if (!Array.isArray(parentManifest.layers) || parentManifest.layers.length !== config.rootfs.diff_ids.length) {
     throw new Error('PARENT_LAYER_COUNT');
   }
-  const layers = [];
+  const blobs = [];
   for (let index = 0; index < parentManifest.layers.length; index += 1) {
     const compressed = await blob(parentManifest.layers[index].digest, MAX_UNCOMPRESSED);
-    layers.push(diffBytes(compressed, config.rootfs.diff_ids[index]));
+    diffBytes(compressed, config.rootfs.diff_ids[index]);
+    blobs.push({ digest: parentManifest.layers[index].digest, bytes: compressed });
   }
-  layers.push(layerBytes);
+  blobs.push({ digest: sha256(layerBytes), bytes: layerBytes });
   const documents = derivedDocumentBytes(parentManifest, parentConfig, layerBytes, pins);
   if (sha256(documents.configBytes) !== pins.derivedConfig) throw new Error('DERIVED_CONFIG_MISMATCH');
   if (sha256(documents.manifestBytes) !== pins.derivedManifest) throw new Error('DERIVED_MANIFEST_MISMATCH');
   return {
-    archive: dockerArchive(documents.configBytes, layers, tag),
+    archive: ociArchive(documents.configBytes, documents.manifestBytes, blobs, tag),
     derivedConfig: pins.derivedConfig,
     derivedManifest: pins.derivedManifest,
     satya: false,

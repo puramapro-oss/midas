@@ -36,6 +36,7 @@ jobs:
           deploy/oci/derive-candidate.test.mjs
           deploy/oci/candidate-runtime.test.mjs
           deploy/oci/exact-archive.test.mjs
+          deploy/oci/exact-image-match.test.mjs
           deploy/oci/exact-runtime.test.mjs
           deploy/oci/exact-receipt-gate.test.mjs
           deploy/oci/schema-baseline.test.mjs

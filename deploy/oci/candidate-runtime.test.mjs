@@ -137,6 +137,26 @@ test('an inspected id equal to 4e45305d is the only derivedMatched true path', (
   assert.equal(result.log.includes(' build '), false);
 });
 
+test('a containerd wrapper id matches when inspect lists both published digests', () => {
+  const wrapper = 'sha256:35728a78a406d910d031cf040a2ef4cd598308384a568fafcf2bfa40754a416c';
+  const manifest = 'sha256:3fafd370a91dae8c1613f507df8b32293d13eeeb25c804f41b62035bb3e20e2e';
+  const config = 'sha256:4e45305de8dcfd0e7f26dfd2dacb25c00200747fb1515bd11437ef5b106d2680';
+  const payload = JSON.stringify([{ Id: wrapper, Descriptor: { digest: manifest }, ConfigDescriptor: { digest: config } }]);
+  const needle = "image) printf '%s\\n' '[]'; exit 0 ;;";
+  const body = healthy.replace(needle, `image) printf '%s\\n' '${payload}'; exit 0 ;;`);
+  const result = run(
+    { MIDAS_OCI_CONTAINER_NAME: 'midas-oci-exact-wrap', MIDAS_OCI_EXACT_IMAGE: 'midas-oci-exact:midas-oci-exact-wrap', MODE: '1755', PSQL_RC: '0' },
+    body,
+  );
+  assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`);
+  const receipt = JSON.parse(result.receipt);
+  assert.equal(receipt.derivedMatched, true);
+  assert.equal(receipt.derivedMatchedReason, 'INSPECT_CONTAINS_3fafd370_AND_4e45305d');
+  assert.equal(receipt.observedId, undefined);
+  assert.match(receipt.migrations, /^APPLIED_ISOLATED:[1-9][0-9]*$/);
+  assert.equal(receipt.satya, false);
+});
+
 test('an exact config id with parent mode 1775 is not an image qualification', () => {
   const exact = 'sha256:4e45305de8dcfd0e7f26dfd2dacb25c00200747fb1515bd11437ef5b106d2680';
   const needle = "image) printf '%s\\n' '[]'; exit 0 ;;";

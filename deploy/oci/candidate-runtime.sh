@@ -1,6 +1,7 @@
 #!/bin/bash
 # Start a local image that extracts the published 1536-byte nix/store layer
-# onto the public parent. The result is not digest 3fafd370 and is not imported.
+# onto the public parent. docker build is not digest 3fafd370.
+# The exact loader is that digest only when inspect shows it.
 set -euo pipefail
 
 NAME="${MIDAS_OCI_CONTAINER_NAME:-}"
@@ -53,24 +54,46 @@ if [ -n "${MIDAS_OCI_EXACT_IMAGE:-}" ]; then
   case "$MIDAS_OCI_EXACT_IMAGE" in
     *purama-midas*|*6356c2b9*) printf '%s\n' 'PRODUCTION_IMAGE_SELECTED'; exit 2 ;;
   esac
-  observed="$(docker image inspect --format '{{.Id}}' "$MIDAS_OCI_EXACT_IMAGE")"
-  if ! printf '%s' "$observed" | grep -Eq '^sha256:[0-9a-f]{64}$'; then
-    observed='UNAVAILABLE'
-  fi
-  if [ "$observed" != "$EXACT_CONFIG" ]; then
+  inspect_file="$(mktemp)"
+  match_file="$(mktemp)"
+  docker image inspect "$MIDAS_OCI_EXACT_IMAGE" > "$inspect_file"
+  node "$ROOT/deploy/oci/exact-image-match.mjs" "$inspect_file" "$match_file"
+  rm -f "$inspect_file"
+  MATCHED=false
+  REASON='INSPECT_ID_DIFFERS_FROM_4e45305d'
+  observed='UNAVAILABLE'
+  while IFS='=' read -r key value; do
+    case "$key" in
+      MATCHED) case "$value" in true|false) MATCHED="$value" ;; esac ;;
+      REASON)
+        case "$value" in
+          INSPECT_ID_EQUALS_4e45305d|INSPECT_ID_EQUALS_3fafd370|INSPECT_CONTAINS_3fafd370_AND_4e45305d|INSPECT_ID_DIFFERS_FROM_4e45305d)
+            REASON="$value"
+            ;;
+        esac
+        ;;
+      OBSERVED)
+        if printf '%s' "$value" | grep -Eq '^sha256:[0-9a-f]{64}$'; then
+          observed="$value"
+        fi
+        ;;
+    esac
+  done < "$match_file"
+  rm -f "$match_file"
+  if [ "$MATCHED" != "true" ]; then
     status='EXACT_CONFIG_NOT_LOADED'
     mkdir -p "$(dirname "$RECEIPT")"
     cat > "$RECEIPT" <<EOF
-{"status":"$status","image":"$MIDAS_OCI_EXACT_IMAGE","parentImage":"supabase/postgres@$PARENT","derivedManifest":"$DERIVED","derivedMatched":false,"derivedMatchedReason":"INSPECT_ID_DIFFERS_FROM_4e45305d","observedId":"$observed","nixStoreMode":"NOT_RUN","productionImageUntouched":"$PRODUCTION","migrations":"NOT_RUN","network":"none","containerRemovedOnExit":true,"satya":false}
+{"status":"$status","image":"$MIDAS_OCI_EXACT_IMAGE","parentImage":"supabase/postgres@$PARENT","derivedManifest":"$DERIVED","derivedMatched":false,"derivedMatchedReason":"$REASON","observedId":"$observed","nixStoreMode":"NOT_RUN","productionImageUntouched":"$PRODUCTION","migrations":"NOT_RUN","network":"none","containerRemovedOnExit":true,"satya":false}
 EOF
     printf '%s\n' "$status"
     exit 0
   fi
   BUILT="$MIDAS_OCI_EXACT_IMAGE"
-  # Inspect id only. Mode 1775 remains the parent defect; 1755 is the added layer.
+  # Mode 1775 remains the parent defect. Mode 1755 is the added layer.
   # A later mode failure stays in nixStoreMode and does not qualify the image.
   derived_matched=true
-  derived_reason='INSPECT_ID_EQUALS_4e45305d'
+  derived_reason="$REASON"
 else
 docker pull "$IMAGE" >/dev/null
 WORK="$(mktemp -d)"
@@ -100,8 +123,12 @@ done
 
 mode="$(docker exec "$NAME" stat -c %a /nix/store 2>/dev/null || printf '%s' 'unavailable')"
 digests="$(docker image inspect --format '{{json .RepoDigests}}' "$BUILT" 2>/dev/null || printf '%s' '[]')"
+if [ "$derived_matched" != "true" ]; then
+  case "$digests" in
+    *"$DERIVED"*) printf '%s\n' 'UNEXPECTED_DERIVED_DIGEST'; exit 1 ;;
+  esac
+fi
 case "$digests" in
-  *"$DERIVED"*) printf '%s\n' 'UNEXPECTED_DERIVED_DIGEST'; exit 1 ;;
   *6356c2b9*) printf '%s\n' 'PRODUCTION_IMAGE_SELECTED'; exit 1 ;;
 esac
 

@@ -15,8 +15,13 @@ try {
 }
 
 const migrations = String(receipt.migrations ?? '');
+const reasons = new Set([
+  'INSPECT_ID_EQUALS_4e45305d',
+  'INSPECT_ID_EQUALS_3fafd370',
+  'INSPECT_CONTAINS_3fafd370_AND_4e45305d',
+]);
 const ok = receipt.derivedMatched === true
-  && receipt.derivedMatchedReason === 'INSPECT_ID_EQUALS_4e45305d'
+  && reasons.has(receipt.derivedMatchedReason)
   && receipt.nixStoreMode === '1755'
   && /^APPLIED_ISOLATED:[1-9][0-9]*$/.test(migrations)
   && receipt.network === 'none'

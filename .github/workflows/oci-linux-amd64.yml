@@ -18,7 +18,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: node --test deploy/oci/qualify-pins.test.mjs deploy/oci/isolated-runtime.test.mjs deploy/oci/derive-candidate.test.mjs deploy/oci/candidate-runtime.test.mjs deploy/oci/exact-archive.test.mjs deploy/oci/exact-runtime.test.mjs deploy/oci/exact-receipt-gate.test.mjs deploy/oci/schema-baseline.test.mjs checks/oci-layer-bytes.test.mjs
+      - run: node --test deploy/oci/qualify-pins.test.mjs deploy/oci/isolated-runtime.test.mjs deploy/oci/derive-candidate.test.mjs deploy/oci/candidate-runtime.test.mjs deploy/oci/exact-archive.test.mjs deploy/oci/exact-image-match.test.mjs deploy/oci/exact-runtime.test.mjs deploy/oci/exact-receipt-gate.test.mjs deploy/oci/schema-baseline.test.mjs checks/oci-layer-bytes.test.mjs
       - name: Authenticate the public parent pins
         run: node deploy/oci/qualify-pins.mjs
       - name: Match the derived documents without starting them
