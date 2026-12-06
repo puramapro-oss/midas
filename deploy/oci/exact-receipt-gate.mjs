@@ -15,6 +15,7 @@ try {
 }
 
 const migrations = String(receipt.migrations ?? '');
+const rollback = String(receipt.isolatedRollback ?? '');
 const reasons = new Set([
   'INSPECT_ID_EQUALS_4e45305d',
   'INSPECT_ID_EQUALS_3fafd370',
@@ -24,6 +25,7 @@ const ok = receipt.derivedMatched === true
   && reasons.has(receipt.derivedMatchedReason)
   && receipt.nixStoreMode === '1755'
   && /^APPLIED_ISOLATED:[1-9][0-9]*$/.test(migrations)
+  && /^SCHEMA_RESTORED:[1-9][0-9]*$/.test(rollback)
   && receipt.network === 'none'
   && receipt.satya === false;
 

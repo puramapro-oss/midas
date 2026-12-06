@@ -4,7 +4,7 @@ Cette procédure prépare la rotation. Elle ne la lance pas. Elle ne lit aucun c
 
 GoTrue signe les jetons `anon` et `service_role` avec `JWT_SECRET`. PostgREST vérifie `PGRST_JWT_SECRET` avec le même secret. Realtime présente `ANON_KEY`. L'application lit `NEXT_PUBLIC_SUPABASE_ANON_KEY` et `SUPABASE_SERVICE_ROLE_KEY`. Le client mobile lit `EXPO_PUBLIC_SUPABASE_ANON_KEY`. Le mot de passe PostgreSQL alimente `PGPASSWORD`, `GOTRUE_DB_DATABASE_URL` (`supabase_auth_admin`), `PGRST_DB_URI` (`authenticator`) et `DB_PASSWORD`.
 
-Les quatre noms Compose et les trois alias applicatifs changent dans le même basculement. Un secret JWT nouveau avec d'anciens jetons, ou l'inverse, casse l'authentification sans révoquer les sessions. `REALTIME_DB_ENC_KEY`, `SECRET_KEY_BASE` et `DASHBOARD_PASSWORD` ne font pas partie de ce lot.
+Les quatre noms Compose et les trois alias applicatifs changent dans le même basculement. ONE et IAO lisent le même jeton anonyme dans la même fenêtre. Aucun chemin de fichier de ces deux systèmes n'est dans CONSUMERS : ce dépôt ne leur invente pas de consommateur. Un secret JWT nouveau avec d'anciens jetons, ou l'inverse, casse l'authentification sans révoquer les sessions. `REALTIME_DB_ENC_KEY`, `SECRET_KEY_BASE` et `DASHBOARD_PASSWORD` ne font pas partie de ce lot.
 
 La carte des fichiers est `CONSUMERS` dans `deploy/ovh/rotation-quatre-cles.mjs`. Le contrôle `deploy/ovh/rotation-quatre-cles.test.mjs` relit ces fichiers.
 

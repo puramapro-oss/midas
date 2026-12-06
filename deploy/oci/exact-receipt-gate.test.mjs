@@ -24,11 +24,18 @@ const ready = {
   nixStoreMode: '1755',
   migrations: 'APPLIED_ISOLATED:56',
   network: 'none',
+  isolatedRollback: 'SCHEMA_RESTORED:4',
   satya: false,
 };
 
 test('a partial receipt does not confirm digest 3fafd370', () => {
   const result = run({ ...ready, derivedMatched: false, nixStoreMode: '1775', migrations: 'NOT_RUN' });
+  assert.equal(result.status, 1);
+  assert.match(result.stdout, /EXACT_DIGEST_UNCONFIRMED/);
+});
+
+test('migrations without the isolated schema restore do not confirm the receipt', () => {
+  const result = run({ ...ready, isolatedRollback: 'NOT_RUN' });
   assert.equal(result.status, 1);
   assert.match(result.stdout, /EXACT_DIGEST_UNCONFIRMED/);
 });

@@ -29,4 +29,12 @@ test('isolated restore measurements stay distinct from production RTO', () => {
   assert.match(deploy, /non exécuté/);
   assert.match(deploy, /6356c2b9478bc730523c72c98f6a9f53a164e825/);
   assert.match(deploy, /ne se connecte pas à OVH/);
+  const disk = fs.readFileSync(path.join(here, 'DISK-500G-PREP.md'), 'utf8');
+  assert.match(disk, /non exécutée/);
+  assert.match(disk, /\/srv\/purama-data/);
+  assert.match(disk, /398G/);
+  assert.match(disk, /docker system prune/);
+  assert.match(disk, /6356c2b9478bc730523c72c98f6a9f53a164e825/);
+  assert.match(disk, /Aucun disque supplémentaire/);
+  assert.match(disk, /\/var\/lib\/docker/);
 });

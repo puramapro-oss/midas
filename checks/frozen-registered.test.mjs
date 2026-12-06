@@ -197,6 +197,9 @@ function reason(file, title) {
   if (/console\.log|Lorem|promo|referral link|Ultra button|Free button/i.test(title) && file !== 'isolated-dashboard.spec.ts') {
     return ['OBSOLETE', `${title} : attente promotionnelle ou journal de console, hors contrat NIYAMA actuel.`];
   }
+  if (file === 'bloc2.spec.ts' && /contest-(weekly|monthly)/.test(title)) {
+    return ['COVERED', `${title} : repris par isolated-cron.spec.ts, refus exact 401 sans jeton. Le fichier gelé reste skippé.`];
+  }
   const coveredBy = {
     'audit-100.spec.ts': 'a11y-android et local-public-contracts',
     'audit-buttons.spec.ts': 'local-public-contracts et security',
@@ -248,4 +251,13 @@ test('each frozen registration has its own exclusion reason', () => {
   assert.match(doc, /réactiver/);
   assert.match(doc, /246/);
   assert.match(doc, /47612551037/);
+  const cron = fs.readFileSync(path.join(e2e, 'isolated-cron.spec.ts'), 'utf8');
+  assert.match(cron, /\/api\/cron\/contest-weekly/);
+  assert.match(cron, /\/api\/cron\/contest-monthly/);
+  assert.match(cron, /expectJsonResponse\(response, 401, 'Unauthorized'\)/);
+  assert.equal(cron.includes('Authorization'), false);
+  assert.equal(cron.includes('local-proof-synthetic'), false);
+  assert.match(cron, /not\.toContain\('midas\.purama\.dev'\)/);
+  assert.equal(cron.includes('https://midas.purama.dev'), false);
+  assert.match(doc, /isolated-cron\.spec\.ts/);
 });

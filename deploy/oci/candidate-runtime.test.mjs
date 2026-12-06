@@ -37,6 +37,8 @@ const healthy = `case "$1" in
   exec)
     case " $* " in
       *" pg_isready "*) exit 0 ;;
+      *" SELECT count(*) FROM pg_tables WHERE schemaname = 'public'"*) printf '%s\\n' 4; exit 0 ;;
+      *" CREATE DATABASE "*|*" DROP DATABASE "*|*" pg_dump "*) exit 0 ;;
       *" psql "*) exit "$PSQL_RC" ;;
     esac
     printf '%s\\n' "$MODE"
@@ -77,7 +79,11 @@ test('mode 1755 applies the isolated migrations and stays off the published dige
   assert.ok(wallets >= 0 && atomic > wallets);
   assert.equal(receipt.nixStoreMode, '1755');
   assert.equal(receipt.network, 'none');
+  assert.equal(receipt.isolatedRollback, 'SCHEMA_RESTORED:4');
   assert.equal(receipt.satya, false);
+  assert.match(result.log, /pg_dump/);
+  assert.match(result.log, /CREATE DATABASE midas_restore_probe/);
+  assert.match(result.log, /DROP DATABASE IF EXISTS midas_restore_probe/);
   assert.equal(receipt.derivedManifest, 'sha256:3fafd370a91dae8c1613f507df8b32293d13eeeb25c804f41b62035bb3e20e2e');
   assert.match(receipt.productionImageUntouched, /^purama-midas:6356c2b9478bc730523c72c98f6a9f53a164e825$/);
   const removed = fs.readFileSync(path.join(result.dir, 'docker.log.removed'), 'utf8');
@@ -99,7 +105,9 @@ test('mode 1775 does not run migrations', () => {
   assert.equal(receipt.derivedMatched, false);
   assert.equal(receipt.satya, false);
   assert.equal(receipt.migrations, 'NOT_RUN');
+  assert.equal(receipt.isolatedRollback, 'NOT_RUN');
   assert.equal(result.log.includes(' psql '), false);
+  assert.equal(result.log.includes('pg_dump'), false);
 });
 
 test('an exact image id that is not the published config does not run migrations', () => {
@@ -113,6 +121,7 @@ test('an exact image id that is not the published config does not run migrations
   assert.equal(receipt.derivedMatched, false);
   assert.equal(receipt.derivedMatchedReason, 'INSPECT_ID_DIFFERS_FROM_4e45305d');
   assert.equal(receipt.migrations, 'NOT_RUN');
+  assert.equal(receipt.isolatedRollback, 'NOT_RUN');
   assert.equal(receipt.observedId, 'UNAVAILABLE');
   assert.equal(result.log.includes(' psql '), false);
   assert.equal(result.log.includes(' pull '), false);
@@ -132,6 +141,7 @@ test('an inspected id equal to 4e45305d is the only derivedMatched true path', (
   assert.equal(receipt.derivedMatched, true);
   assert.equal(receipt.derivedMatchedReason, 'INSPECT_ID_EQUALS_4e45305d');
   assert.match(receipt.migrations, /^APPLIED_ISOLATED:[1-9][0-9]*$/);
+  assert.equal(receipt.isolatedRollback, 'SCHEMA_RESTORED:4');
   assert.equal(receipt.satya, false);
   assert.equal(result.log.includes(' pull '), false);
   assert.equal(result.log.includes(' build '), false);
@@ -154,6 +164,7 @@ test('a containerd wrapper id matches when inspect lists both published digests'
   assert.equal(receipt.derivedMatchedReason, 'INSPECT_CONTAINS_3fafd370_AND_4e45305d');
   assert.equal(receipt.observedId, undefined);
   assert.match(receipt.migrations, /^APPLIED_ISOLATED:[1-9][0-9]*$/);
+  assert.equal(receipt.isolatedRollback, 'SCHEMA_RESTORED:4');
   assert.equal(receipt.satya, false);
 });
 
@@ -171,9 +182,11 @@ test('an exact config id with parent mode 1775 is not an image qualification', (
   assert.equal(receipt.derivedMatchedReason, 'INSPECT_ID_EQUALS_4e45305d');
   assert.equal(receipt.nixStoreMode, '1775');
   assert.equal(receipt.migrations, 'NOT_RUN');
+  assert.equal(receipt.isolatedRollback, 'NOT_RUN');
   assert.equal(receipt.status, 'CANDIDATE_LAYER_NOT_APPLIED');
   assert.equal(receipt.satya, false);
   assert.equal(result.log.includes(' psql '), false);
+  assert.equal(result.log.includes('pg_dump'), false);
 });
 
 test('the built candidate still records why its id is not the published digest', () => {
@@ -185,6 +198,7 @@ test('the built candidate still records why its id is not the published digest',
   const receipt = JSON.parse(result.receipt);
   assert.equal(receipt.derivedMatched, false);
   assert.equal(receipt.derivedMatchedReason, 'DOCKER_BUILD_DOES_NOT_REPRODUCE_4e45305d');
+  assert.equal(receipt.isolatedRollback, 'SCHEMA_RESTORED:4');
 });
 
 test('a failing migration stays partial and names the file', () => {
@@ -196,6 +210,30 @@ test('a failing migration stays partial and names the file', () => {
   assert.match(result.stdout, /CANDIDATE_MIGRATIONS_FAILED/);
   const receipt = JSON.parse(result.receipt);
   assert.match(receipt.migrations, /^FAILED_ISOLATED:001_initial_schema\.sql$/);
+  assert.equal(receipt.isolatedRollback, 'NOT_RUN');
   assert.equal(receipt.derivedMatched, false);
   assert.equal(receipt.satya, false);
+  assert.equal(result.log.includes('pg_dump'), false);
+});
+
+test('a public schema restore with unequal table counts fails closed', () => {
+  const arm = `*" SELECT count(*) FROM pg_tables WHERE schemaname = 'public'"*) printf '%s\\n' 4; exit 0 ;;`;
+  const flip = `*" SELECT count(*) FROM pg_tables WHERE schemaname = 'public'"*)
+    if [ ! -f "$DOCKER_LOG.counts" ]; then printf '%s\\n' 4; else printf '%s\\n' 9; fi
+    printf '%s\\n' x >> "$DOCKER_LOG.counts"
+    exit 0 ;;`;
+  assert.notEqual(healthy.indexOf(arm), -1);
+  const result = run(
+    { MIDAS_OCI_CONTAINER_NAME: 'midas-oci-candidate-test', MODE: '1755', PSQL_RC: '0' },
+    healthy.replace(arm, flip),
+  );
+  assert.equal(result.status, 1);
+  assert.match(result.stdout, /CANDIDATE_RESTORE_FAILED/);
+  const receipt = JSON.parse(result.receipt);
+  assert.equal(receipt.status, 'CANDIDATE_RESTORE_FAILED');
+  assert.equal(receipt.isolatedRollback, 'CANDIDATE_RESTORE_FAILED');
+  assert.match(receipt.migrations, /^APPLIED_ISOLATED:[1-9][0-9]*$/);
+  assert.match(result.log, /DROP DATABASE IF EXISTS midas_restore_probe/);
+  assert.equal(receipt.satya, false);
+  assert.equal(/docker (system prune|volume rm|rmi|compose)/.test(fs.readFileSync(script, 'utf8')), false);
 });

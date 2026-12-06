@@ -46,6 +46,39 @@ cleanup() {
 }
 trap cleanup EXIT
 
+isolated_rollback='NOT_RUN'
+restore_public_schema() {
+  local sql="SELECT count(*) FROM pg_tables WHERE schemaname = 'public'"
+  local source_count probe_count
+  source_count="$(docker exec "$NAME" psql -U postgres -d postgres -At -c "$sql" 2>/dev/null || true)"
+  source_count="$(printf '%s' "$source_count" | tr -d '[:space:]')"
+  if ! printf '%s' "$source_count" | grep -Eq '^[1-9][0-9]*$'; then
+    printf '%s\n' 'CANDIDATE_RESTORE_FAILED'
+    return 1
+  fi
+  if ! docker exec "$NAME" psql -U postgres -d postgres -v ON_ERROR_STOP=1 -c 'CREATE DATABASE midas_restore_probe'; then
+    printf '%s\n' 'CANDIDATE_RESTORE_FAILED'
+    return 1
+  fi
+  if ! docker exec "$NAME" pg_dump -U postgres -d postgres --schema=public --no-owner --no-acl --clean --if-exists \
+      | docker exec -i "$NAME" psql -U postgres -d midas_restore_probe -v ON_ERROR_STOP=1 -f -; then
+    docker exec "$NAME" psql -U postgres -d postgres -v ON_ERROR_STOP=1 -c 'DROP DATABASE IF EXISTS midas_restore_probe WITH (FORCE)' >/dev/null 2>&1 || true
+    printf '%s\n' 'CANDIDATE_RESTORE_FAILED'
+    return 1
+  fi
+  probe_count="$(docker exec "$NAME" psql -U postgres -d midas_restore_probe -At -c "$sql" 2>/dev/null || true)"
+  probe_count="$(printf '%s' "$probe_count" | tr -d '[:space:]')"
+  if ! docker exec "$NAME" psql -U postgres -d postgres -v ON_ERROR_STOP=1 -c 'DROP DATABASE IF EXISTS midas_restore_probe WITH (FORCE)'; then
+    printf '%s\n' 'CANDIDATE_RESTORE_FAILED'
+    return 1
+  fi
+  if [ "$source_count" != "$probe_count" ]; then
+    printf '%s\n' 'CANDIDATE_RESTORE_FAILED'
+    return 1
+  fi
+  printf '%s\n' "SCHEMA_RESTORED:${source_count}"
+}
+
 EXACT_CONFIG='sha256:4e45305de8dcfd0e7f26dfd2dacb25c00200747fb1515bd11437ef5b106d2680'
 derived_matched=false
 derived_reason='DOCKER_BUILD_DOES_NOT_REPRODUCE_4e45305d'
@@ -84,7 +117,7 @@ if [ -n "${MIDAS_OCI_EXACT_IMAGE:-}" ]; then
     status='EXACT_CONFIG_NOT_LOADED'
     mkdir -p "$(dirname "$RECEIPT")"
     cat > "$RECEIPT" <<EOF
-{"status":"$status","image":"$MIDAS_OCI_EXACT_IMAGE","parentImage":"supabase/postgres@$PARENT","derivedManifest":"$DERIVED","derivedMatched":false,"derivedMatchedReason":"$REASON","observedId":"$observed","nixStoreMode":"NOT_RUN","productionImageUntouched":"$PRODUCTION","migrations":"NOT_RUN","network":"none","containerRemovedOnExit":true,"satya":false}
+{"status":"$status","image":"$MIDAS_OCI_EXACT_IMAGE","parentImage":"supabase/postgres@$PARENT","derivedManifest":"$DERIVED","derivedMatched":false,"derivedMatchedReason":"$REASON","observedId":"$observed","nixStoreMode":"NOT_RUN","productionImageUntouched":"$PRODUCTION","migrations":"NOT_RUN","isolatedRollback":"$isolated_rollback","network":"none","containerRemovedOnExit":true,"satya":false}
 EOF
     printf '%s\n' "$status"
     exit 0
@@ -184,15 +217,28 @@ if [ "$ready" -eq 1 ] && [ "$mode" = "1755" ]; then
     else
       status='CANDIDATE_MIGRATIONS_APPLIED_PARTIEL'
       migrations="APPLIED_ISOLATED:${applied}"
+      if ! isolated_rollback="$(restore_public_schema)"; then
+        status='CANDIDATE_RESTORE_FAILED'
+        code=1
+        case "$isolated_rollback" in
+          CANDIDATE_RESTORE_FAILED) ;;
+          *) isolated_rollback='CANDIDATE_RESTORE_FAILED' ;;
+        esac
+      fi
     fi
   fi
 elif [ "$ready" -eq 1 ]; then
   status='CANDIDATE_LAYER_NOT_APPLIED'
 fi
+if ! printf '%s' "$isolated_rollback" | grep -Eq '^(NOT_RUN|CANDIDATE_RESTORE_FAILED|SCHEMA_RESTORED:[1-9][0-9]*)$'; then
+  isolated_rollback='CANDIDATE_RESTORE_FAILED'
+  status='CANDIDATE_RESTORE_FAILED'
+  code=1
+fi
 
 mkdir -p "$(dirname "$RECEIPT")"
 cat > "$RECEIPT" <<EOF
-{"status":"$status","image":"$BUILT","parentImage":"supabase/postgres@$PARENT","derivedManifest":"$DERIVED","derivedMatched":$derived_matched,"derivedMatchedReason":"$derived_reason","nixStoreMode":"$mode","productionImageUntouched":"$PRODUCTION","migrations":"$migrations","network":"none","containerRemovedOnExit":true,"satya":false}
+{"status":"$status","image":"$BUILT","parentImage":"supabase/postgres@$PARENT","derivedManifest":"$DERIVED","derivedMatched":$derived_matched,"derivedMatchedReason":"$derived_reason","nixStoreMode":"$mode","productionImageUntouched":"$PRODUCTION","migrations":"$migrations","isolatedRollback":"$isolated_rollback","network":"none","containerRemovedOnExit":true,"satya":false}
 EOF
 printf '%s\n' "$status"
 exit "$code"

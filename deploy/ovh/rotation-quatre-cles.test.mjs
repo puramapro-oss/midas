@@ -61,6 +61,13 @@ test('a compromise rotation refuses to reactivate the previous token', () => {
   assert.equal(vault.current.JWT_SECRET, nextValues.JWT_SECRET);
 });
 
+test('ONE and IAO stay in the same anon-key window without an invented path', () => {
+  const text = fs.readFileSync(path.join(root, 'deploy/ovh/ROTATION-QUATRE-CLES.md'), 'utf8');
+  assert.match(text, /ONE et IAO/);
+  assert.match(text, /même fenêtre/);
+  assert.equal(Object.values(CONSUMERS).flat().some((file) => /one|iao/i.test(file)), false);
+});
+
 test('an incomplete rotation does not change the vault', () => {
   const vault = createVault(oldValues);
   const before = vault.current.JWT_SECRET;

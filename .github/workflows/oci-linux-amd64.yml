@@ -77,7 +77,7 @@ jobs:
           MIDAS_OCI_CONTAINER_NAME: midas-oci-exact-${{ github.run_id }}
           MIDAS_OCI_RECEIPT: ${{ runner.temp }}/oci-exact-receipt.json
         run: bash deploy/oci/exact-runtime.sh
-      - name: Fail unless the loaded id, mode 1755 and isolated migrations are all in the receipt
+      - name: Fail unless the loaded id, mode 1755, isolated migrations and schema restore are all in the receipt
         env:
           MIDAS_OCI_RECEIPT: ${{ runner.temp }}/oci-exact-receipt.json
         run: node deploy/oci/exact-receipt-gate.mjs
