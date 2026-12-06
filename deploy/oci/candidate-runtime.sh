@@ -59,8 +59,8 @@ restore_public_schema() {
   # psql command tags go to stdout. The caller captures this function, so
   # those tags must not mix with SCHEMA_RESTORED. Errors stay on stderr.
   # Two image workers stay connected to postgres, so it cannot be a template.
-  # The probe is an empty database. Public foreign keys and policies reference
-  # auth, so the dump includes extensions, auth, and public.
+  # The probe is an empty database. Public objects reference auth and midas,
+  # so the dump includes extensions, auth, midas, and public.
   # postgres cannot read every auth table. supabase_admin is used when the
   # local socket accepts it. The password stays in the container environment.
   if ! docker exec "$NAME" psql -U postgres -d postgres -v ON_ERROR_STOP=1 -c 'CREATE DATABASE midas_restore_probe;' >/dev/null; then
@@ -75,7 +75,7 @@ restore_public_schema() {
   # --clean puts DROP POLICY before any table exists in the empty probe.
   # DROP POLICY IF EXISTS still errors when the relation is absent.
   # The fresh schema is created above, so the dump must not create it again.
-  if ! docker exec "$NAME" bash -c 'set -euo pipefail; export PGPASSWORD="${POSTGRES_PASSWORD:-}"; user=postgres; if psql -U supabase_admin -d postgres -v ON_ERROR_STOP=1 -c "SELECT 1" >/dev/null 2>&1; then user=supabase_admin; fi; exec pg_dump -U "$user" -d postgres --schema-only --schema=extensions --schema=auth --schema=public --no-owner --no-acl' \
+  if ! docker exec "$NAME" bash -c 'set -euo pipefail; export PGPASSWORD="${POSTGRES_PASSWORD:-}"; user=postgres; if psql -U supabase_admin -d postgres -v ON_ERROR_STOP=1 -c "SELECT 1" >/dev/null 2>&1; then user=supabase_admin; fi; exec pg_dump -U "$user" -d postgres --schema-only --schema=extensions --schema=auth --schema=midas --schema=public --no-owner --no-acl' \
       | sed '/^CREATE SCHEMA public;$/d' \
       | docker exec -i "$NAME" bash -c 'set -euo pipefail; export PGPASSWORD="${POSTGRES_PASSWORD:-}"; user=postgres; if psql -U supabase_admin -d postgres -v ON_ERROR_STOP=1 -c "SELECT 1" >/dev/null 2>&1; then user=supabase_admin; fi; exec psql -U "$user" -d midas_restore_probe -v ON_ERROR_STOP=1 -f -' >/dev/null; then
     docker exec "$NAME" psql -U postgres -d postgres -v ON_ERROR_STOP=1 -c 'DROP DATABASE IF EXISTS midas_restore_probe WITH (FORCE)' >/dev/null 2>&1 || true
