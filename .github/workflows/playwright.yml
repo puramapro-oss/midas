@@ -7,7 +7,17 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
+    env:
+      # Loopback values so the middleware can construct a client. Nothing listens here.
+      # These are not a production project and not a credential.
+      NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:9
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: local-proof-synthetic-anon-not-a-credential
+      # Synthetic values so the webhook route can reject a bad signature.
+      # Nothing here is a live Stripe account or a Supabase project.
+      STRIPE_SECRET_KEY: sk_test_local_proof_synthetic_not_a_credential
+      STRIPE_WEBHOOK_SECRET: local-proof-synthetic-webhook-not-a-credential
+      SUPABASE_SERVICE_ROLE_KEY: local-proof-synthetic-service-role-not-a-credential
     steps:
       - uses: actions/checkout@v4
         with:
@@ -21,9 +31,22 @@ jobs:
           PURAMA_PACKAGES_READ_SSH_KEY: ${{ secrets.PURAMA_PACKAGES_READ_SSH_KEY }}
           TMPDIR: ${{ runner.temp }}/midas-shared-source-${{ github.run_id }}-${{ github.run_attempt }}
         run: |
+          set -euo pipefail
           mkdir -m 700 -- "$TMPDIR"
           node scripts/install-private-dependencies.mjs --shared-source "$GITHUB_WORKSPACE/shared-source"
-          ln -s "$GITHUB_WORKSPACE/shared-source/packages" "$GITHUB_WORKSPACE/../packages"
+          dest="$GITHUB_WORKSPACE/../packages"
+          mkdir -p "$dest"
+          for name in purama-antifraud purama-entraide purama-retention eslint-config-purama; do
+            test -f "$GITHUB_WORKSPACE/shared-source/packages/$name/package.json"
+            rm -rf "$dest/$name"
+            cp -a "$GITHUB_WORKSPACE/shared-source/packages/$name" "$dest/$name"
+            test ! -L "$dest/$name"
+            test -f "$dest/$name/package.json"
+          done
+          test -f "$dest/purama-antifraud/src/index.ts"
+          test -f "$dest/purama-entraide/src/index.ts"
+          test -f "$dest/purama-retention/src/index.ts"
+          test -f "$dest/eslint-config-purama/index.mjs"
       - run: npm ci
       - run: npx playwright install --with-deps chromium webkit
       - run: node tests/midasquota/local-runtime.mjs build
