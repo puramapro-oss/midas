@@ -75,31 +75,36 @@ test.describe('Current public links and actual CTA navigation', () => {
     expect([...hosts]).toEqual([new URL(baseURL!).host]);
   });
 
-  test('a rejected fixture password stays on login and never leaves the loopback', async ({ page, baseURL }) => {
-    const hosts = new Set<string>();
-    const tokenPosts: string[] = [];
-    const loopback = new URL(baseURL!).host;
-    page.on('request', request => hosts.add(new URL(request.url()).host));
-    // WebKit does not deliver a service-worker-controlled fetch to page.route.
-    // The installed worker ignores POST, but it still owns the page on iPhone and iPad.
-    await page.context().route(/\/auth\/v1\/token(?:\?|$)/, async (route) => {
-      const request = route.request();
-      if (request.method() === 'POST') tokenPosts.push(request.url());
-      await route.fulfill({
-        status: 400,
-        contentType: 'application/json',
-        body: JSON.stringify({ error: 'invalid_grant', error_description: 'Invalid login credentials' }),
+  test.describe('rejected login is observed without a controlling worker', () => {
+    // WebKit keeps a service-worker-controlled fetch out of context.route.
+    // Playwright's block replaces register() before the page script runs.
+    test.use({ serviceWorkers: 'block' });
+    test('a rejected fixture password stays on login and never leaves the loopback', async ({ page, baseURL }) => {
+      const hosts = new Set<string>();
+      const tokenPosts: string[] = [];
+      const loopback = new URL(baseURL!).host;
+      page.on('request', request => hosts.add(new URL(request.url()).host));
+      await page.context().route(/\/auth\/v1\/token(?:\?|$)/, async (route) => {
+        const request = route.request();
+        if (request.method() === 'POST') tokenPosts.push(request.url());
+        await route.fulfill({
+          status: 400,
+          contentType: 'application/json',
+          body: JSON.stringify({ error: 'invalid_grant', error_description: 'Invalid login credentials' }),
+        });
       });
+      await openPublic(page, '/login');
+      await page.waitForLoadState('load');
+      expect(await page.evaluate(() => navigator.serviceWorker?.controller ?? null)).toBeNull();
+      await page.getByTestId('email-input').fill('synthetic-fixture@example.invalid');
+      await page.getByTestId('password-input').fill('fixture-only-secret');
+      await page.getByTestId('login-button').click();
+      await expect(page.getByTestId('login-error')).toHaveText('Email ou mot de passe incorrect');
+      await expect(page).toHaveURL(`${baseURL}/login`);
+      expect(tokenPosts).toHaveLength(1);
+      expect(new URL(tokenPosts[0]).host).toBe(loopback);
+      expect([...hosts]).toEqual([loopback]);
     });
-    await openPublic(page, '/login');
-    await page.getByTestId('email-input').fill('synthetic-fixture@example.invalid');
-    await page.getByTestId('password-input').fill('fixture-only-secret');
-    await page.getByTestId('login-button').click();
-    await expect(page.getByTestId('login-error')).toHaveText('Email ou mot de passe incorrect');
-    await expect(page).toHaveURL(`${baseURL}/login`);
-    expect(tokenPosts).toHaveLength(1);
-    expect(new URL(tokenPosts[0]).host).toBe(loopback);
-    expect([...hosts]).toEqual([loopback]);
   });
 
   test('registration keeps its three current legal destinations', async ({ page }) => {
