@@ -162,7 +162,9 @@ docker run -d --pull never --name "$NAME" --network none \
 ready=0
 attempt=0
 while [ "$attempt" -lt 90 ]; do
-  if docker exec "$NAME" pg_isready -q; then
+  # Init accepts the local socket, then shuts that server down. TCP comes up
+  # only after "ready for start up", so a socket check migrates too early.
+  if docker exec "$NAME" pg_isready -q -h 127.0.0.1; then
     ready=1
     break
   fi
