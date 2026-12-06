@@ -91,12 +91,14 @@ test('mode 1755 applies the isolated migrations and stays off the published dige
   assert.equal(removed.includes('6356c2b9'), false);
   const source = fs.readFileSync(script, 'utf8');
   assert.equal(/docker (system prune|volume rm|rmi|compose)/.test(source), false);
-  const dump = source.split('\n').find((line) => line.includes('pg_dump '));
-  assert.match(dump, /pg_dump -U postgres -d postgres --schema-only --schema=public --no-owner --no-acl/);
+  const dump = source.split('\n').find((line) => line.includes('pg_dump -U'));
+  assert.match(dump, /--schema-only --schema=extensions --schema=auth --schema=public --no-owner --no-acl/);
   assert.equal(dump.includes('--clean'), false);
+  assert.equal(dump.includes('POSTGRES_PASSWORD'), true);
   assert.match(source, /DROP SCHEMA IF EXISTS public CASCADE/);
   assert.match(source, /CREATE SCHEMA public;/);
-  assert.match(source, /CREATE DATABASE midas_restore_probe TEMPLATE postgres/);
+  assert.match(source, /CREATE DATABASE midas_restore_probe;/);
+  assert.equal(source.includes('TEMPLATE postgres'), false);
   const commands = source.replace(/#[^\n]*/g, '');
   assert.equal(commands.includes('pg_terminate_backend'), false);
 });
