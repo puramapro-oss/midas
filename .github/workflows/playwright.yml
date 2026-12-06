@@ -13,6 +13,35 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - name: Place the locked sibling packages
+        env:
+          PURAMA_PACKAGES_READ_SSH_KEY: ${{ secrets.PURAMA_PACKAGES_READ_SSH_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "${PURAMA_PACKAGES_READ_SSH_KEY}" ]; then
+            echo "PURAMA_PACKAGES_READ_SSH_KEY is required for the locked file dependencies." >&2
+            exit 1
+          fi
+          dir="${RUNNER_TEMP}/midas-packages-ssh"
+          src="${RUNNER_TEMP}/purama-master-src"
+          mkdir -m 700 "$dir"
+          trap 'rm -rf "$dir"' EXIT
+          printf '%s\n' "$PURAMA_PACKAGES_READ_SSH_KEY" > "$dir/identity"
+          chmod 600 "$dir/identity"
+          printf '%s\n' 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' > "$dir/known_hosts"
+          chmod 600 "$dir/known_hosts"
+          export GIT_TERMINAL_PROMPT=0
+          export GIT_SSH_COMMAND="ssh -F /dev/null -i ${dir}/identity -o BatchMode=yes -o IdentitiesOnly=yes -o IdentityAgent=none -o StrictHostKeyChecking=yes -o HostKeyAlgorithms=ssh-ed25519 -o UserKnownHostsFile=${dir}/known_hosts -o GlobalKnownHostsFile=/dev/null -o PasswordAuthentication=no -o KbdInteractiveAuthentication=no -o ClearAllForwardings=yes -o ConnectTimeout=10"
+          git init --quiet "$src"
+          git -C "$src" remote add origin ssh://git@github.com/puramapro-oss/purama-master.git
+          git -C "$src" sparse-checkout set --cone packages/purama-antifraud packages/purama-entraide packages/purama-retention packages/eslint-config-purama
+          git -C "$src" fetch --depth 1 --filter=blob:none origin 6e50837af08ad57d8db37077f0363b3e05289e31
+          git -C "$src" checkout --detach FETCH_HEAD
+          test "$(git -C "$src" rev-parse HEAD)" = "6e50837af08ad57d8db37077f0363b3e05289e31"
+          for name in purama-antifraud purama-entraide purama-retention eslint-config-purama; do
+            test -f "$src/packages/$name/package.json"
+          done
+          ln -s "$src/packages" "$GITHUB_WORKSPACE/../packages"
       - name: Authorize the locked smarana read
         env:
           SMARANA_READ_SSH_KEY: ${{ secrets.SMARANA_READ_SSH_KEY }}
