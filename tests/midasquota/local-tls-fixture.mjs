@@ -14,11 +14,14 @@ export function localTlsFixture(environment = process.env) {
       const keyPath = join(directory, 'key.pem');
       const certPath = join(directory, 'cert.pem');
       try {
+        // Keep the system OpenSSL config. Ubuntu OpenSSL 3.0 does not load the
+        // default provider when -config replaces it, and /dev/stdin is not a
+        // seekable config file there. -addext adds only the loopback identity.
         execFileSync('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes',
           '-keyout', keyPath, '-out', certPath, '-days', '1', '-subj', '/CN=127.0.0.1',
-          '-config', '/dev/stdin', '-extensions', 'local_test'],
-        { encoding: 'utf8', input: '[req]\ndistinguished_name=dn\n[dn]\n[local_test]\nsubjectAltName=IP:127.0.0.1\nbasicConstraints=critical,CA:TRUE\n',
-          env: { PATH: environment.PATH ?? '/usr/bin:/bin' }, stdio: ['pipe', 'pipe', 'pipe'] });
+          '-addext', 'subjectAltName=IP:127.0.0.1',
+          '-addext', 'basicConstraints=critical,CA:TRUE'],
+        { encoding: 'utf8', env: { PATH: environment.PATH ?? '/usr/bin:/bin' }, stdio: ['ignore', 'pipe', 'pipe'] });
         value = JSON.stringify({ key: readFileSync(keyPath, 'utf8'), cert: readFileSync(certPath, 'utf8') });
       } finally {
         rmSync(directory, { recursive: true, force: true });
@@ -30,8 +33,11 @@ export function localTlsFixture(environment = process.env) {
     const certificate = new X509Certificate(cert);
     const publicKey = certificate.publicKey.export({ type: 'spki', format: 'der' });
     const fromPrivateKey = createPublicKey(key).export({ type: 'spki', format: 'der' });
+    const expiry = certificate.validToDate instanceof Date
+      ? certificate.validToDate.getTime()
+      : Date.parse(certificate.validTo);
     if (!publicKey.equals(fromPrivateKey) || certificate.subject !== 'CN=127.0.0.1' ||
-      Date.parse(certificate.validTo) < Date.now()) throw new Error();
+      certificate.checkIP('127.0.0.1') !== '127.0.0.1' || !(expiry > Date.now())) throw new Error();
     return { key, cert, spki: createHash('sha256').update(publicKey).digest('base64') };
     // Deliberately generic errors: never include the ephemeral material in logs.
   } catch { throw new Error('Invalid synthetic local TLS fixture'); }

@@ -185,7 +185,7 @@ describe('ouverture — reçu durable et identité stable', () => {
     await act(async () => { container.querySelector('form')!.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })); });
   }
   function receipt(operation_id: string) {
-    return { success: true, trade_id: 'trade-1', operation_id, order_id: `PAPER-${operation_id}`,
+    return { success: true, trade_id: '22222222-2222-4222-8222-222222222222', operation_id, order_id: `PAPER-${operation_id}`,
       state: 'paper_executed', audit_status: 'recorded', is_paper: true, error: null,
       executed_price: 100, executed_quantity: 10, fees: 1, slippage_pct: 0.1, timestamp: Date.now() };
   }

@@ -8,7 +8,15 @@ import { fileURLToPath } from 'node:url';
 import { localRuntimeEnvironment } from './local-runtime.mjs';
 import { localChildReadiness } from './local-https-readiness.mjs';
 import { localRedirectHeaders, localTlsFixture } from './local-tls-fixture.mjs';
+import { relaunchIfNotNode24 } from './node24-bin.mjs';
 
+if (relaunchIfNotNode24()) {
+  // The parent stays a signal forwarder. The Node 24 child owns the ports.
+} else {
+await startLocalHttps();
+}
+
+async function startLocalHttps() {
 if (Number(process.versions.node.split('.')[0]) !== 24) throw new Error('Local HTTPS proof requires Node 24');
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const { key, cert } = localTlsFixture();
@@ -50,3 +58,4 @@ child.on('exit', code => {
   if (!stopping) process.exitCode = code ?? 1;
   server.close(); server.closeAllConnections();
 });
+}

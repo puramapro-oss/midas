@@ -183,7 +183,7 @@ test('annual amount accessors are rejected without evaluating them', () => {
 });
 test('a customized iterator cannot omit the recorded annual rows', () => {
   const history = [firstYear];
-  history[Symbol.iterator] = function* () { /* omit input */ };
+  Object.defineProperty(history, Symbol.iterator, { value: function* () { /* omit input */ } });
   assert.equal(projectGainHistory(history).length, 1);
 });
 test('allocation requires an object rather than null or an array', () => {

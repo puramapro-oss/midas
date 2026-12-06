@@ -1,9 +1,16 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const rootDir = fileURLToPath(new URL('..', import.meta.url));
 
 const phase = await readFile(new URL('../src/lib/phase.ts', import.meta.url), 'utf8');
 const route = await readFile(new URL('../src/app/api/trade/execute/route.ts', import.meta.url), 'utf8');
 const closeRoute = await readFile(new URL('../src/app/api/trade/close/route.ts', import.meta.url), 'utf8');
+const paperClose = await readFile(path.join(rootDir, 'src/app/api/paper/trades/[id]/close/route.ts'), 'utf8');
+const paperPosition = await readFile(new URL('../src/lib/trading/paper-position.ts', import.meta.url), 'utf8');
+const paperObservation = await readFile(new URL('../supabase/migrations/20261011194000_atomic_paper_observation.sql', import.meta.url), 'utf8');
 const executor = await readFile(new URL('../src/lib/trading/trade-executor.ts', import.meta.url), 'utf8');
 const prompts = await readFile(new URL('../src/lib/ai/system-prompts.ts', import.meta.url), 'utf8');
 const help = await readFile(new URL('../src/app/dashboard/help/data.ts', import.meta.url), 'utf8');
@@ -32,12 +39,20 @@ assert.match(phase, /walletMode: 'points'/);
 assert.match(phase, /withdrawalAvailable: false/);
 assert.doesNotMatch(phase, /process\.env\.(?:PURAMA_PHASE|WALLET_MODE|WITHDRAWAL_AVAILABLE)/);
 assert.match(route, /uniquement les simulations éducatives/);
-// D2=A : aucun chemin d'ordre exchange — ni ouverture (executor) ni fermeture
-// (close route). L'invariant est asserté sur les DEUX fichiers : un grep
-// mono-fichier laisserait la prochaine route s'échapper.
+assert.match(route, /EDUCATION_ONLY/);
+assert.doesNotMatch(route, /executeTrade|createMarketOrder|live_executed/);
+// D2=A : /api/trade/* reste 403 même en appel direct. La clôture simulée
+// passe par /api/paper/trades/[id]/close, qui exige une position paper.
 assert.doesNotMatch(executor, /createMarketOrder|live_executed|is_paper:\s*false/);
-assert.doesNotMatch(closeRoute, /createMarketOrder|live_executed|executeLiveOrder/);
-assert.match(closeRoute, /PAPER_FEE_RATE/);
+assert.doesNotMatch(closeRoute, /createMarketOrder|live_executed|executeLiveOrder|applyPaperObservation|executeTrade/);
+assert.match(closeRoute, /EDUCATION_ONLY/);
+assert.match(paperClose, /closePaperPosition/);
+assert.doesNotMatch(paperClose, /createMarketOrder|executeLiveOrder|financialAuthority:\s*true/);
+assert.match(paperPosition, /applyPaperObservation/);
+assert.match(paperPosition, /is_paper_trade', true/);
+assert.match(paperObservation, /v_trade\.is_paper_trade IS DISTINCT FROM true/);
+assert.match(paperObservation, /v_exit_fee := round\(p_price \* v_trade\.quantity \* 0\.001, 8\)/);
+assert.match(paperObservation, /FROM PUBLIC, anon, authenticated/);
 assert.match(executor, /executePaperTrade/);
 assert.match(phase, /cryptoPromotionFrance: false/);
 assert.match(phase, /personalizedCryptoAdvice: false/);

@@ -4,7 +4,7 @@ import { createServer } from 'node:http';
 import { probeWatchdogEndpoint, validateWatchdogEvidence } from './watchdog-probe.mjs';
 
 const now = Date.parse('2026-10-20T18:00:00.000Z');
-const status = { app: 'midas', status: 'ok', services: { kraken_public_market_data: 'operational' },
+const status = { app: 'midas', status: 'ok', services: { public_market_data: 'operational' },
   timestamp: new Date(now).toISOString() };
 const readiness = { success: true, mode: 'read_only', liveTradingEnabled: false,
   providers: { kraken: { status: 'up' }, metaapi: { status: 'up' } } };
@@ -36,7 +36,8 @@ for (const [path, body] of examples) {
 test('HTTP 200 with failed market data or reconciliation anomalies is degraded', async () => {
   for (const [path, body] of [
     ['/api/status', { ...status, status: 'degraded' }],
-    ['/api/status', { ...status, services: { kraken_public_market_data: 'degraded' } }],
+    ['/api/status', { ...status, services: { public_market_data: 'degraded' } }],
+    ['/api/status', { ...status, services: { kraken_public_market_data: 'operational' } }],
     ['/api/cron/reconciliation', { ...reconciliation, anomalies_found: 1, anomalies: [{ secret: 'never-log' }] }],
     ['/api/cron/reconciliation', { ...reconciliation, anomalies: [{ secret: 'never-log' }] }],
   ]) {

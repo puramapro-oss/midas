@@ -1,27 +1,21 @@
+import Negotiator from 'negotiator';
 import { getRequestConfig } from 'next-intl/server';
 import { cookies, headers } from 'next/headers';
+import { defaultLocale, isLocale, locales } from './locales';
 
-export const locales = ['fr', 'en', 'es', 'de', 'it', 'pt', 'ar', 'zh', 'ja', 'ko', 'hi', 'ru', 'tr', 'nl', 'pl', 'sv'] as const;
-export type Locale = (typeof locales)[number];
-export const defaultLocale: Locale = 'fr';
+export { defaultLocale, locales, type Locale } from './locales';
 
 export default getRequestConfig(async () => {
-  const cookieStore = await cookies();
-  const headerStore = await headers();
-
-  let locale: Locale = defaultLocale;
-
-  const cookieLocale = cookieStore.get('midas-locale')?.value;
-  if (cookieLocale && locales.includes(cookieLocale as Locale)) {
-    locale = cookieLocale as Locale;
+  const cookieLocale = (await cookies()).get('midas-locale')?.value;
+  let locale = defaultLocale;
+  if (isLocale(cookieLocale)) {
+    locale = cookieLocale;
   } else {
-    const acceptLang = headerStore.get('accept-language');
-    if (acceptLang) {
-      const preferred = acceptLang.split(',')[0]?.split('-')[0]?.toLowerCase();
-      if (preferred && locales.includes(preferred as Locale)) {
-        locale = preferred as Locale;
-      }
-    }
+    const acceptLanguage = (await headers()).get('accept-language') ?? '';
+    const preferred = new Negotiator({
+      headers: { 'accept-language': acceptLanguage.replace(/;\s+q=/gi, ';q=') },
+    }).language([...locales]);
+    if (isLocale(preferred)) locale = preferred;
   }
 
   return {

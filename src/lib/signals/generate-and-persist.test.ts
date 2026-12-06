@@ -41,13 +41,17 @@ test('generateAndPersistSignals: all signals succeed', async (t) => {
       update: (data: unknown) => {
         updateCalls.push({ table, data });
         return {
-          lt: () => Promise.resolve({ data: null, error: null }),
+          lte: () => Promise.resolve({ data: null, error: null }),
         };
       },
       insert: (data: unknown) => {
         insertCalls.push({ table, data });
         return {
-          select: () => Promise.resolve({ data: [{ id: 1 }, { id: 2 }, { id: 3 }], error: null }),
+          select: () => Promise.resolve({ data: [
+            { id: '11111111-1111-4111-8111-111111111111' },
+            { id: '22222222-2222-4222-8222-222222222222' },
+            { id: '33333333-3333-4333-8333-333333333333' },
+          ], error: null }),
         };
       },
     }),
@@ -84,10 +88,13 @@ test('generateAndPersistSignals: partial success - some pairs fail', async (t) =
   const mockSupabase = {
     from: (_table: string) => ({
       update: () => ({
-        lt: () => Promise.resolve({ data: null, error: null }),
+        lte: () => Promise.resolve({ data: null, error: null }),
       }),
       insert: () => ({
-        select: () => Promise.resolve({ data: [{ id: 1 }, { id: 2 }], error: null }),
+        select: () => Promise.resolve({ data: [
+          { id: '11111111-1111-4111-8111-111111111111' },
+          { id: '22222222-2222-4222-8222-222222222222' },
+        ], error: null }),
       }),
     }),
   };
@@ -114,7 +121,7 @@ test('generateAndPersistSignals: all signals fail', async (t) => {
   const mockSupabase = {
     from: (_table: string) => ({
       update: () => ({
-        lt: () => Promise.resolve({ data: null, error: null }),
+        lte: () => Promise.resolve({ data: null, error: null }),
       }),
       insert: () => {
         throw new Error('Should not be called when no signals generated');
@@ -145,7 +152,7 @@ test('generateAndPersistSignals: DB insert error throws', async (t) => {
   const mockSupabase = {
     from: (_table: string) => ({
       update: () => ({
-        lt: () => Promise.resolve({ data: null, error: null }),
+        lte: () => Promise.resolve({ data: null, error: null }),
       }),
       insert: () => ({
         select: () => Promise.resolve({ data: null, error: { message: 'Database connection lost' } }),
@@ -159,7 +166,7 @@ test('generateAndPersistSignals: DB insert error throws', async (t) => {
     async () => {
       await generateAndPersistSignals(mockSupabase as unknown as SupabaseClient);
     },
-    /Erreur insertion signaux: Database connection lost/,
+    /non confirmé/,
     'Should throw on DB insert error',
   );
 });
@@ -184,11 +191,15 @@ test('generateAndPersistSignals: disables expired signals before generating', as
       update: (_data: unknown) => {
         disabledExpiredSignals = true;
         return {
-          lt: () => Promise.resolve({ data: null, error: null }),
+          lte: () => Promise.resolve({ data: null, error: null }),
         };
       },
       insert: () => ({
-        select: () => Promise.resolve({ data: [{ id: 1 }, { id: 2 }, { id: 3 }], error: null }),
+        select: () => Promise.resolve({ data: [
+          { id: '11111111-1111-4111-8111-111111111111' },
+          { id: '22222222-2222-4222-8222-222222222222' },
+          { id: '33333333-3333-4333-8333-333333333333' },
+        ], error: null }),
       }),
     }),
   };
@@ -216,10 +227,10 @@ test('generateAndPersistSignals: handles non-Error rejection reasons', async (t)
   const mockSupabase = {
     from: (_table: string) => ({
       update: () => ({
-        lt: () => Promise.resolve({ data: null, error: null }),
+        lte: () => Promise.resolve({ data: null, error: null }),
       }),
       insert: () => ({
-        select: () => Promise.resolve({ data: [{ id: 1 }], error: null }),
+        select: () => Promise.resolve({ data: [{ id: '11111111-1111-4111-8111-111111111111' }], error: null }),
       }),
     }),
   };

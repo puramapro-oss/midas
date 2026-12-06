@@ -17,10 +17,17 @@
     "typecheck": "tsc --noEmit",
     "test:paper": "npm --prefix tests/paper test",
     "test:paper:postgres": "npm --prefix tests/paper run test:postgres",
-    "test:e2e": "playwright test",
+    "test:shared-risk": "npm run test:shared-risk:adapter && npm run test:shared-risk:postgres",
+    "test:shared-risk:adapter": "node --experimental-strip-types --test tests/shared-account-risk/adapter.test.mjs",
+    "test:shared-risk:postgres": "node --experimental-strip-types tests/shared-account-risk/run-native.mjs",
+    "test:dependency-security": "node --experimental-strip-types --test scripts/test-dependency-security-20261109.mjs",
+    "test:development-dependency-security": "node --test scripts/test-development-dependency-security-20261109.mjs",
+    "test:notifications": "node --experimental-strip-types --import ./tests/notifications-api/register.mjs --test tests/notifications-api/routes.test.mjs",
+    "test:notifications:ui": "npm run build --prefix tests/notifications-ui/fixture && playwright test --config tests/notifications-ui/playwright.config.ts",
+    "test:e2e": "node tests/midasquota/playwright-node24.mjs test",
     "test:e2e:ui": "playwright test --ui",
     "test:e2e:headed": "playwright test --headed",
-    "test:all": "npm run lint && npm run typecheck && npm run test:unit && npm test && npm run test:paper && npm run build && npm run test:e2e"
+    "test:all": "npm run lint && npm run typecheck && npm run test:unit && npm test && npm run test:paper && npm run test:shared-risk && npm run test:dependency-security && npm run test:development-dependency-security && npm run test:notifications && node scripts/check-niyama-decisions.mjs && npm run build && npm run test:e2e"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.127.0",
@@ -37,14 +44,15 @@
     "@tsparticles/slim": "^3.9.1",
     "@upstash/ratelimit": "^2.0.8",
     "@upstash/redis": "^1.37.0",
-    "@vercel/og": "^0.11.1",
+    "@vercel/og": "1.0.3",
     "ccxt": "^4.5.88",
+    "negotiator": "^1.0.0",
     "clsx": "^2.1.1",
     "framer-motion": "^12.38.0",
     "jspdf": "^4.2.1",
     "lightweight-charts": "^5.1.0",
     "lucide-react": "^1.7.0",
-    "next": "16.4.1",
+    "next": "16.4.6",
     "next-intl": "^4.9.0",
     "next-themes": "^0.4.6",
     "openai": "^6.33.0",
@@ -67,13 +75,14 @@
     "@playwright/test": "^1.58.2",
     "@purama/eslint-config": "file:../packages/eslint-config-purama",
     "@tailwindcss/postcss": "^4",
+    "@types/negotiator": "^0.6.4",
     "@types/node": "^20.19.37",
     "@types/pg": "^8.11.0",
     "@types/qrcode": "^1.5.6",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "9.39.5",
-    "eslint-config-next": "16.4.1",
+    "eslint-config-next": "16.4.6",
     "jsdom": "^29.0.2",
     "lighthouse": "^13.0.3",
     "playwright": "^1.58.2",
@@ -89,13 +98,30 @@
     "uuid": "^11.1.1",
     "postcss": "^8.5.29",
     "source-map-js": "^1.2.2",
-    "dompurify": "^3.4.17",
+    "dompurify": "3.5.1",
     "undici": "7.30.1",
     "zod": "4.6.6",
-    "sharp": "^0.36.0",
     "brace-expansion": "^5.0.8",
+    "ccxt": {
+      "ws": "8.23.1"
+    },
     "minimatch": {
       "brace-expansion": "^1.1.7"
+    },
+    "@ts-morph/common": {
+      "minimatch": "11.0.10"
+    },
+    "@typescript-eslint/typescript-estree": {
+      "minimatch": "11.0.10"
+    },
+    "lighthouse": {
+      "puppeteer-core": "25.16.0"
+    },
+    "satori": {
+      "fflate": "0.7.5"
     }
+  },
+  "optionalDependencies": {
+    "sharp": "0.35.6"
   }
 }

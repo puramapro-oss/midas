@@ -24,14 +24,20 @@ export async function GET(request: NextRequest) {
       .gt('login_count', 0);
 
     if (profilesError) {
-      return NextResponse.json({ error: 'Erreur récupération profils', details: profilesError.message }, { status: 500 });
+      return NextResponse.json({ error: 'Erreur récupération profils' }, {
+        status: 500,
+        headers: { 'Cache-Control': 'no-store' },
+      });
     }
 
     if (!profiles || profiles.length === 0) {
-      return NextResponse.json({ success: true, processed: 0 });
+      return NextResponse.json({ success: true, processed: 0, failed: 0 }, {
+        headers: { 'Cache-Control': 'no-store' },
+      });
     }
 
     let processed = 0;
+    let failed = 0;
 
     for (const profile of profiles) {
       const { data: trades } = await supabase
@@ -53,15 +59,8 @@ export async function GET(request: NextRequest) {
       const worstTradePnl = closedTrades.length > 0
         ? Math.min(...closedTrades.map((t) => t.pnl ?? 0))
         : null;
-      const pnlPct = closedTrades.length > 0
-        ? Math.round((totalPnl / closedTrades.length) * 100) / 100
-        : 0;
-
-      // Colonnes réelles de public.daily_performance (supabase/migrations/001_initial_schema.sql
-      // + src/app/api/setup/route.ts) : pnl, pnl_pct, trades_count, winning_trades, losing_trades,
-      // best_trade_pnl, worst_trade_pnl, max_drawdown — PAS total_trades/closed_trades/total_pnl/
-      // win_rate/updated_at (colonnes inexistantes, upsert échouait silencieusement à chaque run,
-      // daily_performance restait vide en permanence — cf LOCKS.md CONFIRMÉ:R5-midas-daily-performance-schema-mismatch).
+      // pnl_pct stays null until a measured opening balance exists. An average
+      // trade pnl is not a return. Columns are those of 001_initial_schema.sql.
       const { error: insertError } = await supabase
         .from('daily_performance')
         .upsert(
@@ -72,7 +71,7 @@ export async function GET(request: NextRequest) {
             winning_trades: winningTrades,
             losing_trades: losingTrades,
             pnl: Math.round(totalPnl * 100) / 100,
-            pnl_pct: pnlPct,
+            pnl_pct: null,
             best_trade_pnl: bestTradePnl,
             worst_trade_pnl: worstTradePnl,
           },
@@ -82,21 +81,25 @@ export async function GET(request: NextRequest) {
       if (!insertError) {
         processed++;
       } else {
-        console.error('[cron/daily-report] upsert daily_performance échoué', {
-          user_id: profile.id,
-          message: insertError.message,
-        });
+        failed++;
+        console.error('[cron/daily-report] upsert daily_performance échoué');
       }
     }
 
     return NextResponse.json({
-      success: true,
+      success: failed === 0,
       processed,
+      failed,
       date: todayStart.toISOString().split('T')[0],
       timestamp: new Date().toISOString(),
+    }, {
+      status: failed === 0 ? 200 : 503,
+      headers: { 'Cache-Control': 'no-store' },
     });
-  } catch (error) {
-    const message = error instanceof Error ? error.message : 'Erreur interne';
-    return NextResponse.json({ error: message }, { status: 500 });
+  } catch {
+    return NextResponse.json({ error: 'Rapport journalier indisponible' }, {
+      status: 500,
+      headers: { 'Cache-Control': 'no-store' },
+    });
   }
 }

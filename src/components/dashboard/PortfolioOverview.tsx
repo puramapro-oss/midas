@@ -83,7 +83,7 @@ export default function PortfolioOverview() {
     },
     {
       label: 'Win Rate',
-      value: `${perf.winRate.toFixed(1)}%`,
+      value: perf.winRate === null ? 'Indéfini' : `${perf.winRate.toFixed(1)}%`,
       icon: Target,
       color: '#06B6D4',
       glow: 'rgba(6,182,212,0.12)',
@@ -97,7 +97,7 @@ export default function PortfolioOverview() {
     },
     {
       label: 'Meilleur trade',
-      value: `${perf.bestTrade >= 0 ? '+' : ''}$${perf.bestTrade.toLocaleString('fr-FR', { minimumFractionDigits: 2 })}`,
+      value: perf.bestTrade === null ? 'Aucun' : `${perf.bestTrade >= 0 ? '+' : ''}$${perf.bestTrade.toLocaleString('fr-FR', { minimumFractionDigits: 2 })}`,
       icon: DollarSign,
       color: 'var(--gold-primary)',
       glow: 'rgba(255,215,0,0.15)',

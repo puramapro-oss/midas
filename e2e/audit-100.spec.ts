@@ -133,12 +133,14 @@ test.describe('AUDIT 100% — Auth flow', () => {
 })
 
 test.describe('AUDIT 100% — APIs publiques', () => {
-  test('/api/status → JSON ok', async ({ request }) => {
+  test('/api/status → contrat public', async ({ request }) => {
     const res = await request.get('/api/status')
-    expect(res.status()).toBe(200)
     const json = await res.json()
-    expect(json.status).toBe('ok')
     expect(json.app).toBe('midas')
+    expect(['operational', 'degraded']).toContain(json.services?.public_market_data)
+    expect(json.services?.binance).toBeUndefined()
+    expect(res.status()).toBe(json.services.public_market_data === 'operational' ? 200 : 503)
+    expect(json.status).toBe(json.services.public_market_data === 'operational' ? 'ok' : 'degraded')
   })
 
   test('/api/wallet sans auth → 401', async ({ request }) => {

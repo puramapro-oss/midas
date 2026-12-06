@@ -45,10 +45,12 @@ const db = {
     assert.equal(name, 'midas_execute_paper_trade');
     assert.equal(args.p_user_id, 'account-a');
     assert.equal(args.p_operation_id, operation);
-    const receipt = { success: true, trade_id: 'trade-1', order_id: `PAPER-${operation}`, operation_id: operation,
+    const tradeId = '22222222-2222-4222-8222-222222222222';
+    const receipt = { success: true, trade_id: tradeId, order_id: `PAPER-${operation}`, operation_id: operation,
       executed_price: 100.05, executed_quantity: 1, fees: 0.10005, slippage_pct: 0.05,
       is_paper: true, error: null, timestamp: 100, state: 'paper_executed', audit_status: 'recorded' };
-    saved = { execution_mode: 'paper', request_payload: { decision: args.p_decision, quote_amount: args.p_quote_amount },
+    saved = { execution_mode: 'paper', purpose: 'open', trade_id: tradeId,
+      request_payload: { decision: args.p_decision, quote_amount: args.p_quote_amount },
       status: 'confirmed', exchange_response: receipt };
     if (loseResponse) throw new Error('response lost after persistence');
     return { data: receipt, error: null };
@@ -79,7 +81,7 @@ test('actual executor recovers a committed receipt before re-running changing ri
   assert.equal(first.operation_id, operation);
   allowed = false;
   const replay = await executeTrade(decision, 'account-a', options);
-  assert.equal(replay.trade_id, 'trade-1');
+  assert.equal(replay.trade_id, '22222222-2222-4222-8222-222222222222');
   assert.equal(replay.replayed, true);
   assert.equal(calls, 1);
   assert.equal(simulations, 1);

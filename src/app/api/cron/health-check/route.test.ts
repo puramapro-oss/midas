@@ -25,7 +25,10 @@ test('health-check distinguishes configuration, unavailable optional features an
   for (const row of INTEGRATIONS.filter(row => row.kind === 'core')) {
     for (const name of row.env) process.env[name] = name.endsWith('_URL') ? 'http://127.0.0.1:4643' : 'synthetic-test-only';
   }
-  t.mock.method(globalThis, 'fetch', async () => { calls++; return new Response('{}', { status: 200 }); });
+  t.mock.method(globalThis, 'fetch', async () => {
+    calls++;
+    return Response.json({ error: [], result: { status: 'online' } });
+  });
   const request = () => new Request('http://127.0.0.1/api/cron/health-check', {
     headers: { authorization: 'Bearer synthetic-test-only' },
   }) as NextRequest;

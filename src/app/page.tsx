@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { BookOpen, ShieldCheck } from 'lucide-react';
+import MarketExplorer from '@/components/trading/MarketExplorer';
 
 export default function Home() {
   return (
@@ -28,6 +29,9 @@ export default function Home() {
           <h2 className="text-xl font-semibold">Limites explicites</h2>
           <p className="mt-3 text-white/65">Les crypto-actifs peuvent entraîner une perte totale. Pour une décision personnelle, consulte un professionnel habilité.</p>
         </article>
+      </section>
+      <section className="mx-auto max-w-5xl px-6 pb-20">
+        <MarketExplorer />
       </section>
       <footer className="border-t border-white/10 px-6 py-8 text-center text-sm text-white/55">
         <nav className="flex flex-wrap justify-center gap-5" aria-label="Liens légaux">

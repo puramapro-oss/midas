@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect } from 'react';
 import { Globe, Check, ChevronDown } from 'lucide-react';
-import { useLocale } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils/formatters';
 
 const LANGUAGES = [
@@ -26,6 +26,8 @@ const LANGUAGES = [
 
 export default function LanguageSelector() {
   const currentLocale = useLocale();
+  const t = useTranslations('common');
+  const [failed, setFailed] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -47,15 +49,21 @@ export default function LanguageSelector() {
       setIsOpen(false);
       return;
     }
+    setFailed(false);
     setLoading(true);
     try {
-      await fetch('/api/locale', {
+      const response = await fetch('/api/locale', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ locale }),
       });
+      const saved = response.ok && await response.json();
+      if (saved?.success !== true || saved.locale !== locale) {
+        throw new Error('Locale was not saved');
+      }
       window.location.reload();
     } catch {
+      setFailed(true);
       setLoading(false);
     }
   }
@@ -66,6 +74,7 @@ export default function LanguageSelector() {
         type="button"
         onClick={() => setIsOpen(!isOpen)}
         disabled={loading}
+        aria-expanded={isOpen}
         className={cn(
           'flex items-center gap-2.5 w-full px-4 py-3 rounded-xl border transition-all duration-200',
           'border-white/[0.08] bg-white/[0.03] text-sm text-white',
@@ -80,12 +89,15 @@ export default function LanguageSelector() {
         <ChevronDown className={cn('h-4 w-4 text-white/40 transition-transform', isOpen && 'rotate-180')} />
       </button>
 
+      {failed && <p role="alert" className="mt-1 text-sm text-red-400">{t('error')}</p>}
+
       {isOpen && (
         <div className="absolute z-50 mt-2 w-full max-h-64 overflow-y-auto rounded-xl border border-white/[0.08] bg-[#0A0A0F] backdrop-blur-xl shadow-xl">
           {LANGUAGES.map((lang) => (
             <button
               key={lang.code}
               type="button"
+              disabled={loading}
               onClick={() => handleSelect(lang.code)}
               className={cn(
                 'flex items-center gap-2.5 w-full px-4 py-2.5 text-sm transition-colors',
