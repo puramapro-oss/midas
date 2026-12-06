@@ -22,6 +22,10 @@ for (const path of [
   '/legal/privacy',
   '/legal/disclaimer',
   '/legal/cookies',
+  '/pricing',
+  '/changelog',
+  '/contact',
+  '/onboarding',
 ]) {
   test(`axe relevant rules on ${path}`, async ({ page, baseURL }, testInfo) => {
     expect(baseURL).not.toContain('midas.purama.dev');

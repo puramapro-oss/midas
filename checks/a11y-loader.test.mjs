@@ -28,6 +28,10 @@ test('axe spec stays loadable by the Playwright CJS transform', () => {
     "'/legal/privacy'",
     "'/legal/disclaimer'",
     "'/legal/cookies'",
+    "'/pricing'",
+    "'/changelog'",
+    "'/contact'",
+    "'/onboarding'",
   ]) {
     assert.equal(source.includes(route), true, route);
   }
