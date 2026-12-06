@@ -13,6 +13,11 @@ jobs:
       # These are not a production project and not a credential.
       NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:9
       NEXT_PUBLIC_SUPABASE_ANON_KEY: local-proof-synthetic-anon-not-a-credential
+      # Synthetic values so the webhook route can reject a bad signature.
+      # Nothing here is a live Stripe account or a Supabase project.
+      STRIPE_SECRET_KEY: sk_test_local_proof_synthetic_not_a_credential
+      STRIPE_WEBHOOK_SECRET: local-proof-synthetic-webhook-not-a-credential
+      SUPABASE_SERVICE_ROLE_KEY: local-proof-synthetic-service-role-not-a-credential
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -43,10 +48,19 @@ jobs:
           git -C "$src" fetch --depth 1 --filter=blob:none origin 6e50837af08ad57d8db37077f0363b3e05289e31
           git -C "$src" checkout --detach FETCH_HEAD
           test "$(git -C "$src" rev-parse HEAD)" = "6e50837af08ad57d8db37077f0363b3e05289e31"
+          dest="$GITHUB_WORKSPACE/../packages"
+          mkdir -p "$dest"
           for name in purama-antifraud purama-entraide purama-retention eslint-config-purama; do
             test -f "$src/packages/$name/package.json"
+            rm -rf "$dest/$name"
+            cp -a "$src/packages/$name" "$dest/$name"
+            test ! -L "$dest/$name"
+            test -f "$dest/$name/package.json"
           done
-          ln -s "$src/packages" "$GITHUB_WORKSPACE/../packages"
+          test -f "$dest/purama-antifraud/src/index.ts"
+          test -f "$dest/purama-entraide/src/index.ts"
+          test -f "$dest/purama-retention/src/index.ts"
+          test -f "$dest/eslint-config-purama/index.mjs"
       - name: Authorize the locked smarana read
         env:
           SMARANA_READ_SSH_KEY: ${{ secrets.SMARANA_READ_SSH_KEY }}
@@ -67,7 +81,7 @@ jobs:
             echo "GIT_SSH_COMMAND=ssh -F /dev/null -i ${dir}/identity -o BatchMode=yes -o IdentitiesOnly=yes -o IdentityAgent=none -o StrictHostKeyChecking=yes -o HostKeyAlgorithms=ssh-ed25519 -o UserKnownHostsFile=${dir}/known_hosts -o GlobalKnownHostsFile=/dev/null -o PasswordAuthentication=no -o KbdInteractiveAuthentication=no -o ClearAllForwardings=yes -o ConnectTimeout=10"
           } >> "$GITHUB_ENV"
       - run: npm ci
-      - run: npx playwright install chromium
+      - run: npx playwright install --with-deps chromium webkit
       - run: npx playwright test
       - uses: actions/upload-artifact@v4
         if: always()
