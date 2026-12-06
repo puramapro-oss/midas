@@ -60,7 +60,16 @@ restore_public_schema() {
     printf '%s\n' 'CANDIDATE_RESTORE_FAILED'
     return 1
   fi
-  if ! docker exec "$NAME" pg_dump -U postgres -d postgres --schema=public --no-owner --no-acl --clean --if-exists \
+  if ! docker exec "$NAME" psql -U postgres -d midas_restore_probe -v ON_ERROR_STOP=1 -c 'DROP SCHEMA IF EXISTS public CASCADE; CREATE SCHEMA public;'; then
+    docker exec "$NAME" psql -U postgres -d postgres -v ON_ERROR_STOP=1 -c 'DROP DATABASE IF EXISTS midas_restore_probe WITH (FORCE)' >/dev/null 2>&1 || true
+    printf '%s\n' 'CANDIDATE_RESTORE_FAILED'
+    return 1
+  fi
+  # --clean puts DROP POLICY before any table exists in the empty probe.
+  # DROP POLICY IF EXISTS still errors when the relation is absent.
+  # The fresh schema is created above, so the dump must not create it again.
+  if ! docker exec "$NAME" pg_dump -U postgres -d postgres --schema-only --schema=public --no-owner --no-acl \
+      | sed '/^CREATE SCHEMA public;$/d' \
       | docker exec -i "$NAME" psql -U postgres -d midas_restore_probe -v ON_ERROR_STOP=1 -f -; then
     docker exec "$NAME" psql -U postgres -d postgres -v ON_ERROR_STOP=1 -c 'DROP DATABASE IF EXISTS midas_restore_probe WITH (FORCE)' >/dev/null 2>&1 || true
     printf '%s\n' 'CANDIDATE_RESTORE_FAILED'

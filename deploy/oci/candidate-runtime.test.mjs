@@ -91,6 +91,11 @@ test('mode 1755 applies the isolated migrations and stays off the published dige
   assert.equal(removed.includes('6356c2b9'), false);
   const source = fs.readFileSync(script, 'utf8');
   assert.equal(/docker (system prune|volume rm|rmi|compose)/.test(source), false);
+  const dump = source.split('\n').find((line) => line.includes('pg_dump '));
+  assert.match(dump, /pg_dump -U postgres -d postgres --schema-only --schema=public --no-owner --no-acl/);
+  assert.equal(dump.includes('--clean'), false);
+  assert.match(source, /DROP SCHEMA IF EXISTS public CASCADE/);
+  assert.match(source, /CREATE SCHEMA public;/);
 });
 
 test('mode 1775 does not run migrations', () => {
