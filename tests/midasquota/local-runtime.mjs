@@ -21,6 +21,9 @@ export function localRuntimeEnvironment(parent = process.env, mode = 'start') {
     // No GoTrue process. /auth/v1/user answers one non-JWT token only when this
     // flag and the loopback origin are both present. Every other auth call fails closed.
     NEXT_PUBLIC_SUPABASE_URL: 'https://127.0.0.1:4612',
+    // Server verification stays on the plain loopback listener. The public
+    // https://127.0.0.1:4612 certificate is only for the browser fixture.
+    SUPABASE_URL: 'http://127.0.0.1:4611',
     MIDAS_E2E_ISOLATED: '1',
     NEXT_PUBLIC_SUPABASE_ANON_KEY: 'local-proof-synthetic-anon-not-a-credential',
     SUPABASE_SERVICE_ROLE_KEY: 'local-proof-synthetic-service-not-a-credential',

@@ -27,5 +27,8 @@ test('the isolated dashboard spec keeps every axe assertion and stays off produc
   assert.equal(spec.includes("getByTestId('settings-signout-button').click"), false);
   assert.match(middleware, /pathname === '\/auth\/v1\/user'/);
   assert.match(middleware, /isolatedFixtureEnabled\(\)/);
+  assert.match(middleware, /isolatedCookieUser\(/);
+  assert.match(middleware, /await updateSession\(request\)/);
   assert.match(runtime, /MIDAS_E2E_ISOLATED: '1'/);
+  assert.match(runtime, /SUPABASE_URL: 'http:\/\/127\.0\.0\.1:4611'/);
 });

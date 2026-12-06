@@ -1,5 +1,6 @@
 import { stringFromBase64URL, type CookieOptions } from '@supabase/ssr';
 import { createClient as createSupabaseClient } from '@supabase/supabase-js';
+import { isolatedBearerMatches, isolatedDashboardUser, isolatedFixtureEnabled, isolatedLoopbackHost } from './isolated-session';
 import { getSupabaseStorageKey } from './storage-key';
 
 type Cookie = { name: string; value: string };
@@ -24,6 +25,16 @@ export function readAccessToken(url: string, cookies: Cookie[]): string | null {
     const token = session.access_token;
     return typeof token === 'string' && token.length > 0 && !/[\r\n]/.test(token) ? token : null;
   } catch { return null; }
+}
+
+/** Loopback fixture only. The cookie bearer is checked; its embedded user is ignored. */
+export function isolatedCookieUser(host: string | null, cookies: Cookie[], env: Record<string, string | undefined> = process.env) {
+  if (!isolatedFixtureEnabled(env) || !isolatedLoopbackHost(host)) return null;
+  const publicUrl = env.NEXT_PUBLIC_SUPABASE_URL;
+  if (!publicUrl) return null;
+  const token = readAccessToken(publicUrl, cookies);
+  if (!isolatedBearerMatches(token ? `Bearer ${token}` : null)) return null;
+  return isolatedDashboardUser();
 }
 
 /**

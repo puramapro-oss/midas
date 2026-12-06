@@ -75,6 +75,8 @@ test('local proof never inherits credentials or arbitrary preload settings', () 
   assert.equal(new URL(env.NEXT_PUBLIC_SUPABASE_URL).origin, env.SITE_URL);
   assert.equal(env.MIDAS_STAGING_HTTP, '1');
   assert.equal(env.MIDAS_E2E_ISOLATED, '1');
+  assert.equal(env.SUPABASE_URL, 'http://127.0.0.1:4611');
+  assert.equal(localRuntimeEnvironment({ SUPABASE_URL: 'https://auth.purama.dev' }).SUPABASE_URL, 'http://127.0.0.1:4611');
   assert.equal(localRuntimeEnvironment({ MIDAS_E2E_ISOLATED: '0', NEXT_PUBLIC_SUPABASE_URL: 'https://auth.purama.dev' }).MIDAS_E2E_ISOLATED, '1');
   assert.equal(localRuntimeEnvironment({ MIDAS_E2E_ISOLATED: '0', NEXT_PUBLIC_SUPABASE_URL: 'https://auth.purama.dev' }).NEXT_PUBLIC_SUPABASE_URL, 'https://127.0.0.1:4612');
 });

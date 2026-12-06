@@ -24,6 +24,8 @@ test('the isolated dashboard user is not a super admin and the token is not a JW
 test('the fixture user is returned only for the loopback flag, host, and exact bearer', () => {
   assert.equal(isolatedFixtureEnabled(enabled), true);
   assert.equal(isolatedFixtureEnabled({ ...enabled, MIDAS_E2E_ISOLATED: '0' }), false);
+  assert.equal(isolatedFixtureEnabled({ NEXT_PUBLIC_SUPABASE_URL: 'https://127.0.0.1:4612' }), true);
+  assert.equal(isolatedFixtureEnabled({ NEXT_PUBLIC_SUPABASE_URL: 'https://auth.purama.dev' }), false);
   assert.equal(isolatedFixtureEnabled({ MIDAS_E2E_ISOLATED: '1', NEXT_PUBLIC_SUPABASE_URL: 'https://auth.purama.dev' }), false);
   assert.equal(isolatedLoopbackHost('127.0.0.1:4612'), true);
   assert.equal(isolatedLoopbackHost('127.0.0.1:4611'), true);

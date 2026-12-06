@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createChunks, stringToBase64URL } from '@supabase/ssr';
-import { createRequestClient, readAccessToken } from './request-client.ts';
+import { ISOLATED_DASHBOARD_TOKEN } from './isolated-session.ts';
+import { createRequestClient, isolatedCookieUser, readAccessToken } from './request-client.ts';
 import { readdirSync, readFileSync } from 'node:fs';
 
 const url = 'https://midas-qa.invalid';
@@ -18,6 +19,19 @@ test('reads the configured project/chunks only; malformed or absent tokens fail 
     assert.equal(await readAccessToken(url, input), null);
   }
   assert.equal(await readAccessToken('https://other.invalid', cookies('token')), null);
+});
+
+test('the isolated loopback cookie is accepted without a network user lookup', () => {
+  const env = { MIDAS_E2E_ISOLATED: '1', NEXT_PUBLIC_SUPABASE_URL: 'https://127.0.0.1:4612' };
+  const cookie = (token: string) => [{
+    name: 'sb-127-auth-token',
+    value: `base64-${Buffer.from(JSON.stringify({ access_token: token, refresh_token: 'isolated-refresh-not-a-credential', expires_at: 4_000_000_000, user: { id: 'forged', role: 'service_role' } })).toString('base64url')}`,
+  }];
+  assert.equal(isolatedCookieUser('127.0.0.1:4612', cookie(ISOLATED_DASHBOARD_TOKEN), env)?.email, 'isolated-dashboard@example.test');
+  assert.equal(isolatedCookieUser('127.0.0.1:4611', cookie(ISOLATED_DASHBOARD_TOKEN), env)?.id, '11111111-1111-4111-8111-111111111111');
+  assert.equal(isolatedCookieUser('127.0.0.1:4612', cookie('isolated-dashboard-session-wrong'), env), null);
+  assert.equal(isolatedCookieUser('midas.purama.dev', cookie(ISOLATED_DASHBOARD_TOKEN), env), null);
+  assert.equal(isolatedCookieUser('127.0.0.1:4612', cookie(ISOLATED_DASHBOARD_TOKEN), { NEXT_PUBLIC_SUPABASE_URL: 'https://auth.purama.dev' }), null);
 });
 
 test('concurrent SSR/API readers verify remotely and use RLS bearer, never refresh a near-expiry cookie', async () => {

@@ -25,7 +25,9 @@ export function isolatedSupabaseOrigin(value: string | undefined): boolean {
 }
 
 export function isolatedFixtureEnabled(env: Record<string, string | undefined> = process.env): boolean {
-  return env.MIDAS_E2E_ISOLATED === '1' && isolatedSupabaseOrigin(env.NEXT_PUBLIC_SUPABASE_URL);
+  // The Edge bundle inlines the public origin and may omit the non-public flag.
+  // An explicit 0 still disables the fixture. Production origins never match.
+  return isolatedSupabaseOrigin(env.NEXT_PUBLIC_SUPABASE_URL) && env.MIDAS_E2E_ISOLATED !== '0';
 }
 
 export function isolatedLoopbackHost(host: string | null | undefined): boolean {

@@ -1,6 +1,7 @@
 import { type NextRequest, NextResponse } from 'next/server';
 import { updateSession } from '@/lib/supabase/middleware';
 import { isolatedFixtureEnabled, isolatedLoopbackHost } from '@/lib/supabase/isolated-session';
+import { isolatedCookieUser } from '@/lib/supabase/request-client';
 import { SUPER_ADMIN_EMAIL } from '@/types/database';
 import { isAllowedApiMutation } from '@/lib/security/api-mutation-origin';
 
@@ -127,12 +128,16 @@ export async function middleware(request: NextRequest) {
   ) {
     return NextResponse.next();
   }
+  const isolatedUser = isolatedCookieUser(request.headers.get('host'), request.cookies.getAll());
   if (request.nextUrl.pathname.startsWith('/api/') && !isAllowedApiMutation(request)) {
     return NextResponse.json({ error: 'Origine de la requête refusée.' }, {
       status: 403, headers: { 'Cache-Control': 'private, no-store' },
     });
   }
-  const { supabaseResponse, user } = await updateSession(request);
+  const resolved = isolatedUser
+    ? { supabaseResponse: NextResponse.next({ request }), user: isolatedUser }
+    : await updateSession(request);
+  const { supabaseResponse, user } = resolved;
   const { pathname } = request.nextUrl;
 
   // Refreshes and revocations must survive responses created by this middleware.
