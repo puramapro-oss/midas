@@ -96,6 +96,8 @@ test('mode 1755 applies the isolated migrations and stays off the published dige
   assert.equal(dump.includes('--clean'), false);
   assert.match(source, /DROP SCHEMA IF EXISTS public CASCADE/);
   assert.match(source, /CREATE SCHEMA public;/);
+  assert.match(source, /CREATE DATABASE midas_restore_probe TEMPLATE postgres/);
+  assert.match(source, /pg_terminate_backend/);
 });
 
 test('mode 1775 does not run migrations', () => {
