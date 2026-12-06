@@ -77,16 +77,42 @@ esac
 
 status='CANDIDATE_LAYER_NOT_HEALTHY'
 code=1
+migrations='NOT_RUN'
 if [ "$ready" -eq 1 ] && [ "$mode" = "1755" ]; then
   status='CANDIDATE_LAYER_RUNTIME_PARTIEL'
   code=0
+  shopt -s nullglob
+  files=("$ROOT"/supabase/migrations/*.sql)
+  applied=0
+  failed_file=''
+  if [ "${#files[@]}" -eq 0 ]; then
+    status='CANDIDATE_MIGRATIONS_FAILED'
+    code=1
+    migrations='FAILED_ISOLATED:NO_FILES'
+  else
+    for file in "${files[@]}"; do
+      if ! docker exec -i "$NAME" psql -U postgres -d postgres -v ON_ERROR_STOP=1 -f - < "$file"; then
+        failed_file="$(basename "$file")"
+        break
+      fi
+      applied=$((applied + 1))
+    done
+    if [ -n "$failed_file" ]; then
+      status='CANDIDATE_MIGRATIONS_FAILED'
+      code=1
+      migrations="FAILED_ISOLATED:${failed_file}"
+    else
+      status='CANDIDATE_MIGRATIONS_APPLIED_PARTIEL'
+      migrations="APPLIED_ISOLATED:${applied}"
+    fi
+  fi
 elif [ "$ready" -eq 1 ]; then
   status='CANDIDATE_LAYER_NOT_APPLIED'
 fi
 
 mkdir -p "$(dirname "$RECEIPT")"
 cat > "$RECEIPT" <<EOF
-{"status":"$status","image":"$BUILT","parentImage":"supabase/postgres@$PARENT","derivedManifest":"$DERIVED","derivedMatched":false,"nixStoreMode":"$mode","productionImageUntouched":"$PRODUCTION","migrations":"NOT_RUN","network":"none","containerRemovedOnExit":true,"satya":false}
+{"status":"$status","image":"$BUILT","parentImage":"supabase/postgres@$PARENT","derivedManifest":"$DERIVED","derivedMatched":false,"nixStoreMode":"$mode","productionImageUntouched":"$PRODUCTION","migrations":"$migrations","network":"none","containerRemovedOnExit":true,"satya":false}
 EOF
 printf '%s\n' "$status"
 exit "$code"

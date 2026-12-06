@@ -34,7 +34,14 @@ function run(env, dockerBody) {
 
 const healthy = `case "$1" in
   ps|pull|build|run) exit 0 ;;
-  exec) if [ "$3" = "pg_isready" ]; then exit 0; fi; printf '%s\\n' "$MODE"; exit 0 ;;
+  exec)
+    case " $* " in
+      *" pg_isready "*) exit 0 ;;
+      *" psql "*) exit "$PSQL_RC" ;;
+    esac
+    printf '%s\\n' "$MODE"
+    exit 0
+    ;;
   image) printf '%s\\n' '[]'; exit 0 ;;
   rm) printf '%s\\n' "$3" >> "$DOCKER_LOG.removed"; exit 0 ;;
 esac
@@ -51,16 +58,16 @@ test('the candidate script refuses a foreign MIDAS container before pull', () =>
   assert.equal(result.receipt, '');
 });
 
-test('mode 1755 is partial, not the published digest, and the container is removed', () => {
+test('mode 1755 applies the isolated migrations and stays off the published digest', () => {
   const result = run(
-    { MIDAS_OCI_CONTAINER_NAME: 'midas-oci-candidate-test', MODE: '1755' },
+    { MIDAS_OCI_CONTAINER_NAME: 'midas-oci-candidate-test', MODE: '1755', PSQL_RC: '0' },
     healthy,
   );
   assert.equal(result.status, 0, result.stderr);
-  assert.match(result.stdout, /CANDIDATE_LAYER_RUNTIME_PARTIEL/);
+  assert.match(result.stdout, /CANDIDATE_MIGRATIONS_APPLIED_PARTIEL/);
   const receipt = JSON.parse(result.receipt);
   assert.equal(receipt.derivedMatched, false);
-  assert.equal(receipt.migrations, 'NOT_RUN');
+  assert.match(receipt.migrations, /^APPLIED_ISOLATED:[1-9][0-9]*$/);
   assert.equal(receipt.nixStoreMode, '1755');
   assert.equal(receipt.network, 'none');
   assert.equal(receipt.satya, false);
@@ -73,15 +80,30 @@ test('mode 1755 is partial, not the published digest, and the container is remov
   assert.equal(/docker (system prune|volume rm|rmi|compose)/.test(source), false);
 });
 
-test('mode 1775 is a failed apply, not a pass', () => {
+test('mode 1775 does not run migrations', () => {
   const result = run(
-    { MIDAS_OCI_CONTAINER_NAME: 'midas-oci-candidate-test', MODE: '1775' },
+    { MIDAS_OCI_CONTAINER_NAME: 'midas-oci-candidate-test', MODE: '1775', PSQL_RC: '0' },
     healthy,
   );
   assert.equal(result.status, 1);
   assert.match(result.stdout, /CANDIDATE_LAYER_NOT_APPLIED/);
   const receipt = JSON.parse(result.receipt);
   assert.equal(receipt.nixStoreMode, '1775');
+  assert.equal(receipt.derivedMatched, false);
+  assert.equal(receipt.satya, false);
+  assert.equal(receipt.migrations, 'NOT_RUN');
+  assert.equal(result.log.includes(' psql '), false);
+});
+
+test('a failing migration stays partial and names the file', () => {
+  const result = run(
+    { MIDAS_OCI_CONTAINER_NAME: 'midas-oci-candidate-test', MODE: '1755', PSQL_RC: '1' },
+    healthy,
+  );
+  assert.equal(result.status, 1);
+  assert.match(result.stdout, /CANDIDATE_MIGRATIONS_FAILED/);
+  const receipt = JSON.parse(result.receipt);
+  assert.match(receipt.migrations, /^FAILED_ISOLATED:001_initial_schema\.sql$/);
   assert.equal(receipt.derivedMatched, false);
   assert.equal(receipt.satya, false);
 });
