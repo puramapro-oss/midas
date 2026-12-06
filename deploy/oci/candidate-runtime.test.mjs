@@ -71,7 +71,10 @@ test('mode 1755 applies the isolated migrations and stays off the published dige
   const migrated = result.stderr.split('\n').filter((line) => line.startsWith('MIGRATE:'));
   const entraide = migrated.findIndex((line) => line.includes('v7.0-entraide.sql'));
   const permissions = migrated.findIndex((line) => line.includes('20261013010000_authenticated_permissions.sql'));
+  const wallets = migrated.findIndex((line) => line.includes('schema.sql#wallets'));
+  const atomic = migrated.findIndex((line) => line.includes('20261123020000_atomic_wallet_withdrawals.sql'));
   assert.ok(entraide >= 0 && permissions > entraide);
+  assert.ok(wallets >= 0 && atomic > wallets);
   assert.equal(receipt.nixStoreMode, '1755');
   assert.equal(receipt.network, 'none');
   assert.equal(receipt.satya, false);

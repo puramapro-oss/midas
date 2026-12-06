@@ -39,6 +39,9 @@ cleanup() {
   if [ -n "${WORK:-}" ]; then
     rm -rf "$WORK"
   fi
+  if [ -n "${baseline:-}" ]; then
+    rm -f "$baseline"
+  fi
 }
 trap cleanup EXIT
 
@@ -93,6 +96,9 @@ if [ "$ready" -eq 1 ] && [ "$mode" = "1755" ]; then
   for file in "$ROOT"/migrations/*.sql; do
     files+=("$file")
   done
+  baseline="$(mktemp)"
+  node "$ROOT/deploy/oci/schema-baseline.mjs" > "$baseline"
+  files+=("$baseline")
   for file in "$ROOT"/supabase/migrations/*.sql; do
     if [[ ! "$(basename "$file")" < "20261013010000_authenticated_permissions.sql" ]]; then
       files+=("$file")
@@ -106,9 +112,13 @@ if [ "$ready" -eq 1 ] && [ "$mode" = "1755" ]; then
     migrations='FAILED_ISOLATED:NO_FILES'
   else
     for file in "${files[@]}"; do
-      printf '%s\n' "MIGRATE:$(basename "$file")" >&2
+      label="$(basename "$file")"
+      if [ "$file" = "$baseline" ]; then
+        label='schema.sql#wallets'
+      fi
+      printf '%s\n' "MIGRATE:${label}" >&2
       if ! docker exec -i "$NAME" psql -U postgres -d postgres -v ON_ERROR_STOP=1 -f - < "$file"; then
-        failed_file="$(basename "$file")"
+        failed_file="$label"
         break
       fi
       applied=$((applied + 1))
