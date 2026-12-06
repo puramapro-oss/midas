@@ -31,6 +31,7 @@ jobs:
           checks/storage-report.test.mjs
           deploy/ovh/rotation-quatre-cles.test.mjs
           deploy/ovh/rollback-evidence.test.mjs
+          deploy/ovh/docker-root-move.test.mjs
           deploy/oci/qualify-pins.test.mjs
           deploy/oci/isolated-runtime.test.mjs
           deploy/oci/derive-candidate.test.mjs
