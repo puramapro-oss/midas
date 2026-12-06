@@ -150,6 +150,7 @@ function LoginContent() {
                 <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[var(--text-tertiary)]" />
                 <input
                   type="email"
+                  disabled={!ready}
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="votre@email.com"
@@ -171,6 +172,7 @@ function LoginContent() {
                 <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[var(--text-tertiary)]" />
                 <input
                   type={showPassword ? 'text' : 'password'}
+                  disabled={!ready}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Votre mot de passe"
@@ -181,6 +183,7 @@ function LoginContent() {
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
                   data-testid="toggle-password"
+                  disabled={!ready}
                   className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[var(--text-tertiary)] hover:text-[var(--text-secondary)] transition-colors"
                 >
                   {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -199,6 +202,7 @@ function LoginContent() {
                   checked={rememberMe}
                   onChange={(e) => setRememberMe(e.target.checked)}
                   data-testid="remember-me-checkbox"
+                  disabled={!ready}
                   className="w-4 h-4 rounded border-white/20 bg-white/[0.04] text-[#FFD700] focus:ring-[#FFD700]/30 focus:ring-offset-0 cursor-pointer accent-[#FFD700]"
                 />
                 <span className="text-xs text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] transition-colors select-none">
