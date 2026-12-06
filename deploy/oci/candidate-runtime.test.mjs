@@ -221,6 +221,21 @@ test('a failing migration stays partial and names the file', () => {
   assert.equal(result.log.includes('pg_dump'), false);
 });
 
+test('psql command tags stay out of the isolated rollback receipt', () => {
+  const noisy = healthy.replace(
+    '*" psql "*) exit "$PSQL_RC" ;;',
+    '*" psql "*) printf \'%s\\n\' \'CREATE TABLE\'; exit "$PSQL_RC" ;;',
+  );
+  const result = run(
+    { MIDAS_OCI_CONTAINER_NAME: 'midas-oci-candidate-test', MODE: '1755', PSQL_RC: '0' },
+    noisy,
+  );
+  assert.equal(result.status, 0, result.stderr + result.stdout);
+  const receipt = JSON.parse(result.receipt);
+  assert.equal(receipt.isolatedRollback, 'SCHEMA_RESTORED:4');
+  assert.equal(receipt.status, 'CANDIDATE_MIGRATIONS_APPLIED_PARTIEL');
+});
+
 test('a public schema restore with unequal table counts fails closed', () => {
   const arm = `*" SELECT count(*) FROM pg_tables WHERE schemaname = 'public'"*) printf '%s\\n' 4; exit 0 ;;`;
   const flip = `*" SELECT count(*) FROM pg_tables WHERE schemaname = 'public'"*)
