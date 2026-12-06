@@ -1,0 +1,41 @@
+name: OCI linux/amd64 qualification
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/oci-linux-amd64.yml'
+      - 'deploy/oci/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pins:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --test deploy/oci/qualify-pins.test.mjs deploy/oci/isolated-runtime.test.mjs
+      - name: Authenticate the public parent pins
+        run: node deploy/oci/qualify-pins.mjs
+  parent-runtime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run the public parent without touching the OVH image
+        env:
+          MIDAS_OCI_CONTAINER_NAME: midas-oci-qualify-${{ github.run_id }}
+          MIDAS_OCI_RECEIPT: ${{ runner.temp }}/oci-parent-receipt.json
+        run: bash deploy/oci/isolated-runtime.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: oci-parent-receipt
+          path: ${{ runner.temp }}/oci-parent-receipt.json
+          retention-days: 7

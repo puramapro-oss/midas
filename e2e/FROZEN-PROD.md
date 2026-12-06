@@ -1,0 +1,19 @@
+# Specs Playwright gelées
+
+25 fichiers portent `test.skip(true, 'PROD gelée …')` et le socle `https://midas.purama.dev`. Le run `47599355545` du commit `44d7778` a enregistré 738 skips : les tests inscrits par Playwright, développés par les boucles, sur 3 projets. Le dépôt contient 215 appels `test(` statiques dans ces fichiers. Ce registre ne réactive rien.
+
+Ces specs sont pré-NIYAMA. Elles visent la production, attendent d'anciens parcours promotionnels, et plusieurs ne font qu'un redirect vers `/login` ou un `console.log`. Les réactiver telles quelles, ou assouplir leurs assertions pour obtenir un PASS, est refusé.
+
+Remplacements déjà exercés sur `https://127.0.0.1:4612` :
+
+| Spec gelée | Remplacement |
+|---|---|
+| `legal-complete.spec.ts`, `legal-compliance.spec.ts` | `niyama-routes.spec.ts`, `local-closure.spec.ts`, `full-final-audit.spec.ts` |
+| `signout-critical.spec.ts`, `signout-flow.spec.ts`, `verify-auth.spec.ts` | `auth.spec.ts`, `auth-session.spec.ts`, `login-hydration.spec.ts` |
+| `perf.spec.ts` | `local-performance.spec.ts` |
+| `checkout-redirect.spec.ts` | `stripe-connect-pages.spec.ts`, `stripe-webhook-security.spec.ts`, `dispatch-stripe-invoice.spec.ts` |
+| `audit-100.spec.ts`, `audit-buttons.spec.ts`, `audit-live.spec.ts`, `verify-buttons.spec.ts`, `full-audit.spec.ts`, `bugfixes.spec.ts`, `final-bugs.spec.ts`, `three-bugs.spec.ts` | contrats isolés de `local-public-contracts.spec.ts`, `security.spec.ts`, `api.spec.ts` |
+| `bloc1.spec.ts`, `bloc2.spec.ts`, `bloc3.spec.ts`, `bloc4.spec.ts`, `bloc-v7.spec.ts`, `phase14.spec.ts`, `sim21.spec.ts`, `tutorial-guide.spec.ts` | `niyama-routes.spec.ts` et `p4-p5.spec.ts` pour les routes encore au contrat |
+| `particles.spec.ts`, `particles-everywhere.spec.ts` | aucun. Le visuel Pollinations / particules n'est pas un contrat actuel |
+
+Le projet `Pixel 5` couvre la même suite isolée. `e2e/a11y-android.spec.ts` ajoute les règles axe `document-title`, `html-has-lang`, `image-alt`, `button-name`, `label` et `link-name` sur `/`, `/login` et `/legal/mentions`. Une violation reste un échec.

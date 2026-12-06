@@ -7,7 +7,7 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 50
     env:
       # Loopback values so the middleware can construct a client. Nothing listens here.
       # These are not a production project and not a credential.

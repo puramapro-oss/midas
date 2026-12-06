@@ -72,3 +72,20 @@ test('OSIRIS observations remain owner-bound, fail-closed and idempotent', async
   await assert.rejects(persistModeObservation({ ...input, ownerId: 'owner-b' }, repository), /OWNER_BOUND_RUN_NOT_FOUND/);
   await assert.rejects(persistModeObservation({ ...input, decision: { ...decision(), action: 'buy' } }, repository), /DECISION_NOT_FAIL_CLOSED/);
 });
+
+test('concurrent fixture runs from two owners do not share a run or a command', async () => {
+  const repository = new MemoryRepository();
+  const [left, right] = await Promise.all([
+    persistOsirisHistoryRun({ ownerId: 'owner-a', pair: 'BTC/USDT', batch: fixtureBatch() }, repository),
+    persistOsirisHistoryRun({ ownerId: 'owner-b', pair: 'BTC/USDT', batch: fixtureBatch() }, repository),
+  ]);
+  assert.notEqual(left.runId, right.runId);
+  assert.equal(left.orderIntentCount, 0);
+  assert.equal(right.executable, false);
+  assert.equal(repository.runs.size, 2);
+  await assert.rejects(persistModeObservation({
+    ownerId: 'owner-b', runId: left.runId, provider: 'synthetic', model: 'coordinator',
+    observedAt: Date.now(), decision: decision(),
+  }, repository), /OWNER_BOUND_RUN_NOT_FOUND/);
+  assert.equal(repository.observations.size, 0);
+});

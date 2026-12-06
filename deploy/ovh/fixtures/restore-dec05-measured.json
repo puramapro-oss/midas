@@ -1,0 +1,16 @@
+{
+  "lot": "20261205T220346Z",
+  "rows": 24421,
+  "restore_rc": 0,
+  "isolated_pg_restore_seconds": [4.941, 2.02],
+  "repeat_database_restore_seconds": [8.091, 2.382],
+  "clean_restart_seconds": [0.248, 0.146],
+  "rows_identical_after_restart_and_second_database": true,
+  "transaction_rpo": "NOT_MEASURED",
+  "production_rto": "NOT_MEASURED",
+  "directory_gap_is_not_rpo": true,
+  "satya": false,
+  "financialAuthority": false,
+  "orders": 0,
+  "production_image_kept": "purama-midas:6356c2b9478bc730523c72c98f6a9f53a164e825"
+}
