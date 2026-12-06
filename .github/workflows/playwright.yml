@@ -12,7 +12,26 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
+      - name: Authorize the locked smarana read
+        env:
+          SMARANA_READ_SSH_KEY: ${{ secrets.SMARANA_READ_SSH_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "${SMARANA_READ_SSH_KEY}" ]; then
+            echo "SMARANA_READ_SSH_KEY is required for the locked private dependency." >&2
+            exit 1
+          fi
+          dir="${RUNNER_TEMP}/midas-smarana-ssh"
+          mkdir -m 700 "$dir"
+          printf '%s\n' "$SMARANA_READ_SSH_KEY" > "$dir/identity"
+          chmod 600 "$dir/identity"
+          printf '%s\n' 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' > "$dir/known_hosts"
+          chmod 600 "$dir/known_hosts"
+          {
+            echo "GIT_TERMINAL_PROMPT=0"
+            echo "GIT_SSH_COMMAND=ssh -F /dev/null -i ${dir}/identity -o BatchMode=yes -o IdentitiesOnly=yes -o IdentityAgent=none -o StrictHostKeyChecking=yes -o HostKeyAlgorithms=ssh-ed25519 -o UserKnownHostsFile=${dir}/known_hosts -o GlobalKnownHostsFile=/dev/null -o PasswordAuthentication=no -o KbdInteractiveAuthentication=no -o ClearAllForwardings=yes -o ConnectTimeout=10"
+          } >> "$GITHUB_ENV"
       - run: npm ci
       - run: npx playwright install chromium
       - run: npx playwright test
