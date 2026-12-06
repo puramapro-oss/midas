@@ -37,4 +37,8 @@ test('isolated restore measurements stay distinct from production RTO', () => {
   assert.match(disk, /6356c2b9478bc730523c72c98f6a9f53a164e825/);
   assert.match(disk, /Aucun disque supplémentaire/);
   assert.match(disk, /\/var\/lib\/docker/);
+  assert.match(disk, /midas-technical-closure-f6d3c37-20261027/);
+  assert.match(disk, /restore-tests/);
+  assert.match(disk, /backup-staging/);
+  assert.match(disk, /midas-iso-6356c2b9478b/);
 });
