@@ -1,7 +1,7 @@
 import { type NextRequest, NextResponse } from 'next/server';
 import { updateSession } from '@/lib/supabase/middleware';
 import { isolatedFixtureEnabled, isolatedLoopbackHost } from '@/lib/supabase/isolated-session';
-import { isolatedCookieUser } from '@/lib/supabase/request-client';
+import { isolatedCookieUser } from '@/lib/supabase/cookie-bearer';
 import { SUPER_ADMIN_EMAIL } from '@/types/database';
 import { isAllowedApiMutation } from '@/lib/security/api-mutation-origin';
 
