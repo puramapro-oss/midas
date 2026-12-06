@@ -68,6 +68,10 @@ test('mode 1755 applies the isolated migrations and stays off the published dige
   const receipt = JSON.parse(result.receipt);
   assert.equal(receipt.derivedMatched, false);
   assert.match(receipt.migrations, /^APPLIED_ISOLATED:[1-9][0-9]*$/);
+  const migrated = result.stderr.split('\n').filter((line) => line.startsWith('MIGRATE:'));
+  const entraide = migrated.findIndex((line) => line.includes('v7.0-entraide.sql'));
+  const permissions = migrated.findIndex((line) => line.includes('20261013010000_authenticated_permissions.sql'));
+  assert.ok(entraide >= 0 && permissions > entraide);
   assert.equal(receipt.nixStoreMode, '1755');
   assert.equal(receipt.network, 'none');
   assert.equal(receipt.satya, false);

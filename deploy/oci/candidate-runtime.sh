@@ -82,7 +82,22 @@ if [ "$ready" -eq 1 ] && [ "$mode" = "1755" ]; then
   status='CANDIDATE_LAYER_RUNTIME_PARTIEL'
   code=0
   shopt -s nullglob
-  files=("$ROOT"/supabase/migrations/*.sql)
+  # Legacy SQL creates tables that later supabase migrations call. It needs
+  # midas.profiles from the early supabase files, so it runs between the two.
+  files=()
+  for file in "$ROOT"/supabase/migrations/*.sql; do
+    if [[ "$(basename "$file")" < "20261013010000_authenticated_permissions.sql" ]]; then
+      files+=("$file")
+    fi
+  done
+  for file in "$ROOT"/migrations/*.sql; do
+    files+=("$file")
+  done
+  for file in "$ROOT"/supabase/migrations/*.sql; do
+    if [[ ! "$(basename "$file")" < "20261013010000_authenticated_permissions.sql" ]]; then
+      files+=("$file")
+    fi
+  done
   applied=0
   failed_file=''
   if [ "${#files[@]}" -eq 0 ]; then
@@ -91,6 +106,7 @@ if [ "$ready" -eq 1 ] && [ "$mode" = "1755" ]; then
     migrations='FAILED_ISOLATED:NO_FILES'
   else
     for file in "${files[@]}"; do
+      printf '%s\n' "MIGRATE:$(basename "$file")" >&2
       if ! docker exec -i "$NAME" psql -U postgres -d postgres -v ON_ERROR_STOP=1 -f - < "$file"; then
         failed_file="$(basename "$file")"
         break
