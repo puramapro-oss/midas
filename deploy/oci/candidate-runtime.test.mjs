@@ -102,6 +102,71 @@ test('mode 1775 does not run migrations', () => {
   assert.equal(result.log.includes(' psql '), false);
 });
 
+test('an exact image id that is not the published config does not run migrations', () => {
+  const result = run(
+    { MIDAS_OCI_CONTAINER_NAME: 'midas-oci-exact-test', MIDAS_OCI_EXACT_IMAGE: 'midas-oci-exact:midas-oci-exact-test', MODE: '1755', PSQL_RC: '0' },
+    healthy,
+  );
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /EXACT_CONFIG_NOT_LOADED/);
+  const receipt = JSON.parse(result.receipt);
+  assert.equal(receipt.derivedMatched, false);
+  assert.equal(receipt.derivedMatchedReason, 'INSPECT_ID_DIFFERS_FROM_4e45305d');
+  assert.equal(receipt.migrations, 'NOT_RUN');
+  assert.equal(receipt.observedId, 'UNAVAILABLE');
+  assert.equal(result.log.includes(' psql '), false);
+  assert.equal(result.log.includes(' pull '), false);
+});
+
+test('an inspected id equal to 4e45305d is the only derivedMatched true path', () => {
+  const exact = 'sha256:4e45305de8dcfd0e7f26dfd2dacb25c00200747fb1515bd11437ef5b106d2680';
+  const needle = "image) printf '%s\\n' '[]'; exit 0 ;;";
+  assert.notEqual(healthy.indexOf(needle), -1);
+  const body = healthy.replace(needle, `image) printf '%s\\n' '${exact}'; exit 0 ;;`);
+  const result = run(
+    { MIDAS_OCI_CONTAINER_NAME: 'midas-oci-exact-match', MIDAS_OCI_EXACT_IMAGE: 'midas-oci-exact:midas-oci-exact-match', MODE: '1755', PSQL_RC: '0' },
+    body,
+  );
+  assert.equal(result.status, 0, result.stderr);
+  const receipt = JSON.parse(result.receipt);
+  assert.equal(receipt.derivedMatched, true);
+  assert.equal(receipt.derivedMatchedReason, 'INSPECT_ID_EQUALS_4e45305d');
+  assert.match(receipt.migrations, /^APPLIED_ISOLATED:[1-9][0-9]*$/);
+  assert.equal(receipt.satya, false);
+  assert.equal(result.log.includes(' pull '), false);
+  assert.equal(result.log.includes(' build '), false);
+});
+
+test('an exact config id with parent mode 1775 is not an image qualification', () => {
+  const exact = 'sha256:4e45305de8dcfd0e7f26dfd2dacb25c00200747fb1515bd11437ef5b106d2680';
+  const needle = "image) printf '%s\\n' '[]'; exit 0 ;;";
+  const body = healthy.replace(needle, `image) printf '%s\\n' '${exact}'; exit 0 ;;`);
+  const result = run(
+    { MIDAS_OCI_CONTAINER_NAME: 'midas-oci-exact-mode', MIDAS_OCI_EXACT_IMAGE: 'midas-oci-exact:midas-oci-exact-mode', MODE: '1775', PSQL_RC: '0' },
+    body,
+  );
+  assert.equal(result.status, 1);
+  const receipt = JSON.parse(result.receipt);
+  assert.equal(receipt.derivedMatched, true);
+  assert.equal(receipt.derivedMatchedReason, 'INSPECT_ID_EQUALS_4e45305d');
+  assert.equal(receipt.nixStoreMode, '1775');
+  assert.equal(receipt.migrations, 'NOT_RUN');
+  assert.equal(receipt.status, 'CANDIDATE_LAYER_NOT_APPLIED');
+  assert.equal(receipt.satya, false);
+  assert.equal(result.log.includes(' psql '), false);
+});
+
+test('the built candidate still records why its id is not the published digest', () => {
+  const result = run(
+    { MIDAS_OCI_CONTAINER_NAME: 'midas-oci-candidate-test', MODE: '1755', PSQL_RC: '0' },
+    healthy,
+  );
+  assert.equal(result.status, 0, result.stderr);
+  const receipt = JSON.parse(result.receipt);
+  assert.equal(receipt.derivedMatched, false);
+  assert.equal(receipt.derivedMatchedReason, 'DOCKER_BUILD_DOES_NOT_REPRODUCE_4e45305d');
+});
+
 test('a failing migration stays partial and names the file', () => {
   const result = run(
     { MIDAS_OCI_CONTAINER_NAME: 'midas-oci-candidate-test', MODE: '1755', PSQL_RC: '1' },

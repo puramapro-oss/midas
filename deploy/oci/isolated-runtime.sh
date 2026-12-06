@@ -69,7 +69,7 @@ fi
 
 mkdir -p "$(dirname "$RECEIPT")"
 cat > "$RECEIPT" <<EOF
-{"status":"$status","image":"supabase/postgres@$PARENT","derivedManifest":"$DERIVED","derivedMatched":false,"nixStoreMode":"$mode","productionImageUntouched":"$PRODUCTION","migrations":"NOT_RUN","network":"none","containerRemovedOnExit":true,"satya":false}
+{"status":"$status","image":"supabase/postgres@$PARENT","derivedManifest":"$DERIVED","derivedMatched":false,"derivedMatchedReason":"PARENT_PULL_IS_NOT_DIGEST_3fafd370","nixStoreMode":"$mode","productionImageUntouched":"$PRODUCTION","migrations":"NOT_RUN","network":"none","containerRemovedOnExit":true,"satya":false}
 EOF
 printf '%s\n' "$status"
 exit 0

@@ -11,7 +11,7 @@ IMAGE="supabase/postgres@${PARENT}"
 PRODUCTION="purama-midas:6356c2b9478bc730523c72c98f6a9f53a164e825"
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 
-if ! printf '%s' "$NAME" | grep -Eq '^midas-oci-candidate-[A-Za-z0-9._-]{1,80}$'; then
+if ! printf '%s' "$NAME" | grep -Eq '^midas-oci-(candidate|exact)-[A-Za-z0-9._-]{1,80}$'; then
   printf '%s\n' 'REFUSED_CONTAINER_NAME'
   exit 2
 fi
@@ -45,6 +45,33 @@ cleanup() {
 }
 trap cleanup EXIT
 
+EXACT_CONFIG='sha256:4e45305de8dcfd0e7f26dfd2dacb25c00200747fb1515bd11437ef5b106d2680'
+derived_matched=false
+derived_reason='DOCKER_BUILD_DOES_NOT_REPRODUCE_4e45305d'
+BUILT="midas-oci-candidate-local:${NAME}"
+if [ -n "${MIDAS_OCI_EXACT_IMAGE:-}" ]; then
+  case "$MIDAS_OCI_EXACT_IMAGE" in
+    *purama-midas*|*6356c2b9*) printf '%s\n' 'PRODUCTION_IMAGE_SELECTED'; exit 2 ;;
+  esac
+  observed="$(docker image inspect --format '{{.Id}}' "$MIDAS_OCI_EXACT_IMAGE")"
+  if ! printf '%s' "$observed" | grep -Eq '^sha256:[0-9a-f]{64}$'; then
+    observed='UNAVAILABLE'
+  fi
+  if [ "$observed" != "$EXACT_CONFIG" ]; then
+    status='EXACT_CONFIG_NOT_LOADED'
+    mkdir -p "$(dirname "$RECEIPT")"
+    cat > "$RECEIPT" <<EOF
+{"status":"$status","image":"$MIDAS_OCI_EXACT_IMAGE","parentImage":"supabase/postgres@$PARENT","derivedManifest":"$DERIVED","derivedMatched":false,"derivedMatchedReason":"INSPECT_ID_DIFFERS_FROM_4e45305d","observedId":"$observed","nixStoreMode":"NOT_RUN","productionImageUntouched":"$PRODUCTION","migrations":"NOT_RUN","network":"none","containerRemovedOnExit":true,"satya":false}
+EOF
+    printf '%s\n' "$status"
+    exit 0
+  fi
+  BUILT="$MIDAS_OCI_EXACT_IMAGE"
+  # Inspect id only. Mode 1775 remains the parent defect; 1755 is the added layer.
+  # A later mode failure stays in nixStoreMode and does not qualify the image.
+  derived_matched=true
+  derived_reason='INSPECT_ID_EQUALS_4e45305d'
+else
 docker pull "$IMAGE" >/dev/null
 WORK="$(mktemp -d)"
 node "$ROOT/deploy/oci/write-layer.mjs" "$WORK/nix-store-layer.tar"
@@ -54,8 +81,8 @@ USER 0
 COPY nix-store-layer.tar /tmp/nix-store-layer.tar
 RUN tar -xf /tmp/nix-store-layer.tar -C / && rm -f /tmp/nix-store-layer.tar
 EOF
-BUILT="midas-oci-candidate-local:${NAME}"
 docker build -t "$BUILT" --pull=false -f "$WORK/Dockerfile" "$WORK" >/dev/null
+fi
 docker run -d --pull never --name "$NAME" --network none \
   -e POSTGRES_PASSWORD=synthetic-isolated-not-a-credential \
   "$BUILT" >/dev/null
@@ -138,7 +165,7 @@ fi
 
 mkdir -p "$(dirname "$RECEIPT")"
 cat > "$RECEIPT" <<EOF
-{"status":"$status","image":"$BUILT","parentImage":"supabase/postgres@$PARENT","derivedManifest":"$DERIVED","derivedMatched":false,"nixStoreMode":"$mode","productionImageUntouched":"$PRODUCTION","migrations":"$migrations","network":"none","containerRemovedOnExit":true,"satya":false}
+{"status":"$status","image":"$BUILT","parentImage":"supabase/postgres@$PARENT","derivedManifest":"$DERIVED","derivedMatched":$derived_matched,"derivedMatchedReason":"$derived_reason","nixStoreMode":"$mode","productionImageUntouched":"$PRODUCTION","migrations":"$migrations","network":"none","containerRemovedOnExit":true,"satya":false}
 EOF
 printf '%s\n' "$status"
 exit "$code"

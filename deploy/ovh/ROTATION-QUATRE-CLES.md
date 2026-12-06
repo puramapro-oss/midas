@@ -1,6 +1,6 @@
 # Rotation coordonnée — JWT_SECRET, ANON_KEY, SERVICE_ROLE_KEY, POSTGRES_PASSWORD
 
-Cette procédure prépare la rotation. Elle ne la lance pas. Elle ne lit aucun coffre et n'affiche aucune valeur.
+Cette procédure prépare la rotation. Elle ne la lance pas. Elle ne lit aucun coffre et n'affiche aucune valeur. Toute valeur de ce lot déjà exposée, dans un journal ou un artefact, est traitée comme potentiellement compromise : le retour arrière `compromise` reste interdit.
 
 GoTrue signe les jetons `anon` et `service_role` avec `JWT_SECRET`. PostgREST vérifie `PGRST_JWT_SECRET` avec le même secret. Realtime présente `ANON_KEY`. L'application lit `NEXT_PUBLIC_SUPABASE_ANON_KEY` et `SUPABASE_SERVICE_ROLE_KEY`. Le client mobile lit `EXPO_PUBLIC_SUPABASE_ANON_KEY`. Le mot de passe PostgreSQL alimente `PGPASSWORD`, `GOTRUE_DB_DATABASE_URL` (`supabase_auth_admin`), `PGRST_DB_URI` (`authenticator`) et `DB_PASSWORD`.
 

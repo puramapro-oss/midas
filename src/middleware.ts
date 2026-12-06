@@ -1,5 +1,6 @@
 import { type NextRequest, NextResponse } from 'next/server';
 import { updateSession } from '@/lib/supabase/middleware';
+import { isolatedFixtureEnabled, isolatedLoopbackHost } from '@/lib/supabase/isolated-session';
 import { SUPER_ADMIN_EMAIL } from '@/types/database';
 import { isAllowedApiMutation } from '@/lib/security/api-mutation-origin';
 
@@ -119,6 +120,13 @@ function isAdminRoute(pathname: string): boolean {
 }
 
 export async function middleware(request: NextRequest) {
+  if (
+    request.nextUrl.pathname === '/auth/v1/user'
+    && isolatedFixtureEnabled()
+    && isolatedLoopbackHost(request.headers.get('host'))
+  ) {
+    return NextResponse.next();
+  }
   if (request.nextUrl.pathname.startsWith('/api/') && !isAllowedApiMutation(request)) {
     return NextResponse.json({ error: 'Origine de la requête refusée.' }, {
       status: 403, headers: { 'Cache-Control': 'private, no-store' },

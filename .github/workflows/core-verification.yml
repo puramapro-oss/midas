@@ -22,6 +22,8 @@ jobs:
           scripts/bootstrap-shared-packages.test.mjs
           scripts/install-private-dependencies.test.mjs
           checks/frozen-prod-registry.test.mjs
+          checks/frozen-registered.test.mjs
+          checks/isolated-dashboard-spec.test.mjs
           checks/a11y-loader.test.mjs
           checks/oci-layer-bytes.test.mjs
           checks/six-agents-contract.test.mjs
@@ -33,6 +35,9 @@ jobs:
           deploy/oci/isolated-runtime.test.mjs
           deploy/oci/derive-candidate.test.mjs
           deploy/oci/candidate-runtime.test.mjs
+          deploy/oci/exact-archive.test.mjs
+          deploy/oci/exact-runtime.test.mjs
+          deploy/oci/exact-receipt-gate.test.mjs
           deploy/oci/schema-baseline.test.mjs
       - name: Retrieve manifest-listed private packages
         env:
@@ -49,7 +54,7 @@ jobs:
         run: npx vitest run src/lib/live-execution/capital-inert-recovery.test.tsx
       - run: node --test tests/midasquota/node24-bin.test.mjs tests/midasquota/local-runtime.test.mjs
       - name: Verify durable withdrawal attempts without providers or dependencies
-        run: node --experimental-strip-types --test tests/withdrawals/attempt.test.mjs
+        run: node --experimental-strip-types --test tests/withdrawals/attempt.test.mjs src/lib/supabase/isolated-session.test.ts
       - name: Verify status, deployment evidence and shared-risk contracts without providers
         run: >-
           node --experimental-vm-modules --experimental-strip-types --test

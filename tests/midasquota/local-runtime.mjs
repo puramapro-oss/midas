@@ -18,8 +18,10 @@ export function localRuntimeEnvironment(parent = process.env, mode = 'start') {
     SITE_URL: 'https://127.0.0.1:4612',
     // Same origin as the TLS fixture. http://127.0.0.1:4643 is mixed content from
     // this page, and WebKit reports the blocked password grant as a page error.
-    // The public suite has no GoTrue process; /auth/* fails closed on Next.
+    // No GoTrue process. /auth/v1/user answers one non-JWT token only when this
+    // flag and the loopback origin are both present. Every other auth call fails closed.
     NEXT_PUBLIC_SUPABASE_URL: 'https://127.0.0.1:4612',
+    MIDAS_E2E_ISOLATED: '1',
     NEXT_PUBLIC_SUPABASE_ANON_KEY: 'local-proof-synthetic-anon-not-a-credential',
     SUPABASE_SERVICE_ROLE_KEY: 'local-proof-synthetic-service-not-a-credential',
     STRIPE_SECRET_KEY: 'sk_test_local_proof_synthetic_not_a_credential',
