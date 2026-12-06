@@ -2,8 +2,6 @@ import { createRequire } from 'node:module';
 import { expect, test } from '@playwright/test';
 import { expectIsolatedFixture } from './helpers';
 
-const require = createRequire(import.meta.url);
-const axe = require('axe-core');
 const RULES = ['document-title', 'html-has-lang', 'image-alt', 'button-name', 'label', 'link-name'];
 
 test.beforeEach(async ({ baseURL }) => {
@@ -12,8 +10,9 @@ test.beforeEach(async ({ baseURL }) => {
 });
 
 for (const path of ['/', '/login', '/legal/mentions']) {
-  test(`axe relevant rules on ${path}`, async ({ page, baseURL }) => {
+  test(`axe relevant rules on ${path}`, async ({ page, baseURL }, testInfo) => {
     expect(baseURL).not.toContain('midas.purama.dev');
+    const axe = createRequire(testInfo.file)('axe-core') as { source: string };
     await page.goto(path, { waitUntil: 'domcontentloaded' });
     await page.addScriptTag({ content: axe.source });
     const violations = await page.evaluate(async (rules) => {
