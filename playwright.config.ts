@@ -60,6 +60,12 @@ export default defineConfig({
       name: 'iPad (gen 7)',
       use: { ...devices['iPad (gen 7)'] },
     },
+    {
+      name: 'Pixel 5',
+      use: { ...devices['Pixel 5'],
+        launchOptions: { args: [`--ignore-certificate-errors-spki-list=${spki}`] },
+      },
+    },
   ],
   webServer: {
     // Build the candidate with local-runtime.mjs build before running this suite.

@@ -91,7 +91,9 @@ export default function DailyGiftModal() {
             className="glass rounded-2xl p-6 w-full max-w-sm border border-amber-500/20 relative outline-none"
           >
             <button
+              type="button"
               onClick={() => setOpen(false)}
+              aria-label="Fermer le cadeau"
               className="absolute top-3 right-3 text-white/30 hover:text-white transition-colors"
             >
               <X className="w-5 h-5" />

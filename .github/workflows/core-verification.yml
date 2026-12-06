@@ -17,7 +17,29 @@ jobs:
           node-version: 24
       # The script checks use only Node built-ins. The suite below needs the
       # locked install, including manifest-listed sibling packages.
-      - run: node --test scripts/bootstrap-shared-packages.test.mjs scripts/install-private-dependencies.test.mjs
+      - run: >-
+          node --test
+          scripts/bootstrap-shared-packages.test.mjs
+          scripts/install-private-dependencies.test.mjs
+          checks/frozen-prod-registry.test.mjs
+          checks/frozen-registered.test.mjs
+          checks/isolated-dashboard-spec.test.mjs
+          checks/a11y-loader.test.mjs
+          checks/oci-layer-bytes.test.mjs
+          checks/six-agents-contract.test.mjs
+          checks/real-cost-qualification.test.mjs
+          checks/storage-report.test.mjs
+          deploy/ovh/rotation-quatre-cles.test.mjs
+          deploy/ovh/rollback-evidence.test.mjs
+          deploy/oci/qualify-pins.test.mjs
+          deploy/oci/isolated-runtime.test.mjs
+          deploy/oci/derive-candidate.test.mjs
+          deploy/oci/candidate-runtime.test.mjs
+          deploy/oci/exact-archive.test.mjs
+          deploy/oci/exact-image-match.test.mjs
+          deploy/oci/exact-runtime.test.mjs
+          deploy/oci/exact-receipt-gate.test.mjs
+          deploy/oci/schema-baseline.test.mjs
       - name: Retrieve manifest-listed private packages
         env:
           PURAMA_PACKAGES_READ_SSH_KEY: ${{ secrets.PURAMA_PACKAGES_READ_SSH_KEY }}
@@ -29,9 +51,11 @@ jobs:
       - name: Install locked dependencies
         run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm run test:unit
+      - name: Verify inert Capital recovery without a broker
+        run: npx vitest run src/lib/live-execution/capital-inert-recovery.test.tsx
       - run: node --test tests/midasquota/node24-bin.test.mjs tests/midasquota/local-runtime.test.mjs
       - name: Verify durable withdrawal attempts without providers or dependencies
-        run: node --experimental-strip-types --test tests/withdrawals/attempt.test.mjs
+        run: node --experimental-strip-types --test tests/withdrawals/attempt.test.mjs src/lib/supabase/isolated-session.test.ts
       - name: Verify status, deployment evidence and shared-risk contracts without providers
         run: >-
           node --experimental-vm-modules --experimental-strip-types --test
