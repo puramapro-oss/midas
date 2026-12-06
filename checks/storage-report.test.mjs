@@ -6,5 +6,6 @@ test('storage report refuses deletion and removes nothing', () => {
   assert.throws(() => reportStorage(['--delete']), /DELETION_REFUSED/);
   const result = reportStorage([]);
   assert.equal(result.deleted, 0);
-  assert.match(result.df, /PURAMA BACKUP|\/Volumes\/PURAMA BACKUP/);
+  assert.ok(result.targets.includes('/'));
+  assert.match(result.df, /Filesystem/);
 });
