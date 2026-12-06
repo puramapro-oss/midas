@@ -42,6 +42,8 @@ jobs:
       - name: Install locked dependencies
         run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm run test:unit
+      - name: Verify inert Capital recovery without a broker
+        run: npx vitest run src/lib/live-execution/capital-inert-recovery.test.tsx
       - run: node --test tests/midasquota/node24-bin.test.mjs tests/midasquota/local-runtime.test.mjs
       - name: Verify durable withdrawal attempts without providers or dependencies
         run: node --experimental-strip-types --test tests/withdrawals/attempt.test.mjs
