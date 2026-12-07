@@ -132,8 +132,16 @@ jobs:
         run: |
           set -euo pipefail
           tag="${{ steps.build.outputs.tag }}"
-          docker push "$tag"
-          digest="$(docker buildx imagetools inspect "$tag" --format '{{.Digest}}')"
+          docker push "$tag" 2>&1 | tee "${RUNNER_TEMP}/push-out.txt"
+          push_line="$(grep -oE 'digest: sha256:[0-9a-f]{64}' "${RUNNER_TEMP}/push-out.txt" | tail -n 1 || true)"
+          push_digest="${push_line#digest: }"
+          manifest_raw="$(docker buildx imagetools inspect "$tag" --format '{{json .Manifest.Digest}}')"
+          manifest_digest="$(printf '%s' "$manifest_raw" | tr -d '"[:space:]')"
+          if [ -z "$push_digest" ] || [ "$push_digest" != "$manifest_digest" ]; then
+            echo "DIGEST_MISMATCH"
+            exit 1
+          fi
+          digest="$manifest_digest"
           case "$digest" in
             sha256:*) ;;
             *) echo "DIGEST_MISSING"; exit 1 ;;

@@ -18,4 +18,7 @@ test('the candidate workflow builds on the existing runner and never deploys', (
   assert.equal(workflow.includes('6356c2b9478bc730523c72c98f6a9f53a164e825'), true);
   assert.match(workflow, /OCTOBER_TAG_REFUSED/);
   assert.match(workflow, /FORBIDDEN_DIGEST/);
+  assert.match(workflow, /\{\{json \.Manifest\.Digest\}\}/);
+  assert.match(workflow, /DIGEST_MISMATCH/);
+  assert.equal(workflow.includes('{{.Digest}}'), false);
 });
