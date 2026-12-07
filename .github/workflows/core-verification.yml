@@ -28,9 +28,11 @@ jobs:
           checks/oci-layer-bytes.test.mjs
           checks/six-agents-contract.test.mjs
           checks/real-cost-qualification.test.mjs
+          checks/automated-trading-conditions.test.mjs
           checks/production-image-workflow.test.mjs
           checks/storage-report.test.mjs
           deploy/ovh/rotation-quatre-cles.test.mjs
+          deploy/ovh/next-production-restore.test.mjs
           deploy/ovh/verify-candidate-image.test.mjs
           deploy/ovh/rollback-evidence.test.mjs
           deploy/ovh/docker-root-move.test.mjs
@@ -55,7 +57,7 @@ jobs:
         run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm run test:unit
       - name: Verify inert Capital recovery without a broker
-        run: npx vitest run src/lib/live-execution/capital-inert-recovery.test.tsx
+        run: npx vitest run src/lib/live-execution/capital-inert-recovery.test.tsx src/lib/live-execution/capital-lifecycle.test.tsx src/lib/intelligence/world/shared-risk-binding.test.tsx
       - run: node --test tests/midasquota/node24-bin.test.mjs tests/midasquota/local-runtime.test.mjs
       - name: Verify durable withdrawal attempts without providers or dependencies
         run: node --experimental-strip-types --test tests/withdrawals/attempt.test.mjs src/lib/supabase/isolated-session.test.ts

@@ -5,6 +5,8 @@ import { z } from 'zod';
 import { coordinate } from '@/lib/ai/coordinator';
 import { getPhase } from '@/lib/phase';
 import { fetchKlinesWithSource, MIN_CANDLES } from '@/lib/exchange/kraken-public';
+import { EXISTING_MIDAS_AGENTS } from '@/lib/intelligence/world/contracts';
+import { bindSixAgentsToSharedRisk } from '@/lib/intelligence/world/shared-risk-binding';
 
 const bodySchema = z.object({
   pair: z.string().min(1).max(30),
@@ -29,6 +31,10 @@ async function getAuthUser() {
 
 export async function POST(request: Request) {
   try {
+    const boundary = bindSixAgentsToSharedRisk({ agents: [...EXISTING_MIDAS_AGENTS] });
+    if (boundary.executable || boundary.financialAuthority || boundary.orderAuthority !== 'none') {
+      return NextResponse.json({ error: 'AUTOMATED_TRADING_NOT_QUALIFIED' }, { status: 403 });
+    }
     if (!getPhase().personalizedCryptoAdvice) {
       return NextResponse.json(
         {
