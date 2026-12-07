@@ -28,8 +28,10 @@ jobs:
           checks/oci-layer-bytes.test.mjs
           checks/six-agents-contract.test.mjs
           checks/real-cost-qualification.test.mjs
+          checks/production-image-workflow.test.mjs
           checks/storage-report.test.mjs
           deploy/ovh/rotation-quatre-cles.test.mjs
+          deploy/ovh/verify-candidate-image.test.mjs
           deploy/ovh/rollback-evidence.test.mjs
           deploy/ovh/docker-root-move.test.mjs
           deploy/oci/qualify-pins.test.mjs

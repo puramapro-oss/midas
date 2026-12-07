@@ -1,0 +1,167 @@
+name: Production image candidate
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/production-image.yml'
+      - '.github/workflows/core-verification.yml'
+      - 'Dockerfile'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'src/**'
+      - 'deploy/ovh/**'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/production-image.yml'
+      - '.github/workflows/core-verification.yml'
+      - 'Dockerfile'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'src/**'
+      - 'deploy/ovh/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+  packages: write
+  id-token: write
+  attestations: write
+concurrency:
+  group: production-image-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Retrieve only manifest-listed private source files
+        env:
+          PURAMA_PACKAGES_READ_SSH_KEY: ${{ secrets.PURAMA_PACKAGES_READ_SSH_KEY }}
+          TMPDIR: ${{ runner.temp }}/midas-shared-source-${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+          mkdir -m 700 -- "$TMPDIR"
+          node scripts/install-private-dependencies.mjs --shared-source "$GITHUB_WORKSPACE/shared-source"
+          dest="$GITHUB_WORKSPACE/../packages"
+          mkdir -p "$dest"
+          for name in purama-antifraud purama-entraide purama-retention eslint-config-purama; do
+            test -f "$GITHUB_WORKSPACE/shared-source/packages/$name/package.json"
+            rm -rf "$dest/$name"
+            cp -a "$GITHUB_WORKSPACE/shared-source/packages/$name" "$dest/$name"
+            test ! -L "$dest/$name"
+            test -f "$dest/$name/package.json"
+          done
+      - name: Free preinstalled runner SDKs before the image build
+        run: |
+          set -euo pipefail
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+      - name: Assemble the source and packages context
+        run: |
+          set -euo pipefail
+          ctx="${RUNNER_TEMP}/midas-image-context"
+          rm -rf "$ctx"
+          mkdir -p "$ctx/source"
+          tar -C "$GITHUB_WORKSPACE" -cf - --exclude .git --exclude node_modules --exclude shared-source . | tar -C "$ctx/source" -xf -
+          cp -a "$GITHUB_WORKSPACE/../packages" "$ctx/packages"
+          test -f "$ctx/source/Dockerfile"
+          test -f "$ctx/source/package-lock.json"
+          test -f "$ctx/source/vendor/purama-smarana-0.1.0.tgz"
+          test -f "$ctx/packages/purama-antifraud/package.json"
+          echo "MIDAS_IMAGE_CONTEXT_READY"
+      - name: Write the public build env without printing it
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "${NEXT_PUBLIC_SUPABASE_URL}" ] || [ -z "${NEXT_PUBLIC_SUPABASE_ANON_KEY}" ]; then
+            echo "BUILD_PUBLIC_ENV_MISSING"
+            exit 1
+          fi
+          if [ "${NEXT_PUBLIC_SUPABASE_URL}" != "https://auth.purama.dev" ]; then
+            echo "BUILD_PUBLIC_URL_UNEXPECTED"
+            exit 1
+          fi
+          if [ "${NEXT_PUBLIC_SUPABASE_ANON_KEY}" = "local-proof-synthetic-anon-not-a-credential" ]; then
+            echo "SYNTHETIC_ANON_REFUSED"
+            exit 1
+          fi
+          umask 077
+          envfile="${RUNNER_TEMP}/midas_env"
+          printf 'NEXT_PUBLIC_SUPABASE_URL=%s\nNEXT_PUBLIC_SUPABASE_ANON_KEY=%s\n' \
+            "${NEXT_PUBLIC_SUPABASE_URL}" "${NEXT_PUBLIC_SUPABASE_ANON_KEY}" > "$envfile"
+          chmod 600 "$envfile"
+          echo "BUILD_PUBLIC_ENV_READY"
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build the candidate and refuse the retained images
+        id: build
+        run: |
+          set -euo pipefail
+          ctx="${RUNNER_TEMP}/midas-image-context"
+          tag="ghcr.io/puramapro-oss/midas:sha-${GITHUB_SHA}"
+          case "$tag" in
+            *6356c2b9478bc730523c72c98f6a9f53a164e825*|*purama-midas:*)
+              echo "OCTOBER_TAG_REFUSED"
+              exit 1
+              ;;
+          esac
+          docker build \
+            --file "$ctx/source/Dockerfile" \
+            --secret "id=midas_env,src=${RUNNER_TEMP}/midas_env" \
+            --label "org.opencontainers.image.revision=${GITHUB_SHA}" \
+            --label "org.opencontainers.image.source=https://github.com/puramapro-oss/midas" \
+            --tag "$tag" \
+            "$ctx"
+          rm -f "${RUNNER_TEMP}/midas_env"
+          docker image inspect "$tag" > "${RUNNER_TEMP}/candidate-inspect.json"
+          node "$ctx/source/deploy/ovh/verify-candidate-image.mjs" "${RUNNER_TEMP}/candidate-inspect.json"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+      - name: Publish the verified candidate
+        id: push
+        run: |
+          set -euo pipefail
+          tag="${{ steps.build.outputs.tag }}"
+          docker push "$tag"
+          digest="$(docker buildx imagetools inspect "$tag" --format '{{.Digest}}')"
+          case "$digest" in
+            sha256:*) ;;
+            *) echo "DIGEST_MISSING"; exit 1 ;;
+          esac
+          case "$digest" in
+            sha256:b9c754fb5c5fbe1ca6217967f33a5285f69512d48c9704be60a208a216165ab3|sha256:3fafd370a91dae8c1613f507df8b32293d13eeeb25c804f41b62035bb3e20e2e)
+              echo "FORBIDDEN_DIGEST"
+              exit 1
+              ;;
+          esac
+          printf '%s\n' "$digest" > "${RUNNER_TEMP}/candidate-digest.txt"
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
+          echo "CANDIDATE_DIGEST=$digest"
+      - uses: actions/attest-build-provenance@v2
+        with:
+          subject-name: ghcr.io/puramapro-oss/midas
+          subject-digest: ${{ steps.push.outputs.digest }}
+          push-to-registry: true
+      - name: Record the candidate receipt
+        if: always()
+        run: |
+          set -euo pipefail
+          node deploy/ovh/verify-candidate-image.mjs --receipt \
+            "${RUNNER_TEMP}/candidate-inspect.json" \
+            "${RUNNER_TEMP}/candidate-digest.txt" \
+            "${GITHUB_WORKSPACE}/candidate-image-receipt.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: candidate-image-receipt
+          path: candidate-image-receipt.json
+          retention-days: 14
