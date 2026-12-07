@@ -115,6 +115,7 @@ jobs:
               exit 1
               ;;
           esac
+          export DOCKER_BUILDKIT=1
           docker build \
             --file "$ctx/source/Dockerfile" \
             --secret "id=midas_env,src=${RUNNER_TEMP}/midas_env" \
