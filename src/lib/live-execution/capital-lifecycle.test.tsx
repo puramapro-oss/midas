@@ -4,7 +4,7 @@ import { classifyCapitalRoute } from './capital-read-allowlist';
 import {
   capitalOrderRequest, capitalRequestFingerprint, createCapitalInertTransport, type CapitalOperation,
 } from './capital-transport';
-import type { CapitalLifecycleInput } from './capital-lifecycle';
+import { qualifyCapitalLifecycle, type CapitalLifecycleInput } from './capital-lifecycle';
 
 const OWNER = '10000000-0000-4000-8000-000000000001';
 const ACCOUNT = '20000000-0000-4000-8000-000000000001';
@@ -80,14 +80,34 @@ describe('inert Capital lifecycle', () => {
     });
     expect(plans).toHaveLength(1);
     expect(seen).toEqual([]);
+    expect(qualifyCapitalLifecycle(closeFull, lifecycle(closeFull), capitalOrderRequest, capitalRequestFingerprint).emergency).toBe('clear');
     expect(() => client.preview({ ...closeFull, mode: 'partial' }, lifecycle(closeFull))).toThrow(/CAPITAL_PARTIAL_CLOSE_CONTRACT_UNAVAILABLE/);
     expect(() => classifyCapitalRoute('DELETE', '/positions/deal-1')).toThrow(/CAPITAL_ORDER_FORBIDDEN/);
   });
 
-  it('blocks every lifecycle operation while the shared emergency stop is active or stale', () => {
+  it('allows a fresh full close or cancel during an armed or user stop and still refuses amendments', () => {
     const { client, seen } = transport(async () => ({ status: 200, body: { dealReference: 'ref-1' } }));
-    expect(() => client.preview(closeFull, lifecycle(closeFull, { killSwitch: 'armed' }))).toThrow(/CAPITAL_EMERGENCY_STOP_ACTIVE/);
-    expect(() => client.preview(cancel, lifecycle(cancel, { userEmergencyStop: true }))).toThrow(/CAPITAL_EMERGENCY_STOP_ACTIVE/);
+    const armed = client.preview(closeFull, lifecycle(closeFull, { killSwitch: 'armed' }));
+    expect(armed).toMatchObject({
+      state: 'inert', financialAuthority: false, qualificationOnly: true, transportAllowed: false,
+      request: { method: 'DELETE', path: '/positions/deal-1' },
+    });
+    expect(qualifyCapitalLifecycle(closeFull, lifecycle(closeFull, { killSwitch: 'armed', userEmergencyStop: true }),
+      capitalOrderRequest, capitalRequestFingerprint)).toMatchObject({
+      emergency: 'reduce_only', financialAuthority: false, transportAllowed: false, effect: 'close',
+    });
+    const stopped = client.preview(cancel, lifecycle(cancel, { userEmergencyStop: true }));
+    expect(stopped).toMatchObject({
+      financialAuthority: false, transportAllowed: false,
+      request: { method: 'DELETE', path: '/workingorders/deal-1' },
+    });
+    const update: CapitalOperation = {
+      kind: 'updateWorkingOrder', dealId: DEAL, level: 1.1,
+      protection: { direction: 'BUY', referencePrice: 1.1, stopMode: 'standard', hedging: false, stop: { by: 'distance', value: 0.01 } },
+    };
+    expect(() => client.preview(protect(0.01), lifecycle(protect(0.01), { killSwitch: 'armed' }))).toThrow(/CAPITAL_EMERGENCY_STOP_ACTIVE/);
+    expect(() => client.preview(update, lifecycle(update, { userEmergencyStop: true }))).toThrow(/CAPITAL_EMERGENCY_STOP_ACTIVE/);
+    expect(() => client.preview(closeFull, lifecycle(closeFull, { killSwitch: 'unavailable' }))).toThrow(/CAPITAL_EMERGENCY_STOP_ACTIVE/);
     expect(() => client.preview(closeFull, lifecycle(closeFull, { killSwitchObservedAt: NOW - 120_000 }))).toThrow(/CAPITAL_EMERGENCY_STOP_STALE/);
     expect(seen).toEqual([]);
   });

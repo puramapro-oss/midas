@@ -134,14 +134,24 @@ test('a reducing close does not require own funds', () => {
   })));
 });
 
-test('a reducing close still stops on stale data and an armed kill switch', () => {
+test('a fresh armed switch or user stop allows only a proven reducing close', () => {
   const close = intent({ operation: 'close', side: 'buy', stopLoss: 0, takeProfit: 0 });
   const book = {
     positionSignedQuantity: -0.01, ownFunds: undefined, ownFundsFault: 'REFERENCE_CAPITAL_UNAVAILABLE', siblingBooks: undefined,
   };
   assert.throws(() => assertLiveRisk(close, risk({ ...book, marketObservedAt: 1 })), /MARKET_DATA_STALE/);
-  assert.throws(() => assertLiveRisk(close, risk({ ...book, killSwitch: 'armed' })), /KILL_SWITCH_NOT_CLEAR/);
+  assert.doesNotThrow(() => assertLiveRisk(close, risk({ ...book, killSwitch: 'armed' })));
+  assert.doesNotThrow(() => assertLiveRisk(close, risk({ ...book, userEmergencyStop: true })));
+  assert.throws(() => assertLiveRisk(close, risk({ ...book, killSwitch: 'unavailable' })), /KILL_SWITCH_NOT_CLEAR/);
   assert.throws(() => assertLiveRisk(close, risk({ ...book, killSwitchObservedAt: 1 })), /KILL_SWITCH_STALE/);
+  assert.throws(() => assertLiveRisk(intent(), risk({ killSwitch: 'armed' })), /KILL_SWITCH_NOT_CLEAR/);
+  assert.throws(() => assertLiveRisk(intent(), risk({ userEmergencyStop: true })), /USER_EMERGENCY_STOP_ACTIVE/);
+  assert.throws(() => assertLiveRisk(intent({ operation: 'close', side: 'sell', stopLoss: 0, takeProfit: 0 }), risk({
+    ...book, killSwitch: 'armed',
+  })), /KILL_SWITCH_NOT_CLEAR/);
+  assert.throws(() => assertLiveRisk(intent({ operation: 'close', side: 'sell', stopLoss: 0, takeProfit: 0 }), risk({
+    ...book, userEmergencyStop: true,
+  })), /USER_EMERGENCY_STOP_ACTIVE/);
 });
 
 test('stale FX never funds another account and never reaches the ledger', async () => {

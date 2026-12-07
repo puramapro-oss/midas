@@ -132,13 +132,22 @@ function flags() {
   };
 }
 
+function emergencyOf(kind: CapitalLifecycleKind, input: CapitalLifecycleInput): 'clear' | 'reduce_only' {
+  const userStop = input.userEmergencyStop !== false;
+  if (input.killSwitch === 'clear' && !userStop) return 'clear';
+  const pureReduction = kind === 'closePosition' || kind === 'cancelWorkingOrder';
+  if (input.killSwitch === 'armed' && pureReduction) return 'reduce_only';
+  if (input.killSwitch === 'clear' && userStop && pureReduction) return 'reduce_only';
+  throw new Error('CAPITAL_EMERGENCY_STOP_ACTIVE');
+}
+
 export function qualifyCapitalLifecycle(operation: CapitalOperation, value: object, build: BuildRequest, fingerprintOf: Fingerprint) {
   if (!isCapitalLifecycleKind(operation.kind) || !value || !isLifecycleInput(value)) throw new Error('CAPITAL_LIFECYCLE_CONTRACT_REQUIRED');
   if (value.tradingAllowed !== true || value.investorMode !== false) throw new Error('CAPITAL_PERMISSION_DENIED');
-  if (value.killSwitch !== 'clear' || value.userEmergencyStop !== false) throw new Error('CAPITAL_EMERGENCY_STOP_ACTIVE');
   assertIdentity(value);
   assertFresh(value);
   assertSnapshot(operation, value);
+  const emergency = emergencyOf(operation.kind, value);
   if ((operation.kind === 'protectPosition' || operation.kind === 'updateWorkingOrder') && operation.protection.stopMode === 'guaranteed') {
     throw new Error('CAPITAL_GSL_NOT_QUALIFIED');
   }
@@ -150,7 +159,7 @@ export function qualifyCapitalLifecycle(operation: CapitalOperation, value: obje
   const effect = operation.kind === 'closePosition' ? 'close'
     : operation.kind === 'cancelWorkingOrder' ? 'cancel'
       : operation.kind === 'protectPosition' ? 'protect' : 'amend';
-  return Object.freeze({ ...flags(), emergency: 'clear' as const, provider: 'capital' as const,
+  return Object.freeze({ ...flags(), emergency, provider: 'capital' as const,
     operation: operation.kind, dealId: value.snapshot.dealId, epic: value.snapshot.epic, size: value.snapshot.size, effect, request });
 }
 

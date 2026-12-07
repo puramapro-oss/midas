@@ -31,6 +31,20 @@ describe('six agents share one risk engine', () => {
     expect(capped).toMatchObject({ sharedRisk: 'refused', reason: 'POSITION_RISK_CAP', executable: false, financialAuthority: false });
   });
 
+  it('admits a proven reducing close during an armed stop and still refuses a new opening', () => {
+    const close = intent({ operation: 'close', side: 'buy', stopLoss: 0, takeProfit: 0 });
+    const book = risk({
+      killSwitch: 'armed', positionSignedQuantity: -0.01,
+      ownFunds: undefined, ownFundsFault: 'REFERENCE_CAPITAL_UNAVAILABLE', siblingBooks: undefined,
+    });
+    expect(bindSixAgentsToSharedRisk({ agents: EXISTING_MIDAS_AGENTS, intent: close, risk: book })).toMatchObject({
+      sharedRisk: 'gate_clear_not_executable', reason: null, executable: false, financialAuthority: false, orderAuthority: 'none',
+    });
+    expect(bindSixAgentsToSharedRisk({
+      agents: EXISTING_MIDAS_AGENTS, intent: intent(), risk: risk({ userEmergencyStop: true }),
+    }).reason).toBe('USER_EMERGENCY_STOP_ACTIVE');
+  });
+
   it('does not turn a clear shared gate into execution authority', () => {
     const clear = bindSixAgentsToSharedRisk({ agents: EXISTING_MIDAS_AGENTS, intent: intent(), risk: risk() });
     expect(clear).toMatchObject({
