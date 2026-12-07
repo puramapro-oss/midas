@@ -15,7 +15,7 @@ const steps = [
     icon: Link,
     title: 'Connectez votre exchange',
     description:
-      'Liez Kraken en lecture seule ou Vantage MT4 via MetaApi. Vos fonds restent chez votre fournisseur.',
+      'Liez Kraken en lecture seule. Capital.com est le courtier retenu, déjà enregistré côté serveur. Vos fonds restent chez le fournisseur.',
   },
   {
     icon: Shield,

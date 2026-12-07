@@ -45,6 +45,9 @@ export async function POST(request: Request) {
   if (!user) return NextResponse.json({ error: 'Non authentifié' }, { status: 401, headers });
   const parsed = requestSchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: 'Consentement explicite requis' }, { status: 400, headers });
+  if (parsed.data.provider === 'metaapi') {
+    return NextResponse.json({ error: 'MetaApi retiré du parcours opérationnel.', code: 'METAAPI_OPERATIONAL_PATH_RETIRED', state: 'unknown' }, { status: 410, headers });
+  }
   const version = process.env.MIDAS_LIVE_CONSENT_VERSION?.trim();
   if (!version) return NextResponse.json({ error: 'Version du consentement indisponible' }, { status: 503, headers });
   let result: { data: unknown; error: { message?: string } | null };

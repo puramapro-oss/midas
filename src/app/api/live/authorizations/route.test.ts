@@ -10,7 +10,7 @@ const userRpc = async (name: string, args: Record<string, unknown>) => {
 };
 const serviceRpc = async (name: string, args: Record<string, unknown>) => {
   calls.push({ target: 'service', name, args });
-  return { data: '33333333-3333-4333-8333-333333333333', error: null };
+  return { data: name === 'revoke_live_trading_authorization' ? true : '33333333-3333-4333-8333-333333333333', error: null };
 };
 
 mock.module('next/headers', { namedExports: { cookies: async () => ({ getAll: () => [] }) } });
@@ -59,6 +59,28 @@ test('a client account cannot request system credentials', async () => {
   }));
   assert.equal(response.status, 403);
   assert.equal(calls.length, 0);
+});
+
+test('MetaApi consent is retired before any authorization RPC', async () => {
+  const response = await route.POST(new Request('https://midas.purama.dev/api/live/authorizations', {
+    method: 'POST', headers: { origin: 'https://midas.purama.dev', 'content-type': 'application/json' },
+    body: JSON.stringify({ provider: 'metaapi', credentialSource: 'system', connectionId: null, consent: true, confirmation }),
+  }));
+  assert.equal(response.status, 410);
+  assert.equal((await response.json()).code, 'METAAPI_OPERATIONAL_PATH_RETIRED');
+  assert.equal(calls.length, 0);
+});
+
+test('an existing MetaApi authorization can still be revoked', async () => {
+  const response = await route.DELETE(new Request('https://midas.purama.dev/api/live/authorizations', {
+    method: 'DELETE', headers: { origin: 'https://midas.purama.dev', 'content-type': 'application/json' },
+    body: JSON.stringify({ provider: 'metaapi' }),
+  }));
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), { revoked: true });
+  assert.deepEqual(calls, [{ target: 'service', name: 'revoke_live_trading_authorization', args: {
+    p_user_id: currentUser, p_provider: 'metaapi',
+  } }]);
 });
 
 test('client consent stays bound to its own verified connection RPC', async () => {

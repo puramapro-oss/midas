@@ -113,7 +113,7 @@ export default function TradingTab() {
           <p>Ces préférences ne peuvent jamais dépasser les plafonds serveur. Le trading réel reste désactivé et D2A/NIYAMA restent obligatoires.</p></div>
       </div>
       <Select label="Compte fournisseur" value={provider} onChange={selectProvider}
-        options={[{ value: 'kraken', label: 'Kraken Spot' }, { value: 'metaapi', label: 'Vantage MT4 / MetaApi' }]} />
+        options={[{ value: 'kraken', label: 'Kraken Spot' }]} />
 
       {loading ? <div role="status" className="flex items-center gap-2 py-8 text-sm text-white/60"><Loader2 className="size-4 animate-spin" />Chargement des plafonds…</div> : null}
       {!loading && !configured ? <div role="alert" className="flex items-start gap-3 rounded-xl border border-red-400/30 bg-red-400/[0.06] p-4 text-sm text-red-100">

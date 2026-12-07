@@ -38,12 +38,9 @@ type AuthorizationState = {
 
 export default function ExchangesSettingsPage() {
   const router = useRouter();
-  const [provider, setProvider] = useState<'kraken' | 'metaapi'>('kraken');
   const [label, setLabel] = useState('Kraken lecture seule');
   const [identifier, setIdentifier] = useState('');
   const [secret, setSecret] = useState('');
-  const [platform, setPlatform] = useState<'mt4' | 'mt5'>('mt4');
-  const [region, setRegion] = useState('london');
   const [connections, setConnections] = useState<Connection[]>([]);
   const [authorizations, setAuthorizations] = useState<Authorization[]>([]);
   const [liveTradingEnabled, setLiveTradingEnabled] = useState(false);
@@ -110,9 +107,7 @@ export default function ExchangesSettingsPage() {
     event.preventDefault();
     setBusy(true);
     setStatus('Validation en lecture seule en cours…');
-    const payload = provider === 'kraken'
-      ? { provider, environment: 'mainnet_readonly', label, apiKey: identifier, secret, requestLive }
-      : { provider, environment: 'mainnet_readonly', label, platform, region, accountId: identifier, token: secret };
+    const payload = { provider: 'kraken' as const, environment: 'mainnet_readonly', label, apiKey: identifier, secret, requestLive };
     try {
       const response = await fetch('/api/broker-connections', {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload),
@@ -132,14 +127,14 @@ export default function ExchangesSettingsPage() {
     }
   }
 
-  async function requestAuthorization(targetProvider: 'kraken' | 'metaapi', credentialSource: 'system' | 'user', connectionId: string | null) {
+  async function requestAuthorization(credentialSource: 'system' | 'user', connectionId: string | null) {
     if (busy || authorizationState !== 'ready' || !consentVersionConfigured || (credentialSource === 'system' && !personalAccount)) return;
     if (!consentChecked) { setStatus('Coche le consentement explicite avant de continuer.'); return; }
     setBusy(true);
     setStatus('Enregistrement du consentement…');
     try {
       const response = await fetch('/api/live/authorizations', { method: 'POST', signal: AbortSignal.timeout(15000), headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ provider: targetProvider, credentialSource, connectionId, consent: true,
+        body: JSON.stringify({ provider: 'kraken', credentialSource, connectionId, consent: true,
           confirmation: 'J’autorise MIDAS à exécuter des ordres réels dans mes plafonds.' }) });
       const body = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(body.error ?? 'Consentement non enregistré');
@@ -150,6 +145,24 @@ export default function ExchangesSettingsPage() {
     } catch (error) {
       setStatus(error instanceof Error && !['TimeoutError', 'AbortError'].includes(error.name) ? error.message :
         'Réponse non confirmée. Actualise le statut avant de réessayer.');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function revokeMetaApiConsent() {
+    setBusy(true);
+    setStatus('Révocation du consentement MetaApi…');
+    try {
+      const response = await fetch('/api/live/authorizations', {
+        method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ provider: 'metaapi' }),
+      });
+      const body = await response.json().catch(() => ({}));
+      if (!response.ok || body.revoked !== true) throw new Error(body.error ?? 'Révocation non confirmée');
+      setStatus('Consentement MetaApi révoqué dans MIDAS. Aucun nouvel enregistrement n’est proposé.');
+      await refresh();
+    } catch (error) {
+      setStatus(error instanceof Error ? error.message : 'État de révocation inconnu');
     } finally {
       setBusy(false);
     }
@@ -173,6 +186,8 @@ export default function ExchangesSettingsPage() {
     }
   }
 
+  const metaAuthorization = authorizations.find(candidate => candidate.provider === 'metaapi' && candidate.status !== 'revoked')
+    ?? authorizations.find(candidate => candidate.provider === 'metaapi');
   const fieldClass = 'min-h-11 w-full rounded-xl border border-white/10 bg-black/30 px-3 text-sm text-white outline-none focus:border-[#FFD700]/70';
   const consentDisabled = busy || authorizationState !== 'ready' || !consentChecked || !consentVersionConfigured;
   const consentHelp = busy ? 'Une opération est en cours. Attends sa confirmation.' :
@@ -207,7 +222,9 @@ export default function ExchangesSettingsPage() {
           <p><strong className="text-white">Protections obligatoires.</strong> Les identifiants sont isolés par compte. Un consentement enregistré
             ne déclenche aucun ordre : plafonds, D2A, NIYAMA, arrêt d’urgence et approbation serveur restent exigés.
             État global : <strong className={liveTradingEnabled ? 'text-amber-200' : 'text-emerald-300'}>{authorizationState !== 'ready'
-              ? 'vérification indisponible ou en cours' : liveTradingEnabled ? 'moteur armé' : 'moteur désactivé'}</strong>.</p>
+              ? 'vérification indisponible ou en cours' : liveTradingEnabled ? 'moteur armé' : 'moteur désactivé'}</strong>.
+            Capital.com reste le courtier retenu en lecture seule, avec les identifiants déjà enregistrés. Cette page ne demande pas de nouvelle clé.
+            MetaApi n’est plus proposé pour une connexion ou un consentement.</p>
         </div>
       </div>
 
@@ -223,14 +240,16 @@ export default function ExchangesSettingsPage() {
         {personalAccount && authorizationState === 'ready' ? <PersonalBrokerStatusPanel /> : null}
         {personalAccount && authorizationState === 'ready' ? consentControl : null}
         {personalAccount && authorizationState === 'ready' ? <div className="flex flex-wrap gap-3">
-          {(['kraken', 'metaapi'] as const).map(item => {
-            const authorization = authorizations.find(candidate => candidate.provider === item && candidate.credential_source === 'system');
-            return <button key={item} type="button" disabled={consentDisabled} aria-describedby="financial-consent-help"
-              onClick={() => requestAuthorization(item, 'system', null)}
-              className="min-h-11 rounded-xl border border-[#FFD700]/30 px-4 text-sm text-[#FFD700] disabled:opacity-40">
-              Enregistrer mon consentement {item === 'kraken' ? 'Kraken' : 'MetaApi'} · {authorization?.status ?? 'consentement requis'}
-            </button>;
-          })}
+          <button type="button" disabled={consentDisabled} aria-describedby="financial-consent-help"
+            onClick={() => requestAuthorization('system', null)}
+            className="min-h-11 rounded-xl border border-[#FFD700]/30 px-4 text-sm text-[#FFD700] disabled:opacity-40">
+            Enregistrer mon consentement Kraken · {authorizations.find(candidate => candidate.provider === 'kraken' && candidate.credential_source === 'system')?.status ?? 'consentement requis'}
+          </button>
+          {metaAuthorization?.status === 'revoked' ? <p className="min-h-11 text-sm text-white/60">Consentement MetaApi · révoqué</p> : null}
+          {metaAuthorization && metaAuthorization.status !== 'revoked' ? <button type="button" disabled={busy} onClick={() => revokeMetaApiConsent()}
+            className="min-h-11 rounded-xl border border-red-400/30 px-4 text-sm text-red-200 disabled:opacity-40">
+            Révoquer le consentement MetaApi · {metaAuthorization.status}
+          </button> : null}
         </div> : null}
         {personalAccount && status ? <p role="status" aria-live="polite" className="text-sm text-white/80">{status}</p> : null}
       </section>
@@ -241,11 +260,7 @@ export default function ExchangesSettingsPage() {
       <form onSubmit={submit} className="space-y-5 rounded-2xl border border-white/10 bg-white/[0.03] p-5">
         <div className="grid gap-4 sm:grid-cols-2">
           <label className="space-y-2 text-sm text-white/70">Fournisseur
-            <select className={fieldClass} value={provider} onChange={(event) => {
-              const next = event.target.value as 'kraken' | 'metaapi';
-              setProvider(next); setLabel(next === 'kraken' ? 'Kraken lecture seule' : 'MetaApi lecture seule');
-              setIdentifier(''); setSecret('');
-            }}><option value="kraken">Kraken</option><option value="metaapi">MetaApi / MT4-MT5</option></select>
+            <input className={fieldClass} value="Kraken" readOnly />
           </label>
           <label className="space-y-2 text-sm text-white/70">Vérification
               <input className={fieldClass} value="Compte principal — aucun ordre envoyé" readOnly />
@@ -253,27 +268,17 @@ export default function ExchangesSettingsPage() {
           <label className="space-y-2 text-sm text-white/70">Nom local
             <input className={fieldClass} value={label} maxLength={50} required onChange={(event) => setLabel(event.target.value)} />
           </label>
-          <label className="space-y-2 text-sm text-white/70">{provider === 'kraken' ? 'Clé API' : 'Identifiant du compte MetaApi'}
+          <label className="space-y-2 text-sm text-white/70">Clé API
             <input className={fieldClass} value={identifier} autoComplete="off" required onChange={(event) => setIdentifier(event.target.value)} />
           </label>
-          <label className="space-y-2 text-sm text-white/70">{provider === 'kraken' ? 'Secret API' : 'Jeton MetaApi'}
+          <label className="space-y-2 text-sm text-white/70">Secret API
             <input className={fieldClass} type="password" value={secret} autoComplete="new-password" required onChange={(event) => setSecret(event.target.value)} />
           </label>
-          {provider === 'metaapi' && <>
-            <label className="space-y-2 text-sm text-white/70">Plateforme
-              <select className={fieldClass} value={platform} onChange={(event) => setPlatform(event.target.value as 'mt4' | 'mt5')}>
-                <option value="mt4">MT4</option><option value="mt5">MT5</option>
-              </select>
-            </label>
-            <label className="space-y-2 text-sm text-white/70">Région MetaApi
-              <input className={fieldClass} value={region} pattern="[a-z0-9-]{2,32}" required onChange={(event) => setRegion(event.target.value)} />
-            </label>
-          </>}
         </div>
-        {provider === 'kraken' ? <label className="flex items-start gap-3 text-sm text-white/70">
+        <label className="flex items-start gap-3 text-sm text-white/70">
           <input type="checkbox" checked={requestLive} onChange={event => setRequestLive(event.target.checked)} className="mt-1 size-4" />
           <span>Vérifier aussi les droits de trading Kraken, l’absence de retraits et la restriction IP. Cette vérification n’envoie aucun ordre.</span>
-        </label> : null}
+        </label>
         <p className="text-xs text-white/50">Les identifiants sont validés en lecture seule, chiffrés côté serveur puis effacés du formulaire. Ils ne sont jamais renvoyés par l’API.</p>
         <button disabled={busy} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#FFD700] px-4 font-semibold text-black disabled:opacity-50">
           {busy ? <RefreshCw className="h-4 w-4 animate-spin" /> : <KeyRound className="h-4 w-4" />} Vérifier et enregistrer
@@ -294,9 +299,9 @@ export default function ExchangesSettingsPage() {
                 {connection.validation_state === 'verified_live' ? ' lecture + trading vérifiés' : ' lecture seule'}</p>
               <p className="mt-1 text-xs text-white/40">Vérifiée {new Date(connection.last_validated_at).toLocaleString('fr-FR')}</p></div>
             <div className="flex flex-wrap gap-2">
-              {connection.validation_state === 'verified_live' ? <button type="button"
+              {connection.provider === 'kraken' && connection.validation_state === 'verified_live' ? <button type="button"
                 disabled={consentDisabled} aria-describedby="financial-consent-help"
-                onClick={() => requestAuthorization(connection.provider === 'kraken' ? 'kraken' : 'metaapi', 'user', connection.id)}
+                onClick={() => requestAuthorization('user', connection.id)}
                 className="min-h-11 rounded-xl border border-[#FFD700]/30 px-3 text-sm text-[#FFD700] disabled:opacity-40">
                 Demander l’autorisation live
               </button> : null}

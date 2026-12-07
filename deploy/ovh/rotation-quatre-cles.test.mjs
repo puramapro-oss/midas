@@ -61,6 +61,22 @@ test('a compromise rotation refuses to reactivate the previous token', () => {
   assert.equal(vault.current.JWT_SECRET, nextValues.JWT_SECRET);
 });
 
+test('the mobile binary has one baked anon key and cannot refresh across a JWT rotation', () => {
+  const source = fs.readFileSync(path.join(root, 'mobile/lib/supabase.ts'), 'utf8');
+  assert.equal((source.match(/createClient\(/g) ?? []).length, 1);
+  assert.match(source, /process\.env\.EXPO_PUBLIC_SUPABASE_ANON_KEY/);
+  assert.match(source, /autoRefreshToken:\s*true/);
+  assert.equal(source.includes('eyJ'), false);
+  const vault = createVault(oldValues);
+  const anon = issueToken(vault, 'anon');
+  rotateAll(vault, nextValues, { reason: 'scheduled' });
+  assert.equal(verifyToken(vault, anon), false);
+  assert.equal(vault.current.EXPO_PUBLIC_SUPABASE_ANON_KEY, nextValues.ANON_KEY);
+  assert.deepEqual(rollback(vault), { restored: true });
+  assert.equal(verifyToken(vault, anon), true);
+  assert.equal(vault.current.EXPO_PUBLIC_SUPABASE_ANON_KEY, oldValues.ANON_KEY);
+});
+
 test('ONE and IAO stay in the same anon-key window without an invented path', () => {
   const text = fs.readFileSync(path.join(root, 'deploy/ovh/ROTATION-QUATRE-CLES.md'), 'utf8');
   assert.match(text, /ONE et IAO/);

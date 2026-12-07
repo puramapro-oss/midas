@@ -262,13 +262,15 @@ export async function probeKrakenReadonly(
 }
 
 export async function getBrokerReadiness(environment: ServerEnvironment = process.env): Promise<BrokerReadiness> {
-  const [metaapi, binance, kraken] = await Promise.all([
-    probeMetaApiReadonly(environment),
+  const [binance, kraken] = await Promise.all([
     probeBinanceReadonly(environment),
     probeKrakenReadonly(environment),
   ]);
+  const metaapi: ProviderProbe = {
+    status: 'disabled', evidence: 'none', latencyMs: 0, checks: [], reason: 'provider_disabled',
+  };
   return {
-    success: metaapi.status === 'up' && kraken.status === 'up',
+    success: kraken.status === 'up',
     mode: 'read_only',
     liveTradingEnabled: false,
     providers: { metaapi, binance, kraken },

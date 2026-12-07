@@ -10,7 +10,7 @@ const hooks = registerHooks({ resolve(specifier, context, next) {
   return specifier === 'server-only' ? { url: 'data:text/javascript,export{}', shortCircuit: true } : next(specifier, context);
 } });
 process.on('exit', () => hooks.deregister());
-const { probeBinanceReadonly, probeKrakenReadonly, probeMetaApiReadonly } = await import('./server-readiness.ts');
+const { getBrokerReadiness, probeBinanceReadonly, probeKrakenReadonly, probeMetaApiReadonly } = await import('./server-readiness.ts');
 type TestKrakenClient = Pick<Exchange, 'fetchBalance' | 'fetchOpenOrders' | 'fetchClosedOrders' | 'close'> & {
   privatePostGetApiKeyInfo(): Promise<unknown>;
 };
@@ -149,6 +149,15 @@ test('MetaApi readiness reports invalid server configuration without throwing', 
   const result = await probeMetaApiReadonly({ ...metaEnvironment, METAAPI_REGION: '../unsafe' }, metaFetch as typeof fetch);
   assert.equal(result.status, 'down');
   assert.equal(result.reason, 'invalid_configuration');
+});
+
+test('operational readiness retires MetaApi before any provider call', async () => {
+  const result = await getBrokerReadiness({ LIVE_TRADING_ENABLED: 'false' });
+  assert.equal(result.providers.metaapi.status, 'disabled');
+  assert.equal(result.providers.metaapi.reason, 'provider_disabled');
+  assert.equal(result.liveTradingEnabled, false);
+  assert.equal(result.success, false);
+  assert.equal(result.mode, 'read_only');
 });
 
 test('readiness reports missing variable names without values', async () => {

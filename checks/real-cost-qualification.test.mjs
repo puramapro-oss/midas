@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { classifyPublishedSchedule, publishedBrokerSchedules, qualifyBrokerCosts } from './real-cost-qualification.mjs';
+import { classifyPublishedSchedule, publishedBrokerSchedules, qualifyBrokerCosts, qualifyCapitalReadOnlyCosts } from './real-cost-qualification.mjs';
 
 test('the October 2026 Vantage spread observation is not a fee series', () => {
   const result = qualifyBrokerCosts({ spreadBps: 1.2518554285799217, tradeEndpointCalls: 0 });
@@ -38,4 +38,20 @@ test('published broker pages do not become an account fee series', () => {
   assert.equal(costs.status, 'REAL_COST_QUALIFICATION_UNAVAILABLE');
   assert.equal(costs.financialAuthority, false);
   assert.equal(costs.profitability, null);
+});
+
+test('the Capital.com read-only receipt matches the published BTC overnight table and no commission', () => {
+  const result = qualifyCapitalReadOnlyCosts();
+  assert.equal(result.status, 'CAPITAL_READ_ONLY_COSTS_QUALIFIED');
+  assert.equal(result.financialAuthority, false);
+  assert.equal(result.profitability, null);
+  assert.equal(result.orders, 0);
+  assert.equal(result.commission, 'PUBLISHED_NO_FEE');
+  assert.equal(result.btcOvernight, 'MATCHES_PUBLISHED_TABLE');
+  assert.equal(result.eurusdOvernight, 'ACCOUNT_OBSERVATION_NOT_THE_PUBLISHED_EUR_ADMIN_FEE');
+  assert.equal(result.tradePermission, 'NOT_TESTED');
+  assert.equal(result.currencyConversion, 'UNMEASURED');
+  const ordered = qualifyCapitalReadOnlyCosts({ orderCalls: 1, tradePermission: 'NOT_TESTED', commissionField: 'absent' });
+  assert.equal(ordered.status, 'CAPITAL_READ_ONLY_REJECTED');
+  assert.equal(ordered.financialAuthority, false);
 });
