@@ -71,59 +71,21 @@ test('Vantage admin route refuses to start without isolated Auth configuration',
   }
 });
 
-test('Vantage admin route exposes confirmed read-only data without credential or account identity', async () => {
-  currentUser = { id: 'admin' }; currentRole = 'super_admin'; providerFailure = false;
-  calls.length = 0; disconnected = 0;
+test('an authorized MetaApi read is retired before any provider call', async () => {
+  currentUser = { id: 'admin' }; currentRole = 'super_admin'; created = 0;
   const response = await GET();
   const body = await response.json();
-  assert.equal(response.status, 200);
-  assert.equal(response.headers.get('cache-control'), 'private, no-store');
-  assert.deepEqual(body.account, { balance: 1000, equity: 1010, margin: 10, freeMargin: 1000, currency: 'USD' });
-  assert.equal(body.provisioning.connectionStatus, 'CONNECTED');
+  assert.equal(response.status, 410);
+  assert.equal(body.code, 'METAAPI_OPERATIONAL_PATH_RETIRED');
   assert.equal(body.liveTradingEnabled, false);
-  assert.equal(body.tradingPermission, 'enabled');
-  assert.equal(/token|accountId|synthetic/i.test(JSON.stringify(body)), false);
-  assert.deepEqual(calls, ['connect', 'disconnect']);
-  assert.equal(disconnected, 1);
-});
-
-test('Vantage admin route returns an unknown state without leaking provider errors', async () => {
-  currentUser = { id: 'admin' }; currentRole = 'super_admin'; providerFailure = true;
-  calls.length = 0; disconnected = 0;
-  const response = await GET();
-  const body = await response.json();
-  assert.equal(response.status, 503);
-  assert.equal(body.status, 'unavailable');
-  assert.equal(body.liveTradingEnabled, false);
-  assert.equal(JSON.stringify(body).includes('provider detail'), false);
-  assert.equal(disconnected, 1);
-});
-
-test('personal owner can confirm provider trading rights even when provisioning scope is denied', async () => {
+  assert.equal(created, 0);
   process.env.MIDAS_PERSONAL_OWNER_ID = 'personal-owner';
-  currentUser = { id: 'personal-owner' }; currentRole = 'user'; providerFailure = false; provisioningDenied = true;
+  currentUser = { id: 'personal-owner' }; currentRole = 'user'; created = 0;
   try {
-    const response = await GET(); const body = await response.json();
-    assert.equal(response.status, 200);
-    assert.equal(body.provisioning, null);
-    assert.equal(body.provisioningStatus, 'scope_denied');
-    assert.equal(body.accountServer, 'VantageMarkets-Live 6');
-    assert.equal(body.liveTradingEnabled, false);
-    assert.equal(body.tradingPermission, 'enabled');
-    currentUser = { id: 'another-user' }; created = 0;
+    assert.equal((await GET()).status, 410);
+    assert.equal(created, 0);
+    currentUser = { id: 'another-user' };
     assert.equal((await GET()).status, 403);
     assert.equal(created, 0);
-  } finally { delete process.env.MIDAS_PERSONAL_OWNER_ID; provisioningDenied = false; }
-});
-
-test('provisioning fallback still refuses a mismatching financial account server', async () => {
-  currentUser = { id: 'admin' }; currentRole = 'super_admin'; providerFailure = false;
-  accountServer = 'another-broker';
-  try {
-    for (const denied of [false, true]) {
-      provisioningDenied = denied;
-      assert.equal((await GET()).status, 503);
-    }
-  }
-  finally { provisioningDenied = false; accountServer = 'VantageMarkets-Live 6'; }
+  } finally { delete process.env.MIDAS_PERSONAL_OWNER_ID; }
 });

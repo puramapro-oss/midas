@@ -33,7 +33,7 @@ const faqItems: FAQItem[] = [
   {
     question: 'Comment connecter mon exchange a MIDAS ?',
     answer:
-      'Dans Kraken, creez une cle API restreinte sans retrait, puis utilisez MIDAS > Parametres > Exchanges. Vantage MT4 est consulte via le compte MetaApi configure cote serveur.',
+      'Dans Kraken, creez une cle API restreinte sans retrait, puis utilisez MIDAS > Parametres > Exchanges. Capital.com est le courtier retenu en lecture seule, avec les identifiants deja enregistres. MetaApi n est plus propose.',
   },
   {
     question: 'Combien coute MIDAS ?',
@@ -48,7 +48,7 @@ const faqItems: FAQItem[] = [
   {
     question: 'Quels exchanges sont supportes ?',
     answer:
-      'Le runtime actif est limite a Kraken et a Vantage MT4 via MetaApi. Binance et les autres connecteurs historiques sont desactives.',
+      'Le courtier retenu est Capital.com, en lecture seule. Kraken reste disponible en lecture seule. MetaApi n est plus propose. Binance reste un connecteur historique desactive.',
   },
   {
     question: 'Comment fonctionne MIDAS SHIELD ?',

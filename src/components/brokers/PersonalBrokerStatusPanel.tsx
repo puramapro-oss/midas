@@ -26,7 +26,7 @@ export function PersonalBrokerStatusPanel() {
     </button>
     {error ? <p role="alert" className="text-sm text-amber-200">{error}</p> : null}
     <div aria-live="polite">{probes.map(probe => <p key={probe.provider} className="text-sm text-white/70">
-      {probe.provider === 'kraken' ? 'Kraken' : 'MetaApi / Vantage'} : {probe.status === 'up' ? 'lecture authentifiée confirmée' : 'lecture non confirmée'}.
+      {probe.provider === 'kraken' ? 'Kraken' : 'MetaApi / Vantage'} : {probe.status === 'up' ? 'lecture authentifiée confirmée' : probe.status === 'disabled' ? 'retiré du parcours opérationnel' : 'lecture non confirmée'}.
       {probe.status === 'up' && probe.permissions.trading === 'enabled' ? ' Droits de trading déclarés par le fournisseur.' : ' Droits de trading non confirmés.'}
       {' Aucun ordre activé.'}
     </p>)}</div>

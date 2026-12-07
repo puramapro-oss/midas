@@ -17,7 +17,7 @@ const steps = [
   {
     step: 1,
     title: 'Connecte ton exchange',
-    description: 'Lie Kraken en lecture seule ou consulte ton compte Vantage via MetaApi. Tes fonds restent chez le fournisseur.',
+    description: 'Lie Kraken en lecture seule. Capital.com est le courtier retenu, déjà enregistré côté serveur. Tes fonds restent chez le fournisseur.',
     icon: Zap,
     color: 'from-blue-500 to-cyan-500',
   },
