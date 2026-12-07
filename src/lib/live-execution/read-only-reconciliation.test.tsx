@@ -25,12 +25,10 @@ describe('original account read-only observer', () => {
     expect(fetchOrder).toHaveBeenCalledWith('K-1', 'BTC/USD');
     expect(createOrder).not.toHaveBeenCalled(); expect(cancelOrder).not.toHaveBeenCalled();
   });
-  it('exposes only an order read for MetaApi even with a read-only token', async () => {
-    const readOrder = vi.fn().mockResolvedValue({ id: 'K-1', state: 'ORDER_STATE_PLACED' }), trade = vi.fn();
-    mocks.meta.mockReturnValue({ readOrder, trade });
-    const observer = await loadReadOnlyReconciliation('owner', 'metaapi', null, env);
-    await observer.reconcile({ ...record, intent: { ...record.intent, provider: 'metaapi' } });
-    expect(Object.keys(observer)).toEqual(['reconcile']); expect(trade).not.toHaveBeenCalled();
+  it('refuses MetaApi reconciliation before token use', async () => {
+    await expect(loadReadOnlyReconciliation('owner', 'metaapi', null, env)).rejects.toThrow('METAAPI_OPERATIONAL_PATH_RETIRED');
+    expect(mocks.meta).not.toHaveBeenCalled();
+    expect(mocks.exchange).not.toHaveBeenCalled();
   });
   it.each(['missing', 'other-user', 'other-provider', 'demo'])('refuses a mismatching client connection: %s', async kind => {
     const connection = { id: 'conn', user_id: kind === 'other-user' ? 'other' : 'client',

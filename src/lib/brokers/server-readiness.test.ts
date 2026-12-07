@@ -25,7 +25,7 @@ const metaEnvironment = {
 function metaFetch(input: string | URL | Request): Promise<Response> {
   const url = String(input);
   if (url.endsWith('/account-information')) {
-    return Promise.resolve(Response.json({ balance: 100, equity: 101, currency: 'USD', margin: 1, freeMargin: 100,
+    return Promise.resolve(Response.json({ balance: 100, equity: 101, credit: 0, currency: 'USD', margin: 1, freeMargin: 100,
       server: 'VantageMarkets-Live 6', platform: 'mt4', type: 'ACCOUNT_TRADE_MODE_REAL',
       tradeAllowed: true, investorMode: false }));
   }
@@ -65,7 +65,7 @@ test('MetaApi readiness accepts a least-privilege token denied by provisioning a
 test('MetaApi readiness rejects a restricted token when the client account targets another server', async () => {
   const wrongServerFetch = (input: string | URL | Request): Promise<Response> => {
     const url = String(input);
-    if (url.endsWith('/account-information')) return Promise.resolve(Response.json({ balance: 100, equity: 101,
+    if (url.endsWith('/account-information')) return Promise.resolve(Response.json({ balance: 100, equity: 101, credit: 0,
       currency: 'USD', margin: 1, freeMargin: 100, server: 'Other-Broker', platform: 'mt4',
       type: 'ACCOUNT_TRADE_MODE_REAL', tradeAllowed: true, investorMode: false }));
     if (url.includes('mt-provisioning-api')) return Promise.resolve(Response.json({}, { status: 403 }));
@@ -81,7 +81,7 @@ test('MetaApi readiness stays fail-closed when the authenticated account cannot 
     const deniedFetch = (input: string | URL | Request): Promise<Response> => {
       const url = String(input);
       if (url.endsWith('/account-information')) return Promise.resolve(Response.json({
-        balance: 100, equity: 101, currency: 'USD', margin: 1, freeMargin: 100,
+        balance: 100, equity: 101, credit: 0, currency: 'USD', margin: 1, freeMargin: 100,
         server: 'VantageMarkets-Live 6', platform: 'mt4', type: 'ACCOUNT_TRADE_MODE_REAL',
         tradeAllowed: true, investorMode: false, ...denied,
       }));

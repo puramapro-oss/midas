@@ -10,7 +10,6 @@ vi.mock('@/lib/brokers/metaapi/connector', () => ({ MetaApiConnector: class {
 } }));
 import { loadServerLiveAdmission } from './server-admission';
 import { createMetaApiTradeTransport } from './provider-transports';
-import { assertLiveRisk } from './risk';
 
 const request = { provider: 'metaapi' as const, symbol: 'LTCUSD', side: 'buy' as const,
   quantity: 0.01, expectedPrice: 60, stopLoss: 59, takeProfit: 62 };
@@ -47,74 +46,11 @@ beforeEach(() => {
 });
 afterEach(() => { vi.unstubAllGlobals(); vi.unstubAllEnvs(); vi.useRealTimers(); });
 
-it('calculates provider margin before admission using account-scoped TLS headers and conservative price', async () => {
-  // This test verifies conservative margin pricing, not a pending limit order.
-  const admission = await loadServerLiveAdmission('owner', { ...request, type: 'market', limitPrice: 61 });
-  expect(admission.risk.tradingPermission).toBe('enabled');
-  expect(fetchMock).toHaveBeenCalledOnce();
-  const [url, init] = fetchMock.mock.calls[0];
-  expect(url).toBe('https://mt-client-api-v1.london.agiliumtrade.ai/users/current/accounts/fixture-account/calculate-margin');
-  expect(init?.redirect).toBe('error');
-  expect((init?.headers as Record<string, string>)['auth-token']).toBe('synthetic-token');
-  expect(JSON.parse(String(init?.body))).toEqual({ symbol: 'LTCUSD', type: 'ORDER_TYPE_BUY', volume: 0.01, openPrice: 61 });
-  await admission.close?.();
-});
-
-it.each([401, 403, 429, 503])('fails closed on provider HTTP %s without /trade or credential fallback', async status => {
-  fetchMock.mockImplementation(async () => new Response('{}', { status }));
-  await expect(loadServerLiveAdmission('owner', request)).rejects.toThrow(`METAAPI_HTTP_${status}`);
-  expect(fetchMock).toHaveBeenCalledOnce();
-  expect(String(fetchMock.mock.calls[0][0])).toMatch(/\/calculate-margin$/);
-});
-
-it.each([{}, { margin: null }, { margin: '3' }, { margin: -1 }])('rejects malformed provider margin %j', async body => {
-  fetchMock.mockImplementation(async () => Response.json(body));
-  await expect(loadServerLiveAdmission('owner', request)).rejects.toThrow('METAAPI_MARGIN_RESPONSE_INVALID');
-});
-
-it.each([0, 2, 3, -1])('denies opening with free margin %s against required margin 3', async freeMargin => {
-  mocks.account.mockResolvedValue({ ...fixtureAccount, freeMargin });
-  await expect(loadServerLiveAdmission('owner', request)).rejects.toThrow('METAAPI_INSUFFICIENT_FREE_MARGIN');
-});
-
-it.each([{ tradeAllowed: false }, { investorMode: true }, { tradeAllowed: undefined },
-  { investorMode: undefined }, { server: 'another-broker' }, { platform: 'mt5' },
-  { type: 'ACCOUNT_TRADE_MODE_DEMO' }])('checks broker account identity and permission independently: %j', async flags => {
-  mocks.account.mockResolvedValue({ ...fixtureAccount, ...flags });
-  await expect(loadServerLiveAdmission('owner', request)).rejects.toThrow('METAAPI_ACCOUNT_TRADING_DISABLED');
+it('refuses MetaApi admission before margin, token, or provider calls', async () => {
+  await expect(loadServerLiveAdmission('owner', request)).rejects.toThrow('METAAPI_OPERATIONAL_PATH_RETIRED');
   expect(fetchMock).not.toHaveBeenCalled();
-});
-
-it('does not require opening margin for a close or cancellation', async () => {
-  mocks.account.mockResolvedValue({ ...fixtureAccount, freeMargin: -1 });
-  mocks.specification.mockResolvedValue({ profitCurrency: 'USD', contractSize: 100,
-    minVolume: .01, maxVolume: 10, volumeStep: .01, tradeMode: 'SYMBOL_TRADE_MODE_CLOSEONLY', allowedOrderTypes: [] });
-  await loadServerLiveAdmission('owner', { ...request, operation: 'close' });
-  await loadServerLiveAdmission('owner', { ...request, operation: 'open' }, 'cancel');
-  expect(fetchMock).not.toHaveBeenCalled();
-});
-
-it('uses the authenticated provider permission instead of a stale manual environment flag', async () => {
-  vi.stubEnv('METAAPI_TRADING_PERMISSION_CONFIRMED', 'false');
-  const admission = await loadServerLiveAdmission('owner', request);
-  expect(admission.risk.tradingPermission).toBe('enabled');
-  expect(admission.connectionState).toBe('verified_live');
-  expect(admission.permissions).toEqual(['read', 'trade']);
-  expect(fetchMock.mock.calls.every(([url]) => !String(url).endsWith('/trade'))).toBe(true);
-});
-
-it('does not replace the notional ceiling with a cheaper margin requirement', async () => {
-  const admission = await loadServerLiveAdmission('owner', request);
-  expect(() => assertLiveRisk({ ...request, quantity: 0.02, ownerId: 'owner', credentialOwnerId: 'owner',
-    idempotencyKey: 'simulation-only', type: 'market', stopLoss: 59, takeProfit: 62 }, admission.risk)).toThrow('MAX_ORDER_NOTIONAL_EXCEEDED');
-});
-
-it('retains the account observation deadline across slow margin calculations', async () => {
-  vi.useFakeTimers(); vi.setSystemTime(100_000);
-  fetchMock.mockImplementation(async () => { vi.setSystemTime(107_000); return Response.json({ margin: 3 }); });
-  const admission = await loadServerLiveAdmission('owner', request);
-  expect(() => assertLiveRisk({ ...request, ownerId: 'owner', credentialOwnerId: 'owner',
-    idempotencyKey: 'simulation-only', type: 'market', stopLoss: 59, takeProfit: 62 }, admission.risk)).toThrow('KILL_SWITCH_STALE');
+  expect(mocks.account).not.toHaveBeenCalled();
+  expect(mocks.root).not.toHaveBeenCalled();
 });
 
 it('rejects invalid margin input before making any network request', async () => {
@@ -135,17 +71,3 @@ it('bounds a stalled margin request without retries or trading fallback', async 
   expect(fetchMock).toHaveBeenCalledOnce();
 });
 
-it.each([
-  { allowedOrderTypes: ['SYMBOL_ORDER_MARKET', 'SYMBOL_ORDER_TP'] },
-  { tradeMode: 'SYMBOL_TRADE_MODE_CLOSEONLY' },
-  { stopsLevel: 500 },
-])('rejects unsafe opening broker constraints before margin: %j', async invalid => {
-  mocks.specification.mockResolvedValue({ profitCurrency: 'USD', contractSize: 100,
-    minVolume: .01, maxVolume: 10, volumeStep: .01,
-    tradeMode: 'SYMBOL_TRADE_MODE_FULL', priceCalculationMode: 'SYMBOL_CALC_MODE_CFD',
-    allowedOrderTypes: ['SYMBOL_ORDER_MARKET', 'SYMBOL_ORDER_SL', 'SYMBOL_ORDER_TP'],
-    tickSize: .01, point: .01, stopsLevel: 0, freezeLevel: 0, ...invalid });
-  const protectedRequest = { ...request, stopLoss: 59, takeProfit: 62 };
-  await expect(loadServerLiveAdmission('owner', protectedRequest)).rejects.toThrow(/METAAPI_.*PROTECTION/);
-  expect(fetchMock).not.toHaveBeenCalled();
-});

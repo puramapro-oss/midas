@@ -80,6 +80,7 @@ export async function executeAuthorizedLiveIntent(input: {
   if (!authority.allowed) return rejected(authority.reason);
   const parsed = liveIntentSchema.safeParse(input.request);
   if (!parsed.success) return rejected('INVALID_LIVE_INTENT');
+  if (parsed.data.provider === 'metaapi') return rejected('METAAPI_OPERATIONAL_PATH_RETIRED');
   if (parsed.data.provider === 'kraken' && parsed.data.operation === 'open') {
     return rejected('KRAKEN_ATOMIC_PROTECTION_UNAVAILABLE');
   }

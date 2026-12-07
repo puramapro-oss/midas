@@ -58,7 +58,12 @@ export class PostgresAccountDemoLedger implements LiveExecutionLedger {
       WHERE owner_id=$1 AND provider=$2 AND account_id=$3 AND risk_day=$4`, [...ids, new Date(time).toISOString().slice(0, 10)])).rows[0];
     const position = positions.find(row => row.symbol === symbol);
     const reserved = pending.filter(row => (row.intent.operation ?? 'open') === 'open');
-    const risk: RiskContext = { ...this.market, accountScope: this.accountScope, now: time,
+    // Quote state cannot smuggle capital. Demo journal columns for own funds are not migrated here.
+    const quote = { ...this.market } as RiskContext;
+    delete quote.ownFunds;
+    delete quote.ownFundsFault;
+    delete quote.siblingBooks;
+    const risk: RiskContext = { ...quote, accountScope: this.accountScope, now: time,
       credentialProvider: this.accountScope.provider, killSwitch: halt?.trading_halted === false ? 'clear' : halt ? 'armed' : 'unavailable',
       killSwitchObservedAt: time, userEmergencyStop: account.emergency_stop !== false,
       positionSignedQuantity: position?.quantity ?? 0, providerPositionId: position?.position_id,

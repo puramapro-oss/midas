@@ -54,6 +54,13 @@ describe('authorized live execution boundary', () => {
       dependencies: { loadAdmission } })).resolves.toMatchObject({ state: 'rejected', reason: 'LIVE_TRADING_DISABLED' });
     expect(loadAdmission).not.toHaveBeenCalled();
   });
+  it('refuses MetaApi before admission, credentials, or provider access', async () => {
+    const loadAdmission = vi.fn();
+    const meta = { ...request, provider: 'metaapi', symbol: 'EURUSD', operation: 'close' as const, providerPositionId: 'position-1' };
+    await expect(executeAuthorizedLiveIntent({ ownerId: 'A', request: meta, environment: env,
+      dependencies: { loadAdmission } })).resolves.toMatchObject({ state: 'rejected', reason: 'METAAPI_OPERATIONAL_PATH_RETIRED' });
+    expect(loadAdmission).not.toHaveBeenCalled();
+  });
   it('rejects Kraken opens before credentials, ledger, or provider access when atomic protection is unavailable', async () => {
     const loadAdmission = vi.fn();
     const open = { ...request, operation: 'open' as const, stopLoss: 49_000, takeProfit: 52_000 };

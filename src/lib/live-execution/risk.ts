@@ -1,3 +1,4 @@
+import { assertOwnFundsCaps } from './reference-capital-gate';
 import type { LiveExecutionIntent, RiskContext } from './types';
 
 function assertRiskContract(risk: RiskContext): void {
@@ -93,4 +94,5 @@ export function assertLiveRisk(intent: LiveExecutionIntent, risk: RiskContext): 
   }
   if (risk.observedSpreadBps > risk.limits.maxSpreadBps) throw new Error('MAX_SPREAD_EXCEEDED');
   if (risk.estimatedSlippageBps > risk.limits.maxSlippageBps) throw new Error('MAX_SLIPPAGE_EXCEEDED');
+  assertOwnFundsCaps(intent, risk);
 }

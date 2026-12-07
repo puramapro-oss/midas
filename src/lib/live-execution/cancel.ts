@@ -17,6 +17,7 @@ export async function cancelAuthorizedLiveIntent(ownerId: string, durableKey: st
   const { ownerId: _owner, credentialOwnerId: _credentialOwner, ...request } = stored;
   const parsed = liveIntentSchema.safeParse(request);
   if (!parsed.success) return { state: 'rejected', replayed: false, reason: 'INVALID_STORED_LIVE_INTENT' };
+  if (parsed.data.provider === 'metaapi') return { state: 'rejected', replayed: false, reason: 'METAAPI_OPERATIONAL_PATH_RETIRED' };
   const admission = await loadServerLiveAdmission(ownerId, parsed.data, 'cancel');
   try {
     const admissionFailure = liveAdmissionRejection(admission, ownerId, parsed.data.provider, environment);
