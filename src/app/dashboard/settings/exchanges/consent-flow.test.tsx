@@ -11,7 +11,9 @@ Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
 let root: ReturnType<typeof createRoot>;
 let container: HTMLDivElement;
 afterEach(async () => { if (root) await act(async () => root.unmount()); container?.remove(); vi.unstubAllGlobals(); });
-type Options = { personal?: boolean; version?: boolean; authError?: boolean; connectionsError?: boolean; postError?: boolean };
+type Options = { personal?: boolean; version?: boolean; authError?: boolean; connectionsError?: boolean; postError?: boolean;
+  authorizations?: Array<{ provider: string; credential_source: string; status: string }>;
+  connections?: Array<Record<string, unknown>> };
 async function mountConsent(options: Options = {}) {
   const requests: string[] = [];
   const fetcher = vi.fn(async (url: string, init?: RequestInit) => {
@@ -20,9 +22,11 @@ async function mountConsent(options: Options = {}) {
       const body = JSON.parse(init.body as string); requests.push(body.provider);
       return Response.json({ status: 'pending', liveTradingEnabled: false }, { status: 202 });
     }
-    if (url === '/api/broker-connections') return Response.json({ connections: [] }, { status: options.connectionsError ? 503 : 200 });
+    if (init?.method === 'DELETE' && url === '/api/live/authorizations') return Response.json({ revoked: true });
+    if (url === '/api/broker-connections') return Response.json({ connections: options.connections ?? [] }, { status: options.connectionsError ? 503 : 200 });
     return Response.json({ personalAccount: options.personal !== false, consentVersionConfigured: options.version !== false,
-      liveTradingEnabled: false, authorizations: requests.map(provider => ({ provider, credential_source: 'system', status: 'pending' })) },
+      liveTradingEnabled: false, authorizations: [...(options.authorizations ?? []),
+        ...requests.map(provider => ({ provider, credential_source: 'system', status: 'pending' }))] },
     { status: options.authError ? 503 : 200 });
   });
   vi.stubGlobal('fetch', fetcher); container = document.createElement('div'); document.body.append(container);
@@ -43,22 +47,22 @@ describe('visible voluntary personal consent', () => {
     expect(personalSection().textContent).toContain('Coche le consentement');
     expect(button('Enregistrer mon consentement Kraken').disabled).toBe(true);
   });
-  it('records each provider only after explicit confirmation, with empty API fields and no secret submission', async () => {
+  it('records Kraken only after explicit confirmation and never offers a new MetaApi consent', async () => {
     const fetcher = await mountConsent();
-    for (const provider of ['Kraken', 'MetaApi']) {
-      await act(async () => consentBox().click());
-      expect(button(`Enregistrer mon consentement ${provider}`).disabled).toBe(false);
-      await act(async () => button(`Enregistrer mon consentement ${provider}`).click());
-      expect(consentBox().checked).toBe(false);
-      expect(button(`Enregistrer mon consentement ${provider}`).disabled).toBe(true);
-      expect(personalSection().textContent).toContain(`${provider} · pending`);
-    }
-    expect(writes(fetcher)).toHaveLength(2);
-    for (const [url, init] of writes(fetcher)) {
-      expect(url).toBe('/api/live/authorizations');
-      expect(Object.keys(JSON.parse(init!.body as string)).sort()).toEqual(['confirmation', 'connectionId', 'consent', 'credentialSource', 'provider']);
-      expect(JSON.parse(init!.body as string).credentialSource).toBe('system');
-    }
+    expect(button('Enregistrer mon consentement MetaApi')).toBeUndefined();
+    expect(container.textContent).not.toContain('MetaApi / MT4-MT5');
+    expect(container.textContent).toContain('Capital.com reste le courtier retenu');
+    await act(async () => consentBox().click());
+    expect(button('Enregistrer mon consentement Kraken').disabled).toBe(false);
+    await act(async () => button('Enregistrer mon consentement Kraken').click());
+    expect(consentBox().checked).toBe(false);
+    expect(button('Enregistrer mon consentement Kraken').disabled).toBe(true);
+    expect(personalSection().textContent).toContain('Kraken · pending');
+    expect(writes(fetcher)).toHaveLength(1);
+    const [url, init] = writes(fetcher)[0];
+    expect(url).toBe('/api/live/authorizations');
+    expect(JSON.parse(init!.body as string)).toEqual({ provider: 'kraken', credentialSource: 'system', connectionId: null,
+      consent: true, confirmation: 'J’autorise MIDAS à exécuter des ordres réels dans mes plafonds.' });
     expect(container.querySelector<HTMLInputElement>('input[type=password]')!.value).toBe('');
     expect(container.textContent).toContain('moteur désactivé');
   });
@@ -89,9 +93,35 @@ describe('visible voluntary personal consent', () => {
   it('a rejected POST never claims the consent was recorded and releases the busy state', async () => {
     await mountConsent({ postError: true });
     await act(async () => consentBox().click());
-    await act(async () => button('Enregistrer mon consentement MetaApi').click());
+    await act(async () => button('Enregistrer mon consentement Kraken').click());
     expect(personalSection().textContent).toContain('Demande non enregistrée');
     expect(container.textContent).not.toContain('Consentement enregistré.');
-    expect(button('Enregistrer mon consentement MetaApi').disabled).toBe(false);
+    expect(button('Enregistrer mon consentement Kraken').disabled).toBe(false);
+  });
+  it('shows an existing MetaApi consent as revocable and does not post a new one', async () => {
+    const fetcher = await mountConsent({ authorizations: [{ provider: 'metaapi', credential_source: 'system', status: 'pending' }] });
+    expect(button('Enregistrer mon consentement MetaApi')).toBeUndefined();
+    expect(personalSection().textContent).toContain('Révoquer le consentement MetaApi · pending');
+    await act(async () => button('Révoquer le consentement MetaApi').click());
+    const deletions = fetcher.mock.calls.filter(([, init]) => init?.method === 'DELETE');
+    expect(deletions).toHaveLength(1);
+    expect(deletions[0][0]).toBe('/api/live/authorizations');
+    expect(JSON.parse(deletions[0][1]?.body as string)).toEqual({ provider: 'metaapi' });
+    expect(writes(fetcher)).toHaveLength(0);
+  });
+  it('offers live authorization only for a verified Kraken connection', async () => {
+    const fetcher = await mountConsent({ personal: false, connections: [
+      { id: '44444444-4444-4444-8444-444444444444', provider: 'metaapi', environment: 'mainnet_readonly', platform: 'mt5',
+        label: 'Ancien MetaApi', validation_state: 'verified_live', permissions: ['read'], last_validated_at: '2026-12-01T00:00:00.000Z' },
+      { id: '55555555-5555-4555-8555-555555555555', provider: 'kraken', environment: 'mainnet_readonly', platform: null,
+        label: 'Kraken vérifié', validation_state: 'verified_live', permissions: ['read', 'trade'], last_validated_at: '2026-12-01T00:00:00.000Z' },
+    ] });
+    expect(container.textContent).toContain('Ancien MetaApi');
+    const liveButtons = [...container.querySelectorAll<HTMLButtonElement>('button')].filter(item => item.textContent?.includes('Demander l’autorisation live'));
+    expect(liveButtons).toHaveLength(1);
+    await act(async () => consentBox().click());
+    await act(async () => liveButtons[0].click());
+    expect(JSON.parse(writes(fetcher)[0][1]?.body as string).provider).toBe('kraken');
+    expect(JSON.parse(writes(fetcher)[0][1]?.body as string).connectionId).toBe('55555555-5555-4555-8555-555555555555');
   });
 });
