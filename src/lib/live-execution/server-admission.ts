@@ -7,7 +7,8 @@ import { KrakenExecutionAdapter, MetaApiExecutionAdapter } from './adapters';
 import { PostgresLiveExecutionLedger } from './postgres-ledger';
 import { createMetaApiTradeTransport } from './provider-transports';
 import type { LiveAdmission } from './service';
-import { isLiveProvider, type LiveProvider, type RiskContext } from './types';
+import { krakenQuoteCashOwnFunds, liveSiblingBooks } from './reference-capital-gate';
+import { isLiveProvider, type LiveProvider, type OwnFunds, type RiskContext } from './types';
 import { hasLiveEntitlement } from './entitlement';
 import { assertMetaApiOpeningProtection } from './metaapi-protection';
 import { assertVantageMetaApiTradingAccount } from '@/lib/brokers/metaapi/identity';
@@ -34,6 +35,14 @@ function signedFinite(value: unknown, name: string): number {
   return number;
 }
 
+/** Missing or unusable Kraken ticker time must not become "now". Age stays with assertLiveRisk. */
+function requireKrakenQuoteTime(timestamp: unknown): number {
+  if (typeof timestamp !== 'number' || !Number.isSafeInteger(timestamp) || timestamp < 0) {
+    throw new Error('MARKET_DATA_STALE');
+  }
+  return timestamp;
+}
+
 async function one<T>(promise: PromiseLike<{ data: unknown; error: unknown }>, name: string): Promise<T> {
   const { data, error } = await promise;
   if (error || !data) throw new Error(`${name}_UNAVAILABLE`);
@@ -43,6 +52,7 @@ async function one<T>(promise: PromiseLike<{ data: unknown; error: unknown }>, n
 export async function loadServerLiveAdmission(ownerId: string, request: IntentRequest,
   purpose: 'submit' | 'cancel' = 'submit'): Promise<LiveAdmission> {
   if (!isLiveProvider(request.provider)) throw new Error('UNSUPPORTED_LIVE_PROVIDER');
+  if (request.provider === 'metaapi') throw new Error('METAAPI_OPERATIONAL_PATH_RETIRED');
   const admissionStartedAt = Date.now();
   const root = createServiceClient();
   const midas = root.schema('midas');
@@ -50,7 +60,7 @@ export async function loadServerLiveAdmission(ownerId: string, request: IntentRe
   // that no other execution changed this account while those reads were in flight.
   const revision = await midas.rpc('live_execution_revision', { p_user_id: ownerId, p_provider: request.provider });
   if (revision.error || typeof revision.data !== 'string' || !/^\d+$/.test(revision.data)) throw new Error('RISK_SNAPSHOT_UNAVAILABLE');
-  const [authorization, riskSettings, killSwitch, subscriptions, legal, positions, dailyRisk] = await Promise.all([
+  const [authorization, riskSettings, killSwitch, subscriptions, legal, positions, dailyRisk, siblingPositions, siblingDaily, siblingIntents] = await Promise.all([
     one<AuthorizationRow>(midas.from('live_trading_authorizations').select(
       'broker_connection_id,credential_source,status,consent_version').eq('user_id', ownerId).eq('provider', request.provider).maybeSingle(), 'AUTHORIZATION'),
     one<Record<string, unknown>>(midas.from('user_risk_settings').select('*').eq('user_id', ownerId).eq('provider', request.provider).maybeSingle(), 'RISK_SETTINGS'),
@@ -61,8 +71,14 @@ export async function loadServerLiveAdmission(ownerId: string, request: IntentRe
     midas.from('live_positions').select('symbol,signed_quantity,average_entry,provider_position_id').eq('user_id', ownerId).eq('provider', request.provider),
     midas.from('live_daily_risk').select('realized_pnl,fees').eq('user_id', ownerId).eq('provider', request.provider)
       .eq('risk_day', new Date().toISOString().slice(0, 10)).maybeSingle(),
+    midas.from('live_positions').select('provider,signed_quantity').eq('user_id', ownerId),
+    midas.from('live_daily_risk').select('provider,realized_pnl,fees').eq('user_id', ownerId)
+      .eq('risk_day', new Date().toISOString().slice(0, 10)),
+    midas.from('live_execution_intents').select('provider,intent').eq('user_id', ownerId).in('state', ['prepared', 'submitted', 'unknown']),
   ]);
-  for (const result of [subscriptions, legal, positions, dailyRisk]) if (result.error) throw new Error('ADMISSION_DATABASE_UNAVAILABLE');
+  for (const result of [subscriptions, legal, positions, dailyRisk, siblingPositions, siblingDaily, siblingIntents]) {
+    if (result.error) throw new Error('ADMISSION_DATABASE_UNAVAILABLE');
+  }
   const subscriptionActive = Array.isArray(subscriptions.data) && subscriptions.data.length === 1;
   const legalTypes = new Set((legal.data ?? []).map(row => String((row as { doc_type: unknown }).doc_type)));
   const legalAccepted = ['cgu', 'cgv', 'confidentialite'].every(type => legalTypes.has(type));
@@ -87,6 +103,7 @@ export async function loadServerLiveAdmission(ownerId: string, request: IntentRe
   let currentExposure = 0;
   const daily = dailyRisk.data as { realized_pnl?: unknown; fees?: unknown } | null;
   const dailyLoss = Math.max(0, -(signedFinite(daily?.realized_pnl ?? 0, 'DAILY_PNL') - finite(daily?.fees ?? 0, 'DAILY_FEES')));
+  const siblingBooks = liveSiblingBooks(request.provider, siblingPositions.data, siblingDaily.data, siblingIntents.data);
 
   let connection: ConnectionRow | null = null;
   let identifier: string;
@@ -106,12 +123,13 @@ export async function loadServerLiveAdmission(ownerId: string, request: IntentRe
     secret = decrypt(connection.secret_encrypted, connection.secret_iv);
   }
 
-  const now = Date.now();
   let adapter: LiveAdmission['adapter']; let close: (() => Promise<void>) | undefined;
   let tradingPermission: RiskContext['tradingPermission'] = 'unknown'; let withdrawalsEnabled = true;
   let quantityMultiplier = 1;
   let referencePrice = Number.POSITIVE_INFINITY;
   let marketObservedAt = 0; let observedSpreadBps = Number.POSITIVE_INFINITY; let estimatedSlippageBps = Number.POSITIVE_INFINITY;
+  let ownFunds: OwnFunds | undefined;
+  let ownFundsFault: string | undefined = 'REFERENCE_CAPITAL_UNAVAILABLE';
   if (request.provider === 'kraken') {
     const exchange = createExchangeClient('kraken', { apiKey: identifier, secret, testnet: false }) as Exchange & { privatePostGetApiKeyInfo(): Promise<unknown> };
     const [keyInfoRaw, ticker, book] = await Promise.all([exchange.privatePostGetApiKeyInfo(), exchange.fetchTicker(request.symbol), exchange.fetchOrderBook(request.symbol, 10)]);
@@ -124,7 +142,7 @@ export async function loadServerLiveAdmission(ownerId: string, request: IntentRe
     if (keyInfo.result.ip_allowlist.length === 0) throw new Error('KRAKEN_IP_ALLOWLIST_REQUIRED');
     const bid = finite(ticker.bid, 'KRAKEN_BID'), ask = finite(ticker.ask, 'KRAKEN_ASK');
     const middle = (bid + ask) / 2; observedSpreadBps = middle > 0 ? ((ask - bid) / middle) * 10_000 : Number.POSITIVE_INFINITY;
-    marketObservedAt = ticker.timestamp ?? now;
+    marketObservedAt = requireKrakenQuoteTime(ticker.timestamp);
     let remaining = request.quantity, quote = 0;
     for (const level of request.side === 'buy' ? (book.asks ?? []) : (book.bids ?? [])) {
       const price = finite(level[0], 'KRAKEN_BOOK_PRICE'), amount = finite(level[1], 'KRAKEN_BOOK_AMOUNT');
@@ -132,6 +150,20 @@ export async function loadServerLiveAdmission(ownerId: string, request: IntentRe
     }
     estimatedSlippageBps = remaining > 0 ? Number.POSITIVE_INFINITY : Math.abs((quote / request.quantity - request.expectedPrice) / request.expectedPrice) * 10_000;
     referencePrice = Math.max(ask, quote / request.quantity);
+    // After the ticker clock. Balance is own-funds proof only. An outage must not trap a reducing close.
+    // Quote cash only. Other assets and a missing credit field stay unproven.
+    let krakenCapital: ReturnType<typeof krakenQuoteCashOwnFunds>;
+    try {
+      const balance = await exchange.fetchBalance();
+      krakenCapital = krakenQuoteCashOwnFunds({
+        symbol: request.symbol, total: balance.total,
+        credit: (balance as { credit?: unknown }).credit, observedAt: balance.timestamp,
+      });
+    } catch {
+      krakenCapital = { fault: 'REFERENCE_CAPITAL_UNAVAILABLE' };
+    }
+    if ('ownFunds' in krakenCapital) { ownFunds = krakenCapital.ownFunds; ownFundsFault = undefined; }
+    else ownFundsFault = krakenCapital.fault;
     const exposures = await Promise.all(positionRows.map(async row => {
       const value = row as Record<string, unknown>;
       const positionTicker = await exchange.fetchTicker(String(value.symbol));
@@ -209,6 +241,7 @@ export async function loadServerLiveAdmission(ownerId: string, request: IntentRe
       killSwitchObservedAt: admissionStartedAt, tradingPermission, userEmergencyStop: riskSettings.emergency_stop !== false,
       withdrawalsEnabled, credentialProvider: request.provider, quantityMultiplier, currentExposure, dailyLoss,
       positionSignedQuantity, providerPositionId,
-      openPositions: positionRows.length, observedSpreadBps, estimatedSlippageBps, limits },
+      openPositions: positionRows.length, observedSpreadBps, estimatedSlippageBps, limits,
+      ...(ownFunds ? { ownFunds } : {}), ...(ownFundsFault ? { ownFundsFault } : {}), siblingBooks },
     ledger: new PostgresLiveExecutionLedger(midas, authorization.broker_connection_id, revision.data), adapter, close };
 }

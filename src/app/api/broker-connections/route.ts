@@ -40,6 +40,7 @@ export async function POST(request: Request) {
   const body = await request.json().catch(() => null);
   const provider = body && typeof body === 'object' && 'provider' in body &&
     (body.provider === 'kraken' || body.provider === 'metaapi') ? body.provider : null;
+  if (provider === 'metaapi') return reply({ error: 'MetaApi retiré du parcours opérationnel.', code: 'METAAPI_OPERATIONAL_PATH_RETIRED', state: 'unknown' }, 410);
   try {
     const requestLive = body && typeof body === 'object' && 'requestLive' in body && body.requestLive === true;
     const validationBody = body && typeof body === 'object' ? { ...body } as Record<string, unknown> : body;

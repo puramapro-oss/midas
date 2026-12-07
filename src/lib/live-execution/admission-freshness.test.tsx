@@ -2,6 +2,7 @@ import { afterEach, expect, it, vi } from 'vitest';
 const mocks = vi.hoisted(() => ({ root: vi.fn(), exchange: vi.fn() }));
 vi.mock('@/lib/supabase/server', () => ({ createServiceClient: mocks.root }));
 vi.mock('@/lib/exchange/ccxt-client', () => ({ createExchangeClient: mocks.exchange }));
+import { provenCashOwnFunds } from './reference-capital-gate';
 import { loadServerLiveAdmission } from './server-admission';
 import { assertLiveRisk } from './risk';
 
@@ -32,7 +33,8 @@ it('uses the actual observation window, including provider latency, for emergenc
   expect(admission.risk.killSwitchObservedAt).toBe(100_000); expect(admission.risk.now).toBe(102_000);
   const intent = { ...request, idempotencyKey: 'fixture-key', ownerId: 'owner', credentialOwnerId: 'owner',
     type: 'market' as const, stopLoss: 95, takeProfit: 105 };
-  expect(() => assertLiveRisk(intent, admission.risk)).not.toThrow();
+  expect(() => assertLiveRisk(intent, { ...admission.risk,
+    ownFunds: provenCashOwnFunds(admission.risk.now, '10000000', '0'), ownFundsFault: undefined, siblingBooks: [] })).not.toThrow();
   await admission.close?.();
   vi.setSystemTime(100_000); delay = 7000;
   const slow = await loadServerLiveAdmission('owner', request);

@@ -18,6 +18,7 @@ function required(value: string | undefined): string {
 export async function loadReadOnlyReconciliation(ownerId: string, provider: LiveProvider,
   connectionId: string | null, environment: Readonly<Record<string, string | undefined>>): Promise<OrderObserver> {
   if (!isLiveProvider(provider)) throw new Error('UNSUPPORTED_LIVE_PROVIDER');
+  if (provider === 'metaapi') throw new Error('METAAPI_OPERATIONAL_PATH_RETIRED');
   let identifier: string, secret: string, region: string | undefined;
   if (connectionId === null) {
     if (!ownerId || ownerId !== environment.MIDAS_PERSONAL_OWNER_ID) throw new Error('SYSTEM_OWNER_MISMATCH');

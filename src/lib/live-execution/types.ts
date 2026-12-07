@@ -3,6 +3,47 @@ export type LiveProvider = 'kraken' | 'metaapi';
 export function isLiveProvider(value: unknown): value is LiveProvider {
   return value === 'kraken' || value === 'metaapi';
 }
+
+/** Rational FX from `base` minor units into `quote` minor units. Strings stay JSON-safe. */
+export interface FxProof {
+  base: string;
+  quote: string;
+  numerator: string;
+  denominator: string;
+  observedAt: number;
+}
+
+/** One account's own funds. Equity minus credit. Missing credit is not zero. */
+export interface OwnFunds {
+  currency: string;
+  sourceCurrency: string;
+  scale: number;
+  equityMinor: string;
+  creditMinor: string;
+  observedAt: number;
+  /** Null only when sourceCurrency is already `currency`. */
+  fx: FxProof | null;
+  /** Currency of prices, stop distance and the snapshot daily loss. */
+  priceCurrency: string;
+  /** Null only when priceCurrency is already `currency`. */
+  priceFx: FxProof | null;
+}
+
+/**
+ * Another account of the same owner. Capital is present only when that account
+ * proved equity and explicit credit. A balance without credit stays absent.
+ */
+export interface SiblingAccountBook {
+  provider: LiveProvider;
+  accountId: string;
+  ownFunds?: OwnFunds;
+  ownFundsFault?: string;
+  /** Minor units of this account's currency. Null means the loss unit is unproven. */
+  dailyLossMinor: string | null;
+  /** Minor units. Null means a position exists and has no proven value. */
+  exposureMinor: string | null;
+  hasPosition: boolean;
+}
 export type ExecutionState = 'prepared' | 'submitted' | 'unknown' | 'confirmed' | 'rejected' | 'canceled';
 
 /** Server-resolved identity. Never accepted from a browser request. */
@@ -57,6 +98,15 @@ export interface RiskContext {
   estimatedSlippageBps: number;
   limits: { maxOrderNotional: number; maxExposure: number; maxDailyLoss: number; maxOpenPositions: number; maxLeverage: number;
     maxDataAgeMs: number; maxSpreadBps: number; maxSlippageBps: number };
+  /** Server proof. Absent or faulted proofs refuse an opening and do not block a reducing close. */
+  ownFunds?: OwnFunds;
+  /** Capital could not be proven. Openings throw this stable code. */
+  ownFundsFault?: string;
+  /**
+   * Other accounts observed for this owner. An empty array means the server
+   * proved there is no other account. Absent means the book was not loaded.
+   */
+  siblingBooks?: SiblingAccountBook[];
 }
 
 export interface ProviderReceipt {

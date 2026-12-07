@@ -5,6 +5,8 @@ import { BrokerValidationError } from '../brokers/errors.ts';
 export interface MtAccountRead {
   balance: number;
   equity: number;
+  /** Broker credit. Required and explicit: a missing value is not own funds of zero. */
+  credit: number;
   currency: string;
   margin: number;
   freeMargin: number;
@@ -41,8 +43,9 @@ export interface MtDealRead {
 export function assertMtAccount(value: unknown): asserts value is MtAccountRead {
   if (!value || typeof value !== 'object') throw new BrokerValidationError('Invalid account response');
   const row = value as Record<string, unknown>;
-  if (!['balance', 'equity', 'margin', 'freeMargin'].every(key => typeof row[key] === 'number' && Number.isFinite(row[key])) ||
-      (row.margin as number) < 0 || typeof row.currency !== 'string' || !/^[A-Z0-9]{2,12}$/.test(row.currency)) {
+  if (!['balance', 'equity', 'margin', 'freeMargin', 'credit'].every(key => typeof row[key] === 'number' && Number.isFinite(row[key])) ||
+      (row.margin as number) < 0 || (row.credit as number) < 0 || (row.equity as number) < (row.credit as number) ||
+      typeof row.currency !== 'string' || !/^[A-Z0-9]{2,12}$/.test(row.currency)) {
     throw new BrokerValidationError('Invalid account amounts or currency');
   }
   if ((row.server !== undefined && typeof row.server !== 'string') ||

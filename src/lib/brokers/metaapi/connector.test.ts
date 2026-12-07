@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { MetaApiConnector } from './connector.ts';
 import { FundedNextConnector } from '../fundednext/connector.ts';
 
-const account = { balance: 1000, equity: 1100, margin: 200, freeMargin: 900, currency: 'EUR' };
+const account = { balance: 1000, equity: 1100, credit: 0, margin: 200, freeMargin: 900, currency: 'EUR' };
 const credentials = { token: 'synthetic-token-00000000', accountId: 'synthetic-account' };
 const funded = { login: '10001', password: 'synthetic-password', server: 'Synthetic-Demo', programPhase: 'evaluation' };
 

@@ -31,7 +31,7 @@ test('identité Vantage MetaApi exacte et connectée seulement', () => {
 });
 
 test('droits réels confirmés uniquement par le compte Vantage MT4 attendu', () => {
-  const account = { balance: 1000, equity: 1000, margin: 0, freeMargin: 1000, currency: 'USD',
+  const account = { balance: 1000, equity: 1000, credit: 0, margin: 0, freeMargin: 1000, currency: 'USD',
     server: 'VantageMarkets-Live 6', platform: 'mt4' as const, type: 'ACCOUNT_TRADE_MODE_REAL',
     tradeAllowed: true, investorMode: false };
   assert.doesNotThrow(() => assertVantageMetaApiTradingAccount(account));
