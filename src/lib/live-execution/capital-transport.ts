@@ -95,7 +95,7 @@ function entryBody(order: Entry, referencePrice: number) {
     ...protectionBody(order.protection, referencePrice) };
 }
 
-export function capitalOrderRequest(operation: CapitalOperation, now: number): CapitalRequest {
+export function capitalOrderRequest(operation: CapitalOperation, now: number | null): CapitalRequest {
   return buildCapitalOrderRequest(operation, now === null ? Number.NaN : now);
 }
 
