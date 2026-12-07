@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { KrakenExecutionAdapter, MetaApiExecutionAdapter } from './adapters';
 import { executeLiveIntent } from './engine';
+import { provenCashOwnFunds } from './reference-capital-cash';
 import { resolveProviderRiskLimits } from './risk-config';
 import type { LiveExecutionIntent, LiveExecutionLedger, LiveExecutionRecord, RiskContext } from './types';
 
@@ -12,7 +13,8 @@ const risk: RiskContext = { now: 10_000, marketObservedAt: 9_900, referencePrice
   positionSignedQuantity: 0, currentExposure: 0,
   dailyLoss: 0, openPositions: 0, observedSpreadBps: 4, estimatedSlippageBps: 5,
   limits: { maxOrderNotional: 1_000, maxExposure: 2_000, maxDailyLoss: 200, maxOpenPositions: 3, maxLeverage: 1,
-    maxDataAgeMs: 1_000, maxSpreadBps: 10, maxSlippageBps: 10 } };
+    maxDataAgeMs: 1_000, maxSpreadBps: 10, maxSlippageBps: 10 },
+  ownFunds: provenCashOwnFunds(10_000, '100000000', '0'), siblingBooks: [] };
 const allowed = { LIVE_TRADING_ENABLED: 'true', MIDAS_D2_DECISION: 'LIVE_APPROVED', NIYAMA_LIVE_EXECUTION: 'APPROVED',
   LIVE_TRADING_APPROVAL_REF: 'approval:test:0001', MIDAS_KRAKEN_RISK_MAX_ORDER_NOTIONAL: '1000',
   MIDAS_KRAKEN_RISK_MAX_EXPOSURE: '2000', MIDAS_KRAKEN_RISK_MAX_DAILY_LOSS: '200',

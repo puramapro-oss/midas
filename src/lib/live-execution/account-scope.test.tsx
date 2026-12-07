@@ -4,6 +4,7 @@ import { PostgresAccountDemoLedger } from './account-scope-postgres';
 import { accountBrokerIntent, accountLedgerKey } from './account-scope';
 import { createIsolatedMetaApiDemoAdapter, type DemoAccountAuthorization, type AccountDemoAdapter } from './account-demo';
 import { executeAccountDemoIntent, executeLiveIntent } from './engine';
+import { provenCashOwnFunds } from './reference-capital-cash';
 import type { ExecutionAccountScope, LiveExecutionAdapter, LiveExecutionIntent, LiveExecutionLedger, LiveExecutionRecord, RiskContext } from './types';
 
 const scope: ExecutionAccountScope = { ownerId: 'owner-a', provider: 'metaapi', accountId: 'mt5-demo', environment: 'demo' };
@@ -16,7 +17,8 @@ const limits = { maxOrderNotional: 100, maxExposure: 200, maxDailyLoss: 10, maxO
 const risk: RiskContext = { accountScope: scope, now: 10000, marketObservedAt: 9999, referencePrice: 100, killSwitchObservedAt: 9999,
   killSwitch: 'clear', userEmergencyStop: false, tradingPermission: 'enabled', withdrawalsEnabled: false,
   credentialProvider: 'metaapi', quantityMultiplier: 1, positionSignedQuantity: 0, currentExposure: 0,
-  dailyLoss: 0, openPositions: 0, observedSpreadBps: 1, estimatedSlippageBps: 1, limits };
+  dailyLoss: 0, openPositions: 0, observedSpreadBps: 1, estimatedSlippageBps: 1, limits,
+  ownFunds: provenCashOwnFunds(10000, '100000000', '0'), siblingBooks: [] };
 const authorization: DemoAccountAuthorization = { accountScope: scope, reference: 'demo-ack-01', issuedAt: 9000,
   expiresAt: 20000, maxOpeningOrders: 1, maxVolume: 0.01 };
 const environment = { LIVE_TRADING_ENABLED: 'false', MIDAS_D2_DECISION: 'A', NIYAMA_LIVE_EXECUTION: 'DENIED' };
@@ -214,11 +216,15 @@ describe('raw demo risk before numeric coercion', () => {
       expect(f.query.mock.calls.some(([sql]) => /^(INSERT|UPDATE|DELETE) /u.test(sql))).toBe(false);
       expect(f.adapter.modifyProtection).not.toHaveBeenCalled(); expect(f.release).toHaveBeenCalledOnce();
     });
-  it.each(['prepare', 'prepared', 'modify', 'modifyPrepare'] as const)('keeps a fully qualified synthetic %s path usable', async mode => {
+  it.each(['prepare', 'prepared', 'modify', 'modifyPrepare'] as const)('applies the current capital contract to a synthetic %s path', async mode => {
     const f = sqlFixture(limits, mode);
-    if (mode === 'prepare') await expect(f.ledger.prepare(accountLedgerKey(intent), intent)).resolves.toMatchObject({ inserted: true });
+    // The demo journal still has no own-funds columns. An opening stays refused.
+    // Protection changes do not pass through that opening cap.
+    if (mode === 'prepare') await expect(f.ledger.prepare(accountLedgerKey(intent), intent)).rejects.toThrow('REFERENCE_CAPITAL_UNAVAILABLE');
     else if (mode === 'modifyPrepare') await expect(f.ledger.modifyProtection(f.order, f.adapter)).resolves.toMatchObject({ state: 'confirmed' });
+    else if (mode === 'prepared') expect(await f.ledger.mutationGuard(f.order)).toMatchObject({ authorizationValid: false });
     else expect(await f.ledger.mutationGuard(f.order)).toMatchObject({ authorizationValid: true });
+    expect(f.query.mock.calls.some(([sql]) => /^INSERT /u.test(sql))).toBe(mode === 'modifyPrepare');
     expect(f.release).toHaveBeenCalledTimes(mode === 'modifyPrepare' ? 2 : 1);
   });
   it.each((['prepare', 'modifyPrepare'] as const).flatMap(mode => (['prepared', 'unknown'] as const).map(replay => ({ mode, replay }))))

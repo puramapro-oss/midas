@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Pool } from 'pg';
 import type { ExecutionAccountScope, LiveExecutionIntent, RiskContext } from './types';
 import { createAccountDemoRuntime, createMetaApiAccountDemoRuntime } from './account-demo-runtime';
+import { provenCashOwnFunds } from './reference-capital-cash';
 
 // Composition tests: database/transport are doubles. The actual risk kernel is
 // retained; native durability and adapter HTTP contracts have separate tests.
@@ -30,7 +31,8 @@ const market = { marketObservedAt: 9999, referencePrice: 100, tradingPermission:
   quantityMultiplier: 1, observedSpreadBps: 1, estimatedSlippageBps: 1 };
 const risk: RiskContext = { ...market, accountScope: scope, now: 10000, killSwitchObservedAt: 10000,
   killSwitch: 'clear', userEmergencyStop: false, credentialProvider: 'metaapi', positionSignedQuantity: 0,
-  currentExposure: 0, dailyLoss: 0, openPositions: 0, limits };
+  currentExposure: 0, dailyLoss: 0, openPositions: 0, limits,
+  ownFunds: provenCashOwnFunds(10000, '100000000', '0'), siblingBooks: [] };
 const environment = { LIVE_TRADING_ENABLED: 'false', MIDAS_D2_DECISION: 'A', NIYAMA_LIVE_EXECUTION: 'DENIED' };
 function setup() {
   const options = { pool: {} as Pool, scope: { ...scope }, environment: { ...environment }, now: () => 10000,
