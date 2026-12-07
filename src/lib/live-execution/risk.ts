@@ -30,8 +30,10 @@ export function assertLiveRisk(intent: LiveExecutionIntent, risk: RiskContext): 
   }
   if (intent.ownerId !== intent.credentialOwnerId) throw new Error('CREDENTIAL_OWNER_MISMATCH');
   if (intent.provider !== risk.credentialProvider) throw new Error('CREDENTIAL_PROVIDER_MISMATCH');
-  if (risk.killSwitch !== 'clear') throw new Error('KILL_SWITCH_NOT_CLEAR');
-  if (risk.userEmergencyStop) throw new Error('USER_EMERGENCY_STOP_ACTIVE');
+  // Openings stay fail-closed. A close may continue only when later checks prove it reduces.
+  if (intent.operation !== 'close' && risk.killSwitch !== 'clear') throw new Error('KILL_SWITCH_NOT_CLEAR');
+  if (intent.operation !== 'close' && risk.userEmergencyStop) throw new Error('USER_EMERGENCY_STOP_ACTIVE');
+  if (intent.operation === 'close' && risk.killSwitch === 'unavailable') throw new Error('KILL_SWITCH_NOT_CLEAR');
   if (risk.now - risk.killSwitchObservedAt > risk.limits.maxDataAgeMs) throw new Error('KILL_SWITCH_STALE');
   if (risk.tradingPermission !== 'enabled') throw new Error('TRADING_PERMISSION_NOT_CONFIRMED');
   if (risk.withdrawalsEnabled) throw new Error('WITHDRAWAL_PERMISSION_FORBIDDEN');
@@ -56,21 +58,22 @@ export function assertLiveRisk(intent: LiveExecutionIntent, risk: RiskContext): 
       !(intent.takeProfit < intent.expectedPrice && intent.stopLoss > intent.expectedPrice)) {
     throw new Error('INVALID_PROTECTION_LEVELS');
   }
-  if (intent.operation === 'close' && intent.provider === 'metaapi' &&
-      (!intent.providerPositionId || !/^[A-Za-z0-9._:-]{1,128}$/.test(intent.providerPositionId))) {
-    throw new Error('POSITION_ID_REQUIRED');
-  }
   if (intent.operation === 'close') {
-    if (risk.positionSignedQuantity === 0) throw new Error('POSITION_NOT_FOUND');
-    const reducingSide = risk.positionSignedQuantity > 0 ? 'sell' : 'buy';
-    if (intent.side !== reducingSide) throw new Error('CLOSE_SIDE_NOT_REDUCING');
-    const positionQuantity = Math.abs(risk.positionSignedQuantity);
-    if (intent.quantity > positionQuantity) throw new Error('CLOSE_QUANTITY_EXCEEDS_POSITION');
-    if (intent.provider === 'metaapi' && risk.providerPositionId !== intent.providerPositionId) {
-      throw new Error('POSITION_ID_MISMATCH');
+    let refusal: string | null = null;
+    if (intent.provider === 'metaapi' &&
+        (!intent.providerPositionId || !/^[A-Za-z0-9._:-]{1,128}$/.test(intent.providerPositionId))) {
+      refusal = 'POSITION_ID_REQUIRED';
+    } else if (risk.positionSignedQuantity === 0) refusal = 'POSITION_NOT_FOUND';
+    else if (intent.side !== (risk.positionSignedQuantity > 0 ? 'sell' : 'buy')) refusal = 'CLOSE_SIDE_NOT_REDUCING';
+    else if (intent.quantity > Math.abs(risk.positionSignedQuantity)) refusal = 'CLOSE_QUANTITY_EXCEEDS_POSITION';
+    else if (intent.provider === 'metaapi' && risk.providerPositionId !== intent.providerPositionId) refusal = 'POSITION_ID_MISMATCH';
+    else if (intent.closeMode === 'full' && intent.quantity !== Math.abs(risk.positionSignedQuantity)) refusal = 'FULL_CLOSE_QUANTITY_MISMATCH';
+    else if (intent.closeMode === 'partial' && intent.quantity >= Math.abs(risk.positionSignedQuantity)) refusal = 'PARTIAL_CLOSE_QUANTITY_INVALID';
+    if (refusal) {
+      if (risk.killSwitch !== 'clear') throw new Error('KILL_SWITCH_NOT_CLEAR');
+      if (risk.userEmergencyStop) throw new Error('USER_EMERGENCY_STOP_ACTIVE');
+      throw new Error(refusal);
     }
-    if (intent.closeMode === 'full' && intent.quantity !== positionQuantity) throw new Error('FULL_CLOSE_QUANTITY_MISMATCH');
-    if (intent.closeMode === 'partial' && intent.quantity >= positionQuantity) throw new Error('PARTIAL_CLOSE_QUANTITY_INVALID');
     return;
   }
   // The current durable journal has one position per owner/provider/symbol.

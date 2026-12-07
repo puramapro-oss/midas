@@ -15,6 +15,15 @@ La carte des fichiers est `CONSUMERS` dans `deploy/ovh/rotation-quatre-cles.mjs`
 3. Marquer la copie comme `scheduled` ou `compromise` avant d'écrire la nouvelle configuration.
 4. Prévenir que les builds mobiles déjà publiés gardent l'ancien `EXPO_PUBLIC_SUPABASE_ANON_KEY` jusqu'à une nouvelle livraison. Cette livraison est une validation séparée.
 
+## Compatibilité des applications mobiles
+
+`planMobileCompatibleRotation` prépare la fenêtre. Elle ne lance pas `rotateAll` et n'ajoute pas de second secret.
+
+- Tant que `publishedBuildsRetired` n'est pas confirmé, `JWT_SECRET`, `ANON_KEY` et `SERVICE_ROLE_KEY` restent `HOLD`. `POSTGRES_PASSWORD` peut être planifié seul, côté serveur (`ROTATE_SERVER_ONLY`). Le client `mobile/lib/supabase.ts` a un seul `createClient`, lit `EXPO_PUBLIC_SUPABASE_ANON_KEY`, et `autoRefreshToken: true` ne traverse pas un changement de `JWT_SECRET`.
+- Un lot JWT ne devient `READY` que lorsque les builds publiés sont retirés et que le retour arrière prévu restaure les quatre valeurs ensemble (`rollbackSet: all-four`). `launch` reste false. L'exécution reste la procédure `scheduled` ci-dessus.
+- `compromise` reste `COMPROMISED_SECRET_ROLLBACK_FORBIDDEN`.
+- ONE et IAO restent dans la même fenêtre anonyme. Cette préparation ne charge pas l'image en service `sha256:3adab62a5384b0416c4fa8cbfd1ffafd45925bfb2665f56e22d5077ed6aea085`.
+
 ## Basculement
 
 1. Changer le mot de passe des rôles qui consomment `POSTGRES_PASSWORD` dans `deploy/ovh/supabase.production.yaml`, pendant qu'une session d'administration déjà ouverte reste disponible pour le retour arrière planifié.

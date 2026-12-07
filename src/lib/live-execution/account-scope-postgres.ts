@@ -119,8 +119,10 @@ export class PostgresAccountDemoLedger implements LiveExecutionLedger {
       const reason = demoAccountRejection({ ...snapshot, intent, environment: this.environment });
       if (reason) throw new Error(reason);
       const risk = { ...snapshot.risk, limits: clampRiskLimits(snapshot.risk, snapshot.ceilings) };
-      // Global/account stops take precedence even on idempotent retries.
-      if (risk.killSwitch !== 'clear' || risk.userEmergencyStop) throw new Error('ACCOUNT_OR_GLOBAL_STOP_ACTIVE');
+      // Openings and amendments stay stopped. A close reaches assertLiveRisk, which admits only a proven reduction.
+      if (intent.operation !== 'close' && (risk.killSwitch !== 'clear' || risk.userEmergencyStop)) {
+        throw new Error('ACCOUNT_OR_GLOBAL_STOP_ACTIVE');
+      }
       const previous = (await client.query<Journal>(`SELECT * FROM midas.demo_execution_intents
         WHERE owner_id=$1 AND provider=$2 AND account_id=$3 AND durable_key=$4`, [...ids, key])).rows[0];
       if (previous) {

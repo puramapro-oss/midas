@@ -1,11 +1,11 @@
-/** Unwired inert candidate. Reuses capital-contract.ts from existing ops qualification.
- * Source SHA256: 24078ed757fb8f7df5ad920a29a8c7eef10d4497e73ac2c37db935d750ea2fe8
- * Qualification adapter for synthetic responses and a ledger test port.
- * The observation from the ledger is never a financial transmission permit. */
+/** Unwired inert candidate. Source SHA256: 24078ed757fb8f7df5ad920a29a8c7eef10d4497e73ac2c37db935d750ea2fe8.
+ * Synthetic responses and a ledger test port. Ledger observation is not a transmission permit. */
 import { createHash } from 'node:crypto';
 import { qualifyCapitalInertAdmission, type CapitalQualificationInput } from './capital-admission';
 import { capitalOpeningFingerprint, CapitalOpeningLedgerCandidate, type CapitalOpeningRequest,
   type OpeningConsumptionRequest } from './capital-opening-ledger';
+import { isCapitalLifecycleKind, previewCapitalLifecycle, reconcileCapitalLifecycle,
+  submitCapitalLifecycle, type CapitalLifecycleInput } from './capital-lifecycle';
 
 type Direction = 'BUY' | 'SELL';
 type Protection = { by: 'level' | 'distance' | 'amount'; value: number };
@@ -95,7 +95,7 @@ function entryBody(order: Entry, referencePrice: number) {
     ...protectionBody(order.protection, referencePrice) };
 }
 
-export function capitalOrderRequest(operation: CapitalOperation, now: number): CapitalRequest {
+export function capitalOrderRequest(operation: CapitalOperation, now: number | null): CapitalRequest {
   return buildCapitalOrderRequest(operation, now === null ? Number.NaN : now);
 }
 
@@ -236,12 +236,15 @@ export function createCapitalInertTransport(observer: (plan: Readonly<{
   const { ledger, respond } = execution ?? {};
   return Object.freeze({
 
-    async submit(operation: CapitalOperation, input: CapitalInertOpening): Promise<CapitalInertSubmission> {
+    async submit(operation: CapitalOperation, input: CapitalInertOpening | CapitalLifecycleInput): Promise<CapitalInertSubmission | Awaited<ReturnType<typeof submitCapitalLifecycle>>> {
+      if (isCapitalLifecycleKind(operation.kind)) {
+        if (!respond) throw new Error('CAPITAL_INERT_EXECUTION_REQUIRED');
+        return submitCapitalLifecycle(operation, input, respond, buildCapitalOrderRequest, capitalRequestFingerprint);
+      }
       if (!ledger || !respond) throw new Error('CAPITAL_INERT_EXECUTION_REQUIRED');
-      const { reservation, request, goodTillDate } = boundOpening(operation, input, Date.now());
+      const { reservation, request, goodTillDate } = boundOpening(operation, input as CapitalInertOpening, Date.now());
       try {
         const observation = await ledger.consumeCapitalOpening(reservation);
-        // Readback can recover a reference for confirmation, never a dispatch winner.
         if (!observation.qualificationOnly || observation.transportAllowed || observation.financialAuthority ||
             !observation.candidateWinner || !observation.dispatchFence) return unknownSubmission();
         if (typeof goodTillDate === 'string' && Date.parse(goodTillDate + 'Z') <= Date.now()) {
@@ -254,17 +257,17 @@ export function createCapitalInertTransport(observer: (plan: Readonly<{
         await ledger.bindCapitalBrokerReference(reservation, observation.dispatchFence, acknowledgement.reference);
         return Object.freeze({ ...acknowledgement, financialAuthority: false });
       } catch {
-        // The broker response or acknowledgement commit might have been lost. The
-        // consumed reservation is held. Look up only a durably bound reference.
         return unknownSubmission();
       }
     },
-    async reconcile(operation: CapitalOperation, input: CapitalInertOpening): Promise<ReturnType<typeof capitalConfirmation>> {
+    async reconcile(operation: CapitalOperation, input: CapitalInertOpening | CapitalLifecycleInput): Promise<ReturnType<typeof capitalConfirmation> | Awaited<ReturnType<typeof reconcileCapitalLifecycle>>> {
+      if (isCapitalLifecycleKind(operation.kind)) {
+        if (!respond) return { state: 'unknown' };
+        return reconcileCapitalLifecycle(operation, input, respond, buildCapitalOrderRequest, capitalRequestFingerprint);
+      }
       if (!ledger || !respond) return { state: 'unknown' };
       try {
-        // Recreate the original request fingerprint even if the working order
-        // has since expired. This path can only read and confirm.
-        const { reservation, epic, direction, size } = boundOpening(operation, input, null);
+        const { reservation, epic, direction, size } = boundOpening(operation, input as CapitalInertOpening, null);
         const reference = await ledger.readCapitalBrokerReference(reservation);
         if (!reference) return { state: 'unknown' };
         const reply = await respond(freezeRequest(capitalConfirmationRequest(reference)));
@@ -273,18 +276,20 @@ export function createCapitalInertTransport(observer: (plan: Readonly<{
         return { state: 'unknown' };
       }
     },
-    preview(operation: CapitalOperation, input: CapitalQualificationInput) {
-      const admission = qualifyCapitalInertAdmission(input);
-      // This qualification contract only covers entries. Amend/close/cancel need
-      // authoritative position/deal snapshots and T01's distinct durable operation contract.
+    preview(operation: CapitalOperation, input: CapitalQualificationInput | CapitalLifecycleInput) {
+      if (isCapitalLifecycleKind(operation.kind)) {
+        return previewCapitalLifecycle(operation, input, observer, buildCapitalOrderRequest, capitalRequestFingerprint);
+      }
+      const opening = input as CapitalQualificationInput;
+      const admission = qualifyCapitalInertAdmission(opening);
       if (operation.kind !== 'openPosition' && operation.kind !== 'placeWorkingOrder') {
         throw new Error('CAPITAL_OPERATION_ADMISSION_UNAVAILABLE');
       }
-      if (operation.kind !== input.operation || operation.epic !== admission.epic || operation.size !== admission.size) {
+      if (operation.kind !== opening.operation || operation.epic !== admission.epic || operation.size !== admission.size) {
         throw new Error('CAPITAL_INTENT_MISMATCH');
       }
-      const request = capitalOrderRequest(operation, input.now);
-      if (capitalRequestFingerprint(request) !== input.requestFingerprint) throw new Error('CAPITAL_REQUEST_FINGERPRINT_MISMATCH');
+      const request = capitalOrderRequest(operation, opening.now);
+      if (capitalRequestFingerprint(request) !== opening.requestFingerprint) throw new Error('CAPITAL_REQUEST_FINGERPRINT_MISMATCH');
       const frozen = Object.freeze({ ...request, ...(request.body ? { body: Object.freeze({ ...request.body }) } : {}) });
       const plan = Object.freeze({ state: 'inert' as const, request: frozen, financialAuthority: false as const });
       observer(plan);

@@ -113,6 +113,28 @@ export function rotateAll(vault, nextValues, options = {}) {
   return Object.freeze({ rotated: [...ROTATION_KEYS], sessionsRevoked: true, reason });
 }
 
+/** Plan only. Does not rotate, print, or invent a second JWT secret.
+ * Published mobile binaries keep one baked anon key until a separate store release. */
+export function planMobileCompatibleRotation(input = {}) {
+  const reason = input.reason === 'compromise' ? 'compromise' : 'scheduled';
+  const held = { launch: false, jwtSecret: 'HOLD', anonKey: 'HOLD', serviceRole: 'HOLD', postgresPassword: 'HOLD', dualSecret: false };
+  if (reason === 'compromise') {
+    return Object.freeze({ ...held, reason: 'COMPROMISED_SECRET_ROLLBACK_FORBIDDEN', mobileCompatible: false });
+  }
+  if (input.publishedBuildsRetired !== true) {
+    return Object.freeze({
+      ...held, postgresPassword: 'ROTATE_SERVER_ONLY', reason: 'PUBLISHED_MOBILE_BUILD_KEEPS_ANON_KEY', mobileCompatible: true,
+    });
+  }
+  if (input.rollbackSet !== 'all-four') {
+    return Object.freeze({ ...held, reason: 'ROLLBACK_SET_MUST_BE_ALL_FOUR', mobileCompatible: false });
+  }
+  return Object.freeze({
+    launch: false, jwtSecret: 'READY', anonKey: 'READY', serviceRole: 'READY', postgresPassword: 'READY',
+    reason: 'SCHEDULED_AFTER_PUBLISHED_BUILDS_RETIRED', dualSecret: false, mobileCompatible: true,
+  });
+}
+
 export function rollback(vault) {
   if (vault.compromised) throw new Error('COMPROMISED_SECRET_ROLLBACK_FORBIDDEN');
   if (!vault.backup || vault.reason === 'compromise') throw new Error('COMPROMISED_SECRET_ROLLBACK_FORBIDDEN');
