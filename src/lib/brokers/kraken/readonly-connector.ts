@@ -48,7 +48,8 @@ const KRAKEN_READ_RATE = { capacity: 15, refillPerMs: 1 / 1_000 };
 export class KrakenReadonlyConnector {
   private readonly credentials: { apiKey: string; secret: string };
   private client: KrakenReadonlyClient | null = null;
-  private readonly breaker = new CircuitBreaker('kraken-readonly', { failureThreshold: 3, resetTimeoutMs: 30_000 });
+  private generation = 0;
+  private breaker = new CircuitBreaker('kraken-readonly', { failureThreshold: 3, resetTimeoutMs: 30_000 });
   private readonly limiter: TokenBucket;
   private readonly now: () => number;
   private readonly timeoutMs: number;
@@ -77,14 +78,19 @@ export class KrakenReadonlyConnector {
   }
 
   async connect(): Promise<void> {
-    await this.disconnect();
+    const disconnecting = this.disconnect();
+    const generation = this.generation;
+    await disconnecting;
+    this.assertGeneration(generation);
     const client = this.clientFactory({ ...this.credentials, testnet: false });
     try {
       await this.withTimeout(client.loadMarkets());
+      this.assertGeneration(generation);
       this.client = client;
+      this.breaker = new CircuitBreaker('kraken-readonly', { failureThreshold: 3, resetTimeoutMs: 30_000 });
       this.record('connect', 'success');
     } catch (error) {
-      await client.close().catch(() => undefined);
+      await this.closeClient(client);
       const safeError = this.mapProviderError(error);
       this.record('connect', 'failure', safeError.code);
       throw safeError;
@@ -97,14 +103,16 @@ export class KrakenReadonlyConnector {
 
   async disconnect(): Promise<void> {
     const client = this.client;
+    this.generation += 1;
     this.client = null;
-    if (client) await client.close().catch(() => undefined);
+    if (client) await this.closeClient(client);
   }
 
   async syncPositions(): Promise<{ rows: KrakenAssetPosition[]; observedAt: string; freshness: 'provider' | 'observed' }> {
     const balance = await this.read('positions', (client) => client.fetchBalance());
     const observedAt = this.now();
-    if (!balance.total || typeof balance.total !== 'object') {
+    if (!balance.total || typeof balance.total !== 'object' || Array.isArray(balance.total)
+      || !Object.values(balance.total).every(Number.isFinite)) {
       throw new BrokerConnectionError('Kraken returned an invalid balance shape');
     }
     this.assertTimestamp(balance.timestamp, observedAt, 'balance');
@@ -155,30 +163,47 @@ export class KrakenReadonlyConnector {
 
   private async read<T>(operation: string, callback: (client: KrakenReadonlyClient) => Promise<T>): Promise<T> {
     const client = this.requireClient();
+    const generation = this.generation;
+    const breaker = this.breaker;
     try {
-      const result = await this.breaker.execute(() => withRetry(async () => {
+      const result = await breaker.execute(() => withRetry(async () => {
+        this.assertGeneration(generation);
         await this.consumeRateLimit();
+        this.assertGeneration(generation);
         try {
-          return await this.withTimeout(callback(client));
+          const value = await this.withTimeout(callback(client));
+          this.assertGeneration(generation);
+          return value;
         } catch (error) {
           throw this.mapProviderError(error);
         }
       }, {
         policy: { maxAttempts: this.maxAttempts, baseDelayMs: 250, maxDelayMs: 2_000,
-          isRetryable: (error) => error instanceof BrokerError && error.retryable && !(error instanceof BrokerTimeoutError) },
+          isRetryable: (error) => generation === this.generation && error instanceof BrokerError
+            && error.retryable && !(error instanceof BrokerTimeoutError) },
         sleep: this.sleep,
       }));
+      this.assertGeneration(generation);
       this.record(operation, 'success');
       return result;
     } catch (error) {
       const safeError = this.mapProviderError(error);
-      if (safeError instanceof BrokerTimeoutError) {
+      if (safeError instanceof BrokerTimeoutError && generation === this.generation && this.client === client) {
+        this.generation += 1;
         this.client = null;
-        void client.close().catch(() => undefined);
+        void this.closeClient(client);
       }
       this.record(operation, 'failure', safeError.code);
       throw safeError;
     }
+  }
+
+  private assertGeneration(generation: number): void {
+    if (generation !== this.generation) throw new BrokerConnectionError('Kraken connection changed during the request');
+  }
+
+  private async closeClient(client: KrakenReadonlyClient): Promise<void> {
+    try { await this.withTimeout(client.close()); } catch { /* Provider cleanup must remain bounded. */ }
   }
 
   private async consumeRateLimit(): Promise<void> {
