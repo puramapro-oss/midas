@@ -80,10 +80,17 @@ export async function PATCH(req: NextRequest) {
     if (!parsed.success) return NextResponse.json({ error: 'Préférences invalides.' }, { status: 400, headers: privateHeaders });
 
     // Return the row from the same operation; a separate SELECT could mask a failed save.
-    const { data: updated, error } = await supabase.schema('midas').from('notification_preferences')
-      .upsert({ ...parsed.data, user_id: user.id, updated_at: new Date().toISOString() }, { onConflict: 'user_id' })
-      .select('*').single();
+    const createOnly = req.headers.get('if-none-match') === '*';
+    const table = supabase.schema('midas').from('notification_preferences');
+    const values = { ...parsed.data, user_id: user.id, updated_at: new Date().toISOString() };
+    // UNIQUE(user_id) arbitrates concurrent first saves without a read/write race.
+    const mutation = createOnly ? table.insert(values) : table.upsert(values, { onConflict: 'user_id' });
+    const { data: updated, error } = await mutation.select('*').single();
 
+    if (createOnly && error?.code === '23505') {
+      return NextResponse.json({ error: 'Préférences déjà initialisées.', code: 'PREFERENCES_EXIST' },
+        { status: 412, headers: privateHeaders });
+    }
     if (error || !updated || updated.user_id !== user.id) {
       return NextResponse.json({ error: 'Impossible d’enregistrer les préférences.' }, { status: 500, headers: privateHeaders });
     }

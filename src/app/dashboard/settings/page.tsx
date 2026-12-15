@@ -160,13 +160,23 @@ function SettingsSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
       case 'trading':
         return <TradingTab />;
       case 'notifications':
+        if (!user || !profile || profile.id !== user.id) {
+          return (
+            <div className="space-y-4">
+              <p role="status" className="text-sm text-white/80">Tes préférences de notification seront disponibles dès que ton profil sera chargé.</p>
+              <Button variant="secondary" type="button" onClick={() => void refetch()} data-testid="notification-profile-retry">
+                Recharger mon profil
+              </Button>
+            </div>
+          );
+        }
         return (
           <section aria-label="Préférences de notification">
-            <NotificationsTab legacyChannels={user && profile ? {
+            <NotificationsTab legacyChannels={{
               accountId: user.id,
               email: profile.notifications_email_daily,
               push: profile.notifications_push,
-            } : undefined} />
+            }} />
           </section>
         );
       case 'interface':
@@ -228,7 +238,7 @@ function SettingsSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
         className="min-w-0 rounded-2xl border border-white/[0.06] bg-white/[0.03] backdrop-blur-xl p-4 sm:p-6 [&_p]:break-words [&_h3]:break-words [&_fieldset]:min-w-0"
       >
         {activeTab === 'interface' && <p className="mb-4 text-sm text-white/70">Thème et langue ont leurs propres commandes. Les autres préférences sont mémorisées sur cet appareil ; leur application aux écrans n’est pas disponible.</p>}
-        <fieldset disabled={saving || !profile}>{renderTabContent()}</fieldset>
+        <fieldset disabled={saving || (!profile && activeTab !== 'notifications')}>{renderTabContent()}</fieldset>
 
         {activeTab !== 'notifications' && saveError && (
           <div

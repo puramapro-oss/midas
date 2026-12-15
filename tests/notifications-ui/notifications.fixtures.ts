@@ -96,6 +96,9 @@ class MockServer {
         await route.fulfill({ json: this.preferences[call.account] }); return;
       }
       if (call.path.endsWith('/preferences') && call.method === 'PATCH') {
+        if (request.headers()['if-none-match'] === '*' && this.preferences[call.account]?.persisted) {
+          await route.fulfill({ status: 412, json: { code: 'PREFERENCES_EXIST' } }); return;
+        }
         if (this.preferencePatch) { await this.preferencePatch(route, call); return; }
         await route.fulfill({ json: this.save(call) }); return;
       }
@@ -146,4 +149,54 @@ export async function changeAccount(page: Page, account: string | null) {
     if (!control) throw new Error('Auth fixture not initialized');
     control(next);
   }, account);
+}
+
+export async function checkConcurrentFirstSaves({ page, server }: { page: Page; server: MockServer }) {
+  server.preferences[ACCOUNT_A].persisted = false;
+  const other = await page.context().newPage();
+  const untouched = await page.context().newPage();
+  await Promise.all([page, other, untouched].map(async (tab) => {
+    await server.install(tab);
+    await ready(tab);
+    await expect(tab.getByTestId('notification-preferences-defaults')).toBeVisible();
+  }));
+  await email(page).click();
+  await save(page).click();
+  await expect(save(page)).toBeDisabled();
+  await expect(prefs(page).getByRole('status')).toHaveText('Préférences enregistrées.');
+
+  const push = (tab: Page) => prefs(tab).getByRole('switch', { name: /^Push/ });
+  await push(other).click();
+  await save(other).click();
+  await expect(prefs(other).getByRole('status')).toHaveText('Préférences enregistrées.');
+  await expect(email(other)).toHaveAttribute('aria-checked', 'false');
+  await expect(push(other)).toHaveAttribute('aria-checked', 'false');
+  expect(server.calls.filter((call) => call.method === 'PATCH').at(-1)?.body).toEqual({ push_enabled: false });
+
+  await save(untouched).click();
+  await expect(prefs(untouched).getByRole('status')).toHaveText('Préférences enregistrées.');
+  await expect(email(untouched)).toHaveAttribute('aria-checked', 'false');
+  await expect(push(untouched)).toHaveAttribute('aria-checked', 'false');
+  await page.reload();
+  await expect(email(page)).toHaveAttribute('aria-checked', 'false');
+  await expect(push(page)).toHaveAttribute('aria-checked', 'false');
+}
+
+export async function checkLostFirstSave({ page, server }: { page: Page; server: MockServer }) {
+  server.preferences[ACCOUNT_A].persisted = false;
+  server.preferencePatch = async (route, call) => {
+    server.save(call);
+    await route.fulfill({ status: 500, json: { error: 'Lost receipt' } });
+  };
+  await server.install(page); await ready(page);
+  await email(page).click(); await save(page).click();
+  await expect(prefs(page).getByRole('alert')).toContainText('La sauvegarde n’a pas pu être confirmée');
+  expect(server.preferences[ACCOUNT_A].preferences.email_enabled).toBe(false);
+  server.preferencePatch = undefined;
+  server.preferences[ACCOUNT_A].preferences.push_enabled = false;
+  await email(page).click(); await save(page).click();
+  await expect(prefs(page).getByRole('status')).toHaveText('Préférences enregistrées.');
+  expect(server.calls.filter((call) => call.method === 'PATCH').at(-1)?.body).toEqual({ email_enabled: true });
+  await expect(email(page)).toHaveAttribute('aria-checked', 'true');
+  await expect(prefs(page).getByRole('switch', { name: /^Push/ })).toHaveAttribute('aria-checked', 'false');
 }

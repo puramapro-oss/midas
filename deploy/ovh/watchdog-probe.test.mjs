@@ -7,7 +7,11 @@ const now = Date.parse('2026-10-20T18:00:00.000Z');
 const status = { app: 'midas', status: 'ok', services: { public_market_data: 'operational' },
   timestamp: new Date(now).toISOString() };
 const readiness = { success: true, mode: 'read_only', liveTradingEnabled: false,
-  providers: { kraken: { status: 'up' }, metaapi: {
+  providers: { kraken: {
+    status: 'up', evidence: 'authenticated_read_only_request', target: 'production',
+    checks: ['api_key_info', 'account', 'open_orders', 'closed_orders'],
+    permissions: { trading: 'enabled', funding: 'disabled', withdrawals: 'disabled' },
+  }, metaapi: {
     status: 'disabled', evidence: 'none', latencyMs: 0, checks: [], reason: 'provider_disabled',
   } } };
 const reconciliation = { success: true, anomalies_found: 0, anomalies: [], timestamp: status.timestamp };
@@ -63,6 +67,19 @@ test('incomplete, wrong-mode or unconfigured broker evidence fails closed', () =
   for (const body of [{}, { ...readiness, success: false }, { ...readiness, mode: 'live' },
     { ...readiness, liveTradingEnabled: true }, { ...readiness, providers: { kraken: { status: 'up' } } },
     { ...readiness, providers: { ...readiness.providers, kraken: { status: 'not_configured' } } }]) {
+    assert.equal(validateWatchdogEvidence('/api/cron/broker-readiness', body, now), false);
+  }
+});
+
+test('Kraken health requires authenticated evidence and safe funding and withdrawal permissions', () => {
+  const { kraken, metaapi } = readiness.providers;
+  for (const delta of [
+    { evidence: 'none' }, { target: 'demo' }, { checks: undefined }, { permissions: undefined },
+    ...kraken.checks.map(missing => ({ checks: kraken.checks.filter(check => check !== missing) })),
+    { permissions: { ...kraken.permissions, funding: 'enabled' } },
+    { permissions: { ...kraken.permissions, withdrawals: 'unknown' } },
+  ]) {
+    const body = { ...readiness, providers: { kraken: { ...kraken, ...delta }, metaapi } };
     assert.equal(validateWatchdogEvidence('/api/cron/broker-readiness', body, now), false);
   }
 });

@@ -157,6 +157,59 @@ jobs:
           printf '%s\n' "$digest" > "${RUNNER_TEMP}/candidate-digest.txt"
           echo "digest=$digest" >> "$GITHUB_OUTPUT"
           echo "CANDIDATE_DIGEST=$digest"
+      - name: Boot the exact registry digest in network isolation
+        env:
+          MIDAS_CANDIDATE_DIGEST: ${{ steps.push.outputs.digest }}
+        run: |
+          set -euo pipefail
+          [[ "$MIDAS_CANDIDATE_DIGEST" =~ ^sha256:[0-9a-f]{64}$ ]]
+          image="ghcr.io/puramapro-oss/midas@$MIDAS_CANDIDATE_DIGEST"
+          docker pull "$image"
+          image_id="$(docker image inspect --format '{{.Id}}' "$image")"
+          revision="$(docker image inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$image")"
+          test "$revision" = "$GITHUB_SHA"
+          container="$(docker run --pull=never -d --network none --no-healthcheck \
+            --read-only --tmpfs /tmp:rw,noexec,nosuid,nodev,size=32m \
+            --cap-drop=ALL --security-opt=no-new-privileges --pids-limit=96 --memory=768m \
+            -e LIVE_TRADING_ENABLED=false -e MIDAS_D2_DECISION=A -e NIYAMA_LIVE_EXECUTION=DENIED "$image")"
+          trap 'docker rm -fv "$container" >/dev/null' EXIT
+          test "$(docker inspect --format '{{.Image}} {{.HostConfig.NetworkMode}}' "$container")" = "$image_id none"
+          docker exec -i "$container" node --input-type=module <<'JS'
+          import assert from 'node:assert/strict'
+          import { setTimeout as sleep } from 'node:timers/promises'
+
+          const request = (path, method = 'GET') => fetch('http://127.0.0.1:3000' + path, {
+            method, redirect: 'manual', signal: AbortSignal.timeout(6000),
+          })
+
+          let health
+          for (let attempt = 0; attempt < 30; attempt++) {
+            try {
+              health = await request('/api/status')
+              break
+            } catch {
+              await sleep(500)
+            }
+          }
+          assert.ok(health, 'standalone server startup')
+          assert.equal(health.status, 503)
+          const status = await health.json()
+          assert.equal(status.app, 'midas')
+          assert.equal(status.services.public_market_data, 'degraded')
+          assert.equal((await request('/login')).status, 200)
+          const dashboard = await request('/dashboard')
+          assert.equal(dashboard.status, 307)
+          assert.equal(new URL(dashboard.headers.get('location'), dashboard.url).pathname, '/login')
+          assert.equal((await request('/api/stripe/checkout', 'POST')).status, 403)
+          assert.equal(process.getuid(), 1001)
+          assert.equal(process.env.LIVE_TRADING_ENABLED, 'false')
+          assert.equal(process.env.MIDAS_D2_DECISION, 'A')
+          assert.equal(process.env.NIYAMA_LIVE_EXECUTION, 'DENIED')
+          JS
+          for module in watchdog watchdog-probe live-worker analysis-worker; do
+            docker exec "$container" node --check "/app/$module.mjs"
+          done
+          echo "CANDIDATE_RUNTIME_SMOKE_OK $MIDAS_CANDIDATE_DIGEST"
       - uses: actions/attest-build-provenance@v2
         with:
           subject-name: ghcr.io/puramapro-oss/midas

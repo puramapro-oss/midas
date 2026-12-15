@@ -24,11 +24,12 @@ function parsePreferences(value: unknown): { preferences: Preferences; persisted
 
 export default function NotificationsTab({ legacyChannels }: { legacyChannels?: LegacyChannels }) {
   const session = useNotificationSession();
-  if (session === undefined) return <p role="status">Vérification de la session…</p>;
   if (session === null) return <p role="alert">Connectez-vous pour consulter vos préférences de notification.</p>;
-  const matchingChannels = legacyChannels?.accountId === session.accountId ? legacyChannels : undefined;
+  if (!session || (legacyChannels && legacyChannels.accountId !== session.accountId)) {
+    return <p role="status">Vérification de la session…</p>;
+  }
   return <AccountNotificationPreferences key={`${session.accountId}:${session.generation}`} accountId={session.accountId}
-    legacyEmail={matchingChannels?.email} legacyPush={matchingChannels?.push} />;
+    legacyEmail={legacyChannels?.email} legacyPush={legacyChannels?.push} />;
 }
 
 function AccountNotificationPreferences({ accountId, legacyEmail, legacyPush }: {
@@ -105,18 +106,26 @@ function AccountNotificationPreferences({ accountId, legacyEmail, legacyPush }: 
     activeRequest.current?.abort();
     const controller = new AbortController();
     activeRequest.current = controller;
-    const keys = persisted ? [...new Set([...changedKeys, ...unconfirmedKeys])] : preferenceKeys;
-    const patch = Object.fromEntries(keys.map((key) => [key, draft[key]]));
+    const keys = [...new Set([...changedKeys, ...unconfirmedKeys])];
+    const accountHeaders = { 'x-midas-account-id': accountId };
+    const write = (createOnly: boolean) => fetch('/api/notifications/preferences', {
+      method: 'PATCH', signal: controller.signal,
+      headers: { ...accountHeaders, 'content-type': 'application/json', ...(createOnly ? { 'if-none-match': '*' } : {}) },
+      body: JSON.stringify(Object.fromEntries((createOnly ? preferenceKeys : keys).map((key) => [key, draft[key]]))),
+    });
     setSaving(true);
     setError(null);
     setMessage(null);
     let sessionChanged = false;
     try {
-      const response = await fetch('/api/notifications/preferences', {
-        method: 'PATCH', signal: controller.signal,
-        headers: { 'content-type': 'application/json', 'x-midas-account-id': accountId },
-        body: JSON.stringify(patch),
-      });
+      let response = await write(!persisted);
+      if (!persisted && response.status === 412 && (await response.json()).code === 'PREFERENCES_EXIST') {
+        if (!mounted.current || version !== requestVersion.current || controller.signal.aborted) return;
+        // Only the creator may seed legacy/default values. Merge explicit edits or adopt the existing row.
+        response = keys.length ? await write(false) : await fetch('/api/notifications/preferences', {
+          cache: 'no-store', signal: controller.signal, headers: accountHeaders,
+        });
+      }
       if (!response.ok) {
         if ((response.status === 401 || response.status === 409) && mounted.current && version === requestVersion.current) {
           sessionChanged = true;
@@ -126,7 +135,9 @@ function AccountNotificationPreferences({ accountId, legacyEmail, legacyPush }: 
         throw new Error('Preferences not saved');
       }
       const result = parsePreferences(await response.json());
-      if (!result.persisted) throw new Error('Preferences not confirmed');
+      if (!result.persisted || keys.some((key) => result.preferences[key] !== draft[key])) {
+        throw new Error('Preferences not confirmed');
+      }
       if (!mounted.current || version !== requestVersion.current) return;
       setDraft(result.preferences);
       setSaved(result.preferences);

@@ -15,11 +15,17 @@ export function validateWatchdogEvidence(path, body, now = Date.now()) {
   if (!body || typeof body !== 'object' || Array.isArray(body) || !Number.isFinite(now)) return false;
   if (path === '/api/status') return body.app === 'midas' && body.status === 'ok' &&
     body.services?.public_market_data === 'operational' && fresh(body.timestamp, now);
-  if (path === '/api/cron/broker-readiness') return body.success === true && body.mode === 'read_only' &&
-    body.liveTradingEnabled === false && body.providers?.kraken?.status === 'up' &&
-    body.providers?.metaapi?.status === 'disabled' && body.providers.metaapi.evidence === 'none' &&
-    body.providers.metaapi.reason === 'provider_disabled' && body.providers.metaapi.latencyMs === 0 &&
-    Array.isArray(body.providers.metaapi.checks) && body.providers.metaapi.checks.length === 0;
+  if (path === '/api/cron/broker-readiness') {
+    const { kraken, metaapi } = body.providers ?? {};
+    return body.success === true && body.mode === 'read_only' && body.liveTradingEnabled === false &&
+      kraken?.status === 'up' && kraken.evidence === 'authenticated_read_only_request' &&
+      kraken.target === 'production' && Array.isArray(kraken.checks) &&
+      ['api_key_info', 'account', 'open_orders', 'closed_orders'].every(check => kraken.checks.includes(check)) &&
+      kraken.permissions?.funding === 'disabled' && kraken.permissions.withdrawals === 'disabled' &&
+      metaapi?.status === 'disabled' && metaapi.evidence === 'none' &&
+      metaapi.reason === 'provider_disabled' && metaapi.latencyMs === 0 &&
+      Array.isArray(metaapi.checks) && metaapi.checks.length === 0;
+  }
   if (path === '/api/cron/reconciliation') return body.success === true && body.anomalies_found === 0 &&
     Array.isArray(body.anomalies) && body.anomalies.length === 0 && fresh(body.timestamp, now);
   // Disabled execution is the expected state; successful observation is separate.

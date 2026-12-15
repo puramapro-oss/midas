@@ -1,11 +1,12 @@
 import React, { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+type MockProfile = { id: string; full_name: string; plan: string; onboarding_completed: boolean };
 const mocks = vi.hoisted(() => ({ auth: { user: { id: 'alice', email: 'alice@example.test' } as {id:string;email:string}|null, loading: false,
-  profile: { full_name: 'Alice', plan: 'pro', onboarding_completed: true }, refetch: vi.fn() }, success: vi.fn(), single: vi.fn(), update: vi.fn() }));
+  profile: { id: 'alice', full_name: 'Alice', plan: 'pro', onboarding_completed: true } as MockProfile | null, refetch: vi.fn() }, notificationAccount: vi.fn(), success: vi.fn(), single: vi.fn(), update: vi.fn() }));
 vi.mock('@/hooks/useAuth', () => ({ useAuth: () => mocks.auth }));
 vi.mock('@/hooks/useNotificationSession', () => ({
-  useNotificationSession: () => mocks.auth.user && { accountId: mocks.auth.user.id, generation: 1 },
+  useNotificationSession: () => mocks.auth.user && { accountId: mocks.notificationAccount() ?? mocks.auth.user.id, generation: 1 },
 }));
 vi.mock('sonner', () => ({ toast: { success: mocks.success } }));
 vi.mock('next-intl', () => ({ useLocale: () => 'fr' }));
@@ -24,8 +25,8 @@ const network = vi.fn();
 const reply = (body: unknown, status=200) => ({ ok: status>=200 && status<300, status, json: async()=>body });
 const deferred = <T,>() => { let resolve!: (value:T)=>void; const promise = new Promise<T>(r=>{resolve=r;}); return {promise,resolve}; };
 beforeEach(()=>{
-  vi.clearAllMocks(); vi.stubGlobal('fetch',network); vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT',true);
-  mocks.auth.user={id:'alice',email:'alice@example.test'}; mocks.auth.profile={full_name:'Alice',plan:'pro',onboarding_completed:true}; mocks.auth.loading=false;
+  vi.clearAllMocks(); mocks.notificationAccount.mockReset(); vi.stubGlobal('fetch',network); vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT',true);
+  mocks.auth.user={id:'alice',email:'alice@example.test'}; mocks.auth.profile={id:'alice',full_name:'Alice',plan:'pro',onboarding_completed:true}; mocks.auth.loading=false;
   mocks.update.mockImplementation(()=>({eq:()=>({select:()=>({single:mocks.single})})})); mocks.auth.refetch.mockResolvedValue(undefined);
   container=document.createElement('div');document.body.append(container);root=createRoot(container);
 });
@@ -70,17 +71,30 @@ describe('chat — confirmation et saisie',()=>{
 });
 
 describe('paramètres — sauvegarde réelle et identité',()=>{
-  it('préserve les opt-outs du profil lors de la première sauvegarde des préférences', async () => {
-    mocks.auth.profile = Object.assign({}, mocks.auth.profile, { notifications_email_daily: false, notifications_push: false });
+  it.each(['immédiat', 'tardif'])('préserve les opt-outs du profil %s lors de la première sauvegarde des préférences', async (timing) => {
+    const profile = { ...mocks.auth.profile!, notifications_email_daily: false, notifications_push: false };
+    mocks.auth.profile = timing === 'immédiat' ? profile : null;
     const defaults = { email_enabled: true, push_enabled: true, trading_signals: true, community_updates: true, marketing: false };
     const expected = { ...defaults, email_enabled: false, push_enabled: false };
     network.mockResolvedValueOnce(reply({ preferences: defaults, persisted: false }))
       .mockResolvedValueOnce(reply({ preferences: expected, persisted: true }));
 
-    await mount(<SettingsPage />);
+    function SettingsWithFastClick({ ready }: { ready: boolean }) {
+      React.useLayoutEffect(() => {
+        // Simule un clic dès la réactivation du fieldset, avant les effets de chargement.
+        if (ready) container.querySelector<HTMLButtonElement>('[data-testid="notification-preferences-save"]')?.click();
+      }, [ready]);
+      return <SettingsPage />;
+    }
+    await mount(<SettingsWithFastClick ready={false} />);
     const tab = [...container.querySelectorAll<HTMLButtonElement>('[role="tab"]')].find(item => item.textContent === 'Notifications');
     await act(async () => tab!.click());
 
+    if (timing === 'tardif') {
+      mocks.auth.profile = profile;
+      await mount(<SettingsWithFastClick ready />);
+      expect(network.mock.calls.filter(([, init]) => init.method === 'PATCH')).toEqual([]);
+    }
     const switches = [...container.querySelectorAll('[role="switch"]')];
     expect(switches).toHaveLength(5);
     expect(switches[0].getAttribute('aria-checked')).toBe('false');
@@ -95,6 +109,23 @@ describe('paramètres — sauvegarde réelle et identité',()=>{
     expect(mocks.update).not.toHaveBeenCalled();
     expect(text()).toContain('Préférences enregistrées.');
   });
+  it('bloque les réglages si la relecture du profil échoue ou si la session a changé', async () => {
+    const profile = mocks.auth.profile;
+    mocks.auth.profile = null;
+    await mount(<SettingsPage />);
+    const tab = [...container.querySelectorAll<HTMLButtonElement>('[role="tab"]')].find(item => item.textContent === 'Notifications');
+    await act(async () => tab!.click());
+    // useAuth absorbe les erreurs de transport et conserve un profil null.
+    await click('[data-testid="notification-profile-retry"]');
+    expect(mocks.auth.refetch).toHaveBeenCalledOnce();
+    expect(container.querySelector('[role="switch"]')).toBeNull();
+    expect(network).not.toHaveBeenCalled();
+    mocks.auth.profile = profile;
+    mocks.notificationAccount.mockReturnValue('bob');
+    await mount(<SettingsPage />);
+    expect(container.querySelector('[data-testid="notification-preferences-save"]')).toBeNull();
+    expect(network).not.toHaveBeenCalled();
+  });
   it('une erreur ou une absence de ligne confirmée préserve le nom sans toast succès',async()=>{
     mocks.single.mockResolvedValue({data:null,error:null});await mount(<SettingsPage/>);await input('[data-testid="settings-name-input"]','Nom très long '.repeat(12));await click('[data-testid="settings-save-button"]');expect(text()).toContain('non confirmé');expect((container.querySelector('[data-testid="settings-name-input"]') as HTMLInputElement).value).toContain('Nom très long');expect(mocks.success).not.toHaveBeenCalled();expect(mocks.update).toHaveBeenCalledWith({full_name:'Nom très long '.repeat(12).trim()});
   });
@@ -102,7 +133,7 @@ describe('paramètres — sauvegarde réelle et identité',()=>{
     const pending=deferred<{data:{id:string};error:null}>();mocks.single.mockReturnValue(pending.promise);await mount(<SettingsPage/>);await act(async()=>{const b=container.querySelector('[data-testid="settings-save-button"]') as HTMLButtonElement;b.click();b.click();});expect(mocks.update).toHaveBeenCalledTimes(1);expect(mocks.success).not.toHaveBeenCalled();await act(async()=>pending.resolve({data:{id:'alice'},error:null}));expect(mocks.success).toHaveBeenCalledTimes(1);
   });
   it('un refetch ne remplace pas les saisies et une déconnexion les retire',async()=>{
-    await mount(<SettingsPage/>);await input('[data-testid="settings-name-input"]','Brouillon');mocks.auth.profile={...mocks.auth.profile,full_name:'Ancienne valeur serveur'};await mount(<SettingsPage/>);expect((container.querySelector('[data-testid="settings-name-input"]') as HTMLInputElement).value).toBe('Brouillon');mocks.auth.user=null;await mount(<SettingsPage/>);expect(text()).not.toContain('Brouillon');expect(text()).toContain('Session expirée');
+    await mount(<SettingsPage/>);await input('[data-testid="settings-name-input"]','Brouillon');mocks.auth.profile={...mocks.auth.profile!,full_name:'Ancienne valeur serveur'};await mount(<SettingsPage/>);expect((container.querySelector('[data-testid="settings-name-input"]') as HTMLInputElement).value).toBe('Brouillon');mocks.auth.user=null;await mount(<SettingsPage/>);expect(text()).not.toContain('Brouillon');expect(text()).toContain('Session expirée');
   });
   it('charge les plafonds par fournisseur sans inventer de réglages financiers',async()=>{
     network.mockResolvedValue(reply({configured:true,ceilings:{maxOrderNotional:100,maxExposure:500,maxDailyLoss:50,maxOpenPositions:3,maxLeverage:1,maxDataAgeMs:5000,maxSpreadBps:10,maxSlippageBps:10},settings:null,liveTradingEnabled:false}));

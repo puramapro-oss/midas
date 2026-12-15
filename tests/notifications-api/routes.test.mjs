@@ -176,6 +176,37 @@ for (const [label, payload, raw] of [
   });
 }
 
+test('conditional first save cannot replace a row created by another tab', async () => {
+  const create = (values) => {
+    const req = request(values, ACCOUNT_A);
+    req.headers.set('if-none-match', '*');
+    return preferences.PATCH(req);
+  };
+  const initial = { email_enabled: false, push_enabled: true, trading_signals: true, community_updates: true, marketing: false };
+  const first = await bodyOf(await create(initial), 200);
+  assert.equal(first.preferences.email_enabled, false);
+  const conflict = await bodyOf(await create({ ...initial, email_enabled: true, push_enabled: false }), 412);
+  assert.equal(conflict.code, 'PREFERENCES_EXIST');
+  assert.equal(conflict.persisted, undefined);
+  assert.equal(state.preferences.length, 1);
+  assert.equal(state.preferences[0].email_enabled, false);
+  assert.equal(state.preferences[0].push_enabled, true);
+  const merged = await bodyOf(await preferences.PATCH(request({ push_enabled: false }, ACCOUNT_A)), 200);
+  assert.equal(merged.preferences.email_enabled, false);
+  assert.equal(merged.preferences.push_enabled, false);
+});
+
+test('an uncertain initial insert is not reported as a conflict or a success', async () => {
+  const req = request({ email_enabled: false }, ACCOUNT_A);
+  req.headers.set('if-none-match', '*');
+  state.noRow = true;
+  const result = await bodyOf(await preferences.PATCH(req), 500);
+  assert.equal(result.persisted, undefined);
+  assert.equal(result.code, undefined);
+  assert.equal(state.calls.length, 1);
+  assert.equal(state.preferences[0].email_enabled, false);
+});
+
 test('preference save confirms the same mutation and preserves unrelated fields', async () => {
   state.preferences = [{ user_id: ACCOUNT_A, email_enabled: true, marketing: false }, { user_id: ACCOUNT_B, email_enabled: true }];
   const body = await bodyOf(await preferences.PATCH(request({ email_enabled: false, paused_until: null, preferred_days: [] }, ACCOUNT_A)), 200);

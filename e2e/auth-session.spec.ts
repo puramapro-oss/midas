@@ -1,4 +1,6 @@
 import { test, expect } from '@playwright/test';
+import { expectIsolatedFixture } from './helpers';
+import { isolatedSessionCookie } from './isolated-session';
 
 // Anonymous local preference checks, not proof of an authenticated session or revocation.
 test.describe('Anonymous auth preferences', () => {
@@ -131,4 +133,27 @@ test.describe('Anonymous auth preferences', () => {
     const remember = await page.evaluate(() => localStorage.getItem('midas_remember'));
     expect(remember).toBe('true');
   });
+});
+
+test('signing out clears the synthetic session and closes the dashboard', async ({ page, baseURL }) => {
+  expectIsolatedFixture(baseURL);
+  expect(baseURL).toBe('https://127.0.0.1:4612');
+  const sessionCookie = isolatedSessionCookie();
+  await page.context().addCookies([sessionCookie]);
+  await page.route('https://127.0.0.1:4612/auth/v1/logout**', (route) => route.fulfill({ status: 204 }));
+  await page.addInitScript(() => {
+    localStorage.setItem('midas-intro-seen', '1');
+    sessionStorage.setItem('midas_affirmation_shown', '1');
+  });
+  await page.goto('/dashboard/settings');
+  const hasSessionCookie = async () => (await page.context().cookies()).some(({ name }) => name === sessionCookie.name);
+  expect(await hasSessionCookie()).toBe(true);
+
+  await page.getByTestId('user-menu-trigger').click();
+  await page.getByTestId('signout-button').click();
+  await expect(page).toHaveURL(/\/login(?:\?|$)/);
+  expect(await hasSessionCookie()).toBe(false);
+
+  await page.goto('/dashboard');
+  await expect(page).toHaveURL(/\/login\?next=/);
 });

@@ -1,6 +1,6 @@
 import { expect } from '@playwright/test';
 import {
-  ACCOUNT_A, ACCOUNT_B, bell, changeAccount, defaults, email, holdResponse,
+  ACCOUNT_A, ACCOUNT_B, bell, changeAccount, checkConcurrentFirstSaves, checkLostFirstSave, defaults, email, holdResponse,
   notice, openInbox, panel, prefs, ready, save, test,
 } from './notifications.fixtures';
 
@@ -152,6 +152,9 @@ test('unsaved defaults become persisted only after save and survive reload', asy
   await expect(email(page)).toHaveAttribute('aria-checked', 'false');
   await expect(save(page)).toBeDisabled();
 });
+
+test('stale first saves preserve other tabs’ changes, including when nothing was edited', checkConcurrentFirstSaves);
+test('lost first save only reconfirms the intended field after a concurrent edit', checkLostFirstSave);
 
 test('failed preferences PATCH preserves choices without success', async ({ page, server }) => {
   server.preferencePatch = async (route) => { await route.fulfill({ status: 500, json: { error: 'Unavailable' } }); };
