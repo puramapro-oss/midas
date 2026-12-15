@@ -28,3 +28,29 @@ test('identifie un titre par ISIN et respecte le filtre de marché', async ({ pa
   await search.fill('');
   await expect(page.getByRole('link', { name: /Forex EUR\/USD/ })).toBeVisible();
 });
+
+test('distingue titres, fonds, spot, dérivés, non coté et financement participatif', async ({ page }) => {
+  await page.goto('/');
+  const market = page.getByRole('combobox', { name: 'Marché' });
+  const sheet = page.locator('#fiche-instrument');
+  const cases = [
+    { family: 'Actions', name: 'Actions AIR Airbus', text: 'titre Airbus', comparison: true },
+    { family: 'ETF', name: /^ETF CW8 /, text: 'Part de fonds cotée en bourse', comparison: true },
+    { family: 'Obligations', name: /^Obligations OAT /, text: 'coupon couru', comparison: false },
+    { family: 'Fonds', name: /^Fonds OPC /, text: 'portefeuille collectif', comparison: false },
+    { family: 'Cryptos', name: 'Cryptos BTC/EUR Bitcoin', text: 'Crypto au comptant (spot)', comparison: true },
+    { family: 'Dérivés', name: /^Dérivés CFD /, text: 'sans détention du sous-jacent', comparison: false },
+    { family: 'Non coté', name: /^Non coté NON COTÉ /, text: 'participation au capital', comparison: false },
+    { family: 'Participatif', name: /^Participatif CROWDFUNDING /, text: 'prêt ou par une souscription', comparison: false },
+  ];
+
+  for (const { family, name, text, comparison } of cases) {
+    await market.selectOption(family);
+    await page.getByRole('link', { name }).click();
+    await expect(sheet).toContainText(text);
+    await expect(sheet.getByRole('link', { name: /Comparer les offres/ })).toHaveCount(comparison ? 1 : 0);
+    await expect(page.locator('#comparer-les-couts')).toHaveCount(comparison ? 1 : 0);
+    await expect(sheet.getByRole('button')).toHaveCount(1);
+    await expect(sheet.getByRole('button')).toHaveText('Définir comme favori sur cet appareil');
+  }
+});
