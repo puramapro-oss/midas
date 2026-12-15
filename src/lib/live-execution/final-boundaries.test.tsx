@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { describe, expect, it, vi } from 'vitest';
 import { KrakenExecutionAdapter } from './adapters';
 import { assertLiveRisk } from './risk';
@@ -30,21 +31,22 @@ describe('risk inputs cannot bypass freshness or position limits', () => {
   });
 });
 
-describe('Kraken receipt identity on submit, reconcile and cancel', () => {
+describe('Kraken receipt identity on reconcile and cancel', () => {
   it.each([{ clientOrderId: 'foreign-client-0001' }, { symbol: 'ETH/USD' }])('rejects contradictory receipt %j', async change => {
     const raw = { id: 'K1', status: 'canceled', filled: 0, ...change };
     const transport = { createOrder: vi.fn().mockResolvedValue(raw), fetchOrder: vi.fn().mockResolvedValue(raw),
       cancelOrder: vi.fn().mockResolvedValue({}) };
     const adapter = new KrakenExecutionAdapter(transport);
     const record = { intent, state: 'submitted' as const, providerOrderId: 'K1', updatedAt: 10_000 };
-    await expect(adapter.submit(intent)).rejects.toThrow('KRAKEN_RECEIPT_IDENTITY_MISMATCH');
     await expect(adapter.reconcile(record)).rejects.toThrow('KRAKEN_RECEIPT_IDENTITY_MISMATCH');
     await expect(adapter.cancel(record)).rejects.toThrow('KRAKEN_RECEIPT_IDENTITY_MISMATCH');
   });
   it('checks the provider client id while retaining the durable application id in the receipt', async () => {
-    const createOrder = vi.fn(async (...args: unknown[]) => ({ id: 'K1', status: 'open', filled: 0,
-      clientOrderId: (args[5] as { clientOrderId: string }).clientOrderId, symbol: intent.symbol }));
-    const adapter = new KrakenExecutionAdapter({ createOrder, fetchOrder: vi.fn(), cancelOrder: vi.fn() });
-    expect((await adapter.submit(intent)).clientOrderId).toBe(intent.idempotencyKey);
+    const clientOrderId = createHash('sha256').update(JSON.stringify([intent.ownerId, intent.provider, intent.idempotencyKey]))
+      .digest('hex').slice(0, 32);
+    const adapter = new KrakenExecutionAdapter({ fetchOrder: vi.fn().mockResolvedValue({ id: 'K1', status: 'open',
+      filled: 0, clientOrderId, symbol: intent.symbol }), cancelOrder: vi.fn() });
+    const record = { intent, state: 'submitted' as const, providerOrderId: 'K1', updatedAt: 10_000 };
+    expect((await adapter.reconcile(record)).clientOrderId).toBe(intent.idempotencyKey);
   });
 });

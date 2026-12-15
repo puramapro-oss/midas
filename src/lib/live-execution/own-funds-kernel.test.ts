@@ -134,7 +134,7 @@ test('other accounts share the daily ceiling and cannot invent Kraken capital', 
     siblingBooks: [{ provider: 'kraken', accountId: 'kraken', ownFunds: provenCashOwnFunds(NOW),
       dailyLossMinor: '0', exposureMinor: null, hasPosition: false }],
   })), /INVALID_INPUT/);
-  const krakenPosition = liveSiblingBooks('metaapi', [{ provider: 'kraken', signed_quantity: 0.1 }], []);
+  const krakenPosition = liveSiblingBooks('metaapi', [{ provider: 'kraken', signed_quantity: 0.1 }], [], []);
   assert.equal(krakenPosition[0].ownFunds, undefined);
   assert.equal(krakenPosition[0].exposureMinor, null);
   const metaOpen = intent({ provider: 'metaapi', symbol: 'LTCUSD', type: 'market', quantity: 0.01, limitPrice: undefined,
@@ -142,8 +142,8 @@ test('other accounts share the daily ceiling and cannot invent Kraken capital', 
   const metaRisk = { credentialProvider: 'metaapi' as const, quantityMultiplier: 1, referencePrice: 60,
     ownFunds: provenCashOwnFunds(NOW, '10000000', '0') };
   assert.throws(() => assertLiveRisk(metaOpen, risk({ ...metaRisk, siblingBooks: krakenPosition })), /CROSS_ACCOUNT_EXPOSURE_UNPROVEN/);
-  assert.deepEqual(liveSiblingBooks('metaapi', [], [{ provider: 'kraken', realized_pnl: 0, fees: 0 }]), []);
-  const krakenLoss = liveSiblingBooks('metaapi', [], [{ provider: 'kraken', realized_pnl: -5, fees: 1 }]);
+  assert.deepEqual(liveSiblingBooks('metaapi', [], [{ provider: 'kraken', realized_pnl: 0, fees: 0 }], []), []);
+  const krakenLoss = liveSiblingBooks('metaapi', [], [{ provider: 'kraken', realized_pnl: -5, fees: 1 }], []);
   assert.equal(krakenLoss[0].ownFunds, undefined);
   assert.equal(krakenLoss[0].dailyLossMinor, null);
   assert.throws(() => assertLiveRisk(metaOpen, risk({ ...metaRisk, siblingBooks: krakenLoss })), /CROSS_ACCOUNT_LOSS_UNPROVEN/);

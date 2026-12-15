@@ -26,7 +26,7 @@ describe('VantageStatusPanel', () => {
     vi.stubGlobal('fetch', fetchMock);
     await act(async () => root.render(<VantageStatusPanel />));
     expect(container.textContent).toContain('MetaApi retiré');
-    expect(container.textContent).toContain('La connexion et l’enregistrement des identifiants Capital.com restent à confirmer.');
+    expect(container.textContent).toContain('La vérification de Capital.com n’enregistre aucun identifiant.');
     expect(container.textContent).not.toContain('identifiants déjà enregistrés');
     expect(container.querySelector('button')).toBeNull();
     expect(fetchMock).not.toHaveBeenCalled();

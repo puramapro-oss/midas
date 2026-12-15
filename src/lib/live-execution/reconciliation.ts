@@ -14,7 +14,7 @@ const OBSERVATION_BATCH_BUDGET_MS = 8000;
 export async function reconcilePendingLiveIntents(environment: Readonly<Record<string, string | undefined>> = process.env) {
   const authority = resolveLiveExecutionAuthority(environment);
   if (observing) return { enabled: authority.allowed, mode: 'observation_only',
-    reason: authority.allowed ? null : authority.reason, busy: true, processed: 0, deferred: 0, unknown: 0 };
+    reason: authority.allowed ? null : authority.reason, busy: true, processed: 0, deferred: 0, unknown: 0, unresolvedWithoutProviderId: null };
   observing = true;
   try { return await observePendingLiveIntents(environment); }
   finally { observing = false; }
@@ -26,8 +26,12 @@ async function observePendingLiveIntents(environment: Readonly<Record<string, st
   const midas = createServiceClient().schema('midas');
   const { data, error } = await midas.from('live_execution_intents').select(
     'durable_key,user_id,provider,broker_connection_id,intent,state,provider_order_id,receipt,updated_at')
-    .in('state', ['prepared', 'submitted', 'unknown']).order('updated_at', { ascending: true }).limit(25);
-  if (error) throw new Error('LIVE_RECONCILIATION_LEDGER_UNAVAILABLE');
+    .in('state', ['submitted', 'unknown']).not('provider_order_id', 'is', null)
+    .order('updated_at', { ascending: true }).limit(25);
+  const { count, error: countError } = await midas.from('live_execution_intents')
+    .select('durable_key', { count: 'exact', head: true })
+    .in('state', ['prepared', 'submitted', 'unknown']).is('provider_order_id', null);
+  if (error || countError || count === null) throw new Error('LIVE_RECONCILIATION_LEDGER_UNAVAILABLE');
   let unknown = 0;
   let processed = 0;
   for (const row of data ?? []) {
@@ -43,6 +47,10 @@ async function observePendingLiveIntents(environment: Readonly<Record<string, st
         parsed.data.provider !== row.provider || row.durable_key !== expectedKey ||
         !Number.isFinite(Date.parse(row.updated_at))) { unknown++; continue; }
     const ledger = new PostgresLiveExecutionLedger(midas, row.broker_connection_id);
+    const expectedId = row.provider_order_id ?? row.receipt?.providerOrderId;
+    // First acknowledgements belong to the submitting request. Observation
+    // must never turn an in-flight reservation into an unknown submission.
+    if (row.state === 'prepared' || typeof expectedId !== 'string' || !expectedId) { unknown++; continue; }
     let observer: OrderObserver | undefined;
     try {
       observer = await loadReadOnlyReconciliation(row.user_id, parsed.data.provider, row.broker_connection_id, environment);
@@ -51,8 +59,7 @@ async function observePendingLiveIntents(environment: Readonly<Record<string, st
         updatedAt: Date.parse(row.updated_at) };
       const receipt = await observer.reconcile(record);
       // A receipt for another order must never alter this account's positions.
-      const expectedId = record.providerOrderId ?? record.receipt?.providerOrderId;
-      if (!expectedId || receipt.providerOrderId !== expectedId) throw new Error('RECONCILIATION_ORDER_MISMATCH');
+      if (receipt.providerOrderId !== expectedId) throw new Error('RECONCILIATION_ORDER_MISMATCH');
       const result = await persistObservation(ledger, row.durable_key, receipt, record.intent.quantity, record);
       if (result.state === 'unknown') unknown++;
     } catch {
@@ -62,5 +69,5 @@ async function observePendingLiveIntents(environment: Readonly<Record<string, st
   }
   return { enabled: authority.allowed, mode: 'observation_only',
     reason: authority.allowed ? null : authority.reason, busy: false,
-    processed, deferred: (data?.length ?? 0) - processed, unknown };
+    processed, deferred: (data?.length ?? 0) - processed, unknown, unresolvedWithoutProviderId: count };
 }

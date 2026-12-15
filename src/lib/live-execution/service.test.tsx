@@ -49,30 +49,20 @@ describe('authorized live execution boundary', () => {
       .toBe('LEGAL_ACCEPTANCE_REQUIRED');
   });
   it('does not load credentials or providers while global authority is disabled', async () => {
-    const loadAdmission = vi.fn();
-    await expect(executeAuthorizedLiveIntent({ ownerId: 'A', request, environment: { ...env, LIVE_TRADING_ENABLED: 'false' },
-      dependencies: { loadAdmission } })).resolves.toMatchObject({ state: 'rejected', reason: 'LIVE_TRADING_DISABLED' });
-    expect(loadAdmission).not.toHaveBeenCalled();
+    await expect(executeAuthorizedLiveIntent({ request, environment: { ...env, LIVE_TRADING_ENABLED: 'false' } })).resolves.toMatchObject({ state: 'rejected', reason: 'LIVE_TRADING_DISABLED' });
   });
   it('refuses MetaApi before admission, credentials, or provider access', async () => {
-    const loadAdmission = vi.fn();
     const meta = { ...request, provider: 'metaapi', symbol: 'EURUSD', operation: 'close' as const, providerPositionId: 'position-1' };
-    await expect(executeAuthorizedLiveIntent({ ownerId: 'A', request: meta, environment: env,
-      dependencies: { loadAdmission } })).resolves.toMatchObject({ state: 'rejected', reason: 'METAAPI_OPERATIONAL_PATH_RETIRED' });
-    expect(loadAdmission).not.toHaveBeenCalled();
+    await expect(executeAuthorizedLiveIntent({ request: meta, environment: env })).resolves.toMatchObject({ state: 'rejected', reason: 'METAAPI_OPERATIONAL_PATH_RETIRED' });
   });
   it('rejects Kraken opens before credentials, ledger, or provider access when atomic protection is unavailable', async () => {
-    const loadAdmission = vi.fn();
     const open = { ...request, operation: 'open' as const, stopLoss: 49_000, takeProfit: 52_000 };
-    await expect(executeAuthorizedLiveIntent({ ownerId: 'A', request: open, environment: env,
-      dependencies: { loadAdmission } })).resolves.toMatchObject({ state: 'rejected',
+    await expect(executeAuthorizedLiveIntent({ request: open, environment: env })).resolves.toMatchObject({ state: 'rejected',
       reason: 'KRAKEN_ATOMIC_PROTECTION_UNAVAILABLE' });
-    expect(loadAdmission).not.toHaveBeenCalled();
   });
-  it('executes only after owner, consent, subscription, legal, connection and permission checks', async () => {
-    const value = admission();
-    await expect(executeAuthorizedLiveIntent({ ownerId: 'A', request, environment: env,
-      dependencies: { loadAdmission: async () => value } })).resolves.toMatchObject({ state: 'confirmed' });
+  it('refuses Kraken closes while a safe spot reduction is unavailable', async () => {
+    await expect(executeAuthorizedLiveIntent({ request, environment: env }))
+      .resolves.toMatchObject({ state: 'rejected', reason: 'KRAKEN_REDUCE_ONLY_UNAVAILABLE' });
   });
   for (const [name, mutate, reason] of [
     ['owner', (a: LiveAdmission) => { a.credentialOwnerId = 'B'; }, 'OWNER_ISOLATION_FAILED'],
@@ -81,11 +71,8 @@ describe('authorized live execution boundary', () => {
     ['legal', (a: LiveAdmission) => { a.legalAccepted = false; }, 'LEGAL_ACCEPTANCE_REQUIRED'],
     ['connection', (a: LiveAdmission) => { a.connectionState = 'verified_read_only'; }, 'LIVE_CONNECTION_NOT_VERIFIED'],
     ['withdraw', (a: LiveAdmission) => { a.permissions.push('withdraw'); }, 'UNSAFE_PROVIDER_PERMISSIONS'],
-  ] as const) it(`rejects ${name} before provider submission`, async () => {
+  ] as const) it(`rejects ${name} at the account authority boundary`, () => {
     const value = admission(); mutate(value);
-    const result = await executeAuthorizedLiveIntent({ ownerId: 'A', request, environment: env,
-      dependencies: { loadAdmission: async () => value } });
-    expect(result).toMatchObject({ state: 'rejected', reason });
-    expect(value.adapter.submit).not.toHaveBeenCalled();
+    expect(liveAdmissionRejection(value, 'A', 'kraken', env)).toBe(reason);
   });
 });

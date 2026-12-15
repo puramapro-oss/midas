@@ -37,7 +37,7 @@ export async function loadReadOnlyReconciliation(ownerId: string, provider: Live
   }
   if (provider === 'kraken') {
     const exchange = createExchangeClient('kraken', { apiKey: identifier, secret, testnet: false });
-    const adapter = new KrakenExecutionAdapter({ createOrder: refuseMutation, cancelOrder: refuseMutation,
+    const adapter = new KrakenExecutionAdapter({ cancelOrder: refuseMutation,
       fetchOrder: (id, symbol) => exchange.fetchOrder(id, symbol) });
     return { reconcile: record => adapter.reconcile(record), close: async () => { await exchange.close?.(); } };
   }

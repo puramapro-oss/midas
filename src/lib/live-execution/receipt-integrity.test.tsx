@@ -13,7 +13,7 @@ const record: LiveExecutionRecord = { intent: { ownerId: 'owner-a', credentialOw
 
 describe('durable provider receipt integrity', () => {
   it.each(['BTC', undefined])('does not account a fee in an incompatible or unknown currency (%s)', async currency => {
-    const adapter = new KrakenExecutionAdapter({ createOrder: vi.fn(), cancelOrder: vi.fn(),
+    const adapter = new KrakenExecutionAdapter({ cancelOrder: vi.fn(),
       fetchOrder: vi.fn().mockResolvedValue({ id: 'owned-order', status: 'open', filled: 0.004,
         average: 50_000, fee: { cost: 0.00001, currency } }) });
     const observed = await adapter.reconcile(record);
@@ -26,12 +26,6 @@ describe('durable provider receipt integrity', () => {
     });
   });
 
-  it('requests quote-currency fees on closing orders but still verifies the receipt', async () => {
-    const createOrder = vi.fn().mockResolvedValue({ id: 'owned-order', status: 'open', filled: 0 });
-    const adapter = new KrakenExecutionAdapter({ createOrder, cancelOrder: vi.fn(), fetchOrder: vi.fn() });
-    await adapter.submit(record.intent);
-    expect(createOrder.mock.calls[0][5]).toMatchObject({ oflags: 'fciq' });
-  });
   it.each([
     ['another order', { providerOrderId: 'foreign-order' }, 'PROVIDER_ORDER_MISMATCH'],
     ['missing order identity', { providerOrderId: undefined }, 'PROVIDER_ORDER_MISMATCH'],
@@ -56,7 +50,7 @@ describe('durable provider receipt integrity', () => {
   });
 
   it('never substitutes a limit price for an unknown execution price', async () => {
-    const adapter = new KrakenExecutionAdapter({ createOrder: vi.fn(), cancelOrder: vi.fn(),
+    const adapter = new KrakenExecutionAdapter({ cancelOrder: vi.fn(),
       fetchOrder: vi.fn().mockResolvedValue({ id: 'owned-order', status: 'canceled', filled: 0.004,
         price: 51_000, fee: { cost: 0.4, currency: 'USD' } }) });
     const observed = await adapter.reconcile(record);

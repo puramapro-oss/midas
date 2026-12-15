@@ -78,11 +78,11 @@ describe('server account isolation', () => {
   it('applies the lower independent demo ceiling', async () => {
     expect((await executeAccountDemoIntent({ ...fixtures(), ceilings: { ...limits, maxOrderNotional: 0.5 } })).reason).toBe('MAX_ORDER_NOTIONAL_EXCEEDED');
   });
-  it('reconciles an unknown outcome on retry without submitting again', async () => {
+  it('keeps an unknown outcome without an order ID quarantined on retry', async () => {
     const input = fixtures(); vi.mocked(input.adapter.submit).mockRejectedValueOnce(new Error('network timeout'));
     expect((await executeAccountDemoIntent(input)).state).toBe('unknown');
-    await executeAccountDemoIntent(input);
-    expect(input.adapter.submit).toHaveBeenCalledTimes(1); expect(input.adapter.reconcile).toHaveBeenCalledTimes(1);
+    expect(await executeAccountDemoIntent(input)).toMatchObject({ state: 'unknown', replayed: true, reason: 'PROVIDER_ORDER_ID_UNRESOLVED' });
+    expect(input.adapter.submit).toHaveBeenCalledTimes(1); expect(input.adapter.reconcile).not.toHaveBeenCalled();
   });
 });
 

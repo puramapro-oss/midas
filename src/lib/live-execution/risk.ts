@@ -28,12 +28,14 @@ export function assertLiveRisk(intent: LiveExecutionIntent, risk: RiskContext): 
       !Number.isInteger(risk.openPositions) || risk.openPositions < 0 || !(risk.quantityMultiplier > 0)) {
     throw new Error('INVALID_RISK_INPUT');
   }
+  if ((intent.operation !== undefined && intent.operation !== 'open' && intent.operation !== 'close') ||
+      !Number.isFinite(risk.positionSignedQuantity)) throw new Error('INVALID_RISK_INPUT');
   if (intent.ownerId !== intent.credentialOwnerId) throw new Error('CREDENTIAL_OWNER_MISMATCH');
   if (intent.provider !== risk.credentialProvider) throw new Error('CREDENTIAL_PROVIDER_MISMATCH');
   // Openings stay fail-closed. A close may continue only when later checks prove it reduces.
   if (intent.operation !== 'close' && risk.killSwitch !== 'clear') throw new Error('KILL_SWITCH_NOT_CLEAR');
   if (intent.operation !== 'close' && risk.userEmergencyStop) throw new Error('USER_EMERGENCY_STOP_ACTIVE');
-  if (intent.operation === 'close' && risk.killSwitch === 'unavailable') throw new Error('KILL_SWITCH_NOT_CLEAR');
+  if (intent.operation === 'close' && risk.killSwitch !== 'clear' && risk.killSwitch !== 'armed') throw new Error('KILL_SWITCH_NOT_CLEAR');
   if (risk.now - risk.killSwitchObservedAt > risk.limits.maxDataAgeMs) throw new Error('KILL_SWITCH_STALE');
   if (risk.tradingPermission !== 'enabled') throw new Error('TRADING_PERMISSION_NOT_CONFIRMED');
   if (risk.withdrawalsEnabled) throw new Error('WITHDRAWAL_PERMISSION_FORBIDDEN');
@@ -74,7 +76,7 @@ export function assertLiveRisk(intent: LiveExecutionIntent, risk: RiskContext): 
       if (risk.userEmergencyStop) throw new Error('USER_EMERGENCY_STOP_ACTIVE');
       throw new Error(refusal);
     }
-    return;
+    if (intent.provider !== 'kraken') return;
   }
   // The current durable journal has one position per owner/provider/symbol.
   // MT4 can open another ticket instead of increasing that same position.
@@ -88,14 +90,16 @@ export function assertLiveRisk(intent: LiveExecutionIntent, risk: RiskContext): 
   const notional = intent.quantity * risk.quantityMultiplier * riskPrice;
   if (leverage > risk.limits.maxLeverage) throw new Error('MAX_LEVERAGE_EXCEEDED');
   if (notional > risk.limits.maxOrderNotional) throw new Error('MAX_ORDER_NOTIONAL_EXCEEDED');
-  if ((intent.operation ?? 'open') === 'open' && risk.currentExposure + notional > risk.limits.maxExposure) {
+  if (risk.observedSpreadBps > risk.limits.maxSpreadBps) throw new Error('MAX_SPREAD_EXCEEDED');
+  if (risk.estimatedSlippageBps > risk.limits.maxSlippageBps) throw new Error('MAX_SLIPPAGE_EXCEEDED');
+  // A proven Kraken reduction keeps execution limits even under a stop.
+  if (intent.operation === 'close') return;
+  if (risk.currentExposure + notional > risk.limits.maxExposure) {
     throw new Error('MAX_EXPOSURE_EXCEEDED');
   }
   if (risk.dailyLoss >= risk.limits.maxDailyLoss) throw new Error('MAX_DAILY_LOSS_REACHED');
-  if ((intent.operation ?? 'open') === 'open' && risk.openPositions >= risk.limits.maxOpenPositions) {
+  if (risk.openPositions >= risk.limits.maxOpenPositions) {
     throw new Error('MAX_OPEN_POSITIONS_REACHED');
   }
-  if (risk.observedSpreadBps > risk.limits.maxSpreadBps) throw new Error('MAX_SPREAD_EXCEEDED');
-  if (risk.estimatedSlippageBps > risk.limits.maxSlippageBps) throw new Error('MAX_SLIPPAGE_EXCEEDED');
   assertOwnFundsCaps(intent, risk);
 }

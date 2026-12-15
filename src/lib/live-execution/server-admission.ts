@@ -15,10 +15,11 @@ import { assertVantageMetaApiTradingAccount } from '@/lib/brokers/metaapi/identi
 
 type IntentRequest = { provider: LiveProvider; symbol: string; side: 'buy' | 'sell'; quantity: number; expectedPrice: number;
   operation?: 'open' | 'close'; limitPrice?: number; type?: 'market' | 'limit'; stopLoss?: number; takeProfit?: number };
-type AuthorizationRow = { broker_connection_id: string | null; credential_source: 'system' | 'user'; status: LiveAdmission['authorizationStatus']; consent_version: string };
+type AuthorizationRow = { broker_connection_id: string | null; credential_source: 'system' | 'user';
+  status: LiveAdmission['authorizationStatus']; consent_version: string; updated_at: string; approval_ref: string | null };
 type ConnectionRow = { id: string; user_id: string; provider: LiveProvider; environment: string; platform: 'mt4' | 'mt5' | null;
   region: string | null; identifier_encrypted: string; identifier_iv: string; secret_encrypted: string; secret_iv: string;
-  validation_state: LiveAdmission['connectionState']; permissions: string[] };
+  validation_state: LiveAdmission['connectionState']; permissions: string[]; updated_at: string };
 
 function required(value: string | undefined, name: string): string {
   if (!value?.trim()) throw new Error(`${name}_MISSING`);
@@ -56,18 +57,27 @@ export async function loadServerLiveAdmission(ownerId: string, request: IntentRe
   const admissionStartedAt = Date.now();
   const root = createServiceClient();
   const midas = root.schema('midas');
+  const loadAuthorization = () => one<AuthorizationRow>(midas.from('live_trading_authorizations').select(
+    'broker_connection_id,credential_source,status,consent_version,updated_at,approval_ref')
+    .eq('user_id', ownerId).eq('provider', request.provider).maybeSingle(), 'AUTHORIZATION');
+  const loadKillSwitch = () => one<{ trading_halted: boolean }>(
+    root.from('system_settings').select('trading_halted').eq('id', 1).single(), 'KILL_SWITCH');
+  const loadSubscriptions = () => midas.from('subscriptions').select('id').eq('user_id', ownerId).eq('app_id', 'midas')
+    .eq('status', 'active').in('plan', ['pro', 'ultra']).limit(1);
+  const loadLegal = () => midas.from('legal_acceptances').select('doc_type').eq('user_id', ownerId)
+    .in('doc_type', ['cgu', 'cgv', 'confidentialite']);
+  const legalComplete = (rows: { doc_type: unknown }[] | null) => {
+    const legalTypes = new Set((rows ?? []).map(row => row.doc_type));
+    return ['cgu', 'cgv', 'confidentialite'].every(type => legalTypes.has(type));
+  };
   // Capture before reading positions/daily risk. The durable reservation checks
   // that no other execution changed this account while those reads were in flight.
   const revision = await midas.rpc('live_execution_revision', { p_user_id: ownerId, p_provider: request.provider });
   if (revision.error || typeof revision.data !== 'string' || !/^\d+$/.test(revision.data)) throw new Error('RISK_SNAPSHOT_UNAVAILABLE');
   const [authorization, riskSettings, killSwitch, subscriptions, legal, positions, dailyRisk, siblingPositions, siblingDaily, siblingIntents] = await Promise.all([
-    one<AuthorizationRow>(midas.from('live_trading_authorizations').select(
-      'broker_connection_id,credential_source,status,consent_version').eq('user_id', ownerId).eq('provider', request.provider).maybeSingle(), 'AUTHORIZATION'),
+    loadAuthorization(),
     one<Record<string, unknown>>(midas.from('user_risk_settings').select('*').eq('user_id', ownerId).eq('provider', request.provider).maybeSingle(), 'RISK_SETTINGS'),
-    one<{ trading_halted: boolean; updated_at: string }>(root.from('system_settings').select('trading_halted,updated_at').eq('id', 1).single(), 'KILL_SWITCH'),
-    midas.from('subscriptions').select('id').eq('user_id', ownerId).eq('app_id', 'midas')
-      .eq('status', 'active').in('plan', ['pro', 'ultra']).limit(1),
-    midas.from('legal_acceptances').select('doc_type').eq('user_id', ownerId).in('doc_type', ['cgu', 'cgv', 'confidentialite']),
+    loadKillSwitch(), loadSubscriptions(), loadLegal(),
     midas.from('live_positions').select('symbol,signed_quantity,average_entry,provider_position_id').eq('user_id', ownerId).eq('provider', request.provider),
     midas.from('live_daily_risk').select('realized_pnl,fees').eq('user_id', ownerId).eq('provider', request.provider)
       .eq('risk_day', new Date().toISOString().slice(0, 10)).maybeSingle(),
@@ -80,11 +90,12 @@ export async function loadServerLiveAdmission(ownerId: string, request: IntentRe
     if (result.error) throw new Error('ADMISSION_DATABASE_UNAVAILABLE');
   }
   const subscriptionActive = Array.isArray(subscriptions.data) && subscriptions.data.length === 1;
-  const legalTypes = new Set((legal.data ?? []).map(row => String((row as { doc_type: unknown }).doc_type)));
-  const legalAccepted = ['cgu', 'cgv', 'confidentialite'].every(type => legalTypes.has(type));
+  const legalAccepted = legalComplete(legal.data);
   const entitled = hasLiveEntitlement({ ownerId, credentialSource: authorization.credential_source, subscriptionActive }, process.env);
-  if (authorization.status !== 'approved' || !entitled || !legalAccepted || killSwitch.trading_halted ||
-      riskSettings.emergency_stop !== false) throw new Error('LIVE_ADMISSION_BLOCKED');
+  const mayReduceRisk = purpose === 'cancel' || request.operation === 'close';
+  if (authorization.status !== 'approved' || !entitled || !legalAccepted || typeof killSwitch.trading_halted !== 'boolean' ||
+      typeof riskSettings.emergency_stop !== 'boolean' ||
+      (!mayReduceRisk && (killSwitch.trading_halted || riskSettings.emergency_stop))) throw new Error('LIVE_ADMISSION_BLOCKED');
   const limits: RiskContext['limits'] = {
     maxOrderNotional: finite(riskSettings.max_order_notional, 'MAX_ORDER_NOTIONAL'),
     maxExposure: finite(riskSettings.max_exposure, 'MAX_EXPOSURE'),
@@ -117,7 +128,7 @@ export async function loadServerLiveAdmission(ownerId: string, request: IntentRe
     }
   } else {
     connection = await one<ConnectionRow>(midas.from('broker_connections').select(
-      'id,user_id,provider,environment,platform,region,identifier_encrypted,identifier_iv,secret_encrypted,secret_iv,validation_state,permissions')
+      'id,user_id,provider,environment,platform,region,identifier_encrypted,identifier_iv,secret_encrypted,secret_iv,validation_state,permissions,updated_at')
       .eq('id', authorization.broker_connection_id).eq('user_id', ownerId).eq('provider', request.provider).maybeSingle(), 'CONNECTION');
     identifier = decrypt(connection.identifier_encrypted, connection.identifier_iv);
     secret = decrypt(connection.secret_encrypted, connection.secret_iv);
@@ -132,7 +143,8 @@ export async function loadServerLiveAdmission(ownerId: string, request: IntentRe
   let ownFundsFault: string | undefined = 'REFERENCE_CAPITAL_UNAVAILABLE';
   if (request.provider === 'kraken') {
     const exchange = createExchangeClient('kraken', { apiKey: identifier, secret, testnet: false }) as Exchange & { privatePostGetApiKeyInfo(): Promise<unknown> };
-    const [keyInfoRaw, ticker, book] = await Promise.all([exchange.privatePostGetApiKeyInfo(), exchange.fetchTicker(request.symbol), exchange.fetchOrderBook(request.symbol, 10)]);
+    const [keyInfoRaw, market] = await Promise.all([exchange.privatePostGetApiKeyInfo(), purpose === 'submit' ?
+      Promise.all([exchange.fetchTicker(request.symbol), exchange.fetchOrderBook(request.symbol, 10)]) : null]);
     const keyInfo = keyInfoRaw as { error?: unknown; result?: { permissions?: unknown; ip_allowlist?: unknown } };
     if (!Array.isArray(keyInfo.error) || keyInfo.error.length || !Array.isArray(keyInfo.result?.permissions) || !Array.isArray(keyInfo.result?.ip_allowlist)) throw new Error('KRAKEN_KEY_INFO_INVALID');
     const providerPermissions = new Set(keyInfo.result.permissions as string[]);
@@ -141,37 +153,40 @@ export async function loadServerLiveAdmission(ownerId: string, request: IntentRe
       providerPermissions.has('earn-funds') ||
       providerPermissions.has('add-withdraw-address') || providerPermissions.has('update-withdraw-address');
     if (keyInfo.result.ip_allowlist.length === 0) throw new Error('KRAKEN_IP_ALLOWLIST_REQUIRED');
-    const bid = finite(ticker.bid, 'KRAKEN_BID'), ask = finite(ticker.ask, 'KRAKEN_ASK');
-    const middle = (bid + ask) / 2; observedSpreadBps = middle > 0 ? ((ask - bid) / middle) * 10_000 : Number.POSITIVE_INFINITY;
-    marketObservedAt = requireKrakenQuoteTime(ticker.timestamp);
-    let remaining = request.quantity, quote = 0;
-    for (const level of request.side === 'buy' ? (book.asks ?? []) : (book.bids ?? [])) {
-      const price = finite(level[0], 'KRAKEN_BOOK_PRICE'), amount = finite(level[1], 'KRAKEN_BOOK_AMOUNT');
-      const used = Math.min(remaining, amount); quote += used * price; remaining -= used; if (remaining <= 0) break;
+    if (market) {
+      const [ticker, book] = market;
+      const bid = finite(ticker.bid, 'KRAKEN_BID'), ask = finite(ticker.ask, 'KRAKEN_ASK');
+      const middle = (bid + ask) / 2; observedSpreadBps = middle > 0 ? ((ask - bid) / middle) * 10_000 : Number.POSITIVE_INFINITY;
+      marketObservedAt = requireKrakenQuoteTime(ticker.timestamp);
+      let remaining = request.quantity, quote = 0;
+      for (const level of request.side === 'buy' ? (book.asks ?? []) : (book.bids ?? [])) {
+        const price = finite(level[0], 'KRAKEN_BOOK_PRICE'), amount = finite(level[1], 'KRAKEN_BOOK_AMOUNT');
+        const used = Math.min(remaining, amount); quote += used * price; remaining -= used; if (remaining <= 0) break;
+      }
+      estimatedSlippageBps = remaining > 0 ? Number.POSITIVE_INFINITY : Math.abs((quote / request.quantity - request.expectedPrice) / request.expectedPrice) * 10_000;
+      referencePrice = Math.max(ask, quote / request.quantity);
+      // After the ticker clock. Balance is own-funds proof only. An outage must not trap a reducing close.
+      // Quote cash only. Other assets and a missing credit field stay unproven.
+      let krakenCapital: ReturnType<typeof krakenQuoteCashOwnFunds>;
+      try {
+        const balance = await exchange.fetchBalance();
+        krakenCapital = krakenQuoteCashOwnFunds({
+          symbol: request.symbol, total: balance.total,
+          credit: (balance as { credit?: unknown }).credit, observedAt: balance.timestamp,
+        });
+      } catch {
+        krakenCapital = { fault: 'REFERENCE_CAPITAL_UNAVAILABLE' };
+      }
+      if ('ownFunds' in krakenCapital) { ownFunds = krakenCapital.ownFunds; ownFundsFault = undefined; }
+      else ownFundsFault = krakenCapital.fault;
+      const exposures = await Promise.all(positionRows.map(async row => {
+        const value = row as Record<string, unknown>;
+        const positionTicker = await exchange.fetchTicker(String(value.symbol));
+        const last = finite(positionTicker.last, 'KRAKEN_POSITION_PRICE');
+        return Math.abs(signedFinite(value.signed_quantity, 'POSITION_QUANTITY')) * Math.max(last, finite(value.average_entry, 'POSITION_ENTRY'));
+      }));
+      currentExposure = exposures.reduce((sum, value) => sum + value, 0);
     }
-    estimatedSlippageBps = remaining > 0 ? Number.POSITIVE_INFINITY : Math.abs((quote / request.quantity - request.expectedPrice) / request.expectedPrice) * 10_000;
-    referencePrice = Math.max(ask, quote / request.quantity);
-    // After the ticker clock. Balance is own-funds proof only. An outage must not trap a reducing close.
-    // Quote cash only. Other assets and a missing credit field stay unproven.
-    let krakenCapital: ReturnType<typeof krakenQuoteCashOwnFunds>;
-    try {
-      const balance = await exchange.fetchBalance();
-      krakenCapital = krakenQuoteCashOwnFunds({
-        symbol: request.symbol, total: balance.total,
-        credit: (balance as { credit?: unknown }).credit, observedAt: balance.timestamp,
-      });
-    } catch {
-      krakenCapital = { fault: 'REFERENCE_CAPITAL_UNAVAILABLE' };
-    }
-    if ('ownFunds' in krakenCapital) { ownFunds = krakenCapital.ownFunds; ownFundsFault = undefined; }
-    else ownFundsFault = krakenCapital.fault;
-    const exposures = await Promise.all(positionRows.map(async row => {
-      const value = row as Record<string, unknown>;
-      const positionTicker = await exchange.fetchTicker(String(value.symbol));
-      const last = finite(positionTicker.last, 'KRAKEN_POSITION_PRICE');
-      return Math.abs(signedFinite(value.signed_quantity, 'POSITION_QUANTITY')) * Math.max(last, finite(value.average_entry, 'POSITION_ENTRY'));
-    }));
-    currentExposure = exposures.reduce((sum, value) => sum + value, 0);
     adapter = new KrakenExecutionAdapter(exchange);
     close = async () => { await exchange.close?.(); };
   } else {
@@ -231,6 +246,33 @@ export async function loadServerLiveAdmission(ownerId: string, request: IntentRe
     adapter = new MetaApiExecutionAdapter(transport);
     close = () => connector.disconnect();
   }
+  const beforeDispatch = async (): Promise<boolean> => {
+    const [plans, docs, currentConnection] = await Promise.all([
+      loadSubscriptions(), loadLegal(),
+      connection ? one<Pick<ConnectionRow, 'updated_at' | 'validation_state'>>(midas.from('broker_connections')
+        .select('updated_at,validation_state').eq('id', connection.id).eq('user_id', ownerId)
+        .eq('provider', request.provider).maybeSingle(), 'CONNECTION') : null,
+    ]);
+    // These volatile gates are read after the other checks before provider dispatch.
+    const [current, settings, stop] = await Promise.all([
+      loadAuthorization(),
+      one<{ emergency_stop: boolean; version: number }>(midas.from('user_risk_settings').select('emergency_stop,version')
+        .eq('user_id', ownerId).eq('provider', request.provider).maybeSingle(), 'RISK_SETTINGS'),
+      loadKillSwitch(),
+    ]);
+    const stillEntitled = hasLiveEntitlement({ ownerId, credentialSource: current.credential_source,
+      subscriptionActive: Array.isArray(plans.data) && plans.data.length === 1 }, process.env);
+    if (current.status !== 'approved' || current.credential_source !== authorization.credential_source ||
+        current.broker_connection_id !== authorization.broker_connection_id || current.consent_version !== authorization.consent_version ||
+        !current.updated_at || current.updated_at !== authorization.updated_at || !current.approval_ref ||
+        current.approval_ref !== authorization.approval_ref || !stillEntitled || plans.error || docs.error || !legalComplete(docs.data) ||
+        !settings.version || settings.version !== riskSettings.version || typeof settings.emergency_stop !== 'boolean' ||
+        typeof stop.trading_halted !== 'boolean' || (currentConnection && (currentConnection.validation_state !== 'verified_live' ||
+          !currentConnection.updated_at || currentConnection.updated_at !== connection?.updated_at))) throw new Error('LIVE_ADMISSION_CHANGED');
+    const halted = stop.trading_halted || settings.emergency_stop;
+    if (halted && !mayReduceRisk) throw new Error('LIVE_ADMISSION_CHANGED');
+    return halted;
+  };
   const permissions = connection?.permissions ?? (tradingPermission === 'enabled' ? ['read', 'trade'] : ['read']);
   return { ownerId, credentialOwnerId: ownerId, credentialSource: authorization.credential_source,
     provider: request.provider, authorizationStatus: authorization.status,
@@ -244,5 +286,6 @@ export async function loadServerLiveAdmission(ownerId: string, request: IntentRe
       positionSignedQuantity, providerPositionId,
       openPositions: positionRows.length, observedSpreadBps, estimatedSlippageBps, limits,
       ...(ownFunds ? { ownFunds } : {}), ...(ownFundsFault ? { ownFundsFault } : {}), siblingBooks },
-    ledger: new PostgresLiveExecutionLedger(midas, authorization.broker_connection_id, revision.data), adapter, close };
+    ledger: new PostgresLiveExecutionLedger(midas, authorization.broker_connection_id, revision.data), adapter,
+    brokerConnectionId: authorization.broker_connection_id, beforeDispatch, close };
 }

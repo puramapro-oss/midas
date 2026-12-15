@@ -1,9 +1,9 @@
 import { z } from 'zod';
+import { krakenSubmissionRefusal } from './adapters';
 import { resolveLiveExecutionAuthority } from './authority';
-import { executeLiveIntent } from './engine';
 import { hasLiveEntitlement } from './entitlement';
 import { isMetaApiIntentSymbol } from './metaapi-symbol';
-import type { ExecutionResult, LiveExecutionAdapter, LiveExecutionIntent, LiveExecutionLedger, RiskContext } from './types';
+import type { ExecutionResult, LiveExecutionAdapter, LiveExecutionLedger, RiskContext } from './types';
 
 export const liveIntentSchema = z.object({
   idempotencyKey: z.string().trim().min(8).max(128).regex(/^[A-Za-z0-9._:-]+$/),
@@ -44,11 +44,9 @@ export type LiveAdmission = {
   risk: RiskContext;
   ledger: LiveExecutionLedger;
   adapter: LiveExecutionAdapter;
+  brokerConnectionId?: string | null;
+  beforeDispatch?: () => Promise<boolean>;
   close?: () => Promise<void>;
-};
-
-export type LiveExecutionDependencies = {
-  loadAdmission(ownerId: string, request: z.output<typeof liveIntentSchema>): Promise<LiveAdmission>;
 };
 
 function rejected(reason: string): ExecutionResult { return { state: 'rejected', replayed: false, reason }; }
@@ -71,28 +69,16 @@ export function liveAdmissionRejection(admission: LiveAdmission, ownerId: string
 }
 
 export async function executeAuthorizedLiveIntent(input: {
-  ownerId: string;
+  // Retain the call shape used by historical audits. Refusals require no admission.
+  ownerId?: string;
+  dependencies?: { loadAdmission(ownerId: string, request: z.output<typeof liveIntentSchema>): Promise<LiveAdmission> };
   request: unknown;
   environment: Readonly<Record<string, string | undefined>>;
-  dependencies: LiveExecutionDependencies;
 }): Promise<ExecutionResult> {
   const authority = resolveLiveExecutionAuthority(input.environment);
   if (!authority.allowed) return rejected(authority.reason);
   const parsed = liveIntentSchema.safeParse(input.request);
   if (!parsed.success) return rejected('INVALID_LIVE_INTENT');
   if (parsed.data.provider === 'metaapi') return rejected('METAAPI_OPERATIONAL_PATH_RETIRED');
-  if (parsed.data.provider === 'kraken' && parsed.data.operation === 'open') {
-    return rejected('KRAKEN_ATOMIC_PROTECTION_UNAVAILABLE');
-  }
-
-  let admission: LiveAdmission;
-  try { admission = await input.dependencies.loadAdmission(input.ownerId, parsed.data); }
-  catch { return rejected('LIVE_ADMISSION_UNAVAILABLE'); }
-  try {
-    const admissionFailure = liveAdmissionRejection(admission, input.ownerId, parsed.data.provider, input.environment);
-    if (admissionFailure) return rejected(admissionFailure);
-    const intent: LiveExecutionIntent = { ...parsed.data, ownerId: input.ownerId, credentialOwnerId: admission.credentialOwnerId };
-    return await executeLiveIntent({ intent, risk: admission.risk, ledger: admission.ledger,
-      adapter: admission.adapter, environment: input.environment });
-  } finally { await admission.close?.().catch(() => undefined); }
+  return rejected(krakenSubmissionRefusal(parsed.data.operation));
 }

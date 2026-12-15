@@ -2,7 +2,6 @@ import { describe, expect, it, vi } from 'vitest';
 import { KrakenExecutionAdapter, MetaApiExecutionAdapter } from './adapters';
 import { executeLiveIntent } from './engine';
 import { provenCashOwnFunds } from './reference-capital-cash';
-import { resolveProviderRiskLimits } from './risk-config';
 import type { LiveExecutionIntent, LiveExecutionLedger, LiveExecutionRecord, RiskContext } from './types';
 
 const intent: LiveExecutionIntent = { idempotencyKey: 'intent-00000001', ownerId: 'owner-a', credentialOwnerId: 'owner-a',
@@ -162,6 +161,30 @@ describe('live execution fail-closed kernel', () => {
     expect(submit).not.toHaveBeenCalled(); expect(reconcile).toHaveBeenCalledOnce();
   });
 
+  it('leaves a concurrent first acknowledgement to the submitting request', async () => {
+    const store = ledger({ intent, state: 'prepared', updatedAt: risk.now });
+    const adapter = { submit: vi.fn(), reconcile: vi.fn() };
+    await expect(executeLiveIntent({ intent, risk, ledger: store, adapter, environment: allowed }))
+      .resolves.toEqual({ state: 'unknown', replayed: true, reason: 'PROVIDER_ORDER_ID_UNRESOLVED' });
+    expect(store.mark).not.toHaveBeenCalled();
+    expect(adapter.submit).not.toHaveBeenCalled();
+    expect(adapter.reconcile).not.toHaveBeenCalled();
+  });
+
+  it('consumes the reserved key without submitting when the final mandate check fails', async () => {
+    const store = ledger();
+    const submit = vi.fn();
+    const beforeDispatch = vi.fn(async () => {
+      expect(store.prepare).toHaveBeenCalledOnce();
+      throw new Error('mandate revoked');
+    });
+    await expect(executeLiveIntent({ intent, risk, ledger: store, adapter: { submit, reconcile: vi.fn() },
+      environment: allowed, beforeDispatch })).resolves.toMatchObject({ state: 'rejected', reason: 'LIVE_ADMISSION_CHANGED' });
+    expect(beforeDispatch).toHaveBeenCalledOnce();
+    expect(submit).not.toHaveBeenCalled();
+    expect(store.mark).toHaveBeenCalledWith('owner-a:kraken:intent-00000001', 'rejected');
+  });
+
   it('namespaces durable idempotency by owner and provider', async () => {
     const store = ledger();
     await executeLiveIntent({ intent, risk, ledger: store, adapter: {
@@ -188,12 +211,14 @@ describe('live execution fail-closed kernel', () => {
 
   it('keeps an incomplete HTTP-success receipt unknown after failed reread', async () => {
     const store = ledger();
+    const reconcile = vi.fn();
     const result = await executeLiveIntent({ intent, risk, ledger: store, adapter: {
       submit: vi.fn().mockResolvedValue({ clientOrderId: intent.idempotencyKey, status: 'unknown', observedAt: 10_001 }),
-      reconcile: vi.fn().mockRejectedValue(new Error('timeout')),
+      reconcile,
     }, environment: allowed });
-    expect(result).toEqual({ state: 'unknown', replayed: true, reason: 'RECONCILIATION_UNAVAILABLE' });
+    expect(result).toEqual({ state: 'unknown', replayed: true, reason: 'PROVIDER_ORDER_ID_UNRESOLVED' });
     expect(store.mark).toHaveBeenCalledWith('owner-a:kraken:intent-00000001', 'unknown');
+    expect(reconcile).not.toHaveBeenCalled();
   });
 
   it('fails closed when the durable ledger is unavailable', async () => {
@@ -204,53 +229,18 @@ describe('live execution fail-closed kernel', () => {
   });
 });
 
-describe('provider-specific risk configuration', () => {
-  const configured = (prefix: string) => ({
-    [`${prefix}MAX_ORDER_NOTIONAL`]: '100', [`${prefix}MAX_EXPOSURE`]: '300',
-    [`${prefix}MAX_DAILY_LOSS`]: '25', [`${prefix}MAX_OPEN_POSITIONS`]: '2',
-    [`${prefix}MAX_LEVERAGE`]: '1',
-    [`${prefix}MAX_DATA_AGE_MS`]: '5000', [`${prefix}MAX_SPREAD_BPS`]: '8',
-    [`${prefix}MAX_SLIPPAGE_BPS`]: '10',
-  });
-
-  it('keeps Kraken and Vantage limits separate without implicit defaults', () => {
-    const environment = { ...configured('MIDAS_KRAKEN_RISK_'), ...configured('MIDAS_VANTAGE_RISK_'),
-      MIDAS_VANTAGE_RISK_MAX_ORDER_NOTIONAL: '50' };
-    const kraken = resolveProviderRiskLimits('kraken', environment);
-    const vantage = resolveProviderRiskLimits('metaapi', environment);
-    expect(kraken.configured && kraken.limits.maxOrderNotional).toBe(100);
-    expect(vantage.configured && vantage.limits.maxOrderNotional).toBe(50);
-  });
-
-  it('fails closed when any provider limit is absent or invalid', () => {
-    const result = resolveProviderRiskLimits('kraken', { ...configured('MIDAS_KRAKEN_RISK_'),
-      MIDAS_KRAKEN_RISK_MAX_OPEN_POSITIONS: '1.5', MIDAS_KRAKEN_RISK_MAX_SPREAD_BPS: '' });
-    expect(result).toEqual({ configured: false, missingOrInvalid: [
-      'MIDAS_KRAKEN_RISK_MAX_OPEN_POSITIONS', 'MIDAS_KRAKEN_RISK_MAX_SPREAD_BPS',
-    ] });
-  });
-});
-
 describe('provider execution adapters with injected transports', () => {
-  it('refuses an unprotected Kraken open before a provider mutation', async () => {
-    const createOrder = vi.fn();
-    const adapter = new KrakenExecutionAdapter({ createOrder, fetchOrder: vi.fn(), cancelOrder: vi.fn() });
-    await expect(adapter.submit(intent)).rejects.toThrow('KRAKEN_ATOMIC_PROTECTION_UNAVAILABLE');
-    expect(createOrder).not.toHaveBeenCalled();
-  });
-
-  it('maps a risk-reducing Kraken close with only the idempotency identifier', async () => {
-    const createOrder = vi.fn().mockResolvedValue({ id: 'K-1', status: 'closed',
-      filled: 0.01, average: 50_000, fee: { cost: 1, currency: 'USD' }, timestamp: 10_001 });
-    const adapter = new KrakenExecutionAdapter({ createOrder, fetchOrder: vi.fn(), cancelOrder: vi.fn() });
-    const receipt = await adapter.submit({ ...intent, operation: 'close', stopLoss: 0, takeProfit: 0 });
-    expect(createOrder).toHaveBeenCalledWith('BTC/USD', 'limit', 'buy', 0.01, 50_000,
-      { clientOrderId: expect.stringMatching(/^[a-f0-9]{32}$/), oflags: 'fciq' });
-    expect(receipt).toMatchObject({ providerOrderId: 'K-1', status: 'filled', filledQuantity: 0.01 });
-  });
+  it.each([['open', 'KRAKEN_ATOMIC_PROTECTION_UNAVAILABLE'], ['close', 'KRAKEN_REDUCE_ONLY_UNAVAILABLE']] as const)
+    ('refuses Kraken %s before any access to the provider', async (operation, reason) => {
+      const transport = { createOrder: vi.fn(), fetchOrder: vi.fn(), cancelOrder: vi.fn() };
+      await expect(new KrakenExecutionAdapter(transport).submit({ ...intent, operation })).rejects.toThrow(reason);
+      expect(transport.createOrder).not.toHaveBeenCalled();
+      expect(transport.fetchOrder).not.toHaveBeenCalled();
+      expect(transport.cancelOrder).not.toHaveBeenCalled();
+    });
 
   it('maps an open Kraken order with a cumulative fill as partially filled', async () => {
-    const adapter = new KrakenExecutionAdapter({ createOrder: vi.fn(),
+    const adapter = new KrakenExecutionAdapter({
       fetchOrder: vi.fn().mockResolvedValue({ id: 'K-1', status: 'open',
         filled: 0.004, average: 50_000, fee: { cost: 0.4, currency: 'USD' }, timestamp: 10_001 }), cancelOrder: vi.fn() });
     const receipt = await adapter.reconcile({ intent, state: 'submitted', providerOrderId: 'K-1', updatedAt: 10_000 });
@@ -294,7 +284,7 @@ describe('provider execution adapters with injected transports', () => {
   it('cancels Kraken and MetaApi orders only by their reconciled provider id', async () => {
     const record: LiveExecutionRecord = { intent, state: 'submitted', providerOrderId: 'K-1', updatedAt: 10_001 };
     const cancelOrder = vi.fn().mockResolvedValue({ id: 'K-1', status: 'canceled', timestamp: 10_002 });
-    const kraken = new KrakenExecutionAdapter({ createOrder: vi.fn(),
+    const kraken = new KrakenExecutionAdapter({
       fetchOrder: vi.fn().mockResolvedValue({ id: 'K-1', status: 'canceled', filled: 0, timestamp: 10_002 }), cancelOrder });
     expect(await kraken.cancel(record)).toMatchObject({ providerOrderId: 'K-1', status: 'canceled' });
     expect(cancelOrder).toHaveBeenCalledWith('K-1', 'BTC/USD');
@@ -320,7 +310,7 @@ describe('provider execution adapters with injected transports', () => {
 
   it('refuses cancellation without a provider order id', async () => {
     const record: LiveExecutionRecord = { intent, state: 'unknown', updatedAt: 10_001 };
-    const kraken = new KrakenExecutionAdapter({ createOrder: vi.fn(), fetchOrder: vi.fn(), cancelOrder: vi.fn() });
+    const kraken = new KrakenExecutionAdapter({ fetchOrder: vi.fn(), cancelOrder: vi.fn() });
     const metaApi = new MetaApiExecutionAdapter({ trade: vi.fn(), readOrder: vi.fn() });
     await expect(kraken.cancel(record)).rejects.toThrow('KRAKEN_ORDER_ID_UNKNOWN');
     await expect(metaApi.cancel({ ...record, intent: { ...intent, provider: 'metaapi' } }))

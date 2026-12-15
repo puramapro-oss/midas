@@ -51,7 +51,7 @@ describe('visible voluntary personal consent', () => {
     const fetcher = await mountConsent();
     expect(button('Enregistrer mon consentement MetaApi')).toBeUndefined();
     expect(container.textContent).not.toContain('MetaApi / MT4-MT5');
-    expect(container.textContent).toContain('Capital.com est prévu en lecture seule. La connexion et l’enregistrement des identifiants restent à confirmer.');
+    expect(container.textContent).toContain('Capital.com est limité à la lecture seule. La vérification ne permet pas de passer des ordres.');
     expect(container.textContent).not.toContain('identifiants déjà enregistrés');
     await act(async () => consentBox().click());
     expect(button('Enregistrer mon consentement Kraken').disabled).toBe(false);

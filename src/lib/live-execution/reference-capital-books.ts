@@ -7,7 +7,6 @@ import type { DemoCapitalColumns } from './reference-capital-units.ts';
 import { canonicalMinor, decimalToMinor, MAX_MINOR } from './reference-capital-units.ts';
 
 function objectRows(value: unknown): Record<string, unknown>[] | null {
-  if (value == null) return [];
   if (!Array.isArray(value)) return null;
   const rows: Record<string, unknown>[] = [];
   for (const row of value) {
@@ -19,11 +18,16 @@ function objectRows(value: unknown): Record<string, unknown>[] | null {
 
 /** Journal rows for every other live provider. No balance read and no invented Kraken credit. */
 export function liveSiblingBooks(tradedProvider: LiveProvider, positions: unknown, dailyRows: unknown,
-  reservations: unknown = []): SiblingAccountBook[] {
+  reservations: unknown): SiblingAccountBook[] {
   const positionRows = objectRows(positions);
   const riskRows = objectRows(dailyRows);
   const reservationRows = objectRows(reservations);
-  if (!positionRows || !riskRows || !reservationRows) {
+  if (!positionRows || !riskRows || !reservationRows ||
+      [...positionRows, ...riskRows, ...reservationRows].some(row => row.provider !== 'kraken' && row.provider !== 'metaapi') ||
+      reservationRows.some(row => row.provider === tradedProvider &&
+        (row.intent as { operation?: unknown } | null)?.operation !== 'close')) {
+    // The positions query covers the traded provider, but never its pending
+    // openings. No journal row proves their remaining risk or terminal state.
     const provider: LiveProvider = tradedProvider === 'kraken' ? 'metaapi' : 'kraken';
     return [{ provider, accountId: 'unreadable', hasPosition: true, exposureMinor: null, dailyLossMinor: null,
       ownFundsFault: 'REFERENCE_CAPITAL_UNAVAILABLE' }];
@@ -39,8 +43,7 @@ export function liveSiblingBooks(tradedProvider: LiveProvider, positions: unknow
   };
   for (const row of positionRows) {
     if ((row.provider !== 'kraken' && row.provider !== 'metaapi') || row.provider === tradedProvider) continue;
-    const quantity = Number(row.signed_quantity);
-    if (quantity === 0) continue;
+    if (finiteJournalNumber(row.signed_quantity) === 0) continue;
     const entry = book(row.provider);
     entry.hasPosition = true;
     entry.exposureMinor = null;
@@ -48,16 +51,16 @@ export function liveSiblingBooks(tradedProvider: LiveProvider, positions: unknow
   for (const row of reservationRows) {
     if ((row.provider !== 'kraken' && row.provider !== 'metaapi') || row.provider === tradedProvider) continue;
     const intent = row.intent as { operation?: unknown } | null;
-    if (intent && intent.operation !== undefined && intent.operation !== 'open') continue;
+    if (intent?.operation === 'close') continue;
     const entry = book(row.provider);
     entry.hasPosition = true;
     entry.exposureMinor = null;
   }
   for (const row of riskRows) {
     if ((row.provider !== 'kraken' && row.provider !== 'metaapi') || row.provider === tradedProvider) continue;
-    const pnl = Number(row.realized_pnl ?? 0);
-    const fees = Number(row.fees ?? 0);
-    if (!Number.isFinite(pnl) || !Number.isFinite(fees) || pnl !== 0 || fees !== 0) book(row.provider).dailyLossMinor = null;
+    if (finiteJournalNumber(row.realized_pnl) !== 0 || finiteJournalNumber(row.fees) !== 0) {
+      book(row.provider).dailyLossMinor = null;
+    }
   }
   return [...byProvider.values()].filter(entry => entry.hasPosition || entry.dailyLossMinor !== '0');
 }

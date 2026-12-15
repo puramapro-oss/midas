@@ -5,6 +5,9 @@ import type { FxProof, OwnFunds } from './types.ts';
 
 export const POSITION_RISK_CAP_NUMERATOR = BigInt(1);
 export const POSITION_RISK_CAP_DENOMINATOR = BigInt(100);
+// The prospective portfolio budget remains independent of the realized-loss trigger.
+export const GLOBAL_RISK_CAP_NUMERATOR = BigInt(1);
+export const GLOBAL_RISK_CAP_DENOMINATOR = BigInt(100);
 export const DAILY_LOSS_CAP_NUMERATOR = BigInt(1);
 export const DAILY_LOSS_CAP_DENOMINATOR = BigInt(100);
 export const MAX_OBSERVATION_AGE_MS = 300_000;
@@ -31,6 +34,8 @@ export type OwnFundsAudit = {
   dailyLossMinor: string | null;
   positionCapMinor: string | null;
   dailyCapMinor: string | null;
+  globalCapMinor: string | null;
+  prospectiveRiskMinor: string | null;
   capitalChecked: boolean;
 };
 
@@ -61,7 +66,8 @@ export type DemoCapitalColumns = {
 export function blankAudit(code: string): OwnFundsAudit {
   return {
     code, referenceCurrency: null, referenceMinor: null, positionRiskMinor: null,
-    dailyLossMinor: null, positionCapMinor: null, dailyCapMinor: null, capitalChecked: false,
+    dailyLossMinor: null, positionCapMinor: null, dailyCapMinor: null,
+    globalCapMinor: null, prospectiveRiskMinor: null, capitalChecked: false,
   };
 }
 
@@ -174,7 +180,5 @@ export function exactMinor(amount: number, scale: number): bigint {
 }
 
 export function canonicalMinor(value: string | null): bigint | null {
-  if (value == null || !/^(0|[1-9]\d{0,24})$/.test(value)) return null;
-  const minor = BigInt(value);
-  return minor <= MAX_MINOR ? minor : null;
+  return parseMinor(value);
 }

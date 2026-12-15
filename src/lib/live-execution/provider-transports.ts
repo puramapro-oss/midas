@@ -7,7 +7,6 @@ import { isMetaApiBrokerSymbol } from './metaapi-symbol';
 export function createKrakenTradeTransport(apiKey: string, secret: string): KrakenTradeTransport & { close(): Promise<void> } {
   const exchange: Exchange = createExchangeClient('kraken', { apiKey, secret, testnet: false });
   return {
-    createOrder: (symbol, type, side, amount, price, params) => exchange.createOrder(symbol, type, side, amount, price, params),
     fetchOrder: (id, symbol) => exchange.fetchOrder(id, symbol),
     cancelOrder: (id, symbol) => exchange.cancelOrder(id, symbol),
     close: async () => { await exchange.close?.(); },

@@ -11,10 +11,11 @@ it('uses the actual observation window, including provider latency, for emergenc
   vi.useFakeTimers(); vi.setSystemTime(100_000);
   for (const [key, value] of Object.entries({ MIDAS_PERSONAL_OWNER_ID: 'owner', KRAKEN_API_KEY: 'synthetic', KRAKEN_API_SECRET: 'synthetic' }))
     vi.stubEnv(key, value);
-  const risk = { emergency_stop: false, max_order_notional: 100, max_exposure: 200, max_daily_loss: 20,
+  const risk = { version: 1, emergency_stop: false, max_order_notional: 100, max_exposure: 200, max_daily_loss: 20,
     max_open_positions: 3, max_leverage: 1, max_data_age_ms: 5000, max_spread_bps: 20, max_slippage_bps: 20 };
-  const data: Record<string, unknown> = { live_trading_authorizations: { credential_source: 'system',
-    status: 'approved', consent_version: 'fixture', broker_connection_id: null }, user_risk_settings: risk,
+  const mandate = { credential_source: 'system', status: 'approved', consent_version: 'fixture', broker_connection_id: null,
+    updated_at: new Date(0).toISOString(), approval_ref: 'fixture:approval' };
+  const data: Record<string, unknown> = { live_trading_authorizations: mandate, user_risk_settings: risk,
     system_settings: { trading_halted: false, updated_at: new Date(0).toISOString() }, subscriptions: [],
     legal_acceptances: ['cgu', 'cgv', 'confidentialite'].map(doc_type => ({ doc_type })), live_positions: [], live_daily_risk: null };
   const client = { schema: () => client, rpc: async () => ({ data: '0', error: null }), from: (table: string) => {
@@ -47,4 +48,24 @@ it('uses the actual observation window, including provider latency, for emergenc
   expect(unsafe.risk.withdrawalsEnabled).toBe(true);
   expect(() => assertLiveRisk(intent, unsafe.risk)).toThrow('WITHDRAWAL_PERMISSION_FORBIDDEN');
   await unsafe.close?.();
+
+  permissions.pop();
+  const closeRequest = { ...request, operation: 'close' as const };
+  const reducing = await loadServerLiveAdmission('owner', closeRequest);
+  await expect(reducing.beforeDispatch?.()).resolves.toBe(false);
+  data.system_settings = { trading_halted: true };
+  await expect(reducing.beforeDispatch?.()).resolves.toBe(true);
+  data.live_trading_authorizations = { ...mandate, status: 'revoked' };
+  await expect(reducing.beforeDispatch?.()).rejects.toThrow('LIVE_ADMISSION_CHANGED');
+  data.live_trading_authorizations = mandate;
+  data.user_risk_settings = { ...risk, version: 2 };
+  await expect(reducing.beforeDispatch?.()).rejects.toThrow('LIVE_ADMISSION_CHANGED');
+  await reducing.close?.();
+
+  const ticker = vi.fn().mockRejectedValue(new Error('market data unavailable'));
+  mocks.exchange.mockReturnValue({ privatePostGetApiKeyInfo: async () => ({ error: [],
+    result: { permissions, ip_allowlist: ['192.0.2.1/32'] } }), fetchTicker: ticker });
+  const cancellation = await loadServerLiveAdmission('owner', request, 'cancel');
+  expect(cancellation.risk.killSwitch).toBe('armed');
+  expect(ticker).not.toHaveBeenCalled();
 });

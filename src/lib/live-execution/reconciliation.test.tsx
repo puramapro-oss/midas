@@ -12,10 +12,11 @@ const row = { durable_key: 'owner-a:kraken:intent-0001', user_id: 'owner-a', pro
   intent, state: 'submitted', provider_order_id: 'K-1', receipt: null, updated_at: '2026-10-17T00:00:00Z' };
 const receipt = { providerOrderId: 'K-1', clientOrderId: 'intent-0001', status: 'filled', filledQuantity: 1,
   averagePrice: 100, fees: 0.1, observedAt: 1000 };
-function database(rows: unknown[], error: unknown = null) {
-  const query = { select: vi.fn().mockReturnThis(), in: vi.fn().mockReturnThis(), order: vi.fn().mockReturnThis(),
-    limit: vi.fn().mockResolvedValue({ data: rows, error }) };
+function database(rows: unknown[], error: unknown = null, count = 0) {
+  const query = { select: vi.fn().mockReturnThis(), in: vi.fn().mockReturnThis(), not: vi.fn().mockReturnThis(), order: vi.fn().mockReturnThis(),
+    limit: vi.fn().mockResolvedValue({ data: rows, error }), is: vi.fn().mockResolvedValue({ count, error }) };
   mocks.createServiceClient.mockReturnValue({ schema: () => ({ from: () => query }) });
+  return query;
 }
 beforeEach(() => { vi.clearAllMocks(); mocks.mark.mockResolvedValue({}); });
 
@@ -31,6 +32,15 @@ describe('read-only reconciliation independent of order permission', () => {
   it('does not access credentials when the journal is empty', async () => {
     database([]); expect(await reconcilePendingLiveIntents({})).toMatchObject({ processed: 0, unknown: 0 });
     expect(mocks.load).not.toHaveBeenCalled();
+  });
+  it('does not change reservations or unknown submissions without a provider order ID', async () => {
+    const query = database([{ ...row, state: 'prepared', provider_order_id: null },
+      { ...row, state: 'unknown', provider_order_id: null }], null, 2);
+    expect(await reconcilePendingLiveIntents({})).toMatchObject({ unknown: 2, unresolvedWithoutProviderId: 2 });
+    expect(query.in).toHaveBeenCalledWith('state', ['submitted', 'unknown']);
+    expect(query.not).toHaveBeenCalledWith('provider_order_id', 'is', null);
+    expect(mocks.load).not.toHaveBeenCalled();
+    expect(mocks.mark).not.toHaveBeenCalled();
   });
   it('isolates a failed provider and continues processing other accounts', async () => {
     database([row, { ...row, durable_key: 'owner-b:kraken:intent-0001', user_id: 'owner-b',

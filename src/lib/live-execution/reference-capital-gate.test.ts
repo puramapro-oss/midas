@@ -73,9 +73,28 @@ test('refuses credit above equity and a zero own-funds balance', () => {
 
 test('daily loss blocks at exactly 1% and a missing or negative loss stays unproven', () => {
   assert.equal(assess({ dailyLossMinor: '10000' }).code, 'DAILY_LOSS_CAP');
-  assert.equal(assess({ dailyLossMinor: '9999' }).code, 'ALLOW');
+  assert.equal(assess({ dailyLossMinor: '9999', positionRiskMinor: '1' }).code, 'ALLOW');
+  assert.equal(assess({ dailyLossMinor: '9999', positionRiskMinor: '2' }).code, 'GLOBAL_RISK_CAP');
   assert.equal(assess({ dailyLossMinor: null }).code, 'DAILY_LOSS_UNPROVEN');
   assert.equal(assess({ dailyLossMinor: '-1' }).code, 'INVALID_INPUT');
+});
+
+test('the prospective cap compares exact fractions after conservative FX rounding', () => {
+  const limits = {
+    ownFunds: cash('199'), dailyLossMinor: '1', positionRiskMinor: '1',
+  };
+  const fractional = assess(limits);
+  assert.equal(fractional.code, 'GLOBAL_RISK_CAP');
+  assert.equal(fractional.audit.dailyCapMinor, '2');
+  assert.equal(fractional.audit.globalCapMinor, '1');
+  assert.equal(fractional.audit.prospectiveRiskMinor, '2');
+  assert.equal(assess({ ...limits, ownFunds: cash('200') }).code, 'ALLOW');
+  const priceFx = fx('EUR', 'USD', '101', '100');
+  const converted = { ...cash('300'), priceCurrency: 'EUR', priceFx };
+  const decision = assess({ ...limits, ownFunds: converted });
+  assert.equal(decision.audit.dailyLossMinor, '2');
+  assert.equal(decision.audit.positionRiskMinor, '2');
+  assert.equal(decision.code, 'GLOBAL_RISK_CAP');
 });
 
 test('FX rounds equity down and credit, loss and risk up', () => {

@@ -2,14 +2,13 @@ import { createHash } from 'node:crypto';
 import type { LiveExecutionAdapter, LiveExecutionIntent, LiveExecutionRecord, ProviderReceipt } from './types';
 
 export interface KrakenTradeTransport {
-  createOrder(symbol: string, type: string, side: string, amount: number, price?: number,
-    params?: Record<string, unknown>): Promise<unknown>;
   fetchOrder(id: string, symbol: string): Promise<unknown>;
   cancelOrder(id: string, symbol: string): Promise<unknown>;
 }
 
 type RawOrder = { id?: unknown; clientOrderId?: unknown; status?: unknown; filled?: unknown; average?: unknown;
-  symbol?: unknown; price?: unknown; fee?: { cost?: unknown; currency?: unknown }; timestamp?: unknown };
+  symbol?: unknown; type?: unknown; side?: unknown; amount?: unknown; price?: unknown;
+  fee?: { cost?: unknown; currency?: unknown }; timestamp?: unknown };
 
 function krakenClientOrderId(intent: LiveExecutionIntent): string {
   return createHash('sha256').update(JSON.stringify([intent.ownerId, intent.provider, intent.idempotencyKey]))
@@ -38,23 +37,34 @@ function krakenReceipt(raw: unknown, intent: LiveExecutionIntent): ProviderRecei
     observedAt: typeof order?.timestamp === 'number' ? order.timestamp : Date.now() };
 }
 
+export function krakenSubmissionRefusal(operation: LiveExecutionIntent['operation']): string {
+  // The documented reduce-only margin flag does not qualify a close on the
+  // configured spot account. Adding leverage would change the product and risk.
+  return operation === 'close' ? 'KRAKEN_REDUCE_ONLY_UNAVAILABLE' : 'KRAKEN_ATOMIC_PROTECTION_UNAVAILABLE';
+}
+
 export class KrakenExecutionAdapter implements LiveExecutionAdapter {
   constructor(private readonly transport: KrakenTradeTransport) {}
   async submit(intent: LiveExecutionIntent): Promise<ProviderReceipt> {
-    if ((intent.operation ?? 'open') === 'open') {
-      throw new Error('KRAKEN_ATOMIC_PROTECTION_UNAVAILABLE');
-    }
-    // Kraken accepts 32 hex characters, but MIDAS durable keys may be 128 characters.
-    // Keep retries stable and namespace equal user-supplied keys by credential owner.
-    const clientOrderId = krakenClientOrderId(intent);
-    const params: Record<string, unknown> = { clientOrderId, oflags: 'fciq' };
-    return krakenReceipt(await this.transport.createOrder(intent.symbol, intent.type, intent.side, intent.quantity,
-      intent.limitPrice, params), intent);
+    throw new Error(krakenSubmissionRefusal(intent.operation));
   }
   async reconcile(record: LiveExecutionRecord): Promise<ProviderReceipt> {
     if (!record.providerOrderId && !record.receipt?.providerOrderId) throw new Error('KRAKEN_ORDER_ID_UNKNOWN');
     return krakenReceipt(await this.transport.fetchOrder((record.providerOrderId ?? record.receipt?.providerOrderId)!,
       record.intent.symbol), record.intent);
+  }
+  async observeOpeningCancellation(record: LiveExecutionRecord): Promise<ProviderReceipt> {
+    const id = record.providerOrderId ?? record.receipt?.providerOrderId;
+    const intent = record.intent;
+    if (!id || (intent.operation ?? 'open') !== 'open') throw new Error('KRAKEN_OPEN_ENTRY_NOT_PROVEN');
+    const order = await this.transport.fetchOrder(id, intent.symbol) as RawOrder;
+    if (order?.id !== id || order.clientOrderId !== krakenClientOrderId(intent) || order.symbol !== intent.symbol ||
+        order.type !== intent.type || order.side !== intent.side || order.amount !== intent.quantity) {
+      throw new Error('KRAKEN_OPEN_ENTRY_NOT_PROVEN');
+    }
+    const receipt = krakenReceipt(order, intent);
+    if (receipt.status === 'unknown') throw new Error('KRAKEN_OPEN_ENTRY_NOT_PROVEN');
+    return receipt;
   }
   async cancel(record: LiveExecutionRecord): Promise<ProviderReceipt> {
     const id = record.providerOrderId ?? record.receipt?.providerOrderId;

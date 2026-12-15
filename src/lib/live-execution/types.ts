@@ -138,6 +138,7 @@ export interface LiveExecutionAdapter {
   readonly accountScope?: ExecutionAccountScope;
   submit(intent: LiveExecutionIntent): Promise<ProviderReceipt>;
   reconcile(record: LiveExecutionRecord): Promise<ProviderReceipt>;
+  observeOpeningCancellation?(record: LiveExecutionRecord): Promise<ProviderReceipt>;
   cancel?(record: LiveExecutionRecord): Promise<ProviderReceipt>;
 }
 

@@ -37,6 +37,8 @@ export async function persistObservation(ledger: LiveExecutionLedger, key: strin
   let integrityFailure: string | undefined;
   if (previous && (!expectedId || receipt.providerOrderId !== expectedId)) {
     integrityFailure = 'PROVIDER_ORDER_MISMATCH';
+  } else if (previous?.intent.provider === 'kraken' && receipt.clientOrderId !== previous.intent.idempotencyKey) {
+    integrityFailure = 'PROVIDER_ORDER_MISMATCH';
   } else if (previous?.intent.provider === 'metaapi' && expectedPositionId &&
       receipt.providerPositionId !== expectedPositionId) {
     // An order's identity does not authorize replacing its known position.
@@ -77,11 +79,15 @@ export async function persistObservation(ledger: LiveExecutionLedger, key: strin
 
 async function reconcileOnly(record: LiveExecutionRecord, durableKey: string, ledger: LiveExecutionLedger,
   adapter: LiveExecutionAdapter): Promise<ExecutionResult> {
+  // A concurrent submit may still be waiting for its first provider ID.
+  if (!record.providerOrderId && !record.receipt?.providerOrderId) {
+    return { state: 'unknown', replayed: true, reason: 'PROVIDER_ORDER_ID_UNRESOLVED' };
+  }
   try {
     const result = await persistObservation(ledger, durableKey, await adapter.reconcile(record), record.intent.quantity, record);
     return { ...result, replayed: true };
   } catch {
-    await ledger.mark(durableKey, 'unknown');
+    await ledger.mark(durableKey, 'unknown').catch(() => undefined);
     return { state: 'unknown', replayed: true, reason: 'RECONCILIATION_UNAVAILABLE' };
   }
 }
@@ -92,6 +98,7 @@ export async function executeLiveIntent(input: {
   ledger: LiveExecutionLedger;
   adapter: LiveExecutionAdapter;
   environment: Readonly<Record<string, string | undefined>>;
+  beforeDispatch?: () => Promise<boolean>;
 }): Promise<ExecutionResult> {
   const authority = resolveLiveExecutionAuthority(input.environment);
   if (!authority.allowed) return { state: 'rejected', replayed: false, reason: authority.reason };
@@ -106,12 +113,20 @@ export async function executeLiveIntent(input: {
   try { effectiveLimits = clampRiskLimits(input.risk, providerLimits.limits); }
   catch { return { state: 'rejected', replayed: false, reason: 'INVALID_RISK_INPUT' }; }
   const effectiveRisk: RiskContext = { ...input.risk, limits: effectiveLimits };
-  return executeRiskCheckedIntent({ ...input, risk: effectiveRisk });
+  return executeRiskCheckedIntent({ ...input, risk: effectiveRisk, beforeDispatch: async () => {
+    if (input.beforeDispatch) {
+      const halted = await input.beforeDispatch();
+      assertLiveRisk(input.intent, { ...effectiveRisk, now: Date.now(), killSwitch: halted ? 'armed' : 'clear' });
+    }
+    const currentAuthority = resolveLiveExecutionAuthority(input.environment);
+    if (!currentAuthority.allowed || currentAuthority.approvalRef !== authority.approvalRef) throw new Error('LIVE_ADMISSION_CHANGED');
+  } });
 }
 
 /** Internal shared kernel. Public entrypoints must first resolve their own authority. */
 async function executeRiskCheckedIntent(input: {
   intent: LiveExecutionIntent; risk: RiskContext; ledger: LiveExecutionLedger; adapter: LiveExecutionAdapter;
+  beforeDispatch?: () => Promise<void>;
 }): Promise<ExecutionResult> {
   try { assertAccountBindings(input.intent, input.risk, input.ledger, input.adapter); }
   catch (error) { return { state: 'rejected', replayed: false, reason: error instanceof Error ? error.message : 'INVALID_ACCOUNT_SCOPE' }; }
@@ -130,6 +145,14 @@ async function executeRiskCheckedIntent(input: {
       return { state: prepared.record.state, receipt: prepared.record.receipt, replayed: true };
     }
     return reconcileOnly(prepared.record, durableKey, input.ledger, input.adapter);
+  }
+
+  try { await input.beforeDispatch?.(); }
+  catch {
+    // Nothing reached the broker. Keep the durable key consumed on refusal.
+    try { await input.ledger.mark(durableKey, 'rejected'); }
+    catch { return { state: 'unknown', replayed: false, reason: 'DURABLE_LEDGER_UNAVAILABLE' }; }
+    return { state: 'rejected', replayed: false, reason: 'LIVE_ADMISSION_CHANGED' };
   }
 
   try {

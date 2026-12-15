@@ -19,7 +19,8 @@ test('pending sibling reservations stay fail-closed and cannot invent Kraken cas
   assert.equal(reserved[0].ownFundsFault, 'REFERENCE_CAPITAL_UNAVAILABLE');
   assert.throws(() => assertLiveRisk(metaOpen, risk({ ...metaRisk, siblingBooks: reserved })), /CROSS_ACCOUNT_EXPOSURE_UNPROVEN/);
   assert.deepEqual(liveSiblingBooks('metaapi', [], [], [{ provider: 'kraken', intent: { operation: 'close' } }]), []);
-  assert.deepEqual(liveSiblingBooks('metaapi', [], [], [{ provider: 'metaapi', intent: { operation: 'open' } }]), []);
+  const sameProvider = liveSiblingBooks('metaapi', [], [], [{ provider: 'metaapi', intent: { operation: 'open' } }]);
+  assert.throws(() => assertLiveRisk(metaOpen, risk({ ...metaRisk, siblingBooks: sameProvider })), /CROSS_ACCOUNT_EXPOSURE_UNPROVEN/);
   assert.equal(liveSiblingBooks('kraken', [], [], { bad: true })[0].accountId, 'unreadable');
   assert.equal(liveSiblingBooks('kraken', [], [], { bad: true })[0].ownFunds, undefined);
 

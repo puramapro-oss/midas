@@ -2,7 +2,6 @@ import { cookies } from 'next/headers';
 import { NextResponse } from 'next/server';
 import { createReadOnlyServerClient } from '@/lib/supabase/request-client';
 import { executeAuthorizedLiveIntent } from '@/lib/live-execution/service';
-import { loadServerLiveAdmission } from '@/lib/live-execution/server-admission';
 
 const headers = { 'Cache-Control': 'private, no-store' };
 function allowedOrigin(request: Request): boolean {
@@ -22,8 +21,7 @@ export async function POST(request: Request) {
     { cookies: { getAll: () => cookieStore.getAll() } });
   const { data: { user }, error } = await client.auth.getUser();
   if (error || !user) return NextResponse.json({ state: 'rejected', reason: 'AUTHENTICATION_REQUIRED' }, { status: 401, headers });
-  const result = await executeAuthorizedLiveIntent({ ownerId: user.id, request: await request.json().catch(() => null),
-    environment: process.env, dependencies: { loadAdmission: loadServerLiveAdmission } });
+  const result = await executeAuthorizedLiveIntent({ request: await request.json().catch(() => null), environment: process.env });
   const status = result.state === 'confirmed' ? 200 : result.state === 'submitted' || result.state === 'unknown' ? 202 : 403;
   return NextResponse.json(result, { status, headers });
 }

@@ -2,8 +2,10 @@
 //
 // Equity converts with floor. Credit, stop risk and daily loss convert with
 // ceil, so a rate cannot inflate capital or shrink a loss. An opening may put
-// at most 1% of equity minus credit at risk, and stops once that account's
-// daily loss reaches 1%. A looser configured ceiling cannot raise either cap.
+// at most 1% of traded equity minus credit at risk. Daily realized loss and
+// the proposed risk share the common 1% ceiling. A legacy book cannot value
+// outstanding stop risk, so active books fail closed. Only the durable ledger
+// can reserve across transactions and apply the immutable UTC opening balance.
 // Vantage MT4 is the MetaApi account: this module does not add its equity again.
 //
 // Kill switch, permissions, withdrawals, quote age, minimum volume, margin,
@@ -13,14 +15,16 @@
 import type { FxProof, LiveExecutionIntent, OwnFunds, RiskContext, SiblingAccountBook } from './types.ts';
 import {
   ageCap, blankAudit, canonicalMinor, ceilDiv, convertCeil, convertMinor, DAILY_LOSS_CAP_DENOMINATOR,
-  DAILY_LOSS_CAP_NUMERATOR, decimalToMinor, exactMinor, isCurrency, isScale, isTimestamp, MAX_MINOR,
+  DAILY_LOSS_CAP_NUMERATOR, decimalToMinor, exactMinor, GLOBAL_RISK_CAP_DENOMINATOR, GLOBAL_RISK_CAP_NUMERATOR,
+  isCurrency, isScale, isTimestamp, MAX_MINOR,
   observationFault, parseFx, parseMinor, POSITION_RISK_CAP_DENOMINATOR, POSITION_RISK_CAP_NUMERATOR,
   PROOF_FAULTS, rational, refuse, sameRate,
 } from './reference-capital-units.ts';
 import type { Clock, FxAtoms, OwnFundsAudit, OwnFundsDecision, OwnFundsInput } from './reference-capital-units.ts';
 
 export {
-  DAILY_LOSS_CAP_DENOMINATOR, DAILY_LOSS_CAP_NUMERATOR, MAX_OBSERVATION_AGE_MS, OBSERVATION_FUTURE_SKEW_MS,
+  DAILY_LOSS_CAP_DENOMINATOR, DAILY_LOSS_CAP_NUMERATOR, GLOBAL_RISK_CAP_DENOMINATOR, GLOBAL_RISK_CAP_NUMERATOR,
+  MAX_OBSERVATION_AGE_MS, OBSERVATION_FUTURE_SKEW_MS,
   POSITION_RISK_CAP_DENOMINATOR, POSITION_RISK_CAP_NUMERATOR,
 } from './reference-capital-units.ts';
 export type { CapitalRead, DemoCapitalColumns, OwnFundsAudit, OwnFundsDecision, OwnFundsInput } from './reference-capital-units.ts';
@@ -47,6 +51,12 @@ function fxFor(currency: string, own: OwnFunds, explicit: FxProof | null | undef
 }
 
 export function assessOwnFunds(input: OwnFundsInput): OwnFundsDecision {
+  return assessPortfolio(input, { extraReference: BigInt(0), extraLoss: BigInt(0) });
+}
+
+type SiblingTotals = { extraReference: bigint; extraLoss: bigint };
+
+function assessPortfolio(input: OwnFundsInput, siblings: SiblingTotals): OwnFundsDecision {
   const own = input.ownFunds;
   const audit = blankAudit('INVALID_INPUT');
   if (!own || typeof own !== 'object' || !isCurrency(own.currency) || !isCurrency(own.sourceCurrency) ||
@@ -84,7 +94,11 @@ export function assessOwnFunds(input: OwnFundsInput): OwnFundsDecision {
   audit.referenceMinor = referenceMinor.toString();
   audit.capitalChecked = true;
   audit.positionCapMinor = (referenceMinor / POSITION_RISK_CAP_DENOMINATOR).toString();
-  audit.dailyCapMinor = ceilDiv(referenceMinor * DAILY_LOSS_CAP_NUMERATOR, DAILY_LOSS_CAP_DENOMINATOR).toString();
+  const combinedReference = referenceMinor + siblings.extraReference;
+  const dailyBudget = combinedReference * DAILY_LOSS_CAP_NUMERATOR;
+  const globalCap = combinedReference * GLOBAL_RISK_CAP_NUMERATOR / GLOBAL_RISK_CAP_DENOMINATOR;
+  audit.globalCapMinor = globalCap.toString();
+  audit.dailyCapMinor = ceilDiv(dailyBudget, DAILY_LOSS_CAP_DENOMINATOR).toString();
 
   const lossCurrency = input.lossCurrency ?? own.priceCurrency;
   if (!isCurrency(lossCurrency)) return refuse(audit, 'INVALID_INPUT');
@@ -99,8 +113,9 @@ export function assessOwnFunds(input: OwnFundsInput): OwnFundsDecision {
   const lossRef = convertCeil(loss, lossCurrency, own.currency, lossFx);
   if ('code' in lossRef) return refuse(audit, lossRef.code);
   if (lossRef.minor > MAX_MINOR) return refuse(audit, 'INVALID_INPUT');
-  audit.dailyLossMinor = lossRef.minor.toString();
-  if (lossRef.minor * DAILY_LOSS_CAP_DENOMINATOR >= referenceMinor * DAILY_LOSS_CAP_NUMERATOR) {
+  const dailyLoss = lossRef.minor + siblings.extraLoss;
+  audit.dailyLossMinor = dailyLoss.toString();
+  if (dailyLoss * DAILY_LOSS_CAP_DENOMINATOR >= dailyBudget) {
     return refuse(audit, 'DAILY_LOSS_CAP');
   }
 
@@ -116,6 +131,11 @@ export function assessOwnFunds(input: OwnFundsInput): OwnFundsDecision {
   audit.positionRiskMinor = positionRef.minor.toString();
   if (positionRef.minor * POSITION_RISK_CAP_DENOMINATOR > referenceMinor * POSITION_RISK_CAP_NUMERATOR) {
     return refuse(audit, 'POSITION_RISK_CAP');
+  }
+  const prospectiveRisk = dailyLoss + positionRef.minor;
+  audit.prospectiveRiskMinor = prospectiveRisk.toString();
+  if (prospectiveRisk > globalCap) {
+    return refuse(audit, 'GLOBAL_RISK_CAP');
   }
   audit.code = 'ALLOW';
   return { code: 'ALLOW', audit };
@@ -138,12 +158,17 @@ function provenReferenceMinor(own: OwnFunds, now: number, maxDataAgeMs: number):
  * A sibling position or loss without proof fails the open.
  */
 export function foldSiblingBooks(traded: OwnFunds, siblings: readonly SiblingAccountBook[], now: number,
-  maxDataAgeMs: number, tradedKey: string): { extraReference: bigint; extraLoss: bigint } | { code: string } {
+  maxDataAgeMs: number, tradedKey: string): SiblingTotals | { code: string } {
   const seen = new Set<string>([tradedKey]);
   let extraReference = BigInt(0);
   let extraLoss = BigInt(0);
   for (const sibling of siblings) {
-    if ((sibling.provider !== 'kraken' && sibling.provider !== 'metaapi') || !sibling.accountId) return { code: 'INVALID_INPUT' };
+    if (!sibling || (sibling.provider !== 'kraken' && sibling.provider !== 'metaapi') ||
+        typeof sibling.accountId !== 'string' || !sibling.accountId.trim() || typeof sibling.hasPosition !== 'boolean' ||
+        (sibling.ownFunds && sibling.ownFundsFault) ||
+        (!sibling.hasPosition && sibling.exposureMinor != null && sibling.exposureMinor !== '0')) {
+      return { code: 'INVALID_INPUT' };
+    }
     const key = `${sibling.provider}:${sibling.accountId}`;
     if (seen.has(key)) return { code: 'INVALID_INPUT' };
     seen.add(key);
@@ -178,15 +203,19 @@ export function assertOwnFundsCaps(intent: LiveExecutionIntent, risk: RiskContex
   if ((intent.operation ?? 'open') !== 'open') return;
   if (risk.ownFundsFault) throw new Error(PROOF_FAULTS.has(risk.ownFundsFault) ? risk.ownFundsFault : 'INVALID_INPUT');
   if (!risk.ownFunds) throw new Error('REFERENCE_CAPITAL_UNAVAILABLE');
-  if (!risk.siblingBooks) throw new Error('CROSS_ACCOUNT_BOOK_UNPROVEN');
+  if (!Array.isArray(risk.siblingBooks)) throw new Error('CROSS_ACCOUNT_BOOK_UNPROVEN');
   const scale = risk.ownFunds.scale;
   const stop = exactMinor(intent.stopLoss, scale);
   const expected = exactMinor(intent.expectedPrice, scale);
   const reference = exactMinor(risk.referencePrice, scale);
-  const expectedDistance = sideDistance(intent.side, expected, stop);
-  const referenceDistance = sideDistance(intent.side, reference, stop);
-  if (expectedDistance === 'wrong' || referenceDistance === 'wrong') throw new Error('INVALID_PROTECTION_LEVELS');
-  const distance = expectedDistance > referenceDistance ? expectedDistance : referenceDistance;
+  const prices = [expected, reference];
+  if (intent.type === 'limit') prices.push(exactMinor(intent.limitPrice!, scale));
+  let distance = BigInt(0);
+  for (const price of prices) {
+    const candidate = sideDistance(intent.side, price, stop);
+    if (candidate === 'wrong') throw new Error('INVALID_PROTECTION_LEVELS');
+    if (candidate > distance) distance = candidate;
+  }
   if (distance <= BigInt(0)) throw new Error('ZERO_STOP_DISTANCE');
   const quantity = rational(intent.quantity);
   const multiplier = rational(risk.quantityMultiplier);
@@ -195,29 +224,12 @@ export function assertOwnFundsCaps(intent: LiveExecutionIntent, risk: RiskContex
   const tradedKey = `${intent.provider}:${risk.accountScope?.accountId ?? intent.provider}`;
   const folded = foldSiblingBooks(risk.ownFunds, risk.siblingBooks, risk.now, risk.limits.maxDataAgeMs, tradedKey);
   if ('code' in folded) throw new Error(folded.code);
-  if (folded.extraReference === BigInt(0) && folded.extraLoss === BigInt(0)) {
-    const decision = assessOwnFunds({
-      now: risk.now, maxDataAgeMs: risk.limits.maxDataAgeMs, ownFunds: risk.ownFunds,
-      positionRiskMinor: positionRisk.toString(), dailyLossMinor,
-    });
-    if (decision.code !== 'ALLOW') throw new Error(decision.code);
-    return;
-  }
-  const position = assessOwnFunds({
+  const decision = assessPortfolio({
     now: risk.now, maxDataAgeMs: risk.limits.maxDataAgeMs, ownFunds: risk.ownFunds,
-    positionRiskMinor: positionRisk.toString(), dailyLossMinor: '0',
-  });
-  if (position.code !== 'ALLOW') throw new Error(position.code);
-  const current = assessOwnFunds({
-    now: risk.now, maxDataAgeMs: risk.limits.maxDataAgeMs, ownFunds: risk.ownFunds,
-    positionRiskMinor: '1', dailyLossMinor,
-  });
-  if (!current.audit.capitalChecked || current.audit.referenceMinor == null || current.audit.dailyLossMinor == null) {
-    throw new Error(current.code);
-  }
-  const combinedReference = BigInt(current.audit.referenceMinor) + folded.extraReference;
-  const combinedLoss = BigInt(current.audit.dailyLossMinor) + folded.extraLoss;
-  if (combinedLoss * DAILY_LOSS_CAP_DENOMINATOR >= combinedReference * DAILY_LOSS_CAP_NUMERATOR) {
-    throw new Error('DAILY_LOSS_CAP');
-  }
+    positionRiskMinor: positionRisk.toString(), dailyLossMinor,
+  }, folded);
+  if (decision.code !== 'ALLOW') throw new Error(decision.code);
+  // Notional exposure is not a bound on stop loss, costs or a pending fill.
+  if (risk.openPositions !== 0 || risk.currentExposure !== 0 || risk.positionSignedQuantity !== 0 ||
+      risk.siblingBooks.some(book => book.hasPosition)) throw new Error('GLOBAL_RISK_UNPROVEN');
 }
