@@ -2,8 +2,8 @@ name: Playwright Tests
 on:
   push:
     branches: [main]
+  # Verify stacked contributions as well as pull requests targeting main.
   pull_request:
-    branches: [main]
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -51,6 +51,15 @@ jobs:
       - run: npx playwright install --with-deps chromium webkit
       - run: node tests/midasquota/local-runtime.mjs build
       - run: node tests/midasquota/playwright-node24.mjs test
+      - name: Verify isolated notification journeys
+        run: npm run test:notifications:ui
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: notifications-ui-report
+          path: tests/notifications-ui/test-results/
+          if-no-files-found: warn
+          retention-days: 7
       - uses: actions/upload-artifact@v4
         if: always()
         with:

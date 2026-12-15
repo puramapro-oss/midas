@@ -13,7 +13,7 @@ for name in postgres.dump valkey.rdb roles.sql graphql-bootstrap.sql configurati
   chmod 600 "$TARGET/$name.cms"
   openssl cms -cmsout -inform DER -in "$TARGET/$name.cms" -noout
 done
-sha256sum "$TARGET"/*.cms > "$TARGET/ENCRYPTED_SHA256SUMS"
+(cd "$TARGET" && sha256sum postgres.dump.cms valkey.rdb.cms roles.sql.cms graphql-bootstrap.sql.cms configuration.tar.cms) > "$TARGET/ENCRYPTED_SHA256SUMS"
 chmod 600 "$TARGET/ENCRYPTED_SHA256SUMS"
 printf 'ENCRYPTED_BACKUP_OK %s\n' "$TARGET"
 # Existing originals are preserved by policy. Recovery private key stays off OVH.

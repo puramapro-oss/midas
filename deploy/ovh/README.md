@@ -17,11 +17,14 @@ Disposition attendue avant un futur déploiement explicitement autorisé :
   staging/runtime/.env  # coffre staging isolé, jamais dans Git
 ```
 
-Variables nécessaires au contrôle courtier : `CRON_SECRET`, `METAAPI_TOKEN`, `METAAPI_ACCOUNT_ID`,
-`METAAPI_REGION`, `KRAKEN_API_KEY`, `KRAKEN_API_SECRET` et `LIVE_TRADING_ENABLED=false`.
+Variables nécessaires au contrôle courtier opérationnel : `CRON_SECRET`, `KRAKEN_API_KEY`,
+`KRAKEN_API_SECRET` et `LIVE_TRADING_ENABLED=false`. MetaApi/Vantage est retiré des parcours opérationnels :
+ses identifiants et plafonds historiques ne sont pas requis par le préflight ni par le Compose de production.
+Les fichiers et configurations historiques sont conservés. Capital.com conserve son périmètre de lecture
+seule ; ce préflight ne demande aucun nouvel identifiant Capital.com et n'accorde aucune autorité financière.
 Binance est désactivé dans les routes, contrôles et flux de données actifs ; son code historique reste isolé.
-Aucun ordre n'est envoyé : MetaApi effectue uniquement les GET compte, identité de provisioning et positions ;
-Kraken effectue uniquement des lectures authentifiées de compte, ordres ouverts et historique.
+Aucun ordre n'est envoyé : Kraken effectue uniquement des lectures authentifiées de compte,
+ordres ouverts et historique.
 
 Le staging exige un projet Supabase distinct du projet PURAMA existant. `supabase.staging.yaml` réutilise les
 images locales PostgreSQL/Auth/REST/Realtime/Kong mais crée ses propres conteneurs, réseau et volumes. Il
@@ -74,7 +77,7 @@ permissions fournisseur n'ont pas été prouvées.
 
 Les origines navigateur et OAuth de production sont figées à `https://midas.purama.dev`; aucune redirection
 vers `0.0.0.0`, `localhost` ou le tunnel staging n'est admise. Compose refuse aussi de rendre une configuration
-si l'un des seize plafonds serveur Kraken/Vantage n'est pas fourni explicitement. D2 reste `A`, NIYAMA reste
+si l'un des huit plafonds serveur Kraken n'est pas fourni explicitement. D2 reste `A`, NIYAMA reste
 refusé et le live reste faux : déployer l'interface en production ne constitue jamais une autorisation d'ordre.
 
 ### Supabase production isolé
@@ -91,9 +94,8 @@ Les secrets d'infrastructure appartiennent au fichier root-only
 `POSTGRES_PASSWORD`, `JWT_SECRET`, `ANON_KEY`, `SERVICE_ROLE_KEY`, `REALTIME_DB_ENC_KEY`, `SECRET_KEY_BASE` et
 `DASHBOARD_PASSWORD`, tous nouveaux et cohérents. Les quatre valeurs Supabase utilisées par l'application et
 `CRON_SECRET` restent dans `/opt/purama/apps/midas/runtime/.env`. Le préflight compare les valeurs sensibles
-avec le staging sans les imprimer et refuse toute égalité. Ce contrôle inclut les jetons MetaApi et Kraken :
-un même compte fournisseur peut rester ciblé, mais ses identifiants production ne doivent pas être ceux du
-staging.
+avec le staging sans les imprimer et refuse toute égalité. Ce contrôle inclut les identifiants Kraken :
+un même compte Kraken peut rester ciblé, mais ses identifiants production ne doivent pas être ceux du staging.
 
 Une fois ces fichiers préparés par l'opérateur, la séquence non destructive est : rendre les deux Compose,
 démarrer le stack Supabase, exécuter une seule fois le profil `setup` depuis la release immuable, puis lancer
@@ -180,7 +182,7 @@ fournisseur ; aucune valeur du staging ne devient une limite de production par d
 
 Checklist minimale : sauvegarde Supabase et volume Valkey horodatée, image courante et image précédente
 conservées, `docker compose config --quiet`, `LIVE_TRADING_ENABLED=false`, clés sans retrait/transfert,
-restriction IP, credential MetaApi trading confirmé, alerte `degraded` puis `healthy` reçue, kill switch
+restriction IP, alerte `degraded` puis `healthy` reçue, kill switch
 frais, ledger/idempotence/réconciliation disponibles et parcours client A/B isolé. Le premier ordre reste une
 autorisation séparée, après recette de mutation sur environnement non financier autorisé.
 
@@ -229,17 +231,18 @@ Le watchdog transmet seulement l'état, les codes HTTP, les latences, le nombre 
 transmet ni secret, ni corps de réponse, ni donnée de compte. Une recette `degraded` puis `healthy` reçue dans
 le projet MIDAS reste obligatoire avant production.
 
-### Limites provider obligatoires
+### Limites Kraken obligatoires
 
 Le noyau live n'a aucune limite implicite. Les huit valeurs suivantes doivent exister, être strictement
-positives et être approuvées séparément pour les préfixes `MIDAS_KRAKEN_RISK_` et `MIDAS_VANTAGE_RISK_` :
+positives et être approuvées pour le préfixe `MIDAS_KRAKEN_RISK_` :
 `MAX_ORDER_NOTIONAL`, `MAX_EXPOSURE`, `MAX_DAILY_LOSS`, `MAX_OPEN_POSITIONS`, `MAX_LEVERAGE`, `MAX_DATA_AGE_MS`,
 `MAX_SPREAD_BPS` et `MAX_SLIPPAGE_BPS`. `MAX_OPEN_POSITIONS` doit être un entier. Une valeur absente,
-invalide ou copiée implicitement depuis l'autre fournisseur rend le profil indisponible. Ces variables
+invalide ou remplacée par une valeur implicite rend le profil indisponible. Ces variables
 préparent les plafonds seulement : elles ne remplacent ni D2/NIYAMA, ni le kill switch, ni
 `LIVE_TRADING_ENABLED=false`, et ne constituent pas une autorisation d'ordre.
 
-Le Compose de staging fixe des plafonds conservateurs dédiés aux recettes sans argent réel. Ils rendent
-la sauvegarde des préférences Kraken et Vantage testable tout en laissant chaque propriétaire choisir une
-valeur exacte inférieure ou égale. Ces nombres ne doivent jamais être recopiés comme décision de risque de
-production : le coffre et le déploiement de production conservent leur approbation séparée obligatoire.
+Le Compose de staging conserve ses plafonds dédiés aux recettes sans argent réel, dont les valeurs Vantage
+historiques. Ces valeurs ne réactivent aucun parcours MetaApi et ne sont pas des prérequis de production.
+Chaque propriétaire conserve ses préférences dans les limites du fournisseur opérationnel. Les nombres du
+staging ne doivent jamais être recopiés comme décision de risque de production : le coffre et le déploiement
+de production conservent leur approbation séparée obligatoire.

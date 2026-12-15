@@ -4,7 +4,7 @@ import { brokerConnectionSchema, validateBrokerConnection } from './connection-v
 
 const input = { provider: 'metaapi', environment: 'mainnet_readonly', platform: 'mt4', label: 'Scoped reader',
   accountId: 'synthetic-account', token: 'T'.repeat(3000), region: 'london' };
-const account = { equity: 1000, balance: 950, margin: 0, freeMargin: 1000, currency: 'USD',
+const account = { equity: 1000, balance: 950, credit: 0, margin: 0, freeMargin: 1000, currency: 'USD',
   server: 'VantageMarkets-Live 6', platform: 'mt4', type: 'ACCOUNT_TRADE_MODE_REAL' };
 
 function scenario(body: unknown = account, managementStatus = 403, accountStatus = 200) {

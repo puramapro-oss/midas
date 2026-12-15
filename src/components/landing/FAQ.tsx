@@ -33,7 +33,7 @@ const faqItems: FAQItem[] = [
   {
     question: 'Comment connecter mon exchange a MIDAS ?',
     answer:
-      'Dans Kraken, creez une cle API restreinte sans retrait, puis utilisez MIDAS > Parametres > Exchanges. Capital.com est le courtier retenu en lecture seule, avec les identifiants deja enregistres. MetaApi n est plus propose.',
+      'Dans Kraken, creez une cle API restreinte sans retrait, puis utilisez MIDAS > Parametres > Exchanges. Capital.com est prévu en lecture seule. La connexion reste à confirmer. MetaApi n est plus propose.',
   },
   {
     question: 'Combien coute MIDAS ?',

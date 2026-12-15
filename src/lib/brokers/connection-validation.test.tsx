@@ -90,6 +90,7 @@ describe('read-only broker connection validation', () => {
 
   for (const [name, permissions, allowlist] of [
     ['withdrawal', ['modify-trades', 'close-trades', 'withdraw-funds'], ['192.0.2.1']],
+    ['earn allocations', ['modify-trades', 'close-trades', 'earn-funds'], ['192.0.2.1']],
     ['missing close', ['modify-trades'], ['192.0.2.1']],
     ['no IP restriction', ['modify-trades', 'close-trades'], []],
   ] as const) it(`rejects unsafe Kraken live capability: ${name}`, async () => {

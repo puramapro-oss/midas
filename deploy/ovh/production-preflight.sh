@@ -74,10 +74,12 @@ check_mode "$SUPABASE_SECRET_FILE" 600
 required_variables=(
   NEXT_PUBLIC_SUPABASE_URL NEXT_PUBLIC_SUPABASE_ANON_KEY
   SUPABASE_URL SUPABASE_SERVICE_ROLE_KEY CRON_SECRET MIDAS_ALERT_SENTRY_DSN
-  LIVE_TRADING_ENABLED METAAPI_TOKEN METAAPI_ACCOUNT_ID METAAPI_REGION
+  LIVE_TRADING_ENABLED
   KRAKEN_API_KEY KRAKEN_API_SECRET ENCRYPTION_KEY
 )
-for provider in KRAKEN VANTAGE; do
+# MetaApi/Vantage is retired from operational paths; its historical credentials
+# and ceilings are not prerequisites for a new production release.
+for provider in KRAKEN; do
   for suffix in MAX_ORDER_NOTIONAL MAX_EXPOSURE MAX_DAILY_LOSS MAX_OPEN_POSITIONS MAX_LEVERAGE MAX_DATA_AGE_MS MAX_SPREAD_BPS MAX_SLIPPAGE_BPS; do
     required_variables+=("MIDAS_${provider}_RISK_${suffix}")
   done
@@ -100,7 +102,7 @@ else
 fi
 
 for name in NEXT_PUBLIC_SUPABASE_URL NEXT_PUBLIC_SUPABASE_ANON_KEY SUPABASE_SERVICE_ROLE_KEY CRON_SECRET \
-  METAAPI_TOKEN KRAKEN_API_KEY KRAKEN_API_SECRET ENCRYPTION_KEY; do
+  KRAKEN_API_KEY KRAKEN_API_SECRET ENCRYPTION_KEY; do
   variables_are_distinct "$name" && pass "staging-separated:$name" || fail "staging-separated:$name"
 done
 

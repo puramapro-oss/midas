@@ -86,10 +86,6 @@ function SettingsSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
   const [defaultSl, setDefaultSl] = useState(DEFAULT_LOCAL_PREFS.defaultSl);
   const [defaultTp, setDefaultTp] = useState(DEFAULT_LOCAL_PREFS.defaultTp);
 
-  // Notifications state (seuls les canaux ont une colonne DB réelle)
-  const [notifEmail, setNotifEmail] = useState(true);
-  const [notifPush, setNotifPush] = useState(true);
-
   // Interface state (local uniquement)
   const [timezone, setTimezone] = useState(DEFAULT_LOCAL_PREFS.timezone);
   const [compactMode, setCompactMode] = useState(DEFAULT_LOCAL_PREFS.compactMode);
@@ -103,11 +99,7 @@ function SettingsSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
     queueMicrotask(() => {
       if (cancelled) return;
       hydrated.current = true;
-      if (profile) {
-        setFullName(profile.full_name ?? '');
-        setNotifEmail(profile.notifications_email_daily === true);
-        setNotifPush(profile.notifications_push === true);
-      }
+      setFullName(profile.full_name ?? '');
       const local = readLocalPrefs(user.id);
       setDefaultSl(local.defaultSl);
       setDefaultTp(local.defaultTp);
@@ -125,23 +117,20 @@ function SettingsSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
       setSaveError('Tu dois être connecté pour sauvegarder tes paramètres.');
       return;
     }
-    if (!['profil', 'notifications', 'interface'].includes(activeTab)) return;
+    if (activeTab !== 'profil' && activeTab !== 'interface') return;
     inFlight.current = true;
     setSaving(true);
     setSaveError(null);
     try {
-      if (activeTab !== 'interface') {
-        const changes = activeTab === 'profil' ? { full_name: fullName.trim() } : {
-          notifications_email_daily: notifEmail, notifications_push: notifPush,
-        };
-        const { data, error } = await createClient().from('profiles').update(changes).eq('id', user.id).select('id').single();
+      if (activeTab === 'profil') {
+        const { data, error } = await createClient().from('profiles').update({ full_name: fullName.trim() }).eq('id', user.id).select('id').single();
         if (!mounted.current) return;
         if (error || data?.id !== user.id) {
           setSaveError('Enregistrement non confirmé par le serveur. Tes choix sont conservés.');
           return;
         }
         await refetch();
-        if (mounted.current) toast.success(activeTab === 'profil' ? 'Profil enregistré' : 'Préférences de notification enregistrées');
+        if (mounted.current) toast.success('Profil enregistré');
       } else {
         const prefs: LocalPrefs = { defaultSl, defaultTp, timezone, compactMode, animations, sounds };
         localStorage.setItem(`${LOCAL_PREFS_KEY}:${user.id}`, JSON.stringify(prefs));
@@ -172,12 +161,13 @@ function SettingsSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
         return <TradingTab />;
       case 'notifications':
         return (
-          <NotificationsTab
-            notifEmail={notifEmail}
-            setNotifEmail={setNotifEmail}
-            notifPush={notifPush}
-            setNotifPush={setNotifPush}
-          />
+          <section aria-label="Préférences de notification">
+            <NotificationsTab legacyChannels={user && profile ? {
+              accountId: user.id,
+              email: profile.notifications_email_daily,
+              push: profile.notifications_push,
+            } : undefined} />
+          </section>
         );
       case 'interface':
         return (
@@ -240,7 +230,7 @@ function SettingsSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
         {activeTab === 'interface' && <p className="mb-4 text-sm text-white/70">Thème et langue ont leurs propres commandes. Les autres préférences sont mémorisées sur cet appareil ; leur application aux écrans n’est pas disponible.</p>}
         <fieldset disabled={saving || !profile}>{renderTabContent()}</fieldset>
 
-        {saveError && (
+        {activeTab !== 'notifications' && saveError && (
           <div
             className="mt-6 flex items-start gap-3 p-4 rounded-xl border border-amber-500/30 bg-amber-500/5"
             data-testid="settings-save-error" role="alert"
@@ -251,7 +241,7 @@ function SettingsSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
         )}
 
         {/* Save button */}
-        {activeTab !== 'donnees' && activeTab !== 'voix' && activeTab !== 'trading' && (
+        {(activeTab === 'profil' || activeTab === 'interface') && (
           <div className="mt-8 pt-4 border-t border-white/[0.06] flex justify-end">
             <Button
               variant="primary"

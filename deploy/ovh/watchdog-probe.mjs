@@ -17,7 +17,9 @@ export function validateWatchdogEvidence(path, body, now = Date.now()) {
     body.services?.public_market_data === 'operational' && fresh(body.timestamp, now);
   if (path === '/api/cron/broker-readiness') return body.success === true && body.mode === 'read_only' &&
     body.liveTradingEnabled === false && body.providers?.kraken?.status === 'up' &&
-    body.providers?.metaapi?.status === 'up';
+    body.providers?.metaapi?.status === 'disabled' && body.providers.metaapi.evidence === 'none' &&
+    body.providers.metaapi.reason === 'provider_disabled' && body.providers.metaapi.latencyMs === 0 &&
+    Array.isArray(body.providers.metaapi.checks) && body.providers.metaapi.checks.length === 0;
   if (path === '/api/cron/reconciliation') return body.success === true && body.anomalies_found === 0 &&
     Array.isArray(body.anomalies) && body.anomalies.length === 0 && fresh(body.timestamp, now);
   // Disabled execution is the expected state; successful observation is separate.

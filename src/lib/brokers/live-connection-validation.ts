@@ -23,7 +23,7 @@ export async function validateKrakenLivePermissions(input: KrakenInput,
         !Array.isArray(value.result?.ip_allowlist) || value.result.ip_allowlist.length === 0) throw new Error('KRAKEN_LIVE_PERMISSIONS_UNSAFE');
     const permissions = new Set(value.result.permissions as string[]);
     if (!permissions.has('modify-trades') || !permissions.has('close-trades') || permissions.has('withdraw-funds') ||
-        permissions.has('add-funds') || permissions.has('add-withdraw-address') || permissions.has('update-withdraw-address')) {
+        permissions.has('add-funds') || permissions.has('earn-funds') || permissions.has('add-withdraw-address') || permissions.has('update-withdraw-address')) {
       throw new Error('KRAKEN_LIVE_PERMISSIONS_UNSAFE');
     }
   } finally { await client.close?.().catch(() => undefined); }

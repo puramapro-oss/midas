@@ -138,6 +138,7 @@ export async function loadServerLiveAdmission(ownerId: string, request: IntentRe
     const providerPermissions = new Set(keyInfo.result.permissions as string[]);
     tradingPermission = providerPermissions.has('modify-trades') && providerPermissions.has('close-trades') ? 'enabled' : 'disabled';
     withdrawalsEnabled = providerPermissions.has('withdraw-funds') || providerPermissions.has('add-funds') ||
+      providerPermissions.has('earn-funds') ||
       providerPermissions.has('add-withdraw-address') || providerPermissions.has('update-withdraw-address');
     if (keyInfo.result.ip_allowlist.length === 0) throw new Error('KRAKEN_IP_ALLOWLIST_REQUIRED');
     const bid = finite(ticker.bid, 'KRAKEN_BID'), ask = finite(ticker.ask, 'KRAKEN_ASK');

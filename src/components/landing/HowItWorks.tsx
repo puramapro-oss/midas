@@ -15,7 +15,7 @@ const steps = [
     icon: Link,
     title: 'Connectez votre exchange',
     description:
-      'Liez Kraken en lecture seule. Capital.com est le courtier retenu, déjà enregistré côté serveur. Vos fonds restent chez le fournisseur.',
+      'Liez Kraken en lecture seule. Capital.com est prévu en lecture seule. La connexion reste à confirmer. Vos fonds restent chez le fournisseur.',
   },
   {
     icon: Shield,

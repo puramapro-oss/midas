@@ -4,6 +4,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 const mocks = vi.hoisted(() => ({ auth: { user: { id: 'alice', email: 'alice@example.test' } as {id:string;email:string}|null, loading: false,
   profile: { full_name: 'Alice', plan: 'pro', onboarding_completed: true }, refetch: vi.fn() }, success: vi.fn(), single: vi.fn(), update: vi.fn() }));
 vi.mock('@/hooks/useAuth', () => ({ useAuth: () => mocks.auth }));
+vi.mock('@/hooks/useNotificationSession', () => ({
+  useNotificationSession: () => mocks.auth.user && { accountId: mocks.auth.user.id, generation: 1 },
+}));
 vi.mock('sonner', () => ({ toast: { success: mocks.success } }));
 vi.mock('next-intl', () => ({ useLocale: () => 'fr' }));
 vi.mock('@/lib/supabase/client', () => ({ createClient: () => ({ from: () => ({ update: mocks.update }) }) }));
@@ -67,22 +70,30 @@ describe('chat — confirmation et saisie',()=>{
 });
 
 describe('paramètres — sauvegarde réelle et identité',()=>{
-  it('hydrate et sauvegarde les colonnes de notification réellement présentes en production', async () => {
-    mocks.auth.profile = Object.assign({}, mocks.auth.profile, { notifications_email_daily: true, notifications_push: false });
-    mocks.single.mockResolvedValue({ data: { id: 'alice' }, error: null });
+  it('préserve les opt-outs du profil lors de la première sauvegarde des préférences', async () => {
+    mocks.auth.profile = Object.assign({}, mocks.auth.profile, { notifications_email_daily: false, notifications_push: false });
+    const defaults = { email_enabled: true, push_enabled: true, trading_signals: true, community_updates: true, marketing: false };
+    const expected = { ...defaults, email_enabled: false, push_enabled: false };
+    network.mockResolvedValueOnce(reply({ preferences: defaults, persisted: false }))
+      .mockResolvedValueOnce(reply({ preferences: expected, persisted: true }));
+
     await mount(<SettingsPage />);
-    await act(async () => {
-      const tab = [...container.querySelectorAll<HTMLButtonElement>('[role="tab"]')].find(item => item.textContent === 'Notifications');
-      tab!.click();
-    });
+    const tab = [...container.querySelectorAll<HTMLButtonElement>('[role="tab"]')].find(item => item.textContent === 'Notifications');
+    await act(async () => tab!.click());
+
     const switches = [...container.querySelectorAll('[role="switch"]')];
-    expect(switches).toHaveLength(2);
-    expect(switches[0].getAttribute('aria-checked')).toBe('true');
+    expect(switches).toHaveLength(5);
+    expect(switches[0].getAttribute('aria-checked')).toBe('false');
     expect(switches[1].getAttribute('aria-checked')).toBe('false');
-    expect(text()).toContain('SMS indisponibles');
-    await click('[data-testid="settings-save-button"]');
-    expect(mocks.update).toHaveBeenCalledWith({ notifications_email_daily: true, notifications_push: false });
-    expect(mocks.success).toHaveBeenCalledTimes(1);
+    expect(container.querySelector('[data-testid="settings-save-button"]')).toBeNull();
+    await click('[data-testid="notification-preferences-save"]');
+    expect(network).toHaveBeenLastCalledWith('/api/notifications/preferences', expect.objectContaining({
+      method: 'PATCH',
+      headers: expect.objectContaining({ 'x-midas-account-id': 'alice' }),
+      body: JSON.stringify(expected),
+    }));
+    expect(mocks.update).not.toHaveBeenCalled();
+    expect(text()).toContain('Préférences enregistrées.');
   });
   it('une erreur ou une absence de ligne confirmée préserve le nom sans toast succès',async()=>{
     mocks.single.mockResolvedValue({data:null,error:null});await mount(<SettingsPage/>);await input('[data-testid="settings-name-input"]','Nom très long '.repeat(12));await click('[data-testid="settings-save-button"]');expect(text()).toContain('non confirmé');expect((container.querySelector('[data-testid="settings-name-input"]') as HTMLInputElement).value).toContain('Nom très long');expect(mocks.success).not.toHaveBeenCalled();expect(mocks.update).toHaveBeenCalledWith({full_name:'Nom très long '.repeat(12).trim()});

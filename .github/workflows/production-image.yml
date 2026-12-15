@@ -8,6 +8,7 @@ on:
       - 'package.json'
       - 'package-lock.json'
       - 'src/**'
+      - 'public/**'
       - 'deploy/ovh/**'
   push:
     branches: [main]
@@ -18,6 +19,7 @@ on:
       - 'package.json'
       - 'package-lock.json'
       - 'src/**'
+      - 'public/**'
       - 'deploy/ovh/**'
   workflow_dispatch:
 permissions:
@@ -51,7 +53,7 @@ jobs:
           mkdir -p "$dest"
           for name in purama-antifraud purama-entraide purama-retention eslint-config-purama; do
             test -f "$GITHUB_WORKSPACE/shared-source/packages/$name/package.json"
-            rm -rf "$dest/$name"
+            rm -rf -- "${dest:?}/${name:?}"
             cp -a "$GITHUB_WORKSPACE/shared-source/packages/$name" "$dest/$name"
             test ! -L "$dest/$name"
             test -f "$dest/$name/package.json"

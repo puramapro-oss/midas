@@ -47,7 +47,7 @@ if [[ ! -f "$TARGET/valkey.rdb" || -L "$TARGET/valkey.rdb" || ! -s "$TARGET/valk
 fi
 chmod 600 "$TARGET/valkey.rdb"
 
-sha256sum "$TARGET"/* >"$TARGET/SHA256SUMS"
+(cd "$TARGET" && sha256sum postgres.dump valkey.rdb roles.sql graphql-bootstrap.sql configuration.tar) >"$TARGET/SHA256SUMS"
 chmod 600 "$TARGET/SHA256SUMS"
 bash "$(dirname "$0")/encrypt-production-backup.sh" "$TARGET"
 printf 'BACKUP_OK %s\n' "$TARGET"
