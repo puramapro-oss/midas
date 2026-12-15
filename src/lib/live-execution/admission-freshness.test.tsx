@@ -24,8 +24,9 @@ it('uses the actual observation window, including provider latency, for emergenc
   } };
   mocks.root.mockReturnValue(client);
   let delay = 2000;
+  const permissions = ['modify-trades', 'close-trades'];
   mocks.exchange.mockReturnValue({ privatePostGetApiKeyInfo: async () => ({ error: [],
-    result: { permissions: ['modify-trades', 'close-trades'], ip_allowlist: ['192.0.2.1/32'] } }),
+    result: { permissions, ip_allowlist: ['192.0.2.1/32'] } }),
   fetchTicker: async () => { vi.setSystemTime(100_000 + delay); return { bid: 100, ask: 100.01, timestamp: 100_000 }; },
   fetchOrderBook: async () => ({ asks: [[100, 1]], bids: [[100, 1]] }), close: async () => undefined });
   const request = { provider: 'kraken' as const, symbol: 'BTC/USD', side: 'buy' as const, quantity: 0.1, expectedPrice: 100 };
@@ -40,4 +41,10 @@ it('uses the actual observation window, including provider latency, for emergenc
   const slow = await loadServerLiveAdmission('owner', request);
   expect(() => assertLiveRisk(intent, slow.risk)).toThrow('KILL_SWITCH_STALE');
   await slow.close?.();
+  vi.setSystemTime(100_000); delay = 2000;
+  permissions.push('earn-funds');
+  const unsafe = await loadServerLiveAdmission('owner', request);
+  expect(unsafe.risk.withdrawalsEnabled).toBe(true);
+  expect(() => assertLiveRisk(intent, unsafe.risk)).toThrow('WITHDRAWAL_PERMISSION_FORBIDDEN');
+  await unsafe.close?.();
 });

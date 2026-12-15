@@ -32,6 +32,10 @@ jobs:
           checks/production-image-workflow.test.mjs
           checks/storage-report.test.mjs
           deploy/ovh/rotation-quatre-cles.test.mjs
+          deploy/ovh/watchdog-probe.test.mjs
+          deploy/ovh/production-readiness.test.mjs
+          deploy/ovh/encryption-preflight.test.mjs
+          deploy/ovh/backup-verifier.test.mjs
           deploy/ovh/next-production-restore.test.mjs
           deploy/ovh/verify-candidate-image.test.mjs
           deploy/ovh/rollback-evidence.test.mjs
@@ -55,9 +59,13 @@ jobs:
           ln -s "$GITHUB_WORKSPACE/shared-source/packages" "$GITHUB_WORKSPACE/../packages"
       - name: Install locked dependencies
         run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm run lint
       - run: npm run test:unit
-      - name: Verify inert Capital recovery without a broker
-        run: npx vitest run src/lib/live-execution/capital-inert-recovery.test.tsx src/lib/live-execution/capital-lifecycle.test.tsx src/lib/intelligence/world/shared-risk-binding.test.tsx
+      - name: Verify component and broker contracts without providers
+        run: npm test
+      - name: Verify install assets and the private-data cache boundary
+        run: node --test public/sw.test.cjs tests/pwa/service-worker.test.mjs
       - run: node --test tests/midasquota/node24-bin.test.mjs tests/midasquota/local-runtime.test.mjs
       - name: Verify durable withdrawal attempts without providers or dependencies
         run: node --experimental-strip-types --test tests/withdrawals/attempt.test.mjs src/lib/supabase/isolated-session.test.ts

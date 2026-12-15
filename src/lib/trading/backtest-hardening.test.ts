@@ -7,12 +7,12 @@ import type { BaseStrategy, StrategySignal } from './strategies/base-strategy';
 
 const config = { timeframe: '1h', strategy: 'momentum', initial_capital: 10000, fee_rate: 0.001, slippage_pct: 0, trailing_stop: false } as BacktestConfig;
 const signal = { action: 'buy', confidence: 0.8, entry_price: 100, stop_loss: 95, take_profit: 120, reasoning: 'test' } as StrategySignal;
-const strategy = (analyze: (...args: any[]) => any = async () => ({ ...signal })) => ({ analyze }) as unknown as BaseStrategy;
+const strategy = (analyze: BaseStrategy['analyze'] = async () => ({ ...signal })) => ({ analyze }) as unknown as BaseStrategy;
 const bars = (start = 1700000000000, count = 52): Candle[] => Array.from({ length: count }, (_, i) => ({ timestamp: start + i * 3600000, open: 100, high: 101, low: 99, close: 100, volume: 100 }));
 const fresh = (): PositionState => ({ capital: 10000, position: null, trades: [], totalFees: 0, consecutiveWins: 0, consecutiveLosses: 0, maxConsecutiveWins: 0, maxConsecutiveLosses: 0 });
 
 test('rejects a prototype property as a timeframe even for empty history', async () => {
-  await assert.rejects(runBacktest({ ...config, timeframe: 'constructor' as any }, [], strategy()), /configuration/);
+  await assert.rejects(runBacktest({ ...config, timeframe: 'constructor' as unknown as BacktestConfig['timeframe'] }, [], strategy()), /configuration/);
 });
 test('rejects a future closing bar before any strategy runs', async (t) => {
   const candles = bars(); t.mock.method(Date, 'now', () => candles.at(-1)!.timestamp + 3599999);
@@ -35,7 +35,7 @@ test('rejects an invalid trailing stop when enabled', async () => {
   await assert.rejects(runBacktest({ ...config, trailing_stop: true, trailing_stop_pct: NaN }, bars(), strategy()), /configuration/);
 });
 test('rejects numeric strings in configured stop percentages', async () => {
-  await assert.rejects(runBacktest({ ...config, stop_loss_pct: '3' as any }, bars(), strategy()), /configuration/);
+  await assert.rejects(runBacktest({ ...config, stop_loss_pct: '3' as unknown as BacktestConfig['stop_loss_pct'] }, bars(), strategy()), /configuration/);
 });
 test('does not silently accept confidence above one', async () => {
   await assert.rejects(runBacktest(config, bars(), strategy(async () => ({ ...signal, confidence: 2 }))), /incomplete backtest discarded/);
@@ -44,7 +44,7 @@ test('does not silently accept NaN confidence', async () => {
   await assert.rejects(runBacktest(config, bars(), strategy(async () => ({ ...signal, confidence: NaN }))), /incomplete backtest discarded/);
 });
 test('rejects unknown strategy actions', async () => {
-  await assert.rejects(runBacktest(config, bars(), strategy(async () => ({ ...signal, action: 'unknown' }))), /incomplete backtest discarded/);
+  await assert.rejects(runBacktest(config, bars(), strategy(async () => ({ ...signal, action: 'unknown' as unknown as StrategySignal['action'] }))), /incomplete backtest discarded/);
 });
 test('rejects malformed actionable stop and target rather than reporting a completed run', async () => {
   await assert.rejects(runBacktest(config, bars(), strategy(async () => ({ ...signal, stop_loss: NaN }))), /incomplete backtest discarded/);

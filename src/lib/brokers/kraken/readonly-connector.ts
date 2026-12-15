@@ -90,6 +90,10 @@ export class KrakenReadonlyConnector {
       this.breaker = new CircuitBreaker('kraken-readonly', { failureThreshold: 3, resetTimeoutMs: 30_000 });
       this.record('connect', 'success');
     } catch (error) {
+      if (generation === this.generation && this.client === client) {
+        this.generation += 1;
+        this.client = null;
+      }
       await this.closeClient(client);
       const safeError = this.mapProviderError(error);
       this.record('connect', 'failure', safeError.code);
@@ -109,39 +113,43 @@ export class KrakenReadonlyConnector {
   }
 
   async syncPositions(): Promise<{ rows: KrakenAssetPosition[]; observedAt: string; freshness: 'provider' | 'observed' }> {
-    const balance = await this.read('positions', (client) => client.fetchBalance());
-    const observedAt = this.now();
-    if (!balance.total || typeof balance.total !== 'object' || Array.isArray(balance.total)
-      || !Object.values(balance.total).every(Number.isFinite)) {
-      throw new BrokerConnectionError('Kraken returned an invalid balance shape');
-    }
-    this.assertTimestamp(balance.timestamp, observedAt, 'balance');
-    const rows = Object.entries(balance.total)
-      .filter((entry): entry is [string, number] => Number.isFinite(entry[1]) && entry[1] !== 0)
-      .map(([asset, total]) => ({ asset, total }))
-      .sort((a, b) => a.asset.localeCompare(b.asset));
-    return { rows, observedAt: new Date(observedAt).toISOString(), freshness: balance.timestamp ? 'provider' : 'observed' };
+    return this.read('positions', (client) => client.fetchBalance(), (balance) => {
+      const observedAt = this.now();
+      if (!balance.total || typeof balance.total !== 'object' || Array.isArray(balance.total)
+        || !Object.values(balance.total).every(Number.isFinite)) {
+        throw new BrokerConnectionError('Kraken returned an invalid balance shape');
+      }
+      this.assertTimestamp(balance.timestamp, observedAt, 'balance');
+      const rows = Object.entries(balance.total)
+        .filter((entry): entry is [string, number] => Number.isFinite(entry[1]) && entry[1] !== 0)
+        .map(([asset, total]) => ({ asset, total }))
+        .sort((a, b) => a.asset.localeCompare(b.asset));
+      return { rows, observedAt: new Date(observedAt).toISOString(),
+        freshness: balance.timestamp ? 'provider' as const : 'observed' as const };
+    });
   }
 
   async syncOrders(kind: 'open' | 'closed', request: KrakenPageRequest = {}): Promise<KrakenReadonlyPage<KrakenNormalizedOrder>> {
     const page = this.pageRequest(request);
-    const raw = await this.read(`${kind}_orders`, (client) => kind === 'open'
+    return this.read(`${kind}_orders`, (client) => kind === 'open'
       ? client.fetchOpenOrders(page.symbol, page.since, page.limit, { ofs: page.offset })
-      : client.fetchClosedOrders(page.symbol, page.since, page.limit, { ofs: page.offset }));
-    const observedAt = this.now();
-    if (!Array.isArray(raw) || raw.length > page.limit) throw new BrokerConnectionError('Kraken returned an invalid order page');
-    const rows = raw.map((order) => this.normalizeOrder(order, observedAt));
-    return this.page(rows, page.offset, page.limit, observedAt);
+      : client.fetchClosedOrders(page.symbol, page.since, page.limit, { ofs: page.offset }), (raw) => {
+      const observedAt = this.now();
+      if (!Array.isArray(raw) || raw.length > page.limit) throw new BrokerConnectionError('Kraken returned an invalid order page');
+      const rows = raw.map((order) => this.normalizeOrder(order, observedAt));
+      return this.page(rows, page.offset, page.limit, observedAt);
+    });
   }
 
   async syncHistory(request: KrakenPageRequest = {}): Promise<KrakenReadonlyPage<KrakenNormalizedTrade>> {
     const page = this.pageRequest(request);
-    const raw = await this.read('trade_history', (client) =>
-      client.fetchMyTrades(page.symbol, page.since, page.limit, { ofs: page.offset }));
-    const observedAt = this.now();
-    if (!Array.isArray(raw) || raw.length > page.limit) throw new BrokerConnectionError('Kraken returned an invalid trade page');
-    const rows = raw.map((trade) => this.normalizeTrade(trade, observedAt));
-    return this.page(rows, page.offset, page.limit, observedAt);
+    return this.read('trade_history', (client) =>
+      client.fetchMyTrades(page.symbol, page.since, page.limit, { ofs: page.offset }), (raw) => {
+      const observedAt = this.now();
+      if (!Array.isArray(raw) || raw.length > page.limit) throw new BrokerConnectionError('Kraken returned an invalid trade page');
+      const rows = raw.map((trade) => this.normalizeTrade(trade, observedAt));
+      return this.page(rows, page.offset, page.limit, observedAt);
+    });
   }
 
   getSymbolPrecision(symbol: string): KrakenSymbolPrecision {
@@ -161,7 +169,7 @@ export class KrakenReadonlyConnector {
     };
   }
 
-  private async read<T>(operation: string, callback: (client: KrakenReadonlyClient) => Promise<T>): Promise<T> {
+  private async read<T, R>(operation: string, callback: (client: KrakenReadonlyClient) => Promise<T>, normalize: (value: T) => R): Promise<R> {
     const client = this.requireClient();
     const generation = this.generation;
     const breaker = this.breaker;
@@ -184,8 +192,10 @@ export class KrakenReadonlyConnector {
         sleep: this.sleep,
       }));
       this.assertGeneration(generation);
+      const normalized = normalize(result);
+      this.assertGeneration(generation);
       this.record(operation, 'success');
-      return result;
+      return normalized;
     } catch (error) {
       const safeError = this.mapProviderError(error);
       if (safeError instanceof BrokerTimeoutError && generation === this.generation && this.client === client) {

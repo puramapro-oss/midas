@@ -29,6 +29,7 @@ export default defineConfig({
     cwd: path.resolve(__dirname, '../..'),
     url: 'http://127.0.0.1:3092',
     reuseExistingServer: false,
-    timeout: 30_000,
+    // Cold server startup has its own budget; scenario assertions stay unchanged.
+    timeout: 120_000,
   },
 });

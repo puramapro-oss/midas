@@ -7,7 +7,13 @@ const now = Date.parse('2026-10-20T18:00:00.000Z');
 const status = { app: 'midas', status: 'ok', services: { public_market_data: 'operational' },
   timestamp: new Date(now).toISOString() };
 const readiness = { success: true, mode: 'read_only', liveTradingEnabled: false,
-  providers: { kraken: { status: 'up' }, metaapi: { status: 'up' } } };
+  providers: { kraken: {
+    status: 'up', evidence: 'authenticated_read_only_request', target: 'production',
+    checks: ['api_key_info', 'account', 'open_orders', 'closed_orders'],
+    permissions: { trading: 'enabled', funding: 'disabled', withdrawals: 'disabled' },
+  }, metaapi: {
+    status: 'disabled', evidence: 'none', latencyMs: 0, checks: [], reason: 'provider_disabled',
+  } } };
 const reconciliation = { success: true, anomalies_found: 0, anomalies: [], timestamp: status.timestamp };
 const live = { mode: 'observation_only', enabled: false, busy: false, unknown: 0, processed: 0, deferred: 0 };
 const examples = [
@@ -62,6 +68,48 @@ test('incomplete, wrong-mode or unconfigured broker evidence fails closed', () =
     { ...readiness, liveTradingEnabled: true }, { ...readiness, providers: { kraken: { status: 'up' } } },
     { ...readiness, providers: { ...readiness.providers, kraken: { status: 'not_configured' } } }]) {
     assert.equal(validateWatchdogEvidence('/api/cron/broker-readiness', body, now), false);
+  }
+});
+
+test('Kraken health requires authenticated evidence and safe funding and withdrawal permissions', () => {
+  const { kraken, metaapi } = readiness.providers;
+  for (const delta of [
+    { evidence: 'none' }, { target: 'demo' }, { checks: undefined }, { permissions: undefined },
+    ...kraken.checks.map(missing => ({ checks: kraken.checks.filter(check => check !== missing) })),
+    { permissions: { ...kraken.permissions, funding: 'enabled' } },
+    { permissions: { ...kraken.permissions, withdrawals: 'unknown' } },
+  ]) {
+    const body = { ...readiness, providers: { kraken: { ...kraken, ...delta }, metaapi } };
+    assert.equal(validateWatchdogEvidence('/api/cron/broker-readiness', body, now), false);
+  }
+});
+
+test('a retired MetaApi provider cannot be replaced by an active, failed or missing probe', () => {
+  for (const metaapi of [undefined, null, { status: 'up' }, { status: 'down' },
+    { status: 'not_configured' }, { status: 'disabled' },
+    { ...readiness.providers.metaapi, evidence: 'authenticated_read_only_get' },
+    { ...readiness.providers.metaapi, reason: 'provider_rejected' },
+    { ...readiness.providers.metaapi, checks: ['account_server'] },
+    { ...readiness.providers.metaapi, checks: undefined },
+    { ...readiness.providers.metaapi, latencyMs: 1 }]) {
+    assert.equal(validateWatchdogEvidence('/api/cron/broker-readiness', {
+      ...readiness, providers: { ...readiness.providers, metaapi },
+    }, now), false);
+  }
+});
+
+test('explicit MetaApi retirement never makes unavailable Kraken or live trading healthy', async () => {
+  for (const delta of [
+    { providers: { ...readiness.providers, kraken: { status: 'down' } } },
+    { providers: { ...readiness.providers, kraken: { status: 'disabled' } } },
+    { providers: { metaapi: readiness.providers.metaapi } },
+    { success: false }, { liveTradingEnabled: true }, { mode: 'live' },
+  ]) {
+    const result = await probeWatchdogEndpoint('/api/cron/broker-readiness', {
+      ...options, fetchImpl: async () => Response.json({ ...readiness, ...delta }),
+    });
+    assert.equal(result.ok, false);
+    assert.equal(result.reason, 'invalid_or_degraded_evidence');
   }
 });
 

@@ -22,3 +22,11 @@ test('the candidate workflow builds on the existing runner and never deploys', (
   assert.match(workflow, /DIGEST_MISMATCH/);
   assert.equal(workflow.includes('{{.Digest}}'), false);
 });
+
+test('public assets trigger image builds on pull requests and pushes to main', () => {
+  for (const event of ['pull_request', 'push']) {
+    assert.match(workflow, new RegExp(
+      `^  ${event}:\\n(?:^ {4,}[^\\n]*\\n)*?^      - 'public/\\*\\*'$`, 'm',
+    ));
+  }
+});

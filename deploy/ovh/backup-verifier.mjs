@@ -7,7 +7,7 @@ import { pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
 
 const execFile = promisify(execFileCallback);
-const REQUIRED_FILES = Object.freeze(['postgres.dump', 'roles.sql', 'graphql-bootstrap.sql', 'configuration.tar']);
+const REQUIRED_FILES = Object.freeze(['postgres.dump', 'roles.sql', 'graphql-bootstrap.sql', 'configuration.tar', 'valkey.rdb']);
 
 function parseManifest(content) {
   const rows = [];

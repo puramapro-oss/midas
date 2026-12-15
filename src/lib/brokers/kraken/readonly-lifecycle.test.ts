@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { BrokerConnectionError, BrokerTimeoutError } from '../errors.ts';
-import { KrakenReadonlyConnector, type KrakenReadonlyClient } from './readonly-connector.ts';
+import { KrakenReadonlyConnector, type KrakenReadonlyAuditEvent, type KrakenReadonlyClient } from './readonly-connector.ts';
 
 function deferred<T>() {
   let resolve!: (value: T) => void;
@@ -116,3 +116,80 @@ test('invalid Kraken balances fail closed rather than omitting unknown exposure'
     await assert.rejects(() => connection.syncPositions(), BrokerConnectionError);
   }
 });
+
+test('a failed connection audit leaves no readable closed client', async () => {
+  let reads = 0;
+  let closed = 0;
+  const connection = reader([client({
+    fetchBalance: async () => { reads += 1; return { total: { EUR: 7 } }; },
+    close: async () => { closed += 1; },
+  })], { audit: (event: KrakenReadonlyAuditEvent) => {
+    if (event.operation === 'connect' && event.outcome === 'success') {
+      throw new Error('synthetic audit outage');
+    }
+  } });
+  await assert.rejects(connection.connect(), /Kraken provider rejected the read request/);
+  await assert.rejects(connection.syncPositions(), BrokerConnectionError);
+  assert.equal(reads, 0);
+  assert.equal(closed, 1);
+});
+
+test('a failed older connection audit preserves a concurrently requested reconnect', async () => {
+  let replacement: Promise<void> | undefined;
+  let failAudit = true;
+  let newClientClosed = 0;
+  const connection: KrakenReadonlyConnector = reader([client(), client({ close: async () => { newClientClosed += 1; } })], {
+    audit: (event: KrakenReadonlyAuditEvent) => {
+      if (failAudit && event.operation === 'connect' && event.outcome === 'success') {
+        failAudit = false;
+        replacement = connection.reconnect();
+        throw new Error('synthetic audit outage');
+      }
+    },
+  });
+  await assert.rejects(connection.connect(), /Kraken provider rejected the read request/);
+  assert.ok(replacement);
+  await replacement;
+  assert.equal(newClientClosed, 0);
+  assert.deepEqual((await connection.syncPositions()).rows, [{ asset: 'EUR', total: 7 }]);
+});
+
+test('connection audit failure cleanup is bounded and allows an explicit reconnect', { timeout: 1000 }, async () => {
+  let failAudit = true;
+  const connection = reader([client({ close: () => new Promise(() => undefined) }), client()], {
+    timeoutMs: 5,
+    audit: (event: KrakenReadonlyAuditEvent) => {
+      if (failAudit && event.operation === 'connect' && event.outcome === 'success') {
+        failAudit = false;
+        throw new Error('synthetic audit outage');
+      }
+    },
+  });
+  await assert.rejects(connection.connect(), /Kraken provider rejected the read request/);
+  await assert.rejects(connection.syncPositions(), BrokerConnectionError);
+  await connection.reconnect();
+  assert.deepEqual((await connection.syncPositions()).rows, [{ asset: 'EUR', total: 7 }]);
+});
+
+for (const operation of ['positions', 'open_orders', 'closed_orders', 'trade_history'] as const) {
+  test(`invalid ${operation} data records failure without a false success or provider retry`, async () => {
+    let calls = 0;
+    const events: KrakenReadonlyAuditEvent[] = [];
+    const connection = reader([client({
+      fetchBalance: async () => { calls += 1; return { total: { EUR: NaN } }; },
+      fetchOpenOrders: async () => { calls += 1; return [{ id: 'invalid' }]; },
+      fetchClosedOrders: async () => { calls += 1; return [{ id: 'invalid' }]; },
+      fetchMyTrades: async () => { calls += 1; return [{ id: 'invalid' }]; },
+    })], { audit: (event: KrakenReadonlyAuditEvent) => events.push(event) });
+    await connection.connect();
+    const pending = operation === 'positions' ? connection.syncPositions()
+      : operation === 'trade_history' ? connection.syncHistory()
+        : connection.syncOrders(operation === 'open_orders' ? 'open' : 'closed');
+    await assert.rejects(pending, BrokerConnectionError);
+    assert.equal(calls, 1);
+    assert.deepEqual(events.filter((event) => event.operation === operation)
+      .map(({ outcome, code }) => ({ outcome, code })), [
+      { outcome: 'failure', code: 'BROKER_CONNECTION' },
+    ]);
+  });
+}

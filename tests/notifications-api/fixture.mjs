@@ -63,7 +63,13 @@ function run(query) {
       Object.assign(row, query.payload);
       rows = [row];
     }
-    if (query.action === 'insert') {
+    if (query.action === 'insert' && query.table === 'notification_preferences') {
+      if (state.preferences.some((row) => row.user_id === query.payload.user_id)) {
+        return { data: null, error: { code: '23505', message: 'PRIVATE_DUPLICATE_OWNER' } };
+      }
+      rows = [structuredClone(query.payload)];
+      state.preferences.push(...rows);
+    } else if (query.action === 'insert') {
       rows = query.payload.map((item, index) => ({ id: `d0000000-0000-4000-8000-${String(index + 1).padStart(12, '0')}`, ...item }));
       state[key].push(...rows);
     }

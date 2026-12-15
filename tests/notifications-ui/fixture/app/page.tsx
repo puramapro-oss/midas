@@ -8,7 +8,7 @@ export default function NotificationsFixture() {
       <NotificationBell />
     </header>
     <section aria-label="Préférences de notification" className="rounded-2xl border border-[var(--border-default)] p-4 md:p-6">
-      <NotificationsTab notifEmail={false} setNotifEmail={() => undefined} notifPush={false} setNotifPush={() => undefined} />
+      <NotificationsTab />
     </section>
   </main>;
 }

@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { spawnSync } from 'node:child_process'
+import { fileURLToPath } from 'node:url'
 import { COMPONENTS, MAX_OBSERVATION_AGE_MS, evaluateOvhQualification } from './qualify-ovh.mjs'
 
 const now = Date.parse('2026-11-10T12:00:00.000Z')
@@ -160,7 +161,7 @@ test('the reserve policy cannot be relaxed below 20 percent or made nonfinite', 
 })
 
 test('command without inventory exits blocked, never silently successful', () => {
-  const result = spawnSync(process.execPath, [new URL('./qualify-ovh.mjs', import.meta.url).pathname], { encoding: 'utf8' })
+  const result = spawnSync(process.execPath, [fileURLToPath(new URL('./qualify-ovh.mjs', import.meta.url))], { encoding: 'utf8' })
   assert.equal(result.status, 2)
   const body = JSON.parse(result.stdout)
   assert.equal(body.status, 'BLOCKED')

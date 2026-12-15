@@ -7,9 +7,9 @@ process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY = 'synthetic-public-key';
 
 let currentUser: { id: string } | null = null;
 let currentRole: string | null = null;
-let providerFailure = false;
-let provisioningDenied = false;
-let accountServer = 'VantageMarkets-Live 6';
+const providerFailure = false;
+const provisioningDenied = false;
+const accountServer = 'VantageMarkets-Live 6';
 let created = 0;
 let disconnected = 0;
 const calls: string[] = [];

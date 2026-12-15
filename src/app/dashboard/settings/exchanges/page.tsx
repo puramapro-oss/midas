@@ -223,7 +223,7 @@ export default function ExchangesSettingsPage() {
             ne déclenche aucun ordre : plafonds, D2A, NIYAMA, arrêt d’urgence et approbation serveur restent exigés.
             État global : <strong className={liveTradingEnabled ? 'text-amber-200' : 'text-emerald-300'}>{authorizationState !== 'ready'
               ? 'vérification indisponible ou en cours' : liveTradingEnabled ? 'moteur armé' : 'moteur désactivé'}</strong>.
-            Capital.com reste le courtier retenu en lecture seule, avec les identifiants déjà enregistrés. Cette page ne demande pas de nouvelle clé.
+            Capital.com est prévu en lecture seule. La connexion et l’enregistrement des identifiants restent à confirmer.
             MetaApi n’est plus proposé pour une connexion ou un consentement.</p>
         </div>
       </div>

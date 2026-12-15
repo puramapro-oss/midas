@@ -224,11 +224,16 @@ export async function probeKrakenReadonly(
       && Array.isArray(permissionNames) && permissionNames.every((permission) => typeof permission === 'string')
       && Array.isArray(ipAllowlist) && ipAllowlist.every((entry) => typeof entry === 'string');
     const permissions = new Set(validKeyInfo ? permissionNames as string[] : []);
-    const trading = permissions.has('modify-trades') && permissions.has('close-trades') ? 'enabled' : 'disabled';
+    const canModifyTrades = permissions.has('modify-trades');
+    const canCloseTrades = permissions.has('close-trades');
+    let trading: NonNullable<ProviderProbe['permissions']>['trading'] = 'disabled';
+    if (canModifyTrades && canCloseTrades) trading = 'enabled';
+    else if (canModifyTrades || canCloseTrades) trading = 'unknown';
     const withdrawals = permissions.has('withdraw-funds')
       || permissions.has('add-withdraw-address') || permissions.has('update-withdraw-address')
       ? 'enabled' : 'disabled';
-    const funding = permissions.has('add-funds') || permissions.has('withdraw-funds') ? 'enabled' : 'disabled';
+    const funding = permissions.has('add-funds') || permissions.has('withdraw-funds') || permissions.has('earn-funds')
+      ? 'enabled' : 'disabled';
     const safePermissions = { trading, funding, withdrawals } as const;
     const networkRestriction = validKeyInfo && ipAllowlist.length > 0 ? 'restricted' : 'unrestricted';
     const total = balance && typeof balance === 'object' && !Array.isArray(balance)
